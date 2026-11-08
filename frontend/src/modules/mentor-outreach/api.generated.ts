@@ -1,0 +1,1070 @@
+// Generated from the actual Python API. Run npm run api:generate; do not edit.
+export interface paths {
+    "/web-api/mentor-outreach/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Capabilities */
+        get: operations["capabilities_web_api_mentor_outreach_capabilities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** History */
+        get: operations["history_web_api_mentor_outreach_jobs_get"];
+        put?: never;
+        /** Start */
+        post: operations["start_web_api_mentor_outreach_jobs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get */
+        get: operations["get_web_api_mentor_outreach_jobs__identifier__get"];
+        put?: never;
+        post?: never;
+        /** Delete */
+        delete: operations["delete_web_api_mentor_outreach_jobs__identifier__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/application": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adopt */
+        post: operations["adopt_web_api_mentor_outreach_jobs__identifier__application_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel */
+        post: operations["cancel_web_api_mentor_outreach_jobs__identifier__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Drafts */
+        get: operations["drafts_web_api_mentor_outreach_jobs__identifier__drafts_get"];
+        put?: never;
+        /** Generate */
+        post: operations["generate_web_api_mentor_outreach_jobs__identifier__drafts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume */
+        post: operations["resume_web_api_mentor_outreach_jobs__identifier__resume_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/sources/{ref}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Source */
+        get: operations["source_web_api_mentor_outreach_jobs__identifier__sources__ref__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
+export type webhooks = Record<string, never>;
+export interface components {
+    schemas: {
+        /** Adopt */
+        Adopt: {
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Expected Revision */
+            expected_revision?: number | null;
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Material Revision */
+            material_revision: number;
+            /** Project Id */
+            project_id?: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** Quote */
+        baoyan__modules__mentor_matching__discovery__Quote: {
+            /** Quote */
+            quote: string;
+            /** Source Id */
+            source_id: string;
+        };
+        /** Quote */
+        baoyan__modules__mentor_matching__outreach__schemas__Quote: {
+            /** Quote */
+            quote: string;
+            /** Source Id */
+            source_id: string;
+        };
+        /** CandidateRead */
+        CandidateRead: {
+            /**
+             * Annual Admissions Verified
+             * @default false
+             */
+            annual_admissions_verified: boolean;
+            /**
+             * Citation Check
+             * @default excerpt_presence_only
+             */
+            citation_check: string;
+            /** Department */
+            department: string;
+            /** Email */
+            email?: string | null;
+            /** Fit Reason */
+            fit_reason: string;
+            /** Identity Evidence */
+            identity_evidence: components["schemas"]["baoyan__modules__mentor_matching__discovery__Quote"][];
+            /** Name */
+            name: string;
+            /** Preparation */
+            preparation: string;
+            /** Profile Fact Ids */
+            profile_fact_ids: string[];
+            /** Research Evidence */
+            research_evidence: components["schemas"]["baoyan__modules__mentor_matching__discovery__Quote"][];
+            /** School */
+            school: string;
+            /** Unknowns */
+            unknowns?: string[];
+        };
+        /** Capabilities */
+        Capabilities: {
+            /**
+             * Note
+             * @default 检索公开论文线索；作者身份、内容层级和时效须本人核对。只生成草稿，不发送邮件。
+             */
+            note: string;
+            /** Ready */
+            ready: boolean;
+        };
+        /** ChecklistItem */
+        ChecklistItem: {
+            /**
+             * Done
+             * @default false
+             */
+            done: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Material Id */
+            material_id?: string | null;
+            /** Material Revision */
+            material_revision?: number | null;
+            /** Title */
+            title: string;
+        };
+        /** Contact */
+        Contact: {
+            /** Happened At */
+            happened_at?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @default note
+             * @enum {string}
+             */
+            kind: "draft" | "sent" | "reply" | "note";
+            /** Note */
+            note: string;
+            /**
+             * Person
+             * @default
+             */
+            person: string;
+        };
+        /** DocumentRead */
+        DocumentRead: {
+            /** Body */
+            body: string;
+            /** Created At */
+            created_at: string;
+            /** Evidence */
+            evidence?: components["schemas"]["Evidence"][];
+            /** Evidence Ids */
+            evidence_ids?: string[];
+            /**
+             * Generation Version
+             * @default materials.v1
+             */
+            generation_version: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            /**
+             * Language
+             * @default zh
+             */
+            language: string;
+            mentor_context?: components["schemas"]["MentorContext"] | null;
+            /** Missing Information */
+            missing_information?: string[];
+            /** Model */
+            model?: string | null;
+            /** Profile Hash */
+            profile_hash?: string | null;
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /**
+             * Requirements
+             * @default
+             */
+            requirements: string;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Revision */
+            revision: number;
+            /** Title */
+            title: string;
+            /** Updated At */
+            updated_at: string;
+            /** Usage */
+            usage?: {
+                [key: string]: number;
+            };
+        };
+        /** DocumentSummary */
+        DocumentSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Revision */
+            revision: number;
+            /** Title */
+            title: string;
+            /** Updated At */
+            updated_at: string;
+        };
+        /** Evidence */
+        Evidence: {
+            /** Confirmed */
+            confirmed: boolean;
+            /** Field Path */
+            field_path?: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Role
+             * @default unspecified
+             * @enum {string}
+             */
+            role: "unspecified" | "self_report" | "preference" | "target_time" | "eligibility_status" | "task_requirements" | "attachment" | "mentor_research";
+            /** Source */
+            source: string;
+            /** Text */
+            text: string;
+        };
+        /** Generate */
+        Generate: {
+            /** Attachment Ids */
+            attachment_ids?: string[];
+            /**
+             * Language
+             * @default zh
+             * @enum {string}
+             */
+            language: "zh" | "en";
+            /**
+             * Paper Author Confirmed
+             * @constant
+             */
+            paper_author_confirmed: true;
+            /** Paper Ids */
+            paper_ids: string[];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Requirements
+             * @default
+             */
+            requirements: string;
+            /**
+             * Target Confirmed
+             * @constant
+             */
+            target_confirmed: true;
+        };
+        /** History */
+        History: {
+            /** Created At */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Profile Revision */
+            profile_revision: number;
+            /** School */
+            school: string;
+            /** Status */
+            status: string;
+            /** Target Name */
+            target_name: string;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Job */
+        Job: {
+            /** Can Resume */
+            can_resume: boolean;
+            /** Cancel Requested */
+            cancel_requested: boolean;
+            /** Created At */
+            created_at: string;
+            /** Error */
+            error: string | null;
+            /** Gaps */
+            gaps: string[];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lookback Start */
+            lookback_start: string;
+            /** Papers */
+            papers: components["schemas"]["Paper"][];
+            /** Profile Facts */
+            profile_facts: components["schemas"]["Evidence"][];
+            /** Profile Hash */
+            profile_hash: string;
+            request: components["schemas"]["Start"];
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+            /** Stage */
+            stage: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "succeeded" | "partial" | "failed" | "interrupted" | "cancelled";
+            target: components["schemas"]["CandidateRead"];
+            /** Updated At */
+            updated_at: string;
+            /** Usage */
+            usage: {
+                [key: string]: number;
+            };
+            /** Warnings */
+            warnings: string[];
+        };
+        /** MaterialReference */
+        MaterialReference: {
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Revision */
+            revision: number;
+            /** Title */
+            title: string;
+        };
+        /** MentorContext */
+        MentorContext: {
+            /** Candidate Index */
+            candidate_index: number;
+            /**
+             * Discovery Id
+             * Format: uuid
+             */
+            discovery_id: string;
+            /** Mentor Name */
+            mentor_name: string;
+            /** Paper Ids */
+            paper_ids: string[];
+            /**
+             * Preparation Id
+             * Format: uuid
+             */
+            preparation_id: string;
+            /** School */
+            school: string;
+            /** Source Refs */
+            source_refs: string[];
+            /**
+             * Verification
+             * @default user_attested
+             * @constant
+             */
+            verification: "user_attested";
+        };
+        /** Offer */
+        Offer: {
+            /**
+             * Conditions
+             * @default
+             */
+            conditions: string;
+            /** Confirm By */
+            confirm_by?: string | null;
+            /**
+             * Decision
+             * @default pending
+             * @enum {string}
+             */
+            decision: "pending" | "accepted" | "declined";
+            /**
+             * Degree
+             * @default
+             */
+            degree: string;
+            /**
+             * Funding
+             * @default
+             */
+            funding: string;
+            /**
+             * Location
+             * @default
+             */
+            location: string;
+            /**
+             * Mentor
+             * @default
+             */
+            mentor: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+        };
+        /** Paper */
+        Paper: {
+            author_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
+            /** Content Evidence */
+            content_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"][];
+            /**
+             * Content Level
+             * @enum {string}
+             */
+            content_level: "metadata" | "abstract" | "excerpt";
+            date_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
+            /** Fit Note */
+            fit_note: string;
+            /** Id */
+            id: string;
+            /** Profile Fact Ids */
+            profile_fact_ids: string[];
+            /** Published Year */
+            published_year: number | null;
+            /** Title */
+            title: string;
+            title_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"];
+            /** Unknowns */
+            unknowns: string[];
+        };
+        /** ProjectData */
+        ProjectData: {
+            /**
+             * Archived
+             * @default false
+             */
+            archived: boolean;
+            /** Checklist */
+            checklist?: components["schemas"]["ChecklistItem"][];
+            /** Contacts */
+            contacts?: components["schemas"]["Contact"][];
+            /**
+             * Cycle
+             * @default 预推免
+             */
+            cycle: string;
+            /** Deadline */
+            deadline?: string | null;
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /** Follow Up At */
+            follow_up_at?: string | null;
+            /** Interview At */
+            interview_at?: string | null;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            offer?: components["schemas"]["Offer"] | null;
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /**
+             * Program
+             * @default
+             */
+            program: string;
+            /** School */
+            school: string;
+            /** Source Url */
+            source_url?: string | null;
+            /**
+             * Stage
+             * @default planning
+             * @enum {string}
+             */
+            stage: "planning" | "preparing" | "submitted" | "interview" | "waitlist" | "offer" | "rejected" | "withdrawn";
+        };
+        /** ProjectRead */
+        ProjectRead: {
+            /** Change */
+            change: string;
+            /** Created At */
+            created_at: string;
+            data: components["schemas"]["ProjectData"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Material Refs */
+            material_refs: components["schemas"]["MaterialReference"][];
+            /** Profile Hash */
+            profile_hash: string | null;
+            /** Revision */
+            revision: number;
+            /** Updated At */
+            updated_at: string;
+        };
+        /** Source */
+        Source: {
+            /** Fetched At */
+            fetched_at: string;
+            /** Id */
+            id: string;
+            /** Sha256 */
+            sha256: string;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** SourceSnapshot */
+        SourceSnapshot: {
+            /** Fetched At */
+            fetched_at: string;
+            /** Id */
+            id: string;
+            /** Sha256 */
+            sha256: string;
+            /** Text */
+            text: string;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** Start */
+        Start: {
+            /** Candidate Index */
+            candidate_index: number;
+            /**
+             * Discovery Id
+             * Format: uuid
+             */
+            discovery_id: string;
+            /**
+             * Max Pages
+             * @default 4
+             */
+            max_pages: number;
+            /**
+             * Max Searches
+             * @default 2
+             */
+            max_searches: number;
+            /** Paper Urls */
+            paper_urls?: string[];
+            /** Profile Revision */
+            profile_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+        };
+    };
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
+}
+export type $defs = Record<string, never>;
+export interface operations {
+    capabilities_web_api_mentor_outreach_capabilities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
+    };
+    history_web_api_mentor_outreach_jobs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["History"][];
+                };
+            };
+        };
+    };
+    start_web_api_mentor_outreach_jobs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Start"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_web_api_mentor_outreach_jobs__identifier__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_web_api_mentor_outreach_jobs__identifier__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adopt_web_api_mentor_outreach_jobs__identifier__application_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Adopt"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_web_api_mentor_outreach_jobs__identifier__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drafts_web_api_mentor_outreach_jobs__identifier__drafts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_web_api_mentor_outreach_jobs__identifier__drafts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Generate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resume_web_api_mentor_outreach_jobs__identifier__resume_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    source_web_api_mentor_outreach_jobs__identifier__sources__ref__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+}

@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from .schemas import Create, Edit, ProjectRead, ProjectPage, Version, MaterialReference, ReminderPage, Compare
 from .store import Conflict
+from .service import bind_context
 
 
 def create_router(store, profiles, materials, owner_dependency):
@@ -13,18 +14,7 @@ def create_router(store, profiles, materials, owner_dependency):
         if not record: raise HTTPException(404, detail={'code': 'APPLICATION_NOT_FOUND'})
         return record
 
-    def bind(owner, data):
-        data = data.model_copy(deep=True)
-        profile = profiles.read(owner, data.profile_revision) if data.profile_revision else None
-        if data.profile_revision and not profile: raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
-        refs = []
-        for item in data.checklist:
-            if item.material_id:
-                document = materials.read(owner, item.material_id, item.material_revision)
-                if not document: raise HTTPException(404, detail={'code': 'DOCUMENT_NOT_FOUND'})
-                item.material_revision = document.revision
-                refs.append(MaterialReference(item_id=item.id, material_id=document.id, revision=document.revision, title=document.title))
-        return data, refs, profile.profile_hash if profile else None
+    def bind(owner,data):return bind_context(profiles,materials,owner,data)
 
     @router.get('/projects', response_model=ProjectPage)
     def projects(owner: str = Depends(owner_dependency), offset: int = Query(default=0, ge=0), limit: int = Query(default=100, ge=1, le=100),

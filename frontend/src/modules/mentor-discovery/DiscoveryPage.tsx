@@ -23,6 +23,7 @@ function Result({ job }: { job: api.Job }) {
     {!result.candidates.length && !api.active(job) && <p className="discovery-muted">这份任务尚未形成有充分官网身份依据的导师名单。可查看已读来源，或把目标院校、学科和研究问题写得更具体后重新查找。</p>}
     <div className="discovery-candidates">{result.candidates.map((candidate, index) => <article key={`${candidate.school}-${candidate.name}`} className="discovery-candidate"><header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {index + 1}</span></header>
       <h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
+      {!api.active(job) && <Link className="button button--secondary" to={`/mentor-outreach?discovery=${job.id}&candidate=${index}`}>核对论文并准备联系草稿</Link>}
       <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
       {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}
       <details><summary>本次参考了哪些本人资料</summary><ul>{candidate.profile_fact_ids.map(id => { const fact = result.profile_facts.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong>：{fact.text}</li> : null; })}</ul></details>

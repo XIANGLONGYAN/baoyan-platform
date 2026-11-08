@@ -107,7 +107,13 @@ def main():
             reading = ReadingStore(settings.data_dir / 'reading')
             reading.init()
             recovered_reading = reading.recover()
+            from ..mentor_matching.outreach.store import OutreachStore
+            outreach = OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3')
+            outreach.init()
+            recovered_outreach = outreach.recover()
             huey, enqueue = build_queue(settings)
+            for identifier in outreach.queued_ids():
+                huey.outreach_enqueue(identifier)
             for identifier in reading.queued_ids():
                 huey.reading_enqueue(identifier)
             for identifier in notices.queued_ids():
@@ -120,7 +126,7 @@ def main():
             # queued->running claim is atomic and terminal records never execute again.
             for task_id in store.queued_ids():
                 enqueue(task_id)
-            print(f"小红书worker已启动（单任务执行；标记中断小红书任务 {recovered} 个、导师任务 {recovered_discoveries} 个、面试步骤 {recovered_interviews} 个、公告任务 {recovered_notices} 个、图文任务 {recovered_reading} 个）。", flush=True)
+            print(f"小红书worker已启动（单任务执行；标记中断小红书任务 {recovered} 个、导师任务 {recovered_discoveries} 个、面试步骤 {recovered_interviews} 个、公告任务 {recovered_notices} 个、图文任务 {recovered_reading} 个、导师准备 {recovered_outreach} 个）。", flush=True)
             Consumer(huey, workers=1, worker_type="thread", periodic=True,
                      shutdown_timeout=10, max_delay=1).run()
     except (ValueError, RuntimeError) as exc:

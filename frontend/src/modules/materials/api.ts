@@ -41,7 +41,7 @@ export function materialError(error: unknown) {
       GENERATION_IN_PROGRESS: '你的材料仍在生成，请稍后刷新材料列表，避免重复提交。',
       GENERATION_INTERRUPTED: '上一次生成已中断，请重新发起生成。',
       GENERATION_NOT_REPLAYABLE: '原生成结果已删除，请重新生成一份。',
-      FILE_TEXT_UNAVAILABLE: '选中附件未读取到文字。请先取消该附件或补充可读文本；扫描件OCR尚未启用。',
+      FILE_TEXT_UNAVAILABLE: '选中附件未读取到文字。请先取消该附件或补充可读文本；可先从“按页图读取”生成识别稿，再选择该文本。',
       FILE_PARSE_FAILED: '文件无法读取。请使用未加密的PDF、DOCX、PPTX或UTF-8文本，并控制在80页以内。',
       FILE_TOO_LARGE: '文件超过5MB，请压缩后再上传。',
       PDF_GLYPH_UNSUPPORTED: '正文含当前PDF字体未覆盖的字符。可先导出DOCX，或替换特殊符号后再导出PDF。',

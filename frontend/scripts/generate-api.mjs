@@ -54,6 +54,19 @@ from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
 app.include_router(create_router(MaterialStore(Path('unused')), ProfileStore(Path('unused.sqlite3')), lambda: 'schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'mentor-outreach': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.mentor_matching.outreach.api import create_router
+from baoyan.modules.mentor_matching.outreach.store import OutreachStore
+from baoyan.modules.mentor_matching.discovery import DiscoveryStore
+from baoyan.modules.profile_intake.store import ProfileStore
+from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.applications.store import ApplicationStore
+app = FastAPI()
+app.include_router(create_router(OutreachStore(Path('unused.sqlite3')), DiscoveryStore(Path('unused-discovery.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), MaterialStore(Path('unused')), ApplicationStore(Path('unused-application.sqlite3')), lambda: 'schema-only', lambda _: None))
+print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'mentor-discovery': `
 import json
 from pathlib import Path

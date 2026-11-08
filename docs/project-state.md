@@ -1,5 +1,14 @@
 # 当前项目状态与下一步
 
+## 2026-11-08当前进行中：导师联系准备（尚未上线）
+
+功能树仍为yanlu-feature-rollout，分支feat/mentor-outreach，基于最新origin/main714615de7，当前有未提交代码、尚无本批PR。真实线上仍为图文PR25的01d1c017c，不重复旧图文/公告验收。新增backend/src/baoyan/modules/mentor_matching/outreach（schemas/store/service/api）与frontend/src/modules/mentor-outreach：固定已有导师/画像，公开论文检索/来源摘录，人工核对后复用材料生成，草稿指定版本转新或已有同校申请联系记录。无邮件发送。
+
+已增加mentor_research事实角色、材料mentor_context元数据和可选extra_evidence，保持原生成兼容；把原application bind原样提取service.bind_context复用；Huey与worker、web和实际OpenAPI类型已接入。首批6项、追加1项共7项模块fixture行为检查及材料9项回归通过；此前相关材料/申请/导师24项和前端生成/类型/构建通过。本机完整375项检查已通过；尚未做真实模型或HTTPS验收。
+
+本机合成UI已完成：导师候选链接→自动带入来源/画像→论文检索fixture→作者/层级核对→生成草稿→材料库直达编辑v2→固定v2转申请联系/清单→刷新与375px。截图var/frontend-qa/outreach-desktop.jpg、outreach-mobile.jpg。CUA tab7已关闭并已完成completion_summary，UI服务PID7557已按命令核对后停止；句柄98760已回收（143退出），不恢复旧UI会话。fixture数据全在忽略var/materials-qa/outreach-state；本批没有真实模型调用。模块README和scripts/check_mentor_outreach.py已补，默认不调用模型；--model以清华官网公开导师入口及已核对arXiv论文链接测试。下一步最终检查/PR/CI/发布/真实HTTPS，不提前称上线。原图文截图/真实6调用4922Token属于上一批，不能当本批证据。
+
+
 ## 2026-11-08当前恢复点：图文与扫描件已交付
 
 - 工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/vision-reading`的功能基线为main `01d1c017c6a7450d85eda15b78195b8c298daf70`，后续纯文档合并以实际Git为准。PR25已合并，run42427424838检查和发布全部成功，公网HTTPS health已核对相同运行SHA。后续纯文档合并不会改变此运行版。
