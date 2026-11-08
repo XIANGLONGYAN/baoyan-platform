@@ -49,7 +49,7 @@ async def call_model(config, payload, evidence):
     return result, usage, model
 
 
-async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite):
+async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite, *, extra_evidence=None, mentor_context=None):
     profile = profiles.read(owner, payload.profile_revision)
     if profile is None:
         raise MaterialError('PROFILE_NOT_FOUND', 404)
@@ -59,11 +59,14 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
     if any(not item.text.strip() for item in attachments):
         raise MaterialError('FILE_TEXT_UNAVAILABLE', 422)
     evidence = facts_for(profile, attachments)
+    if extra_evidence:evidence.extend(extra_evidence)
     if payload.requirements.strip():
         evidence.append(Evidence(id='T1', source='用户提供的目标与要求（不是既有经历）', text=payload.requirements, confirmed=False, role='task_requirements'))
     if len(canonical([e.model_dump() for e in evidence])) > 65000 or len(evidence) > 500:
         raise MaterialError('MATERIAL_CONTEXT_TOO_LARGE', 422)
-    fingerprint = hashlib.sha256(canonical(payload.model_dump(mode='json')).encode()).hexdigest()
+    fingerprint_body=payload.model_dump(mode='json')
+    if mentor_context is not None:fingerprint_body['mentor_context']=mentor_context.model_dump(mode='json');fingerprint_body['mentor_evidence']=[e.model_dump() for e in extra_evidence or []]
+    fingerprint = hashlib.sha256(canonical(fingerprint_body).encode()).hexdigest()
     existing = store.reserve(owner, payload.request_id, fingerprint)
     if existing:
         return store.read(owner, existing)
@@ -72,11 +75,13 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
         result, usage, model = await call_model(config, payload, evidence)
         if not result.evidence_ids or not set(result.evidence_ids) <= {entry.id for entry in evidence}:
             raise MaterialError('MODEL_INVALID_RESULT')
+        if mentor_context is not None and (not any(i.startswith('MP') for i in result.evidence_ids) or not any(i.startswith('P') for i in result.evidence_ids)):
+            raise MaterialError('MODEL_INVALID_RESULT')
         return store.generated(owner, payload.request_id, DocumentWrite(kind=payload.kind, title=result.title, body=result.body),
                                profile_revision=profile.profile_revision, profile_hash=profile.profile_hash,
                                requirements=payload.requirements, language=payload.language, evidence=evidence,
                                evidence_ids=result.evidence_ids, missing_information=result.missing_information,
-                               model=model, usage=usage, generation_version='materials.v1.1')
+                               model=model, usage=usage, mentor_context=mentor_context, generation_version='outreach.v1' if mentor_context else 'materials.v1.1')
     except BaseException as error:
         store.failed(owner, payload.request_id, error.code if isinstance(error, MaterialError) else 'GENERATION_INTERRUPTED')
         raise

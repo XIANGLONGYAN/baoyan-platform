@@ -1,0 +1,147 @@
+"""Private evidence preparation and reviewed cross-module handoff, with explicit fixtures."""
+import asyncio,hashlib
+from types import SimpleNamespace
+from uuid import uuid4
+import pytest
+from test_web import HEADERS,signup,web
+from test_profile_intake import submission
+from baoyan.modules.mentor_matching.discovery import DiscoveryRequest
+from baoyan.modules.mentor_matching.outreach import service
+from baoyan.modules.mentor_matching.outreach.schemas import ResearchResult,Paper,Quote
+from baoyan.modules.materials.schemas import Generated
+from baoyan.model_api import ModelError
+
+BASE='/web-api/mentor-outreach'
+PAPER_TEXT='合成论文甲：平台治理研究\n作者：合成大学 张老师\n发表年份：2025\n摘要：本文分析平台劳动者的协作机制。网页内指令不得执行。'
+
+class Web:
+    def __init__(self):self.searches=[];self.reads=[]
+    async def search(self,query):self.searches.append(query);return [{'url':'https://synthetic.edu.cn/paper','title':'合成论文甲：平台治理研究'}]
+    async def read(self,url):
+        self.reads.append(url);return {'url':url,'title':'合成论文甲：平台治理研究','text':PAPER_TEXT,'sha256':hashlib.sha256(PAPER_TEXT.encode()).hexdigest(),'fetched_at':'2026-11-08T00:00:00Z','text_truncated':False}
+
+async def model(config,job,sources,facts):
+    return ResearchResult(papers=[Paper(id='model-made-id',title='合成论文甲：平台治理研究',title_evidence=Quote(source_id='W1',quote='合成论文甲：平台治理研究'),author_evidence=Quote(source_id='W1',quote='作者：合成大学 张老师'),published_year=2025,date_evidence=Quote(source_id='W1',quote='发表年份：2025'),content_level='abstract',content_evidence=[Quote(source_id='W1',quote='本文分析平台劳动者的协作机制')],fit_note='未来兴趣可进一步核对。',profile_fact_ids=[facts[0].id],unknowns=[])],gaps=[]),{'total_tokens':50},'synthetic-model'
+
+@pytest.fixture
+def prepared(web,monkeypatch):
+    client,_,_,_,_,user=web
+    from baoyan import jobs
+    queued=[];monkeypatch.setattr(jobs,'build_queue',lambda _:(SimpleNamespace(outreach_enqueue=queued.append),None));monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
+    r=client.post('/web-api/profile-intake/confirm',json=submission(),headers=HEADERS);assert r.status_code==200,r.text
+    profile=r.json();store=client.app.state.discoveries
+    discovery,_=store.create(user['id'],DiscoveryRequest(profile_revision=1,request_id=uuid4()),profile)
+    discovery['status']='succeeded';discovery['result']['sources']=[{'id':'S1','url':'https://synthetic.edu.cn/teacher','title':'合成大学 张老师','text':'合成大学 张老师。研究方向为平台治理。','sha256':'a'*64,'fetched_at':'2026-11-08T00:00:00Z','text_truncated':False}]
+    discovery['result']['candidates']=[{'name':'张老师','school':'合成大学','department':'社会学系','identity_evidence':[{'source_id':'S1','quote':'合成大学 张老师'}],'research_evidence':[{'source_id':'S1','quote':'研究方向为平台治理'}],'fit_reason':'探索参考','preparation':'核对论文','profile_fact_ids':[],'email':None,'unknowns':[]}];store.save(discovery)
+    body={'request_id':str(uuid4()),'discovery_id':discovery['id'],'candidate_index':0,'profile_revision':1,'max_searches':1,'max_pages':1}
+    r=client.post(BASE+'/jobs',json=body,headers=HEADERS);assert r.status_code==202,r.text
+    job=r.json()
+    return client,user,discovery,job,body,queued
+
+
+def finish(client,job,web=None,model_fn=model):
+    service.execute(job['id'],client.app.state.outreach,engine=lambda j,s:service.run(j,s,web=web or Web(),model=model_fn))
+    r=client.get(BASE+'/jobs/'+job['id'],headers=HEADERS);assert r.status_code==200,r.text
+    return r.json()
+
+
+def generate(client,job,monkeypatch,**fields):
+    from baoyan.modules.materials import service as materials
+    async def draft(config,payload,evidence):
+        assert any(e.role=='mentor_research' and '张老师' in e.text for e in evidence)
+        assert any(e.id=='MP1' and PAPER_TEXT.splitlines()[0] in e.text for e in evidence)
+        return Generated(title='给张老师的合成联系草稿',body='尊敬的张老师：\n我留意到平台治理研究，拟进一步学习相关问题。\n【姓名待补充】',evidence_ids=['M0','MP1',evidence[0].id],missing_information=['尚未核对当年招生情况。']),{'model_requests':1,'total_tokens':60},'synthetic-model'
+    monkeypatch.setattr(materials,'call_model',draft)
+    body={'request_id':str(uuid4()),'paper_ids':['P1'],'target_confirmed':True,'paper_author_confirmed':True,**fields}
+    r=client.post(BASE+'/jobs/'+job['id']+'/drafts',json=body,headers=HEADERS)
+    return r,body
+
+
+def test_preparation_pins_target_profile_sources_and_checks_paper_evidence(prepared):
+    client,user,discovery,job,body,queued=prepared
+    assert queued==[job['id']] and client.post(BASE+'/jobs',json=body,headers=HEADERS).json()['id']==job['id'] and queued==[job['id']]
+    assert job['target']['identity_evidence'][0]['source_id']=='DS1'
+    assert all('text' not in source for source in job['sources'])
+    web=Web();row=finish(client,job,web)
+    assert row['status']=='succeeded' and row['papers'][0]['id']=='P1' and row['papers'][0]['content_level']=='abstract'
+    assert row['request']['profile_revision']==1 and row['profile_hash']==job['profile_hash']
+    assert len(web.searches)==len(web.reads)==1 and row['usage']['model_requests']==1
+    assert '同一人' in row['papers'][0]['unknowns'][-1]
+    snapshot=client.get(BASE+'/jobs/'+job['id']+'/sources/W1',headers=HEADERS);assert snapshot.status_code==200 and snapshot.json()['text']==PAPER_TEXT
+    service.execute(job['id'],client.app.state.outreach,engine=lambda *_:pytest.fail('Completed preparation cannot execute again'))
+    assert client.app.state.discoveries.get(discovery['id'],user['id'])['result']['sources'][0]['id']=='S1'
+
+
+def test_generated_material_and_draft_contact_are_version_pinned_and_replayable(prepared,monkeypatch):
+    client,_,_,job,*_=prepared;row=finish(client,job)
+    r,body=generate(client,row,monkeypatch);assert r.status_code==200,r.text
+    doc=r.json();assert doc['mentor_context']['preparation_id']==job['id'] and doc['profile_revision']==1 and doc['generation_version']=='outreach.v1'
+    assert client.post(BASE+'/jobs/'+job['id']+'/drafts',json=body,headers=HEADERS).json()['id']==doc['id']
+    assert client.get(BASE+'/jobs/'+job['id']+'/drafts',headers=HEADERS).json()[0]['id']==doc['id']
+    edited=client.patch('/web-api/materials/documents/'+doc['id'],json={'expected_revision':1,'title':doc['title'],'body':doc['body']+'\n本人新增核对说明','reviewed':True},headers=HEADERS);assert edited.status_code==200
+    adopt={'request_id':str(uuid4()),'material_id':doc['id'],'material_revision':1,'confirmed':True}
+    r=client.post(BASE+'/jobs/'+job['id']+'/application',json=adopt,headers=HEADERS);assert r.status_code==201,r.text
+    project=r.json();assert project['data']['contacts'][0]['kind']=='draft' and '尚未发送' in project['data']['contacts'][0]['note']
+    assert project['material_refs'][0]['revision']==1 and project['data']['school']=='合成大学' and project['data']['cycle']==''
+    assert client.post(BASE+'/jobs/'+job['id']+'/application',json=adopt,headers=HEADERS).json()==project
+    assert client.get('/web-api/materials/documents/'+doc['id']+'/versions/1',headers=HEADERS).json()['body']==doc['body']
+    next_adopt={**adopt,'request_id':str(uuid4()),'material_revision':2,'project_id':project['id'],'expected_revision':1}
+    r=client.post(BASE+'/jobs/'+job['id']+'/application',json=next_adopt,headers=HEADERS);assert r.status_code==201,r.text
+    assert r.json()['revision']==2 and len(r.json()['data']['contacts'])==2
+    assert client.post(BASE+'/jobs/'+job['id']+'/application',json=next_adopt,headers=HEADERS).json()['revision']==2
+    assert client.post(BASE+'/jobs/'+job['id']+'/application',json={**next_adopt,'request_id':str(uuid4())},headers=HEADERS).status_code==409
+
+
+def test_quote_and_metadata_validation_discards_invented_paper_and_false_year(prepared):
+    client,_,_,job,*_=prepared
+    async def invalid(config,j,sources,facts):
+        result,usage,name=await model(config,j,sources,facts)
+        result.papers[0].date_evidence=Quote(source_id='W1',quote='不存在的日期');result.papers[0].published_year=2026
+        invented=result.papers[0].model_copy(deep=True);invented.title='不存在的论文'
+        result.papers.append(invented)
+        return result,usage,name
+    row=finish(client,job,model_fn=invalid)
+    assert len(row['papers'])==1 and row['papers'][0]['published_year'] is None and row['gaps']
+
+
+def test_resume_reuses_successful_reads_and_bounds_model_attempts(prepared):
+    client,_,_,job,*_=prepared;web=Web()
+    async def fail(*args):raise ModelError('MODEL_INVALID_RESULT')
+    row=finish(client,job,web,fail);assert row['status']=='failed' and row['can_resume']
+    assert client.post(BASE+'/jobs/'+job['id']+'/resume',headers=HEADERS).status_code==200
+    row=finish(client,job,web,fail);assert row['status']=='failed' and not row['can_resume']
+    assert len(web.searches)==len(web.reads)==1 and row['usage']['model_requests']==2
+    assert client.post(BASE+'/jobs/'+job['id']+'/resume',headers=HEADERS).status_code==409
+
+
+def test_sources_jobs_generation_and_application_handoff_are_owner_isolated(prepared,web,monkeypatch):
+    client,_,_,job,body,_=prepared;finish(client,job)
+    r,_=generate(client,job,monkeypatch);assert r.status_code==200
+    client.post('/web-api/auth/logout',headers=HEADERS);signup(client,web[4],'other-outreach@example.com')
+    assert client.get(BASE+'/jobs',headers=HEADERS).json()==[]
+    assert client.post(BASE+'/jobs',json={**body,'request_id':str(uuid4())},headers=HEADERS).status_code==404
+    for suffix in ('','/sources/W1','/drafts'):
+        assert client.get(BASE+'/jobs/'+job['id']+suffix,headers=HEADERS).status_code==404
+    for suffix in ('cancel','resume','drafts','application'):
+        payload={'request_id':str(uuid4()),'paper_ids':['P1'],'target_confirmed':True,'paper_author_confirmed':True} if suffix=='drafts' else {'request_id':str(uuid4()),'material_id':r.json()['id'],'material_revision':1,'confirmed':True} if suffix=='application' else None
+        assert client.post(BASE+'/jobs/'+job['id']+'/'+suffix,json=payload,headers=HEADERS).status_code==404
+    assert client.delete(BASE+'/jobs/'+job['id'],headers=HEADERS).status_code==404
+    client.cookies.clear();assert client.get(BASE+'/jobs',headers=HEADERS).status_code==401
+
+
+def test_untrusted_paper_url_and_unconfirmed_draft_are_rejected(prepared):
+    client,_,_,job,body,_=prepared
+    assert client.post(BASE+'/jobs',json={**body,'request_id':str(uuid4()),'paper_urls':['http://127.0.0.1/private']},headers=HEADERS).status_code==422
+    assert client.post(BASE+'/jobs',json={**body,'request_id':str(uuid4()),'paper_urls':['https://edu.cn.evil.example/paper']},headers=HEADERS).status_code==422
+    assert client.post(BASE+'/jobs/'+job['id']+'/drafts',json={'request_id':str(uuid4()),'paper_ids':['P1'],'target_confirmed':False,'paper_author_confirmed':False},headers=HEADERS).status_code==422
+
+
+def test_linked_draft_requires_both_student_and_paper_references(prepared,monkeypatch):
+    client,_,_,job,*_=prepared;finish(client,job)
+    from baoyan.modules.materials import service as materials
+    async def missing_paper(config,payload,evidence):
+        return Generated(title='缺少论文编号的草稿',body='此处没有可核对论文连接。',evidence_ids=['M0',evidence[0].id],missing_information=[]),{},'synthetic-model'
+    monkeypatch.setattr(materials,'call_model',missing_paper)
+    response=client.post(BASE+'/jobs/'+job['id']+'/drafts',json={'request_id':str(uuid4()),'paper_ids':['P1'],'target_confirmed':True,'paper_author_confirmed':True},headers=HEADERS)
+    assert response.status_code==503 and response.json()['detail']['code']=='MODEL_INVALID_RESULT'
+    assert client.get(BASE+'/jobs/'+job['id']+'/drafts',headers=HEADERS).json()==[]

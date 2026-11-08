@@ -40,6 +40,8 @@ from baoyan.modules.interview.store import InterviewStore
 from baoyan.modules.interview.api import create_router as create_interview_router
 from baoyan.modules.mentor_matching.discovery import DiscoveryStore
 from baoyan.modules.mentor_matching.discovery_api import create_router as create_discovery_router
+from baoyan.modules.mentor_matching.outreach.store import OutreachStore
+from baoyan.modules.mentor_matching.outreach.api import create_router as create_outreach_router
 from baoyan.modules.materials.documents import MAX_UPLOAD
 
 MAX_BODY_BYTES = 65_536
@@ -266,6 +268,7 @@ def create_web_app(
     interview_enqueue: Callable[[str], object] | None = None,
     notice_enqueue: Callable[[str], object] | None = None,
     reading_enqueue: Callable[[str], object] | None = None,
+    outreach_enqueue: Callable[[str], object] | None = None,
     frontend_dir: Path | None = None,
     dev_origin: str | None = None,
 ) -> FastAPI:
@@ -304,6 +307,12 @@ def create_web_app(
             from baoyan.jobs import build_queue
             queue, _ = build_queue(settings)
             queue.reading_enqueue(identifier)
+    if outreach_enqueue is None:
+        def outreach_enqueue(identifier):
+            from baoyan.jobs import build_queue
+            queue, _ = build_queue(settings)
+            queue.outreach_enqueue(identifier)
+    outreach = OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3')
     reading = ReadingStore(settings.data_dir / 'reading')
     notices = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
     applications = ApplicationStore(settings.data_dir / 'applications.sqlite3')
@@ -324,6 +333,7 @@ def create_web_app(
             applications.init()
             notices.init()
             reading.init()
+            outreach.init()
             yield
         finally:
             await accounts.close()
@@ -338,6 +348,7 @@ def create_web_app(
     app.state.applications = applications
     app.state.notices = notices
     app.state.reading = reading
+    app.state.outreach = outreach
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -352,6 +363,7 @@ def create_web_app(
     app.include_router(create_applications_router(applications, profiles, materials, owner))
     app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
+    app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
@@ -392,6 +404,7 @@ def create_web_app(
     @app.get("/notices", include_in_schema=False)
     @app.get("/reading", include_in_schema=False)
     @app.get("/interview", include_in_schema=False)
+    @app.get("/mentor-outreach", include_in_schema=False)
     @app.get("/mentor-discovery", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
     @app.get("/register", include_in_schema=False)

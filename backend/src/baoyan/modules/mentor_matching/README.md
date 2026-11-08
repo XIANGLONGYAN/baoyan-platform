@@ -27,3 +27,5 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 候选身份引用需在已读片段中找到姓名和学校，研究引用也须存在；删除不存在的本人事实编号及无已读原文依据的邮箱。该检查仅证明引用存在，不能保证逐句推理、同名消歧、院系归属或时效正确；当年招生、名额与指导体验始终待核实，不输出录取概率。报告尚未自动转入材料工作台的套磁流程，后续衔接需保留来源与画像版本。
 
 验证：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_mentor_discovery.py`覆盖工具循环、预算、取消/恢复、引用过滤、原生请求和真实Cookie用户隔离；`scripts/check_mentor_discovery.py`在现有服务器做合成账号HTTPS验证，默认不付费，`--model --discipline sociology|cs`实际运行一份查找。当前发布/真实检索状态以`docs/project-state.md`记录为准。
+
+导师发现后的论文核对、套磁草稿和联系记录衔接位于[outreach](outreach/README.md)，网页`/mentor-outreach`；实际上线范围以project-state为准。

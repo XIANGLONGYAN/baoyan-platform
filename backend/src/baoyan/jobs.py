@@ -60,6 +60,14 @@ def build_queue(settings: Settings):
     reading.__module__ = "baoyan.modules.reading.service"
     huey.reading_enqueue = huey.task(name="baoyan.reading.execute", retries=0)(reading)
 
+    def outreach(job_id: str):
+        from .modules.mentor_matching.outreach.store import OutreachStore
+        from .modules.mentor_matching.outreach.service import execute
+        execute(job_id, OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3'))
+
+    outreach.__module__ = "baoyan.modules.mentor_matching.outreach.service"
+    huey.outreach_enqueue = huey.task(name="baoyan.mentor_outreach.execute", retries=0)(outreach)
+
     # Initialize storage now, avoiding a later file created with public permissions.
     huey.pending_count()
     settings.queue_database.chmod(0o600)

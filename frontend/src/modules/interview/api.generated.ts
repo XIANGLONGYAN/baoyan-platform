@@ -173,7 +173,7 @@ export interface components {
              * @default unspecified
              * @enum {string}
              */
-            role: "unspecified" | "self_report" | "preference" | "target_time" | "eligibility_status" | "task_requirements" | "attachment";
+            role: "unspecified" | "self_report" | "preference" | "target_time" | "eligibility_status" | "task_requirements" | "attachment" | "mentor_research";
             /** Source */
             source: string;
             /** Text */

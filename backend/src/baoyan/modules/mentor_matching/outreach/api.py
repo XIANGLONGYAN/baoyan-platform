@@ -1,0 +1,145 @@
+import copy,hashlib,json
+from uuid import UUID,uuid5,NAMESPACE_URL
+from fastapi import APIRouter,Depends,HTTPException
+from pydantic import ValidationError
+from baoyan.web_sources import NativeSettings,WebError
+from baoyan.modules.materials import service as material_service
+from baoyan.modules.materials.schemas import GenerateWrite,DocumentRead,DocumentSummary,MentorContext,Evidence
+from baoyan.modules.materials.store import Conflict as MaterialConflict,GenerationState
+from baoyan.modules.applications.schemas import Create,Edit,ProjectData,ProjectRead,ChecklistItem,Contact
+from baoyan.modules.applications.store import Conflict as ApplicationConflict
+from baoyan.modules.applications.service import bind_context
+from ..discovery import CandidateRead,SourceSnapshot
+from .schemas import Start,Job,History,Generate,Adopt,Capabilities
+from .store import Conflict,dump
+
+
+def create_router(store,discoveries,profiles,materials,applications,owner_dependency,enqueue):
+    router=APIRouter(prefix='/web-api/mentor-outreach',tags=['mentor-outreach'])
+    def require(owner,identifier):
+        job=store.get(identifier,owner)
+        if not job:raise HTTPException(404,detail={'code':'OUTREACH_NOT_FOUND'})
+        return job
+    def queued(job):
+        try:enqueue(job['id'])
+        except Exception:
+            job.update(status='interrupted',stage='interrupted',error='QUEUE_UNAVAILABLE');store.save(job)
+        return store.public(job)
+    @router.get('/capabilities',response_model=Capabilities)
+    def capabilities(owner:str=Depends(owner_dependency)):
+        try:NativeSettings.from_env();material_service.ModelConfig.from_env();ready=True
+        except (WebError,material_service.MaterialError):ready=False
+        return Capabilities(ready=ready)
+    @router.post('/jobs',response_model=Job,status_code=202)
+    def start(payload:Start,owner:str=Depends(owner_dependency)):
+        try:
+            old=store.replay(owner,payload)
+            if old:return store.public(old)
+            discovery=discoveries.get(payload.discovery_id,owner)
+            if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
+            candidates=discovery['result'].get('candidates',[])
+            if discovery['status'] in ('queued','running') or payload.candidate_index>=len(candidates):raise HTTPException(409,detail={'code':'OUTREACH_TARGET_UNAVAILABLE'})
+            profile=profiles.read(owner,payload.profile_revision)
+            if not profile:raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
+            target=CandidateRead.model_validate(candidates[payload.candidate_index]).model_dump(mode='json')
+            refs={q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
+            sources=[copy.deepcopy(s) for s in discovery['result'].get('sources',[]) if s['id'] in refs and s.get('text')]
+            if not sources:raise HTTPException(409,detail={'code':'OUTREACH_NO_SOURCE'})
+            for source in sources:source['id']='D'+source['id']
+            for quote in target['identity_evidence']+target['research_evidence']:quote['source_id']='D'+quote['source_id']
+            job,replay=store.create(owner,payload,profile.model_dump(mode='json'),target,sources)
+            return store.public(job) if replay else queued(job)
+        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
+    @router.get('/jobs',response_model=list[History])
+    def history(owner:str=Depends(owner_dependency)):
+        return [History(id=j['id'],target_name=j['target']['name'],school=j['target']['school'],profile_revision=j['request']['profile_revision'],status=j['status'],created_at=j['created_at']) for j in store.list(owner)]
+    @router.get('/jobs/{identifier}',response_model=Job)
+    def get(identifier:UUID,owner:str=Depends(owner_dependency)):return store.public(require(owner,identifier))
+    @router.get('/jobs/{identifier}/sources/{ref}',response_model=SourceSnapshot)
+    def source(identifier:UUID,ref:str,owner:str=Depends(owner_dependency)):
+        source=next((s for s in require(owner,identifier)['sources'] if s['id']==ref),None)
+        if not source:raise HTTPException(404,detail={'code':'SOURCE_NOT_FOUND'})
+        return source
+    @router.post('/jobs/{identifier}/cancel',response_model=Job)
+    def cancel(identifier:UUID,owner:str=Depends(owner_dependency)):
+        require(owner,identifier);return store.public(store.action(owner,identifier))
+    @router.post('/jobs/{identifier}/resume',response_model=Job)
+    def resume(identifier:UUID,owner:str=Depends(owner_dependency)):
+        require(owner,identifier)
+        try:return queued(store.action(owner,identifier,True))
+        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
+    @router.delete('/jobs/{identifier}',status_code=204)
+    def delete(identifier:UUID,owner:str=Depends(owner_dependency)):
+        try:
+            if not store.delete(owner,identifier):raise HTTPException(404,detail={'code':'OUTREACH_NOT_FOUND'})
+        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
+    @router.get('/jobs/{identifier}/drafts',response_model=list[DocumentSummary])
+    def drafts(identifier:UUID,owner:str=Depends(owner_dependency)):
+        require(owner,identifier)
+        with materials.connection() as db:rows=db.execute('SELECT body FROM documents WHERE owner=? ORDER BY rowid DESC',(owner,)).fetchall()
+        records=[DocumentRead.model_validate_json(row[0]) for row in rows]
+        return [DocumentSummary(**r.model_dump(include=set(DocumentSummary.model_fields))) for r in records if r.mentor_context and r.mentor_context.preparation_id==identifier]
+    @router.post('/jobs/{identifier}/drafts',response_model=DocumentRead)
+    async def generate(identifier:UUID,payload:Generate,owner:str=Depends(owner_dependency)):
+        job=require(owner,identifier)
+        if job['status'] in ('queued','running'):raise HTTPException(409,detail={'code':'OUTREACH_BUSY'})
+        by_id={p['id']:p for p in job['papers']}
+        if any(i not in by_id for i in payload.paper_ids):raise HTTPException(422,detail={'code':'OUTREACH_PAPER_REQUIRED'})
+        papers=[by_id[i] for i in payload.paper_ids]
+        if any(not p['author_evidence'] for p in papers):raise HTTPException(409,detail={'code':'OUTREACH_AUTHOR_EVIDENCE_REQUIRED'})
+        sources={s['id']:s for s in job['sources']};target=job['target'];refs=set()
+        rows=['目标导师：'+target['name']+'；学校：'+target['school']+'；院系：'+target['department'],'公开邮箱：'+(target['email'] or '本次未知，不得推测')]
+        for quote in target['identity_evidence']+target['research_evidence']:
+            if quote['source_id'] in sources:
+                source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
+        evidence=[Evidence(id='M0',source='已选择目标导师的公开线索（本人核对身份）',text='\n'.join(rows),confirmed=False,role='mentor_research')]
+        for paper in papers:
+            rows=[f"论文题名：{paper['title']}；可见内容层级：{paper['content_level']}；已提供年份：{paper['published_year'] or '未知'}"]
+            for quote in [paper['title_evidence'],paper['author_evidence'],paper['date_evidence'],*paper['content_evidence']]:
+                if quote:
+                    source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
+            rows.append('这些摘录不等于申请人已阅读论文全文。')
+            evidence.append(Evidence(id='M'+paper['id'],source=paper['title']+'（作者归属由本人核对，未独立验证）',text='\n'.join(rows),confirmed=False,role='mentor_research'))
+        context=MentorContext(preparation_id=identifier,discovery_id=job['request']['discovery_id'],candidate_index=job['request']['candidate_index'],mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
+        requirements='请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'+payload.requirements
+        request=GenerateWrite(kind='outreach',profile_revision=job['request']['profile_revision'],request_id=payload.request_id,attachment_ids=payload.attachment_ids,requirements=requirements,language=payload.language)
+        try:return await material_service.generate(materials,profiles,owner,request,extra_evidence=evidence,mentor_context=context)
+        except MaterialConflict:raise HTTPException(409,detail={'code':'MATERIAL_REQUEST_CONFLICT'}) from None
+        except GenerationState as error:raise HTTPException(409,detail={'code':error.code}) from None
+        except material_service.MaterialError as error:raise HTTPException(error.status,detail={'code':error.code}) from None
+    @router.post('/jobs/{identifier}/application',response_model=ProjectRead,status_code=201)
+    def adopt(identifier:UUID,payload:Adopt,owner:str=Depends(owner_dependency)):
+        job=require(owner,identifier);fingerprint=hashlib.sha256(dump({'job':str(identifier),'payload':payload.model_dump(mode='json')}).encode()).hexdigest()
+        with store.db() as db:
+            db.execute('BEGIN IMMEDIATE');receipt=db.execute('SELECT * FROM outreach_adoptions WHERE owner=? AND request_id=?',(owner,str(payload.request_id))).fetchone()
+            if receipt:
+                if receipt['fingerprint']!=fingerprint:raise HTTPException(409,detail={'code':'OUTREACH_REQUEST_CONFLICT'})
+                if receipt['project_id']:return applications.read(owner,receipt['project_id'],receipt['revision'])
+                frozen=json.loads(receipt['prepared'])
+            else:
+                document=materials.read(owner,payload.material_id,payload.material_revision)
+                if not document:raise HTTPException(404,detail={'code':'DOCUMENT_NOT_FOUND'})
+                if not document.mentor_context or document.mentor_context.preparation_id!=identifier:raise HTTPException(409,detail={'code':'OUTREACH_DRAFT_MISMATCH'})
+                target=job['target'];old=applications.read(owner,payload.project_id) if payload.project_id else None
+                if payload.project_id and not old:raise HTTPException(404,detail={'code':'APPLICATION_NOT_FOUND'})
+                if old and (old.revision!=payload.expected_revision or old.data.archived):raise HTTPException(409,detail={'code':'APPLICATION_REVISION_CONFLICT'})
+                if old and old.data.school.strip()!=target['school'].strip():raise HTTPException(409,detail={'code':'OUTREACH_SCHOOL_MISMATCH'})
+                data=old.data.model_copy(deep=True) if old else ProjectData(school=target['school'],department=target['department'],program='导师联系准备',cycle='',profile_revision=job['request']['profile_revision'],source_url=job['sources'][0]['url'])
+                seed='outreach-adopt:'+owner+':'+str(payload.request_id)
+                data.contacts.append(Contact(id=uuid5(NAMESPACE_URL,seed+':contact'),kind='draft',person=target['name'],note=f"已准备《{document.title}》v{document.revision}，尚未发送。材料编号：{document.id}；导师准备记录：{identifier}。"))
+                data.checklist.append(ChecklistItem(id=uuid5(NAMESPACE_URL,seed+':material'),title='核对给'+target['name']+'的联系草稿',material_id=document.id,material_revision=document.revision))
+                try:data=ProjectData.model_validate(data.model_dump(mode='json'))
+                except ValidationError:raise HTTPException(422,detail={'code':'OUTREACH_APPLICATION_LIMIT'}) from None
+                request_id=uuid5(NAMESPACE_URL,seed)
+                write=Edit(request_id=request_id,data=data,expected_revision=payload.expected_revision) if old else Create(request_id=request_id,data=data)
+                frozen={'payload':write.model_dump(mode='json'),'project_id':str(payload.project_id) if payload.project_id else None}
+                db.execute('INSERT INTO outreach_adoptions VALUES(?,?,?,?,?,?,?)',(owner,str(payload.request_id),fingerprint,str(identifier),dump(frozen),None,None))
+        write=Edit.model_validate(frozen['payload']) if frozen['project_id'] else Create.model_validate(frozen['payload'])
+        try:
+            result=applications.replay(owner,write,frozen['project_id'] or '')
+            if not result:result=applications.write(owner,write,*bind_context(profiles,materials,owner,write.data),identifier=frozen['project_id'])
+            if not result:raise HTTPException(404,detail={'code':'APPLICATION_NOT_FOUND'})
+        except ApplicationConflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
+        with store.db() as db:db.execute('UPDATE outreach_adoptions SET project_id=?,revision=? WHERE owner=? AND request_id=?',(str(result.id),result.revision,owner,str(payload.request_id)))
+        return result
+    return router

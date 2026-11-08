@@ -228,6 +228,7 @@ export interface components {
              * @default zh
              */
             language: string;
+            mentor_context?: components["schemas"]["MentorContext"] | null;
             /** Missing Information */
             missing_information?: string[];
             /** Model */
@@ -319,7 +320,7 @@ export interface components {
              * @default unspecified
              * @enum {string}
              */
-            role: "unspecified" | "self_report" | "preference" | "target_time" | "eligibility_status" | "task_requirements" | "attachment";
+            role: "unspecified" | "self_report" | "preference" | "target_time" | "eligibility_status" | "task_requirements" | "attachment" | "mentor_research";
             /** Source */
             source: string;
             /** Text */
@@ -379,6 +380,35 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** MentorContext */
+        MentorContext: {
+            /** Candidate Index */
+            candidate_index: number;
+            /**
+             * Discovery Id
+             * Format: uuid
+             */
+            discovery_id: string;
+            /** Mentor Name */
+            mentor_name: string;
+            /** Paper Ids */
+            paper_ids: string[];
+            /**
+             * Preparation Id
+             * Format: uuid
+             */
+            preparation_id: string;
+            /** School */
+            school: string;
+            /** Source Refs */
+            source_refs: string[];
+            /**
+             * Verification
+             * @default user_attested
+             * @constant
+             */
+            verification: "user_attested";
         };
         /** ValidationError */
         ValidationError: {

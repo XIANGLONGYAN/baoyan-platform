@@ -10,7 +10,7 @@ class Evidence(BaseModel):
     text: str
     confirmed: bool
     field_path: str | None = None
-    role: Literal['unspecified', 'self_report', 'preference', 'target_time', 'eligibility_status', 'task_requirements', 'attachment'] = 'unspecified'
+    role: Literal['unspecified', 'self_report', 'preference', 'target_time', 'eligibility_status', 'task_requirements', 'attachment', 'mentor_research'] = 'unspecified'
 
 
 SECTIONS = {'application': '申请进度', 'path': '培养路径意向', 'goal': '本轮目标', 'background': '本科背景',
@@ -45,7 +45,8 @@ SEMANTICS = ('字段语义必须保留：target_time是拟申请研究生入学�
              '已有能力和完成的贡献只能来自skills或experience的明确自述，且不能扩大掌握程度。'
              'self_report仍须保留原话的否定、未知与时态，不把拟开展事项写成已完成。'
              'task_requirements只是写作要求和目标线索，不是申请人已经做过的经历；其中的导师研究主题不得归给申请人。'
-             'attachment是未确认原文，信息矛盾时待本人核对。')
+             'attachment是未确认原文，信息矛盾时待本人核对。'
+             'mentor_research是导师与论文公开线索，不是申请人的经历或成果，不能归给申请人；不代表招生、资助或已阅读整篇论文。')
 
 
 def profile_facts(profile):

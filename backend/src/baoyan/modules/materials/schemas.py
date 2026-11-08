@@ -55,6 +55,17 @@ class Generated(Input):
     missing_information: list[str] = Field(max_length=25)
 
 
+class MentorContext(Input):
+    preparation_id:UUID
+    discovery_id:UUID
+    candidate_index:int
+    mentor_name:str
+    school:str
+    paper_ids:list[str]
+    source_refs:list[str]
+    verification:Literal['user_attested']='user_attested'
+
+
 class DocumentRead(Input):
     id: UUID
     kind: Kind
@@ -72,6 +83,7 @@ class DocumentRead(Input):
     evidence_ids: list[str] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)
     model: str | None = None
+    mentor_context:MentorContext|None=None
     generation_version: str = 'materials.v1'
     usage: dict[str, int] = Field(default_factory=dict)
 

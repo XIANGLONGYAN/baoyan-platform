@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import Markdown from 'react-markdown';
 import { Download, FilePlus2, FileText, RefreshCw, Save, Sparkles, Trash2, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
@@ -18,7 +18,9 @@ export default function MaterialsPage() {
   const sourceFiles = useQuery({ queryKey: [...key, 'files'], queryFn: api.files });
   const documents = useQuery({ queryKey: [...key, 'documents'], queryFn: api.materials });
   const profile = useQuery({ queryKey: ['material-profile', user?.id], queryFn: () => getIntake() });
-  const [selected, setSelected] = useState<string | null>(null);
+  const [params,setParams]=useSearchParams();
+  const selected=params.get('document')||null;
+  const setSelected=(id:string|null)=>setParams(id?{document:id}:{});
   const current = useQuery({ queryKey: [...key, 'document', selected], queryFn: () => api.material(selected!), enabled: !!selected });
   const history = useQuery({ queryKey: [...key, 'versions', selected], queryFn: () => api.versions(selected!), enabled: !!selected });
   const [form, setForm] = useState({ title: '', body: '', reviewed: false });
@@ -154,6 +156,7 @@ export default function MaterialsPage() {
         {!selected ? <div className="material-empty"><FileText size={35} aria-hidden="true" /><h2>选一份材料，继续完善</h2><p>可以先手动写，也可以让助手根据已确认的画像起草。</p></div> : current.isPending ? <p role="status">正在读取材料…</p> : current.isError ? <div role="alert"><p>{api.materialError(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <>
           <div className="material-section-heading"><h2>{api.kinds[current.data.kind]}</h2><span className="muted">v{current.data.revision}{dirty ? ' · 有未保存修改' : ' · 已保存'}</span><button type="button" className="button button--secondary" disabled={busy} onClick={() => { if (canLeave()) execute(async () => open(await api.material(selected!)), '已读取最新保存内容。'); }}>读取最新</button></div>
           {current.data.model && current.data.generation_version === 'materials.v1' && <p className="material-notice">这份草稿使用了早期字段说明。请重点核对申请入学年份与能力表述，必要时重新生成；原稿不会自动改写。</p>}
+          {current.data.mentor_context && <p className="material-notice">导师：{current.data.mentor_context.mentor_name} · {current.data.mentor_context.school}。<Link to={`/mentor-outreach?job=${current.data.mentor_context.preparation_id}`}>回看论文依据与准备记录</Link>；实际发送状态请在申请项目中另行记录。</p>}
           <label>材料标题<input value={form.title} disabled={busy} maxLength={200} onChange={event => setForm(values => ({ ...values, title: event.target.value, reviewed: false }))} /></label>
           <label className="material-body-label">正文<textarea value={form.body} disabled={busy} maxLength={40000} onChange={event => setForm(values => ({ ...values, body: event.target.value, reviewed: false }))} rows={20} spellCheck={false} /></label>
           <label className="material-review-check"><input type="checkbox" disabled={busy} checked={form.reviewed} onChange={event => setForm(values => ({ ...values, reviewed: event.target.checked }))} />我已核对这版内容中的个人事实、目标要求和引用</label>
@@ -161,7 +164,7 @@ export default function MaterialsPage() {
           <div className="material-export"><span><Download size={15} aria-hidden="true" />导出已保存的 v{current.data.revision}</span>{['docx', 'pdf', 'pptx', 'md', 'txt'].map(format => <button key={format} className="button button--secondary" type="button" disabled={save.isPending} onClick={() => execute(() => api.download(`documents/${selected}/export/${format}`, `${current.data!.title}-v${current.data!.revision}.${format}`))}>{format.toUpperCase()}</button>)}{dirty && <p className="muted">请先保存新修改，再导出对应内容。</p>}</div>
           <details className="material-details"><summary>版本与生成依据</summary><p>最近保存：{formatDate(current.data.updated_at)}{current.data.profile_revision ? `；使用画像 v${current.data.profile_revision}` : '；手工创建'}</p>{historySource && <p>当前编辑载入了历史 v{historySource}，尚未保存。</p>}<div className="material-actions">{history.data?.map(record => <button className="button button--secondary" type="button" disabled={busy} key={record.revision} onClick={() => loadVersion(record.revision)}>载入 v{record.revision}</button>)}</div>
             {!!(current.data.missing_information ?? []).length && <><h3>生成时的待补充项</h3><ul>{(current.data.missing_information ?? []).map((value, index) => <li key={index}>{value}</li>)}</ul><p className="muted">此列表保留生成时的记录。编辑正文后，请自行核对是否已经补齐。</p></>}
-            <h3>本次采用的资料片段</h3><ul className="material-evidence">{(current.data.evidence ?? []).filter(item => (current.data!.evidence_ids ?? []).includes(item.id)).map(item => <li key={item.id}><strong>{item.source} · {item.confirmed ? '本人已确认画像' : '未确认附件'}</strong><p>{item.text}</p></li>)}</ul><p className="muted">编号引用检查只验证出处存在，不能代替对每一句生成内容的核对。</p>
+            <h3>本次采用的资料片段</h3><ul className="material-evidence">{(current.data.evidence ?? []).filter(item => (current.data!.evidence_ids ?? []).includes(item.id)).map(item => <li key={item.id}><strong>{item.source} · {item.role === 'mentor_research' ? '导师/论文公开线索，需核对' : item.confirmed ? '本人已确认画像' : '未确认附件'}</strong><p>{item.text}</p></li>)}</ul><p className="muted">编号引用检查只验证出处存在，不能代替对每一句生成内容的核对。</p>
           </details>
           <details className="material-details"><summary>排版预览</summary><div className="material-preview"><h2>{form.title}</h2><Markdown components={{ img: () => null, a: ({ children, href }) => <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>{form.body}</Markdown></div></details>
         </>}
