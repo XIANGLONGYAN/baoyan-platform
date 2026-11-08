@@ -98,7 +98,7 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
             for quote in [paper['title_evidence'],paper['author_evidence'],paper['date_evidence'],*paper['content_evidence']]:
                 if quote:
                     source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
-            rows.append('这些摘录不等于申请人已阅读论文全文。')
+            rows.append('这些摘录不等于申请人已阅读论文全文；arXiv提交或更新不等于期刊正式发表，不得自行更改发表状态。')
             evidence.append(Evidence(id='M'+paper['id'],source=paper['title']+'（作者归属由本人核对，未独立验证）',text='\n'.join(rows),confirmed=False,role='mentor_research'))
         context=MentorContext(preparation_id=identifier,discovery_id=job['request']['discovery_id'],candidate_index=job['request']['candidate_index'],mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
         requirements='请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'+payload.requirements

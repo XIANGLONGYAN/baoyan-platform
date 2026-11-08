@@ -145,3 +145,20 @@ def test_linked_draft_requires_both_student_and_paper_references(prepared,monkey
     response=client.post(BASE+'/jobs/'+job['id']+'/drafts',json={'request_id':str(uuid4()),'paper_ids':['P1'],'target_confirmed':True,'paper_author_confirmed':True},headers=HEADERS)
     assert response.status_code==503 and response.json()['detail']['code']=='MODEL_INVALID_RESULT'
     assert client.get(BASE+'/jobs/'+job['id']+'/drafts',headers=HEADERS).json()==[]
+
+
+def test_arxiv_full_author_metadata_is_pinned_and_reused_after_model_failure(prepared):
+    client,_,_,job,*_=prepared;web=Web();metadata_calls=[]
+    async def results(query):return [{'url':'https://arxiv.org/abs/2404.06395','title':'Full author metadata fixture'}]
+    web.search=results
+    async def metadata(url):
+        metadata_calls.append(url)
+        return {'url':'https://export.arxiv.org/api/query?id_list=2404.06395','title':'Full authors','text':'Full author metadata fixture\nAuthors: First Author, 张老师\nSubmitted: 2024','sha256':'b'*64,'fetched_at':'2026-11-08T00:00:00Z','text_truncated':False}
+    async def fail(*args):raise ModelError('MODEL_UNAVAILABLE')
+    store=client.app.state.outreach
+    service.execute(job['id'],store,engine=lambda j,s:service.run(j,s,web=web,model=fail,metadata=metadata))
+    raw=store.get(job['id']);assert raw['usage']['metadata_requests']==1 and raw['sources'][-1]['id']=='A1'
+    assert '张老师' in raw['sources'][-1]['text']
+    assert client.post(BASE+'/jobs/'+job['id']+'/resume',headers=HEADERS).status_code==200
+    service.execute(job['id'],store,engine=lambda j,s:service.run(j,s,web=web,model=fail,metadata=metadata))
+    assert len(metadata_calls)==1 and store.get(job['id'])['usage']['model_requests']==2

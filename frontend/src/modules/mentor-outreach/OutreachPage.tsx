@@ -39,7 +39,7 @@ function Preparation({job,onChange}:{job:api.Job;onChange:()=>void}){
  const toggleFile=(id:string)=>setAttachmentIds(ids=>ids.includes(id)?ids.filter(i=>i!==id):[...ids,id].slice(0,3));
  const selectedPapers=job.papers.filter(p=>paperIds.includes(p.id));
  return <><header className="outreach-target"><h2>{job.target.name}</h2><p>{job.target.school} · {job.target.department}</p><p className="outreach-muted">固定画像v{job.request.profile_revision}；优先查找{job.lookback_start}之后的成果，只有年份或无日期时仍须核对。</p><p>原报告所见邮箱：{job.target.email||'未取得，不推测'}</p><Link to={`/mentor-discovery?job=${job.request.discovery_id}`}>回看这次导师查找</Link></header>
- <div className="outreach-status" role="status"><strong>{api.states[job.status]}</strong><span>{api.stages[job.stage]} · {job.usage.search_requests||0}次搜索 · {job.usage.fetch_requests||0}次读取 · {job.usage.model_requests||0}次分析</span></div>
+ <div className="outreach-status" role="status"><strong>{api.states[job.status]}</strong><span>{api.stages[job.stage]} · {job.usage.search_requests||0}次搜索 · {job.usage.fetch_requests||0}次网页读取 · {job.usage.metadata_requests||0}次官方元数据 · {job.usage.model_requests||0}次分析</span></div>
  {job.error&&<p role="alert" className="outreach-error">{api.message(job.error)}</p>}
  {!!job.gaps.length&&<ul className="outreach-muted">{job.gaps.map((item,i)=><li key={i}>{item}</li>)}</ul>}
  {job.warnings.length>0&&<p className="outreach-muted">有{job.warnings.length}次网页、格式或额度限制，只展示实际取得的依据。</p>}

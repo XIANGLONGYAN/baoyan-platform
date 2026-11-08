@@ -5,6 +5,7 @@ from baoyan.web_sources import NativeSettings,NativeWeb,WebError,official_url
 from baoyan.modules.profile_intake.context import profile_facts,SEMANTICS
 from baoyan.modules.profile_intake.schemas import ProfileRead
 from .schemas import ResearchResult,PAPER_DOMAINS
+from . import arxiv
 
 
 def compact(text):return re.sub(r'\s+','',text).casefold()
@@ -26,6 +27,8 @@ def verified(result,sources,facts,lookback_start):
         if not paper.content_evidence:paper.content_level='metadata'
         paper.profile_fact_ids=[ref for ref in paper.profile_fact_ids if ref in fact_ids]
         if not paper.profile_fact_ids:paper.fit_note='与本人经历的关联尚未取得可用事实编号，请自行核对。'
+        if any('arxiv.org' in by_id[q.source_id]['url'] for q in [paper.title_evidence,paper.author_evidence,paper.date_evidence] if q and valid(q)):
+            paper.unknowns.append('arXiv提交/更新日期不等于期刊发表日期，正式发表状态仍须核对。')
         paper.unknowns.append('论文作者与目标导师是否为同一人需要本人对照机构、合作者或学术身份核对。')
         if any(compact(p['title'])==compact(paper.title) for p in papers):continue
         paper.unknowns=list(dict.fromkeys(paper.unknowns))[-12:]
@@ -41,11 +44,12 @@ async def extract(config,job,sources,facts):
         '每篇最多两条简短content_evidence，每条逐字引用来源中的局部句子，不复制整段摘要。只有公开元数据则metadata，有摘要则abstract，只有局部正文则excerpt，不声称通读全文。'
         '允许无论文，gaps说明哪些信息尚未读到。每条fit_note只作准备建议，不说申请人已掌握其研究方法。'
         'profile_fact_ids必须来自给定事实编号，不能把导师论文成果归给申请人；同名作者、机构、资助、招生与资格均须独立核对。'
-        '不要生成邮件或招生承诺，只输出结构化论文线索。',
+        '网页若只显示首位作者及其他若干作者，不能据此确认其余作者；优先用官方Atom元数据中的完整Authors原文作author_evidence。'
+        'arXiv提交或更新不等于已正式发表，unknowns说明日期含义。不要生成邮件或招生承诺，只输出结构化论文线索。',
         {'target':job['target'],'lookback_start':job['lookback_start'],'now':datetime.now(timezone.utc).isoformat(),'profile_facts':[f.model_dump() for f in facts],'sources':[{k:s[k] for k in ('id','url','title','fetched_at')}|{'text':s['text'][:6500],'text_truncated':s['text_truncated'] or len(s['text'])>6500} for s in sources]},ResearchResult,max_tokens=5500)
 
 
-async def run(job,store,*,web=None,model=extract):
+async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
     settings=NativeSettings.from_env();web=web or NativeWeb(settings,domains=PAPER_DOMAINS)
     state=job['_state'];usage=job['usage'];target=job['target']
     def persist(stage):
@@ -81,6 +85,19 @@ async def run(job,store,*,web=None,model=extract):
         except WebError as error:
             job['warnings'].append(error.code);persist('reading')
             if error.code in ('MODEL_QUOTA_OR_AUTH','MODEL_NOT_CONFIGURED'):raise
+    metadata_state=state.setdefault('metadata',{})
+    known_urls=job['request']['paper_urls']+state['refs']+[source['url'] for source in job['sources']]
+    article_urls={arxiv.identifier(url):url for url in known_urls if arxiv.identifier(url)}
+    for article,url in list(article_urls.items())[:2]:
+        item=metadata_state.setdefault(article,{'attempts':0,'done':False})
+        if item['done'] or item['attempts']>=2:continue
+        item['attempts']+=1;usage['metadata_requests']=usage.get('metadata_requests',0)+1;persist('reading')
+        try:
+            source=await metadata(url);source['id']='A'+str(sum(i['done'] for i in metadata_state.values())+1)
+            job['sources'].append(source);item['done']=True;persist('reading')
+        except WebError:raise
+        except Exception:
+            job['warnings'].append('ARXIV_METADATA_UNAVAILABLE');persist('reading')
     if not job['sources']:raise WebError('OUTREACH_NO_SOURCE')
     if state['model_attempts']>=2:raise WebError('OUTREACH_MODEL_LIMIT')
     state['model_attempts']+=1;usage['model_requests']+=1;persist('analyzing')
