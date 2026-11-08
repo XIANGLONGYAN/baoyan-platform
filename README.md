@@ -114,4 +114,4 @@ uv run --project backend --extra api --extra model --frozen pytest
 
 `.env`、登录状态、任务数据库与真实资料留在 Git 忽略的私有路径中。`scripts/` 保存小红书服务启动入口和已实际使用的发布、备份、Caddy及systemd配置；公共代码在确有复用时提取。
 
-图文与扫描件见[reading模块](backend/src/baoyan/modules/reading/README.md)，实际发布以项目状态为准。
+**图文与扫描件**：`/reading`已上线，可选材料PDF/图片或本人小红书来源图片，保留预览、原始转写和人工修订，整理后另存材料库。真实PNG、扫描PDF及公开笔记三图HTTPS检查通过；只覆盖所选页图，识别仍须核对，见[模块说明](backend/src/baoyan/modules/reading/README.md)。

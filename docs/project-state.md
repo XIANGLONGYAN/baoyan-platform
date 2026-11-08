@@ -1,11 +1,17 @@
 # 当前项目状态与下一步
 
-## 2026-11-08当前进行中：图文与扫描件（未上线）
+## 2026-11-08当前恢复点：图文与扫描件已交付
 
-工作树`yanlu-feature-rollout`，`feat/vision-reading`基于main fc7f062a9，当前有未提交实现；实际运行仍0a1dd6514。已写reading模块、网页/材料库/小红书入口、共享模型图片输入、PDFium渲染、Huey恢复及默认不付费HTTPS脚本，模块README记录边界。365项原/新增初次全量、reading新增3项共10项、前端API/类型/构建和Node3项通过；最终完整368项待CI。合成UI已验证扫描PDF预览→转写→人工核对修订→整理带引文→另存材料库→刷新/375px及XHS来源自动带入，截图var/frontend-qa/reading-desktop.jpg与reading-mobile.jpg。它们是合成模型界面证据，尚未真实reading模块线上验收，不能称已上线。下一步提交PR、CI、发布，再用服务器原Key执行`check_reading.py --model`，无须Tavily或新视觉Key。合成UI进程4625已按命令核对并停止。
+- 工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/vision-reading`的功能基线为main `01d1c017c6a7450d85eda15b78195b8c298daf70`，后续纯文档合并以实际Git为准。PR25已合并，run42427424838检查和发布全部成功，公网HTTPS health已核对相同运行SHA。后续纯文档合并不会改变此运行版。
+- reading模块及`/reading`已上线。材料PDF/PNG/JPEG/WebP/GIF和本人已有小红书采集图片→选择页图→原图预览/逐项转写/不确定性→人工核对修订→带输入引文整理→新TXT材料库。复用同一DeepSeek Key、Pillow/PDFium、现有Cookie/材料库/Huey；无需Tavily或新视觉API，不重做旧接口探针。
+- 真实HTTPS检查已通过：1张合成PNG、1份无文字层PDF、1次文字整理，以及C14公开笔记3张图片（先图1，再同一任务选择图2/3）。实际6次模型调用、4922成功返回Token，不含更早347Token接口探针。合成样本正确保留2027-07-02 17:30截止、2028入学及“尚未开展访谈”；原始转写和人工修订分离、导出幂等、原文件不变、刷新和账号隔离通过。只是有限样本，不代表低清图/表格/跨学科语义质量已全面验证。
+- 证据：忽略的var/deployment/reading-https-model-report.json、reading-c14-images23-report.json、reading-cleanup-check.json、reading-live-health.json；服务器私有.out/.err保留。默认Actions reading检查不调用模型，报告seeded_results=true；真实--model报告false，不混用两者。
+- CI完整369项、前端API/类型/构建及Node3项通过；本机首次完整368项和最终reading模块11项通过。合成浏览器验扫描PDF→预览→修订→引用整理→材料库→刷新/375px、XHS原来源自动带入。截图var/frontend-qa/reading-desktop.jpg、reading-mobile.jpg只是合成UI证据。UI进程4625已停止；付费检查均终态，测试账号/任务/材料已精确清理，临时服务器来源JSON和helper已移除。不要重跑旧验收helper或重复付费检查。
+- 边界：每次1–8项、编号1–80、原文件5MiB、图像24M像素、PDF最多80页；每项最多2次尝试、整理3次，已成功页复用。预览和识别可能缩小/分块；摘要只验证引用存在，不保证推断正确。原小红书采集快照的images_read保持原值，识别单独成记录；没有自动读取所有新笔记图片、摘要历史、音视频或全网覆盖。
+- C14正文和3图均已读取，确认其展示的是海外导师搜索/资助/截止信息及邮件定制流程；未试用竞品产品、不复制海外资格规则。图片补证已同步feature-coverage和Goal文档；国内下一批可继续导师报告/论文证据→套磁草稿/联系记录、简历条目修订、院校定位等现有缺口，F39整站重设计后置。
+- **竞品覆盖Goal仍active**，不能以本批或此前五批冒充全部完成。旧Skill原文采集Goal已清除，不恢复；旧研究树与所有未提交资料保留。后续先选台账缺口交付真实网页功能，未获具体授权不发导师邮件、不提交真实申请、不购买服务。现有用户账号密码保留，注册仍关闭。
 
-
-## 2026-11-08上下文恢复入口（优先于下方历史）
+## 2026-11-08前批恢复记录（历史，当前以上方为准）
 
 - 当前工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/vision-reading`，基于已发布main `0a1dd651449625e6a582e9fcbfe4c14f9ee39375`。旧研究树及未提交资料保持不动，不恢复Skill原文采集。
 - 全部竞品功能覆盖Goal仍active，范围见feature-coverage的F01–F39，F39重设计后置。不能以材料/导师/面试/申请/公告五批冒充全部完成。

@@ -31,3 +31,7 @@
 ## 已核实的DeepSeek原生检索
 
 官方Search / Fetch已支持同一DeepSeek Key，文档：https://api-docs.deepseek.com/guides/search/ 。本轮在香港服务器用既有Key实际验证Search与Fetch均HTTP200，搜索得到3条清华官网结果，并读取一页1222字官网正文。证据在忽略的var/deployment/deepseek-native-search-probe.json。下一批直接复用此原生能力，不需要Tavily；当前导师网页仍只有原有限样本，尚未把这次连通验证当作跨校导师功能上线。
+
+## 2026-11-08图文补证与交付
+
+C14的3张公开图片已用新reading模块经真实HTTPS读取：图文内容与正文描述的简历上传、目标偏好、导师资料搜索/匹配、日期条件和邮件草稿流程一致，未试用该产品。图片中的海外地区/学位/资助选项仍不直接转为国内规则。F02/F12初版PR25已上线并通过PNG/扫描PDF/摘要/C14三图实际检查；不是全部功能完成，Goal继续active。搜索沿用已接入DeepSeek Search/Fetch，不要求额外Tavily Key。
