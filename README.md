@@ -117,3 +117,5 @@ uv run --project backend --extra api --extra model --frozen pytest
 **图文与扫描件**：`/reading`已上线，可选材料PDF/图片或本人小红书来源图片，保留预览、原始转写和人工修订，整理后另存材料库。真实PNG、扫描PDF及公开笔记三图HTTPS检查通过；只覆盖所选页图，识别仍须核对，见[模块说明](backend/src/baoyan/modules/reading/README.md)。
 
 **导师联系前准备**：`/mentor-outreach`已上线，固定导师和画像、核对公开论文/作者后生成可编辑草稿，并把指定版本转入同校申请联系记录。真实链路和定向写作检查通过；仍需本人核对事实与措辞，见[模块说明](backend/src/baoyan/modules/mentor_matching/outreach/README.md)。
+
+**简历逐条修改**：`/resume-review`已上线，导入或选择一版简历，按目标核对建议与依据，逐条选用、手改或撤回，再另存目标版或新版本。原件/历史保留，真实HTTPS和模型小样本通过；见[模块说明](backend/src/baoyan/modules/materials/revision/README.md)。
