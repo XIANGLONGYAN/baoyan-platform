@@ -29,6 +29,18 @@ CITATION = re.compile(r"\[source:([A-Za-z0-9_-]{1,128})\]")
 URL = re.compile(r"https?://[^\s<>\]）)]+", re.IGNORECASE)
 MAX_ANSWER_CHARS = 32_000
 
+ACQUISITION_FAILURES = {
+    "VERIFICATION_REQUIRED": "小红书要求采集账号本人完成安全验证，采集已停止；这不是搜索无结果。",
+    "LOGIN_REQUIRED": "小红书明确要求采集账号重新登录，请由本人处理。",
+    "UPSTREAM_TIMEOUT": "小红书页面等待超时，未完成查询，不能视为没有相关信息。",
+    "UPSTREAM_RATE_LIMITED": "小红书提示访问频率限制，本次采集已停止。",
+    "UPSTREAM_ERROR": "小红书工具返回异常，本次未完成采集。",
+    "UPSTREAM_FAILURE": "小红书工具调用失败或超时，本次未完成采集。",
+    "CONNECTION_FAILED": "无法连接小红书采集服务，本次未完成查询。",
+    "CONNECTOR_FAILURE": "小红书连接器异常，本次未完成查询。",
+}
+STOP_ACQUISITION = {"VERIFICATION_REQUIRED", "LOGIN_REQUIRED", "UPSTREAM_RATE_LIMITED", "UPSTREAM_TIMEOUT"}
+
 
 async def _no_progress(stage: str, result: ResearchResult) -> None:
     pass
@@ -59,6 +71,7 @@ class EvidenceConnector:
                  on_progress: Progress):
         self.connector, self.request, self.result = connector, request, result
         self.on_progress = on_progress
+        self.blocked_code: str | None = None
         self.by_id: dict[str, SourceRecord] = {}
         self.refs: dict[str, str] = {}
         self.read_attempts = 0
@@ -82,6 +95,8 @@ class EvidenceConnector:
         return _error(code, message)
 
     async def call_tool(self, name: str, arguments: dict) -> dict:
+        if self.blocked_code:
+            return self.reject(self.blocked_code, ACQUISITION_FAILURES[self.blocked_code])
         if self.result.counts.tool_calls >= self.request.limits.max_tool_calls:
             return self.reject("TOOL_BUDGET_EXHAUSTED", "工具调用预算已用完。")
         self.result.counts.tool_calls += 1
@@ -126,10 +141,12 @@ class EvidenceConnector:
             # Do not echo arbitrary upstream messages, which may include secrets.
             if not isinstance(code, str) or not re.fullmatch(r"[A-Z_]{1,60}", code):
                 code = "CONNECTOR_FAILURE"
+            if code in STOP_ACQUISITION and (name != "xhs_check_login" or code != "UPSTREAM_TIMEOUT"):
+                self.blocked_code = code
             if source is not None:
                 source.detail_error = code
             await self.progress("reading" if source else "searching")
-            return self.reject(code, "小红书工具未成功返回资料，请检查登录和服务状态。")
+            return self.reject(code, ACQUISITION_FAILURES.get(code, "小红书工具未成功返回资料，请检查登录和服务状态。"))
         data = response.get("data")
         if not isinstance(data, dict):
             return self.reject("INVALID_TOOL_RESPONSE", "工具返回格式异常，未保存为来源。")
@@ -270,6 +287,10 @@ def _accept_answer(answer: str | None, result: ResearchResult) -> bool:
 
 
 def _outcome(result: ResearchResult, error: Issue | None = None) -> ExecutionOutcome:
+    if error is None and not any(source.detail_read for source in result.sources):
+        for code in ACQUISITION_FAILURES:
+            if any(issue.code == code for issue in result.warnings):
+                error = Issue(code=code, message=ACQUISITION_FAILURES[code]);break
     if not any(source.detail_read for source in result.sources):
         return ExecutionOutcome(
             status="failed", result=result,
@@ -330,6 +351,8 @@ async def run_research(
                         "keyword": keyword, "limit": request.limits.max_notes,
                     })
                     if not found.get("ok"):
+                        if evidence.blocked_code:
+                            return _outcome(result, Issue(code=evidence.blocked_code, message=ACQUISITION_FAILURES[evidence.blocked_code]))
                         continue
                     for note in found["data"]["notes"]:
                         if not note["can_read_detail"]:

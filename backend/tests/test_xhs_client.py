@@ -448,3 +448,15 @@ async def test_explicit_cancellation_during_sdk_handshake_still_propagates(monke
     with pytest.raises(asyncio.CancelledError):
         await asyncio.wait_for(task, timeout=2)
     assert client._session is None and client._stack is None
+
+
+@pytest.mark.parametrize('text,code',[
+ ('搜索Feeds失败: 等待搜索结果失败: 小红书要求安全验证：当前会话被判定可疑，已重定向到安全验证页。','VERIFICATION_REQUIRED'),
+ ('未登录或登录态已失效：请求被重定向到登录页，请重新扫码登录','LOGIN_REQUIRED'),
+ ('等待搜索结果失败: context deadline exceeded','UPSTREAM_TIMEOUT'),
+ ('搜索请求失败（HTTP 429）','UPSTREAM_RATE_LIMITED'),
+])
+async def test_upstream_actionable_failures_are_classified_without_forwarding_text(text,code):
+    result=await connected(text_result(text+' '+AUTH_TOKEN+' '+SOURCE_TOKEN,error=True)).call_tool('xhs_search',{'keyword':'合成'})
+    assert result['ok'] is False and result['error']['code']==code
+    assert AUTH_TOKEN not in json.dumps(result) and SOURCE_TOKEN not in json.dumps(result)

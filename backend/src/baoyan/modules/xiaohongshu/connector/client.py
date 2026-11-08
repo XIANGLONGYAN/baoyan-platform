@@ -174,6 +174,16 @@ class XiaohongshuClient:
             # Exceptions may embed headers, source access tokens or note bodies.
             raise ConnectorError("UPSTREAM_FAILURE", "MCP调用失败或超时，请检查采集端状态；未自动重试。") from None
         if getattr(result, "is_error", False):
+            # Inspect known signals locally; never forward raw tool text/URLs/tokens.
+            text = self._texts(result)
+            if "小红书要求安全验证" in text or "重定向到安全验证页" in text:
+                raise ConnectorError("VERIFICATION_REQUIRED", "小红书要求采集账号本人完成安全验证，已停止本次采集。")
+            if "重定向到登录页" in text or "小红书要求重新登录" in text:
+                raise ConnectorError("LOGIN_REQUIRED", "小红书搜索页要求重新登录，请由采集账号本人处理。")
+            if "context deadline exceeded" in text or "ERR_TIMED_OUT" in text:
+                raise ConnectorError("UPSTREAM_TIMEOUT", "小红书页面等待超时，不能据此认定没有相关笔记。")
+            if re.search(r"HTTP\s*429|访问过于频繁|请求过于频繁|触发频率限制", text):
+                raise ConnectorError("UPSTREAM_RATE_LIMITED", "小红书提示访问频率限制，已停止本次采集，请稍后再试。")
             raise ConnectorError("UPSTREAM_ERROR", "小红书工具返回错误，请在采集端检查登录、访问限制或服务状态。")
         return result
 
