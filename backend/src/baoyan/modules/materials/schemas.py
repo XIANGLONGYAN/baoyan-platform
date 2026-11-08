@@ -66,6 +66,23 @@ class MentorContext(Input):
     verification:Literal['user_attested']='user_attested'
 
 
+class FileOrigin(Input):
+    file_id:UUID
+    filename:str
+    sha256:str
+    warning:str|None=None
+
+
+class RevisionContext(Input):
+    review_id:UUID
+    source_document_id:UUID
+    source_revision:int
+    choice_revision:int
+    accepted_ids:list[str]
+    manual_ids:list[str]
+    mode:Literal['new_version','copy']
+
+
 class DocumentRead(Input):
     id: UUID
     kind: Kind
@@ -84,6 +101,8 @@ class DocumentRead(Input):
     missing_information: list[str] = Field(default_factory=list)
     model: str | None = None
     mentor_context:MentorContext|None=None
+    file_origin:FileOrigin|None=None
+    revision_context:RevisionContext|None=None
     generation_version: str = 'materials.v1'
     usage: dict[str, int] = Field(default_factory=dict)
 

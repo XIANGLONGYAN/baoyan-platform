@@ -68,6 +68,14 @@ def build_queue(settings: Settings):
     outreach.__module__ = "baoyan.modules.mentor_matching.outreach.service"
     huey.outreach_enqueue = huey.task(name="baoyan.mentor_outreach.execute", retries=0)(outreach)
 
+    def revision(job_id: str):
+        from .modules.materials.revision.store import RevisionStore
+        from .modules.materials.revision.service import execute
+        execute(job_id, RevisionStore(settings.data_dir / 'material-revisions.sqlite3'))
+
+    revision.__module__ = "baoyan.modules.materials.revision.service"
+    huey.revision_enqueue = huey.task(name="baoyan.material_revision.execute", retries=0)(revision)
+
     # Initialize storage now, avoiding a later file created with public permissions.
     huey.pending_count()
     settings.queue_database.chmod(0o600)

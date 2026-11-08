@@ -1,5 +1,14 @@
 # 当前项目状态与下一步
 
+## 2026-11-08进行中：简历逐条修改（未上线）
+
+代码树yanlu-feature-rollout，分支feat/resume-revision，基于最新origin/main c25c398e2，当前未提交改动、尚无新PR。真实线上仍403579b785，不重复旧导师/图文/公告模型测试。
+
+新代码materials/revision与frontend/resume-review，原文件提取文字导入可编辑简历→固定原文/画像→最多12条有据建议→选择/撤回/手工修订→汇总差异→另存目标版或原文新版本。新增MaterialStore.commit及material_commits在同一材料事务中保存版本/重放回执，材料删除标记结果移除，不重新生成；review_applies冻结本次选择以便跨库重试。来源/evidence与file_origin/revision_context保存，旧材料请求不变。队列/worker/web/API生成类型已接入。
+
+8项review（含否定/计划不能支持完成声明）+材料9项初验通过；前端API生成/类型/构建通过，完整389项通过，日志var/deployment/review-full-tests.log，不重跑已结束测试。本机合成UI全流程已观察：导入→fixture分析→选用/拒绝/撤回→手改→副本v1/原简历新v2→材料库来源/手改1条→刷新/375px。截图review-desktop.jpg、review-mobile.jpg。tab8已关闭且completion_summary完成；UI12901已按命令核对后停止，句柄11820已回收（143退出），不恢复旧会话。本批尚无真实模型调用。下一步完成剩余UI、README/默认无模型与真实HTTPS脚本、CI/PR/发布与真实模型，不提前称上线。
+
+
 ## 2026-11-08当前恢复点：导师联系准备已交付
 
 - 工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/mentor-outreach`。PR27基础、PR28完整作者元数据、PR29简短信式/测试清理、PR30方法意向升格检查均已合并。真实运行版`403579b7854c741fbce7ea7cefffe67c89381bb0`，main run42437315435检查与发布全部成功，公网health已核对。后续纯文档合并以Git为准，不改变运行版。

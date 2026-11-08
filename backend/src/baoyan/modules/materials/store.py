@@ -40,6 +40,7 @@ class MaterialStore:
         with self.connection() as db:
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript('''
+              CREATE TABLE IF NOT EXISTS material_commits(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,document_id TEXT,revision INTEGER NOT NULL,PRIMARY KEY(owner,request_id));
               CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, owner TEXT NOT NULL, body TEXT NOT NULL);
               CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, owner TEXT NOT NULL, revision INTEGER NOT NULL, body TEXT NOT NULL);
               CREATE TABLE IF NOT EXISTS versions(id TEXT NOT NULL, owner TEXT NOT NULL, revision INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY(id,revision));
@@ -158,6 +159,7 @@ class MaterialStore:
             if not db.execute('DELETE FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).rowcount:
                 return False
             db.execute('DELETE FROM versions WHERE id=? AND owner=?', (str(identifier), owner))
+            db.execute('UPDATE material_commits SET document_id=NULL WHERE document_id=? AND owner=?',(str(identifier),owner))
             db.execute('UPDATE generations SET document_id=NULL WHERE document_id=? AND owner=?', (str(identifier), owner))
         return True
 
@@ -188,3 +190,35 @@ class MaterialStore:
     def failed(self, owner, request_id, code):
         with self.connection() as db:
             db.execute("UPDATE generations SET state='failed',error=? WHERE owner=? AND request_id=?", (code, owner, str(request_id)))
+
+    def commit_replay(self,owner,request_id,fingerprint):
+        with self.connection() as db:return self._commit_replay(db,owner,request_id,fingerprint)
+
+    def _commit_replay(self,db,owner,request_id,fingerprint):
+        row=db.execute('SELECT * FROM material_commits WHERE owner=? AND request_id=?',(owner,str(request_id))).fetchone()
+        if not row:return None
+        if row['fingerprint']!=fingerprint:raise Conflict()
+        if not row['document_id']:raise GenerationState('REVISION_COMMIT_REMOVED')
+        record=db.execute('SELECT body FROM versions WHERE owner=? AND id=? AND revision=?',(owner,row['document_id'],row['revision'])).fetchone()
+        if not record:raise GenerationState('REVISION_COMMIT_REMOVED')
+        return DocumentRead.model_validate_json(record[0])
+
+    def commit(self,owner,request_id,fingerprint,payload,*,identifier=None,expected_revision=None,metadata=None):
+        from uuid import uuid5,NAMESPACE_URL
+        with self.connection() as db:
+            db.execute('BEGIN IMMEDIATE');old=self._commit_replay(db,owner,request_id,fingerprint)
+            if old:return old
+            previous=None
+            if identifier:
+                row=db.execute('SELECT body FROM documents WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
+                if not row:raise GenerationState('DOCUMENT_NOT_FOUND')
+                previous=DocumentRead.model_validate_json(row[0])
+                if previous.revision!=expected_revision:raise Conflict()
+                data=previous.model_dump(mode='json');data.update({**(metadata or {}),'body':payload.body,'title':payload.title,'reviewed':False,'updated_at':now(),'revision':previous.revision+1})
+                record=DocumentRead.model_validate(data)
+                db.execute('UPDATE documents SET revision=?,body=? WHERE owner=? AND id=?',(record.revision,record.model_dump_json(),owner,str(record.id)))
+                db.execute('INSERT INTO versions VALUES(?,?,?,?)',(str(record.id),owner,record.revision,record.model_dump_json()))
+            else:
+                record=DocumentRead(id=uuid5(NAMESPACE_URL,'material-commit:'+owner+':'+str(request_id)),kind=payload.kind,title=payload.title,body=payload.body,revision=1,created_at=now(),updated_at=now(),reviewed=False,**(metadata or {}));self._insert(db,owner,record)
+            db.execute('INSERT INTO material_commits VALUES(?,?,?,?,?)',(owner,str(request_id),fingerprint,str(record.id),record.revision))
+        return record

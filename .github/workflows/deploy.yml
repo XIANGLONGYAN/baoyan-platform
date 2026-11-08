@@ -188,3 +188,6 @@ jobs:
       - name: Verify live mentor outreach handoff without model calls
         run: |
           workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_mentor_outreach.py"
+      - name: Verify live resume decisions and versions without model calls
+        run: |
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_resume_review.py"
