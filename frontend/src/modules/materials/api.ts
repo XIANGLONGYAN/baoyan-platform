@@ -34,6 +34,7 @@ export function materialError(error: unknown) {
       MODEL_NOT_CONFIGURED: '智能生成尚未配置。你可以先上传文件或手动新建材料。',
       MODEL_UNAVAILABLE: '模型暂时无法完成生成，可以先手动编辑或稍后重试。',
       MODEL_QUOTA: '模型额度或请求频率受限，请联系管理员检查。',
+      MODEL_UNSUPPORTED_CAPABILITY: '草稿把方法意向写成了已有能力，修正后仍未通过检查，未保存。请核对画像或手动编辑。',
       MODEL_INVALID_RESULT: '本次模型输出未通过格式或事实编号检查，没有保存为材料。请重试。',
       PROFILE_NOT_FOUND: '请先到研究画像确认一版资料，再使用智能生成。',
       DOCUMENT_REVISION_CONFLICT: '这份材料已在其他页面更新。当前编辑仍保留，请先复制备份，再重新读取最新版本。',

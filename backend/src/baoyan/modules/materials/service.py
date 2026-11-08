@@ -4,6 +4,7 @@ import json
 
 from .schemas import Evidence, Generated, GenerateWrite, DocumentWrite, KINDS
 from .store import MaterialStore, GenerationState
+from .claims import preference_conflicts
 from ..profile_intake.store import canonical
 from ..profile_intake.context import profile_facts, SEMANTICS
 
@@ -51,6 +52,16 @@ async def call_model(config, payload, evidence):
         {'requirements': payload.requirements, 'evidence': [e.model_dump() for e in evidence]}, Generated)
     if not result.evidence_ids or not set(result.evidence_ids) <= {e.id for e in evidence}:
         raise MaterialError('MODEL_INVALID_RESULT')
+    conflicts=preference_conflicts(result.body,evidence) if payload.kind=='outreach' else []
+    if conflicts:
+        corrected,more,model=await json_completion(config,instructions+
+            '上一稿把方法意向升格为已有能力。仅修正conflicts列出的表达为有据的意向或计划，保留其他事实，不新增技能；不要把修正过程写进邮件正文。',
+            {'requirements':payload.requirements,'evidence':[e.model_dump() for e in evidence],'draft':result.model_dump(),'conflicts':conflicts},Generated)
+        usage={key:int(usage.get(key,0))+int(more.get(key,0)) for key in set(usage)|set(more)}
+        if not corrected.evidence_ids or not set(corrected.evidence_ids)<={e.id for e in evidence} or preference_conflicts(corrected.body,evidence):
+            error=MaterialError('MODEL_UNSUPPORTED_CAPABILITY',422);error.usage=usage
+            raise error
+        result=corrected
     return result, usage, model
 
 
