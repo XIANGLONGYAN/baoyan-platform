@@ -208,6 +208,7 @@ export interface components {
             evidence?: components["schemas"]["Evidence"][];
             /** Evidence Ids */
             evidence_ids?: string[];
+            file_origin?: components["schemas"]["FileOrigin"] | null;
             /**
              * Generation Version
              * @default materials.v1
@@ -246,6 +247,7 @@ export interface components {
             reviewed: boolean;
             /** Revision */
             revision: number;
+            revision_context?: components["schemas"]["RevisionContext"] | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -325,6 +327,20 @@ export interface components {
             source: string;
             /** Text */
             text: string;
+        };
+        /** FileOrigin */
+        FileOrigin: {
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+            /** Filename */
+            filename: string;
+            /** Sha256 */
+            sha256: string;
+            /** Warning */
+            warning?: string | null;
         };
         /** FileRead */
         FileRead: {
@@ -409,6 +425,32 @@ export interface components {
              * @constant
              */
             verification: "user_attested";
+        };
+        /** RevisionContext */
+        RevisionContext: {
+            /** Accepted Ids */
+            accepted_ids: string[];
+            /** Choice Revision */
+            choice_revision: number;
+            /** Manual Ids */
+            manual_ids: string[];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "new_version" | "copy";
+            /**
+             * Review Id
+             * Format: uuid
+             */
+            review_id: string;
+            /**
+             * Source Document Id
+             * Format: uuid
+             */
+            source_document_id: string;
+            /** Source Revision */
+            source_revision: number;
         };
         /** ValidationError */
         ValidationError: {

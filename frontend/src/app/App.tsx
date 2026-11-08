@@ -12,6 +12,7 @@ const ProfilePage = lazy(() => import('../modules/accounts/ProfilePage'));
 const ResearchPage = lazy(() => import('../modules/xiaohongshu/ResearchPage'));
 const IntakePage = lazy(() => import('../modules/profile-intake/IntakePage'));
 const MentorPage = lazy(() => import('../modules/mentor-matching/MentorPage'));
+const ReviewPage = lazy(() => import('../modules/resume-review/ReviewPage'));
 const OutreachPage = lazy(() => import('../modules/mentor-outreach/OutreachPage'));
 const ReadingPage = lazy(() => import('../modules/reading/ReadingPage'));
 const NoticesPage = lazy(() => import('../modules/notices/NoticesPage'));
@@ -42,6 +43,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     <NavLink to="/applications" onClick={onNavigate}><BookOpen size={18} aria-hidden="true" /><span>申请工作台</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
     <NavLink to="/interview" onClick={onNavigate}><BookOpen size={18} aria-hidden="true" /><span>面试练习</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
     <NavLink to="/materials" onClick={onNavigate}><BookOpen size={18} aria-hidden="true" /><span>材料工作台</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
+    <NavLink to="/resume-review" onClick={onNavigate}><BookOpen size={18} aria-hidden="true" /><span>简历逐条修改</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
   </nav>;
 }
 
@@ -53,7 +55,7 @@ function Workbench() {
   const [helpOpen, setHelpOpen] = useState(false);
   const connection = useCapabilities();
   const isResearch = location.pathname.startsWith('/research');
-  const pageTitle = location.pathname === '/mentor-outreach' ? '导师联系准备' : location.pathname === '/reading' ? '图文与扫描件' : location.pathname === '/notices' ? '官方公告' : location.pathname === '/applications' ? '申请工作台' : location.pathname === '/interview' ? '面试练习' : location.pathname === '/mentor-discovery' ? '联网找导师' : isResearch ? '信息调研' : location.pathname === '/materials' ? '材料工作台' : location.pathname === '/mentor-matching' ? '导师匹配' : location.pathname === '/application-profile' ? '研究画像' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
+  const pageTitle = location.pathname === '/resume-review' ? '简历逐条修改' : location.pathname === '/mentor-outreach' ? '导师联系准备' : location.pathname === '/reading' ? '图文与扫描件' : location.pathname === '/notices' ? '官方公告' : location.pathname === '/applications' ? '申请工作台' : location.pathname === '/interview' ? '面试练习' : location.pathname === '/mentor-discovery' ? '联网找导师' : isResearch ? '信息调研' : location.pathname === '/materials' ? '材料工作台' : location.pathname === '/mentor-matching' ? '导师匹配' : location.pathname === '/application-profile' ? '研究画像' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
@@ -98,6 +100,7 @@ function Workbench() {
             <Route path="/notices" element={<NoticesPage />} />
             <Route path="/applications" element={<ApplicationsPage />} />
             <Route path="/interview" element={<InterviewPage />} />
+            <Route path="/resume-review" element={<ReviewPage />} />
             <Route path="/materials" element={<MaterialsPage />} />
             <Route path="/research" element={<ResearchPage />} />
             <Route path="/research/:taskId" element={<ResearchPage />} />

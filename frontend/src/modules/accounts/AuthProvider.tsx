@@ -142,6 +142,6 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
 }
 
 export function safeReturnPath(value: string | null) {
-  if (!value || !/^\/(?:$|profile$|application-profile$|reading(?:\?[^#]*)?$|notices(?:\?[^#]*)?$|applications(?:\?[^#]*)?$|interview(?:\?[^#]*)?$|mentor-matching$|mentor-outreach(?:\?[^#]*)?$|mentor-discovery(?:\?[^#]*)?$|materials(?:\?[^#]*)?$|research(?:\/[A-Za-z0-9_-]+)?(?:\?[^#]*)?$)/.test(value)) return '/';
+  if (!value || !/^\/(?:$|profile$|application-profile$|resume-review(?:\?[^#]*)?$|reading(?:\?[^#]*)?$|notices(?:\?[^#]*)?$|applications(?:\?[^#]*)?$|interview(?:\?[^#]*)?$|mentor-matching$|mentor-outreach(?:\?[^#]*)?$|mentor-discovery(?:\?[^#]*)?$|materials(?:\?[^#]*)?$|research(?:\/[A-Za-z0-9_-]+)?(?:\?[^#]*)?$)/.test(value)) return '/';
   return value;
 }

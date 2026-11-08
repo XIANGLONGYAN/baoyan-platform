@@ -30,6 +30,8 @@ from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
 from baoyan.modules.materials.api import create_router as create_materials_router
 from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.materials.revision.store import RevisionStore
+from baoyan.modules.materials.revision.api import create_router as create_revision_router
 from baoyan.modules.reading.store import ReadingStore
 from baoyan.modules.reading.api import create_router as create_reading_router
 from baoyan.modules.applications.store import ApplicationStore
@@ -269,6 +271,7 @@ def create_web_app(
     notice_enqueue: Callable[[str], object] | None = None,
     reading_enqueue: Callable[[str], object] | None = None,
     outreach_enqueue: Callable[[str], object] | None = None,
+    revision_enqueue: Callable[[str], object] | None = None,
     frontend_dir: Path | None = None,
     dev_origin: str | None = None,
 ) -> FastAPI:
@@ -312,6 +315,12 @@ def create_web_app(
             from baoyan.jobs import build_queue
             queue, _ = build_queue(settings)
             queue.outreach_enqueue(identifier)
+    if revision_enqueue is None:
+        def revision_enqueue(identifier):
+            from baoyan.jobs import build_queue
+            queue, _ = build_queue(settings)
+            queue.revision_enqueue(identifier)
+    revisions = RevisionStore(settings.data_dir / 'material-revisions.sqlite3')
     outreach = OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3')
     reading = ReadingStore(settings.data_dir / 'reading')
     notices = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
@@ -334,6 +343,7 @@ def create_web_app(
             notices.init()
             reading.init()
             outreach.init()
+            revisions.init()
             yield
         finally:
             await accounts.close()
@@ -349,6 +359,7 @@ def create_web_app(
     app.state.notices = notices
     app.state.reading = reading
     app.state.outreach = outreach
+    app.state.revisions = revisions
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -358,6 +369,7 @@ def create_web_app(
 
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
+    app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
     app.include_router(create_reading_router(reading, materials, store, owner, reading_enqueue))
     app.include_router(create_notice_router(notices, profiles, applications, owner, notice_enqueue))
     app.include_router(create_applications_router(applications, profiles, materials, owner))
@@ -404,6 +416,7 @@ def create_web_app(
     @app.get("/notices", include_in_schema=False)
     @app.get("/reading", include_in_schema=False)
     @app.get("/interview", include_in_schema=False)
+    @app.get("/resume-review", include_in_schema=False)
     @app.get("/mentor-outreach", include_in_schema=False)
     @app.get("/mentor-discovery", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
