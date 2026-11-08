@@ -203,7 +203,7 @@ def test_failed_search_does_not_become_successful_empty_result():
 
     outcome, _ = execute(request(), BrokenSearch())
     assert outcome.status == "failed"
-    assert outcome.error.code == "NO_READABLE_EVIDENCE"
+    assert outcome.error.code == "UPSTREAM_FAILURE"
     assert "NO_RESULTS" not in {warning.code for warning in outcome.result.warnings}
 
 
@@ -481,3 +481,29 @@ def test_bundled_skill_is_loaded_from_package_not_current_directory(tmp_path, mo
     assert skill.version.name == "xhs-research"
     assert skill.version.sha256 == sha256(source).hexdigest()
     assert skill.instructions.encode("utf-8") == source
+
+
+@pytest.mark.parametrize('code',['VERIFICATION_REQUIRED','UPSTREAM_TIMEOUT','UPSTREAM_RATE_LIMITED'])
+def test_blocked_search_stops_further_keywords_and_reports_the_actual_cause(code):
+    class BlockedSearch(FakeConnector):
+        async def call_tool(self,name,args):
+            if name=='xhs_search':
+                self.calls.append((name,args));return {'ok':False,'error':{'code':code,'message':'private-token-not-for-output'}}
+            return await super().call_tool(name,args)
+    connector=BlockedSearch()
+    req=ResearchRequest(mode='collect',keywords=['新闻传播','法学'],limits={'max_searches':2})
+    outcome,_=execute(req,connector)
+    assert outcome.status=='failed' and outcome.error.code==code
+    assert sum(name=='xhs_search' for name,_ in connector.calls)==1
+    assert 'NO_RESULTS' not in {w.code for w in outcome.result.warnings}
+    assert 'private-token-not-for-output' not in outcome.model_dump_json()
+
+
+def test_login_check_timeout_still_allows_one_bounded_successful_search():
+    class SlowStatus(FakeConnector):
+        async def call_tool(self,name,args):
+            if name=='xhs_check_login':return {'ok':False,'error':{'code':'UPSTREAM_TIMEOUT','message':'safe'}}
+            return await super().call_tool(name,args)
+    outcome,connector=execute(request(),SlowStatus())
+    assert outcome.result.counts.notes_read==2 and outcome.error is None
+    assert any(name=='xhs_search' for name,_ in connector.calls)

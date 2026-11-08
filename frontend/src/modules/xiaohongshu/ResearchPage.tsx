@@ -18,6 +18,10 @@ const stages: Record<string, string> = {
   reading: '读取笔记正文', summarizing: '整理资料与出处', researching: '分析与补充资料', finalizing: '保存结果',
 };
 const issueMessages: Record<string, string> = {
+  VERIFICATION_REQUIRED: '小红书要求后台采集账号本人完成安全验证，本次采集已停止。请联系管理员处理后重试；重新登录研路账号不能替代这项验证。',
+  UPSTREAM_TIMEOUT: '小红书页面等待超时，本次查询未完成，不能视为没有相关笔记。请稍后再试；反复出现时联系管理员检查采集端。',
+  UPSTREAM_RATE_LIMITED: '小红书提示访问频率限制，本次采集已停止。请稍后再试，暂勿继续批量提交。',
+
   LOGIN_REQUIRED: '小红书登录已失效，请联系工作台管理员完成扫码登录，再新建调研。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
   MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
