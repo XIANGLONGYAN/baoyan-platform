@@ -1,6 +1,6 @@
 # 开发规则
 
-2026-11-08更新：整体竞品Goal由用户暂停；单独小红书故障已修复发布，采集器固定v2.7.3。真实网页1搜索/3正文通过，新二进制登录/搜索/正文通过，详见docs/xhs-search-incident.md。本记录优先于下方旧v2.7.0及active Goal描述；不恢复Windows批量队列。
+2026-11-08最新：交接来源聊天的竞品功能Goal已被用户清除，该聊天后续仅负责Skills库；功能开发交接见docs/competitor-feature-handoff.md。接手者按自己获得的任务推进，不把下方旧active Goal当自动执行授权，也不要重复同事的前端PR36或benchmark工作。小红书故障修复已发布，固定v2.7.3，真实网页1搜索/3正文及新二进制登录/搜索/正文通过，详见docs/xhs-search-incident.md；不自动续跑Windows批量队列。
 
 本项目已实现网页工作台、账号/个人资料和首个小红书模块。2026-10-29 香港团队内测站 https://yanluai.cn 已上线并验证自动发布，关闭注册；2026-11-03小红书关键词采集已通过真实HTTPS验收，个人档案与导师模块已由同事接入main；11月4日DeepSeek总结与自主调研已通过真实HTTPS小样本验收，采集器固定v2.7.0，最新验证范围见project-state。2026-11-01已将完整版本通过PR #2合入main，后续功能经PR检查后合并main发布，已集成旧分支已备份清理；协作见CONTRIBUTING.md。接续项目先读 docs/project-state.md 的“上下文恢复检查点”、docs/product-context.md、README.md，再读 docs/architecture.md 并核对实际分支/代码。用户明确要求业务模块数量、名称和边界暂不固定；历史候选目录和 docs/proposals 中的旧方案不得视为必须实现的模块清单。已实现能力以当前代码、README 及有日期的验证记录为准，历史架构汇报不代表最新状态。
 
