@@ -1,13 +1,16 @@
 # 当前项目状态与下一步
 
-## 2026-11-08进行中：简历逐条修改（未上线）
+## 2026-11-08当前恢复点：简历逐条修改已交付
 
-代码树yanlu-feature-rollout，分支feat/resume-revision，基于最新origin/main c25c398e2，当前未提交改动、尚无新PR。真实线上仍403579b785，不重复旧导师/图文/公告模型测试。
-
-新代码materials/revision与frontend/resume-review，原文件提取文字导入可编辑简历→固定原文/画像→最多12条有据建议→选择/撤回/手工修订→汇总差异→另存目标版或原文新版本。新增MaterialStore.commit及material_commits在同一材料事务中保存版本/重放回执，材料删除标记结果移除，不重新生成；review_applies冻结本次选择以便跨库重试。来源/evidence与file_origin/revision_context保存，旧材料请求不变。队列/worker/web/API生成类型已接入。
-
-8项review（含否定/计划不能支持完成声明）+材料9项初验通过；前端API生成/类型/构建通过，完整389项通过，日志var/deployment/review-full-tests.log，不重跑已结束测试。本机合成UI全流程已观察：导入→fixture分析→选用/拒绝/撤回→手改→副本v1/原简历新v2→材料库来源/手改1条→刷新/375px。截图review-desktop.jpg、review-mobile.jpg。tab8已关闭且completion_summary完成；UI12901已按命令核对后停止，句柄11820已回收（143退出），不恢复旧会话。本批尚无真实模型调用。下一步完成剩余UI、README/默认无模型与真实HTTPS脚本、CI/PR/发布与真实模型，不提前称上线。
-
+- 工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/resume-revision`，PR32已合并main运行版`82d28db674cd6e4d3d090e0eca98980b52c29d71`；run42440843079全部成功，真实health已核对。后续纯文档合并以Git为准，不改变运行版。
+- 新页面`/resume-review`、backend材料子模块`materials/revision`、前端`resume-review`：本人原文件提取文字导入→固定原文/画像/目标→最多12条有据建议→逐条选用/不采用/撤回/手工修订→差异汇总→目标副本或原文新版本→材料编辑/导出。未选条目保留原样；保存前不自动改材料。
+- 复用原账号/画像/材料/DeepSeek JSON/Huey/导出，标准库difflib做差异，无新Key/服务/框架。新增file_origin/revision_context可选字段，原接口兼容；material_commits与正文/历史同事务，review_applies冻结选择，重复请求返回原保存版本，结果删除后不重建。源文其他窗口更新会拒绝覆盖，可另存或分析最新版。
+- 真实HTTPS完整链路已过：合成CV原件上传/导入/快照→实际Huey/worker→1次DeepSeek分析3470成功Token、3条建议（教育时间待补、项目职责、方法意向）→选择/撤回/手改→v2保存/原v1不变→其他编辑v3后重放仍返回v2→旧源拒绝覆盖/另存v1副本→导出、原文件不变、双账号隔离。未生成数值、未把入学年填入本科时间，当前样本保留未开展访谈状态；不是普遍语义准确或全学科质量验收。
+- 证据：忽略var/deployment/review-https-model-report.json、review-cloud-smoke-model.json、review-cleanup-check.json、review-live-health.json、review-main-publish.log；服务器私有resume-review-smoke-model.out/.err保留。默认Actions回归seeded_results=true且0模型；真实报告false，不能混用。
+- CI完整390项、前端API/类型/构建及Node3项通过；本机389项初验，追加否定/计划不能支持完成断言后review8项通过。合成UI从导入、选用拒绝撤回、手改、副本v1/原文v2、来源标记、刷新到375px均过，截图review-desktop.jpg/review-mobile.jpg只为合成UI。UI12901已停、tab8关闭/completion_summary完成，所有本轮模型与观察句柄终态，不重跑旧helper。
+- 测试账号、任务/冻结请求、原简历/版本、派生材料/文件/画像及两类材料回执均按确切owner清理；额外只读核对原任务/提交请求/原材料及版本/测试账号均0，review-cleanup-check.json通过。真实账号密码、其他数据保持，注册关闭。本批只有1次模型3470成功Token，无需索已有Key或Tavily。
+- 检查边界：按非空行定位，最多160条/40000字，手选最多30条；每次最多12条建议，不代表所有原文已逐条完整审查。引用存在、新数字、明确成果/贡献/资格/否定、部分方法意向/入学年做窄范围检查，不判全部事实或跨项目语义正确。手工文字仅本人确认，单独标记；不自动更新画像，无精细简历排版/一页模板/自动投递。
+- **整体竞品功能Goal仍active**，F05院校定位、F06/F35可执行准备规划/训练跟踪、资料库/语音视频/网申及F38通用效果评测等仍有缺口，F39重设计后置。下一批按当前台账继续核心网页功能，复用已建模块；不能把本批或累计若干批等同全部完成。旧研究树与未提交资料保留，不恢复旧Skill采集，不发送导师消息/提交真实申请/购买服务。
 
 ## 2026-11-08当前恢复点：导师联系准备已交付
 
