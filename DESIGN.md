@@ -38,11 +38,11 @@ typography:
     fontWeight: 600
   body:
     fontFamily: '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
-    fontSize: "13px"
+    fontSize: "15px"
     lineHeight: 1.8
   label:
     fontFamily: '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
-    fontSize: "13px"
+    fontSize: "15px"
     fontWeight: 500
     lineHeight: 1.4
 rounded:
@@ -141,11 +141,13 @@ components:
 
 **Display Font / Body Font:** PingFang SC → Microsoft YaHei → Noto Sans CJK SC → sans-serif。中文系统字体延续操作型工作台，不加载额外展示字体。
 
-- **Headline**：页头问候（25–32px），中等偏重，手机端（25px）。
-- **Display**：首页材料入口（25–34px），手机端实际覆盖为（29px）；不将此字号推广为所有页面的标题。
-- **Title**：区块标题（16px），快捷操作标题（15px）。
-- **Body**：主要操作说明和任务文案（13–14px），常用行高（1.7–1.9）。
-- **Label**：按钮（13px），主导航（14px）；日期、版本和次要提示使用更小层级。最近材料与提醒的副文案已提高至（12px）。
+- **Headline**：页面标题（25–32px），首页28px，中等偏重。
+- **Display**：首页材料入口28px，手机端25px。
+- **Title**：首页区块19px，快捷操作18px，功能分组16px。
+- **Body**：主要说明和任务文案15–16px，常用行高1.7–1.9；业务模块必要信息最低14px。
+- **Label**：按钮和主导航15px，日期、版本、辅助信息14px。禁止用10–12px的小字承载信息。
+
+文案只保留名称、操作说明、必要条件与真实状态。首页、登录页、宠物和模块页头不使用励志句、宣传口号或重复的功能描述。
 
 ## Layout
 

@@ -10,11 +10,11 @@ import './accounts.css';
 
 type Page = 'login' | 'register' | 'verify-email' | 'forgot-password' | 'reset-password';
 const headings: Record<Page, string> = {
-  login: '回到你的准备节奏', register: '建立你的研路 AI', 'verify-email': '确认你的邮箱',
+  login: '登录研路 AI', register: '建立你的研路 AI', 'verify-email': '确认你的邮箱',
   'forgot-password': '找回你的密码', 'reset-password': '设置新密码',
 };
 const descriptions: Record<Page, string> = {
-  login: '登录后，继续查看资料和调研记录。', register: '从一次资料调研开始，逐步积累自己的准备。',
+  login: '', register: '从一次资料调研开始，逐步积累自己的准备。',
   'verify-email': '验证后，就可以登录并保存你的准备记录。', 'forgot-password': '输入注册邮箱，获取重置密码的链接。',
   'reset-password': '选择一个新的密码，之后用它登录工作台。',
 };
@@ -97,16 +97,11 @@ export default function AuthPage() {
 
   return <div className="auth-page">
     <a className="skip-link" href="#auth-content">跳到主要内容</a>
-    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><span className="brand-mark"><img src={bumiluImage} alt="" /></span><span>研路 AI<small>让你研路无碍</small></span></Link></header>
+    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><span className="brand-mark"><img src={bumiluImage} alt="" /></span><span>研路 AI</span></Link></header>
     <div className="auth-layout">
-      <aside className="auth-introduction" aria-label="关于工作台">
-        <Compass className="auth-compass" size={44} strokeWidth={1.2} aria-hidden="true" />
-        <h2>把准备拆成小事，<br />一步一步向前。</h2>
-        <p>找到值得参考的资料，<br className="auth-desktop-break" />留下每一次探索的记录。</p>
-        <div className="auth-note"><BookOpen size={19} aria-hidden="true" /><span>你的资料与调研记录，<br />保存在自己的账号下。</span></div>
-      </aside>
+      <aside className="auth-introduction" aria-label="不迷鹿"><img className="auth-mascot" src={bumiluImage} alt="不迷鹿" /></aside>
       <main className="auth-panel" id="auth-content" tabIndex={-1}>
-        <h1>{headings[page]}</h1><p className="account-description">{descriptions[page]}</p>
+        <h1>{headings[page]}</h1>{descriptions[page] && <p className="account-description">{descriptions[page]}</p>}
         {Boolean(error) && <div className="account-error" role="alert" ref={errorRef} tabIndex={-1}>{accountError(error)}</div>}
         {auth.status === 'error' && page === 'login' && <div className="account-error" role="alert">暂时无法确认登录状态。<button className="account-text-button" type="button" onClick={() => void auth.refresh()}>重新检查</button></div>}
         {canLogin ? <div className="account-complete"><span className="account-check"><Check size={26} aria-hidden="true" /></span><h2>{page === 'reset-password' ? '密码已更新' : '邮箱已验证'}</h2><p>{page === 'reset-password' ? '请使用新密码重新登录。' : '准备好后，就从第一份资料开始。'}</p><Link className="button button--primary" to="/login">前往登录</Link></div>
@@ -134,6 +129,5 @@ export default function AuthPage() {
           </>}
       </main>
     </div>
-    <footer className="auth-footer">认真准备，也留一点从容。</footer>
   </div>;
 }

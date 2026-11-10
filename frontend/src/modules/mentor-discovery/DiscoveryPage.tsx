@@ -58,7 +58,7 @@ export default function DiscoveryPage() {
     if (pending.current?.signature !== signature) pending.current = { signature, requestId: crypto.randomUUID() };
     create.mutate({ ...body, request_id: pending.current.requestId });
   };
-  return <div className="discovery-page"><div className="welcome-heading"><div><h1>找一位值得了解的导师</h1><p className="page-description">从你的研究目标出发，搜索国内官网，留下可核对的研究依据。</p></div></div>
+  return <div className="discovery-page"><div className="welcome-heading"><div><h1>找一位值得了解的导师</h1></div></div>
     <div className="discovery-layout"><aside className="discovery-controls"><form className="discovery-form" onSubmit={event => { event.preventDefault(); start(); }}><h2>这次想找谁</h2>
       {profiles.isPending ? <p role="status">正在读取研究画像…</p> : profiles.isError ? <p role="alert">画像读取失败。<button type="button" className="text-link" onClick={() => profiles.refetch()}>重新读取</button></p> : !profiles.data.latest ? <p>先确认一版<Link to="/application-profile">研究画像</Link>，查找时会使用这版资料。</p> : <label>研究画像<select name="profile-revision" value={revision || profiles.data.latest.profile_revision} onChange={event => setRevision(Number(event.target.value))}>{profiles.data.revisions.map(item => <option value={item.profile_revision} key={item.profile_revision}>画像 v{item.profile_revision}</option>)}</select></label>}
       <label>目标院校、学科或研究问题<textarea name="research-goal" autoComplete="off" rows={5} value={question} maxLength={2000} onChange={event => setQuestion(event.target.value)} placeholder="例如：寻找长三角高校研究数字劳动、平台治理的社会学导师…" /></label>

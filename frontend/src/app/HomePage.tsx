@@ -5,18 +5,15 @@ import {
   ArrowRight,
   CalendarDays,
   FileText,
-  FolderOpen,
   RefreshCw,
 } from "lucide-react";
 import { materials, kinds } from "../modules/materials/api";
 import { reminders, reminderKinds } from "../modules/applications/api";
 import { statusLabels, taskTitle, useTasks } from "../modules/xiaohongshu/api";
-import { useAuth } from "../modules/accounts/AuthProvider";
 import { formatDate } from "../shared/format";
 import { navigationGroups } from "./navigation";
 
 export default function HomePage() {
-  const auth = useAuth();
   const recent = useTasks(10);
   const documents = useQuery({
     queryKey: ["home", "materials"],
@@ -36,31 +33,24 @@ export default function HomePage() {
     weekday: "long",
     timeZone: "Asia/Shanghai",
   }).format(new Date());
-  const name = auth.user?.display_name;
   return (
     <div className="home-page">
       <header className="welcome-heading">
         <div>
-          <h1>{name ? `${name}，今天也向前一点。` : "今天，也向前一点。"}</h1>
-          <p className="page-description">找到自己的节奏，认真走好每一步。</p>
+          <h1>工作台</h1>
         </div>
         <time className="today-label">{date}</time>
       </header>
       <section className="home-start" aria-label="常用操作">
         <article className="home-material-feature">
           <div>
-            <h2>
-              好好讲述，
-              <br />
-              属于你的经历。
-            </h2>
-            <p>从一份简历开始，把准备慢慢变成底气。</p>
+            <h2>简历与材料</h2>
             <Link className="button home-light-button" to="/resume-review">
-              开始修改简历
+              逐条修改简历
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link className="home-secondary-link" to="/materials">
-              打开材料工作台
+              打开材料库
             </Link>
           </div>
           <img
@@ -74,22 +64,19 @@ export default function HomePage() {
           {[
             {
               path: "/mentor-discovery",
-              title: "找到研究的同路人",
-              text: "从兴趣出发，了解导师与方向。",
+              title: "找导师",
               group: 0,
               item: 2,
             },
             {
               path: "/interview",
-              title: "把想法，说得更清楚",
-              text: "开启一轮面试练习。",
+              title: "面试练习",
               group: 2,
               item: 0,
             },
             {
               path: "/applications",
-              title: "让申请，有条不紊",
-              text: "查看项目、材料与下一个节点。",
+              title: "申请管理",
               group: 2,
               item: 1,
             },
@@ -100,7 +87,6 @@ export default function HomePage() {
                 <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
                 <div>
                   <h3>{item.title}</h3>
-                  <p>{item.text}</p>
                 </div>
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
@@ -111,7 +97,7 @@ export default function HomePage() {
       <div className="home-activity-grid">
         <section className="home-recent">
           <div className="section-heading">
-            <h2>接着上次的准备</h2>
+            <h2>最近材料</h2>
             <Link to="/materials" className="text-link">
               全部材料
               <ArrowRight size={14} aria-hidden="true" />
@@ -157,8 +143,7 @@ export default function HomePage() {
             </ul>
           ) : (
             <div className="home-empty">
-              <FolderOpen size={26} strokeWidth={1.4} aria-hidden="true" />
-              <p>你的第一份材料，可以从这里开始。</p>
+              <p>暂无材料</p>
               <Link to="/materials" className="text-link">
                 新建或上传材料
                 <ArrowRight size={14} />
@@ -168,7 +153,7 @@ export default function HomePage() {
         </section>
         <section className="home-reminders">
           <div className="section-heading">
-            <h2>这几天，记得留意</h2>
+            <h2>申请提醒</h2>
             <Link to="/applications" className="text-link">
               申请进度
               <ArrowRight size={14} />
@@ -205,10 +190,9 @@ export default function HomePage() {
             </ul>
           ) : (
             <div className="home-empty">
-              <CalendarDays size={26} strokeWidth={1.4} aria-hidden="true" />
-              <p>暂时没有待处理的申请提醒。</p>
+              <p>暂无待处理提醒</p>
               <Link to="/applications" className="text-link">
-                记录一个申请目标
+                添加申请
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -217,13 +201,12 @@ export default function HomePage() {
       </div>
       <section className="home-tools">
         <div className="section-heading">
-          <h2>准备路上的工具</h2>
+          <h2>功能入口</h2>
         </div>
         <div className="home-tool-columns">
           {navigationGroups.slice(0, 3).map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>
-              <p>{group.description}</p>
               <ul>
                 {group.items.map((item) => (
                   <li key={item.path}>
@@ -283,9 +266,9 @@ export default function HomePage() {
           </ul>
         ) : (
           <div className="home-empty home-empty-inline">
-            <p>开始一次调研，把有出处的信息留在手边。</p>
+            <p>暂无调研记录</p>
             <Link to="/research" className="text-link">
-              查找保研经验
+              新建调研
               <ArrowRight size={14} />
             </Link>
           </div>

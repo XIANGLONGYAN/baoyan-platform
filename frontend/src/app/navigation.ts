@@ -130,7 +130,7 @@ export const currentFeature = (pathname: string) =>
     (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
   );
 export const homeHelp = {
-  title: "今天的准备",
+  title: "工作台",
   help: "从常用功能开始，也可以继续最近的材料和调研。临近事项来自你在申请工作台填写的时间。",
   icon: BookOpen,
 };

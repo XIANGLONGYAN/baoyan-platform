@@ -3,9 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import {
   BookOpen,
-  ChevronRight,
   CircleHelp,
-  Compass,
   Home,
   Menu,
   PawPrint,
@@ -47,7 +45,7 @@ function Brand() {
         <img src={bumiluImage} alt="" />
       </span>
       <span>
-        研路 AI<small>让你研路无碍</small>
+        研路 AI
       </span>
     </Link>
   );
@@ -58,7 +56,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="主要导航" className="navigation">
       <NavLink to="/" end onClick={onNavigate}>
         <Home size={18} aria-hidden="true" />
-        <span>今天的准备</span>
+        <span>工作台</span>
       </NavLink>
       {navigationGroups.map((group) => (
         <div className="nav-group" key={group.title}>
@@ -85,7 +83,7 @@ function Workbench() {
   const connection = useCapabilities();
   const pageTitle =
     currentFeature(location.pathname)?.title ||
-    (location.pathname === "/" ? "今天的准备" : "页面未找到");
+    (location.pathname === "/" ? "工作台" : "页面未找到");
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
@@ -111,14 +109,6 @@ function Workbench() {
             <UserRound size={17} aria-hidden="true" />
             <span>{auth.user?.display_name || auth.user?.email}</span>
           </Link>
-          <div className="sidebar-note">
-            <Compass size={19} aria-hidden="true" />
-            <p>
-              把准备拆成小事，
-              <br />
-              一步一步向前。
-            </p>
-          </div>
           <button
             className="help-button"
             type="button"
@@ -127,7 +117,6 @@ function Workbench() {
             <CircleHelp size={17} aria-hidden="true" />
             使用说明
           </button>
-          <span className="version-note">内测版</span>
         </div>
       </aside>
       <div className="app-body">
@@ -141,8 +130,6 @@ function Workbench() {
             <Menu size={21} aria-hidden="true" />
           </button>
           <div className="breadcrumb">
-            <span>我的工作台</span>
-            <ChevronRight size={13} aria-hidden="true" />
             <span>{pageTitle}</span>
           </div>
           <div className="topbar-actions">
@@ -150,36 +137,17 @@ function Workbench() {
               className="pet-toggle"
               type="button"
               aria-pressed={!petHidden}
-                aria-label={petHidden ? "唤回不迷鹿" : "隐藏不迷鹿"}
+              aria-label={petHidden ? "唤回不迷鹿" : "隐藏不迷鹿"}
               onClick={() => setPetHidden((value) => !value)}
             >
               <PawPrint size={16} aria-hidden="true" />
-              <span>{petHidden ? "唤回不迷鹿" : "不迷鹿陪伴中"}</span>
+              <span>{petHidden ? "唤回不迷鹿" : "不迷鹿"}</span>
             </button>
-            <div className="connection" role="status">
-              {connection.isError ? (
-                <>
-                  <WifiOff size={14} aria-hidden="true" />
-                  <span>连接待恢复</span>
-                  <button onClick={() => connection.refetch()} type="button">
-                    重试
-                  </button>
-                </>
-              ) : (
-                <>
-                  <i
-                    className={
-                      connection.isPending
-                        ? "connection-dot pending"
-                        : "connection-dot"
-                    }
-                  />
-                  <span>
-                    {connection.isPending ? "连接中…" : "工作台已连接"}
-                  </span>
-                </>
-              )}
-            </div>
+            {connection.isError && <div className="connection" role="status">
+              <WifiOff size={16} aria-hidden="true" />
+              <span>连接失败</span>
+              <button onClick={() => connection.refetch()} type="button">重试</button>
+            </div>}
           </div>
         </header>
         <main className="main-content" id="main-content" tabIndex={-1}>
@@ -220,10 +188,6 @@ function Workbench() {
             </Routes>
           </Suspense>
         </main>
-        <footer className="app-footer">
-          <span>认真准备，也留一点从容。</span>
-          <span>研路 AI</span>
-        </footer>
       </div>
       <Bumilu hidden={petHidden} onHide={() => setPetHidden(true)} />
       <Dialog
@@ -248,17 +212,17 @@ function Workbench() {
       <Dialog
         open={helpOpen}
         onClose={() => setHelpOpen(false)}
-        title="在研路，找到你的准备节奏"
+        title="使用说明"
       >
         <div className="help-copy">
           <p>
             从左侧选择当前要做的事。找机会、准备材料、练习面试和管理申请都保留各自的操作页面。
           </p>
-          <h3>不迷鹿陪你一起准备</h3>
+          <h3>不迷鹿</h3>
           <p>
             点击角落的小鹿查看当前页面帮助和调研进度。可以拖动、收起或隐藏，也可以从顶部唤回。
           </p>
-          <h3>资料与总结都有出处</h3>
+          <h3>查看资料来源</h3>
           <p>
             关键词采集返回原始资料；智能调研和整理功能启用后，可进一步生成带来源的总结。
           </p>

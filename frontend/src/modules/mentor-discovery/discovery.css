@@ -7,37 +7,37 @@
 .discovery-page p, .discovery-page li { font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
 .discovery-page a { color: #2e634a; }
 .discovery-page .button--primary { color: white; }
-.discovery-form label { display: grid; gap: 8px; margin: 16px 0; font-size: 13px; font-weight: 500; }
+.discovery-form label { display: grid; gap: 8px; margin: 16px 0; font-size: 14px; font-weight: 500; }
 .discovery-form textarea, .discovery-form select { width: 100%; box-sizing: border-box; border: 1px solid #c9d5c8; border-radius: 6px; padding: 10px; background: #fff; font: inherit; color: var(--ink); line-height: 1.7; }
 .discovery-form textarea { resize: vertical; }
 .discovery-form .button { width: 100%; margin-top: 20px; }
-.discovery-page .discovery-muted { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.discovery-page .discovery-muted { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .discovery-page :focus-visible { outline: 3px solid #93b69e; outline-offset: 3px; }
-.discovery-page summary { cursor: pointer; color: #2e634a; font-size: 13px; line-height: 1.8; }
+.discovery-page summary { cursor: pointer; color: #2e634a; font-size: 14px; line-height: 1.8; }
 .discovery-history-heading, .discovery-result-heading, .discovery-candidate header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .discovery-history-heading h2 { margin: 0; }
 .discovery-history ul { list-style: none; margin: 12px 0 0; padding: 0; max-height: 480px; overflow: auto; }
 .discovery-history a { display: grid; gap: 3px; text-decoration: none; padding: 13px 9px; border-top: 1px solid #e5edf2; }
 .discovery-history a[aria-current] { background: #edf2e8; }
-.discovery-history strong { font-size: 13px; font-weight: 500; }
-.discovery-history span, .discovery-history time { color: var(--muted); font-size: 11px; }
+.discovery-history strong { font-size: 14px; font-weight: 500; }
+.discovery-history span, .discovery-history time { color: var(--muted); font-size: 14px; }
 .discovery-workspace { min-height: 520px; padding: 28px; }
 .discovery-empty { max-width: 450px; margin: 90px auto; text-align: center; color: var(--muted); }
 .discovery-empty h2 { color: var(--ink); margin-top: 22px; }
 .discovery-result-heading h2 { font-size: 20px; overflow-wrap: anywhere; }
 .discovery-result-heading button { white-space: nowrap; }
-.discovery-progress { padding: 14px 16px; border-left: 3px solid #2e634a; background: #eff3ec; display: grid; gap: 7px; font-size: 13px; line-height: 1.6; }
+.discovery-progress { padding: 14px 16px; border-left: 3px solid #2e634a; background: #eff3ec; display: grid; gap: 7px; font-size: 14px; line-height: 1.6; }
 .discovery-progress span { color: var(--muted); }
 .discovery-summary { margin: 24px 0; white-space: pre-wrap; }
 .discovery-candidate { padding: 28px 0; border-bottom: 1px solid #dce2d7; }
 .discovery-candidate h2 { font-size: 24px; margin-bottom: 4px; }
 .discovery-candidate header p { margin: 0; color: var(--muted); }
-.discovery-ordinal { color: var(--muted); font-size: 12px; white-space: nowrap; padding-top: 7px; }
+.discovery-ordinal { color: var(--muted); font-size: 14px; white-space: nowrap; padding-top: 7px; }
 .discovery-candidate blockquote { margin: 10px 0; border-left: 2px solid #b5d1de; padding: 8px 14px; background: #f5f7f1; }
-.discovery-candidate blockquote p { margin: 0 0 5px; white-space: pre-wrap; font-size: 13px; }
-.discovery-candidate blockquote a { font-size: 12px; }
+.discovery-candidate blockquote p { margin: 0 0 5px; white-space: pre-wrap; font-size: 14px; }
+.discovery-candidate blockquote a { font-size: 14px; }
 .discovery-candidate > p { white-space: pre-wrap; }
-.discovery-unknowns { background: #f6f8fa; padding: 12px 16px; margin-top: 20px; font-size: 13px; }
+.discovery-unknowns { background: #f6f8fa; padding: 12px 16px; margin-top: 20px; font-size: 14px; }
 .discovery-unknowns p { margin: 6px 0; }
 .discovery-page ul, .discovery-page ol { padding-left: 20px; }
 .discovery-page .discovery-history ul { padding: 0; }
@@ -45,7 +45,7 @@
 .discovery-sources > ul { list-style: none; padding: 0; }
 .discovery-sources li { padding: 14px 0; border-top: 1px solid #e5edf2; }
 .discovery-sources a { display: inline-flex; align-items: center; gap: 6px; }
-.discovery-source-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 350px; overflow: auto; padding: 14px; background: #f5f8fa; font: inherit; font-size: 12px; line-height: 1.8; }
+.discovery-source-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 350px; overflow: auto; padding: 14px; background: #f5f8fa; font: inherit; font-size: 14px; line-height: 1.8; }
 .discovery-trace { margin: 26px 0; }
 .discovery-error { color: #8d3d2d; background: #fff0ec; padding: 12px 16px; border-radius: 6px; }
 @media (max-width: 1000px) { .discovery-layout { grid-template-columns: 255px minmax(0, 1fr); gap: 16px; } .discovery-workspace { padding: 20px; } }

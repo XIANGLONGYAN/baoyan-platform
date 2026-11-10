@@ -7,7 +7,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Link, useLocation } from "react-router";
-import { ArrowRight, EyeOff, GripHorizontal, Minus, X } from "lucide-react";
+import { ArrowRight, EyeOff, Minus, X } from "lucide-react";
 import {
   isActive,
   statusLabels,
@@ -131,7 +131,7 @@ export default function Bumilu({
   }, [tasks.data]);
   useEffect(() => {
     const saved = () =>
-      setMessage("材料已经保存好了。需要的时候，可以从材料工作台继续。");
+      setMessage("材料已保存。");
     window.addEventListener("yanlu:material-saved", saved);
     return () => window.removeEventListener("yanlu:material-saved", saved);
   }, []);
@@ -243,7 +243,6 @@ export default function Bumilu({
           <header>
             <div>
               <strong>不迷鹿</strong>
-              <span>陪你走好每一步</span>
             </div>
             <button
               className="icon-button"
@@ -310,10 +309,6 @@ export default function Bumilu({
             </div>
           )}
           <footer>
-            <span>
-              <GripHorizontal size={14} />
-              拖动小鹿可以换个位置
-            </span>
             <button onClick={onHide}>
               <EyeOff size={14} />
               隐藏
