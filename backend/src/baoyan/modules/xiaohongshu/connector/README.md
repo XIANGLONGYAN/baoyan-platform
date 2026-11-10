@@ -107,6 +107,16 @@ asyncio.run(main())
 
 ## 验证与当前限制
 
+隔离试跑可用 Python 直调 `read_note_to_comment_end(note_ref)`。此入口需要在锁定的上游 v2.7.3 源码应用同目录的 `comment-end-of-list-upstream.patch` 后构建、启动独立采集器。它去除固定评论条数与回复展开阈值，保留请求超时及滚动次数保护；没有确认一级评论到末尾时报告失败，回复覆盖逐楼层标记。默认模型工具仍采用首批读取。
+
+配置好隔离 MCP 连接并登录后，从仓库根目录执行：
+
+```bash
+uv run --project backend --frozen python backend/examples/verify_comment_pagination.py "学校全称" "导师姓名" "笔记ID"
+```
+
+脚本对同一笔记比较首批与读到末尾的条数、回复覆盖及耗时，不调用模型。普通应用部署不会替换独立安装的采集器，本试跑入口也未接入网页工作台。
+
 ```bash
 uv run --project backend --extra model --frozen pytest backend/tests/test_xhs_client.py backend/tests/test_xhs_model.py
 ```

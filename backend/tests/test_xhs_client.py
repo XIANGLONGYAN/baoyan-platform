@@ -259,6 +259,38 @@ async def test_comments_are_opt_in_and_limited_without_requesting_scroll():
     assert SOURCE_TOKEN not in json.dumps(result)
 
 
+async def test_expanded_comments_keep_more_than_twenty_and_report_partial_replies():
+    payload = detail()
+    payload["data"]["commentEndReached"] = True
+    payload["data"]["comments"] = {
+        "hasMore": False,
+        "list": [{"content": "comment", "subCommentCount": "2",
+                  "subComments": [{"content": "reply", "subCommentCount": "0"}]}] * 27,
+    }
+    client = connected(json_result({"feeds": [feed()]}), json_result(payload))
+    result = await client.read_note_to_comment_end(await search_ref(client))
+    assert len(result["comments"]) == 27
+    assert result["comments"][0]["replies"] == [
+        {"text": "reply", "replies": [], "replies_complete": True},
+    ]
+    assert result["comments"][0]["replies_complete"] is False
+    assert client._session.calls[-1][1] == {
+        "feed_id": NOTE_ID, "xsec_token": SOURCE_TOKEN, "load_all_comments": True,
+        "limit": -1, "click_more_replies": True, "reply_limit": -1,
+    }
+
+
+@pytest.mark.parametrize("marker,has_more", [(False, False), (True, True)])
+async def test_expanded_comments_require_confirmed_end(marker, has_more):
+    payload = detail()
+    payload["data"]["commentEndReached"] = marker
+    payload["data"]["comments"]["hasMore"] = has_more
+    client = connected(json_result({"feeds": [feed()]}), json_result(payload))
+    with pytest.raises(ConnectorError) as exc:
+        await client.read_note_to_comment_end(await search_ref(client))
+    assert exc.value.code == "COMMENTS_END_UNCONFIRMED"
+
+
 async def test_text_and_images_are_bounded():
     payload = detail()
     payload["data"]["note"]["desc"] = "字" * 16_001
