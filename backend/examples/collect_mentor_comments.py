@@ -60,7 +60,7 @@ def run(limit, revisit_gaps=False):
     done=0
     # Fixed prompt requires explicit target attribution, including for vague praise.
     base_prompt=core.PROMPT
-    core.PROMPT += '\n每项另加review_value布尔值，只有涉及学生读研的指导、带学生、组内氛围、毕业、经费、申请接触等具体评价才为true；学术声望、论文方向、行政职务、合照、师承均为false。每项另加target_match，只能是confirmed/uncertain/other。confirmed要求原帖明确点名唯一目标或该评论明确说目标且上下文无歧义。多导师帖的简称保留uncertain。student只表示作者自述亲历候选。'
+    core.PROMPT += '\n每项另加review_value布尔值，涉及学生读研的指导、带学生、组内氛围、毕业、经费、申请接触或是否建议选择导师的评论可为true；笼统好坏和建议保留lead，亲历身份另行标记；学术声望、论文方向、行政职务、合照、师承均为false。每项另加target_match，只能是confirmed/uncertain/other。confirmed要求原帖明确点名唯一目标或该评论明确说目标且上下文无歧义。多导师帖的简称若在原帖名单中能唯一对应目标，可confirmed并写明依据；多个可能对象时uncertain。student只表示作者自述亲历候选。'
     for mid,mentor in roster.items():
         if done>=limit:break
         name=mentor["name"];school=mentor["institution"]
