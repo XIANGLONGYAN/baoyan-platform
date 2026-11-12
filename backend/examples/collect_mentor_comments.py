@@ -29,7 +29,7 @@ def config():
 def evidence_key(note_id,text):
     return hashlib.sha256((note_id+"\n"+text).encode()).hexdigest()[:20]
 
-def run(limit):
+def run(limit, revisit_gaps=False):
     path=ROOT/"mentor-comment-collection.json"
     report=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
         "mentors":{},"model_usage":[],"policy":"first10_including_replies","goal_per_mentor":3}
@@ -48,7 +48,8 @@ def run(limit):
         if done>=limit:break
         name=mentor["name"];school=mentor["institution"]
         row=report["mentors"].setdefault(mid,{"name":name,"school":school,"posts":[],"comments":[],"queries":[]})
-        if row.get("status") in {"goal_met","searched_with_gap"}:continue
+        if row.get("status")=="goal_met":continue
+        if row.get("status")=="searched_with_gap" and not revisit_gaps:continue
         done+=1
         row["status"]="running"
         candidates={}
@@ -57,6 +58,12 @@ def run(limit):
             match=re.search(r"/(?:explore|discovery/item)/([0-9a-f]{24})",url)
             if match:candidates[match.group(1)]=source
         suffixes=["","导师评价","学生评价"]
+        if revisit_gaps:
+            for source in mentor.get("sources",[]):
+                title=source.get("title","").strip()
+                if title and title not in suffixes and not PUBLICITY.search(title):
+                    suffixes.append(title[:50])
+                if len(suffixes)>=5:break
         for suffix in suffixes:
             if len(row["comments"])>=3:break
             query=(school+" "+name+" "+suffix).strip()
@@ -145,7 +152,8 @@ def run(limit):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit-mentors",type=int,default=3)
+    parser.add_argument("--revisit-gaps",action="store_true")
     parser.add_argument("--root",type=pathlib.Path,default=ROOT,help="Roster and report directory")
     args=parser.parse_args()
     ROOT=args.root
-    run(args.limit_mentors)
+    run(args.limit_mentors,args.revisit_gaps)
