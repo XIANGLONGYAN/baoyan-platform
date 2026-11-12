@@ -29,3 +29,15 @@ def test_identity_found_in_middle_of_body():
     context = module.identity_context("导师讨论", body, "曲良体")
     assert "曲良体老师" in context
     assert len(context) < 650
+
+
+def test_search_variants_keep_comment_sort_as_separate_trial():
+    variants = module.search_variants({})
+    assert ("导师评价", "综合") in variants
+    assert ("导师评价", "最多评论") in variants
+    assert len(variants) == len(set(variants))
+
+
+def test_gap_followup_uses_existing_post_titles():
+    variants = module.search_variants({"sources": [{"title": "请问导师组内氛围"}]}, True)
+    assert ("请问导师组内氛围", "综合") in variants

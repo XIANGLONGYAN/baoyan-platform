@@ -13,6 +13,17 @@ ASKING=re.compile("导师|评价|避雷|读研|研究生|怎么样|怎么啊|求
 PUBLICITY=re.compile(r"论文|刊物|新闻|招聘|招生|讲座|Nature|JACS|Angew|Nat\.|学术大咖|教师代表发言",re.I)
 REVIEW_SIGNAL=re.compile("评价|避雷|读研|研究生生活|怎么样|怎么啊|带学生|延毕|毕业要求|相处|组内经历|氛围")
 
+def search_variants(mentor, revisit_gaps=False):
+    variants=[("","综合"),("导师评价","综合"),("学生评价","综合"),("导师评价","最多评论")]
+    if revisit_gaps:
+        for source in mentor.get("sources",[]):
+            title=source.get("title","").strip()
+            candidate=(title[:50],"综合")
+            if title and candidate not in variants and not PUBLICITY.search(title):
+                variants.append(candidate)
+            if len(variants)>=6:break
+    return variants
+
 def identity_context(title, body, name):
     fragments=[title,body[:220],body[-180:]]
     start=body.find(name)
@@ -63,23 +74,17 @@ def run(limit, revisit_gaps=False):
             url=source.get("url","")
             match=re.search(r"/(?:explore|discovery/item)/([0-9a-f]{24})",url)
             if match:candidates[match.group(1)]=source
-        suffixes=["","导师评价","学生评价"]
-        if revisit_gaps:
-            for source in mentor.get("sources",[]):
-                title=source.get("title","").strip()
-                if title and title not in suffixes and not PUBLICITY.search(title):
-                    suffixes.append(title[:50])
-                if len(suffixes)>=5:break
-        for suffix in suffixes:
+        variants=search_variants(mentor,revisit_gaps)
+        for suffix,sort_by in variants:
             if len(row["comments"])>=3:break
             query=(school+" "+name+" "+suffix).strip()
-            old=next((q for q in row["queries"] if q["query"]==query),None)
+            old=next((q for q in row["queries"] if q["query"]==query and q.get("sort_by","综合")==sort_by),None)
             if old and old.get("status")=="complete":continue
-            qrow=old or {"query":query,"status":"running"}
+            qrow=old or {"query":query,"sort_by":sort_by,"status":"running"}
             if not old:row["queries"].append(qrow)
             persist(report,path)
             try:
-                feeds=core.xhs("feeds/search",{"keyword":query})["data"]["feeds"]
+                feeds=core.xhs("feeds/search",{"keyword":query,"filters":{"sort_by":sort_by}})["data"]["feeds"]
                 qrow["results"]=[{"id":f.get("id"),"title":f.get("noteCard",{}).get("displayTitle","")} for f in feeds]
                 # Read explicit target titles or known cached sources first.
                 ranked=sorted(feeds,key=lambda f:(f.get("id") in candidates,
@@ -96,7 +101,7 @@ def run(limit, revisit_gaps=False):
                     if PUBLICITY.search(title) and not REVIEW_SIGNAL.search(title):continue
                     if attempts>=3:break
                     attempts+=1
-                    post={"note_id":nid,"title":title,"status":"reading"}
+                    post={"note_id":nid,"title":title,"status":"reading","query":query,"sort_by":sort_by}
                     row["posts"].append(post);persist(report,path)
                     capture=core.PRIVATE/(nid+"-initial10.json")
                     try:
@@ -122,8 +127,8 @@ def run(limit, revisit_gaps=False):
                         result=core.audit(result,selected)
                         post.update(status="evaluated",evaluation=result)
                         proposed=result.get("query_suffix","").strip()[:50]
-                        if result.get("next_action")=="search" and proposed and proposed not in suffixes and len(suffixes)<5:
-                            suffixes.append(proposed)
+                        if result.get("next_action")=="search" and proposed and (proposed,"综合") not in variants and len(variants)<6:
+                            variants.append((proposed,"综合"))
                         indexed={c["id"]:c for c in selected}
                         for item in result["items"]:
                             if item.get("review_value") is not True or item.get("target_match")!="confirmed" or item["label"] not in {"student","lead"} or not item["quote_valid"] or not item.get("quote"):continue
