@@ -22,3 +22,10 @@ def test_review_signal_retained_even_if_mentions_paper():
 def test_evidence_dedup_preserves_different_posts():
     assert module.evidence_key("note-a", "review") == module.evidence_key("note-a", "review")
     assert module.evidence_key("note-a", "review") != module.evidence_key("note-b", "review")
+
+
+def test_identity_found_in_middle_of_body():
+    body = "a" * 600 + "曲良体老师" + "b" * 600
+    context = module.identity_context("导师讨论", body, "曲良体")
+    assert "曲良体老师" in context
+    assert len(context) < 650

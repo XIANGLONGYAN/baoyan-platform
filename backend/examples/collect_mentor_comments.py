@@ -13,6 +13,12 @@ ASKING=re.compile("导师|评价|避雷|读研|研究生|怎么样|怎么啊|求
 PUBLICITY=re.compile(r"论文|刊物|新闻|招聘|招生|讲座|Nature|JACS|Angew|Nat\.|学术大咖|教师代表发言",re.I)
 REVIEW_SIGNAL=re.compile("评价|避雷|读研|研究生生活|怎么样|怎么啊|带学生|延毕|毕业要求|相处|组内经历|氛围")
 
+def identity_context(title, body, name):
+    fragments=[title,body[:220],body[-180:]]
+    start=body.find(name)
+    if start>=0:fragments.append(body[max(0,start-80):start+len(name)+100])
+    return " ".join(fragments)
+
 def persist(data,path):
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -83,7 +89,9 @@ def run(limit, revisit_gaps=False):
                 for feed in ranked:
                     nid=feed.get("id")
                     if not re.fullmatch("[0-9a-f]{24}",nid or "") or not feed.get("xsecToken"):continue
-                    if any(p["note_id"]==nid for p in row["posts"]):continue
+                    previous=next((p for p in row["posts"] if p["note_id"]==nid),None)
+                    if previous and previous.get("status") not in {"reading","failed"}:continue
+                    if previous:row["posts"].remove(previous)
                     title=feed.get("noteCard",{}).get("displayTitle","")
                     if PUBLICITY.search(title) and not REVIEW_SIGNAL.search(title):continue
                     if attempts>=3:break
@@ -99,7 +107,7 @@ def run(limit, revisit_gaps=False):
                             data=core.unpack(raw)
                         body=data["note"].get("desc","")
                         # Inspect identity-bearing positions before sending content to evaluator.
-                        preview=title+" "+body[:220]+" "+body[-180:]
+                        preview=identity_context(title,body,name)
                         if name not in preview:
                             post["status"]="target_identity_unconfirmed";persist(report,path);continue
                         if PUBLICITY.search(preview) and not REVIEW_SIGNAL.search(preview):
