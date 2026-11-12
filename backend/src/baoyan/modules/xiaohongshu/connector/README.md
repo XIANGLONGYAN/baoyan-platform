@@ -157,3 +157,20 @@ backend/examples/comment_agent_loop.py 运行独立试跑循环。--targets 指�
 每帖按首次响应顺序选取最多 10 条评论，楼中楼计入同一上限，然后切换帖子。模型依据所选评论判断，父评论用于指向定位。初始响应可能含更多数据，模型输入受 10 条上限约束。循环关闭滚动，记录实际读取范围。
 
 DeepSeek 判断目标归属和亲历依据，程序核对引用是否存在。模型提出检索词时保留学校全称和姓名前缀，执行一次搜索探针并记录候选。累计判断写入私有 JSONL，修正规则从 comment-lessons.json 读取。模型判断保留身份未核实状态。网页工作台接入尚待实现。
+
+## 评论批次采集与续跑
+
+在 Linux/WSL 使用前述打过补丁的 v2.7.3 独立采集器，以原私有会话目录启动，复用已授权登录。准备一个私有 JSON 文件，格式为 `[{"query":"学校全称 导师姓名","note_id":"0123456789abcdef01234567"}]`。查询必须能找回指定笔记；找不到时记为待处理，不采集同名笔记。
+
+```bash
+python3 backend/src/baoyan/modules/xiaohongshu/connector/comment_batch.py \
+  /path/to/private/targets.json --session-dir /path/to/private/session --limit 3 --gap 10
+```
+
+采集器默认监听 `127.0.0.1:18173`，运行器从会话目录的 `token` 文件读取本地接口鉴权。一个会话目录只运行一个批次；也应避免同一账号同时运行其他采集入口。每次接口调用完成后等待配置的间隔，默认 10 秒只是试跑设置，是否足够需实测。这个间隔不代表浏览器内部每个分页请求的间隔。
+
+结果保存在私有会话目录的 `comment-batch/`，每帖单独原子保存，`batch-status.json` 只记录本轮状态、条数和请求次数。一级评论确认到底且各楼回复数量一致才算完成。再次运行同一清单时跳过已完成帖；部分回复会标为未完成，保留已读内容；未尝试的笔记优先。批次仍有待处理项或遇阻时退出码为 1。
+
+遇到登录失效、安全验证、限频或访问限制时停止该批，不循环重试。登录失效或验证由操作者在同一授权浏览器会话处理，限频时暂停采集；恢复后重跑同一命令。数据和会话文件留在私有目录。这个入口独立于旧的每帖十条模型评估流程，不调用模型。
+
+参考：[xiaohongshu-mcp 的会话复用与多端登录说明](https://github.com/xpzouying/xiaohongshu-mcp)；[MediaCrawler 的持久会话、串行调度和请求间隔配置](https://github.com/NanmiCoder/MediaCrawler/blob/main/config/base_config.py)、[请求错误分类](https://github.com/NanmiCoder/MediaCrawler/blob/main/media_platform/xhs/client.py)。
