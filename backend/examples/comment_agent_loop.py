@@ -35,8 +35,18 @@ def xhs(route,data=None):
     req=urllib.request.Request("http://127.0.0.1:18173/api/v1/"+route,
       headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},
       data=json.dumps(data).encode() if data is not None else None)
-    with urllib.request.urlopen(req,timeout=600) as f:
-        r=json.load(f)
+    try:
+        with urllib.request.urlopen(req,timeout=600) as f:
+            r=json.load(f)
+    except urllib.error.HTTPError as error:
+        message=error.read().decode("utf-8",errors="replace")
+        error.verification_required=any(word in message for word in ("安全验证","可疑","captcha","VERIFICATION"))
+        error.login_required="未登录" in message or "LOGIN_REQUIRED" in message
+        try:
+            error.service_code=json.loads(message).get("code")
+        except (ValueError,AttributeError):
+            error.service_code=None
+        raise
     if not r.get("success"):raise ValueError("XHS unsuccessful")
     return r
 def unpack(r):

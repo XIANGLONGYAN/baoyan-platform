@@ -45,6 +45,8 @@ def identity_context(title, body, name):
     return " ".join(fragments)
 
 def persist(data,path):
+    if "model_usage" in data:
+        data["total_tokens"]=sum(call["usage"].get("total_tokens",0) for call in data["model_usage"])
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
     tmp.replace(path)
@@ -163,7 +165,10 @@ def run(limit, revisit_gaps=False):
             except Exception as exc:
                 qrow.update(status="failed",error=type(exc).__name__)
                 row["status"]="retry_required"
-                report["status"]="acquisition_or_model_failure"
+                report["status"]="verification_required" if getattr(exc,"verification_required",False) else "acquisition_or_model_failure"
+                qrow["http_code"]=getattr(exc,"code",None)
+                qrow["service_code"]=getattr(exc,"service_code",None)
+                qrow["verification_required"]=getattr(exc,"verification_required",False)
                 persist(report,path)
                 print(name,"blocked",type(exc).__name__,flush=True)
                 return
