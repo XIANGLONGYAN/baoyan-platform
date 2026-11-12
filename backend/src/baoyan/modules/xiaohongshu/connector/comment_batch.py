@@ -157,8 +157,11 @@ def collect(targets, client, directory, limit):
             started = time.monotonic()
             response = client("feeds/detail", {
                 "feed_id": note_id, "xsec_token": token,
-                "load_all_comments": True, "limit": -1,
-                "click_more_replies": True, "reply_limit": -1,
+                "load_all_comments": True,
+                "comment_config": {
+                    "click_more_replies": True, "max_replies_threshold": -1,
+                    "max_comment_items": -1, "scroll_speed": "normal",
+                },
             })
             detail = response.get("data")
             if not isinstance(detail, dict):

@@ -36,8 +36,9 @@ class FakeCollector:
                 raise Paused("verification_required")
             return {"feeds": [{"id": note_id, "xsecToken": "dummy"}]}
         assert route == "feeds/detail"
-        assert payload["limit"] == payload["reply_limit"] == -1
-        assert payload["click_more_replies"] is True
+        config = payload["comment_config"]
+        assert config["max_comment_items"] == config["max_replies_threshold"] == -1
+        assert config["click_more_replies"] is True
         return {"data": detail(payload["feed_id"])}
 
 
