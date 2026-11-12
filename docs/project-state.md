@@ -1,5 +1,15 @@
 # 当前项目状态与下一步
 
+## 2026-11-12 PR #38 评论循环复审修复
+
+- PR https://github.com/XIANGLONGYAN/baoyan-platform/pull/38 ，沿用 codex/xhs-comment-pagination 分支，等待管理员侧复审与合入。
+- backend/examples/comment_agent_loop.py 根据验证、登录失效属性和服务错误码暂停整轮，覆盖 HTTP 500 返回安全验证的情况。
+- 判断记录按学校、导师、帖子三元组查找，共享帖子缓存，各自保存导师分析与判断。
+- analysis_status 与 query_probe_status 分别保存步骤状态，补充搜索失败后保留分析，续跑继续搜索。兼容旧记录中的 evaluation 和 query_probe，恢复候选队列。
+- 离线验证使用模拟接口与模型。WSL 按仓库完整命令运行后端测试，428 项通过。补充候选队列恢复用例后，定向测试共 13 项通过。Windows 完整测试在 test_deploy.py 收集阶段因 fcntl 缺失中断，完整结果以 WSL 为准。
+- 真实采集、付费模型调用和部署尚待管理员侧验收。本次变更集中在示例脚本、行为测试和此交接记录。
+
+
 ## 2026-11-08当前恢复点：简历逐条修改已交付
 
 - 工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/resume-revision`，PR32已合并main运行版`82d28db674cd6e4d3d090e0eca98980b52c29d71`；run42440843079全部成功，真实health已核对。后续纯文档合并以Git为准，不改变运行版。

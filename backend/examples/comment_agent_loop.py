@@ -111,8 +111,20 @@ def main():
     queued={(school,name,nid) for school,name,nid in queue}
     max_posts_per_target=3
     for school,name,nid in queue:
-        row=next((x for x in report["targets"] if x["note_id"]==nid),None)
-        if row and row.get("status")=="complete":
+        row=next((x for x in report["targets"] if (x.get("school"),x.get("name"),x.get("note_id"))==(school,name,nid)),None)
+        # Resume audited analyses from reports written before step states existed.
+        if row and "evaluation" in row:
+            row.setdefault("analysis_status", "complete")
+            result=row["evaluation"]
+            needs_probe=result.get("next_action")=="search" and bool(result.get("query_suffix"))
+            if "query_probe" in row:
+                row.setdefault("query_probe_status", "complete")
+            elif not needs_probe:
+                row.setdefault("query_probe_status", "skipped")
+        if row and row.get("analysis_status")=="complete" and row.get("query_probe_status") in {"complete", "skipped"}:
+            row["status"]="complete"
+            row.pop("error",None)
+            row.pop("error_detail",None)
             for item in row.get("query_probe",{}).get("results",[]):
                 title=item.get("title","")
                 key=(school,name,item.get("id"))
@@ -126,38 +138,44 @@ def main():
             row=dict(school=school,name=name,note_id=nid,status="pending")
             report["targets"].append(row)
         try:
-            row["status"]="reading";save(report)
-            cache=PRIVATE/(nid+"-initial10.json")
-            if not cache.exists() and nid=="6a0041820000000007011b8d" and (PRIVATE/"trial-initial.json").exists():
-                cache.write_text((PRIVATE/"trial-initial.json").read_text())
-            if cache.exists():d=unpack(json.loads(cache.read_text()))
-            else:
-                q=school+" "+name
-                access=PRIVATE/(nid+"-access.json")
-                notes=[json.loads(access.read_text())] if access.exists() else xhs("feeds/search",{"keyword":q})["data"]["feeds"]
-                n=next((n for n in notes if n.get("id")==nid),None)
-                if n is None:
-                    row.update(status="target_not_found");save(report);continue
-                r=xhs("feeds/detail",dict(feed_id=nid,xsec_token=n["xsecToken"],load_all_comments=False))
-                cache.write_text(json.dumps(r,ensure_ascii=False))
-                d=unpack(r)
-            cs=d.get("comments",{})
-            threads=select_comments(cs.get("list",[]))
-            row.update(read_count=len(threads),selected_comments=threads,
-              scope="initial_first10_including_replies",has_more=cs.get("hasMore"),status="evaluating")
-            save(report)
-            result,usage=evaluate(threads,d["note"]["desc"],name,school,config)
-            report["model_usage"].append(dict(note_id=nid,usage=usage))
-            row["raw_evaluation"]=result
-            save(report)
-            row["evaluation"]=audit(result,threads)
-            with (PRIVATE/"comment-judgments.jsonl").open("a",encoding="utf-8") as f:
-                for item in row["evaluation"]["items"]:
-                    f.write(json.dumps(dict(note_id=nid,target=name,judgment=item,review_status="model_quote_audited_identity_unverified"),ensure_ascii=False)+"\n")
-            row["status"]="complete"
-            save(report)
+            if row.get("analysis_status")!="complete":
+                row.update(status="reading",analysis_status="pending");save(report)
+                cache=PRIVATE/(nid+"-initial10.json")
+                if not cache.exists() and nid=="6a0041820000000007011b8d" and (PRIVATE/"trial-initial.json").exists():
+                    cache.write_text((PRIVATE/"trial-initial.json").read_text())
+                if cache.exists():d=unpack(json.loads(cache.read_text()))
+                else:
+                    q=school+" "+name
+                    access=PRIVATE/(nid+"-access.json")
+                    notes=[json.loads(access.read_text())] if access.exists() else xhs("feeds/search",{"keyword":q})["data"]["feeds"]
+                    n=next((n for n in notes if n.get("id")==nid),None)
+                    if n is None:
+                        row.update(status="target_not_found");save(report);continue
+                    r=xhs("feeds/detail",dict(feed_id=nid,xsec_token=n["xsecToken"],load_all_comments=False))
+                    cache.write_text(json.dumps(r,ensure_ascii=False))
+                    d=unpack(r)
+                cs=d.get("comments",{})
+                threads=select_comments(cs.get("list",[]))
+                row.update(read_count=len(threads),selected_comments=threads,
+                  scope="initial_first10_including_replies",has_more=cs.get("hasMore"),status="evaluating")
+                save(report)
+                if "raw_evaluation" in row:
+                    result=row["raw_evaluation"]
+                else:
+                    result,usage=evaluate(threads,d["note"]["desc"],name,school,config)
+                    report["model_usage"].append(dict(school=school,name=name,note_id=nid,usage=usage))
+                    row["raw_evaluation"]=result
+                    save(report)
+                row["evaluation"]=audit(result,threads)
+                with (PRIVATE/"comment-judgments.jsonl").open("a",encoding="utf-8") as f:
+                    for item in row["evaluation"]["items"]:
+                        f.write(json.dumps(dict(school=school,note_id=nid,target=name,judgment=item,review_status="model_quote_audited_identity_unverified"),ensure_ascii=False)+"\n")
+                row["analysis_status"]="complete"
+                save(report)
+            result=row["evaluation"]
             # A single evidence-driven query probe per target. No duplicate detail/model reads.
-            if result.get("next_action")=="search" and result.get("query_suffix"):
+            if row.get("query_probe_status")!="complete" and result.get("next_action")=="search" and result.get("query_suffix"):
+                row.update(status="searching",query_probe_status="pending");save(report)
                 suffix=result["query_suffix"].strip()[:50]
                 query=school+" "+name+" "+suffix
                 probe=xhs("feeds/search",{"keyword":query})["data"]["feeds"]
@@ -173,13 +191,25 @@ def main():
                         sum(q[:2]==(school,name) for q in queue)<max_posts_per_target):
                         queue.append(key)
                         queued.add(key)
+                row["query_probe_status"]="complete"
                 row["queue_after_probe"]=[q[2] for q in queue if q[:2]==(school,name)]
                 save(report)
+            row.setdefault("query_probe_status","skipped")
+            row["status"]="complete"
+            row.pop("error",None)
+            row.pop("error_detail",None)
+            save(report)
             print(name,"complete",row["read_count"],flush=True)
         except urllib.error.HTTPError as e:
             row.update(status="failed",error="HTTP_"+str(e.code));save(report)
             print(name,row["error"],flush=True)
-            if e.code in (401,402,403,429):break
+            if (e.code in (401,402,403,429) or
+                getattr(e,"verification_required",False) or
+                getattr(e,"login_required",False) or
+                getattr(e,"service_code",None) in {"VERIFICATION_REQUIRED","LOGIN_REQUIRED","RATE_LIMITED"}):
+                row["status"]="paused"
+                save(report)
+                break
         except Exception as e:
             row.update(status="failed",error=type(e).__name__,error_detail=str(e)[:120] if isinstance(e,ValueError) else "");save(report)
             print(name,row["error"],flush=True)

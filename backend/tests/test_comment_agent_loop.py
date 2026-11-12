@@ -48,3 +48,142 @@ def test_search_verification_error_is_classified(monkeypatch, tmp_path):
         loop.xhs("feeds/search", {"keyword": "学校 导师"})
     assert exc.value.verification_required
     assert exc.value.service_code == "SEARCH_FAILED"
+
+
+@pytest.fixture
+def run_loop(monkeypatch, tmp_path):
+    import json
+    import sys
+    output = tmp_path / 'output'
+    private = tmp_path / 'private'
+    output.mkdir()
+    private.mkdir()
+    targets = tmp_path / 'targets.json'
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-key')
+    monkeypatch.setattr(sys, 'argv', ['loop', '--output-dir', str(output),
+        '--private-dir', str(private), '--targets', str(targets),
+        '--env-file', str(tmp_path / 'absent.env')])
+    calls = []
+    def evaluate(threads, body, name, school, config):
+        calls.append((school, name))
+        return {'items': [{'id': 0, 'label': 'other'}],
+                'next_action': 'search', 'query_suffix': 'experience'}, {'total_tokens': 7}
+    monkeypatch.setattr(loop, 'evaluate', evaluate)
+    def run(rows, report=None):
+        targets.write_text(json.dumps(rows), encoding='utf-8')
+        for school, name, nid in rows:
+            (private / (nid + '-initial10.json')).write_text(json.dumps({'data': {
+                'note': {'desc': 'body'}, 'comments': {'list': [{'content': 'comment'}]}}}), encoding='utf-8')
+        if report is not None:
+            (output / 'comment-agent-loop-status.json').write_text(json.dumps(report), encoding='utf-8')
+        loop.main()
+        return json.loads((output / 'comment-agent-loop-status.json').read_text(encoding='utf-8'))
+    return run, calls
+
+
+@pytest.mark.parametrize('body', [
+    {'code': 'SEARCH_FAILED', 'error': '安全验证'},
+    {'code': 'LOGIN_REQUIRED', 'error': 'expired'},
+    {'code': 'SEARCH_FAILED', 'error': '未登录'},
+    {'code': 'VERIFICATION_REQUIRED', 'error': 'challenge'},
+])
+def test_http500_pauses_entire_loop(monkeypatch, run_loop, body):
+    import io
+    import json
+    import urllib.error
+    run, calls = run_loop
+    def request(req, **kwargs):
+        if req.full_url.endswith('login/status'):
+            return io.BytesIO(b'{"success":true,"data":{"is_logged_in":true}}')
+        raise urllib.error.HTTPError(req.full_url, 500, 'error', {},
+            io.BytesIO(json.dumps(body, ensure_ascii=False).encode()))
+    # Exercise error classification through the actual xhs wrapper.
+    monkeypatch.setattr(loop.urllib.request, 'urlopen', request)
+    # main selects this private directory before making any requests.
+    import sys
+    private = Path(sys.argv[sys.argv.index('--private-dir') + 1])
+    (private / 'token').write_text('synthetic-token')
+    report = run([['school', 'A', 'post'], ['school', 'B', 'post']])
+    assert calls == [('school', 'A')]
+    assert report['targets'][0]['status'] == 'paused'
+    assert len(report['targets']) == 1
+
+
+def test_same_post_is_evaluated_for_each_school_and_mentor(monkeypatch, run_loop):
+    run, calls = run_loop
+    monkeypatch.setattr(loop, 'xhs', lambda route, data=None: {
+        'data': {'is_logged_in': True} if route == 'login/status' else {'feeds': []}})
+    rows = [['school', 'A', 'post'], ['school', 'B', 'post'], ['other-school', 'A', 'post']]
+    report = run(rows)
+    assert calls == [('school', 'A'), ('school', 'B'), ('other-school', 'A')]
+    assert len(report['targets']) == 3
+    assert all(row['status'] == 'complete' for row in report['targets'])
+    run(rows)
+    assert len(calls) == 3
+
+
+def test_resume_probe_without_repeating_analysis(monkeypatch, run_loop):
+    import urllib.error
+    run, calls = run_loop
+    searches = []
+    def request(route, data=None):
+        if route == 'login/status':
+            return {'data': {'is_logged_in': True}}
+        searches.append(data)
+        if len(searches) == 1:
+            raise urllib.error.HTTPError('http://local', 429, 'limited', {}, None)
+        return {'data': {'feeds': []}}
+    monkeypatch.setattr(loop, 'xhs', request)
+    rows = [['school', 'A', 'post']]
+    report = run(rows)
+    assert report['targets'][0]['analysis_status'] == 'complete'
+    assert report['targets'][0]['query_probe_status'] == 'pending'
+    report = run(rows)
+    assert report['targets'][0]['status'] == 'complete'
+    assert report['targets'][0]['query_probe_status'] == 'complete'
+    assert len(calls) == 1
+    assert len(searches) == 2
+    assert report['total_tokens'] == 7
+    run(rows)
+    assert len(searches) == 2
+
+
+@pytest.mark.parametrize('status', ['complete', 'failed'])
+def test_legacy_analysis_resumes_missing_probe(monkeypatch, run_loop, status):
+    run, calls = run_loop
+    searches = []
+    def request(route, data=None):
+        if route == 'login/status':
+            return {'data': {'is_logged_in': True}}
+        searches.append(data)
+        return {'data': {'feeds': []}}
+    monkeypatch.setattr(loop, 'xhs', request)
+    report = run([['school', 'A', 'post']], {'policy': 'first10', 'model_usage': [], 'targets': [{
+        'school': 'school', 'name': 'A', 'note_id': 'post', 'status': status, 'read_count': 1,
+        'evaluation': {'items': [], 'next_action': 'search', 'query_suffix': 'experience'}}]})
+    assert calls == []
+    assert len(searches) == 1
+    assert report['targets'][0]['status'] == 'complete'
+
+
+def test_completed_probe_restores_candidate_queue(monkeypatch, run_loop):
+    run, calls = run_loop
+    def request(route, data=None):
+        if route == 'login/status':
+            return {'data': {'is_logged_in': True}}
+        return {'data': {'feeds': []}}
+    monkeypatch.setattr(loop, 'xhs', request)
+    import json
+    import sys
+    private = Path(sys.argv[sys.argv.index('--private-dir') + 1])
+    (private / 'candidate-initial10.json').write_text(json.dumps({'data': {
+        'note': {'desc': 'body'}, 'comments': {'list': [{'content': 'comment'}]}}}), encoding='utf-8')
+    # A legacy successful search must enqueue its candidates again on restart.
+    report = run([['school', 'A', 'post']], {
+        'policy': 'first10', 'model_usage': [], 'targets': [{
+            'school': 'school', 'name': 'A', 'note_id': 'post', 'status': 'complete',
+            'read_count': 1, 'evaluation': {'items': [], 'next_action': 'search', 'query_suffix': 'experience'},
+            'query_probe': {'results': [{'id': 'candidate', 'title': 'A experience'}]}}]})
+    assert calls == [('school', 'A')]
+    assert len(report['targets']) == 2
+    assert all(row['status'] == 'complete' for row in report['targets'])
