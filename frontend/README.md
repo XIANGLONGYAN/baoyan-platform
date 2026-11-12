@@ -139,3 +139,7 @@ backend/.venv/bin/python backend/tests/web_preview.py
 app/Bumilu.tsx提供可拖动/键盘移动的悬浮不迷鹿，可隐藏并从顶部唤回。localStorage仅保存同设备的坐标与显示偏好，业务资料仍来自按用户授权的API。每次挂载先建立任务状态基线，随后仅对观察到的活动任务终态变化提示；材料edit成功后触发yanlu:material-saved。宠物提供页面说明和任务入口，主要业务仍由功能页面完成。
 
 插图src/assets/bumilu.png由本轮ImageGen生成，包含原始提示词来源信息，经Vite生成带哈希assets路径。桌面与375px的合成账号验收截图位于忽略var/frontend-qa。实际线上启用以PR和发布记录为准。
+
+### PR36首轮审核修订（2026-11-12）
+
+工作台首页之外，导航统一为我的资料、导师推荐、信息搜集、面试准备、申请与进度五组。首页完整渲染所有分组，快捷入口通过路由匹配navigationItems并使用条目图标；不依赖分组/条目下标。375px顶部保留当前页面标题。验收与后续任务见[PR36审核记录](../docs/frontend-review/pr36/README.md)。

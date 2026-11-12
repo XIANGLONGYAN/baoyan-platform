@@ -11,7 +11,7 @@ import { materials, kinds } from "../modules/materials/api";
 import { reminders, reminderKinds } from "../modules/applications/api";
 import { statusLabels, taskTitle, useTasks } from "../modules/xiaohongshu/api";
 import { formatDate } from "../shared/format";
-import { navigationGroups } from "./navigation";
+import { navigationGroups, navigationItems } from "./navigation";
 
 export default function HomePage() {
   const recent = useTasks(10);
@@ -61,27 +61,10 @@ export default function HomePage() {
           />
         </article>
         <div className="home-shortcuts">
-          {[
-            {
-              path: "/mentor-discovery",
-              title: "找导师",
-              group: 0,
-              item: 2,
-            },
-            {
-              path: "/interview",
-              title: "面试练习",
-              group: 2,
-              item: 0,
-            },
-            {
-              path: "/applications",
-              title: "申请管理",
-              group: 2,
-              item: 1,
-            },
-          ].map((item) => {
-            const Icon = navigationGroups[item.group].items[item.item].icon;
+          {navigationItems.filter((item) =>
+            ["/mentor-discovery", "/interview", "/applications"].includes(item.path),
+          ).map((item) => {
+            const Icon = item.icon;
             return (
               <Link key={item.path} to={item.path}>
                 <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
@@ -204,7 +187,7 @@ export default function HomePage() {
           <h2>功能入口</h2>
         </div>
         <div className="home-tool-columns">
-          {navigationGroups.slice(0, 3).map((group) => (
+          {navigationGroups.map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>
               <ul>
