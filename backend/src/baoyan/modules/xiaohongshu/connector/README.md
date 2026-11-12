@@ -148,3 +148,12 @@ python3 scripts/xhs_service.py stop
 
 
 2026-11-04锁定版本由v2.5.5升级为官方v2.7.0，保留同一账号、鉴权和私有监听地址。旧版在真实HTTPS验收中两次搜索60秒超时，即使登录检查成功；HTTP诊断可取得国内搜索页。v2.7.0改为等待本次搜索响应和结果状态，避免旧版DOM稳定等待及旧页面结果问题，见[发布说明](https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.7.0)和[搜索实现](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.0/xiaohongshu/search.go)。升级程序按官方release digest校验；升级后的真实HTTPS关键词总结与自主调研已分别验收通过，各取得1篇正文及带出处回答；不将版本升级本身当成采集成功。
+
+
+## 学生评价评论循环
+
+backend/examples/comment_agent_loop.py 运行独立试跑循环。--targets 指定学校全称、导师姓名、原帖 ID 三元组的 JSON 数组，--output-dir 指定状态目录，--private-dir 指向试跑采集器 token 和缓存目录，--env-file 指向既有 DeepSeek 配置。环境变量支持 DEEPSEEK_API_KEY 和 DEEPSEEK_MODEL。
+
+每帖按首次响应顺序选取最多 10 条评论，楼中楼计入同一上限，然后切换帖子。模型依据所选评论判断，父评论用于指向定位。初始响应可能含更多数据，模型输入受 10 条上限约束。循环关闭滚动，记录实际读取范围。
+
+DeepSeek 判断目标归属和亲历依据，程序核对引用是否存在。模型提出检索词时保留学校全称和姓名前缀，执行一次搜索探针并记录候选。累计判断写入私有 JSONL，修正规则从 comment-lessons.json 读取。模型判断保留身份未核实状态。网页工作台接入尚待实现。
