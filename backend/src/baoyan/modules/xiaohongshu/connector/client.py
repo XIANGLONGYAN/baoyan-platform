@@ -333,11 +333,31 @@ class XiaohongshuClient:
                 result["comments"] = [parse_comment(item) for item in items]
                 result["comments_scope"] = "已确认读到一级评论区末尾；回复覆盖情况见 replies_complete。"
                 return result
-            result["comments"] = [
-                {"text": self._safe_text(item.get("content", ""), 1000)}
-                for item in items[:args.comment_limit] if isinstance(item, dict)
-            ]
-            result["comments_scope"] = "仅详情页初始返回的有限评论，未滚动加载；不是完整评论列表。"
+            selected = []
+            limit = min(args.comment_limit, 10)
+            for item in items:
+                if len(selected) >= limit:
+                    break
+                if not isinstance(item, dict):
+                    continue
+                content = item.get("content", "")
+                selected.append({"text": self._safe_text(content, len(content)) if isinstance(content, str) else ""})
+                replies = item.get("subComments") or []
+                if not isinstance(replies, list):
+                    raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "回复列表格式异常。")
+                for reply in replies:
+                    if len(selected) >= limit:
+                        break
+                    if not isinstance(reply, dict):
+                        continue
+                    text = reply.get("content", "")
+                    selected.append({
+                        "text": self._safe_text(text, len(text)) if isinstance(text, str) else "",
+                        "parent_context": self._safe_text(content, len(content)) if isinstance(content, str) else "",
+                    })
+            result["comments"] = selected
+            result["comments_read_count"] = len(selected)
+            result["comments_scope"] = "初始响应顺序的有限评论，每帖最多10条，楼中楼计入上限；未滚动加载。"
         return result
 
     def _safe_text(self, value: Any, limit: int) -> str:

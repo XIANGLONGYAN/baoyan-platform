@@ -492,3 +492,21 @@ async def test_upstream_actionable_failures_are_classified_without_forwarding_te
     result=await connected(text_result(text+' '+AUTH_TOKEN+' '+SOURCE_TOKEN,error=True)).call_tool('xhs_search',{'keyword':'合成'})
     assert result['ok'] is False and result['error']['code']==code
     assert AUTH_TOKEN not in json.dumps(result) and SOURCE_TOKEN not in json.dumps(result)
+
+async def test_comment_limit_clamps_legacy_twenty_and_counts_replies():
+    payload = detail()
+    payload["data"]["comments"]["list"] = [
+        {"content": "parent", "subComments": [{"content": str(i)} for i in range(20)]},
+    ]
+    client = connected(json_result({"feeds": [feed()]}), json_result(payload))
+    ref = await search_ref(client)
+    result = await client.call_tool("xhs_read_note", {
+        "note_ref": ref, "include_comments": True, "comment_limit": 20,
+    })
+    assert result["ok"]
+    comments = result["data"]["comments"]
+    assert len(comments) == 10
+    assert comments[0]["text"] == "parent"
+    assert comments[-1]["text"] == "8"
+    assert comments[-1]["parent_context"] == "parent"
+    assert client._session.calls[-1][1]["load_all_comments"] is False
