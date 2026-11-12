@@ -13,6 +13,20 @@ ASKING=re.compile("导师|评价|避雷|读研|研究生|怎么样|怎么啊|求
 PUBLICITY=re.compile(r"论文|刊物|新闻|招聘|招生|讲座|Nature|JACS|Angew|Nat\.|学术大咖|教师代表发言",re.I)
 REVIEW_SIGNAL=re.compile("评价|避雷|读研|研究生生活|怎么样|怎么啊|带学生|延毕|毕业要求|相处|组内经历|氛围")
 
+def resolve_unique_surname(result, body, name):
+    if not name or name not in body or body.count(name[0])!=1:
+        return result
+    pattern=re.compile("^"+re.escape(name[0])+"(?:老师|教授|博导|不建议|建议)")
+    for item in result.get("items",[]):
+        if (item.get("target_match")=="uncertain" and item.get("label")=="lead"
+            and item.get("review_value") is True and item.get("quote_valid")
+            and pattern.search(item.get("quote",""))):
+            item["target_match"]="confirmed"
+            item["attribution_method"]="unique_surname_in_explicit_note"
+            item["target_basis"]="原帖仅一次出现目标姓氏且点名"+name+"；评论以该姓氏称呼"
+            item["identity_verification"]="context_inference_author_role_unverified"
+    return result
+
 def search_variants(mentor, revisit_gaps=False):
     variants=[("","综合"),("导师评价","综合"),("学生评价","综合"),("导师评价","最多评论")]
     if revisit_gaps:
@@ -124,7 +138,7 @@ def run(limit, revisit_gaps=False):
                         result,usage=core.evaluate(selected,preview,name,school,cfg)
                         report["model_usage"].append({"mentor_id":mid,"note_id":nid,"usage":usage})
                         post["raw_evaluation"]=result;persist(report,path)
-                        result=core.audit(result,selected)
+                        result=resolve_unique_surname(core.audit(result,selected),body,name)
                         post.update(status="evaluated",evaluation=result)
                         proposed=result.get("query_suffix","").strip()[:50]
                         if result.get("next_action")=="search" and proposed and (proposed,"综合") not in variants and len(variants)<6:

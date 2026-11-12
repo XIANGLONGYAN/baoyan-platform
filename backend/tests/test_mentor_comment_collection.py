@@ -41,3 +41,19 @@ def test_search_variants_keep_comment_sort_as_separate_trial():
 def test_gap_followup_uses_existing_post_titles():
     variants = module.search_variants({"sources": [{"title": "请问导师组内氛围"}]}, True)
     assert ("请问导师组内氛围", "综合") in variants
+
+
+def test_unique_surname_attribution_does_not_claim_firsthand_experience():
+    item = {"label": "lead", "review_value": True, "quote_valid": True,
+            "quote": "王不建议", "target_match": "uncertain"}
+    result = module.resolve_unique_surname({"items": [item]}, "王成威，姚雨，陈立锋", "王成威")
+    assert result["items"][0]["target_match"] == "confirmed"
+    assert result["items"][0]["label"] == "lead"
+    assert "unverified" in result["items"][0]["identity_verification"]
+
+
+def test_multiple_same_surname_preserves_uncertainty():
+    item = {"label": "lead", "review_value": True, "quote_valid": True,
+            "quote": "王不建议", "target_match": "uncertain"}
+    result = module.resolve_unique_surname({"items": [item]}, "王成威和王甲", "王成威")
+    assert result["items"][0]["target_match"] == "uncertain"
