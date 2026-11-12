@@ -1,5 +1,5 @@
 """Live comment retrieval and DeepSeek evidence review, with resumable captures."""
-import argparse, json, os, pathlib, time, urllib.request, urllib.error
+import argparse, json, os, pathlib, re, time, urllib.request, urllib.error
 ROOT=pathlib.Path(__file__).resolve().parent
 PRIVATE=pathlib.Path.home()/".local/share/xhs-comment-pilot"
 TARGETS=[
@@ -97,9 +97,21 @@ def main():
     if report.get("policy")!="first10":
         report={"policy":"first10","targets":[],"model_usage":[],"previous_trial":report}
     if not xhs("login/status")["data"].get("is_logged_in"):raise ValueError("XHS_LOGIN_REQUIRED")
-    for school,name,nid in TARGETS:
+    queue=list(TARGETS)
+    queued={(school,name,nid) for school,name,nid in queue}
+    max_posts_per_target=3
+    for school,name,nid in queue:
         row=next((x for x in report["targets"] if x["note_id"]==nid),None)
-        if row and row.get("status")=="complete":continue
+        if row and row.get("status")=="complete":
+            for item in row.get("query_probe",{}).get("results",[]):
+                title=item.get("title","")
+                key=(school,name,item.get("id"))
+                if (key not in queued and key[2] and
+                    (name in title or re.search("导师|求评|评价|避雷",title)) and
+                    sum(q[:2]==(school,name) for q in queue)<max_posts_per_target):
+                    queue.append(key)
+                    queued.add(key)
+            continue
         if not row:
             row=dict(school=school,name=name,note_id=nid,status="pending")
             report["targets"].append(row)
@@ -111,7 +123,8 @@ def main():
             if cache.exists():d=unpack(json.loads(cache.read_text()))
             else:
                 q=school+" "+name
-                notes=xhs("feeds/search",{"keyword":q})["data"]["feeds"]
+                access=PRIVATE/(nid+"-access.json")
+                notes=[json.loads(access.read_text())] if access.exists() else xhs("feeds/search",{"keyword":q})["data"]["feeds"]
                 n=next((n for n in notes if n.get("id")==nid),None)
                 if n is None:
                     row.update(status="target_not_found");save(report);continue
@@ -140,6 +153,17 @@ def main():
                 probe=xhs("feeds/search",{"keyword":query})["data"]["feeds"]
                 row["query_probe"]={"query":query,"reason":result.get("reason"),"results":[
                   {"id":n.get("id"),"title":n.get("noteCard",{}).get("displayTitle","")} for n in probe]}
+                for n in probe:
+                    if n.get("id") and n.get("xsecToken"):
+                        (PRIVATE/(n["id"]+"-access.json")).write_text(json.dumps(n))
+                    title=n.get("noteCard",{}).get("displayTitle","")
+                    key=(school,name,n.get("id"))
+                    if (key not in queued and key[2] and
+                        (name in title or re.search("导师|求评|评价|避雷",title)) and
+                        sum(q[:2]==(school,name) for q in queue)<max_posts_per_target):
+                        queue.append(key)
+                        queued.add(key)
+                row["queue_after_probe"]=[q[2] for q in queue if q[:2]==(school,name)]
                 save(report)
             print(name,"complete",row["read_count"],flush=True)
         except urllib.error.HTTPError as e:
