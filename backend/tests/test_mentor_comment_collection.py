@@ -1,0 +1,24 @@
+import importlib.util
+import sys
+from pathlib import Path
+
+examples = Path(__file__).parents[1] / "examples"
+sys.path.insert(0, str(examples))
+spec = importlib.util.spec_from_file_location("roster_comments", examples / "collect_mentor_comments.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def test_publicity_does_not_pass_due_to_group_word():
+    title = "清华大学刘强课题组招聘博士后"
+    assert module.PUBLICITY.search(title)
+    assert not module.REVIEW_SIGNAL.search(title)
+
+
+def test_review_signal_retained_even_if_mentions_paper():
+    assert module.REVIEW_SIGNAL.search("导师要求论文才能毕业，学生评价")
+
+
+def test_evidence_dedup_preserves_different_posts():
+    assert module.evidence_key("note-a", "review") == module.evidence_key("note-a", "review")
+    assert module.evidence_key("note-a", "review") != module.evidence_key("note-b", "review")
