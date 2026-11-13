@@ -187,3 +187,50 @@ def test_completed_probe_restores_candidate_queue(monkeypatch, run_loop):
     assert calls == [('school', 'A')]
     assert len(report['targets']) == 2
     assert all(row['status'] == 'complete' for row in report['targets'])
+
+
+def test_incomplete_analysis_retries_and_preserves_failed_result(monkeypatch, run_loop):
+    import copy
+    run, calls = run_loop
+    incomplete = {'items': [], 'next_action': 'stop'}
+    complete = {'items': [{'id': 0, 'label': 'other'}], 'next_action': 'stop'}
+    results = iter([incomplete, complete])
+    def evaluate(*args):
+        calls.append('model')
+        return copy.deepcopy(next(results)), {'total_tokens': 7}
+    monkeypatch.setattr(loop, 'evaluate', evaluate)
+    monkeypatch.setattr(loop, 'xhs', lambda route, data=None: {
+        'data': {'is_logged_in': True} if route == 'login/status' else {'feeds': []}})
+    rows = [['school', 'A', 'post']]
+    failed = run(rows)
+    assert failed['targets'][0]['error_detail'] == 'Incomplete model labels'
+    assert failed['total_tokens'] == 7
+    recovered = run(rows)
+    row = recovered['targets'][0]
+    assert row['status'] == 'complete'
+    assert row['analysis_status'] == 'complete'
+    assert row['failed_evaluations'][0]['result'] == incomplete
+    assert row['failed_evaluations'][0]['error'] == 'Incomplete model labels'
+    assert recovered['total_tokens'] == 14
+    assert len(recovered['model_usage']) == 2
+    assert len(calls) == 2
+    run(rows)
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize('valid', [True, False])
+def test_resume_legacy_raw_evaluation_validates_before_reuse(monkeypatch, run_loop, valid):
+    run, calls = run_loop
+    monkeypatch.setattr(loop, 'xhs', lambda route, data=None: {
+        'data': {'is_logged_in': True} if route == 'login/status' else {'feeds': []}})
+    raw = {'items': [{'id': 0, 'label': 'other'}] if valid else [], 'next_action': 'stop'}
+    report = run([['school', 'A', 'post']], {
+        'policy': 'first10', 'model_usage': [{'usage': {'total_tokens': 7}}],
+        'targets': [{'school': 'school', 'name': 'A', 'note_id': 'post',
+            'status': 'failed', 'analysis_status': 'pending', 'raw_evaluation': raw}]})
+    row = report['targets'][0]
+    assert row['status'] == 'complete'
+    assert len(calls) == (0 if valid else 1)
+    assert report['total_tokens'] == (7 if valid else 14)
+    if not valid:
+        assert row['failed_evaluations'][0]['result'] == raw

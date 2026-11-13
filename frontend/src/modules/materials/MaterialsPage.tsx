@@ -125,7 +125,7 @@ export default function MaterialsPage() {
   };
 
   return <div className="materials-page">
-    <div className="welcome-heading"><div><h1>材料工作台</h1><p className="page-description">从真实资料出发，起草、核对，再把可以使用的一版留下来。</p></div></div>
+    <div className="welcome-heading"><div><h1>材料工作台</h1></div></div>
     <div aria-live="polite">{notice && <p className="material-notice" role="status">{notice}</p>}</div>
     {error && <p className="material-error" role="alert">{error}</p>}
     <section className="material-compose" aria-labelledby="compose-title">

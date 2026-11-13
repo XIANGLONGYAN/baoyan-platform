@@ -78,7 +78,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
 export default function ProfilePage() {
   const profile = useQuery({ queryKey: ['account', 'profile'], queryFn: ({ signal }) => getProfile(signal), retry: false, refetchOnWindowFocus: false });
-  return <div className="profile-page"><div className="welcome-heading"><div><h1>个人资料</h1><p className="page-description">记录你的背景与方向，按自己的节奏慢慢完善。</p></div></div>
+  return <div className="profile-page"><div className="welcome-heading"><div><h1>个人资料</h1></div></div>
     {profile.isPending ? <div className="page-loading" role="status">正在读取个人资料…</div> : profile.data ? <ProfileForm profile={profile.data} /> : <div className="account-error" role="alert">{accountError(profile.error)}<button className="button button--secondary" type="button" onClick={() => void profile.refetch()}>重新读取</button></div>}
   </div>;
 }

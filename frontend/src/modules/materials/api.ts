@@ -15,7 +15,11 @@ export const versions = (id: string) => request<MaterialSummary[]>(`/materials/d
 export const version = (id: string, revision: number) => request<Material>(`/materials/documents/${id}/versions/${revision}`);
 export const generate = (payload: GenerateInput) => request<Material>('/materials/generate', { method: 'POST', body: JSON.stringify(payload) });
 export const create = (kind: Kind) => request<Material>('/materials/documents', { method: 'POST', body: JSON.stringify({ kind, title: kinds[kind], body: '' }) });
-export const edit = (id: string, payload: components['schemas']['EditWrite']) => request<Material>(`/materials/documents/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+export const edit = async (id: string, payload: components['schemas']['EditWrite']) => {
+  const saved = await request<Material>(`/materials/documents/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+  window.dispatchEvent(new Event('yanlu:material-saved'));
+  return saved;
+};
 export const remove = (id: string) => request<void>(`/materials/documents/${id}`, { method: 'DELETE' });
 export const removeFile = (id: string) => request<void>(`/materials/files/${id}`, { method: 'DELETE' });
 export const upload = (file: File) => { const body = new FormData(); body.append('file', file); return request<SourceFile>('/materials/files', { method: 'POST', body }); };

@@ -1,5 +1,5 @@
 """Live comment retrieval and DeepSeek evidence review, with resumable captures."""
-import argparse, json, os, pathlib, re, time, urllib.request, urllib.error
+import argparse, copy, json, os, pathlib, re, time, urllib.request, urllib.error
 ROOT=pathlib.Path(__file__).resolve().parent
 PRIVATE=pathlib.Path.home()/".local/share/xhs-comment-pilot"
 TARGETS=[
@@ -85,7 +85,9 @@ def audit(result,threads):
     return result
 def main():
     global ROOT, PRIVATE, TARGETS
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__, epilog=
+        "Rerun with the same output directory to retry failed analyses. "
+        "Invalid cached results and token usage are retained; audited results are reused.")
     parser.add_argument("--output-dir",type=pathlib.Path,default=ROOT)
     parser.add_argument("--private-dir",type=pathlib.Path,default=PRIVATE)
     parser.add_argument("--env-file",type=pathlib.Path,default=ROOT.parents[1]/"baoyan-survey"/".env")
@@ -159,6 +161,13 @@ def main():
                 row.update(read_count=len(threads),selected_comments=threads,
                   scope="initial_first10_including_replies",has_more=cs.get("hasMore"),status="evaluating")
                 save(report)
+                if "raw_evaluation" in row:
+                    try:
+                        audit(copy.deepcopy(row["raw_evaluation"]),threads)
+                    except ValueError as error:
+                        row.setdefault("failed_evaluations",[]).append({
+                            "result":row.pop("raw_evaluation"),"error":str(error)})
+                        save(report)
                 if "raw_evaluation" in row:
                     result=row["raw_evaluation"]
                 else:
