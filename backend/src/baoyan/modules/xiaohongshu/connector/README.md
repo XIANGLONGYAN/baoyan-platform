@@ -158,6 +158,8 @@ backend/examples/comment_agent_loop.py 运行独立试跑循环。--targets 指�
 
 DeepSeek 判断目标归属和亲历依据，程序核对引用是否存在。模型提出检索词时保留学校全称和姓名前缀，执行一次搜索探针并记录候选。累计判断写入私有 JSONL，修正规则从 comment-lessons.json 读取。模型判断保留身份未核实状态。网页工作台接入尚待实现。
 
+分析未通过完整性校验时，使用同一组 `--targets`、`--output-dir` 和 `--private-dir` 参数重新运行 `comment_agent_loop.py` 即可重试分析。续跑先校验缓存结果，失败结果及校验错误保存在状态文件的 `failed_evaluations`，历次模型用量保留在 `model_usage`。已校验成功的分析继续复用，补充搜索失败时继续未完成的搜索步骤。
+
 ### GPT Judge 与人工金标
 
 Windows 本地入口 `py -3 backend/examples/judge_cached_comments.py --configure` 打开 GPT Judge 专用配置窗口，填写 API 地址、`gpt-6.1-sol` 及 Key。配置由 DPAPI 保存到 `%LOCALAPPDATA%/BaoyanAgent/xhs-gpt-judge.dpapi`。Responses 请求通过 developer/user 消息传入规则和样本，思考强度 medium，store=false。该消息形式已用于当前网关的兼容性验证。
