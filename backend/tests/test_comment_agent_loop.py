@@ -54,6 +54,10 @@ def test_search_verification_error_is_classified(monkeypatch, tmp_path):
 def run_loop(monkeypatch, tmp_path):
     import json
     import sys
+    import types
+    monkeypatch.setitem(sys.modules, "model_session_config", types.SimpleNamespace(
+        prompt_config=lambda: {"provider": "OpenAI", "api_key": "synthetic-key",
+                               "model": "test", "base_url": "https://example.test/v1"}))
     output = tmp_path / 'output'
     private = tmp_path / 'private'
     output.mkdir()

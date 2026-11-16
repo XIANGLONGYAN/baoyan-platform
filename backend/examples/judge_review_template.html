@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评论金标与偏好复核</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;background:#f5f6f8;color:#202a35;margin:0;line-height:1.7}
+main{max-width:1100px;margin:32px auto;padding:0 20px 64px}h1{font-size:28px}h2{font-size:20px;margin:0 0 12px}
+section,.panel{background:white;padding:24px;border:1px solid #dce1e8;border-radius:10px;margin:18px 0}
+button,select{font:inherit;padding:8px 14px;border:1px solid #b7c0cd;border-radius:6px;background:white;cursor:pointer}
+button.primary{background:#215dcc;color:white;border-color:#215dcc}button:disabled{opacity:.4;cursor:default}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.muted{color:#586678;font-size:14px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.columns section{margin-top:0}
+blockquote{margin:12px 0;padding:12px 18px;background:#f1f4f9;border-left:3px solid #7898ca;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;box-sizing:border-box;min-height:80px;font:inherit;padding:10px;border:1px solid #b7c0cd;border-radius:6px}
+label{display:inline-block;margin-right:18px}a{color:#215dcc}details{margin:12px 0}pre{white-space:pre-wrap;font-family:inherit}
+.judgment{white-space:pre-wrap;overflow-wrap:anywhere}.notice{color:#815114}#empty{padding:32px;text-align:center}
+@media(max-width:720px){.columns{grid-template-columns:1fr}main{margin-top:16px}section,.panel{padding:18px}}
+</style>
+<main>
+<h1>评论金标与偏好复核</h1>
+<p>阅读原文后选择人工标签，并比较 A、B 两份筛选判断。人工确认的标签用于金标，偏好选择用于校准筛选风格。</p>
+<p id="summary" class="muted"></p>
+<div class="toolbar">
+  <label>查看范围 <select id="filter"><option value="high">GPT 高质量候选</option><option value="disagree">两模型标签分歧</option><option value="borderline">有信息但存在缺口的评论</option><option value="all">全部评论</option></select></label>
+  <button id="reveal">显示模型名称与 GPT 评分</button>
+  <button id="export" class="primary">导出人工复核结果</button>
+</div>
+<p class="muted" id="saved">选择会保存在当前浏览器。完成后请导出 JSON 文件交回，导出的人工标签可导入金标集。</p>
+<div id="empty" hidden>目前没有通过 Judge 的候选，正在继续优化检索。</div>
+<article id="card">
+  <div class="panel">
+    <div class="toolbar"><button id="prev">上一条</button><span id="position"></span><button id="next">下一条</button></div>
+    <h2 id="target"></h2>
+    <p class="muted" id="record"></p>
+    <p id="title"></p>
+    <a id="source" target="_blank" rel="noreferrer">查看原帖</a>
+    <details><summary>原帖正文</summary><pre id="body"></pre></details>
+    <div id="parentBlock"><p class="muted">父评论上下文</p><blockquote id="parent"></blockquote></div>
+    <p>本条评论原文</p><blockquote id="text"></blockquote>
+    <p id="quality" class="notice" hidden></p>
+  </div>
+  <div class="columns">
+    <section><h2 id="aTitle">判断 A</h2><div class="judgment" id="a"></div></section>
+    <section><h2 id="bTitle">判断 B</h2><div class="judgment" id="b"></div></section>
+  </div>
+  <section>
+    <h2>你的选择</h2>
+    <p>哪一份判断更符合你的信息筛选偏好？</p>
+    <div id="preferences" class="toolbar">
+      <label><input type="radio" name="preference" value="A">偏好 A</label>
+      <label><input type="radio" name="preference" value="B">偏好 B</label>
+      <label><input type="radio" name="preference" value="tie">同样合适</label>
+      <label><input type="radio" name="preference" value="neither">都不合适</label>
+    </div>
+    <p><label>人工标签 <select id="gold"><option value="pending">待确认</option><option value="student">保留为明确直接经历</option><option value="lead">保留为待核实线索</option><option value="other">排除</option><option value="uncertain">暂无法判断</option></select></label></p>
+    <p class="muted">直接经历需有明确目标关联和自述接触依据。待核实线索需有具体目标关联及有用内容。排除包括无关或缺乏有效信息的评论。</p>
+    <label for="note">修改理由或偏好说明</label><textarea id="note"></textarea>
+  </section>
+</article>
+</main>
+<script id="data" type="application/json">__REVIEW_DATA__</script>
+<script>
+const dataset = JSON.parse(document.getElementById('data').textContent);
+const storageKey = 'mentor-comment-review-' + dataset.dataset_id;
+const byId = id => document.getElementById(id);
+let decisions = {};
+try { decisions = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) {}
+let index = 0;
+let revealed = false;
+let visible = [];
+const names = {gpt:'GPT-6.1 Sol',deepseek:'DeepSeek-V4 Pro'};
+const labels = {student:'保留为明确直接经历',lead:'保留为待核实线索',other:'排除'};
+const highCount = dataset.rows.filter(row => row.high_quality_candidate).length;
+const disagreements = dataset.rows.filter(row => row.deepseek.label !== row.gpt.label).length;
+const borderlineCount = dataset.rows.filter(row => row.gpt.quality >= 2).length;
+byId('filter').value = 'high';
+function filteredRows() {
+  const filter = byId('filter').value;
+  return dataset.rows.filter(row => {
+    if (filter === 'all') return true;
+    if (filter === 'high') return row.high_quality_candidate;
+    if (filter === 'borderline') return row.gpt.quality >= 2;
+    return row.deepseek.label !== row.gpt.label;
+  });
+}
+function updateSummary() {
+  const goldCount = Object.values(decisions).filter(d => ['student','lead','other'].includes(d.gold_label)).length;
+  const preferenceCount = Object.values(decisions).filter(d => d.preference).length;
+  byId('summary').textContent = `已评估 ${dataset.screened_comments ?? dataset.rows.length} 条，可供人工确认 ${dataset.rows.length} 条。已确认人工标签 ${goldCount} 条，已比较偏好 ${preferenceCount} 条。`;
+}
+function judgmentText(judgment) {
+  const pieces = [labels[judgment.label] || '缺少判断'];
+  if (judgment.target_basis) pieces.push('归属依据\n' + judgment.target_basis);
+  if (judgment.quote) pieces.push('引用\n' + judgment.quote);
+  if (judgment.firsthand_quote) pieces.push('直接经历原话\n' + judgment.firsthand_quote);
+  if (judgment.reason) pieces.push('理由\n' + judgment.reason);
+  return pieces.join('\n\n');
+}
+function render() {
+  visible = filteredRows();
+  index = Math.max(0, Math.min(index, visible.length - 1));
+  byId('card').hidden = visible.length === 0;
+  byId('empty').hidden = visible.length !== 0;
+  updateSummary();
+  if (!visible.length) return;
+  const row = visible[index];
+  const decision = decisions[row.record_id] || {};
+  byId('position').textContent = `${index + 1} / ${visible.length}`;
+  byId('prev').disabled = index === 0;
+  byId('next').disabled = index === visible.length - 1;
+  byId('target').textContent = row.school + ' · ' + row.name;
+  byId('record').textContent = row.record_id;
+  byId('title').textContent = '原帖《' + row.title + '》';
+  byId('source').href = 'https://www.xiaohongshu.com/explore/' + encodeURIComponent(row.note_id);
+  byId('body').textContent = row.body;
+  byId('parentBlock').hidden = !row.parent_context;
+  byId('parent').textContent = row.parent_context;
+  byId('text').textContent = row.texts.join('\n');
+  const order = row.display_order;
+  byId('a').textContent = judgmentText(row[order[0]]);
+  byId('b').textContent = judgmentText(row[order[1]]);
+  byId('aTitle').textContent = revealed ? '判断 A · ' + names[order[0]] : '判断 A';
+  byId('bTitle').textContent = revealed ? '判断 B · ' + names[order[1]] : '判断 B';
+  byId('quality').hidden = !revealed;
+  byId('quality').textContent = `GPT 质量分 ${row.gpt.quality}/5，目标归属 ${row.gpt.target_match}。DeepSeek 判断来源 ${row.deepseek_source}。`;
+  document.querySelectorAll('input[name="preference"]').forEach(input => input.checked = input.value === decision.preference);
+  byId('gold').value = decision.gold_label || 'pending';
+  byId('note').value = decision.note || '';
+}
+function save() {
+  if (!visible.length) return;
+  const row = visible[index];
+  decisions[row.record_id] = {
+    gold_label: byId('gold').value,
+    preference: document.querySelector('input[name="preference"]:checked')?.value || '',
+    note: byId('note').value,
+    model_names_visible: revealed,
+    reviewed_at: new Date().toISOString()
+  };
+  try { localStorage.setItem(storageKey, JSON.stringify(decisions)); }
+  catch (_) { byId('saved').textContent = '浏览器存储不可用，请及时导出复核结果。'; }
+  updateSummary();
+}
+byId('filter').addEventListener('change', () => {index = 0; render();});
+byId('prev').addEventListener('click', () => {index--; render();});
+byId('next').addEventListener('click', () => {index++; render();});
+byId('reveal').addEventListener('click', () => {
+  revealed = !revealed;
+  byId('reveal').textContent = revealed ? '隐藏模型名称与 GPT 评分' : '显示模型名称与 GPT 评分';
+  render();
+});
+byId('gold').addEventListener('change', save);
+byId('note').addEventListener('input', save);
+document.querySelectorAll('input[name="preference"]').forEach(input => input.addEventListener('change', save));
+byId('export').addEventListener('click', () => {
+  const payload = {dataset_id:dataset.dataset_id, decisions, exported_at:new Date().toISOString()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)], {type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '评论人工复核结果.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+render();
+</script>
+</html>

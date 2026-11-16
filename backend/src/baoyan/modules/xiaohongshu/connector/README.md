@@ -152,13 +152,67 @@ python3 scripts/xhs_service.py stop
 
 ## 学生评价评论循环
 
-backend/examples/comment_agent_loop.py 运行独立试跑循环。--targets 指定学校全称、导师姓名、原帖 ID 三元组的 JSON 数组，--output-dir 指定状态目录，--private-dir 指向试跑采集器 token 和缓存目录，--env-file 指向既有 DeepSeek 配置。环境变量支持 DEEPSEEK_API_KEY 和 DEEPSEEK_MODEL。
+backend/examples/comment_agent_loop.py 运行独立试跑循环。--targets 指定学校全称、导师姓名、原帖 ID 三元组的 JSON 数组，--output-dir 指定状态目录，--private-dir 指向试跑采集器 token 和缓存目录。模型使用本机配置窗口及 DPAPI 保存配置。--env-file 仅作为旧命令参数兼容保留。
 
 每帖按首次响应顺序选取最多 10 条评论，楼中楼计入同一上限，然后切换帖子。模型依据所选评论判断，父评论用于指向定位。初始响应可能含更多数据，模型输入受 10 条上限约束。循环关闭滚动，记录实际读取范围。
 
 DeepSeek 判断目标归属和亲历依据，程序核对引用是否存在。模型提出检索词时保留学校全称和姓名前缀，执行一次搜索探针并记录候选。累计判断写入私有 JSONL，修正规则从 comment-lessons.json 读取。模型判断保留身份未核实状态。网页工作台接入尚待实现。
 
+### GPT Judge 与人工金标
+
+Windows 本地入口 `py -3 backend/examples/judge_cached_comments.py --configure` 打开 GPT Judge 专用配置窗口，填写 API 地址、`gpt-6.1-sol` 及 Key。配置由 DPAPI 保存到 `%LOCALAPPDATA%/BaoyanAgent/xhs-gpt-judge.dpapi`。Responses 请求通过 developer/user 消息传入规则和样本，思考强度 medium，store=false。该消息形式已用于当前网关的兼容性验证。
+
+```powershell
+py -3 backend/examples/judge_cached_comments.py --session-dir '\\wsl.localhost\Ubuntu-24.04\home\guo\.local\share\xhs-comment-pilot' --output-dir 'C:\path\to\private\judge-output'
+```
+
+从既有完整采集且评估完成的帖子读取每帖前十条，回复计入上限。Judge 独立评估原始评论，再与 DeepSeek 比较。DeepSeek 比较结果优先使用 `filter-regression.json` 中已完成的修正后判断，其余沿用原批次判断，每条记录保存实际来源。输入及提示词哈希用于恢复检查，已完成帖子可续跑跳过。逐次保存服务商回报模型、用量、失败类型及 HTTP 状态。失败最多尝试两次，认证或余额错误立即留下断点。
+
+Judge 给出归属、0 至 5 的质量分、引用、亲历依据及同帖重复项。高质量候选要求目标归属 confirmed、质量至少 4、标签 student 或 lead、原文引用有效且有归属依据，并排除重复。跨帖仅对同目标的完全相同文本去重，跨帖语义去重待后续验收。
+
+输出包括 `gpt-judge-status.json`、`judge-review-data.json`、`GPT高质量候选人工复核.md` 和 `评论金标与偏好复核.html`。HTML 仅包含通过 Judge 的候选，A/B 顺序按记录稳定打散，默认隐藏模型名。全部判断保存在私有 JSON 中供工程排查。人工标签和偏好在浏览器本地保存，点击导出得到 JSON。确认后的人工标签可通过下列命令进入 `human-gold.json`，偏好进入 `human-preferences.json`，暂无法判断与待确认条目保留在复核文件。
+
+```powershell
+py -3 backend/examples/judge_cached_comments.py --session-dir 'C:\path\to\session' --output-dir 'C:\path\to\private\judge-output' --import-review 'C:\path\to\评论人工复核结果.json'
+```
+
+真实评论、模型结论、复核结果及 Key 配置均放在私有本地目录。人工金标标签表示用户确认的筛选决定，评论中的身份和事实另需来源核实。
+
+### GPT 引导的新帖探索
+
+Windows 本地运行 `py -3 backend/examples/gpt_comment_explorer.py`，自动读取上述 GPT 配置，通过标准输入传给 WSL worker。使用既有独立采集器和账号会话锁，串行访问，接口完成后至少间隔十秒。登录检查有效但搜索安全验证时保存断点，操作者完成同会话验证后重跑。
+
+探索从原始 `state.json` 的首批二十七位导师中，给 GPT 提供学校、院系、研究方向及已发现正文线索，选三位导师并各拟两条查询。每次搜索由 GPT 挑选最多两篇合理关联帖子，单批最多评估八个导师与帖子组合。每帖前十条含回复，保留原呈现顺序。结果保存在私有会话目录 `gpt-exploration/`。
+
+筛选与后续 Judge 使用各自新的 GPT 请求，Judge 只读取原证据。探索候选要求两次均判定目标归属 confirmed、质量至少3分、student或lead、引用有效、有归属依据且非重复。明确归属且包含具体导师信息的转述可以作为待核实线索，亲历依据影响 student 标签和更高评分。原批次4分高质量口径保留在历史报告中，当前探索采用3分有用线索口径。通过项在 status.json 的 accepted 中保存，人工页面仅应接收这些候选。
+
 ## 评论批次采集与续跑
+
+本地批量采集与评估入口为 `py -3 backend/examples/comment_workflow.py`，从仓库根运行。首次配置窗口预填 DeepSeek-V4 Pro，配置用 Windows 当前用户 DPAPI 加密保存在 `%LOCALAPPDATA%/BaoyanAgent/xhs-model-config.dpapi`，后续自动读取。Key 通过子进程标准输入传入 WSL。当前入口使用本机 Ubuntu-24.04、原私有采集目录和 Python 环境。工作清单最多三十篇，包含历史已评估或身份待核的笔记，去重后保存；重复启动沿用原清单。完整清单遍历后，重启会优先评估缓存完整样本并跳过采集缺口。
+
+更换配置运行 `py -3 backend/examples/model_session_config.py`；清除保存配置运行 `py -3 backend/examples/local_model_credentials.py --clear`。DPAPI 配置依赖当前 Windows 用户环境。
+
+每篇按原关键词搜索，找不到时用原帖标题补查一次，完整采集后评估前十条评论（含回复）。采集数据与模型结论分别保存，逐条 JSON 解析失败保留待评估并继续，平台验证与限频暂停采集。DeepSeek 输出预算为 8192，截断与 JSON 解析失败记录结束原因及用量。完整评论读取超时为六百秒，单帖达到上限留作未完成，再继续其他目标。状态与用量在私有目录 `overnight-workflow/status.json`，完整原始数据在 `comment-batch/`。当前清单采集成功不等同模型评估成功。
+
+采集进程使用原会话锁，评估入口等待锁后读取最新状态。需要独立采集时，可在 WSL 执行以下命令；它沿用清单、保存数据并将成功项标为待评估。
+
+```bash
+python backend/examples/comment_workflow.py --worker --collect-only \
+  --session-dir /home/guo/.local/share/xhs-comment-pilot \
+  --roster /mnt/c/Users/13910/Documents/ChatGPT/保研agent/outputs/mentor-xhs/mentor-comment-collection.json
+```
+
+该命令需要已安装后端依赖的 Python 环境。客户请求排队接入可沿用模块已有 Huey 队列，单账号互斥、排队等待、租户隔离和模型吞吐分别验收。本地会话锁测试只覆盖互斥。
+
+连续实测可在已启动隔离采集器的 Linux/WSL 中运行以下命令。使用安装了后端依赖的 Python 环境。每轮使用新的私有采集目录重新读取，默认两轮，每次接口调用完成后间隔至少 10 秒，遇阻立即保存报告并停止。
+
+```bash
+uv run --project backend --extra api --extra model --frozen python \
+  backend/examples/verify_comment_stability.py /path/to/private/targets.json \
+  --session-dir /path/to/private/session --rounds 2
+```
+
+报告和逐轮原始响应保存在会话目录下的 `stability-*/`。2026-11-12 本机实测两轮三帖约 311.77 秒、14 次采集接口调用，两轮各读到 25 条一级评论、55 条回复，回复数量均完整。运行期间未再次要求登录或安全验证。范围为同账号、同三帖、短时连续访问。
 
 在 Linux/WSL 使用前述打过补丁的 v2.7.3 独立采集器，以原私有会话目录启动，复用已授权登录。准备一个私有 JSON 文件，格式为 `[{"query":"学校全称 导师姓名","note_id":"0123456789abcdef01234567"}]`。查询必须能找回指定笔记；找不到时记为待处理，不采集同名笔记。
 
@@ -174,3 +228,21 @@ python3 backend/src/baoyan/modules/xiaohongshu/connector/comment_batch.py \
 遇到登录失效、安全验证、限频或访问限制时停止该批，不循环重试。登录失效或验证由操作者在同一授权浏览器会话处理，限频时暂停采集；恢复后重跑同一命令。数据和会话文件留在私有目录。这个入口独立于旧的每帖十条模型评估流程，不调用模型。
 
 参考：[xiaohongshu-mcp 的会话复用与多端登录说明](https://github.com/xpzouying/xiaohongshu-mcp)；[MediaCrawler 的持久会话、串行调度和请求间隔配置](https://github.com/NanmiCoder/MediaCrawler/blob/main/config/base_config.py)、[请求错误分类](https://github.com/NanmiCoder/MediaCrawler/blob/main/media_platform/xhs/client.py)。
+
+## 查询策略配对实验
+
+Windows 本地运行 `py -3 backend/examples/xhs_query_experiment.py`，使用现有隔离采集器、会话锁和十秒外层间隔。固定 M001、M007、M012 三位导师，交替执行学校简称加姓名、增加院系与求评词两种查询，每条统计前二十个有效帖子卡片。协议和原始响应在私有会话 `query-experiment/`，结果摘要导出到本地 `outputs/mentor-xhs/检索实验/`。恢复时沿用协议并跳过已完成查询，遇验证记录断点。
+
+运行 `py -3 backend/examples/xhs_query_experiment.py --quality` 可在同一搜索结果池追加探索性质量复核。每条查询使用相同规则挑选一帖，按原呈现顺序评估最多十条评论，回复计入上限。先登记选择规则，再读取原文，使用 GPT-6.1 Sol medium 和既有归属筛选规则复核，原帖和相同目标的判断可复用。模型通过项与人工金标状态分别记录，标题含姓名只作为过程代理指标。
+
+报告包括完整配对、独有及共同帖子ID数、包含间隔的查询耗时、验证事件、评论评估条次和去重后的模型通过项。原有探索轨迹的读取复用统计只核算请求数量，耗时收益另行测量。模型Key从 GPT Judge 专用加密配置读取，经标准输入传入 WSL，原始访问引用保留在私有采集目录。
+
+## 固定评测集与回放
+
+`backend/examples/xhs_replay_dataset.py` 提供 build、verify、replay 和 run 四个入口。build 从真实Judge与查询实验报告整理标准输入、模型参考输出、事件依赖及已核验提示词快照，生成 cases.jsonl、events.jsonl、splits.json 和 manifest.json。默认数据保存在仓库外的本地 `outputs/mentor-xhs/评测资产/`。真实评论及模型结果保持私有。
+
+分区按导师和原帖关联分组，当前命名 development 与 regression。历史样本已经参与规则研究，manifest 明确标记 retrospective_regression_partition，新的独立保留样本待采集。模型参考判断与人工标签分开，训练资格保留候选状态。冻结文件校验值或来源证据变化时停止覆盖已有集合。
+
+replay 使用已保存结果检查结构、引用和参考标签一致性。run 指定 prompt-file 后，通过既有 GPT Judge 配置对同一组标准输入重新调用模型。每次保存数据集ID、案例ID、输入哈希、提示词快照、程序哈希、实际模型、输出、用量、耗时和异常。--resume 加原运行ID可沿用已完成预测。--labels 可导入case_id、item_id、label组成的人工标注JSONL，缺少人工标注或正例池时相关质量指标保持未评估。
+
+历史事件的未知时间保留null，已审查输出标明post_audit。访问凭据字段及URL中的访问令牌在导出时清理。完整命令和已完成验证记录见私有评测目录使用说明。

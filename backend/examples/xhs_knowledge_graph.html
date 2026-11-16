@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导师研究方向图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17171c;color:#e5e3ed;font:14px/1.65 Inter,"Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}header{height:72px;padding:14px 24px;border-bottom:1px solid #33323b;display:flex;align-items:center;justify-content:space-between;gap:18px}h1{font-size:20px;margin:0}h2{font-size:21px;margin:0 0 5px}h3{font-size:15px;margin:18px 0 6px}p{margin:7px 0}.muted{color:#a6a1b4;font-size:12px}.shell{display:grid;grid-template-columns:235px minmax(300px,1fr) 360px;height:calc(100vh - 72px)}nav{padding:18px 12px;border-right:1px solid #33323b;overflow:auto}input{width:100%;border:1px solid #45404f;border-radius:6px;padding:9px;background:#24232b;color:#eee;margin-bottom:15px}.group{border:0;background:none;color:#bcb7ca;text-align:left;width:100%;padding:9px 10px;border-radius:6px;display:flex;justify-content:space-between;gap:12px}.group.active,.group:hover{background:#34303e;color:#f1dfff}.count{color:#a99abf}.graph{position:relative;min-height:460px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{position:absolute;top:16px;left:16px;display:flex;gap:6px}.tools button{border:1px solid #48414f;background:#24222c;color:#d9d2e7;border-radius:6px;padding:6px 12px}.legend{position:absolute;bottom:15px;left:18px;color:#aaa3b8;font-size:12px;pointer-events:none}.legend span{margin-right:15px}.dot{display:inline-block;border-radius:50%;width:9px;height:9px;background:#ac8de3;margin-right:5px}.dot.mentor{background:#d1c8e0;width:6px;height:6px}.dot.source{background:#73b9ad}aside{border-left:1px solid #33323b;background:#1e1d24;padding:22px;overflow:auto}.person{border:0;background:#29262f;color:#e0dbe9;border-radius:5px;padding:9px 11px;width:100%;text-align:left;margin:4px 0}.person:hover{background:#3b3147}.person small{color:#aaa1b8;display:block}.tag{display:inline-block;background:#37303f;color:#cfb5ef;border-radius:4px;padding:2px 7px;margin:3px 5px 3px 0;font-size:12px}.direction{white-space:pre-wrap;color:#c7c0d2}a{color:#bfa1ed}details{border-top:1px solid #3b3444;margin-top:12px;padding-top:10px}summary{cursor:pointer}.body,.text{white-space:pre-wrap;overflow-wrap:anywhere}.body{color:#d9d2e4}.comment{margin-top:14px;padding-top:12px;border-top:1px solid #36303e}.reply{margin-left:18px;border-left:2px solid #524261;padding-left:12px}.user{color:#b0a5c0;font-size:12px}.text{margin:5px 0 2px}.source-button{display:block;border:1px solid #48404f;border-radius:6px;background:#28232f;color:#ded4e9;text-align:left;padding:12px;margin:10px 0;width:100%}.source-button:hover{border-color:#b091db}.back{background:none;border:0;color:#bba2db;padding:0;margin-bottom:18px}.empty{color:#a6a1b4;padding:18px 0}#tooltip{position:absolute;display:none;pointer-events:none;background:#332d3d;color:#f1e9ff;border:1px solid #69547e;padding:5px 9px;border-radius:5px;font-size:12px;max-width:260px}@media(max-width:1100px){.shell{grid-template-columns:190px minmax(260px,1fr) 310px}aside{padding:16px}}@media(max-width:820px){header{height:auto;min-height:70px;padding:12px 16px}.shell{display:grid;grid-template-columns:155px minmax(0,1fr);height:auto}nav{grid-row:1/3;max-height:calc(100vh - 70px);position:sticky;top:0}.graph{height:58vh;min-height:380px}aside{grid-column:2;border-top:1px solid #33323b;border-left:0;max-height:none}header .muted{max-width:180px}h1{font-size:17px}}
+</style>
+<header><h1>导师研究方向图谱</h1><div class="muted" id="scope"></div></header>
+<main class="shell">
+<nav aria-label="研究方向"><input id="search" type="search" placeholder="查找导师或方向" aria-label="查找导师或研究方向"><div id="groups"></div></nav>
+<section class="graph" id="graph" aria-label="导师与研究方向关系图">
+<canvas id="canvas" aria-label="可缩放和拖动的导师关系图"></canvas>
+<div class="tools"><button id="fit">适应视图</button><button id="zoom-in" aria-label="放大">＋</button><button id="zoom-out" aria-label="缩小">－</button></div>
+<div class="legend"><span><i class="dot"></i>研究方向</span><span><i class="dot mentor"></i>导师</span><span><i class="dot source"></i>帖子</span></div>
+<div id="tooltip"></div>
+</section>
+<aside id="detail" aria-live="polite"></aside>
+</main>
+<script>
+const data=GRAPH_DATA;
+const taxonomy=new Map(data.taxonomy.map(item=>[item.id,item]));
+const people=new Map(data.mentors.map(item=>[item.id,item]));
+const posts=new Map(data.posts.map(item=>[item.id,item]));
+const canvas=document.getElementById('canvas'),context=canvas.getContext('2d');
+const graph=document.getElementById('graph'),detail=document.getElementById('detail'),tooltip=document.getElementById('tooltip');
+let group=null,selectedMentor=null,selectedPost=null,query='',width=0,height=0,scale=1,offsetX=0,offsetY=0;
+let nodes=[],edges=[],drag=null,hover=null;
+const positions=new Map();
+const colors=['#b29bdf','#86b7bd','#c6aa80','#9bbb94','#bc95a6','#929ec5'];
+data.taxonomy.forEach((category,index)=>{
+  const center={x:(index%4)*380,y:Math.floor(index/4)*350};
+  positions.set('d:'+category.id,center);
+  const members=data.mentors.filter(person=>person.primary===category.id);
+  members.forEach((person,position)=>{
+    const angle=2*Math.PI*position/Math.max(members.length,1)-Math.PI/2;
+    const radius=95+(position%2)*38;
+    positions.set('m:'+person.id,{x:center.x+Math.cos(angle)*radius,y:center.y+Math.sin(angle)*radius});
+  });
+});
+function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
+function button(text,action,className){const node=el('button',text,className);node.type='button';node.onclick=action;return node;}
+function link(text,url){const node=el('a',text);node.href=url;node.target='_blank';node.rel='noopener noreferrer';return node;}
+function matches(person){const terms=(person.name+' '+person.school+' '+person.directions+' '+taxonomy.get(person.primary).name).toLowerCase();return (!group||person.primary===group||person.secondary.includes(group))&&(!query||terms.includes(query.toLowerCase()));}
+function rebuild(){
+  nodes=[];edges=[];
+  data.taxonomy.forEach((category,index)=>nodes.push({id:'d:'+category.id,type:'direction',key:category.id,label:category.name,color:colors[index%colors.length],...positions.get('d:'+category.id)}));
+  data.mentors.forEach(person=>{
+    nodes.push({id:'m:'+person.id,type:'mentor',key:person.id,label:person.name+' · '+person.school,color:colors[data.taxonomy.findIndex(item=>item.id===person.primary)%colors.length],...positions.get('m:'+person.id)});
+    edges.push({from:'d:'+person.primary,to:'m:'+person.id,secondary:false});
+    person.secondary.forEach(key=>edges.push({from:'d:'+key,to:'m:'+person.id,secondary:true}));
+  });
+  if(selectedMentor){
+    const person=people.get(selectedMentor),origin=positions.get('m:'+person.id);
+    person.post_ids.forEach((id,index)=>{
+      nodes.push({id:'p:'+id,type:'source',key:id,label:posts.get(id).title,x:origin.x+235,y:origin.y+(index-(person.post_ids.length-1)/2)*80,color:'#73b9ad'});
+      edges.push({from:'m:'+person.id,to:'p:'+id,secondary:false});
+    });
+  }
+  draw();
+}
+function active(node){
+  if(node.type==='mentor')return matches(people.get(node.key));
+  if(node.type==='direction')return (!group||node.key===group)&&(!query||node.label.toLowerCase().includes(query.toLowerCase())||data.mentors.some(person=>person.primary===node.key&&matches(person)));
+  return true;
+}
+function screen(node){return {x:node.x*scale+offsetX,y:node.y*scale+offsetY};}
+function draw(){
+  context.clearRect(0,0,width,height);
+  const lookup=new Map(nodes.map(node=>[node.id,node]));
+  edges.forEach(edge=>{
+    const first=lookup.get(edge.from),second=lookup.get(edge.to),a=screen(first),b=screen(second);
+    context.globalAlpha=active(first)&&active(second)?(edge.secondary ? 0.13 : 0.32):0.035;
+    context.strokeStyle=second.type==='source'?'#73b9ad':'#9c8ab4';context.lineWidth=1;
+    context.beginPath();context.moveTo(a.x,a.y);context.lineTo(b.x,b.y);context.stroke();
+  });
+  nodes.forEach(node=>{
+    const point=screen(node),chosen=(node.type==='mentor'&&node.key===selectedMentor)||(node.type==='source'&&node.key===selectedPost);
+    context.globalAlpha=active(node)?1:.13;context.fillStyle=node.color;
+    const radius=node.type==='direction'?8:node.type==='source'?6:chosen?6:3.5;
+    context.beginPath();context.arc(point.x,point.y,radius,0,Math.PI*2);context.fill();
+    if(chosen||hover===node.id){context.strokeStyle='#f1e7ff';context.lineWidth=1.5;context.beginPath();context.arc(point.x,point.y,radius+4,0,Math.PI*2);context.stroke();}
+    const showLabel=node.type==='direction'||node.type==='source'||chosen||hover===node.id||(scale>.65&&active(node));
+    if(showLabel){context.font=(node.type==='direction'?'600 12px':'11px')+' Inter, Microsoft YaHei, sans-serif';context.fillStyle=node.type==='direction'?'#e4d6fa':'#d5ccdf';const text=node.type==='mentor'?people.get(node.key).name:node.label;context.fillText(text.length>23?text.slice(0,22)+'…':text,point.x+radius+5,point.y+4);}
+  });
+  context.globalAlpha=1;
+}
+function fit(){
+  const shown=nodes.filter(node=>active(node)&&node.type!=='source');if(!shown.length)return;
+  const minX=Math.min(...shown.map(n=>n.x))-90,maxX=Math.max(...shown.map(n=>n.x))+120,minY=Math.min(...shown.map(n=>n.y))-75,maxY=Math.max(...shown.map(n=>n.y))+75;
+  scale=Math.min(width/(maxX-minX),height/(maxY-minY),2);offsetX=width/2-(minX+maxX)*scale/2;offsetY=height/2-(minY+maxY)*scale/2;draw();
+}
+function resize(){width=graph.clientWidth;height=graph.clientHeight;const ratio=window.devicePixelRatio||1;canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);context.setTransform(ratio,0,0,ratio,0,0);fit();}
+function renderGroups(){
+  const target=document.getElementById('groups');target.replaceChildren();
+  const add=(label,key,count)=>{const node=button('',()=>{group=key;selectedMentor=null;selectedPost=null;renderGroups();renderList();rebuild();fit();},'group'+(group===key?' active':''));node.append(el('span',label),el('span',String(count),'count'));node.setAttribute('aria-pressed',String(group===key));target.append(node);};
+  add('全部导师',null,data.mentors.length);
+  data.taxonomy.forEach(category=>add(category.name,category.id,data.mentors.filter(person=>person.primary===category.id||person.secondary.includes(category.id)).length));
+}
+function renderList(){
+  detail.replaceChildren();
+  detail.append(el('h2',group?taxonomy.get(group).name:'导师目录'));
+  if(group)detail.append(el('p',taxonomy.get(group).description,'muted'));
+  const visible=data.mentors.filter(matches);detail.append(el('p',visible.length+' 位导师','muted'));
+  visible.forEach(person=>{const node=button('',()=>selectMentor(person.id),'person');node.append(el('span',person.name),el('small',person.school));detail.append(node);});
+  if(!visible.length)detail.append(el('p','暂无匹配导师。','empty'));
+}
+function selectMentor(id){
+  selectedMentor=id;selectedPost=null;renderMentor();rebuild();
+  const point=positions.get('m:'+id);scale=1.25;offsetX=width/2-(point.x+90)*scale;offsetY=height/2-point.y*scale;draw();
+}
+function renderMentor(){
+  const person=people.get(selectedMentor);detail.replaceChildren();detail.append(button('← 导师目录',()=>{selectedMentor=null;selectedPost=null;renderList();rebuild();fit();},'back'));
+  detail.append(el('h2',person.name),el('p',person.school));if(person.department)detail.append(el('p',person.department,'muted'));
+  [person.primary,...person.secondary].forEach(key=>detail.append(el('span',taxonomy.get(key).name,'tag')));
+  detail.append(el('h3','研究方向'),el('p',person.directions,'direction'));
+  if(person.official_profile&&/^https?:\/\//.test(person.official_profile))detail.append(link('导师主页 ↗',person.official_profile));
+  detail.append(el('h3','帖子与课题组讨论'));
+  if(!person.post_ids.length)detail.append(el('p',person.status==='complete'?'暂无已收录帖子。':'资料采集中。','empty'));
+  person.post_ids.forEach(id=>detail.append(button(posts.get(id).title,()=>selectPost(id),'source-button')));
+}
+function selectPost(id){
+  selectedPost=id;const post=posts.get(id);detail.replaceChildren();detail.append(button('← '+people.get(selectedMentor).name,()=>{selectedPost=null;renderMentor();draw();},'back'));
+  detail.append(el('h2',post.title),link('打开小红书原帖 ↗',post.url));
+  const body=el('details');body.append(el('summary','帖子内容'),el('div',post.body,'body'));detail.append(body);
+  const comments=post.comments.filter(row=>row.mentor_ids.includes(selectedMentor));
+  const discussion=el('details');discussion.open=true;discussion.append(el('summary','已采集讨论 · '+comments.length+' 条'));
+  const lookup=new Map(comments.map(row=>[row.id,row]));
+  function comment(row,reply){const node=el('div',undefined,'comment'+(reply?' reply':''));node.append(el('div',row.nickname+(row.is_author?' · 楼主':''),'user'),el('div',row.text,'text'));row.categories.forEach(category=>node.append(el('span',category,'tag')));return node;}
+  comments.filter(row=>!row.parent_id||!lookup.has(row.parent_id)).forEach(row=>{discussion.append(comment(row,Boolean(row.parent_id)));comments.filter(reply=>reply.parent_id===row.id).forEach(reply=>discussion.append(comment(reply,true)));});
+  if(!comments.length)discussion.append(el('p','本次未读取到评论。','empty'));
+  detail.append(discussion);draw();
+}
+function hit(event){const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;return [...nodes].reverse().find(node=>{const point=screen(node);return active(node)&&Math.hypot(point.x-x,point.y-y)<12;});}
+canvas.addEventListener('pointerdown',event=>{drag={x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY};canvas.setPointerCapture(event.pointerId);});
+canvas.addEventListener('pointermove',event=>{
+  if(drag){offsetX+=event.clientX-drag.x;offsetY+=event.clientY-drag.y;drag.x=event.clientX;drag.y=event.clientY;draw();return;}
+  const node=hit(event);hover=node?.id??null;canvas.style.cursor=node?'pointer':'grab';tooltip.style.display=node?'block':'none';
+  if(node){tooltip.textContent=node.label;tooltip.style.left=Math.min(event.offsetX+14,width-240)+'px';tooltip.style.top=Math.max(4,event.offsetY-35)+'px';}draw();
+});
+canvas.addEventListener('pointerup',event=>{const clicked=drag&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<5;drag=null;if(!clicked)return;const node=hit(event);if(!node)return;if(node.type==='mentor')selectMentor(node.key);else if(node.type==='source')selectPost(node.key);else{group=node.key;selectedMentor=null;selectedPost=null;renderGroups();renderList();rebuild();fit();}});
+canvas.addEventListener('pointercancel',()=>{drag=null;});canvas.addEventListener('pointerleave',()=>{hover=null;tooltip.style.display='none';draw();});
+function zoom(factor,x=width/2,y=height/2){const next=Math.min(4,Math.max(.15,scale*factor));offsetX=x-(x-offsetX)*next/scale;offsetY=y-(y-offsetY)*next/scale;scale=next;draw();}
+canvas.addEventListener('wheel',event=>{event.preventDefault();zoom(event.deltaY<0?1.12:1/1.12,event.offsetX,event.offsetY);},{passive:false});
+document.getElementById('fit').onclick=fit;document.getElementById('zoom-in').onclick=()=>zoom(1.25);document.getElementById('zoom-out').onclick=()=>zoom(.8);
+document.getElementById('search').addEventListener('input',event=>{query=event.target.value;selectedMentor=null;selectedPost=null;renderList();rebuild();fit();});
+document.getElementById('scope').textContent=data.mentors.length+' 位导师 · '+data.taxonomy.length+' 个方向分组 · 初步分类';
+renderGroups();renderList();rebuild();new ResizeObserver(resize).observe(graph);
+</script>
+</html>

@@ -52,7 +52,8 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
         with httpx.Client(base_url=f"http://127.0.0.1:{api_port}", timeout=1, trust_env=False,
                           headers={"Authorization": "Bearer " + env["XHS_API_KEY"]}) as client:
             def wait_ready():
-                deadline = time.monotonic() + 10
+                # Cold subprocess imports can be slow on mounted workspaces.
+                deadline = time.monotonic() + 30
                 while time.monotonic() < deadline:
                     try:
                         if client.get("/health").status_code == 200:
@@ -67,7 +68,7 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
             task = submitted.json()
             assert task["status"] == "queued"
             worker = launch("baoyan.modules.xiaohongshu.worker")
-            deadline = time.monotonic() + 10
+            deadline = time.monotonic() + 30
             url = f'/api/xhs/tasks/{task["id"]}'
             while time.monotonic() < deadline:
                 task = client.get(url).json()

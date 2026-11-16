@@ -48,7 +48,7 @@ class Collector:
         )
         self.requests += 1
         try:
-            with urlopen(request, timeout=180) as response:
+            with urlopen(request, timeout=600) as response:
                 result = json.load(response)
         except HTTPError as exc:
             try:
@@ -59,7 +59,11 @@ class Collector:
             if exc.code == 401 and "unauthorized" in str(failure).lower():
                 raise Paused("collector_auth_failed") from None
             raise Paused(classify(exc.code, failure)) from None
-        except (URLError, TimeoutError):
+        except TimeoutError:
+            raise Paused("collector_request_timeout") from None
+        except URLError as exc:
+            if isinstance(exc.reason, TimeoutError):
+                raise Paused("collector_request_timeout") from None
             raise Paused("collector_unreachable") from None
         except (ValueError, UnicodeError):
             raise Paused("invalid_response") from None

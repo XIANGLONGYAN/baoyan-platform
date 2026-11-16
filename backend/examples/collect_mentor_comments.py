@@ -52,12 +52,8 @@ def persist(data,path):
     tmp.replace(path)
 
 def config():
-    values={}
-    for line in (ROOT.parents[1]/"baoyan-survey"/".env").read_text(encoding="utf-8-sig").splitlines():
-        if line.startswith(("DEEPSEEK_API_KEY=","DEEPSEEK_MODEL=")):
-            key,value=line.split("=",1)
-            values[key]=value.strip().strip("\"'")
-    return values
+    from model_session_config import prompt_config
+    return prompt_config()
 
 def evidence_key(note_id,text):
     return hashlib.sha256((note_id+"\n"+text).encode()).hexdigest()[:20]

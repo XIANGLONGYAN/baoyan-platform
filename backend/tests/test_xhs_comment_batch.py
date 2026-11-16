@@ -72,3 +72,14 @@ def test_unconfirmed_end_and_missing_replies_are_not_complete():
 ])
 def test_distinguishes_platform_failures(status, body, expected):
     assert classify(status, body) == expected
+
+
+def test_long_read_timeout_is_distinct_from_connection_failure(monkeypatch):
+    from baoyan.modules.xiaohongshu.connector import comment_batch
+    def timeout(request, *, timeout):
+        assert timeout == 600
+        raise TimeoutError()
+    monkeypatch.setattr(comment_batch, "urlopen", timeout)
+    client = comment_batch.Collector(18173, "synthetic", 10)
+    with pytest.raises(Paused, match="collector_request_timeout"):
+        client("feeds/detail", {"feed_id": FIRST})

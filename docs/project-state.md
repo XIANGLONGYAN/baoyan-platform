@@ -239,3 +239,10 @@ var/deployment/outreach-quality-probe.py已上传服务器/var/lib/yanluai/outre
 PR29已发布7df899d6e，run42436097107成功，health匹配。定向call_model格式检查通过，1调用3414成功Token、332字，无审计段落/零附件宣称；但人工复核发现“可接受编程与算法”仍被写成“较为熟悉”，不能称语义已通过。原结果归档outreach-quality-before-capability-guard.json及outreach-quality-format-only-report.json。当前本批4次模型21375成功Token（含首轮失败）。
 
 已写materials/claims.py按方法意向与能力措辞及本人自述做窄范围检查，outreach若命中最多一次模型修正，仍命中拒绝保存并返回MODEL_UNSUPPORTED_CAPABILITY；不宣称全语义审查。新增3项角色/否定/一次修正检查，相关材料/导师/arXiv22项通过。质量探针已加同一检查和失败用量输出；修复head31207ae529ee91b93d5057b8ac5dd3f26b26fc8a已提交PR30并attach，CI run42437051217已成功382项，PR30已合并main403579b7854c741fbce7ea7cefffe67c89381bb0，发布run42437315435进行中（日志outreach-claims-main-publish-watch.log）。下一步等发布及health明确403579b785→只跑run-outreach-quality.py（最多2模型请求，非重做检索），再人工检查正文、同步交付文档与清理临时文件。质量probe.py已更新上传，现运行7df版尚无claims模块，不可提前执行。当前仅保存文档进度。
+
+
+## 2026-11-16小红书回放与方向图谱
+
+100导师混合模型本地实验完成，152篇不同帖子、1015条次采样评论，415次外层调用及1次人工安全验证恢复。另有30导师同输入缓存回放。形成独立研究方向初分与Obsidian双链/Canvas原型，覆盖130位导师。代码、验证口径和入口见[xhs-replay-evaluation.md](xhs-replay-evaluation.md)。真实原文、模型输出、人工候选、配置和运行缓存保存在私有E盘资产目录，人工事实金标待确认。
+
+完整后端491项通过。展示昵称、楼主和父子关系从原始证据恢复；父节点被过滤的4条回复已通过实际HTML脚本的DOM逻辑回归验证。浏览器视觉验收及截图待补。工作流和图谱当前为本地研究工具，网站接口接入另行开发验收。PR #38功能分支补交，等待管理员复审和合入。
