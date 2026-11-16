@@ -273,8 +273,9 @@ def refresh_outputs(root, protocol, state):
     return metrics
 
 
-def run(assets, project, count, defer_pending=False, split_pending_plans=False, hybrid=False, offline_pending=False):
-    root = assets / ("混合模型批量检索" if hybrid else "GPT批量检索")
+def run(assets, project, count, defer_pending=False, split_pending_plans=False, hybrid=False, offline_pending=False,
+        run_dir=None):
+    root = run_dir or assets / ("混合模型批量检索" if hybrid else "GPT批量检索")
     root.mkdir(exist_ok=True)
     protocol_path = root / "实验协议.json"
     if not protocol_path.exists():
@@ -453,5 +454,7 @@ if __name__ == "__main__":
     parser.add_argument("--split-pending-plans", action="store_true")
     parser.add_argument("--hybrid", action="store_true")
     parser.add_argument("--offline-pending", action="store_true")
+    parser.add_argument("--run-dir", type=Path, help="Private cohort directory with its own frozen protocol and progress")
     args = parser.parse_args()
-    run(args.assets, args.project, args.count, args.defer_pending, args.split_pending_plans, args.hybrid, args.offline_pending)
+    run(args.assets, args.project, args.count, args.defer_pending, args.split_pending_plans, args.hybrid,
+        args.offline_pending, args.run_dir)

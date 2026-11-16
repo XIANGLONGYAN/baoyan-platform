@@ -529,9 +529,11 @@ def test_hybrid_comparison_pairs_only_completed_same_evidence(modules, tmp_path)
     assert bulk.compare_judgments(tmp_path)['paired_sources'] == 0
 
 
-def test_offline_resume_preserves_verification_and_skips_uncollected_sources(modules, monkeypatch, tmp_path):
+@pytest.mark.parametrize('custom_run_dir', [False, True])
+def test_offline_resume_preserves_verification_and_skips_uncollected_sources(modules, monkeypatch, tmp_path,
+                                                                         custom_run_dir):
     bulk = modules['xhs_gpt_bulk']
-    root = tmp_path / 'GPT批量检索'
+    root = tmp_path / ('separate-cohort' if custom_run_dir else 'GPT批量检索')
     folder = root / 'batch-01'
     folder.mkdir(parents=True)
     protocol = {'targets': [{'id': 'target'}], 'model': 'gpt-6.1-sol'}
@@ -546,7 +548,7 @@ def test_offline_resume_preserves_verification_and_skips_uncollected_sources(mod
     monkeypatch.setattr(bulk, 'refresh_outputs', lambda *args: {})
     monkeypatch.setattr(bulk, 'invoke', lambda *args: pytest.fail('Uncollected targets must be skipped'))
     monkeypatch.setattr(bulk, 'collect', lambda *args: pytest.fail('Offline resume must not visit XHS'))
-    bulk.run(tmp_path, tmp_path, 1, offline_pending=True)
+    bulk.run(tmp_path, tmp_path, 1, offline_pending=True, run_dir=root if custom_run_dir else None)
     assert bulk.read_json(root / '运行状态.json')['status'] == 'verification_required'
 
 

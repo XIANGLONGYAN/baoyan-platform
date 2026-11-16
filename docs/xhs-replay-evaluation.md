@@ -28,6 +28,8 @@ py -3 backend/examples/xhs_hybrid_replay.py --assets E:/私有资产
 py -3 backend/examples/xhs_knowledge_graph.py --assets E:/私有资产 --project D:/私有项目
 ```
 
+后续独立导师批次可用`--run-dir E:/私有资产/独立批次`指定保存目录，并在该目录预先登记`实验协议.json`。目标数量须与`--count`一致。缓存仍从`--assets`目录读取，原批次可沿各自协议恢复。
+
 图谱入口读取资产目录内GPT批次与混合批次的登记目标、完成状态和已有展示范围。研究方向分类保存在`导师知识图谱/研究方向分类.json`，每位导师有主类、零至两个交叉副类及名录原文依据。方向资料不足的目标列为待补全。该文件属于私有研究数据。
 
 ## 客户展示与内部审查
