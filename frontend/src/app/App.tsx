@@ -1,4 +1,4 @@
-import bumiluImage from '../assets/bumilu.png';
+import bumiluImage from "../assets/bumilu.png";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import {
@@ -14,7 +14,12 @@ import { useCapabilities } from "../modules/xiaohongshu/api";
 import { Dialog } from "../shared/Dialog";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
-import { navigationGroups, currentFeature } from "./navigation";
+import {
+  navigationGroups,
+  currentFeature,
+  sectionFor,
+  navigationPath,
+} from "./navigation";
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
 
@@ -44,14 +49,13 @@ function Brand() {
       <span className="brand-mark">
         <img src={bumiluImage} alt="" />
       </span>
-      <span>
-        研路 AI
-      </span>
+      <span>研路 AI</span>
     </Link>
   );
 }
 
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
+  const location = useLocation();
   return (
     <nav aria-label="主要导航" className="navigation">
       <NavLink to="/" end onClick={onNavigate}>
@@ -62,10 +66,22 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
         <div className="nav-group" key={group.title}>
           <p className="nav-label">{group.title}</p>
           {group.items.map((item) => (
-            <NavLink key={item.path} to={item.path} onClick={onNavigate}>
+            <Link
+              key={item.path}
+              aria-current={
+                navigationPath(location.pathname) === item.path
+                  ? "page"
+                  : undefined
+              }
+              to={item.path}
+              onClick={onNavigate}
+              className={
+                navigationPath(location.pathname) === item.path ? "active" : ""
+              }
+            >
               <item.icon size={17} strokeWidth={1.7} aria-hidden="true" />
               <span>{item.title}</span>
-            </NavLink>
+            </Link>
           ))}
         </div>
       ))}
@@ -143,14 +159,27 @@ function Workbench() {
               <PawPrint size={16} aria-hidden="true" />
               <span>{petHidden ? "唤回不迷鹿" : "不迷鹿"}</span>
             </button>
-            {connection.isError && <div className="connection" role="status">
-              <WifiOff size={16} aria-hidden="true" />
-              <span>连接失败</span>
-              <button onClick={() => connection.refetch()} type="button">重试</button>
-            </div>}
+            {connection.isError && (
+              <div className="connection" role="status">
+                <WifiOff size={16} aria-hidden="true" />
+                <span>连接失败</span>
+                <button onClick={() => connection.refetch()} type="button">
+                  重试
+                </button>
+              </div>
+            )}
           </div>
         </header>
         <main className="main-content" id="main-content" tabIndex={-1}>
+          {sectionFor(location.pathname) && (
+            <nav className="module-sections" aria-label="模块内功能">
+              {sectionFor(location.pathname)!.map((item) => (
+                <NavLink key={item.path} to={item.path}>
+                  {item.title}
+                </NavLink>
+              ))}
+            </nav>
+          )}
           <Suspense
             fallback={
               <div className="page-loading" role="status">
@@ -169,6 +198,18 @@ function Workbench() {
               <Route path="/notices" element={<NoticesPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />
               <Route path="/interview" element={<InterviewPage />} />
+              <Route
+                path="/interview/video"
+                element={
+                  <section className="video-preview">
+                    <h1>视频面试</h1>
+                    <p>视频模拟面试正在准备中。</p>
+                    <Link className="button button--primary" to="/interview">
+                      开始文字面试
+                    </Link>
+                  </section>
+                }
+              />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research" element={<ResearchPage />} />

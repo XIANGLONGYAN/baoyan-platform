@@ -75,7 +75,7 @@ function ResearchForm() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const mode: Mode = params.get('mode') === 'research' ? 'research' : 'collect';
-  const [draft, setDraft] = useState<Draft>(readDraft);
+  const [draft, setDraft] = useState<Draft>(() => { const draft = readDraft(); const query = params.get("q"); return query ? { ...draft, keywords: query.slice(0,200), question: query.slice(0,200), submission: undefined } : draft; });
   const [validation, setValidation] = useState('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const submitRef = useRef(false);
