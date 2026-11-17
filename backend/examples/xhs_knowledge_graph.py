@@ -28,7 +28,10 @@ def wiki(path, label):
 def collect(assets, project, classification):
     people, posts, snapshots = {}, {}, []
     roster = read_json(project / 'state.json')['mentors']
-    for cohort in ('GPT批量检索', '混合模型批量检索'):
+    cohorts = ['GPT批量检索', '混合模型批量检索']
+    if (assets / 'GPT剩余导师批量检索' / '实验协议.json').exists():
+        cohorts.append('GPT剩余导师批量检索')
+    for cohort in cohorts:
         folder = assets / cohort
         protocol, state = read_json(folder / '实验协议.json'), read_json(folder / '运行状态.json')
         snapshots.append({'cohort': cohort, 'state_sha256': digest(state), 'status': state['status']})
@@ -90,7 +93,7 @@ def collect(assets, project, classification):
     for post in posts.values():
         post['comments'] = sorted(post['comments'].values(), key=lambda row: row['source_order'])
         post['note_path'] = '来源/xhs-' + post['id'] + '.md'
-    return {'generated_at': datetime.now(timezone.utc).isoformat(), 'scope': '100 new mentors plus 30 GPT cohort mentors',
+    return {'generated_at': datetime.now(timezone.utc).isoformat(), 'scope': f'{len(people)} mentors across {len(cohorts)} cohorts',
         'classification_status': 'initial_from_existing_direction_metadata', 'snapshots': snapshots,
         'taxonomy': list(taxonomy.values()), 'mentors': list(people.values()), 'posts': list(posts.values())}
 
