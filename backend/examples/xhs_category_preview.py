@@ -137,6 +137,9 @@ def render(posts, results, output, target_profiles=None):
             matched, reason = [], "model_identified_other_source"
         else:
             matched = [row for row in matched if row.get("target_match") != "other"]
+        matched_ids = {row["id"] for row in matched}
+        matched = [dict(row, parent_id=None) if row.get("parent_id") not in matched_ids
+            else row for row in matched]
         audit.append({"key": post.get("key"), "note_id": post["note_id"], "target": post["target"],
             "reason": reason, "accepted_ids": [row["id"] for row in matched],
             "rejected_ids": [row["id"] for row in post["rows"] if row["id"] not in {item["id"] for item in matched}]})

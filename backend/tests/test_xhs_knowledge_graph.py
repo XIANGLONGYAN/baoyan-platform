@@ -116,6 +116,9 @@ def test_preview_displays_reply_when_parent_was_filtered(monkeypatch, tmp_path):
     result = {'status': 'complete', 'batches': [{'output': {'items': [
         {'id': index, 'categories': ['其他讨论'], 'quote': '', 'note': ''} for index in (0, 1)]}}]}
     render([post], [result], tmp_path)
+    displayed = json.loads((tmp_path / '展示数据.json').read_text(encoding='utf-8'))['posts'][0]['rows']
+    assert [row['id'] for row in displayed] == [1]
+    assert displayed[0]['parent_id'] is None
     html = (tmp_path / '导师信息展示.html').read_text(encoding='utf-8')
     script = html.split('<script>', 1)[1].split('</script>', 1)[0]
     harness = "const vm=require('node:vm');const elements={};const sandbox={document:{getElementById:id=>elements[id]??=( {innerHTML:'',textContent:''}),addEventListener:()=>{}}};vm.createContext(sandbox);"
