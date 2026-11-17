@@ -61,6 +61,23 @@ def ranked_cards(cards, name, identity_first=False):
     return [card for _, card in sorted(enumerate(cards), key=rank)]
 
 
+def failure_reason(reason, log_path, log_offset):
+    if reason != "collector_error":
+        return reason
+    with log_path.open("rb") as log:
+        log.seek(log_offset)
+        lines = log.read().decode("utf-8", errors="replace").splitlines()
+    errors = [line for line in lines if 'level=error msg="服务器内部错误: ' in line]
+    if not errors:
+        return reason
+    last_error = errors[-1]
+    if '服务器内部错误: context deadline exceeded, path: /api/v1/' in last_error:
+        return "collector_request_timeout"
+    if '服务器内部错误: navigation failed: net::ERR_NAME_NOT_RESOLVED, path: /api/v1/' in last_error:
+        return "collector_unreachable"
+    return reason
+
+
 def worker(args):
     import fcntl
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -96,6 +113,7 @@ def worker(args):
         environment["LD_LIBRARY_PATH"] = ":".join(str(args.session_dir / name / "usr/lib/x86_64-linux-gnu")
             for name in ("browser-libs", "libs"))
         with (private / "collector.log").open("a") as log:
+            log_offset = log.tell()
             process = subprocess.Popen([str(args.session_dir / "collector"), "-port", "127.0.0.1:18173"],
                 cwd=args.session_dir, env=environment, stdout=log, stderr=subprocess.STDOUT)
             try:
@@ -208,8 +226,12 @@ def worker(args):
                             for row in report["notes"].values())}), flush=True)
                 report["status"] = "search_complete" if args.search_only else "complete"
             except Paused as exc:
-                report["status"] = str(exc)
-                report["events"].append({"at": datetime.now(timezone.utc).isoformat(), "status": str(exc)})
+                reason = failure_reason(str(exc), private / "collector.log", log_offset)
+                report["status"] = reason
+                event = {"at": datetime.now(timezone.utc).isoformat(), "status": reason}
+                if reason != str(exc):
+                    event.update(original_status=str(exc), diagnostic_source="collector_log_current_attempt")
+                report["events"].append(event)
             except (ValueError, KeyError, TypeError) as exc:
                 report.update(status="invalid_response", error_type=type(exc).__name__)
             finally:

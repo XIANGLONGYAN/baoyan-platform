@@ -185,8 +185,20 @@ def collect(folder, search_only):
     if search_only:
         command.append("--search-only")
     with (folder / "采集阶段日志.txt").open("a", encoding="utf-8") as log:
-        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
-    return result.returncode == 0
+        for attempt in range(2):
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+            if result.returncode == 0:
+                return True
+            status_path = folder / "采集状态.json"
+            status = read_json(status_path).get("status") if status_path.exists() else None
+            if attempt or status not in {"collector_request_timeout", "collector_unreachable"}:
+                return False
+            wait = read_json(folder / "采集计划.json").get("gap_seconds", 10)
+            log.write(json.dumps({"event": "transient_collector_retry", "reason": status,
+                "wait_seconds": wait}) + "\n")
+            log.flush()
+            time.sleep(wait)
+    return False
 
 
 def review_html(root, protocol, mapping):

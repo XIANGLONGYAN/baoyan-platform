@@ -32,10 +32,14 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
     for key in ("MODEL_API_BASE", "MODEL_API_KEY", "MODEL_NAME"):
         env.pop(key, None)
     children = []
+    process_logs = {}
 
     def launch(module, *args):
-        process = subprocess.Popen([sys.executable, "-m", module, *args], env=env,
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        output_path = tmp_path / f"process-{len(children)}.log"
+        with output_path.open("w") as output:
+            process = subprocess.Popen([sys.executable, "-m", module, *args], env=env,
+                                       stdout=output, stderr=subprocess.STDOUT)
+        process_logs[process.pid] = output_path
         children.append(process)
         return process
 
@@ -55,13 +59,14 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
                 # Cold subprocess imports can be slow on mounted workspaces.
                 deadline = time.monotonic() + 30
                 while time.monotonic() < deadline:
+                    assert api.poll() is None, process_logs[api.pid].read_text()
                     try:
                         if client.get("/health").status_code == 200:
                             return
                     except httpx.HTTPError:
                         pass
                     time.sleep(0.05)
-                raise AssertionError("local API process did not start")
+                raise AssertionError("local API process did not start\n" + process_logs[api.pid].read_text())
             wait_ready()
             submitted = client.post("/api/xhs/tasks", json={"mode": "collect", "keywords": ["合成测试"]})
             assert submitted.status_code == 202

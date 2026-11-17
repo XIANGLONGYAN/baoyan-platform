@@ -585,3 +585,51 @@ def test_presentation_restores_source_author_and_reply_parent(modules):
     assert rows[2]['source_comment_id'] == 'child'
     fallback = modules['xhs_gpt_bulk'].presentation_rows(payload, {}, {})
     assert [row['parent_id'] for row in fallback] == [None, None, 1, None]
+
+
+@pytest.mark.parametrize(('message', 'expected'), [
+    ('context deadline exceeded', 'collector_request_timeout'),
+    ('navigation failed: net::ERR_NAME_NOT_RESOLVED', 'collector_unreachable'),
+    ('unexpected browser failure', 'collector_error'),
+])
+def test_collector_diagnostic_uses_only_current_attempt(modules, tmp_path, message, expected):
+    worker = modules['xhs_expanded_collect']
+    log = tmp_path / 'collector.log'
+    old = 'level=error msg="服务器内部错误: context deadline exceeded, path: /api/v1/login/status"\n'
+    log.write_bytes(old.encode('utf-8'))
+    offset = log.stat().st_size
+    with log.open('ab') as stream:
+        stream.write(('level=error msg="服务器内部错误: ' + message + ', path: /api/v1/login/status"\n').encode('utf-8'))
+    assert worker.failure_reason('collector_error', log, offset) == expected
+    assert worker.failure_reason('verification_required', log, offset) == 'verification_required'
+    assert worker.failure_reason('collector_error', log, log.stat().st_size) == 'collector_error'
+
+
+@pytest.mark.parametrize(('first_status', 'second_succeeds', 'expected_calls'), [
+    ('collector_request_timeout', True, 2),
+    ('collector_unreachable', True, 2),
+    ('collector_request_timeout', False, 2),
+    ('verification_required', False, 1),
+    ('rate_limited', False, 1),
+    ('collector_error', False, 1),
+])
+def test_collector_retries_transient_failure_once(modules, monkeypatch, tmp_path,
+                                                first_status, second_succeeds, expected_calls):
+    from types import SimpleNamespace
+    comparison = modules['xhs_search_brain_comparison']
+    comparison.atomic_json(tmp_path / '采集计划.json', {'gap_seconds': 12})
+    calls, waits = [], []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        success = len(calls) > 1 and second_succeeds
+        comparison.atomic_json(tmp_path / '采集状态.json',
+            {'status': 'complete' if success else first_status})
+        return SimpleNamespace(returncode=0 if success else 1)
+
+    monkeypatch.setattr(comparison.subprocess, 'run', run)
+    monkeypatch.setattr(comparison.time, 'sleep', waits.append)
+    assert comparison.collect(tmp_path, True) == second_succeeds
+    assert len(calls) == expected_calls
+    assert all('--search-only' in command for command in calls)
+    assert waits == ([12] if expected_calls == 2 else [])
