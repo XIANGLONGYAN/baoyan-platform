@@ -29,8 +29,9 @@ def collect(assets, project, classification):
     people, posts, snapshots = {}, {}, []
     roster = read_json(project / 'state.json')['mentors']
     cohorts = ['GPT批量检索', '混合模型批量检索']
-    if (assets / 'GPT剩余导师批量检索' / '实验协议.json').exists():
-        cohorts.append('GPT剩余导师批量检索')
+    for cohort in ('GPT剩余导师批量检索', 'DeepSeek补充检索'):
+        if (assets / cohort / '实验协议.json').exists():
+            cohorts.append(cohort)
     for cohort in cohorts:
         folder = assets / cohort
         protocol, state = read_json(folder / '实验协议.json'), read_json(folder / '运行状态.json')
@@ -43,7 +44,8 @@ def collect(assets, project, classification):
             batch_name = f'batch-{index // 3 + 1:02d}'
             person = dict(target)
             person.update(status=state['batches'].get(batch_name, {}).get('status', 'pending'),
-                cohort=cohort, post_ids=[], official_profile=roster.get(target['id'], {}).get('official_profile') or '')
+                cohort=cohort, post_ids=people.get(target['id'], {}).get('post_ids', []),
+                official_profile=roster.get(target['id'], {}).get('official_profile') or '')
             people[target['id']] = person
         for displayed in read_json(folder / '展示数据.json')['posts']:
             if displayed['key'] not in cases:

@@ -126,3 +126,20 @@ def test_preview_displays_reply_when_parent_was_filtered(monkeypatch, tmp_path):
     harness += "if(!elements.posts.innerHTML.includes('保留的真实回复仍应显示')||elements.posts.innerHTML.includes('被过滤的父评论'))throw Error('Filtered-parent reply rendering regression');"
     checked = subprocess.run([node], input=harness, text=True, encoding='utf-8', capture_output=True, timeout=30)
     assert checked.returncode == 0, checked.stderr
+
+
+def test_supplement_keeps_previous_mentor_sources(graph_build):
+    from xhs_knowledge_graph import build
+    assets = graph_build.parent
+    folder = assets / 'DeepSeek补充检索'
+    folder.mkdir()
+    baseline = assets / 'GPT批量检索'
+    for name in ('实验协议.json', '运行状态.json'):
+        shutil.copy2(baseline / name, folder / name)
+    (folder / '展示数据.json').write_text(json.dumps({'posts': []}), encoding='utf-8')
+    build(assets, assets.parent / 'project')
+    data = json.loads((graph_build / '图谱数据.json').read_text(encoding='utf-8'))
+    assert len(data['mentors']) == 2
+    mentor = next(person for person in data['mentors'] if person['id'] == 'a')
+    assert mentor['post_ids'] == ['note']
+    assert data['posts'][0]['mentor_ids'] == ['a', 'b']
