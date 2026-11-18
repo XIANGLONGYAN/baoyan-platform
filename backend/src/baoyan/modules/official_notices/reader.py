@@ -14,7 +14,7 @@ import socket
 import ssl
 from urllib.parse import urljoin, urlsplit
 from baoyan.web_sources import NativeWeb, WebError, official_url, now
-from .discovery import inspect_html, inspect_text, pdf_target
+from .discovery import VOID, inspect_html, inspect_text, pdf_target
 
 MAX_BYTES = 2 * 1024 * 1024
 
@@ -32,7 +32,7 @@ class PageText(HTMLParser):
         if attachment and re.search(r'\.pdf(?:[?#]|$)', attachment, re.I):
             self.attachments.append(attachment)
             self.emit('\n[PDF附件]('+attachment+')\n')
-        if tag in ('meta','link','img','input','br','hr','source','wbr','area','base','embed','param','track','col'):
+        if tag in VOID:
             if tag in ('br','hr'): self.emit('\n')
             return
         self.depth += 1
@@ -46,12 +46,20 @@ class PageText(HTMLParser):
             self.anchor = attrs.get('href','')
             if self.anchor:self.emit('[')
 
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        # Void elements never enter the depth stack, even in XHTML syntax.
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
     def emit(self, text):
         if self.skip_depth is not None: return
         self.parts.append(text)
         if self.main_depth is not None: self.main.append(text)
 
     def handle_endtag(self, tag):
+        if tag in VOID:
+            return
         if tag == 'a':
             if self.anchor:self.emit(']('+self.anchor+')')
             self.anchor = None

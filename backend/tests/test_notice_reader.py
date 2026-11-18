@@ -9,6 +9,31 @@ from baoyan.modules.official_notices.schemas import Criteria, Start
 from test_official_notices import setup, Web, model, source
 
 
+@pytest.mark.parametrize('markup', [
+    '<br />', '<img src="seal.png" />', '<hr />',
+    '<br /><img src="seal.png" /><input type="hidden" />',
+    '<span />', '<br></br><img src="seal.png"></img>',
+])
+def test_self_closing_tags_preserve_later_notice_paragraphs(monkeypatch, markup):
+    opening = '合成大学2027年推荐免试研究生招生通知。申请条件与报名材料请认真阅读，所有申请人须核对学院正式要求。请在报名系统填写完整信息并按要求准备所有证明材料。'
+    deadline = '报名截止时间：2026年9月13日17时，请在截止前完成材料提交。'
+    html = ('<html><head><title>合成招生通知</title></head><body>'
+            '<nav>不属于正文的导航</nav><div class="wp_articlecontent">'
+            f'<p>{opening}{markup}申请材料如下。</p>'
+            '<p>请提交成绩单及研究计划。</p>'
+            f'<p>{deadline}</p></div><footer>不属于正文的页脚</footer></body></html>')
+    monkeypatch.setattr(reader, 'download', lambda url, domains: (url, 'text/html', html.encode('utf-8')))
+
+    page = reader.direct_read('https://synthetic.edu.cn/notice', service.DOMAINS)
+
+    assert opening in page['text']
+    assert '请提交成绩单及研究计划。' in page['text']
+    assert deadline in page['text']
+    assert '不属于正文的导航' not in page['text']
+    assert '不属于正文的页脚' not in page['text']
+    assert page['text_truncated'] is False
+
+
 def test_embedded_pdf_is_read_instead_of_cms_menus(monkeypatch):
     from reportlab.pdfgen.canvas import Canvas
     buffer=io.BytesIO();pdf=Canvas(buffer)
