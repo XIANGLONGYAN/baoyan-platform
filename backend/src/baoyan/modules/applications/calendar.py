@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 from .store import canonical
+from .progress import TaskRead
 import hashlib
 
 
@@ -50,6 +51,7 @@ class CalendarEvent(BaseModel):
 class CalendarMonth(BaseModel):
     marks: list[CalendarMark]
     events: list[CalendarEvent]
+    tasks: list[TaskRead] = Field(default_factory=list)
     timezone: str = 'Asia/Shanghai'
 
 
@@ -90,7 +92,9 @@ def create_router(store, owner_dependency):
                 day = local.date()
                 if day.isoformat().startswith(prefix):
                     events.append(CalendarEvent(id=f'{project.id}:{kind}', day=day, title=' · '.join(filter(None, [data.school, data.department, data.program])), kind=kind, project_id=project.id, stage=data.stage, at=local.isoformat()))
-        return CalendarMonth(marks=[public(r) for r in rows], events=sorted(events, key=lambda e: e.at))
+        from .progress import tasks
+        scheduled = [task for task in tasks(store, owner) if task.data.state != 'cancelled' and task.data.due_day and task.data.due_day.isoformat().startswith(prefix)]
+        return CalendarMonth(marks=[public(r) for r in rows], events=sorted(events, key=lambda e: e.at), tasks=scheduled)
 
     @router.post('/marks', response_model=CalendarMark, status_code=201)
     def create(payload: MarkCreate, owner: str = Depends(owner_dependency)):
