@@ -1,4 +1,6 @@
 import asyncio
+import base64
+from io import BytesIO
 from typing import Literal
 from uuid import UUID
 from urllib.parse import quote
@@ -6,9 +8,10 @@ from urllib.parse import quote
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 
-from . import service
+from . import service, packages
 from .documents import MAX_UPLOAD, MIME, export_document, filename, read_document
-from .schemas import Capabilities, KINDS, DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead, GenerateWrite
+from .schemas import (Capabilities, KINDS, DocumentRead, DocumentSummary, DocumentWrite, EditWrite,
+                      FileRead, GenerateWrite, CopyWrite, PackageWrite, PackageRead, PdfPreview)
 from .store import Conflict, GenerationState, MaterialStore
 
 
@@ -20,6 +23,18 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
         if record is None:
             raise HTTPException(404, detail={'code': 'DOCUMENT_NOT_FOUND'})
         return record
+
+    def expansion_error(error):
+        if isinstance(error, Conflict):
+            return HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'})
+        if isinstance(error, GenerationState):
+            status = {'PACKAGE_TOO_LARGE': 413, 'PACKAGE_LIMIT_REACHED': 429}.get(error.code, 409)
+            if error.code.endswith('_NOT_FOUND'):
+                status = 404
+            return HTTPException(status, detail={'code': error.code})
+        if isinstance(error, ValueError) and str(error) == 'PDF_GLYPH_UNSUPPORTED':
+            return HTTPException(422, detail={'code': 'PDF_GLYPH_UNSUPPORTED'})
+        return HTTPException(503, detail={'code': 'PACKAGE_BUILD_FAILED'})
 
     @router.get('/capabilities', response_model=Capabilities)
     def capabilities(owner: str = Depends(owner_dependency)):
@@ -91,6 +106,48 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
     def document(identifier: UUID, owner: str = Depends(owner_dependency)):
         return require_document(owner, identifier)
 
+    @router.post('/documents/{identifier}/copies', response_model=DocumentRead, status_code=201)
+    def copy(identifier: UUID, payload: CopyWrite, owner: str = Depends(owner_dependency)):
+        try:
+            return packages.copy_document(store, owner, identifier, payload)
+        except (Conflict, GenerationState) as error:
+            raise expansion_error(error) from None
+
+    @router.get('/packages', response_model=list[PackageRead])
+    def package_list(owner: str = Depends(owner_dependency)):
+        return packages.list_packages(store, owner)
+
+    @router.post('/packages', response_model=PackageRead, status_code=201)
+    def package_create(payload: PackageWrite, owner: str = Depends(owner_dependency)):
+        try:
+            return packages.build_package(store, owner, payload)
+        except (Conflict, GenerationState, ValueError, OSError) as error:
+            raise expansion_error(error) from None
+
+    @router.get('/packages/{identifier}', response_model=PackageRead)
+    def package_read(identifier: UUID, owner: str = Depends(owner_dependency)):
+        try:
+            return packages.get_package(store, owner, identifier)
+        except GenerationState as error:
+            raise expansion_error(error) from None
+
+    @router.get('/packages/{identifier}/download')
+    def package_download(identifier: UUID, owner: str = Depends(owner_dependency)):
+        try:
+            record, content = packages.get_package(store, owner, identifier, archive=True)
+        except GenerationState as error:
+            raise expansion_error(error) from None
+        return Response(content, media_type='application/zip', headers={
+            'Content-Disposition': "attachment; filename*=UTF-8''" + quote(packages.safe_name(record.title) + '.zip', safe=''),
+            'Cache-Control': 'no-store'})
+
+    @router.delete('/packages/{identifier}', status_code=204)
+    def package_delete(identifier: UUID, owner: str = Depends(owner_dependency)):
+        try:
+            packages.delete_package(store, owner, identifier)
+        except GenerationState as error:
+            raise expansion_error(error) from None
+
     @router.patch('/documents/{identifier}', response_model=DocumentRead)
     def edit(identifier: UUID, payload: EditWrite, owner: str = Depends(owner_dependency)):
         try:
@@ -114,6 +171,31 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
     @router.get('/documents/{identifier}/versions/{revision}', response_model=DocumentRead)
     def version(identifier: UUID, revision: int, owner: str = Depends(owner_dependency)):
         return require_document(owner, identifier, revision)
+
+    @router.get('/documents/{identifier}/preview', response_model=PdfPreview)
+    def preview(identifier: UUID, revision: int = Query(ge=1), page: int = Query(1, ge=1, le=80),
+                owner: str = Depends(owner_dependency)):
+        record = require_document(owner, identifier, revision)
+        from pypdf import PdfReader
+        from ..reading.images import pdf_page, encode
+        try:
+            content, _ = export_document(record, 'pdf')
+            page_count = len(PdfReader(BytesIO(content)).pages)
+            if page_count > 80:
+                raise HTTPException(422, detail={'code': 'PREVIEW_TOO_MANY_PAGES'})
+            if page > page_count:
+                raise HTTPException(422, detail={'code': 'PREVIEW_PAGE_RANGE'})
+            image = pdf_page(content, page)
+            try:
+                encoded = base64.b64encode(encode(image, 85)).decode('ascii')
+            finally:
+                image.close()
+        except ValueError as error:
+            if str(error) == 'PDF_GLYPH_UNSUPPORTED':
+                raise HTTPException(422, detail={'code': 'PDF_GLYPH_UNSUPPORTED'}) from None
+            raise HTTPException(422, detail={'code': 'PREVIEW_UNAVAILABLE'}) from None
+        return PdfPreview(document_id=record.id, revision=record.revision, page=page,
+                          page_count=page_count, image='data:image/jpeg;base64,' + encoded)
 
     @router.get('/documents/{identifier}/export/{format}')
     def export(identifier: UUID, format: Literal['md', 'txt', 'docx', 'pdf', 'pptx'],
