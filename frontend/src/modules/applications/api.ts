@@ -7,6 +7,7 @@ export type Contact = components['schemas']['Contact'];
 export type Offer = components['schemas']['Offer'];
 export type Reminder = components['schemas']['Reminder'];
 export type Version = components['schemas']['Version'];
+export const readiness = (id: string, revision: number) => request<components['schemas']['ReadinessReport']>(`/applications/projects/${id}/readiness?revision=${revision}`);
 export type CalendarMark = components['schemas']['CalendarMark'];
 export type MarkWrite = Omit<components['schemas']['MarkCreate'], 'request_id'>;
 export const calendarMonth = (year: number, month: number) => request<components['schemas']['CalendarMonth']>(`/applications/calendar?year=${year}&month=${month}`);

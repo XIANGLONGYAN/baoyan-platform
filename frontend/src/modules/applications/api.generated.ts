@@ -105,6 +105,23 @@ export interface paths {
         patch: operations["edit_web_api_applications_projects__identifier__patch"];
         trace?: never;
     };
+    "/web-api/applications/projects/{identifier}/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Report */
+        get: operations["report_web_api_applications_projects__identifier__readiness_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/applications/projects/{identifier}/versions": {
         parameters: {
             query?: never;
@@ -539,6 +556,70 @@ export interface components {
             /** Updated At */
             updated_at: string;
         };
+        /** ReadinessItem */
+        ReadinessItem: {
+            /**
+             * Availability
+             * @enum {string}
+             */
+            availability: "available" | "unlinked" | "unavailable" | "unversioned";
+            /** Done */
+            done: boolean;
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /** Material Id */
+            material_id: string | null;
+            /** Material Revision */
+            material_revision: number | null;
+            /** Material Title */
+            material_title: string | null;
+            /** Notes */
+            notes: string[];
+            /** Title */
+            title: string;
+        };
+        /** ReadinessReport */
+        ReadinessReport: {
+            /** Checked At */
+            checked_at: string;
+            /** Items */
+            items: components["schemas"]["ReadinessItem"][];
+            /** Markdown */
+            markdown: string;
+            /** Notes */
+            notes: string[];
+            project: components["schemas"]["ProjectRead"];
+            /** Times */
+            times: components["schemas"]["ReadinessTime"][];
+            /**
+             * Timezone
+             * @default Asia/Shanghai
+             * @constant
+             */
+            timezone: "Asia/Shanghai";
+        };
+        /** ReadinessTime */
+        ReadinessTime: {
+            /** At */
+            at: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "application" | "interview" | "follow_up" | "offer";
+            /** Label */
+            label: string;
+            /** Note */
+            note: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "unknown" | "past" | "upcoming";
+        };
         /** Reminder */
         Reminder: {
             /** Dismissed */
@@ -903,6 +984,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_web_api_applications_projects__identifier__readiness_get: {
+        parameters: {
+            query?: {
+                revision?: number | null;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadinessReport"];
                 };
             };
             /** @description Validation Error */

@@ -70,3 +70,17 @@
 
 .application-main { scroll-margin-top: 20px; }
 .application-main:focus:not(:focus-visible) { outline: none; }
+
+.application-project-tabs { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 18px; }
+.application-project-tabs a { padding: 8px 0; text-underline-offset: 6px; }
+.application-project-tabs a[aria-current] { font-weight: 600; color: var(--ink); }
+.application-readiness { padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.application-readiness h3 { margin-top: 30px; font-size: 16px; }
+.application-readiness p, .application-readiness li { overflow-wrap: anywhere; }
+.application-check-notes { padding-left: 22px; color: var(--muted); }
+.application-check-items { list-style: none; padding: 0; }
+.application-check-items > li { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.application-check-items > li > span, .application-check-items small { display: block; font-size: 14px; color: var(--muted); }
+.application-check-items p { margin: 6px 0; }
+.application-check-items ul { padding-left: 20px; }
+@media (max-width: 760px) { .application-readiness { padding: 18px; } }

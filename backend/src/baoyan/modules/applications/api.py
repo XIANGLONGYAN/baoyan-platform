@@ -10,6 +10,8 @@ def create_router(store, profiles, materials, owner_dependency):
     router = APIRouter(prefix='/web-api/applications', tags=['applications'])
     from .calendar import create_router as calendar_router
     router.include_router(calendar_router(store, owner_dependency), prefix='')
+    from .readiness import create_router as readiness_router
+    router.include_router(readiness_router(store, materials, owner_dependency))
 
     def require(owner, identifier, revision=None):
         record = store.read(owner, identifier, revision)
