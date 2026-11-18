@@ -263,3 +263,7 @@ var/deployment/outreach-quality-probe.py已上传服务器/var/lib/yanluai/outre
 PR29已发布7df899d6e，run42436097107成功，health匹配。定向call_model格式检查通过，1调用3414成功Token、332字，无审计段落/零附件宣称；但人工复核发现“可接受编程与算法”仍被写成“较为熟悉”，不能称语义已通过。原结果归档outreach-quality-before-capability-guard.json及outreach-quality-format-only-report.json。当前本批4次模型21375成功Token（含首轮失败）。
 
 已写materials/claims.py按方法意向与能力措辞及本人自述做窄范围检查，outreach若命中最多一次模型修正，仍命中拒绝保存并返回MODEL_UNSUPPORTED_CAPABILITY；不宣称全语义审查。新增3项角色/否定/一次修正检查，相关材料/导师/arXiv22项通过。质量探针已加同一检查和失败用量输出；修复head31207ae529ee91b93d5057b8ac5dd3f26b26fc8a已提交PR30并attach，CI run42437051217已成功382项，PR30已合并main403579b7854c741fbce7ea7cefffe67c89381bb0，发布run42437315435进行中（日志outreach-claims-main-publish-watch.log）。下一步等发布及health明确403579b785→只跑run-outreach-quality.py（最多2模型请求，非重做检索），再人工检查正文、同步交付文档与清理临时文件。质量probe.py已更新上传，现运行7df版尚无claims模块，不可提前执行。当前仅保存文档进度。
+
+## 微信与 QQ 订阅后端待审核
+
+独立 stdio MCP 提供个人订阅、微信内容导入与增量收件箱查询。QQ 签名回调按群授权生成提醒。专项测试覆盖本地 MCP 会话、公众号 HTML 样例与签名模拟事件、群授权撤销、心跳和并发重复投递；CI 显式安装消息来源依赖。真实平台联调待完成。入口见 [模块说明](../backend/src/baoyan/modules/message_sources/README.md)。
