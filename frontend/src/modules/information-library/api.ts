@@ -1,0 +1,48 @@
+import { useQuery } from '@tanstack/react-query';
+import { ApiError, request } from '../../shared/http';
+import type { components } from './api.generated';
+
+export type Capture = components['schemas']['Capture'];
+export type Entry = components['schemas']['Entry'];
+export type Item = components['schemas']['Item'];
+export type Page = components['schemas']['Page'];
+export type SourcePage = components['schemas']['SourcePage'];
+export type Summary = components['schemas']['Summary'];
+export type Summarize = components['schemas']['Summarize'];
+export const key = ['information-library'] as const;
+export const sourceKey = (source: Capture) => source.kind === 'xhs' ? `xhs:${source.note_id}` : `notice:${source.notice_id}:v${source.source_revision}`;
+export const savedKey = (source: Capture) => [...key, 'saved', sourceKey(source)];
+export const useSaved = (source: Capture) => useQuery({ queryKey: savedKey(source), queryFn: ({ signal }) => request<Entry | null>(`/information-library/saved?${new URLSearchParams({ key: sourceKey(source) })}`, { signal }) });
+export const capture = (body: Capture) => request<Item>('/information-library/items', { method: 'POST', body: JSON.stringify(body) });
+export const edit = (entry: Entry, change: Partial<Pick<Entry, 'tags' | 'note' | 'active'>>) => request<Item>(`/information-library/items/${entry.id}`, {
+  method: 'PATCH', body: JSON.stringify({ expected_revision: entry.revision, tags: entry.tags, note: entry.note, active: entry.active, ...change }),
+});
+export const item = (id: string, signal?: AbortSignal) => request<Item>(`/information-library/items/${encodeURIComponent(id)}`, { signal });
+export function message(error: unknown) {
+  if (typeof error === 'string') error = new ApiError(error, 409);
+  if (error instanceof ApiError) {
+    const messages: Record<string, string> = {
+      LIBRARY_REVISION_CONFLICT: '这条收藏已在其他页面修改。请重新载入最新版本，再保存你的修改。',
+      LIBRARY_SOURCE_NOT_FOUND: '原来源不存在或不属于当前账号，请返回原调研记录核对。',
+      LIBRARY_SOURCE_UNREAD: '这份资料还没有可收藏的正文，请先完成读取。',
+      LIBRARY_LIMIT_REACHED: '信息库已达2000条保存上限。现有收藏仍可查看和编辑。',
+      LIBRARY_ITEM_NOT_FOUND: '当前账号没有这条收藏，请返回列表。',
+      LIBRARY_SELECTION_CHANGED: '部分选择已取消收藏或正文版本已变，请重新选择。',
+      LIBRARY_SUMMARY_INPUT_LIMIT: '所选正文合计超过40000字，请减少来源后再整理。',
+      LIBRARY_REQUEST_CONFLICT: '这个请求编号对应其他整理内容，请返回整理记录核对。',
+      LIBRARY_SUMMARY_LIMIT: '整理记录或进行中的整理已达上限，请先查看已有记录。',
+      LIBRARY_INVALID_CITATION: '整理引用未能对应所选原文，结果没有发布。固定输入仍保留，可先核对来源。',
+      LIBRARY_SUMMARY_INTERRUPTED: '整理请求已中断。原输入保留；重新提交同一请求不会重复调用模型。',
+      LIBRARY_SUMMARY_FAILED: '整理未完成，原输入保留。请检查后再明确新建一次整理。',
+      LIBRARY_EXPORT_REMOVED: '这份整理已导出过，但材料后来被删除，系统不会自动重建。',
+      MODEL_NOT_CONFIGURED: '智能整理尚未配置。收藏与检索仍可使用。',
+      MODEL_UNAVAILABLE: '模型暂时不可用，原输入保留；本次没有自动重试。',
+      MODEL_QUOTA: '模型额度或频率受限，请联系管理员。',
+      MODEL_INVALID_RESULT: '模型没有返回完整有效的整理，原输入保留。',
+    };
+    if (messages[error.code]) return messages[error.code];
+    if (error.status === 401) return '登录已过期，请重新登录。';
+    if (error.status === 422) return '请检查标签数量、文字长度和筛选条件。';
+  }
+  return '暂时无法完成操作，请重试。已有资料会保留。';
+}
