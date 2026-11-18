@@ -12,7 +12,7 @@
 ## 复用
 
 - `service.py`复用`baoyan.web_sources.NativeWeb`的现有DeepSeek Search/Fetch与`model_api.json_completion`，无Tavily或新Key。
-- 参考已收集MIT项目`skills/upstream/baoyan-mail-skills/skills/baoyan-outreach/SKILL.md`中近三年成果、身份核对、元数据/摘要/全文区别和逐封审阅的方法；没有自动安装或执行上游Skill，也未复制竞品私有代码。初版允许邮箱未知时先准备草稿，不提供发送器。
+- 参考已收集Apache-2.0项目`skills/upstream/baoyan-mail-skills/skills/baoyan-outreach/SKILL.md`中近三年成果、身份核对、元数据/摘要/全文区别和逐封审阅的方法；没有自动安装或执行上游Skill，也未复制竞品私有代码。初版允许邮箱未知时先准备草稿，不提供发送器。
 - 草稿直接调用现有`materials.service.generate`，新增可选`extra_evidence`及`mentor_context`，旧材料请求不变；导师/论文单独标`mentor_research`，不是本人经历。模型结果需引用提供的个人事实和至少一条论文依据，但编号存在检查不保证每句语义正确。
 - 申请数据沿用`ApplicationStore`版本和请求机制，共用`applications.service.bind_context`的画像/材料归属及版本规则。跨库导入保存冻结请求与回执，避免重试重复追加、重启丢失已创建项目或覆盖他人修改。
 - 复用现有Huey持久队列与worker；原公告周期任务保留。没有新增后台服务、Agent运行框架或部署平台。

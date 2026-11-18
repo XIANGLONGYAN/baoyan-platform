@@ -78,6 +78,15 @@ from baoyan.modules.applications.store import ApplicationStore
 app = FastAPI()
 app.include_router(create_router(OutreachStore(Path('unused.sqlite3')), DiscoveryStore(Path('unused-discovery.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), MaterialStore(Path('unused')), ApplicationStore(Path('unused-application.sqlite3')), lambda: 'schema-only', lambda _: None))
 print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'mentor-intents': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.mentor_matching.intents.api import create_router
+from baoyan.modules.mentor_matching.intents.store import IntentStore
+app = FastAPI()
+app.include_router(create_router(IntentStore(Path('unused.sqlite3')), None, None, None, None, lambda: 'schema-only', lambda _: None))
+print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'mentor-discovery': `
 import json
 from pathlib import Path

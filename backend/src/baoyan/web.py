@@ -41,6 +41,8 @@ from baoyan.modules.applications.api import create_router as create_applications
 from baoyan.modules.interview.store import InterviewStore
 from baoyan.modules.interview.api import create_router as create_interview_router
 from baoyan.modules.mentor_matching.discovery import DiscoveryStore
+from baoyan.modules.mentor_matching.intents.store import IntentStore
+from baoyan.modules.mentor_matching.intents.api import create_router as create_intent_router
 from baoyan.modules.mentor_matching.discovery_api import create_router as create_discovery_router
 from baoyan.modules.mentor_matching.outreach.store import OutreachStore
 from baoyan.modules.mentor_matching.outreach.api import create_router as create_outreach_router
@@ -322,6 +324,7 @@ def create_web_app(
             queue.revision_enqueue(identifier)
     revisions = RevisionStore(settings.data_dir / 'material-revisions.sqlite3')
     outreach = OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3')
+    intents = IntentStore(settings.data_dir / 'mentor-intents.sqlite3')
     reading = ReadingStore(settings.data_dir / 'reading')
     notices = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
     applications = ApplicationStore(settings.data_dir / 'applications.sqlite3')
@@ -343,6 +346,7 @@ def create_web_app(
             notices.init()
             reading.init()
             outreach.init()
+            intents.init()
             revisions.init()
             yield
         finally:
@@ -359,6 +363,7 @@ def create_web_app(
     app.state.notices = notices
     app.state.reading = reading
     app.state.outreach = outreach
+    app.state.intents = intents
     app.state.revisions = revisions
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
@@ -376,6 +381,7 @@ def create_web_app(
     app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
     app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
+    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
@@ -418,6 +424,7 @@ def create_web_app(
     @app.get("/reading", include_in_schema=False)
     @app.get("/interview", include_in_schema=False)
     @app.get("/resume-review", include_in_schema=False)
+    @app.get("/mentor-intents", include_in_schema=False)
     @app.get("/mentor-outreach", include_in_schema=False)
     @app.get("/mentor-discovery", include_in_schema=False)
     @app.get("/login", include_in_schema=False)

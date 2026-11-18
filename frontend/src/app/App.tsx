@@ -29,6 +29,7 @@ const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
+const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
 const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
 const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
 const OutreachPage = lazy(
@@ -208,6 +209,7 @@ function Workbench() {
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/application-profile" element={<IntakePage />} />
+              <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-matching" element={<MentorPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
