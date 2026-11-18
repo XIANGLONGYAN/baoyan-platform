@@ -29,6 +29,7 @@ class Capture(Input):
 
 
 class Snapshot(Input):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=False)
     kind: Kind
     key: str
     title: str

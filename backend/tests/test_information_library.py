@@ -79,6 +79,26 @@ def test_unread_source_cannot_be_frozen_or_claimed_as_evidence(web):
     assert client.get(BASE+'/sources', headers=HEADERS).json()['total'] == 0
 
 
+def test_snapshot_keeps_exact_whitespace_and_hash_of_stored_data(web):
+    import hashlib
+    from baoyan.modules.xiaohongshu.library.store import dump
+    client, *_ = web
+    text = '\n  合成原文，保留空格。  \n'
+    payload = seed(web, text=text)
+    original = web[1].get(payload['task_id']).result.sources[0].text
+    item = client.post(BASE+'/items', json=payload, headers=HEADERS).json()
+    snapshot = item['snapshot']
+    # The legacy SourceRecord normalizes whitespace itself. Capture must preserve
+    # that exposed source exactly, not assume an unnormalized input was stored.
+    assert snapshot['text'] == original
+    digest = snapshot.pop('sha256')
+    assert digest == hashlib.sha256(dump(snapshot).encode()).hexdigest()
+    official = web[0].app.state.notices
+    record, _ = official.upsert(web[-1]['id'], source('\n  '+TEXT+'  \n'), data(), [], None)
+    saved = client.post(BASE+'/items', json={'kind':'notice','notice_id':record['id'],'source_revision':1}, headers=HEADERS).json()
+    assert saved['snapshot']['text'] == '\n  '+TEXT+'  \n'
+
+
 def test_notice_capture_freezes_requested_version_without_changing_read_state(web):
     client, _, _, _, _, user = web
     notices = client.app.state.notices

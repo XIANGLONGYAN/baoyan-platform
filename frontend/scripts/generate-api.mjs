@@ -6,7 +6,15 @@ import openapiTS, { astToString } from 'openapi-typescript';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const python = process.env.BAOYAN_PYTHON || path.join(root, process.platform === 'win32' ? 'backend/.venv/Scripts/python.exe' : 'backend/.venv/bin/python');
-const sources = { 'information-library': `
+const sources = { 'information-messages': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.message_sources.api import create_router
+app = FastAPI()
+app.include_router(create_router(Path('unused.sqlite3'), lambda: 'schema-only'))
+print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'information-library': `
 import json
 from pathlib import Path
 from fastapi import FastAPI

@@ -1,0 +1,97 @@
+"""Cookie identity bridge preserves independent MCP and revocable group scope."""
+import json
+from contextlib import contextmanager
+
+from test_web import HEADERS, signup, web
+from baoyan.modules.message_sources.inbox import database, deliver
+
+BASE = '/web-api/information-messages'
+
+
+def test_cookie_identity_text_subscription_and_reads_survive_relogin(web, monkeypatch):
+    client, _, _, _, accounts, user = web
+    monkeypatch.setenv('BAOYAN_MESSAGE_USER','unrelated-stdio-owner')
+    assert client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['夏令营','报名']}).status_code == 200
+    # Not all keywords match. No alert and no automatic retrospective matching.
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'夏令营消息'}).json()['created'] == 0
+    body={'text':'【合成转入】夏令营报名截至六月，请本人核对。'}
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json=body).json()['created'] == 1
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json=body).json()['created'] == 0
+    alerts=client.get(BASE+'/alerts',headers=HEADERS).json()
+    assert alerts['unread']==1 and alerts['total']==1
+    identifier=alerts['items'][0]['id']
+    assert client.post(BASE+f'/alerts/{identifier}/read',headers=HEADERS).status_code==204
+    first_read=client.get(BASE+'/alerts',headers=HEADERS).json()['items'][0]['read_at']
+    assert client.post(BASE+f'/alerts/{identifier}/read',headers=HEADERS).status_code==204
+    assert client.get(BASE+'/alerts?unread_only=true',headers=HEADERS).json()['total']==0
+    assert client.get(BASE+'/alerts',headers=HEADERS).json()['items'][0]['read_at']==first_read
+    import os
+    assert os.environ['BAOYAN_MESSAGE_USER']=='unrelated-stdio-owner'
+    client.post('/web-api/auth/logout',headers=HEADERS)
+    assert client.get(BASE+'/alerts',headers=HEADERS).status_code==401
+    signup(client,accounts,'message-other@example.com')
+    assert client.get(BASE+'/alerts',headers=HEADERS).json()['total']==0
+    assert client.post(BASE+f'/alerts/{identifier}/read',headers=HEADERS).status_code==404
+    assert client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['报名'],'owner':user['id']}).status_code==422
+
+
+def test_group_revocation_hides_old_alerts_and_matches_original_inbox(web, monkeypatch):
+    client,_,_,_,_,user=web
+    path=client.app.state.message_path
+    monkeypatch.setenv('BAOYAN_QQ_GROUPS',json.dumps({user['id']:['sandbox-g']}))
+    assert client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'qq:sandbox-g','keywords':['招生']}).status_code==200
+    # Existing QQ callback and stdio use the same configured private path.
+    monkeypatch.setenv('BAOYAN_MESSAGE_DB',str(path))
+    deliver('qq:sandbox-g','event-one','合成招生消息')
+    assert client.get(BASE+'/alerts',headers=HEADERS).json()['total']==1
+    identifier=client.get(BASE+'/alerts',headers=HEADERS).json()['items'][0]['id']
+    monkeypatch.setenv('BAOYAN_QQ_GROUPS','{}')
+    assert client.get(BASE+'/alerts',headers=HEADERS).json()['total']==0
+    assert client.post(BASE+f'/alerts/{identifier}/read',headers=HEADERS).status_code==404
+    assert client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'qq:sandbox-g','keywords':['招生']}).status_code==422
+    with database(path) as db:
+        assert db.execute('SELECT count(*) FROM alerts').fetchone()[0]==1
+
+
+def test_article_bridge_matches_own_subscription_and_rejects_other_hosts(web,monkeypatch):
+    client,*_=web
+    from baoyan.modules.message_sources import wechat
+    from httpx2 import Request,Response
+    calls=[]
+    @contextmanager
+    def fetch(method,url,**options):
+        calls.append(url)
+        assert not options['follow_redirects'] and options['trust_env'] is False
+        yield Response(200,request=Request(method,url),content='<h1 id="activity-name">合成招生</h1><div id="js_content">报名截止六月。<script>不执行</script></div>'.encode())
+    monkeypatch.setattr(wechat.httpx2,'stream',fetch)
+    client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['招生','报名']})
+    bad=client.post(BASE+'/imports/article',headers=HEADERS,json={'url':'https://mp.weixin.qq.com.evil.invalid/s/a'})
+    assert bad.status_code==422 and calls==[]
+    body={'url':'https://mp.weixin.qq.com/s/synthetic'}
+    first=client.post(BASE+'/imports/article',headers=HEADERS,json=body)
+    assert first.status_code==200, first.text
+    assert first.json()['created']==1 and '截止' in first.json()['deadline_excerpts'][0]
+    assert client.post(BASE+'/imports/article',headers=HEADERS,json=body).json()['created']==0
+
+
+def test_unsubscribe_and_pagination_are_private(web):
+    client,*_=web
+    client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['报名']})
+    for i in range(22):
+        client.post(BASE+'/imports/text',headers=HEADERS,json={'text':f'报名 合成{i}'})
+    first=client.get(BASE+'/alerts',headers=HEADERS).json()
+    second=client.get(BASE+'/alerts?offset=20&limit=20',headers=HEADERS).json()
+    assert first['total']==22 and len(first['items'])==20 and len(second['items'])==2
+    assert first['items'][0]['id']>second['items'][0]['id']
+    assert client.delete(BASE+'/subscriptions?source=wechat',headers=HEADERS).status_code==204
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'报名 新输入不提醒'}).json()['created']==0
+    assert client.get(BASE+'/alerts',headers=HEADERS).json()['total']==22
+
+
+def test_unicode_text_import_respects_character_and_browser_byte_limits(web):
+    client,*_=web
+    client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['报名']})
+    payload={'text':'报名'+('合成'*14999)}
+    response=client.post(BASE+'/imports/text',headers=HEADERS,json=payload)
+    assert response.status_code==200 and response.json()['created']==1
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'合'*50001}).status_code==422

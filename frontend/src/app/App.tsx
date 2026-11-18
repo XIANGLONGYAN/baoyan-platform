@@ -27,6 +27,7 @@ import "../modules/accounts/accounts.css";
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
+const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
@@ -235,6 +236,7 @@ function Workbench() {
               />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
+              <Route path="/research/messages" element={<MessagesPage />} />
               <Route path="/research/library" element={<LibraryPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/research/:taskId" element={<ResearchPage />} />
