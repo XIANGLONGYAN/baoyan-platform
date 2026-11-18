@@ -269,7 +269,7 @@ function History({ selectedId }: { selectedId?: string }) {
 export default function ResearchPage() {
   const { taskId } = useParams();
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>信息调研</h1><Link to="/research/library" className="xhs-text-link">私人信息库与已存资料检索</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />新建调研</Link>}</header>
+    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>信息调研</h1><Link to="/research/library" className="xhs-text-link">私人信息库与已存资料检索</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />新建调研</Link>}</header>
     <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
   </section>;
 }

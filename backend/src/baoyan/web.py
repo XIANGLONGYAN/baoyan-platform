@@ -27,6 +27,8 @@ from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
 from baoyan.modules.xiaohongshu.library.store import LibraryStore
 from baoyan.modules.xiaohongshu.library.api import create_router as create_library_router
+from baoyan.modules.message_sources.api import create_router as create_message_router
+from baoyan.modules.message_sources.inbox import prepare as prepare_messages
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
@@ -177,6 +179,10 @@ class BrowserBoundary:
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
             elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/applications/projects')):
+                body_limit = 256 * 1024
+            elif scope['path'] == '/web-api/information-messages/imports/text' and request.method == 'POST':
+                # PR40 accepts 50k Unicode characters; allow their UTF-8 bytes
+                # here without widening any existing business endpoint.
                 body_limit = 256 * 1024
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
@@ -330,6 +336,7 @@ def create_web_app(
     interviews = InterviewStore(settings.data_dir / 'interview.sqlite3')
     discoveries = DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3')
     library = LibraryStore(settings.data_dir / 'information-library.sqlite3')
+    message_path = Path(os.environ.get('BAOYAN_MESSAGE_DB') or settings.data_dir / 'message-sources.sqlite3')
     accounts = Accounts(account_settings)
     profiles = ProfileStore(settings.data_dir / "profile-intake.sqlite3")
     materials = MaterialStore(settings.data_dir / 'materials')
@@ -348,6 +355,7 @@ def create_web_app(
             outreach.init()
             revisions.init()
             library.init()
+            prepare_messages(message_path)
             yield
         finally:
             await accounts.close()
@@ -365,6 +373,7 @@ def create_web_app(
     app.state.outreach = outreach
     app.state.revisions = revisions
     app.state.information_library = library
+    app.state.message_path = message_path
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -373,6 +382,7 @@ def create_web_app(
         return str(user.id)
 
     app.include_router(create_library_router(library, store, notices, owner, materials))
+    app.include_router(create_message_router(message_path, owner))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
@@ -414,6 +424,7 @@ def create_web_app(
 
     @app.get("/", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
+    @app.get("/research/messages", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)

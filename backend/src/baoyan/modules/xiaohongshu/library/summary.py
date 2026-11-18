@@ -3,6 +3,7 @@ import re
 from uuid import NAMESPACE_URL, uuid5
 
 from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.modules.materials.documents import filename
 from .schemas import SummaryResult
 
 
@@ -56,5 +57,5 @@ def export(summary, owner, materials):
     for source in summary.sources:
         lines.extend(['', source.title, source.url, '读取时间：'+source.fetched_at, source.text])
     text = '\n'.join(lines)
-    return materials.add_file(owner, summary.title+'.资料整理.txt', 'text/plain', text.encode(), text[:45000],
+    return materials.add_file(owner, filename(summary.title)[:140]+'.资料整理.txt', 'text/plain', text.encode(), text[:45000],
         '模型整理与引用原话供本人核对；保留所选来源快照，未自动确认事实。'+('提取区截断，完整内容请下载。' if len(text)>45000 else ''), identifier=identifier)

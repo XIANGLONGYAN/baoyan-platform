@@ -83,7 +83,7 @@ def build_package(output, revision):
         stage = Path(tmp)
         artifacts = stage / 'artifacts'
         artifacts.mkdir()
-        run(['uv', 'export', '--project', source / 'backend', '--frozen', '--extra', 'api', '--extra', 'model',
+        run(['uv', 'export', '--project', source / 'backend', '--frozen', '--extra', 'api', '--extra', 'model', '--extra', 'message-sources',
              '--no-dev', '--no-emit-project', '--format', 'requirements-txt', '--output-file', artifacts / 'requirements.txt'])
         run(['uv', 'build', '--project', source / 'backend', '--wheel', '--out-dir', artifacts])
         wheels = list(artifacts.glob('*.whl'))
