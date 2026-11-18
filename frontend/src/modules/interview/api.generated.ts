@@ -17,6 +17,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/interview/prepared-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start */
+        post: operations["start_web_api_interview_prepared_sessions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/interview/questions": {
         parameters: {
             query?: never;
@@ -190,6 +207,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/interview/sessions/{identifier}/practice-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Links */
+        get: operations["links_web_api_interview_sessions__identifier__practice_links_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -355,6 +389,10 @@ export interface components {
             profile_revision: number;
             /** Question Number */
             question_number: number;
+            /** Question Source */
+            question_source?: {
+                [key: string]: unknown;
+            } | null;
             /** Round */
             round: {
                 [key: string]: unknown;
@@ -398,6 +436,52 @@ export interface components {
             revision: number;
             /** Title */
             title: string;
+        };
+        /** PreparedStart */
+        PreparedStart: {
+            /** Material Id */
+            material_id?: string | null;
+            /** Material Revision */
+            material_revision?: number | null;
+            /**
+             * Max Questions
+             * @default 5
+             */
+            max_questions: number;
+            /**
+             * Mode
+             * @default quick
+             * @enum {string}
+             */
+            mode: "quick" | "structured";
+            /** Previous Question Number */
+            previous_question_number?: number | null;
+            /** Previous Session Id */
+            previous_session_id?: string | null;
+            /** Profile Revision */
+            profile_revision: number;
+            /** Question Id */
+            question_id?: string | null;
+            /** Question Revision */
+            question_revision?: number | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Review Step Index */
+            review_step_index?: number | null;
+            /**
+             * Target
+             * @default
+             */
+            target: string;
+            /**
+             * Track
+             * @default comprehensive
+             * @enum {string}
+             */
+            track: "comprehensive" | "research" | "foundations" | "english";
         };
         /** Question */
         Question: {
@@ -571,6 +655,8 @@ export interface components {
             /** Number */
             number: number;
             question: components["schemas"]["Question"];
+            /** Stage */
+            stage?: string | null;
         };
         /** Session */
         Session: {
@@ -594,6 +680,10 @@ export interface components {
             model: string | null;
             /** Model Requests */
             model_requests: number;
+            /** Preparation */
+            preparation?: {
+                [key: string]: unknown;
+            } | null;
             report: components["schemas"]["Report"] | null;
             request: components["schemas"]["Start"];
             /** Revision */
@@ -695,6 +785,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
+    };
+    start_web_api_interview_prepared_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreparedStart"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -930,7 +1053,10 @@ export interface operations {
     };
     sessions_web_api_interview_sessions_get: {
         parameters: {
-            query?: never;
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -944,6 +1070,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SessionSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -1105,6 +1240,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Session"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    links_web_api_interview_sessions__identifier__practice_links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionSummary"][];
                 };
             };
             /** @description Validation Error */

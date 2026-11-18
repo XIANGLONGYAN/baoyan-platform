@@ -78,3 +78,15 @@
 .bank-versions p { white-space:pre-wrap; overflow-wrap:anywhere; }
 .bank-import { margin:8px 0 16px; }
 @media(max-width:760px) { .bank-layout { grid-template-columns:1fr; gap:20px; } .bank-fields { grid-template-columns:1fr; } .bank-list,.bank-editor { padding:16px; } }
+.interview-selection { background:var(--bg); padding:14px; margin:16px 0; border-radius:6px; }
+.interview-selection h3 { margin-top:0; }
+.defense-card { margin-bottom:24px; padding:20px; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+.defense-card > summary { cursor:pointer; font-weight:600; }
+.defense-card fieldset { border:0; padding:0; min-width:0; }
+.interview-tabs a[aria-current="page"] { color:var(--surface); }
+.interview-page .text-link { display:inline-flex; align-items:center; gap:5px; padding:4px 0; border:0; background:transparent; color:var(--accent); font:inherit; font-size:14px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.interview-page .text-link:disabled { color:var(--muted); cursor:default; }
+.bank-pagination button { padding:8px 12px; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
+.bank-pagination button:disabled { color:var(--muted); opacity:.65; cursor:default; }
+.bank-list ul { max-height:520px; overflow:auto; }
+@media(max-width:760px) { .bank-list ul { max-height:320px; } }

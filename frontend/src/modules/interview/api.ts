@@ -10,7 +10,7 @@ export const tracks: Record<Track, string> = { comprehensive: '综合面试', re
 export const states: Record<Session['status'], string> = { queued: '等待陪练', generating: '正在准备反馈与问题', ready: '等你回答', paused: '已暂停', error: '本步未完成', completed: '复盘已保存', cancelled: '已停止' };
 export const active = (item?: Session) => item?.status === 'queued' || item?.status === 'generating';
 export const capabilities = () => request<components['schemas']['Capabilities']>('/interview/capabilities');
-export const sessions = () => request<Summary[]>('/interview/sessions');
+export const sessions = (offset = 0) => request<Summary[]>(`/interview/sessions?offset=${offset}&limit=50`);
 export const session = (id: string) => request<Session>(`/interview/sessions/${encodeURIComponent(id)}`);
 export const start = (body: Input) => request<Session>('/interview/sessions', { method: 'POST', body: JSON.stringify(body) });
 export const answer = (id: string, body: components['schemas']['Answer']) => request<Session>(`/interview/sessions/${encodeURIComponent(id)}/answers`, { method: 'POST', body: JSON.stringify(body) });
@@ -32,6 +32,11 @@ export const editQuestion = (id: string, body: components['schemas']['QuestionEd
 export const importQuestion = (body: components['schemas']['ImportQuestion']) => request<BankQuestion>('/interview/questions/from-session', { method: 'POST', body: JSON.stringify(body) });
 export function bankMessage(error: unknown) {
   const code = error instanceof ApiError ? error.code : '';
-  return ({ BANK_NOT_FOUND: '没有找到题目或原练习，请重新选择。', BANK_REVISION_CONFLICT: '题目已在另一页面更新。请先复制当前输入，再读取最新版本。', BANK_REQUEST_CONFLICT: '保存请求的内容发生变化，请刷新后重试。', BANK_LIMIT_REACHED: '个人题库已达2000题上限。' } as Record<string, string>)[code]
+  return ({ BANK_NOT_FOUND: '没有找到题目或原练习，请重新选择。', BANK_REVISION_CONFLICT: '题目已在另一页面更新。请先复制当前输入，再读取最新版本。', BANK_REQUEST_CONFLICT: '保存请求的内容发生变化，请刷新后重试。', BANK_LIMIT_REACHED: '个人题库已达2000题上限。', BANK_QUESTION_ARCHIVED: '题目已归档，请先到题库恢复再开始练习。', INTERVIEW_REVIEW_STEP_NOT_FOUND: '原复盘项不存在，请重新选择。' } as Record<string, string>)[code]
     || (error instanceof ApiError && error.status === 422 ? '请检查题目、年份、来源链接与字数限制。' : message(error));
 }
+export type PreparedInput = components['schemas']['PreparedStart'];
+export const startPrepared = (body: PreparedInput) => request<Session>('/interview/prepared-sessions', { method: 'POST', body: JSON.stringify(body) });
+export const practiceLinks = (id: string) => request<Summary[]>(`/interview/sessions/${encodeURIComponent(id)}/practice-links`);
+
+export const bankVersion = (id: string, revision: number) => request<BankQuestion>(`/interview/questions/${encodeURIComponent(id)}/versions/${revision}`);

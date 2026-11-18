@@ -60,6 +60,7 @@ class ImportQuestion(Input):
 
 
 class FrozenOrigin(Input):
+    question_source: dict | None = None
     session_id: UUID
     question_number: int
     session_created_at: str
@@ -148,14 +149,17 @@ class QuestionBank:
                 round = next((r for r in session['rounds'] if r['number'] == payload.question_number), None)
                 if not round:
                     return None
-                origin = FrozenOrigin(session_id=session['id'], question_number=round['number'], session_created_at=session['created_at'],
+                preparation = session.get('preparation') or {}
+                question_source = (preparation.get('question') or (preparation.get('parent') or {}).get('question_source')) if round['number'] == 1 else None
+                origin = FrozenOrigin(question_source=question_source, session_id=session['id'], question_number=round['number'], session_created_at=session['created_at'],
                                       profile_revision=session['request']['profile_revision'], material=session.get('material'), round=round)
-                data = QuestionWrite(prompt=round['question']['prompt'], track=session['request']['track'], source_kind='ai',
-                                     source_title='本人面试练习中的AI题目').model_dump()
+                source = question_source or {}
+                data = QuestionWrite(prompt=round['question']['prompt'], track=session['request']['track'], source_kind=source.get('source_kind', 'ai'),
+                                     source_title=source.get('source_title', '本人面试练习中的AI题目'), source_url=source.get('source_url', ''), year=source.get('year'), school=source.get('school', '')).model_dump()
             else:
                 data = payload.model_dump(include=QuestionWrite.model_fields.keys())
                 if origin:
-                    data['source_kind'] = 'ai'
+                    data['source_kind'] = (origin.question_source or {}).get('source_kind', 'ai')
             if not previous and db.execute('SELECT count(*) FROM interview_questions WHERE owner=?', (owner,)).fetchone()[0] >= 2000:
                 raise Conflict('BANK_LIMIT_REACHED')
             record = BankQuestion(**data, id=previous.id if previous else uuid4(), revision=previous.revision+1 if previous else 1,

@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, Search } from 'lucide-react';
 import { formatDate } from '../../shared/format';
 import * as api from './api';
+import DefenseCard from './DefenseCard';
 
 export function SaveHistoryQuestion({ session, number }: { session: string; number: number }) {
   const requestId = useRef(crypto.randomUUID());
@@ -38,7 +39,7 @@ function QuestionEditor({ record, onSaved }: { record?: api.BankQuestion; onSave
       <label>申请季年份（可留空）<input type="number" min={2000} max={2100} value={form.year ?? ''} onChange={e => change('year', e.target.value ? Number(e.target.value) : null)} /></label>
       <label>分类<input maxLength={160} value={form.category} onChange={e => change('category', e.target.value)} placeholder="例如：方法选择" /></label>
       <label>标签<input maxLength={480} value={tags} onChange={e => setTags(e.target.value)} placeholder="用顿号分隔，最多12个" /></label></div>
-      <label>来源名称<input maxLength={160} value={form.source_title} onChange={e => change('source_title', e.target.value)} /></label>
+      <p className="interview-muted">题目类型与来源由本人填报；记录链接不代表已核验来源。</p><label>来源名称<input maxLength={160} value={form.source_title} onChange={e => change('source_title', e.target.value)} /></label>
       <label>来源链接<input type="url" maxLength={2000} value={form.source_url} onChange={e => change('source_url', e.target.value)} placeholder="https://…（可留空）" /></label>
       <label>来源原句／备注<textarea rows={3} maxLength={6000} value={form.source_quote} onChange={e => change('source_quote', e.target.value)} /></label>
       <label>我的答案要点<textarea rows={9} maxLength={12000} value={form.answer_notes} onChange={e => change('answer_notes', e.target.value)} placeholder="记录回答结构、本人依据与待补充内容。每次保存保留旧版本。" /></label>
@@ -46,8 +47,9 @@ function QuestionEditor({ record, onSaved }: { record?: api.BankQuestion; onSave
       <button type="submit" className="button button--primary" disabled={!form.prompt.trim()}>{save.isPending ? '正在保存…' : record ? '保存新版本' : '保存题目'}</button>
     </fieldset></form>
     {save.isError && <p role="alert" className="interview-error">{api.bankMessage(save.error)}</p>}{notice && <p role="status">{notice}</p>}
+    {record && !record.archived && <p><Link className="button button--secondary" to={`?practice=${record.id}&practice_revision=${record.revision}`}>选用已保存的 v{record.revision} 开始练习</Link></p>}
     {record && <p className="interview-muted">已保存 v{record.revision} · {formatDate(record.updated_at)}</p>}
-    {record?.origin && <details className="bank-origin"><summary>查看冻结的原练习与原题</summary><p>导入于该练习的第{record.origin.question_number}题，原画像 v{record.origin.profile_revision}。后续改题和写要点不会修改原练习。</p><p>{String(record.origin.round.question && (record.origin.round.question as { prompt?: string }).prompt || '')}</p><Link to={`?session=${record.origin.session_id}`}>回看原练习、原答与反馈</Link></details>}
+    {record?.origin && <details className="bank-origin"><summary>查看冻结的原练习与原题</summary><p>保留导入时原题、原答、反馈与来源；导入于该练习的第{record.origin.question_number}题，原画像 v{record.origin.profile_revision}。后续改题和写要点不会修改原练习。</p><p>{String(record.origin.round.question && (record.origin.round.question as { prompt?: string }).prompt || '')}</p><Link to={`?session=${record.origin.session_id}`}>回看原练习、原答与反馈</Link></details>}
     {record && <details><summary>历史版本</summary>{versions.isPending ? <p role="status">正在读取历史…</p> : versions.isError ? <p role="alert">历史读取失败。<button type="button" onClick={() => versions.refetch()}>重试</button></p> : <ol className="bank-versions">{versions.data?.map(item => <li key={item.revision}><strong>v{item.revision} · {formatDate(item.updated_at)}</strong><p>{item.answer_notes || '尚未填写答案要点'}</p><button type="button" className="text-link" disabled={save.isPending} onClick={() => { change('answer_notes', item.answer_notes); setNotice(`已载入 v${item.revision} 的答案要点，保存后成为新版本。`); }}>载入此版要点</button></li>)}</ol>}</details>}
   </div>;
 }
@@ -62,7 +64,7 @@ export default function QuestionBank() {
   const [savedNotice, setSavedNotice] = useState('');
   const cache = useQueryClient();
   const list = useQuery({ queryKey: ['interview-bank', search, scope, offset], queryFn: () => api.bankQuestions(search, scope, offset) });
-  const current = useQuery({ queryKey: ['interview-bank-question', id], queryFn: () => api.bankQuestion(id), enabled: !!id, retry: false });
+  const current = useQuery({ queryKey: ['interview-bank-question', id], queryFn: () => api.bankQuestion(id), enabled: !!id, retry: false, refetchOnWindowFocus: false });
   const onSaved = (item: api.BankQuestion) => {
     cache.setQueryData(['interview-bank-question', item.id], item);
     void cache.invalidateQueries({ queryKey: ['interview-bank'] });
@@ -73,5 +75,5 @@ export default function QuestionBank() {
     <form className="bank-search" onSubmit={e => { e.preventDefault(); setSearch(query); setOffset(0); }}><label>搜索题目、学校或答案要点<input maxLength={160} value={query} onChange={e => setQuery(e.target.value)} /></label><button className="button button--secondary" type="submit"><Search size={16} aria-hidden="true" />搜索</button></form>
     <label>题目范围<select value={scope} onChange={e => { setScope(e.target.value); setOffset(0); }}><option value="active">使用中</option><option value="archived">已归档</option><option value="all">全部</option></select></label>
     {list.isPending ? <p role="status">正在读取题库…</p> : list.isError ? <p role="alert">{api.bankMessage(list.error)}<button type="button" onClick={() => list.refetch()}>重试</button></p> : <><p className="interview-muted">共 {list.data.total} 题</p>{list.data.items.length ? <ul>{list.data.items.map(item => <li key={item.id}><Link to={`?view=preparation&question=${item.id}`} aria-current={id === item.id ? 'page' : undefined}><strong>{item.prompt}</strong><span>{api.sourceKinds[item.source_kind]} · {item.year || '年份未填'} · v{item.revision}</span><span>{[item.school, item.category, ...(item.tags || [])].filter(Boolean).join(' · ')}</span></Link></li>)}</ul> : <p className="bank-empty">{search ? '没有匹配的题目。可以调整关键词或题目范围。' : scope === 'archived' ? '还没有归档题目。' : '先录入一道题，或从模拟面试的历史问答保存题目。'}</p>}<div className="bank-pagination"><button type="button" disabled={!offset} onClick={() => setOffset(Math.max(0, offset - 30))}>上一页</button><button type="button" disabled={offset + 30 >= list.data.total} onClick={() => setOffset(offset + 30)}>下一页</button></div></>}
-    </aside><section aria-label="题目与答案要点">{savedNotice && <p role="status">{savedNotice}</p>}{!id ? <QuestionEditor key="new" onSaved={onSaved} /> : current.isPending ? <p role="status">正在读取题目…</p> : current.isError ? <p role="alert">{api.bankMessage(current.error)}<button type="button" onClick={() => current.refetch()}>读取最新版本</button></p> : <><button type="button" className="text-link" onClick={() => current.refetch()}>读取最新版本</button><QuestionEditor key={`${current.data.id}:${current.data.revision}`} record={current.data} onSaved={onSaved} /></>}</section></div>;
+    </aside><section aria-label="题目与答案要点">{savedNotice && <p role="status">{savedNotice}</p>}{!id ? <><DefenseCard onSaved={onSaved} /><QuestionEditor key="new" onSaved={onSaved} /></> : current.isPending ? <p role="status">正在读取题目…</p> : current.isError ? <p role="alert">{api.bankMessage(current.error)}<button type="button" onClick={() => current.refetch()}>读取最新版本</button></p> : <><button type="button" className="text-link" onClick={() => current.refetch()}>读取最新版本</button><QuestionEditor key={`${current.data.id}:${current.data.revision}`} record={current.data} onSaved={onSaved} /></>}</section></div>;
 }
