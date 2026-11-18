@@ -23,7 +23,7 @@
 - 新路由仍在 `/web-api/materials`：`POST /documents/{id}/copies`；`GET/POST /packages`；`GET/DELETE /packages/{id}`；`GET /packages/{id}/download`；`GET /documents/{id}/preview?revision=N&page=1`。精确契约见实际后端模型与OpenAPI。
 - `materials`、`resume-review`、`mentor-outreach` 的生成类型随 `DocumentRead` 可选字段更新；后两模块没有业务改动。申请方继续按原 `material_id + material_revision` 读取，无新前置接口。全站装配文件 `web.py`、共享 `jobs.py`/HTTP/模型层均未改。
 - 复用既有PDF导出、OFL字体和 `reading.images.pdf_page/encode`（包含PDFium锁）。不新增服务或运行依赖。
-- CI仅增加 `npm run test:materials`；其余仓库检查沿用原配置。
+- workflow文件保持原样；现有CI调用的 `test:home` 同时执行首页和材料测试，另保留 `test:materials` 供专项运行。
 
 ## 本地验证
 
@@ -56,3 +56,5 @@
 ## 剩余项
 
 自动生成长短/中英文同源稿、精细简历/PPT模板与排版、经历附件的细粒度事实关联和确认回写、合并PDF申请册、整包导入恢复仍未实现。这些需要另外明确事实/模板/版本规则及相应验证，不混入本批可审核增量。
+
+推送过程：GitHub OAuth凭据拒绝修改workflow（缺少workflow scope）。已恢复workflow原文件，把材料测试接入既有前端测试命令；未扩大凭据权限。
