@@ -41,3 +41,30 @@
 图片和扫描件可转到[reading模块](../reading/README.md)，识别稿作为新的TXT原文件保存，原件不改写；具体上线范围以project-state为准。
 
 简历可从指定材料版本进入[逐条修改](revision/README.md)，先查看建议/事实依据，逐条选用、手改或撤回，再另存目标版或原文新版本；实际上线状态见project-state。
+
+## 材料扩展（2026-11-18，等待PR审核）
+
+沿用 `/materials`，新增功能均在材料页内，未更换账号、问卷、档案、原件或已有材料历史。当前分支验证和截图见[本轮报告](../../../../../docs/reports/materials-expansion-2026-11-18/README.md)，不据本节声明已上线。
+
+- **筛选与档案选版**：名称、材料类型、本人核对状态可组合筛选，网址保留条件，刷新恢复；不改变正在编辑的正文。起草默认最新确认档案，也可明确选历史版，显示其院校/专业，生成结果继续保存 revision/hash。无效显式版本不会静默回退。
+- **客观文本检查**：本地统计非空白Unicode字符、英文词和按空行分段数，提示超过80字符的句段及可能的占位内容。检查当前编辑稿，不调用模型、不改正文，不代表事实/写作质量验证；学校的字数规则仍需本人核对。
+- **同源可编辑副本**：指定已保存源版本、标题、目标和用途，另存独立材料v1。保留原文、档案/引用/原件来源，新增可选`copy_context`。用途含定向、长短和翻译，但这些只是整理标签，复制操作不会自动改写或翻译；需继续编辑，初始核对状态为false。副本不继承针对旧导师的批准或模型调用计数，不回写档案。
+- **附件清单与ZIP包**：明确选择材料ID+revision+导出格式，或原文件ID+SHA-256；可排序、移除及核对，再保存。材料包包含所选导出/原件、`manifest.json`、`records/*.json`材料来源/正文快照和说明。原文件按字节核对，包内名称有序并去路径，清单写入每项SHA及快照SHA。包固定内容，后来编辑/删除源材料或原文件不改已存ZIP。可查看待核对提示、下载或删除包；组包不改变申请清单/发送状态，也不保证正文与证明语义全部相符。
+- **真实PDF分页预览**：从指定保存版本复用当前PDF导出，使用既有PDFium与锁渲染JPEG页图，可选历史版并翻页。只在展开时读取；与“正文预览（当前编辑）”分开，未保存文字不进入PDF预览。字体缺字显示现有错误和导出建议，不静默替换。至多80页，不是新增精细模板或Word/PPT渲染。
+
+### 新接口与数据兼容
+
+仍由已有`create_router`装配，无`web.py`、共享jobs/http/模型层变更。
+
+| 接口（前缀`/web-api/materials`） | 契约 |
+| --- | --- |
+| POST `/documents/{id}/copies` | `request_id,source_revision,title,target?,purpose?`；返回已有`DocumentRead`，新增可选`copy_context` |
+| GET/POST `/packages` | 读取本人包；创建含`request_id,title,target?,items,confirmed=true`，items最多30项 |
+| GET `/packages/{id}` | 读取包的固定清单、警告、ZIP大小和SHA |
+| GET `/packages/{id}/download` | 返回本人保存的原ZIP字节，禁止缓存 |
+| DELETE `/packages/{id}` | 移除ZIP及清单正文，源材料不删；保留去重回执，旧请求不会重建 |
+| GET `/documents/{id}/preview?revision=N&page=1` | 指定保存版本的JPEG data URL、页码和总页数，owner校验，禁止缓存 |
+
+`material_packages`是`materials.sqlite3`增量新表，原表及版本JSON不重写。ZIP作为BLOB与元数据/请求回执同事务保存；并发同请求返回同一结果，改内容复用请求号返回409。失败不留下半包。每包未压缩总内容及ZIP均限20MiB，每人最多20份/100MiB ZIP；删除释放逻辑配额，SQLite磁盘文件大小不保证立即缩小，沿用现有私有备份策略。材料副本复用`material_commits`及旧的删除结果不重建保护。附件清单暂存在本标签页按owner隔离的sessionStorage；每次改动重新确认，退出/切换身份沿用账号层清理。
+
+申请模块仍按`material_id + material_revision`读取材料，此批没有把包塞进申请状态模型；目标是本人填写的描述，不代表已核实申请ID。面试/导师模块仅更新由`DocumentRead`新增可选元数据自动生成的类型，旧请求和业务行为不改。完整材料包导入恢复、自动长短/翻译改写、精细模板、事实回写、合并PDF申请册仍未实现。

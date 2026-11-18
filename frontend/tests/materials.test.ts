@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { filterMaterials, profileSelection } from '../src/modules/materials/library.ts';
+import { diagnoseText, filterMaterials, profileSelection } from '../src/modules/materials/library.ts';
 import type { MaterialSummary } from '../src/modules/materials/api.ts';
 
 const records = [
@@ -20,4 +20,14 @@ test('profile defaults to latest while invalid explicit versions cannot silently
   assert.equal(profileSelection('1', [2, 1], 2), 1);
   for (const value of ['3', '1.5', '-1', '01', 'bad']) assert.equal(profileSelection(value, [2, 1], 2), undefined);
   assert.equal(profileSelection(null, [], undefined), undefined);
+});
+test('text diagnosis counts unicode characters, words and paragraphs without treating links as placeholders', () => {
+  const text = '本人参与 😀 test-based work.\n\n[官网](https://example.com)\n【姓名】待补充\n' + '中'.repeat(81);
+  const result = diagnoseText(text);
+  assert.equal(result.characters, Array.from(text.replace(/\s/gu, '')).length);
+  assert.equal(result.paragraphs, 2);
+  assert.ok(result.englishWords > 1);
+  assert.deepEqual(result.issues.map(row => row.line), [4, 5]);
+  assert.deepEqual(diagnoseText('   \n'), { characters: 0, englishWords: 0, paragraphs: 0, issues: [] });
+  assert.equal(diagnoseText('中'.repeat(80) + '。' + '短句').issues.length, 0);
 });

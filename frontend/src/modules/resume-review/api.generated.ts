@@ -215,10 +215,30 @@ export interface components {
              */
             facts_confirmed: boolean;
         };
+        /** CopyContext */
+        CopyContext: {
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "target" | "short" | "long" | "translation" | "general";
+            /**
+             * Source Document Id
+             * Format: uuid
+             */
+            source_document_id: string;
+            /** Source Revision */
+            source_revision: number;
+            /** Source Title */
+            source_title: string;
+            /** Target */
+            target: string;
+        };
         /** DocumentRead */
         DocumentRead: {
             /** Body */
             body: string;
+            copy_context?: components["schemas"]["CopyContext"] | null;
             /** Created At */
             created_at: string;
             /** Evidence */

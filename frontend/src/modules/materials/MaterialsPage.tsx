@@ -8,6 +8,8 @@ import { getIntake, getRevision } from '../profile-intake/api';
 import { ApiError } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as api from './api';
+import { CopyMaterial, CopyOrigin, TextDiagnosis, SavedPdfPreview } from './MaterialTools';
+import { MaterialPackages } from './MaterialPackages';
 import { filterMaterials, profileSelection } from './library';
 import './materials.css';
 
@@ -156,6 +158,7 @@ export default function MaterialsPage() {
       {caps.data?.generation_ready === false && <p className="muted">智能生成暂未配置，可以先手动新建、上传和保存材料。</p>}
       <div className="material-actions"><button className="button button--primary" disabled={busy || !caps.data?.generation_ready || !profileRevision || !selectedProfile.data || selectedProfile.isError} onClick={() => { if (canLeave()) generation.mutate(); }}><Sparkles size={16} aria-hidden="true" />{generation.isPending ? '正在生成并保存…' : '生成草稿'}</button><button className="button button--secondary" disabled={busy} onClick={() => { if (canLeave()) manual.mutate(); }}><FilePlus2 size={16} aria-hidden="true" />手动新建</button></div>
     </section>
+    <MaterialPackages key={user?.id} />
     <div className="material-layout">
       <aside className="material-library">
         <section aria-labelledby="files-title"><div className="material-section-heading"><h2 id="files-title">原文件</h2><label className="button button--secondary material-upload"><Upload size={15} aria-hidden="true" />{uploader.isPending ? '上传中…' : '上传文件'}<input type="file" aria-label="上传原文件" accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp,.gif" disabled={uploader.isPending} onChange={event => { const file = event.target.files?.[0]; if (file) { if (file.size > 5 * 1024 * 1024) setError('文件超过5MB，请压缩后上传。'); else uploader.mutate(file); } event.currentTarget.value = ''; }} /></label></div>
@@ -182,16 +185,20 @@ export default function MaterialsPage() {
           {current.data.kind === 'resume' && <p><Link className="button button--secondary" to={`/resume-review?document=${current.data.id}&revision=${current.data.revision}`}>按目标逐条修改本版本</Link></p>}
           {current.data.file_origin && <p className="material-notice">原文件来源：{current.data.file_origin.filename}。{current.data.file_origin.warning||'提取文字仍需核对。'}</p>}
           {current.data.revision_context && <p className="material-notice">来自原简历v{current.data.revision_context.source_revision}的逐条选择，<Link to={`/resume-review?job=${current.data.revision_context.review_id}`}>回看修改依据与原文</Link>。本次手工修订{current.data.revision_context.manual_ids.length}条，仍需核对全文。</p>}
+          {current.data.copy_context && <CopyOrigin context={current.data.copy_context} />}
           <label>材料标题<input value={form.title} disabled={busy} maxLength={200} onChange={event => setForm(values => ({ ...values, title: event.target.value, reviewed: false }))} /></label>
-          <label className="material-body-label">正文<textarea value={form.body} disabled={busy} maxLength={40000} onChange={event => setForm(values => ({ ...values, body: event.target.value, reviewed: false }))} rows={20} spellCheck={false} /></label>
+          <label className="material-body-label">正文<textarea aria-label="正文" value={form.body} disabled={busy} maxLength={40000} onChange={event => setForm(values => ({ ...values, body: event.target.value, reviewed: false }))} rows={20} spellCheck={false} /></label>
+          <TextDiagnosis text={form.body} />
           <label className="material-review-check"><input type="checkbox" disabled={busy} checked={form.reviewed} onChange={event => setForm(values => ({ ...values, reviewed: event.target.checked }))} />我已核对这版内容中的个人事实、目标要求和引用</label>
           <div className="material-actions"><button className="button button--primary" disabled={!dirty || !form.title.trim() || save.isPending} type="button" onClick={() => save.mutate()}><Save size={16} aria-hidden="true" />{save.isPending ? '正在保存…' : '保存新版本'}</button><button className="button button--ghost" type="button" disabled={busy} onClick={() => { if (window.confirm('删除这份材料及全部版本？原文件将保留。')) execute(async () => { await api.remove(selected); try { sessionStorage.removeItem(draftKey(selected)); } catch { /* Optional storage. */ } setSelected(null); }, '材料及版本已删除。'); }}><Trash2 size={15} aria-hidden="true" />删除材料</button></div>
-          <div className="material-export"><span><Download size={15} aria-hidden="true" />导出已保存的 v{current.data.revision}</span>{['docx', 'pdf', 'pptx', 'md', 'txt'].map(format => <button key={format} className="button button--secondary" type="button" disabled={save.isPending} onClick={() => execute(() => api.download(`documents/${selected}/export/${format}`, `${current.data!.title}-v${current.data!.revision}.${format}`))}>{format.toUpperCase()}</button>)}{dirty && <p className="muted">请先保存新修改，再导出对应内容。</p>}</div>
+          <CopyMaterial key={`${current.data.id}:${current.data.revision}`} record={current.data} versions={history.data || []} canLeave={canLeave} onCopied={record => { open(record); setNotice('副本已保存，可继续编辑；原稿及档案保持原样。'); }} />
+          <div className="material-export"><span><Download size={15} aria-hidden="true" />导出已保存的 v{current.data.revision}</span>{['docx', 'pdf', 'pptx', 'md', 'txt'].map(format => <button key={format} className="button button--secondary" type="button" disabled={save.isPending} onClick={() => execute(() => api.download(`documents/${selected}/export/${format}?revision=${current.data!.revision}`, `${current.data!.title}-v${current.data!.revision}.${format}`))}>{format.toUpperCase()}</button>)}{dirty && <p className="muted">请先保存新修改，再导出对应内容。</p>}</div>
           <details className="material-details"><summary>版本与生成依据</summary><p>最近保存：{formatDate(current.data.updated_at)}{current.data.profile_revision ? `；使用画像 v${current.data.profile_revision}` : '；手工创建'}</p>{historySource && <p>当前编辑载入了历史 v{historySource}，尚未保存。</p>}<div className="material-actions">{history.data?.map(record => <button className="button button--secondary" type="button" disabled={busy} key={record.revision} onClick={() => loadVersion(record.revision)}>载入 v{record.revision}</button>)}</div>
             {!!(current.data.missing_information ?? []).length && <><h3>生成时的待补充项</h3><ul>{(current.data.missing_information ?? []).map((value, index) => <li key={index}>{value}</li>)}</ul><p className="muted">此列表保留生成时的记录。编辑正文后，请自行核对是否已经补齐。</p></>}
             <h3>本次采用的资料片段</h3><ul className="material-evidence">{(current.data.evidence ?? []).filter(item => (current.data!.evidence_ids ?? []).includes(item.id)).map(item => <li key={item.id}><strong>{item.source} · {item.role === 'mentor_research' ? '导师/论文公开线索，需核对' : item.confirmed ? '本人已确认画像' : '未确认附件'}</strong><p>{item.text}</p></li>)}</ul><p className="muted">编号引用检查只验证出处存在，不能代替对每一句生成内容的核对。</p>
           </details>
-          <details className="material-details"><summary>排版预览</summary><div className="material-preview"><h2>{form.title}</h2><Markdown components={{ img: () => null, a: ({ children, href }) => <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>{form.body}</Markdown></div></details>
+          <SavedPdfPreview key={`preview:${current.data.id}:${current.data.revision}`} record={current.data} versions={history.data || []} />
+          <details className="material-details"><summary>正文预览（当前编辑）</summary><div className="material-preview"><h2>{form.title}</h2><Markdown components={{ img: () => null, a: ({ children, href }) => <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>{form.body}</Markdown></div></details>
         </>}
       </section>
     </div>

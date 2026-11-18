@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
 
 Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
@@ -83,6 +83,22 @@ class RevisionContext(Input):
     mode:Literal['new_version','copy']
 
 
+class CopyWrite(Input):
+    request_id: UUID
+    source_revision: int = Field(ge=1)
+    title: Short
+    target: str = Field(default='', max_length=2000)
+    purpose: Literal['target', 'short', 'long', 'translation', 'general'] = 'target'
+
+
+class CopyContext(Input):
+    source_document_id: UUID
+    source_revision: int
+    source_title: str
+    target: str
+    purpose: Literal['target', 'short', 'long', 'translation', 'general']
+
+
 class DocumentRead(Input):
     id: UUID
     kind: Kind
@@ -103,6 +119,7 @@ class DocumentRead(Input):
     mentor_context:MentorContext|None=None
     file_origin:FileOrigin|None=None
     revision_context:RevisionContext|None=None
+    copy_context: CopyContext | None = None
     generation_version: str = 'materials.v1'
     usage: dict[str, int] = Field(default_factory=dict)
 
@@ -123,3 +140,70 @@ class Capabilities(Input):
     upload_limit_bytes: int
     file_formats: list[str]
     export_formats: list[str]
+
+
+class PackageItem(Input):
+    source: Literal['document', 'file']
+    id: UUID
+    revision: int | None = Field(default=None, ge=1)
+    format: Literal['md', 'txt', 'docx', 'pdf', 'pptx'] = 'pdf'
+    sha256: str | None = Field(default=None, pattern=r'^[0-9a-f]{64}$')
+
+    @model_validator(mode='after')
+    def pinned_source(self):
+        if self.source == 'document' and (self.revision is None or self.sha256 is not None):
+            raise ValueError('材料必须指定保存版本')
+        if self.source == 'file' and (self.sha256 is None or self.revision is not None):
+            raise ValueError('原文件必须指定校验值')
+        return self
+
+
+class PackageWrite(Input):
+    request_id: UUID
+    title: Short
+    target: str = Field(default='', max_length=2000)
+    items: list[PackageItem] = Field(min_length=1, max_length=30)
+    confirmed: Literal[True]
+
+    @model_validator(mode='after')
+    def unique_sources(self):
+        keys = [(item.source, item.id, item.revision, item.format if item.source == 'document' else '') for item in self.items]
+        if len(keys) != len(set(keys)):
+            raise ValueError('请移除重复条目')
+        return self
+
+
+class PackageEntry(Input):
+    source: Literal['document', 'file']
+    id: UUID
+    revision: int | None = None
+    title: str
+    path: str
+    sha256: str
+    bytes: int
+    reviewed: bool | None = None
+    profile_revision: int | None = None
+    profile_hash: str | None = None
+    snapshot_path: str | None = None
+    snapshot_sha256: str | None = None
+
+
+class PackageRead(Input):
+    id: UUID
+    schema_version: Literal['materials.package.v1'] = 'materials.package.v1'
+    title: str
+    target: str
+    created_at: str
+    entries: list[PackageEntry]
+    warnings: list[str]
+    bytes: int
+    sha256: str
+    user_confirmed_selection: Literal[True] = True
+
+
+class PdfPreview(Input):
+    document_id: UUID
+    revision: int
+    page: int
+    page_count: int
+    image: str
