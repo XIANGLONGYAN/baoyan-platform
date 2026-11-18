@@ -6,7 +6,20 @@ import openapiTS, { astToString } from 'openapi-typescript';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const python = process.env.BAOYAN_PYTHON || path.join(root, process.platform === 'win32' ? 'backend/.venv/Scripts/python.exe' : 'backend/.venv/bin/python');
-const sources = { xiaohongshu: `
+const sources = { 'information-library': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.xiaohongshu.library.api import create_router
+from baoyan.modules.xiaohongshu.library.store import LibraryStore
+from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.official_notices.store import NoticeStore
+from tempfile import TemporaryDirectory
+with TemporaryDirectory() as folder:
+    app = FastAPI()
+    app.include_router(create_router(LibraryStore(Path(folder)/'library.sqlite3'), TaskStore(Path(folder)/'tasks.sqlite3'), NoticeStore(Path(folder)/'notices.sqlite3'), lambda: 'schema-only'))
+    print(json.dumps(app.openapi(), ensure_ascii=False))
+`, xiaohongshu: `
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory

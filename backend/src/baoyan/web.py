@@ -25,6 +25,8 @@ from baoyan.modules.xiaohongshu.api import create_router
 from baoyan.paths import PROJECT_ROOT
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.xiaohongshu.library.store import LibraryStore
+from baoyan.modules.xiaohongshu.library.api import create_router as create_library_router
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
@@ -330,6 +332,7 @@ def create_web_app(
     applications = ApplicationStore(settings.data_dir / 'applications.sqlite3')
     interviews = InterviewStore(settings.data_dir / 'interview.sqlite3')
     discoveries = DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3')
+    library = LibraryStore(settings.data_dir / 'information-library.sqlite3')
     accounts = Accounts(account_settings)
     profiles = ProfileStore(settings.data_dir / "profile-intake.sqlite3")
     materials = MaterialStore(settings.data_dir / 'materials')
@@ -348,6 +351,7 @@ def create_web_app(
             outreach.init()
             intents.init()
             revisions.init()
+            library.init()
             yield
         finally:
             await accounts.close()
@@ -365,6 +369,7 @@ def create_web_app(
     app.state.outreach = outreach
     app.state.intents = intents
     app.state.revisions = revisions
+    app.state.information_library = library
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -372,6 +377,7 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
+    app.include_router(create_library_router(library, store, notices, owner, materials))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))

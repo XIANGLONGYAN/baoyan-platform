@@ -1,0 +1,43 @@
+.information-page { color: var(--ink, #243b2b); max-width: 1280px; }
+.information-header { display: flex; gap: 20px; align-items: start; justify-content: space-between; margin-bottom: 24px; }
+.information-header h1 { font-size: 28px; margin: 0 0 8px; }
+.information-header p, .information-muted { color: #536455; font-size: 14px; }
+.information-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.information-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; background: #fff; border: 1px solid #ccd8cd; border-radius: 8px; color: #304c36; font: inherit; cursor: pointer; }
+.information-tabs button[aria-pressed=true] { background: #e5ede3; border-color: #688469; }
+.information-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin-bottom: 24px; }
+.information-filters label:first-child { flex: 1 1 290px; }
+.information-page label { display: grid; gap: 7px; font-size: 15px; }
+.information-page input, .information-page select, .information-page textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #c5d0c6; border-radius: 6px; background: #fff; color: inherit; font: inherit; box-sizing: border-box; }
+.information-page textarea { resize: vertical; line-height: 1.7; }
+.information-page small { color: #536455; font-size: 14px; }
+.information-layout.has-detail { display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(350px, 1.15fr); gap: 32px; }
+.information-list ul { padding: 0; margin: 0; list-style: none; }
+.information-list li { padding: 22px 8px; border-bottom: 1px solid #d6dfd3; overflow-wrap: anywhere; }
+.information-list li.is-selected { background: #edf2e9; }
+.information-list h2 { font-size: 18px; line-height: 1.5; margin: 7px 0; }
+.information-excerpt { font-size: 15px; line-height: 1.75; white-space: pre-wrap; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 8px 0; }
+.information-actions, .information-save { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.information-save { font-size: 14px; margin: 10px 0; }
+.information-actions a { display: inline-flex; align-items: center; gap: 5px; }
+.information-detail { background: #fff; padding: 24px; border: 1px solid #d6dfd3; border-radius: 10px; overflow-wrap: anywhere; }
+.information-detail-heading { display: flex; justify-content: space-between; gap: 12px; color: #536455; font-size: 14px; }
+.information-detail h2 { margin: 12px 0; font-size: 22px; }
+.information-detail form { display: grid; gap: 18px; margin: 26px 0; }
+.information-source { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.85; max-height: 65vh; overflow-y: auto; }
+.information-tags { color: #3f6245; font-size: 14px; }
+.information-empty { padding: 32px 4px; }
+.information-empty h2 { font-size: 20px; }
+.information-pagination { display: flex; justify-content: space-between; gap: 15px; align-items: center; margin-top: 22px; }
+.information-pagination button { font: inherit; padding: 8px 12px; background: #fff; border: 1px solid #c5d0c6; border-radius: 6px; cursor: pointer; }
+.information-page [role=alert], .information-save [role=alert] { color: #963b30; }
+@media (max-width: 1080px) { .information-layout.has-detail { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .information-header { flex-direction: column; } .information-filters { display: grid; grid-template-columns: 1fr; } .information-detail { padding: 18px; } .information-header h1 { font-size: 25px; } .information-tabs { flex-wrap: wrap; } }
+
+.information-summary { border-block: 1px solid #d6dfd3; padding: 20px 0; margin: 22px 0; }
+.information-summary > h2 { margin: 0 0 8px; font-size: 20px; }
+.information-summary form { display: grid; gap: 14px; margin: 18px 0; }
+.information-summary-result { margin-top: 20px; padding: 20px; background: #fff; }
+.information-pick { display: flex !important; align-items: center; gap: 8px; margin-bottom: 10px; }
+.information-pick input { width: 18px; height: 18px; min-height: auto; accent-color: #456b43; }
+.xhs-sources .information-filters input[type=search] { min-height: 42px; padding: 8px 10px; border: 1px solid #c5d0c6; border-radius: 6px; font: inherit; }
