@@ -37,6 +37,8 @@ class ApplicationStore:
                 CREATE TABLE IF NOT EXISTS application_versions(id TEXT NOT NULL,owner TEXT NOT NULL,revision INTEGER NOT NULL,body TEXT NOT NULL,PRIMARY KEY(id,revision));
                 CREATE TABLE IF NOT EXISTS application_requests(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,id TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(owner,request_id));
                 CREATE TABLE IF NOT EXISTS application_dismissals(owner TEXT NOT NULL,id TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(owner,id));''')
+            from .calendar import init
+            init(db)
 
     @contextmanager
     def db(self):

@@ -143,7 +143,7 @@ const output = '// Generated from the actual Python API. Run npm run api:generat
   + astToString(await openapiTS(schema, { alphabetize: true }));
 const target = path.join(root, `frontend/src/modules/${module}/api.generated.ts`);
 if (process.argv.includes('--check')) {
-  if (await readFile(target, 'utf8') !== output) {
+  if ((await readFile(target, 'utf8')).replace(/\r\n/g, '\n') !== output) {
     process.stderr.write('API types are out of date. Run npm run api:generate.\n');
     process.exitCode = 1;
   } else console.log('API types match the Python API.');

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   ClipboardList,
+  CalendarDays,
   Compass,
   FileCheck2,
   FileSearch,
@@ -115,6 +116,13 @@ export const navigationGroups = [
   {
     title: "申请与进度",
     items: [
+      {
+        path: "/calendar",
+        title: "申请日历",
+        description: "按日期查看申请节点，标记每天的准备进展。",
+        icon: CalendarDays,
+        help: "日历自动显示申请中的重要时间。选择日期可以添加、编辑或完成个人标记，点击申请事项可查看对应项目。",
+      },
       {
         path: "/applications",
         title: "申请管理",

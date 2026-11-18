@@ -33,6 +33,11 @@ class NoticeStore:
             CREATE TABLE IF NOT EXISTS notice_watches(id TEXT PRIMARY KEY,owner TEXT NOT NULL,body TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS watch_requests(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(owner,request_id));
             CREATE TABLE IF NOT EXISTS notice_imports(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,project_id TEXT,body TEXT NOT NULL,PRIMARY KEY(owner,request_id));''')
+            db.execute('CREATE TABLE IF NOT EXISTS notice_sections(owner TEXT NOT NULL,target TEXT NOT NULL,url TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(owner,target,url))')
+            from .bulletins import init
+            init(db)
+            from .following import init as init_following
+            init_following(db)
 
     @contextmanager
     def db(self):
@@ -65,6 +70,23 @@ class NoticeStore:
 
     def jobs(self, owner):
         with self.db() as db: return [json.loads(r[0]) for r in db.execute('SELECT body FROM notice_jobs WHERE owner=? ORDER BY rowid DESC LIMIT 30', (owner,))]
+
+    @staticmethod
+    def section_target(criteria):
+        # Discovery is independent of entry year but private to the exact search
+        # identity. A college change must not inherit another college's source.
+        return dump({'schools':criteria['schools'],'topic':criteria['topic']})
+
+    def sections(self, owner, criteria):
+        with self.db() as db:
+            rows=db.execute('SELECT body FROM notice_sections WHERE owner=? AND target=? ORDER BY rowid DESC LIMIT 4',
+                            (owner,self.section_target(criteria))).fetchall()
+        return [json.loads(row[0]) for row in rows]
+
+    def save_section(self, owner, criteria, section):
+        with self.db() as db:
+            db.execute('INSERT INTO notice_sections VALUES(?,?,?,?) ON CONFLICT(owner,target,url) DO UPDATE SET body=excluded.body',
+                       (owner,self.section_target(criteria),section['url'],dump(section)))
 
     def save(self, job):
         with self.db() as db:
@@ -122,6 +144,7 @@ class NoticeStore:
 
     def upsert(self, owner, source, data, warnings, profile_revision, facts=()):
         from .schemas import Extracted
+        source={key:value for key,value in source.items() if not key.startswith('_')}
         fields = data.model_dump(mode='json') if isinstance(data,Extracted) else data
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')

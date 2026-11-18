@@ -1,5 +1,6 @@
 import bumiluImage from '../assets/bumilu.png';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import {
   BookOpen,
@@ -11,6 +12,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
+import { checkFollowing, followingFeed } from "../modules/notices/api";
 import { Dialog } from "../shared/Dialog";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
@@ -29,6 +31,7 @@ const OutreachPage = lazy(
 );
 const ReadingPage = lazy(() => import("../modules/reading/ReadingPage"));
 const NoticesPage = lazy(() => import("../modules/notices/NoticesPage"));
+const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
 );
@@ -81,6 +84,19 @@ function Workbench() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [petHidden, setPetHidden] = useState(initialPetHidden);
   const connection = useCapabilities();
+  const cache = useQueryClient();
+  const followingNews = useQuery({ queryKey: ['following-feed'], queryFn: followingFeed, enabled: auth.status === 'authenticated', refetchInterval: 15000 });
+  useEffect(() => {
+    if (auth.status !== 'authenticated') return;
+    let current = true;
+    // AuthProvider revalidates the session on focus/visibility changes too.
+    void checkFollowing().then(result => {
+      if (current) cache.setQueryData(['notice-following'], result);
+    }).catch(() => {
+      if (current) void cache.invalidateQueries({ queryKey: ['notice-following'] });
+    });
+    return () => { current = false; };
+  }, [auth.status, auth.user?.id, cache]);
   const pageTitle =
     currentFeature(location.pathname)?.title ||
     (location.pathname === "/" ? "工作台" : "页面未找到");
@@ -133,6 +149,7 @@ function Workbench() {
             <span>{pageTitle}</span>
           </div>
           <div className="topbar-actions">
+            {!!followingNews.data?.unread && <Link to="/notices" className="text-link" aria-label={`关注通知，${followingNews.data.unread}条未读`}>新通知 {followingNews.data.unread}</Link>}
             <button
               className="pet-toggle"
               type="button"
@@ -168,6 +185,7 @@ function Workbench() {
               <Route path="/reading" element={<ReadingPage />} />
               <Route path="/notices" element={<NoticesPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />
+              <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/interview" element={<InterviewPage />} />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />

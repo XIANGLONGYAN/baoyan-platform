@@ -43,6 +43,24 @@ npm run build
 
 修改 `.env` 后重启网页服务和 worker，让两个进程重新加载配置。
 
+官网公告自动检索目前使用 **DeepSeek官方Search/Fetch**，请在仓库根目录的 `.env` 设置：
+
+```dotenv
+MODEL_PROVIDER=api
+MODEL_API_BASE=https://api.deepseek.com/v1
+MODEL_NAME=deepseek-flash
+MODEL_API_KEY=在本地填入你的官方DeepSeek密钥
+```
+
+其他兼容OpenAI的模型地址不能替代此模块的官方联网接口。也可单独设置`DEEPSEEK_API_KEY`与`DEEPSEEK_MODEL`用于官网检索。密钥只放服务端配置，前端不填写。Windows现有虚拟环境可执行以下命令检查配置（不联网、不输出密钥），随后去掉`--preflight`运行真实验收：
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts\check_notice_following_local.py --preflight
+.\backend\.venv\Scripts\python.exe scripts\check_notice_following_local.py
+```
+
+验收创建并清理临时账号、独立数据库及本地18135服务，使用真实HTTP登录、Huey、官网搜索/读取和模型整理，会产生API费用。默认检查华理化工学院、华理材料学院及复旦化学系；可用`--targets <JSON文件>`指定3—7项。首次建立基线；后续增量验收用一条真实官网通知的受控缓存缺口重放，不伪造官网当天发布或内容变更。结果写入忽略的`var/following-live/report.json`；全部学院完成为`passed`，核心链路完成但部分官网失败为`passed_with_source_failures`，不会将后者计为全学院验收通过。失败状态和用量也会记录。浏览器新闻栏仍应结合页面验收核对。
+
 启动网页与 API：
 
 ```bash
