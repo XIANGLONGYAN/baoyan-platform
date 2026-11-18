@@ -34,6 +34,10 @@ async def callback(request: Request):
         timestamp = request.headers.get("x-signature-timestamp", "")
         signature = bytes.fromhex(request.headers.get("x-signature-ed25519", ""))
         key.public_key().verify(signature, timestamp.encode() + body)
+        if packet["op"] == 1:
+            if type(data) is not int or not 0 <= data <= 0xFFFFFFFF:
+                return Response(status_code=400)
+            return JSONResponse({"op": 11, "d": data})
         if packet["op"] == 0 and packet.get("t") == "GROUP_AT_MESSAGE_CREATE":
             group, event, content = data["group_openid"], data["id"], data["content"]
             if not all(isinstance(item, str) and item for item in (group, event, content)):
@@ -47,4 +51,3 @@ async def callback(request: Request):
 
 
 app = Starlette(routes=[Route("/qq/events", callback, methods=["POST"])])
-

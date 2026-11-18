@@ -84,3 +84,34 @@ async def test_stdio_session():
         await client.call_tool("import_wechat_message", {"text": "报名开始"})
         result = await client.call_tool("list_alerts", {})
         assert "报名开始" in str(result)
+
+def test_revoked_group_hides_history(monkeypatch):
+    from baoyan.modules.message_sources.inbox import deliver
+
+    server.set_subscription("qq:g", ["报名"])
+    deliver("qq:g", "one", "报名")
+    assert len(server.list_alerts()) == 1
+    monkeypatch.setenv("BAOYAN_QQ_GROUPS", "{}")
+    assert server.list_alerts() == []
+
+
+def test_signed_heartbeat():
+    body = b'{"op":1,"d":42}'
+    signature = Ed25519PrivateKey.from_private_bytes(b"s" * 32).sign(b"123" + body)
+    headers = {"x-bot-appid": "app", "x-signature-timestamp": "123",
+               "x-signature-ed25519": signature.hex()}
+    with TestClient(app) as client:
+        response = client.post("/qq/events", content=body, headers=headers)
+        assert response.json() == {"op": 11, "d": 42}
+
+
+def test_parallel_duplicate_deliveries():
+    from concurrent.futures import ThreadPoolExecutor
+    from baoyan.modules.message_sources.inbox import deliver
+
+    server.set_subscription("qq:g", ["报名"])
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        tasks = [pool.submit(deliver, "qq:g", "same", "报名") for _ in range(8)]
+        for task in tasks:
+            task.result()
+    assert len(server.list_alerts()) == 1

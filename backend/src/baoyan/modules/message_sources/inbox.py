@@ -34,6 +34,7 @@ def deliver(source, event, content, owner=None):
     if source == "wechat" and not owner:
         raise ValueError("微信导入需要绑定用户")
     with database() as db:
+        db.execute("BEGIN IMMEDIATE")
         rows = db.execute("""SELECT owner, keywords FROM subscriptions
             WHERE source=? AND (? IS NULL OR owner=?)""", (source, owner, owner))
         for row in rows:
@@ -42,4 +43,3 @@ def deliver(source, event, content, owner=None):
             ):
                 db.execute("""INSERT OR IGNORE INTO alerts(owner, source, event, content)
                     VALUES (?, ?, ?, ?)""", (row["owner"], source, event, content))
-

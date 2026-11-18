@@ -266,4 +266,4 @@ PR29已发布7df899d6e，run42436097107成功，health匹配。定向call_model�
 
 ## 微信与 QQ 订阅后端待审核
 
-独立 stdio MCP 提供个人订阅、微信内容导入与增量收件箱查询。QQ 签名回调按群授权生成提醒。专项测试覆盖本地 MCP 会话、公众号 HTML 样例与签名模拟事件，真实平台联调待完成。入口见 [模块说明](../backend/src/baoyan/modules/message_sources/README.md)。
+独立 stdio MCP 提供个人订阅、微信内容导入与增量收件箱查询。QQ 签名回调按群授权生成提醒。专项测试覆盖本地 MCP 会话、公众号 HTML 样例与签名模拟事件、群授权撤销、心跳和并发重复投递；CI 显式安装消息来源依赖。真实平台联调待完成。入口见 [模块说明](../backend/src/baoyan/modules/message_sources/README.md)。

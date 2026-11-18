@@ -45,9 +45,13 @@ def unsubscribe(source: str) -> str:
 @server.tool()
 def list_alerts(after_id: int = 0) -> list[dict]:
     """按编号返回当前用户的后续提醒，每批最多 100 条，created 为 UTC 时间。"""
+    user = owner()
+    sources = sorted(allowed(user))
+    placeholders = ", ".join("?" for _ in sources)
     with database() as db:
-        return [dict(row) for row in db.execute("""SELECT id, source, event, content, created
-            FROM alerts WHERE owner=? AND id>? ORDER BY id LIMIT 100""", (owner(), after_id))]
+        return [dict(row) for row in db.execute(f"""SELECT id, source, event, content, created
+            FROM alerts WHERE owner=? AND id>? AND source IN ({placeholders})
+            ORDER BY id LIMIT 100""", (user, after_id, *sources))]
 
 
 @server.tool()
@@ -89,4 +93,3 @@ def import_wechat_article(url: str) -> dict:
 
 if __name__ == "__main__":
     server.run()
-
