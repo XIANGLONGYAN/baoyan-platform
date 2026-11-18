@@ -9,6 +9,8 @@ from .store import Conflict, public
 
 def create_router(store, profiles, materials, owner_dependency, enqueue):
     router = APIRouter(prefix='/web-api/interview', tags=['interview'])
+    from .question_bank import create_router as bank_router
+    router.include_router(bank_router(store, owner_dependency))
 
     def require(owner, identifier):
         record = store.read(owner, identifier)

@@ -29,6 +29,8 @@ class InterviewStore:
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         fd = os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600); os.close(fd); self.path.chmod(0o600)
         with self.db() as db:
+            from .question_bank import init as init_bank
+            init_bank(db)
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript('''CREATE TABLE IF NOT EXISTS interview_sessions(id TEXT PRIMARY KEY, owner TEXT NOT NULL, body TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS interview_commands(id TEXT PRIMARY KEY, owner TEXT NOT NULL, session_id TEXT NOT NULL,

@@ -17,6 +17,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/interview/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing */
+        get: operations["listing_web_api_interview_questions_get"];
+        put?: never;
+        /** Create */
+        post: operations["create_web_api_interview_questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/interview/questions/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_web_api_interview_questions__identifier__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit */
+        patch: operations["edit_web_api_interview_questions__identifier__patch"];
+        trace?: never;
+    };
+    "/web-api/interview/questions/{identifier}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Versions */
+        get: operations["versions_web_api_interview_questions__identifier__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/interview/questions/{identifier}/versions/{revision}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Version */
+        get: operations["version_web_api_interview_questions__identifier__versions__revision__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/interview/questions/from-session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Question */
+        post: operations["import_question_web_api_interview_questions_from_session_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/interview/sessions": {
         parameters: {
             query?: never;
@@ -131,6 +218,74 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** BankQuestion */
+        BankQuestion: {
+            /**
+             * Answer Notes
+             * @default
+             */
+            answer_notes: string;
+            /**
+             * Archived
+             * @default false
+             */
+            archived: boolean;
+            /**
+             * Category
+             * @default
+             */
+            category: string;
+            /** Created At */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            origin?: components["schemas"]["FrozenOrigin"] | null;
+            /** Prompt */
+            prompt: string;
+            /** Revision */
+            revision: number;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Source Kind
+             * @default personal
+             * @enum {string}
+             */
+            source_kind: "official" | "recollection" | "personal" | "ai";
+            /**
+             * Source Quote
+             * @default
+             */
+            source_quote: string;
+            /**
+             * Source Title
+             * @default
+             */
+            source_title: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+            /** Tags */
+            tags?: string[];
+            /**
+             * Track
+             * @default comprehensive
+             * @enum {string}
+             */
+            track: "comprehensive" | "research" | "foundations" | "english";
+            /** Updated At */
+            updated_at: string;
+            /** Year */
+            year?: number | null;
+        };
         /** Capabilities */
         Capabilities: {
             /**
@@ -190,10 +345,47 @@ export interface components {
             /** Strengths */
             strengths: string[];
         };
+        /** FrozenOrigin */
+        FrozenOrigin: {
+            /** Material */
+            material: {
+                [key: string]: unknown;
+            } | null;
+            /** Profile Revision */
+            profile_revision: number;
+            /** Question Number */
+            question_number: number;
+            /** Round */
+            round: {
+                [key: string]: unknown;
+            };
+            /** Session Created At */
+            session_created_at: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImportQuestion */
+        ImportQuestion: {
+            /** Question Number */
+            question_number: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
         };
         /** MaterialReference */
         MaterialReference: {
@@ -220,6 +412,141 @@ export interface components {
              * @enum {string}
              */
             topic: "research" | "foundations" | "english" | "motivation";
+        };
+        /** QuestionCreate */
+        QuestionCreate: {
+            /**
+             * Answer Notes
+             * @default
+             */
+            answer_notes: string;
+            /**
+             * Archived
+             * @default false
+             */
+            archived: boolean;
+            /**
+             * Category
+             * @default
+             */
+            category: string;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Source Kind
+             * @default personal
+             * @enum {string}
+             */
+            source_kind: "official" | "recollection" | "personal" | "ai";
+            /**
+             * Source Quote
+             * @default
+             */
+            source_quote: string;
+            /**
+             * Source Title
+             * @default
+             */
+            source_title: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+            /** Tags */
+            tags?: string[];
+            /**
+             * Track
+             * @default comprehensive
+             * @enum {string}
+             */
+            track: "comprehensive" | "research" | "foundations" | "english";
+            /** Year */
+            year?: number | null;
+        };
+        /** QuestionEdit */
+        QuestionEdit: {
+            /**
+             * Answer Notes
+             * @default
+             */
+            answer_notes: string;
+            /**
+             * Archived
+             * @default false
+             */
+            archived: boolean;
+            /**
+             * Category
+             * @default
+             */
+            category: string;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Source Kind
+             * @default personal
+             * @enum {string}
+             */
+            source_kind: "official" | "recollection" | "personal" | "ai";
+            /**
+             * Source Quote
+             * @default
+             */
+            source_quote: string;
+            /**
+             * Source Title
+             * @default
+             */
+            source_title: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+            /** Tags */
+            tags?: string[];
+            /**
+             * Track
+             * @default comprehensive
+             * @enum {string}
+             */
+            track: "comprehensive" | "research" | "foundations" | "english";
+            /** Year */
+            year?: number | null;
+        };
+        /** QuestionPage */
+        QuestionPage: {
+            /** Items */
+            items: components["schemas"]["BankQuestion"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
         };
         /** Report */
         Report: {
@@ -368,6 +695,235 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
+    };
+    listing_web_api_interview_questions_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+                query?: string;
+                scope?: "active" | "archived" | "all";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_web_api_interview_questions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankQuestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_interview_questions__identifier__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankQuestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_web_api_interview_questions__identifier__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankQuestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    versions_web_api_interview_questions__identifier__versions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankQuestion"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    version_web_api_interview_questions__identifier__versions__revision__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                revision: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankQuestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_question_web_api_interview_questions_from_session_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportQuestion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankQuestion"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

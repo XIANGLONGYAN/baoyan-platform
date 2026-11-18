@@ -9,9 +9,10 @@ import { formatDate } from '../../shared/format';
 import { Dialog } from '../../shared/Dialog';
 import * as api from './api';
 import './interview.css';
+import QuestionBank, { SaveHistoryQuestion } from './QuestionBank';
 
 function RoundView({ round, session, onPractice }: { round: api.Round; session: api.Session; onPractice: (round: api.Round) => void }) {
-  return <details className="interview-round" open={round.number === session.rounds.length}><summary>第 {round.number} 题 · {round.question.prompt}</summary><div className="interview-round-content"><p className="interview-purpose">练习目的：{round.question.purpose}</p>
+  return <details className="interview-round" open={round.number === session.rounds.length}><summary>第 {round.number} 题 · {round.question.prompt}</summary><div className="interview-round-content"><SaveHistoryQuestion session={session.id} number={round.number} /><p className="interview-purpose">练习目的：{round.question.purpose}</p>
     {round.question.evidence_ids.length > 0 && <details className="interview-evidence"><summary>提问参考的本人资料</summary><ul>{round.question.evidence_ids.map(id => { const fact = session.evidence.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong><p>{fact.text}</p></li> : null; })}</ul></details>}
     {round.answer !== null && <><h3>你的回答</h3><p className="interview-answer">{round.answer}</p></>}
     {round.feedback && <section className="interview-feedback"><h3>这一题的反馈</h3><p className="interview-muted">评分是模型对本次表达的练习建议，知识判断仍需对照教材或原论文核实。</p><div className="interview-criteria">{round.feedback.criteria.map((criterion, index) => <article key={index}><header><strong>{criterion.name}</strong><span>{criterion.score} / 5</span></header><p>{criterion.comment}</p><blockquote>“{criterion.quote}”</blockquote></article>)}</div><h4>做得好的部分</h4><ul>{round.feedback.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul><h4>下一次可以这样改</h4><ul>{round.feedback.improvements.map((s, i) => <li key={i}>{s}</li>)}</ul><h4>回答结构提示</h4><p>{round.feedback.answer_outline}</p><button type="button" className="text-link" onClick={() => onPractice(round)}>用这道题开始新练习</button></section>}
@@ -68,7 +69,8 @@ export default function InterviewPage() {
   const last = record?.rounds[record.rounds.length - 1];
   const answered = record?.rounds.filter(r => r.answer !== null).length || 0;
   const practice = (round: api.Round) => { setRevision(record!.request.profile_revision); setTrack(record!.request.track || 'comprehensive'); setTarget(`围绕以下练习题再次练习，可换角度追问：${round.question.prompt}`.slice(0, 2000)); setMaxQuestions(2); window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('interview-target')?.focus(); };
-  return <div className="interview-page"><div className="welcome-heading"><div><h1>把想法，说得更清楚</h1></div></div><div className="interview-layout"><aside className="interview-controls"><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}><h2>开始一轮面试练习</h2>
+  if (params.get('view') === 'preparation') return <div className="interview-page"><div className="welcome-heading"><h1>面试准备</h1></div><InterviewTabs preparation /><QuestionBank /></div>;
+  return <div className="interview-page"><InterviewTabs /><div className="welcome-heading"><div><h1>把想法，说得更清楚</h1></div></div><div className="interview-layout"><aside className="interview-controls"><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}><h2>开始一轮面试练习</h2>
     {profiles.isPending ? <p role="status">正在读取研究画像…</p> : profiles.isError ? <p role="alert">画像读取失败。<button className="text-link" type="button" onClick={() => profiles.refetch()}>重试</button></p> : !profiles.data.latest ? <p>先确认一版<Link to="/application-profile">研究画像</Link>，陪练会使用明确版本的本人资料。</p> : <label>研究画像<select name="profile-version" value={revision || profiles.data.latest.profile_revision} onChange={e => setRevision(Number(e.target.value))}>{profiles.data.revisions.map(item => <option value={item.profile_revision} key={item.profile_revision}>画像 v{item.profile_revision}</option>)}</select></label>}
     <label>练习方向<select name="track" value={track} onChange={e => setTrack(e.target.value as api.Track)}>{Object.entries(api.tracks).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
     <label>结合已有材料（可选）<select name="material" value={material} onChange={e => setMaterial(e.target.value)}><option value="">仅使用确认画像</option>{documents.data?.map(item => <option key={item.id} value={item.id}>{item.title} · v{item.revision}</option>)}</select></label>{documents.isError && <p className="interview-muted">材料列表暂时无法读取。仍可仅按画像练习。<button type="button" className="text-link" onClick={() => documents.refetch()}>重试</button></p>}
@@ -87,4 +89,8 @@ export default function InterviewPage() {
       {last && last.answer === null && (record.status === 'ready' || record.status === 'paused') && <AnswerForm key={`${record.id}:${last.number}`} session={record} onSaved={saved} />}
     </>}</section></div><Dialog open={confirmCancel} onClose={() => setConfirmCancel(false)} title="停止这轮练习？"><p>已保存的问答会保留，当前生成结束后不再继续。你可以从记录回看，或另开一轮练习。</p><div className="interview-actions"><button className="button button--secondary" type="button" onClick={() => setConfirmCancel(false)}>继续练习</button><button className="button button--primary" type="button" disabled={action.isPending} onClick={() => action.mutate('cancel')}>停止本轮</button></div></Dialog>
   </div>;
+}
+
+function InterviewTabs({ preparation = false }: { preparation?: boolean }) {
+  return <nav className="interview-tabs" aria-label="面试准备功能"><Link to="?view=preparation" aria-current={preparation ? 'page' : undefined}>备考资料与专项练习</Link><Link to="/interview" aria-current={!preparation ? 'page' : undefined}>模拟面试与复盘</Link></nav>;
 }
