@@ -29,3 +29,7 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 验证：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_mentor_discovery.py`覆盖工具循环、预算、取消/恢复、引用过滤、原生请求和真实Cookie用户隔离；`scripts/check_mentor_discovery.py`在现有服务器做合成账号HTTPS验证，默认不付费，`--model --discipline sociology|cs`实际运行一份查找。当前发布/真实检索状态以`docs/project-state.md`记录为准。
 
 导师发现后的论文核对、套磁草稿和联系记录衔接位于[outreach](outreach/README.md)，网页`/mentor-outreach`；实际上线范围以project-state为准。
+
+## 私人意向导师（本批待审核）
+
+新增模块内入口 `/mentor-intents`：从联网候选保存固定依据、画像和私人选择，支持备注/标签/本人优先级/顺序、归档恢复、选择历史、2—4位比较、筛选/导出、关联准备/材料/申请及个人来源台账。可继续原论文与联系准备，旧Node样本图谱、咨询、反馈、职业探索及导出不变。实现、接口、兼容和验证见[intents/README.md](intents/README.md)。新增私人存储不是全量导师知识库，没有续跑历史批量采集。

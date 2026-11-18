@@ -6,6 +6,7 @@ import { getIntake } from '../profile-intake/api';
 import { formatDate } from '../../shared/format';
 import * as api from './api';
 import './discovery.css';
+import { AddIntent } from '../mentor-intents/AddIntent';
 
 function SourceText({ jobId, source }: { jobId: string; source: api.Source }) {
   const [open, setOpen] = useState(false);
@@ -24,6 +25,7 @@ function Result({ job }: { job: api.Job }) {
     <div className="discovery-candidates">{result.candidates.map((candidate, index) => <article key={`${candidate.school}-${candidate.name}`} className="discovery-candidate"><header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {index + 1}</span></header>
       <h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
       {!api.active(job) && <Link className="button button--secondary" to={`/mentor-outreach?discovery=${job.id}&candidate=${index}`}>核对论文并准备联系草稿</Link>}
+      {!api.active(job) && <AddIntent key={`${job.id}-${index}`} discoveryId={job.id} index={index} />}
       <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
       {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}
       <details><summary>本次参考了哪些本人资料</summary><ul>{candidate.profile_fact_ids.map(id => { const fact = result.profile_facts.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong>：{fact.text}</li> : null; })}</ul></details>
@@ -40,7 +42,7 @@ export default function DiscoveryPage() {
   const cache = useQueryClient();
   const [params, setParams] = useSearchParams();
   const selected = params.get('job') || '';
-  const [question, setQuestion] = useState('');
+  const [question, setQuestion] = useState(params.get('q')?.slice(0, 2000) || '');
   const [revision, setRevision] = useState(0);
   const [maxSearches, setMaxSearches] = useState(4);
   const [maxPages, setMaxPages] = useState(6);
@@ -58,7 +60,7 @@ export default function DiscoveryPage() {
     if (pending.current?.signature !== signature) pending.current = { signature, requestId: crypto.randomUUID() };
     create.mutate({ ...body, request_id: pending.current.requestId });
   };
-  return <div className="discovery-page"><div className="welcome-heading"><div><h1>找一位值得了解的导师</h1></div></div>
+  return <div className="discovery-page"><div className="welcome-heading"><div><h1>找一位值得了解的导师</h1></div><Link className="button button--secondary" to="/mentor-intents">意向导师</Link></div>
     <div className="discovery-layout"><aside className="discovery-controls"><form className="discovery-form" onSubmit={event => { event.preventDefault(); start(); }}><h2>这次想找谁</h2>
       {profiles.isPending ? <p role="status">正在读取研究画像…</p> : profiles.isError ? <p role="alert">画像读取失败。<button type="button" className="text-link" onClick={() => profiles.refetch()}>重新读取</button></p> : !profiles.data.latest ? <p>先确认一版<Link to="/application-profile">研究画像</Link>，查找时会使用这版资料。</p> : <label>研究画像<select name="profile-revision" value={revision || profiles.data.latest.profile_revision} onChange={event => setRevision(Number(event.target.value))}>{profiles.data.revisions.map(item => <option value={item.profile_revision} key={item.profile_revision}>画像 v{item.profile_revision}</option>)}</select></label>}
       <label>目标院校、学科或研究问题<textarea name="research-goal" autoComplete="off" rows={5} value={question} maxLength={2000} onChange={event => setQuestion(event.target.value)} placeholder="例如：寻找长三角高校研究数字劳动、平台治理的社会学导师…" /></label>

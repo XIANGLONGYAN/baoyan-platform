@@ -1,0 +1,133 @@
+import hashlib
+import json
+import os
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
+from uuid import uuid4
+from ..discovery import now
+from .schemas import Intent
+
+
+def dump(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+class Conflict(ValueError):
+    pass
+
+
+class IntentStore:
+    def __init__(self, path: Path):
+        self.path = path
+
+    def init(self):
+        if self.path.is_symlink() or self.path.parent.is_symlink():
+            raise ValueError('Invalid intent private path')
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        fd = os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600)
+        os.close(fd)
+        self.path.chmod(0o600)
+        with self.db() as db:
+            db.executescript('''
+                PRAGMA journal_mode=WAL;
+                CREATE TABLE IF NOT EXISTS mentor_intents(
+                    id TEXT PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
+                    body TEXT NOT NULL, UNIQUE(owner,source_key));
+                CREATE TABLE IF NOT EXISTS mentor_intent_versions(
+                    id TEXT NOT NULL,owner TEXT NOT NULL,revision INTEGER NOT NULL,
+                    body TEXT NOT NULL,PRIMARY KEY(owner,id,revision));
+                CREATE TABLE IF NOT EXISTS mentor_intent_requests(
+                    owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,
+                    id TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(owner,request_id));
+            ''')
+
+    @contextmanager
+    def db(self):
+        db = sqlite3.connect(self.path, timeout=15)
+        db.row_factory = sqlite3.Row
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def get(self, owner, identifier):
+        with self.db() as db:
+            row = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def all(self, owner):
+        with self.db() as db:
+            return [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_intents WHERE owner=? ORDER BY rowid DESC', (owner,))]
+
+    def versions(self, owner, identifier):
+        with self.db() as db:
+            return [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? ORDER BY revision DESC', (owner, str(identifier)))]
+
+    def fingerprint(self, operation, payload, identifier=''):
+        return hashlib.sha256(dump([operation, str(identifier), payload.model_dump(mode='json')]).encode()).hexdigest()
+
+    def _replay(self, db, owner, request_id, fingerprint):
+        receipt = db.execute('SELECT * FROM mentor_intent_requests WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
+        if not receipt:
+            return None
+        if receipt['fingerprint'] != fingerprint:
+            raise Conflict('INTENT_REQUEST_CONFLICT')
+        row = db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? AND revision=?', (owner, receipt['id'], receipt['revision'])).fetchone()
+        return json.loads(row[0])
+
+    def replay(self, owner, operation, payload, identifier=''):
+        with self.db() as db:
+            return self._replay(db, owner, payload.request_id, self.fingerprint(operation, payload, identifier))
+
+    def _receipt(self, db, owner, payload, fingerprint, row):
+        db.execute('INSERT INTO mentor_intent_requests VALUES(?,?,?,?,?)', (owner, str(payload.request_id), fingerprint, row['id'], row['revision']))
+
+    def _version(self, db, owner, row):
+        db.execute('INSERT INTO mentor_intent_versions VALUES(?,?,?,?)', (row['id'], owner, row['revision'], dump(row)))
+
+    def create(self, owner, payload, snapshot):
+        fingerprint = self.fingerprint('create', payload)
+        source_key = f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}"
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            old = self._replay(db, owner, payload.request_id, fingerprint)
+            if old:
+                return old
+            existing = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND source_key=?', (owner, source_key)).fetchone()
+            if existing:
+                # Joining the same candidate never resets notes, restores archives or replaces evidence.
+                row = json.loads(existing[0])
+            else:
+                count = db.execute('SELECT count(*) FROM mentor_intents WHERE owner=?', (owner,)).fetchone()[0]
+                if count >= 1000:
+                    raise Conflict('INTENT_LIMIT_REACHED')
+                row = dict(snapshot, id=str(uuid4()), revision=1, created_at=now(), updated_at=now(), preferences=payload.preferences.model_dump(mode='json'))
+                db.execute('INSERT INTO mentor_intents VALUES(?,?,?,?)', (row['id'], owner, source_key, dump(row)))
+                self._version(db, owner, row)
+            self._receipt(db, owner, payload, fingerprint, row)
+            return row
+
+    def edit(self, owner, identifier, payload):
+        fingerprint = self.fingerprint('edit', payload, identifier)
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            old = self._replay(db, owner, payload.request_id, fingerprint)
+            if old:
+                return old
+            record = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
+            if not record:
+                return None
+            row = json.loads(record[0])
+            if row['revision'] != payload.expected_revision:
+                raise Conflict('INTENT_REVISION_CONFLICT')
+            row.update(revision=row['revision'] + 1, updated_at=now(), preferences=payload.preferences.model_dump(mode='json'))
+            db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?', (dump(row), owner, str(identifier)))
+            self._version(db, owner, row)
+            self._receipt(db, owner, payload, fingerprint, row)
+            return row
+
+    @staticmethod
+    def public(row):
+        return Intent(**{k: v for k, v in row.items() if not k.startswith('_')})

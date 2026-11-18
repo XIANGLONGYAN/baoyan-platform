@@ -143,6 +143,11 @@ const videoFeature = {
   help: "视频面试正在准备中，可以先进行文字面试。",
 };
 navigationItems.push(videoFeature);
+// Route metadata only; the shared sidebar and home remain owned by the coordinator.
+navigationItems.push({
+  path: "/mentor-intents", title: "意向导师", description: "保存私人选择与研究依据。", icon: Compass,
+  help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
+});
 export const featureSections = [
   [
     { path: "/profile", title: "基本资料" },
