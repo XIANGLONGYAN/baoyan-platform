@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "api:generate": "node scripts/generate-api.mjs",
     "api:check": "node scripts/generate-api.mjs --check",
-    "test:home": "node --test tests/home.test.ts"
+    "test:home": "node --test tests/home.test.ts",
+    "test:materials": "node --test tests/materials.test.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "5.104.1",
