@@ -26,6 +26,10 @@ def context(session):
 def validate(result, session, kind, facts):
     if result.question and not set(result.question.evidence_ids) <= {f.id for f in facts}:
         raise ModelError('MODEL_INVALID_RESULT')
+    from .stages import stage_for
+    stage = stage_for(session, len(session['rounds']) + 1)
+    if result.question and stage and result.question.topic != ('english' if session['request']['track'] == 'english' else stage[1]):
+        raise ModelError('MODEL_INVALID_RESULT')
     rounds = session['rounds']
     answered = {row['number'] for row in rounds if row['answer'] is not None}
     if kind == 'start':
@@ -75,10 +79,18 @@ async def generate(session, kind):
     else:
         operation = 'review_answer_and_follow_up'
         instructions += '本次刚收到一题的新回答。必须给这题的feedback对象和下一问question对象，report为null；不要只给总结。'
+    from .stages import stage_for
+    stage = stage_for(session, len(session['rounds']) + 1)
+    if stage and operation in ('first_question', 'review_answer_and_follow_up'):
+        instructions += '本轮按固定环节推进，下一问必须覆盖指定环节，不跳步、不继续停留在前一环节。反问与交流环节请邀请本人提出问题或说明最关心的培养问题，不冒充院校回答实际招生政策。'
+        instructions += f"下一问环节：{stage[0]}；question.topic必须为{'english' if session['request']['track'] == 'english' else stage[1]}。"
+    preparation = session.get('preparation') or {}
     payload = {'operation': operation, 'track': TRACKS[session['request']['track']],
                'target': session['request']['target'], 'max_questions': session['request']['max_questions'],
                'profile_facts': [f.model_dump(mode='json') for f in facts],
                'rounds': [{k: r[k] for k in ('number', 'question', 'answer')} for r in session['rounds']]}
+    if preparation.get('review_step'):
+        payload['practice_focus'] = preparation['review_step']
     if len(json.dumps(payload, ensure_ascii=False)) > 180000: raise ModelError('INTERVIEW_CONTEXT_TOO_LARGE', 422)
     schema = Starting if kind == 'start' else Ending if kind == 'finish' else FinalAnswer if final else Following
     result, usage, model = await json_completion(config, instructions, payload, schema, max_tokens=6000)
