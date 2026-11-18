@@ -13,9 +13,10 @@ import {
   Radar,
   Search,
   UserRound,
+  Video,
 } from "lucide-react";
 
-export const navigationGroups = [
+const featureGroups = [
   {
     title: "我的资料",
     items: [
@@ -24,11 +25,11 @@ export const navigationGroups = [
         title: "个人资料",
         description: "维护账号下的基础资料。",
         icon: UserRound,
-        help: "修改个人基础资料，保存后可刷新检查。研究经历与目标请到研究画像中整理。",
+        help: "修改个人基础资料，保存后可刷新检查。研究经历与目标可在“经历与研究兴趣”中整理。",
       },
       {
         path: "/application-profile",
-        title: "研究画像",
+        title: "经历与研究兴趣",
         description: "整理经历、研究兴趣与未来目标。",
         icon: GraduationCap,
         help: "填写真实经历和目标。AI辅助整理后，请逐项核对并确认，后续功能可使用指定画像版本。",
@@ -54,7 +55,7 @@ export const navigationGroups = [
     items: [
       {
         path: "/mentor-discovery",
-        title: "导师发现",
+        title: "导师发现与匹配",
         description: "按方向检索，了解导师的研究。",
         icon: Search,
         help: "选择确认过的研究画像，设置学校和研究方向，再查看有官网依据的导师候选。",
@@ -80,7 +81,7 @@ export const navigationGroups = [
     items: [
       {
         path: "/research",
-        title: "小红书调研",
+        title: "信息搜集",
         description: "搜索保研经验，保留正文和出处。",
         icon: FileSearch,
         help: "输入学校、专业或关键词开始查询。提交后可以离开页面，稍后从历史记录查看结果。",
@@ -106,7 +107,7 @@ export const navigationGroups = [
     items: [
       {
         path: "/interview",
-        title: "面试练习",
+        title: "文字面试",
         description: "练习回答、应对追问，回看逐题反馈。",
         icon: MessagesSquare,
         help: "选定画像、材料和练习方向，逐题回答。可以暂停或结束，结束后查看反馈与复盘。",
@@ -133,11 +134,70 @@ export const navigationGroups = [
     ],
   },
 ];
-export const navigationItems = navigationGroups.flatMap((group) => group.items);
-export const currentFeature = (pathname: string) =>
-  navigationItems.find(
-    (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
+export const navigationItems = featureGroups.flatMap((group) => group.items);
+const videoFeature = {
+  path: "/interview/video",
+  title: "视频面试",
+  description: "视频模拟面试",
+  icon: Video,
+  help: "视频面试正在准备中，可以先进行文字面试。",
+};
+navigationItems.push(videoFeature);
+export const featureSections = [
+  [
+    { path: "/profile", title: "基本资料" },
+    { path: "/application-profile", title: "经历与研究兴趣" },
+  ],
+  [
+    { path: "/materials", title: "材料库与制作" },
+    { path: "/resume-review", title: "简历修改" },
+  ],
+  [
+    { path: "/mentor-discovery", title: "发现导师" },
+    { path: "/mentor-matching", title: "匹配比较" },
+  ],
+  [
+    { path: "/research", title: "经验搜集" },
+    { path: "/notices", title: "官方公告" },
+    { path: "/reading", title: "图文读取" },
+  ],
+  [
+    { path: "/applications", title: "申请管理" },
+    { path: "/calendar", title: "申请日历" },
+  ],
+];
+export const navigationGroups = featureGroups.map((group) => ({
+  ...group,
+  items: group.items
+    .filter(
+      (item) =>
+        ![
+          "/application-profile",
+          "/resume-review",
+          "/mentor-matching",
+          "/notices",
+          "/reading",
+          "/calendar",
+        ].includes(item.path),
+    )
+    .concat(group.title === "面试准备" ? [videoFeature] : []),
+}));
+export function sectionFor(pathname: string) {
+  return featureSections.find((section) =>
+    section.some(
+      (item) => pathname === item.path || pathname.startsWith(item.path + "/"),
+    ),
   );
+}
+export function navigationPath(pathname: string) {
+  return sectionFor(pathname)?.[0].path || pathname;
+}
+export const currentFeature = (pathname: string) =>
+  [...navigationItems]
+    .sort((a, b) => b.path.length - a.path.length)
+    .find(
+      (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
+    );
 export const homeHelp = {
   title: "工作台",
   help: "从常用功能开始，也可以继续最近的材料和调研。临近事项来自你在申请工作台填写的时间。",

@@ -52,7 +52,7 @@ function Detail({ id }: { id: string }) {
 export default function NoticesPage(){
  const cache=useQueryClient();const [params,setParams]=useSearchParams();const selected=params.get('notice')||'',jobId=params.get('job')||'';
  const [sourceUrls,setSourceUrls]=useState('');
- const [schools,setSchools]=useState(''),[topic,setTopic]=useState(''),[year,setYear]=useState(Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()))+1),[profile,setProfile]=useState(0),[searches,setSearches]=useState(2),[pages,setPages]=useState(4);
+ const [schools,setSchools]=useState(''),[topic,setTopic]=useState(() => (params.get('q') || '').slice(0,160)),[year,setYear]=useState(Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()))+1),[profile,setProfile]=useState(0),[searches,setSearches]=useState(2),[pages,setPages]=useState(4);
  const [filterYear,setFilterYear]=useState(''),[filterPhase,setFilterPhase]=useState(''),[query,setQuery]=useState(''),[unknown,setUnknown]=useState(true),[unread,setUnread]=useState(false),[offset,setOffset]=useState(0);
  const [watchName,setWatchName]=useState('公告关注'),[hours,setHours]=useState(24),[enabled,setEnabled]=useState(false),[editing,setEditing]=useState<api.Watch|null>(null);
  const pending=useRef<{signature:string;id:string}|null>(null),watchPending=useRef<{signature:string;id:string}|null>(null);const main=useRef<HTMLElement>(null);
