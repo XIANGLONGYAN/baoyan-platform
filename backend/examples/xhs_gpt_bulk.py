@@ -174,6 +174,7 @@ def presentation_rows(payload, labels, evidence):
 
 
 def refresh_outputs(root, protocol, state):
+    batch_size = protocol.get('batch_size', 3)
     records = [read_json(path) for path in root.glob("batch-*/模型调用/*.json")]
     tokens = {key: 0 for key in ("input", "cached", "output", "total")}
     for record in records:
@@ -230,6 +231,7 @@ def refresh_outputs(root, protocol, state):
         for model, value in model_tokens.items())
     high_cost = sum(estimate(value, 'teacher') if model.startswith('gpt') else 2 * estimate(value, 'student')
         for model, value in model_tokens.items())
+    price_unconfirmed = protocol.get('price_status') == 'gateway_tariff_unconfirmed'
     metrics = {"planned_targets": len(protocol["targets"]), "completed_targets": len(completed_ids),
         "collection_completed_targets": len(collection_completed_ids),
         "targets_with_sources": len({case["input"]["target"]["id"] for case in cases}),
@@ -238,7 +240,8 @@ def refresh_outputs(root, protocol, state):
         "cache_reuses": sum(case.get("read_origin") in {"private_cache", "shared_cache"} for case in cases),
         "live_reads": sum(case.get("read_origin") == "live" for case in cases),
         "xhs_requests": requests, "verification_events": verification_events, "tokens": tokens,
-        "estimated_usd": low_cost, "estimated_usd_peak_bound": high_cost, "tokens_by_model": model_tokens,
+        "estimated_usd": None if price_unconfirmed else low_cost,
+        "estimated_usd_peak_bound": None if price_unconfirmed else high_cost, "tokens_by_model": model_tokens,
         "failed_attempts": sum(attempt["status"] == "failed" for attempt in attempts),
         "unmetered_failed_attempts": sum(attempt["status"] == "failed" and not attempt.get("usage") for attempt in attempts),
         "human_accuracy": None}
@@ -250,17 +253,18 @@ def refresh_outputs(root, protocol, state):
     if profiles:
         render(posts, results, root, target_profiles=profiles)
     hybrid = protocol.get('review_model') is not None
-    lines = ["# 混合模型批量导师检索进展" if hybrid else "# GPT批量导师检索进展", "", f"当前状态 {state.get('status', 'running')}。", "",
+    cost_text = "网关费率待核对" if price_unconfirmed else f"估算{low_cost:.6f}美元"
+    lines = ["# 批量导师检索进展", "", f"当前状态 {state.get('status', 'running')}。每批最多{batch_size}位。", "",
         f"预登记{metrics['planned_targets']}位导师，搜索采集完成{metrics['collection_completed_targets']}位，全流程整理完成{metrics['completed_targets']}位，其中{metrics['targets_with_sources']}位取得帖子来源。采集{metrics['collected_target_note_pairs']}个导师—帖子组合、{metrics['unique_notes']}篇不同原帖、{metrics['sampled_comments']}条次采样评论。", "",
         f"原帖缓存复用{metrics['cache_reuses']}次，实际新增读取{metrics['live_reads']}次。外层调用{requests}次，验证事件{verification_events}次。", "",
-        f"已知usage {tokens['total']} token，估算{metrics['estimated_usd']:.6f}美元。失败尝试{metrics['failed_attempts']}次，其中{metrics['unmetered_failed_attempts']}次未返回用量，实际账单待核对。", "",
+        f"已知usage {tokens['total']} token，{cost_text}。失败尝试{metrics['failed_attempts']}次，其中{metrics['unmetered_failed_attempts']}次未返回用量，实际账单待核对。", "",
         f"模型自标支持归属来源{metrics['model_supported_sources']}个，未确认{metrics['model_uncertain_sources']}个，其他对象{metrics['model_other_sources']}个；这些判断尚待人工审查。", "",
-        ("本轮全部从尚未覆盖的导师名录扩展，并轮换机构。" if hybrid else "前三位为既有案例复测，其余从尚未出现在既有案例文件的导师名录扩展，并轮换机构。") + "每位2查询、最多2帖，每帖最多20条，优先目标相关线程。", "",
+        "目标范围见实验协议。每位2查询、最多2帖，每帖最多20条，优先目标相关线程。", "",
         "模型候选池加入已有缓存的正文摘要，原始搜索卡片另存。复用来源保留历史缓存属性，内容新鲜度仍以原帖为准。本轮同时改变查询提示、候选元数据和采样范围，收益需后续单因素对照。", "",
-        ("DeepSeek主导规划、选帖和整理，GPT复核全部已采集输入，包含DeepSeek排除项。" if hybrid else "全部模型决策使用GPT-6.1 Sol medium。") + "八卦及未知归属线索按当前探索规则保留，已知错校与其他导师冲突按展示规则处理。模型判断及来源原话仍待人工核验。", "",
+        f"协议主模型为{protocol['model']}。" + ("GPT复核全部已采集输入，包含DeepSeek排除项。" if hybrid else "") + "已知错校与其他导师冲突按展示规则处理。模型判断及来源原话仍待人工核验。", "",
         "| 导师 | 机构 | 所在批次 | 状态 |", "| --- | --- | --- | --- |"]
     for index, target in enumerate(protocol["targets"]):
-        batch = f"batch-{index // 3 + 1:02d}"
+        batch = f"batch-{index // batch_size + 1:02d}"
         status = "complete" if target["id"] in completed_ids else state.get("batches", {}).get(batch, {}).get("status", "pending")
         lines.append(f"| {target['name']} | {target['school']} | {batch} | {status} |")
     if hybrid:
@@ -284,13 +288,17 @@ def run(assets, project, count, defer_pending=False, split_pending_plans=False, 
             protocol.update(model='deepseek-v4-pro', review_model='gpt-6.1-sol', max_output_tokens=16384)
         atomic_json(protocol_path, protocol)
     protocol = read_json(protocol_path)
+    batch_size = protocol.get('batch_size', 3)
+    if type(batch_size) is not int or batch_size < 1:
+        raise ValueError('Saved batch size must be a positive integer')
     if len(protocol["targets"]) != count:
         raise ValueError("Saved cohort size differs")
     state_path = root / "运行状态.json"
     state = read_json(state_path) if state_path.exists() else {"protocol_sha256": digest(protocol), "batches": {}, "status": "running"}
     if state["protocol_sha256"] != digest(protocol):
         raise ValueError("Saved protocol changed")
-    config = load_config() if hybrid else load_config(config_path().with_name("xhs-gpt-judge.dpapi"))
+    config = (load_config() if protocol['model'] == 'deepseek-v4-pro'
+        else load_config(config_path().with_name("xhs-gpt-judge.dpapi")))
     if not config or config['model'] != protocol['model']:
         raise ValueError("Expected model configuration unavailable")
     config["max_output_tokens"] = protocol.get('max_output_tokens', 8192)
@@ -313,8 +321,8 @@ def run(assets, project, count, defer_pending=False, split_pending_plans=False, 
         initial_status = state.get('status', 'running')
         if not offline_pending:
             state["status"] = "running"
-        for start in range(0, count, 3):
-            batch_name = f"batch-{start // 3 + 1:02d}"
+        for start in range(0, count, batch_size):
+            batch_name = f"batch-{start // batch_size + 1:02d}"
             if state["batches"].get(batch_name, {}).get("status") == "complete":
                 continue
             if defer_pending and state["batches"].get(batch_name, {}).get("status") in {
@@ -326,7 +334,7 @@ def run(assets, project, count, defer_pending=False, split_pending_plans=False, 
                 continue
             calls = folder / "模型调用"
             calls.mkdir(parents=True, exist_ok=True)
-            targets = protocol["targets"][start:start + 3]
+            targets = protocol["targets"][start:start + batch_size]
             checkpoint(batch_name, "planning")
             legacy_plan_path = calls / "plan.json"
             previous_plan = read_json(legacy_plan_path) if legacy_plan_path.exists() else {}
@@ -432,8 +440,8 @@ def run(assets, project, count, defer_pending=False, split_pending_plans=False, 
             for case in cases:
                 metadata[case["note_id"]] = {"body_excerpt": case["input"]["body"][:600], "source": str(folder / "cases.jsonl")}
         else:
-            state["status"] = "complete" if all(state["batches"].get(f"batch-{i // 3 + 1:02d}", {}).get("status") == "complete"
-                for i in range(0, count, 3)) else "pending_model_steps"
+            state["status"] = "complete" if all(state["batches"].get(f"batch-{i // batch_size + 1:02d}", {}).get("status") == "complete"
+                for i in range(0, count, batch_size)) else "pending_model_steps"
             if offline_pending and state['status'] != 'complete':
                 state['status'] = initial_status
     finally:
