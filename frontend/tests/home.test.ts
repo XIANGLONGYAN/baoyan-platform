@@ -84,8 +84,10 @@ test("eight sidebar entries retain access to merged sections and video title", (
     ["/notices", "/research"],
     ["/reading", "/research"],
     ["/research/example", "/research"],
+    ["/calendar", "/applications"],
   ]) {
     assert.equal(navigationPath(child), parent);
   }
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
+  assert.equal(currentFeature("/calendar")?.title, "申请日历");
 });

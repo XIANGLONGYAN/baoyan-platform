@@ -8,8 +8,14 @@ from .store import Conflict, public_job, public_notice, public_watch, dump
 from .service import DOMAINS
 
 
-def create_router(store,profiles,applications,owner_dependency,enqueue):
+def create_router(store,profiles,applications,owner_dependency,enqueue,user_dependency=None):
     router=APIRouter(prefix='/web-api/notices',tags=['official-notices'])
+    from .bulletins import create_router as bulletin_router
+    def unavailable_user():
+        raise HTTPException(403,detail={'code':'ADMIN_REQUIRED'})
+    router.include_router(bulletin_router(store,user_dependency or unavailable_user))
+    from .following import create_router as following_router
+    router.include_router(following_router(store, owner_dependency, enqueue))
 
     def profile(owner,revision):
         record=profiles.read(owner,revision) if revision else None
@@ -60,7 +66,7 @@ def create_router(store,profiles,applications,owner_dependency,enqueue):
         if not result:raise HTTPException(404,detail={'code':'NOTICE_JOB_NOT_FOUND'})
         sources=list(result['_state'].get('sources',{}).values())
         if index<0 or index>=len(sources):raise HTTPException(404,detail={'code':'SOURCE_NOT_FOUND'})
-        return sources[index]
+        return {key:sources[index][key] for key in SourceSnapshot.model_fields}
 
     @router.post('/jobs/{identifier}/cancel',response_model=Job)
     def cancel(identifier:UUID,owner:str=Depends(owner_dependency)):
@@ -84,7 +90,8 @@ def create_router(store,profiles,applications,owner_dependency,enqueue):
 
     @router.get('/records/{identifier}/source',response_model=SourceSnapshot)
     def source(identifier:UUID,owner:str=Depends(owner_dependency),revision:int|None=Query(default=None,ge=1)):
-        return require(owner,identifier,revision)['source']
+        source=require(owner,identifier,revision)['source']
+        return {key:source[key] for key in SourceSnapshot.model_fields}
 
     @router.get('/records/{identifier}/versions',response_model=list[Notice])
     def versions(identifier:UUID,owner:str=Depends(owner_dependency)):

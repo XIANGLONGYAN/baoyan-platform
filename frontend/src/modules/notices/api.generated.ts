@@ -17,6 +17,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/notices/following": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get */
+        get: operations["get_web_api_notices_following_get"];
+        /** Put */
+        put: operations["put_web_api_notices_following_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/notices/following/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check */
+        post: operations["check_web_api_notices_following_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/notices/following/feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** News */
+        get: operations["news_web_api_notices_following_feed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/notices/jobs": {
         parameters: {
             query?: never;
@@ -114,6 +166,58 @@ export interface paths {
         get: operations["job_source_web_api_notices_jobs__identifier__sources__index__get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/notices/platform": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing */
+        get: operations["listing_web_api_notices_platform_get"];
+        put?: never;
+        /** Publish */
+        post: operations["publish_web_api_notices_platform_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/notices/platform/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Withdraw */
+        delete: operations["withdraw_web_api_notices_platform__identifier__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/notices/platform/{identifier}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read */
+        post: operations["read_web_api_notices_platform__identifier__read_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -292,6 +396,45 @@ export interface components {
             /** School */
             school: string;
         };
+        /** Bulletin */
+        Bulletin: {
+            /** Content */
+            content: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Published At */
+            published_at: string;
+            /** Read At */
+            read_at: string | null;
+            /** Title */
+            title: string;
+        };
+        /** BulletinPage */
+        BulletinPage: {
+            /** Can Publish */
+            can_publish: boolean;
+            /** Items */
+            items: components["schemas"]["Bulletin"][];
+            /** Total */
+            total: number;
+            /** Unread */
+            unread: number;
+        };
+        /** BulletinWrite */
+        BulletinWrite: {
+            /** Content */
+            content: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Title */
+            title: string;
+        };
         /** Capabilities */
         Capabilities: {
             /** Domains */
@@ -364,6 +507,8 @@ export interface components {
             profile_revision?: number | null;
             /** Schools */
             schools?: string[];
+            /** Source Urls */
+            source_urls?: string[];
             /**
              * Topic
              * @default
@@ -426,6 +571,115 @@ export interface components {
             title: string;
             /** Year Quote */
             year_quote: string | null;
+        };
+        /** FollowFeed */
+        FollowFeed: {
+            /** Items */
+            items: components["schemas"]["FollowNews"][];
+            /** Total */
+            total: number;
+            /** Unread */
+            unread: number;
+        };
+        /** FollowNews */
+        FollowNews: {
+            /** Department */
+            department: string;
+            /** Detected At */
+            detected_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "initial" | "new" | "updated" | "discovered";
+            notice: components["schemas"]["Notice"];
+            /** School */
+            school: string;
+        };
+        /** FollowState */
+        FollowState: {
+            /**
+             * Checked
+             * @default 0
+             */
+            checked: number;
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /** Entry Year */
+            entry_year: number;
+            /** Last Attempt At */
+            last_attempt_at?: string | null;
+            /** Last Error */
+            last_error?: string | null;
+            /**
+             * Revision
+             * @default 0
+             */
+            revision: number;
+            /**
+             * Running
+             * @default false
+             */
+            running: boolean;
+            /** Targets */
+            targets?: components["schemas"]["FollowTargetRead"][];
+        };
+        /** FollowTarget */
+        FollowTarget: {
+            /** Department */
+            department: string;
+            /** School */
+            school: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+        };
+        /** FollowTargetRead */
+        FollowTargetRead: {
+            /** Department */
+            department: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Error */
+            last_error?: string | null;
+            /** Last Job Id */
+            last_job_id?: string | null;
+            /** Last Success At */
+            last_success_at?: string | null;
+            /** School */
+            school: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+        };
+        /** FollowWrite */
+        FollowWrite: {
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Entry Year */
+            entry_year: number;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Targets */
+            targets: components["schemas"]["FollowTarget"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -791,6 +1045,99 @@ export interface operations {
             };
         };
     };
+    get_web_api_notices_following_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowState"];
+                };
+            };
+        };
+    };
+    put_web_api_notices_following_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FollowWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_web_api_notices_following_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowState"];
+                };
+            };
+        };
+    };
+    news_web_api_notices_following_feed_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowFeed"];
+                };
+            };
+        };
+    };
     jobs_web_api_notices_jobs_get: {
         parameters: {
             query?: never;
@@ -988,6 +1335,130 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SourceSnapshot"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listing_web_api_notices_platform_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+                unread_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulletinPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publish_web_api_notices_platform_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulletinWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Bulletin"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_web_api_notices_platform__identifier__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_notices_platform__identifier__read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

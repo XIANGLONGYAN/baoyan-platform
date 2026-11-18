@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Annotated, Literal
 from uuid import UUID
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, field_validator
 from ..profile_intake.context import Evidence
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
@@ -19,6 +19,16 @@ class Criteria(Input):
     profile_revision: int | None = Field(default=None, ge=1)
     max_searches: int = Field(default=2, ge=1, le=6)
     max_pages: int = Field(default=4, ge=1, le=8)
+    source_urls: list[Annotated[str, StringConstraints(max_length=2000)]] = Field(default_factory=list, max_length=4)
+
+    @field_validator('source_urls')
+    @classmethod
+    def official_sources(cls, values):
+        from baoyan.web_sources import official_url
+        domains = ('edu.cn','ac.cn','cas.cn','gov.cn','chsi.com.cn')
+        result = [official_url(value, domains) for value in values]
+        if any(value is None for value in result): raise ValueError('仅支持公开官方域名链接')
+        return list(dict.fromkeys(result))
 
 
 class Start(Input):

@@ -66,6 +66,22 @@ async def issue_setup_link(settings: AccountSettings, email: str, *, display_nam
         await accounts.close()
 
 
+async def set_platform_admin(settings: AccountSettings, email: str, enabled: bool):
+    """Privilege changes are available only to the server operator CLI."""
+    accounts = Accounts(settings)
+    await accounts.init()
+    try:
+        async with accounts.sessions() as session:
+            database = UserDatabase(session, User)
+            user = await database.get_by_email(email)
+            if not user or not user.is_active or not user.is_verified:
+                raise ValueError('未找到已启用且已验证的账号')
+            await database.update(user, {'is_superuser': enabled})
+            return {'user_id': str(user.id), 'platform_admin': enabled}
+    finally:
+        await accounts.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description="本机管理员开通团队账号；设置链接只写入私有文件。")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -74,10 +90,16 @@ def main():
     create.add_argument("--name", required=True)
     reset = commands.add_parser("reset-link", help="为已有团队账号重新生成密码设置链接")
     reset.add_argument("--email", required=True)
+    for command in ('grant-admin', 'revoke-admin'):
+        role = commands.add_parser(command, help='授予/撤销平台通知管理员权限（仅服务器操作员）')
+        role.add_argument('--email', required=True)
     args = parser.parse_args()
     try:
-        result = asyncio.run(issue_setup_link(AccountSettings.from_env(), args.email,
-                            display_name=args.name if args.command == "create" else None))
+        if args.command in ('grant-admin', 'revoke-admin'):
+            result = asyncio.run(set_platform_admin(AccountSettings.from_env(), args.email, args.command == 'grant-admin'))
+        else:
+            result = asyncio.run(issue_setup_link(AccountSettings.from_env(), args.email,
+                                display_name=args.name if args.command == "create" else None))
     except Exception as error:
         # Do not print exception payloads that could contain account data or tokens.
         parser.exit(1, f"账号操作失败（{type(error).__name__}），请检查输入、私有配置及数据目录。\n")
