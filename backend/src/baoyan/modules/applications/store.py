@@ -39,6 +39,8 @@ class ApplicationStore:
                 CREATE TABLE IF NOT EXISTS application_dismissals(owner TEXT NOT NULL,id TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(owner,id));''')
             from .calendar import init
             init(db)
+            from .progress import init as init_progress
+            init_progress(db)
 
     @contextmanager
     def db(self):
