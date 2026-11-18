@@ -1,0 +1,50 @@
+import json
+import os
+import re
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from starlette.applications import Starlette
+from starlette.concurrency import run_in_threadpool
+from starlette.requests import Request
+from starlette.responses import JSONResponse, Response
+from starlette.routing import Route
+
+from .inbox import deliver
+
+
+async def callback(request: Request):
+    if request.headers.get("x-bot-appid") != os.environ["BAOYAN_QQ_APP_ID"]:
+        return Response(status_code=403)
+    secret = os.environ["BAOYAN_QQ_SECRET"].encode()
+    key = Ed25519PrivateKey.from_private_bytes((secret * 32)[:32])
+    body = bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body) > 1_000_000:
+            return Response(status_code=413)
+    try:
+        packet = json.loads(body)
+        data = packet["d"]
+        if packet["op"] == 13:
+            token, ts = data["plain_token"], data["event_ts"]
+            if not re.fullmatch(r"[a-zA-Z0-9_\-]{1,256}", token) or not re.fullmatch(r"[0-9]{1,16}", ts):
+                return Response(status_code=400)
+            return JSONResponse({"plain_token": token, "signature": key.sign((ts + token).encode()).hex()})
+        timestamp = request.headers.get("x-signature-timestamp", "")
+        signature = bytes.fromhex(request.headers.get("x-signature-ed25519", ""))
+        key.public_key().verify(signature, timestamp.encode() + body)
+        if packet["op"] == 0 and packet.get("t") == "GROUP_AT_MESSAGE_CREATE":
+            group, event, content = data["group_openid"], data["id"], data["content"]
+            if not all(isinstance(item, str) and item for item in (group, event, content)):
+                return Response(status_code=400)
+            await run_in_threadpool(deliver, "qq:" + group, event, content)
+    except InvalidSignature:
+        return Response(status_code=403)
+    except (KeyError, ValueError, TypeError):
+        return Response(status_code=400)
+    return JSONResponse({"op": 12, "d": 0})
+
+
+app = Starlette(routes=[Route("/qq/events", callback, methods=["POST"])])
+
