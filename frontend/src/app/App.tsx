@@ -193,9 +193,11 @@ function Workbench() {
           {sectionFor(location.pathname) && (
             <nav className="module-sections" aria-label="模块内功能">
               {sectionFor(location.pathname)!.map((item) => (
-                <NavLink key={item.path} to={item.path}>
+                <Link key={item.path} to={item.path}
+                  aria-current={currentFeature(location.pathname)?.path === item.path ? "page" : undefined}
+                  className={currentFeature(location.pathname)?.path === item.path ? "active" : ""}>
                   {item.title}
-                </NavLink>
+                </Link>
               ))}
             </nav>
           )}
