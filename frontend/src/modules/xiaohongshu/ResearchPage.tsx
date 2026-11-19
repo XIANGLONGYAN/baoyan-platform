@@ -7,6 +7,8 @@ import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCap
 import { formatDate, safeExternalUrl } from '../../shared/format';
 import { errorMessage } from '../../shared/http';
 import './research.css';
+import CaptureButton from '../information-library/CaptureButton';
+import '../information-library/library.css';
 
 type Mode = 'collect' | 'research';
 type Draft = { keywords: string; question: string; maxNotes: number; summarize: boolean; submission?: { signature: string; key: string } };
@@ -186,6 +188,7 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
     <details className="xhs-source-detail"><summary><FileText size={15} aria-hidden="true" />查看采集内容<ChevronDown size={15} aria-hidden="true" /></summary>
       <div className="xhs-source-body">
         {source.text ? <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{source.text}</div> : <p className="muted">{source.detail_read ? '这篇笔记没有取得可显示的正文。' : '目前只有搜索结果，未取得这篇笔记的正文。'}</p>}
+        {source.detail_read && source.text?.trim() && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
         {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
@@ -200,6 +203,8 @@ function TaskDetail({ id }: { id: string }) {
   const taskQuery = useTask(id);
   const queryClient = useQueryClient();
   const task = taskQuery.data;
+  const [sourceQuery, setSourceQuery] = useState('');
+  const [readOnly, setReadOnly] = useState(false);
   const cancel = useMutation({ mutationFn: () => cancelTask(id), onSuccess: updated => {
     queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
   } });
@@ -211,6 +216,7 @@ function TaskDetail({ id }: { id: string }) {
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
+  const filteredSources = sources.filter(source => (!readOnly || source.detail_read) && (source.title + '\n' + (source.text || '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
   const status = task.cancel_requested && active ? '正在停止' : statusLabels[task.status];
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));
@@ -239,7 +245,8 @@ function TaskDetail({ id }: { id: string }) {
       },
     }}>{result.answer}</ReactMarkdown></div></section>}
     <section className="xhs-sources" aria-labelledby="sources-heading"><div className="xhs-section-heading"><h3 id="sources-heading">来源资料 <span>{sources.length}</span></h3><BookOpen size={20} strokeWidth={1.5} aria-hidden="true" /></div>
-      {sources.length ? <ol>{sources.map((source, index) => <SourceItem key={source.note_id} source={source} index={index} taskId={id} />)}</ol>
+      {sources.length > 0 && <div className="information-filters"><label>筛选本次结果<input type="search" value={sourceQuery} onChange={e => setSourceQuery(e.target.value)} placeholder="搜索标题或已读正文"/></label><label><input type="checkbox" checked={readOnly} onChange={e => setReadOnly(e.target.checked)}/>只看已读正文</label><span role="status">显示{filteredSources.length}/{sources.length}条</span></div>}
+      {sources.length ? filteredSources.length ? <ol>{filteredSources.map(source => <SourceItem key={source.note_id} source={source} index={sources.indexOf(source)} taskId={id} />)}</ol> : <p>当前筛选没有匹配资料，可以清除关键词或取消已读筛选。</p>
         : <div className="xhs-source-empty"><BookOpen size={28} strokeWidth={1.3} aria-hidden="true" /><p>{active ? '找到的资料会陆续显示在这里。' : '这次没有保存到来源资料。'}</p>{!active && <Link to="/research" className="xhs-text-link">换个关键词再试试</Link>}</div>}
     </section>
     <p className="xhs-coverage">{result.coverage || '仅展示本次搜索范围内的资料，不代表平台全部相关信息。'}</p>
@@ -262,7 +269,7 @@ function History({ selectedId }: { selectedId?: string }) {
 export default function ResearchPage() {
   const { taskId } = useParams();
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>信息调研</h1><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />新建调研</Link>}</header>
+    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>信息调研</h1><Link to="/research/library" className="xhs-text-link">私人信息库与已存资料检索</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />新建调研</Link>}</header>
     <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
   </section>;
 }

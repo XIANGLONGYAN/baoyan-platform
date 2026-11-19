@@ -1,10 +1,7 @@
 import hashlib
 import os
-import re
-from urllib.parse import urlsplit
 
 import httpx2
-from bs4 import BeautifulSoup
 from mcp.server import MCPServer
 
 from .inbox import allowed, database, deliver, subscribe
@@ -68,27 +65,10 @@ def import_wechat_message(text: str) -> str:
 @server.tool()
 def import_wechat_article(url: str) -> dict:
     """读取微信公众号文章，保留原文链接，按订阅规则生成提醒。"""
-    parsed = urlsplit(url)
-    if (parsed.scheme != "https" or parsed.netloc != "mp.weixin.qq.com"
-            or not re.fullmatch(r"/s(?:/[A-Za-z0-9_-]+)?", parsed.path)):
-        raise ValueError("请输入 mp.weixin.qq.com 的 HTTPS 文章链接")
-    with httpx2.stream("GET", url, follow_redirects=False, timeout=10) as response:
-        response.raise_for_status()
-        data = bytearray()
-        for chunk in response.iter_bytes():
-            data.extend(chunk)
-            if len(data) > 4_000_000:
-                raise ValueError("文章超过读取上限")
-    soup = BeautifulSoup(data.decode("utf-8", errors="replace"), "html.parser")
-    title = soup.select_one("#activity-name")
-    body = soup.select_one("#js_content")
-    if not title or not body or not body.get_text(strip=True):
-        raise ValueError("文章正文不可读，请转入原文文本")
-    heading = title.get_text(strip=True)
-    article = body.get_text(" ", strip=True)
-    deadlines = re.findall(r"[^。！？]{0,50}(?:截止|截至)[^。！？]{0,80}", article)
-    deliver("wechat", parsed._replace(fragment="").geturl(), heading + "\n" + article, owner())
-    return {"title": heading, "text": article, "url": url, "deadline_excerpts": deadlines}
+    from .wechat import read_article
+    result = read_article(url)
+    deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner())
+    return result
 
 
 if __name__ == "__main__":

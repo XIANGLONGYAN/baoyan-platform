@@ -1,6 +1,6 @@
 from typing import Literal
 from uuid import UUID
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from baoyan.model_api import ModelConfig, ModelError
 from .schemas import Start, Action, Answer, Session, SessionSummary, Capabilities
@@ -9,6 +9,8 @@ from .store import Conflict, public
 
 def create_router(store, profiles, materials, owner_dependency, enqueue):
     router = APIRouter(prefix='/web-api/interview', tags=['interview'])
+    from .question_bank import create_router as bank_router
+    router.include_router(bank_router(store, owner_dependency))
 
     def require(owner, identifier):
         record = store.read(owner, identifier)
@@ -25,6 +27,9 @@ def create_router(store, profiles, materials, owner_dependency, enqueue):
                 record = store.read(record['_owner'], record['id'])
         return public(record)
 
+    from .preparation import create_router as preparation_router
+    router.include_router(preparation_router(store, profiles, materials, owner_dependency, queued))
+
     @router.get('/capabilities', response_model=Capabilities)
     def capabilities(owner: str = Depends(owner_dependency)):
         try: ModelConfig.from_env(); ready = True
@@ -32,8 +37,8 @@ def create_router(store, profiles, materials, owner_dependency, enqueue):
         return Capabilities(ready=ready)
 
     @router.get('/sessions', response_model=list[SessionSummary])
-    def sessions(owner: str = Depends(owner_dependency)):
-        return [SessionSummary(**{key: row[key] for key in SessionSummary.model_fields}) for row in store.list(owner)]
+    def sessions(owner: str = Depends(owner_dependency), offset: int = Query(default=0, ge=0), limit: int = Query(default=50, ge=1, le=100)):
+        return [SessionSummary(**{key: row[key] for key in SessionSummary.model_fields}) for row in store.list(owner, offset, limit)]
 
     @router.post('/sessions', response_model=Session, status_code=202)
     def start(payload: Start, owner: str = Depends(owner_dependency)):

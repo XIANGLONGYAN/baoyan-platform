@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
-from .schemas import Session
+from .schemas import Session, Start
 
 
 def now(): return datetime.now(timezone.utc).isoformat()
@@ -29,6 +29,11 @@ class InterviewStore:
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         fd = os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600); os.close(fd); self.path.chmod(0o600)
         with self.db() as db:
+            from .question_bank import init as init_bank
+            init_bank(db)
+            db.executescript("""CREATE TABLE IF NOT EXISTS interview_practice_links(
+                owner TEXT NOT NULL,parent_id TEXT NOT NULL,child_id TEXT PRIMARY KEY);
+                CREATE INDEX IF NOT EXISTS interview_practice_parent ON interview_practice_links(owner,parent_id);""")
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript('''CREATE TABLE IF NOT EXISTS interview_sessions(id TEXT PRIMARY KEY, owner TEXT NOT NULL, body TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS interview_commands(id TEXT PRIMARY KEY, owner TEXT NOT NULL, session_id TEXT NOT NULL,
@@ -50,9 +55,9 @@ class InterviewStore:
     def read(self, owner, identifier):
         with self.db() as db: return self._read(db, identifier, owner)
 
-    def list(self, owner):
+    def list(self, owner, offset=0, limit=50):
         with self.db() as db:
-            return [json.loads(row[0]) for row in db.execute('SELECT body FROM interview_sessions WHERE owner=? ORDER BY rowid DESC LIMIT 50', (owner,))]
+            return [json.loads(row[0]) for row in db.execute('SELECT body FROM interview_sessions WHERE owner=? ORDER BY rowid DESC LIMIT ? OFFSET ?', (owner, limit, offset))]
 
     def _save(self, db, session):
         session['updated_at'] = now()
@@ -83,18 +88,36 @@ class InterviewStore:
         session.update(_command=command_id, status='queued', error=None, can_retry=False)
         return command_id
 
-    def create(self, owner, payload, profile, material=None):
+    def create(self, owner, payload, profile, material=None, *, preparation=None):
         fingerprint = self._fingerprint('start', payload)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             old = self._replay(db, owner, payload.request_id, fingerprint)
             if old: return old, None
-            session = dict(id=str(uuid4()), request=payload.model_dump(mode='json'), revision=1, status='queued',
+            session = dict(id=str(uuid4()), request=Start.model_validate(payload.model_dump(include=Start.model_fields.keys())).model_dump(mode='json'), revision=1, status='queued',
                            created_at=now(), updated_at=now(), rounds=[], report=None, error=None, can_retry=False,
                            cancel_requested=False, model_requests=0, total_tokens=0, model=None,
                            material={k: material[k] for k in ('id', 'revision', 'title')} if material else None,
                            _profile=profile, _material=material, _owner=owner)
-            command_id = self._command(db, owner, session, payload, 'start', fingerprint)
+            if preparation:
+                session['preparation'] = preparation
+                seed = preparation.get('question')
+                parent = preparation.get('parent')
+                if not seed and parent and parent.get('round'):
+                    seed = parent['round']['question']
+                if seed:
+                    topic = {'research': 'research', 'foundations': 'foundations', 'english': 'english'}.get(session['request']['track'], 'motivation')
+                    session['rounds'] = [dict(number=1, question=dict(prompt=seed['prompt'], topic=topic, purpose='围绕本人选定的题目进行练习，后续追问为AI生成。', evidence_ids=[]), answer=None, answered_at=None, feedback=None)]
+                    session['status'] = 'ready'
+                    command_id = None
+                    db.execute('INSERT INTO interview_commands(id,owner,session_id,request_id,fingerprint,kind,status) VALUES(?,?,?,?,?,?,?)',
+                               (str(uuid4()), owner, session['id'], str(payload.request_id), fingerprint, 'start', 'receipt'))
+                else:
+                    command_id = self._command(db, owner, session, payload, 'start', fingerprint)
+                if parent:
+                    db.execute('INSERT INTO interview_practice_links VALUES(?,?,?)', (owner, parent['session_id'], session['id']))
+            else:
+                command_id = self._command(db, owner, session, payload, 'start', fingerprint)
             db.execute('INSERT INTO interview_sessions VALUES(?,?,?)', (session['id'], owner, canonical(session)))
         return session, command_id
 
@@ -184,7 +207,9 @@ class InterviewStore:
                 if generated.feedback:
                     session['rounds'][-1]['feedback'] = generated.feedback.model_dump(mode='json')
                 if generated.question:
-                    session['rounds'].append({'number': len(session['rounds']) + 1, 'question': generated.question.model_dump(mode='json'), 'answer': None, 'answered_at': None, 'feedback': None})
+                    from .stages import stage_for
+                    stage = stage_for(session, len(session['rounds']) + 1)
+                    session['rounds'].append({'stage': stage[0] if stage else None, 'number': len(session['rounds']) + 1, 'question': generated.question.model_dump(mode='json'), 'answer': None, 'answered_at': None, 'feedback': None})
                 session.update(report=generated.report.model_dump(mode='json') if generated.report else None,
                                status='completed' if generated.report else 'ready', error=None, can_retry=False, model=model)
                 status = 'done'
@@ -202,4 +227,4 @@ class InterviewStore:
 
 def public(session):
     from .service import context
-    return Session(**{key: session[key] for key in Session.model_fields if key != 'evidence'}, evidence=context(session))
+    return Session(**{key: session[key] for key in Session.model_fields if key not in ('evidence', 'preparation')}, preparation=session.get('preparation'), evidence=context(session))

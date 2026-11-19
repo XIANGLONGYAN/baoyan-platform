@@ -1,0 +1,210 @@
+"""Collections freeze owned evidence without changing legacy task or notice data."""
+from concurrent.futures import ThreadPoolExecutor
+from uuid import uuid4
+
+from test_web import HEADERS, signup, web
+from test_official_notices import data, source, TEXT
+from baoyan.modules.xiaohongshu.schemas import ResearchRequest, ResearchResult, SourceRecord
+from baoyan.modules.xiaohongshu.library.store import LibraryStore
+from baoyan.modules.xiaohongshu.library.schemas import Capture, Paragraph, SummaryResult
+
+BASE = '/web-api/information-library'
+
+
+def seed(web, *, note_id='synthetic_note', text='合成社会学面经：方法论与英语问答。', read=True):
+    client, tasks, _, _, _, user = web
+    task, _ = tasks.create(ResearchRequest(mode='collect', keywords=['合成面经']), user['id'])
+    tasks.claim(task.id)
+    tasks.finish(task.id, 'succeeded', ResearchResult(sources=[SourceRecord(note_id=note_id, title='合成面经',
+                 source_url='https://www.xiaohongshu.com/explore/'+note_id, fetched_at='2026-11-18T00:00:00Z',
+                 detail_read=read, text=text if read else None, image_urls=['https://image.xhscdn.com/synthetic.jpg'])]))
+    return dict(kind='xhs', task_id=task.id, note_id=note_id)
+
+
+def test_capture_is_idempotent_and_keeps_original_task_and_first_snapshot(web):
+    client, tasks, *_ = web
+    payload = seed(web)
+    original = tasks.get(payload['task_id']).model_dump_json()
+    item = client.post(BASE+'/items', json=payload, headers=HEADERS).json()
+    again = client.post(BASE+'/items', json=payload, headers=HEADERS).json()
+    assert again == item and item['snapshot']['image_count'] == 1
+    newer = seed(web, text='新的合成正文，不自动覆盖旧收藏。')
+    assert client.post(BASE+'/items', json=newer, headers=HEADERS).json() == item
+    assert tasks.get(payload['task_id']).model_dump_json() == original
+    assert item['snapshot']['text'] == '合成社会学面经：方法论与英语问答。'
+    assert client.get(BASE+'/items', headers=HEADERS).json()['total'] == 1
+
+
+def test_edit_conflicts_filters_archive_restore_and_persistent_notes(web):
+    client, *_ = web
+    item = client.post(BASE+'/items', json=seed(web), headers=HEADERS).json()
+    url = BASE+'/items/'+item['id']
+    edit = dict(expected_revision=1, tags=['社会学', '  上海  ', '社会学'], note='我的私人核对笔记 ABC', active=True)
+    updated = client.patch(url, json=edit, headers=HEADERS).json()
+    assert updated['revision'] == 2 and updated['tags'] == ['社会学', '上海']
+    assert client.patch(url, json=edit, headers=HEADERS).status_code == 409
+    result = client.get(BASE+'/items?query=abc%20方法论&tag=社会学&kind=xhs', headers=HEADERS).json()
+    assert result['total'] == 1 and 'snapshot' not in result['items'][0]
+    assert client.get(BASE+'/items?query=%25', headers=HEADERS).json()['total'] == 0
+    archived = client.patch(url, json={**edit, 'expected_revision':2, 'active':False}, headers=HEADERS).json()
+    assert archived['revision'] == 3
+    assert client.get(BASE+'/items', headers=HEADERS).json()['total'] == 0
+    assert client.get(BASE+'/items?active=false', headers=HEADERS).json()['total'] == 1
+    restored = client.post(BASE+'/items', json=seed(web), headers=HEADERS).json()
+    assert restored['id'] == item['id'] and restored['note'] == edit['note'] and restored['revision'] == 4
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    assert reopened.get(web[-1]['id'], item['id']).note == edit['note']
+
+
+def test_owned_sources_only_cookie_identity_and_foreign_metadata_never_readable(web):
+    client, _, _, _, accounts, user = web
+    payload = seed(web)
+    item = client.post(BASE+'/items', json=payload, headers=HEADERS).json()
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    assert client.get(BASE+'/items', headers=HEADERS).status_code == 401
+    signup(client, accounts, 'library-other@example.com')
+    assert client.get(BASE+'/items', headers=HEADERS).json()['total'] == 0
+    assert client.get(BASE+'/sources', headers=HEADERS).json()['total'] == 0
+    assert client.get(BASE+'/items/'+item['id'], headers=HEADERS).status_code == 404
+    assert client.patch(BASE+'/items/'+item['id'], json={'expected_revision':1}, headers=HEADERS).status_code == 404
+    assert client.post(BASE+'/items', json=payload, headers=HEADERS).status_code == 404
+    assert client.post(BASE+'/items', json={**payload,'owner':user['id']}, headers=HEADERS).status_code == 422
+
+
+def test_unread_source_cannot_be_frozen_or_claimed_as_evidence(web):
+    client, *_ = web
+    response = client.post(BASE+'/items', json=seed(web, read=False), headers=HEADERS)
+    assert response.status_code == 409 and response.json()['detail']['code'] == 'LIBRARY_SOURCE_UNREAD'
+    assert client.get(BASE+'/sources', headers=HEADERS).json()['total'] == 0
+
+
+def test_snapshot_keeps_exact_whitespace_and_hash_of_stored_data(web):
+    import hashlib
+    from baoyan.modules.xiaohongshu.library.store import dump
+    client, *_ = web
+    text = '\n  合成原文，保留空格。  \n'
+    payload = seed(web, text=text)
+    original = web[1].get(payload['task_id']).result.sources[0].text
+    item = client.post(BASE+'/items', json=payload, headers=HEADERS).json()
+    snapshot = item['snapshot']
+    # The legacy SourceRecord normalizes whitespace itself. Capture must preserve
+    # that exposed source exactly, not assume an unnormalized input was stored.
+    assert snapshot['text'] == original
+    digest = snapshot.pop('sha256')
+    assert digest == hashlib.sha256(dump(snapshot).encode()).hexdigest()
+    official = web[0].app.state.notices
+    record, _ = official.upsert(web[-1]['id'], source('\n  '+TEXT+'  \n'), data(), [], None)
+    saved = client.post(BASE+'/items', json={'kind':'notice','notice_id':record['id'],'source_revision':1}, headers=HEADERS).json()
+    assert saved['snapshot']['text'] == '\n  '+TEXT+'  \n'
+
+
+def test_notice_capture_freezes_requested_version_without_changing_read_state(web):
+    client, _, _, _, _, user = web
+    notices = client.app.state.notices
+    first, _ = notices.upsert(user['id'], source(), data(), [], None)
+    notices.read_notice(user['id'], first['id'])
+    notices.upsert(user['id'], source(TEXT.replace('25日','26日')), data(26), [], None)
+    current = notices.notice(user['id'], first['id'])
+    payload = dict(kind='notice', notice_id=first['id'], source_revision=1)
+    item = client.post(BASE+'/items', json=payload, headers=HEADERS).json()
+    assert item['snapshot']['source_revision'] == 1 and item['snapshot']['text'] == TEXT
+    assert notices.notice(user['id'], first['id']) == current
+    second = client.post(BASE+'/items', json={**payload, 'source_revision':2}, headers=HEADERS).json()
+    assert second['id'] != item['id']
+
+
+def test_text_search_covers_older_tasks_deduplicates_and_paginates(web):
+    client, *_ = web
+    older = seed(web, note_id='old', text='只有旧任务正文出现：hiddenneedle')
+    for index in range(25): seed(web, note_id='n'+str(index))
+    result = client.get(BASE+'/sources?query=hiddenneedle', headers=HEADERS).json()
+    assert result['total'] == 1 and result['items'][0]['capture'] == {**older,'notice_id':None,'source_revision':None}
+    client.post(BASE+'/items', json=older, headers=HEADERS)
+    assert client.get(BASE+'/sources?query=hiddenneedle', headers=HEADERS).json()['items'][0]['saved_id']
+    seed(web, note_id='old', text='只有旧任务正文出现：hiddenneedle')
+    assert client.get(BASE+'/sources', headers=HEADERS).json()['total'] == 26
+    assert len(client.get(BASE+'/sources?offset=20&limit=10', headers=HEADERS).json()['items']) == 6
+
+
+def test_concurrent_capture_creates_one_item_and_keeps_private_file(web):
+    client, *_ = web
+    from baoyan.modules.xiaohongshu.library.service import capture_source
+    snapshot = capture_source(web[-1]['id'], Capture(**seed(web)), web[1], client.app.state.notices)
+    store = client.app.state.information_library
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        saved = list(pool.map(lambda _: store.capture(web[-1]['id'], snapshot), range(8)))
+    assert len({i.id for i in saved}) == 1
+    assert store.path.stat().st_mode & 0o777 == 0o600
+
+
+def test_summary_freezes_selection_replay_and_export_survive_changes(web, monkeypatch):
+    client, tasks, _, _, accounts, user = web
+    from baoyan.modules.xiaohongshu.library import summary as service
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-only')
+    calls = []
+
+    async def model(config, instructions, payload, schema, **kwargs):
+        calls.append(payload)
+        source = payload['sources'][0]
+        return SummaryResult(paragraphs=[Paragraph(text='合成整理，仅核对提供的正文。', source_id=source['id'], quote='方法论与英语问答')]), {'total_tokens':31}, 'synthetic'
+
+    monkeypatch.setattr(service, 'json_completion', model)
+    item = client.post(BASE+'/items', json=seed(web), headers=HEADERS).json()
+    payload = dict(request_id=str(uuid4()), title='合成整理', question='整理已选来源', items=[{'id':item['id'],'snapshot_sha256':item['snapshot_sha256']}])
+    response = client.post(BASE+'/summaries', json=payload, headers=HEADERS)
+    assert response.status_code == 201, response.text
+    summary = response.json()
+    assert summary['status'] == 'succeeded' and summary['total_tokens'] == 31 and summary['model_requests'] == 1
+    assert len(calls) == 1 and 'note' not in calls[0]['sources'][0]
+    client.patch(BASE+'/items/'+item['id'], json={'expected_revision':1,'active':False,'note':'后来修改的私人笔记'}, headers=HEADERS)
+    assert client.post(BASE+'/summaries', json=payload, headers=HEADERS).json() == summary
+    assert len(calls) == 1
+    assert client.post(BASE+'/summaries', json={**payload,'question':'不同问题'}, headers=HEADERS).status_code == 409
+    export_url=BASE+'/summaries/'+summary['id']+'/material'
+    file = client.post(export_url, headers=HEADERS).json()
+    assert client.post(export_url, headers=HEADERS).json()['id'] == file['id']
+    content=client.get('/web-api/materials/files/'+file['id']+'/download',headers=HEADERS).text
+    assert '方法论与英语问答' in content and '固定来源正文' in content
+    assert client.post(BASE+'/summaries',json=payload,headers=HEADERS).json()['material_file_id'] == file['id']
+    client.delete('/web-api/materials/files/'+file['id'],headers=HEADERS)
+    assert client.post(export_url,headers=HEADERS).status_code == 409
+    client.post('/web-api/auth/logout',headers=HEADERS)
+    signup(client,accounts,'summary-other@example.com')
+    assert client.get(BASE+'/summaries',headers=HEADERS).json() == []
+    assert client.get(BASE+'/summaries/'+summary['id'],headers=HEADERS).status_code == 404
+    assert client.post(export_url,headers=HEADERS).status_code == 404
+
+
+def test_invalid_quote_failure_is_saved_and_replayed_without_new_call(web, monkeypatch):
+    client,*_=web
+    from baoyan.modules.xiaohongshu.library import summary as service
+    monkeypatch.setenv('MODEL_API_KEY','synthetic-only')
+    calls=[]
+    async def model(config,instructions,payload,schema,**kwargs):
+        calls.append(1)
+        return SummaryResult(paragraphs=[Paragraph(text='不发布',source_id=payload['sources'][0]['id'],quote='原文里不存在的原话')]),{'total_tokens':9},'synthetic'
+    monkeypatch.setattr(service,'json_completion',model)
+    item=client.post(BASE+'/items',json=seed(web),headers=HEADERS).json()
+    payload=dict(request_id=str(uuid4()),title='失败合成',question='整理',items=[{'id':item['id'],'snapshot_sha256':item['snapshot_sha256']}])
+    first=client.post(BASE+'/summaries',json=payload,headers=HEADERS).json()
+    assert first['status']=='failed' and first['error']=='LIBRARY_INVALID_CITATION' and first['result'] is None
+    assert first['total_tokens']==9
+    assert client.post(BASE+'/summaries',json=payload,headers=HEADERS).json()==first and len(calls)==1
+
+
+def test_summary_invalid_selection_and_restart_never_reissue_model(web):
+    client,*_=web
+    from baoyan.modules.xiaohongshu.library.schemas import Summarize
+    item=client.post(BASE+'/items',json=seed(web),headers=HEADERS).json()
+    payload=dict(request_id=str(uuid4()),title='中断合成',question='整理',items=[{'id':item['id'],'snapshot_sha256':'0'*64}])
+    assert client.post(BASE+'/summaries',json=payload,headers=HEADERS).status_code==409
+    payload['items'][0]['snapshot_sha256']=item['snapshot_sha256']
+    store=client.app.state.information_library
+    summary,created=store.begin_summary(web[-1]['id'],Summarize(**payload))
+    assert created and summary.status=='running'
+    repeated,replay=store.begin_summary(web[-1]['id'],Summarize(**payload))
+    assert not replay and repeated.id==summary.id
+    reopened=LibraryStore(store.path);reopened.init()
+    assert reopened.summary(web[-1]['id'],summary.id).status=='interrupted'
+    assert client.post(BASE+'/summaries',json=payload,headers=HEADERS).json()['status']=='interrupted'

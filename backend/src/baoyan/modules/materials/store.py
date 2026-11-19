@@ -48,6 +48,8 @@ class MaterialStore:
               CREATE INDEX IF NOT EXISTS materials_owner ON documents(owner);
               CREATE INDEX IF NOT EXISTS material_files_owner ON files(owner);
             ''')
+            from .packages import init_packages
+            init_packages(db)
 
     @contextmanager
     def connection(self):

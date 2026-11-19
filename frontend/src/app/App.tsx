@@ -27,8 +27,11 @@ import "../modules/accounts/accounts.css";
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
+const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
+const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
+const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
 const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
 const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
 const OutreachPage = lazy(
@@ -191,9 +194,11 @@ function Workbench() {
           {sectionFor(location.pathname) && (
             <nav className="module-sections" aria-label="模块内功能">
               {sectionFor(location.pathname)!.map((item) => (
-                <NavLink key={item.path} to={item.path}>
+                <Link key={item.path} to={item.path}
+                  aria-current={currentFeature(location.pathname)?.path === item.path ? "page" : undefined}
+                  className={currentFeature(location.pathname)?.path === item.path ? "active" : ""}>
                   {item.title}
-                </NavLink>
+                </Link>
               ))}
             </nav>
           )}
@@ -208,6 +213,7 @@ function Workbench() {
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/application-profile" element={<IntakePage />} />
+              <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-matching" element={<MentorPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
@@ -230,6 +236,8 @@ function Workbench() {
               />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
+              <Route path="/research/messages" element={<MessagesPage />} />
+              <Route path="/research/library" element={<LibraryPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/research/:taskId" element={<ResearchPage />} />
               <Route

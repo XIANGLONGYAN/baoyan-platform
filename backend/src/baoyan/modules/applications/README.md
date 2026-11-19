@@ -48,3 +48,19 @@
 每账号最多1000个项目，单次网页写入256KiB；每项目材料40项、联系记录80条。所有业务资源、版本、对比、提醒和关联材料按账号校验；浏览器不接触数据库凭据。网页查询参数依据实际OpenAPI声明校验，拒绝未知参数与重复标量，允许声明的数组参数，不另维护一份接口参数清单。这同时修复了旧材料导出revision参数被网页边界误拒绝的问题，并补了真实HTTP状态和正文断言。
 
 验证：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_applications.py`；`scripts/check_applications.py`在已部署服务器用两个合成账号测试HTTPS创建/更新/回放、6版历史、材料快照、时区/提醒、归档恢复、Offer比较与隔离，精确清理本轮合成记录，模型调用为0。线上状态以docs/project-state.md为准。
+
+## 提交前检查与进展扩展（2026-11-18，待PR审核）
+
+原`/applications`项目详情增加“提交前检查”“排序与理由”“项目待办”“联系依据与结果”；顶部可查看全部待办及导出个人申请JSON。原项目编辑、历史载入、归档、Offer比较、公告确认导入、导师固定草稿转入和首页操作继续使用原接口及数据。
+
+- **固定版本检查（AP06/AP10）**：`GET /projects/{id}/readiness?revision=N`读取明确的当前或历史项目版本。逐项展示本人准备状态、未关联／没有固定版本／当前无法读取的材料，保留材料编号、版本及原标题快照；列出已过及未填写时间。不会换成最新材料、改变原项目或判定资格。下载MD/JSON直接使用页面这次检查的返回结果；可读性只代表`checked_at`时刻。材料清单不完整时仍须本人对照官方要求。
+- **优先级、顺序和理由（AP04）**：`GET/PUT /projects/{id}/preferences`，首次修订为0，PUT接受`request_id/expected_revision/data`。项目列表新增可选`order=recent|priority|manual`，默认仍为原顺序；priority按优先级再按自定数字，manual按数字再按优先级，其他相同时保留原顺序。
+- **独立任务（AP15）**：`GET/POST /tasks`、`GET/PATCH /tasks/{id}`。标题、可选项目、北京时间日期、优先级、待办／完成／取消、备注和归档状态。编辑日期即延期，旧日期留在版本历史。列表支持`project_id/state/include_archived/offset/limit`，每页最多100，每账号最多2000条。任务不要求先创建申请。
+- **联系依据与阶段结果（AP18/AP20）**：`GET/POST /projects/{id}/events`、`PATCH /events/{id}`。区分联系与结果，记录本人确认或指定外部记录、依据说明、可选公开链接、事实时间、对象和条件／下一步；每次保存需本人核对。可修订或撤回，旧版保留；每账号最多5000条。发生时间未知留空，不以记录保存时间替代。外部记录是本人指定的依据描述／链接，本模块不自动读取、验真、发信或确认录取；优营不自动改申请阶段或Offer。
+- **修改历史**：任务与依据分别用`GET /tasks/{id}/versions`、`GET /events/{id}/versions`，支持`before`，每页50版。创建、修改及排序保存均保留不可变回执，同一编号／内容返回原保存版本；不同内容拒绝，旧修订拒绝。无永久删除入口，任务归档可恢复，依据撤回可再修订。
+- **日历兼容（AP13/AP14）**：原`CalendarMonth`仅增`tasks`数组；有期限且未归档、未取消的任务显示在同一天，完成任务保留状态与划线，可直达编辑。任务与私人标记是不同记录，不复制或覆盖标记；归档项目不会自动归档其独立任务。原申请日期、标记创建回执、编辑／删除冲突保持原样。
+- **个人结构化导出（AP12）**：`GET /export`返回UTF-8 JSON，`format=yanlu-applications/format_version=1`。同一SQLite读取事务包含当前申请（含归档）、当前排序／任务／依据（含归档或撤回）及私人日历标记。材料只含引用，不含正文／附件、全部历史、请求回执、账号凭据或提醒知晓记录；不是完整数据库备份，不实现导入。
+
+新增内容在既有`applications.sqlite3`中增量建`application_progress`、`application_progress_versions`、`application_progress_requests`三表；不重写旧项目JSON或旧版本，不改`ProjectData`、原阶段枚举、原回执指纹及历史接口。旧客户端整份项目保存和首页材料勾选不会清除新扩展记录。接口与生成类型来自实际Pydantic/OpenAPI；未改共享账号、jobs、模型调用、web装配或全局侧栏。
+
+验证及界面证据见[本轮报告](../../../../../docs/reports/application-expansion-2026-11-18.md)。旧准备计划WIP保持暂停；新任务从main增量开发，无模型／外部平台依赖。

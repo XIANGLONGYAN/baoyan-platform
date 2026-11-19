@@ -1,0 +1,40 @@
+{
+  "status": "succeeded",
+  "synthetic_inputs": true,
+  "real_model": true,
+  "provider_requests": 1,
+  "total_tokens": 1016,
+  "result": {
+    "paragraphs": [
+      {
+        "text": "官方通知为合成大学2027年入学推免通知，通知发布于2026年9月。",
+        "source_id": "official",
+        "quote": "合成大学通知：2027年入学，通知发布于2026年9月。"
+      },
+      {
+        "text": "官方通知写明报名截至9月13日前；原文没有写截止年份，也没有写具体时分，这些属于待核对事项。",
+        "source_id": "official",
+        "quote": "报名截至9月13日前，原文没有写截止年份或具体时分。"
+      },
+      {
+        "text": "个人经验方面，作者自述参加2025年面试，面试中有英语问答。",
+        "source_id": "experience",
+        "quote": "作者自述参加2025年面试，有英语问答。"
+      },
+      {
+        "text": "该经验仅为个人经验，不能证明2027年考核要求。",
+        "source_id": "experience",
+        "quote": "仅为个人经验，不能证明2027年考核要求。"
+      }
+    ],
+    "caveats": [
+      "官方来源标注为合成验收资料，并非实际政策。",
+      "经验来源标注为合成经验、并非真实学生经历。",
+      "官方通知没有写报名截止年份和具体时分，需另行核对。",
+      "2025年面试经验不能证明2027年考核要求。"
+    ]
+  },
+  "checks": {
+    "quotes_in_frozen_sources": true
+  }
+}
