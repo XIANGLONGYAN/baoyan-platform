@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from build_mentor_details import DETAILS
 from update_mentor_kb import CLASSIFICATION, MASTER, REVIEWS, SOURCES, apply_batch, read_jsonl
 
 
@@ -132,6 +133,52 @@ class OfflineToolsTest(unittest.TestCase):
         replay = subprocess.run([*command, "--apply"], check=True, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(json.loads(replay.stdout)["changed_files"], [])
         self.assertEqual(self.snapshot(), after)
+
+    def test_build_details_preserves_reviews_and_empty_state(self):
+        self.write(self.mentor, self.review)
+        apply_batch(self.folder, self.batch, check=False, official_db=self.db)
+        unused = {
+            **self.identity, "id": "example-no-review",
+            "review_evidence": {
+                "indexed_review_count": 0,
+                "message": "未找到对应导师评价信息，可联网搜索",
+            },
+        }
+        with (self.folder / MASTER).open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(unused, ensure_ascii=False) + "\n")
+        original = self.snapshot()
+        command = [sys.executable, "-X", "utf8", str(Path(__file__).with_name("build_mentor_details.py")),
+                   "--data-dir", str(self.folder)]
+        result = subprocess.run(command, check=True, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(json.loads(result.stdout)["mentors"], 2)
+        target = self.folder / DETAILS
+        reviewed, empty = read_jsonl(target)
+        self.assertEqual(reviewed["reviews"], read_jsonl(self.folder / REVIEWS))
+        self.assertEqual(empty, {**unused, "reviews": []})
+        self.assertEqual(self.snapshot(), original)
+        result = subprocess.run(command, check=True, capture_output=True, text=True, encoding="utf-8")
+        self.assertFalse(json.loads(result.stdout)["changed"])
+
+    def test_build_details_rejects_invalid_join_before_replacing_output(self):
+        self.write(self.mentor, self.review)
+        apply_batch(self.folder, self.batch, check=False, official_db=self.db)
+        target = self.folder / DETAILS
+        target.write_bytes(b"previous snapshot")
+        review_path = self.folder / REVIEWS
+        valid = read_jsonl(review_path)[0]
+        command = [sys.executable, "-X", "utf8", str(Path(__file__).with_name("build_mentor_details.py")),
+                   "--data-dir", str(self.folder)]
+        for rows, error in [
+            ([], "条数不一致"),
+            ([valid, valid], "重复键"),
+            ([{**valid, "mentor_id": "missing"}], "不存在的导师"),
+        ]:
+            with self.subTest(error=error):
+                review_path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+                result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(error, result.stderr)
+                self.assertEqual(target.read_bytes(), b"previous snapshot")
 
 
 if __name__ == "__main__":
