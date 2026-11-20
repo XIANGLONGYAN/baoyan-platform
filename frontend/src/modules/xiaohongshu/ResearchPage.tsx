@@ -76,8 +76,11 @@ function RetryNotice({ error, onRetry }: { error: unknown; onRetry: () => void }
 function ResearchForm() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const mode: Mode = params.get('mode') === 'research' ? 'research' : 'collect';
-  const [draft, setDraft] = useState<Draft>(() => { const draft = readDraft(); const query = params.get("q"); return query ? { ...draft, keywords: query.slice(0,200), question: query.slice(0,200), submission: undefined } : draft; });
+  const [draft, setDraft] = useState<Draft>(() => {
+    const saved = readDraft();
+    const query = params.get('q');
+    return query ? { ...saved, keywords: query.slice(0, 200), question: query.slice(0, 4000), submission: undefined } : saved;
+  });
   const [validation, setValidation] = useState('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const submitRef = useRef(false);
@@ -87,6 +90,8 @@ function ResearchForm() {
   const collectionUnavailable = capability.data?.collection_enabled === false;
   const modelUnavailable = capability.data?.model_configured === false;
   const modelReady = capability.data?.model_configured === true;
+  const requestedMode = params.get('mode');
+  const mode: Mode = requestedMode === 'collect' || (requestedMode !== 'research' && modelUnavailable) ? 'collect' : 'research';
   const queryClient = useQueryClient();
   const create = useMutation({ mutationFn: ({ body, key }: { body: TaskRequest; key: string }) => createTask(body, key) });
 
@@ -139,7 +144,7 @@ function ResearchForm() {
   return <div className="xhs-compose">
     <div className="xhs-intro">
       <span className="xhs-intro-icon"><Search size={25} strokeWidth={1.6} aria-hidden="true" /></span>
-      <div><h2>从一个具体的问题开始</h2><p>查找小红书上的保研经验，留下可以回看的资料和出处。</p></div>
+      <div><h2>从一个具体的问题开始</h2><p>查找小红书上的导师信息、招生线索和保研经验，按问题查看结果和原文。</p></div>
     </div>
     <div className="xhs-mode-picker" role="group" aria-label="调研方式">
       <button type="button" disabled={create.isPending} aria-pressed={mode === 'collect'} onClick={() => changeMode('collect')}><Search size={17} aria-hidden="true" />关键词采集</button>
@@ -150,7 +155,7 @@ function ResearchForm() {
       <fieldset className="xhs-fields" disabled={create.isPending}>
       <legend className="sr-only">调研内容</legend>
       <label className="field-label" htmlFor="research-input">{mode === 'collect' ? '想查找什么？' : '你想了解什么？'}</label>
-      <p id="research-hint" className="xhs-field-hint">{mode === 'collect' ? '每行一组关键词，最多 3 组。加入学校、专业或年份，结果会更具体。' : '写下目标学校、专业和关注的问题，系统会组织搜索并整理答案。'}</p>
+      <p id="research-hint" className="xhs-field-hint">{mode === 'collect' ? '每行一组关键词，最多 3 组。加入学校、专业或年份，结果会更具体。' : '写下想了解的问题，可加导师、学校、专业或年份。结果会按主题整理，并附上来源。'}</p>
       <textarea id="research-input" name={mode === 'collect' ? 'keywords' : 'question'} ref={inputRef}
         className="xhs-textarea" rows={mode === 'collect' ? 5 : 6} value={mode === 'collect' ? draft.keywords : draft.question}
         maxLength={mode === 'collect' ? 602 : 4000} spellCheck={false} autoComplete="off"
