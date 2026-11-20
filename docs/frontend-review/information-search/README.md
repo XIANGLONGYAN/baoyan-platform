@@ -7,4 +7,9 @@
 - [桌面页面](desktop.png)
 - [窄屏页面](mobile.png)
 
+「匹配比较」推荐页也支持按候选补证。Chrome 1280px/375px 验证显式点击后预填、零自动任务提交、候选来源校验及窄屏。
+
+- [匹配推荐候选](mentor-matching-desktop.png)
+- [匹配推荐到信息调研](mentor-matching-handoff-mobile.png)
+
 真实小红书采集器登录检查通过，首条搜索要求平台验证。微信和 QQ 在独立批次验收。
