@@ -1,4 +1,4 @@
-"""Bounded, generic Chat Completions tool loop for Xiaohongshu reads.
+"""Bounded tool loop for Xiaohongshu reads.
 
 This module supplies no research strategy. The caller supplies the prompt and
 an OpenAI-compatible AsyncOpenAI client. Tool definitions and the read-only
@@ -14,6 +14,7 @@ import math
 import os
 import shutil
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any, Awaitable, Callable, Literal, Mapping, Protocol
 from urllib.parse import urlsplit
 
@@ -42,7 +43,7 @@ class ModelConfigurationError(ValueError):
 
 
 class ModelProtocolError(RuntimeError):
-    """The model endpoint did not return a usable Chat Completions response."""
+    """The model endpoint did not return a usable response."""
 
 
 @dataclass(frozen=True, repr=False)
@@ -55,9 +56,19 @@ class ModelSettings:
     codex_timeout: float = 120
     thinking_mode: Literal["enabled", "disabled"] | None = None
 
+    @property
+    def uses_responses(self) -> bool:
+        return (self.provider == "api" and self.model == "gpt-6.2-sol"
+                and urlsplit(self.api_base).hostname == "api.openai.com")
+
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> ModelSettings:
         values = os.environ if env is None else env
+        if values.get("XHS_MODEL_PROVIDER", "").strip().lower() == "openai":
+            key = values.get("OPENAI_API_KEY", "").strip()
+            if not key:
+                raise ModelConfigurationError("小红书 OpenAI 模型缺少 OPENAI_API_KEY。")
+            return cls("https://api.openai.com/v1", key, "gpt-6.2-sol")
         if values.get("MODEL_PROVIDER", "").strip().lower() == "codex":
             binary = shutil.which(values.get("CODEX_BINARY", "").strip() or "codex")
             if not binary:
@@ -160,6 +171,39 @@ def _error(code: str, message: str) -> dict[str, Any]:
     return {"ok": False, "error": {"code": code, "message": message}}
 
 
+async def _responses_choice(model_client: Any, model_name: str, items: list[Any],
+                            tools: list[dict[str, Any]]):
+    response = await model_client.responses.create(
+        model=model_name, input=list(items), store=False,
+        reasoning={"effort": "low"}, max_output_tokens=4096,
+        include=["reasoning.encrypted_content"],
+        tools=tools, parallel_tool_calls=False,
+    )
+    content = "\n".join(
+        part.text
+        for item in response.output
+        if item.type == "message" and getattr(item, "phase", None) != "commentary"
+        for part in item.content
+        if part.type == "output_text"
+    ) or None
+    if response.status == "incomplete" and getattr(response.incomplete_details, "reason", None) == "max_output_tokens":
+        return SimpleNamespace(finish_reason="length", message=SimpleNamespace(
+            content=content, tool_calls=[],
+        ))
+    if response.status != "completed":
+        raise ModelProtocolError("模型未完成本轮响应。")
+    items.extend(response.output)
+    calls = [
+        SimpleNamespace(id=item.call_id, type="function", function=SimpleNamespace(
+            name=item.name, arguments=item.arguments,
+        ))
+        for item in response.output if item.type == "function_call"
+    ]
+    return SimpleNamespace(finish_reason=None, message=SimpleNamespace(
+        content=content, tool_calls=calls,
+    ))
+
+
 async def run_model(
     prompt: str,
     *,
@@ -171,10 +215,11 @@ async def run_model(
     skill_instructions: str | None = None,
     on_progress: Callable[[int, int], Awaitable[None]] | None = None,
     thinking_mode: Literal["enabled", "disabled"] | None = None,
+    use_responses: bool = False,
 ) -> ModelRunResult:
     """Run a serial function-calling conversation with explicit finite budgets.
 
-    ``model_client`` implements ``chat.completions.create`` (AsyncOpenAI).
+    ``model_client`` provides Chat Completions or Responses (AsyncOpenAI).
     ``tool_calls`` counts attempted requests, including malformed arguments.
     Unknown names are passed to the connector's allowlist for rejection.
     When a budget is exhausted, every pending call still receives a tool result
@@ -207,21 +252,31 @@ async def run_model(
         {"role": "user", "content": prompt},
     ]
     tools = connector.tool_definitions()
+    responses_items = None
+    if use_responses:
+        responses_items = [
+            {"role": "developer", "content": system_content},
+            {"role": "user", "content": prompt},
+        ]
+        response_tools = [{"type": "function", **tool["function"]} for tool in tools]
     used_calls = 0
     seen_ids: set[str] = set()
 
     for round_number in range(1, max_rounds + 1):
         if on_progress is not None:
             await on_progress(round_number, used_calls)
-        request: dict[str, Any] = {"model": model_name, "messages": messages}
-        if thinking_mode is not None:
-            request["extra_body"] = {"thinking": {"type": thinking_mode}}
-        if tools:
-            request.update(tools=tools, tool_choice="auto")
-        response = await model_client.chat.completions.create(**request)
-        if not response.choices:
-            raise ModelProtocolError("模型未返回 choices。")
-        choice = response.choices[0]
+        if responses_items is not None:
+            choice = await _responses_choice(model_client, model_name, responses_items, response_tools)
+        else:
+            request: dict[str, Any] = {"model": model_name, "messages": messages}
+            if thinking_mode is not None:
+                request["extra_body"] = {"thinking": {"type": thinking_mode}}
+            if tools:
+                request.update(tools=tools, tool_choice="auto")
+            response = await model_client.chat.completions.create(**request)
+            if not response.choices:
+                raise ModelProtocolError("模型未返回 choices。")
+            choice = response.choices[0]
         message = choice.message
         calls = message.tool_calls or []
         content = message.content
@@ -290,11 +345,16 @@ async def run_model(
                     except Exception:
                         # Never relay exception text: transports can include credentials.
                         result = _error("TOOL_ERROR", "工具调用失败；请检查连接器状态。")
+            serialized_result = json.dumps(result, ensure_ascii=False, allow_nan=False)
             messages.append({
                 "role": "tool",
                 "tool_call_id": call.id,
-                "content": json.dumps(result, ensure_ascii=False, allow_nan=False),
+                "content": serialized_result,
             })
+            if responses_items is not None:
+                responses_items.append({
+                    "type": "function_call_output", "call_id": call.id, "output": serialized_result,
+                })
             if on_progress is not None:
                 await on_progress(round_number, used_calls)
         if budget_exhausted:

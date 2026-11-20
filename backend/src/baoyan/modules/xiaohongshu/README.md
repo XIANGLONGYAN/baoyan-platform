@@ -98,6 +98,8 @@ uv sync --project backend --extra api --extra model --frozen
 
 模型三项配置未填写或格式无效时，`research` 和 `collect + summarize` 提交返回 HTTP `503 / MODEL_NOT_CONFIGURED`。`collect + summarize=false` 不依赖模型，仍可验证真实采集。配置有效只表示形式检查通过，不代表服务额度、模型兼容性或实际响应已经验证。
 
+在小红书的 Web/API 和 worker 私有服务环境设置 `XHS_MODEL_PROVIDER=openai`，并提供 `OPENAI_API_KEY`，可使用 GPT-6.2 Sol 的 Responses API。该设置仅选择小红书调研和采集总结的模型。响应不以 API 会话形式保存，工具轮次只在单次任务内传递。已有工具预算和引用审核继续生效。
+
 业务 API 令牌、MCP 令牌、小红书登录 Cookie、模型密钥是四种不同信息，不应互换。`init` 只输出目录和令牌来源路径，不打印令牌内容。
 
 ```bash

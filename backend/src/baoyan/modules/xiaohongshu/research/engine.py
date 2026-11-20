@@ -387,6 +387,7 @@ async def run_research(
                 skill_instructions=instructions,
                 on_progress=model_progress,
                 thinking_mode=model_settings.thinking_mode,
+                use_responses=model_settings.uses_responses,
             )
             result.counts.model_rounds = run.model_rounds
             result.counts.tool_calls = initial_calls + run.tool_calls

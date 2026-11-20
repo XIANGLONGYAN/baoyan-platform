@@ -95,6 +95,73 @@ def execute(req, connector=None, model=None, **kwargs):
     return outcome, connector
 
 
+def response_message(text, phase="final_answer"):
+    return SimpleNamespace(type="message", phase=phase, content=[
+        SimpleNamespace(type="output_text", text=text),
+    ])
+
+
+def test_openai_responses_reuses_research_tools_and_citations():
+    settings = ModelSettings.from_env({
+        "XHS_MODEL_PROVIDER": "openai", "OPENAI_API_KEY": "synthetic-key",
+        "MODEL_NAME": "existing-provider-model",
+    })
+    reasoning = SimpleNamespace(type="reasoning", encrypted_content="synthetic")
+
+    def tool_item(name, arguments, call_id):
+        return SimpleNamespace(type="function_call", call_id=call_id, name=name,
+                               arguments=json.dumps(arguments))
+
+    def round_response(output):
+        return SimpleNamespace(status="completed", output=output)
+
+    model = FakeModel([
+        round_response([reasoning, tool_item("xhs_search", {"keyword": "新闻传播"}, "search")]),
+        round_response([tool_item("xhs_read_note", {"note_ref": "ref-note-a"}, "read")]),
+        round_response([
+            response_message("正在核对来源。[source:preliminary]", phase="commentary"),
+            response_message("作者记录了专业面试经历。[source:note-a]"),
+        ]),
+    ])
+    client = SimpleNamespace(responses=SimpleNamespace(create=model.create))
+    connector = FakeConnector()
+    outcome = asyncio.run(run_research(
+        ResearchRequest(mode="research", question="新闻传播面试"),
+        connector_factory=lambda: connector, model_client=client, model_settings=settings,
+    ))
+    assert outcome.status == "succeeded"
+    assert outcome.result.counts.model_rounds == 3
+    assert outcome.result.counts.notes_read == 1
+    assert "[来源：note-a]" in outcome.result.answer
+    assert "正在核对来源" not in outcome.result.answer
+    first, second, final = model.requests
+    assert first["model"] == "gpt-6.2-sol"
+    assert first["store"] is False and first["parallel_tool_calls"] is False
+    assert first["include"] == ["reasoning.encrypted_content"]
+    assert first["input"][0]["role"] == "developer"
+    assert any(tool["name"] == "xhs_search" for tool in first["tools"])
+    assert second["input"][2].encrypted_content == reasoning.encrypted_content
+    assert second["input"][-1]["call_id"] == "search"
+    assert final["input"][-1]["call_id"] == "read"
+
+
+def test_openai_responses_collect_summary_keeps_sources_and_tools_disabled(monkeypatch):
+    monkeypatch.setenv("XHS_MODEL_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "synthetic-key")
+    model = FakeModel([SimpleNamespace(status="completed", output=[
+        response_message("作者记录了一次面试。[source:note-a]"),
+    ])])
+    client = SimpleNamespace(responses=SimpleNamespace(create=model.create))
+    connector = FakeConnector()
+    outcome = asyncio.run(run_research(
+        request(summarize=True), connector_factory=lambda: connector, model_client=client,
+    ))
+    assert outcome.status == "succeeded"
+    assert outcome.result.counts.model_rounds == 1
+    assert model.requests[0]["tools"] == []
+    assert any(source.note_id == "note-a" and source.detail_read for source in outcome.result.sources)
+
+
 def test_collect_deduplicates_stable_sources_and_retains_each_query():
     connector = FakeConnector(searches={"新闻传播": ["note-a", "note-b"], "面经": ["note-b", "note-c"]})
     snapshots = []
