@@ -95,3 +95,60 @@ def test_unicode_text_import_respects_character_and_browser_byte_limits(web):
     response=client.post(BASE+'/imports/text',headers=HEADERS,json=payload)
     assert response.status_code==200 and response.json()['created']==1
     assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'合'*50001}).status_code==422
+
+
+def test_qq_signed_full_group_message_requires_group_opt_in_and_deduplicates(web, monkeypatch):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from starlette.testclient import TestClient
+
+    from baoyan.modules.message_sources.qq import app
+
+    client, _, _, _, accounts, user = web
+    monkeypatch.setenv("BAOYAN_MESSAGE_DB", str(client.app.state.message_path))
+    monkeypatch.setenv("BAOYAN_QQ_GROUPS", json.dumps({user["id"]: ["sandbox-g", "other-g"]}))
+    monkeypatch.setenv("BAOYAN_QQ_SECRET", "s")
+    monkeypatch.setenv("BAOYAN_QQ_APP_ID", "app")
+    monkeypatch.delenv("BAOYAN_QQ_FULL_MESSAGE_GROUPS", raising=False)
+    for group in ("sandbox-g", "other-g"):
+        response = client.put(
+            BASE + "/subscriptions",
+            headers=HEADERS,
+            json={"source": "qq:" + group, "keywords": ["招生", "报名"]},
+        )
+        assert response.status_code == 200
+    key = Ed25519PrivateKey.from_private_bytes(b"s" * 32)
+
+    def post(callback, kind, *, group="sandbox-g", event="qq-message-one", signed=True,
+             content="测试招生，报名时间待核"):
+        body = json.dumps({
+            "op": 0,
+            "t": kind,
+            "d": {"group_openid": group, "id": event, "content": content},
+        }).encode()
+        headers = {"x-bot-appid": "app", "x-signature-timestamp": "123"}
+        if signed:
+            headers["x-signature-ed25519"] = key.sign(b"123" + body).hex()
+        return callback.post("/qq/events", content=body, headers=headers).status_code
+
+    full = "GROUP_MESSAGE_CREATE"
+    with TestClient(app) as callback:
+        assert post(callback, full) == 200
+        assert client.get(BASE + "/alerts", headers=HEADERS).json()["total"] == 0
+        monkeypatch.setenv("BAOYAN_QQ_FULL_MESSAGE_GROUPS", '["sandbox-g"]')
+        assert post(callback, full, signed=False) == 403
+        assert post(callback, full, group="other-g") == 200
+        assert post(callback, full, content="") == 200
+        assert post(callback, full, content="测试招生") == 200
+        assert client.get(BASE + "/alerts", headers=HEADERS).json()["total"] == 0
+        assert post(callback, full) == 200
+        assert post(callback, full) == 200
+        assert post(callback, "GROUP_AT_MESSAGE_CREATE") == 200
+
+    alerts = client.get(BASE + "/alerts", headers=HEADERS).json()
+    assert alerts["total"] == 1
+    assert alerts["items"][0]["source"] == "qq:sandbox-g"
+    assert client.post(BASE + f"/alerts/{alerts['items'][0]['id']}/read", headers=HEADERS).status_code == 204
+    assert client.get(BASE + "/alerts", headers=HEADERS).json()["unread"] == 0
+    client.post("/web-api/auth/logout", headers=HEADERS)
+    signup(client, accounts, "qq-other@example.com")
+    assert client.get(BASE + "/alerts", headers=HEADERS).json()["total"] == 0
