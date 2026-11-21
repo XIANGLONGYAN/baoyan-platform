@@ -98,6 +98,8 @@ uv sync --project backend --extra api --extra model --frozen
 
 模型三项配置未填写或格式无效时，`research` 和 `collect + summarize` 提交返回 HTTP `503 / MODEL_NOT_CONFIGURED`。`collect + summarize=false` 不依赖模型，仍可验证真实采集。配置有效只表示形式检查通过，不代表服务额度、模型兼容性或实际响应已经验证。
 
+调研页从服务端取得可选模型，并在提交时保存所选模型。DeepSeek V4 Flash 使用官方模型 ID `deepseek-flash`，优先采用服务端 `DEEPSEEK_API_KEY`，也可复用官方 DeepSeek 地址下已有的 `MODEL_API_KEY`。服务端显式设置 `XHS_OPENAI_ENABLED=1` 且提供 `OPENAI_API_KEY` 后，页面会显示 GPT-6.2 Sol 试用选项，通过 OpenAI Responses API 运行。API 和 worker 需要一致的模型配置。关键词采集仅在选择生成总结时调用模型。
+
 业务 API 令牌、MCP 令牌、小红书登录 Cookie、模型密钥是四种不同信息，不应互换。`init` 只输出目录和令牌来源路径，不打印令牌内容。
 
 ```bash
