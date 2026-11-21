@@ -3,7 +3,7 @@
 在 backend 目录执行 `uv sync --frozen --extra message-sources`。两个入口共用 BAOYAN_MESSAGE_DB 指向的私有 SQLite 文件，以及 BAOYAN_QQ_GROUPS 中按用户配置的群 openid 列表，例如 `{"demo":["sandbox-group"]}`。目录须存在且仅服务账号可访问。
 
 - MCP 客户端以 stdio 启动 `uv run --no-sync python -m baoyan.modules.message_sources.server`，由可信宿主为每个账号单独设置 BAOYAN_MESSAGE_USER。调用 list_sources 后用 set_subscription 选择来源和关键词。微信支持提交公众号文章链接或用户转入的文本。文章返回截止时间相关原句，供用户核对。
-- QQ 接收端用 `uv run --no-sync uvicorn baoyan.modules.message_sources.qq:app` 启动。设置 BAOYAN_QQ_APP_ID 和 BAOYAN_QQ_SECRET，在 QQ 开放平台配置转发到 /qq/events 的 HTTPS 回调并订阅 GROUP_AT_MESSAGE_CREATE。使用机器人已加入的获准测试群。
+- 工作台自带 POST /qq/events，使用和消息页相同的数据库。需要单独运行接收端时用 `uv run --no-sync uvicorn baoyan.modules.message_sources.qq:app` 启动。设置 BAOYAN_QQ_APP_ID 和 BAOYAN_QQ_SECRET，在 QQ 开放平台配置转发到 /qq/events 的 HTTPS 回调并订阅 GROUP_AT_MESSAGE_CREATE。使用机器人已加入的获准测试群。
 - 普通群消息默认为关闭。应用获准接收全量群消息且群内开启接收后，在 QQ 开放平台订阅 `GROUP_MESSAGE_CREATE`，在 QQ 回调服务设置 `BAOYAN_QQ_FULL_MESSAGE_GROUPS` 为启用群 OpenID 的 JSON 数组，例如 `["sandbox-group"]`。工作台用户仍须有该群授权，并在消息页建立自己的关键词订阅。两种事件沿用相同的签名校验和消息 ID 去重，未匹配的消息不入库。
 - 匹配后立即写入收件箱。管理员后续可用 list_alerts(after_id) 增量读取并展示提醒。订阅关键词采取全部命中，同一用户、来源、事件只产生一次提醒。微信来源的文章与手动导入仅匹配提交者。
 
@@ -19,7 +19,7 @@
 
 公众号文章读取限定HTTPS的mp.weixin.qq.com文章路径，不跟重定向，4MB响应/20万字正文上限。解析不可用、访问限制或失败时改用主动转入文本；原文中的截止句仅供核对，不生成确定日历日期。先保存订阅，全部关键词命中且事件首次出现时才入本人收件箱，未匹配的导入仅返回本次预览，不声称已经长期归档。
 
-文章解析继续使用PR40已有message-sources依赖。发布打包将其与api/model一并导出；没有新增依赖版本或自动启动QQ回调服务。QQ仍需管理员在已有测试应用中配置密钥、获准群与独立HTTPS回调进程；配置字段存在不等于平台联调通过。当前不读取任意群的完整历史，不自动监测公众号，不自动向群、邮箱或飞书发送消息。
+文章解析继续使用PR40已有message-sources依赖。发布打包将其与api/model一并导出；QQ 回调由工作台网页进程直接处理。管理员在网页服务的私有配置中设置应用凭据和获准群，在 QQ 后台填写工作台域名下的 /qq/events 并选择所需事件。缺少凭据时接口返回 503。当前不读取任意群的完整历史，不自动监测公众号，不自动向群、邮箱或飞书发送消息。
 
 新增`test_information_messages.py`验证Cookie身份、全关键词匹配、重复导入、分页、持久已读、群授权撤销及跨用户；原`test_message_sources.py`继续验证stdio和签名事件。合成网页验收和真实平台联调分别记录。
 
