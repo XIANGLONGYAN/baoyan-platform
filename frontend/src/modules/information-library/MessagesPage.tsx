@@ -225,7 +225,7 @@ export default function MessagesPage() {
               >
                 保存订阅
               </button>
-              {source.startsWith('qq:') && <label>
+              {source.startsWith('qq:') && <label className="qq-monitoring-toggle">
                 <input
                   type="checkbox"
                   role="switch"
