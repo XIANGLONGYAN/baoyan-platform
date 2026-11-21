@@ -387,6 +387,8 @@ def create_web_app(
         return str(user.id)
 
     app.include_router(create_library_router(library, store, notices, owner, materials))
+    from baoyan.modules.message_sources.qq import callback as qq_callback
+    app.add_route("/qq/events", qq_callback, methods=["POST"])
     app.include_router(create_message_router(message_path, owner))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
