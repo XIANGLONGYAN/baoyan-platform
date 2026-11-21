@@ -9,7 +9,7 @@
 ## 2026-11-13 PR #38 不完整模型结果恢复
 
 - 自审复现旧逻辑连续两次运行均报 Incomplete model labels，根因为无条件复用未校验的 raw_evaluation。
-- 续跑先重新校验原始缓存，失败则保存原始结果及校验错误到 failed_evaluations 并重新分析。model_usage 保留全部调用用量，成功校验的结果继续复用。
+- 续跑先重新校验原始缓存，失败则保存原始结果及校验错误到 failed_evaluations 并重新分析。model_usage 保留全部调用用量，成功校验的结果继续复用。 补充搜索要求有效的 next_action 和非空文本 query_suffix。旧记录的分析已完成但搜索尚未完成时，先校验搜索决策，无效则归档并重新分析。
 - 重试入口为使用原 targets、output-dir、private-dir 参数再次运行，CLI 帮助与连接器 README 已说明。
 - 定向回归 16 项通过，包含首次不完整后成功恢复、累计两次用量、成功后复用，以及旧 raw_evaluation 成功和失败两种情况。
 - 已同步 origin/main，project-state 冲突保留双方记录。完整后端回归和 PR 最新提交 CI 结果随后补充。

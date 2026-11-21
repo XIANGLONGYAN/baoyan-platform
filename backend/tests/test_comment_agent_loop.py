@@ -247,3 +247,91 @@ def test_resume_legacy_raw_evaluation_validates_before_reuse(monkeypatch, run_lo
     assert report['total_tokens'] == (7 if valid else 14)
     if not valid:
         assert row['failed_evaluations'][0]['result'] == raw
+
+
+@pytest.mark.parametrize(('action', 'suffix', 'error'), [
+    ('search', ['experience'], 'Invalid model query_suffix: expected non-empty text for search'),
+    ('search', '   ', 'Invalid model query_suffix: expected non-empty text for search'),
+    ('search', None, 'Invalid model query_suffix: expected non-empty text for search'),
+    (['search'], 'experience', 'Invalid model next_action: expected stop or search'),
+    ('continue', 'experience', 'Invalid model next_action: expected stop or search'),
+])
+def test_invalid_search_decision_recovers(monkeypatch, run_loop, action, suffix, error):
+    run, calls = run_loop
+    items = [{'id': 0, 'label': 'other'}]
+    invalid = {'items': items, 'next_action': action, 'query_suffix': suffix}
+    valid = {'items': items, 'next_action': 'search', 'query_suffix': '  experience  '}
+    results = iter([invalid, valid])
+    searches = []
+
+    def evaluate(*args):
+        calls.append('model')
+        return next(results), {'total_tokens': 7}
+
+    def request(route, data=None):
+        if route == 'login/status':
+            return {'data': {'is_logged_in': True}}
+        assert route == 'feeds/search'
+        searches.append(data['keyword'])
+        return {'data': {'feeds': []}}
+
+    monkeypatch.setattr(loop, 'evaluate', evaluate)
+    monkeypatch.setattr(loop, 'xhs', request)
+    rows = [['school', 'A', 'post']]
+
+    failed = run(rows)
+    row = failed['targets'][0]
+    assert row['analysis_status'] == 'pending'
+    assert row['error_detail'] == error
+    assert failed['total_tokens'] == 7
+    assert searches == []
+
+    recovered = run(rows)
+    row = recovered['targets'][0]
+    assert row['status'] == row['analysis_status'] == row['query_probe_status'] == 'complete'
+    assert row['failed_evaluations'] == [{'result': invalid, 'error': error}]
+    assert recovered['total_tokens'] == 14
+    run(rows)
+    assert len(calls) == 2
+    assert searches == ['school A experience']
+
+
+@pytest.mark.parametrize(('probe_status', 'include_raw'), [
+    ('pending', True),
+    ('skipped', True),
+    (None, False),
+])
+def test_resume_previously_completed_analysis_with_invalid_search(
+    monkeypatch, run_loop, probe_status, include_raw
+):
+    run, calls = run_loop
+    searches = []
+
+    def request(route, data=None):
+        if route == 'login/status':
+            return {'data': {'is_logged_in': True}}
+        assert route == 'feeds/search'
+        searches.append(data['keyword'])
+        return {'data': {'feeds': []}}
+
+    monkeypatch.setattr(loop, 'xhs', request)
+    rows = [['school', 'A', 'post']]
+    raw = {'items': [{'id': 0, 'label': 'other'}],
+           'next_action': 'search', 'query_suffix': ['experience'] if probe_status != 'skipped' else []}
+    audited = {**raw, 'items': [{**raw['items'][0], 'quote_valid': True}]}
+    row = {'school': 'school', 'name': 'A', 'note_id': 'post', 'status': 'failed',
+           'analysis_status': 'complete', 'evaluation': audited}
+    if probe_status is not None:
+        row['query_probe_status'] = probe_status
+    if include_raw:
+        row['raw_evaluation'] = raw
+
+    recovered = run(rows, {
+        'policy': 'first10', 'model_usage': [{'usage': {'total_tokens': 7}}], 'targets': [row]})
+    row = recovered['targets'][0]
+    assert row['status'] == row['analysis_status'] == row['query_probe_status'] == 'complete'
+    assert row['failed_evaluations'][0]['result'] == (raw if include_raw else audited)
+    assert recovered['total_tokens'] == 14
+    run(rows)
+    assert len(calls) == 1
+    assert searches == ['school A experience']

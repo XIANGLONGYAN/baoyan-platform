@@ -75,10 +75,26 @@ def evaluate(threads,body,name,school,config):
     with (PRIVATE/"model-calls.jsonl").open("a",encoding="utf-8") as f:
         f.write(json.dumps({"at":time.time(),"name":name,"usage":r.get("usage",{})})+"\n")
     return json.loads(r["choices"][0]["message"]["content"]),r["usage"]
-def audit(result,threads):
-    indexed={x["id"]:x["texts"] for x in threads}
+
+
+def search_suffix(result):
     if not isinstance(result, dict):
         raise ValueError("Invalid model result: expected an object")
+    # Older results without an action mean no supplemental search.
+    action = result.get("next_action", "stop")
+    if action == "stop":
+        return None
+    if action != "search":
+        raise ValueError("Invalid model next_action: expected stop or search")
+    suffix = result.get("query_suffix")
+    if not isinstance(suffix, str) or not suffix.strip():
+        raise ValueError("Invalid model query_suffix: expected non-empty text for search")
+    return suffix.strip()[:50]
+
+
+def audit(result,threads):
+    indexed={x["id"]:x["texts"] for x in threads}
+    search_suffix(result)
     items = result.get("items")
     if not isinstance(items, list):
         raise ValueError("Invalid model items: expected a list")
@@ -139,12 +155,19 @@ def main():
         # Resume audited analyses from reports written before step states existed.
         if row and "evaluation" in row:
             row.setdefault("analysis_status", "complete")
-            result=row["evaluation"]
-            needs_probe=result.get("next_action")=="search" and bool(result.get("query_suffix"))
             if "query_probe" in row:
                 row.setdefault("query_probe_status", "complete")
-            elif not needs_probe:
-                row.setdefault("query_probe_status", "skipped")
+            if row["analysis_status"] == "complete" and row.get("query_probe_status") != "complete":
+                try:
+                    suffix = search_suffix(row["evaluation"])
+                except ValueError as error:
+                    audited = row.pop("evaluation")
+                    row.setdefault("failed_evaluations", []).append({
+                        "result": row.pop("raw_evaluation", audited), "error": str(error)})
+                    row["analysis_status"] = "pending"
+                    row.pop("query_probe_status", None)
+                else:
+                    row["query_probe_status"] = "pending" if suffix else "skipped"
         if row and row.get("analysis_status")=="complete" and row.get("query_probe_status") in {"complete", "skipped"}:
             row["status"]="complete"
             row.pop("error",None)
@@ -205,9 +228,9 @@ def main():
                 save(report)
             result=row["evaluation"]
             # A single evidence-driven query probe per target. No duplicate detail/model reads.
-            if row.get("query_probe_status")!="complete" and result.get("next_action")=="search" and result.get("query_suffix"):
+            suffix = search_suffix(result) if row.get("query_probe_status") != "complete" else None
+            if suffix:
                 row.update(status="searching",query_probe_status="pending");save(report)
-                suffix=result["query_suffix"].strip()[:50]
                 query=school+" "+name+" "+suffix
                 probe=xhs("feeds/search",{"keyword":query})["data"]["feeds"]
                 row["query_probe"]={"query":query,"reason":result.get("reason"),"results":[
