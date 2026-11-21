@@ -53,6 +53,32 @@ def test_group_revocation_hides_old_alerts_and_matches_original_inbox(web, monke
         assert db.execute('SELECT count(*) FROM alerts').fetchone()[0]==1
 
 
+def test_qq_monitoring_can_pause_without_losing_subscription_or_alerts(web, monkeypatch):
+    client, _, _, _, accounts, user = web
+    path = client.app.state.message_path
+    group = 'qq:sandbox-g'
+    monitoring = BASE + '/qq-monitoring'
+    monkeypatch.setenv('BAOYAN_QQ_GROUPS', json.dumps({user['id']: ['sandbox-g']}))
+
+    def enable(enabled):
+        return client.put(monitoring, headers=HEADERS, json={'source': group, 'enabled': enabled})
+
+    assert enable(True).status_code == 409
+    subscription = {'source': group, 'keywords': ['报名'], 'pause_new': True}
+    assert client.put(BASE+'/subscriptions', headers=HEADERS, json=subscription).json()['subscriptions'][0]['enabled'] is False
+    assert deliver(group, 'before', '夏令营报名', path=path) == 0
+    assert enable(True).json()['subscriptions'][0]['enabled'] is True
+    assert deliver(group, 'open', '夏令营报名', path=path) == 1
+    assert enable(False).json()['subscriptions'][0]['keywords'] == ['报名']
+    assert deliver(group, 'paused', '夏令营报名', path=path) == 0
+    assert client.get(BASE+'/alerts', headers=HEADERS).json()['total'] == 1
+    assert enable(True).status_code == 200
+    assert deliver(group, 'reopened', '夏令营报名', path=path) == 1
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, accounts, 'qq-switch-other@example.com')
+    assert enable(True).status_code == 422
+
+
 def test_article_bridge_matches_own_subscription_and_rejects_other_hosts(web,monkeypatch):
     client,*_=web
     from baoyan.modules.message_sources import wechat

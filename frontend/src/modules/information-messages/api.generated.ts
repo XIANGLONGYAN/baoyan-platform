@@ -68,6 +68,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-messages/qq-monitoring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Qq Monitoring */
+        put: operations["set_qq_monitoring_web_api_information_messages_qq_monitoring_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-messages/sources": {
         parameters: {
             query?: never;
@@ -167,6 +184,13 @@ export interface components {
              */
             url: string;
         };
+        /** QQMonitoring */
+        QQMonitoring: {
+            /** Enabled */
+            enabled: boolean;
+            /** Source */
+            source: string;
+        };
         /** Sources */
         Sources: {
             /** Article Available */
@@ -176,10 +200,27 @@ export interface components {
             /** Qq Callback Configured */
             qq_callback_configured: boolean;
             /** Subscriptions */
-            subscriptions: components["schemas"]["Subscription"][];
+            subscriptions: components["schemas"]["SubscriptionStatus"][];
         };
-        /** Subscription */
-        Subscription: {
+        /** SubscriptionInput */
+        SubscriptionInput: {
+            /** Keywords */
+            keywords: string[];
+            /**
+             * Pause New
+             * @default false
+             */
+            pause_new: boolean;
+            /** Source */
+            source: string;
+        };
+        /** SubscriptionStatus */
+        SubscriptionStatus: {
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
             /** Keywords */
             keywords: string[];
             /** Source */
@@ -340,6 +381,39 @@ export interface operations {
             };
         };
     };
+    set_qq_monitoring_web_api_information_messages_qq_monitoring_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QQMonitoring"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sources"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     sources_web_api_information_messages_sources_get: {
         parameters: {
             query?: never;
@@ -369,7 +443,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Subscription"];
+                "application/json": components["schemas"]["SubscriptionInput"];
             };
         };
         responses: {
