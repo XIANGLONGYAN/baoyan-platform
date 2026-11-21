@@ -3,11 +3,15 @@ import hashlib
 import importlib.util
 import json
 import os
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from .inbox import allowed, database, deliver, subscribe
+from .wechat import article_url
+
+WECHAT_TEXT_EVENT_PREFIX = 'wechat-text:'
 
 
 class Input(BaseModel):
@@ -28,6 +32,7 @@ class Sources(Input):
 
 class TextImport(Input):
     text: str = Field(min_length=1, max_length=50000)
+    url: str = Field(default='', max_length=3000)
 
 
 class ArticleImport(Input):
@@ -40,6 +45,7 @@ class Imported(Input):
     text: str = ''
     url: str = ''
     deadline_excerpts: list[str] = Field(default_factory=list)
+    provenance: Literal['user_text', 'article']
 
 
 class Alert(Input):
@@ -49,6 +55,8 @@ class Alert(Input):
     content: str
     created: str
     read_at: str | None
+    url: str = ''
+    provenance: Literal['user_text', 'article', 'qq_group']
 
 
 class Alerts(Input):
@@ -93,8 +101,14 @@ def create_router(path, owner_dependency):
     @router.post('/imports/text', response_model=Imported)
     def import_text(payload: TextImport, owner: str = Depends(owner_dependency)):
         sources_for(owner)
-        event = hashlib.sha256(payload.text.encode()).hexdigest()
-        return Imported(created=deliver('wechat', event, payload.text, owner, path=path), text=payload.text)
+        try:
+            url = article_url(payload.url) if payload.url else ''
+        except ValueError:
+            raise HTTPException(422, detail={'code': 'MESSAGE_ARTICLE_URL_INVALID'}) from None
+        digest = hashlib.sha256(payload.text.encode()).hexdigest()
+        event = WECHAT_TEXT_EVENT_PREFIX + digest + ':' + url if url else digest
+        created = deliver('wechat', event, payload.text, owner, path=path)
+        return Imported(created=created, text=payload.text, url=url, provenance='user_text')
 
     @router.post('/imports/article', response_model=Imported)
     def import_article(payload: ArticleImport, owner: str = Depends(owner_dependency)):
@@ -107,7 +121,7 @@ def create_router(path, owner_dependency):
         except Exception:
             raise HTTPException(502, detail={'code': 'MESSAGE_ARTICLE_UNREADABLE'}) from None
         count = deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner, path=path)
-        return Imported(created=count, **result)
+        return Imported(created=count, provenance='article', **result)
 
     @router.get('/alerts', response_model=Alerts)
     def alerts(owner: str = Depends(owner_dependency), offset: int = Query(default=0, ge=0, le=100000),
@@ -124,7 +138,24 @@ def create_router(path, owner_dependency):
             total = db.execute('SELECT count(*)'+join+where, values).fetchone()[0]
             rows = db.execute('SELECT a.id,a.source,a.event,a.content,a.created,r.read_at'+join+where+' ORDER BY a.id DESC LIMIT ? OFFSET ?',
                               [*values, limit, offset]).fetchall()
-        return Alerts(items=[Alert(**dict(row)) for row in rows], total=total, unread=unread, offset=offset, limit=limit)
+        items = []
+        for row in rows:
+            url = ''
+            provenance = 'qq_group'
+            if row['source'] == 'wechat':
+                event = row['event']
+                provenance = 'user_text'
+                user_linked = event.startswith(WECHAT_TEXT_EVENT_PREFIX)
+                candidate = event.removeprefix(WECHAT_TEXT_EVENT_PREFIX).partition(':')[2] if user_linked else event
+                try:
+                    url = article_url(candidate)
+                except ValueError:
+                    pass  # Text-only imports use a hash as the event identifier.
+                else:
+                    if not user_linked:
+                        provenance = 'article'
+            items.append(Alert(**dict(row), url=url, provenance=provenance))
+        return Alerts(items=items, total=total, unread=unread, offset=offset, limit=limit)
 
     @router.post('/alerts/{identifier}/read', status_code=204)
     def mark_read(identifier: int, owner: str = Depends(owner_dependency)):

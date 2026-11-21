@@ -117,10 +117,20 @@ export interface components {
             event: string;
             /** Id */
             id: number;
+            /**
+             * Provenance
+             * @enum {string}
+             */
+            provenance: "user_text" | "article" | "qq_group";
             /** Read At */
             read_at: string | null;
             /** Source */
             source: string;
+            /**
+             * Url
+             * @default
+             */
+            url: string;
         };
         /** Alerts */
         Alerts: {
@@ -151,6 +161,11 @@ export interface components {
             created: number;
             /** Deadline Excerpts */
             deadline_excerpts?: string[];
+            /**
+             * Provenance
+             * @enum {string}
+             */
+            provenance: "user_text" | "article";
             /**
              * Text
              * @default
@@ -189,6 +204,11 @@ export interface components {
         TextImport: {
             /** Text */
             text: string;
+            /**
+             * Url
+             * @default
+             */
+            url: string;
         };
         /** ValidationError */
         ValidationError: {

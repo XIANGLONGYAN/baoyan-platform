@@ -34,6 +34,31 @@ def group_key(url):
     return urlunsplit(("https", parts.netloc.lower(), parts.path.rstrip("/"), parts.query, ""))
 
 
+def match_reviewed_member(person, mentors):
+    profile = web_url(person.get("profile"))
+    profile_key = group_key(profile) if profile else None
+    identity = (person["name"], person["school"])
+    candidates = []
+    same_name = []
+    for mentor in mentors:
+        mentor_profile = next((source["url"] for source in mentor["sources"]
+                               if source["label"] == "官网个人页"), "")
+        same_identity = (mentor["name"], mentor["school"]) == identity
+        same_id = bool(person.get("id")) and mentor["id"] == person["id"]
+        same_profile = bool(profile_key and mentor_profile and group_key(mentor_profile) == profile_key)
+        if same_identity:
+            same_name.append(mentor)
+        if same_id or same_profile:
+            if not same_identity or (same_id and profile_key and mentor_profile and not same_profile):
+                return None, "导师 ID 或官网主页与现有身份冲突"
+            candidates.append(mentor)
+    if len(candidates) == 1:
+        return candidates[0], None
+    if candidates or same_name:
+        return None, "同校同名，缺少一致的导师 ID 或已核验主页"
+    return None, None
+
+
 def build(source, reviewed=None):
     mentors = []
     groups = {}
@@ -88,38 +113,46 @@ def build(source, reviewed=None):
     groups = {key: group for key, group in groups.items() if len(group["mentors"]) >= 2}
     for mentor in mentors:
         mentor["groups"] = [key for key in mentor["groups"] if key in groups]
+    pending_groups = {}
     for record in reviewed or []:
         group_id = record["id"]
-        if group_id in groups:
+        if group_id in groups or group_id in pending_groups:
             raise ValueError(f"Duplicate group ID: {group_id}")
-        member_ids = []
+        matched_members = []
+        supplemental = []
+        pending_members = []
         evidence = record["evidence"]
         if not evidence or any(not web_url(item["url"]) for item in evidence):
             raise ValueError(f"Missing or invalid group evidence: {group_id}")
         for person in record["members"]:
-            identity = (person["name"], person["school"])
-            matches = [m for m in mentors if (m["name"], m["school"]) == identity]
-            if len(matches) > 1:
-                raise ValueError(f"Ambiguous mentor identity: {identity}")
-            if matches:
-                mentor = matches[0]
-            else:
+            mentor, conflict = match_reviewed_member(person, mentors + supplemental)
+            if conflict:
+                pending_members.append({"member": person, "reason": conflict})
+                continue
+            if mentor is None:
                 ident = person["id"]
-                profile = web_url(person["profile"])
-                if not profile or ident in seen:
-                    raise ValueError(f"Invalid supplemental mentor: {identity}")
-                seen.add(ident)
+                profile = web_url(person.get("profile"))
+                if not profile:
+                    pending_members.append({"member": person, "reason": "缺少已核验的个人主页"})
+                    continue
                 mentor = {
                     "id": ident, "name": person["name"], "school": person["school"],
                     "department": person["department"], "domains": [person["domain"]],
                     "direction": "", "topics": [], "groups": [], "status": "官网已核身份",
                     "sources": [{"label": "官网个人页", "url": profile}],
                 }
-                mentors.append(mentor)
-            member_ids.append(mentor["id"])
-            mentor["groups"].append(group_id)
+                supplemental.append(mentor)
+            matched_members.append(mentor)
+        if pending_members:
+            pending_groups[group_id] = {"name": record["name"], "status": "待核对",
+                                        "members": pending_members, "evidence": evidence}
+            continue
+        member_ids = [mentor["id"] for mentor in matched_members]
         if len(set(member_ids)) < 2 or len(set(member_ids)) != len(member_ids):
             raise ValueError(f"Reviewed group requires distinct members: {group_id}")
+        mentors.extend(supplemental)
+        for mentor in matched_members:
+            mentor["groups"].append(group_id)
         groups[group_id] = {
             "name": record["name"], "mentors": member_ids, "evidence": evidence,
             "status": "官网报道确认", "scope": record["scope"],
@@ -128,6 +161,7 @@ def build(source, reviewed=None):
         "source_hash": hashlib.sha256(source.read_bytes()).hexdigest(),
         "mentors": mentors,
         "groups": groups,
+        "pending_groups": pending_groups,
         "topics": list(TOPICS),
     }
 
@@ -384,6 +418,8 @@ def main():
     temp.write_text(PAGE.replace("__DATA__", packed), encoding="utf-8")
     temp.replace(output)
     print(f"{len(data['mentors'])} mentors, {len(data['groups'])} groups: {output.name}")
+    for group_id, group in data["pending_groups"].items():
+        print(f"待核对课题组: {group_id} ({len(group['members'])} 位成员)")
 
 
 if __name__ == "__main__":

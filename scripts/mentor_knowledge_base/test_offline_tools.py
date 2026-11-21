@@ -9,10 +9,31 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from build_mentor_details import DETAILS
+from build_mentor_atlas import build as build_atlas
 from update_mentor_kb import CLASSIFICATION, MASTER, REVIEWS, SOURCES, apply_batch, read_jsonl
 
 
 class OfflineToolsTest(unittest.TestCase):
+    def test_atlas_same_school_and_name_does_not_link_conflicting_identity(self):
+        source = self.folder / MASTER
+        master = {"id": "cs-lin", "name": "林老师", "institution": "示例大学",
+                  "department": "计算机学院", "official_profile": "https://example.org/cs/lin"}
+        source.write_text(json.dumps(master, ensure_ascii=False) + "\n", encoding="utf-8")
+        chem = {"id": "chem-lin", "name": "林老师", "school": "示例大学",
+                "department": "化学学院", "profile": "https://example.org/chem/lin", "domain": "化学"}
+        peer = {**chem, "id": "chem-peer", "name": "陈老师", "profile": "https://example.org/chem/chen"}
+        group = {"id": "chem-group", "name": "化学课题组", "scope": "共同团队",
+                 "members": [peer, chem], "evidence": [{"url": "https://example.org/group"}]}
+
+        atlas = build_atlas(source, [group])
+
+        self.assertEqual([m["id"] for m in atlas["mentors"]], ["cs-lin"])
+        self.assertEqual(atlas["mentors"][0]["groups"], [])
+        self.assertNotIn("chem-group", atlas["groups"])
+        pending = atlas["pending_groups"]["chem-group"]
+        self.assertEqual(pending["status"], "待核对")
+        self.assertEqual(pending["members"][0]["member"], chem)
+
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

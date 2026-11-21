@@ -24,6 +24,7 @@ export default function MessagesPage() {
   const [source, setSource] = useState('wechat');
   const [keywords, setKeywords] = useState('');
   const [text, setText] = useState('');
+  const [textUrl, setTextUrl] = useState('');
   const [url, setUrl] = useState('');
   const [preview, setPreview] = useState<Imported | null>(null);
   const sources = useQuery({
@@ -86,7 +87,7 @@ export default function MessagesPage() {
     mutationFn: (kind: 'text' | 'article') =>
       request<Imported>(`/information-messages/imports/${kind}`, {
         method: 'POST',
-        body: JSON.stringify(kind === 'text' ? { text } : { url }),
+        body: JSON.stringify(kind === 'text' ? { text, url: textUrl.trim() || undefined } : { url }),
       }),
     onSuccess: (result) => {
       setPreview(result);
@@ -117,12 +118,16 @@ export default function MessagesPage() {
     at: string;
     read: boolean;
     path: string;
+    sourceUrl?: string;
+    provenance?: components['schemas']['Alert']['provenance'];
     label: string;
   };
   const rows: FeedRow[] = [
     ...(alerts.data?.items || []).map((row) => ({
       kind: 'message' as const,
       id: String(row.id),
+      sourceUrl: row.url,
+      provenance: row.provenance,
       title: row.content.split('\n')[0].slice(0, 100),
       content: row.content,
       at: row.created.includes('T')
@@ -130,7 +135,7 @@ export default function MessagesPage() {
         : row.created.replace(' ', 'T') + 'Z',
       read: !!row.read_at,
       path: '',
-      label: row.source === 'wechat' ? '微信转入' : 'QQ获准群@消息',
+      label: row.source === 'wechat' ? '微信转入' : 'QQ 获准群消息',
     })),
     ...(following.data?.items || []).map((row) => ({
       kind: 'following' as const,
@@ -165,7 +170,7 @@ export default function MessagesPage() {
       <header className="information-header">
         <div>
           <h1>关注与消息</h1>
-          <p>汇总本人院校关注、平台通知，以及主动转入或获准群@消息。</p>
+          <p>汇总本人院校关注、平台通知、主动转入的微信内容和获准 QQ 群消息。</p>
         </div>
         <div className="information-actions">
           <Link to="/research/library">私人信息库</Link>
@@ -176,7 +181,7 @@ export default function MessagesPage() {
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>
-          微信支持本人提交公众号文章或转入文本；QQ仅接收已授权群中@机器人的事件，不能读取全群历史。所有关键词都命中时才写入本人收件箱。
+          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。所有关键词均命中时，消息才进入个人收件箱。
         </p>
         {sources.isPending && <p role="status">正在读取可用来源…</p>}
         {sources.data && (
@@ -260,6 +265,16 @@ export default function MessagesPage() {
                     maxLength={50000}
                   />
                 </label>
+                <label>
+                  用户提供的公众号链接（可选）
+                  <input
+                    type="url"
+                    value={textUrl}
+                    onChange={(e) => setTextUrl(e.target.value)}
+                    maxLength={3000}
+                    placeholder="https://mp.weixin.qq.com/s/…"
+                  />
+                </label>
                 <button
                   className="button button--secondary"
                   disabled={!text.trim() || imported.isPending}
@@ -303,9 +318,14 @@ export default function MessagesPage() {
         {preview && (
           <div role="status">
             <p>
-              新增{preview.created}
+              {preview.provenance === 'article' ? '公众号文章直读' : '微信手工转入'} · 新增{preview.created}
               条提醒。未命中、未订阅或重复导入时不新增；不会自动重新处理旧内容。
             </p>
+            {preview.url && (
+              <a href={preview.url} target="_blank" rel="noreferrer">
+                {preview.provenance === 'article' ? '打开公众号原文' : '打开用户提供的链接'}
+              </a>
+            )}
             <details>
               <summary>查看本次输入及截止原话</summary>
               <pre className="information-source">{preview.text}</pre>
@@ -383,7 +403,7 @@ export default function MessagesPage() {
           {rows.map((row) => (
             <li key={row.kind + row.id}>
               <p className="information-muted">
-                {row.label} · {date(row.at)} · {row.read ? '已读' : '未读'}
+                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {date(row.at)} · {row.read ? '已读' : '未读'}
               </p>
               <h2>{row.title}</h2>
               <details>
@@ -392,6 +412,11 @@ export default function MessagesPage() {
               </details>
               <div className="information-actions">
                 {row.path && <Link to={row.path}>查看原记录</Link>}
+                {row.sourceUrl && (
+                  <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                    {row.provenance === 'article' ? '打开公众号原文' : '打开用户提供的链接'}
+                  </a>
+                )}
                 <button
                   className="button button--secondary"
                   disabled={row.read || markRead.isPending}
