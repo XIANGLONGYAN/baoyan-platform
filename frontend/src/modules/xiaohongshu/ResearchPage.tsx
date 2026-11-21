@@ -100,9 +100,8 @@ function ResearchForm() {
   const requestedMode = params.get('mode');
   const mode: Mode = requestedMode === 'collect' || (requestedMode !== 'research' && modelUnavailable) ? 'collect' : 'research';
   const modelOptions = capability.data?.model_options;
-  const selectedModel = preferredModel && modelOptions?.includes(preferredModel)
-    ? preferredModel
-    : capability.data?.default_model ?? '';
+  const candidateModel = preferredModel || capability.data?.default_model;
+  const selectedModel = candidateModel && modelOptions?.includes(candidateModel) ? candidateModel : '';
   const usesModel = mode === 'research' || (draft.summarize && modelReady);
   const canSubmitModel = modelReady && (modelOptions === undefined || Boolean(selectedModel));
   const queryClient = useQueryClient();
