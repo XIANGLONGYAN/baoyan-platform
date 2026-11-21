@@ -178,7 +178,7 @@ function ResearchForm() {
       {validation && <p className="xhs-field-error" id="research-validation" role="alert">{validation}</p>}
       {mode === 'collect' && <div className="xhs-examples"><span>试试这些关键词</span><div>{examples.map(example => <button key={example} type="button" onClick={() => { const words = [...new Set([...draft.keywords.split('\n').map(word => word.trim()).filter(Boolean), example])]; if (words.length > 3) setValidation('最多填写 3 组关键词，可以先删去不需要的内容。'); else update({ keywords: words.join('\n') }); inputRef.current?.focus(); }}>{example}</button>)}</div></div>}
       <div className="xhs-options">
-        {usesModel && Boolean(modelOptions?.length) && <div>
+        {usesModel && Boolean(modelOptions?.length) && <div className="xhs-model-option">
           <label className="field-label" htmlFor="research-model">调研模型</label>
           <select id="research-model" value={selectedModel}
             onChange={event => setPreferredModel(event.target.value as ModelChoice)}>
