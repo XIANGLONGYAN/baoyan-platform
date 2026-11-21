@@ -15,12 +15,18 @@ from update_mentor_kb import CLASSIFICATION, MASTER, REVIEWS, SOURCES, apply_bat
 
 class OfflineToolsTest(unittest.TestCase):
     def test_atlas_same_school_and_name_does_not_link_conflicting_identity(self):
+        self.assert_conflicting_atlas_identity("https://example.org/chem/lin")
+
+    def test_atlas_shared_homepage_does_not_override_conflicting_id_and_department(self):
+        self.assert_conflicting_atlas_identity("https://example.org/cs/lin")
+
+    def assert_conflicting_atlas_identity(self, profile):
         source = self.folder / MASTER
         master = {"id": "cs-lin", "name": "林老师", "institution": "示例大学",
                   "department": "计算机学院", "official_profile": "https://example.org/cs/lin"}
         source.write_text(json.dumps(master, ensure_ascii=False) + "\n", encoding="utf-8")
         chem = {"id": "chem-lin", "name": "林老师", "school": "示例大学",
-                "department": "化学学院", "profile": "https://example.org/chem/lin", "domain": "化学"}
+                "department": "化学学院", "profile": profile, "domain": "化学"}
         peer = {**chem, "id": "chem-peer", "name": "陈老师", "profile": "https://example.org/chem/chen"}
         group = {"id": "chem-group", "name": "化学课题组", "scope": "共同团队",
                  "members": [peer, chem], "evidence": [{"url": "https://example.org/group"}]}

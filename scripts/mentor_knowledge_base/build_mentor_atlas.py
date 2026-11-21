@@ -51,6 +51,13 @@ def match_reviewed_member(person, mentors):
         if same_id or same_profile:
             if not same_identity or (same_id and profile_key and mentor_profile and not same_profile):
                 return None, "导师 ID 或官网主页与现有身份冲突"
+            submitted_department = (person.get("department") or "").strip()
+            stored_department = mentor["department"].strip()
+            if (same_profile and person.get("id") and not same_id
+                    and submitted_department not in {"", "院系待核"}
+                    and stored_department not in {"", "院系待核"}
+                    and submitted_department != stored_department):
+                return None, "官网主页相同，但导师 ID 和院系均冲突"
             candidates.append(mentor)
     if len(candidates) == 1:
         return candidates[0], None
