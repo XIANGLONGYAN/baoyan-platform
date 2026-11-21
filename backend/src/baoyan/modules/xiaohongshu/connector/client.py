@@ -257,13 +257,21 @@ class XiaohongshuClient:
                 "scope": "当前搜索页的有限结果；上游未提供分页，不代表全部匹配内容。",
                 "reference_lifetime": "note_ref仅在当前client会话内有效。"}
 
-    async def read_note(self, args: ReadNoteInput) -> dict:
+    async def read_note_to_comment_end(self, note_ref: str) -> dict:
+        """Direct Python entry point; requires the patched upstream reader."""
+        return await self.read_note(
+            ReadNoteInput(note_ref=note_ref, include_comments=True), to_comment_end=True
+        )
+
+    async def read_note(self, args: ReadNoteInput, *, to_comment_end: bool = False) -> dict:
         access = self._access.get(args.note_ref)
         if access is None:
             raise ConnectorError("UNKNOWN_NOTE_REFERENCE", "请先在本次会话搜索并使用返回的note_ref。")
         payload = self._json(await self._request("get_feed_detail", {
             "feed_id": access.note_id, "xsec_token": access.token,
-            "load_all_comments": False,
+            "load_all_comments": to_comment_end,
+            **({"limit": -1, "click_more_replies": True, "reply_limit": -1}
+               if to_comment_end else {}),
         }))
         data = payload.get("data")
         note = data.get("note") if isinstance(data, dict) else None
@@ -291,6 +299,9 @@ class XiaohongshuClient:
                   "upstream_time": note.get("time"), "comments_requested": args.include_comments}
         if args.include_comments:
             comments = data.get("comments")
+            if to_comment_end and (data.get("commentEndReached") is not True or
+                                   not isinstance(comments, dict) or comments.get("hasMore") is not False):
+                raise ConnectorError("COMMENTS_END_UNCONFIRMED", "上游未确认已读到评论区末尾。")
             if comments is None:
                 comments = {}
             if not isinstance(comments, dict):
@@ -300,11 +311,53 @@ class XiaohongshuClient:
                 items = []
             if not isinstance(items, list):
                 raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "笔记评论列表格式异常。")
-            result["comments"] = [
-                {"text": self._safe_text(item.get("content", ""), 1000)}
-                for item in items[:args.comment_limit] if isinstance(item, dict)
-            ]
-            result["comments_scope"] = "仅详情页初始返回的有限评论，未滚动加载；不是完整评论列表。"
+            if to_comment_end:
+                def parse_comment(item: dict) -> dict:
+                    if not isinstance(item, dict) or not isinstance(item.get("content"), str):
+                        raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "评论结构异常。")
+                    replies = item.get("subComments")
+                    if replies is None:
+                        replies = []
+                    if not isinstance(replies, list):
+                        raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "回复列表结构异常。")
+                    expected = item.get("subCommentCount")
+                    return {
+                        "text": self._safe_text(item["content"], len(item["content"])),
+                        "replies": [parse_comment(reply) for reply in replies],
+                        "replies_complete": (
+                            isinstance(expected, (str, int)) and str(expected).isascii()
+                            and str(expected).isdigit() and int(expected) == len(replies)
+                        ),
+                    }
+
+                result["comments"] = [parse_comment(item) for item in items]
+                result["comments_scope"] = "已确认读到一级评论区末尾；回复覆盖情况见 replies_complete。"
+                return result
+            selected = []
+            limit = min(args.comment_limit, 10)
+            for item in items:
+                if len(selected) >= limit:
+                    break
+                if not isinstance(item, dict):
+                    continue
+                content = item.get("content", "")
+                selected.append({"text": self._safe_text(content, len(content)) if isinstance(content, str) else ""})
+                replies = item.get("subComments") or []
+                if not isinstance(replies, list):
+                    raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "回复列表格式异常。")
+                for reply in replies:
+                    if len(selected) >= limit:
+                        break
+                    if not isinstance(reply, dict):
+                        continue
+                    text = reply.get("content", "")
+                    selected.append({
+                        "text": self._safe_text(text, len(text)) if isinstance(text, str) else "",
+                        "parent_context": self._safe_text(content, len(content)) if isinstance(content, str) else "",
+                    })
+            result["comments"] = selected
+            result["comments_read_count"] = len(selected)
+            result["comments_scope"] = "初始响应顺序的有限评论，每帖最多10条，楼中楼计入上限；未滚动加载。"
         return result
 
     def _safe_text(self, value: Any, limit: int) -> str:
