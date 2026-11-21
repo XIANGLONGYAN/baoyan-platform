@@ -1,6 +1,7 @@
 """Closed team access uses the real library reset flow, never SMTP or signup."""
 from pathlib import Path
 import stat
+import os
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
@@ -24,7 +25,7 @@ def closed_settings(directory):
 
 def token_from(result):
     path = Path(result["link_file"])
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    if os.name == 'posix': assert stat.S_IMODE(path.stat().st_mode) == 0o600
     parsed = urlsplit(path.read_text().strip())
     assert parsed.scheme == "https" and parsed.path == "/reset-password" and not parsed.query
     assert result["expires_in_seconds"] == 3600

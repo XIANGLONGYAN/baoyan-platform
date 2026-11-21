@@ -1,6 +1,7 @@
 import {
   BookOpen,
   ClipboardList,
+  CalendarDays,
   Compass,
   FileCheck2,
   FileSearch,
@@ -117,6 +118,13 @@ const featureGroups = [
     title: "申请与进度",
     items: [
       {
+        path: "/calendar",
+        title: "申请日历",
+        description: "按日期查看申请节点，标记每天的准备进展。",
+        icon: CalendarDays,
+        help: "日历自动显示申请中的重要时间。选择日期可以添加、编辑或完成个人标记，点击申请事项可查看对应项目。",
+      },
+      {
         path: "/applications",
         title: "申请管理",
         description: "管理目标、材料清单、截止日和 Offer。",
@@ -135,6 +143,17 @@ const videoFeature = {
   help: "视频面试正在准备中，可以先进行文字面试。",
 };
 navigationItems.push(videoFeature);
+// Route metadata only; the shared sidebar and home remain owned by the coordinator.
+navigationItems.push({
+  path: "/mentor-intents", title: "意向导师", description: "保存私人选择与研究依据。", icon: Compass,
+  help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
+});
+navigationItems.push(
+  { path: "/research/library", title: "私人信息库", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
+    help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
+  { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
+    help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
+);
 export const featureSections = [
   [
     { path: "/profile", title: "基本资料" },
@@ -147,11 +166,18 @@ export const featureSections = [
   [
     { path: "/mentor-discovery", title: "发现导师" },
     { path: "/mentor-matching", title: "匹配比较" },
+    { path: "/mentor-intents", title: "意向导师" },
   ],
   [
     { path: "/research", title: "经验搜集" },
+    { path: "/research/library", title: "私人信息库" },
+    { path: "/research/messages", title: "关注与消息" },
     { path: "/notices", title: "官方公告" },
     { path: "/reading", title: "图文读取" },
+  ],
+  [
+    { path: "/applications", title: "申请管理" },
+    { path: "/calendar", title: "申请日历" },
   ],
 ];
 export const navigationGroups = featureGroups.map((group) => ({
@@ -165,6 +191,7 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/mentor-matching",
           "/notices",
           "/reading",
+          "/calendar",
         ].includes(item.path),
     )
     .concat(group.title === "面试准备" ? [videoFeature] : []),

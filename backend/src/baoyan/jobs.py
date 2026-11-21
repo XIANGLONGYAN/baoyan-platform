@@ -38,7 +38,12 @@ def build_queue(settings: Settings):
     def notices(job_id: str):
         from .modules.official_notices.store import NoticeStore
         from .modules.official_notices.service import execute
-        execute(job_id, NoticeStore(settings.data_dir / 'official-notices.sqlite3'))
+        notice_store = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
+        execute(job_id, notice_store)
+        from .modules.official_notices.following import finish, enqueue_check
+        next_job = finish(notice_store, notice_store.get(job_id))
+        if next_job:
+            enqueue_check(notice_store, next_job, huey.notice_enqueue)
 
     notices.__module__ = "baoyan.modules.official_notices.service"
     huey.notice_enqueue = huey.task(name="baoyan.notices.execute", retries=0)(notices)

@@ -1,5 +1,6 @@
 import bumiluImage from "../assets/bumilu.png";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import {
   BookOpen,
@@ -11,6 +12,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
+import { checkFollowing, followingFeed } from "../modules/notices/api";
 import { Dialog } from "../shared/Dialog";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
@@ -25,8 +27,11 @@ import "../modules/accounts/accounts.css";
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
+const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
+const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
+const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
 const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
 const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
 const OutreachPage = lazy(
@@ -34,6 +39,7 @@ const OutreachPage = lazy(
 );
 const ReadingPage = lazy(() => import("../modules/reading/ReadingPage"));
 const NoticesPage = lazy(() => import("../modules/notices/NoticesPage"));
+const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
 );
@@ -97,6 +103,19 @@ function Workbench() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [petHidden, setPetHidden] = useState(initialPetHidden);
   const connection = useCapabilities();
+  const cache = useQueryClient();
+  const followingNews = useQuery({ queryKey: ['following-feed'], queryFn: followingFeed, enabled: auth.status === 'authenticated', refetchInterval: 15000 });
+  useEffect(() => {
+    if (auth.status !== 'authenticated') return;
+    let current = true;
+    // AuthProvider revalidates the session on focus/visibility changes too.
+    void checkFollowing().then(result => {
+      if (current) cache.setQueryData(['notice-following'], result);
+    }).catch(() => {
+      if (current) void cache.invalidateQueries({ queryKey: ['notice-following'] });
+    });
+    return () => { current = false; };
+  }, [auth.status, auth.user?.id, cache]);
   const pageTitle =
     currentFeature(location.pathname)?.title ||
     (location.pathname === "/" ? "工作台" : "页面未找到");
@@ -149,6 +168,7 @@ function Workbench() {
             <span>{pageTitle}</span>
           </div>
           <div className="topbar-actions">
+            {!!followingNews.data?.unread && <Link to="/notices" className="text-link" aria-label={`关注通知，${followingNews.data.unread}条未读`}>新通知 {followingNews.data.unread}</Link>}
             <button
               className="pet-toggle"
               type="button"
@@ -174,9 +194,11 @@ function Workbench() {
           {sectionFor(location.pathname) && (
             <nav className="module-sections" aria-label="模块内功能">
               {sectionFor(location.pathname)!.map((item) => (
-                <NavLink key={item.path} to={item.path}>
+                <Link key={item.path} to={item.path}
+                  aria-current={currentFeature(location.pathname)?.path === item.path ? "page" : undefined}
+                  className={currentFeature(location.pathname)?.path === item.path ? "active" : ""}>
                   {item.title}
-                </NavLink>
+                </Link>
               ))}
             </nav>
           )}
@@ -191,12 +213,14 @@ function Workbench() {
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/application-profile" element={<IntakePage />} />
+              <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-matching" element={<MentorPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
               <Route path="/reading" element={<ReadingPage />} />
               <Route path="/notices" element={<NoticesPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />
+              <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/interview" element={<InterviewPage />} />
               <Route
                 path="/interview/video"
@@ -212,6 +236,8 @@ function Workbench() {
               />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
+              <Route path="/research/messages" element={<MessagesPage />} />
+              <Route path="/research/library" element={<LibraryPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/research/:taskId" element={<ResearchPage />} />
               <Route

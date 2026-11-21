@@ -8,6 +8,12 @@ from .service import bind_context
 
 def create_router(store, profiles, materials, owner_dependency):
     router = APIRouter(prefix='/web-api/applications', tags=['applications'])
+    from .calendar import create_router as calendar_router
+    router.include_router(calendar_router(store, owner_dependency), prefix='')
+    from .readiness import create_router as readiness_router
+    router.include_router(readiness_router(store, materials, owner_dependency))
+    from .progress import create_router as progress_router
+    router.include_router(progress_router(store, owner_dependency))
 
     def require(owner, identifier, revision=None):
         record = store.read(owner, identifier, revision)
@@ -18,7 +24,11 @@ def create_router(store, profiles, materials, owner_dependency):
 
     @router.get('/projects', response_model=ProjectPage)
     def projects(owner: str = Depends(owner_dependency), offset: int = Query(default=0, ge=0), limit: int = Query(default=100, ge=1, le=100),
-                 scope: Literal['active', 'archived', 'all'] = 'active', query: str = Query(default='', max_length=160)):
+                 scope: Literal['active', 'archived', 'all'] = 'active', query: str = Query(default='', max_length=160),
+                 order: Literal['recent', 'priority', 'manual'] = 'recent'):
+        if order != 'recent':
+            from .progress import sorted_projects
+            return sorted_projects(store, owner, order=order, offset=offset, limit=limit, archived={'active': False, 'archived': True, 'all': None}[scope], query=query)
         return store.list(owner, offset=offset, limit=limit, archived={'active': False, 'archived': True, 'all': None}[scope], query=query)
 
     @router.post('/projects', response_model=ProjectRead, status_code=201)

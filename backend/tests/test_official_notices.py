@@ -2,6 +2,7 @@
 import asyncio
 from datetime import datetime, timezone, timedelta
 import hashlib
+import os
 from types import SimpleNamespace
 from uuid import uuid4
 import pytest
@@ -60,7 +61,8 @@ def test_search_read_extract_cache_and_changed_notice_preserve_old_source(tmp_pa
     assert second['revision']==2 and second['unread'] and 'deadline_date' in second['changed_fields']
     assert store.notice('one',identifier,1)['source']['text']==TEXT
     assert store.notice('one',identifier,1)['data']['deadline_date']=='2026-09-25'
-    assert len(store.versions('one',identifier))==2 and store.path.stat().st_mode&0o777==0o600
+    assert len(store.versions('one',identifier))==2
+    if os.name == 'posix': assert store.path.stat().st_mode&0o777==0o600
 
 
 def test_dates_require_own_explicit_year_and_time_not_target_year_or_default_2359():
@@ -211,3 +213,14 @@ def test_opening_date_is_not_a_deadline_and_an_explicit_window_uses_the_end():
     assert checked.deadline_date==date(2026,9,25)
     raw.notice.deadline_date=date(2026,9,1)
     assert service.validate(raw,source(TEXT+'\n'+raw.notice.deadline_quote),[])[0].deadline_date is None
+
+
+def test_follow_school_with_department_requires_both_names_in_actual_source():
+    raw=PageExtraction(notice=data(),follow_refs=[])
+    raw.notice.school='合成大学合成院系'
+    raw.notice.identity_evidence=['合成院系推荐免试研究生通知']
+    page=source(TEXT+'\n合成院系推荐免试研究生通知')
+    checked,_=service.validate(raw,page,[],expected_school='合成大学')
+    assert checked and checked.school=='合成大学'
+    assert service.validate(raw,page,[])[0] is None
+    assert service.validate(raw,source('合成院系推荐免试研究生通知'),[],expected_school='合成大学')[0] is None

@@ -54,6 +54,23 @@ export interface paths {
         patch: operations["edit_web_api_materials_documents__identifier__patch"];
         trace?: never;
     };
+    "/web-api/materials/documents/{identifier}/copies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy */
+        post: operations["copy_web_api_materials_documents__identifier__copies_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/documents/{identifier}/export/{format}": {
         parameters: {
             query?: never;
@@ -63,6 +80,23 @@ export interface paths {
         };
         /** Export */
         get: operations["export_web_api_materials_documents__identifier__export__format__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/documents/{identifier}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview */
+        get: operations["preview_web_api_materials_documents__identifier__preview_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -174,6 +208,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Package List */
+        get: operations["package_list_web_api_materials_packages_get"];
+        put?: never;
+        /** Package Create */
+        post: operations["package_create_web_api_materials_packages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/packages/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Package Read */
+        get: operations["package_read_web_api_materials_packages__identifier__get"];
+        put?: never;
+        post?: never;
+        /** Package Delete */
+        delete: operations["package_delete_web_api_materials_packages__identifier__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/packages/{identifier}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Package Download */
+        get: operations["package_download_web_api_materials_packages__identifier__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -198,10 +285,53 @@ export interface components {
             /** Upload Limit Bytes */
             upload_limit_bytes: number;
         };
+        /** CopyContext */
+        CopyContext: {
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "target" | "short" | "long" | "translation" | "general";
+            /**
+             * Source Document Id
+             * Format: uuid
+             */
+            source_document_id: string;
+            /** Source Revision */
+            source_revision: number;
+            /** Source Title */
+            source_title: string;
+            /** Target */
+            target: string;
+        };
+        /** CopyWrite */
+        CopyWrite: {
+            /**
+             * Purpose
+             * @default target
+             * @enum {string}
+             */
+            purpose: "target" | "short" | "long" | "translation" | "general";
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Source Revision */
+            source_revision: number;
+            /**
+             * Target
+             * @default
+             */
+            target: string;
+            /** Title */
+            title: string;
+        };
         /** DocumentRead */
         DocumentRead: {
             /** Body */
             body: string;
+            copy_context?: components["schemas"]["CopyContext"] | null;
             /** Created At */
             created_at: string;
             /** Evidence */
@@ -426,6 +556,134 @@ export interface components {
              */
             verification: "user_attested";
         };
+        /** PackageEntry */
+        PackageEntry: {
+            /** Bytes */
+            bytes: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Path */
+            path: string;
+            /** Profile Hash */
+            profile_hash?: string | null;
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /** Reviewed */
+            reviewed?: boolean | null;
+            /** Revision */
+            revision?: number | null;
+            /** Sha256 */
+            sha256: string;
+            /** Snapshot Path */
+            snapshot_path?: string | null;
+            /** Snapshot Sha256 */
+            snapshot_sha256?: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "document" | "file";
+            /** Title */
+            title: string;
+        };
+        /** PackageItem */
+        PackageItem: {
+            /**
+             * Format
+             * @default pdf
+             * @enum {string}
+             */
+            format: "md" | "txt" | "docx" | "pdf" | "pptx";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Revision */
+            revision?: number | null;
+            /** Sha256 */
+            sha256?: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "document" | "file";
+        };
+        /** PackageRead */
+        PackageRead: {
+            /** Bytes */
+            bytes: number;
+            /** Created At */
+            created_at: string;
+            /** Entries */
+            entries: components["schemas"]["PackageEntry"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Schema Version
+             * @default materials.package.v1
+             * @constant
+             */
+            schema_version: "materials.package.v1";
+            /** Sha256 */
+            sha256: string;
+            /** Target */
+            target: string;
+            /** Title */
+            title: string;
+            /**
+             * User Confirmed Selection
+             * @default true
+             * @constant
+             */
+            user_confirmed_selection: true;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** PackageWrite */
+        PackageWrite: {
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Items */
+            items: components["schemas"]["PackageItem"][];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Target
+             * @default
+             */
+            target: string;
+            /** Title */
+            title: string;
+        };
+        /** PdfPreview */
+        PdfPreview: {
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Image */
+            image: string;
+            /** Page */
+            page: number;
+            /** Page Count */
+            page_count: number;
+            /** Revision */
+            revision: number;
+        };
         /** RevisionContext */
         RevisionContext: {
             /** Accepted Ids */
@@ -642,6 +900,41 @@ export interface operations {
             };
         };
     };
+    copy_web_api_materials_documents__identifier__copies_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     export_web_api_materials_documents__identifier__export__format__get: {
         parameters: {
             query?: {
@@ -663,6 +956,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_web_api_materials_documents__identifier__preview_get: {
+        parameters: {
+            query: {
+                page?: number;
+                revision: number;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PdfPreview"];
                 };
             };
             /** @description Validation Error */
@@ -872,6 +1199,150 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    package_list_web_api_materials_packages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageRead"][];
+                };
+            };
+        };
+    };
+    package_create_web_api_materials_packages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    package_read_web_api_materials_packages__identifier__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    package_delete_web_api_materials_packages__identifier__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    package_download_web_api_materials_packages__identifier__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

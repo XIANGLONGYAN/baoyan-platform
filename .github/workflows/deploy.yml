@@ -46,7 +46,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
       - name: Verify backend
-        run: uv run --project backend --extra api --extra model --frozen pytest -q
+        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q
       - name: Prepare private mentor runtime
         run: |
           mkdir -p var/mentor-runtime

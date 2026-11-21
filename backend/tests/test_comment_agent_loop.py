@@ -193,10 +193,15 @@ def test_completed_probe_restores_candidate_queue(monkeypatch, run_loop):
     assert all(row['status'] == 'complete' for row in report['targets'])
 
 
-def test_incomplete_analysis_retries_and_preserves_failed_result(monkeypatch, run_loop):
+@pytest.mark.parametrize(("items", "error"), [
+    ([], "Incomplete model labels"),
+    (None, "Invalid model items: expected a list"),
+    ([None], "Invalid model item: expected an object"),
+])
+def test_incomplete_analysis_retries_and_preserves_failed_result(monkeypatch, run_loop, items, error):
     import copy
     run, calls = run_loop
-    incomplete = {'items': [], 'next_action': 'stop'}
+    incomplete = {'items': items, 'next_action': 'stop'}
     complete = {'items': [{'id': 0, 'label': 'other'}], 'next_action': 'stop'}
     results = iter([incomplete, complete])
     def evaluate(*args):
@@ -207,14 +212,14 @@ def test_incomplete_analysis_retries_and_preserves_failed_result(monkeypatch, ru
         'data': {'is_logged_in': True} if route == 'login/status' else {'feeds': []}})
     rows = [['school', 'A', 'post']]
     failed = run(rows)
-    assert failed['targets'][0]['error_detail'] == 'Incomplete model labels'
+    assert failed['targets'][0]['error_detail'] == error
     assert failed['total_tokens'] == 7
     recovered = run(rows)
     row = recovered['targets'][0]
     assert row['status'] == 'complete'
     assert row['analysis_status'] == 'complete'
     assert row['failed_evaluations'][0]['result'] == incomplete
-    assert row['failed_evaluations'][0]['error'] == 'Incomplete model labels'
+    assert row['failed_evaluations'][0]['error'] == error
     assert recovered['total_tokens'] == 14
     assert len(recovered['model_usage']) == 2
     assert len(calls) == 2

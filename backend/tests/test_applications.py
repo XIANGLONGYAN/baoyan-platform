@@ -93,7 +93,8 @@ def test_reminders_follow_beijing_day_and_dismissal_does_not_hide_changed_deadli
     assert new.id != alert.id and new.level == 'upcoming'
     assert not store.dismiss('another', new.id)
     assert store.reminders('owner', instant=instant + timedelta(days=2)).items[0].level == 'overdue'
-    assert store.path.stat().st_mode & 0o777 == 0o600
+    import os
+    if os.name == 'posix': assert store.path.stat().st_mode & 0o777 == 0o600
 
 
 def test_stage_changes_suppress_completed_deadlines_and_offer_comparison_is_owned(web):

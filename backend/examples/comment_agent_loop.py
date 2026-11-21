@@ -77,7 +77,13 @@ def evaluate(threads,body,name,school,config):
     return json.loads(r["choices"][0]["message"]["content"]),r["usage"]
 def audit(result,threads):
     indexed={x["id"]:x["texts"] for x in threads}
-    items=result.get("items",[])
+    if not isinstance(result, dict):
+        raise ValueError("Invalid model result: expected an object")
+    items = result.get("items")
+    if not isinstance(items, list):
+        raise ValueError("Invalid model items: expected a list")
+    if not all(isinstance(item, dict) for item in items):
+        raise ValueError("Invalid model item: expected an object")
     for x in items:
         if isinstance(x.get("id"),str) and x["id"].isdigit():x["id"]=int(x["id"])
     if len(items)!=len(indexed) or {x.get("id") for x in items}!=set(indexed):

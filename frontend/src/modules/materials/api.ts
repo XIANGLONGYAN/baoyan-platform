@@ -23,6 +23,15 @@ export const edit = async (id: string, payload: components['schemas']['EditWrite
 export const remove = (id: string) => request<void>(`/materials/documents/${id}`, { method: 'DELETE' });
 export const removeFile = (id: string) => request<void>(`/materials/files/${id}`, { method: 'DELETE' });
 export const upload = (file: File) => { const body = new FormData(); body.append('file', file); return request<SourceFile>('/materials/files', { method: 'POST', body }); };
+export type CopyInput = components['schemas']['CopyWrite'];
+export type PackageInput = components['schemas']['PackageWrite'];
+export type PackageItem = components['schemas']['PackageItem'];
+export type MaterialPackage = components['schemas']['PackageRead'];
+export const copyMaterial = (id: string, payload: CopyInput) => request<Material>(`/materials/documents/${id}/copies`, { method: 'POST', body: JSON.stringify(payload) });
+export const pdfPreview = (id: string, revision: number, page: number) => request<components['schemas']['PdfPreview']>(`/materials/documents/${id}/preview?revision=${revision}&page=${page}`);
+export const packages = () => request<MaterialPackage[]>('/materials/packages');
+export const createPackage = (payload: PackageInput) => request<MaterialPackage>('/materials/packages', { method: 'POST', body: JSON.stringify(payload) });
+export const removePackage = (id: string) => request<void>(`/materials/packages/${id}`, { method: 'DELETE' });
 
 export async function download(path: string, name: string) {
   const blob = await request<Blob>(`/materials/${path}`, { responseType: 'blob' });
@@ -52,6 +61,15 @@ export function materialError(error: unknown) {
       PDF_GLYPH_UNSUPPORTED: '正文含当前PDF字体未覆盖的字符。可先导出DOCX，或替换特殊符号后再导出PDF。',
       FILE_LIMIT_REACHED: '文件库已达到100份，请先删除不再使用的原文件。',
       MATERIAL_CONTEXT_TOO_LARGE: '资料文字过多，请减少附件或简化画像中的长文本。',
+      REVISION_COMMIT_REMOVED: '原保存结果已删除，同一请求不会重新创建。请重新开始另存操作。',
+      PACKAGE_REMOVED: '原材料包已删除，同一请求不会重新创建。请修改清单后重新确认制作。',
+      PACKAGE_SOURCE_CHANGED: '原文件的校验值已变化，请移除该附件、刷新文件库后重新选择。',
+      PACKAGE_LIMIT_REACHED: '材料包已达到20份或100MB的保存上限，请先删除不再需要的材料包。',
+      PACKAGE_TOO_LARGE: '材料包超过20MB，请减少所选文件或改用较小的导出格式。',
+      PREVIEW_TOO_MANY_PAGES: 'PDF超过80页，暂不提供逐页预览，请导出后查看。',
+      PREVIEW_PAGE_RANGE: '预览页码已超出范围，请返回第一页或重新选择版本。',
+      PREVIEW_UNAVAILABLE: '暂时无法生成版式预览，请导出DOCX或PDF查看。',
+      PACKAGE_BUILD_FAILED: '本次材料包未能生成，原件和材料仍保留。请减少条目或更换导出格式后重试。',
     };
     if (messages[error.code]) return messages[error.code];
     if (error.status === 401) return '登录已过期，请重新登录。';
