@@ -15,6 +15,8 @@ def database(path=None):
             id INTEGER PRIMARY KEY, owner TEXT, source TEXT, event TEXT, content TEXT,
             created TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(owner, source, event))""")
         db.execute('CREATE TABLE IF NOT EXISTS alert_reads(owner TEXT NOT NULL,alert_id INTEGER NOT NULL,read_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(owner,alert_id))')
+        db.execute("""CREATE TABLE IF NOT EXISTS paused_subscriptions (
+            owner TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY(owner, source))""")
         yield db
 
 
@@ -35,13 +37,18 @@ def allowed(owner):
     return {"wechat", *("qq:" + group for group in groups)}
 
 
-def subscribe(owner, source, keywords, *, path=None):
+def subscribe(owner, source, keywords, *, path=None, pause_new=False):
     words = sorted({word.strip().casefold() for word in keywords if word.strip()})
     if source not in allowed(owner) or not words:
         raise ValueError("请选择已授权来源并填写至少一个关键词")
     with database(path) as db:
-        db.execute("INSERT OR REPLACE INTO subscriptions VALUES (?, ?, ?)",
-                   (owner, source, json.dumps(words)))
+        created = db.execute("INSERT OR IGNORE INTO subscriptions VALUES (?, ?, ?)",
+                             (owner, source, json.dumps(words))).rowcount
+        if created and pause_new and source.startswith("qq:"):
+            db.execute("INSERT OR IGNORE INTO paused_subscriptions VALUES (?, ?)", (owner, source))
+        if not created:
+            db.execute("UPDATE subscriptions SET keywords=? WHERE owner=? AND source=?",
+                       (json.dumps(words), owner, source))
 
 
 def deliver(source, event, content, owner=None, *, path=None):
@@ -50,8 +57,9 @@ def deliver(source, event, content, owner=None, *, path=None):
     delivered = 0
     with database(path) as db:
         db.execute("BEGIN IMMEDIATE")
-        rows = db.execute("""SELECT owner, keywords FROM subscriptions
-            WHERE source=? AND (? IS NULL OR owner=?)""", (source, owner, owner))
+        rows = db.execute("""SELECT s.owner, s.keywords FROM subscriptions s
+            LEFT JOIN paused_subscriptions p ON p.owner=s.owner AND p.source=s.source
+            WHERE s.source=? AND (? IS NULL OR s.owner=?) AND p.owner IS NULL""", (source, owner, owner))
         for row in rows:
             if source in allowed(row["owner"]) and all(
                 word in content.casefold() for word in json.loads(row["keywords"])

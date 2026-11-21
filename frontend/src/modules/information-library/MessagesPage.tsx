@@ -50,13 +50,9 @@ export default function MessagesPage() {
     queryFn: () => notices.bulletins(0, false),
     refetchInterval: 30000,
   });
-  useEffect(() => {
-    setKeywords(
-      sources.data?.subscriptions
-        .find((s) => s.source === source)
-        ?.keywords.join('，') || '',
-    );
-  }, [sources.data, source]);
+  const selectedSubscription = sources.data?.subscriptions.find((item) => item.source === source);
+  const savedKeywords = selectedSubscription?.keywords.join('，') ?? '';
+  useEffect(() => setKeywords(savedKeywords), [savedKeywords, source]);
   const changed = () => {
     void cache.invalidateQueries({ queryKey: key });
   };
@@ -66,6 +62,7 @@ export default function MessagesPage() {
         method: 'PUT',
         body: JSON.stringify({
           source,
+          pause_new: source.startsWith('qq:'),
           keywords: keywords
             .split(/[,，\n]/)
             .map((w) => w.trim())
@@ -81,6 +78,17 @@ export default function MessagesPage() {
         { method: 'DELETE' },
       ),
     onSuccess: changed,
+  });
+  const monitoring = useMutation({
+    mutationFn: (enabled: boolean) =>
+      request<Sources>('/information-messages/qq-monitoring', {
+        method: 'PUT',
+        body: JSON.stringify({ source, enabled }),
+      }),
+    onSuccess: (updated) => {
+      cache.setQueryData([...key, 'sources'], updated);
+      changed();
+    },
   });
   const imported = useMutation({
     mutationFn: (kind: 'text' | 'article') =>
@@ -130,7 +138,7 @@ export default function MessagesPage() {
         : row.created.replace(' ', 'T') + 'Z',
       read: !!row.read_at,
       path: '',
-      label: row.source === 'wechat' ? '微信转入' : 'QQ获准群@消息',
+      label: row.source === 'wechat' ? '微信转入' : 'QQ 获准群消息',
     })),
     ...(following.data?.items || []).map((row) => ({
       kind: 'following' as const,
@@ -165,7 +173,7 @@ export default function MessagesPage() {
       <header className="information-header">
         <div>
           <h1>关注与消息</h1>
-          <p>汇总本人院校关注、平台通知，以及主动转入或获准群@消息。</p>
+          <p>汇总本人院校关注、平台通知、主动转入的微信内容和获准 QQ 群消息。</p>
         </div>
         <div className="information-actions">
           <Link to="/research/library">私人信息库</Link>
@@ -176,7 +184,7 @@ export default function MessagesPage() {
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>
-          微信支持本人提交公众号文章或转入文本；QQ仅接收已授权群中@机器人的事件，不能读取全群历史。所有关键词都命中时才写入本人收件箱。
+          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。所有关键词均命中时，消息才进入个人收件箱。
         </p>
         {sources.isPending && <p role="status">正在读取可用来源…</p>}
         {sources.data && (
@@ -217,7 +225,17 @@ export default function MessagesPage() {
               >
                 保存订阅
               </button>
-              <button
+              {source.startsWith('qq:') && <label>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={selectedSubscription?.enabled === true}
+                  disabled={!selectedSubscription || monitoring.isPending || subscribe.isPending}
+                  onChange={(event) => monitoring.mutate(event.target.checked)}
+                />
+                监控此 QQ 群
+              </label>}
+              {!source.startsWith('qq:') && <button
                 type="button"
                 className="button button--secondary"
                 disabled={
@@ -227,9 +245,11 @@ export default function MessagesPage() {
                 onClick={() => remove.mutate()}
               >
                 停止此来源提醒
-              </button>
+              </button>}
             </form>
             {subscribe.isSuccess && <p role="status">订阅已保存。</p>}
+            {source.startsWith('qq:') && !selectedSubscription && <p>先保存关键词，再开启群监控。</p>}
+            {monitoring.isError && <p role="alert">群监控设置未能保存，请重试。</p>}
             {remove.isSuccess && (
               <p role="status">已停止未来匹配提醒，已有记录保留。</p>
             )}

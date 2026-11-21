@@ -38,11 +38,18 @@ async def callback(request: Request):
             if type(data) is not int or not 0 <= data <= 0xFFFFFFFF:
                 return Response(status_code=400)
             return JSONResponse({"op": 11, "d": data})
-        if packet["op"] == 0 and packet.get("t") == "GROUP_AT_MESSAGE_CREATE":
+        if packet["op"] == 0 and packet.get("t") in {"GROUP_AT_MESSAGE_CREATE", "GROUP_MESSAGE_CREATE"}:
             group, event, content = data["group_openid"], data["id"], data["content"]
-            if not all(isinstance(item, str) and item for item in (group, event, content)):
+            if not isinstance(group, str) or not group or not isinstance(event, str) or not event:
                 return Response(status_code=400)
-            await run_in_threadpool(deliver, "qq:" + group, event, content)
+            if not isinstance(content, str) or (packet["t"] == "GROUP_AT_MESSAGE_CREATE" and not content):
+                return Response(status_code=400)
+            if packet["t"] == "GROUP_MESSAGE_CREATE":
+                groups = json.loads(os.environ.get("BAOYAN_QQ_FULL_MESSAGE_GROUPS", "[]"))
+                if not isinstance(groups, list) or group not in groups:
+                    return JSONResponse({"op": 12, "d": 0})
+            if content.strip():
+                await run_in_threadpool(deliver, "qq:" + group, event, content)
     except InvalidSignature:
         return Response(status_code=403)
     except (KeyError, ValueError, TypeError):
