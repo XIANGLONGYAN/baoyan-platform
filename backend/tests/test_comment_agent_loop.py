@@ -426,3 +426,55 @@ def test_resume_after_judgment_file_replace_fails(monkeypatch, run_loop, tmp_pat
         judgment_record('other')]
     run(rows)
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("first_target", [None, "A"])
+def test_shared_judgments_serialize_processes(tmp_path, first_target):
+    import json
+    import subprocess
+    import sys
+
+    dest = tmp_path / "comment-judgments.jsonl"
+    old = judgment_record("lead")
+    dest.write_text((json.dumps(old) + "\n") * 2, encoding="utf-8")
+    script = """
+import runpy, sys
+from pathlib import Path
+save = runpy.run_path(sys.argv[1])['save_judgments']
+path = Path(sys.argv[2])
+target = sys.argv[3]
+read = Path.read_text
+def controlled_read(self, **kwargs):
+    data = read(self, **kwargs)
+    if self == path:
+        print('read', flush=True)
+        input()
+    return data
+if sys.argv[4] == 'pause':
+    Path.read_text = controlled_read
+print('ready', flush=True)
+if target == '-':
+    save(path)
+else:
+    save(path, ('school', target, 'post'), [{'id': 0, 'label': 'other'}])
+"""
+    command = [sys.executable, "-c", script, loop.__file__, str(dest)]
+    with subprocess.Popen(command + [first_target or "-", "pause"], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, text=True) as first:
+        try:
+            assert first.stdout.readline().strip() == "ready"
+            assert first.stdout.readline().strip() == "read"
+            with subprocess.Popen(command + ["B", "run"], stdout=subprocess.PIPE, text=True) as second:
+                try:
+                    assert second.stdout.readline().strip() == "ready"
+                    with pytest.raises(subprocess.TimeoutExpired):
+                        second.wait(timeout=0.5)
+                finally:
+                    first.communicate("\n", timeout=10)
+                    second.wait(timeout=10)
+                assert first.returncode == second.returncode == 0
+        finally:
+            first.kill()
+    records = [json.loads(line) for line in dest.read_text(encoding="utf-8").splitlines()]
+    assert [(row["target"], row["judgment"]["label"]) for row in records] == [
+        ("A", "other" if first_target else "lead"), ("B", "other")]

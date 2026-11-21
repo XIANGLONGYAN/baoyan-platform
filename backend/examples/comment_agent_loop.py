@@ -129,6 +129,20 @@ def audit(result,threads):
 
 def save_judgments(path, target=None, items=()):
     """Keep the latest judgments and replace the full set for a reanalyzed target."""
+    # Lock a persistent sibling: replacing the JSONL changes its inode.
+    with path.with_suffix(".lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        # Closing the handle releases the OS lock, including on exceptions.
+        _merge_judgments(path, target, items)
+
+
+def _merge_judgments(path, target, items):
     previous = path.read_text(encoding="utf-8") if path.exists() else ""
     current = {}
     for line in previous.split("\n"):
