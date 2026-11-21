@@ -13,7 +13,7 @@ import '../information-library/library.css';
 type Mode = 'collect' | 'research';
 type ModelChoice = NonNullable<TaskRequest['model_choice']>;
 const modelLabels: Record<ModelChoice, string> = {
-  'deepseek-flash': 'DeepSeek V4 Flash',
+  'deepseek-flash': 'DeepSeek Flash',
   'gpt-6.2-sol': 'GPT-6.2 Sol（试用）',
   configured: '工作台已配置模型',
 };
