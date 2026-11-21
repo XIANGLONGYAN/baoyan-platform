@@ -8,8 +8,10 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
+from baoyan.web_sources import WebError
 from .inbox import allowed, database, deliver, subscribe
 from .wechat import article_url
+from .wechat_search import WeChatResults, search_wechat
 
 WECHAT_TEXT_EVENT_PREFIX = 'wechat-text:'
 
@@ -37,6 +39,10 @@ class TextImport(Input):
 
 class ArticleImport(Input):
     url: str = Field(min_length=1, max_length=3000)
+
+
+class WeChatQuery(Input):
+    query: str = Field(min_length=1, max_length=96)
 
 
 class Imported(Input):
@@ -122,6 +128,14 @@ def create_router(path, owner_dependency):
             raise HTTPException(502, detail={'code': 'MESSAGE_ARTICLE_UNREADABLE'}) from None
         count = deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner, path=path)
         return Imported(created=count, provenance='article', **result)
+
+    @router.post('/wechat/search', response_model=WeChatResults)
+    async def search(payload: WeChatQuery, owner: str = Depends(owner_dependency)):
+        try:
+            return await search_wechat(payload.query)
+        except WebError as error:
+            status = 503 if error.code in {'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'MODEL_QUOTA_OR_AUTH'} else 502
+            raise HTTPException(status, detail={'code': error.code}) from None
 
     @router.get('/alerts', response_model=Alerts)
     def alerts(owner: str = Depends(owner_dependency), offset: int = Query(default=0, ge=0, le=100000),

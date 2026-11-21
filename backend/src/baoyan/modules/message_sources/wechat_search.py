@@ -1,0 +1,126 @@
+"""Bounded discovery and source verification for public WeChat articles."""
+import asyncio
+import json
+import os
+import re
+from typing import Literal
+from urllib.parse import parse_qs, urlsplit
+
+import httpx2
+from pydantic import BaseModel
+
+from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
+from . import wechat
+
+WECHAT_DOMAIN = 'mp.weixin.qq.com'
+ARTICLE_VERIFICATION_PATH = '/mp/wappoc_appmsgcaptcha'
+UNIVERSITY_WECHAT_IDS = {
+    'tju_yz': 'https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm',
+    'SJTUME-PG': 'https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html',
+    'shsmuyzb': 'https://yzb.sjtu.edu.cn/contact',
+}
+
+
+class WeChatHit(BaseModel):
+    title: str
+    url: str
+    publisher: str = ''
+    bucket: Literal['university', 'selected', 'unverified'] = 'unverified'
+    read_status: Literal['readable', 'verification_required', 'unavailable'] = 'unavailable'
+    evidence_url: str | None = None
+    excerpt: str | None = None
+
+
+class WeChatResults(BaseModel):
+    items: list[WeChatHit]
+
+
+def candidate_url(value):
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme == 'http' and parsed.netloc == WECHAT_DOMAIN:
+            value = parsed._replace(scheme='https').geturl()
+        return wechat.article_url(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def article_key(url):
+    parsed = urlsplit(url)
+    if parsed.path != '/s':
+        return parsed.path
+    query = parse_qs(parsed.query)
+    if all(len(query.get(key, [])) == 1 for key in ('__biz', 'mid', 'idx')):
+        return tuple(query[key][0] for key in ('__biz', 'mid', 'idx'))
+    return url
+
+
+def selected_ids():
+    try:
+        config = json.loads(os.environ.get('BAOYAN_WECHAT_SELECTED_IDS', '[]'))
+    except ValueError:
+        raise WebError('WECHAT_SEARCH_CONFIGURATION') from None
+    if not isinstance(config, list) or any(
+        not isinstance(item, str) or not re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}', item) for item in config
+    ):
+        raise WebError('WECHAT_SEARCH_CONFIGURATION')
+    return set(config)
+
+
+def university_accounts():
+    """Use operator-reviewed university pages that identify their own accounts."""
+    try:
+        config = json.loads(os.environ.get('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}'))
+    except ValueError:
+        raise WebError('WECHAT_SEARCH_CONFIGURATION') from None
+    if not isinstance(config, dict) or any(
+        not re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}', account) or not isinstance(url, str) or not official_url(url)
+        for account, url in config.items()
+    ):
+        raise WebError('WECHAT_SEARCH_CONFIGURATION')
+    return {account: official_url(url) for account, url in config.items()}
+
+
+async def read_hit(hit):
+    try:
+        data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True)
+    except httpx2.HTTPStatusError as error:
+        location = error.response.headers.get('location', '')
+        if ARTICLE_VERIFICATION_PATH in location:
+            hit.read_status = 'verification_required'
+        return '', ''
+    except (ValueError, httpx2.RequestError):
+        return '', ''
+    hit.title = data['title'][:500]
+    hit.publisher = data['publisher']
+    hit.read_status = 'readable'
+    hit.excerpt = data['text'][:260]
+    return data['publisher_id'], data['publisher_alias']
+
+
+async def search_wechat(query):
+    selected = selected_ids()
+    campus_accounts = university_accounts()
+    settings = NativeSettings.from_env()
+    search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
+    rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
+    hits = {}
+    for row in rows[:6]:
+        url = candidate_url(row['url'])
+        if url:
+            hits.setdefault(article_key(url), WeChatHit(title=row['title'], url=url))
+    if not hits:
+        return WeChatResults(items=[])
+
+    publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
+    for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
+        by_id = campus_accounts.get(publisher)
+        by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
+        if (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected):
+            continue
+        hit.evidence_url = by_alias or by_id
+        if hit.evidence_url:
+            hit.bucket = 'university'
+        elif publisher in selected:
+            hit.bucket = 'selected'
+    return WeChatResults(items=list(hits.values()))

@@ -26,3 +26,9 @@
 ### 微信转入与来源标记
 
 工作台手工转入可以单独附上公众号链接。链接通过格式验证，文本导入不访问该链接。提醒区分用户转入文本和已读取的公众号文章。手工文本及链接作为一组去重，公众号直读仍按文章 URL 去重。原有提醒继续可读。
+
+### 公众号主动检索
+
+在关注与消息页提交关键词，工作台会通过 DeepSeek 公开搜索取得最多六条微信候选并读取原文。登录接口为 `POST /web-api/information-messages/wechat/search`，请求体为 `{"query":"天津大学 推免"}`。该操作独立于关键词订阅，结果留在本次页面。验证页保留原文链接，供用户自行打开。
+
+高校账号按平台原文身份信息核对。预设名单的依据来自[天津大学研招办](https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm)、[上海交大机械与动力工程学院](https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html)和[上海交大医学院研招联系方式](https://yzb.sjtu.edu.cn/contact)。管理员可用 `BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS` 配置经核验的账号 biz 到高校证明网址的 JSON 映射，用 `BAOYAN_WECHAT_SELECTED_IDS` 配置精选资讯号的 biz 数组。精选名单默认空。身份缺失或冲突的候选留在待核组。
