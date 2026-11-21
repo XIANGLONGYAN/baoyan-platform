@@ -440,6 +440,7 @@ def create_web_app(
     @app.get("/notices", include_in_schema=False)
     @app.get("/reading", include_in_schema=False)
     @app.get("/interview", include_in_schema=False)
+    @app.get("/interview/video", include_in_schema=False)
     @app.get("/resume-review", include_in_schema=False)
     @app.get("/mentor-intents", include_in_schema=False)
     @app.get("/mentor-outreach", include_in_schema=False)
