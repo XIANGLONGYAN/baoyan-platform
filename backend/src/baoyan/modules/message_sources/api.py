@@ -25,9 +25,22 @@ class Subscription(Input):
     keywords: list[str] = Field(min_length=1, max_length=20)
 
 
+class SubscriptionInput(Subscription):
+    pause_new: bool = False
+
+
+class SubscriptionStatus(Subscription):
+    enabled: bool = True
+
+
+class QQMonitoring(Input):
+    source: str = Field(min_length=1, max_length=200)
+    enabled: bool
+
+
 class Sources(Input):
     available: list[str]
-    subscriptions: list[Subscription]
+    subscriptions: list[SubscriptionStatus]
     article_available: bool
     qq_callback_configured: bool
 
@@ -86,23 +99,42 @@ def create_router(path, owner_dependency):
     def sources(owner: str = Depends(owner_dependency)):
         available = sources_for(owner)
         with database(path) as db:
-            rows = db.execute('SELECT source,keywords FROM subscriptions WHERE owner=?', (owner,))
-            subscriptions = [Subscription(source=row['source'], keywords=json.loads(row['keywords'])) for row in rows if row['source'] in available]
+            rows = db.execute("""SELECT s.source, s.keywords, p.owner IS NULL AS enabled
+                FROM subscriptions s LEFT JOIN paused_subscriptions p ON p.owner=s.owner AND p.source=s.source
+                WHERE s.owner=?""", (owner,))
+            subscriptions = [SubscriptionStatus(source=row['source'], keywords=json.loads(row['keywords']),
+                             enabled=bool(row['enabled'])) for row in rows if row['source'] in available]
         return Sources(available=available, subscriptions=subscriptions,
                        article_available=importlib.util.find_spec('bs4') is not None,
                        qq_callback_configured=bool(os.environ.get('BAOYAN_QQ_APP_ID') and os.environ.get('BAOYAN_QQ_SECRET')))
 
     @router.put('/subscriptions', response_model=Sources)
-    def save(payload: Subscription, owner: str = Depends(owner_dependency)):
+    def save(payload: SubscriptionInput, owner: str = Depends(owner_dependency)):
         if payload.source not in sources_for(owner) or any(not w.strip() or len(w.strip()) > 80 for w in payload.keywords):
             raise HTTPException(422, detail={'code': 'MESSAGE_SUBSCRIPTION_INVALID'})
-        subscribe(owner, payload.source, payload.keywords, path=path)
+        subscribe(owner, payload.source, payload.keywords, path=path, pause_new=payload.pause_new)
+        return sources(owner)
+
+    @router.put('/qq-monitoring', response_model=Sources)
+    def set_qq_monitoring(payload: QQMonitoring, owner: str = Depends(owner_dependency)):
+        if not payload.source.startswith('qq:') or payload.source not in sources_for(owner):
+            raise HTTPException(422, detail={'code': 'MESSAGE_SUBSCRIPTION_INVALID'})
+        with database(path) as db:
+            db.execute('BEGIN IMMEDIATE')
+            fields = (owner, payload.source)
+            if db.execute('SELECT 1 FROM subscriptions WHERE owner=? AND source=?', fields).fetchone() is None:
+                raise HTTPException(409, detail={'code': 'MESSAGE_SUBSCRIPTION_REQUIRED'})
+            if payload.enabled:
+                db.execute('DELETE FROM paused_subscriptions WHERE owner=? AND source=?', fields)
+            else:
+                db.execute('INSERT OR IGNORE INTO paused_subscriptions VALUES (?,?)', fields)
         return sources(owner)
 
     @router.delete('/subscriptions', status_code=204)
     def remove(source: str = Query(min_length=1, max_length=200), owner: str = Depends(owner_dependency)):
         with database(path) as db:
             db.execute('DELETE FROM subscriptions WHERE owner=? AND source=?', (owner, source))
+            db.execute('DELETE FROM paused_subscriptions WHERE owner=? AND source=?', (owner, source))
 
     @router.post('/imports/text', response_model=Imported)
     def import_text(payload: TextImport, owner: str = Depends(owner_dependency)):

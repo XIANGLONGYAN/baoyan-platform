@@ -187,11 +187,14 @@ def test_body_is_bounded_for_declared_and_streamed_requests(web):
 
 def test_malformed_model_config_reports_false_without_exposing_values(web, monkeypatch):
     client, _, queued, *_ = web
+    for name in ("DEEPSEEK_API_KEY", "OPENAI_API_KEY", "XHS_OPENAI_ENABLED", "MODEL_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("MODEL_API_BASE", "https://private-user:private-pass@model.example/v1")
     monkeypatch.setenv("MODEL_NAME", "private-model-name")
     monkeypatch.setenv("MODEL_API_KEY", "private-model-secret")
     response = client.get("/web-api/xhs/capabilities", headers=HEADERS)
-    assert response.json() == {"model_configured": False, "collection_enabled": True, "scope": "configuration_only"}
+    assert response.json() == {"model_configured": False, "collection_enabled": True, "scope": "configuration_only",
+                               "model_options": [], "default_model": None}
     assert "private" not in response.text and not queued
     monkeypatch.setenv("MODEL_API_BASE", "https://model.example/v1")
     assert client.get("/web-api/xhs/capabilities", headers=HEADERS).json()["model_configured"] is True

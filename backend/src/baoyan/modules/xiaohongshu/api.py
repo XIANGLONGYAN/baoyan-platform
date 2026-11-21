@@ -74,11 +74,18 @@ def create_router(
     @router.get("/capabilities", response_model=WorkspaceCapabilities, tags=["service"])
     def capabilities(_owner: Annotated[str, Depends(operator)]):
         # Configuration presence is not a provider, MCP or worker health check.
-        try:
-            ModelSettings.from_env()
-        except ModelConfigurationError:
-            return WorkspaceCapabilities(model_configured=False, collection_enabled=collection_enabled)
-        return WorkspaceCapabilities(model_configured=True, collection_enabled=collection_enabled)
+        available = []
+        for choice in ("deepseek-flash", "gpt-6.2-sol", "configured"):
+            try:
+                settings = ModelSettings.for_choice(choice)
+            except ModelConfigurationError:
+                continue
+            if choice == "configured" and settings.model == "deepseek-flash" and "deepseek-flash" in available:
+                continue
+            available.append(choice)
+        default = next((choice for choice in ("deepseek-flash", "configured") if choice in available), None)
+        return WorkspaceCapabilities(model_configured=bool(available), model_options=available,
+                                     default_model=default, collection_enabled=collection_enabled)
 
     @router.post("/tasks", response_model=TaskRecord, status_code=202, tags=["tasks"])
     def submit(
@@ -92,7 +99,7 @@ def create_router(
                 "message": "小红书采集服务尚未启用，请等待管理员接通服务。"})
         if request.needs_model:
             try:
-                ModelSettings.from_env()
+                ModelSettings.for_choice(request.model_choice)
             except ModelConfigurationError:
                 raise HTTPException(503, detail={"code": "MODEL_NOT_CONFIGURED",
                     "message": "智能整理暂未启用，请联系管理员配置整理引擎。"}) from None
