@@ -197,6 +197,10 @@ def test_completed_probe_restores_candidate_queue(monkeypatch, run_loop):
     ([], "Incomplete model labels"),
     (None, "Invalid model items: expected a list"),
     ([None], "Invalid model item: expected an object"),
+    ([{'id': [0], 'label': 'other'}], "Invalid model item id: expected an integer"),
+    ([{'id': 0, 'label': ['other']}], "Invalid model label"),
+    ([{'id': 0, 'label': 'other', 'quote': ['text']}], "Invalid model item quote: expected text"),
+    ([{'id': 0, 'label': 'other', 'firsthand_quote': ['text']}], "Invalid model item firsthand_quote: expected text"),
 ])
 def test_incomplete_analysis_retries_and_preserves_failed_result(monkeypatch, run_loop, items, error):
     import copy

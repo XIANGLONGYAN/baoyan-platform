@@ -84,12 +84,23 @@ def audit(result,threads):
         raise ValueError("Invalid model items: expected a list")
     if not all(isinstance(item, dict) for item in items):
         raise ValueError("Invalid model item: expected an object")
-    for x in items:
-        if isinstance(x.get("id"),str) and x["id"].isdigit():x["id"]=int(x["id"])
+    for row in items:
+        ident = row.get("id")
+        if isinstance(ident, str) and ident.isdecimal():
+            ident = int(ident)
+        if type(ident) is not int:
+            raise ValueError("Invalid model item id: expected an integer")
+        label = row.get("label")
+        if not isinstance(label, str) or label not in {"student", "lead", "other"}:
+            raise ValueError("Invalid model label")
+        for field in ("quote", "firsthand_quote", "target_basis"):
+            value = row.get(field)
+            if value is not None and not isinstance(value, str):
+                raise ValueError(f"Invalid model item {field}: expected text")
+        row["id"] = ident
     if len(items)!=len(indexed) or {x.get("id") for x in items}!=set(indexed):
         raise ValueError("Incomplete model labels")
     for row in items:
-        if row.get("label") not in {"student","lead","other"}:raise ValueError("Invalid model label")
         texts=indexed[row["id"]]
         quotes=[row.get("quote",""),row.get("firsthand_quote","")]
         valid=all(not q or any(q in t for t in texts) for q in quotes)
@@ -186,7 +197,7 @@ def main():
                     report["model_usage"].append(dict(school=school,name=name,note_id=nid,usage=usage))
                     row["raw_evaluation"]=result
                     save(report)
-                row["evaluation"]=audit(result,threads)
+                row["evaluation"]=audit(copy.deepcopy(result),threads)
                 with (PRIVATE/"comment-judgments.jsonl").open("a",encoding="utf-8") as f:
                     for item in row["evaluation"]["items"]:
                         f.write(json.dumps(dict(school=school,note_id=nid,target=name,judgment=item,review_status="model_quote_audited_identity_unverified"),ensure_ascii=False)+"\n")
