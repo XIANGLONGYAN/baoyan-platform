@@ -125,6 +125,35 @@ def audit(result,threads):
             row["label"]="lead"
             row["audit"]="missing_or_invalid_evidence"
     return result
+
+
+def save_judgments(path, target=None, items=()):
+    """Keep the latest judgments and replace the full set for a reanalyzed target."""
+    previous = path.read_text(encoding="utf-8") if path.exists() else ""
+    current = {}
+    for line in previous.split("\n"):
+        if not line.strip():
+            continue
+        record = json.loads(line)
+        scope = (record["school"], record["target"], record["note_id"])
+        if scope == target:
+            continue
+        key = (*scope, record["judgment"]["id"])
+        current.pop(key, None)
+        current[key] = line
+    if target is not None:
+        school, name, note_id = target
+        for item in items:
+            record = dict(school=school, target=name, note_id=note_id, judgment=item,
+                          review_status="model_quote_audited_identity_unverified")
+            current[(*target, item["id"])] = json.dumps(record, ensure_ascii=False)
+    updated = "".join(line + "\n" for line in current.values())
+    if updated != previous:
+        temp = path.with_suffix(".tmp")
+        temp.write_text(updated, encoding="utf-8")
+        temp.replace(path)
+
+
 def main():
     global ROOT, PRIVATE, TARGETS
     parser=argparse.ArgumentParser(description=__doc__, epilog=
@@ -147,6 +176,8 @@ def main():
     if report.get("policy")!="first10":
         report={"policy":"first10","targets":[],"model_usage":[],"previous_trial":report}
     if not xhs("login/status")["data"].get("is_logged_in"):raise ValueError("XHS_LOGIN_REQUIRED")
+    judgments = PRIVATE / "comment-judgments.jsonl"
+    save_judgments(judgments)  # Repair duplicate rows left by older append-only runs.
     queue=list(TARGETS)
     queued={(school,name,nid) for school,name,nid in queue}
     max_posts_per_target=3
@@ -221,9 +252,7 @@ def main():
                     row["raw_evaluation"]=result
                     save(report)
                 row["evaluation"]=audit(copy.deepcopy(result),threads)
-                with (PRIVATE/"comment-judgments.jsonl").open("a",encoding="utf-8") as f:
-                    for item in row["evaluation"]["items"]:
-                        f.write(json.dumps(dict(school=school,note_id=nid,target=name,judgment=item,review_status="model_quote_audited_identity_unverified"),ensure_ascii=False)+"\n")
+                save_judgments(judgments, (school, name, nid), row["evaluation"]["items"])
                 row["analysis_status"]="complete"
                 save(report)
             result=row["evaluation"]

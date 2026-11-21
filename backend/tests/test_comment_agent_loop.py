@@ -335,3 +335,94 @@ def test_resume_previously_completed_analysis_with_invalid_search(
     run(rows)
     assert len(calls) == 1
     assert searches == ['school A experience']
+
+
+def judgment_record(label, *, school='school', target='A', note_id='post'):
+    return {'school': school, 'target': target, 'note_id': note_id,
+            'judgment': {'id': 0, 'label': label, 'quote_valid': True},
+            'review_status': 'model_quote_audited_identity_unverified'}
+
+
+@pytest.mark.parametrize('already_recovered', [False, True])
+def test_resume_leaves_one_current_judgment(monkeypatch, run_loop, tmp_path, already_recovered):
+    import json
+    run, calls = run_loop
+    searches = []
+
+    def request(route, data=None):
+        if route == 'login/status':
+            return {'data': {'is_logged_in': True}}
+        searches.append(data['keyword'])
+        return {'data': {'feeds': []}}
+
+    monkeypatch.setattr(loop, 'xhs', request)
+    rows = [['school', 'A', 'post']]
+    old = judgment_record('lead')
+    current = judgment_record('other')
+    unrelated = [
+        judgment_record('lead', target='B'),
+        judgment_record('lead', school='other-school'),
+        judgment_record('lead', note_id='other-post'),
+    ]
+    dest = tmp_path / 'private' / 'comment-judgments.jsonl'
+
+    # On disk, pre-fix versions could already have written either one stale row or both rows.
+    prior = [old, *unrelated] + ([current] if already_recovered else [])
+    dest.write_text(''.join(json.dumps(item) + '\n' for item in prior), encoding='utf-8')
+    raw = {
+        'items': [{'id': 0, 'label': 'other' if already_recovered else 'lead'}],
+        'next_action': 'search',
+        'query_suffix': 'experience' if already_recovered else ['experience'],
+    }
+    audited = {**raw, 'items': [(current if already_recovered else old)['judgment']]}
+    row = {'school': 'school', 'name': 'A', 'note_id': 'post',
+           'status': 'complete' if already_recovered else 'failed', 'analysis_status': 'complete',
+           'query_probe_status': 'complete' if already_recovered else 'pending',
+           'raw_evaluation': raw, 'evaluation': audited}
+    recovered = run(rows, {'policy': 'first10', 'targets': [row], 'model_usage': [
+        {'usage': {'total_tokens': 7}} for _ in range(2 if already_recovered else 1)
+    ]})
+    assert recovered['targets'][0]['status'] == 'complete'
+    assert recovered['total_tokens'] == 14
+    if not already_recovered:
+        assert recovered['targets'][0]['failed_evaluations'][0]['result'] == raw
+    records = [json.loads(line) for line in dest.read_text(encoding='utf-8').splitlines()]
+    assert records == [*unrelated, current]
+    original = dest.read_bytes()
+    run(rows)
+    assert dest.read_bytes() == original
+    assert len(calls) == (0 if already_recovered else 1)
+    assert searches == ([] if already_recovered else ['school A experience'])
+
+
+def test_resume_after_judgment_file_replace_fails(monkeypatch, run_loop, tmp_path):
+    import json
+
+    run, calls = run_loop
+    monkeypatch.setattr(loop, 'xhs', lambda route, data=None: {
+        'data': {'is_logged_in': True} if route == 'login/status' else {'feeds': []}})
+    dest = tmp_path / 'private' / 'comment-judgments.jsonl'
+    prior = json.dumps(judgment_record('lead')) + '\n'
+    dest.write_text(prior, encoding='utf-8')
+    replace = Path.replace
+
+    def fail_judgment_replace(path, target):
+        if target == dest:
+            raise OSError('synthetic judgment write interruption')
+        return replace(path, target)
+
+    rows = [['school', 'A', 'post']]
+    with monkeypatch.context() as failure:
+        failure.setattr(Path, 'replace', fail_judgment_replace)
+        failed = run(rows)
+    assert failed['targets'][0]['analysis_status'] == 'pending'
+    assert failed['targets'][0]['error'] == 'OSError'
+    assert dest.read_text(encoding='utf-8') == prior
+
+    recovered = run(rows)
+    assert recovered['targets'][0]['status'] == 'complete'
+    assert recovered['total_tokens'] == 7
+    assert [json.loads(line) for line in dest.read_text(encoding='utf-8').splitlines()] == [
+        judgment_record('other')]
+    run(rows)
+    assert len(calls) == 1

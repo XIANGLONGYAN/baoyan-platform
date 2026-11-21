@@ -158,7 +158,7 @@ backend/examples/comment_agent_loop.py 运行独立试跑循环。--targets 指�
 
 DeepSeek 判断目标归属和亲历依据，程序核对引用是否存在。模型提出检索词时保留学校全称和姓名前缀，执行一次搜索探针并记录候选。累计判断写入私有 JSONL，修正规则从 comment-lessons.json 读取。模型判断保留身份未核实状态。网页工作台接入尚待实现。
 
-分析未通过完整性校验时，使用同一组 `--targets`、`--output-dir` 和 `--private-dir` 参数重新运行 `comment_agent_loop.py` 即可重试分析。续跑先校验缓存结果，失败结果及校验错误保存在状态文件的 `failed_evaluations`，历次模型用量保留在 `model_usage`。已校验成功的分析继续复用，补充搜索失败时继续未完成的搜索步骤。
+分析未通过完整性校验时，使用同一组 `--targets`、`--output-dir` 和 `--private-dir` 参数重新运行 `comment_agent_loop.py` 即可重试分析。续跑先校验缓存结果，失败结果及校验错误保存在状态文件的 `failed_evaluations`，历次模型用量保留在 `model_usage`。已校验成功的分析继续复用，补充搜索失败时继续未完成的搜索步骤。 同一目标重新分析后，原子替换判断文件中该学校、导师和帖子的全部判断。已有重复条目按评论 ID 保留该目标最后写入的判断。请串行使用同一个私有目录。
 
 ### GPT Judge 与人工金标
 
