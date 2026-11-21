@@ -1,5 +1,6 @@
 """Cookie identity bridge preserves independent MCP and revocable group scope."""
 import json
+import pytest
 from contextlib import contextmanager
 
 from test_web import HEADERS, signup, web
@@ -72,6 +73,63 @@ def test_article_bridge_matches_own_subscription_and_rejects_other_hosts(web,mon
     assert first.status_code==200, first.text
     assert first.json()['created']==1 and '截止' in first.json()['deadline_excerpts'][0]
     assert client.post(BASE+'/imports/article',headers=HEADERS,json=body).json()['created']==0
+
+
+def test_text_import_retains_optional_wechat_article_link_without_fetching(web, monkeypatch):
+    client, _, _, _, accounts, _ = web
+    from baoyan.modules.message_sources import wechat
+
+    def unexpected_fetch(*args, **options):
+        raise AssertionError('A user-supplied excerpt does not require a network request.')
+
+    monkeypatch.setattr(wechat.httpx2, 'stream', unexpected_fetch)
+    client.put(BASE+'/subscriptions', headers=HEADERS, json={'source':'wechat', 'keywords':['夏令营']})
+    url = 'https://mp.weixin.qq.com/s/linked-article'
+    payload = {'text':'夏令营开始报名。', 'url':url+'#fragment'}
+    denied = client.post(BASE+'/imports/text', headers=HEADERS, json={**payload, 'url':'https://mp.weixin.qq.com.invalid/s/a'})
+    assert denied.status_code == 422
+    response = client.post(BASE+'/imports/text', headers=HEADERS, json=payload)
+    assert response.status_code == 200
+    assert response.json()['created'] == 1 and response.json()['url'] == url
+    assert response.json()['provenance'] == 'user_text'
+    assert client.post(BASE+'/imports/text', headers=HEADERS, json={**payload, 'url':url}).json()['created'] == 0
+    alert = client.get(BASE+'/alerts', headers=HEADERS).json()['items'][0]
+    assert alert['content'] == payload['text'] and alert['url'] == url
+
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, accounts, 'other-source-owner@example.com')
+    assert client.get(BASE+'/alerts', headers=HEADERS).json()['total'] == 0
+
+
+@pytest.mark.parametrize('manual_first', [True, False])
+def test_linked_text_and_article_read_keep_separate_provenance(web, monkeypatch, manual_first):
+    client, *_ = web
+    from baoyan.modules.message_sources import wechat
+
+    url = 'https://mp.weixin.qq.com/s/linked-article'
+    read_calls = []
+
+    def read_article(link):
+        read_calls.append(link)
+        return {'url': link, 'title': '夏令营公告', 'text': '经读取的文章正文。', 'deadline_excerpts': []}
+
+    monkeypatch.setattr(wechat, 'read_article', read_article)
+    client.put(BASE+'/subscriptions', headers=HEADERS, json={'source':'wechat', 'keywords':['夏令营']})
+    article = ('article', {'url':url}, 'article')
+    paste = ('text', {'text':'手工转入夏令营摘要。', 'url':url}, 'user_text')
+    for endpoint, body, provenance in (paste, article) if manual_first else (article, paste):
+        count = len(read_calls)
+        response = client.post(BASE+'/imports/'+endpoint, headers=HEADERS, json=body)
+        assert response.json()['created'] == 1 and response.json()['provenance'] == provenance
+        assert len(read_calls) == count + (endpoint == 'article')
+        assert client.post(BASE+'/imports/'+endpoint, headers=HEADERS, json=body).json()['created'] == 0
+    alternate = client.post(BASE+'/imports/text', headers=HEADERS, json={**paste[1], 'text':'不同的夏令营摘要。'})
+    assert alternate.json()['created'] == 1
+
+    alerts = client.get(BASE+'/alerts', headers=HEADERS).json()['items']
+    assert all(alert['url'] == url for alert in alerts)
+    assert sorted(alert['provenance'] for alert in alerts) == ['article', 'user_text', 'user_text']
+    assert any(alert['provenance'] == 'article' and '经读取的文章正文' in alert['content'] for alert in alerts)
 
 
 def test_unsubscribe_and_pagination_are_private(web):

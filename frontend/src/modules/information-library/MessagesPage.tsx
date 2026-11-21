@@ -24,6 +24,7 @@ export default function MessagesPage() {
   const [source, setSource] = useState('wechat');
   const [keywords, setKeywords] = useState('');
   const [text, setText] = useState('');
+  const [textUrl, setTextUrl] = useState('');
   const [url, setUrl] = useState('');
   const [preview, setPreview] = useState<Imported | null>(null);
   const sources = useQuery({
@@ -86,7 +87,7 @@ export default function MessagesPage() {
     mutationFn: (kind: 'text' | 'article') =>
       request<Imported>(`/information-messages/imports/${kind}`, {
         method: 'POST',
-        body: JSON.stringify(kind === 'text' ? { text } : { url }),
+        body: JSON.stringify(kind === 'text' ? { text, url: textUrl.trim() || undefined } : { url }),
       }),
     onSuccess: (result) => {
       setPreview(result);
@@ -117,12 +118,16 @@ export default function MessagesPage() {
     at: string;
     read: boolean;
     path: string;
+    sourceUrl?: string;
+    provenance?: components['schemas']['Alert']['provenance'];
     label: string;
   };
   const rows: FeedRow[] = [
     ...(alerts.data?.items || []).map((row) => ({
       kind: 'message' as const,
       id: String(row.id),
+      sourceUrl: row.url,
+      provenance: row.provenance,
       title: row.content.split('\n')[0].slice(0, 100),
       content: row.content,
       at: row.created.includes('T')
@@ -260,6 +265,16 @@ export default function MessagesPage() {
                     maxLength={50000}
                   />
                 </label>
+                <label>
+                  用户提供的公众号链接（可选）
+                  <input
+                    type="url"
+                    value={textUrl}
+                    onChange={(e) => setTextUrl(e.target.value)}
+                    maxLength={3000}
+                    placeholder="https://mp.weixin.qq.com/s/…"
+                  />
+                </label>
                 <button
                   className="button button--secondary"
                   disabled={!text.trim() || imported.isPending}
@@ -303,9 +318,14 @@ export default function MessagesPage() {
         {preview && (
           <div role="status">
             <p>
-              新增{preview.created}
+              {preview.provenance === 'article' ? '公众号文章直读' : '微信手工转入'} · 新增{preview.created}
               条提醒。未命中、未订阅或重复导入时不新增；不会自动重新处理旧内容。
             </p>
+            {preview.url && (
+              <a href={preview.url} target="_blank" rel="noreferrer">
+                {preview.provenance === 'article' ? '打开公众号原文' : '打开用户提供的链接'}
+              </a>
+            )}
             <details>
               <summary>查看本次输入及截止原话</summary>
               <pre className="information-source">{preview.text}</pre>
@@ -383,7 +403,7 @@ export default function MessagesPage() {
           {rows.map((row) => (
             <li key={row.kind + row.id}>
               <p className="information-muted">
-                {row.label} · {date(row.at)} · {row.read ? '已读' : '未读'}
+                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {date(row.at)} · {row.read ? '已读' : '未读'}
               </p>
               <h2>{row.title}</h2>
               <details>
@@ -392,6 +412,11 @@ export default function MessagesPage() {
               </details>
               <div className="information-actions">
                 {row.path && <Link to={row.path}>查看原记录</Link>}
+                {row.sourceUrl && (
+                  <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                    {row.provenance === 'article' ? '打开公众号原文' : '打开用户提供的链接'}
+                  </a>
+                )}
                 <button
                   className="button button--secondary"
                   disabled={row.read || markRead.isPending}

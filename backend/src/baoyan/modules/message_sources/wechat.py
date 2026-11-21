@@ -5,11 +5,16 @@ from urllib.parse import urlsplit
 import httpx2
 
 
-def read_article(url):
+def article_url(url):
     parsed = urlsplit(url)
     if (parsed.scheme != 'https' or parsed.netloc != 'mp.weixin.qq.com'
             or not re.fullmatch(r'/s(?:/[A-Za-z0-9_-]+)?', parsed.path)):
         raise ValueError('MESSAGE_ARTICLE_URL_INVALID')
+    return parsed._replace(fragment='').geturl()
+
+
+def read_article(url):
+    url = article_url(url)
     try:
         from bs4 import BeautifulSoup
     except ImportError:
@@ -28,5 +33,5 @@ def read_article(url):
     heading, article = title.get_text(strip=True), body.get_text(' ', strip=True)
     if len(article) > 200000:
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
-    return {'title': heading, 'text': article, 'url': parsed._replace(fragment='').geturl(),
+    return {'title': heading, 'text': article, 'url': url,
             'deadline_excerpts': re.findall(r'[^。！？]{0,50}(?:截止|截至)[^。！？]{0,80}', article)[:30]}
