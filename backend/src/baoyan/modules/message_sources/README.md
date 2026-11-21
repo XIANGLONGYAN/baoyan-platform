@@ -11,6 +11,8 @@
 
 ## 工作台网页接入
 
+在消息页选择一个获准的 QQ 群，先保存关键词，再开启「监控此 QQ 群」。新建网页订阅默认暂停，既有订阅维持已有状态。暂停只停止当前账号此群的后续关键词匹配，保留关键词及历史提醒。关键词匹配无需模型。真实群消息仍需配置测试机器人及 HTTPS 回调。
+
 `/research/messages`提供本人关键词订阅、微信文本/文章主动导入、个人收件箱与首次已读。页面同时复用已有院校关注feed和平台通知接口，按时间汇总最近结果；院校最近50条、平台最近20条，微信QQ每20条分页，完整公告及平台记录仍从原页面查看。平台通知发布权限不变，本页不提供新发布权限。
 
 新增`/web-api/information-messages`：sources、subscriptions PUT/DELETE、imports/text、imports/article、alerts分页和alerts/{id}/read。用户编号只能来自现有Cookie认证，不接受请求中的owner；不改变`BAOYAN_MESSAGE_USER`。独立stdio原工具仍可使用，原数据库表与事件去重语义保留，仅增量增加alert_reads。
