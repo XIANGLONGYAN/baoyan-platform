@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
+import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
 import './library.css';
 
@@ -186,6 +187,7 @@ export default function MessagesPage() {
           <Link to="/research">返回信息搜集</Link>
         </div>
       </header>
+      <WechatSearch />
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>

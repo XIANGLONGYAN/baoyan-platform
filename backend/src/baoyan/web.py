@@ -38,6 +38,7 @@ from baoyan.modules.materials.revision.store import RevisionStore
 from baoyan.modules.materials.revision.api import create_router as create_revision_router
 from baoyan.modules.reading.store import ReadingStore
 from baoyan.modules.reading.api import create_router as create_reading_router
+from baoyan.modules.applications.subscription import create_router as create_subscription_router
 from baoyan.modules.applications.store import ApplicationStore
 from baoyan.modules.official_notices.store import NoticeStore
 from baoyan.modules.official_notices.api import create_router as create_notice_router
@@ -387,12 +388,15 @@ def create_web_app(
         return str(user.id)
 
     app.include_router(create_library_router(library, store, notices, owner, materials))
+    from baoyan.modules.message_sources.qq import callback as qq_callback
+    app.add_route("/qq/events", qq_callback, methods=["POST"])
     app.include_router(create_message_router(message_path, owner))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
     app.include_router(create_reading_router(reading, materials, store, owner, reading_enqueue))
     app.include_router(create_notice_router(notices, profiles, applications, owner, notice_enqueue, accounts.current_user))
+    app.include_router(create_subscription_router(applications, owner, lambda: accounts.secret))
     app.include_router(create_applications_router(applications, profiles, materials, owner))
     app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
@@ -440,6 +444,7 @@ def create_web_app(
     @app.get("/notices", include_in_schema=False)
     @app.get("/reading", include_in_schema=False)
     @app.get("/interview", include_in_schema=False)
+    @app.get("/interview/video", include_in_schema=False)
     @app.get("/resume-review", include_in_schema=False)
     @app.get("/mentor-intents", include_in_schema=False)
     @app.get("/mentor-outreach", include_in_schema=False)

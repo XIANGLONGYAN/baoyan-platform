@@ -211,7 +211,11 @@ def test_web_openapi_describes_cookie_authenticated_business_routes(web):
 
 def test_spa_routes_assets_and_private_files(web, tmp_path):
     client, _, _, frontend, *_ = web
-    for route in ("/", "/research", "/research/synthetic-task-id", "/login", "/register", "/profile", "/verify-email", "/forgot-password", "/reset-password"):
+    pages = ("/", "/research", "/research/synthetic-task-id", "/research/library", "/research/messages",
+             "/profile", "/application-profile", "/materials", "/resume-review", "/mentor-discovery",
+             "/mentor-matching", "/mentor-intents", "/mentor-outreach", "/notices", "/reading",
+             "/interview", "/interview/video", "/applications", "/calendar")
+    for route in pages + ("/login", "/register", "/verify-email", "/forgot-password", "/reset-password"):
         response = client.get(route)
         assert response.status_code == 200 and "synthetic workspace" in response.text
     assert client.get("/assets/app.js").text == "const synthetic = true;"

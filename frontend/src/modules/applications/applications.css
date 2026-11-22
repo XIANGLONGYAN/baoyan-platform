@@ -104,3 +104,23 @@
 .applications-page button.text-link { border: 0; background: transparent; color: var(--accent); padding: 6px 0; font: inherit; cursor: pointer; }
 .applications-page button.text-link:disabled { opacity: .5; cursor: default; }
 .applications-page button.text-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
+
+.application-import { margin-bottom: 1rem; padding: .8rem 1rem; background: #f2f6f1; border: 1px solid #d0ddcf; border-radius: .65rem; }
+.application-import summary { color: #294f3d; cursor: pointer; font-weight: 650; }
+.application-import[open] summary, .application-import textarea { margin-bottom: .65rem; }
+.import-row { display: grid; gap: .35rem; margin: .6rem 0; padding: .65rem; background: #fff; border-radius: .45rem; }
+.import-row small { color: #526558; overflow-wrap: anywhere; }
+
+.application-overview .application-library li > a { grid-template-columns: minmax(0, 1.6fr) minmax(6em,.6fr) minmax(0,1fr); align-items: baseline; gap: 1rem; }
+.application-overview .application-library ul { max-height: none; }
+.list-filters summary { cursor: pointer; color: var(--muted); }
+.create-page { max-width: 780px; }
+.application-create h1 { margin: 0; }
+.application-create fieldset { margin-top: 12px; padding-top: 12px; }
+.entry-modes { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
+.entry-modes button { padding: 9px 13px; background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 6px; cursor: pointer; font: inherit; }
+.entry-modes button[aria-pressed=true] { background: #edf2e8; color: #294f3d; border-color: #cbd8d0; }
+@media(max-width:760px) {
+  .application-overview .application-library li > a { grid-template-columns: 1fr auto; gap: .25rem .8rem; }
+  .application-overview .application-library li > a span:last-child { grid-column: 1 / -1; }
+}
