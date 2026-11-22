@@ -1,0 +1,127 @@
+"""Small, read-only Xiaohongshu evidence adapter for information search."""
+
+import asyncio
+import re
+
+from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.web_sources import WebError
+
+MAX_CANDIDATES = 8
+MAX_READS = 3
+DEADLINE_SECONDS = 40
+NOTE_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
+YEAR = re.compile(r'(?<![0-9])20[0-9]{2}(?![0-9])')
+STOP_CODES = {
+    'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED',
+    'UPSTREAM_TIMEOUT', 'UPSTREAM_FAILURE', 'CONNECTION_FAILED',
+}
+TOPIC_WORDS = (
+    ('评价', '组会', '指导', '带学生', '课题组', '导师风评'),
+    ('招生', '招收', '招募', '名额', '推免', '夏令营', '报名'),
+    ('面经', '面试', '笔试', '复试'),
+    ('申请背景', 'bg', '绩点', '排名'),
+)
+
+
+class XhsSearchUnavailable(WebError):
+    def __init__(self, code: str, records: list[dict]):
+        super().__init__(code)
+        self.status = 'verification_required' if code == 'VERIFICATION_REQUIRED' else 'unavailable'
+        self.records = records.copy()
+
+
+def _result_data(response: dict, records: list[dict]) -> dict:
+    if not response.get('ok'):
+        raise XhsSearchUnavailable(response.get('error', {}).get('code', 'UPSTREAM_ERROR'), records)
+    data = response.get('data')
+    if not isinstance(data, dict):
+        raise XhsSearchUnavailable('INVALID_UPSTREAM_RESPONSE', records)
+    return data
+
+
+def _evidence_text(text: str, terms: tuple[str, ...]) -> str:
+    flattened = ' '.join(text.split())
+    offsets = [position for term in terms if (position := flattened.casefold().find(term)) >= 0]
+    start = max(0, min(offsets, default=0) - 55)
+    return flattened[start:start + 260]
+
+
+def query_terms(query: str):
+    query_text = query.casefold()
+    keywords = tuple(dict.fromkeys(query_text.split()))
+    topics = tuple(word for group in TOPIC_WORDS if any(cue in query_text for cue in group) for word in group)
+    return keywords, topics, set(YEAR.findall(query))
+
+
+async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuClient.from_env) -> list[dict]:
+    # The authenticated owner is resolved by the caller; do not send it upstream.
+    query = ' '.join(query.split())
+    if not owner or not 1 <= len(query) <= 96:
+        raise XhsSearchUnavailable('SEARCH_QUERY_INVALID', [])
+    keywords, topics, years = query_terms(query)
+    schools = tuple(word for word in keywords if len(word) > 2 and word.endswith('大学'))
+    search_args = {'keyword': query, 'limit': MAX_CANDIDATES}
+    if any(cue in query for cue in ('最新', '最近', '近期', '新发布')):
+        search_args['sort_by'] = 'latest'
+    records: list[dict] = []
+    try:
+        async with asyncio.timeout(DEADLINE_SECONDS):
+            async with connector_factory() as connector:
+                login = _result_data(await connector.call_tool('xhs_check_login', {}), records)
+                if login.get('status') == 'not_logged_in':
+                    raise XhsSearchUnavailable('LOGIN_REQUIRED', records)
+                found = _result_data(await connector.call_tool('xhs_search', search_args), records)
+                notes = found.get('notes')
+                if not isinstance(notes, list):
+                    raise XhsSearchUnavailable('INVALID_UPSTREAM_RESPONSE', records)
+                candidates = {}
+                for note in notes[:MAX_CANDIDATES]:
+                    if not isinstance(note, dict):
+                        continue
+                    note_id = note.get('note_id', '')
+                    if note.get('note_ref') and isinstance(note_id, str) and NOTE_ID.fullmatch(note_id):
+                        candidates.setdefault(note_id, note)
+                ranked = sorted(candidates.values(), key=lambda note: sum(
+                    term in (note.get('title') or '').casefold() for term in keywords + topics
+                ), reverse=True)
+                last_error = None
+                for note in ranked[:MAX_READS]:
+                    try:
+                        detail = _result_data(await connector.call_tool(
+                            'xhs_read_note', {'note_ref': note['note_ref']},
+                        ), records)
+                    except XhsSearchUnavailable as error:
+                        if error.code in STOP_CODES:
+                            raise
+                        last_error = error
+                        continue
+                    text = detail.get('text')
+                    url = detail.get('source_url')
+                    note_id = note['note_id']
+                    expected_url = 'https://www.xiaohongshu.com/explore/' + note_id
+                    if detail.get('note_id') != note_id or url != expected_url:
+                        last_error = XhsSearchUnavailable('NOTE_ID_MISMATCH', records)
+                        continue
+                    if not isinstance(text, str) or not text.strip():
+                        continue
+                    normalized_text = text.casefold()
+                    if schools and not any(school in normalized_text for school in schools):
+                        continue
+                    if years and years.isdisjoint(YEAR.findall(text)):
+                        continue
+                    if topics and not any(term in normalized_text for term in topics):
+                        continue
+                    records.append({
+                        'platform': 'xiaohongshu', 'title': detail.get('title') or note.get('title') or '小红书笔记',
+                        'url': url, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
+                        'match_text': text[:12_000], 'read_status': 'readable',
+                    })
+                if last_error and not records:
+                    raise last_error
+                if notes and not candidates:
+                    raise XhsSearchUnavailable('NO_READABLE_EVIDENCE', records)
+    except TimeoutError as error:
+        raise XhsSearchUnavailable('UPSTREAM_TIMEOUT', records) from error
+    except ConnectorError as error:
+        raise XhsSearchUnavailable(error.code, records) from error
+    return records

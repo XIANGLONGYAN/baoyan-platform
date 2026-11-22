@@ -18,14 +18,28 @@ function Result({ job }: { job: api.Job }) {
   const result = { sources: [], candidates: [], trace: [], profile_facts: [], clarifications: [], warnings: [], summary: '', scope: '', ...job.result,
     usage: { model_requests: 0, search_requests: 0, fetch_requests: 0, ...job.result?.usage } };
   const sources = new Map(result.sources.map(s => [s.id, s]));
+  const reportComplete = job.stage === 'complete' && (job.status === 'succeeded' || job.status === 'partial');
+  const searchCandidates = (indices: number[]) => {
+    const params = new URLSearchParams({ discovery: job.id });
+    indices.forEach(index => params.append('candidate', String(index)));
+    return `/research/unified?${params}`;
+  };
+  const candidateGroups = Array.from({ length: Math.ceil(result.candidates.length / 3) }, (_, group) =>
+    result.candidates.slice(group * 3, group * 3 + 3).map((_, index) => group * 3 + index));
   return <><div className="discovery-progress" role="status"><strong>{api.status[job.status]}</strong><span>{api.stages[job.stage] || '正在处理'}</span><span>画像 v{job.request.profile_revision} · {result.usage.search_requests} 次搜索 · {result.usage.fetch_requests} 次网页读取 · {result.usage.model_requests} 次模型调用</span>{job.cancel_requested && api.active(job) && <span>已请求取消，正在等待当前调用结束。</span>}</div>
     {job.error && <p className="discovery-error" role="alert">{api.message(job.error)}</p>}
     {result.summary && <p className="discovery-summary">{result.summary}</p>}
+    {reportComplete && result.candidates.length > 1 && candidateGroups.map(indices => {
+      const first = indices[0] + 1;
+      const last = indices[indices.length - 1] + 1;
+      const label = candidateGroups.length === 1 ? '本组导师' : `候选 ${first === last ? first : `${first}–${last}`}`;
+      return <p key={first}><Link className="button button--secondary" to={searchCandidates(indices)}>查找{label}的招生与评价</Link></p>;
+    })}
     {!result.candidates.length && !api.active(job) && <p className="discovery-muted">这份任务尚未形成有充分官网身份依据的导师名单。可查看已读来源，或把目标院校、学科和研究问题写得更具体后重新查找。</p>}
     <div className="discovery-candidates">{result.candidates.map((candidate, index) => <article key={`${candidate.school}-${candidate.name}`} className="discovery-candidate"><header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {index + 1}</span></header>
       <h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
       {!api.active(job) && <Link className="button button--secondary" to={`/mentor-outreach?discovery=${job.id}&candidate=${index}`}>核对论文并准备联系草稿</Link>}
-      {!api.active(job) && <Link className="button button--secondary" to={`/research?${new URLSearchParams({ mode: 'research', q: `请查找${candidate.name}（${[candidate.school, candidate.department].filter(Boolean).join('，')}）老师的近期招生线索和学生亲历评价，并核对是否为同一位导师。` })}`}>查找招生与评价线索</Link>}
+      {reportComplete && <Link className="button button--secondary" to={searchCandidates([index])}>查找招生与评价线索</Link>}
       {!api.active(job) && <AddIntent key={`${job.id}-${index}`} discoveryId={job.id} index={index} />}
       <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
       {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}

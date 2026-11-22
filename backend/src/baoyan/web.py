@@ -24,10 +24,11 @@ from baoyan.accounts import Accounts, AccountSettings
 from baoyan.modules.xiaohongshu.api import create_router
 from baoyan.paths import PROJECT_ROOT
 from baoyan.modules.xiaohongshu.settings import Settings
-from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.xiaohongshu.store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, TaskStore
 from baoyan.modules.xiaohongshu.library.store import LibraryStore
 from baoyan.modules.xiaohongshu.library.api import create_router as create_library_router
 from baoyan.modules.message_sources.api import create_router as create_message_router
+from baoyan.modules.information_search.api import create_router as create_information_search_router
 from baoyan.modules.message_sources.inbox import prepare as prepare_messages
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
@@ -391,6 +392,16 @@ def create_web_app(
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     app.include_router(create_message_router(message_path, owner))
+    from baoyan.modules.information_search.xhs_queue import search_queued_xhs
+
+    async def queued_xhs(identity, query):
+        return await search_queued_xhs(store, enqueue, identity, query)
+
+    app.include_router(create_information_search_router(
+        message_path, discoveries, owner, xhs_search=queued_xhs,
+        collection_enabled=settings.collection_enabled,
+        follow_path=settings.data_dir / 'information-follows.sqlite3',
+    ))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
@@ -404,7 +415,7 @@ def create_web_app(
     app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
-                                     max_active_per_owner=2, max_active_total=20,
+                                     max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
 
     @app.exception_handler(RequestValidationError)
@@ -435,6 +446,7 @@ def create_web_app(
     @app.get("/", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
     @app.get("/research/messages", include_in_schema=False)
+    @app.get("/research/unified", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)

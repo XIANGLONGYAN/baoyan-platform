@@ -11,6 +11,8 @@
 
 ## 工作台网页接入
 
+在消息页选择一个获准的 QQ 群，先保存关键词，再开启「监控此 QQ 群」。新建网页订阅默认暂停，既有订阅维持已有状态。暂停只停止当前账号此群的后续关键词匹配，保留关键词及历史提醒。关键词匹配无需模型。真实群消息仍需配置测试机器人及 HTTPS 回调。
+
 `/research/messages`提供本人关键词订阅、微信文本/文章主动导入、个人收件箱与首次已读。页面同时复用已有院校关注feed和平台通知接口，按时间汇总最近结果；院校最近50条、平台最近20条，微信QQ每20条分页，完整公告及平台记录仍从原页面查看。平台通知发布权限不变，本页不提供新发布权限。
 
 新增`/web-api/information-messages`：sources、subscriptions PUT/DELETE、imports/text、imports/article、alerts分页和alerts/{id}/read。用户编号只能来自现有Cookie认证，不接受请求中的owner；不改变`BAOYAN_MESSAGE_USER`。独立stdio原工具仍可使用，原数据库表与事件去重语义保留，仅增量增加alert_reads。
@@ -32,3 +34,23 @@
 在关注与消息页提交关键词，工作台会通过 DeepSeek 公开搜索取得最多六条微信候选并读取原文。登录接口为 `POST /web-api/information-messages/wechat/search`，请求体为 `{"query":"天津大学 推免"}`。该操作独立于关键词订阅，结果留在本次页面。验证页保留原文链接，供用户自行打开。
 
 高校账号按平台原文身份信息核对。预设名单的依据来自[天津大学研招办](https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm)、[上海交大机械与动力工程学院](https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html)和[上海交大医学院研招联系方式](https://yzb.sjtu.edu.cn/contact)。管理员可用 `BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS` 配置经核验的账号 biz 到高校证明网址的 JSON 映射，用 `BAOYAN_WECHAT_SELECTED_IDS` 配置精选资讯号的 biz 数组。精选名单默认空。身份缺失或冲突的候选留在待核组。
+
+## QQ 团队机器人试点绑定
+
+运营者在 QQ 开放平台审核并配置团队机器人，平台侧将试点群限制在获准范围。部署时在工作台服务的私有配置中设置下列项，工作台与可选的独立回调使用同一个 `BAOYAN_MESSAGE_DB`。真实凭据、群 OpenID 和本地数据库均保留于私有配置。
+
+| 配置 | 用途 |
+| --- | --- |
+| `BAOYAN_QQ_APP_ID`、`BAOYAN_QQ_SECRET` | 同一个团队机器人应用的服务器凭据。腾讯后台回调配置为工作台的 HTTPS `/qq/events`。 |
+| `BAOYAN_QQ_PILOT_GROUPS` | 获准试点群 OpenID 到页面标签的 JSON 对象。标签对登录用户可见。 |
+| `BAOYAN_QQ_BOT_CARD_URL` | 腾讯团队机器人资料卡 HTTPS 链接。使用 `qun.qq.com`、`qm.qq.com`、`q.qq.com` 或 `bot.q.qq.com` 的官方主机。 |
+| 腾讯回调订阅 | 开启 `GROUP_AT_MESSAGE_CREATE`、`GROUP_ADD_ROBOT`、`GROUP_DEL_ROBOT`。试点默认采用 @ 模式。 |
+| `BAOYAN_QQ_FULL_MESSAGE_GROUPS` | 可选且独立的运营者配置。新增绑定不会更改平台群消息范围或此变量。 |
+
+最短使用路径是登录工作台，进入「关注与消息 → QQ 群连接」，打开资料卡，由自己有权限的群主或管理员把机器人添加到对应试点群。点击「生成绑定指令」，用群主或管理员的 QQ 在该群 @ 机器人并粘贴指令。确认显示已绑定后，可生成连接测试指令，以刚绑定的同一个 QQ 账号发送，成功时网页显示最近测试收件时间，然后设置收件关键词。
+
+绑定指令和测试指令 10 分钟有效，只能使用一次。签名事件必须提供 `author.member_role` 和 `author.member_openid`。当应用回调没有成员角色时，网页显示角色待核查，联系运营者检查平台配置。官方独立成员详情 API 当前内邀，本实现未调用。测试指令只更新时间，普通通知继续按关键词写入收件箱。
+
+暂停时隐藏该群历史并停止接收，恢复后继续使用原关键词。解绑撤销权限并取消该群关键词。签名退群事件立即撤销该群各账号绑定及挑战，清除订阅并隐藏历史；重新加群事件也需要重新绑定。试点群由绑定管理，旧 `BAOYAN_QQ_GROUPS` 仍适用未纳入试点且未退群的旧群。已经通过管理员签名绑定或收到退群事件的群永久停止通过旧环境变量授予访问，重新接入需走试点绑定。
+
+上线验收使用获准群，分别观察腾讯挑战、真实管理员绑定、本人测试时间、群 @ 通知入箱、匿名或其他账号隔离和退群撤销。合成回调专项与真实腾讯沙箱验收分别记录。 [群 @ 回调](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html) · [加群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_add_robot.html) · [离群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_del_robot.html) · [成员详情权限](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)
