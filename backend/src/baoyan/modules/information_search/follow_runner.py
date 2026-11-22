@@ -2,8 +2,10 @@
 
 import asyncio
 import json
+import sqlite3
 import time
 
+from baoyan.accounts import can_run_background_job
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, article_key, search_wechat
 from baoyan.web_sources import WebError
 from .api import Mentor, identity_excerpt, scoped_query, source_url
@@ -14,6 +16,7 @@ from .xhs import XhsSearchUnavailable, search_xhs
 PAUSE = {
     'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED', 'MODEL_QUOTA_OR_AUTH',
     'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'FOLLOW_TARGET_INVALID', 'XHS_COLLECTION_DISABLED',
+    'FOLLOW_OWNER_INACTIVE',
 }
 
 
@@ -49,18 +52,25 @@ async def collect(follow, *, xhs_enabled):
     return evidence, error
 
 
-def run_due(store, *, xhs_enabled, clock=time.time):
+def run_due(store, *, xhs_enabled, clock=time.time, owner_active=can_run_background_job):
     follow = store.claim(now=int(clock()))
     if follow is None:
         return
     evidence, error = [], None
     try:
-        evidence, error = asyncio.run(asyncio.wait_for(collect(follow, xhs_enabled=xhs_enabled), timeout=50))
+        if not owner_active(follow['owner']):
+            error = 'FOLLOW_OWNER_INACTIVE'
+        else:
+            evidence, error = asyncio.run(asyncio.wait_for(collect(follow, xhs_enabled=xhs_enabled), timeout=50))
+            if not owner_active(follow['owner']):
+                evidence, error = [], 'FOLLOW_OWNER_INACTIVE'
     except WebError as failure:
         error = failure.code
+    except sqlite3.Error:
+        evidence, error = [], 'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'
     except (TimeoutError, OSError):
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
-    if error and error not in PAUSE:
+    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'}:
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     store.finish(follow, [(key, title[:500], url, excerpt[:260])
                           for key, title, url, excerpt in evidence],

@@ -19,6 +19,8 @@ const reasons: Record<string, string> = {
   WECHAT_SEARCH_CONFIGURATION: '公众号检索配置暂不可用。',
   FOLLOW_TARGET_INVALID: '关注对象不在当前支持名单。',
   XHS_COLLECTION_DISABLED: '小红书采集未启用。',
+  FOLLOW_OWNER_INACTIVE: '账号已停用、未验证或不存在，关注已暂停。',
+  FOLLOW_ACCOUNT_STATUS_UNAVAILABLE: '暂时无法核对账号状态，本周期未发布关注结果。',
   FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查暂时失败，将在下一个周期重试。',
 };
 

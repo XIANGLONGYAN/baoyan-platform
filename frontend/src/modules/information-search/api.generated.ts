@@ -146,7 +146,7 @@ export interface components {
             /** Query */
             query: string;
             /** Sources */
-            sources?: ("official" | "wechat" | "qq" | "xiaohongshu")[] | null;
+            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
         };
         /** Mentor */
         Mentor: {
@@ -160,7 +160,7 @@ export interface components {
         /** SearchBlock */
         SearchBlock: {
             /** Blocked Sources */
-            blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu")[];
+            blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
             mentor?: components["schemas"]["Mentor"] | null;
             /** Points */
             points: components["schemas"]["EvidencePoint"][];
@@ -171,6 +171,12 @@ export interface components {
              * @enum {string}
              */
             status: "evidence" | "no_evidence" | "source_blocked";
+            /** Unattributed Sources */
+            unattributed_sources?: components["schemas"]["Source"][];
+            /** Unavailable Reasons */
+            unavailable_reasons?: {
+                [key: string]: "not_configured" | "quota_unavailable";
+            };
         };
         /** SearchResponse */
         SearchResponse: {
@@ -181,6 +187,10 @@ export interface components {
         Source: {
             /** Bucket */
             bucket?: ("university" | "selected" | "unverified") | null;
+            /** Created At */
+            created_at?: number | null;
+            /** Edited At */
+            edited_at?: number | null;
             /** Evidence Url */
             evidence_url?: string | null;
             /**
@@ -192,7 +202,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu";
+            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
             /**
              * Publisher
              * @default
@@ -202,7 +212,7 @@ export interface components {
              * Read Status
              * @enum {string}
              */
-            read_status: "readable" | "verification_required" | "unavailable";
+            read_status: "readable" | "verification_required" | "unavailable" | "excerpt_only";
             /** Retrieval Method */
             retrieval_method?: ("browser" | "official_reader") | null;
             /** Title */
