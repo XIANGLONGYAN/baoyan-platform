@@ -208,7 +208,7 @@ def test_web_openapi_describes_cookie_authenticated_business_routes(web):
 
 def test_spa_routes_assets_and_private_files(web, tmp_path):
     client, _, _, frontend, *_ = web
-    pages = ("/", "/research", "/research/synthetic-task-id", "/research/library", "/research/messages",
+    pages = ("/", "/research", "/research/synthetic-task-id", "/research/library", "/research/messages", "/research/unified",
              "/profile", "/application-profile", "/materials", "/resume-review", "/mentor-discovery",
              "/mentor-matching", "/mentor-intents", "/mentor-outreach", "/notices", "/reading",
              "/interview", "/interview/video", "/applications", "/calendar")

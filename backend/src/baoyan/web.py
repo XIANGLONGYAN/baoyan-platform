@@ -28,6 +28,7 @@ from baoyan.modules.xiaohongshu.store import TaskStore
 from baoyan.modules.xiaohongshu.library.store import LibraryStore
 from baoyan.modules.xiaohongshu.library.api import create_router as create_library_router
 from baoyan.modules.message_sources.api import create_router as create_message_router
+from baoyan.modules.information_search.api import create_router as create_information_search_router
 from baoyan.modules.message_sources.inbox import prepare as prepare_messages
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
@@ -388,6 +389,8 @@ def create_web_app(
 
     app.include_router(create_library_router(library, store, notices, owner, materials))
     app.include_router(create_message_router(message_path, owner))
+    app.include_router(create_information_search_router(message_path, discoveries, owner,
+                                                       collection_enabled=settings.collection_enabled))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
@@ -431,6 +434,7 @@ def create_web_app(
     @app.get("/", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
     @app.get("/research/messages", include_in_schema=False)
+    @app.get("/research/unified", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)

@@ -5,7 +5,7 @@ import json
 import os
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from baoyan.web_sources import WebError
@@ -71,6 +71,24 @@ class Alerts(Input):
     unread: int
     offset: int
     limit: int
+
+
+def alert_from_row(row):
+    url = ''
+    provenance = 'qq_group'
+    if row['source'] == 'wechat':
+        event = row['event']
+        provenance = 'user_text'
+        user_linked = event.startswith(WECHAT_TEXT_EVENT_PREFIX)
+        candidate = event.removeprefix(WECHAT_TEXT_EVENT_PREFIX).partition(':')[2] if user_linked else event
+        try:
+            url = article_url(candidate)
+        except ValueError:
+            pass  # Text-only imports use a hash as the event identifier.
+        else:
+            if not user_linked:
+                provenance = 'article'
+    return Alert(**dict(row), url=url, provenance=provenance)
 
 
 def create_router(path, owner_dependency):
@@ -152,24 +170,20 @@ def create_router(path, owner_dependency):
             total = db.execute('SELECT count(*)'+join+where, values).fetchone()[0]
             rows = db.execute('SELECT a.id,a.source,a.event,a.content,a.created,r.read_at'+join+where+' ORDER BY a.id DESC LIMIT ? OFFSET ?',
                               [*values, limit, offset]).fetchall()
-        items = []
-        for row in rows:
-            url = ''
-            provenance = 'qq_group'
-            if row['source'] == 'wechat':
-                event = row['event']
-                provenance = 'user_text'
-                user_linked = event.startswith(WECHAT_TEXT_EVENT_PREFIX)
-                candidate = event.removeprefix(WECHAT_TEXT_EVENT_PREFIX).partition(':')[2] if user_linked else event
-                try:
-                    url = article_url(candidate)
-                except ValueError:
-                    pass  # Text-only imports use a hash as the event identifier.
-                else:
-                    if not user_linked:
-                        provenance = 'article'
-            items.append(Alert(**dict(row), url=url, provenance=provenance))
-        return Alerts(items=items, total=total, unread=unread, offset=offset, limit=limit)
+        return Alerts(items=[alert_from_row(row) for row in rows], total=total, unread=unread, offset=offset, limit=limit)
+
+    @router.get('/alerts/{identifier}', response_model=Alert)
+    def alert(identifier: int = Path(ge=1, le=2**63 - 1), owner: str = Depends(owner_dependency)):
+        available = sources_for(owner)
+        with database(path) as db:
+            row = db.execute(
+                'SELECT a.id,a.source,a.event,a.content,a.created,r.read_at FROM alerts a '
+                'LEFT JOIN alert_reads r ON a.id=r.alert_id AND a.owner=r.owner WHERE a.id=? AND a.owner=?',
+                (identifier, owner),
+            ).fetchone()
+        if not row or row['source'] not in available:
+            raise HTTPException(404, detail={'code': 'MESSAGE_NOT_FOUND'})
+        return alert_from_row(row)
 
     @router.post('/alerts/{identifier}/read', status_code=204)
     def mark_read(identifier: int, owner: str = Depends(owner_dependency)):

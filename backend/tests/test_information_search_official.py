@@ -1,0 +1,219 @@
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+from baoyan.modules.information_search import official
+from baoyan.web_sources import WebError
+
+ROOT = 'https://cs.tju.edu.cn'
+
+
+def setup_search(monkeypatch, hits, browser):
+    async def search(_self, query):
+        assert query
+        return hits
+
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: object())
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setitem(
+        sys.modules, 'baoyan.modules.information_search.browser',
+        SimpleNamespace(read_in_browser=browser, is_unavailable_page=lambda title, _text: title == '404 Not Found'),
+    )
+
+
+@pytest.mark.asyncio
+async def test_official_search_filters_portals_departments_and_other_universities(monkeypatch):
+    visits = []
+    school_title = '天津大学计算机学院2027年夏令营通知'
+    hits = [
+        {'title': '计算机学院官网', 'url': ROOT},
+        {'title': '通知公告', 'url': ROOT + '/notice/list1.html'},
+        {'title': '北京大学计算机学院夏令营通知', 'url': 'https://cs.pku.edu.cn/notice/1.html'},
+        {'title': '天津大学、北京大学夏令营汇总', 'url': ROOT + '/notice/overview.htm'},
+        {'title': school_title, 'url': ROOT + '/1.html'},
+        {'title': school_title, 'url': ROOT + '/1.html#same'},
+        {'title': '天津大学其他学院夏令营通知', 'url': ROOT + '/2.html'},
+        {'title': '天津大学夏令营通知', 'url': ROOT + '/3.html'},
+        {'title': '天津大学夏令营通知', 'url': ROOT + '/4.html'},
+    ]
+
+    async def browser(url):
+        visits.append(url)
+        if url.endswith('/1.html'):
+            return {
+                'url': url, 'title': school_title,
+                'text': '天津大学计算机学院2027年夏令营。报名时间为2026年6月1日至6月10日，请在截止前提交申请。',
+                'article_heading': '计算机学院',
+            }
+        if url.endswith('/2.html'):
+            return {
+                'url': url, 'title': '天津大学经管学院夏令营通知',
+                'text': '天津大学经管学院公布夏令营申请流程，材料接收截止日期为6月10日。',
+            }
+        return {
+            'url': url, 'title': '北京大学计算机学院2027年夏令营通知',
+            'text': '北京大学计算机学院发布夏令营通知。天津大学计算机学院旧闻见底部链接。',
+        }
+
+    setup_search(monkeypatch, hits, browser)
+    found = await official.search_official('owner', '查天津大学计算机学院2027年夏令营通知')
+    assert visits == [ROOT + '/1.html', ROOT + '/2.html', ROOT + '/3.html']
+    assert len(found) == 1
+    assert found[0]['retrieval_method'] == 'browser'
+    assert found[0]['url'] == ROOT + '/1.html'
+    assert found[0]['title'] == school_title
+    assert '报名时间' in found[0]['excerpt']
+
+
+@pytest.mark.asyncio
+async def test_official_browser_unavailable_uses_bounded_reader_but_block_is_final(monkeypatch):
+    hits = [
+        {'title': '天津大学计算机学院夏令营通知', 'url': ROOT + '/one.html'},
+        {'title': '天津大学计算机学院夏令营通知', 'url': ROOT + '/two.html'},
+        {'title': '天津大学计算机学院夏令营通知', 'url': ROOT + '/details.pdf'},
+    ]
+    seen = []
+
+    async def browser(url):
+        if url.endswith('/two.html'):
+            raise WebError('OFFICIAL_ADDRESS_BLOCKED')
+        raise WebError('OFFICIAL_BROWSER_UNAVAILABLE')
+
+    def fallback(url, domains):
+        seen.append(url)
+        assert 'edu.cn' in domains
+        return {
+            'url': url, 'title': '天津大学计算机学院夏令营通知',
+            'text': '天津大学计算机学院夏令营。提交报名材料时请核对通知中的申请条件。',
+        }
+
+    setup_search(monkeypatch, hits, browser)
+    monkeypatch.setattr(official, 'direct_read', fallback)
+    found = await official.search_official('owner', '天津大学 计算机学院 夏令营')
+    assert set(seen) == {ROOT + '/one.html', ROOT + '/details.pdf'}
+    assert [item['retrieval_method'] for item in found] == ['official_reader', 'official_reader']
+
+    setup_search(monkeypatch, hits[1:2] + hits[:1], browser)
+    monkeypatch.setattr(official, 'direct_read', lambda url, domains: {
+        'url': url, 'title': '天津大学计算机学院夏令营通知',
+        'text': '天津大学经管学院春季运动会。与目标无关的校内声明。',
+    })
+    with pytest.raises(WebError) as error:
+        await official.search_official('owner', '天津大学 计算机学院 夏令营')
+    assert error.value.code == 'OFFICIAL_CONTENT_UNAVAILABLE'
+
+
+@pytest.mark.asyncio
+async def test_direct_official_url_needs_no_search_key_and_honors_question(monkeypatch):
+    detail = ROOT + '/info/1030/188345665775456809121213145167458463454848655554322231948494.html'
+    title = '天津大学计算机学院夏令营通知'
+
+    async def browser(url):
+        assert url == detail
+        return {
+            'url': url, 'title': title,
+            'text': title + '\n请在指定截止日期前提交申请，报名材料以学院网页公布清单为准。',
+        }
+
+    def no_search_key():
+        raise AssertionError('Direct URL must not request a search key')
+
+    setup_search(monkeypatch, [], browser)
+    monkeypatch.setattr(official.NativeSettings, 'from_env', no_search_key)
+    result = await official.search_official('owner', detail)
+    assert result[0]['url'] == detail
+    assert title not in result[0]['match_text']
+    assert await official.search_official('owner', f'{detail} 查天津大学计算机学院夏令营通知') == result
+    assert await official.search_official('owner', f'{detail} 查天津大学软件学院夏令营通知') == []
+    with pytest.raises(WebError) as error:
+        await official.search_official('owner', 'https://www.gov.cn/notice.html')
+    assert error.value.code == 'OFFICIAL_URL_REQUIRED'
+
+
+@pytest.mark.asyncio
+async def test_issuer_school_can_be_evidenced_after_article_intro(monkeypatch):
+    root = 'https://me.sjtu.edu.cn/YanJS/'
+    good = root + 'mainnotice/7569.html'
+    name = '机械与动力工程学院2026年接收推荐免试研究生预推免办法'
+    hits = [
+        {'title': name, 'url': root + 'search/keyword/p2.html'},
+        {'title': name, 'url': root + 'mainnotice/p2.html'},
+        {'title': '某乙大学转载：上海交通大学' + name, 'url': root + '7896.html'},
+        {'title': '上海交通大学' + name, 'url': 'https://www.other.edu.cn/7569.html'},
+        {'title': name, 'url': good},
+    ]
+    visits = []
+
+    async def browser(url):
+        visits.append(url)
+        return {
+            'url': url, 'title': name,
+            'text': '项目简介。' * 300 + '\n报名请查阅上海交通大学推免网报系统（https://ga.sjtu.edu.cn/apply）。'
+                    '\n机械与动力工程学院研究生教务办',
+        }
+
+    setup_search(monkeypatch, hits, browser)
+    records = await official.search_official('owner', '2026年上海交通大学的机械与动力工程学院预推免')
+    assert visits == [good]
+    assert [record['url'] for record in records] == [good]
+    assert '推免网报系统' in records[0]['excerpt']
+
+
+@pytest.mark.asyncio
+async def test_unknown_school_uses_issuer_metadata_and_error_text_is_unavailable(monkeypatch):
+    name = '某甲大学计算机学院2027年夏令营办法'
+    good = 'https://dept.a.edu.cn/7569.html'
+    unproven = 'https://dept.b.edu.cn/7569.html'
+    error = 'https://dept.c.edu.cn/7569.html'
+    copyright = 'https://dept.d.edu.cn/7569.html'
+    hits = [{'title': name, 'url': url} for url in (good, unproven, copyright)]
+
+    async def browser(url):
+        return {
+            'url': url,
+            'title': '404 Not Found' if url == error else name,
+            'text': '本院发布夏令营消息，报名时应按照通知中给出的要求提交材料。'
+                    '某甲大学招生官网（https://dept.b.edu.cn/apply）。',
+            'publisher_text': '主办单位：某甲大学' if url == copyright else '友情链接：某甲大学计算机学院',
+            'site_name': '某甲大学计算机学院' if url == good else '',
+        }
+
+    setup_search(monkeypatch, hits, browser)
+    monkeypatch.setattr(official, 'direct_read', lambda _url, _domains: {
+        'title': '404 Not Found', 'text': '测试错误内容', 'url': error,
+    })
+    records = await official.search_official('owner', '某甲大学计算机学院夏令营')
+    assert [record['url'] for record in records] == [good, copyright]
+    setup_search(monkeypatch, [{'title': name, 'url': error}], browser)
+    with pytest.raises(WebError) as blocked:
+        await official.search_official('owner', '某甲大学计算机学院夏令营')
+    assert blocked.value.code == 'OFFICIAL_CONTENT_UNAVAILABLE'
+
+
+@pytest.mark.asyncio
+async def test_contact_table_mention_cannot_attribute_notice_to_target_department(monkeypatch):
+    organizer = 'https://cs.tju.edu.cn/notice/department.htm'
+    wrong = 'https://yzb.tju.edu.cn/notice/other.htm'
+    hits = [
+        {'title': '天津大学2026夏令营通知', 'url': wrong},
+        {'title': '天津大学2026夏令营通知', 'url': organizer},
+    ]
+
+    async def browser(url):
+        if url == wrong:
+            return {
+                'url': url, 'title': '天津大学研究生招生网',
+                'text': '为做好2026级招生工作，特协助北京中关村学院举办2026级夏令营。'
+                        '\n各学院招生管理工作人员联系方式\n智能与计算学部\n022-00000000',
+            }
+        return {
+            'url': url, 'title': '天津大学研究生招生网',
+            'text': '本次夏令营须通过学校系统填写报名申请及提交所需的各项材料。',
+            'article_heading': '天津大学智能与计算学部2026年夏令营通知',
+        }
+
+    setup_search(monkeypatch, hits, browser)
+    records = await official.search_official('owner', '天津大学 智能与计算学部 2026 夏令营')
+    assert [record['url'] for record in records] == [organizer]
+    assert '智能与计算学部' in records[0]['title']
