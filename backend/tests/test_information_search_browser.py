@@ -3,6 +3,15 @@ import pytest
 from baoyan.modules.information_search import browser
 
 
+def test_managed_browser_cache_takes_precedence_over_system_install(monkeypatch):
+    monkeypatch.delenv('BAOYAN_CHROMIUM_EXECUTABLE', raising=False)
+    monkeypatch.setenv('PLAYWRIGHT_BROWSERS_PATH', '/srv/service/browser')
+    monkeypatch.setattr(browser.shutil, 'which', lambda _: '/usr/bin/chromium')
+    assert browser.browser_executable() is None
+    monkeypatch.setenv('BAOYAN_CHROMIUM_EXECUTABLE', '/custom/chrome')
+    assert browser.browser_executable() == '/custom/chrome'
+
+
 def test_soft_error_pages_do_not_supply_admissions_evidence():
     assert browser.is_unavailable_page('页面不存在 - 大学研究生院', '招生通知')
     assert browser.is_unavailable_page('招生通知', '请完成人机验证后查看该通知')

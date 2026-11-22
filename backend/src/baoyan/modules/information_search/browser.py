@@ -30,6 +30,8 @@ def browser_executable():
     configured = os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE')
     if configured:
         return configured
+    if os.environ.get('PLAYWRIGHT_BROWSERS_PATH'):
+        return None  # Use the release-matched browser prepared for this service.
     for candidate in ('chromium', 'chromium-browser', 'google-chrome', 'msedge'):
         if path := shutil.which(candidate):
             return path
@@ -51,7 +53,8 @@ async def read_in_browser(url):
     try:
         async with asyncio.timeout(22), async_playwright() as playwright:
             browser = await playwright.chromium.launch(
-                executable_path=browser_executable(), chromium_sandbox=True, timeout=6000,
+                executable_path=browser_executable() or playwright.chromium.executable_path,
+                chromium_sandbox=True, timeout=6000,
                 args=['--host-resolver-rules=MAP * ~NOTFOUND', '--disable-background-networking'],
             )
             try:

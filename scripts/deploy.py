@@ -326,18 +326,26 @@ def configure_xhs_credentials(state, config_dir):
 
 
 def prepare_official_browser():
-    """Install the release-matched headless shell and verify the service can use it."""
+    """Install the release-matched Chromium and verify access as the service user."""
     root_only()
     python = ROOT / 'current/backend/.venv/bin/python'
     if not python.is_file():
         raise ValueError('Deploy the workbench before preparing its browser')
     cache = ROOT / 'tools/official-browser'
     env = {**os.environ, 'PLAYWRIGHT_BROWSERS_PATH': str(cache), 'DEBIAN_FRONTEND': 'noninteractive'}
-    run([python, '-m', 'playwright', 'install', '--with-deps', '--only-shell', 'chromium'], env=env)
+    previous_mask = os.umask(0o022)
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+        run([python, '-m', 'playwright', 'install', '--with-deps', '--no-shell', 'chromium'], env=env)
+        # Repair root-only files from an earlier setup; only the installer may write here.
+        run(['chmod', '-R', 'u=rwX,go=rX', cache])
+    finally:
+        os.umask(previous_mask)
     smoke = """from playwright.sync_api import sync_playwright
 from baoyan.modules.information_search.browser import browser_executable
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=browser_executable(), chromium_sandbox=True)
+    browser = p.chromium.launch(executable_path=browser_executable() or p.chromium.executable_path,
+                                chromium_sandbox=True)
     page = browser.new_page()
     page.set_content('<main id="result"></main><script>result.textContent="ready"</script>')
     assert page.locator('main').inner_text() == 'ready'
