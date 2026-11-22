@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import contextmanager
 
 import httpx2
@@ -95,6 +96,13 @@ def test_wechat_discovery_checks_publisher_and_retains_unreadable_candidates(web
     assert latest[same_account_unlinked_url]['bucket'] == 'university'
     assert latest[same_account_unlinked_url]['evidence_url'] == 'https://admissions.example.edu.cn/wechat'
     assert latest[official_url]['bucket'] == 'unverified'
+
+    # The same proof page can identify multiple accounts, so it alone cannot
+    # establish that an unlinked article belongs to the specific account followed.
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{"campus001":"' + school_url + '"}')
+    follow = asyncio.run(wechat_search.search_wechat('某校 夏令营', campus_alias='tju_yz'))
+    assert official_url in {hit.url for hit in follow.items}
+    assert same_account_unlinked_url not in {hit.url for hit in follow.items}
 
 
 def test_wechat_search_requires_auth_and_surfaces_provider_error(web, monkeypatch):

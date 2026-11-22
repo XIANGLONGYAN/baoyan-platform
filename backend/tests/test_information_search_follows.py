@@ -1,10 +1,13 @@
 """Exercise opt-in, provider bounds, and recovery without making paid requests."""
 
+from contextlib import closing
 from datetime import datetime
+import sqlite3
 
 from fastapi import FastAPI, Header
 from fastapi.testclient import TestClient
 
+from baoyan.accounts import AccountSettings, can_run_background_job
 from baoyan.jobs import build_queue
 from baoyan.modules.information_search.follow_api import create_router
 from baoyan.modules.information_search.follow_runner import run_due
@@ -12,6 +15,7 @@ from baoyan.modules.information_search.follows import INTERVAL_SECONDS, LEASE_SE
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web_sources import WebError
+from test_web import web
 
 
 def test_follow_routes_are_opt_in_and_owned(tmp_path):
@@ -87,7 +91,7 @@ def test_wechat_only_saves_matching_verified_publisher_and_pauses(tmp_path, monk
         ])
 
     monkeypatch.setattr('baoyan.modules.information_search.follow_runner.search_wechat', search_wechat)
-    run_due(store, xhs_enabled=True, clock=lambda: 100)
+    run_due(store, xhs_enabled=True, clock=lambda: 100, owner_active=lambda _: True)
     follow, = store.list('alice')
     assert follow['enabled'] == 0 and follow['error'] == 'VERIFICATION_REQUIRED'
     evidence, = follow['evidence']
@@ -114,11 +118,11 @@ def test_xhs_requires_all_mentor_identity_fields_and_honors_quota(tmp_path, monk
         raise WebError('UPSTREAM_RATE_LIMITED')
 
     monkeypatch.setattr('baoyan.modules.information_search.follow_runner.search_xhs', search_xhs)
-    run_due(store, xhs_enabled=True, clock=lambda: 100)
+    run_due(store, xhs_enabled=True, clock=lambda: 100, owner_active=lambda _: True)
     evidence, = store.list('alice')[0]['evidence']
     assert evidence['title'] == '有效'
     monkeypatch.setattr('baoyan.modules.information_search.follow_runner.search_xhs', quota)
-    run_due(store, xhs_enabled=True, clock=lambda: 100 + INTERVAL_SECONDS)
+    run_due(store, xhs_enabled=True, clock=lambda: 100 + INTERVAL_SECONDS, owner_active=lambda _: True)
     assert store.list('alice')[0]['error'] == 'UPSTREAM_RATE_LIMITED'
     assert store.list('alice')[0]['enabled'] == 0
 
@@ -127,3 +131,45 @@ def test_scheduler_registers_real_huey_periodic_task(tmp_path):
     huey, _ = build_queue(Settings(data_dir=tmp_path, api_key='x' * 32))
     names = [task.name for task in huey.read_periodic(datetime(2026, 11, 22, 10, 7))]
     assert 'baoyan.information_search.follows' in names
+
+
+def test_disabled_or_missing_account_cannot_make_external_follow_request(web, tmp_path, monkeypatch):
+    _, _, _, _, account_dir, user = web
+    settings = AccountSettings(account_dir)
+    real_owner = user['id']
+    missing_owner = '687d3684-0e1d-4af7-90cc-8610efb4d453'
+    store = Store(tmp_path / 'follows.db')
+    now = 100
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: now)
+    assert can_run_background_job(real_owner, settings)
+    with closing(sqlite3.connect(settings.database)) as db, db:
+        db.execute('UPDATE "user" SET is_active=0 WHERE id=?', (real_owner,))
+
+    async def never_called(*args, **kwargs):
+        raise AssertionError('Inactive or missing accounts must not call external sources')
+
+    monkeypatch.setattr('baoyan.modules.information_search.follow_runner.collect', never_called)
+    for owner in (real_owner, missing_owner):
+        identifier = store.add(owner, 'wechat', 'tju_yz', 'TJU', {'account': 'tju_yz'})
+        store.toggle(owner, identifier, True)
+        run_due(store, xhs_enabled=True, clock=lambda: now,
+                owner_active=lambda account: can_run_background_job(account, settings))
+        follow, = store.list(owner)
+        assert not follow['enabled'] and follow['error'] == 'FOLLOW_OWNER_INACTIVE'
+
+
+def test_disabling_account_during_request_discards_evidence(tmp_path, monkeypatch):
+    store = Store(tmp_path / 'follows.db')
+    identifier = store.add('alice', 'wechat', 'tju_yz', 'TJU', {'account': 'tju_yz'})
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
+    store.toggle('alice', identifier, True)
+    eligibility = iter((True, False))
+
+    async def collect(*args, **kwargs):
+        return [('source', '标题', 'https://mp.weixin.qq.com/s/example', '摘录')], None
+
+    monkeypatch.setattr('baoyan.modules.information_search.follow_runner.collect', collect)
+    run_due(store, xhs_enabled=True, clock=lambda: 100, owner_active=lambda _: next(eligibility))
+    row, = store.list('alice')
+    assert not row['enabled'] and row['error'] == 'FOLLOW_OWNER_INACTIVE'
+    assert row['evidence'] == []
