@@ -2,7 +2,7 @@ import NoticeImport from "./NoticeImport";
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bell, ClipboardList, Plus, Save } from 'lucide-react';
+import { Bell, Plus, Save } from 'lucide-react';
 import { safeExternalUrl } from '../../shared/format';
 import { useAuth } from '../accounts/AuthProvider';
 import { getIntake } from '../profile-intake/api';
@@ -16,13 +16,33 @@ function TimeInput({ label, value, onChange }: { label: string; value?: string |
   return <label>{label}<input name={label} type="datetime-local" value={api.localDate(value)} onChange={event => onChange(event.target.value ? event.target.value + '+08:00' : null)} /></label>;
 }
 
+function nearestMilestone(data: api.Data, now: number) {
+  if (data.archived || data.stage === 'withdrawn' || data.stage === 'rejected') return;
+  const milestones = [
+    { title: '申请截止', at: ['planning', 'preparing'].includes(data.stage || 'planning') ? data.deadline : null },
+    { title: '面试', at: data.interview_at },
+    { title: '联系跟进', at: data.follow_up_at },
+    { title: 'Offer 确认', at: data.offer?.decision === 'pending' ? data.offer.confirm_by : null },
+  ];
+  return milestones.filter((event): event is {title:string; at:string} => !!event.at && Date.parse(event.at) >= now)
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+}
+
 function ReminderList() {
+  const [expanded, setExpanded] = useState(false);
   const [days, setDays] = useState(14), [showDismissed, setShowDismissed] = useState(false);
   const cache = useQueryClient();
   const query = useQuery({ queryKey: ['application-reminders', days, showDismissed], queryFn: () => api.reminders(days, showDismissed), refetchInterval: 60000 });
   const mutation = useMutation({ mutationFn: (item: api.Reminder) => api.dismiss(item.id, item.dismissed), onSuccess: () => { void cache.invalidateQueries({ queryKey: ['application-reminders'] }); } });
-  return <section className="application-reminders"><div className="application-section-heading"><h2><Bell size={18} aria-hidden="true" />接下来别错过</h2><div className="application-inline"><label>提醒范围<select name="horizon" value={days} onChange={e => setDays(Number(e.target.value))}>{[7, 14, 30, 90].map(n => <option key={n} value={n}>未来{n}天及逾期</option>)}</select></label><label className="application-check"><input type="checkbox" checked={showDismissed} onChange={e => setShowDismissed(e.target.checked)} />显示已知晓</label></div></div><p className="application-muted">时间来自本人填写，均按北京时间展示。提醒显示在工作台内。</p>
-    {query.isPending ? <p role="status">正在读取提醒…</p> : query.isError ? <p role="alert">{api.message(query.error)}</p> : query.data.items.length ? <ul>{query.data.items.map(item => <li key={item.id} data-level={item.level} data-dismissed={item.dismissed}><div><Link to={`?project=${item.project_id}`}>{item.title}</Link><span>{api.reminderKinds[item.kind]} · {api.date(item.due_at)}</span></div><span className="application-due">{item.level === 'overdue' ? '已逾期' : item.level === 'today' ? '今天' : '即将到来'}</span><button className="text-link" type="button" disabled={mutation.isPending} onClick={() => mutation.mutate(item)}>{item.dismissed ? '恢复提醒' : '知道了'}</button></li>)}</ul> : <p className="application-muted">这个范围内没有待处理的提醒。为项目填写截止、面试或跟进时间后，会在这里显示。</p>}{mutation.isError && <p role="alert" className="application-error">{api.message(mutation.error)}</p>}</section>;
+  const items = query.data?.items || [];
+  const visible = expanded ? items : items.slice(0, 1);
+  return <section className="application-reminders">
+    <div className="application-section-heading"><h2><Bell size={17} aria-hidden="true"/>近期提醒</h2>
+      <button type="button" className="text-link" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? '收起' : '查看全部提醒'}</button></div>
+    {expanded && <div className="application-inline"><label>提醒范围<select name="horizon" value={days} onChange={e => setDays(Number(e.target.value))}>{[7, 14, 30, 90].map(n => <option key={n} value={n}>未来{n}天及逾期</option>)}</select></label><label className="application-check"><input type="checkbox" checked={showDismissed} onChange={e => setShowDismissed(e.target.checked)} />显示已知晓</label></div>}
+    {query.isPending ? <p role="status">正在读取提醒…</p> : query.isError ? <p role="alert">{api.message(query.error)}</p> : visible.length ? <ul>{visible.map(item => <li key={item.id} data-level={item.level} data-dismissed={item.dismissed}><div><Link to={`?project=${item.project_id}`}>{item.title}</Link><span>{api.reminderKinds[item.kind]} · {api.date(item.due_at)}</span></div><span className="application-due">{item.level === 'overdue' ? '已逾期' : item.level === 'today' ? '今天' : '即将到来'}</span><button className="text-link" type="button" disabled={mutation.isPending} onClick={() => mutation.mutate(item)}>{item.dismissed ? '恢复提醒' : '知道了'}</button></li>)}</ul> : <p className="application-muted">暂无近期提醒</p>}
+    {mutation.isError && <p role="alert">{api.message(mutation.error)}</p>}
+  </section>;
 }
 
 function CompareView({ ids }: { ids: string[] }) {
@@ -46,7 +66,7 @@ function Editor({ record, onSaved }: { record: api.Project | null; onSaved: (rec
   const key = `baoyan.application-draft.${auth.user?.id}.${record?.id || 'new'}`;
   const loaded = useRef<{ revision: number; data: api.Data; cached: boolean } | null>(null);
   if (!loaded.current) {
-    let initial = { revision: record?.revision || 0, data: record?.data || api.blank(), cached: false };
+    let initial = { revision: record?.revision || 0, data: record?.data || { ...api.blank(), cycle: '' }, cached: false };
     try {
       const draft = JSON.parse(sessionStorage.getItem(key) || 'null');
       if (draft && typeof draft.revision === 'number' && typeof draft.data?.school === 'string' && Array.isArray(draft.data.checklist) && Array.isArray(draft.data.contacts)) initial = { ...draft, cached: true };
@@ -54,11 +74,12 @@ function Editor({ record, onSaved }: { record: api.Project | null; onSaved: (rec
     loaded.current = initial;
   }
   const [data, setData] = useState<api.Data>(loaded.current.data), [dirty, setDirty] = useState(loaded.current.cached);
+  const [entryMode, setEntryMode] = useState<'notice' | 'manual'>(loaded.current.cached ? 'manual' : 'notice');
   const [notice, setNotice] = useState(''), [before, setBefore] = useState<number>();
   const baseRevision = loaded.current.revision;
   const pending = useRef<{ signature: string; id: string } | null>(null);
-  const documents = useQuery({ queryKey: ['materials'], queryFn: materials });
-  const profiles = useQuery({ queryKey: ['profile-intake'], queryFn: ({ signal }) => getIntake(signal) });
+  const documents = useQuery({ queryKey: ['materials'], queryFn: materials, enabled: !!record });
+  const profiles = useQuery({ queryKey: ['profile-intake'], queryFn: ({ signal }) => getIntake(signal), enabled: !!record });
   const history = useQuery({ queryKey: ['application-versions', record?.id, before], queryFn: () => api.versions(record!.id, before), enabled: !!record });
   useEffect(() => { try { if (dirty) sessionStorage.setItem(key, JSON.stringify({ revision: baseRevision, data })); else sessionStorage.removeItem(key); } catch { /* In-memory editing still works. */ } }, [key, dirty, data, baseRevision]);
   const update = (patch: Partial<api.Data>) => { setData(old => ({ ...old, ...patch })); setDirty(true); setNotice(''); };
@@ -72,6 +93,37 @@ function Editor({ record, onSaved }: { record: api.Project | null; onSaved: (rec
   const setItem = (id: string, patch: Partial<api.Item>) => update({ checklist: items.map(item => item.id === id ? { ...item, ...patch } : item) });
   const setContact = (id: string, patch: Partial<api.Contact>) => update({ contacts: contacts.map(item => item.id === id ? { ...item, ...patch } : item) });
   const setOffer = (patch: Partial<api.Offer>) => update({ offer: { ...api.offerBlank(), ...data.offer, ...patch } });
+  if (!record) return (
+    <form className="application-editor application-create" autoComplete="off" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
+      <h1>添加申请</h1>
+      <fieldset disabled={save.isPending}>
+        <div className="entry-modes" role="group" aria-label="填写方式">
+          <button type="button" aria-pressed={entryMode === 'notice'} onClick={() => setEntryMode('notice')}>从通知或邮件填写</button>
+          <button type="button" aria-pressed={entryMode === 'manual'} onClick={() => setEntryMode('manual')}>手动填写</button>
+        </div>
+        <div hidden={entryMode !== 'notice'}>
+          <NoticeImport inline data={data} apply={patch => { update(patch); setEntryMode('manual'); setNotice('已填入所选字段，请核对后保存。'); }} />
+        </div>
+        {notice && <p role="status" className="application-notice">{notice}</p>}
+        <div className="application-fields">
+          <label>学校（必填）<input required name="school" maxLength={160} value={data.school} onChange={e => update({school:e.target.value})}/></label>
+          <label>项目或方向<input name="program" maxLength={160} value={data.program || ''} onChange={e => update({program:e.target.value})}/></label>
+          <TimeInput label="申请截止时间" value={data.deadline} onChange={deadline => update({deadline})}/>
+          <TimeInput label="面试时间" value={data.interview_at} onChange={interview_at => update({interview_at})}/>
+        </div>
+        <details className="create-extra"><summary>院系与申请轮次{(data.department || data.cycle) && ` · ${[data.department,data.cycle].filter(Boolean).join(' · ')}`}</summary>
+          <div className="application-fields">
+            <label>院系<input name="department" maxLength={160} value={data.department || ''} onChange={e => update({department:e.target.value})}/></label>
+            <label>申请轮次<select name="cycle" value={data.cycle || ''} onChange={e => update({cycle:e.target.value})}>
+              {['', '夏令营', '预推免', '九月推免', '其他'].map(c => <option key={c} value={c}>{c || '暂未确定'}</option>)}
+            </select></label>
+          </div></details>
+        <p className="application-muted">时间按北京时间填写。只填学校即可保存，材料、联系记录和 Offer 可稍后补充。</p>
+      </fieldset>
+      {save.isError && <p role="alert" className="application-error">{api.message(save.error)}</p>}
+      <div className="application-editor-footer"><button className="button button--primary" disabled={save.isPending}>{save.isPending ? '正在保存…' : '保存申请'}</button><Link to="/applications">返回列表</Link></div>
+    </form>
+  );
   return <form autoComplete="off" className="application-editor" onSubmit={event => { event.preventDefault(); save.mutate(); }}><div className="application-section-heading"><div><h2>{record ? '更新这份申请' : '添加一份申请'}</h2><p className="application-muted">{record ? `当前服务器v${record.revision} · 本次编辑基于v${baseRevision}` : '保存后可继续更新和回看历史'}{dirty ? ' · 有未保存修改' : ''}</p></div><button className="button button--primary" type="submit" disabled={save.isPending || restore.isPending}><Save size={15} aria-hidden="true" />{save.isPending ? '正在保存…' : '保存项目'}</button></div>
     <p className="application-muted">未保存的编辑暂存在当前浏览器标签页，正式记录请点击保存。</p>{notice && <p className="application-notice" role="status">{notice}</p>}{baseRevision !== record?.revision && !!record && <p className="application-error">服务器版本已更新，当前草稿仍保留。请先备份，再重新读取最新记录。</p>}{save.isError && <p className="application-error" role="alert">{api.message(save.error)}</p>}
     <fieldset disabled={save.isPending || restore.isPending}><legend>项目与进度</legend><NoticeImport data={data} apply={update}/><div className="application-fields"><label>学校<input name="school" value={data.school} maxLength={160} required autoComplete="off" onChange={e => update({ school: e.target.value })} placeholder="例如：某大学…" /></label><label>院系<input name="department" value={data.department || ''} maxLength={160} autoComplete="off" onChange={e => update({ department: e.target.value })} /></label><label>项目或方向<input name="program" value={data.program || ''} maxLength={160} autoComplete="off" onChange={e => update({ program: e.target.value })} /></label><label>申请轮次<select name="cycle" value={data.cycle || ''} onChange={e => update({ cycle: e.target.value })}>{['', '夏令营', '预推免', '九月推免', '其他'].map(n => <option key={n} value={n}>{n || '暂未确定'}</option>)}</select></label><label>当前进度<select name="stage" value={data.stage || 'planning'} onChange={e => update({ stage: e.target.value as api.Data['stage'] })}>{Object.entries(api.stages).map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select></label><label>关联画像（可选）<select name="profile-version" value={data.profile_revision || ''} onChange={e => update({ profile_revision: Number(e.target.value) || null })}><option value="">不关联画像</option>{profiles.data?.revisions.map(p => <option key={p.profile_revision} value={p.profile_revision}>画像 v{p.profile_revision}</option>)}</select></label></div></fieldset>
@@ -100,7 +152,23 @@ export default function ApplicationsPage() {
   const choose = (id: string) => { setNotice(''); const next = new URLSearchParams(params); next.set('project', id); next.delete('view'); setParams(next); };
   const toggle = (id: string) => { const next = new URLSearchParams(params); next.set('offers', (ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id].slice(0, 6)).join(',')); setParams(next); };
   const saved = (item: api.Project, source: string) => { cache.setQueryData(['application', item.id], item); if (selectedRef.current === source) choose(item.id); setNotice(`已保存：${item.data.school}（v${item.revision}）`); void cache.invalidateQueries({ queryKey: ['applications'] }); void cache.invalidateQueries({ queryKey: ['application-reminders'] }); void cache.invalidateQueries({ queryKey: ['application-compare'] }); };
-  return <div className="applications-page"><div className="welcome-heading"><div><h1>申请工作台</h1></div><button type="button" className="button button--primary" onClick={() => choose('new')}><Plus size={16} aria-hidden="true" />添加申请</button></div><nav className="application-project-tabs" aria-label="申请模块功能"><Link to="/applications">申请项目</Link><Link to="?view=tasks">全部待办</Link><Link to="/calendar">申请日历</Link></nav><PersonalExport /><ReminderList />{notice && <p className="application-notice" role="status">{notice}</p>}<div className="application-layout"><aside className="application-library"><h2>我的申请</h2><label>项目排序<select value={order} onChange={e => { const next = new URLSearchParams(params); next.set("order", e.target.value); setParams(next); setOffset(0); }}><option value="recent">最近添加</option><option value="priority">优先级在前</option><option value="manual">自定顺序</option></select></label><label>范围<select name="scope" value={scope} onChange={e => { setScope(e.target.value); setOffset(0); }}><option value="active">未归档</option><option value="archived">已归档</option><option value="all">全部记录</option></select></label><label>查找项目<input name="query" type="search" value={query} maxLength={160} autoComplete="off" placeholder="学校、院系或项目…" onChange={e => { setQuery(e.target.value); setOffset(0); }} /></label><p className="application-muted">勾选已有Offer的项目，可并列对比（最多6份）。</p><Link className="button button--secondary" to={`?view=compare&offers=${ids.join(',')}`}>对比已选Offer（{ids.length}）</Link>
-    {list.isPending ? <p role="status">正在读取申请…</p> : list.isError ? <div role="alert"><p>{api.message(list.error)}</p><button className="text-link" type="button" onClick={() => list.refetch()}>重新读取</button></div> : <><ul>{list.data.items.map(item => <li key={item.id}><Link to={`?project=${item.id}&offers=${ids.join(',')}`} aria-current={selected === item.id && !compareMode ? 'page' : undefined}><strong>{item.data.school}</strong><span>{[item.data.department, item.data.program].filter(Boolean).join(' · ') || item.data.cycle}</span><span>{api.stages[item.data.stage || 'planning']} · {(item.data.checklist || []).filter(i => i.done).length}/{item.data.checklist?.length || 0} 项材料</span></Link>{item.data.offer && <label className="application-check"><input type="checkbox" aria-label={`选择${item.data.school}进行对比`} checked={ids.includes(item.id)} disabled={!ids.includes(item.id) && ids.length >= 6} onChange={() => toggle(item.id)} />加入对比</label>}</li>)}</ul>{!list.data.total && <p className="application-muted">这里还没有项目，可以从“添加申请”开始。</p>}<div className="application-pagination"><button className="text-link" type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 30))}>上一页</button><span>{list.data.total} 份 · 第 {Math.floor(offset / 30) + 1} 页</span><button className="text-link" type="button" disabled={offset + 30 >= list.data.total} onClick={() => setOffset(offset + 30)}>下一页</button></div></>}
-    </aside><section className="application-main" ref={mainRef} tabIndex={-1} aria-label="申请详情">{compareMode ? <CompareView ids={ids} /> : selected === 'new' ? <Editor key="new" record={null} onSaved={item => saved(item, 'new')} /> : !selected && params.get("view") === "tasks" ? <TasksPanel key="all-tasks" /> : !selected ? <div className="application-empty"><ClipboardList size={36} aria-hidden="true" /><h2>先把一个目标记下来</h2><p>选择左侧已有项目，或新建一份申请。截止日、材料清单和联系记录会随项目一起保存。</p><button type="button" className="button button--primary" onClick={() => choose('new')}>添加第一份申请</button></div> : current.isPending ? <p role="status">正在读取项目…</p> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="text-link" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><nav className="application-project-tabs" aria-label="项目功能"><Link to={`?project=${current.data.id}`} aria-current={!params.get("view") ? "page" : undefined}>编辑项目</Link><Link to={`?project=${current.data.id}&view=check&revision=${current.data.revision}`} aria-current={params.get("view") === "check" ? "page" : undefined}>提交前检查</Link><Link to={`?project=${current.data.id}&view=organize`} aria-current={params.get("view") === "organize" ? "page" : undefined}>排序与理由</Link><Link to={`?project=${current.data.id}&view=tasks`} aria-current={params.get("view") === "tasks" ? "page" : undefined}>项目待办</Link><Link to={`?project=${current.data.id}&view=progress`} aria-current={params.get("view") === "progress" ? "page" : undefined}>联系依据与结果</Link></nav>{params.get("view") === "organize" ? <PreferencePanel key={current.data.id} record={current.data} /> : params.get("view") === "tasks" ? <TasksPanel key={current.data.id} projectId={current.data.id} /> : params.get("view") === "progress" ? <EventsPanel key={current.data.id} record={current.data} /> : params.get("view") === "check" ? <ReadinessPanel key={`${current.data.id}:${params.get("revision")}`} record={current.data} /> : <><div className="application-read-latest"><button className="text-link" type="button" onClick={() => current.refetch()}>读取最新记录</button></div><Editor key={`${current.data.id}:${current.data.revision}`} record={current.data} onSaved={item => saved(item, current.data!.id)} /></>}</>}</section></div></div>;
+  const now = Date.now();
+  const page = list.data;
+  // Keep selection available when other offers may be on another page or hidden by a filter.
+  const showOfferSelection = ids.length > 0 || !!page && (page.total > page.items.length ||
+    page.items.filter(item => item.data.offer).length >= 2 || !!query || scope === 'archived');
+  const listOnly = !selected && !compareMode && params.get('view') !== 'tasks';
+  if (selected === 'new') return <div className="applications-page create-page"><Editor record={null} onSaved={item => saved(item, 'new')}/></div>;
+  return <div className="applications-page">
+    <div className="welcome-heading"><h1>我的申请</h1><div className="application-inline">
+      <Link to="?view=tasks">全部待办</Link><button type="button" className="button button--primary" onClick={() => choose('new')}><Plus size={16}/>添加申请</button>
+    </div></div>
+    {listOnly && <ReminderList/>}
+    {notice && <p role="status">{notice}</p>}
+    <div className={listOnly ? 'application-overview' : 'application-layout'}><aside className="application-library">
+    <details className="list-filters"><summary>筛选与排序</summary><label>项目排序<select value={order} onChange={e => { const next = new URLSearchParams(params); next.set("order", e.target.value); setParams(next); setOffset(0); }}><option value="recent">最近添加</option><option value="priority">优先级在前</option><option value="manual">自定顺序</option></select></label><label>范围<select name="scope" value={scope} onChange={e => { setScope(e.target.value); setOffset(0); }}><option value="active">未归档</option><option value="archived">已归档</option><option value="all">全部记录</option></select></label><label>查找项目<input name="query" type="search" value={query} maxLength={160} autoComplete="off" placeholder="学校、院系或项目…" onChange={e => { setQuery(e.target.value); setOffset(0); }} /></label></details>
+    {ids.length >= 2 && <Link className="button button--secondary" to={`?view=compare&offers=${ids.join(',')}`}>对比已选 Offer（{ids.length}）</Link>}
+    {list.isPending ? <p role="status">正在读取申请…</p> : list.isError ? <div role="alert"><p>{api.message(list.error)}</p><button className="text-link" type="button" onClick={() => list.refetch()}>重新读取</button></div> : <><ul>{list.data.items.map(item => { const node = nearestMilestone(item.data, now); return <li key={item.id}><Link to={`?project=${item.id}&offers=${ids.join(',')}`} aria-current={selected === item.id && !compareMode ? 'page' : undefined}><strong>{[item.data.school,item.data.department,item.data.program].filter(Boolean).join(' · ')}</strong>
+      <span>{api.stages[item.data.stage || 'planning']}</span><span>{node ? `${api.date(node.at)} · ${node.title}` : '暂无后续节点'}</span></Link>{item.data.offer && showOfferSelection && <label className="application-check"><input type="checkbox" aria-label={`选择${item.data.school}进行对比`} checked={ids.includes(item.id)} disabled={!ids.includes(item.id) && ids.length >= 6} onChange={() => toggle(item.id)} />加入对比</label>}</li>; })}</ul>{!list.data.total && <p className="application-muted">{query || scope !== 'active' ? '当前范围内没有匹配的申请。' : '还没有进行中的申请。点击「添加申请」记下第一个目标。'}</p>}{(list.data.total > 30 || offset > 0) && <div className="application-pagination"><button className="text-link" type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 30))}>上一页</button><span>{list.data.total} 份 · 第 {Math.floor(offset / 30) + 1} 页</span><button className="text-link" type="button" disabled={offset + 30 >= list.data.total} onClick={() => setOffset(offset + 30)}>下一页</button></div>}</>}
+    </aside>{!listOnly && <section className="application-main" ref={mainRef} tabIndex={-1} aria-label="申请详情">{compareMode ? <CompareView ids={ids} /> : !selected && params.get("view") === "tasks" ? <TasksPanel key="all-tasks" /> : current.isPending ? <p role="status">正在读取项目…</p> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="text-link" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><nav className="application-project-tabs" aria-label="项目功能"><Link to={`?project=${current.data.id}`} aria-current={!params.get("view") ? "page" : undefined}>编辑项目</Link><Link to={`?project=${current.data.id}&view=check&revision=${current.data.revision}`} aria-current={params.get("view") === "check" ? "page" : undefined}>提交前检查</Link><Link to={`?project=${current.data.id}&view=organize`} aria-current={params.get("view") === "organize" ? "page" : undefined}>排序与理由</Link><Link to={`?project=${current.data.id}&view=tasks`} aria-current={params.get("view") === "tasks" ? "page" : undefined}>项目待办</Link><Link to={`?project=${current.data.id}&view=progress`} aria-current={params.get("view") === "progress" ? "page" : undefined}>联系依据与结果</Link></nav>{params.get("view") === "organize" ? <PreferencePanel key={current.data.id} record={current.data} /> : params.get("view") === "tasks" ? <TasksPanel key={current.data.id} projectId={current.data.id} /> : params.get("view") === "progress" ? <EventsPanel key={current.data.id} record={current.data} /> : params.get("view") === "check" ? <ReadinessPanel key={`${current.data.id}:${params.get("revision")}`} record={current.data} /> : <><div className="application-read-latest"><button className="text-link" type="button" onClick={() => current.refetch()}>读取最新记录</button></div><Editor key={`${current.data.id}:${current.data.revision}`} record={current.data} onSaved={item => saved(item, current.data!.id)} /></>}</>}</section>}</div>{listOnly && <PersonalExport/>}</div>;
 }
