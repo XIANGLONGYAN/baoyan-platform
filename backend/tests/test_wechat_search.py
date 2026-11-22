@@ -1,0 +1,128 @@
+from contextlib import contextmanager
+
+import httpx2
+import pytest
+
+from baoyan.modules.message_sources import wechat
+from baoyan.modules.message_sources import wechat_search
+from baoyan.web_sources import WebError
+from test_information_messages import BASE
+from test_web import HEADERS, web
+
+
+def profile_field(label, value):
+    return (
+        '<div id="js_profile_qrcode"><p class="profile_meta">'
+        f'<label class="profile_meta_label">{label}</label>'
+        f'<span class="profile_meta_value">{value}</span></p></div>'
+    )
+
+
+def test_wechat_discovery_checks_publisher_and_retains_unreadable_candidates(web, monkeypatch):
+    client, *_ = web
+    host = 'mp.weixin.qq.com'
+    school_url = 'https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm'
+    official_url = 'https://mp.weixin.qq.com/s?__biz=campus001&mid=1&idx=1'
+    blocked_url = 'https://mp.weixin.qq.com/s/blocked'
+    unknown_url = 'https://mp.weixin.qq.com/s/unknown'
+    same_account_unlinked_url = 'https://mp.weixin.qq.com/s/unlinked'
+    selected_url = 'https://mp.weixin.qq.com/s/selected'
+    search_calls = []
+    article_calls = []
+
+    class FakeWeb:
+        def __init__(self, settings, *, domains=()):
+            assert domains == (host,)
+
+        async def search(self, query):
+            search_calls.append(query)
+            urls = [
+                official_url.replace('https:', 'http:'),
+                blocked_url, unknown_url, selected_url, same_account_unlinked_url,
+                'http://mp.weixin.qq.com.bad.invalid/s/should-not-fetch',
+            ]
+            return [{'url': url, 'title': '搜索标题'} for url in urls]
+
+        async def read(self, url):
+            raise AssertionError('Arbitrary website links are not publisher verification.')
+
+    @contextmanager
+    def stream(method, url, **kwargs):
+        article_calls.append(url)
+        assert url.startswith('https://mp.weixin.qq.com/')
+        assert kwargs['follow_redirects'] is False
+        request = httpx2.Request(method, url)
+        if url == blocked_url:
+            yield httpx2.Response(302, headers={'location': '/mp/wappoc_appmsgcaptcha?token=synthetic'}, request=request)
+            return
+        publisher = {selected_url: 'selected01', official_url: 'campus001', same_account_unlinked_url: 'campus001'}.get(url, '')
+        provider = f'<head><script>var biz = "{publisher}";</script></head>' if publisher else ''
+        page = provider + '<h1 id="activity-name">原文标题</h1><a id="js_name">同一个显示名</a>'
+        if url == official_url:
+            page += profile_field('微信号', 'tju_yz')
+        if url == unknown_url:
+            page += profile_field('功能介绍', '微信号 tju_yz')
+        page += '<div id="js_content">原文写有微信号：tju_yz。<script>var biz = "selected01";</script></div>'
+        yield httpx2.Response(200, content=page.encode(), request=request)
+
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["selected01"]')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
+    monkeypatch.setattr(wechat_search, 'NativeWeb', FakeWeb)
+    monkeypatch.setattr(wechat.httpx2, 'stream', stream)
+
+    response = client.post(BASE+'/wechat/search', headers=HEADERS, json={'query': '某校 夏令营'})
+    assert response.status_code == 200, response.text
+    hits = {hit['url']: hit for hit in response.json()['items']}
+    assert set(hits) == {official_url, blocked_url, unknown_url, selected_url, same_account_unlinked_url}
+    assert set(article_calls) == set(hits)
+    assert len(search_calls) == 1
+    assert hits[official_url]['bucket'] == 'university'
+    assert hits[official_url]['evidence_url'] == school_url
+    assert hits[official_url]['read_status'] == 'readable'
+    assert hits[blocked_url]['bucket'] == 'unverified'
+    assert hits[blocked_url]['read_status'] == 'verification_required'
+    assert hits[blocked_url]['evidence_url'] is None
+    assert hits[blocked_url]['excerpt'] is None
+    assert hits[unknown_url]['bucket'] == 'unverified'
+    assert hits[same_account_unlinked_url]['bucket'] == 'unverified'
+    assert hits[selected_url]['bucket'] == 'selected'
+    assert client.get(BASE+'/alerts', headers=HEADERS).json()['items'] == []
+
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{"campus001":"https://admissions.example.edu.cn/wechat"}')
+    response = client.post(BASE+'/wechat/search', headers=HEADERS, json={'query': '某校 夏令营'})
+    latest = {hit['url']: hit for hit in response.json()['items']}
+    assert latest[same_account_unlinked_url]['bucket'] == 'university'
+    assert latest[same_account_unlinked_url]['evidence_url'] == 'https://admissions.example.edu.cn/wechat'
+    assert latest[official_url]['bucket'] == 'unverified'
+
+
+def test_wechat_search_requires_auth_and_surfaces_provider_error(web, monkeypatch):
+    client, *_ = web
+
+    async def unavailable(self, query):
+        raise WebError('MODEL_QUOTA_OR_AUTH')
+
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', unavailable)
+    response = client.post(BASE+'/wechat/search', headers=HEADERS, json={'query': '北科大'})
+    assert response.status_code == 503
+    assert response.json()['detail']['code'] == 'MODEL_QUOTA_OR_AUTH'
+    assert client.post(BASE+'/wechat/search', headers=HEADERS, json={'query': '   '}).status_code == 422
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    assert client.post(BASE+'/wechat/search', headers=HEADERS, json={'query': '北科大'}).status_code == 401
+
+
+@pytest.mark.parametrize('alias', ['tju_yz', 'SJTUME-PG', 'shsmuyzb'])
+def test_wechat_publisher_requires_consistent_platform_profile(alias):
+    from bs4 import BeautifulSoup
+
+    url = 'https://mp.weixin.qq.com/s?__biz=issuer000&mid=1&idx=1'
+    head = f'''<head><script>var biz = "issuer000";
+var alias = "{alias}";</script></head>'''
+    body = '<h1 id="activity-name">原文标题</h1><div id="js_content">正文与账号无关</div>'
+    profile = profile_field('微信号', alias)
+    assert wechat.article_identity(BeautifulSoup(head + profile + body, 'html.parser'), url) == ('', 'issuer000', alias)
+    conflicting_profile = profile_field('微信号', 'different_id')
+    assert wechat.article_identity(BeautifulSoup(head + conflicting_profile + body, 'html.parser'), url) == ('', '', '')
+    assert wechat.article_identity(BeautifulSoup(head + profile + body, 'html.parser'), url.replace('issuer000', 'issuer001')) == ('', '', '')
