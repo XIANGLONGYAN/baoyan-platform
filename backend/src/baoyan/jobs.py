@@ -81,6 +81,14 @@ def build_queue(settings: Settings):
     revision.__module__ = "baoyan.modules.materials.revision.service"
     huey.revision_enqueue = huey.task(name="baoyan.material_revision.execute", retries=0)(revision)
 
+    def mentor_library(task_id: str):
+        from .modules.mentor_matching.library.recommendations import Recommendations
+        from .modules.mentor_matching.library.explanation import execute
+        execute(task_id, Recommendations(settings.data_dir / 'mentor-recommendations.sqlite3'))
+
+    mentor_library.__module__ = "baoyan.modules.mentor_matching.library.explanation"
+    huey.mentor_library_enqueue = huey.task(name="baoyan.mentor_library.execute", retries=0)(mentor_library)
+
     # Initialize storage now, avoiding a later file created with public permissions.
     huey.pending_count()
     settings.queue_database.chmod(0o600)
