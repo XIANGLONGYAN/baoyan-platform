@@ -325,6 +325,29 @@ def configure_xhs_credentials(state, config_dir):
     return token_file, env_file
 
 
+def prepare_official_browser():
+    """Install the release-matched headless shell and verify the service can use it."""
+    root_only()
+    python = ROOT / 'current/backend/.venv/bin/python'
+    if not python.is_file():
+        raise ValueError('Deploy the workbench before preparing its browser')
+    cache = ROOT / 'tools/official-browser'
+    env = {**os.environ, 'PLAYWRIGHT_BROWSERS_PATH': str(cache), 'DEBIAN_FRONTEND': 'noninteractive'}
+    run([python, '-m', 'playwright', 'install', '--with-deps', '--only-shell', 'chromium'], env=env)
+    smoke = """from playwright.sync_api import sync_playwright
+from baoyan.modules.information_search.browser import browser_executable
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=browser_executable(), chromium_sandbox=True)
+    page = browser.new_page()
+    page.set_content('<main id="result"></main><script>result.textContent="ready"</script>')
+    assert page.locator('main').inner_text() == 'ready'
+    browser.close()
+"""
+    run(['runuser', '-u', 'yanluai', '--', 'env', f'PLAYWRIGHT_BROWSERS_PATH={cache}',
+         python, '-c', smoke])
+    print(json.dumps({'official_browser': 'ready'}))
+
+
 def prepare_xhs():
     """Install the pinned private connector without enabling public collection."""
     root_only()
@@ -582,6 +605,7 @@ def main():
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
     commands.add_parser('prepare-xhs')
+    commands.add_parser('prepare-official-browser')
     commands.add_parser('prepare-codex')
     profile_ai = commands.add_parser('configure-profile-ai')
     profile_ai.add_argument('--file', type=Path, required=True)
@@ -597,6 +621,8 @@ def main():
         print(json.dumps({'backup': str(backup())}))
     elif args.command == 'prepare-xhs':
         prepare_xhs()
+    elif args.command == 'prepare-official-browser':
+        prepare_official_browser()
     elif args.command == 'prepare-codex':
         prepare_codex()
     elif args.command == 'configure-profile-ai':

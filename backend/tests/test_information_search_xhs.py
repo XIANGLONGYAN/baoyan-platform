@@ -1,0 +1,188 @@
+import asyncio
+
+import pytest
+
+from baoyan.modules.information_search import xhs
+from baoyan.modules.information_search.api import Mentor, build_block
+
+
+def success(**data):
+    return {'ok': True, 'data': data}
+
+
+def failed(code):
+    return {'ok': False, 'error': {'code': code}}
+
+
+def card(note_id, title):
+    return {'note_id': note_id, 'title': title, 'note_ref': f'opaque-{note_id}'}
+
+
+def detail(note_id, text, url=None):
+    return success(note_id=note_id, source_url=url or f'https://www.xiaohongshu.com/explore/{note_id}',
+                   title=f'笔记 {note_id}', text=text)
+
+
+class Connector:
+    def __init__(self, notes, details, login=None):
+        self.notes = notes
+        self.details = details
+        self.login = login or success(status='logged_in')
+        self.calls = []
+        self.closed = False
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *_):
+        self.closed = True
+
+    async def call_tool(self, tool, params):
+        self.calls.append((tool, params))
+        if tool == 'xhs_check_login':
+            return self.login
+        if tool == 'xhs_search':
+            return success(notes=self.notes)
+        return self.details[params['note_ref']]
+
+
+@pytest.mark.asyncio
+async def test_xhs_prefers_relevant_cards_and_limits_deduplicated_reads():
+    notes = [card('noise', '校园日常'), card('a', '样例大学 张三 导师评价'),
+             card('a', '重复'), card('b', '样例大学 评价'), card('c', '组会'),
+             card('d', '校友纪念'), *(card(str(i), '辛苦啦') for i in range(12))]
+    connector = Connector(notes, {
+        'opaque-a': detail('a', '样例大学张三组会：每周一次。'),
+        'opaque-b': detail('b', '这段正文没有对应主题。'),
+        'opaque-c': detail('c', '样例大学这条组会原文应保持原句。'),
+    })
+    records = await xhs.search_xhs('private-owner', ' 样例大学  张三 评价 ',
+                                   connector_factory=lambda: connector)
+    assert connector.closed
+    assert connector.calls == [
+        ('xhs_check_login', {}),
+        ('xhs_search', {'keyword': '样例大学 张三 评价', 'limit': 8}),
+        ('xhs_read_note', {'note_ref': 'opaque-a'}),
+        ('xhs_read_note', {'note_ref': 'opaque-b'}),
+        ('xhs_read_note', {'note_ref': 'opaque-c'}),
+    ]
+    assert [record['url'].rsplit('/', 1)[-1] for record in records] == ['a', 'c']
+    assert records[0]['excerpt'] == '样例大学张三组会：每周一次。'
+    assert records[0]['read_status'] == 'readable'
+
+
+@pytest.mark.asyncio
+async def test_xhs_verification_preserves_prior_evidence_and_stops_reads():
+    connector = Connector([card('a', '面试'), card('b', '面试'), card('c', '面试')], {
+        'opaque-a': detail('a', '面试经验原文。'),
+        'opaque-b': failed('VERIFICATION_REQUIRED'),
+    })
+    with pytest.raises(xhs.XhsSearchUnavailable) as stopped:
+        await xhs.search_xhs('owner', '面试', connector_factory=lambda: connector)
+    assert connector.closed
+    assert connector.calls[-1] == ('xhs_read_note', {'note_ref': 'opaque-b'})
+    assert stopped.value.status == 'verification_required'
+    assert len(stopped.value.records) == 1
+
+
+@pytest.mark.asyncio
+async def test_xhs_has_no_usable_citation_when_connector_identity_changes():
+    connector = Connector([card('a', '导师招生')], {
+        'opaque-a': detail('a', '招收推免生', 'https://example.org/other'),
+    })
+    with pytest.raises(xhs.XhsSearchUnavailable) as stopped:
+        await xhs.search_xhs('owner', '导师招生', connector_factory=lambda: connector)
+    assert stopped.value.code == 'NOTE_ID_MISMATCH'
+    assert stopped.value.records == []
+
+
+@pytest.mark.asyncio
+async def test_xhs_distinguishes_empty_results_from_login_and_timeout(monkeypatch):
+    no_results = Connector([], {})
+    assert await xhs.search_xhs('owner', '最新导师招生', connector_factory=lambda: no_results) == []
+    assert no_results.calls[-1] == ('xhs_search', {
+        'keyword': '最新导师招生', 'limit': 8, 'sort_by': 'latest',
+    })
+
+    logged_out = Connector([], {}, success(status='not_logged_in'))
+    with pytest.raises(xhs.XhsSearchUnavailable, match='LOGIN_REQUIRED'):
+        await xhs.search_xhs('owner', '导师', connector_factory=lambda: logged_out)
+    assert len(logged_out.calls) == 1
+
+    class SlowConnector(Connector):
+        async def call_tool(self, tool, params):
+            await asyncio.sleep(10)
+
+    slow = SlowConnector([], {})
+    monkeypatch.setattr(xhs, 'DEADLINE_SECONDS', .01)
+    with pytest.raises(xhs.XhsSearchUnavailable, match='UPSTREAM_TIMEOUT'):
+        await xhs.search_xhs('owner', '导师', connector_factory=lambda: slow)
+    assert slow.closed
+
+
+# Synthetic labeled records. These cases measure deterministic filtering and
+# citation traceability against known inputs, independent of live search rank.
+CONTENT_CASES = [
+    pytest.param(
+        '小红书 示例大学 2026 预推免招生',
+        None,
+        [
+            ('admission-current', '示例大学 2026 预推免招生', '示例大学2026年预推免招生通知公布报名材料。'),
+            ('admission-old', '示例大学 2026 招生备考', '示例大学2025年预推免招生报名材料汇总。'),
+            ('admission-foreign', '示例大学 2026 预推免招生转发', '对照大学2026年预推免招生通知公布报名材料。'),
+        ],
+        ['admission-current'], {'招生'}, id='admission-current-year-and-school',
+    ),
+    pytest.param(
+        '小红书 查老师的评价',
+        Mentor(name='陈某', school='示例大学', department='化学学院'),
+        [
+            ('review-target', '示例大学 陈某 化学学院 评价', '我在示例大学化学学院跟陈某做项目时的亲历评价。'),
+            ('review-namesake', '示例大学 陈某 化学学院 评价转帖', '我在示例大学材料学院跟陈某做项目时的亲历评价。'),
+            ('review-other', '陈某 化学学院 评价', '我在对照大学化学学院跟陈某做项目时的亲历评价。'),
+        ],
+        ['review-target'], {'评价'}, id='review-same-name-and-wrong-department',
+    ),
+    pytest.param(
+        '小红书 示例大学 2025 夏令营 面经',
+        None,
+        [
+            ('interview-current', '示例大学 2025 夏令营 面经', '示例大学2025年夏令营面经记录了英语问答和专业面试。'),
+            ('interview-title-only', '示例大学 2025 夏令营 面经合集', '示例大学2025年校内食堂营业时间已公布。'),
+            ('interview-old', '示例大学 2025 夏令营 面经更新', '示例大学2024年夏令营面试有英文自我介绍。'),
+        ],
+        ['interview-current'], {'招生', '面经'}, id='camp-interview-and-title-only-negative',
+    ),
+    pytest.param(
+        '小红书 示例大学 2026 BG',
+        None,
+        [
+            ('background-current', '示例大学 2026 BG', '示例大学2026年申请背景记录包括绩点和专业排名。'),
+            ('background-foreign', '2026 BG 经验', '对照大学2026年申请背景分享谈到英语与排名。'),
+            ('background-old', '示例大学 2026 BG 资料', '示例大学2025年申请背景经验包含英语、绩点和排名。'),
+        ],
+        ['background-current'], {'申请背景'}, id='application-background-school-and-year',
+    ),
+]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('query, mentor, corpus, expected_ids, expected_topics', CONTENT_CASES)
+async def test_synthetic_xhs_quality_regression(query, mentor, corpus, expected_ids, expected_topics):
+    connector = Connector([card(note_id, title) for note_id, title, _ in corpus], {
+        f'opaque-{note_id}': detail(note_id, body) for note_id, _, body in corpus
+    })
+
+    async def read(owner, search_term):
+        return await xhs.search_xhs(owner, search_term, connector_factory=lambda: connector)
+
+    block = await build_block('synthetic-user', None, read, query, mentor)
+    reads = [params['note_ref'] for action, params in connector.calls if action == 'xhs_read_note']
+    ids = [source.url.rsplit('/', 1)[-1] for source in block.sources]
+    assert block.status == 'evidence'
+    assert ids == expected_ids, {'published_source_ids': ids, 'read_source_refs': reads}
+    assert len(reads) == xhs.MAX_READS == 3, {'read_source_refs': reads}
+    assert {point.topic for point in block.points} == expected_topics
+    for point in block.points:
+        note_id = point.source_url.rsplit('/', 1)[-1]
+        assert any(record_id == note_id and point.excerpt in body for record_id, _, body in corpus)

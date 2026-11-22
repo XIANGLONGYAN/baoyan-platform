@@ -1,0 +1,357 @@
+"""Authenticated orchestration for bounded, source-backed information retrieval."""
+import asyncio
+from datetime import datetime, timedelta, timezone
+from itertools import zip_longest
+import re
+import sqlite3
+import unicodedata
+from typing import Literal
+from urllib.parse import urlsplit
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+
+from baoyan.modules.message_sources.wechat_search import search_wechat
+from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
+from .official import URL_PATTERN
+
+PLATFORMS = ('official', 'wechat', 'qq', 'xiaohongshu')
+PLATFORM_TERMS = {
+    'official': r'学校官网|学院官网|院校官网|学院网站|学校网站|招生官网|官网',
+    'wechat': r'微信公众号|公众号|微信',
+    'qq': r'QQ\s*群|QQ',
+    'xiaohongshu': r'小红书|XHS',
+}
+ALL_PLATFORM_TERMS = '|'.join(PLATFORM_TERMS.values())
+MAX_TARGETS = 3
+MAX_SOURCES = 6
+YEAR = re.compile(r'(?<![0-9])20[0-9]{2}(?![0-9])')
+LEADING_SCHOOL = re.compile(r'^([\u3400-\u9fff]{2,18}?大学)')
+TOPICS = ('预推免', '夏令营', '面经', '申请背景', 'BG', '招生', '评价', '课题组', '科研方向', '招生简章', '截止')
+EVIDENCE_TOPICS = {
+    '招生': ('招生', '招收', '招募', '名额', '推免', '夏令营', '报名'),
+    '评价': ('评价', '指导', '带学生', '组会', '氛围', '亲历'),
+    '面经': ('面经', '面试', '笔试', '复试'),
+    '申请背景': ('申请背景', 'bg', '绩点', '排名', '背景'),
+}
+Platform = Literal['official', 'wechat', 'qq', 'xiaohongshu']
+
+
+class InformationQuery(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+
+    query: str = Field(min_length=1, max_length=1000)
+    discovery_id: UUID | None = None
+    candidate_indices: list[StrictInt] | None = Field(default=None, max_length=MAX_TARGETS)
+    sources: list[Platform] | None = Field(default=None, min_length=1, max_length=len(PLATFORMS))
+
+    @field_validator('sources')
+    @classmethod
+    def validate_sources(cls, sources):
+        if sources is not None and len(sources) != len(set(sources)):
+            raise ValueError('来源不能重复')
+        return sources
+
+
+class Mentor(BaseModel):
+    name: str
+    school: str
+    department: str
+
+
+class Source(BaseModel):
+    platform: Platform
+    title: str
+    url: str
+    excerpt: str = ''
+    read_status: Literal['readable', 'verification_required', 'unavailable']
+    publisher: str = ''
+    bucket: Literal['university', 'selected', 'unverified'] | None = None
+    evidence_url: str | None = None
+    retrieval_method: Literal['browser', 'official_reader'] | None = None
+
+
+class EvidencePoint(BaseModel):
+    topic: str
+    excerpt: str
+    source_url: str
+
+
+class SearchBlock(BaseModel):
+    mentor: Mentor | None = None
+    status: Literal['evidence', 'no_evidence', 'source_blocked']
+    sources: list[Source]
+    blocked_sources: list[Platform]
+    points: list[EvidencePoint]
+
+
+class SearchResponse(BaseModel):
+    blocks: list[SearchBlock]
+
+
+def normalize(query: str) -> str:
+    text = ' '.join(unicodedata.normalize('NFKC', query).split())
+    year = datetime.now(timezone(timedelta(hours=8))).year
+    for relative, resolved in (('今年', year), ('去年', year - 1), ('明年', year + 1)):
+        text = text.replace(relative, f'{resolved}年')
+    return re.sub(r'^(?:(?:请|帮我|我想|想要)(?:帮我)?(?:查一下|找一下|搜索|看看|查找)\s*)', '', text).strip(' ，,。？?') or text
+
+
+def scoped_query(mentor: Mentor, question: str) -> str:
+    # Keep the selected identity ahead of topic hints. User prose cannot add a second target.
+    identity = ' '.join((mentor.name, mentor.school, mentor.department)).strip()
+    years = list(dict.fromkeys(YEAR.findall(question)))
+    cues = [cue for cue in TOPICS if cue.casefold() in question.casefold()]
+    return ' '.join((identity, *years, *(cues or ['招生', '评价'])))[:96]
+
+
+def source_plan(question: str):
+    if bare_official_url(question):
+        return ('official',)
+    if has_official_link(question):
+        question = URL_PATTERN.sub(' ', question)
+        if not re.search(ALL_PLATFORM_TERMS, question, re.I):
+            return ('official',)
+    explicit = re.search(
+        r'(?:只|仅)(?:查|搜|看)?\s*(?:在|从)?\s*((?:' + ALL_PLATFORM_TERMS + r')(?:\s*[、和与及]\s*(?:' + ALL_PLATFORM_TERMS + r'))*)',
+        question, re.I,
+    )
+    if explicit:
+        question = explicit.group(1)
+    selected = []
+    excluded = []
+    for platform, aliases in PLATFORM_TERMS.items():
+        if re.search(r'(?:别查|不查|不搜|排除|不用|不要查|不要搜)\s*(?:' + aliases + ')', question, re.I):
+            excluded.append(platform)
+        elif re.search(aliases, question, re.I):
+            selected.append(platform)
+    return tuple(platform for platform in (selected or PLATFORMS) if platform not in excluded)
+
+
+def bare_official_url(question: str) -> bool:
+    return bool(re.fullmatch(r'https?://\S+', question) and official_url(question, DEFAULT_DOMAINS))
+
+
+def has_official_link(question: str) -> bool:
+    return any(official_url(value, DEFAULT_DOMAINS) for value in URL_PATTERN.findall(question))
+
+
+def active_query(question: str) -> str:
+    for aliases in PLATFORM_TERMS.values():
+        question = re.sub(aliases, ' ', question, flags=re.I)
+    question = re.sub(r'^\s*(?:只查|只搜|仅查|仅搜|优先查|查一下|搜一下|查|搜|在|从)+(?:[ 的里:：]*)', '', question)
+    question = ' '.join(question.split())
+    if len(question) <= 96:
+        return question
+    carried_years = [year for year in dict.fromkeys(YEAR.findall(question)) if year not in question[:80]][:3]
+    suffix = ' ' + ' '.join(carried_years) if carried_years else ''
+    return question[:96 - len(suffix)] + suffix
+
+
+def explicit_schools(question: str) -> tuple[str, ...]:
+    # Only enforce literal, leading institution names. Ambiguous shorthand stays a search hint.
+    question = re.sub(r'^(?:想了解|想知道|我想了解|我想知道|关于|求|帮我找)\s*', '', question)
+    schools = []
+    while match := LEADING_SCHOOL.match(question):
+        if match[1].startswith(('哪些', '哪个', '什么', '国内', '全国', '所有', '推荐')):
+            break
+        schools.append(compact(match[1]))
+        separator = re.match(r'\s*(?:和|与|、|以及|及|或)\s*', question[match.end():])
+        if not separator:
+            break
+        question = question[match.end() + separator.end():]
+    return tuple(schools)
+
+
+def compact(text: str) -> str:
+    return ''.join(unicodedata.normalize('NFKC', text).casefold().split())
+
+
+def identity_excerpt(mentor: Mentor, text: str) -> str:
+    # Require name, institution and department in the same original clause.
+    # Search-result titles and adjacent unrelated clauses do not establish identity.
+    name, school, department = map(compact, (mentor.name, mentor.school, mentor.department))
+    if not all((name, school, department)):
+        return ''
+    for clause in re.split(r'[。！？!?；;，,\n]', text):
+        passage = compact(clause)
+        if len(clause) <= 260 and name in passage and school in passage and department in passage:
+            return clause.strip()
+    return ''
+
+
+def source_url(platform: Platform, url: str) -> bool:
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    if platform == 'qq':
+        return not parsed.scheme and not parsed.netloc and parsed.path == '/research/messages'
+    if platform == 'official':
+        return official_url(url, DEFAULT_DOMAINS) is not None
+    allowed = {
+        'wechat': {'mp.weixin.qq.com'},
+        'xiaohongshu': {'www.xiaohongshu.com', 'xiaohongshu.com', 'xhslink.com'},
+    }
+    return parsed.scheme == 'https' and parsed.netloc in allowed[platform]
+
+
+async def wechat_sources(query: str) -> list[dict]:
+    results = await search_wechat(query)
+    return [{'platform': 'wechat', **hit.model_dump()} for hit in results.items]
+
+
+async def official_sources(owner: str, query: str) -> list[dict]:
+    from .official import search_official
+
+    return await search_official(owner, query)
+
+
+async def run_source(call):
+    from .xhs import XhsSearchUnavailable
+
+    try:
+        return await asyncio.wait_for(call(), timeout=48), False
+    except XhsSearchUnavailable as error:
+        return error.records, True
+    except (TimeoutError, ValueError, OSError, sqlite3.Error):
+        return [], True
+
+
+async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None, platforms=None) -> SearchBlock:
+    from .qq import search_qq
+
+    search_term = scoped_query(mentor, query) if mentor else active_query(query)
+    platforms = source_plan(query) if platforms is None else platforms
+    direct_url = mentor is None and has_official_link(query)
+    official_term = query if direct_url else search_term
+    if not search_term:
+        return SearchBlock(mentor=mentor, status='no_evidence', sources=[], blocked_sources=[], points=[])
+    mentor_fields = (mentor.name, mentor.school, mentor.department) if mentor else None
+    calls = {
+        'official': lambda: official_sources(owner, official_term),
+        'wechat': lambda: wechat_sources(search_term),
+        'qq': lambda: asyncio.to_thread(search_qq, message_path, owner, search_term if mentor is None else query,
+                                        identity=mentor_fields),
+        'xiaohongshu': lambda: xhs_search(owner, search_term),
+    }
+    sources_status = await asyncio.gather(*(run_source(calls[platform]) for platform in platforms))
+    evidence_by_platform = []
+    candidates_by_platform = []
+    blocked = []
+    seen = set()
+    requested_years = set(YEAR.findall(URL_PATTERN.sub(' ', query) if direct_url else query))
+    requested_topics = {
+        topic: terms for topic, terms in EVIDENCE_TOPICS.items()
+        if any(term in query.casefold() for term in terms)
+    }
+    schools = explicit_schools(search_term) if mentor is None else ()
+    for platform, (records, failed) in zip(platforms, sources_status, strict=True):
+        evidence = []
+        candidates = []
+        if failed or any(record['read_status'] != 'readable' for record in records):
+            blocked.append(platform)
+        for record in records[:MAX_SOURCES]:
+            url = record['url']
+            if not source_url(platform, url):
+                continue
+            title = str(record['title'] or '')[:500]
+            excerpt = str(record.get('excerpt') or '')[:260]
+            readable = record['read_status'] == 'readable'
+            raw = str(record.get('match_text') or excerpt)[:12_000]
+            text = f'{title}\n{raw}'
+            if readable and schools and not any(school in compact(text) for school in schools):
+                continue
+            if readable and requested_years and requested_years.isdisjoint(YEAR.findall(text)):
+                continue
+            if mentor:
+                if not readable:
+                    continue
+                excerpt = identity_excerpt(mentor, raw)
+                if not excerpt:
+                    continue
+            claim_text = excerpt if mentor else raw
+            if readable and requested_topics and not any(
+                term in claim_text.casefold() for terms in requested_topics.values() for term in terms
+            ):
+                continue
+            if readable and requested_years and requested_years.isdisjoint(YEAR.findall(f'{title}\n{excerpt}')):
+                continue
+            key = urlsplit(url)._replace(fragment='').geturl() if platform != 'qq' else url
+            if key in seen:
+                continue
+            seen.add(key)
+            source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable else '',
+                            read_status=record['read_status'], publisher=record.get('publisher') or '',
+                            bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
+                            retrieval_method=record.get('retrieval_method'))
+            (evidence if readable else candidates).append(source)
+        evidence_by_platform.append(evidence)
+        candidates_by_platform.append(candidates)
+    status = 'evidence' if any(evidence_by_platform) else 'source_blocked' if blocked else 'no_evidence'
+    sources = [
+        source
+        for groups in (evidence_by_platform, candidates_by_platform)
+        for row in zip_longest(*groups)
+        for source in row if source is not None
+    ][:MAX_SOURCES]
+    points = []
+    for topic, terms in requested_topics.items():
+        for source in sources:
+            # Match the quote itself so a search title alone never creates a claim.
+            if any(term in source.excerpt.casefold() for term in terms):
+                points.append(EvidencePoint(topic=topic, excerpt=source.excerpt, source_url=source.url))
+                break
+    return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, points=points)
+
+
+def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True):
+    router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
+
+    if not collection_enabled:
+        async def xhs_search(owner, query):
+            raise WebError('XHS_COLLECTION_DISABLED')
+    elif xhs_search is None:
+        from .xhs import search_xhs
+        xhs_search = search_xhs
+
+    @router.post('/search', response_model=SearchResponse)
+    async def search(payload: InformationQuery, owner: str = Depends(owner_dependency)):
+        from .scope import ScopeError, resolve_scope
+        from .xhs import XhsSearchUnavailable
+
+        try:
+            scope = resolve_scope(discoveries, owner, payload.discovery_id, payload.candidate_indices)
+        except ScopeError as error:
+            status = {'DISCOVERY_SCOPE_NOT_FOUND': 404, 'DISCOVERY_SCOPE_NOT_COMPLETE': 409}.get(str(error), 422)
+            raise HTTPException(status, detail={'code': str(error)}) from None
+        mentors = [Mentor.model_validate(item) for item in scope] if scope else [None]
+        if has_official_link(payload.query):
+            # Preserve encoded paths, query parameters and case while normalizing the surrounding question.
+            parts = re.split(f'({URL_PATTERN.pattern})', payload.query, flags=re.I)
+            query = ' '.join(part if i % 2 else normalize(part) for i, part in enumerate(parts) if part.strip())
+        else:
+            query = normalize(payload.query)
+        platforms = tuple(platform for platform in source_plan(query) if payload.sources is None or platform in payload.sources)
+        if not platforms:
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+        xhs_slot = asyncio.Lock()
+        xhs_blocked = None
+
+        async def serial_xhs(identity, term):
+            nonlocal xhs_blocked
+            async with xhs_slot:
+                if xhs_blocked:
+                    raise XhsSearchUnavailable(xhs_blocked, [])
+                try:
+                    return await xhs_search(identity, term)
+                except XhsSearchUnavailable as error:
+                    if error.code in {'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED'}:
+                        xhs_blocked = error.code
+                    raise
+
+        blocks = await asyncio.gather(*(build_block(owner, message_path, serial_xhs, query, mentor, platforms) for mentor in mentors))
+        return SearchResponse(blocks=blocks)
+
+    return router
