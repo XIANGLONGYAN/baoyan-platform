@@ -9,8 +9,28 @@ import '../information-library/library.css';
 
 type Result = components['schemas']['SearchResponse'];
 type Query = components['schemas']['InformationQuery'];
-const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书' };
+type Source = components['schemas']['Source'];
+const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
 const publisherGroup = { university: '高校 / 学院官方', selected: '精选保研号', unverified: '发布账号待核' };
+const readStatus = { readable: '已读材料', verification_required: '原文需验证', unavailable: '原文暂不可读', excerpt_only: '索引摘要 · 原文未读取' };
+const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
+
+function sourceDate(value: number | null | undefined) {
+  const date = new Date((value ?? 0) * 1000);
+  return value && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
+}
+
+function SourceCard({ source }: { source: Source }) {
+  const created = sourceDate(source.created_at);
+  const edited = sourceDate(source.edited_at);
+  return <div className="wechat-result">
+    <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
+      source.bucket && publisherGroup[source.bucket], source.publisher, readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
+    <h4><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></h4>
+    {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
+    {source.excerpt && <p>{source.excerpt}</p>}
+  </div>;
+}
 
 export default function UnifiedSearchPage() {
   const [params] = useSearchParams();
@@ -37,9 +57,11 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       method: 'POST', body: JSON.stringify(body),
     }),
   });
+  const unattributed = [...new Map(search.data?.blocks.flatMap(block =>
+    (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
   return <section className="information-page">
     <header className="information-header"><div>
-      <h1>跨来源检索</h1><p>查找学校和学院官网、公众号文章、小红书经验和你已收到的 QQ 群通知。</p>
+      <h1>跨来源检索</h1><p>查找学校和学院官网、公众号文章、小红书经验和你已收到的 QQ 群通知。需要知乎线索时，可指定知乎。</p>
     </div></header>
     {scoped && <section className="information-summary" aria-label="导师检索范围">
       <h2>本次检索的导师</h2>
@@ -56,7 +78,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
     }}>
       <label>想了解什么？
         <textarea rows={3} value={query} maxLength={1000} onChange={e => setQuery(e.target.value)}
-          placeholder={source === 'official' ? '输入学校、学院和问题，或粘贴官网文章链接' : '例如：天津大学软件学院今年的夏令营有哪些通知和面试经验？'} />
+          placeholder={source === 'official' ? '输入学校、学院和问题，或粘贴官网文章链接' : source === 'zhihu' ? '例如：天津大学软件学院夏令营面经' : '例如：天津大学软件学院今年的夏令营有哪些通知和面试经验？'} />
       </label>
       <label>检索来源
         <select value={source} onChange={e => setSource(e.target.value as keyof typeof platform | '')}>
@@ -80,16 +102,16 @@ function SearchForm({ params }: { params: URLSearchParams }) {
           <strong>{point.topic}</strong><p>{point.excerpt}</p>
           <a href={point.source_url} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
-        {block.blocked_sources.length > 0 && <p>部分或全部原文暂不可读：{block.blocked_sources.map(name => platform[name]).join('、')}</p>}
+        {block.unavailable_reasons?.zhihu === 'not_configured' && <p role="status">知乎搜索尚未配置，请联系工作台管理员。</p>}
+        {block.unavailable_reasons?.zhihu === 'quota_unavailable' && <p role="status">知乎免费额度不足或暂时无法确认，本次未执行知乎搜索。</p>}
+        {block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).length > 0 && <p>来源暂不可用：{block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).map(name => platform[name]).join('、')}</p>}
         {!block.sources.length && <p>{block.status === 'source_blocked' ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
-        {block.sources.map(source => <div className="wechat-result" key={source.url}>
-          <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
-            source.bucket && publisherGroup[source.bucket], source.publisher,
-            source.read_status === 'readable' ? '已读材料' : source.read_status === 'verification_required' ? '原文需验证' : '原文暂不可读'].filter(Boolean).join(' · ')}</p>
-          <h4><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></h4>
-          {source.excerpt && <p>{source.excerpt}</p>}
-        </div>)}
+        {block.sources.map(source => <SourceCard key={source.url} source={source} />)}
       </article>)}
+      {unattributed.length > 0 && <section className="information-summary" aria-label="待核对知乎线索">
+        <h3>待核对知乎线索</h3><p>这些索引摘要尚未核实导师身份。</p>
+        {unattributed.map(source => <SourceCard key={source.url} source={source} />)}
+      </section>}
     </section>}
   </section>;
 }

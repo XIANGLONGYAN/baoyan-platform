@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from baoyan.modules.information_search import api, qq
 from baoyan.modules.information_search.xhs import XhsSearchUnavailable
+from baoyan.modules.zhihu.connector import ZhihuEvidence, ZhihuSearchError
 
 URL = '/web-api/information-search/search'
 
@@ -48,6 +49,106 @@ def workbench(xhs, discoveries=None, *, enabled=True, owner='account'):
     app.include_router(api.create_router('private.sqlite3', discoveries, current_owner,
                                          xhs_search=xhs, collection_enabled=enabled))
     return TestClient(app)
+
+
+ZH_URL = 'https://www.zhihu.com/question/123/answer/456?utm_medium=openapi_platform'
+
+
+class ZhihuStub:
+    def __init__(self, error=None):
+        self.calls = []
+        self.error = error
+
+    async def search(self, term):
+        self.calls.append(term)
+        if self.error:
+            raise ZhihuSearchError(self.error)
+        return [ZhihuEvidence('zhihu:answer:456', 'answer', '招生与面试', ZH_URL, '示例作者',
+                              '某大学化学学院林老师近期招生，面试包含自我介绍。',
+                              1720000000, 1730000000)]
+
+
+async def unexpected_source(*args):
+    pytest.fail('不应请求这里的来源')
+
+
+@pytest.mark.parametrize('payload', [
+    {'query': '某大学招生面经', 'sources': ['zhihu']},
+    {'query': '只查知乎 某大学招生面经'},
+])
+def test_zhihu_explicit_selection_or_intent_returns_only_marked_excerpts(monkeypatch, payload):
+    source = ZhihuStub()
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    monkeypatch.setattr(api, 'wechat_sources', unexpected_source)
+    block = workbench(unexpected_source).post(URL, json=payload).json()['blocks'][0]
+    assert source.calls == ['某大学招生面经']
+    assert block['status'] == 'no_evidence' and block['points'] == [] and block['blocked_sources'] == []
+    assert block['sources'][0]['read_status'] == 'excerpt_only'
+    assert block['sources'][0]['url'] == ZH_URL
+    assert block['sources'][0]['publisher'] == '示例作者'
+    assert block['sources'][0]['excerpt'].endswith('面试包含自我介绍。')
+    assert block['sources'][0]['created_at'] == 1720000000
+    assert block['sources'][0]['edited_at'] == 1730000000
+
+
+def test_default_search_does_not_use_zhihu(monkeypatch):
+    source = ZhihuStub()
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    response = workbench(unexpected_source).post(
+        URL, json={'query': '某大学招生面经', 'sources': ['official']})
+    assert response.status_code == 200 and source.calls == []
+    assert api.source_plan('某大学招生面经') == ('official', 'wechat', 'qq', 'xiaohongshu')
+    assert 'zhihu' not in api.source_plan('某大学招生面经，不查知乎')
+    assert 'zhihu' not in api.source_plan('某大学招生面经，不要在知乎找')
+
+
+def test_zhihu_excerpt_does_not_enter_mentor_sources_even_with_exact_identity(monkeypatch):
+    identifier = uuid4()
+    discoveries = Discoveries(identifier, [{
+        'name': '林老师', 'school': '某大学', 'department': '化学学院',
+        'identity_evidence': [{'source_id': 'proof', 'quote': '曾核验导师身份'}],
+    }])
+    source = ZhihuStub()
+    search = source.search
+
+    async def with_other_mentor(term):
+        matching = await search(term)
+        return [
+            *matching,
+            ZhihuEvidence('zhihu:answer:457', 'answer', '某大学化学学院林老师',
+                          'https://www.zhihu.com/question/123/answer/457', '示例作者',
+                          '另一大学化学学院林老师近期招生。', None, None),
+            ZhihuEvidence('zhihu:answer:458', 'answer', '某大学化学学院林老师',
+                          'https://www.zhihu.com/question/123/answer/458', '示例作者',
+                          '某大学化学学院唐老师近期招生。林老师来自另一大学。', None, None),
+        ]
+
+    monkeypatch.setattr(source, 'search', with_other_mentor)
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    response = workbench(unexpected_source, discoveries).post(URL, json={
+        'query': '招生面经', 'discovery_id': str(identifier), 'candidate_indices': [0], 'sources': ['zhihu'],
+    })
+    assert response.status_code == 200
+    block = response.json()['blocks'][0]
+    assert source.calls == ['林老师 某大学 化学学院 面经 招生']
+    assert block['sources'] == block['points'] == []
+    assert [item['url'] for item in block['unattributed_sources']] == [ZH_URL]
+    assert block['unattributed_sources'][0]['read_status'] == 'excerpt_only'
+
+
+@pytest.mark.parametrize('source,reason', [
+    (None, 'not_configured'),
+    (ZhihuStub('ZHIHU_FREE_QUOTA_UNAVAILABLE'), 'quota_unavailable'),
+])
+def test_disabled_zhihu_explains_blocked_source(monkeypatch, source, reason):
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    block = workbench(unexpected_source).post(URL, json={
+        'query': '某大学招生面经', 'sources': ['zhihu'],
+    }).json()['blocks'][0]
+    assert block['status'] == 'source_blocked'
+    assert block['blocked_sources'] == ['zhihu']
+    assert block['unavailable_reasons'] == {'zhihu': reason}
+    assert block['sources'] == block['points'] == []
 
 
 def test_explicit_qq_query_does_not_leave_qq(monkeypatch):

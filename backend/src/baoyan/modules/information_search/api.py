@@ -13,15 +13,18 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 from baoyan.modules.message_sources.wechat_search import search_wechat
+from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
 from .official import URL_PATTERN
 
-PLATFORMS = ('official', 'wechat', 'qq', 'xiaohongshu')
+DEFAULT_PLATFORMS = ('official', 'wechat', 'qq', 'xiaohongshu')
+PLATFORMS = (*DEFAULT_PLATFORMS, 'zhihu')
 PLATFORM_TERMS = {
     'official': r'学校官网|学院官网|院校官网|学院网站|学校网站|招生官网|官网',
     'wechat': r'微信公众号|公众号|微信',
     'qq': r'QQ\s*群|QQ',
     'xiaohongshu': r'小红书|XHS',
+    'zhihu': r'知乎',
 }
 ALL_PLATFORM_TERMS = '|'.join(PLATFORM_TERMS.values())
 MAX_TARGETS = 3
@@ -35,7 +38,7 @@ EVIDENCE_TOPICS = {
     '面经': ('面经', '面试', '笔试', '复试'),
     '申请背景': ('申请背景', 'bg', '绩点', '排名', '背景'),
 }
-Platform = Literal['official', 'wechat', 'qq', 'xiaohongshu']
+Platform = Literal['official', 'wechat', 'qq', 'xiaohongshu', 'zhihu']
 
 
 class InformationQuery(BaseModel):
@@ -65,11 +68,13 @@ class Source(BaseModel):
     title: str
     url: str
     excerpt: str = ''
-    read_status: Literal['readable', 'verification_required', 'unavailable']
+    read_status: Literal['readable', 'verification_required', 'unavailable', 'excerpt_only']
     publisher: str = ''
     bucket: Literal['university', 'selected', 'unverified'] | None = None
     evidence_url: str | None = None
     retrieval_method: Literal['browser', 'official_reader'] | None = None
+    created_at: int | None = None
+    edited_at: int | None = None
 
 
 class EvidencePoint(BaseModel):
@@ -84,6 +89,8 @@ class SearchBlock(BaseModel):
     sources: list[Source]
     blocked_sources: list[Platform]
     points: list[EvidencePoint]
+    unavailable_reasons: dict[Platform, Literal['not_configured', 'quota_unavailable']] = Field(default_factory=dict)
+    unattributed_sources: list[Source] = Field(default_factory=list)
 
 
 class SearchResponse(BaseModel):
@@ -106,7 +113,7 @@ def scoped_query(mentor: Mentor, question: str) -> str:
     return ' '.join((identity, *years, *(cues or ['招生', '评价'])))[:96]
 
 
-def source_plan(question: str):
+def source_plan(question: str, *, selected_sources=None):
     if bare_official_url(question):
         return ('official',)
     if has_official_link(question):
@@ -122,11 +129,14 @@ def source_plan(question: str):
     selected = []
     excluded = []
     for platform, aliases in PLATFORM_TERMS.items():
-        if re.search(r'(?:别查|不查|不搜|排除|不用|不要查|不要搜)\s*(?:' + aliases + ')', question, re.I):
+        if re.search(r'(?:别查|不查|不搜|排除|不用|别在|不在|不从|不要查|不要搜|不要在|不要用|不要从)\s*(?:' + aliases + ')', question, re.I):
             excluded.append(platform)
         elif re.search(aliases, question, re.I):
             selected.append(platform)
-    return tuple(platform for platform in (selected or PLATFORMS) if platform not in excluded)
+    fallback = (tuple(platform for platform in PLATFORMS if platform in selected_sources)
+                if selected_sources else DEFAULT_PLATFORMS)
+    return tuple(platform for platform in (selected or fallback)
+                 if platform not in excluded)
 
 
 def bare_official_url(question: str) -> bool:
@@ -193,6 +203,7 @@ def source_url(platform: Platform, url: str) -> bool:
     allowed = {
         'wechat': {'mp.weixin.qq.com'},
         'xiaohongshu': {'www.xiaohongshu.com', 'xiaohongshu.com', 'xhslink.com'},
+        'zhihu': {'www.zhihu.com', 'zhuanlan.zhihu.com'},
     }
     return parsed.scheme == 'https' and parsed.netloc in allowed[platform]
 
@@ -208,18 +219,33 @@ async def official_sources(owner: str, query: str) -> list[dict]:
     return await search_official(owner, query)
 
 
+async def zhihu_sources(searcher: ZhihuSearch | None, query: str) -> list[dict]:
+    if searcher is None:
+        raise ZhihuSearchError('ZHIHU_NOT_CONFIGURED')
+    return [{
+        'title': hit.title, 'url': hit.url, 'excerpt': hit.excerpt,
+        'publisher': hit.author, 'created_at': hit.created_at, 'edited_at': hit.edited_at,
+        'read_status': 'excerpt_only',
+    } for hit in await searcher.search(query)]
+
+
 async def run_source(call):
     from .xhs import XhsSearchUnavailable
 
     try:
-        return await asyncio.wait_for(call(), timeout=48), False
+        return await asyncio.wait_for(call(), timeout=48), False, None
     except XhsSearchUnavailable as error:
-        return error.records, True
+        return error.records, True, None
+    except ZhihuSearchError as error:
+        reason = {'ZHIHU_NOT_CONFIGURED': 'not_configured',
+                  'ZHIHU_FREE_QUOTA_UNAVAILABLE': 'quota_unavailable'}.get(str(error))
+        return [], True, reason
     except (TimeoutError, ValueError, OSError, sqlite3.Error):
-        return [], True
+        return [], True, None
 
 
-async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None, platforms=None) -> SearchBlock:
+async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
+                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None) -> SearchBlock:
     from .qq import search_qq
 
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
@@ -235,11 +261,14 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         'qq': lambda: asyncio.to_thread(search_qq, message_path, owner, search_term if mentor is None else query,
                                         identity=mentor_fields),
         'xiaohongshu': lambda: xhs_search(owner, search_term),
+        'zhihu': lambda: zhihu_sources(zhihu_searcher, search_term),
     }
     sources_status = await asyncio.gather(*(run_source(calls[platform]) for platform in platforms))
     evidence_by_platform = []
     candidates_by_platform = []
     blocked = []
+    unavailable_reasons = {}
+    unattributed = []
     seen = set()
     requested_years = set(YEAR.findall(URL_PATTERN.sub(' ', query) if direct_url else query))
     requested_topics = {
@@ -247,17 +276,31 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         if any(term in query.casefold() for term in terms)
     }
     schools = explicit_schools(search_term) if mentor is None else ()
-    for platform, (records, failed) in zip(platforms, sources_status, strict=True):
+    for platform, (records, failed, reason) in zip(platforms, sources_status, strict=True):
         evidence = []
         candidates = []
-        if failed or any(record['read_status'] != 'readable' for record in records):
+        if failed or any(record['read_status'] in ('verification_required', 'unavailable') for record in records):
             blocked.append(platform)
+        if reason is not None:
+            unavailable_reasons[platform] = reason
         for record in records[:MAX_SOURCES]:
             url = record['url']
             if not source_url(platform, url):
                 continue
             title = str(record['title'] or '')[:500]
             excerpt = str(record.get('excerpt') or '')[:260]
+            if platform == 'zhihu':
+                if mentor:
+                    excerpt = identity_excerpt(mentor, excerpt)
+                    if not excerpt:
+                        continue
+                if url not in seen:
+                    seen.add(url)
+                    hit = Source(platform=platform, title=title, url=url, excerpt=excerpt,
+                                 read_status='excerpt_only', publisher=record.get('publisher') or '',
+                                 created_at=record.get('created_at'), edited_at=record.get('edited_at'))
+                    (unattributed if mentor else candidates).append(hit)
+                continue
             readable = record['read_status'] == 'readable'
             raw = str(record.get('match_text') or excerpt)[:12_000]
             text = f'{title}\n{raw}'
@@ -300,10 +343,11 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
     for topic, terms in requested_topics.items():
         for source in sources:
             # Match the quote itself so a search title alone never creates a claim.
-            if any(term in source.excerpt.casefold() for term in terms):
+            if source.read_status == 'readable' and any(term in source.excerpt.casefold() for term in terms):
                 points.append(EvidencePoint(topic=topic, excerpt=source.excerpt, source_url=source.url))
                 break
-    return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, points=points)
+    return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, points=points,
+                       unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed)
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
@@ -323,6 +367,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         from .xhs import search_xhs
         xhs_search = search_xhs
 
+    try:
+        zhihu_searcher = ZhihuSearch.from_environment()
+    except ValueError:
+        zhihu_searcher = None
+
     @router.post('/search', response_model=SearchResponse)
     async def search(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         from .scope import ScopeError, resolve_scope
@@ -340,7 +389,8 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             query = ' '.join(part if i % 2 else normalize(part) for i, part in enumerate(parts) if part.strip())
         else:
             query = normalize(payload.query)
-        platforms = tuple(platform for platform in source_plan(query) if payload.sources is None or platform in payload.sources)
+        platforms = tuple(platform for platform in source_plan(query, selected_sources=payload.sources)
+                          if payload.sources is None or platform in payload.sources)
         if not platforms:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
         xhs_slot = asyncio.Lock()
@@ -358,7 +408,9 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
                         xhs_blocked = error.code
                     raise
 
-        blocks = await asyncio.gather(*(build_block(owner, message_path, serial_xhs, query, mentor, platforms) for mentor in mentors))
+        blocks = await asyncio.gather(*(build_block(
+            owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
+        ) for mentor in mentors))
         return SearchResponse(blocks=blocks)
 
     return router
