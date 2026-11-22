@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from threading import Lock
 from uuid import uuid4
 
 from baoyan.modules.profile_intake.context import profile_facts
@@ -19,8 +20,12 @@ ACTIVE = {'queued', 'running'}
 
 def interest_terms(profile):
     facts = profile_facts(profile)
-    interests = [f for f in facts if f.field_path and f.field_path.startswith('student_profile.interests.')
-                 and not f.field_path.endswith('.clarity')]
+    # Only explicit, confirmed direction fields can supply positive retrieval evidence.
+    # Conversation turns (including user negations), drafts and AI summaries are not topics.
+    interests = [f for f in facts if f.field_path == 'student_profile.interests.custom_topic'
+                 or (f.field_path or '').startswith('student_profile.interests.accepted_topics[')]
+    facts = [f for f in facts if f in interests or (f.field_path or '').startswith(
+        ('student_profile.methods.', 'student_profile.experience.'))]
     terms = []
     for fact in interests:
         # Preserve phrases. Broad field labels are not an acquired skill or a research topic.
@@ -39,10 +44,10 @@ def rank(library, version, profile, payload):
     unsupported = []
     constraints = profile.student_profile.constraints.model_dump(mode='json')
     if (any(v for k, v in constraints.items() if k != 'mode') or
-            constraints.get('mode') not in {'', '暂无限制', '没有硬性限制', '无'}):
+            constraints.get('mode') not in {'', '暂无限制', '没有硬性限制', '暂无硬性条件', '无'}):
         unsupported.append('画像含尚未结构化核验的限制，候选只能列为待核实。')
     location = profile.student_profile.location.model_dump(mode='json')
-    if ((location.get('mode') and location['mode'] not in {'地区不限', '不限'}) or
+    if ((location.get('mode') and location['mode'] not in {'地区不限', '不限', '全国均可'}) or
             any(v for k, v in location.items() if k != 'mode')):
         # Fail closed: do not interpret arbitrary questionnaire dictionaries as geographic eligibility.
         unsupported.append('画像地区限制需明确核对；系统不会自行放宽或推断。')
@@ -100,18 +105,36 @@ def rank(library, version, profile, payload):
 class Recommendations:
     def __init__(self, path: Path):
         self.path = Path(path)
+        self._init_lock = Lock()
+        self._initialized = False
+
+    def init(self):
+        # SQLite's write transaction serializes cold initialization across processes.
+        # Keep the existing journal mode: changing it per connection races other readers.
+        with self._init_lock:
+            if self._initialized:
+                return
+            if self.path.is_symlink() or self.path.parent.is_symlink():
+                raise LibraryError('INVALID_PRIVATE_PATH')
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            c = sqlite3.connect(self.path, timeout=10)
+            try:
+                self.path.chmod(0o600)
+                c.execute('BEGIN IMMEDIATE')
+                c.execute('CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, request_id TEXT NOT NULL, fingerprint TEXT NOT NULL, body TEXT NOT NULL, UNIQUE(owner,request_id))')
+                c.commit()
+                self._initialized = True
+            finally:
+                c.close()
 
     @contextmanager
     def db(self):
+        self.init()
         if self.path.is_symlink() or self.path.parent.is_symlink():
             raise LibraryError('INVALID_PRIVATE_PATH')
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         c = sqlite3.connect(self.path, timeout=10)
-        self.path.chmod(0o600)
-        c.row_factory = sqlite3.Row
-        c.execute('PRAGMA journal_mode=WAL')
-        c.execute('CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, request_id TEXT NOT NULL, fingerprint TEXT NOT NULL, body TEXT NOT NULL, UNIQUE(owner,request_id))')
         try:
+            c.row_factory = sqlite3.Row
             yield c
             c.commit()
         except Exception:
@@ -119,6 +142,11 @@ class Recommendations:
             raise
         finally:
             c.close()
+
+    def queued_ids(self):
+        with self.db() as c:
+            return [r['id'] for r in c.execute('SELECT id,body FROM jobs')
+                    if json.loads(r['body'])['status'] == 'queued']
 
     def create(self, owner, payload, library, profile):
         with self.db() as c:
@@ -190,7 +218,10 @@ class Recommendations:
             c.execute('BEGIN IMMEDIATE')
             for row in c.execute('SELECT id,body FROM jobs').fetchall():
                 job = json.loads(row['body'])
-                if job['status'] in ACTIVE:
+                if job['status'] in ACTIVE and job.get('_cancel'):
+                    job.update(status='cancelled', stage='cancelled', explanation_status='cancelled', can_resume=False)
+                    c.execute('UPDATE jobs SET body=? WHERE id=?', (canonical(job), row['id']))
+                elif job['status'] == 'running':
                     job.update(status='interrupted', stage='interrupted', explanation_status='interrupted',
                                error='RECOMMENDATION_INTERRUPTED', can_resume=True)
                     c.execute('UPDATE jobs SET body=? WHERE id=?', (canonical(job), row['id']))

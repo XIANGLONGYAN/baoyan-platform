@@ -281,6 +281,7 @@ def test_restart_and_cancel_preserve_baseline(installed, tmp_path):
     profile = record_profile(StudentProfile.model_validate({'interests': {'custom_topic': '金属有机框架'}}), str(uuid4()), 1)
     store = Recommendations(tmp_path/'recovery.sqlite3')
     job, _ = store.create('a', RecommendationStart(request_id=uuid4(),profile_revision=1,explain=True), installed, profile)
+    store.update(job['id'], lambda j: j.update(status='running'), expected={'queued'})
     store.recover()
     saved = store.get(job['id'],'a')
     assert saved['status'] == 'interrupted' and saved['can_resume'] and len(saved['candidates']) == 2
@@ -335,3 +336,56 @@ def test_review_batch_never_fabricates_human_labels_or_overwrites_reviews(instal
     assert metrics['precision_at_k'] is None and metrics['unjudged_requests']==30
     assert (output/'候选名单.csv').is_file() and (output/'错误案例.md').is_file()
     with pytest.raises(ValueError):module.build(installed.root,output)
+
+
+def test_only_confirmed_direction_fields_retrieve(installed, tmp_path):
+    from uuid import uuid4
+    from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+    from baoyan.modules.mentor_matching.library.schemas import RecommendationStart
+    from baoyan.modules.profile_intake.schemas import StudentProfile
+    from baoyan.modules.profile_intake.store import record_profile
+    data = {'interests': {'custom_topic': '社会学', 'direction_conversation': {
+        'messages': [{'role': 'assistant', 'text': '你是否考虑金属有机框架？'},
+                     {'role': 'user', 'text': '不考虑，我只想研究社会学。'}],
+        'pending_ai_summary': '金属有机框架', 'draft': '金属有机框架'}}}
+    store = Recommendations(tmp_path/'facts.sqlite3')
+    def create():
+        profile = record_profile(StudentProfile.model_validate(data), str(uuid4()), 1)
+        return store.create('a', RecommendationStart(request_id=uuid4(), profile_revision=1), installed, profile)[0]
+    job = create()
+    assert not job['candidates'] and not job['pending_candidates']
+    assert all('direction_conversation' not in f['field_path'] for f in job['_profile_facts'])
+    data['interests']['accepted_topics'] = ['金属有机框架']
+    data['constraints'] = {'mode': '暂无硬性条件'}
+    data['location'] = {'mode': '全国均可'}
+    job = create()
+    assert len(job['candidates']) == 2 and not job['pending_candidates']
+
+
+def test_initialization_and_recovery_preserve_queued_and_cancelled(tmp_path):
+    from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+    store = Recommendations(tmp_path/'restart.sqlite3')
+    jobs = [{'id': state, 'status': state, '_cancel': False} for state in ('queued', 'running', 'cancelled')]
+    jobs.append({'id': 'cancelling', 'status': 'running', '_cancel': True})
+    with store.db() as c:
+        for j in jobs:
+            c.execute('INSERT INTO jobs VALUES(?,?,?,?,?)', (j['id'], 'a', j['id'], '', canonical(j)))
+    Recommendations(store.path).init()  # web-only startup cannot interrupt a live execution
+    assert store.get('running')['status'] == 'running'
+    store.recover()  # worker owns exclusive lock before invoking this
+    assert store.queued_ids() == ['queued']
+    assert store.get('running')['status'] == 'interrupted'
+    assert store.get('cancelled')['status'] == 'cancelled'
+    assert store.get('cancelling')['status'] == 'cancelled'
+
+
+def _cold_initialize(path):
+    from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+    with Recommendations(path).db() as c:
+        return c.execute('SELECT count(*) FROM jobs').fetchone()[0]
+
+
+def test_cross_process_cold_initialization(tmp_path):
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        assert list(pool.map(_cold_initialize, [tmp_path/'cold.sqlite3'] * 8)) == [0] * 8

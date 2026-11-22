@@ -358,7 +358,7 @@ def create_web_app(
     async def lifespan(app):
         await accounts.init()
         try:
-            mentor_recommendations.recover()
+            mentor_recommendations.init()
             profiles.init()
             materials.init()
             discoveries.init()
