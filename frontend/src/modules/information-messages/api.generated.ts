@@ -68,6 +68,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-messages/qq/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Qq Connections */
+        get: operations["qq_connections_web_api_information_messages_qq_connections_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/qq/connections/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Qq State */
+        put: operations["qq_state_web_api_information_messages_qq_connections__code__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/qq/connections/{code}/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Qq Challenge */
+        post: operations["qq_challenge_web_api_information_messages_qq_connections__code__challenge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-messages/sources": {
         parameters: {
             query?: never;
@@ -181,6 +232,65 @@ export interface components {
              * @default
              */
             url: string;
+        };
+        /** QQChallenge */
+        QQChallenge: {
+            /** Command */
+            command: string;
+            /** Expires At */
+            expires_at: number;
+        };
+        /** QQChallengeRequest */
+        QQChallengeRequest: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "bind" | "test";
+        };
+        /** QQConnections */
+        QQConnections: {
+            /** Card Url */
+            card_url: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Groups */
+            groups: components["schemas"]["QQGroup"][];
+        };
+        /** QQGroup */
+        QQGroup: {
+            /** Code */
+            code: string;
+            /** Label */
+            label: string;
+            /** Last Test At */
+            last_test_at: number | null;
+            pending: components["schemas"]["QQPending"] | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "unbound" | "active" | "paused" | "departed";
+        };
+        /** QQPending */
+        QQPending: {
+            /** Expires At */
+            expires_at: number;
+            /** Failure */
+            failure: ("role_unavailable" | "administrator_required" | "different_administrator") | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "bind" | "test";
+        };
+        /** QQState */
+        QQState: {
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "active" | "paused" | "unbound";
         };
         /** Sources */
         Sources: {
@@ -347,6 +457,96 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Imported"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    qq_connections_web_api_information_messages_qq_connections_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QQConnections"];
+                };
+            };
+        };
+    };
+    qq_state_web_api_information_messages_qq_connections__code__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QQState"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QQConnections"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    qq_challenge_web_api_information_messages_qq_connections__code__challenge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QQChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QQChallenge"];
                 };
             };
             /** @description Validation Error */

@@ -17,8 +17,9 @@ def owner():
 def list_sources() -> dict:
     """查看当前用户可选来源、已订阅来源和关键词。"""
     import json
-    sources = allowed(owner())
     with database() as db:
+        db.execute("BEGIN")
+        sources = allowed(owner(), db=db)
         rows = db.execute("SELECT source, keywords FROM subscriptions WHERE owner=?", (owner(),))
         return {"available": sorted(sources), "subscriptions": {
             row["source"]: json.loads(row["keywords"]) for row in rows if row["source"] in sources}}
@@ -43,9 +44,10 @@ def unsubscribe(source: str) -> str:
 def list_alerts(after_id: int = 0) -> list[dict]:
     """按编号返回当前用户的后续提醒，每批最多 100 条，created 为 UTC 时间。"""
     user = owner()
-    sources = sorted(allowed(user))
-    placeholders = ", ".join("?" for _ in sources)
     with database() as db:
+        db.execute("BEGIN")
+        sources = sorted(allowed(user, db=db))
+        placeholders = ", ".join("?" for _ in sources)
         return [dict(row) for row in db.execute(f"""SELECT id, source, event, content, created
             FROM alerts WHERE owner=? AND id>? AND source IN ({placeholders})
             ORDER BY id LIMIT 100""", (user, after_id, *sources))]

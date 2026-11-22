@@ -5,6 +5,7 @@ import { request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
 import type { components } from '../information-messages/api.generated';
+import QQConnections from './QQConnections';
 import './library.css';
 
 type Sources = components['schemas']['Sources'];
@@ -178,6 +179,7 @@ export default function MessagesPage() {
           <Link to="/research">返回信息搜集</Link>
         </div>
       </header>
+      <QQConnections />
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>
