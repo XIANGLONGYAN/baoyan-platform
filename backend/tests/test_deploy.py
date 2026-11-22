@@ -4,9 +4,11 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import sqlite3
 import stat
+import subprocess
 import tarfile
 
 import pytest
@@ -18,6 +20,89 @@ ci_spec = importlib.util.spec_from_file_location('yanluai_ci', Path(__file__).re
 ci = importlib.util.module_from_spec(ci_spec)
 ci_spec.loader.exec_module(ci)
 REVISION = 'a' * 40
+
+
+@pytest.fixture
+def browser_install_root(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    initial_mask = os.umask(0o027)
+    monkeypatch.setattr(deploy, 'root_only', lambda: os.umask(0o077))
+    try:
+        python = tmp_path / 'current/backend/.venv/bin/python'
+        python.parent.mkdir(parents=True)
+        python.touch()
+        yield tmp_path / 'tools/official-browser', python
+    finally:
+        os.umask(initial_mask)
+
+
+@pytest.mark.parametrize('existing_cache', [False, True])
+def test_prepare_official_browser_gives_service_read_and_execute_access(
+    browser_install_root, monkeypatch, capsys, existing_cache,
+):
+    cache, python = browser_install_root
+    browser = cache / 'chromium-test/chrome-linux64/chrome'
+    legacy = cache / 'chromium-old/chrome-linux64/chrome'
+    if existing_cache:
+        cache.mkdir(parents=True, mode=0o700)
+        legacy.parent.mkdir(parents=True, mode=0o700)
+        legacy.parent.parent.chmod(0o700)
+        legacy.touch(mode=0o700)
+    commands = []
+
+    def run(arguments, *, env=None):
+        commands.append(arguments[0])
+        if arguments[0] == python:
+            assert arguments == [python, '-m', 'playwright', 'install', '--with-deps', '--no-shell', 'chromium']
+            assert env['PLAYWRIGHT_BROWSERS_PATH'] == str(cache) and env['DEBIAN_FRONTEND'] == 'noninteractive'
+            assert os.umask(0o022) == 0o022
+            browser.parent.mkdir(parents=True)
+            browser.touch(mode=0o755)
+            (browser.parent / 'data.pak').touch(mode=0o666)
+        elif arguments[0] == 'chmod':
+            subprocess.run(arguments, check=True)
+        else:
+            assert arguments[:7] == ['runuser', '-u', 'yanluai', '--', 'env',
+                                    f'PLAYWRIGHT_BROWSERS_PATH={cache}', python]
+            assert arguments[7] == '-c' and 'chromium_sandbox=True' in arguments[8]
+            assert os.umask(0o077) == 0o077
+
+    monkeypatch.setattr(deploy, 'run', run)
+    deploy.prepare_official_browser()
+    assert commands == [python, 'chmod', 'runuser']
+    for path in [cache, browser.parent.parent, browser.parent, browser]:
+        assert path.stat().st_uid == os.getuid()
+        assert stat.S_IMODE(path.stat().st_mode) == 0o755
+    assert stat.S_IMODE(browser.with_name('data.pak').stat().st_mode) == 0o644
+    if existing_cache:
+        for path in [legacy.parent.parent, legacy.parent, legacy]:
+            assert path.stat().st_uid == os.getuid()
+            assert stat.S_IMODE(path.stat().st_mode) == 0o755
+    assert json.loads(capsys.readouterr().out) == {'official_browser': 'ready'}
+
+
+@pytest.mark.parametrize('failure', ['installer', 'chmod'])
+def test_prepare_official_browser_restores_private_umask_on_failure(
+    browser_install_root, monkeypatch, capsys, failure,
+):
+    cache, python = browser_install_root
+
+    def run(arguments, *, env=None):
+        assert arguments[0] in [python, 'chmod']
+        assert os.umask(0o022) == 0o022
+        if arguments[0] == python:
+            assert env['PLAYWRIGHT_BROWSERS_PATH'] == str(cache)
+            if failure == 'installer':
+                raise RuntimeError('simulated install failure')
+        else:
+            assert env is None
+            raise RuntimeError('simulated install failure')
+
+    monkeypatch.setattr(deploy, 'run', run)
+    with pytest.raises(RuntimeError, match='simulated install failure'):
+        deploy.prepare_official_browser()
+    assert os.umask(0o077) == 0o077
+    assert capsys.readouterr().out == ''
 
 
 def test_profile_secret_install_preserves_other_settings_and_never_logs_secret(tmp_path, monkeypatch, capsys):
