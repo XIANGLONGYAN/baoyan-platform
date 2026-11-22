@@ -10,7 +10,7 @@ from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebEr
 DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
 URL_PATTERN = re.compile(r'https?://[^\s<>"\'，。！？；、]+', re.I)
-INSTITUTION = re.compile(r'[\u3400-\u9fff]{2,24}?(?:大学|理工学院|研究院|研究所)')
+INSTITUTION = re.compile(r'[\u3400-\u9fff]{2,24}?(?:大学(?!生)|理工学院|研究院|研究所)')
 DEPARTMENT = re.compile(r'[\u3400-\u9fff]{2,22}?(?:学院|学部|学系)')
 YEAR = re.compile(r'(?<![0-9])20[0-9]{2}(?![0-9])')
 LEADING = re.compile(
@@ -92,6 +92,12 @@ def school_owns_page(page, school):
     site_name = re.sub(r'\s+', '', page.get('site_name') or '')
     if any(label.startswith(school) for label in re.split(r'[|｜·—]', site_name)):
         return True
+    # University CMS templates often put the issuing unit after the article title.
+    suffix = re.split(r'[-|｜—]+', page.get('site_title', ''))[-1].strip()
+    if suffix != page.get('site_title', '').strip() and re.fullmatch(
+        re.escape(school) + r'(?:[\u3400-\u9fff]{1,24}(?:学院|学部|系|研究院|研究生院))?', suffix
+    ):
+        return True
     # A footer or header counts only when it identifies its issuing institution.
     # A reference in article text or a school listed among partner links does not.
     publisher = page.get('publisher_text') or ''
@@ -117,6 +123,7 @@ def department_owns_page(page, department, school):
     # A contact-table row does not establish who published or hosts the event.
     return bool(
         re.search(name + r'[ \t]*(?:负责解释|发布|主办|组织|举办|承办|开展)', text)
+        or re.search(name + r'(?:拟|将)(?:于[0-9一二三四五六七八九十年月日至到\-—]{1,24})?(?:组织|举办|主办)', text)
         or re.search(r'(?m)^\s*' + name + r'[ \t]*(?:研究生)?(?:招生办|教务办|教学办|学工办|办公室)(?:公室)?[ \t]*$', text)
         or re.search(r'(?m)^\s*' + name + r'[ \t]*\n\s*20[0-9]{2}年[0-9]{1,2}月[0-9]{1,2}日', text)
     )
@@ -219,6 +226,10 @@ async def search_official(owner, query):
         title = page.get('article_heading') or site_title
         if (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
+        if requested_years:
+            article_years = set(YEAR.findall(title)) or set(YEAR.findall(text[:1200]))
+            if requested_years.isdisjoint(article_years):
+                continue
         for heading in (site_title, title):
             if heading.strip():
                 text = text.removeprefix(heading.strip() + '\n')
@@ -228,7 +239,7 @@ async def search_official(owner, query):
         kind = (page.get('_discovery') or inspect_text(url, title, text)).get('kind')
         if kind in ('home', 'section'):
             continue
-        excerpt = excerpt_from({**page, 'title': title, 'text': text}, school, department, topic)
+        excerpt = excerpt_from({**page, 'title': title, 'site_title': site_title, 'text': text}, school, department, topic)
         if excerpt:
             seen.add(url)
             results.append({

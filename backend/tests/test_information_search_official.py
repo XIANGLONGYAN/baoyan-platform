@@ -217,3 +217,23 @@ async def test_contact_table_mention_cannot_attribute_notice_to_target_departmen
     records = await official.search_official('owner', '天津大学 智能与计算学部 2026 夏令营')
     assert [record['url'] for record in records] == [organizer]
     assert '智能与计算学部' in records[0]['title']
+
+
+@pytest.mark.asyncio
+async def test_department_notice_uses_cms_issuer_and_actual_admission_year(monkeypatch):
+    url = 'https://cs.example.edu.cn/info/1046/2007.htm'
+    heading = '2021年我系优秀大学生夏令营招生简章'
+
+    async def browser(target):
+        return {
+            'url': target, 'title': heading + '-示例大学计算机科学与技术系',
+            'article_heading': heading,
+            'text': '示例大学信息学院拟于7月9日-11日举办本年度暑期夏令营，报名流程见下文。'
+                    '2026年的活动另行通知。',
+        }
+
+    setup_search(monkeypatch, [], browser)
+    results = await official.search_official('owner', f'示例大学信息学院 2021 夏令营 {url}')
+    assert [item['url'] for item in results] == [url]
+    assert await official.search_official('owner', f'示例大学信息学院 2026 夏令营 {url}') == []
+    assert await official.search_official('owner', f'另一大学信息学院 2021 夏令营 {url}') == []
