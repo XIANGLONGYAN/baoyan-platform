@@ -49,3 +49,9 @@
 - 完整环节模式为6—10题，按题号确定自我介绍/动机、贡献、专业方法、设计反例、反思边界、反问交流六个环节；每题记录stage，模型接收指定环节并校验topic。该机制约束环节和主题枚举，不能证明问题语义或学科判断完全正确。原quick模式仍为2—10题，最后一题反馈+整轮报告、提前结束只报告的契约不变。
 
 本轮界面和模型证据见 `docs/reports/interview-expansion-2026-11-18.md`。语音、视频、ASR/TTS及回放未接入；视频准备中页面保持原状。本轮不改共享jobs/model/web装配、全局导航或其他模块数据结构。
+
+## 三轮视频面试
+
+入口为 `/interview/video`。选择方向后浏览器播放虚拟老师的视频，用系统语音朗读题目；摄像头画面在本机预览。浏览器语音识别将回答转成可校对的文字，其音频处理取决于浏览器服务。前两轮点击「回答完毕」向已登录用户的 `POST /web-api/interview/video/follow-up` 提交已完成的问答，由原有服务端模型配置生成下一问。第三轮结束后可在当前页面回看三轮问答。页面退出或结束时释放设备。本版使用原创建模风格的 CC0 动画素材，渲染脚本在 scripts/render_interviewer.py。
+
+本机预览：先构建 frontend。在仓库根目录执行 `backend/.venv/bin/python scripts/preview_video_interview.py --demo` 可以用临时账号演练流程；页面标注规则追问。接入真实服务可另开终端运行 `backend/.venv/bin/python scripts/preview_video_interview.py --prompt-key --port 18086`，在终端隐藏输入 DeepSeek Key；已有服务端环境变量时省略 --prompt-key。按终端显示的临时账号登录。预览仅监听回环地址。

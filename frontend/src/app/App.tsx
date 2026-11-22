@@ -36,6 +36,7 @@ const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
 );
+const VideoInterview = lazy(() => import("../modules/interview/VideoInterview"));
 const InterviewPage = lazy(() => import("../modules/interview/InterviewPage"));
 const DiscoveryPage = lazy(
   () => import("../modules/mentor-discovery/DiscoveryPage"),
@@ -108,18 +109,7 @@ function Workbench() {
               <Route path="/applications" element={<ApplicationsPage />} />
               <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/interview" element={<InterviewPage />} />
-              <Route
-                path="/interview/video"
-                element={
-                  <section className="video-preview">
-                    <h1>视频面试</h1>
-                    <p>视频模拟面试正在准备中。</p>
-                    <Link className="button button--primary" to="/interview">
-                      开始文字面试
-                    </Link>
-                  </section>
-                }
-              />
+              <Route path="/interview/video" element={<VideoInterview />} />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />

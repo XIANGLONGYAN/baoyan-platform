@@ -1,0 +1,73 @@
+"""Run a loopback-only video interview with a temporary account and database."""
+import argparse
+from email import policy
+from email.parser import BytesParser
+from getpass import getpass
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+from tempfile import TemporaryDirectory
+from urllib.parse import unquote
+
+from fastapi.testclient import TestClient
+import uvicorn
+
+from baoyan.accounts import AccountSettings
+from baoyan.model_api import ModelConfig
+from baoyan.modules.interview import video
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.web import create_web_app
+
+
+async def sample_followup(config, instructions, payload, schema, **kwargs):
+    previous = payload['turns'][-1]['answer'].strip()[:45]
+    if payload['track'] == 'english':
+        question = f'You mentioned “{previous}”. How did you test that approach?'
+    elif len(payload['turns']) == 1:
+        question = f'你刚才说“{previous}”。请挑一个具体步骤，说说你为什么这样做？'
+    else:
+        question = f'关于“{previous}”，你会用什么证据检验这个判断？'
+    return schema(question=question), {}, 'local-scripted-demo'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--demo', action='store_true', help='use a clearly labelled scripted adapter')
+    mode.add_argument('--prompt-key', action='store_true', help='read a DeepSeek key privately in this terminal')
+    parser.add_argument('--port', type=int, default=18085)
+    args = parser.parse_args()
+    if args.demo:
+        os.environ['MODEL_API_KEY'] = 'offline-demo'
+        video.json_completion = sample_followup
+    elif args.prompt_key:
+        os.environ['MODEL_API_KEY'] = getpass('DeepSeek API Key（仅当前进程）：').strip()
+    ModelConfig.from_env()
+    origin = f'http://127.0.0.1:{args.port}'
+    with TemporaryDirectory(prefix='yanlu-video-') as folder:
+        root = Path(folder)
+        dist = root/'frontend'
+        shutil.copytree(Path(__file__).resolve().parents[1]/'frontend/dist', dist)
+        if args.demo:
+            index = dist/'index.html'
+            index.write_text(index.read_text().replace('<body>', '<body><div role="note" style="background:#f4e6c9;padding:7px;text-align:center;color:#503d1a">本地演练 · 追问使用示例规则，未调用 DeepSeek</div>'))
+        app = create_web_app(Settings(root/'state', secrets.token_urlsafe(32), collection_enabled=False),
+                             account_settings=AccountSettings(root/'accounts',public_origin=origin),
+                             enqueue=lambda _:None,frontend_dir=dist)
+        email = 'video-preview@example.com'
+        password = 'video-interview-demo' if args.demo else secrets.token_urlsafe(16)
+        headers = {'X-Workspace-Client':'web','Origin':origin}
+        with TestClient(app,base_url=origin,client=('127.0.0.1',12345)) as client:
+            client.post('/web-api/auth/register', headers=headers, json={'email':email,'password':password,'display_name':'本地面试体验'}).raise_for_status()
+            mail = next((root/'accounts/outbox').glob('*.eml'))
+            body = BytesParser(policy=policy.default).parsebytes(mail.read_bytes()).get_body(preferencelist=('plain',)).get_content()
+            token = unquote(re.search(r'#token=([^\s<>]+)',body).group(1))
+            client.post('/web-api/auth/verify',headers=headers,json={'token':token}).raise_for_status()
+        print(f'{origin}/interview/video\n本次预览账号 {email}\n密码 {password}', flush=True)
+        uvicorn.run(app,host='127.0.0.1',port=args.port,access_log=False)
+
+
+if __name__ == '__main__':
+    main()

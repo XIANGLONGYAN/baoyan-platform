@@ -140,7 +140,7 @@ const videoFeature = {
   title: "视频面试",
   description: "视频模拟面试",
   icon: Video,
-  help: "视频面试正在准备中，可以先进行文字面试。",
+  help: "选择方向，和虚拟老师完成三轮口语问答。",
 };
 navigationItems.push(videoFeature);
 // Route metadata only; the shared sidebar and home remain owned by the coordinator.
