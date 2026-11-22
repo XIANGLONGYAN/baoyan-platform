@@ -1,0 +1,108 @@
+"""Owner-scoped scheduling state and small, deduplicated evidence history."""
+
+from contextlib import closing, contextmanager
+import json
+import os
+from pathlib import Path
+import sqlite3
+import time
+from uuid import uuid4
+
+
+INTERVAL_SECONDS = 24 * 60 * 60
+LEASE_SECONDS = 120
+MAX_FOLLOWS = 5
+
+
+class Store:
+    def __init__(self, path: Path):
+        self.path = path
+
+    @contextmanager
+    def database(self):
+        if self.path.is_symlink():
+            raise ValueError('Invalid follow database path')
+        descriptor = os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600)
+        os.close(descriptor)
+        with closing(sqlite3.connect(self.path, timeout=5)) as db, db:
+            db.row_factory = sqlite3.Row
+            db.execute('PRAGMA foreign_keys = ON')
+            db.execute("""CREATE TABLE IF NOT EXISTS follows (
+                id TEXT PRIMARY KEY, owner TEXT NOT NULL, platform TEXT NOT NULL,
+                target TEXT NOT NULL, label TEXT NOT NULL, criteria TEXT NOT NULL,
+                enabled INTEGER NOT NULL DEFAULT 0, due INTEGER,
+                lease_token TEXT, lease_until INTEGER, last_checked INTEGER, error TEXT,
+                UNIQUE(owner, platform, target))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS follow_evidence (
+                follow_id TEXT NOT NULL REFERENCES follows(id) ON DELETE CASCADE,
+                source_key TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
+                excerpt TEXT NOT NULL, found INTEGER NOT NULL,
+                PRIMARY KEY(follow_id, source_key))""")
+            yield db
+
+    def list(self, owner):
+        with self.database() as db:
+            follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error
+                FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
+            return [
+                dict(row, evidence=[dict(item) for item in db.execute(
+                    """SELECT title,url,excerpt,found FROM follow_evidence
+                    WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
+                )])
+                for row in follows
+            ]
+
+    def add(self, owner, platform, target, label, criteria):
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
+                                  (owner, platform, target)).fetchone()
+            if existing:
+                return existing['id']
+            count = db.execute('SELECT count(*) FROM follows WHERE owner=?', (owner,)).fetchone()[0]
+            if count >= MAX_FOLLOWS:
+                return None
+            identifier = uuid4().hex
+            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria) VALUES (?,?,?,?,?,?)',
+                       (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False)))
+            return identifier
+
+    def toggle(self, owner, identifier, enabled):
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            found = db.execute('SELECT enabled FROM follows WHERE owner=? AND id=?', (owner, identifier)).fetchone()
+            if not found:
+                return False
+            if bool(found['enabled']) != enabled:
+                db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
+                    error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
+                           (enabled, int(time.time()) if enabled else None, enabled, owner, identifier))
+            return True
+
+    def remove(self, owner, identifier):
+        with self.database() as db:
+            return bool(db.execute('DELETE FROM follows WHERE owner=? AND id=?', (owner, identifier)).rowcount)
+
+    def claim(self, *, now):
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute("""SELECT * FROM follows WHERE enabled=1 AND due<=?
+                AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
+            if row is None:
+                return None
+            token = uuid4().hex
+            db.execute('UPDATE follows SET lease_token=?,lease_until=? WHERE id=?',
+                       (token, now + LEASE_SECONDS, row['id']))
+            return dict(row, lease_token=token, criteria=json.loads(row['criteria']))
+
+    def finish(self, follow, evidence, error, *, now, pause=False):
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            changed = db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
+                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?""",
+                                 (not pause, None if pause else now + INTERVAL_SECONDS, now,
+                                  error, follow['id'], follow['lease_token'])).rowcount
+            if changed:
+                db.executemany("""INSERT OR IGNORE INTO follow_evidence
+                    (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",
+                               [(follow['id'], key, title, url, excerpt, now) for key, title, url, excerpt in evidence])

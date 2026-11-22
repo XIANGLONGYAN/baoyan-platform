@@ -1,5 +1,41 @@
 // Generated from the actual Python API. Run npm run api:generate; do not edit.
 export interface paths {
+    "/web-api/information-search/follows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Follows */
+        get: operations["follows_web_api_information_search_follows_get"];
+        put?: never;
+        /** Create */
+        post: operations["create_web_api_information_search_follows_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/follows/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove */
+        delete: operations["remove_web_api_information_search_follows__identifier__delete"];
+        options?: never;
+        head?: never;
+        /** Toggle */
+        patch: operations["toggle_web_api_information_search_follows__identifier__patch"];
+        trace?: never;
+    };
     "/web-api/information-search/search": {
         parameters: {
             query?: never;
@@ -21,6 +57,29 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Account */
+        Account: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+        };
+        /** Created */
+        Created: {
+            /** Id */
+            id: string;
+        };
+        /** Evidence */
+        Evidence: {
+            /** Excerpt */
+            excerpt: string;
+            /** Found */
+            found: number;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** EvidencePoint */
         EvidencePoint: {
             /** Excerpt */
@@ -29,6 +88,49 @@ export interface components {
             source_url: string;
             /** Topic */
             topic: string;
+        };
+        /** Follow */
+        Follow: {
+            /** Due */
+            due: number | null;
+            /** Enabled */
+            enabled: boolean;
+            /** Error */
+            error: string | null;
+            /** Evidence */
+            evidence: components["schemas"]["Evidence"][];
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Last Checked */
+            last_checked: number | null;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "wechat" | "xiaohongshu";
+        };
+        /** FollowInput */
+        FollowInput: {
+            /** Account */
+            account?: string | null;
+            /** Candidate Index */
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "wechat" | "xiaohongshu";
+        };
+        /** FollowList */
+        FollowList: {
+            /** Accounts */
+            accounts: components["schemas"]["Account"][];
+            /** Follows */
+            follows: components["schemas"]["Follow"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -108,6 +210,11 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** Toggle */
+        Toggle: {
+            /** Enabled */
+            enabled: boolean;
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -130,6 +237,121 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    follows_web_api_information_search_follows_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowList"];
+                };
+            };
+        };
+    };
+    create_web_api_information_search_follows_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FollowInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_web_api_information_search_follows__identifier__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    toggle_web_api_information_search_follows__identifier__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Toggle"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_web_api_information_search_search_post: {
         parameters: {
             query?: never;
