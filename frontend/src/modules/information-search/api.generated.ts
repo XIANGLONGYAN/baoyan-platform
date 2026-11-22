@@ -59,6 +59,8 @@ export interface components {
         SearchBlock: {
             /** Blocked Sources */
             blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu")[];
+            /** Busy Sources */
+            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu")[];
             mentor?: components["schemas"]["Mentor"] | null;
             /** Points */
             points: components["schemas"]["EvidencePoint"][];

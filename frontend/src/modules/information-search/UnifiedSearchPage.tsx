@@ -77,8 +77,9 @@ function SearchForm({ params }: { params: URLSearchParams }) {
           <strong>{point.topic}</strong><p>{point.excerpt}</p>
           <a href={point.source_url} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
+        {!!block.busy_sources?.length && <p>采集队列繁忙，请稍后重试：{block.busy_sources.map(name => platform[name]).join('、')}</p>}
         {block.blocked_sources.length > 0 && <p>部分或全部原文暂不可读：{block.blocked_sources.map(name => platform[name]).join('、')}</p>}
-        {!block.sources.length && <p>{block.status === 'source_blocked' ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
+        {!block.sources.length && <p>{block.status === 'source_blocked' ? (block.busy_sources?.length ? '本次没有返回可核验的证据。' : '来源暂不可用，暂时无法给出可核验的结论。') : '没有找到能支持本次问题的证据。'}</p>}
         {block.sources.map(source => <div className="wechat-result" key={source.url}>
           <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
             source.bucket && publisherGroup[source.bucket], source.publisher,

@@ -46,16 +46,20 @@ def _evidence_text(text: str, terms: tuple[str, ...]) -> str:
     return flattened[start:start + 260]
 
 
+def query_terms(query: str):
+    query_text = query.casefold()
+    keywords = tuple(dict.fromkeys(query_text.split()))
+    topics = tuple(word for group in TOPIC_WORDS if any(cue in query_text for cue in group) for word in group)
+    return keywords, topics, set(YEAR.findall(query))
+
+
 async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuClient.from_env) -> list[dict]:
     # The authenticated owner is resolved by the caller; do not send it upstream.
     query = ' '.join(query.split())
     if not owner or not 1 <= len(query) <= 96:
         raise XhsSearchUnavailable('SEARCH_QUERY_INVALID', [])
-    query_text = query.casefold()
-    keywords = tuple(dict.fromkeys(query_text.split()))
+    keywords, topics, years = query_terms(query)
     schools = tuple(word for word in keywords if len(word) > 2 and word.endswith('大学'))
-    years = set(YEAR.findall(query))
-    topics = tuple(word for group in TOPIC_WORDS if any(cue in query_text for cue in group) for word in group)
     search_args = {'keyword': query, 'limit': MAX_CANDIDATES}
     if any(cue in query for cue in ('最新', '最近', '近期', '新发布')):
         search_args['sort_by'] = 'latest'

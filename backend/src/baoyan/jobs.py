@@ -14,6 +14,12 @@ def build_queue(settings: Settings):
         from .modules.xiaohongshu.worker import execute_task
         execute_task(task_id, TaskStore(settings.database))
 
+    def prune_evidence_tasks():
+        from .modules.xiaohongshu.store import TaskStore
+        TaskStore(settings.database).prune_evidence()
+
+    huey.periodic_task(crontab(minute='4-59/5'), name="baoyan.xhs_research.prune_evidence", retries=0)(prune_evidence_tasks)
+
     # Huey serializes module + task name. These are durable wire identifiers,
     # retained so queued v0.1 messages survive this source-directory migration.
     execute.__module__ = "baoyan.xhs_research.queue"

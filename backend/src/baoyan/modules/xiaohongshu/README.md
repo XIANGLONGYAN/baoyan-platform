@@ -234,6 +234,12 @@ uv run --project backend --extra api --extra model --frozen --env-file .env pyth
 - `images_read` 始终为 false。本模块不采集评论；连接器的额外能力不会自动成为研究模块的能力。
 - 链接可能随站点权限、访问参数或页面变化而失效；保存成功不等于未来永远可公开访问。
 
+## 统一检索使用的采集队列
+
+统一检索和原小红书任务使用同一个任务数据库和单消费者。每个账号最多同时有 2 个等待或正在运行的任务，全站最多 20 个，内部 API 的 `internal` 身份也使用这两个限制。已满或等待上限到达时，统一检索提示采集队列繁忙，并继续展示其他来源的结果。查询动作和读取上限与同步适配器相同。
+
+临时证据任务不进入用户历史、任务详情或素材库索引。接收方取回终态时删除临时任务。已失联且排队超过 3 分钟的任务不会启动采集，未取回的终态由 worker 定期清理。独立调研历史按原逻辑保存。
+
 ## 状态、预算和恢复
 
 任务状态为 `queued → running → succeeded / partial / failed / cancelled / interrupted`。`stage` 是当前步骤提示，如 `searching`、`reading`、`researching`、`summarizing`，不等于精确百分比。
