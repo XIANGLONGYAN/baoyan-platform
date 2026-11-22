@@ -161,6 +161,8 @@ export interface components {
         SearchBlock: {
             /** Blocked Sources */
             blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            /** Busy Sources */
+            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
             mentor?: components["schemas"]["Mentor"] | null;
             /** Points */
             points: components["schemas"]["EvidencePoint"][];

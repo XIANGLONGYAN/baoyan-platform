@@ -10,7 +10,8 @@ from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, 
 from baoyan.web_sources import WebError
 from .api import Mentor, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
-from .xhs import XhsSearchUnavailable, search_xhs
+from .xhs import XhsSearchUnavailable
+from .xhs_queue import BUSY_CODES, search_xhs_in_worker
 
 
 PAUSE = {
@@ -20,7 +21,7 @@ PAUSE = {
 }
 
 
-async def collect(follow, *, xhs_enabled):
+async def collect(follow, *, task_store, xhs_enabled):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
         account = criteria['account']
@@ -40,7 +41,7 @@ async def collect(follow, *, xhs_enabled):
     query = scoped_query(mentor, '招生 评价')[:93] + ' 最新'
     error = None
     try:
-        records = await search_xhs(follow['owner'], query)
+        records = await search_xhs_in_worker(task_store, follow['owner'], query)
     except XhsSearchUnavailable as failure:
         records, error = failure.records, failure.code
     evidence = []
@@ -52,7 +53,7 @@ async def collect(follow, *, xhs_enabled):
     return evidence, error
 
 
-def run_due(store, *, xhs_enabled, clock=time.time, owner_active=can_run_background_job):
+def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can_run_background_job):
     follow = store.claim(now=int(clock()))
     if follow is None:
         return
@@ -61,7 +62,9 @@ def run_due(store, *, xhs_enabled, clock=time.time, owner_active=can_run_backgro
         if not owner_active(follow['owner']):
             error = 'FOLLOW_OWNER_INACTIVE'
         else:
-            evidence, error = asyncio.run(asyncio.wait_for(collect(follow, xhs_enabled=xhs_enabled), timeout=50))
+            evidence, error = asyncio.run(asyncio.wait_for(
+                collect(follow, task_store=task_store, xhs_enabled=xhs_enabled), timeout=50,
+            ))
             if not owner_active(follow['owner']):
                 evidence, error = [], 'FOLLOW_OWNER_INACTIVE'
     except WebError as failure:
@@ -70,6 +73,9 @@ def run_due(store, *, xhs_enabled, clock=time.time, owner_active=can_run_backgro
         evidence, error = [], 'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'
     except (TimeoutError, OSError):
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    if error in BUSY_CODES:
+        store.defer_busy(follow, now=int(clock()))
+        return
     if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'}:
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     store.finish(follow, [(key, title[:500], url, excerpt[:260])

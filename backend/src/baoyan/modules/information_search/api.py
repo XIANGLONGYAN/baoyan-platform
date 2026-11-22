@@ -88,6 +88,7 @@ class SearchBlock(BaseModel):
     status: Literal['evidence', 'no_evidence', 'source_blocked']
     sources: list[Source]
     blocked_sources: list[Platform]
+    busy_sources: list[Platform] = Field(default_factory=list)
     points: list[EvidencePoint]
     unavailable_reasons: dict[Platform, Literal['not_configured', 'quota_unavailable']] = Field(default_factory=dict)
     unattributed_sources: list[Source] = Field(default_factory=list)
@@ -231,17 +232,18 @@ async def zhihu_sources(searcher: ZhihuSearch | None, query: str) -> list[dict]:
 
 async def run_source(call):
     from .xhs import XhsSearchUnavailable
+    from .xhs_queue import BUSY_CODES
 
     try:
-        return await asyncio.wait_for(call(), timeout=48), False, None
+        return await asyncio.wait_for(call(), timeout=48), None, None
     except XhsSearchUnavailable as error:
-        return error.records, True, None
+        return error.records, 'busy' if error.code in BUSY_CODES else 'blocked', None
     except ZhihuSearchError as error:
         reason = {'ZHIHU_NOT_CONFIGURED': 'not_configured',
                   'ZHIHU_FREE_QUOTA_UNAVAILABLE': 'quota_unavailable'}.get(str(error))
-        return [], True, reason
+        return [], 'blocked', reason
     except (TimeoutError, ValueError, OSError, sqlite3.Error):
-        return [], True, None
+        return [], 'blocked', None
 
 
 async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
@@ -269,6 +271,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
     blocked = []
     unavailable_reasons = {}
     unattributed = []
+    busy = []
     seen = set()
     requested_years = set(YEAR.findall(URL_PATTERN.sub(' ', query) if direct_url else query))
     requested_topics = {
@@ -276,10 +279,12 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         if any(term in query.casefold() for term in terms)
     }
     schools = explicit_schools(search_term) if mentor is None else ()
-    for platform, (records, failed, reason) in zip(platforms, sources_status, strict=True):
+    for platform, (records, unavailable, reason) in zip(platforms, sources_status, strict=True):
         evidence = []
         candidates = []
-        if failed or any(record['read_status'] in ('verification_required', 'unavailable') for record in records):
+        if unavailable == 'busy':
+            busy.append(platform)
+        elif unavailable == 'blocked' or any(record['read_status'] in ('verification_required', 'unavailable') for record in records):
             blocked.append(platform)
         if reason is not None:
             unavailable_reasons[platform] = reason
@@ -332,7 +337,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             (evidence if readable else candidates).append(source)
         evidence_by_platform.append(evidence)
         candidates_by_platform.append(candidates)
-    status = 'evidence' if any(evidence_by_platform) else 'source_blocked' if blocked else 'no_evidence'
+    status = 'evidence' if any(evidence_by_platform) else 'source_blocked' if blocked or busy else 'no_evidence'
     sources = [
         source
         for groups in (evidence_by_platform, candidates_by_platform)
@@ -346,8 +351,8 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             if source.read_status == 'readable' and any(term in source.excerpt.casefold() for term in terms):
                 points.append(EvidencePoint(topic=topic, excerpt=source.excerpt, source_url=source.url))
                 break
-    return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, points=points,
-                       unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed)
+    return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, busy_sources=busy,
+                       points=points, unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed)
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
@@ -364,8 +369,8 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         async def xhs_search(owner, query):
             raise WebError('XHS_COLLECTION_DISABLED')
     elif xhs_search is None:
-        from .xhs import search_xhs
-        xhs_search = search_xhs
+        async def xhs_search(owner, query):
+            raise WebError('XHS_WORKER_UNAVAILABLE')
 
     try:
         zhihu_searcher = ZhihuSearch.from_environment()
@@ -398,15 +403,18 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
         async def serial_xhs(identity, term):
             nonlocal xhs_blocked
-            async with xhs_slot:
-                if xhs_blocked:
-                    raise XhsSearchUnavailable(xhs_blocked, [])
-                try:
-                    return await xhs_search(identity, term)
-                except XhsSearchUnavailable as error:
-                    if error.code in {'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED'}:
-                        xhs_blocked = error.code
-                    raise
+            try:
+                async with asyncio.timeout(46), xhs_slot:
+                    if xhs_blocked:
+                        raise XhsSearchUnavailable(xhs_blocked, [])
+                    try:
+                        return await xhs_search(identity, term)
+                    except XhsSearchUnavailable as error:
+                        if error.code in {'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED'}:
+                            xhs_blocked = error.code
+                        raise
+            except TimeoutError:
+                raise XhsSearchUnavailable('XHS_WORKER_BUSY', []) from None
 
         blocks = await asyncio.gather(*(build_block(
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,

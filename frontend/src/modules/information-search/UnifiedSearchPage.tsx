@@ -102,10 +102,11 @@ function SearchForm({ params }: { params: URLSearchParams }) {
           <strong>{point.topic}</strong><p>{point.excerpt}</p>
           <a href={point.source_url} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
+        {!!block.busy_sources?.length && <p>采集队列繁忙，请稍后重试：{block.busy_sources.map(name => platform[name]).join('、')}</p>}
         {block.unavailable_reasons?.zhihu === 'not_configured' && <p role="status">知乎搜索尚未配置，请联系工作台管理员。</p>}
         {block.unavailable_reasons?.zhihu === 'quota_unavailable' && <p role="status">知乎免费额度不足或暂时无法确认，本次未执行知乎搜索。</p>}
         {block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).length > 0 && <p>来源暂不可用：{block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).map(name => platform[name]).join('、')}</p>}
-        {!block.sources.length && <p>{block.status === 'source_blocked' ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
+        {!block.sources.length && <p>{block.status === 'source_blocked' && !block.busy_sources?.length ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
         {block.sources.map(source => <SourceCard key={source.url} source={source} />)}
       </article>)}
       {unattributed.length > 0 && <section className="information-summary" aria-label="待核对知乎线索">

@@ -1,0 +1,287 @@
+import asyncio
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, wait
+from datetime import datetime, timedelta, timezone
+from threading import Event
+import time
+
+from fastapi.testclient import TestClient
+import pytest
+
+from baoyan.modules.information_search.api import build_block
+from baoyan.modules.information_search import xhs_queue as queue
+from baoyan.modules.information_search.xhs import XhsSearchUnavailable
+from baoyan.modules.xiaohongshu.api import create_app
+from baoyan.modules.xiaohongshu.schemas import ExecutionOutcome, ResearchRequest, ResearchResult, SourceRecord
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.modules.xiaohongshu.store import MAX_ACTIVE_TOTAL, TaskStore
+from baoyan.modules.xiaohongshu.worker import execute_task, execute_task_async
+
+
+COLLECT = ResearchRequest(mode="collect", keywords=["合成面经"])
+KEY = "synthetic-api-key-for-offline-tests-only"
+
+
+def admit(database, owner):
+    try:
+        return queue._submit(TaskStore(database), owner, "合成面经").id
+    except XhsSearchUnavailable as error:
+        return error.code
+
+
+def test_independent_api_processes_share_owner_and_global_capacity(tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    ordinary, _ = store.create(COLLECT, "alice")
+    with ProcessPoolExecutor(max_workers=4) as processes:
+        same_owner = list(processes.map(admit, [store.path] * 4, ["alice"] * 4))
+        assert same_owner.count("TASK_LIMIT_REACHED") == 3
+        independent = list(processes.map(admit, [store.path] * 22, map(str, range(22))))
+        assert independent.count("TASK_LIMIT_REACHED") == 22 - (MAX_ACTIVE_TOTAL - 2)
+    assert len(store.queued_ids()) == MAX_ACTIVE_TOTAL
+    assert store.get(ordinary.id, "alice") is not None
+
+
+@pytest.mark.asyncio
+async def test_http_waiter_consumes_worker_result_and_hides_internal_history(monkeypatch, tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    worker_store = TaskStore(store.path)
+    ordinary, _ = store.create(COLLECT, "alice")
+    ids = []
+    called = []
+    waits = []
+    release = asyncio.Event()
+    started = asyncio.Event()
+
+    async def ordinary_engine(request, *, on_progress):
+        called.append("ordinary")
+        started.set()
+        await release.wait()
+        return ExecutionOutcome(status="succeeded", result=ResearchResult())
+
+    async def adapter(owner, query):
+        called.append("evidence")
+        return [{"url": "https://www.xiaohongshu.com/explore/synthetic-m", "title": "合成面经",
+                 "match_text": "这是一条合成面经。"}]
+
+    monkeypatch.setattr(queue, "search_xhs", adapter)
+
+    async def consume():
+        await execute_task_async(ordinary.id, worker_store, engine=ordinary_engine)
+        await execute_task_async(ids[0], worker_store)
+
+    def enqueue(identifier):
+        ids.append(identifier)
+        waits.append(asyncio.create_task(consume()))
+
+    waiting = asyncio.create_task(queue.search_queued_xhs(store, enqueue, "alice", "合成面经"))
+    await asyncio.wait_for(started.wait(), timeout=2)
+    assert called == ["ordinary"]
+    assert store.get(ids[0], "alice") is None
+    assert store.request_cancel(ids[0], "alice") is None
+    assert [task.id for task in store.list("alice")] == [ordinary.id]
+    release.set()
+    records = await waiting
+    await asyncio.gather(*waits)
+    assert called == ["ordinary", "evidence"]
+    assert records[0]["url"].endswith("/synthetic-m")
+    assert store.get(ids[0]) is None
+    assert store.get(ordinary.id, "alice").status == "succeeded"
+
+
+@pytest.mark.asyncio
+async def test_wait_timeout_cancels_only_internal_task_and_busy_keeps_healthy_source(monkeypatch, tmp_path):
+    from baoyan.modules.information_search import api
+
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    existing, _ = store.create(COLLECT, "alice")
+    ids = []
+    monkeypatch.setattr(queue, "WAIT_SECONDS", .01)
+
+    async def search(owner, query):
+        return await queue.search_queued_xhs(store, ids.append, owner, query)
+
+    async def wechat(query):
+        return [{"platform": "wechat", "title": "合成面经", "url": "https://mp.weixin.qq.com/s/synthetic",
+                 "excerpt": "合成面经已更新", "read_status": "readable"}]
+
+    monkeypatch.setattr(api, "wechat_sources", wechat)
+    block = await build_block("alice", None, search, "合成面经", None, ("wechat", "xiaohongshu"))
+    assert block.status == "evidence" and block.busy_sources == ["xiaohongshu"] and not block.blocked_sources
+    assert block.sources[0].platform == "wechat"
+    assert store.get(existing.id).status == "queued"
+    assert store.get(ids[0]) is None
+
+
+@pytest.mark.asyncio
+async def test_follow_uses_same_capacity_and_releases_in_worker(monkeypatch, tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    first, _ = store.create(COLLECT, "alice")
+    second, _ = store.create(COLLECT, "alice")
+    with pytest.raises(XhsSearchUnavailable, match="TASK_LIMIT_REACHED"):
+        await queue.search_xhs_in_worker(store, "alice", "合成面经")
+    store.request_cancel(second.id, "alice")
+
+    async def adapter(owner, query):
+        assert first.id in store.queued_ids()
+        return []
+
+    monkeypatch.setattr(queue, "search_xhs", adapter)
+    assert await queue.search_xhs_in_worker(store, "alice", "合成面经") == []
+    assert store.queued_ids() == [first.id]
+    assert {task.id for task in store.list("alice")} == {first.id, second.id}
+
+
+def test_original_api_rejects_internal_mode_and_hides_internal_id(tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    internal = queue._submit(store, "internal", "合成面经")
+    headers = {"Authorization": f"Bearer {KEY}"}
+    with TestClient(create_app(Settings(tmp_path, KEY), store=store, enqueue=lambda _: None)) as api:
+        payload = COLLECT.model_dump()
+        assert api.post("/api/xhs/tasks", headers=headers, json={**payload, "evidence_only": True}).status_code == 422
+        assert api.get("/api/xhs/tasks", headers=headers).json() == []
+        assert api.get(f"/api/xhs/tasks/{internal.id}", headers=headers).status_code == 404
+        assert api.post(f"/api/xhs/tasks/{internal.id}/cancel", headers=headers).status_code == 404
+        assert api.post("/api/xhs/tasks", headers=headers, json=payload).status_code == 202
+        assert api.post("/api/xhs/tasks", headers=headers, json=payload).status_code == 429
+
+    with TestClient(create_app(Settings(tmp_path, KEY, collection_enabled=False),
+                               store=store, enqueue=lambda _: None)) as disabled:
+        assert disabled.post("/api/xhs/tasks", headers=headers, json=payload).status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_expired_orphan_never_claims_browser_slot(monkeypatch, tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    internal = queue._submit(store, "alice", "合成面经")
+    with store._connection(write=True) as conn:
+        conn.execute("UPDATE research_tasks SET created_at = ? WHERE id = ?",
+                     ((datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat(), internal.id))
+
+    async def forbidden(owner, query):
+        pytest.fail("expired evidence task reached the Xiaohongshu connector")
+
+    monkeypatch.setattr(queue, "search_xhs", forbidden)
+    await execute_task_async(internal.id, TaskStore(store.path))
+    assert store.get(internal.id) is None
+    assert not store.is_evidence_task(internal.id)
+
+
+def test_library_ignores_newer_internal_duplicate_and_captures_original(tmp_path):
+    from baoyan.modules.xiaohongshu.library.service import capture_source, source_search
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore
+
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    ordinary, _ = store.create(COLLECT, "alice")
+
+    def publish(job, text):
+        store.finish(job.id, "succeeded", ResearchResult(sources=[SourceRecord(
+            note_id="duplicate-note", title="合成面经",
+            source_url="https://www.xiaohongshu.com/explore/duplicate-note",
+            detail_read=True, text=text, fetched_at="2026-11-22T00:00:00+00:00",
+        )]))
+
+    publish(ordinary, "普通任务原文")
+    internal = queue._submit(store, "alice", "合成面经")
+    publish(internal, "内部临时原文")
+    library = LibraryStore(tmp_path / "library.sqlite3")
+    library.init()
+    hits = source_search("alice", store, None, library, kind="xhs").items
+    assert len(hits) == 1
+    assert hits[0].capture.task_id == ordinary.id
+    snapshot = capture_source("alice", hits[0].capture, store, None)
+    assert library.capture("alice", snapshot).snapshot.text == "普通任务原文"
+
+
+def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch, tmp_path):
+    from baoyan.accounts import AccountSettings
+    from baoyan.jobs import build_queue
+    from baoyan.modules.xiaohongshu.research import engine
+    from baoyan.web import create_web_app
+    from test_web import HEADERS, ORIGIN, signup
+
+    settings = Settings(tmp_path / "xhs", KEY)
+    settings.data_dir.mkdir()
+    store = TaskStore(settings.database)
+    huey, _ = build_queue(settings)
+    account_dir = tmp_path / "accounts"
+    app = create_web_app(settings, store=store,
+                         account_settings=AccountSettings(data_dir=account_dir, public_origin=ORIGIN))
+    worker_started = Event()
+    release_worker = Event()
+    stop = Event()
+    active = peak = 0
+    evidence_calls = []
+
+    async def ordinary(request, *, on_progress):
+        nonlocal active, peak
+        active += 1
+        peak = max(peak, active)
+        worker_started.set()
+        try:
+            assert await asyncio.to_thread(release_worker.wait, 8)
+            return ExecutionOutcome(status="succeeded", result=ResearchResult())
+        finally:
+            active -= 1
+
+    async def adapter(owner, query):
+        nonlocal active, peak
+        active += 1
+        peak = max(peak, active)
+        try:
+            evidence_calls.append(query)
+            await asyncio.sleep(.04)
+            return []
+        finally:
+            active -= 1
+
+    monkeypatch.setattr(engine, "run_research", ordinary)
+    monkeypatch.setattr(queue, "search_xhs", adapter)
+
+    def consume():
+        while not stop.is_set():
+            task = huey.dequeue()
+            if task is None:
+                stop.wait(.015)
+                continue
+            huey.execute(task)
+
+    def submit(client, query):
+        return client.post("/web-api/information-search/search", headers=HEADERS,
+                           json={"query": query, "sources": ["xiaohongshu"]})
+
+    with (
+        TestClient(app, base_url=ORIGIN, client=("127.0.0.1", 12345)) as alice,
+        TestClient(app, base_url=ORIGIN, client=("127.0.0.1", 12346)) as bob,
+    ):
+        alice_user = signup(alice, account_dir, "alice@example.com")
+        signup(bob, account_dir, "bob@example.com")
+        response = alice.post("/web-api/xhs/tasks", headers=HEADERS, json=COLLECT.model_dump())
+        assert response.status_code == 202
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            consumer = pool.submit(consume)
+            try:
+                assert worker_started.wait(3)
+                requests = [
+                    pool.submit(submit, alice, "甲 合成面经"), pool.submit(submit, alice, "乙 合成面经"),
+                    pool.submit(submit, bob, "丙 合成面经"),
+                ]
+                done, _ = wait(requests, timeout=4, return_when="FIRST_COMPLETED")
+                assert len(done) == 1
+                denied = done.pop().result()
+                assert denied.status_code == 200
+                assert denied.json()["blocks"][0]["busy_sources"] == ["xiaohongshu"]
+                deadline = time.monotonic() + 3
+                while huey.pending_count() < 2 and time.monotonic() < deadline:
+                    time.sleep(.015)
+                assert huey.pending_count() == 2
+                assert evidence_calls == []
+                release_worker.set()
+                responses = [f.result(5) for f in requests]
+            finally:
+                release_worker.set()
+                stop.set()
+                consumer.result(5)
+        assert all(res.status_code == 200 for res in responses)
+        assert sum(bool(res.json()["blocks"][0]["busy_sources"]) for res in responses) == 1
+        assert len(evidence_calls) == 2
+        assert peak == 1
+        assert [task.id for task in store.list(alice_user["id"])] == [response.json()["id"]]

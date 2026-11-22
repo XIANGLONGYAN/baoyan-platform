@@ -12,7 +12,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
 from .schemas import ResearchRequest, TaskRecord, WorkspaceCapabilities
 from .settings import Settings
-from .store import IdempotencyConflict, TaskCapacityExceeded, TaskStore
+from .store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
 
 
 def create_app(
@@ -54,6 +54,7 @@ def create_app(
         return {"status": "ok", "version": "0.1.0", "scope": "api_process_only"}
 
     app.include_router(create_router(store, enqueue, operator, prefix="/api/xhs",
+                                     max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
     return app
 

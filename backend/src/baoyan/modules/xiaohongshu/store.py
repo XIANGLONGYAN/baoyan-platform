@@ -9,7 +9,7 @@ lock before calling ``recover_interrupted``.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -35,6 +35,12 @@ class IdempotencyConflict(ValueError):
     def __init__(self) -> None:
         # Do not expose an owner's other request or the key in API error text.
         super().__init__("该幂等键已经用于不同的查询请求。")
+
+
+MAX_ACTIVE_PER_OWNER = 2
+MAX_ACTIVE_TOTAL = 20
+EVIDENCE_RETENTION = timedelta(minutes=15)
+EVIDENCE_QUEUE_LIFETIME = timedelta(minutes=3)
 
 
 class TaskCapacityExceeded(ValueError):
@@ -92,6 +98,7 @@ class TaskStore:
                     idempotency_key TEXT,
                     UNIQUE (owner_id, idempotency_key)
                 );
+                CREATE TABLE IF NOT EXISTS research_evidence_tasks (task_id TEXT PRIMARY KEY);
                 CREATE INDEX IF NOT EXISTS research_tasks_owner_created
                     ON research_tasks (owner_id, created_at DESC, id DESC);
                 CREATE INDEX IF NOT EXISTS research_tasks_status_created
@@ -171,6 +178,7 @@ class TaskStore:
         *,
         max_active_per_owner: int | None = None,
         max_active_total: int | None = None,
+        evidence_only: bool = False,
     ) -> tuple[TaskRecord, bool]:
         """Create once per owner/key, rejecting keys reused for other inputs."""
         request_json = _request_json(request)
@@ -181,6 +189,7 @@ class TaskStore:
             transitional_json = _request_json(request, include_default_model=True)
             replay_hashes.add(hashlib.sha256(transitional_json.encode("utf-8")).hexdigest())
         with self._connection(write=True) as conn:
+            self._prune_evidence(conn)
             if idempotency_key is not None:
                 previous = conn.execute(
                     "SELECT * FROM research_tasks WHERE owner_id = ? AND idempotency_key = ?",
@@ -220,18 +229,53 @@ class TaskStore:
                     idempotency_key,
                 ),
             )
+            if evidence_only:
+                conn.execute("INSERT INTO research_evidence_tasks VALUES (?)", (task_id,))
             record = self._get(conn, task_id)
             assert record is not None
             return record, True
 
-    def get(self, task_id: str, owner_id: str | None = None) -> TaskRecord | None:
+    def is_evidence_task(self, task_id: str) -> bool:
+        with self._connection() as conn:
+            return conn.execute(
+                "SELECT 1 FROM research_evidence_tasks WHERE task_id = ?", (task_id,),
+            ).fetchone() is not None
+
+    @staticmethod
+    def _prune_evidence(conn):
+        now = datetime.now(timezone.utc)
+        removed = conn.execute(
+            """DELETE FROM research_tasks WHERE id IN (SELECT task_id FROM research_evidence_tasks)
+               AND ((status NOT IN ('queued', 'running') AND finished_at < ?)
+                    OR (status = 'queued' AND created_at < ?)) RETURNING id""",
+            ((now - EVIDENCE_RETENTION).isoformat(), (now - EVIDENCE_QUEUE_LIFETIME).isoformat()),
+        ).fetchall()
+        conn.executemany("DELETE FROM research_evidence_tasks WHERE task_id = ?", removed)
+
+    def prune_evidence(self) -> None:
+        with self._connection(write=True) as conn:
+            self._prune_evidence(conn)
+
+    def discard_evidence(self, task_id: str, owner_id: str) -> None:
+        with self._connection(write=True) as conn:
+            deleted = conn.execute(
+                """DELETE FROM research_tasks WHERE id = ? AND owner_id = ?
+                   AND status NOT IN ('queued', 'running')
+                   AND id IN (SELECT task_id FROM research_evidence_tasks)""",
+                (task_id, owner_id),
+            )
+            if deleted.rowcount:
+                conn.execute("DELETE FROM research_evidence_tasks WHERE task_id = ?", (task_id,))
+
+    def get(self, task_id: str, owner_id: str | None = None, *, include_evidence: bool = False) -> TaskRecord | None:
         with self._connection() as conn:
             if owner_id is None:
                 return self._get(conn, task_id)
             return self._record(
                 conn.execute(
-                    "SELECT * FROM research_tasks WHERE id = ? AND owner_id = ?",
-                    (task_id, owner_id),
+                    """SELECT * FROM research_tasks WHERE id = ? AND owner_id = ?
+                       AND (? OR id NOT IN (SELECT task_id FROM research_evidence_tasks))""",
+                    (task_id, owner_id, include_evidence),
                 ).fetchone()
             )
 
@@ -241,6 +285,7 @@ class TaskStore:
         with self._connection() as conn:
             rows = conn.execute(
                 """SELECT * FROM research_tasks WHERE owner_id = ?
+                   AND id NOT IN (SELECT task_id FROM research_evidence_tasks)
                    ORDER BY created_at DESC, id DESC LIMIT ?""",
                 (owner_id, limit),
             ).fetchall()
@@ -248,6 +293,7 @@ class TaskStore:
 
     def claim(self, task_id: str) -> TaskRecord | None:
         with self._connection(write=True) as conn:
+            self._prune_evidence(conn)
             now = _now()
             cursor = conn.execute(
                 """UPDATE research_tasks
@@ -303,12 +349,13 @@ class TaskStore:
             )
             return self._get(conn, task_id)
 
-    def request_cancel(self, task_id: str, owner_id: str) -> TaskRecord | None:
+    def request_cancel(self, task_id: str, owner_id: str, *, include_evidence: bool = False) -> TaskRecord | None:
         with self._connection(write=True) as conn:
             task = self._record(
                 conn.execute(
-                    "SELECT * FROM research_tasks WHERE id = ? AND owner_id = ?",
-                    (task_id, owner_id),
+                    """SELECT * FROM research_tasks WHERE id = ? AND owner_id = ?
+                       AND (? OR id NOT IN (SELECT task_id FROM research_evidence_tasks))""",
+                    (task_id, owner_id, include_evidence),
                 ).fetchone()
             )
             if task is None or task.status in TERMINAL_STATUSES or task.cancel_requested:
