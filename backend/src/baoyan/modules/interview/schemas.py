@@ -90,6 +90,7 @@ class Ending(Generated):
 
 
 class Round(Input):
+    stage: str | None = None
     number: int
     question: Question
     answer: str | None = None
@@ -104,6 +105,7 @@ class MaterialReference(Input):
 
 
 class Session(Input):
+    preparation: dict | None = None
     id: UUID
     request: Start
     revision: int

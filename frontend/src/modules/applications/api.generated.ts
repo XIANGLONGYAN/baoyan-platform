@@ -52,6 +52,41 @@ export interface paths {
         patch: operations["edit_web_api_applications_calendar_marks__identifier__patch"];
         trace?: never;
     };
+    "/web-api/applications/calendar/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Subscription */
+        get: operations["read_subscription_web_api_applications_calendar_subscription_get"];
+        put?: never;
+        /** Save Subscription */
+        post: operations["save_subscription_web_api_applications_calendar_subscription_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/calendar/subscription/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke */
+        post: operations["revoke_web_api_applications_calendar_subscription_revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/applications/compare": {
         parameters: {
             query?: never;
@@ -61,6 +96,57 @@ export interface paths {
         };
         /** Compare */
         get: operations["compare_web_api_applications_compare_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/events/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Event */
+        patch: operations["edit_event_web_api_applications_events__identifier__patch"];
+        trace?: never;
+    };
+    "/web-api/applications/events/{identifier}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Event Versions */
+        get: operations["event_versions_web_api_applications_events__identifier__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export */
+        get: operations["export_web_api_applications_export_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -103,6 +189,59 @@ export interface paths {
         head?: never;
         /** Edit */
         patch: operations["edit_web_api_applications_projects__identifier__patch"];
+        trace?: never;
+    };
+    "/web-api/applications/projects/{identifier}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Events */
+        get: operations["events_web_api_applications_projects__identifier__events_get"];
+        put?: never;
+        /** Create Event */
+        post: operations["create_event_web_api_applications_projects__identifier__events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/projects/{identifier}/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preference */
+        get: operations["preference_web_api_applications_projects__identifier__preferences_get"];
+        /** Save Preference */
+        put: operations["save_preference_web_api_applications_projects__identifier__preferences_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/projects/{identifier}/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Report */
+        get: operations["report_web_api_applications_projects__identifier__readiness_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/web-api/applications/projects/{identifier}/versions": {
@@ -190,6 +329,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/applications/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Task List */
+        get: operations["task_list_web_api_applications_tasks_get"];
+        put?: never;
+        /** Create Task */
+        post: operations["create_task_web_api_applications_tasks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/tasks/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Task */
+        get: operations["task_web_api_applications_tasks__identifier__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Task */
+        patch: operations["edit_task_web_api_applications_tasks__identifier__patch"];
+        trace?: never;
+    };
+    "/web-api/applications/tasks/{identifier}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Task Versions */
+        get: operations["task_versions_web_api_applications_tasks__identifier__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -256,6 +448,8 @@ export interface components {
             events: components["schemas"]["CalendarEvent"][];
             /** Marks */
             marks: components["schemas"]["CalendarMark"][];
+            /** Tasks */
+            tasks?: components["schemas"]["TaskRead"][];
             /**
              * Timezone
              * @default Asia/Shanghai
@@ -456,6 +650,143 @@ export interface components {
              */
             notes: string;
         };
+        /** PreferenceData */
+        PreferenceData: {
+            /**
+             * Position
+             * @default 100000
+             */
+            position: number;
+            /**
+             * Priority
+             * @default normal
+             * @enum {string}
+             */
+            priority: "low" | "normal" | "high";
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+        };
+        /** PreferenceRead */
+        PreferenceRead: {
+            data: components["schemas"]["PreferenceData"];
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Revision */
+            revision: number;
+            /** Updated At */
+            updated_at?: string | null;
+        };
+        /** PreferenceWrite */
+        PreferenceWrite: {
+            data: components["schemas"]["PreferenceData"];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ProgressEventCreate */
+        ProgressEventCreate: {
+            data: components["schemas"]["ProgressEventData"];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ProgressEventData */
+        ProgressEventData: {
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "user_confirmation" | "external_record";
+            /** Category */
+            category: string;
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Contact Id */
+            contact_id?: string | null;
+            /** Evidence */
+            evidence: string;
+            /** Happened At */
+            happened_at?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "contact" | "result";
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Person
+             * @default
+             */
+            person: string;
+            /** Source Url */
+            source_url?: string | null;
+            /**
+             * Voided
+             * @default false
+             */
+            voided: boolean;
+        };
+        /** ProgressEventEdit */
+        ProgressEventEdit: {
+            data: components["schemas"]["ProgressEventData"];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ProgressEventPage */
+        ProgressEventPage: {
+            /** Items */
+            items: components["schemas"]["ProgressEventRead"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** ProgressEventRead */
+        ProgressEventRead: {
+            /** Created At */
+            created_at: string;
+            data: components["schemas"]["ProgressEventData"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Revision */
+            revision: number;
+            /** Updated At */
+            updated_at: string;
+        };
         /** ProjectData */
         ProjectData: {
             /**
@@ -539,6 +870,70 @@ export interface components {
             /** Updated At */
             updated_at: string;
         };
+        /** ReadinessItem */
+        ReadinessItem: {
+            /**
+             * Availability
+             * @enum {string}
+             */
+            availability: "available" | "unlinked" | "unavailable" | "unversioned";
+            /** Done */
+            done: boolean;
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /** Material Id */
+            material_id: string | null;
+            /** Material Revision */
+            material_revision: number | null;
+            /** Material Title */
+            material_title: string | null;
+            /** Notes */
+            notes: string[];
+            /** Title */
+            title: string;
+        };
+        /** ReadinessReport */
+        ReadinessReport: {
+            /** Checked At */
+            checked_at: string;
+            /** Items */
+            items: components["schemas"]["ReadinessItem"][];
+            /** Markdown */
+            markdown: string;
+            /** Notes */
+            notes: string[];
+            project: components["schemas"]["ProjectRead"];
+            /** Times */
+            times: components["schemas"]["ReadinessTime"][];
+            /**
+             * Timezone
+             * @default Asia/Shanghai
+             * @constant
+             */
+            timezone: "Asia/Shanghai";
+        };
+        /** ReadinessTime */
+        ReadinessTime: {
+            /** At */
+            at: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "application" | "interview" | "follow_up" | "offer";
+            /** Label */
+            label: string;
+            /** Note */
+            note: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "unknown" | "past" | "upcoming";
+        };
         /** Reminder */
         Reminder: {
             /** Dismissed */
@@ -582,6 +977,111 @@ export interface components {
              * @constant
              */
             timezone: "Asia/Shanghai";
+        };
+        /** Subscription */
+        Subscription: {
+            /**
+             * Include Marks
+             * @default false
+             */
+            include_marks: boolean;
+            /**
+             * Include Tasks
+             * @default false
+             */
+            include_tasks: boolean;
+            /** Path */
+            path: string;
+        };
+        /** SubscriptionOptions */
+        SubscriptionOptions: {
+            /**
+             * Include Marks
+             * @default false
+             */
+            include_marks: boolean;
+            /**
+             * Include Tasks
+             * @default false
+             */
+            include_tasks: boolean;
+        };
+        /** TaskCreate */
+        TaskCreate: {
+            data: components["schemas"]["TaskData"];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** TaskData */
+        TaskData: {
+            /**
+             * Archived
+             * @default false
+             */
+            archived: boolean;
+            /** Due Day */
+            due_day?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Priority
+             * @default normal
+             * @enum {string}
+             */
+            priority: "low" | "normal" | "high";
+            /** Project Id */
+            project_id?: string | null;
+            /**
+             * State
+             * @default open
+             * @enum {string}
+             */
+            state: "open" | "done" | "cancelled";
+            /** Title */
+            title: string;
+        };
+        /** TaskEdit */
+        TaskEdit: {
+            data: components["schemas"]["TaskData"];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** TaskPage */
+        TaskPage: {
+            /** Items */
+            items: components["schemas"]["TaskRead"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** TaskRead */
+        TaskRead: {
+            /** Created At */
+            created_at: string;
+            data: components["schemas"]["TaskData"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Revision */
+            revision: number;
+            /** Updated At */
+            updated_at: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -752,6 +1252,77 @@ export interface operations {
             };
         };
     };
+    read_subscription_web_api_applications_calendar_subscription_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscription"] | null;
+                };
+            };
+        };
+    };
+    save_subscription_web_api_applications_calendar_subscription_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriptionOptions"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscription"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_web_api_applications_calendar_subscription_revoke_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     compare_web_api_applications_compare_get: {
         parameters: {
             query: {
@@ -783,11 +1354,100 @@ export interface operations {
             };
         };
     };
+    edit_event_web_api_applications_events__identifier__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgressEventEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressEventRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    event_versions_web_api_applications_events__identifier__versions_get: {
+        parameters: {
+            query?: {
+                before?: number | null;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressEventRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_web_api_applications_export_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     projects_web_api_applications_projects_get: {
         parameters: {
             query?: {
                 limit?: number;
                 offset?: number;
+                order?: "recent" | "priority" | "manual";
                 query?: string;
                 scope?: "active" | "archived" | "all";
             };
@@ -903,6 +1563,174 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    events_web_api_applications_projects__identifier__events_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressEventPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_event_web_api_applications_projects__identifier__events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgressEventCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressEventRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preference_web_api_applications_projects__identifier__preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferenceRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_preference_web_api_applications_projects__identifier__preferences_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferenceWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferenceRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_web_api_applications_projects__identifier__readiness_get: {
+        parameters: {
+            query?: {
+                revision?: number | null;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadinessReport"];
                 };
             };
             /** @description Validation Error */
@@ -1059,6 +1887,173 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    task_list_web_api_applications_tasks_get: {
+        parameters: {
+            query?: {
+                include_archived?: boolean;
+                limit?: number;
+                offset?: number;
+                project_id?: string | null;
+                state?: "all" | "open" | "done" | "cancelled";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_task_web_api_applications_tasks_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    task_web_api_applications_tasks__identifier__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_task_web_api_applications_tasks__identifier__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    task_versions_web_api_applications_tasks__identifier__versions_get: {
+        parameters: {
+            query?: {
+                before?: number | null;
+            };
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRead"][];
+                };
             };
             /** @description Validation Error */
             422: {

@@ -1,10 +1,7 @@
 import hashlib
 import os
-import re
-from urllib.parse import urlsplit
 
 import httpx2
-from bs4 import BeautifulSoup
 from mcp.server import MCPServer
 
 from .inbox import allowed, database, deliver, subscribe
@@ -20,8 +17,9 @@ def owner():
 def list_sources() -> dict:
     """查看当前用户可选来源、已订阅来源和关键词。"""
     import json
-    sources = allowed(owner())
     with database() as db:
+        db.execute("BEGIN")
+        sources = allowed(owner(), db=db)
         rows = db.execute("SELECT source, keywords FROM subscriptions WHERE owner=?", (owner(),))
         return {"available": sorted(sources), "subscriptions": {
             row["source"]: json.loads(row["keywords"]) for row in rows if row["source"] in sources}}
@@ -38,7 +36,9 @@ def set_subscription(source: str, keywords: list[str]) -> str:
 def unsubscribe(source: str) -> str:
     """停止接收此来源的新提醒。"""
     with database() as db:
-        db.execute("DELETE FROM subscriptions WHERE owner=? AND source=?", (owner(), source))
+        fields = (owner(), source)
+        db.execute("DELETE FROM subscriptions WHERE owner=? AND source=?", fields)
+        db.execute("DELETE FROM paused_subscriptions WHERE owner=? AND source=?", fields)
     return "已取消"
 
 
@@ -46,9 +46,10 @@ def unsubscribe(source: str) -> str:
 def list_alerts(after_id: int = 0) -> list[dict]:
     """按编号返回当前用户的后续提醒，每批最多 100 条，created 为 UTC 时间。"""
     user = owner()
-    sources = sorted(allowed(user))
-    placeholders = ", ".join("?" for _ in sources)
     with database() as db:
+        db.execute("BEGIN")
+        sources = sorted(allowed(user, db=db))
+        placeholders = ", ".join("?" for _ in sources)
         return [dict(row) for row in db.execute(f"""SELECT id, source, event, content, created
             FROM alerts WHERE owner=? AND id>? AND source IN ({placeholders})
             ORDER BY id LIMIT 100""", (user, after_id, *sources))]
@@ -68,27 +69,10 @@ def import_wechat_message(text: str) -> str:
 @server.tool()
 def import_wechat_article(url: str) -> dict:
     """读取微信公众号文章，保留原文链接，按订阅规则生成提醒。"""
-    parsed = urlsplit(url)
-    if (parsed.scheme != "https" or parsed.netloc != "mp.weixin.qq.com"
-            or not re.fullmatch(r"/s(?:/[A-Za-z0-9_-]+)?", parsed.path)):
-        raise ValueError("请输入 mp.weixin.qq.com 的 HTTPS 文章链接")
-    with httpx2.stream("GET", url, follow_redirects=False, timeout=10) as response:
-        response.raise_for_status()
-        data = bytearray()
-        for chunk in response.iter_bytes():
-            data.extend(chunk)
-            if len(data) > 4_000_000:
-                raise ValueError("文章超过读取上限")
-    soup = BeautifulSoup(data.decode("utf-8", errors="replace"), "html.parser")
-    title = soup.select_one("#activity-name")
-    body = soup.select_one("#js_content")
-    if not title or not body or not body.get_text(strip=True):
-        raise ValueError("文章正文不可读，请转入原文文本")
-    heading = title.get_text(strip=True)
-    article = body.get_text(" ", strip=True)
-    deadlines = re.findall(r"[^。！？]{0,50}(?:截止|截至)[^。！？]{0,80}", article)
-    deliver("wechat", parsed._replace(fragment="").geturl(), heading + "\n" + article, owner())
-    return {"title": heading, "text": article, "url": url, "deadline_excerpts": deadlines}
+    from .wechat import read_article
+    result = read_article(url)
+    deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner())
+    return result
 
 
 if __name__ == "__main__":

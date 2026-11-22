@@ -1,0 +1,102 @@
+--- a/mcp_server.go
++++ b/mcp_server.go
+@@ -318,14 +318,14 @@
+ 
+ 				// 设置评论数量限制，默认20
+ 				limit := args.Limit
+-				if limit <= 0 {
++				if limit <= 0 && limit != -1 {
+ 					limit = 20
+ 				}
+ 				argsMap["max_comment_items"] = limit
+ 
+ 				// 设置回复数量阈值，默认10
+ 				replyLimit := args.ReplyLimit
+-				if replyLimit <= 0 {
++				if replyLimit <= 0 && replyLimit != -1 {
+ 					replyLimit = 10
+ 				}
+ 				argsMap["max_replies_threshold"] = replyLimit
+--- a/xiaohongshu/types.go
++++ b/xiaohongshu/types.go
+@@ -111,6 +111,7 @@
+ type FeedDetailResponse struct {
+ 	Note     FeedDetail  `json:"note"`
+ 	Comments CommentList `json:"comments"`
++	CommentEndReached bool `json:"commentEndReached,omitempty"`
+ }
+ 
+ // FeedDetail 表示详情页的笔记内容
+--- a/xiaohongshu/feed_detail.go
++++ b/xiaohongshu/feed_detail.go
+@@ -69,10 +69,10 @@
+ //
+ // 真要拉更多评论，显式传一个大的 MaxCommentItems。
+ func (c CommentLoadConfig) normalize() CommentLoadConfig {
+-	if c.MaxCommentItems <= 0 {
++	if c.MaxCommentItems <= 0 && c.MaxCommentItems != -1 {
+ 		c.MaxCommentItems = defaultMaxCommentItems
+ 	}
+-	if c.MaxRepliesThreshold <= 0 {
++	if c.MaxRepliesThreshold <= 0 && c.MaxRepliesThreshold != -1 {
+ 		c.MaxRepliesThreshold = defaultMaxRepliesThreshold
+ 	}
+ 	if c.ScrollSpeed == "" {
+@@ -131,6 +131,9 @@
+ 
+ 	if loadAllComments {
+ 		if err := f.loadAllCommentsWithConfig(ctx, page, config); err != nil {
++			if config.MaxCommentItems == -1 {
++				return nil, err
++			}
+ 			logrus.Warnf("加载全部评论失败: %v", err)
+ 		}
+ 	}
+@@ -140,7 +143,14 @@
+ 		return nil, err
+ 	}
+ 
+-	return f.extractFeedDetail(page, feedID)
++	detail, err := f.extractFeedDetail(page, feedID)
++	if err == nil && loadAllComments && config.MaxCommentItems == -1 {
++		if detail.Comments.HasMore {
++			return nil, fmt.Errorf("comment pagination still reports more results")
++		}
++		detail.CommentEndReached = true
++	}
++	return detail, err
+ }
+ 
+ // ========== 评论加载器 ==========
+@@ -217,6 +227,9 @@
+ 		humanize.Delay(ctx, humanize.BetweenScroll)
+ 	}
+ 
++	if cl.config.MaxCommentItems == -1 {
++		return fmt.Errorf("comment end not confirmed before the scroll attempt limit")
++	}
+ 	cl.performFinalSprint(ctx)
+ 	return nil
+ }
+--- a/xiaohongshu/feed_detail_test.go
++++ b/xiaohongshu/feed_detail_test.go
+@@ -46,9 +46,18 @@
+ 	})
+ 
+ 	t.Run("负值同样按未设置处理", func(t *testing.T) {
+-		got := CommentLoadConfig{MaxCommentItems: -1, MaxRepliesThreshold: -5}.normalize()
++		got := CommentLoadConfig{MaxCommentItems: -5, MaxRepliesThreshold: -5}.normalize()
+ 		assert.Equal(t, defaultMaxCommentItems, got.MaxCommentItems)
+ 		assert.Equal(t, defaultMaxRepliesThreshold, got.MaxRepliesThreshold)
++	})
++
++	t.Run("显式无条数上限仍受滚动次数约束", func(t *testing.T) {
++		got := CommentLoadConfig{MaxCommentItems: -1, MaxRepliesThreshold: -1}.normalize()
++		assert.Equal(t, -1, got.MaxCommentItems)
++		assert.Equal(t, -1, got.MaxRepliesThreshold)
++		cl := &commentLoader{config: got}
++		assert.Equal(t, defaultMaxAttempts, cl.calculateMaxAttempts())
++		assert.False(t, cl.shouldStopAtTarget(1000))
+ 	})
+ 
+ 	t.Run("显式值不被覆盖", func(t *testing.T) {

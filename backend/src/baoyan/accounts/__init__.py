@@ -5,10 +5,11 @@ limits. Call ``init``/``close`` in the app lifespan. No files are written merely
 by constructing this object, so schema generation needs no live account database.
 """
 from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from datetime import datetime, timedelta, timezone
 import os
 import secrets
+import sqlite3
 import uuid
 
 from email_validator import validate_email, EmailNotValidError
@@ -46,6 +47,18 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
 
 class AccessToken(SQLAlchemyBaseAccessTokenTableUUID, Base):
     pass
+
+
+def can_run_background_job(account_id: str, settings: AccountSettings | None = None) -> bool:
+    """Check the same active/verified boundary as session auth without creating or writing the account DB."""
+    try:
+        identifier = str(uuid.UUID(account_id))
+    except ValueError:
+        return False
+    database = (settings or AccountSettings.from_env()).database
+    with closing(sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=5)) as db:
+        return db.execute('SELECT 1 FROM "user" WHERE id=? AND is_active=1 AND is_verified=1',
+                          (identifier,)).fetchone() is not None
 
 
 class UserDatabase(SQLAlchemyUserDatabase[User, uuid.UUID]):

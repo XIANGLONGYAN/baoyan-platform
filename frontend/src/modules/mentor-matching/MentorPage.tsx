@@ -8,6 +8,12 @@ import { mentorDocument } from './mentor-document';
 import './mentor.css';
 
 type RunReference = { id: string; profile_revision: number };
+type ResearchCandidate = { id: string; name?: unknown; school?: unknown; department?: unknown };
+type RunReport = { report?: { candidates?: ResearchCandidate[] } };
+
+function identityText(value: unknown) {
+  return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, 150) : '';
+}
 function message(error: unknown) { if (error instanceof ApiError) { if (error.status === 401) return '登录已过期，请重新登录。'; if (error.code === 'PROFILE_NOT_FOUND') return '请先确认并保存研究画像。'; if (error.status === 409) return '画像仍有待澄清内容，请返回画像核对。'; } return '导师服务暂时无法完成请求，请稍后重试；不要重复点击发送咨询。'; }
 
 function MentorWorkspace({ reference, profile }: { reference: RunReference; profile: ProfileRecord }) {
@@ -17,11 +23,22 @@ function MentorWorkspace({ reference, profile }: { reference: RunReference; prof
   const document = useMemo(() => mentorDocument({ channel, runId: reference.id, revision: reference.profile_revision, submissionId: profile.submission_id, origin: window.location.origin }), [channel, reference.id]);
   useEffect(() => {
     let active = true;
+    let candidates: ResearchCandidate[] = [];
     const receive = async (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow || event.origin !== window.location.origin || event.data?.channel !== channel) return;
       const item = event.data;
       if (item.type === 'yanlu-mentor-resize') { if (Number.isFinite(item.height)) setHeight(Math.max(900, Math.min(50000, item.height))); return; }
       if (item.type === 'yanlu-mentor-profile') { navigate('/application-profile'); return; }
+      if (item.type === 'yanlu-mentor-research') {
+        if (typeof item.candidateId !== 'string') return;
+        const candidate = candidates.find(entry => entry.id === item.candidateId);
+        const name = identityText(candidate?.name), school = identityText(candidate?.school);
+        if (!name || !school) return;
+        const department = identityText(candidate?.department);
+        const query = `查找${[school, department, name].filter(Boolean).join(' ')}的招生信息和学生评价`;
+        navigate({ pathname: '/research', search: `?${new URLSearchParams({ mode: 'research', q: query })}` });
+        return;
+      }
       if (item.type !== 'yanlu-mentor-request' || typeof item.id !== 'string') return;
       const base = '/mentor-matching', runPath = `${base}/runs/${encodeURIComponent(reference.id)}`;
       const actions = new Set(['chat', 'retry', 'resume', 'feedback', 'candidate-feedback']);
@@ -36,6 +53,10 @@ function MentorWorkspace({ reference, profile }: { reference: RunReference; prof
         else { reply(400, { error: '不支持的导师工作台操作。' }); return; }
         const body = item.body && typeof item.body === 'object' ? { ...item.body, id: reference.id } : null;
         const result = await request<unknown>(path, body ? { method: 'POST', body: JSON.stringify(body) } : {});
+        if (item.action === 'run') {
+          const reportCandidates = (result as RunReport | null)?.report?.candidates;
+          candidates = Array.isArray(reportCandidates) ? reportCandidates : [];
+        }
         reply(200, result);
       } catch (problem) { reply(problem instanceof ApiError ? problem.status : 503, { error: message(problem) }); }
     };

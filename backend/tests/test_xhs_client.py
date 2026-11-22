@@ -259,6 +259,38 @@ async def test_comments_are_opt_in_and_limited_without_requesting_scroll():
     assert SOURCE_TOKEN not in json.dumps(result)
 
 
+async def test_expanded_comments_keep_more_than_twenty_and_report_partial_replies():
+    payload = detail()
+    payload["data"]["commentEndReached"] = True
+    payload["data"]["comments"] = {
+        "hasMore": False,
+        "list": [{"content": "comment", "subCommentCount": "2",
+                  "subComments": [{"content": "reply", "subCommentCount": "0"}]}] * 27,
+    }
+    client = connected(json_result({"feeds": [feed()]}), json_result(payload))
+    result = await client.read_note_to_comment_end(await search_ref(client))
+    assert len(result["comments"]) == 27
+    assert result["comments"][0]["replies"] == [
+        {"text": "reply", "replies": [], "replies_complete": True},
+    ]
+    assert result["comments"][0]["replies_complete"] is False
+    assert client._session.calls[-1][1] == {
+        "feed_id": NOTE_ID, "xsec_token": SOURCE_TOKEN, "load_all_comments": True,
+        "limit": -1, "click_more_replies": True, "reply_limit": -1,
+    }
+
+
+@pytest.mark.parametrize("marker,has_more", [(False, False), (True, True)])
+async def test_expanded_comments_require_confirmed_end(marker, has_more):
+    payload = detail()
+    payload["data"]["commentEndReached"] = marker
+    payload["data"]["comments"]["hasMore"] = has_more
+    client = connected(json_result({"feeds": [feed()]}), json_result(payload))
+    with pytest.raises(ConnectorError) as exc:
+        await client.read_note_to_comment_end(await search_ref(client))
+    assert exc.value.code == "COMMENTS_END_UNCONFIRMED"
+
+
 async def test_text_and_images_are_bounded():
     payload = detail()
     payload["data"]["note"]["desc"] = "字" * 16_001
@@ -460,3 +492,21 @@ async def test_upstream_actionable_failures_are_classified_without_forwarding_te
     result=await connected(text_result(text+' '+AUTH_TOKEN+' '+SOURCE_TOKEN,error=True)).call_tool('xhs_search',{'keyword':'合成'})
     assert result['ok'] is False and result['error']['code']==code
     assert AUTH_TOKEN not in json.dumps(result) and SOURCE_TOKEN not in json.dumps(result)
+
+async def test_comment_limit_clamps_legacy_twenty_and_counts_replies():
+    payload = detail()
+    payload["data"]["comments"]["list"] = [
+        {"content": "parent", "subComments": [{"content": str(i)} for i in range(20)]},
+    ]
+    client = connected(json_result({"feeds": [feed()]}), json_result(payload))
+    ref = await search_ref(client)
+    result = await client.call_tool("xhs_read_note", {
+        "note_ref": ref, "include_comments": True, "comment_limit": 20,
+    })
+    assert result["ok"]
+    comments = result["data"]["comments"]
+    assert len(comments) == 10
+    assert comments[0]["text"] == "parent"
+    assert comments[-1]["text"] == "8"
+    assert comments[-1]["parent_context"] == "parent"
+    assert client._session.calls[-1][1]["load_all_comments"] is False

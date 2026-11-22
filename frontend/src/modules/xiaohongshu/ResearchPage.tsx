@@ -7,8 +7,16 @@ import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCap
 import { formatDate, safeExternalUrl } from '../../shared/format';
 import { errorMessage } from '../../shared/http';
 import './research.css';
+import CaptureButton from '../information-library/CaptureButton';
+import '../information-library/library.css';
 
 type Mode = 'collect' | 'research';
+type ModelChoice = NonNullable<TaskRequest['model_choice']>;
+const modelLabels: Record<ModelChoice, string> = {
+  'deepseek-flash': 'DeepSeek Flash',
+  'gpt-6.2-sol': 'GPT-6.2 Sol（试用）',
+  configured: '工作台已配置模型',
+};
 type Draft = { keywords: string; question: string; maxNotes: number; summarize: boolean; submission?: { signature: string; key: string } };
 const draftKey = 'baoyan.xhs-draft.v1';
 const emptyDraft: Draft = { keywords: '', question: '', maxNotes: 5, summarize: false };
@@ -74,9 +82,13 @@ function RetryNotice({ error, onRetry }: { error: unknown; onRetry: () => void }
 function ResearchForm() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const mode: Mode = params.get('mode') === 'research' ? 'research' : 'collect';
-  const [draft, setDraft] = useState<Draft>(() => { const draft = readDraft(); const query = params.get("q"); return query ? { ...draft, keywords: query.slice(0,200), question: query.slice(0,200), submission: undefined } : draft; });
+  const [draft, setDraft] = useState<Draft>(() => {
+    const saved = readDraft();
+    const query = params.get('q');
+    return query ? { ...saved, keywords: query.slice(0, 200), question: query.slice(0, 4000), submission: undefined } : saved;
+  });
   const [validation, setValidation] = useState('');
+  const [preferredModel, setPreferredModel] = useState<ModelChoice | ''>('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const submitRef = useRef(false);
   const mounted = useRef(true);
@@ -85,6 +97,13 @@ function ResearchForm() {
   const collectionUnavailable = capability.data?.collection_enabled === false;
   const modelUnavailable = capability.data?.model_configured === false;
   const modelReady = capability.data?.model_configured === true;
+  const requestedMode = params.get('mode');
+  const mode: Mode = requestedMode === 'collect' || (requestedMode !== 'research' && modelUnavailable) ? 'collect' : 'research';
+  const modelOptions = capability.data?.model_options;
+  const candidateModel = preferredModel || capability.data?.default_model;
+  const selectedModel = candidateModel && modelOptions?.includes(candidateModel) ? candidateModel : '';
+  const usesModel = mode === 'research' || (draft.summarize && modelReady);
+  const canSubmitModel = modelReady && (modelOptions === undefined || Boolean(selectedModel));
   const queryClient = useQueryClient();
   const create = useMutation({ mutationFn: ({ body, key }: { body: TaskRequest; key: string }) => createTask(body, key) });
 
@@ -112,10 +131,11 @@ function ResearchForm() {
       ? (!keywords.length ? '请填写至少一组关键词。' : keywords.length > 3 ? '最多填写 3 组关键词，每行一组。' : keywords.some(word => word.length > 200) ? '每组关键词最多 200 个字符。' : '')
       : (!draft.question.trim() ? '请描述你想了解的问题。' : draft.question.trim().length > 4000 ? '问题最多 4000 个字符。' : '');
     if (problem) { setValidation(problem); inputRef.current?.focus(); return; }
-    if (mode === 'research' && !modelReady) return;
+    if (usesModel && !canSubmitModel) return;
     const body: TaskRequest = {
       mode, ...(mode === 'collect' ? { keywords } : { question: draft.question.trim() }),
       summarize: mode === 'collect' && draft.summarize && modelReady,
+      model_choice: usesModel && selectedModel ? selectedModel : undefined,
       limits: { max_searches: mode === 'collect' ? keywords.length : 3, max_notes: draft.maxNotes, max_model_rounds: 6,
         max_tool_calls: Math.max(12, draft.maxNotes + (mode === 'collect' ? keywords.length : 3) + 2), timeout_seconds: 300 },
     };
@@ -137,7 +157,7 @@ function ResearchForm() {
   return <div className="xhs-compose">
     <div className="xhs-intro">
       <span className="xhs-intro-icon"><Search size={25} strokeWidth={1.6} aria-hidden="true" /></span>
-      <div><h2>从一个具体的问题开始</h2><p>查找小红书上的保研经验，留下可以回看的资料和出处。</p></div>
+      <div><h2>从一个具体的问题开始</h2><p>查找小红书上的导师信息、招生线索和保研经验，按问题查看结果和原文。</p></div>
     </div>
     <div className="xhs-mode-picker" role="group" aria-label="调研方式">
       <button type="button" disabled={create.isPending} aria-pressed={mode === 'collect'} onClick={() => changeMode('collect')}><Search size={17} aria-hidden="true" />关键词采集</button>
@@ -148,7 +168,7 @@ function ResearchForm() {
       <fieldset className="xhs-fields" disabled={create.isPending}>
       <legend className="sr-only">调研内容</legend>
       <label className="field-label" htmlFor="research-input">{mode === 'collect' ? '想查找什么？' : '你想了解什么？'}</label>
-      <p id="research-hint" className="xhs-field-hint">{mode === 'collect' ? '每行一组关键词，最多 3 组。加入学校、专业或年份，结果会更具体。' : '写下目标学校、专业和关注的问题，系统会组织搜索并整理答案。'}</p>
+      <p id="research-hint" className="xhs-field-hint">{mode === 'collect' ? '每行一组关键词，最多 3 组。加入学校、专业或年份，结果会更具体。' : '写下想了解的问题，可加导师、学校、专业或年份。结果会按主题整理，并附上来源。'}</p>
       <textarea id="research-input" name={mode === 'collect' ? 'keywords' : 'question'} ref={inputRef}
         className="xhs-textarea" rows={mode === 'collect' ? 5 : 6} value={mode === 'collect' ? draft.keywords : draft.question}
         maxLength={mode === 'collect' ? 602 : 4000} spellCheck={false} autoComplete="off"
@@ -158,6 +178,14 @@ function ResearchForm() {
       {validation && <p className="xhs-field-error" id="research-validation" role="alert">{validation}</p>}
       {mode === 'collect' && <div className="xhs-examples"><span>试试这些关键词</span><div>{examples.map(example => <button key={example} type="button" onClick={() => { const words = [...new Set([...draft.keywords.split('\n').map(word => word.trim()).filter(Boolean), example])]; if (words.length > 3) setValidation('最多填写 3 组关键词，可以先删去不需要的内容。'); else update({ keywords: words.join('\n') }); inputRef.current?.focus(); }}>{example}</button>)}</div></div>}
       <div className="xhs-options">
+        {usesModel && Boolean(modelOptions?.length) && <div className="xhs-model-option">
+          <label className="field-label" htmlFor="research-model">调研模型</label>
+          <select id="research-model" value={selectedModel}
+            onChange={event => setPreferredModel(event.target.value as ModelChoice)}>
+            {!selectedModel && <option value="">选择模型</option>}
+            {modelOptions?.map(option => <option key={option} value={option}>{modelLabels[option]}</option>)}
+          </select>
+        </div>}
         <div><label className="field-label" htmlFor="max-notes">最多读取</label><select id="max-notes" name="maxNotes" value={draft.maxNotes} onChange={event => update({ maxNotes: Number(event.target.value) })}>
           {[3, 5, 10].map(number => <option key={number} value={number}>{number} 篇笔记</option>)}
         </select></div>
@@ -169,7 +197,7 @@ function ResearchForm() {
       {capability.isPending && <p className="muted" role="status">正在读取功能状态…</p>}
       {create.isError && <div className="inline-notice xhs-error" role="alert"><p>{errorMessage(create.error)}</p><p>如果刚才连接中断，直接重试即可，同一份需求不会重复创建。</p></div>}
       <div className="xhs-form-footer"><p>资料将保存为调研记录。图片中的文字暂未识别。</p>
-        <button type="submit" className="button button--primary" disabled={!collectionReady || create.isPending || (mode === 'research' && !modelReady)}>
+        <button type="submit" className="button button--primary" disabled={!collectionReady || create.isPending || (usesModel && !canSubmitModel)}>
           {create.isPending ? <LoaderCircle className="xhs-spin" size={17} aria-hidden="true" /> : <Search size={17} aria-hidden="true" />}{create.isPending ? '正在创建…' : mode === 'collect' ? '开始采集' : '开始调研'}
         </button></div>
       </fieldset>
@@ -186,6 +214,7 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
     <details className="xhs-source-detail"><summary><FileText size={15} aria-hidden="true" />查看采集内容<ChevronDown size={15} aria-hidden="true" /></summary>
       <div className="xhs-source-body">
         {source.text ? <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{source.text}</div> : <p className="muted">{source.detail_read ? '这篇笔记没有取得可显示的正文。' : '目前只有搜索结果，未取得这篇笔记的正文。'}</p>}
+        {source.detail_read && source.text?.trim() && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
         {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
@@ -200,6 +229,8 @@ function TaskDetail({ id }: { id: string }) {
   const taskQuery = useTask(id);
   const queryClient = useQueryClient();
   const task = taskQuery.data;
+  const [sourceQuery, setSourceQuery] = useState('');
+  const [readOnly, setReadOnly] = useState(false);
   const cancel = useMutation({ mutationFn: () => cancelTask(id), onSuccess: updated => {
     queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
   } });
@@ -211,13 +242,14 @@ function TaskDetail({ id }: { id: string }) {
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
+  const filteredSources = sources.filter(source => (!readOnly || source.detail_read) && (source.title + '\n' + (source.text || '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
   const status = task.cancel_requested && active ? '正在停止' : statusLabels[task.status];
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));
   return <article className="xhs-task" aria-labelledby="task-title">
     <div className="xhs-task-topline"><span className="status-badge" data-status={task.status}>{active ? <LoaderCircle size={13} className="xhs-spin" aria-hidden="true" /> : task.status === 'succeeded' ? <Check size={13} aria-hidden="true" /> : null}{status}</span><span>{formatDate(task.created_at)} 创建</span></div>
     <h2 id="task-title">{taskTitle(task)}</h2>
-    <p className="xhs-task-mode">{task.request.mode === 'research' ? '智能调研' : task.request.summarize ? '关键词采集与总结' : '关键词采集'} · 最多读取 {task.request.limits?.max_notes ?? 5} 篇</p>
+    <p className="xhs-task-mode">{task.request.mode === 'research' ? '智能调研' : task.request.summarize ? '关键词采集与总结' : '关键词采集'}{task.request.model_choice && <> · {modelLabels[task.request.model_choice]}</>} · 最多读取 {task.request.limits?.max_notes ?? 5} 篇</p>
     <div className="xhs-task-progress">
       <div><p role="status">{active ? task.cancel_requested ? '正在结束当前操作，已取得的资料会保留。' : stages[task.stage] || '正在处理资料' : task.status === 'succeeded' ? '这次调研已完成' : '本次执行已结束'}</p><span>已搜索 {counts?.searches ?? 0} 次，已读取 {counts?.notes_read ?? 0} 篇正文</span></div>
       {active && <button type="button" className="button button--secondary" disabled={cancel.isPending || task.cancel_requested} onClick={() => cancel.mutate()}><Square size={13} aria-hidden="true" />{task.cancel_requested || cancel.isPending ? '正在停止…' : '停止调研'}</button>}
@@ -239,7 +271,8 @@ function TaskDetail({ id }: { id: string }) {
       },
     }}>{result.answer}</ReactMarkdown></div></section>}
     <section className="xhs-sources" aria-labelledby="sources-heading"><div className="xhs-section-heading"><h3 id="sources-heading">来源资料 <span>{sources.length}</span></h3><BookOpen size={20} strokeWidth={1.5} aria-hidden="true" /></div>
-      {sources.length ? <ol>{sources.map((source, index) => <SourceItem key={source.note_id} source={source} index={index} taskId={id} />)}</ol>
+      {sources.length > 0 && <div className="information-filters"><label>筛选本次结果<input type="search" value={sourceQuery} onChange={e => setSourceQuery(e.target.value)} placeholder="搜索标题或已读正文"/></label><label><input type="checkbox" checked={readOnly} onChange={e => setReadOnly(e.target.checked)}/>只看已读正文</label><span role="status">显示{filteredSources.length}/{sources.length}条</span></div>}
+      {sources.length ? filteredSources.length ? <ol>{filteredSources.map(source => <SourceItem key={source.note_id} source={source} index={sources.indexOf(source)} taskId={id} />)}</ol> : <p>当前筛选没有匹配资料，可以清除关键词或取消已读筛选。</p>
         : <div className="xhs-source-empty"><BookOpen size={28} strokeWidth={1.3} aria-hidden="true" /><p>{active ? '找到的资料会陆续显示在这里。' : '这次没有保存到来源资料。'}</p>{!active && <Link to="/research" className="xhs-text-link">换个关键词再试试</Link>}</div>}
     </section>
     <p className="xhs-coverage">{result.coverage || '仅展示本次搜索范围内的资料，不代表平台全部相关信息。'}</p>
@@ -262,7 +295,7 @@ function History({ selectedId }: { selectedId?: string }) {
 export default function ResearchPage() {
   const { taskId } = useParams();
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>信息调研</h1><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />新建调研</Link>}</header>
+    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>信息调研</h1><Link to="/research/library" className="xhs-text-link">私人信息库与已存资料检索</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />新建调研</Link>}</header>
     <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
   </section>;
 }

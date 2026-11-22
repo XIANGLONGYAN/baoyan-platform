@@ -166,6 +166,8 @@ export interface components {
              * @enum {string}
              */
             mode: "collect" | "research";
+            /** Model Choice */
+            model_choice?: ("deepseek-flash" | "gpt-6.2-sol" | "configured") | null;
             /** Phase */
             phase?: string | null;
             /** Question */
@@ -287,8 +289,12 @@ export interface components {
              * @default true
              */
             collection_enabled: boolean;
+            /** Default Model */
+            default_model?: ("deepseek-flash" | "gpt-6.2-sol" | "configured") | null;
             /** Model Configured */
             model_configured: boolean;
+            /** Model Options */
+            model_options?: ("deepseek-flash" | "gpt-6.2-sol" | "configured")[];
             /**
              * Scope
              * @default configuration_only

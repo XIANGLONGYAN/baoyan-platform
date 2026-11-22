@@ -98,6 +98,10 @@ uv sync --project backend --extra api --extra model --frozen
 
 模型三项配置未填写或格式无效时，`research` 和 `collect + summarize` 提交返回 HTTP `503 / MODEL_NOT_CONFIGURED`。`collect + summarize=false` 不依赖模型，仍可验证真实采集。配置有效只表示形式检查通过，不代表服务额度、模型兼容性或实际响应已经验证。
 
+调研页从服务端取得可选模型，并在提交时保存所选模型。DeepSeek Flash 使用官方模型 ID `deepseek-flash`，优先采用服务端 `DEEPSEEK_API_KEY`，也可复用官方 DeepSeek 地址下已有的 `MODEL_API_KEY`。服务端显式设置 `XHS_OPENAI_ENABLED=1` 且提供 `OPENAI_API_KEY` 后，页面会显示 GPT-6.2 Sol 试用选项，通过 OpenAI Responses API 运行。API 和 worker 需要一致的模型配置。关键词采集仅在选择生成总结时调用模型。
+
+幂等重试把省略的 `model_choice` 与显式 `null` 视为同一个默认请求，也能重放模型选择上线前及过渡版本保存的请求。显式指定的模型参与幂等比较。
+
 业务 API 令牌、MCP 令牌、小红书登录 Cookie、模型密钥是四种不同信息，不应互换。`init` 只输出目录和令牌来源路径，不打印令牌内容。
 
 ```bash
@@ -233,6 +237,12 @@ uv run --project backend --extra api --extra model --frozen --env-file .env pyth
 - 每篇正文最多保存 16,000 字符，截断由 `text_truncated` 明示；最多保存 20 个图片链接，尚无 OCR、图片视觉理解或图片归档。
 - `images_read` 始终为 false。本模块不采集评论；连接器的额外能力不会自动成为研究模块的能力。
 - 链接可能随站点权限、访问参数或页面变化而失效；保存成功不等于未来永远可公开访问。
+
+## 统一检索使用的采集队列
+
+统一检索和原小红书任务使用同一个任务数据库和单消费者。每个账号最多同时有 2 个等待或正在运行的任务，全站最多 20 个，内部 API 的 `internal` 身份也使用这两个限制。已满或等待上限到达时，统一检索提示采集队列繁忙，并继续展示其他来源的结果。查询动作和读取上限与同步适配器相同。
+
+临时证据任务不进入用户历史、任务详情或素材库索引。接收方取回终态时删除临时任务。已失联且排队超过 3 分钟的任务不会启动采集，未取回的终态由 worker 定期清理。独立调研历史按原逻辑保存。
 
 ## 状态、预算和恢复
 

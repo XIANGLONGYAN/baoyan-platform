@@ -1,0 +1,104 @@
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router';
+import { errorMessage, request } from '../../shared/http';
+import { formatDate } from '../../shared/format';
+import type { components } from './api.generated';
+
+type FollowInput = components['schemas']['FollowInput'];
+type FollowList = components['schemas']['FollowList'];
+type Candidate = { name: string; school: string; department: string; index: number };
+const path = '/information-search/follows';
+const key = ['unified-search-follows'];
+const reasons: Record<string, string> = {
+  VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
+  LOGIN_REQUIRED: '小红书采集账号需要登录。',
+  UPSTREAM_RATE_LIMITED: '平台限制访问频率。',
+  MODEL_QUOTA_OR_AUTH: '检索服务额度不足或认证失败。',
+  MODEL_NOT_CONFIGURED: '检索服务尚未配置。',
+  WECHAT_SEARCH_CONFIGURATION: '公众号检索配置暂不可用。',
+  FOLLOW_TARGET_INVALID: '关注对象不在当前支持名单。',
+  XHS_COLLECTION_DISABLED: '小红书采集未启用。',
+  FOLLOW_OWNER_INACTIVE: '账号已停用、未验证或不存在，关注已暂停。',
+  FOLLOW_ACCOUNT_STATUS_UNAVAILABLE: '暂时无法核对账号状态，本周期未发布关注结果。',
+  FOLLOW_SOURCE_BUSY: '小红书采集正在处理其他任务，本次检查已顺延。',
+  FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查暂时失败，将在下一个周期重试。',
+};
+
+function showDate(seconds: number) {
+  return formatDate(new Date(seconds * 1000).toISOString());
+}
+
+export default function FollowPanel({ discovery, candidates }: { discovery: string; candidates: Candidate[] }) {
+  const [opened, setOpened] = useState(false);
+  const [account, setAccount] = useState('');
+  const [candidate, setCandidate] = useState('');
+  const cache = useQueryClient();
+  const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
+  const changed = () => cache.invalidateQueries({ queryKey: key });
+  const add = useMutation({
+    mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
+    onSuccess: changed,
+  });
+  const toggle = useMutation({
+    mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) => request(`${path}/${id}`, {
+      method: 'PATCH', body: JSON.stringify({ enabled }),
+    }),
+    onSuccess: changed,
+  });
+  const remove = useMutation({
+    mutationFn: (id: string) => request(`${path}/${id}`, { method: 'DELETE' }),
+    onSuccess: changed,
+  });
+  const error = add.error || toggle.error || remove.error;
+  return <details className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
+    <summary>定时关注与近期来源</summary>
+    <p>创建后手动启用，首次检查后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    {data.isPending && <p role="status">正在读取关注列表…</p>}
+    {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
+    {data.data && <>
+      <div className="information-filters">
+        <label>高校或院系公众号
+          <select value={account} onChange={e => setAccount(e.target.value)}>
+            <option value="">选择账号</option>
+            {data.data.accounts.map(item => <option value={item.id} key={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <button type="button" className="button button--secondary" disabled={!account || add.isPending}
+          onClick={() => add.mutate({ platform: 'wechat', account })}>添加公众号关注</button>
+      </div>
+      {candidates.length > 0 ? <div className="information-filters">
+        <label>小红书导师证据
+          <select value={candidate} onChange={e => setCandidate(e.target.value)}>
+            <option value="">选择报告中的导师</option>
+            {candidates.map(item => <option key={item.index} value={item.index}>{item.school} · {item.department} · {item.name}</option>)}
+          </select>
+        </label>
+        <button type="button" className="button button--secondary" disabled={candidate === '' || add.isPending}
+          onClick={() => add.mutate({ platform: 'xiaohongshu', discovery_id: discovery, candidate_index: Number(candidate) })}>
+          添加导师关注
+        </button>
+      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>}
+      {error && <p role="alert">{errorMessage(error)}</p>}
+      {add.isSuccess && <p role="status">关注已保存，可在列表启用。</p>}
+      {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
+      {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
+        <h3>{follow.label}</h3>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
+        {follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
+        {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
+        {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
+        <div className="information-actions">
+          <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
+            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.enabled ? '暂停' : '启用'}</button>
+          <button type="button" className="button button--secondary" disabled={remove.isPending || toggle.isPending}
+            onClick={() => { if (window.confirm('移除此关注和已发现的历史链接？')) remove.mutate(follow.id); }}>移除</button>
+        </div>
+        {follow.evidence.length > 0 && <ul>{follow.evidence.map(item => <li key={item.url}>
+          <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
+          <p>{item.excerpt}</p><small>发现于 {showDate(item.found)}</small>
+        </li>)}</ul>}
+      </article>)}
+    </>}
+  </details>;
+}

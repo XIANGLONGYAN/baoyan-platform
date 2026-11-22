@@ -10,6 +10,7 @@ User=yanluai
 Group=yanluai
 WorkingDirectory=/srv/yanluai/current
 EnvironmentFile=/etc/yanluai/workbench.env
+Environment=PLAYWRIGHT_BROWSERS_PATH=/srv/yanluai/tools/official-browser
 ExecStart=/srv/yanluai/current/backend/.venv/bin/baoyan-web serve --host 127.0.0.1 --port 18080
 Restart=on-failure
 RestartSec=3

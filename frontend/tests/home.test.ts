@@ -85,9 +85,19 @@ test("eight sidebar entries retain access to merged sections and video title", (
     ["/reading", "/research"],
     ["/research/example", "/research"],
     ["/calendar", "/applications"],
+    ["/mentor-intents", "/mentor-discovery"],
+    ["/research/library", "/research"],
+    ["/research/messages", "/research"],
   ]) {
     assert.equal(navigationPath(child), parent);
   }
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
+});
+
+test("new nested research pages resolve their own title instead of a generic ancestor", () => {
+  assert.equal(currentFeature("/research/library")?.title, "私人信息库");
+  assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
+  assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
+  assert.equal(currentFeature("/research/example")?.title, "信息搜集");
 });
