@@ -72,3 +72,67 @@ def test_qq_search_and_deep_link_keep_current_owner_and_group_permissions(web, m
     assert client.get(api_url, headers=HEADERS).status_code == 401
     signup(client, accounts, 'qq-evidence-other@example.com')
     assert client.get(api_url, headers=HEADERS).status_code == 404
+
+
+def test_bound_group_search_monitor_switch_and_citation_share_workbench_db(web, monkeypatch):
+    from test_qq_team_binding import BASE, GROUP, challenge, configure, event, message
+
+    client, _, _, _, _, user = web
+    endpoint = configure(monkeypatch)
+    monkeypatch.delenv('BAOYAN_MESSAGE_DB', raising=False)
+    assert message(client, challenge(client, endpoint)).status_code == 200
+    source = 'qq:' + GROUP
+    assert client.put(BASE + '/subscriptions', headers=HEADERS, json={
+        'source': source, 'keywords': ['夏令营'], 'pause_new': True,
+    }).status_code == 200
+    route = '/web-api/information-search/search'
+    query = {'sources': ['qq'], 'query': '夏令营'}
+
+    def search():
+        response = client.post(route, headers=HEADERS, json=query)
+        assert response.status_code == 200, response.text
+        return response.json()['blocks'][0]['sources']
+
+    assert message(client, '夏令营报名消息', event_id='opted-out').status_code == 200
+    assert search() == []
+    assert client.put(BASE + '/qq-monitoring', headers=HEADERS, json={
+        'source': source, 'enabled': True,
+    }).status_code == 200
+    assert message(client, '夏令营报名消息', event_id='opted-in').status_code == 200
+    hit, = search()
+    identifier = hit['url'].partition('alert=')[2].partition('#')[0]
+    detail = f'{BASE}/alerts/{identifier}'
+    assert client.get(detail, headers=HEADERS).status_code == 200
+    monitoring = BASE + '/qq-monitoring'
+    assert client.put(monitoring, headers=HEADERS, json={'source': source, 'enabled': False}).status_code == 200
+    assert search() == [hit]
+    assert client.put(endpoint, headers=HEADERS, json={'state': 'paused'}).status_code == 200
+    assert search() == []
+    assert client.get(detail, headers=HEADERS).status_code == 404
+    assert client.put(monitoring, headers=HEADERS, json={'source': source, 'enabled': True}).status_code == 422
+    assert client.put(endpoint, headers=HEADERS, json={'state': 'active'}).status_code == 200
+    assert search() == [hit]
+    assert message(client, '夏令营暂停回调', event_id='paused').status_code == 200
+    assert search() == [hit]
+
+    from baoyan.modules.message_sources.inbox import database
+
+    def paused_rows():
+        with database(client.app.state.message_path) as db:
+            return db.execute('SELECT count(*) FROM paused_subscriptions WHERE owner=? AND source=?',
+                              (user['id'], source)).fetchone()[0]
+
+    assert paused_rows() == 1
+    assert client.put(endpoint, headers=HEADERS, json={'state': 'unbound'}).status_code == 200
+    assert paused_rows() == 0
+    assert search() == []
+    assert client.get(detail, headers=HEADERS).status_code == 404
+    assert message(client, challenge(client, endpoint)).status_code == 200
+    assert client.put(BASE + '/subscriptions', headers=HEADERS, json={
+        'source': source, 'keywords': ['夏令营'], 'pause_new': True,
+    }).status_code == 200
+    assert paused_rows() == 1
+    assert event(client, 'GROUP_DEL_ROBOT', timestamp=5000).status_code == 200
+    assert paused_rows() == 0
+    assert search() == []
+    assert client.get(detail, headers=HEADERS).status_code == 404

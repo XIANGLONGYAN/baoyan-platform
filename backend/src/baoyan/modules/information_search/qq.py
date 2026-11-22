@@ -39,15 +39,16 @@ def search_qq(message_path, owner: str, query: str, *, identity=None):
     required, topics, years = search_terms(query, identity)
     if not owner or not (required or topics or years):
         return []
-    groups = sorted(source for source in allowed(owner) if source.startswith('qq:'))
-    if not groups:
-        return []
-    placeholders = ','.join('?' for _ in groups)
     conditions = ['instr(lower(content), ?) > 0' for _ in required]
     for alternatives in (topics, years):
         if alternatives:
             conditions.append('(' + ' OR '.join('instr(lower(content), ?) > 0' for _ in alternatives) + ')')
     with database(message_path) as db:
+        db.execute('BEGIN')
+        groups = sorted(source for source in allowed(owner, db=db) if source.startswith('qq:'))
+        if not groups:
+            return []
+        placeholders = ','.join('?' for _ in groups)
         rows = db.execute(
             f'SELECT id, content, created FROM alerts WHERE owner=? AND source IN ({placeholders}) '
             f'AND {" AND ".join(conditions)} ORDER BY id DESC LIMIT 8',

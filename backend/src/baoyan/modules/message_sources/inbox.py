@@ -4,6 +4,8 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
+from .bindings import active_group_ids, initialize
+
 
 @contextmanager
 def database(path=None):
@@ -17,6 +19,7 @@ def database(path=None):
         db.execute('CREATE TABLE IF NOT EXISTS alert_reads(owner TEXT NOT NULL,alert_id INTEGER NOT NULL,read_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(owner,alert_id))')
         db.execute("""CREATE TABLE IF NOT EXISTS paused_subscriptions (
             owner TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY(owner, source))""")
+        initialize(db)
         yield db
 
 
@@ -32,16 +35,20 @@ def prepare(path):
         pass
 
 
-def allowed(owner):
-    groups = json.loads(os.environ.get("BAOYAN_QQ_GROUPS", "{}")).get(owner, [])
-    return {"wechat", *("qq:" + group for group in groups)}
+def allowed(owner, *, path=None, db=None):
+    if db is None:
+        with database(path) as connection:
+            return allowed(owner, db=connection)
+    legacy = json.loads(os.environ.get("BAOYAN_QQ_GROUPS", "{}")).get(owner, [])
+    return {"wechat", *("qq:" + group for group in active_group_ids(db, owner, legacy))}
 
 
 def subscribe(owner, source, keywords, *, path=None, pause_new=False):
     words = sorted({word.strip().casefold() for word in keywords if word.strip()})
-    if source not in allowed(owner) or not words:
-        raise ValueError("请选择已授权来源并填写至少一个关键词")
     with database(path) as db:
+        db.execute("BEGIN IMMEDIATE")
+        if source not in allowed(owner, db=db) or not words:
+            raise ValueError("请选择已授权来源并填写至少一个关键词")
         created = db.execute("INSERT OR IGNORE INTO subscriptions VALUES (?, ?, ?)",
                              (owner, source, json.dumps(words))).rowcount
         if created and pause_new and source.startswith("qq:"):
@@ -61,7 +68,7 @@ def deliver(source, event, content, owner=None, *, path=None):
             LEFT JOIN paused_subscriptions p ON p.owner=s.owner AND p.source=s.source
             WHERE s.source=? AND (? IS NULL OR s.owner=?) AND p.owner IS NULL""", (source, owner, owner))
         for row in rows:
-            if source in allowed(row["owner"]) and all(
+            if source in allowed(row["owner"], db=db) and all(
                 word in content.casefold() for word in json.loads(row["keywords"])
             ):
                 delivered += db.execute("""INSERT OR IGNORE INTO alerts(owner, source, event, content)
