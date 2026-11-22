@@ -45,9 +45,11 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _request_json(request: ResearchRequest) -> str:
+def _request_json(request: ResearchRequest, *, include_default_model: bool = False) -> str:
+    # Omitting only the new default keeps the fingerprint from before model selection.
+    exclude = {"model_choice"} if request.model_choice is None and not include_default_model else None
     return json.dumps(
-        request.model_dump(mode="json"),
+        request.model_dump(mode="json", exclude=exclude),
         sort_keys=True,
         ensure_ascii=False,
         separators=(",", ":"),
@@ -173,6 +175,11 @@ class TaskStore:
         """Create once per owner/key, rejecting keys reused for other inputs."""
         request_json = _request_json(request)
         digest = hashlib.sha256(request_json.encode("utf-8")).hexdigest()
+        replay_hashes = {digest}
+        if idempotency_key is not None and request.model_choice is None:
+            # A transitional version saved the same default as an explicit JSON null.
+            transitional_json = _request_json(request, include_default_model=True)
+            replay_hashes.add(hashlib.sha256(transitional_json.encode("utf-8")).hexdigest())
         with self._connection(write=True) as conn:
             if idempotency_key is not None:
                 previous = conn.execute(
@@ -180,7 +187,7 @@ class TaskStore:
                     (owner_id, idempotency_key),
                 ).fetchone()
                 if previous is not None:
-                    if previous["request_hash"] != digest:
+                    if previous["request_hash"] not in replay_hashes:
                         raise IdempotencyConflict()
                     record = self._record(previous)
                     assert record is not None

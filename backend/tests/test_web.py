@@ -1,16 +1,20 @@
 """Offline checks for cookie authentication, browser boundary and task ownership."""
 
+from contextlib import closing
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
+import hashlib
+import json
 import re
+import sqlite3
 from urllib.parse import unquote
 
 from fastapi.testclient import TestClient
 import pytest
 
 from baoyan.accounts import AccountSettings
-from baoyan.modules.xiaohongshu.schemas import ResearchRequest
+from baoyan.modules.xiaohongshu.schemas import ResearchRequest, ResearchResult
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
 from baoyan.web import MAX_BODY_BYTES, create_web_app
@@ -84,6 +88,65 @@ def test_browser_idempotency_and_input_validation(web):
     assert second.headers["idempotency-replayed"] == "true" and len(queued) == 1
     invalid = client.post("/web-api/xhs/tasks", json={**COLLECT, "owner_id": "private-input"}, headers=HEADERS)
     assert invalid.status_code == 422 and "private-input" not in invalid.text
+
+
+@pytest.mark.parametrize("stored_model_null", [False, True], ids=["pre-selector", "transitional-null"])
+def test_browser_replays_persisted_old_request_without_enqueuing(web, stored_model_null):
+    client, store, queued, _, _, user = web
+    headers = {**HEADERS, "Idempotency-Key": "historical-request"}
+    historical_request = {
+        **COLLECT,
+        "discipline": None,
+        "limits": {"max_model_rounds": 6, "max_notes": 5, "max_searches": 3,
+                   "max_tool_calls": 12, "timeout_seconds": 300},
+        "phase": None,
+        "question": None,
+        "school": None,
+        "summarize": False,
+    }
+    if stored_model_null:
+        historical_request["model_choice"] = None
+    request_json = json.dumps(historical_request, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    original_hash = hashlib.sha256(request_json.encode("utf-8")).hexdigest()
+    task_id = "a" * 32
+    created = "2026-11-01T00:00:00+00:00"
+    with closing(sqlite3.connect(store.path)) as db, db:
+        db.execute(
+            """INSERT INTO research_tasks (
+                id, owner_id, status, stage, created_at, updated_at,
+                request_json, request_hash, result_json, idempotency_key
+            ) VALUES (?, ?, 'queued', 'queued', ?, ?, ?, ?, ?, ?)""",
+            (task_id, user["id"], created, created, request_json, original_hash,
+             ResearchResult().model_dump_json(), headers["Idempotency-Key"]),
+        )
+
+    for payload in (COLLECT, {**COLLECT, "model_choice": None}):
+        replay = client.post("/web-api/xhs/tasks", json=payload, headers=headers)
+        assert replay.status_code == 202, replay.text
+        assert replay.headers["Idempotency-Replayed"] == "true"
+        assert replay.json()["id"] == task_id
+    for changed in ({**COLLECT, "keywords": ["另一项合成查询"]}, {**COLLECT, "model_choice": "configured"}):
+        conflict = client.post("/web-api/xhs/tasks", json=changed, headers=headers)
+        assert conflict.status_code == 409
+        assert conflict.json()["detail"]["code"] == "IDEMPOTENCY_CONFLICT"
+    assert queued == []
+    with closing(sqlite3.connect(store.path)) as db:
+        assert db.execute("SELECT request_json, request_hash FROM research_tasks").fetchall() == [(request_json, original_hash)]
+
+
+def test_browser_idempotency_distinguishes_explicit_models(web):
+    client, _, queued, *_ = web
+    headers = {**HEADERS, "Idempotency-Key": "explicit-model"}
+    payload = {**COLLECT, "model_choice": "deepseek-flash"}
+    first = client.post("/web-api/xhs/tasks", json=payload, headers=headers)
+    assert first.status_code == 202
+    replay = client.post("/web-api/xhs/tasks", json=payload, headers=headers)
+    assert replay.status_code == 202 and replay.headers["Idempotency-Replayed"] == "true"
+    assert first.json() == replay.json()
+    for model_choice in ("gpt-6.2-sol", None):
+        conflict = client.post("/web-api/xhs/tasks", json={**payload, "model_choice": model_choice}, headers=headers)
+        assert conflict.status_code == 409
+    assert queued == [first.json()["id"]]
 
 
 def test_two_users_cannot_list_read_cancel_each_others_tasks(web):
