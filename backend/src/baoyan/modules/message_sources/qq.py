@@ -14,9 +14,13 @@ from .inbox import deliver
 
 
 async def callback(request: Request):
-    if request.headers.get("x-bot-appid") != os.environ["BAOYAN_QQ_APP_ID"]:
+    app_id = os.environ.get("BAOYAN_QQ_APP_ID")
+    secret = os.environ.get("BAOYAN_QQ_SECRET")
+    if not app_id or not secret:
+        return Response(status_code=503)
+    if request.headers.get("x-bot-appid") != app_id:
         return Response(status_code=403)
-    secret = os.environ["BAOYAN_QQ_SECRET"].encode()
+    secret = secret.encode()
     key = Ed25519PrivateKey.from_private_bytes((secret * 32)[:32])
     body = bytearray()
     async for chunk in request.stream():
@@ -49,7 +53,8 @@ async def callback(request: Request):
                 if not isinstance(groups, list) or group not in groups:
                     return JSONResponse({"op": 12, "d": 0})
             if content.strip():
-                await run_in_threadpool(deliver, "qq:" + group, event, content)
+                await run_in_threadpool(deliver, "qq:" + group, event, content,
+                                        path=getattr(request.app.state, "message_path", None))
     except InvalidSignature:
         return Response(status_code=403)
     except (KeyError, ValueError, TypeError):
