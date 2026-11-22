@@ -100,6 +100,8 @@ uv sync --project backend --extra api --extra model --frozen
 
 调研页从服务端取得可选模型，并在提交时保存所选模型。DeepSeek Flash 使用官方模型 ID `deepseek-flash`，优先采用服务端 `DEEPSEEK_API_KEY`，也可复用官方 DeepSeek 地址下已有的 `MODEL_API_KEY`。服务端显式设置 `XHS_OPENAI_ENABLED=1` 且提供 `OPENAI_API_KEY` 后，页面会显示 GPT-6.2 Sol 试用选项，通过 OpenAI Responses API 运行。API 和 worker 需要一致的模型配置。关键词采集仅在选择生成总结时调用模型。
 
+幂等重试把省略的 `model_choice` 与显式 `null` 视为同一个默认请求，也能重放模型选择上线前及过渡版本保存的请求。显式指定的模型参与幂等比较。
+
 业务 API 令牌、MCP 令牌、小红书登录 Cookie、模型密钥是四种不同信息，不应互换。`init` 只输出目录和令牌来源路径，不打印令牌内容。
 
 ```bash
