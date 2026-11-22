@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, Mic, Volume2 } from 'lucide-react';
 import { videoFollowUp, message, tracks, type Track } from './api';
+import { localChineseSpeech, loadChineseModel } from './localChineseSpeech';
 import { speechInput } from './speechInput';
 import idleImage from './media/teacher-idle.webp';
 import talkingVideo from './media/teacher-speaking.mp4';
@@ -86,7 +87,7 @@ export default function VideoInterview() {
   }
   function listen() {
     stopInput(); setListening(false);
-    const rec = speechInput();
+    const rec = language === 'zh-CN' ? localChineseSpeech(setVoiceNote) : speechInput();
     if (!rec) { setVoiceNote('当前浏览器缺少语音转写。可使用系统听写或输入回答。'); return; }
     input.current = rec;
     const prefix = transcript.current.trim();
@@ -100,7 +101,7 @@ export default function VideoInterview() {
     rec.onerror = e => {
       if (input.current === rec) setVoiceNote(e.error === 'not-allowed' ? '麦克风未授权，可开启权限后继续，或输入回答。' : '语音转写暂停，可继续收音或编辑已有文字。');
     };
-    try { rec.start(); setListening(true); setVoiceNote(''); }
+    try { setVoiceNote(''); rec.start(); setListening(true); }
     catch { stopInput(); setVoiceNote('收音未启动，可重试或输入回答。'); }
   }
   function takeTurn() {
@@ -121,6 +122,7 @@ export default function VideoInterview() {
   }
   function start() {
     release(); busy.current = false; setError(''); setTurns([]); write(''); setCamera(false);
+    if (language === 'zh-CN') void loadChineseModel().catch(()=>{});
     void enableCamera();
     const topic = focus.trim();
     const opening = topic ? (track === 'english' ? 'You chose “'+topic+'”. Could you explain a specific problem you have studied in this area?' :
@@ -161,16 +163,16 @@ export default function VideoInterview() {
     {phase !== 'setup' && phase !== 'done' && <button className="text-link" onClick={()=>{
       if(window.confirm('退出本次练习并关闭摄像头和麦克风？')) { release(); setPhase('setup'); }
     }}>退出练习</button>}</header>
-    {phase === 'setup' ? <div className="vi-setup"><img src={idleImage} alt="模拟面试的虚拟老师"/>
+    {phase === 'setup' ? <div className="vi-setup"><img src={idleImage} alt="真人采访画面"/>
       <form onSubmit={e=>{e.preventDefault();start();}}><h2>准备三轮口语练习</h2>
       <label>面试方向<select value={track} onChange={e=>setTrack(e.target.value as Track)}>{Object.entries(tracks).map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
       <label>想重点练什么（选填）<input maxLength={300} value={focus} onChange={e=>setFocus(e.target.value)} placeholder="例如：科研项目中的数据处理"/></label>
-      <p>摄像头画面仅在本机预览。浏览器负责朗读和语音转写，识别服务可能处理音频。点击「回答完毕」后，前两轮的问答文字会发给陪练模型生成追问。</p>
+      <p>摄像头画面仅在本机预览。中文回答在本机实时转写；英文使用浏览器的语音服务。点击「回答完毕」后，前两轮的问答文字会发给陪练模型生成追问。</p>
       <button className="button button--primary">开始面试</button></form></div>
     : phase === 'done' ? <div className="vi-summary"><h2>已完成三轮面试</h2><ol>{turns.map((t,i)=><li key={i}><h3>{t.question}</h3><p>{t.answer}</p></li>)}</ol>
       <button className="button button--primary" onClick={()=>setPhase('setup')}>再练一次</button></div>
     : <><div className="vi-round"><strong>{tracks[track]}</strong><span>第 {turns.length+1} / 3 轮</span></div>
-      <div className="vi-stage"><figure><img src={idleImage} alt="虚拟面试老师"/><video className={speaking?'vi-speaking':''} ref={teacher} muted playsInline loop preload="auto" src={talkingVideo}/><figcaption>面试老师 · {speaking?'正在提问':'倾听中'}</figcaption></figure>
+      <div className="vi-stage"><figure><img src={idleImage} alt="真人出镜的面试画面"/><video className={speaking?'vi-speaking':''} ref={teacher} muted playsInline loop preload="auto" src={talkingVideo}/><figcaption>模拟面试 · {speaking?'正在提问':'倾听中'}</figcaption></figure>
       <figure><video ref={self} className="vi-self" autoPlay muted playsInline/>{!camera && <div className="vi-camera-note"><Camera/><span>{cameraNote || '摄像头未开启'}</span>{!cameraNote.startsWith('等待') && <button type="button" onClick={enableCamera}>开启摄像头</button>}</div>}<figcaption>我的画面</figcaption></figure></div>
       <div className="vi-question"><Volume2 aria-hidden="true"/><h2>{question}</h2></div>
       {phase==='asking' && <button className="button button--secondary" onClick={takeTurn}>跳过朗读，开始回答</button>}
@@ -180,5 +182,6 @@ export default function VideoInterview() {
       <button className="text-link" disabled={phase==='submitting'} onClick={()=>ask(question)}>重听题目</button></div></div>}
       {voiceNote&&<p role="status">{voiceNote}</p>}{error&&<p role="alert">{error} 可以再次提交本轮回答。</p>}
     </>}
+    <small className="vi-credit">真人影像 · <a href="https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Chengxi_speaking_Hanghzounese.webm" target="_blank" rel="noreferrer">Wikitongues / Anass Sedrati 拍摄 Chengxi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · 节选与静帧，题目由系统配音。</small>
   </section>;
 }

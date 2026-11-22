@@ -1,0 +1,87 @@
+// Microphone PCM stays in this tab. Only transcript text leaves the browser.
+import type { Recognition } from './speechInput';
+import type { Model, KaldiRecognizer } from 'vosk-browser/dist/model';
+let cached: Promise<Model> | undefined;
+
+export function loadChineseModel() {
+  if (!cached) cached = import('vosk-browser').then(({Model}) => new Promise<Model>((resolve,reject) => {
+    const model = new Model(new URL('/assets/speech/cn-0.22.tar.gz', location.origin).href,-1);
+    const fail = () => { clearTimeout(timer); model.terminate(); reject(new Error('model-load')); };
+    const timer = window.setTimeout(fail, 90000);
+    model.on('error', fail);
+    model.on('load', m => { clearTimeout(timer); if ('result' in m && m.result) resolve(model); else fail(); });
+  })).catch(error => { cached = undefined; throw error; });
+  return cached;
+}
+
+export function localChineseSpeech(status:(message:string)=>void): Recognition {
+  let stream: MediaStream | null = null, context: AudioContext | null = null;
+  let node: ScriptProcessorNode | null = null, decoder: KaldiRecognizer | null = null;
+  let stopped = false, flushing = false, committed = '', partial = '';
+  let timer: number | undefined;
+  function disconnect() {
+    if (node) { node.onaudioprocess = null; node.disconnect(); node = null; }
+    stream?.getTracks().forEach(t=>t.stop()); stream=null;
+    if (context) { void context.close().catch(()=>{}); context=null; }
+  }
+  function end() {
+    if (stopped) return;
+    stopped = true; clearTimeout(timer); disconnect();
+    decoder?.remove(); decoder=null;
+    rec.onend?.();
+  }
+  function publish() {
+    const words = (committed+partial).replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1');
+    rec.onresult?.({results:[{isFinal:flushing,0:{transcript:words}}]});
+  }
+  async function begin() {
+    try {
+      status('正在准备本地中文识别，首次加载约 42 MB…');
+      const model = await loadChineseModel();
+      if (stopped) return;
+      status('请允许使用麦克风。');
+      const media = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+      if (stopped) { media.getTracks().forEach(t=>t.stop()); return; }
+      stream = media;
+      context = new AudioContext({sampleRate:16000});
+      const sound = context;
+      await sound.resume();
+      if (stopped) return;
+      decoder = new model.KaldiRecognizer(sound.sampleRate);
+      status('麦克风已开启 · 请开始回答');
+      decoder.on('partialresult', m => { if ('result' in m && 'partial' in m.result) { partial=m.result.partial; publish(); } });
+      decoder.on('result', m => {
+        if ('result' in m && 'text' in m.result) {
+          committed+=m.result.text; partial=''; publish();
+          if (flushing) end();
+        }
+      });
+      decoder.on('error', () => { rec.onerror?.({error:'decoder'}); end(); });
+      node = sound.createScriptProcessor(4096,1,1);
+      const source = sound.createMediaStreamSource(media);
+      let lastStatus = -1;
+      node.onaudioprocess = e => {
+        decoder?.acceptWaveform(e.inputBuffer);
+        const second = Math.floor(sound.currentTime);
+        if (second !== lastStatus) {
+          lastStatus = second;
+          const samples = e.inputBuffer.getChannelData(0);
+          let energy = 0;
+          for (const v of samples) energy += v*v;
+          status(energy/samples.length > 0.000012 ? '正在收音 · 本地中文转写' : '麦克风已开启 · 等待声音');
+        }
+      };
+      source.connect(node); node.connect(sound.destination);
+    } catch (error) {
+      if (!stopped) rec.onerror?.({error:error instanceof DOMException && error.name==='NotAllowedError' ? 'not-allowed' : 'decoder'});
+      end();
+    }
+  }
+  const rec: Recognition = {
+    lang:'zh-CN',continuous:true,interimResults:true,onresult:null,onend:null,onerror:null,
+    start:()=>{void begin();},abort:end,
+    stop:()=>{if(flushing||stopped)return; flushing=true; disconnect(); if(!decoder){end();return;}
+      decoder.retrieveFinalResult();timer=window.setTimeout(end,1200);},
+  };
+  return rec;
+}

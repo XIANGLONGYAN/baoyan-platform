@@ -37,6 +37,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--demo', action='store_true', help='use a clearly labelled scripted adapter')
     mode.add_argument('--prompt-key', action='store_true', help='read a DeepSeek key privately in this terminal')
+    mode.add_argument('--local-setup', action='store_true', help='connect an official DeepSeek key from an authenticated localhost page')
     parser.add_argument('--port', type=int, default=18085)
     args = parser.parse_args()
     if args.demo:
@@ -44,7 +45,8 @@ def main():
         video.json_completion = sample_followup
     elif args.prompt_key:
         os.environ['MODEL_API_KEY'] = getpass('DeepSeek API Key（仅当前进程）：').strip()
-    ModelConfig.from_env()
+    if not args.local_setup:
+        ModelConfig.from_env()
     origin = f'http://127.0.0.1:{args.port}'
     with TemporaryDirectory(prefix='yanlu-video-') as folder:
         root = Path(folder)
@@ -65,6 +67,16 @@ def main():
             body = BytesParser(policy=policy.default).parsebytes(mail.read_bytes()).get_body(preferencelist=('plain',)).get_content()
             token = unquote(re.search(r'#token=([^\s<>]+)',body).group(1))
             client.post('/web-api/auth/verify',headers=headers,json={'token':token}).raise_for_status()
+        if args.local_setup:
+            # Only the seeded preview account can use this billable process.
+            from dataclasses import replace
+            from video_preview_key import install
+            app = create_web_app(Settings(root/'state', secrets.token_urlsafe(32), collection_enabled=False),
+                account_settings=replace(app.state.accounts.settings,registration_mode='closed'),
+                enqueue=lambda _:None,frontend_dir=dist)
+            install(app,email)
+            index=dist/'index.html'
+            index.write_text(index.read_text().replace('<body>', '<body><aside style="background:#edf3e8;padding:.45rem;text-align:center"><a href="/preview/deepseek" target="_blank" rel="noreferrer">连接本机 DeepSeek</a> · 配置后可提交回答进行真实追问</aside>'))
         print(f'{origin}/interview/video\n本次预览账号 {email}\n密码 {password}', flush=True)
         uvicorn.run(app,host='127.0.0.1',port=args.port,access_log=False)
 

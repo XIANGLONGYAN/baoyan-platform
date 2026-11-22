@@ -1,6 +1,6 @@
 // The browser prefixes this interface on some desktop browsers.
 interface Result { isFinal: boolean; 0: {transcript: string} }
-interface Recognition {
+export interface Recognition {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
