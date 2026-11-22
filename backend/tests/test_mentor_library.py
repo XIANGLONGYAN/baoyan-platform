@@ -442,3 +442,44 @@ def test_worker_startup_recovers_under_exclusive_lock(tmp_path, monkeypatch):
         assert store.get('cancelled')['status'] == 'cancelled'
     monkeypatch.setattr(Consumer, 'run', consume)
     worker.main()
+
+
+def test_web_restart_during_model_response_preserves_result(web, installed, monkeypatch):
+    import asyncio
+    from threading import Event, Thread
+    from uuid import uuid4
+    from baoyan.modules.mentor_matching.library import explanation
+    from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+    from baoyan.modules.mentor_matching.library.schemas import RecommendationStart
+    from baoyan.modules.profile_intake.schemas import StudentProfile
+    from baoyan.modules.profile_intake.store import record_profile
+    from baoyan.modules.xiaohongshu.settings import Settings
+    from baoyan.web import create_web_app
+    client, _, _, _, account_dir, _ = web
+    data_dir = account_dir.parent/'data'
+    store = Recommendations(data_dir/'mentor-recommendations.sqlite3')
+    profile = record_profile(StudentProfile.model_validate({'interests': {'custom_topic': '金属有机框架'}}), str(uuid4()), 1)
+    job, _ = store.create('a', RecommendationStart(request_id=uuid4(), profile_revision=1, explain=True), installed, profile)
+    entered, release = Event(), Event()
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-only')
+    async def complete(*args, **kwargs):
+        entered.set()
+        assert release.wait(15)
+        return explanation.Explanation(items=[explanation.ExplanationItem(mentor_id=c['mentor']['id'], evidence_ids=[c['evidence'][0]['id']], profile_fact_ids=[job['_profile_facts'][0]['id']], relation='direction_related') for c in job['candidates']]), {}, 'synthetic'
+    monkeypatch.setattr(explanation, 'json_completion', complete)
+    thread = Thread(target=explanation.execute, args=(job['id'], store))
+    thread.start()
+    try:
+        assert entered.wait(15)
+        from baoyan.accounts import AccountSettings
+        app = create_web_app(Settings(data_dir, 'synthetic-review-key'),
+                             account_settings=AccountSettings(account_dir.parent/'restart-accounts'))
+        async def restart():
+            async with app.router.lifespan_context(app):
+                assert store.get(job['id'])['status'] == 'running'
+        asyncio.run(restart())
+    finally:
+        release.set()
+        thread.join(15)
+    assert not thread.is_alive()
+    assert store.get(job['id'])['status'] == 'succeeded'
