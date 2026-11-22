@@ -134,10 +134,12 @@ import json
 from pathlib import Path
 from fastapi import FastAPI
 from baoyan.modules.applications.api import create_router
+from baoyan.modules.applications.subscription import create_router as subscription_router
 from baoyan.modules.applications.store import ApplicationStore
 from baoyan.modules.materials.store import MaterialStore
 from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
+app.include_router(subscription_router(ApplicationStore(Path('unused.sqlite3')), lambda: 'schema-only', lambda: 'schema-only'))
 app.include_router(create_router(ApplicationStore(Path('unused.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), MaterialStore(Path('unused')), lambda: 'schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, notices: `

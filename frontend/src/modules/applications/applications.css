@@ -104,3 +104,9 @@
 .applications-page button.text-link { border: 0; background: transparent; color: var(--accent); padding: 6px 0; font: inherit; cursor: pointer; }
 .applications-page button.text-link:disabled { opacity: .5; cursor: default; }
 .applications-page button.text-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
+
+.application-import { margin-bottom: 1rem; padding: .8rem 1rem; background: #f2f6f1; border: 1px solid #d0ddcf; border-radius: .65rem; }
+.application-import summary { color: #294f3d; cursor: pointer; font-weight: 650; }
+.application-import[open] summary, .application-import textarea { margin-bottom: .65rem; }
+.import-row { display: grid; gap: .35rem; margin: .6rem 0; padding: .65rem; background: #fff; border-radius: .45rem; }
+.import-row small { color: #526558; overflow-wrap: anywhere; }

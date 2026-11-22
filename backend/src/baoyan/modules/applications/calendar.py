@@ -56,6 +56,9 @@ class CalendarMonth(BaseModel):
 
 
 def init(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS application_subscriptions(
+        owner TEXT PRIMARY KEY, identifier TEXT NOT NULL UNIQUE, include_tasks INTEGER NOT NULL,
+        include_marks INTEGER NOT NULL)""")
     db.executescript('''CREATE TABLE IF NOT EXISTS application_calendar_marks(
         id TEXT PRIMARY KEY,owner TEXT NOT NULL,request_id TEXT NOT NULL,day TEXT NOT NULL,
         title TEXT NOT NULL,note TEXT NOT NULL,color TEXT NOT NULL,done INTEGER NOT NULL,
