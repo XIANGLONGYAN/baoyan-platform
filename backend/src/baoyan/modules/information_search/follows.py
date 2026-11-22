@@ -10,6 +10,7 @@ from uuid import uuid4
 
 
 INTERVAL_SECONDS = 24 * 60 * 60
+BUSY_RETRY_SECONDS = 5 * 60
 LEASE_SECONDS = 120
 MAX_FOLLOWS = 5
 
@@ -106,3 +107,9 @@ class Store:
                 db.executemany("""INSERT OR IGNORE INTO follow_evidence
                     (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",
                                [(follow['id'], key, title, url, excerpt, now) for key, title, url, excerpt in evidence])
+
+    def defer_busy(self, follow, *, now):
+        with self.database() as db:
+            db.execute("""UPDATE follows SET due=?,lease_token=NULL,lease_until=NULL,error='FOLLOW_SOURCE_BUSY'
+                WHERE id=? AND enabled=1 AND lease_token=?""",
+                       (now + BUSY_RETRY_SECONDS, follow['id'], follow['lease_token']))

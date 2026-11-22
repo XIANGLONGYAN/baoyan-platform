@@ -11,7 +11,7 @@ from baoyan.accounts import AccountSettings, can_run_background_job
 from baoyan.jobs import build_queue
 from baoyan.modules.information_search.follow_api import create_router
 from baoyan.modules.information_search.follow_runner import run_due
-from baoyan.modules.information_search.follows import INTERVAL_SECONDS, LEASE_SECONDS, Store
+from baoyan.modules.information_search.follows import BUSY_RETRY_SECONDS, INTERVAL_SECONDS, LEASE_SECONDS, Store
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web_sources import WebError
@@ -72,6 +72,27 @@ def test_due_watch_recovers_and_stale_claim_cannot_publish(tmp_path, monkeypatch
     store.toggle('alice', identifier, False)
     store.finish(latest, [('other', *evidence[0][1:])], None, now=due + INTERVAL_SECONDS)
     assert len(store.list('alice')[0]['evidence']) == 1
+
+
+def test_busy_follow_defers_without_claiming_a_completed_check(tmp_path, monkeypatch):
+    store = Store(tmp_path / 'follows.db')
+    identifier = store.add('alice', 'xiaohongshu', 'mentor', '导师', {})
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
+    store.toggle('alice', identifier, True)
+    original = store.claim(now=100)
+    store.defer_busy(original, now=100)
+    row, = store.list('alice')
+    assert row['enabled'] == 1 and row['error'] == 'FOLLOW_SOURCE_BUSY'
+    assert row['last_checked'] is None and row['evidence'] == []
+    retry_at = 100 + BUSY_RETRY_SECONDS
+    assert store.claim(now=retry_at - 1) is None
+    retry = store.claim(now=retry_at)
+    store.defer_busy(original, now=retry_at + 1)
+    assert store.list('alice')[0]['due'] == retry_at
+    store.toggle('alice', identifier, False)
+    store.defer_busy(retry, now=retry_at + 2)
+    row, = store.list('alice')
+    assert row['enabled'] == 0 and row['due'] is None
 
 
 def test_wechat_only_saves_matching_verified_publisher_and_pauses(tmp_path, monkeypatch):

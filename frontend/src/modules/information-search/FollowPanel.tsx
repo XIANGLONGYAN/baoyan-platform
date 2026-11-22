@@ -21,6 +21,7 @@ const reasons: Record<string, string> = {
   XHS_COLLECTION_DISABLED: '小红书采集未启用。',
   FOLLOW_OWNER_INACTIVE: '账号已停用、未验证或不存在，关注已暂停。',
   FOLLOW_ACCOUNT_STATUS_UNAVAILABLE: '暂时无法核对账号状态，本周期未发布关注结果。',
+  FOLLOW_SOURCE_BUSY: '小红书采集正在处理其他任务，本次检查已顺延。',
   FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查暂时失败，将在下一个周期重试。',
 };
 
