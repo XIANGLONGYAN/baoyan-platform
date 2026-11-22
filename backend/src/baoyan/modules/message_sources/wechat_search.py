@@ -98,7 +98,7 @@ async def read_hit(hit):
     return data['publisher_id'], data['publisher_alias']
 
 
-async def search_wechat(query):
+async def search_wechat(query, *, campus_alias=None):
     selected = selected_ids()
     campus_accounts = university_accounts()
     settings = NativeSettings.from_env()
@@ -113,7 +113,11 @@ async def search_wechat(query):
         return WeChatResults(items=[])
 
     publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
+    checked = []
     for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
+        if campus_alias is not None and hit.read_status == 'readable' and alias != campus_alias:
+            continue
+        checked.append(hit)
         by_id = campus_accounts.get(publisher)
         by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
         if (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected):
@@ -123,4 +127,4 @@ async def search_wechat(query):
             hit.bucket = 'university'
         elif publisher in selected:
             hit.bucket = 'selected'
-    return WeChatResults(items=list(hits.values()))
+    return WeChatResults(items=checked)

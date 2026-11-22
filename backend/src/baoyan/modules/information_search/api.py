@@ -306,8 +306,15 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
     return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, points=points)
 
 
-def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True):
+def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
+                  follow_path=None):
+    from pathlib import Path
+    from .follow_api import create_router as create_follow_router
+    from .follows import Store
+
     router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
+    follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
+    router.include_router(create_follow_router(follow_store, discoveries, owner_dependency))
 
     if not collection_enabled:
         async def xhs_search(owner, query):

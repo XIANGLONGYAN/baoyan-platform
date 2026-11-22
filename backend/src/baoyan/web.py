@@ -392,7 +392,8 @@ def create_web_app(
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     app.include_router(create_message_router(message_path, owner))
     app.include_router(create_information_search_router(message_path, discoveries, owner,
-                                                       collection_enabled=settings.collection_enabled))
+                                                       collection_enabled=settings.collection_enabled,
+                                                       follow_path=settings.data_dir / 'information-follows.sqlite3'))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))

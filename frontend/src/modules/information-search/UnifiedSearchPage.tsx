@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import { job as getReport } from '../mentor-discovery/api';
 import type { components } from './api.generated';
+import FollowPanel from './FollowPanel';
 import '../information-library/library.css';
 
 type Result = components['schemas']['SearchResponse'];
@@ -30,6 +31,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
     enabled: Boolean(scoped && validScope), retry: false });
   const candidates = selected.map(index => report.data?.result?.candidates?.[index]);
   const ready = !scoped || (validScope && ['succeeded', 'partial'].includes(report.data?.status ?? '') && candidates.every(Boolean));
+  const followCandidates = ready ? candidates.flatMap((item, i) => item?.department ? [{ ...item, index: selected[i] }] : []) : [];
   const search = useMutation({
     mutationFn: (body: Query) => request<Result>('/information-search/search', {
       method: 'POST', body: JSON.stringify(body),
@@ -69,6 +71,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
       ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
+    <FollowPanel discovery={discovery} candidates={followCandidates} />
     {search.data && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
       {search.data.blocks.map((block, index) => <article className="information-summary" key={index}>
