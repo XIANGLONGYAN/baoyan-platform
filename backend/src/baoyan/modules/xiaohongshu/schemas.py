@@ -11,8 +11,13 @@ class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+ModelChoice = Literal["deepseek-flash", "gpt-6.2-sol", "configured"]
+
+
 class WorkspaceCapabilities(Model):
     model_configured: bool
+    model_options: list[ModelChoice] = Field(default_factory=list)
+    default_model: ModelChoice | None = None
     collection_enabled: bool = True
     scope: Literal["configuration_only"] = "configuration_only"
 
@@ -36,6 +41,7 @@ class ResearchRequest(Model):
     discipline: str | None = Field(default=None, min_length=1, max_length=200)
     phase: str | None = Field(default=None, min_length=1, max_length=200)
     summarize: bool = False
+    model_choice: ModelChoice | None = None
     limits: Limits = Field(default_factory=Limits)
 
     @model_validator(mode="after")

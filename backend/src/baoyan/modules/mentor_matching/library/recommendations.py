@@ -14,7 +14,7 @@ from .repository import Library, LibraryError
 from .terms import contains_term
 
 
-RULE_VERSION = 'literal-evidence-all-scope-v2'
+RULE_VERSION = 'confirmed-interest-all-scope-v3'
 ACTIVE = {'queued', 'running'}
 
 
@@ -223,5 +223,6 @@ class Recommendations:
                     c.execute('UPDATE jobs SET body=? WHERE id=?', (canonical(job), row['id']))
                 elif job['status'] == 'running':
                     job.update(status='interrupted', stage='interrupted', explanation_status='interrupted',
-                               error='RECOMMENDATION_INTERRUPTED', can_resume=True)
+                               error='RECOMMENDATION_INTERRUPTED',
+                               can_resume=job.get('usage', {}).get('model_requests', 0) < 2)
                     c.execute('UPDATE jobs SET body=? WHERE id=?', (canonical(job), row['id']))

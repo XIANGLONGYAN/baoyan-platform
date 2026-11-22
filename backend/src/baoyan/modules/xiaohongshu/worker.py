@@ -74,13 +74,22 @@ async def _execute(record, store, engine):
         await asyncio.gather(future, return_exceptions=True)
 
 
-def execute_task(task_id: str, store: TaskStore, *, engine=None):
-    if engine is None:
-        from .research.engine import run_research
-        engine = run_research
+async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
     record = store.claim(task_id)
-    if record is not None:
-        asyncio.run(_execute(record, store, engine))
+    if record is None:
+        return
+    if engine is None:
+        if store.is_evidence_task(task_id):
+            from ..information_search.xhs_queue import run_evidence_task
+            engine = run_evidence_task
+        else:
+            from .research.engine import run_research
+            engine = run_research
+    await _execute(record, store, engine)
+
+
+def execute_task(task_id: str, store: TaskStore, *, engine=None):
+    asyncio.run(execute_task_async(task_id, store, engine=engine))
 
 
 def main():
@@ -91,6 +100,7 @@ def main():
             from .queue import build_queue
             store = TaskStore(settings.database)
             recovered = store.recover_interrupted()
+            store.prune_evidence()
             from ..mentor_matching.discovery import DiscoveryStore
             discoveries = DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3')
             discoveries.init()

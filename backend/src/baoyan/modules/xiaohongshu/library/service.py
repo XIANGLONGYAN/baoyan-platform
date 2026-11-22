@@ -46,7 +46,12 @@ def source_search(owner, tasks, notices, library, *, query='', kind=None, offset
     terms = query.casefold().split()[:12]
     hits = []
     if kind in (None, 'xhs'):
-        where = ["t.owner_id=?", "json_extract(s.value,'$.detail_read')=1", "length(trim(json_extract(s.value,'$.text')))>0"]
+        where = [
+            "t.owner_id=?",
+            "t.id NOT IN (SELECT task_id FROM research_evidence_tasks)",
+            "json_extract(s.value,'$.detail_read')=1",
+            "length(trim(json_extract(s.value,'$.text')))>0",
+        ]
         values = [owner]
         for term in terms:
             where.append("instr(lower(coalesce(json_extract(s.value,'$.title'),'') || char(10) || coalesce(json_extract(s.value,'$.text'),'')),?)>0")

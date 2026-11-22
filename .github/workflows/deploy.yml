@@ -45,8 +45,21 @@ jobs:
           python-version: '3.12'
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
+      - name: Prepare the release-matched browser on Ubuntu
+        run: |
+          uv run --project backend --extra api --frozen python -m playwright install --no-shell chromium
+          executable="$(backend/.venv/bin/python -c 'from playwright.sync_api import sync_playwright; p = sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$executable"
+          printf 'BAOYAN_CHROMIUM_EXECUTABLE=%s\n' "$executable" >> "$GITHUB_ENV"
+          # Ubuntu 24 requires a per-executable user namespace profile for the Chromium sandbox.
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile yanluai-ci-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$executable" |
+            sudo apparmor_parser --replace
+      - name: Verify dynamic university pages in sandboxed Chromium
+        env:
+          DEBUG: pw:browser
+        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q backend/tests/test_information_search_browser.py
       - name: Verify backend
-        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q
+        run: uv run --project backend --extra api --extra model --extra message-sources --extra mentor-import --frozen pytest -q
       - name: Prepare private mentor runtime
         run: |
           mkdir -p var/mentor-runtime

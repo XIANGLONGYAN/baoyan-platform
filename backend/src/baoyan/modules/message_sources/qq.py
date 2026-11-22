@@ -10,13 +10,18 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
+from .bindings import accept_command, update_presence
 from .inbox import deliver
 
 
 async def callback(request: Request):
-    if request.headers.get("x-bot-appid") != os.environ["BAOYAN_QQ_APP_ID"]:
+    app_id = os.environ.get("BAOYAN_QQ_APP_ID")
+    secret = os.environ.get("BAOYAN_QQ_SECRET")
+    if not app_id or not secret:
+        return Response(status_code=503)
+    if request.headers.get("x-bot-appid") != app_id:
         return Response(status_code=403)
-    secret = os.environ["BAOYAN_QQ_SECRET"].encode()
+    secret = secret.encode()
     key = Ed25519PrivateKey.from_private_bytes((secret * 32)[:32])
     body = bytearray()
     async for chunk in request.stream():
@@ -38,18 +43,28 @@ async def callback(request: Request):
             if type(data) is not int or not 0 <= data <= 0xFFFFFFFF:
                 return Response(status_code=400)
             return JSONResponse({"op": 11, "d": data})
+        path = getattr(request.app.state, "message_path", None)
+        if packet["op"] == 0 and packet.get("t") in {"GROUP_ADD_ROBOT", "GROUP_DEL_ROBOT"}:
+            group, event_at = data["group_openid"], data["timestamp"]
+            if not isinstance(group, str) or not group or type(event_at) is not int or event_at <= 0:
+                return Response(status_code=400)
+            await run_in_threadpool(update_presence, path, group, event_at, departed=packet["t"] == "GROUP_DEL_ROBOT")
         if packet["op"] == 0 and packet.get("t") in {"GROUP_AT_MESSAGE_CREATE", "GROUP_MESSAGE_CREATE"}:
             group, event, content = data["group_openid"], data["id"], data["content"]
             if not isinstance(group, str) or not group or not isinstance(event, str) or not event:
                 return Response(status_code=400)
             if not isinstance(content, str) or (packet["t"] == "GROUP_AT_MESSAGE_CREATE" and not content):
                 return Response(status_code=400)
+            if content.lstrip().startswith(("/bind ", "/test ")):
+                if packet["t"] == "GROUP_AT_MESSAGE_CREATE":
+                    await run_in_threadpool(accept_command, path, group, content, data.get("author"))
+                return JSONResponse({"op": 12, "d": 0})
             if packet["t"] == "GROUP_MESSAGE_CREATE":
                 groups = json.loads(os.environ.get("BAOYAN_QQ_FULL_MESSAGE_GROUPS", "[]"))
                 if not isinstance(groups, list) or group not in groups:
                     return JSONResponse({"op": 12, "d": 0})
             if content.strip():
-                await run_in_threadpool(deliver, "qq:" + group, event, content)
+                await run_in_threadpool(deliver, "qq:" + group, event, content, path=path)
     except InvalidSignature:
         return Response(status_code=403)
     except (KeyError, ValueError, TypeError):

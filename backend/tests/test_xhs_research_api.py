@@ -16,7 +16,8 @@ COLLECT = {"mode": "collect", "keywords": ["合成面经"]}
 
 @pytest.fixture
 def api(tmp_path, monkeypatch):
-    for name in ("MODEL_API_BASE", "MODEL_API_KEY", "MODEL_NAME"):
+    for name in ("MODEL_API_BASE", "MODEL_API_KEY", "MODEL_NAME", "MODEL_PROVIDER",
+                 "DEEPSEEK_API_KEY", "OPENAI_API_KEY", "XHS_OPENAI_ENABLED"):
         monkeypatch.delenv(name, raising=False)
     store = TaskStore(tmp_path / "tasks.sqlite3")
     queued = []
@@ -68,6 +69,29 @@ def test_research_accepts_valid_server_configuration(api, monkeypatch):
     response = client.post("/api/xhs/tasks", json={"question": "合成查询"}, headers=HEADERS)
     assert response.status_code == 202 and queued
     assert "synthetic-model-key" not in response.text
+
+
+def test_model_picker_lists_only_enabled_providers_and_persists_selection(api, monkeypatch):
+    client, store, queued = api
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic-deepseek-key")
+    monkeypatch.setenv("OPENAI_API_KEY", "synthetic-openai-key")
+    endpoint = "/api/xhs/capabilities"
+    response = client.get(endpoint, headers=HEADERS)
+    assert response.json()["model_options"] == ["deepseek-flash"]
+    assert response.json()["default_model"] == "deepseek-flash"
+    selected = {"question": "面试经验", "model_choice": "gpt-6.2-sol"}
+    assert client.post("/api/xhs/tasks", json=selected, headers=HEADERS).status_code == 503
+    assert not queued
+
+    monkeypatch.setenv("XHS_OPENAI_ENABLED", "1")
+    response = client.get(endpoint, headers=HEADERS)
+    assert response.json()["model_options"] == ["deepseek-flash", "gpt-6.2-sol"]
+    assert "synthetic-" not in response.text
+    task = client.post("/api/xhs/tasks", json=selected, headers=HEADERS)
+    assert task.status_code == 202
+    assert store.get(queued[0], "internal").request.model_choice == "gpt-6.2-sol"
+    assert client.post("/api/xhs/tasks", json={**selected, "model_choice": "unknown"},
+                       headers=HEADERS).status_code == 422
 
 
 def test_idempotency_replay_does_not_enqueue_again(api):

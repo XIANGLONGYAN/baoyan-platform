@@ -17,6 +17,15 @@ from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
 app.include_router(create_router(Library(Path('unused')), lambda: 'schema-only', lambda: None, ProfileStore(Path('unused-profile.sqlite3')), Recommendations(Path('unused-jobs.sqlite3')), lambda _: None))
 print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'information-search': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.information_search.api import create_router
+from baoyan.modules.mentor_matching.discovery import DiscoveryStore
+app = FastAPI()
+app.include_router(create_router(Path('unused.sqlite3'), DiscoveryStore(Path('unused-discovery.sqlite3')), lambda: 'schema-only', collection_enabled=False))
+print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'information-messages': `
 import json
 from pathlib import Path
@@ -145,10 +154,12 @@ import json
 from pathlib import Path
 from fastapi import FastAPI
 from baoyan.modules.applications.api import create_router
+from baoyan.modules.applications.subscription import create_router as subscription_router
 from baoyan.modules.applications.store import ApplicationStore
 from baoyan.modules.materials.store import MaterialStore
 from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
+app.include_router(subscription_router(ApplicationStore(Path('unused.sqlite3')), lambda: 'schema-only', lambda: 'schema-only'))
 app.include_router(create_router(ApplicationStore(Path('unused.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), MaterialStore(Path('unused')), lambda: 'schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, notices: `

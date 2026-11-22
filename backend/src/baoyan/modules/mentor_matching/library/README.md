@@ -57,3 +57,12 @@ uv run --project backend --extra api --frozen python -m baoyan.modules.mentor_ma
 专项测试和前端检查见project-state；Windows不能替代Linux全量CI。尚未上线、未做真实模型解释/HTTPS验收，未完成学科人工标注与排序校准，未启用Embedding或中文FTS。本地主要导师导航已指向知识库，原工具以明确名称保留。
 
 上线前必须完成：实际检索范围及未知地区提示核验、方法/经历与地区偏好的更细规则、全量Linux回归、真实模型新任务验收、生产私有备份/恢复及发布验证。地域分类补齐后置，不阻断全库检索。本地跨账号接口和375px窄屏检查已通过，生产环境仍需复验。联系准备尚不接受知识库导师来源，不能伪造discovery_id。
+
+
+## 2026-11-23 审核修复
+
+Web lifespan仅初始化任务库；worker持有原排他锁后恢复运行中断任务，保留queued并重新派发，取消中的任务收敛为cancelled。重复队列消息仍由queued→running原子认领去重，不自动重做运行中断的模型调用；恢复入口受累计两次调用预算限制。
+
+规则版本`confirmed-interest-all-scope-v3`仅从确认画像的custom_topic和accepted_topics提取兴趣；对话原话（含否定）、助手问题、草稿及待确认摘要均不自动变成正向方向或解释依据。仅有对话的画像需先将方向填写到明确兴趣字段。兼容问卷真实不限值“全国均可／暂无硬性条件”及旧别名；具体和未知限制仍保守列为待核实。
+
+初始化使用SQLite写事务串行建表，业务连接不切换journal_mode；新库保留SQLite默认日志模式，旧WAL库继续原模式。线程锁避免同实例重复初始化，SQLite事务处理跨进程冷启动；异常路径关闭连接。

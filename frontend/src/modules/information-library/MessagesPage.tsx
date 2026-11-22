@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
+import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
+import QQConnections from './QQConnections';
 import './library.css';
 
 type Sources = components['schemas']['Sources'];
 type Alerts = components['schemas']['Alerts'];
+type Alert = components['schemas']['Alert'];
 type Imported = components['schemas']['Imported'];
 const key = ['information-messages'];
 const readableError =
@@ -18,6 +21,16 @@ const date = (value: string) =>
 
 export default function MessagesPage() {
   const cache = useQueryClient();
+  const [params] = useSearchParams();
+  const alertId = params.get('alert');
+  const selectedAlert = useQuery({
+    queryKey: [...key, 'alert', alertId],
+    queryFn: ({ signal }) => request<Alert>(`/information-messages/alerts/${alertId}`, { signal }),
+    enabled: alertId !== null && /^[1-9][0-9]{0,18}$/.test(alertId),
+    retry: false,
+    staleTime: 0,
+    gcTime: 0,
+  });
   const [filter, setFilter] = useState('all');
   const [offset, setOffset] = useState(0);
   const [unread, setUnread] = useState(false);
@@ -51,13 +64,9 @@ export default function MessagesPage() {
     queryFn: () => notices.bulletins(0, false),
     refetchInterval: 30000,
   });
-  useEffect(() => {
-    setKeywords(
-      sources.data?.subscriptions
-        .find((s) => s.source === source)
-        ?.keywords.join('，') || '',
-    );
-  }, [sources.data, source]);
+  const selectedSubscription = sources.data?.subscriptions.find((item) => item.source === source);
+  const savedKeywords = selectedSubscription?.keywords.join('，') ?? '';
+  useEffect(() => setKeywords(savedKeywords), [savedKeywords, source]);
   const changed = () => {
     void cache.invalidateQueries({ queryKey: key });
   };
@@ -67,6 +76,7 @@ export default function MessagesPage() {
         method: 'PUT',
         body: JSON.stringify({
           source,
+          pause_new: source.startsWith('qq:'),
           keywords: keywords
             .split(/[,，\n]/)
             .map((w) => w.trim())
@@ -82,6 +92,17 @@ export default function MessagesPage() {
         { method: 'DELETE' },
       ),
     onSuccess: changed,
+  });
+  const monitoring = useMutation({
+    mutationFn: (enabled: boolean) =>
+      request<Sources>('/information-messages/qq-monitoring', {
+        method: 'PUT',
+        body: JSON.stringify({ source, enabled }),
+      }),
+    onSuccess: (updated) => {
+      cache.setQueryData([...key, 'sources'], updated);
+      changed();
+    },
   });
   const imported = useMutation({
     mutationFn: (kind: 'text' | 'article') =>
@@ -178,6 +199,19 @@ export default function MessagesPage() {
           <Link to="/research">返回信息搜集</Link>
         </div>
       </header>
+      {alertId !== null && (
+        <article id="source-message" className="information-import" aria-label="引用消息">
+          <h2>引用消息</h2>
+          {selectedAlert.fetchStatus === 'fetching' && <p role="status">正在读取引用消息…</p>}
+          {selectedAlert.fetchStatus !== 'fetching' && (!selectedAlert.data || selectedAlert.isError) && <p role="alert">该消息不可读取，可能已失去来源权限。</p>}
+          {selectedAlert.data && !selectedAlert.isError && !selectedAlert.isFetching && <>
+            <p className="information-muted">收到于 {date(selectedAlert.data.created)}</p>
+            <pre className="information-source">{selectedAlert.data.content}</pre>
+          </>}
+        </article>
+      )}
+      <WechatSearch />
+      <QQConnections />
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>
@@ -222,7 +256,17 @@ export default function MessagesPage() {
               >
                 保存订阅
               </button>
-              <button
+              {source.startsWith('qq:') && <label className="qq-monitoring-toggle">
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={selectedSubscription?.enabled === true}
+                  disabled={!selectedSubscription || monitoring.isPending || subscribe.isPending}
+                  onChange={(event) => monitoring.mutate(event.target.checked)}
+                />
+                监控此 QQ 群
+              </label>}
+              {!source.startsWith('qq:') && <button
                 type="button"
                 className="button button--secondary"
                 disabled={
@@ -232,9 +276,11 @@ export default function MessagesPage() {
                 onClick={() => remove.mutate()}
               >
                 停止此来源提醒
-              </button>
+              </button>}
             </form>
             {subscribe.isSuccess && <p role="status">订阅已保存。</p>}
+            {source.startsWith('qq:') && !selectedSubscription && <p>先保存关键词，再开启群监控。</p>}
+            {monitoring.isError && <p role="alert">群监控设置未能保存，请重试。</p>}
             {remove.isSuccess && (
               <p role="status">已停止未来匹配提醒，已有记录保留。</p>
             )}

@@ -52,6 +52,41 @@ export interface paths {
         patch: operations["edit_web_api_applications_calendar_marks__identifier__patch"];
         trace?: never;
     };
+    "/web-api/applications/calendar/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Subscription */
+        get: operations["read_subscription_web_api_applications_calendar_subscription_get"];
+        put?: never;
+        /** Save Subscription */
+        post: operations["save_subscription_web_api_applications_calendar_subscription_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/applications/calendar/subscription/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke */
+        post: operations["revoke_web_api_applications_calendar_subscription_revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/applications/compare": {
         parameters: {
             query?: never;
@@ -943,6 +978,34 @@ export interface components {
              */
             timezone: "Asia/Shanghai";
         };
+        /** Subscription */
+        Subscription: {
+            /**
+             * Include Marks
+             * @default false
+             */
+            include_marks: boolean;
+            /**
+             * Include Tasks
+             * @default false
+             */
+            include_tasks: boolean;
+            /** Path */
+            path: string;
+        };
+        /** SubscriptionOptions */
+        SubscriptionOptions: {
+            /**
+             * Include Marks
+             * @default false
+             */
+            include_marks: boolean;
+            /**
+             * Include Tasks
+             * @default false
+             */
+            include_tasks: boolean;
+        };
         /** TaskCreate */
         TaskCreate: {
             data: components["schemas"]["TaskData"];
@@ -1186,6 +1249,77 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    read_subscription_web_api_applications_calendar_subscription_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscription"] | null;
+                };
+            };
+        };
+    };
+    save_subscription_web_api_applications_calendar_subscription_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriptionOptions"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscription"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_web_api_applications_calendar_subscription_revoke_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

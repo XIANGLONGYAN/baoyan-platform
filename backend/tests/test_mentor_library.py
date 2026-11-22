@@ -389,3 +389,56 @@ def test_cross_process_cold_initialization(tmp_path):
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=4) as pool:
         assert list(pool.map(_cold_initialize, [tmp_path/'cold.sqlite3'] * 8)) == [0] * 8
+
+
+def test_real_profile_confirmation_unrestricted_options(web, installed, tmp_path):
+    from uuid import uuid4
+    from baoyan.modules.profile_intake.schemas import ProfileWrite
+    from baoyan.modules.profile_intake.store import ProfileStore
+    from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+    from baoyan.modules.mentor_matching.library.schemas import RecommendationStart
+    from test_profile_intake import sample
+    client, _, _, _, _, user = web
+    data = sample()
+    data['interests']['custom_topic'] = '金属有机框架'
+    data['constraints'] = {'mode': '暂无硬性条件'}
+    data['location'] = {'mode': '全国均可'}
+    response = client.post('/web-api/profile-intake/confirm', headers={'X-Workspace-Client':'web', 'Origin':'http://127.0.0.1:18080'},
+        json={'student_profile':data, 'expected_revision':0, 'request_id':str(uuid4()), 'confirmed':True, 'data_processing_consent':True})
+    assert response.status_code == 200, response.text
+    profile = ProfileStore(tmp_path/'data/profile-intake.sqlite3').read(str(user['id']), 1)
+    job, _ = Recommendations(tmp_path/'confirmed.sqlite3').create(str(user['id']), RecommendationStart(request_id=uuid4(), profile_revision=1), installed, profile)
+    assert len(job['candidates']) == 2 and not job['pending_candidates']
+
+
+def test_worker_startup_recovers_under_exclusive_lock(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    from baoyan.modules.xiaohongshu import worker
+    from baoyan.modules.xiaohongshu.settings import Settings
+    from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+    from huey.consumer import Consumer
+    settings = Settings(tmp_path, 'synthetic-review-key')
+    monkeypatch.setattr(Settings, 'from_env', classmethod(lambda cls: settings))
+    held = []
+    @contextmanager
+    def lock(directory):
+        held.append(True)
+        try: yield
+        finally: held.clear()
+    monkeypatch.setattr(worker, 'worker_lock', lock)
+    original = Recommendations.recover
+    def recover(self):
+        assert held
+        original(self)
+    monkeypatch.setattr(Recommendations, 'recover', recover)
+    store = Recommendations(tmp_path/'mentor-recommendations.sqlite3')
+    with store.db() as c:
+        for state in ('queued', 'running', 'cancelled'):
+            c.execute('INSERT INTO jobs VALUES(?,?,?,?,?)', (state,'a',state,'',canonical({'id':state,'status':state,'_cancel':False})))
+    def consume(self):
+        assert held
+        assert store.get('running')['status'] == 'interrupted'
+        assert store.get('queued')['status'] == 'queued'
+        assert store.get('cancelled')['status'] == 'cancelled'
+    monkeypatch.setattr(Consumer, 'run', consume)
+    worker.main()
