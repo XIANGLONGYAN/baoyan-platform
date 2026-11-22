@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { QRCodeSVG } from 'qrcode.react';
 import { request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import type { components } from '../information-messages/api.generated';
@@ -58,7 +59,11 @@ export default function QQConnections() {
   return <section className="information-summary" aria-label="QQ 团队机器人绑定">
     <h2>QQ 群连接</h2>
     <p>团队机器人可接入下列试点群。由群主或群管理员添加机器人，再在对应群中 @ 机器人发送绑定指令。</p>
-    {data.card_url && <a href={data.card_url} target="_blank" rel="noopener noreferrer">打开团队机器人资料卡</a>}
+    {data.card_url && <div>
+      <QRCodeSVG value={data.card_url} size={188} marginSize={4} level="M"
+        role="img" title="团队机器人资料卡二维码" style={{ display: 'block', maxWidth: '100%', height: 'auto' }} />
+      <a href={data.card_url} target="_blank" rel="noopener noreferrer">打开团队机器人资料卡</a>
+    </div>}
     {!data.enabled && <p>团队机器人接入待配置，当前可查看已有连接状态。</p>}
     {!data.groups.length && <p>目前没有开放的试点群。</p>}
     {data.groups.map(group => <article key={group.code}>
