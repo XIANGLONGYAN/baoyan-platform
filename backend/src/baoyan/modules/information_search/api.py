@@ -377,7 +377,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             raise WebError('XHS_WORKER_UNAVAILABLE')
 
     try:
-        zhihu_searcher = ZhihuSearch.from_environment()
+        zhihu_searcher = ZhihuSearch.from_environment(quota_lock=follow_store.path.with_name('zhihu-quota.sqlite3'))
     except ValueError:
         zhihu_searcher = None
 
