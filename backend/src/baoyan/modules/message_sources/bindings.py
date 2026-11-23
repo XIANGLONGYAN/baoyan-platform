@@ -126,7 +126,12 @@ def connection_details(path, owner):
     groups = []
     with database(path) as db:
         db.execute('BEGIN')
-        requests = subs.request_status(db, owner)
+        try:
+            mapping = subs.numbers()
+        except BindingError:
+            # Group status and revocation remain accessible during a number-mapping outage.
+            mapping = {}
+        requests = subs.request_status(db, owner, mapping)
         for group_id, label in pilot_groups().items():
             seen = group_presence(db, group_id)
             row = db.execute(
@@ -212,11 +217,10 @@ def accept_command(path, group_id, content, author):
             return
         if kind == 'bind':
             from . import qq_subscriptions as subs
-            if any(req['code'] == group_code(group_id) for req in subs.request_status(db, owner)):
-                subs.enable_default(db, owner, group_id)
-                for number, mapped in subs.numbers().items():
-                    if mapped == group_id:
-                        db.execute('UPDATE qq_requests SET digest=NULL,expires_at=NULL WHERE owner=? AND number=?', (owner, number))
+            for req in subs.request_status(db, owner, subs.numbers()):
+                if req['code'] == group_code(group_id):
+                    subs.enable_default(db, owner, group_id)
+                    subs.remember_number(db, owner, group_id, req['number'])
             db.execute('INSERT OR IGNORE INTO qq_bindings VALUES (?, ?, ?, 0, NULL)', (owner, group_id, member))
             db.execute("""INSERT INTO qq_group_presence VALUES (?, 0, 0, 1)
                 ON CONFLICT(group_id) DO UPDATE SET legacy_revoked=1""", (group_id,))
@@ -236,10 +240,8 @@ def set_binding_state(path, owner, code, state):
     with database(path) as db:
         db.execute('BEGIN IMMEDIATE')
         if state == 'unbound':
-            from .qq_subscriptions import numbers
-            for number, mapped in numbers().items():
-                if mapped == group_id:
-                    db.execute('DELETE FROM qq_requests WHERE owner=? AND number=?', (owner, number))
+            from .qq_subscriptions import forget_number
+            forget_number(db, owner, group_id)
             db.execute('DELETE FROM qq_rules WHERE owner=? AND group_id=?', (owner, group_id))
             db.execute('DELETE FROM qq_full_receipts WHERE owner=? AND group_id=?', (owner, group_id))
             db.execute('DELETE FROM qq_bindings WHERE owner=? AND group_id=?', (owner, group_id))

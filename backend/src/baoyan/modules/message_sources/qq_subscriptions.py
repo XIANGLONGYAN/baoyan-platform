@@ -17,6 +17,12 @@ def initialize(db):
     db.execute('''CREATE TABLE IF NOT EXISTS qq_requests (
         owner TEXT NOT NULL, number TEXT NOT NULL, digest TEXT UNIQUE, expires_at INTEGER, failure TEXT,
         PRIMARY KEY(owner,number))''')
+    db.execute("""CREATE TABLE IF NOT EXISTS qq_revoked_handoffs (
+        digest TEXT NOT NULL, group_id TEXT NOT NULL, expires_at INTEGER NOT NULL,
+        PRIMARY KEY(digest,group_id))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS qq_bound_numbers (
+        owner TEXT NOT NULL, group_id TEXT NOT NULL, number TEXT NOT NULL,
+        PRIMARY KEY(owner,group_id), UNIQUE(owner,number))""")
     db.execute('''CREATE TABLE IF NOT EXISTS qq_rules (
         owner TEXT NOT NULL, group_id TEXT NOT NULL, mode TEXT NOT NULL,
         includes TEXT NOT NULL, excludes TEXT NOT NULL, targets TEXT NOT NULL,
@@ -47,8 +53,7 @@ def full_enabled(group):
     return isinstance(groups, list) and group in groups
 
 
-def request_status(db, owner):
-    mapping = numbers()
+def request_status(db, owner, mapping):
     return [{'number': row['number'], 'code': bindings.group_code(mapping[row['number']]) if row['number'] in mapping else None,
              'failure': row['failure'] if (row['expires_at'] or 0) >= int(time.time()) else None}
             for row in db.execute('SELECT number,failure,expires_at FROM qq_requests WHERE owner=? ORDER BY rowid', (owner,))]
@@ -84,7 +89,9 @@ def accept_handoff(path, group, token, author):
         req = db.execute('SELECT owner,number FROM qq_requests WHERE digest=? AND expires_at>=?',
                          (digest, int(time.time()))).fetchone()
         presence = bindings.group_presence(db, group)
-        if not req or numbers().get(req['number']) != group or (presence and presence['departed']):
+        if not req or db.execute('SELECT 1 FROM qq_revoked_handoffs WHERE digest=? AND group_id=?', (digest, group)).fetchone():
+            return
+        if numbers().get(req['number']) != group or (presence and presence['departed']):
             return
         if author.get('member_role') not in ('owner', 'admin') or not isinstance(member, str) or not member or author.get('bot'):
             failure = 'role_unavailable' if not author.get('member_role') else 'administrator_required'
@@ -94,7 +101,35 @@ def accept_handoff(path, group, token, author):
         db.execute('INSERT OR IGNORE INTO qq_bindings VALUES (?,?,?,0,NULL)', (owner, group, member))
         db.execute('INSERT INTO qq_group_presence VALUES (?,0,0,1) ON CONFLICT(group_id) DO UPDATE SET legacy_revoked=1', (group,))
         enable_default(db, owner, group)
-        db.execute('UPDATE qq_requests SET digest=NULL,expires_at=NULL WHERE owner=? AND number=?', (owner, req['number']))
+        remember_number(db, owner, group, req['number'])
+
+
+def remember_number(db, owner, group, number):
+    # Persist only the association confirmed during an authorized group callback.
+    db.execute('INSERT OR REPLACE INTO qq_bound_numbers VALUES (?,?,?)', (owner, group, number))
+    db.execute('UPDATE qq_requests SET digest=NULL,expires_at=NULL WHERE owner=? AND number=?', (owner, number))
+
+
+def forget_number(db, owner, group):
+    # A pending command has no trusted group until the signed callback arrives.
+    # Retire it for this group only, including handoffs created by older versions.
+    now = int(time.time())
+    db.execute('DELETE FROM qq_revoked_handoffs WHERE expires_at<?', (now,))
+    db.execute("""INSERT OR IGNORE INTO qq_revoked_handoffs SELECT digest,?,expires_at FROM qq_requests
+                  WHERE owner=? AND digest IS NOT NULL AND expires_at>=?""", (group, owner, now))
+    row = db.execute('SELECT number FROM qq_bound_numbers WHERE owner=? AND group_id=?', (owner, group)).fetchone()
+    if row:
+        db.execute('DELETE FROM qq_requests WHERE owner=? AND number=?', (owner, row['number']))
+        db.execute('DELETE FROM qq_bound_numbers WHERE owner=? AND group_id=?', (owner, group))
+        return
+    # Remove a legacy request when its number can still be resolved.
+    try:
+        mapping = numbers()
+    except bindings.BindingError:
+        return
+    for number, mapped in mapping.items():
+        if mapped == group:
+            db.execute('DELETE FROM qq_requests WHERE owner=? AND number=?', (owner, number))
 
 
 def enable_default(db, owner, group):

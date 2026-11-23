@@ -1,6 +1,8 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from baoyan.modules.message_sources import bindings
@@ -251,3 +253,37 @@ def test_second_verified_group_keeps_first_group_rules_and_pause_state(web, monk
     client.put(first, headers=HEADERS, json={'state': 'active'}).raise_for_status()
     message(client, '英语复试通知', group=GROUP, event_id='three')
     assert [row['event'] for row in alerts(client)] == ['three']
+
+@pytest.mark.parametrize('bad_mapping', ['{', json.dumps({'111110':GROUP, '222220':GROUP})])
+@pytest.mark.parametrize('legacy', [False, True])
+def test_unbind_survives_invalid_number_mapping(web, monkeypatch, bad_mapping, legacy):
+    from baoyan.modules.message_sources.inbox import database
+    client, _, _, _, _, owner = web
+    endpoint = configure(monkeypatch)
+    mapping = json.dumps({'111110': GROUP, '222220': OTHER_GROUP})
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', mapping)
+    def issue(number):
+        client.post(BASE+'/qq/group-requests', headers=HEADERS, json={'number':number}).raise_for_status()
+        return client.post(BASE+f'/qq/group-requests/{number}/challenge', headers=HEADERS).json()['command']
+    message(client, issue('111110')).raise_for_status()
+    message(client, '报名通知：请于周一提交材料', event_id='before').raise_for_status()
+    old, = alerts(client)
+    stale = issue('111110')
+    unrelated = issue('222220')
+    if legacy:
+        with database(client.app.state.message_path) as db:
+            db.execute('DELETE FROM qq_bound_numbers WHERE owner=?', (owner['id'],))
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', bad_mapping)
+    assert state(client)['state'] == 'active'
+    response = client.put(endpoint, headers=HEADERS, json={'state':'unbound'})
+    assert response.status_code == 200 and response.json()['groups'][0]['state']=='unbound'
+    assert client.get(BASE+'/alerts/'+str(old['id']),headers=HEADERS).status_code == 404
+    message(client, '报名通知：请于周二提交材料', event_id='after').raise_for_status()
+    assert not alerts(client)
+    with database(client.app.state.message_path) as db:
+        assert [row[0] for row in db.execute('SELECT event FROM alerts WHERE owner=?',(owner['id'],))] == ['before']
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', mapping)
+    message(client, stale).raise_for_status()
+    assert state(client)['state'] == 'unbound'
+    message(client, unrelated, group=OTHER_GROUP).raise_for_status()
+    assert client.get(CONNECT, headers=HEADERS).json()['groups'][1]['state']=='active'
