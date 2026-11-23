@@ -2,6 +2,7 @@
 import asyncio
 from datetime import date, time, datetime, timezone
 import re
+import sqlite3
 from urllib.parse import urljoin
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
@@ -141,6 +142,7 @@ async def run(job,store,*,web=None,model=extract):
     while state['pending'] or state['query_index']<len(planned):
         if not state['pending']:
             if ((state.get('sections') or job['notice_ids']) and len(criteria['schools'])<=1) or job['usage']['search_requests']>=criteria['max_searches'] or job['usage']['fetch_requests']>=criteria['max_pages']:break
+            check_follow_owner(job)
             query=planned[state['query_index']];job['usage']['search_requests']+=1;persist('searching')
             rows=await web.search(query)
             for row in rows:
@@ -154,13 +156,17 @@ async def run(job,store,*,web=None,model=extract):
         source=state['sources'].get(url)
         if source is None:
             if job['usage']['fetch_requests']>=criteria['max_pages']:break
+            check_follow_owner(job)
             job['usage']['fetch_requests']+=1;persist('reading')
             try:source=await web.read(url)
             except WebError as error:
                 if error.code=='MODEL_QUOTA_OR_AUTH':raise
                 job['trace'].append({'step':'read_failed','url':url,'error':error.code,'at':now()})
                 job['warnings'].append(error.code);state['processed'].append(url);state['pending'].pop(0);persist('reading');continue
-            state['sources'][url]=source;job['trace'].append({'step':'read','url':url,'title':source['title'],'at':now()});persist('extracting')
+            state['sources'][url]=source
+            job['trace'].append({'step':'read','url':source['url'],'title':source['title'],
+                                 'retrieval_method':source.get('_retrieval_method', 'official_reader'),'at':now()})
+            persist('extracting')
         # A page found by search can be a detail page, while a supplied source
         # can be a home/list page. Follow the site's own navigation and list
         # pagination before asking the model to extract a notice. This supports
@@ -213,9 +219,11 @@ async def run(job,store,*,web=None,model=extract):
             child=reference(urljoin(url,child),label)
             if child:refs.append({'ref':child,**state['refs'][child]})
         if job['usage']['model_requests']>=criteria['max_pages']*2:raise WebError('NOTICE_MODEL_BUDGET_REACHED')
+        check_follow_owner(job)
         job['usage']['model_requests']+=1;persist('extracting')
         result,usage,name=await model(config,criteria,source,refs,facts)
         job['usage']['total_tokens']+=int(usage.get('total_tokens',0))
+        check_follow_owner(job)
         data,warnings=validate(result,source,facts,expected_school=job.get('_follow',{}).get('school'));job['warnings'].extend(warnings)
         if data and criteria['schools'] and not any(compact(school) in compact(data.school) or compact(data.school) in compact(school) for school in criteria['schools']):
             data=None;job['warnings'].append('TARGET_SCHOOL_MISMATCH')
@@ -236,11 +244,23 @@ async def run(job,store,*,web=None,model=extract):
     persist('complete')
 
 
+def check_follow_owner(job):
+    if job.get('_follow', {}).get('background'):
+        from baoyan.accounts import can_run_background_job
+        try:
+            if not can_run_background_job(job['_owner']):
+                raise WebError('FOLLOW_OWNER_INACTIVE')
+        except sqlite3.Error:
+            raise WebError('FOLLOW_ACCOUNT_STATUS_UNAVAILABLE') from None
+
+
 def execute(identifier,store,*,engine=run):
     job=store.claim(identifier)
     if not job:return
     try:
+        check_follow_owner(job)
         asyncio.run(asyncio.wait_for(engine(job,store),timeout=420))
+        check_follow_owner(job)
         job.update(status='succeeded' if job['notice_ids'] else 'partial',stage='complete',error=None)
     except (WebError,ModelError) as error:job.update(status='cancelled' if error.code=='CANCELLED' else 'failed',stage='stopped',error=error.code)
     except TimeoutError:job.update(status='interrupted',stage='interrupted',error='NOTICE_TIME_LIMIT')

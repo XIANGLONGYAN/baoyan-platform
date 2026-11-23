@@ -19,13 +19,16 @@ def test_soft_error_pages_do_not_supply_admissions_evidence():
 
 
 @pytest.mark.asyncio
-async def test_browser_renders_dynamic_official_text(tmp_path, monkeypatch):
+@pytest.mark.parametrize('delay_ms', [0, 1100])
+async def test_browser_renders_dynamic_official_text(tmp_path, monkeypatch, delay_ms):
+    from baoyan.modules.official_notices import reader
+    from baoyan.web_sources import NativeSettings
     # CI without a system browser still verifies portal selection and the HTTP reader.
     if not browser.browser_executable():
         pytest.skip('System Chromium is not available')
     url = 'https://college.example.edu.cn/notice'
     body = '示例学院公布夏令营报名安排，申请材料应在九月十五日前提交。' * 3
-    html = '<html><head><title>学院通知</title></head><body><article></article><script src="/data.js"></script></body></html>'
+    html = '<html><head><title>学院通知</title></head><body><nav>' + ('站点导航 ' * 30) + '</nav><article></article><script src="/data.js"></script></body></html>'
     requests = []
 
     def fetch(target, domains):
@@ -33,7 +36,7 @@ async def test_browser_renders_dynamic_official_text(tmp_path, monkeypatch):
         if target == url:
             return target, 'text/html;charset=utf-8', html.encode()
         assert target == 'https://college.example.edu.cn/data.js'
-        script = f'document.querySelector("article").textContent="{body}";'
+        script = f'setTimeout(() => document.querySelector("article").textContent="{body}", {delay_ms});'
         return target, 'application/javascript;charset=utf-8', script.encode()
 
     monkeypatch.setattr(browser, 'download', fetch)
@@ -41,6 +44,15 @@ async def test_browser_renders_dynamic_official_text(tmp_path, monkeypatch):
     assert result['text'] == body
     assert result['url'] == url
     assert requests == [url, 'https://college.example.edu.cn/data.js']
+
+    monkeypatch.setattr(reader, 'download', fetch)
+    source = await reader.NoticeWeb(NativeSettings('fixture-key', 'fixture-model')).read(url)
+    assert source['_retrieval_method'] == 'browser'
+    assert source['text'].endswith(body)
+    assert '站点导航' not in source['text']
+    assert source['url'] == url
+    assert requests == [url, 'https://college.example.edu.cn/data.js',
+                        url, url, 'https://college.example.edu.cn/data.js']
 
 def test_notice_api_uses_article_heading_before_site_h1_and_falls_back_to_document_title(monkeypatch):
     from test_information_search import URL, workbench

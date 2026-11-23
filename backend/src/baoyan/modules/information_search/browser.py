@@ -7,7 +7,7 @@ from pathlib import Path
 from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
-from playwright.async_api import Error as BrowserError, async_playwright
+from playwright.async_api import Error as BrowserError, TimeoutError as BrowserTimeout, async_playwright
 
 from baoyan.modules.official_notices.reader import download
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
@@ -97,18 +97,30 @@ async def read_in_browser(url):
                 await context.route('**/*', serve)
                 await context.route_web_socket('**/*', lambda socket: socket.close())
                 await page.goto(final_url, wait_until='domcontentloaded', timeout=10000)
+                selector = 'article, .v_news_content, .wp_articlecontent, .TRS_Editor, .snr, #vsb_content'
+                # A quiet network may precede a site's timer-driven render.
+                # Wait for the article itself; navigation text is not article evidence.
                 try:
-                    await page.wait_for_load_state('networkidle', timeout=2500)
-                except BrowserError:
-                    pass
+                    if not await page.locator(selector).count():
+                        await page.wait_for_load_state('networkidle', timeout=2500)
+                    await page.wait_for_function("""selector => {
+                        const articles = [...document.querySelectorAll(selector)];
+                        return articles.length
+                            ? articles.some(node => node.innerText?.trim().length >= 60)
+                            : (document.querySelector('main, [role="main"]') || document.body)?.innerText.trim().length >= 60;
+                    }""", arg=selector, timeout=2500)
+                except BrowserTimeout:
+                    if await page.locator(selector).count():
+                        raise WebError('OFFICIAL_PAGE_UNREADABLE') from None
                 if page.url != final_url or not served_document:
                     raise WebError('OFFICIAL_REDIRECT_BLOCKED')
-                selector = 'article, .v_news_content, .wp_articlecontent, .TRS_Editor, .snr, #vsb_content'
                 body = await page.evaluate("""selector => {
                     const nodes = [...document.querySelectorAll(selector)];
                     const article = nodes.map(n => n.innerText?.trim()).find(t => t && t.length >= 60);
-                    return (article || document.querySelector('main, [role="main"]')?.innerText ||
-                        document.body?.innerText || '').trim().slice(0, 18000);
+                    const text = (article || document.querySelector('main, [role="main"]')?.innerText ||
+                        document.body?.innerText || '').trim().slice(0, 18001);
+                    const last = text.charCodeAt(text.length - 1);
+                    return last >= 0xD800 && last <= 0xDBFF ? text.slice(0, -1) : text;
                 }""", selector)
                 title = await page.title()
                 if len(body) < 60 or is_unavailable_page(title, body):
@@ -132,7 +144,8 @@ async def read_in_browser(url):
                 links = await page.evaluate("""() => Array.from(document.querySelectorAll('a[href]'))
                     .filter(a => a.host === location.host && a.textContent.trim().length >= 4)
                     .slice(0, 250).map(a => ({url:a.href, label:a.textContent.trim().slice(0, 300)}))""")
-                return {'links': links, 'title': title, 'text': body, 'url': final_url, 'publisher_text': publisher,
+                return {'links': links, 'title': title, 'text': body[:18000], 'text_truncated': len(body) >= 18000,
+                        'url': final_url, 'publisher_text': publisher,
                         'site_name': site_name.strip()[:150], 'article_heading': heading[:300]}
             finally:
                 await browser.close()

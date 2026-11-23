@@ -57,19 +57,26 @@ def test_real_worker_chains_baseline_incremental_updates_read_state_and_retry(tm
     from datetime import datetime, timezone, timedelta
     from baoyan.jobs import build_queue
     from baoyan.modules.xiaohongshu.settings import Settings
+    import baoyan.accounts as accounts
     from baoyan.modules.official_notices import following as f, service
     from baoyan.modules.official_notices.schemas import PageExtraction
     from test_official_notices import source, data, TEXT
     store=configured_store(tmp_path)
     monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
     cycle=0
+    monkeypatch.setattr(accounts, 'can_run_background_job', lambda owner: owner == 'one')
+    state = f.read(store, 'one')
+    f.save(store, 'one', f.FollowWrite(expected_revision=state['revision'], periodic=True,
+           entry_year=state['entry_year'], targets=[
+               {key: target[key] for key in ('school','department','source_url')} for target in state['targets']
+           ]))
 
     def engine(job,db):
         department=job['_follow']['department']
         page=source(TEXT+'\n'+department)
         page['url']=f'https://synthetic.edu.cn/{department}/'+('new' if cycle and department=='学院1' else 'notice')
         if cycle and department=='学院0':page=source(TEXT.replace('25日','26日')+'\n'+department)|{'url':page['url']}
-        published=datetime.now(timezone.utc).date()
+        published=instant.date()
         quote=f'发布时间：{published.year}年{published.month}月{published.day}日'
         if cycle and department=='学院1':
             page=source(page['text'].replace('发布时间：2026年9月1日',quote))|{'url':page['url']}
@@ -82,14 +89,24 @@ def test_real_worker_chains_baseline_incremental_updates_read_state_and_retry(tm
             notice=data(26 if cycle and department=='学院0' else 25);notice.department=department
             if cycle and department=='学院1':notice.published_on=published;notice.published_quote=quote
             return PageExtraction(notice=notice,follow_refs=[]),{'total_tokens':10},'synthetic'
-        return service.run(job,db,web=Web(),model=model)
+        async def collect():
+            await service.run(job,db,web=Web(),model=model)
+            if department == '\u5b66\u96621':
+                job['warnings'].append('PAGE_BUDGET_LIMITED_COVERAGE')
+        return collect()
 
     original=service.execute
     monkeypatch.setattr(service,'execute',lambda identifier,db:original(identifier,db,engine=engine))
     queue,_=build_queue(Settings(tmp_path,'synthetic-only'))
     instant=datetime.now(timezone.utc)
-    state,identifier=f.start(store,'one',instant=instant)
-    queue.notice_enqueue(identifier)
+    schedule = next(task for task in queue.read_periodic(instant.replace(minute=10))
+                    if task.name == 'baoyan.notices.dispatch')
+    dispatch = f.dispatch_due
+    clock = instant
+    monkeypatch.setattr(f, 'dispatch_due', lambda store, enqueue: dispatch(store, enqueue, instant=clock))
+    queue.execute(schedule)
+    queue.execute(schedule)
+    assert queue.pending_count() == 1
     assert f.start(store,'one',instant=instant)[1] is None
     for _ in range(3):
         task=queue.dequeue();assert task is not None;queue.execute(task)
@@ -106,7 +123,8 @@ def test_real_worker_chains_baseline_incremental_updates_read_state_and_retry(tm
         ids=[row[0] for row in db.execute('SELECT id FROM notices')]
     for notice_id in ids:store.read_notice('one',notice_id)
     cycle=1
-    _,identifier=f.start(store,'one',instant=instant+timedelta(minutes=11));queue.notice_enqueue(identifier)
+    clock = instant + timedelta(hours=24)
+    queue.execute(schedule)
     for _ in range(3):queue.execute(queue.dequeue())
     state=f.read(store,'one');news=f.feed(store,'one')
     assert not state['running'] and state['checked']==3 and state['last_error']=='FOLLOW_SOME_FAILED'
@@ -114,10 +132,14 @@ def test_real_worker_chains_baseline_incremental_updates_read_state_and_retry(tm
     assert state['targets'][2]['last_success_at']==baseline[2]
     assert state['targets'][2]['last_error']=='OFFICIAL_CONNECTION_FAILED'
     assert {item.kind for item in news.items}=={'updated','new'} and news.unread==2
+    updated = next(item.notice for item in news.items if item.kind == 'updated')
+    assert updated.revision == 2 and updated.data.deadline_date.day == 26
+    assert 'deadline_date' in updated.changed_fields
     for item in news.items:store.read_notice('one',str(item.notice.id))
     assert f.feed(store,'one').unread==0 and f.feed(store,'two').total==0
     cycle=2
-    _,identifier=f.start(store,'one',instant=instant+timedelta(minutes=22));queue.notice_enqueue(identifier)
+    clock = instant + timedelta(hours=48)
+    queue.execute(schedule)
     for _ in range(3):queue.execute(queue.dequeue())
     assert f.read(store,'one')['last_error'] is None
     assert f.feed(store,'one').total==2 and f.feed(store,'one').unread==0
@@ -157,3 +179,34 @@ def test_quota_failure_stops_the_chain_without_moving_baseline(tmp_path):
     state=f.read(store,'one')
     assert not state['running'] and not state['enabled'] and state['revision']==2 and state['checked']==1 and state['last_error']=='MODEL_QUOTA_OR_AUTH'
     assert all(t['last_success_at'] is None for t in state['targets'])
+
+
+def test_legacy_login_follow_and_revoked_periodic_follow_do_not_run(tmp_path, monkeypatch):
+    import baoyan.accounts as accounts
+    from baoyan.modules.official_notices import following as f, service
+
+    store = configured_store(tmp_path)
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    with store.db() as db:
+        db.execute("UPDATE notice_follows SET body=json_remove(body, '$.periodic')")
+    queued = []
+    assert f.dispatch_due(store, queued.append, owner_active=lambda _: True) is None
+    assert queued == [] and store.jobs('one') == []
+
+    state = f.read(store, 'one')
+    f.save(store, 'one', f.FollowWrite(expected_revision=state['revision'], periodic=True,
+           entry_year=state['entry_year'], targets=[
+               {key: target[key] for key in ('school','department','source_url')} for target in state['targets']
+           ]))
+    assert f.dispatch_due(store, queued.append, owner_active=lambda _: False) is None
+    identifier = f.dispatch_due(store, queued.append, owner_active=lambda _: True)
+    assert queued == [identifier]
+
+    def fail_if_called(*_):
+        raise AssertionError('revoked owner must not make requests')
+
+    monkeypatch.setattr(accounts, 'can_run_background_job', lambda _: False)
+    service.execute(identifier, store, engine=fail_if_called)
+    assert store.get(identifier)['error'] == 'FOLLOW_OWNER_INACTIVE'
+    assert f.finish(store, store.get(identifier)) is None
+    assert not f.read(store, 'one')['running'] and f.feed(store, 'one').total == 0

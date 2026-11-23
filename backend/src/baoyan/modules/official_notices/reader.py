@@ -4,6 +4,7 @@ Resolve and pin a public address on every redirect; never forward credentials or
 cookies. A university domain alone must not permit reads from local networks.
 """
 import asyncio
+from html import escape
 from html.parser import HTMLParser
 import hashlib
 import http.client
@@ -13,7 +14,7 @@ import re
 import socket
 import ssl
 from urllib.parse import urljoin, urlsplit
-from baoyan.web_sources import NativeWeb, WebError, official_url, now
+from baoyan.web_sources import DEFAULT_DOMAINS, NativeWeb, WebError, official_url, now
 from .discovery import VOID, inspect_html, inspect_text, pdf_target
 
 MAX_BYTES = 2 * 1024 * 1024
@@ -25,6 +26,7 @@ class PageText(HTMLParser):
         self.parts = []; self.main = []; self.title = []; self.depth = 0
         self.main_depth = None; self.skip_depth = None; self.in_title = False; self.attachments = []
         self.anchor = None
+        self.has_main = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -41,6 +43,7 @@ class PageText(HTMLParser):
         marker = attrs.get('class','')+' '+attrs.get('id','')
         if self.main_depth is None and (tag == 'article' or re.search(r'wp_articlecontent|v_news_content|Article_Content|article[-_]body',marker,re.I)):
             self.main_depth = self.depth
+            self.has_main = True
         if tag in ('p','div','section','article','li','tr','h1','h2','h3'): self.emit('\n')
         if tag == 'a':
             self.anchor = attrs.get('href','')
@@ -152,6 +155,7 @@ def direct_read(url, domains, *, attachments=True):
         truncated = len(pdf.pages)>12 or len(text)>18000
     else:
         attachments_truncated = False
+        empty_article = False
         if not any(t in mime.lower() for t in ('html','text/plain')): raise WebError('OFFICIAL_FORMAT_UNSUPPORTED')
         match = re.search(br'charset\s*=\s*["\x27]?([\w-]+)', content[:5000], re.I)
         declared = re.search(r'charset=([\w-]+)',mime,re.I)
@@ -162,6 +166,7 @@ def direct_read(url, domains, *, attachments=True):
         else:
             metadata=inspect_html(final_url,raw)
             parser=PageText();parser.feed(raw);title=''.join(parser.title).strip();text=parser.text()
+            empty_article = parser.has_main and not ''.join(parser.main).strip() and not parser.attachments
             # Chinese university CMS pages often embed a PDF via pdfsrc, without
             # any readable article body. Read the actual attachment, not menus.
             if attachments and parser.attachments:
@@ -183,10 +188,29 @@ def direct_read(url, domains, *, attachments=True):
             if published: text=published.group()+'\n'+text
             elif metadata.get('publication_text'):text=metadata['publication_text']+'\n'+text
         navigable=metadata.get('kind') in ('home','section') and metadata.get('links')
+        if empty_article and not navigable:
+            raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
         if (len(text)<60 and not navigable) or re.search(r'访问验证|安全验证|请输入验证码|just a moment|access denied',title,re.I):
             raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
         truncated = len(text)>18000 or attachments_truncated
     return {'url':final_url,'title':title[:500],'text':title+'\n'+text[:18000], 'text_truncated':truncated,'fetched_at':now(),'sha256':hashlib.sha256(text.encode()).hexdigest(), '_discovery':metadata}
+
+
+async def render_notice(url):
+    from ..information_search.browser import read_in_browser
+    rendered = await read_in_browser(url)
+    title = (rendered['article_heading'] or rendered['title'])[:500]
+    text = rendered['text'].encode('utf-8', errors='replace').decode('utf-8')
+    # Keep the DOM-derived navigation separate from the quoted article body.
+    links = ''.join(f'<a href="{escape(link["url"], quote=True)}">{escape(link["label"])}</a>'
+                    for link in rendered['links'])
+    discovery = inspect_html(rendered['url'], f'<title>{escape(title)}</title><body>{links}</body>')
+    identity = inspect_text(rendered['url'], title, rendered['publisher_text'] + ' ' + text)
+    discovery['identity_text'] = identity['identity_text']
+    return {'url':rendered['url'], 'title':title, 'text':title+'\n'+text,
+            'text_truncated':rendered['text_truncated'], 'fetched_at':now(),
+            'sha256':hashlib.sha256(text.encode('utf-8')).hexdigest(),
+            '_discovery':discovery, '_retrieval_method':'browser'}
 
 
 class NoticeWeb(NativeWeb):
@@ -201,6 +225,12 @@ class NoticeWeb(NativeWeb):
             if error.code in ('OFFICIAL_ADDRESS_BLOCKED','OFFICIAL_REDIRECT_BLOCKED'): raise
             primary = error
         except TimeoutError: primary=WebError('OFFICIAL_CONNECTION_FAILED')
+        # The Chromium reader reconstructs empty JS shells without changing
+        # the established direct reader for static HTML, attachments or PDFs.
+        if primary.code == 'OFFICIAL_CONTENT_UNAVAILABLE' and official_url(url, DEFAULT_DOMAINS):
+            try: return await render_notice(url)
+            except WebError as error:
+                if error.code in ('OFFICIAL_ADDRESS_BLOCKED','OFFICIAL_REDIRECT_BLOCKED'): raise
         # Native fetch can read some origins whose network or document handling differs.
         try:
             result=await super().read(url)
