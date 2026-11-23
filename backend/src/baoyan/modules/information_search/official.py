@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlsplit
 
 from baoyan.modules.official_notices.discovery import SECTION, inspect_text, pdf_target
+from baoyan.modules.official_notices.service import CUE
 from baoyan.modules.official_notices.reader import direct_read
 from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
 
@@ -85,6 +86,22 @@ def institution_domain(url):
     return '.'.join((urlsplit(url).hostname or '').lower().split('.')[-3:])
 
 
+def is_site_label(value, site_name):
+    return (value == site_name or value in {'通知公告', '研究生院', '官网', '新闻中心', '招生网'}
+            or re.fullmatch(r'[㐀-鿿]{1,40}(?:大学|学院|学部|系|研究生院|研究院|研究所|官网|通知公告|新闻中心|招生网)', value))
+
+
+def split_site_labels(title, site_name):
+    labels = []
+    for match in reversed(list(re.finditer(r'\s*[-|｜—]+\s*([^-|｜—]+)', title))):
+        label = match[1].strip()
+        if not is_site_label(label, site_name):
+            break
+        labels.append(label)
+        title = title[:match.start()].strip()
+    return title, labels
+
+
 def school_owns_page(page, school):
     if not school:
         return True
@@ -98,10 +115,8 @@ def school_owns_page(page, school):
     if any(label.startswith(school) for label in re.split(r'[|｜·—]', site_name)):
         return True
     # University CMS templates often put the issuing unit after the article title.
-    suffix = re.split(r'[-|｜—]+', page.get('site_title', ''))[-1].strip()
-    if suffix != page.get('site_title', '').strip() and re.fullmatch(
-        re.escape(school) + r'(?:[\u3400-\u9fff]{1,24}(?:学院|学部|系|研究院|研究生院))?', suffix
-    ):
+    if any(re.fullmatch(re.escape(school) + r'(?:[㐀-鿿]{1,24}(?:学院|学部|系|研究院|研究生院))?', label)
+           for label in page.get('site_labels', ())):
         return True
     # A footer or header counts only when it identifies its issuing institution.
     # A reference in article text or a school listed among partner links does not.
@@ -116,12 +131,10 @@ def department_owns_page(page, department, school):
     titled_department = DEPARTMENT.search(re.sub(r'\s+', '', title))
     if titled_department:
         return department in titled_department.group()
-    site_title = page.get('site_title', '')
-    suffix = re.split(r'[-|｜—]+', site_title)[-1].strip()
-    prefix = suffix.removesuffix(department)
-    if (suffix != site_title.strip() and suffix.endswith(department)
-            and (prefix == school or (not school and INSTITUTION.fullmatch(prefix)))):
-        return True
+    for label in page.get('site_labels', ()):
+        prefix = label.removesuffix(department)
+        if label.endswith(department) and (prefix == school or (not school and INSTITUTION.fullmatch(prefix))):
+            return True
     name = re.escape(department)
     site_name = re.sub(r'\s+', '', page.get('site_name') or '')
     if department in site_name:
@@ -193,7 +206,8 @@ async def read_candidate(url):
         raise WebError('OFFICIAL_CONNECTION_FAILED') from error
 
 
-NOTICE_TITLE = re.compile(r'通知|公告|通告|招生简章|报名|推免|复试|公示|夏令营|拟录取|遴选|工作安排|实施办法')
+NOTICE_TITLE = re.compile(CUE + r'|通知|公告|通告|招生简章|报名|推免|复试|公示|夏令营|拟录取|遴选|工作安排|实施办法')
+NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落幕|结束)(?:会议|大会|仪式|活动)?$')
 PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
 
 
@@ -251,19 +265,10 @@ async def search_official(owner, query, *, notices_only=False):
         page, method = item
         site_title, text = page['title'], page['text']
         title = page.get('article_heading') or site_title
+        cleaned_title, site_labels = split_site_labels(site_title, page.get('site_name'))
         if notices_only:
-            heading = page.get('article_heading') or ''
-            parts = re.split(r'\s*[-|｜—]+\s*', site_title)
-            generic = {'通知公告', '研究生院', '学校官网', '学院官网', '官网', '新闻中心', '招生网'}
-            def site_label(value):
-                return (value in generic or value == page.get('site_name') or
-                        re.fullmatch(r'[\u3400-\u9fff]{1,40}(?:大学|学院|学部|研究生院|研究院|研究所|官网|通知公告|新闻中心|招生网)', value))
-            if not heading or site_label(heading):
-                title = site_title.strip()
-                while len(parts) > 1 and site_label(parts[-1]):
-                    end = re.search(r'\s*[-|｜—]+\s*' + re.escape(parts.pop()) + r'\s*$', title)
-                    if end:
-                        title = title[:end.start()].strip()
+            if not page.get('article_heading') or is_site_label(title, page.get('site_name')):
+                title = cleaned_title
         elif (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
         if requested_years:
@@ -280,12 +285,12 @@ async def search_official(owner, query, *, notices_only=False):
         if kind in ('home', 'section'):
             continue
         if notices_only:
-            if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title):
+            if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title) or NEWS_TITLE.search(title):
                 continue
             if not all(term in title or term in text for term in notice_terms):
                 continue
         excerpt = excerpt_from(
-            {**page, 'title': title, 'site_title': site_title, 'text': text},
+            {**page, 'title': title, 'site_labels': site_labels, 'text': text},
             school, department, topic, allow_title_evidence=notices_only,
         )
         if excerpt:

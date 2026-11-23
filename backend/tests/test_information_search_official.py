@@ -273,7 +273,7 @@ async def test_verified_cms_department_suffix_survives_notice_title_cleanup(monk
     hits = [{'url': ROOT + f'/{unit}.html', 'title': '2026年夏令营通知'} for unit in ('software', 'other')]
     async def browser(url):
         unit = '软件学院' if '/software.' in url else '化学学院'
-        return {'url':url, 'title':'2026年夏令营通知-天津大学' + unit,
+        return {'url':url, 'title':'2026年夏令营通知-天津大学' + unit + ' - 通知公告',
                 'text':'本院将举办暑期夏令营，欢迎同学报名参加，本次活动的材料要求如下。'}
     setup_search(monkeypatch, hits, browser)
     rows = await official.search_official('owner', '天津大学软件学院夏令营', notices_only=True)
@@ -310,3 +310,27 @@ async def test_generic_site_heading_keeps_article_title_with_internal_dashes(mon
     setup_search(monkeypatch,[{'url':ROOT+'/x.html','title':'夏令营通知'}],browser)
     rows = await official.search_official('owner', '夏令营', notices_only=True)
     assert [r['title'] for r in rows] == ['暑期夏令营—报名安排通知']
+
+@pytest.mark.parametrize(('term','heading'), [
+    ('推荐免试','2027年接收推荐免试研究生工作办法'),
+    ('招收','2027年招收优秀研究生工作办法'),
+    ('免试','2027年接收免试攻读研究生工作办法'),
+])
+def test_admission_genre_and_stacked_publisher_labels_at_api(monkeypatch, term, heading):
+    from test_information_search import URL, workbench
+    rows = {'right':(heading,'天津大学软件学院'), 'dept':(heading,'天津大学化学学院'),
+            'wrong-school':(heading,'南开大学软件学院'), 'news':(term+'工作会议顺利召开','天津大学软件学院')}
+    async def browser(url):
+        article, publisher = rows[url.rsplit('/',1)[1].split('.')[0]]
+        return {'url':url,'title':article+' - '+publisher+' - 通知公告',
+                'text':'本院申请材料与具体安排详见附件，请按要求填写材料并提交申请。'}
+    setup_search(monkeypatch, [{'url':ROOT+'/'+key+'.html','title':title+' - '+publisher}
+                              for key,(title,publisher) in rows.items() if key != 'news'],browser)
+    client = workbench(None)
+    def results():
+        r = client.post(URL,json={'query':'天津大学的软件学院'+term,'sources':['official'],'official_notices_only':True})
+        assert r.status_code == 200
+        return [(s['title'],s['url']) for s in r.json()['blocks'][0]['sources']]
+    assert results() == [(heading, ROOT+'/right.html')]
+    setup_search(monkeypatch,[{'url':ROOT+'/news.html','title':rows['news'][0]}],browser)
+    assert results() == []
