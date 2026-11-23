@@ -374,21 +374,26 @@ def test_short_link_keys_upgrade_in_place_before_delivery(tmp_path, monkeypatch)
             canonical: 'existing', new[0]: 'new'}
 
 
-@pytest.mark.parametrize("wrong_link", ["short", "long"])
-def test_targeted_wechat_follow_retries_wrong_publisher_before_baseline(tmp_path, monkeypatch, wrong_link):
+@pytest.mark.parametrize("target_type", ["publisher", "campus"])
+@pytest.mark.parametrize("first_result", ["short", "long", "conflict", "empty"])
+def test_targeted_wechat_follow_checks_identity_before_baseline(tmp_path, monkeypatch, target_type, first_result):
     import json
     from baoyan.modules.message_sources import wechat_search
 
     store = Store(tmp_path / "follow.db")
     monkeypatch.setattr("baoyan.modules.information_search.follows.time.time", lambda: 100)
     monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic")
-    monkeypatch.setenv("BAOYAN_WECHAT_SELECTED_IDS", '["selected01"]')
-    monkeypatch.setenv("BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS", "{}")
+    campus = target_type == "campus"
+    selected = "campus-id" if campus else "selected01"
+    monkeypatch.setenv("BAOYAN_WECHAT_SELECTED_IDS", "[]" if campus else json.dumps([selected]))
+    monkeypatch.setenv("BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS", '{"conflict-id":"https://other.edu.cn/wechat"}')
+    criteria = {"account": "tju_yz"} if campus else {"publisher_id": selected, "name": "Target publisher"}
     site = "https://mp.weixin.qq.com/s"
-    store.add("alice", "wechat", "selected01", "Target publisher",
-              {"publisher_id": "selected01", "name": "Target publisher"}, enabled=True,
+    store.add("alice", "wechat", selected, "Target publisher", criteria, enabled=True,
               seed=(json.dumps("/s/seed"), "Seed article", site + "/seed", "Seed excerpt"))
-    wrong = site + ("/wrong" if wrong_link == "short" else "?__biz=other000&mid=1&idx=1")
+    wrong = site + ("/wrong" if first_result != "long" else "?__biz=other000&mid=1&idx=1")
+    conflicting = site + "/conflicting"
+    target_alias = "tju_yz" if campus else ""
     results = []
     read_urls = []
 
@@ -397,8 +402,13 @@ def test_targeted_wechat_follow_retries_wrong_publisher_before_baseline(tmp_path
 
     def read(url, *, include_publisher):
         read_urls.append(url)
+        publisher, alias = selected, target_alias
+        if url == wrong:
+            publisher, alias = "other000", "SJTUME-PG"
+        elif url == conflicting:
+            publisher, alias = ("conflict-id" if campus else selected), "tju_yz"
         return dict(title=url.rsplit("/", 1)[-1], text="Synthetic article", publisher="Test",
-                    publisher_id="other000" if url == wrong else "selected01", publisher_alias="")
+                    publisher_id=publisher, publisher_alias=alias)
 
     monkeypatch.setattr(wechat_search.NativeWeb, "search", search)
     monkeypatch.setattr(wechat_search.wechat, "read_article", read)
@@ -414,9 +424,14 @@ def test_targeted_wechat_follow_retries_wrong_publisher_before_baseline(tmp_path
             assert bool(db.execute("SELECT 1 FROM wechat_baselines").fetchone()) == baselined
         assert [item["title"] for item in reopened.inbox("alice", False)] == expected
 
-    tick(0, [wrong], error="FOLLOW_TEMPORARILY_UNAVAILABLE", baselined=False, expected=[])
-    assert read_urls == ([wrong] if wrong_link == "short" else [])
-    historical = [site + "/seed", site + "/old-article"]
+    if first_result == "empty":
+        tick(0, [], error=None, baselined=True, expected=[])
+        assert not read_urls
+        return
+    candidate = conflicting if first_result == "conflict" else wrong
+    tick(0, [candidate], error="FOLLOW_TEMPORARILY_UNAVAILABLE", baselined=False, expected=[])
+    assert read_urls == ([] if first_result == "long" and not campus else [candidate])
+    historical = [wrong, site + "/seed", site + "/old-article"]
     tick(1, historical, error=None, baselined=True, expected=[])
     for day in (2, 3):
         tick(day, historical + [site + "/new-article"], error=None, baselined=True, expected=["new-article"])

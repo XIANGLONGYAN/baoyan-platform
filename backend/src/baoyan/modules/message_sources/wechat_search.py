@@ -111,14 +111,15 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
     search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
     rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
-    other_accounts = False
+    rejected_identity = False
+    targeted = campus_alias is not None or publisher_id is not None
     for row in rows:
         url = candidate_url(row['url'])
         if not url:
             continue
         key = article_key(url)
         if publisher_id and isinstance(key, tuple) and key[0] != publisher_id:
-            other_accounts = True
+            rejected_identity = True
             continue
         hits.setdefault(key, WeChatHit(title=row['title'], url=url))
         if len(hits) == 6:
@@ -127,27 +128,28 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
     publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
     checked = []
     for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
-        if campus_alias is not None and hit.read_status == 'readable' and alias != campus_alias:
-            continue
-        if publisher_id is not None and hit.read_status == 'readable' and publisher != publisher_id:
-            other_accounts = True
-            continue
-        checked.append(hit)
         by_id = campus_accounts.get(publisher)
         by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
-        if (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected):
+        conflicting = (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected)
+        if not conflicting:
+            hit.evidence_url = by_alias or by_id
+            if by_alias:
+                hit.follow_account = alias
+            if hit.evidence_url:
+                hit.bucket = 'university'
+            elif publisher in selected:
+                hit.bucket = 'selected'
+            if publisher and hit.bucket != 'unverified' and not hit.follow_account:
+                hit.follow_account = 'biz:' + publisher
+        if targeted and hit.read_status == 'readable' and (
+            (campus_alias is not None and alias != campus_alias)
+            or (publisher_id is not None and publisher != publisher_id)
+            or hit.bucket == 'unverified'
+        ):
+            rejected_identity = True
             continue
-        hit.evidence_url = by_alias or by_id
-        if by_alias:
-            hit.follow_account = alias
-        if hit.evidence_url:
-            hit.bucket = 'university'
-        elif publisher in selected:
-            hit.bucket = 'selected'
-        if publisher and hit.bucket != 'unverified' and not hit.follow_account:
-            hit.follow_account = 'biz:' + publisher
-    if not checked and other_accounts:
-        # Wrong-account hits are not a successful empty result, regardless of
-        # whether the URL or the article body identified the publisher.
+        checked.append(hit)
+    if not checked and rejected_identity:
+        # An explicitly targeted follow retries when every candidate fails identity checks.
         raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
     return WeChatResults(items=checked)
