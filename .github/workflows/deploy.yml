@@ -78,6 +78,14 @@ jobs:
           npm run typecheck
           npm run test:home
           npm run build
+      - name: Verify ResearchForm in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/research_form_browser.py
+      - name: Preserve ResearchForm browser evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-form-${{ github.sha }}
+          path: var/research-form-proof
+          if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
       - name: Package this commit

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText, LoaderCircle, Plus, RefreshCw, Search, Square, WandSparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText, LoaderCircle, Plus, RefreshCw, Search, Square } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type TaskRequest } from './api';
 import { formatDate, safeExternalUrl } from '../../shared/format';
@@ -98,7 +98,7 @@ function ResearchForm() {
   const modelUnavailable = capability.data?.model_configured === false;
   const modelReady = capability.data?.model_configured === true;
   const requestedMode = params.get('mode');
-  const mode: Mode = requestedMode === 'collect' || (requestedMode !== 'research' && modelUnavailable) ? 'collect' : 'research';
+  const mode: Mode = requestedMode === 'collect' || modelUnavailable ? 'collect' : 'research';
   const modelOptions = capability.data?.model_options;
   const candidateModel = preferredModel || capability.data?.default_model;
   const selectedModel = candidateModel && modelOptions?.includes(candidateModel) ? candidateModel : '';
@@ -159,14 +159,12 @@ function ResearchForm() {
       <span className="xhs-intro-icon"><Search size={25} strokeWidth={1.6} aria-hidden="true" /></span>
       <div><h2>从一个具体的问题开始</h2><p>查找小红书上的导师信息、招生线索和保研经验，按问题查看结果和原文。</p></div>
     </div>
-    <div className="xhs-mode-picker" role="group" aria-label="调研方式">
-      <button type="button" disabled={create.isPending} aria-pressed={mode === 'collect'} onClick={() => changeMode('collect')}><Search size={17} aria-hidden="true" />关键词采集</button>
-      <button type="button" disabled={create.isPending} aria-pressed={mode === 'research'} onClick={() => changeMode('research')}><WandSparkles size={17} aria-hidden="true" />智能调研</button>
-    </div>
     {collectionUnavailable && <div className="inline-notice" role="status">小红书采集服务尚未启用，暂时不能搜索或创建调研任务。接通后即可在这里使用。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
     <form onSubmit={submit} noValidate aria-label="新建信息调研">
       <fieldset className="xhs-fields" disabled={create.isPending}>
       <legend className="sr-only">调研内容</legend>
+      <label className="xhs-keyword-option"><input type="checkbox" checked={mode === 'collect'} disabled={modelUnavailable}
+        onChange={event => changeMode(event.target.checked ? 'collect' : 'research')} />自己指定关键词</label>
       <label className="field-label" htmlFor="research-input">{mode === 'collect' ? '想查找什么？' : '你想了解什么？'}</label>
       <p id="research-hint" className="xhs-field-hint">{mode === 'collect' ? '每行一组关键词，最多 3 组。加入学校、专业或年份，结果会更具体。' : '写下想了解的问题，可加导师、学校、专业或年份。结果会按主题整理，并附上来源。'}</p>
       <textarea id="research-input" name={mode === 'collect' ? 'keywords' : 'question'} ref={inputRef}
@@ -190,15 +188,14 @@ function ResearchForm() {
           {[3, 5, 10].map(number => <option key={number} value={number}>{number} 篇笔记</option>)}
         </select></div>
         {mode === 'collect' && <div className="xhs-summary-option"><label><input type="checkbox" name="summarize" checked={draft.summarize && modelReady} disabled={!modelReady} onChange={event => update({ summarize: event.target.checked })} />采集后生成总结</label>
-          {modelUnavailable && <span className="muted">智能整理尚未启用。</span>}</div>}
+          {modelUnavailable && <span className="muted">模型尚未启用，可直接搜索原文。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></span>}</div>}
       </div>
-      {mode === 'research' && modelUnavailable && collectionReady && <div className="inline-notice">智能调研尚未启用。请先使用关键词采集；管理员启用模型后即可使用智能调研。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
       {capability.isError && <div className="inline-notice">暂时无法确认采集服务是否启用。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
       {capability.isPending && <p className="muted" role="status">正在读取功能状态…</p>}
       {create.isError && <div className="inline-notice xhs-error" role="alert"><p>{errorMessage(create.error)}</p><p>如果刚才连接中断，直接重试即可，同一份需求不会重复创建。</p></div>}
       <div className="xhs-form-footer"><p>资料将保存为调研记录。图片中的文字暂未识别。</p>
         <button type="submit" className="button button--primary" disabled={!collectionReady || create.isPending || (usesModel && !canSubmitModel)}>
-          {create.isPending ? <LoaderCircle className="xhs-spin" size={17} aria-hidden="true" /> : <Search size={17} aria-hidden="true" />}{create.isPending ? '正在创建…' : mode === 'collect' ? '开始采集' : '开始调研'}
+          {create.isPending ? <LoaderCircle className="xhs-spin" size={17} aria-hidden="true" /> : <Search size={17} aria-hidden="true" />}{create.isPending ? '正在创建…' : '开始搜索'}
         </button></div>
       </fieldset>
     </form>
