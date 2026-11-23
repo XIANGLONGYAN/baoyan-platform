@@ -289,10 +289,14 @@ def test_notice_api_department_and_leading_verbs_share_results(monkeypatch):
                 'text': '本院将举办暑期夏令营，欢迎同学报名参加，本次活动的材料要求如下。'}
     setup_search(monkeypatch, [{'url':url, 'title':'夏令营通知'} for url in (wrong, expected)], browser)
     client = workbench(None)
-    for scope in ('软件学院', '天津大学软件学院'):
+    for scope in ('软件学院', '天津大学软件学院', '天津大学的软件学院', '天津大学下设的软件学院'):
         for prefix in ('', '查', '请帮我查一下', '查询 '):
             response = client.post(URL, json={'query':prefix + scope + '夏令营',
                                               'sources':['official'], 'official_notices_only':True})
             assert response.status_code == 200
             sources = response.json()['blocks'][0]['sources']
             assert [item['url'] for item in sources] == [expected]
+
+    missing = client.post(URL, json={'query':'天津大学的软件学院夏令营 奖学金',
+                                      'sources':['official'], 'official_notices_only':True})
+    assert missing.json()['blocks'][0]['sources'] == []

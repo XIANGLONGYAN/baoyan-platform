@@ -40,11 +40,16 @@ SCHOOL_DOMAINS = {
 def query_scope(query, *, explicit=False):
     cleaned = LEADING.sub('', query.strip()).strip()
     school = INSTITUTION.search(cleaned)
+    remaining = cleaned
     if school:
         query_after_school = re.sub(r'^(?:的|下设的)\s*', '', cleaned[school.end():].strip())
         department = DEPARTMENT.match(query_after_school)
+        tail = query_after_school[department.end():] if department else cleaned[school.end():]
+        remaining = cleaned[:school.start()] + ' ' + tail
     else:
         department = DEPARTMENT.match(cleaned)
+        if department:
+            remaining = cleaned[department.end():]
     topic_patterns = [pattern for cue, pattern in TOPICS if re.search(cue, query)]
     if not topic_patterns and explicit:
         topic_patterns = [r'.']
@@ -53,7 +58,7 @@ def query_scope(query, *, explicit=False):
     return (
         school.group() if school else '',
         department.group() if department else '',
-        re.compile('|'.join(topic_patterns)),
+        re.compile('|'.join(topic_patterns)), remaining,
     )
 
 
@@ -196,14 +201,10 @@ async def search_official(owner, query, *, notices_only=False):
     """Share public search while retaining the owner-bound adapter interface."""
     explicit_urls = URL_PATTERN.findall(query)
     question = URL_PATTERN.sub(' ', query)
-    school, department, topic = query_scope(question, explicit=bool(explicit_urls))
+    school, department, topic, remaining = query_scope(question, explicit=bool(explicit_urls))
     requested_years = set(YEAR.findall(question))
     notice_terms = []
     if notices_only:
-        remaining = LEADING.sub('', question.strip())
-        for entity in (school, department):
-            if entity:
-                remaining = remaining.replace(entity, ' ', 1)
         remaining = YEAR.sub(' ', remaining)
         remaining = re.sub(r'官方公告|通知公告|公告|通知|(?<=\s)年', ' ', remaining)
         notice_terms = re.findall(r'[^\s，、,]+', remaining)
