@@ -297,3 +297,54 @@ def test_public_article_variants_preserve_one_bookmark_and_distinct_issue(web):
     ids=[client.post(BASE+'/links',headers=HEADERS,json={'url':url,'text':'明确补录'}).json()['id'] for url in urls]
     assert ids[0]==ids[1] and ids[0]!=ids[2]
     assert client.get(BASE+'/saved-link',headers=HEADERS,params={'url':base+'1'}).json()['id']==ids[0]
+
+def test_zhihu_answer_save_search_and_summary_use_only_linked_answer(web, monkeypatch):
+    from baoyan.modules.official_notices import reader
+    from baoyan.modules.xiaohongshu.library import summary as service
+
+    client = web[0]
+    url = 'https://www.zhihu.com/question/10/answer/22'
+    html = """<h1>Interview</h1><div class="AnswerItem" data-answer-id="21">
+        <div class="RichContent-inner"><div class="RichText">wrong-first-answer</div></div></div>
+        <div class="AnswerItem" data-zop='{"itemId":22}'>
+        <meta itemprop="url" content="/question/10/answer/22">
+        <div class="RichContent-inner"><div class="RichText">target-second-answer</div></div></div>"""
+    monkeypatch.setattr(reader, 'download', lambda *_: (url, 'text/html', html.encode()))
+    item = client.post(BASE+'/links', json={'url':url}, headers=HEADERS).json()
+    assert item['snapshot']['text'] == 'target-second-answer'
+    assert client.get(BASE+'/items', params={'query':'wrong-first-answer'}, headers=HEADERS).json()['total'] == 0
+    for term, expected in [('target-second-answer',1), ('wrong-first-answer',0)]:
+        plan = client.post('/web-api/information-search/topic-plan', json={'query':term,'sources':['zhihu']}, headers=HEADERS)
+        assert plan.status_code == 200, plan.text
+        assert len(plan.json()['cached']) == expected
+
+    monkeypatch.setenv('MODEL_API_KEY','synthetic-only')
+    async def model(config, instructions, payload, schema, **kwargs):
+        source, = payload['sources']
+        assert source['url'] == url and source['text'] == 'target-second-answer'
+        paragraph = Paragraph(text='Summary of second answer.', source_id=source['id'], quote=source['text'])
+        return SummaryResult(paragraphs=[paragraph]), {'total_tokens':7}, 'synthetic'
+    monkeypatch.setattr(service, 'json_completion', model)
+    response = client.post(BASE+'/summaries', json={
+        'request_id':str(uuid4()), 'title':'Review', 'question':'Summarize the answer',
+        'items':[{'id':item['id'], 'snapshot_sha256':item['snapshot_sha256']}],
+    }, headers=HEADERS)
+    assert response.status_code == 201 and response.json()['status'] == 'succeeded', response.text
+
+
+def test_zhihu_unconfirmed_answer_stays_link_only(web, monkeypatch):
+    from baoyan.modules.official_notices import reader
+
+    client = web[0]
+    for number, card, destination in [
+        (31, 'data-answer-id="99"', '/question/10/answer/31'),
+        (32, 'data-answer-id="32"', '/question/11/answer/32'),
+        (33, 'data-answer-id="33"', '/question/10/answer/33'),
+        (34, '', '/question/10/answer/34'),
+    ]:
+        url = f'https://www.zhihu.com/question/10/answer/{number}'
+        marker = '<meta itemprop="url" content="/question/11/answer/33">' if number == 33 else ''
+        html = f'<div class="AnswerItem" {card}>{marker}<div class="RichContent-inner"><span class="RichText">unconfirmed</span></div></div>'
+        monkeypatch.setattr(reader, 'download', lambda *_: ('https://www.zhihu.com'+destination,'text/html',html.encode()))
+        item = client.post(BASE+'/links', json={'url':url}, headers=HEADERS).json()
+        assert item['url'] == url and not item['snapshot']['text']

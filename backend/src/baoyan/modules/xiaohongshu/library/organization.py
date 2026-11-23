@@ -1,8 +1,9 @@
 """Personal folders and explicitly saved public links."""
 
+import json
 import re
 from hashlib import sha256
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from uuid import UUID, uuid4
 
 from fastapi import Depends, HTTPException, Query
@@ -107,6 +108,50 @@ def link_data(link):
     )
 
 
+ANSWER_PATH = re.compile(r"/question/([0-9]+)/answer/([0-9]+)/?")
+
+
+def zhihu_answer_ids(url):
+    parsed = urlsplit(url)
+    match = ANSWER_PATH.fullmatch(parsed.path)
+    if parsed.netloc in {"www.zhihu.com", "zhihu.com"} and match:
+        return match.groups()
+    return None
+
+
+def zhihu_body(soup, requested, final):
+    wanted = zhihu_answer_ids(requested)
+    if not wanted:
+        # Column articles have their own body. A question page alone identifies no answer.
+        source, target = urlsplit(requested), urlsplit(final)
+        if (source.netloc == target.netloc == "zhuanlan.zhihu.com"
+                and re.fullmatch(r"/p/[0-9]+/?", source.path)
+                and source.path.rstrip("/") == target.path.rstrip("/")):
+            return soup.select_one(".Post-RichText")
+        return None
+    if zhihu_answer_ids(final) != wanted:
+        return None
+    for card in soup.select('.AnswerItem, [itemtype$="/Answer"]'):
+        ids = set()
+        if answer_id := card.get("data-answer-id"):
+            ids.add(answer_id)
+        try:
+            details = json.loads(card.get("data-zop", "{}"))
+            if isinstance(details, dict) and details.get("itemId"):
+                ids.add(str(details["itemId"]))
+        except (TypeError, ValueError):
+            pass
+        for marker in card.select('meta[itemprop="url"], link[itemprop="url"]'):
+            url = marker.get("content") or marker.get("href")
+            if url:
+                ids.add(wanted[1] if zhihu_answer_ids(urljoin(final, url)) == wanted else None)
+        if ids == {wanted[1]}:
+            for nested in card.select('.AnswerItem, [itemtype$="/Answer"]'):
+                nested.decompose()
+            return card.select_one(".RichContent-inner .RichText") or card.select_one(".RichContent-inner")
+    return None
+
+
 def read_public_link(snapshot):
     from baoyan.modules.official_notices.reader import direct_read, download
     from baoyan.web_sources import WebError
@@ -116,7 +161,7 @@ def read_public_link(snapshot):
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
             title, text = page["title"], page["text"]
         else:
-            _, mime, content = download(snapshot.url, PLATFORMS[snapshot.kind])
+            final_url, mime, content = download(snapshot.url, PLATFORMS[snapshot.kind])
             if "html" not in mime:
                 return snapshot
             try:
@@ -126,10 +171,10 @@ def read_public_link(snapshot):
             soup = BeautifulSoup(content, "html.parser")
             title_selector, body_selector = {
                 "wechat": ("#activity-name", "#js_content"),
-                "zhihu": ("h1", ".Post-RichText, .RichContent-inner .RichText"),
+                "zhihu": ("h1", None),
                 "xhs": ("#detail-title", "#detail-desc"),
             }[snapshot.kind]
-            body = soup.select_one(body_selector)
+            body = zhihu_body(soup, snapshot.url, final_url) if snapshot.kind == "zhihu" else soup.select_one(body_selector)
             if body is None:
                 return snapshot
             text = body.get_text(" ", strip=True)
