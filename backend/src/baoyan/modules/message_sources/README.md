@@ -54,3 +54,9 @@
 暂停时隐藏该群历史并停止接收，恢复后继续使用原关键词。解绑撤销权限并取消该群关键词。签名退群事件立即撤销该群各账号绑定及挑战，清除订阅并隐藏历史；重新加群事件也需要重新绑定。试点群由绑定管理，旧 `BAOYAN_QQ_GROUPS` 仍适用未纳入试点且未退群的旧群。已经通过管理员签名绑定或收到退群事件的群永久停止通过旧环境变量授予访问，重新接入需走试点绑定。
 
 上线验收使用获准群，分别观察腾讯挑战、真实管理员绑定、本人测试时间、群 @ 通知入箱、匿名或其他账号隔离和退群撤销。合成回调专项与真实腾讯沙箱验收分别记录。 [群 @ 回调](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html) · [加群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_add_robot.html) · [离群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_del_robot.html) · [成员详情权限](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)
+
+### 工作台账号连接
+
+从顶栏「账号连接」打开私人身份绑定页。QQ 互联网站应用使用 BAOYAN_QQ_CONNECT_APP_ID 和 BAOYAN_QQ_CONNECT_APP_SECRET；微信开放平台网站应用使用 BAOYAN_WECHAT_OPEN_APP_ID 和 BAOYAN_WECHAT_OPEN_APP_SECRET。管理员需为各自网站应用登记 HTTPS 的 ACCOUNT_PUBLIC_ORIGIN，并核准对应回调路径 /connect-source/qq 或 /connect-source/wechat。机器人资料卡与网站应用分别配置。
+
+用户在平台官方窗口确认后，工作台用一次性 state 核对发起人、平台和应用，通过服务端交换验证平台身份。数据库保留应用范围内的身份摘要和工作台账号关联。未配置网站凭据时展示待配置。新添群需要相应群授权；个人微信网站授权仅验证身份，公众号文章来自已接入的公开来源。[QQ 互联授权码说明](https://wiki.connect.qq.com/使用authorization_code获取access_token/) · [微信网站应用登录指南](https://developers.weixin.qq.com/doc/oplatform/Website_App/WeChat_Login/Wechat_Login.html)
