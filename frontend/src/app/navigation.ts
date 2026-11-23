@@ -175,6 +175,9 @@ export const featureSections = [
     { path: "/research/unified", title: "资料搜索" },
     { path: "/research/library", title: "收藏与笔记" },
     { path: "/research/messages", title: "关注动态" },
+    { path: "/research", title: "经验搜集" },
+    { path: "/notices", title: "官方公告" },
+    { path: "/reading", title: "图文读取" },
   ],
   [
     { path: "/applications", title: "申请管理" },

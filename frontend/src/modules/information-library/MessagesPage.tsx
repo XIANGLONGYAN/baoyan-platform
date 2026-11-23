@@ -1,3 +1,5 @@
+import CaptureButton from './CaptureButton';
+import { LinkBookmark, MessageBookmark } from './Organization';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -145,6 +147,7 @@ export default function MessagesPage() {
     read: boolean;
     path: string;
     sourceUrl?: string;
+    noticeRevision?: number;
     provenance?: components['schemas']['Alert']['provenance'];
     priority?: boolean;
     label: string;
@@ -170,6 +173,7 @@ export default function MessagesPage() {
     ...(following.data?.items || []).map((row) => ({
       kind: 'following' as const,
       id: row.notice.id,
+      noticeRevision: row.notice.revision,
       title: row.notice.data.title,
       content: row.notice.data.summary,
       at: row.detected_at,
@@ -203,7 +207,7 @@ export default function MessagesPage() {
           <p>汇总本人院校关注、平台通知、主动转入的微信内容和获准 QQ 群消息。</p>
         </div>
         <div className="information-actions">
-          <Link to="/research/library">私人信息库</Link>
+          <Link to="/research/library">收藏与笔记</Link>
           <Link to="/notices">官网关注设置</Link>
           <Link to="/research">返回信息搜集</Link>
         </div>
@@ -467,6 +471,9 @@ export default function MessagesPage() {
                 <pre className="information-source">{row.content}</pre>
               </details>
               <div className="information-actions">
+                {row.provenance==='article' && row.sourceUrl?.startsWith('https://mp.weixin.qq.com/') && <LinkBookmark url={row.sourceUrl} title={row.title} excerpt={row.content}/>}
+                {row.kind==='following' && row.noticeRevision && <CaptureButton source={{kind:'notice',notice_id:row.id,source_revision:row.noticeRevision}}/>}
+                {row.kind==='message' && row.provenance!=='article' && <MessageBookmark id={row.id}/>}
                 {row.path && <Link to={row.path}>查看原记录</Link>}
                 {row.sourceUrl && (
                   <a href={row.sourceUrl} target="_blank" rel="noreferrer">
