@@ -1,6 +1,8 @@
 """Personal folders and explicitly saved public links."""
 
 import re
+from concurrent.futures import Future
+from threading import Lock
 from hashlib import sha256
 from urllib.parse import quote, urlsplit
 from uuid import UUID, uuid4
@@ -266,6 +268,39 @@ def add_routes(router, store, owner_dependency, message_path, tasks, collection_
         item = store.by_key(owner, link_data(LinkInput(url=url)).key)
         return Entry(**item.model_dump(exclude={"snapshot"})) if item else None
 
+    reads = {}
+    reads_lock = Lock()
+
+    def fetch_body(owner, source):
+        if source.kind != "xhs":
+            return read_public_link(source)
+        from .service import owned_note_snapshot
+        saved = owned_note_snapshot(tasks, owner, source.key)
+        if saved:
+            return saved
+        from .xhs_link_body import read_public_xhs
+        body = read_public_xhs(source.url, collection_enabled=collection_enabled)
+        return with_public_body(source, *body) if body else source
+
+    def shared_fetch(owner, source):
+        key = (owner, source.url)
+        with reads_lock:
+            pending = reads.get(key)
+            if pending is None:
+                reads[key] = future = Future()
+        if pending is not None:
+            return pending.result()
+        try:
+            fetched = fetch_body(owner, source)
+            future.set_result(fetched)
+            return fetched
+        except BaseException as error:
+            future.set_exception(error)
+            raise
+        finally:
+            with reads_lock:
+                del reads[key]
+
     @router.post("/links", response_model=Item)
     def save_link(payload: LinkInput, owner: str = Depends(owner_dependency)):
         try:
@@ -274,18 +309,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, collection_
             expected_revision = None
             if not payload.text and not (existing and existing.snapshot.text):
                 expected_revision = existing.revision if existing else 0
-                if source.kind == "xhs":
-                    from .service import owned_note_snapshot
-                    saved = owned_note_snapshot(tasks, owner, source.key)
-                    if saved:
-                        source = saved
-                    else:
-                        from .xhs_link_body import read_public_xhs
-                        body = read_public_xhs(source.url, collection_enabled=collection_enabled)
-                        if body:
-                            source = with_public_body(source, *body)
-                else:
-                    source = read_public_link(source)
+                source = shared_fetch(owner, source)
             return store.capture(owner, source, folder=payload.folder_id, fill_missing=not payload.text,
                                  expected_revision=expected_revision)
         except Conflict as error:

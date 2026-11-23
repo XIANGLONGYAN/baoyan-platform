@@ -110,7 +110,8 @@ class LibraryStore:
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row and expected_revision is not None and row['revision'] != expected_revision:
                 # Network reads run outside the write transaction. A later archive/edit wins.
-                if row['active'] and row['snapshot'] and Snapshot.model_validate_json(row['snapshot']).text:
+                if row['active'] and (Snapshot.model_validate_json(row['snapshot']).text or
+                                      (expected_revision == 0 and row['revision'] == 1 and not snapshot.text)):
                     return public(row)
                 raise Conflict('LIBRARY_REVISION_CONFLICT')
             if row:
