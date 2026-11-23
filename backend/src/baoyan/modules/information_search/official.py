@@ -206,7 +206,10 @@ async def read_candidate(url):
         raise WebError('OFFICIAL_CONNECTION_FAILED') from error
 
 
-NOTICE_TITLE = re.compile(CUE + r'|通知|公告|通告|招生简章|报名|推免|复试|公示|夏令营|拟录取|遴选|工作安排|实施办法')
+NOTICE_TITLE = re.compile(
+    r'通知|公告|通告|招生简章|报名|公示|拟录取|遴选|工作安排|实施办法'
+    + rf'|(?:{CUE}|复试).*?(?:办法|简章|细则|安排|方案|指南|须知|章程|名单|要求|流程|计划)'
+)
 NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落幕|结束)(?:会议|大会|仪式|活动)?$')
 PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
 

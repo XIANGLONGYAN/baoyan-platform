@@ -334,3 +334,13 @@ def test_admission_genre_and_stacked_publisher_labels_at_api(monkeypatch, term, 
     assert results() == [(heading, ROOT+'/right.html')]
     setup_search(monkeypatch,[{'url':ROOT+'/news.html','title':rows['news'][0]}],browser)
     assert results() == []
+
+def test_admissions_meeting_notice_and_meeting_coverage_have_distinct_results(monkeypatch):
+    from test_information_search import URL, workbench
+    titles = ['学院召开2027年研究生招生工作会议','学院举行研究生招生宣传活动','关于召开研究生招生工作会议的通知']
+    pages = {ROOT+f'/meeting{i}.html':title for i,title in enumerate(titles)}
+    async def browser(url):
+        return {'url':url,'title':pages[url],'text':'我院研究生招生工作涉及各相关部门，请参阅本院公开发布的详细安排。'}
+    setup_search(monkeypatch,[{'title':title,'url':url} for url,title in pages.items()],browser)
+    r = workbench(None).post(URL,json={'query':'招生','sources':['official'],'official_notices_only':True})
+    assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [(ROOT+'/meeting2.html',titles[2])]
