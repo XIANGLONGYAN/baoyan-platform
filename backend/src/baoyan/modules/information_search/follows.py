@@ -78,7 +78,7 @@ class Store:
                 for row in follows
             ]
 
-    def add(self, owner, platform, target, label, criteria, *, enabled=False):
+    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
@@ -91,6 +91,9 @@ class Store:
             identifier = uuid4().hex
             db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
                        (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
+            if seed is not None:
+                db.execute('INSERT INTO follow_evidence(follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)',
+                           (identifier, *seed, int(time.time())))
             return identifier
 
     def toggle(self, owner, identifier, enabled):

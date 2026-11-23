@@ -134,3 +134,49 @@ var alias = "{alias}";</script></head>'''
     conflicting_profile = profile_field('微信号', 'different_id')
     assert wechat.article_identity(BeautifulSoup(head + conflicting_profile + body, 'html.parser'), url) == ('', '', '')
     assert wechat.article_identity(BeautifulSoup(head + profile + body, 'html.parser'), url.replace('issuer000', 'issuer001')) == ('', '', '')
+
+
+def test_wrong_publishers_do_not_exhaust_budget_or_pause_follow(monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    prefix = 'https://mp.weixin.qq.com/s?__biz='
+    wrong = [dict(url=f'{prefix}wrong000&mid={mid}&idx=1', title='other') for mid in range(6)]
+    target = dict(url=f'{prefix}target001&mid=99&idx=1', title='target')
+    rows = wrong.copy()
+
+    async def search(self, query):
+        return rows
+
+    async def read(hit):
+        assert hit.url == target['url']
+        hit.read_status = 'verification_required'
+        return '', ''
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat_search, 'read_hit', read)
+    with pytest.raises(WebError) as error:
+        asyncio.run(wechat_search.search_wechat('test', publisher_id='target001'))
+    assert error.value.code == 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    rows.append(target)
+    result = asyncio.run(wechat_search.search_wechat('test', publisher_id='target001'))
+    assert [(hit.url, hit.bucket, hit.read_status) for hit in result.items] == [
+        (target['url'], 'unverified', 'verification_required')]
+    rows.clear()
+    assert asyncio.run(wechat_search.search_wechat('test', publisher_id='target001')).items == []
+
+
+def test_native_body_metadata_and_large_valid_response():
+    markup = b'''<html><head></head><body>
+    <h1 id="activity-name">Title</h1><a id="js_name">Publisher</a>
+    <div id="js_content">Body<script nonce="a" reportloaderror>
+    var biz = "WRONG_ID_01";</script></div>
+    <script nonce="a" reportloaderror>
+    var biz = "REAL_BIZ_01";
+    var mid = "123";
+    var idx = "2";
+    </script></body></html>'''
+    url = 'https://mp.weixin.qq.com/s/shortLink'
+    result = wechat.parse_article(markup + b' ' * 4_100_000, url, include_publisher=True)
+    assert (result['title'], result['text'], result['publisher']) == ('Title', 'Body', 'Publisher')
+    assert result['article_key'] == ('REAL_BIZ_01', '123', '2')
+    with pytest.raises(ValueError, match='TOO_LARGE'):
+        wechat.parse_article(b' ' * (6 * 1024 * 1024 + 1), url)

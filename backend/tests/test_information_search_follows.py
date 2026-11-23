@@ -252,6 +252,7 @@ def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp
     app = FastAPI()
     app.include_router(create_router(Store(tmp_path/'f.db'), None, lambda: 'owner'))
     article = {'publisher':'精选保研','publisher_alias':'','publisher_id':'selected01'}
+    article.update(url='https://mp.weixin.qq.com/s/example',title='seed article',text='example content')
     monkeypatch.setattr('baoyan.modules.information_search.follow_api.read_article',
                         lambda url, include_publisher: article)
     monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["selected01"]')
@@ -259,6 +260,7 @@ def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp
     with TestClient(app) as client:
         body = {'url':'https://mp.weixin.qq.com/s/example'}
         identifier = client.post('/wechat-article-follows', json=body).json()['id']
+        assert client.get('/follows').json()['follows'][0]['evidence'][0]['title'] == 'seed article'
         client.patch('/follows/'+identifier, json={'enabled':False})
         assert client.post('/wechat-article-follows',json=body).json()['id'] == identifier
         assert not client.get('/follows').json()['follows'][0]['enabled']

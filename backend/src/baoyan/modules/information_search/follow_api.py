@@ -1,10 +1,11 @@
 """Manage only the authenticated workbench owner's follow targets."""
 
+import json
 from typing import Literal
 
 import httpx2
 from baoyan.modules.message_sources.wechat import read_article
-from baoyan.modules.message_sources.wechat_search import selected_ids, university_accounts
+from baoyan.modules.message_sources.wechat_search import article_key, selected_ids, university_accounts
 from baoyan.web_sources import WebError
 from uuid import UUID
 
@@ -121,7 +122,8 @@ def create_router(store, discoveries, owner_dependency):
             criteria = {'publisher_id': publisher, 'name': label}
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
-        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True)
+        seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
+        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed)
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}

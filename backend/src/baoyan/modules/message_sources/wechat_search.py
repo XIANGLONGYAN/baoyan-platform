@@ -7,7 +7,7 @@ from typing import Literal
 from urllib.parse import parse_qs, urlsplit
 
 import httpx2
-from pydantic import BaseModel
+from pydantic import BaseModel, PrivateAttr
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
 from . import wechat
@@ -30,6 +30,10 @@ class WeChatHit(BaseModel):
     evidence_url: str | None = None
     follow_account: str | None = None
     excerpt: str | None = None
+    _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
+
+    def source_key(self):
+        return self._article_key or article_key(self.url)
 
 
 class WeChatResults(BaseModel):
@@ -92,6 +96,7 @@ async def read_hit(hit):
         return '', ''
     except (ValueError, httpx2.RequestError):
         return '', ''
+    hit._article_key = data.get('article_key')
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
     hit.read_status = 'readable'
@@ -106,10 +111,21 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
     search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
     rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
-    for row in rows[:6]:
+    other_accounts = False
+    for row in rows:
         url = candidate_url(row['url'])
-        if url:
-            hits.setdefault(article_key(url), WeChatHit(title=row['title'], url=url))
+        if not url:
+            continue
+        key = article_key(url)
+        if publisher_id and isinstance(key, tuple) and key[0] != publisher_id:
+            other_accounts = True
+            continue
+        hits.setdefault(key, WeChatHit(title=row['title'], url=url))
+        if len(hits) == 6:
+            break
+    if not hits and other_accounts:
+        # The search failed to locate the account. Retry without baselining it.
+        raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
     if not hits:
         return WeChatResults(items=[])
 
