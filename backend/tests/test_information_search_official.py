@@ -345,9 +345,10 @@ def test_admissions_meeting_notice_and_meeting_coverage_have_distinct_results(mo
     r = workbench(None).post(URL,json={'query':'招生','sources':['official'],'official_notices_only':True})
     assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [(ROOT+'/meeting2.html',titles[2])]
 
-def test_pending_registration_deadline_is_not_a_past_event_report(monkeypatch):
+@pytest.mark.parametrize('closing', ['即将结束','将于6月20日结束'])
+def test_pending_registration_deadline_is_not_a_past_event_report(monkeypatch, closing):
     from test_information_search import URL, workbench
-    titles = ['2026年暑期夏令营报名即将结束','2026年暑期夏令营圆满落幕']
+    titles = ['2026年暑期夏令营报名'+closing,'2026年暑期夏令营圆满落幕']
     async def browser(url):
         return {'url':url,'title':titles[int(url[-6])],
                 'text':'夏令营申请材料请在2026年9月1日17时前提交，具体时间以报名系统为准。'}
