@@ -224,7 +224,7 @@ export default function MessagesPage() {
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>
-          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。所有关键词均命中时，消息才进入个人收件箱。
+          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。微信手工转入按所选关键词匹配；群消息按该群的通知规则筛选。
         </p>
         {sources.isPending && <p role="status">正在读取可用来源…</p>}
         {sources.data && (
