@@ -267,3 +267,14 @@ async def test_notice_search_does_not_classify_site_suffix_as_article_heading(mo
                 'text': '今年学术交流大会顺利召开，来自全国的学者共同参与了交流。'}
     setup_search(monkeypatch, [{'url': ROOT + '/article.html', 'title': title}], browser)
     assert not await official.search_official('owner', '学术交流', notices_only=True)
+
+@pytest.mark.asyncio
+async def test_verified_cms_department_suffix_survives_notice_title_cleanup(monkeypatch):
+    hits = [{'url': ROOT + f'/{unit}.html', 'title': '2026年夏令营通知'} for unit in ('software', 'other')]
+    async def browser(url):
+        unit = '软件学院' if '/software.' in url else '化学学院'
+        return {'url':url, 'title':'2026年夏令营通知-天津大学' + unit,
+                'text':'本院将举办暑期夏令营，欢迎同学报名参加，本次活动的材料要求如下。'}
+    setup_search(monkeypatch, hits, browser)
+    rows = await official.search_official('owner', '天津大学软件学院夏令营', notices_only=True)
+    assert [(r['url'],r['title']) for r in rows] == [(hits[0]['url'], '2026年夏令营通知')]

@@ -111,6 +111,10 @@ def department_owns_page(page, department, school):
     titled_department = DEPARTMENT.search(re.sub(r'\s+', '', title))
     if titled_department:
         return department in titled_department.group()
+    site_title = page.get('site_title', '')
+    suffix = re.split(r'[-|｜—]+', site_title)[-1].strip()
+    if school and suffix != site_title.strip() and suffix == school + department:
+        return True
     name = re.escape(department)
     site_name = re.sub(r'\s+', '', page.get('site_name') or '')
     if department in site_name:

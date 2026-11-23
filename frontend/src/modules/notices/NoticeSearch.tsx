@@ -44,11 +44,22 @@ export default function NoticeSearch({ initial, onSave, saving, canSave }: {
       <h3>“{search.variables}”的搜索结果</h3>
       {unavailable && <p role="status">官网来源暂不可用，请稍后再试。</p>}
       {!unavailable && !sources.length && <p role="status">没有找到匹配的官方公告，可换一个学校、学院或关键词。</p>}
-      <ul className="notice-record-list">{sources.map(source => <li key={source.url}>
-        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
-        <p>{source.excerpt}</p>
-        {canSave && <button type="button" className="text-link" disabled={saving} onClick={() => onSave(source)}>提取并保存通知</button>}
-      </li>)}</ul>
+      <ul className="notice-record-list">{sources.map(source => <NoticeResult key={source.url} source={source} canSave={canSave} saving={saving} onSave={onSave} />)}</ul>
     </div>}
   </section>;
+}
+
+export function NoticeResult({ source, canSave, saving, onSave }: {
+  source: Source;
+  canSave: boolean;
+  saving: boolean;
+  onSave: (source: Source) => void;
+}) {
+  const admissions = /推免|推荐免试|夏令营|招生|招收.*研究生|免试.*研究生/.test(source.title);
+  return <li>
+        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+        <p>{source.excerpt}</p>
+        {canSave && admissions && <button type="button" className="text-link" disabled={saving} onClick={() => onSave(source)}>提取并保存通知</button>}
+        {!admissions && <small>可查看官网原文；通知库仅支持提取招生类公告。</small>}
+      </li>;
 }
