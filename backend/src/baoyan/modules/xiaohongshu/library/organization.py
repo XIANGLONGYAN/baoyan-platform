@@ -156,10 +156,12 @@ def read_public_link(snapshot):
     from baoyan.modules.official_notices.reader import direct_read, download
     from baoyan.web_sources import WebError
 
+    upstream_truncated = False
     try:
         if snapshot.kind == "official":
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
             title, text = page["title"], page["text"]
+            upstream_truncated = page["text_truncated"]
         else:
             final_url, mime, content = download(snapshot.url, PLATFORMS[snapshot.kind])
             if "html" not in mime:
@@ -186,7 +188,7 @@ def read_public_link(snapshot):
         data.update(
             title=title or snapshot.title,
             text=text[:40000],
-            text_truncated=len(text) > 40000,
+            text_truncated=upstream_truncated or len(text) > 40000,
             warnings=[],
         )
         return freeze(data)
