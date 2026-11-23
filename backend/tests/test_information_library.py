@@ -1,5 +1,6 @@
 """Collections freeze owned evidence without changing legacy task or notice data."""
 from concurrent.futures import ThreadPoolExecutor
+import sqlite3
 from uuid import uuid4
 
 import pytest
@@ -437,6 +438,89 @@ def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch)
         assert first['id']==second['id'] and second['note']=='保留笔记' and second['snapshot']['text']
         assert client.get(BASE+'/saved-link',headers=HEADERS,params={'url':link['url']}).json()['id']==first['id']
     assert client.get(BASE+'/items?folder='+folder,headers=HEADERS).json()['total']==2
+
+
+def test_native_search_index_upgrade_repairs_only_stale_fields_and_retries_atomically(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.library import organization
+
+    client, _, _, _, _, owner = web
+    owner_id = owner['id']
+    old_title, old_excerpt, body = '旧标题甲', '旧摘录乙', '旧版补全正文'
+    note, tag = '私人备注', '自设标签'
+    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    store = client.app.state.information_library
+    folder = client.post(BASE + '/folders', headers=HEADERS, json={'name': '我的目录'}).json()['id']
+    records = []
+
+    def set_state(item, active):
+        response = client.patch(BASE + '/items/' + item['id'], headers=HEADERS, json={
+            'expected_revision': item['revision'], 'note': note, 'tags': [tag], 'active': active,
+        })
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    for index, active in enumerate((True, False), start=1):
+        note_id = f'{index:024x}'
+        native_title = f'补全的新标题{index}'
+        link = client.post(BASE + '/links', headers=HEADERS, json={
+            'url': 'https://www.xiaohongshu.com/explore/' + note_id,
+            'title': old_title, 'excerpt': old_excerpt, 'folder_id': folder,
+        }).json()
+        set_state(link, True)
+        payload = seed(web, note_id=note_id, title=native_title, text=body)
+        completed = client.post(BASE + '/items', headers=HEADERS, json=payload).json()
+        if not active:
+            completed = set_state(completed, False)
+        records.append(completed)
+    healthy = client.post(BASE + '/items', headers=HEADERS,
+                          json=seed(web, note_id='f' * 24, title='无须修复的原生标题')).json()
+
+    def rows():
+        with store.db() as db:
+            return {row['id']: dict(row) for row in db.execute('SELECT * FROM information_items')}
+
+    # The old capture appended the native body to the exact pre-completion
+    # index, while storing the new native snapshot separately.
+    stale = '\n'.join((old_title, '', old_excerpt, note, tag, body)).casefold()
+    healthy_index = '\n'.join((healthy['title'], healthy['snapshot']['text'], '')).casefold()
+    with store.db() as db:
+        db.execute('PRAGMA user_version=0')
+        db.executemany('UPDATE information_items SET search_text=? WHERE id=?',
+                       [(stale, item['id']) for item in records] + [(healthy_index, healthy['id'])])
+        db.execute(f"""CREATE TRIGGER fail_migration BEFORE UPDATE OF search_text ON information_items
+            WHEN old.id = '{records[-1]['id']}' BEGIN SELECT RAISE(ABORT, 'injected upgrade failure'); END""")
+    before = rows()
+    assert store.list(owner_id, query=old_excerpt).total == 1
+    assert not store.list(owner_id, query=records[0]['title']).items
+
+    with pytest.raises(sqlite3.IntegrityError, match='injected upgrade failure'):
+        LibraryStore(store.path).init()
+    assert rows() == before
+    with store.db() as db:
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 0
+        db.execute('DROP TRIGGER fail_migration')
+
+    reopened = LibraryStore(store.path)
+    reopened.init()
+    repaired = rows()
+    for record in records:
+        identifier = record['id']
+        assert {**repaired[identifier], 'search_text': stale} == before[identifier]
+        assert reopened.get(owner_id, identifier).model_dump(mode='json') == record
+        match = reopened.list(owner_id, query=f"{record['title']} {note} {tag} {body}",
+                              active=record['active'], folder=folder)
+        assert [str(item.id) for item in match.items] == [identifier]
+        assert not reopened.list(owner_id, query=old_title, active=record['active']).items
+        assert not reopened.list(owner_id, query=old_excerpt, active=record['active']).items
+        assert not reopened.list('another-owner', query=record['title'], active=record['active']).items
+    assert repaired[healthy['id']] == before[healthy['id']]
+
+    with store.db() as db:
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 1
+        db.execute("""CREATE TRIGGER no_rewrite BEFORE UPDATE OF search_text ON information_items
+                      BEGIN SELECT RAISE(ABORT, 'unexpected re-run'); END""")
+    LibraryStore(store.path).init()
+    assert rows() == repaired
 
 
 def test_public_article_variants_preserve_one_bookmark_and_distinct_issue(web):

@@ -38,6 +38,27 @@ def searchable_text(snapshot, note='', tags=()):
     return '\n'.join((snapshot.title, snapshot.text, snapshot.preview, note, *tags)).casefold()
 
 
+def repair_native_search_text(db):
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 1:
+        return
+    db.execute('BEGIN IMMEDIATE')
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 1:
+        return
+    # Old link-to-native upgrades replaced the snapshot but left the old title
+    # and excerpt in the index. Only snapshots with an exported native body can match.
+    candidates = db.execute("""
+        SELECT id, snapshot, note, tags, search_text FROM information_items
+        WHERE kind='xhs' AND json_extract(snapshot, '$.origin_path') GLOB '/research/*'
+          AND json_extract(snapshot, '$.text') != ''
+    """)
+    for row in candidates:
+        snapshot = Snapshot.model_validate_json(row['snapshot'])
+        current = searchable_text(snapshot, row['note'], json.loads(row['tags']))
+        if row['search_text'].rstrip('\n') != current.rstrip('\n'):
+            db.execute('UPDATE information_items SET search_text=? WHERE id=?', (current, row['id']))
+    db.execute('PRAGMA user_version=1')
+
+
 def public(row, full=True):
     if not row:
         return None
@@ -83,6 +104,7 @@ class LibraryStore:
                     fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,
                     UNIQUE(owner,request_id));
             ''')
+            repair_native_search_text(db)
             for row in db.execute("SELECT id,body FROM information_summaries WHERE status='running'").fetchall():
                 body = json.loads(row['body'])
                 body.update(status='interrupted', error='LIBRARY_SUMMARY_INTERRUPTED')
