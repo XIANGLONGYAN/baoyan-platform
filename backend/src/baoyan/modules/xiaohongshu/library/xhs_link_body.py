@@ -79,11 +79,22 @@ def read_public_xhs(url: str, *, collection_enabled: bool = False) -> tuple[str,
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
         if GATE.search(title) or soup.select_one("#captcha, #login-container"):
             return None
-        canonical = soup.select_one('link[rel~="canonical"][href]')
-        if canonical and _page_note(urljoin(final, canonical["href"])) != actual:
+        for marker in soup.select('link[rel~="canonical"][href], meta[property="og:url"][content]'):
+            address = marker.get("href") or marker.get("content")
+            if _page_note(urljoin(final, address)) != actual:
+                return None
+        bodies = soup.select("#detail-desc")
+        if len(bodies) > 1:
             return None
-        body = soup.select_one("#detail-desc")
-        if body:
+        if bodies:
+            body = bodies[0]
+            for node in (body, *body.parents):
+                if node.has_attr("data-note-id") and node["data-note-id"].lower() != actual:
+                    return None
+                if node.has_attr("hidden") or node.get("aria-hidden") == "true":
+                    return None
+            for hidden in body.select("script, template, style, noscript, [hidden], [aria-hidden=true]"):
+                hidden.decompose()
             text = body.get_text(" ", strip=True)
             if text and len(text) <= 40000 and not GATE.search(text) and not re.search(r"(?:…|\.\.\.)\s*(?:展开(?:全文)?|查看全文)?$", text):
                 heading = soup.select_one("#detail-title")

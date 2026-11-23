@@ -83,6 +83,10 @@ def test_timeout_stops_collector(monkeypatch, upstream):
     (URL.replace(NOTE, OTHER), '<div id="detail-desc">wrong note</div>'),
     (URL, '<title>安全验证</title><div id="detail-desc">gate</div>'),
     (URL, '<div id="detail-desc">preview… 展开全文</div>'),
+    (URL, f'<meta property="og:url" content="/explore/{OTHER}"><div id="detail-desc">wrong</div>'),
+    (URL, f'<section data-note-id="{OTHER}"><div id="detail-desc">wrong</div></section>'),
+    (URL, '<div id="detail-desc">first</div><div id="detail-desc">second</div>'),
+    (URL, '<div hidden><div id="detail-desc">old body</div></div>'),
     (URL, f'<link rel="canonical" href="/explore/{OTHER}"><div id="detail-desc">wrong</div>'),
 ])
 def test_static_rejects_mismatch_gate_and_truncated(monkeypatch, final, html):
