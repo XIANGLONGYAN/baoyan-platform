@@ -129,7 +129,7 @@ def department_owns_page(page, department, school):
     )
 
 
-def excerpt_from(page, school, department, topic):
+def excerpt_from(page, school, department, topic, *, allow_title_evidence=False):
     title, text = page['title'], page['text']
     if competing_school(title, school) or REPOST.match(text.lstrip('【[\t\n ')) or not school_owns_page(page, school):
         return ''
@@ -146,7 +146,9 @@ def excerpt_from(page, school, department, topic):
         concrete = bool(DETAIL_TERMS.search(part))
         if relevant or (concrete and topic.search(title)):
             candidates.append((relevant + 2 * concrete, part))
-    return max(candidates, key=lambda candidate: candidate[0])[1][:260] if candidates else ''
+    if candidates:
+        return max(candidates, key=lambda candidate: candidate[0])[1][:260]
+    return text.strip()[:260] if allow_title_evidence and topic.search(title) else ''
 
 
 async def read_candidate(url):
@@ -180,12 +182,26 @@ async def read_candidate(url):
         raise WebError('OFFICIAL_CONNECTION_FAILED') from error
 
 
-async def search_official(owner, query):
+NOTICE_TITLE = re.compile(r'通知|公告|通告|招生简章|报名|推免|复试|公示|夏令营|拟录取|遴选|工作安排|实施办法')
+PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
+
+
+async def search_official(owner, query, *, notices_only=False):
     """Share public search while retaining the owner-bound adapter interface."""
     explicit_urls = URL_PATTERN.findall(query)
     question = URL_PATTERN.sub(' ', query)
     school, department, topic = query_scope(question, explicit=bool(explicit_urls))
     requested_years = set(YEAR.findall(question))
+    notice_terms = []
+    if notices_only:
+        remaining = question
+        for entity in (school, department):
+            if entity:
+                remaining = remaining.replace(entity, ' ', 1)
+        remaining = YEAR.sub(' ', remaining)
+        remaining = re.sub(r'官方公告|通知公告|公告|通知|(?<=\s)年', ' ', remaining)
+        notice_terms = re.findall(r'[^\s，、,]+', remaining)
+        topic = re.compile('|'.join(map(re.escape, notice_terms))) if notice_terms else NOTICE_TITLE
     if explicit_urls:
         hits = [
             {'url': url.rstrip('.,!?;)]}'), 'title': ''}
@@ -194,7 +210,7 @@ async def search_official(owner, query):
     else:
         web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
         try:
-            hits = await asyncio.wait_for(web.search(query[:128]), timeout=14)
+            hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
         except TimeoutError as error:
             raise WebError('OFFICIAL_SEARCH_TIMEOUT') from error
     candidates = {}
@@ -207,6 +223,10 @@ async def search_official(owner, query):
             continue
         score = 2 * bool(topic.search(title)) + 2 * bool(requested_years.intersection(YEAR.findall(title)))
         score += sum(bool(name and name in title) for name in (school, department))
+        if notices_only:
+            score += 5 * bool(NOTICE_TITLE.search(title)) + sum(term in title for term in notice_terms)
+            if PROFILE_TITLE.search(title):
+                continue
         candidates.setdefault(url, score)
     selected = sorted(candidates, key=candidates.get, reverse=True)[:MAX_PAGES]
     if explicit_urls and not selected:
@@ -224,7 +244,9 @@ async def search_official(owner, query):
         page, method = item
         site_title, text = page['title'], page['text']
         title = page.get('article_heading') or site_title
-        if (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
+        if notices_only:
+            title = page.get('article_heading') or re.split(r'\s*[-|｜—]\s*(?=[^-|｜—]*(?:学院|大学|官网|通知公告|新闻中心|招生网))', site_title, maxsplit=1)[0]
+        elif (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
         if requested_years:
             article_years = set(YEAR.findall(title)) or set(YEAR.findall(text[:1200]))
@@ -239,7 +261,15 @@ async def search_official(owner, query):
         kind = (page.get('_discovery') or inspect_text(url, title, text)).get('kind')
         if kind in ('home', 'section'):
             continue
-        excerpt = excerpt_from({**page, 'title': title, 'site_title': site_title, 'text': text}, school, department, topic)
+        if notices_only:
+            if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title):
+                continue
+            if not all(term in title or term in text for term in notice_terms):
+                continue
+        excerpt = excerpt_from(
+            {**page, 'title': title, 'site_title': site_title, 'text': text},
+            school, department, topic, allow_title_evidence=notices_only,
+        )
         if excerpt:
             seen.add(url)
             results.append({

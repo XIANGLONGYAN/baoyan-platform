@@ -237,3 +237,33 @@ async def test_department_notice_uses_cms_issuer_and_actual_admission_year(monke
     assert [item['url'] for item in results] == [url]
     assert await official.search_official('owner', f'示例大学信息学院 2026 夏令营 {url}') == []
     assert await official.search_official('owner', f'另一大学信息学院 2021 夏令营 {url}') == []
+
+
+@pytest.mark.asyncio
+async def test_notice_keyword_reaches_official_search_and_excludes_other_genres(monkeypatch):
+    titles = ['研究生奖学金公示', '研究生夏令营报名通知', '教师主页']
+    hits = [{'url': f'{ROOT}/{i}.html', 'title': title} for i, title in enumerate(titles)]
+
+    async def browser(url):
+        index = int(url.rsplit('/', 1)[1].split('.')[0])
+        text = ['奖学金评选结果如下，本次评选已经完成，请相关同学查看获奖名单。',
+                '本次夏令营面向全国高校学生开放申请，请有意申请的同学按时提交资料。',
+                '教师研究方向包括社会经济和管理，负责研究生奖学金评审工作。'][index]
+        return {'url': url, 'title': titles[index], 'text': text}
+
+    setup_search(monkeypatch, hits, browser)
+    result = await official.search_official('owner', '奖学金', notices_only=True)
+    assert [row['title'] for row in result] == titles[:1]
+    assert '评选结果' in result[0]['excerpt']
+    assert not await official.search_official('owner', '交流资助', notices_only=True)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('heading', ['学术交流大会召开', ''])
+async def test_notice_search_does_not_classify_site_suffix_as_article_heading(monkeypatch, heading):
+    title = '学术交流大会召开 - 学院通知公告'
+    async def browser(url):
+        return {'url': url, 'title': title, 'article_heading': heading,
+                'text': '今年学术交流大会顺利召开，来自全国的学者共同参与了交流。'}
+    setup_search(monkeypatch, [{'url': ROOT + '/article.html', 'title': title}], browser)
+    assert not await official.search_official('owner', '学术交流', notices_only=True)

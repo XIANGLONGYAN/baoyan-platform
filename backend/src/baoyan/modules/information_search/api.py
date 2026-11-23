@@ -45,6 +45,7 @@ class InformationQuery(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
 
     query: str = Field(min_length=1, max_length=1000)
+    official_notices_only: bool | None = None
     discovery_id: UUID | None = None
     candidate_indices: list[StrictInt] | None = Field(default=None, max_length=MAX_TARGETS)
     sources: list[Platform] | None = Field(default=None, min_length=1, max_length=len(PLATFORMS))
@@ -247,7 +248,7 @@ async def run_source(call):
 
 
 async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
-                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None) -> SearchBlock:
+                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False) -> SearchBlock:
     from .qq import search_qq
 
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
@@ -257,8 +258,11 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
     if not search_term:
         return SearchBlock(mentor=mentor, status='no_evidence', sources=[], blocked_sources=[], points=[])
     mentor_fields = (mentor.name, mentor.school, mentor.department) if mentor else None
+    from .official import search_official
+
     calls = {
-        'official': lambda: official_sources(owner, official_term),
+        'official': lambda: (search_official(owner, query, notices_only=True) if official_notices_only
+                             else official_sources(owner, official_term)),
         'wechat': lambda: wechat_sources(search_term),
         'qq': lambda: asyncio.to_thread(search_qq, message_path, owner, search_term if mentor is None else query,
                                         identity=mentor_fields),
@@ -309,7 +313,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             readable = record['read_status'] == 'readable'
             raw = str(record.get('match_text') or excerpt)[:12_000]
             text = f'{title}\n{raw}'
-            if readable and schools and not any(school in compact(text) for school in schools):
+            if readable and schools and not official_notices_only and not any(school in compact(text) for school in schools):
                 continue
             if readable and requested_years and requested_years.isdisjoint(YEAR.findall(text)):
                 continue
@@ -320,7 +324,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
                 if not excerpt:
                     continue
             claim_text = excerpt if mentor else raw
-            if readable and requested_topics and not any(
+            if readable and requested_topics and not official_notices_only and not any(
                 term in claim_text.casefold() for terms in requested_topics.values() for term in terms
             ):
                 continue
@@ -396,6 +400,10 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             query = normalize(payload.query)
         platforms = tuple(platform for platform in source_plan(query, selected_sources=payload.sources)
                           if payload.sources is None or platform in payload.sources)
+        if payload.official_notices_only:
+            if payload.sources != ['official'] or scope:
+                raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+            platforms = ('official',)
         if not platforms:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
         xhs_slot = asyncio.Lock()
@@ -418,6 +426,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
         blocks = await asyncio.gather(*(build_block(
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
+            official_notices_only=payload.official_notices_only,
         ) for mentor in mentors))
         return SearchResponse(blocks=blocks)
 
