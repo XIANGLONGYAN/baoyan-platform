@@ -59,3 +59,30 @@ async def test_saved_article_renders_the_downloaded_document_without_refetching(
     rendered = await browser.render_public_article(url, ('mp.weixin.qq.com',), document)
     assert parse_public_article('wechat', url, url, rendered) == ('Title', 'Rendered source')
     assert loaded == ['https://mp.weixin.qq.com/body.js']
+
+
+def test_notice_api_uses_article_heading_before_site_h1_and_falls_back_to_document_title(monkeypatch):
+    from test_information_search import URL, workbench
+    from baoyan.modules.information_search import official
+    if not browser.browser_executable():
+        pytest.skip('System Chromium is not available')
+    pages = {
+        'article': ('通知列表 - 天津大学', '<header><h1>软件学院</h1></header><article><h1>夏令营报名通知</h1>'),
+        'fallback': ('2026夏令营通知 - 天津大学软件学院', '<h1>软件学院</h1><article>'),
+        'news': ('学术交流大会召开 - 学院通知公告', '<header><h1>软件学院</h1></header><article>'),
+    }
+    root = 'https://cs.tju.edu.cn/'
+    async def search(self, query):
+        return [{'url':root+key+'.html','title':'夏令营'} for key in pages]
+    def download(url, domains):
+        title, content = pages[url.rsplit('/', 1)[1].split('.')[0]]
+        html = f'<meta charset="utf-8"><title>{title}</title>{content}<p>{"本次活动为夏令营，申请材料要求和时间安排详见下文。" * 5}</p></article>'
+        return url, 'text/html;charset=utf-8', html.encode()
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: object())
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(browser, 'download', download)
+    response = workbench(None).post(URL, json={'query':'夏令营','sources':['official'],'official_notices_only':True})
+    assert response.status_code == 200
+    rows = response.json()['blocks'][0]['sources']
+    assert {(r['title'],r['retrieval_method']) for r in rows} == {
+        ('夏令营报名通知','browser'), ('2026夏令营通知','browser')}

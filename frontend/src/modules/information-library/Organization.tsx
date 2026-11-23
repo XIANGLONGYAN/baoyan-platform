@@ -177,7 +177,7 @@ export function CompleteBody({
       {reading && <p role="status">{reading}</p>}
       {reading.includes('连接本机阅读器') && <details>
         <summary>连接本机阅读器（桌面 Chrome 或 Edge）</summary>
-        <p><a href="/local-article-reader.zip" download>下载阅读器</a>并解压，在浏览器扩展管理页开启开发者模式，选择“加载已解压的扩展程序”。返回已登录的工作台，点击一次阅读器图标绑定当前账号。</p>
+        <p><a href="/assets/local-article-reader.zip" download>下载阅读器</a>并解压，在浏览器扩展管理页开启开发者模式，选择“加载已解压的扩展程序”。返回已登录的工作台，点击一次阅读器图标绑定当前账号。</p>
         <p>之后会自动读取你收藏的文章。平台提示登录时，在弹出的官方页面完成登录即可。</p>
       </details>}
       <label>

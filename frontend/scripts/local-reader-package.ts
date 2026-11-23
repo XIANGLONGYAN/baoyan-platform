@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { zipSync } from 'fflate';
 import type { Plugin } from 'vite';
 
-const packageName = 'local-article-reader.zip';
+const packageName = 'assets/local-article-reader.zip';
 function zipReader(root: string, production: boolean) {
   const files = ['manifest.json', 'bridge.js', 'reader.js', 'worker.js'];
   const entries = Object.fromEntries(files.map(name => [

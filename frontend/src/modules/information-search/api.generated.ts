@@ -187,6 +187,8 @@ export interface components {
             candidate_indices?: number[] | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Official Notices Only */
+            official_notices_only?: boolean | null;
             /** Query */
             query: string;
             /** Sources */
