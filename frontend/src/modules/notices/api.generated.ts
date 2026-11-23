@@ -620,6 +620,11 @@ export interface components {
             /** Last Error */
             last_error?: string | null;
             /**
+             * Periodic
+             * @default false
+             */
+            periodic: boolean;
+            /**
              * Revision
              * @default 0
              */
@@ -678,6 +683,11 @@ export interface components {
             entry_year: number;
             /** Expected Revision */
             expected_revision: number;
+            /**
+             * Periodic
+             * @default false
+             */
+            periodic: boolean;
             /** Targets */
             targets: components["schemas"]["FollowTarget"][];
         };

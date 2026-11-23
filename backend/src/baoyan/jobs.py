@@ -57,7 +57,10 @@ def build_queue(settings: Settings):
     def dispatch_notices():
         from .modules.official_notices.store import NoticeStore
         from .modules.official_notices.service import dispatch_due
-        dispatch_due(NoticeStore(settings.data_dir / 'official-notices.sqlite3'), huey.notice_enqueue)
+        from .modules.official_notices.following import dispatch_due as dispatch_due_follows
+        store = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
+        dispatch_due(store, huey.notice_enqueue)
+        dispatch_due_follows(store, huey.notice_enqueue)
 
     dispatch_notices.__module__ = "baoyan.modules.official_notices.service"
     huey.notice_dispatch = huey.periodic_task(crontab(minute='*/5'), name="baoyan.notices.dispatch", retries=0)(dispatch_notices)
