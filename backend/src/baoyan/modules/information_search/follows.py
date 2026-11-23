@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sqlite3
 import time
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 
@@ -134,6 +135,19 @@ class Store:
             if not changed:
                 return
             if follow['platform'] == 'wechat':
+                for key, _, url, _ in evidence:
+                    path = urlsplit(url).path
+                    if key.startswith('[') and path.startswith('/s/'):
+                        # Older runners used only the share path, even with a query string.
+                        old = json.dumps(path)
+                        for table, scope, value in (
+                            ('follow_evidence', 'follow_id', follow['id']),
+                            ('wechat_inbox', 'owner', follow['owner']),
+                        ):
+                            db.execute(f'UPDATE OR IGNORE {table} SET source_key=? WHERE {scope}=? AND source_key=?',
+                                       (key, value, old))
+                            # A previous run may already have stored both keys.
+                            db.execute(f'DELETE FROM {table} WHERE {scope}=? AND source_key=?', (value, old))
                 self._deliver_wechat(db, follow, evidence, error, now)
             db.executemany("""INSERT OR IGNORE INTO follow_evidence
                 (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",

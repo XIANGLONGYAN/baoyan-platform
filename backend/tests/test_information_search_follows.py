@@ -348,3 +348,27 @@ def test_no_wechat_candidates_establishes_empty_baseline(tmp_path, monkeypatch):
     with store.database() as db:
         assert db.execute('SELECT COUNT(*) FROM wechat_baselines').fetchone()[0] == 1
     assert store.list('alice')[0]['error'] is None and store.inbox('alice', False) == []
+
+
+def test_short_link_keys_upgrade_in_place_before_delivery(tmp_path, monkeypatch):
+    import json
+
+    store = Store(tmp_path / 'legacy.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 1)
+    ident = store.add('alice', 'wechat', 'account', 'account', {}, enabled=True)
+    old_url = 'https://mp.weixin.qq.com/s/shortLink'
+    legacy = json.dumps('/s/shortLink')
+    store.finish(store.claim(now=1), [(legacy, 'existing', old_url, '')], None, now=1)
+    with sqlite3.connect(store.path) as db:
+        db.execute('DROP TABLE wechat_baselines')
+    canonical = json.dumps(['verified-account', '22', '1'])
+    updated = (canonical, 'existing', old_url + '?scene=1', '')
+    new = (json.dumps(['verified-account', '23', '1']), 'new', 'https://mp.weixin.qq.com/s/new', '')
+    for tick, rows in enumerate(([updated], [updated, new], [updated, new]), 1):
+        store = Store(store.path)
+        now = 1 + tick * INTERVAL_SECONDS
+        store.finish(store.claim(now=now), rows, None, now=now)
+        assert [r['title'] for r in store.inbox('alice', False)] == ([] if tick == 1 else ['new'])
+    with sqlite3.connect(store.path) as db:
+        assert dict(db.execute('SELECT source_key,title FROM follow_evidence WHERE follow_id=?', (ident,))) == {
+            canonical: 'existing', new[0]: 'new'}
