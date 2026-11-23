@@ -257,6 +257,15 @@ class XiaohongshuClient:
                 "scope": "当前搜索页的有限结果；上游未提供分页，不代表全部匹配内容。",
                 "reference_lifetime": "note_ref仅在当前client会话内有效。"}
 
+    async def read_shared_note(self, note_id: str, token: str) -> dict:
+        """Read a caller-supplied share in this session using normal ID checks and token redaction."""
+        ref = "share_" + secrets.token_hex(12)
+        self._access[ref] = NoteAccess(note_id, token)
+        try:
+            return await self.read_note(ReadNoteInput(note_ref=ref))
+        finally:
+            self._access.pop(ref, None)
+
     async def read_note_to_comment_end(self, note_ref: str) -> dict:
         """Direct Python entry point; requires the patched upstream reader."""
         return await self.read_note(

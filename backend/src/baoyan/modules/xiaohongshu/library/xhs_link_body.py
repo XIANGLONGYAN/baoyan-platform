@@ -1,0 +1,95 @@
+"""Read one caller-specified public note through the configured read-only collector."""
+
+import asyncio
+import re
+from urllib.parse import parse_qs, urljoin, urlsplit
+
+from ..connector import ConnectorError, XiaohongshuClient
+from ..connector.schemas import ReadNoteInput, SearchInput
+
+NOTE_PATH = re.compile(r"/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?")
+NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "rednote.com"}
+DEADLINE_SECONDS = 15
+
+
+async def _detail(note_id, token):
+    async with asyncio.timeout(DEADLINE_SECONDS):
+        async with XiaohongshuClient.from_env() as client:
+            if token:
+                detail = await client.read_shared_note(note_id, token)
+            else:
+                results = await client.search(SearchInput(keyword=note_id, limit=8))
+                ref = next((row["note_ref"] for row in results["notes"]
+                            if row["note_id"] == note_id and row.get("note_ref")), None)
+                if not ref:
+                    return None
+                detail = await client.read_note(ReadNoteInput(note_ref=ref))
+            if detail["note_id"] == note_id and detail["text"].strip() and not detail["text_truncated"]:
+                return detail["title"], detail["text"]
+    return None
+
+
+def read_xhs_link(url: str) -> tuple[str, str] | None:
+    """Read from a synchronous worker; pass the resolved URL for a short share."""
+    try:
+        parsed = urlsplit(url)
+        note_id = _page_note(url)
+        if not note_id:
+            return None
+        tokens = parse_qs(parsed.query, keep_blank_values=True).get("xsec_token", [])
+        if len(tokens) > 1:
+            return None
+        return asyncio.run(_detail(note_id, tokens[0] if tokens else None))
+    except (ConnectorError, TimeoutError, OSError, ValueError):
+        return None
+
+SHORT_HOSTS = {"xhslink.com", "www.xhslink.com"}
+PUBLIC_DOMAINS = ("xiaohongshu.com", "rednote.com", "xhslink.com")
+GATE = re.compile(r"安全验证|访问验证|登录后查看|打开(?:小红书)?(?:App|客户端)查看全文|内容暂时无法查看", re.I)
+
+
+def _page_note(url):
+    parsed = urlsplit(url)
+    if parsed.scheme in {"http", "https"} and parsed.netloc.lower() in NOTE_HOSTS:
+        match = NOTE_PATH.fullmatch(parsed.path)
+        if match:
+            return match[1].lower()
+    return None
+
+
+def read_public_xhs(url: str, *, collection_enabled: bool = False) -> tuple[str, str] | None:
+    """Read a direct post or a validated short share, preserving its query across redirects."""
+    from baoyan.modules.official_notices.reader import download
+    from baoyan.web_sources import WebError
+
+    try:
+        original = _page_note(url)
+        if not original and urlsplit(url).netloc.lower() not in SHORT_HOSTS:
+            return None
+        if original and collection_enabled:
+            detail = read_xhs_link(url)
+            if detail:
+                return detail
+        final, mime, content = download(url, PUBLIC_DOMAINS)
+        actual = _page_note(final)
+        if not actual or (original and actual != original) or "html" not in mime.lower():
+            return None
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(content, "html.parser", from_encoding="utf-8" if isinstance(content, bytes) else None)
+        title = soup.title.get_text(" ", strip=True) if soup.title else ""
+        if GATE.search(title) or soup.select_one("#captcha, #login-container"):
+            return None
+        canonical = soup.select_one('link[rel~="canonical"][href]')
+        if canonical and _page_note(urljoin(final, canonical["href"])) != actual:
+            return None
+        body = soup.select_one("#detail-desc")
+        if body:
+            text = body.get_text(" ", strip=True)
+            if text and len(text) <= 40000 and not GATE.search(text) and not re.search(r"(?:…|\.\.\.)\s*(?:展开(?:全文)?|查看全文)?$", text):
+                heading = soup.select_one("#detail-title")
+                return (heading.get_text(" ", strip=True) if heading else ""), text
+        if not original and collection_enabled:
+            return read_xhs_link(final)
+    except (WebError, ValueError, ImportError):
+        return None
+    return None

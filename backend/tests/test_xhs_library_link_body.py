@@ -1,0 +1,113 @@
+import asyncio
+from types import SimpleNamespace
+
+import pytest
+
+from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.library import xhs_link_body as reader
+
+NOTE = "1234567890abcdef12345678"
+OTHER = "0123456789abcdef01234567"
+URL = "https://www.xiaohongshu.com/explore/" + NOTE
+
+
+@pytest.fixture
+def upstream(monkeypatch):
+    calls = []
+    async def enter(client):
+        return client
+    async def request(client, name, args):
+        calls.append((name, args))
+        result = responses[name]
+        if isinstance(result, Exception):
+            raise result
+        return SimpleNamespace(structured_content=result)
+
+    responses = {
+        "get_feed_detail": {"data": {"note": {"noteId": NOTE, "title": "title", "desc": "exact body"}}},
+        "search_feeds": {"feeds": [{"id": note, "noteCard": {}, "xsecToken": "from-search"} for note in (OTHER, NOTE)]},
+    }
+    monkeypatch.setattr(XiaohongshuClient, "__aenter__", enter)
+    monkeypatch.setattr(XiaohongshuClient, "_request", request)
+    return calls, responses
+
+
+def test_share_reads_only_requested_note_and_uses_decoded_original_token(upstream):
+    calls, responses = upstream
+    responses["get_feed_detail"]["data"]["note"]["desc"] = "body abc+/="
+    assert reader.read_xhs_link(URL + "?xsec_source=pc_share&xsec_token=abc%2B%2F%3D") == ("title", "body [redacted]")
+    assert calls == [("get_feed_detail", {"feed_id": NOTE, "xsec_token": "abc+/=", "load_all_comments": False})]
+
+
+def test_canonical_link_searches_for_exact_id(upstream):
+    calls, _ = upstream
+    assert reader.read_xhs_link(URL) == ("title", "exact body")
+    assert [name for name, _ in calls] == ["search_feeds", "get_feed_detail"]
+    assert calls[0][1]["keyword"] == NOTE
+    assert calls[1][1]["feed_id"] == NOTE
+
+
+def test_no_match_never_reads_similar_note(upstream):
+    calls, responses = upstream
+    responses["search_feeds"]["feeds"].pop()
+    assert reader.read_xhs_link(URL) is None
+    assert [name for name, _ in calls] == ["search_feeds"]
+
+
+@pytest.mark.parametrize("detail", [
+    {"data": {"note": {"noteId": OTHER, "desc": "wrong body"}}},
+    {"data": {"note": {"noteId": NOTE, "desc": " "}}},
+    {"data": {"note": {"noteId": NOTE, "desc": "x" * 16001}}},
+    ConnectorError("VERIFICATION_REQUIRED", "verification"),
+])
+def test_invalid_and_unavailable_details_keep_existing_snapshot(upstream, detail):
+    _, responses = upstream
+    responses["get_feed_detail"] = detail
+    assert reader.read_xhs_link(URL + "?xsec_token=demo") is None
+
+
+@pytest.mark.parametrize("url", [URL.replace("www.", "fake."), URL.replace(NOTE, "invalid"), URL+"?xsec_token=x&xsec_token=y"])
+def test_invalid_share_does_not_contact_collector(upstream, url):
+    assert reader.read_xhs_link(url) is None
+    assert not upstream[0]
+
+
+def test_timeout_stops_collector(monkeypatch, upstream):
+    async def wait(*args):
+        await asyncio.sleep(3)
+    monkeypatch.setattr(XiaohongshuClient, "_request", wait)
+    monkeypatch.setattr(reader, "DEADLINE_SECONDS", 0.01)
+    assert reader.read_xhs_link(URL + "?xsec_token=demo") is None
+
+@pytest.mark.parametrize("final,html", [
+    (URL.replace(NOTE, OTHER), '<div id="detail-desc">wrong note</div>'),
+    (URL, '<title>安全验证</title><div id="detail-desc">gate</div>'),
+    (URL, '<div id="detail-desc">preview… 展开全文</div>'),
+    (URL, f'<link rel="canonical" href="/explore/{OTHER}"><div id="detail-desc">wrong</div>'),
+])
+def test_static_rejects_mismatch_gate_and_truncated(monkeypatch, final, html):
+    from baoyan.modules.official_notices import reader as public
+    monkeypatch.setattr(public, "download", lambda *_: (final, "text/html", html))
+    assert reader.read_public_xhs(URL) is None
+
+
+def test_short_share_validates_redirect_and_uses_authorized_collector_only(monkeypatch):
+    from baoyan.modules.official_notices import reader as public
+    resolved = URL + "?xsec_token=abc%2B"
+    short = "https://xhslink.com/a/demo"
+    monkeypatch.setattr(public, "download", lambda *_: (resolved, "text/html", "<main/>"))
+    calls = []
+    def detail(url):
+        calls.append(url)
+        return "heading", "complete"
+    monkeypatch.setattr(reader, "read_xhs_link", detail)
+    assert reader.read_public_xhs(short) is None
+    assert not calls
+    assert reader.read_public_xhs(short, collection_enabled=True) == ("heading", "complete")
+    assert calls == [resolved]
+
+
+def test_static_short_share_reads_only_note_body(monkeypatch):
+    from baoyan.modules.official_notices import reader as public
+    monkeypatch.setattr(public, "download", lambda *_: (URL, "text/html", '<nav>skip</nav><h1 id="detail-title">title</h1><div id="detail-desc">complete</div>'))
+    assert reader.read_public_xhs("https://xhslink.com/a/demo") == ("title", "complete")
