@@ -191,10 +191,12 @@ def test_library_ignores_newer_internal_duplicate_and_captures_original(tmp_path
     assert library.capture("alice", snapshot).snapshot.text == "普通任务原文"
 
 
-def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch, tmp_path):
+@pytest.mark.parametrize("bookmark", [False, True])
+def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch, tmp_path, bookmark):
     from baoyan.accounts import AccountSettings
     from baoyan.jobs import build_queue
     from baoyan.modules.xiaohongshu.research import engine
+    from baoyan.modules.xiaohongshu.library import xhs_link_body
     from baoyan.web import create_web_app
     from test_web import HEADERS, ORIGIN, signup
 
@@ -233,8 +235,13 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
         finally:
             active -= 1
 
+    async def collect_link(url):
+        await adapter("worker", url)
+        return "收藏原文", "收藏正文"
+
     monkeypatch.setattr(engine, "run_research", ordinary)
     monkeypatch.setattr(queue, "search_xhs", adapter)
+    monkeypatch.setattr(xhs_link_body, "collect_link", collect_link)
 
     def consume():
         while not stop.is_set():
@@ -245,6 +252,9 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
             huey.execute(task)
 
     def submit(client, query):
+        if bookmark:
+            url = 'https://www.xiaohongshu.com/explore/' + ('a' * 23) + query[0]
+            return client.post("/web-api/information-library/links", headers=HEADERS, json={"url": url})
         return client.post("/web-api/information-search/search", headers=HEADERS,
                            json={"query": query, "sources": ["xiaohongshu"]})
 
@@ -261,14 +271,17 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
             try:
                 assert worker_started.wait(3)
                 requests = [
-                    pool.submit(submit, alice, "甲 合成面经"), pool.submit(submit, alice, "乙 合成面经"),
-                    pool.submit(submit, bob, "丙 合成面经"),
+                    pool.submit(submit, alice, "1 合成面经"), pool.submit(submit, alice, "2 合成面经"),
+                    pool.submit(submit, bob, "3 合成面经"),
                 ]
                 done, _ = wait(requests, timeout=4, return_when="FIRST_COMPLETED")
                 assert len(done) == 1
                 denied = done.pop().result()
                 assert denied.status_code == 200
-                assert denied.json()["blocks"][0]["busy_sources"] == ["xiaohongshu"]
+                if bookmark:
+                    assert not denied.json()["snapshot"]["text"]
+                else:
+                    assert denied.json()["blocks"][0]["busy_sources"] == ["xiaohongshu"]
                 deadline = time.monotonic() + 3
                 while huey.pending_count() < 2 and time.monotonic() < deadline:
                     time.sleep(.015)
@@ -281,7 +294,49 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 stop.set()
                 consumer.result(5)
         assert all(res.status_code == 200 for res in responses)
-        assert sum(bool(res.json()["blocks"][0]["busy_sources"]) for res in responses) == 1
+        if bookmark:
+            assert sum(response.json()["snapshot"]["text"] == "收藏正文" for response in responses) == 2
+        else:
+            assert sum(bool(res.json()["blocks"][0]["busy_sources"]) for res in responses) == 1
         assert len(evidence_calls) == 2
         assert peak == 1
         assert [task.id for task in store.list(alice_user["id"])] == [response.json()["id"]]
+
+
+@pytest.mark.asyncio
+async def test_link_disconnect_cancels_running_collector_and_hides_task(monkeypatch, tmp_path):
+    from baoyan.modules.xiaohongshu.library import xhs_link_body
+
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    ordinary, _ = store.create(COLLECT, "alice")
+    started, disconnected, stopped = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    workers = []
+
+    async def collect_link(url):
+        started.set()
+        try:
+            await asyncio.Future()
+        finally:
+            stopped.set()
+
+    async def is_disconnected():
+        return disconnected.is_set()
+
+    def enqueue(task_id):
+        workers.append((task_id, asyncio.create_task(execute_task_async(task_id, store))))
+
+    monkeypatch.setattr(xhs_link_body, "collect_link", collect_link)
+    pending = asyncio.create_task(queue.read_queued_xhs_link(
+        store, enqueue, "alice", "https://www.xiaohongshu.com/explore/" + ("a" * 24),
+        disconnected=is_disconnected,
+    ))
+    await asyncio.wait_for(started.wait(), timeout=2)
+    disconnected.set()
+    with pytest.raises(asyncio.CancelledError):
+        await asyncio.wait_for(pending, timeout=2)
+    task_id, worker = workers[0]
+    await asyncio.wait_for(worker, timeout=2)
+    assert stopped.is_set()
+    assert store.get(task_id, "alice") is None
+    assert store.get(task_id).status == "cancelled"
+    assert store.get(ordinary.id).status == "queued"

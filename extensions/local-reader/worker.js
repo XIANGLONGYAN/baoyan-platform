@@ -7,6 +7,12 @@ const origins = new Set([
 ]);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const pending = new Set();
+function loginHome(url, original, target) {
+  const landed = new URL(url);
+  return landed.pathname === "/" &&
+    (landed.origin === new URL(original).origin ||
+     (target.startsWith("zhihu:") && landed.origin === "https://www.zhihu.com"));
+}
 async function paired(origin, userId) {
   const { binding } = await chrome.storage.local.get("binding");
   return !!userId && binding?.origin === origin && binding.userId === userId;
@@ -129,9 +135,7 @@ chrome.runtime.onConnect.addListener((port) => {
           } else if (
             signalled &&
             !returned &&
-            tab.url &&
-            new URL(tab.url).origin === new URL(job.url).origin &&
-            new URL(tab.url).pathname === "/"
+            loginHome(tab.url, job.url, target)
           ) {
             returned = true;
             await chrome.tabs.update(tabId, { url: job.url });

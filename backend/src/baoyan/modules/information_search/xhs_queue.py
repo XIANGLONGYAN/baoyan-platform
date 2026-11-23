@@ -14,7 +14,7 @@ WAIT_SECONDS = 42
 BUSY_CODES = frozenset({'TASK_LIMIT_REACHED', 'XHS_WORKER_BUSY'})
 
 
-def _submit(store, owner, query):
+def _submit(store, owner, query, *, link=None):
     query = ' '.join(query.split())
     if not owner or not 1 <= len(query) <= 96:
         raise XhsSearchUnavailable('SEARCH_QUERY_INVALID', [])
@@ -27,7 +27,7 @@ def _submit(store, owner, query):
     try:
         record, _ = store.create(
             request, owner, max_active_per_owner=MAX_ACTIVE_PER_OWNER,
-            max_active_total=MAX_ACTIVE_TOTAL, evidence_only=True,
+            max_active_total=MAX_ACTIVE_TOTAL, evidence_only=True, evidence_link=link,
         )
     except TaskCapacityExceeded:
         raise XhsSearchUnavailable('TASK_LIMIT_REACHED', []) from None
@@ -74,9 +74,7 @@ async def run_evidence_task(request, *, on_progress):
                             result=result, error=issue)
 
 
-async def search_queued_xhs(store, enqueue, owner, query):
-    """Admit one HTTP request; timeout or handler cancellation cancels only its own task."""
-    record = _submit(store, owner, query)
+async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None):
     try:
         try:
             enqueue(record.id)
@@ -87,21 +85,57 @@ async def search_queued_xhs(store, enqueue, owner, query):
         try:
             async with asyncio.timeout(WAIT_SECONDS):
                 while True:
+                    if disconnected is not None and await disconnected():
+                        raise asyncio.CancelledError
                     latest = store.get(record.id, owner, include_evidence=True)
                     if latest is None or latest.status in TERMINAL_STATUSES:
-                        return _evidence(latest)
+                        return latest
                     await asyncio.sleep(.15)
         except TimeoutError:
             latest = store.request_cancel(record.id, owner, include_evidence=True)
             # A worker completion winning the timeout race still supplies its result.
             if latest and latest.status in {'succeeded', 'partial', 'failed', 'interrupted'}:
-                return _evidence(latest)
+                return latest
             raise XhsSearchUnavailable('XHS_WORKER_BUSY', []) from None
     except asyncio.CancelledError:
         store.request_cancel(record.id, owner, include_evidence=True)
         raise
     finally:
         store.discard_evidence(record.id, owner)
+
+
+async def search_queued_xhs(store, enqueue, owner, query):
+    """Admit one HTTP request; timeout or cancellation stops its own task."""
+    return _evidence(await _wait_for_worker(store, enqueue, owner, _submit(store, owner, query)))
+
+
+async def run_link_task(url, _request, *, on_progress):
+    from ..xiaohongshu.library.xhs_link_body import collect_link
+
+    article = await collect_link(url)
+    result = ResearchResult()
+    if article:
+        title, body = article
+        result.sources.append(SourceRecord(
+            note_id='saved-link', title=title, text=body, detail_read=True,
+            source_url=url.split('?', 1)[0], fetched_at=datetime.now(timezone.utc).isoformat(),
+        ))
+        result.counts.notes_read = 1
+    await on_progress('collecting', result)
+    return ExecutionOutcome(status='succeeded', result=result)
+
+
+async def read_queued_xhs_link(store, enqueue, owner, url, *, disconnected=None):
+    """Read one bookmark through the same admission, queue and cancellation as research."""
+    try:
+        record = _submit(store, owner, '收藏原文', link=url)
+        latest = await _wait_for_worker(store, enqueue, owner, record, disconnected=disconnected)
+    except XhsSearchUnavailable:
+        return None
+    if latest and latest.status == 'succeeded' and latest.result.sources:
+        source = latest.result.sources[0]
+        return source.title, source.text
+    return None
 
 
 async def search_xhs_in_worker(store, owner, query):

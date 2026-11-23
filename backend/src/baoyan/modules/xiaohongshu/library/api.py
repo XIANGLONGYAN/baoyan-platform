@@ -7,11 +7,11 @@ from .service import SourceError, capture_source, source_search
 from .store import Conflict, UNSPECIFIED_FOLDER
 
 
-def create_router(store, tasks, notices, owner_dependency, materials=None, message_path=None, *, collection_enabled=False):
+def create_router(store, tasks, notices, owner_dependency, materials=None, message_path=None, *, xhs_link_reader=None):
     router = APIRouter(prefix='/web-api/information-library', tags=['information-library'])
 
     from .organization import add_routes, check_message
-    add_routes(router, store, owner_dependency, message_path, tasks, collection_enabled)
+    add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_reader)
 
     @router.get('/capabilities', response_model=dict[str, bool])
     def capabilities(owner: str = Depends(owner_dependency)):

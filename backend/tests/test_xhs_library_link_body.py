@@ -11,6 +11,10 @@ OTHER = "0123456789abcdef01234567"
 URL = "https://www.xiaohongshu.com/explore/" + NOTE
 
 
+def read(url):
+    return asyncio.run(reader.read_xhs_link(url))
+
+
 @pytest.fixture
 def upstream(monkeypatch):
     calls = []
@@ -35,13 +39,13 @@ def upstream(monkeypatch):
 def test_share_reads_only_requested_note_and_uses_decoded_original_token(upstream):
     calls, responses = upstream
     responses["get_feed_detail"]["data"]["note"]["desc"] = "body abc+/="
-    assert reader.read_xhs_link(URL + "?xsec_source=pc_share&xsec_token=abc%2B%2F%3D") == ("title", "body [redacted]")
+    assert read(URL + "?xsec_source=pc_share&xsec_token=abc%2B%2F%3D") == ("title", "body [redacted]")
     assert calls == [("get_feed_detail", {"feed_id": NOTE, "xsec_token": "abc+/=", "load_all_comments": False})]
 
 
 def test_canonical_link_searches_for_exact_id(upstream):
     calls, _ = upstream
-    assert reader.read_xhs_link(URL) == ("title", "exact body")
+    assert read(URL) == ("title", "exact body")
     assert [name for name, _ in calls] == ["search_feeds", "get_feed_detail"]
     assert calls[0][1]["keyword"] == NOTE
     assert calls[1][1]["feed_id"] == NOTE
@@ -50,7 +54,7 @@ def test_canonical_link_searches_for_exact_id(upstream):
 def test_no_match_never_reads_similar_note(upstream):
     calls, responses = upstream
     responses["search_feeds"]["feeds"].pop()
-    assert reader.read_xhs_link(URL) is None
+    assert read(URL) is None
     assert [name for name, _ in calls] == ["search_feeds"]
 
 
@@ -63,12 +67,12 @@ def test_no_match_never_reads_similar_note(upstream):
 def test_invalid_and_unavailable_details_keep_existing_snapshot(upstream, detail):
     _, responses = upstream
     responses["get_feed_detail"] = detail
-    assert reader.read_xhs_link(URL + "?xsec_token=demo") is None
+    assert read(URL + "?xsec_token=demo") is None
 
 
 @pytest.mark.parametrize("url", [URL.replace("www.", "fake."), URL.replace(NOTE, "invalid"), URL+"?xsec_token=x&xsec_token=y"])
 def test_invalid_share_does_not_contact_collector(upstream, url):
-    assert reader.read_xhs_link(url) is None
+    assert read(url) is None
     assert not upstream[0]
 
 
@@ -77,7 +81,7 @@ def test_timeout_stops_collector(monkeypatch, upstream):
         await asyncio.sleep(3)
     monkeypatch.setattr(XiaohongshuClient, "_request", wait)
     monkeypatch.setattr(reader, "DEADLINE_SECONDS", 0.01)
-    assert reader.read_xhs_link(URL + "?xsec_token=demo") is None
+    assert read(URL + "?xsec_token=demo") is None
 
 @pytest.mark.parametrize("final,html", [
     (URL.replace(NOTE, OTHER), '<div id="detail-desc">wrong note</div>'),
@@ -101,13 +105,13 @@ def test_short_share_validates_redirect_and_uses_authorized_collector_only(monke
     short = "https://xhslink.com/a/demo"
     monkeypatch.setattr(public, "download", lambda *_: (resolved, "text/html", "<main/>"))
     calls = []
-    def detail(url):
+    async def detail(url):
         calls.append(url)
         return "heading", "complete"
     monkeypatch.setattr(reader, "read_xhs_link", detail)
     assert reader.read_public_xhs(short) is None
     assert not calls
-    assert reader.read_public_xhs(short, collection_enabled=True) == ("heading", "complete")
+    assert asyncio.run(reader.collect_link(short)) == ("heading", "complete")
     assert calls == [resolved]
 
 

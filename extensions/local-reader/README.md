@@ -24,10 +24,10 @@ window.postMessage({
 }, location.origin, [port2]);
 ```
 
-`ping` 需要 userId、requestId，回复 `ready` 或 `unpaired`。点击工具栏绑定成功会触发 `yanlu-reader-connected` 页面事件。`read` 可能依次收到 `reading`、`login_required` 和终态 `ok`、`cancelled` 或 `unavailable`。成功结果带原请求的 `requestedUrl`、核验过的实际 `url`、可见正文 `text` 及 `truncated`。长度上限 40000 个 UTF-16 码元。页面结束或撤销任务时，通过同一端口发送 `{action:'cancel'}`，随后关闭端口。账号切换和页面卸载也会终止对应任务。工作台保存结果时仍须核对归属、目标链接及版本。
+`ping` 需要 userId、requestId，回复 `ready` 或 `unpaired`。点击工具栏绑定成功会触发 `yanlu-reader-connected` 页面事件。`read` 可能依次收到 `reading`、`login_required` 和终态 `ok`、`cancelled` 或 `unavailable`。成功结果带原请求的 `requestedUrl`、核验过的实际 `url`、可见正文 `text` 及 `truncated`。长度上限 40000 个 Unicode 码点。页面结束或撤销任务时，通过同一端口发送 `{action:'cancel'}`，随后关闭端口。账号切换和页面卸载也会终止对应任务。工作台保存结果时仍须核对归属、目标链接及版本。
 
 ## 验证
 
-`node --test extensions/local-reader/tests/reader.test.mjs` 检查平台链接身份及权限清单。安装项目的 Playwright、cryptography 和完整 Chromium 后，运行 `python extensions/local-reader/tests/test_browser.py`。浏览器专项使用临时配置、本机 HTTPS 测试文章、模拟工作台账号和收藏接口。
+`node --test extensions/local-reader/tests/reader.test.mjs` 检查平台链接身份及权限清单。前端构建后，用项目环境的 Playwright 和完整 Chromium 运行 `python extensions/local-reader/tests/test_browser.py`。CI 在临时配置里安装本次构建的生产 ZIP，通过本机合成网站验证绑定、跨域登录续读、撤权及 Unicode 正文写回资料库。
 
 扩展采用 Chrome 官方 [消息通信](https://developer.chrome.com/docs/extensions/develop/concepts/messaging) 和 [限定标签下的脚本执行](https://developer.chrome.com/docs/extensions/reference/api/scripting)。

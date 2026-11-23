@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from contextlib import contextmanager
+from functools import partial
 import os
 from pathlib import Path
 import sys
@@ -79,7 +80,11 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
     if record is None:
         return
     if engine is None:
-        if store.is_evidence_task(task_id):
+        if url := store.evidence_link(task_id):
+            from ..information_search.xhs_queue import run_link_task
+
+            engine = partial(run_link_task, url)
+        elif store.is_evidence_task(task_id):
             from ..information_search.xhs_queue import run_evidence_task
             engine = run_evidence_task
         else:

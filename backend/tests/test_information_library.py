@@ -370,10 +370,10 @@ def test_message_bookmark_rechecks_permissions_without_storing_message_text(web,
 
 @pytest.mark.parametrize('archived', [False, True])
 def test_native_body_completion_refreshes_saved_title_and_keeps_personal_fields(web, monkeypatch, archived):
-    from baoyan.modules.xiaohongshu.library import organization
+    from baoyan.modules.information_search import xhs_queue
 
     client, _, _, _, accounts, owner = web
-    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    monkeypatch.setattr(xhs_queue, "WAIT_SECONDS", .02)
     note_id = 'a' * 24
     url = 'https://www.xiaohongshu.com/explore/' + note_id
     old_title, old_excerpt = '旧链接标题甲', '旧检索摘录乙'
@@ -441,13 +441,13 @@ def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch)
 
 
 def test_native_search_index_upgrade_repairs_only_stale_fields_and_retries_atomically(web, monkeypatch):
-    from baoyan.modules.xiaohongshu.library import organization
+    from baoyan.modules.information_search import xhs_queue
 
     client, _, _, _, _, owner = web
     owner_id = owner['id']
     old_title, old_excerpt, body = '旧标题甲', '旧摘录乙', '旧版补全正文'
     note, tag = '私人备注', '自设标签'
-    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    monkeypatch.setattr(xhs_queue, "WAIT_SECONDS", .02)
     store = client.app.state.information_library
     folder = client.post(BASE + '/folders', headers=HEADERS, json={'name': '我的目录'}).json()['id']
     records = []

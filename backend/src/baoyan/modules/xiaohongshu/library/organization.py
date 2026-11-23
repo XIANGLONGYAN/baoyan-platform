@@ -1,5 +1,6 @@
 """Personal folders and explicitly saved public links."""
 
+import asyncio
 import re
 from concurrent.futures import Future
 from threading import Lock
@@ -7,7 +8,7 @@ from hashlib import sha256
 from urllib.parse import quote, urlsplit
 from uuid import UUID, uuid4
 
-from fastapi import Depends, HTTPException, Query
+from fastapi import Depends, HTTPException, Query, Request
 from pydantic import Field
 
 from baoyan.web_sources import DEFAULT_DOMAINS
@@ -188,7 +189,7 @@ def check_message(message_path, owner, identifier):
             raise HTTPException(404, detail={"code": "MESSAGE_NOT_FOUND"})
 
 
-def add_routes(router, store, owner_dependency, message_path, tasks, collection_enabled):
+def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_reader):
     @router.post("/message-bookmarks/{identifier}", response_model=Item)
     def bookmark_message(identifier: int, owner: str = Depends(owner_dependency)):
         check_message(message_path, owner, identifier)
@@ -279,7 +280,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, collection_
         if saved:
             return saved
         from .xhs_link_body import read_public_xhs
-        body = read_public_xhs(source.url, collection_enabled=collection_enabled)
+        body = read_public_xhs(source.url)
         return with_public_body(source, *body) if body else source
 
     def shared_fetch(owner, source):
@@ -302,14 +303,27 @@ def add_routes(router, store, owner_dependency, message_path, tasks, collection_
                 del reads[key]
 
     @router.post("/links", response_model=Item)
-    def save_link(payload: LinkInput, owner: str = Depends(owner_dependency)):
+    async def save_link(payload: LinkInput, request: Request, owner: str = Depends(owner_dependency)):
         try:
             source = link_data(payload)
             existing = store.by_key(owner, source.key)
             expected_revision = None
             if not payload.text and not (existing and existing.snapshot.text):
                 expected_revision = existing.revision if existing else 0
-                source = shared_fetch(owner, source)
+                from .xhs_link_body import can_collect_link
+
+                if source.kind == "xhs" and xhs_link_reader is not None and can_collect_link(source.url):
+                    from .service import owned_note_snapshot
+
+                    saved = await asyncio.to_thread(owned_note_snapshot, tasks, owner, source.key)
+                    if saved:
+                        source = saved
+                    else:
+                        body = await xhs_link_reader(owner, source.url, disconnected=request.is_disconnected)
+                        if body:
+                            source = with_public_body(source, *body)
+                else:
+                    source = await asyncio.to_thread(shared_fetch, owner, source)
             destination = payload.folder_id if 'folder_id' in payload.model_fields_set else UNSPECIFIED_FOLDER
             return store.capture(owner, source, folder=destination, fill_missing=not payload.text,
                                  expected_revision=expected_revision)

@@ -29,8 +29,8 @@ async def _detail(note_id, token):
     return None
 
 
-def read_xhs_link(url: str) -> tuple[str, str] | None:
-    """Read from a synchronous worker; pass the resolved URL for a short share."""
+async def read_xhs_link(url: str) -> tuple[str, str] | None:
+    """Read in the collection worker; pass the resolved URL for a short share."""
     try:
         parsed = urlsplit(url)
         note_id = _page_note(url)
@@ -39,7 +39,7 @@ def read_xhs_link(url: str) -> tuple[str, str] | None:
         tokens = parse_qs(parsed.query, keep_blank_values=True).get("xsec_token", [])
         if len(tokens) > 1:
             return None
-        return asyncio.run(_detail(note_id, tokens[0] if tokens else None))
+        return await _detail(note_id, tokens[0] if tokens else None)
     except (ConnectorError, TimeoutError, OSError, ValueError):
         return None
 
@@ -57,50 +57,61 @@ def _page_note(url):
     return None
 
 
-def read_public_xhs(url: str, *, collection_enabled: bool = False) -> tuple[str, str] | None:
-    """Read a direct post or a validated short share, preserving its query across redirects."""
+def can_collect_link(url: str) -> bool:
+    return bool(_page_note(url) or urlsplit(url).netloc.lower() in SHORT_HOSTS)
+
+
+def _public_page(url: str) -> tuple[tuple[str, str] | None, str | None]:
+    """Read public HTML and retain a validated short-share redirect for the worker."""
     from baoyan.modules.official_notices.reader import download
     from baoyan.web_sources import WebError
 
     try:
         original = _page_note(url)
-        if not original and urlsplit(url).netloc.lower() not in SHORT_HOSTS:
-            return None
-        if original and collection_enabled:
-            detail = read_xhs_link(url)
-            if detail:
-                return detail
+        if not can_collect_link(url):
+            return None, None
         final, mime, content = download(url, PUBLIC_DOMAINS)
         actual = _page_note(final)
         if not actual or (original and actual != original) or "html" not in mime.lower():
-            return None
+            return None, None
         from bs4 import BeautifulSoup
         soup = BeautifulSoup(content, "html.parser", from_encoding="utf-8" if isinstance(content, bytes) else None)
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
         if GATE.search(title) or soup.select_one("#captcha, #login-container"):
-            return None
+            return None, None
         for marker in soup.select('link[rel~="canonical"][href], meta[property="og:url"][content]'):
             address = marker.get("href") or marker.get("content")
             if _page_note(urljoin(final, address)) != actual:
-                return None
+                return None, None
         bodies = soup.select("#detail-desc")
         if len(bodies) > 1:
-            return None
+            return None, None
         if bodies:
             body = bodies[0]
             for node in (body, *body.parents):
                 if node.has_attr("data-note-id") and node["data-note-id"].lower() != actual:
-                    return None
+                    return None, None
                 if node.has_attr("hidden") or node.get("aria-hidden") == "true":
-                    return None
+                    return None, None
             for hidden in body.select("script, template, style, noscript, [hidden], [aria-hidden=true]"):
                 hidden.decompose()
             text = body.get_text(" ", strip=True)
             if text and len(text) <= 40000 and not GATE.search(text) and not re.search(r"(?:…|\.\.\.)\s*(?:展开(?:全文)?|查看全文)?$", text):
                 heading = soup.select_one("#detail-title")
-                return (heading.get_text(" ", strip=True) if heading else ""), text
-        if not original and collection_enabled:
-            return read_xhs_link(final)
+                return ((heading.get_text(" ", strip=True) if heading else ""), text), None
+        return None, final if not original else None
     except (WebError, ValueError, ImportError):
-        return None
-    return None
+        return None, None
+
+
+def read_public_xhs(url: str) -> tuple[str, str] | None:
+    """Read only public HTML; never contact the signed-in collector."""
+    return _public_page(url)[0]
+
+
+async def collect_link(url: str) -> tuple[str, str] | None:
+    """Run inside the sole durable collection worker."""
+    if _page_note(url) and (detail := await read_xhs_link(url)):
+        return detail
+    public, resolved = await asyncio.to_thread(_public_page, url)
+    return await read_xhs_link(resolved) if resolved else public

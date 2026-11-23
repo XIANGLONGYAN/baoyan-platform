@@ -178,10 +178,16 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
     return { status: "unavailable" };
   const text = root.innerText.trim();
   if (!text) return { status: "unavailable" };
+  let end = 0;
+  let points = 0;
+  for (const point of text) {
+    if (++points > 40000) break;
+    end += point.length;
+  }
   return {
     status: "ok",
-    text: text.slice(0, 40000),
+    text: text.slice(0, end),
     url: here,
-    truncated: text.length > 40000,
+    truncated: end < text.length,
   };
 }

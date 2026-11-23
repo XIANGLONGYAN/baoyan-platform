@@ -51,21 +51,21 @@ def test_browser_import_requires_same_active_article_and_owner(web, monkeypatch)
 
 
 def test_xhs_saved_detail_is_owner_scoped_and_skips_network(web, monkeypatch):
-    from baoyan.modules.xiaohongshu.library import xhs_link_body
+    from baoyan.modules.information_search import xhs_queue
     client = web[0]
     note = "ab" * 12
     seed(web, note_id=note, text="private sample")
-    visited = []
-    monkeypatch.setattr(xhs_link_body, "read_public_xhs", lambda url, **kwargs: visited.append(url))
+    queued = web[2]
+    monkeypatch.setattr(xhs_queue, "WAIT_SECONDS", .02)
     url = "https://www.xiaohongshu.com/explore/" + note
     def save():
         return client.post(BASE + "/links", headers=HEADERS, json={"url": url}).json()
     assert save()["snapshot"]["text"] == "private sample"
-    assert not visited
+    assert not queued
     client.post("/web-api/auth/logout", headers=HEADERS)
     signup(client, web[-2], "second-owner@example.com")
     assert not save()["snapshot"]["text"]
-    assert visited == [url]
+    assert len(queued) == 1
 
 def test_overlapping_first_saves_of_unreadable_link_are_idempotent(web, monkeypatch):
     client = web[0]

@@ -97,10 +97,11 @@ export function useArticleReader(owner?: string) {
             const result = await exchange(userId, item, signal);
             if (signal.aborted) return;
             if (result.status === 'ok' && result.text?.trim() && result.url) {
+              const points = Array.from(result.text);
               const updated = await request<api.Item>('/information-library/items/' + id + '/body', {
-                method: 'PATCH', signal, body: JSON.stringify({ text: result.text.slice(0, 40000),
+                method: 'PATCH', signal, body: JSON.stringify({ text: points.slice(0, 40000).join(''),
                   expected_revision: item.revision, browser_source: result.url,
-                  truncated: !!result.truncated || result.text.length > 40000 }),
+                  truncated: !!result.truncated || points.length > 40000 }),
               });
               cache.setQueryData([...api.key, 'item', id], updated);
               void cache.invalidateQueries({ queryKey: api.key });

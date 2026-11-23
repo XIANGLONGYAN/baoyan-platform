@@ -105,6 +105,9 @@ class TaskStore:
                     ON research_tasks (status, created_at, id);
                 """
             )
+        with self._connection(write=True) as conn:
+            if not any(row["name"] == "link_url" for row in conn.execute("PRAGMA table_info(research_evidence_tasks)")):
+                conn.execute("ALTER TABLE research_evidence_tasks ADD COLUMN link_url TEXT")
 
     def _prepare_private_file(self) -> None:
         # mkdir(parents=True) does not apply mode to intermediate directories.
@@ -179,6 +182,7 @@ class TaskStore:
         max_active_per_owner: int | None = None,
         max_active_total: int | None = None,
         evidence_only: bool = False,
+        evidence_link: str | None = None,
     ) -> tuple[TaskRecord, bool]:
         """Create once per owner/key, rejecting keys reused for other inputs."""
         request_json = _request_json(request)
@@ -229,8 +233,9 @@ class TaskStore:
                     idempotency_key,
                 ),
             )
-            if evidence_only:
-                conn.execute("INSERT INTO research_evidence_tasks VALUES (?)", (task_id,))
+            if evidence_only or evidence_link:
+                conn.execute("INSERT INTO research_evidence_tasks (task_id,link_url) VALUES (?,?)",
+                             (task_id, evidence_link))
             record = self._get(conn, task_id)
             assert record is not None
             return record, True
@@ -240,6 +245,11 @@ class TaskStore:
             return conn.execute(
                 "SELECT 1 FROM research_evidence_tasks WHERE task_id = ?", (task_id,),
             ).fetchone() is not None
+
+    def evidence_link(self, task_id: str) -> str | None:
+        with self._connection() as conn:
+            row = conn.execute("SELECT link_url FROM research_evidence_tasks WHERE task_id = ?", (task_id,)).fetchone()
+        return row["link_url"] if row else None
 
     @staticmethod
     def _prune_evidence(conn):
