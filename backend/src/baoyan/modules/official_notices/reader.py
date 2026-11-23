@@ -86,7 +86,7 @@ def public_addresses(host, port):
     return addresses
 
 
-def download(url, domains):
+def download(url, domains, *, max_bytes=MAX_BYTES):
     for _ in range(4):
         url = official_url(url, domains)
         if not url: raise WebError('OFFICIAL_REDIRECT_BLOCKED')
@@ -105,8 +105,8 @@ def download(url, domains):
                 url = urljoin(url,location); continue
             if response.status in (401,403,429): raise WebError('OFFICIAL_ACCESS_RESTRICTED')
             if response.status != 200: raise WebError('OFFICIAL_HTTP_ERROR')
-            content = response.read(MAX_BYTES+1)
-            if len(content)>MAX_BYTES: raise WebError('OFFICIAL_PAGE_TOO_LARGE')
+            content = response.read(max_bytes+1)
+            if len(content)>max_bytes: raise WebError('OFFICIAL_PAGE_TOO_LARGE')
             return url, response.getheader('Content-Type',''), content
         except ssl.SSLCertVerificationError: raise WebError('OFFICIAL_TLS_INVALID') from None
         except (OSError, http.client.HTTPException): raise WebError('OFFICIAL_CONNECTION_FAILED') from None
