@@ -120,8 +120,14 @@ async def read_in_browser(url):
                 ].filter(Boolean).map(value => value.trim().slice(0, 500)).join(' ')""")
                 site_name = await page.evaluate("""() => document.querySelector('meta[property="og:site_name"]')?.content || ''""")
                 heading = await page.evaluate("""() => {
-                    const headings = document.querySelectorAll('article h1, main h1, .sbt, .arti_title, h1');
-                    return [...headings].map(node => node.innerText?.trim()).find(Boolean) || '';
+                    for (const selector of ['article h1', '.arti_title, .sbt', 'main h1', 'h1']) {
+                        for (const node of document.querySelectorAll(selector)) {
+                            if (node.closest('nav, footer, [role="banner"]') ||
+                                (node.closest('header') && !node.closest('article, main'))) continue;
+                            if (node.innerText?.trim()) return node.innerText.trim();
+                        }
+                    }
+                    return '';
                 }""")
                 return {'title': title, 'text': body, 'url': final_url, 'publisher_text': publisher,
                         'site_name': site_name.strip()[:150], 'article_heading': heading[:300]}

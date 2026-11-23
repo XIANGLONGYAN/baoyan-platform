@@ -252,7 +252,9 @@ async def search_official(owner, query, *, notices_only=False):
         site_title, text = page['title'], page['text']
         title = page.get('article_heading') or site_title
         if notices_only:
-            title = page.get('article_heading') or re.split(r'\s*[-|｜—]\s*(?=[^-|｜—]*(?:学院|大学|官网|通知公告|新闻中心|招生网))', site_title, maxsplit=1)[0]
+            heading = page.get('article_heading') or ''
+            if not heading or re.fullmatch(r'[\u3400-\u9fff]{1,40}(?:大学|学院|学部|研究院|研究所|官网|通知公告|新闻中心|招生网)', heading):
+                title = re.split(r'\s*[-|｜—]\s*(?=[^-|｜—]*(?:学院|大学|官网|通知公告|新闻中心|招生网))', site_title, maxsplit=1)[0]
         elif (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
         if requested_years:
