@@ -280,3 +280,69 @@ def test_old_follow_first_post_upgrade_delivery(tmp_path,monkeypatch,old_rows):
     now=1+INTERVAL_SECONDS
     reopened.finish(reopened.claim(now=now),([old] if old_rows else [])+[added],None,now=now)
     assert [row['title'] for row in reopened.inbox('alice',False)]==['新增']
+
+@pytest.mark.parametrize('criteria', [
+    {'topic': '天津大学'},
+    {'publisher_id': 'selected01', 'name': '测试公众号'},
+    {'account': 'tju_yz'},
+])
+def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, monkeypatch, criteria):
+    import httpx2
+    from baoyan.modules.message_sources import wechat_search
+
+    store = Store(tmp_path / 'follow.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
+    store.add('alice', 'wechat', 'target', '目标', criteria, enabled=True)
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
+    # Run the real search, publisher checks, scheduler, baseline and inbox.
+    candidates = {}
+
+    async def search(self, query):
+        return [{'title': '索引摘要', 'url': 'https://mp.weixin.qq.com/s/' + slug} for slug in candidates]
+
+    def read(url, *, include_publisher):
+        slug = url.rsplit('/', 1)[-1]
+        if candidates[slug] == 'timeout':
+            raise httpx2.ReadTimeout('timeout')
+        if candidates[slug] == '500':
+            httpx2.Response(500, request=httpx2.Request('GET', url)).raise_for_status()
+        return dict(title=slug, text='天津大学夏令营招生', publisher='测试公众号',
+                    publisher_id='selected01', publisher_alias='tju_yz')
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat_search.wechat, 'read_article', read)
+
+    def tick(day, batch, *, error, baseline, inbox):
+        candidates.clear()
+        candidates.update(batch)
+        run_due(Store(store.path), task_store=None, xhs_enabled=False, clock=lambda: 100 + day * INTERVAL_SECONDS,
+                owner_active=lambda owner: True)
+        row, = store.list('alice')
+        assert row['enabled'] and row['error'] == error
+        with store.database() as db:
+            assert bool(db.execute('SELECT 1 FROM wechat_baselines').fetchone()) == baseline
+        assert {item['title'] for item in store.inbox('alice', False)} == set(inbox)
+
+    temporary = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    tick(0, {'old': 'timeout', 'old2': '500'}, error=temporary, baseline=False, inbox=[])
+    tick(1, {'old': 'ok', 'old2': '500'}, error=temporary, baseline=False, inbox=[])
+    tick(2, {'old': 'ok', 'old2': 'ok'}, error=None, baseline=True, inbox=[])
+    tick(3, {'new': 'ok', 'new2': 'timeout'}, error=temporary, baseline=True, inbox=['new'])
+    tick(4, {'new': 'ok', 'new2': 'ok'}, error=None, baseline=True, inbox=['new', 'new2'])
+
+
+def test_no_wechat_candidates_establishes_empty_baseline(tmp_path, monkeypatch):
+    store = Store(tmp_path / 'follow.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
+    store.add('alice', 'wechat', 'topic', '夏令营', {'topic':'夏令营'}, enabled=True)
+
+    async def no_candidates(query):
+        return WeChatResults(items=[])
+
+    monkeypatch.setattr('baoyan.modules.information_search.follow_runner.search_wechat', no_candidates)
+    run_due(store, task_store=None, xhs_enabled=False, clock=lambda: 100, owner_active=lambda owner: True)
+    with store.database() as db:
+        assert db.execute('SELECT COUNT(*) FROM wechat_baselines').fetchone()[0] == 1
+    assert store.list('alice')[0]['error'] is None and store.inbox('alice', False) == []

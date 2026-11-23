@@ -21,6 +21,15 @@ PAUSE = {
 }
 
 
+def wechat_check_error(items):
+    statuses = {hit.read_status for hit in items}
+    if 'verification_required' in statuses:
+        return 'VERIFICATION_REQUIRED'
+    if 'unavailable' in statuses:
+        return 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    return None
+
+
 async def collect(follow, *, task_store, xhs_enabled):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
@@ -34,15 +43,13 @@ async def collect(follow, *, task_store, xhs_enabled):
                         and source_url('wechat', hit.url) and all(word in text for word in topic.split())
                         and any(word in text for word in ('保研', '推免', '夏令营', '招生'))):
                     evidence.append((json.dumps(article_key(hit.url)), hit.title, hit.url, hit.excerpt or ''))
-            return evidence, ('VERIFICATION_REQUIRED' if any(
-                hit.read_status == 'verification_required' for hit in result.items) else None)
+            return evidence, wechat_check_error(result.items)
         if 'publisher_id' in criteria:
             result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=criteria['publisher_id'])
             evidence = [(json.dumps(article_key(hit.url)), hit.title, hit.url, hit.excerpt or '')
                         for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
                         and source_url('wechat', hit.url)]
-            return evidence, ('VERIFICATION_REQUIRED' if any(
-                hit.read_status == 'verification_required' for hit in result.items) else None)
+            return evidence, wechat_check_error(result.items)
         account = criteria['account']
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
@@ -51,8 +58,7 @@ async def collect(follow, *, task_store, xhs_enabled):
         evidence = [(json.dumps(article_key(hit.url)), hit.title, hit.url, hit.excerpt or '')
                     for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
-        return evidence, ('VERIFICATION_REQUIRED' if any(
-            hit.read_status == 'verification_required' for hit in result.items) else None)
+        return evidence, wechat_check_error(result.items)
 
     if not xhs_enabled:
         raise WebError('XHS_COLLECTION_DISABLED')
