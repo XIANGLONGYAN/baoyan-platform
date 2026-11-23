@@ -124,6 +124,42 @@ def test_follow_missing_key_pauses_and_quota_defers(tmp_path):
     assert follow['due'] - follow['last_checked'] == INTERVAL_SECONDS
 
 
+@pytest.mark.parametrize("stage", ["quota", "search"])
+@pytest.mark.parametrize("code, expected, enabled", [
+    (20001, "ZHIHU_AUTH_REQUIRED", False),
+    (99999, "FOLLOW_TEMPORARILY_UNAVAILABLE", True),
+])
+def test_provider_business_error_controls_follow_retry(tmp_path, stage, code, expected, enabled):
+    calls = []
+
+    def send(request):
+        calls.append(request.url.path)
+        if stage == "search" and request.url.path.endswith("/quota"):
+            return httpx2.Response(200, json={"Code": 0, "Data": [
+                {"APIID": "zhihu_search", "RemainingQuota": 1},
+            ]})
+        return httpx2.Response(200, json={"Code": code, "Message": "private provider detail"})
+
+    path = tmp_path / "follows.db"
+    store = Store(path)
+    identifier = store.add("owner", "zhihu", QUERY, QUERY, {"query": QUERY})
+    store.toggle("owner", identifier, True)
+    client = ZhihuSearch("synthetic", transport=httpx2.MockTransport(send))
+    due = store.list("owner")[0]["due"]
+    def tick(now):
+        run_due(Store(path), task_store=None, xhs_enabled=False, clock=lambda: now,
+                owner_active=lambda _: True, zhihu_searcher=client)
+
+    tick(due)
+    follow, = Store(path).list("owner")
+    assert follow["enabled"] == enabled and follow["error"] == expected
+    assert not follow["evidence"]
+    count = len(calls)
+    assert count == (2 if stage == "search" else 1)
+    tick(due + INTERVAL_SECONDS + 1)
+    assert len(calls) == (2 * count if enabled else count)
+
+
 @pytest.mark.asyncio
 async def test_distinct_zhihu_clients_serialize_shared_quota_guard(tmp_path):
     remaining = 1

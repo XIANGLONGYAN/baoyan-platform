@@ -35,7 +35,7 @@ async def collect_zhihu(query, searcher):
         hits = await searcher.search(query, count=3)
     except ZhihuSearchError as failure:
         reason = str(failure)
-        if reason in {'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403'}:
+        if reason in {'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403', 'ZHIHU_API_20001'}:
             reason = 'ZHIHU_AUTH_REQUIRED'
         raise WebError(reason) from None
     for hit in hits:
