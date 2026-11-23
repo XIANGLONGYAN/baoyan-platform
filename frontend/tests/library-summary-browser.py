@@ -4,10 +4,19 @@ import asyncio
 import os
 import re
 import sys
+from contextlib import ExitStack
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from playwright.async_api import async_playwright, expect
+
+from baoyan.modules.xiaohongshu.library.api import create_router
+from baoyan.modules.xiaohongshu.library.store import LibraryStore
+from baoyan.web_sources import WebError
 
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
@@ -243,16 +252,34 @@ async def check_search_bookmarks(browser):
         url="https://example.edu.cn/notices/one?utm_source=search",
         read_status="readable",
     )
-    unsaved_official = dict(saved_official, title="未收藏的在线公告", url="https://example.edu.cn/notices/two")
+    long_title = "未收藏的在线公告" + "研🔎" * 246
+    unsaved_official = dict(
+        saved_official, title=long_title, url="https://example.edu.cn/notices/two?year=2026",
+        excerpt="招生公告摘要",
+    )
+    legacy_official = dict(
+        unsaved_official, title="历史调研的未存公告" + "研🔎" * 247 + "尾",
+        url="https://example.edu.cn/notices/three",
+    )
     zhihu_lead = dict(
         platform="zhihu", title="名单检索的待核对线索",
         url="https://www.zhihu.com/question/123/answer/456#source",
         read_status="excerpt_only",
     )
-    cached = [dict(
-        source=dict(saved_official, title="缓存中的公告", url=saved_official["url"].split("?")[0]),
-        saved_item_id="official-item", fetched_at=1795428000,
-    )]
+    cached = [
+        dict(source=dict(saved_official, title="缓存中的公告", url=saved_official["url"].split("?")[0]),
+             saved_item_id="official-item", fetched_at=1795428000),
+        dict(source=legacy_official, fetched_at=1795428000),
+    ]
+    resources = ExitStack()
+    library = LibraryStore(Path(resources.enter_context(TemporaryDirectory())) / "library.sqlite3")
+    library.init()
+    app = FastAPI()
+    app.include_router(create_router(library, None, None, lambda: "u1"))
+    api = resources.enter_context(TestClient(app))
+    resources.enter_context(patch(
+        "baoyan.modules.official_notices.reader.direct_read", side_effect=WebError("FIXTURE_UNAVAILABLE"),
+    ))
 
     async def route_request(route):
         path = urlsplit(route.request.url).path
@@ -280,8 +307,12 @@ async def check_search_bookmarks(browser):
             value = {"follows": []}
         elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
             value = []
-        elif path == BASE + "/saved-link":
-            value = None
+        elif path in (BASE + "/saved-link", BASE + "/links"):
+            response = api.request(
+                route.request.method, path + ("?" + urlsplit(route.request.url).query if path.endswith("saved-link") else ""),
+                json=route.request.post_data_json if route.request.method == "POST" else None,
+            )
+            return await route.fulfill(status=response.status_code, json=response.json())
         elif path == BASE + "/items":
             value = {"items": [], "total": 0, "tags": []}
         elif path == BASE + "/items/official-item":
@@ -312,6 +343,25 @@ async def check_search_bookmarks(browser):
         await expect(unsaved_card.get_by_role("button", name="收藏", exact=True)).to_be_visible()
         await expect(unsaved_card.get_by_role("link", name="查看已收藏资料")).to_have_count(0)
         await expect(page.get_by_text("缓存中的公告")).to_have_count(0)
+        legacy_card = page.get_by_role("region", name="已存资料").locator(".wechat-result")
+        assert len(unsaved_official["title"]) == 500 and len(legacy_official["title"]) > 500
+        for card, source in ((unsaved_card, unsaved_official), (legacy_card, legacy_official)):
+            async with page.expect_response(lambda r: r.url.endswith(BASE + "/links") and r.request.method == "POST") as capture:
+                await card.get_by_role("button", name="收藏", exact=True).click()
+            response = await capture.value
+            assert response.status == 200, await response.text()
+            captured = await response.json()
+            await expect(card.get_by_role("link", name="查看已收藏资料")).to_have_attribute(
+                "href", "/research/library?item=" + captured["id"],
+            )
+            reopened = LibraryStore(library.path)
+            reopened.init()
+            item = reopened.get("u1", captured["id"])
+            assert item.title == item.snapshot.title == source["title"][:500]
+            assert item.url == item.snapshot.url == source["url"]
+            assert item.snapshot.preview == source["excerpt"]
+            assert not item.snapshot.text and not item.snapshot.text_truncated
+            assert item.snapshot_sha256 == item.snapshot.sha256 == captured["snapshot_sha256"]
         link = saved_card.get_by_role("link", name="查看已收藏资料")
         await expect(link).to_have_attribute("href", "/research/library?item=official-item")
         await link.click()
@@ -325,6 +375,7 @@ async def check_search_bookmarks(browser):
         await expect(leads.get_by_role("link", name="查看已收藏资料")).to_have_count(0)
     finally:
         await context.close()
+        resources.close()
 
 
 async def main():
@@ -343,7 +394,7 @@ async def main():
             await check_filters(browser)
             print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
             await check_search_bookmarks(browser)
-            print("Saved online result opens its fixed text; other results and scoped leads still offer to save.")
+            print("Saved results open their fixed text; long-title result saves through the library API and survives reopen.")
         finally:
             await browser.close()
 

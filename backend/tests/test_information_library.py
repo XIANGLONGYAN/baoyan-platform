@@ -59,6 +59,34 @@ def test_edit_conflicts_filters_archive_restore_and_persistent_notes(web):
     assert reopened.get(web[-1]['id'], item['id']).note == edit['note']
 
 
+def test_public_link_title_limit_and_snapshot_reopen(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.library import organization
+
+    client, *_ = web
+    owner = web[-1]['id']
+    monkeypatch.setattr(organization, 'read_public_link', lambda snapshot: snapshot)
+    title = '研🔎' * 250
+    url = 'https://mp.weixin.qq.com/s/synthetic-long-title?year=2026'
+    response = client.post(BASE + '/links', json={
+        'title': title + '尾', 'url': url + '#section',
+    }, headers=HEADERS)
+    assert response.status_code == 422
+    assert client.get(BASE + '/items', headers=HEADERS).json()['total'] == 0
+
+    response = client.post(BASE + '/links', json={
+        'title': title, 'url': url + '#section', 'excerpt': '来源摘要',
+    }, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    saved = response.json()
+    assert saved['title'] == saved['snapshot']['title'] == title
+    assert saved['url'] == saved['snapshot']['url'] == url
+    assert saved['snapshot']['preview'] == '来源摘要'
+    assert saved['snapshot']['text'] == '' and not saved['snapshot']['text_truncated']
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    assert reopened.get(owner, saved['id']).model_dump(mode='json') == saved
+
+
 @pytest.mark.parametrize('kind', ['native', 'link'])
 @pytest.mark.parametrize('destination', ['omitted', 'unfiled', 'other-folder'])
 def test_restore_respects_selected_folder_and_retains_owned_record(web, kind, destination):

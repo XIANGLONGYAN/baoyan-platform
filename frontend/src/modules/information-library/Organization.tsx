@@ -14,6 +14,7 @@ export const sourceNames = {
   message: '工作台消息',
 };
 const base = '/information-library';
+const linkTitleLimit = 500;
 const send = <T,>(path: string, body: unknown, method = 'POST') =>
   request<T>(base + path, { method, body: JSON.stringify(body) });
 export function useFolders() {
@@ -53,7 +54,8 @@ export function LinkBookmark({
     mutationFn: () =>
       send<api.Item>('/links', {
         url: address,
-        title: title || caption,
+        // Match the API's Unicode character count, including supplementary characters.
+        title: Array.from(title || caption).slice(0, linkTitleLimit).join(''),
         text: body,
         excerpt: excerpt.slice(0, 2000),
         folder_id: destination === 'unfiled' ? null : destination || (folders.data?.length ? null : undefined),
@@ -99,7 +101,7 @@ export function LinkBookmark({
           <label>
             标题（可选）
             <input
-              maxLength={200}
+              maxLength={linkTitleLimit}
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
             />

@@ -33,7 +33,7 @@ class Move(Input):
 class LinkInput(Input):
     folder_id: UUID | None = None
     url: str = Field(min_length=1, max_length=2048)
-    title: str = Field(default="", max_length=200)
+    title: str = Field(default="", max_length=500)
     text: str = Field(default="", max_length=40000)
     excerpt: str = Field(default="", max_length=2000)
 
