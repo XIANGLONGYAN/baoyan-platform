@@ -388,7 +388,7 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
-    app.include_router(create_library_router(library, store, notices, owner, materials, message_path))
+    app.include_router(create_library_router(library, store, notices, owner, materials, message_path, collection_enabled=settings.collection_enabled))
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     app.include_router(create_message_router(message_path, owner))

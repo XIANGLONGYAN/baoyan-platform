@@ -101,18 +101,23 @@ class LibraryStore:
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                                      (owner, key)).fetchone())
 
-    def capture(self, owner, snapshot, *, folder=None):
+    def capture(self, owner, snapshot, *, folder=None, fill_missing=False, expected_revision=None):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                              (owner, snapshot.key)).fetchone()
             if folder and not db.execute('SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner,str(folder))).fetchone():
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
+            if row and expected_revision is not None and row['revision'] != expected_revision:
+                # Network reads run outside the write transaction. A later archive/edit wins.
+                if row['active'] and row['snapshot'] and Snapshot.model_validate_json(row['snapshot']).text:
+                    return public(row)
+                raise Conflict('LIBRARY_REVISION_CONFLICT')
             if row:
                 # Repeated capture reactivates the first frozen source. No metadata or
                 # source replacement, including when another task found the same note.
                 previous = Snapshot.model_validate_json(row['snapshot'])
-                if not previous.text and snapshot.text and previous.kind == 'xhs' and snapshot.origin_path:
+                if not previous.text and snapshot.text and (fill_missing or (previous.kind == 'xhs' and snapshot.origin_path)):
                     db.execute('UPDATE information_items SET snapshot=?, search_text=search_text||char(10)||?,'
                                'revision=revision+1, updated_at=? WHERE id=?',
                                (snapshot.model_dump_json(),snapshot.text.casefold(),now(),row['id']))

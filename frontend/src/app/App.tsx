@@ -1,3 +1,4 @@
+import { useArticleReader } from '../modules/information-library/articleReader';
 import bumiluImage from "../assets/bumilu.png";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -98,6 +99,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
 
 function Workbench() {
   const auth = useAuth();
+  useArticleReader(auth.user?.id);
   const location = useLocation();
   const initialPath = useRef(location.pathname);
   const [menuOpen, setMenuOpen] = useState(false);

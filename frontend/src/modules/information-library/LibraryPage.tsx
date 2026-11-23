@@ -1,3 +1,4 @@
+import { completedEvent } from './articleReader';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -215,6 +216,11 @@ export default function LibraryPage() {
     100000,
     Math.max(0, Number(params.get('offset')) || 0),
   );
+  useEffect(() => {
+    const complete = (event: Event) => setPicked(rows => afterBodyCompletion(rows, (event as CustomEvent<api.Item>).detail));
+    window.addEventListener(completedEvent, complete);
+    return () => window.removeEventListener(completedEvent, complete);
+  }, []);
   const selected = params.get('item') || '';
   const [search, setSearch] = useState(query);
   useEffect(() => setSearch(query), [query]);

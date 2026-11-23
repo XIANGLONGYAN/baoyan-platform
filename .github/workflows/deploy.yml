@@ -7,6 +7,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
   push:
@@ -14,6 +15,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -70,6 +72,8 @@ jobs:
           var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
       - name: Verify mentor model response handling
         run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
+      - name: Verify local reader source identity
+        run: node --test extensions/local-reader/tests/reader.test.mjs
       - name: Verify and build frontend
         working-directory: frontend
         run: |
