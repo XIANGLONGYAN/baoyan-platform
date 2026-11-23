@@ -288,7 +288,7 @@ async def search_official(owner, query, *, notices_only=False):
         if kind in ('home', 'section'):
             continue
         if notices_only:
-            if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title) or NEWS_TITLE.search(title):
+            if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title) or (NEWS_TITLE.search(title) and not re.search(r'报名(?:即将|将于|即刻|即日)?结束$', title)):
                 continue
             if not all(term in title or term in text for term in notice_terms):
                 continue

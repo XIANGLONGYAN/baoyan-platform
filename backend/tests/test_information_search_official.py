@@ -344,3 +344,13 @@ def test_admissions_meeting_notice_and_meeting_coverage_have_distinct_results(mo
     setup_search(monkeypatch,[{'title':title,'url':url} for url,title in pages.items()],browser)
     r = workbench(None).post(URL,json={'query':'招生','sources':['official'],'official_notices_only':True})
     assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [(ROOT+'/meeting2.html',titles[2])]
+
+def test_pending_registration_deadline_is_not_a_past_event_report(monkeypatch):
+    from test_information_search import URL, workbench
+    titles = ['2026年暑期夏令营报名即将结束','2026年暑期夏令营圆满落幕']
+    async def browser(url):
+        return {'url':url,'title':titles[int(url[-6])],
+                'text':'夏令营申请材料请在2026年9月1日17时前提交，具体时间以报名系统为准。'}
+    setup_search(monkeypatch,[{'title':t,'url':ROOT+f'/{i}.html'} for i,t in enumerate(titles)],browser)
+    r = workbench(None).post(URL,json={'query':'夏令营','sources':['official'],'official_notices_only':True})
+    assert [s['url'] for s in r.json()['blocks'][0]['sources']] == [ROOT+'/0.html']
