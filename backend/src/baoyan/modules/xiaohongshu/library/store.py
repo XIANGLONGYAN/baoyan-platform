@@ -34,6 +34,10 @@ def freeze(data):
     return snapshot
 
 
+def searchable_text(snapshot, note='', tags=()):
+    return '\n'.join((snapshot.title, snapshot.text, snapshot.preview, note, *tags)).casefold()
+
+
 def public(row, full=True):
     if not row:
         return None
@@ -115,13 +119,14 @@ class LibraryStore:
             ).fetchone():
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row:
-                # Repeated capture reactivates the first frozen source. No metadata or
-                # source replacement, including when another task found the same note.
+                # Preserve the first frozen source unless a native result can complete
+                # an existing link that lacks the source body.
                 previous = Snapshot.model_validate_json(row['snapshot'])
                 if not previous.text and snapshot.text and previous.kind == 'xhs' and snapshot.origin_path:
-                    db.execute('UPDATE information_items SET snapshot=?, search_text=search_text||char(10)||?,'
+                    db.execute('UPDATE information_items SET snapshot=?, search_text=?,'
                                'revision=revision+1, updated_at=? WHERE id=?',
-                               (snapshot.model_dump_json(),snapshot.text.casefold(),now(),row['id']))
+                               (snapshot.model_dump_json(),
+                                searchable_text(snapshot, row['note'], json.loads(row['tags'])), now(), row['id']))
                 if not row['active']:
                     db.execute('UPDATE information_items SET active=1,revision=revision+1,updated_at=? WHERE id=?',
                                (now(), row['id']))
@@ -132,7 +137,7 @@ class LibraryStore:
                 identifier, instant = str(uuid4()), now()
                 db.execute('INSERT INTO information_items VALUES(?,?,?,?,?,1,1,?,?,?,?,?)',
                            (identifier, owner, snapshot.key, snapshot.kind, snapshot.model_dump_json(), '[]', '',
-                            '\n'.join((snapshot.title,snapshot.text,snapshot.preview)).casefold(), instant, instant))
+                            searchable_text(snapshot), instant, instant))
             if folder is not UNSPECIFIED_FOLDER and (not row or not row['active']):
                 if folder is None:
                     db.execute('DELETE FROM library_placements WHERE item_id=?', (identifier,))
@@ -149,7 +154,7 @@ class LibraryStore:
             if row['revision'] != payload.expected_revision:
                 raise Conflict('LIBRARY_REVISION_CONFLICT')
             snapshot = Snapshot.model_validate_json(row['snapshot'])
-            searchable = '\n'.join([snapshot.title, snapshot.text, snapshot.preview, payload.note, *payload.tags]).casefold()
+            searchable = searchable_text(snapshot, payload.note, payload.tags)
             db.execute('UPDATE information_items SET revision=revision+1,active=?,tags=?,note=?,search_text=?,updated_at=? WHERE owner=? AND id=?',
                        (int(payload.active), dump(payload.tags), payload.note, searchable, now(), owner, str(identifier)))
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND id=?', (owner, str(identifier))).fetchone())

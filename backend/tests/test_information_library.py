@@ -13,11 +13,12 @@ from baoyan.modules.xiaohongshu.library.schemas import Capture, Paragraph, Summa
 BASE = '/web-api/information-library'
 
 
-def seed(web, *, note_id='synthetic_note', text='合成社会学面经：方法论与英语问答。', read=True):
+def seed(web, *, note_id='synthetic_note', text='合成社会学面经：方法论与英语问答。', read=True,
+         title='合成面经'):
     client, tasks, _, _, _, user = web
     task, _ = tasks.create(ResearchRequest(mode='collect', keywords=['合成面经']), user['id'])
     tasks.claim(task.id)
-    tasks.finish(task.id, 'succeeded', ResearchResult(sources=[SourceRecord(note_id=note_id, title='合成面经',
+    tasks.finish(task.id, 'succeeded', ResearchResult(sources=[SourceRecord(note_id=note_id, title=title,
                  source_url='https://www.xiaohongshu.com/explore/'+note_id, fetched_at='2026-11-18T00:00:00Z',
                  detail_read=read, text=text if read else None, image_urls=['https://image.xhscdn.com/synthetic.jpg'])]))
     return dict(kind='xhs', task_id=task.id, note_id=note_id)
@@ -324,6 +325,9 @@ def test_folders_links_supplement_and_folder_note_reopen(web, monkeypatch):
     payload={'request_id':str(uuid4()), 'items':selected,'title':'厦大夏令营','question':'比较官方要求与经验'}
     assert post('/summaries', payload).json()['detail']['code']=='LIBRARY_BODY_MISSING'
     completed = client.patch(BASE+'/items/'+ids[-1]+'/body',headers=HEADERS,json={'expected_revision':1,'text':'申请经验'}).json()
+    assert completed['snapshot']['preview'] == '检索摘录，不能作为正文'
+    search = client.get(BASE + '/items', headers=HEADERS, params={'query': '检索摘录 申请经验'})
+    assert [row['id'] for row in search.json()['items']] == [ids[-1]]
     assert post('/summaries',payload).json()['detail']['code']=='LIBRARY_SELECTION_CHANGED'
     selected[-1]['snapshot_sha256']=completed['snapshot_sha256']
     async def model(config,instructions,data,schema,**kwargs):
@@ -361,6 +365,59 @@ def test_message_bookmark_rechecks_permissions_without_storing_message_text(web,
     monkeypatch.setenv('BAOYAN_QQ_GROUPS','{}')
     assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).status_code==404
     assert client.get('/web-api/information-messages/alerts/'+str(identifier),headers=HEADERS).status_code==404
+
+
+@pytest.mark.parametrize('archived', [False, True])
+def test_native_body_completion_refreshes_saved_title_and_keeps_personal_fields(web, monkeypatch, archived):
+    from baoyan.modules.xiaohongshu.library import organization
+
+    client, _, _, _, accounts, owner = web
+    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    note_id = 'a' * 24
+    url = 'https://www.xiaohongshu.com/explore/' + note_id
+    old_title, old_excerpt = '旧链接标题甲', '旧检索摘录乙'
+    new_title, new_text = '目标院校面试安排', '六月一日线上答辩'
+    note, tag = '私人备注丙', '自设标签丁'
+    response = client.post(BASE + '/links', headers=HEADERS, json={
+        'url': url, 'title': old_title, 'excerpt': old_excerpt,
+    })
+    assert response.status_code == 200 and not response.json()['snapshot']['text']
+    item = response.json()
+    item_path = BASE + '/items/' + item['id']
+    assert client.patch(item_path, headers=HEADERS, json={
+        'expected_revision': item['revision'], 'note': note, 'tags': [tag], 'active': not archived,
+    }).status_code == 200
+
+    def search(query, active=True):
+        response = client.get(BASE + '/items', headers=HEADERS, params={'query': query, 'active': active})
+        assert response.status_code == 200
+        return [row['id'] for row in response.json()['items']]
+
+    assert search(old_title, not archived) == search(old_excerpt, not archived) == [item['id']]
+    source = seed(web, note_id=note_id, text=new_text, title=new_title)
+    completed = client.post(BASE + '/items', headers=HEADERS, json=source)
+    assert completed.status_code == 201, completed.text
+    saved = completed.json()
+    assert saved['id'] == item['id'] and saved['active']
+    assert saved['title'] == new_title and saved['snapshot']['text'] == new_text
+    assert saved['snapshot']['preview'] == '' and saved['snapshot_sha256'] != item['snapshot_sha256']
+    assert saved['note'] == note and saved['tags'] == [tag]
+
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    for query in (new_title, new_text, note, tag, f'{new_title} {tag}'):
+        assert search(query) == [item['id']]
+        assert [str(row.id) for row in reopened.list(owner['id'], query=query).items] == [item['id']]
+    for query in (old_title, old_excerpt):
+        assert search(query) == []
+        assert reopened.list(owner['id'], query=query).total == 0
+    assert reopened.get(owner['id'], item['id']).model_dump(mode='json') == saved
+
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    other = signup(client, accounts, 'native-completion-other@example.com')
+    assert client.get(item_path, headers=HEADERS).status_code == 404
+    assert search(new_title) == search(note) == search(tag) == []
+    assert reopened.list(other['id'], query=new_title).total == 0
 
 
 def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch):
