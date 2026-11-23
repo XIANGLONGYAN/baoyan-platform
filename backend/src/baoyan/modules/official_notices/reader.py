@@ -128,11 +128,15 @@ def direct_read(url, domains, *, attachments=True):
         try:
             pdf = PdfReader(io.BytesIO(content))
             if len(pdf.pages)>80: raise WebError('OFFICIAL_PAGE_TOO_LARGE')
-            text = '\n'.join(p.extract_text() or '' for p in pdf.pages[:12])
+            pages = [p.extract_text() or '' for p in pdf.pages[:12]]
+            text = '\n'.join(pages)
         except WebError: raise
         except Exception: raise WebError('OFFICIAL_PDF_UNREADABLE') from None
         if len(text.strip())<60: raise WebError('OFFICIAL_SCANNED_PDF')
-        title = final_url.rsplit('/',1)[-1]
+        # Only a short standalone first-page heading can supply the display title.
+        first_line = next((line.strip() for line in pages[0].splitlines() if line.strip()), '')
+        title = (first_line if 3 <= len(first_line) <= 150 and not re.search(r'[。；！？]', first_line)
+                 else final_url.rsplit('/', 1)[-1])
         truncated = len(pdf.pages)>12 or len(text)>18000
     else:
         attachments_truncated = False

@@ -367,3 +367,31 @@ def test_notice_search_matches_tuimian_abbreviation_without_dropping_constraints
     for query, wanted in [('推荐免试',True),('推免',True),('预推免',False),('推免 奖学金',False)]:
         r = client.post(URL,json={'query':query,'sources':['official'],'official_notices_only':True})
         assert [s['url'] for s in r.json()['blocks'][0]['sources']] == ([url] if wanted else []), query
+
+def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(monkeypatch):
+    from io import BytesIO
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+    from reportlab.pdfgen.canvas import Canvas
+    from baoyan.modules.official_notices import reader
+    from test_information_search import URL, workbench
+
+    documents = {}
+    pdfmetrics.registerFont(UnicodeCIDFont('STSong-Light'))
+    for name, heading in [('details.pdf','天津大学夏令营报名通知'), ('35abcd.pdf','天津大学工作交流纪要')]:
+        raw = BytesIO()
+        page = Canvas(raw)
+        page.setFont('STSong-Light', 18)
+        page.drawString(50, 750, heading)
+        page.setFont('STSong-Light', 11)
+        page.drawString(50, 680, '正文引用天津大学夏令营报名通知，请留意相关材料要求。' * 3)
+        page.save()
+        documents[ROOT + '/' + name] = raw.getvalue()
+    async def search(self, query):
+        return [{'url':url, 'title':'天津大学夏令营报名通知'} for url in documents]
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: object())
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(reader, 'download', lambda url, domains:(url,'application/pdf',documents[url]))
+    r = workbench(None).post(URL,json={'query':'天津大学夏令营','sources':['official'],'official_notices_only':True})
+    assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [
+        (ROOT+'/details.pdf','天津大学夏令营报名通知')]
