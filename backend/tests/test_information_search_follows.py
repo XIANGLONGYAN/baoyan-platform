@@ -224,3 +224,59 @@ def test_follow_shares_capacity_with_already_queued_user_searches(tmp_path, monk
     assert follow['enabled'] == 1 and follow['error'] == 'FOLLOW_SOURCE_BUSY'
     assert follow['due'] == 100 + BUSY_RETRY_SECONDS
     assert follow['last_checked'] is None and follow['evidence'] == []
+
+def test_wechat_discovery_inbox_baseline_dedup_isolation_and_paused_lease(tmp_path, monkeypatch):
+    store = Store(tmp_path/'follows.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 50)
+    def item(key):
+        return (key, key, 'https://mp.weixin.qq.com/s/'+key, '推免报名')
+    targets = [store.add('alice','wechat',target,target,{'topic':target},enabled=True)
+               for target in ('同济大学','化学学院')]
+    assert store.add('alice','wechat','同济大学','同济大学',{},enabled=True) == targets[0]
+    for i in range(2):
+        store.finish(store.claim(now=50), [item('old')], None, now=50)
+    assert store.inbox('alice',False) == []
+    now = 50 + INTERVAL_SECONDS
+    for i in range(2):
+        store.finish(store.claim(now=now), [item('old'),item('new')], None, now=now)
+    saved, = store.inbox('alice',True)
+    assert saved['title'] == 'new' and not store.inbox('bob',False)
+    assert not store.read('bob',saved['id']) and store.read('alice',saved['id'])
+    assert not store.inbox('alice',True)
+    claim = store.claim(now=now+INTERVAL_SECONDS)
+    store.toggle('alice',claim['id'],False)
+    store.finish(claim, [item('stale')], None, now=now+INTERVAL_SECONDS)
+    assert [row['title'] for row in store.inbox('alice',False)] == ['new']
+
+def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp_path, monkeypatch):
+    app = FastAPI()
+    app.include_router(create_router(Store(tmp_path/'f.db'), None, lambda: 'owner'))
+    article = {'publisher':'精选保研','publisher_alias':'','publisher_id':'selected01'}
+    monkeypatch.setattr('baoyan.modules.information_search.follow_api.read_article',
+                        lambda url, include_publisher: article)
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["selected01"]')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS','{}')
+    with TestClient(app) as client:
+        body = {'url':'https://mp.weixin.qq.com/s/example'}
+        identifier = client.post('/wechat-article-follows', json=body).json()['id']
+        client.patch('/follows/'+identifier, json={'enabled':False})
+        assert client.post('/wechat-article-follows',json=body).json()['id'] == identifier
+        assert not client.get('/follows').json()['follows'][0]['enabled']
+        article['publisher_id'] = 'unknown01'
+        assert client.post('/wechat-article-follows',json=body).status_code == 422
+
+@pytest.mark.parametrize('old_rows', [True, False])
+def test_old_follow_first_post_upgrade_delivery(tmp_path,monkeypatch,old_rows):
+    store=Store(tmp_path/'old.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:1)
+    store.add('alice','wechat','tju_yz','TJU',{'account':'tju_yz'},enabled=True)
+    old=('old','原有','https://mp.weixin.qq.com/s/old','夏令营')
+    added=('new','新增','https://mp.weixin.qq.com/s/new','推免')
+    store.finish(store.claim(now=1),[old] if old_rows else [],None,now=1)
+    with sqlite3.connect(store.path) as db:
+        db.execute('DROP TABLE wechat_baselines')
+        db.execute('DROP TABLE wechat_inbox')
+    reopened=Store(store.path)
+    now=1+INTERVAL_SECONDS
+    reopened.finish(reopened.claim(now=now),([old] if old_rows else [])+[added],None,now=now)
+    assert [row['title'] for row in reopened.inbox('alice',False)]==['新增']

@@ -28,6 +28,7 @@ class WeChatHit(BaseModel):
     bucket: Literal['university', 'selected', 'unverified'] = 'unverified'
     read_status: Literal['readable', 'verification_required', 'unavailable'] = 'unavailable'
     evidence_url: str | None = None
+    follow_account: str | None = None
     excerpt: str | None = None
 
 
@@ -98,7 +99,7 @@ async def read_hit(hit):
     return data['publisher_id'], data['publisher_alias']
 
 
-async def search_wechat(query, *, campus_alias=None):
+async def search_wechat(query, *, campus_alias=None, publisher_id=None):
     selected = selected_ids()
     campus_accounts = university_accounts()
     settings = NativeSettings.from_env()
@@ -117,14 +118,20 @@ async def search_wechat(query, *, campus_alias=None):
     for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
         if campus_alias is not None and hit.read_status == 'readable' and alias != campus_alias:
             continue
+        if publisher_id is not None and hit.read_status == 'readable' and publisher != publisher_id:
+            continue
         checked.append(hit)
         by_id = campus_accounts.get(publisher)
         by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
         if (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected):
             continue
         hit.evidence_url = by_alias or by_id
+        if by_alias:
+            hit.follow_account = alias
         if hit.evidence_url:
             hit.bucket = 'university'
         elif publisher in selected:
             hit.bucket = 'selected'
+        if publisher and hit.bucket != 'unverified' and not hit.follow_account:
+            hit.follow_account = 'biz:' + publisher
     return WeChatResults(items=checked)
