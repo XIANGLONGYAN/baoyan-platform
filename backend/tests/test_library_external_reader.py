@@ -66,3 +66,37 @@ def test_xhs_saved_detail_is_owner_scoped_and_skips_network(web, monkeypatch):
     signup(client, web[-2], "second-owner@example.com")
     assert not save()["snapshot"]["text"]
     assert visited == [url]
+
+def test_overlapping_first_saves_of_unreadable_link_are_idempotent(web, monkeypatch):
+    client = web[0]
+    started, waiting, release = Event(), Event(), Event()
+    calls = []
+
+    class ObservedFuture(organization.Future):
+        def result(self, timeout=None):
+            waiting.set()
+            return super().result(timeout)
+
+    def slow(snapshot):
+        calls.append(snapshot.url)
+        started.set()
+        assert release.wait(10)
+        return snapshot
+
+    def save():
+        return client.post(BASE + "/links", json={"url": ARTICLE}, headers=HEADERS)
+
+    monkeypatch.setattr(organization, "Future", ObservedFuture)
+    monkeypatch.setattr(organization, "read_public_link", slow)
+    with ThreadPoolExecutor() as pool:
+        first = pool.submit(save)
+        assert started.wait(10)
+        second = pool.submit(save)
+        try:
+            assert waiting.wait(10)
+        finally:
+            release.set()
+        one, two = first.result(), second.result()
+    assert one.status_code == two.status_code == 200
+    assert one.json()["id"] == two.json()["id"]
+    assert calls == [ARTICLE]
