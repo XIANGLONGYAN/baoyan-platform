@@ -20,6 +20,10 @@ def initialize(db):
     db.execute("""CREATE TABLE IF NOT EXISTS qq_revoked_handoffs (
         digest TEXT NOT NULL, group_id TEXT NOT NULL, expires_at INTEGER NOT NULL,
         PRIMARY KEY(digest,group_id))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS qq_handoff_issues (
+        serial INTEGER PRIMARY KEY AUTOINCREMENT, digest TEXT NOT NULL UNIQUE)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS qq_handoff_departures (
+        group_id TEXT PRIMARY KEY, through_serial INTEGER NOT NULL)""")
     db.execute("""CREATE TABLE IF NOT EXISTS qq_bound_numbers (
         owner TEXT NOT NULL, group_id TEXT NOT NULL, number TEXT NOT NULL,
         PRIMARY KEY(owner,group_id), UNIQUE(owner,number))""")
@@ -68,13 +72,28 @@ def add_request(path, owner, number):
 def issue_handoff(path, owner, number):
     from .inbox import database
     token = secrets.token_urlsafe(24)
-    expiry = int(time.time()) + bindings.CODE_LIFETIME
+    digest = hashlib.sha256(token.encode()).hexdigest()
     with database(path) as db:
+        db.execute('BEGIN IMMEDIATE')
+        now = int(time.time())
+        expiry = now + bindings.CODE_LIFETIME
         changed = db.execute('UPDATE qq_requests SET digest=?, expires_at=?,failure=NULL WHERE owner=? AND number=?',
-                             (hashlib.sha256(token.encode()).hexdigest(), expiry, owner, number))
+                             (digest, expiry, owner, number))
         if not changed.rowcount:
             raise bindings.BindingError('QQ_GROUP_UNKNOWN')
+        db.execute("""DELETE FROM qq_handoff_issues WHERE NOT EXISTS (
+            SELECT 1 FROM qq_requests WHERE qq_requests.digest=qq_handoff_issues.digest AND expires_at>=?
+        )""", (now,))
+        db.execute('INSERT INTO qq_handoff_issues(digest) VALUES (?)', (digest,))
     return {'command': '/connect ' + token, 'expires_at': expiry}
+
+
+def revoke_group_handoffs(db, group):
+    # Handoffs can be issued before a number has a configured group. A per-group
+    # issuance watermark retires them only for the departed group.
+    db.execute("""INSERT INTO qq_handoff_departures
+        VALUES (?, coalesce((SELECT seq FROM sqlite_sequence WHERE name='qq_handoff_issues'), 0))
+        ON CONFLICT(group_id) DO UPDATE SET through_serial=excluded.through_serial""", (group,))
 
 
 def accept_handoff(path, group, token, author):
@@ -86,8 +105,13 @@ def accept_handoff(path, group, token, author):
     digest = hashlib.sha256(token.encode()).hexdigest()
     with database(path) as db:
         db.execute('BEGIN IMMEDIATE')
-        req = db.execute('SELECT owner,number FROM qq_requests WHERE digest=? AND expires_at>=?',
-                         (digest, int(time.time()))).fetchone()
+        # Older pending commands do not have a verified issuance order. The
+        # caller can request a new code; existing bindings remain usable.
+        req = db.execute("""SELECT r.owner,r.number FROM qq_requests r
+            JOIN qq_handoff_issues i ON i.digest=r.digest
+            LEFT JOIN qq_handoff_departures d ON d.group_id=?
+            WHERE r.digest=? AND r.expires_at>=? AND i.serial>coalesce(d.through_serial,0)
+        """, (group, digest, int(time.time()))).fetchone()
         presence = bindings.group_presence(db, group)
         if not req or db.execute('SELECT 1 FROM qq_revoked_handoffs WHERE digest=? AND group_id=?', (digest, group)).fetchone():
             return
@@ -107,6 +131,8 @@ def accept_handoff(path, group, token, author):
 def remember_number(db, owner, group, number):
     # Persist only the association confirmed during an authorized group callback.
     db.execute('INSERT OR REPLACE INTO qq_bound_numbers VALUES (?,?,?)', (owner, group, number))
+    db.execute('DELETE FROM qq_handoff_issues WHERE digest=(SELECT digest FROM qq_requests WHERE owner=? AND number=?)',
+               (owner, number))
     db.execute('UPDATE qq_requests SET digest=NULL,expires_at=NULL WHERE owner=? AND number=?', (owner, number))
 
 

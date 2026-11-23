@@ -78,11 +78,15 @@ def group_presence(db, group_id):
 
 def update_presence(path, group_id, event_at, *, departed):
     from .inbox import database
+    from .qq_subscriptions import revoke_group_handoffs
 
     with database(path) as db:
         db.execute('BEGIN IMMEDIATE')
         seen = group_presence(db, group_id)
-        if seen and (event_at < seen['event_at'] or (event_at == seen['event_at'] and not departed)):
+        if seen and (
+            event_at < seen['event_at'] or
+            (event_at == seen['event_at'] and (seen['departed'] or not departed))
+        ):
             return
         db.execute("""INSERT INTO qq_group_presence VALUES (?, ?, ?, ?)
             ON CONFLICT(group_id) DO UPDATE SET event_at=excluded.event_at,departed=excluded.departed,
@@ -91,15 +95,7 @@ def update_presence(path, group_id, event_at, *, departed):
         if departed:
             db.execute('DELETE FROM qq_rules WHERE group_id=?', (group_id,))
             db.execute('DELETE FROM qq_full_receipts WHERE group_id=?', (group_id,))
-            from .qq_subscriptions import numbers
-            try:
-                mapped_numbers = numbers()
-            except BindingError:
-                # Revocation takes effect even while the deployment mapping needs repair.
-                mapped_numbers = {}
-            for number, mapped in mapped_numbers.items():
-                if mapped == group_id:
-                    db.execute('UPDATE qq_requests SET digest=NULL,expires_at=NULL WHERE number=?', (number,))
+            revoke_group_handoffs(db, group_id)
             db.execute('DELETE FROM qq_bindings WHERE group_id=?', (group_id,))
             db.execute('DELETE FROM qq_challenges WHERE group_id=?', (group_id,))
             db.execute('DELETE FROM subscriptions WHERE source=?', ('qq:' + group_id,))

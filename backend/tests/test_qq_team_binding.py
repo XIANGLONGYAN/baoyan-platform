@@ -1,3 +1,4 @@
+import hashlib
 import json
 from types import SimpleNamespace
 
@@ -287,3 +288,55 @@ def test_unbind_survives_invalid_number_mapping(web, monkeypatch, bad_mapping, l
     assert state(client)['state'] == 'unbound'
     message(client, unrelated, group=OTHER_GROUP).raise_for_status()
     assert client.get(CONNECT, headers=HEADERS).json()['groups'][1]['state']=='active'
+
+
+@pytest.mark.parametrize('legacy', [False, True])
+def test_departure_retires_handoffs_for_only_that_group_with_invalid_mapping(web, monkeypatch, legacy):
+    from baoyan.modules.message_sources.inbox import database
+
+    client, *_ = web
+    configure(monkeypatch)
+    mapping = json.dumps({'111110': GROUP, '222220': OTHER_GROUP})
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', mapping)
+
+    def issue(number):
+        client.post(BASE + '/qq/group-requests', headers=HEADERS, json={'number': number}).raise_for_status()
+        result = client.post(BASE + f'/qq/group-requests/{number}/challenge', headers=HEADERS)
+        result.raise_for_status()
+        return result.json()['command']
+
+    stale = issue('111110')
+    other = issue('222220')
+    if legacy:
+        token = stale.removeprefix('/connect ')
+        with database(client.app.state.message_path) as db:
+            db.execute('DELETE FROM qq_handoff_issues WHERE digest=?',
+                       (hashlib.sha256(token.encode()).hexdigest(),))
+        message(client, stale).raise_for_status()
+        assert state(client)['state'] == 'unbound'
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', '{')
+    event(client, 'GROUP_DEL_ROBOT', timestamp=4000).raise_for_status()
+    assert state(client)['state'] == 'departed'
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', mapping)
+    event(client, 'GROUP_ADD_ROBOT', timestamp=5000).raise_for_status()
+    message(client, stale).raise_for_status()
+    assert state(client)['state'] == 'unbound'
+    message(client, '报名通知：请于周一提交材料', event_id='rejected').raise_for_status()
+    assert not alerts(client)
+
+    message(client, other, group=OTHER_GROUP).raise_for_status()
+    assert client.get(CONNECT, headers=HEADERS).json()['groups'][1]['state'] == 'active'
+    fresh = issue('111110')
+    event(client, 'GROUP_DEL_ROBOT', timestamp=4000).raise_for_status()
+    message(client, fresh).raise_for_status()
+    assert state(client)['state'] == 'active'
+    message(client, '报名通知：请于周二提交材料', event_id='approved').raise_for_status()
+    assert [alert['event'] for alert in alerts(client)] == ['approved']
+
+    event(client, 'GROUP_DEL_ROBOT', timestamp=6000).raise_for_status()
+    issued_after_departure = issue('111110')
+    event(client, 'GROUP_DEL_ROBOT', timestamp=6000).raise_for_status()
+    event(client, 'GROUP_ADD_ROBOT', timestamp=7000).raise_for_status()
+    message(client, issued_after_departure).raise_for_status()
+    assert state(client)['state'] == 'active'
+    assert client.get(CONNECT, headers=HEADERS).json()['groups'][1]['state'] == 'active'
