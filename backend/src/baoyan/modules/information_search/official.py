@@ -10,6 +10,9 @@ from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebEr
 
 DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
+# The source router allows 48s. Leave time for cancellation, filtering and serialization.
+NOTICE_TOTAL_SECONDS = 40
+NOTICE_PAGE_SECONDS = 18
 URL_PATTERN = re.compile(r'https?://[^\s<>"\'，。！？；、]+', re.I)
 INSTITUTION = re.compile(r'[\u3400-\u9fff]{2,24}?(?:大学(?!生)|理工学院|研究院|研究所)')
 DEPARTMENT = re.compile(r'[\u3400-\u9fff]{2,22}?(?:学院|学部|学系)')
@@ -82,7 +85,7 @@ def section_heading(title):
     ))
 
 
-async def read_notice_candidates(urls, topic):
+async def read_notice_candidates(urls, topic, deadline):
     pending = list(urls)
     attempted = set()
     pages = []
@@ -90,9 +93,16 @@ async def read_notice_candidates(urls, topic):
         url = pending.pop(0)
         if url in attempted:
             continue
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining <= 0:
+            pages.append(WebError('OFFICIAL_READ_TIMEOUT'))
+            break
         attempted.add(url)
         try:
-            page, method = await read_candidate(url)
+            page, method = await asyncio.wait_for(read_candidate(url), min(remaining, NOTICE_PAGE_SECONDS))
+        except TimeoutError:
+            pages.append(WebError('OFFICIAL_READ_TIMEOUT'))
+            continue
         except WebError as error:
             pages.append(error)
             continue
@@ -254,6 +264,7 @@ PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介
 
 async def search_official(owner, query, *, notices_only=False):
     """Share public search while retaining the owner-bound adapter interface."""
+    deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
     explicit_urls = URL_PATTERN.findall(query)
     question = URL_PATTERN.sub(' ', query)
     school, department, topic, remaining = query_scope(question, explicit=bool(explicit_urls))
@@ -299,7 +310,7 @@ async def search_official(owner, query, *, notices_only=False):
     if explicit_urls and not selected:
         raise WebError('OFFICIAL_URL_REQUIRED')
     if notices_only:
-        pages = await read_notice_candidates(selected, topic)
+        pages = await read_notice_candidates(selected, topic, deadline)
     else:
         pages = await asyncio.gather(*(read_candidate(url) for url in selected), return_exceptions=True)
     results = []

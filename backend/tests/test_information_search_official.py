@@ -420,3 +420,30 @@ async def test_section_is_only_a_hint_and_discovered_details_share_the_page_budg
     rows = await official.search_official('local','天津大学软件学院',notices_only=True)
     assert seen == [section,wrong,matching]
     assert [row['url'] for row in rows] == [matching]
+
+@pytest.mark.parametrize('fast_first', [True,False])
+def test_notice_api_returns_completed_pages_when_remaining_time_runs_out(monkeypatch, fast_first):
+    import asyncio
+    from test_information_search import URL, workbench
+    hits = [{'title':'夏令营报名通知','url':ROOT+f'/{i}.html'} for i in range(3)]
+    attempts = []
+    async def read(url):
+        attempts.append(url)
+        if fast_first and url == hits[0]['url']:
+            return {'url':url,'title':'夏令营报名通知','text':'夏令营报名时间及申请材料要求如下。' * 4}, 'browser'
+        await asyncio.sleep(1)
+        raise AssertionError('test candidate should have been cancelled')
+    # Compress the actual upstream source timeout and the adapter's budgets together.
+    wait = asyncio.wait_for
+    async def compressed(coroutine, timeout):
+        return await wait(coroutine, 0.25 if timeout == 48 else timeout)
+    setup_search(monkeypatch, hits, None)
+    monkeypatch.setattr(asyncio, 'wait_for', compressed)
+    monkeypatch.setattr(official, 'NOTICE_TOTAL_SECONDS', 0.12, raising=False)
+    monkeypatch.setattr(official, 'NOTICE_PAGE_SECONDS', 0.08, raising=False)
+    monkeypatch.setattr(official, 'read_candidate', read)
+    r = workbench(None).post(URL,json={'query':'夏令营','sources':['official'],'official_notices_only':True})
+    block = r.json()['blocks'][0]
+    assert block['status'] == ('evidence' if fast_first else 'source_blocked')
+    assert [s['url'] for s in block['sources']] == ([hits[0]['url']] if fast_first else [])
+    assert len(attempts) == (3 if fast_first else 2)
