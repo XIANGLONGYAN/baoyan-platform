@@ -2,7 +2,7 @@
 import argparse
 from collections import defaultdict
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,6 +10,14 @@ import shutil
 import sqlite3
 
 from stage_directory_delta import canonical, fingerprint, norm, official, urlkey, text, content_issues, read_rows
+
+
+def valid_source(evidence):
+    try:
+        date.fromisoformat(evidence.get('source_checked_on', ''))
+    except (TypeError, ValueError):
+        return False
+    return official(evidence.get('directory_url'))
 
 
 def export_snapshot(target):
@@ -56,6 +64,18 @@ def plan(pending, masters):
     by_id = {m['id']: m for m in masters}
     for identity, items in sorted(groups.items()):
         provenance = [e for item in items for e in item['provenance']]
+        pending_ids = {item['pending_id'] for item in items}
+        homepages = {urlkey(e.get('official_url')) for e in provenance if urlkey(e.get('official_url'))}
+        # A user-approved batch is not a same-person mapping. Preserve the
+        # distinct identity keys encoded by staging pending IDs.
+        if len(pending_ids) > 1 or len(homepages) > 1:
+            quarantine.append({'identity': identity, 'pending_ids': sorted(pending_ids),
+                               'reason': 'distinct_source_identities_require_same_person_review'})
+            continue
+        if not provenance or not all(valid_source(e) for e in provenance):
+            quarantine.append({'identity': identity, 'pending_ids': sorted(pending_ids),
+                               'reason': 'missing_or_invalid_official_directory_provenance'})
+            continue
         if not all(identity) or any(len(url_owners[urlkey(e.get('official_url'))]) > 1 for e in provenance if urlkey(e.get('official_url'))):
             quarantine.append({'identity': identity, 'pending_ids': [i['pending_id'] for i in items],
                                'reason': 'missing_identity_or_shared_homepage'})
@@ -64,7 +84,13 @@ def plan(pending, masters):
             quarantine.append({'identity': identity, 'reason': 'existing_identity_ambiguous'})
             continue
         if existing.get(identity):
-            mid = existing[identity][0]['id']
+            matched = existing[identity][0]
+            admitted_ids = set(matched.get('admission_provenance', {}).get('pending_ids', []))
+            if admitted_ids != pending_ids:
+                quarantine.append({'identity': identity, 'pending_ids': sorted(pending_ids),
+                                   'reason': 'existing_identity_requires_explicit_mapping'})
+                continue
+            mid = matched['id']
         else:
             mid = 'D' + fingerprint(list(identity))[:24]
             if mid in by_id:
