@@ -341,10 +341,35 @@ def test_zhihu_unconfirmed_answer_stays_link_only(web, monkeypatch):
         (32, 'data-answer-id="32"', '/question/11/answer/32'),
         (33, 'data-answer-id="33"', '/question/10/answer/33'),
         (34, '', '/question/10/answer/34'),
+        (35, 'data-answer-id="35"', '/question/10/answer/35'),
     ]:
         url = f'https://www.zhihu.com/question/10/answer/{number}'
         marker = '<meta itemprop="url" content="/question/11/answer/33">' if number == 33 else ''
+        if number == 35:
+            marker = '<meta itemprop="url" content="https://[">'
         html = f'<div class="AnswerItem" {card}>{marker}<div class="RichContent-inner"><span class="RichText">unconfirmed</span></div></div>'
         monkeypatch.setattr(reader, 'download', lambda *_: ('https://www.zhihu.com'+destination,'text/html',html.encode()))
         item = client.post(BASE+'/links', json={'url':url}, headers=HEADERS).json()
         assert item['url'] == url and not item['snapshot']['text']
+
+def test_zhihu_question_redirected_answer_and_column_have_distinct_read_rules(web, monkeypatch):
+    from baoyan.modules.official_notices import reader
+
+    host = 'https://www.zhihu.com'
+    question = host+'/question/10'
+    column = 'https://zhuanlan.zhihu.com/p/50'
+    html = b"""<h1>Title</h1><div class="Post-RichText">column body</div>
+        <div class="AnswerItem" data-answer-id="21"><div class="RichContent-inner">first answer</div></div>
+        <div class="AnswerItem" data-answer-id="22"><div class="RichContent-inner">second answer</div></div>"""
+    cases = [
+        (question, question, ''),
+        (question+'/answer/21', question+'/answer/22', ''),
+        (column, column+'?utm_source=redirect', 'column body'),
+        ('https://zhuanlan.zhihu.com/p/51', column, ''),
+    ]
+    for requested, final, expected in cases:
+        monkeypatch.setattr(reader, 'download', lambda *_: (final, 'text/html', html))
+        response = web[0].post(BASE+'/links', json={'url':requested}, headers=HEADERS)
+        assert response.status_code == 200, response.text
+        item = response.json()
+        assert item['url'] == requested and item['snapshot']['text'] == expected

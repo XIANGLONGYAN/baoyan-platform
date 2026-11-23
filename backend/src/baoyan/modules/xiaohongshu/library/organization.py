@@ -190,7 +190,7 @@ def read_public_link(snapshot):
             warnings=[],
         )
         return freeze(data)
-    except WebError:
+    except (WebError, ValueError):
         return snapshot
 
 
