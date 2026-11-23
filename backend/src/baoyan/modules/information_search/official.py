@@ -253,8 +253,17 @@ async def search_official(owner, query, *, notices_only=False):
         title = page.get('article_heading') or site_title
         if notices_only:
             heading = page.get('article_heading') or ''
-            if not heading or re.fullmatch(r'[\u3400-\u9fff]{1,40}(?:大学|学院|学部|研究院|研究所|官网|通知公告|新闻中心|招生网)', heading):
-                title = re.split(r'\s*[-|｜—]\s*(?=[^-|｜—]*(?:学院|大学|官网|通知公告|新闻中心|招生网))', site_title, maxsplit=1)[0]
+            parts = re.split(r'\s*[-|｜—]+\s*', site_title)
+            generic = {'通知公告', '研究生院', '学校官网', '学院官网', '官网', '新闻中心', '招生网'}
+            def site_label(value):
+                return (value in generic or value == page.get('site_name') or
+                        re.fullmatch(r'[\u3400-\u9fff]{1,40}(?:大学|学院|学部|研究生院|研究院|研究所|官网|通知公告|新闻中心|招生网)', value))
+            if not heading or site_label(heading):
+                title = site_title.strip()
+                while len(parts) > 1 and site_label(parts[-1]):
+                    end = re.search(r'\s*[-|｜—]+\s*' + re.escape(parts.pop()) + r'\s*$', title)
+                    if end:
+                        title = title[:end.start()].strip()
         elif (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
         if requested_years:

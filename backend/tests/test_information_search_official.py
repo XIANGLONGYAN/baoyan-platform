@@ -300,3 +300,13 @@ def test_notice_api_department_and_leading_verbs_share_results(monkeypatch):
     missing = client.post(URL, json={'query':'天津大学的软件学院夏令营 奖学金',
                                       'sources':['official'], 'official_notices_only':True})
     assert missing.json()['blocks'][0]['sources'] == []
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('heading', ['通知公告', '研究生院'])
+async def test_generic_site_heading_keeps_article_title_with_internal_dashes(monkeypatch, heading):
+    async def browser(url):
+        return {'url':url, 'title':'暑期夏令营—报名安排通知 - 天津大学研究生院 - 通知公告',
+                'article_heading':heading, 'text':'申请材料和日期如下，本院欢迎同学报名参加暑期活动，具体报名安排见附件。'}
+    setup_search(monkeypatch,[{'url':ROOT+'/x.html','title':'夏令营通知'}],browser)
+    rows = await official.search_official('owner', '夏令营', notices_only=True)
+    assert [r['title'] for r in rows] == ['暑期夏令营—报名安排通知']
