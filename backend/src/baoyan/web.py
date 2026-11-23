@@ -57,6 +57,10 @@ from baoyan.modules.mentor_matching.outreach.api import create_router as create_
 from baoyan.modules.materials.documents import MAX_UPLOAD
 
 MAX_BODY_BYTES = 65_536
+# JSON may encode one non-BMP character as a 12-byte surrogate pair.
+# Leave room for 40k characters plus the link, excerpt, title and JSON structure.
+LIBRARY_TEXT_BODY_BYTES = 576 * 1024
+LIBRARY_ITEM_BODY_PATH = compile_path("/web-api/information-library/items/{identifier:uuid}/body")[0]
 PROFILE_BODY_BYTES = 650_000
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client"}
@@ -177,8 +181,6 @@ class BrowserBoundary:
         cors = {}
         body = b""
         if api:
-            # Original questionnaire snapshots and up to three extracted texts
-            # are larger than ordinary forms; all other endpoints keep 64 KiB.
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
             )) else MAX_BODY_BYTES
@@ -190,6 +192,9 @@ class BrowserBoundary:
                 # PR40 accepts 50k Unicode characters; allow their UTF-8 bytes
                 # here without widening any existing business endpoint.
                 body_limit = 256 * 1024
+            elif ((request.method == "POST" and scope["path"] == "/web-api/information-library/links")
+                  or (request.method == "PATCH" and LIBRARY_ITEM_BODY_PATH.fullmatch(scope["path"]))):
+                body_limit = LIBRARY_TEXT_BODY_BYTES
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
             if request.headers.get("sec-fetch-site") not in {None, "same-origin", "same-site", "none"}:
