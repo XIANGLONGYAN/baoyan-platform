@@ -1,18 +1,41 @@
 """Product-facing API; does not expose the MCP endpoint or account credentials."""
 
+import asyncio
+import base64
 from collections.abc import Callable
 import hmac
+import os
+import time
 from typing import Annotated
+from urllib.parse import urlsplit
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from starlette.concurrency import run_in_threadpool
 
+from baoyan.modules.xiaohongshu.connector.client import ConnectorError, XiaohongshuClient
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
-from .schemas import ResearchRequest, TaskRecord, WorkspaceCapabilities
+from .schemas import LoginDemoQr, ResearchRequest, TaskRecord, WorkspaceCapabilities
 from .settings import Settings
 from .store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
+
+
+def _demo_qr_allowed(owner: str, request: Request) -> bool:
+    local = {"127.0.0.1", "localhost", "::1"}
+    endpoint = os.environ.get("XHS_RECOVERY_DEMO_MCP_URL")
+    if not endpoint or endpoint != os.environ.get("XHS_MCP_URL"):
+        return False
+    try:
+        target = urlsplit(endpoint)
+        isolated = target.scheme == "http" and target.hostname in local and (
+            target.port is not None and 1024 < target.port != 18060
+        )
+    except ValueError:
+        return False
+    return bool(isolated and request.url.hostname in local and request.client
+        and request.client.host in local and owner == os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID"))
 
 
 def create_app(
@@ -132,11 +155,76 @@ def create_router(
         return store.list(owner, limit)
 
     @router.get("/tasks/{task_id}", response_model=TaskRecord, tags=["tasks"])
-    def status(task_id: str, owner: Annotated[str, Depends(operator)]):
+    def status(task_id: str, request: Request, owner: Annotated[str, Depends(operator)]):
         record = store.get(task_id, owner)
         if record is None:
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
-        return record
+        can_retry = collection_enabled and store.login_retry_eligible(task_id, owner)
+        return record.model_copy(update={
+            "login_retry_available": can_retry,
+            "login_demo_qr_available": bool(can_retry and record.error and record.error.code == "LOGIN_REQUIRED"
+                and _demo_qr_allowed(owner, request)),
+        })
+
+    @router.post("/tasks/{task_id}/demo-login-qr", response_model=LoginDemoQr, tags=["tasks"])
+    async def demo_login_qr(task_id: str, request: Request, response: Response,
+                            owner: Annotated[str, Depends(operator)]):
+        response.headers["Cache-Control"] = "no-store"
+        if not collection_enabled or not _demo_qr_allowed(owner, request):
+            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+        record = await run_in_threadpool(store.get, task_id, owner)
+        if (record is None or not record.error or record.error.code != "LOGIN_REQUIRED"
+                or not await run_in_threadpool(store.login_retry_eligible, task_id, owner)):
+            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+        try:
+            async with asyncio.timeout(25):
+                async with XiaohongshuClient.from_env() as client:
+                    image = await client.login_qr_image()
+        except (ConnectorError, TimeoutError, OSError, ValueError):
+            raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
+                "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
+        if image is None:
+            return LoginDemoQr()
+        return LoginDemoQr(image=base64.b64encode(image).decode("ascii"), expires_at=int(time.time()) + 230)
+
+    @router.post("/tasks/{task_id}/retry-login", response_model=TaskRecord, status_code=202, tags=["tasks"])
+    async def retry_login(task_id: str, owner: Annotated[str, Depends(operator)]):
+        record = await run_in_threadpool(store.get, task_id, owner)
+        if record is None:
+            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+        if await run_in_threadpool(store.used_login_retry, task_id):
+            return record
+        if not collection_enabled or not await run_in_threadpool(store.login_retry_eligible, task_id, owner):
+            raise HTTPException(409, detail={"code": "LOGIN_RETRY_NOT_AVAILABLE",
+                "message": "此任务当前无法在登录恢复后重试。"})
+        try:
+            async with asyncio.timeout(12):
+                async with XiaohongshuClient.from_env() as client:
+                    login = await client.check_login()
+        except (ConnectorError, TimeoutError, OSError, ValueError):
+            raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
+                "message": "暂时无法检查采集账号的登录状态。"}) from None
+        if login["status"] != "logged_in":
+            raise HTTPException(409, detail={"code": "LOGIN_NOT_READY",
+                "message": "采集账号尚未恢复登录。请稍后再确认。"})
+        try:
+            updated, started = await run_in_threadpool(
+                store.retry_after_login, task_id, owner,
+                max_active_per_owner=max_active_per_owner, max_active_total=max_active_total,
+            )
+        except TaskCapacityExceeded:
+            raise HTTPException(429, detail={"code": "TASK_LIMIT_REACHED",
+                "message": "等待中的任务较多，请等已有任务完成后重试。"}, headers={"Retry-After": "30"}) from None
+        if updated is None:
+            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+        if started:
+            try:
+                await run_in_threadpool(enqueue, updated.id)
+            except Exception:
+                await run_in_threadpool(store.rollback_login_retry, updated.id)
+                raise HTTPException(503, detail={"code": "QUEUE_UNAVAILABLE",
+                    "message": "任务未能加入执行队列，请稍后重试。"}) from None
+        return updated
 
     @router.post("/tasks/{task_id}/cancel", response_model=TaskRecord, tags=["tasks"])
     def cancel(task_id: str, owner: Annotated[str, Depends(operator)]):
