@@ -191,8 +191,8 @@ def test_library_ignores_newer_internal_duplicate_and_captures_original(tmp_path
     assert library.capture("alice", snapshot).snapshot.text == "普通任务原文"
 
 
-@pytest.mark.parametrize("bookmark", [False, True])
-def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch, tmp_path, bookmark):
+@pytest.mark.parametrize("race", ["search", "bookmark", "same", "edit", "archive"])
+def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch, tmp_path, race):
     from baoyan.accounts import AccountSettings
     from baoyan.jobs import build_queue
     from baoyan.modules.xiaohongshu.research import engine
@@ -251,6 +251,9 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 continue
             huey.execute(task)
 
+    bookmark = race != "search"
+    same_source = race in {"same", "edit", "archive"}
+
     def submit(client, query):
         if bookmark:
             url = 'https://www.xiaohongshu.com/explore/' + ('a' * 23) + query[0]
@@ -271,7 +274,7 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
             try:
                 assert worker_started.wait(3)
                 requests = [
-                    pool.submit(submit, alice, "1 合成面经"), pool.submit(submit, alice, "2 合成面经"),
+                    pool.submit(submit, alice, "1 合成面经"), pool.submit(submit, alice, "1 合成面经" if same_source else "2 合成面经"),
                     pool.submit(submit, bob, "3 合成面经"),
                 ]
                 done, _ = wait(requests, timeout=4, return_when="FIRST_COMPLETED")
@@ -280,6 +283,15 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 assert denied.status_code == 200
                 if bookmark:
                     assert not denied.json()["snapshot"]["text"]
+                    refused = denied.json()
+                    library_path = "/web-api/information-library/items/" + refused["id"]
+                    assert refused["revision"] == 1
+                    if race in {"edit", "archive"}:
+                        edited = alice.patch(library_path, headers=HEADERS, json={
+                            "expected_revision": 1, "active": race != "archive",
+                            "note": "new private note", "tags": ["later"],
+                        })
+                        assert edited.status_code == 200 and edited.json()["revision"] == 2
                 else:
                     assert denied.json()["blocks"][0]["busy_sources"] == ["xiaohongshu"]
                 deadline = time.monotonic() + 3
@@ -293,11 +305,29 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 release_worker.set()
                 stop.set()
                 consumer.result(5)
-        assert all(res.status_code == 200 for res in responses)
-        if bookmark:
-            assert sum(response.json()["snapshot"]["text"] == "收藏正文" for response in responses) == 2
+        if race in {"edit", "archive"}:
+            failures = [res for res in responses if res.status_code == 409]
+            assert len(failures) == 1 and failures[0].json()["detail"]["code"] == "LIBRARY_REVISION_CONFLICT"
+            persisted = alice.get(library_path, headers=HEADERS).json()
+            assert persisted["revision"] == 2 and persisted["snapshot"]["text"] == ""
+            assert persisted["note"] == "new private note" and persisted["tags"] == ["later"]
+            assert persisted["active"] == (race != "archive")
         else:
-            assert sum(bool(res.json()["blocks"][0]["busy_sources"]) for res in responses) == 1
+            assert all(res.status_code == 200 for res in responses)
+            if bookmark:
+                assert sum(res.json()["snapshot"]["text"] == "收藏正文" for res in responses) == 2
+            else:
+                assert sum(bool(res.json()["blocks"][0]["busy_sources"]) for res in responses) == 1
+        if same_source:
+            library = app.state.information_library
+            active = library.list(alice_user["id"], active=True)
+            archived = library.list(alice_user["id"], active=False)
+            assert active.total + archived.total == 1
+            if race == "same":
+                completed = alice.get(library_path, headers=HEADERS).json()
+                assert completed["revision"] == 2
+                assert completed["snapshot"]["text"] == "收藏正文"
+                assert [res.json()["id"] for res in responses[:2]] == [refused["id"]] * 2
         assert len(evidence_calls) == 2
         assert peak == 1
         assert [task.id for task in store.list(alice_user["id"])] == [response.json()["id"]]
@@ -340,3 +370,41 @@ async def test_link_disconnect_cancels_running_collector_and_hides_task(monkeypa
     assert store.get(task_id, "alice") is None
     assert store.get(task_id).status == "cancelled"
     assert store.get(ordinary.id).status == "queued"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("transitional", [False, True])
+async def test_bookmark_metadata_preserves_the_old_evidence_marker(monkeypatch, tmp_path, transitional):
+    import sqlite3
+
+    path = tmp_path / "tasks.sqlite3"
+    # The main release creates this one-column table before it starts making
+    # tasks. The prerelease briefly appended a URL to the same marker.
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE research_evidence_tasks (task_id TEXT PRIMARY KEY)")
+        if transitional:
+            db.execute("ALTER TABLE research_evidence_tasks ADD COLUMN link_url TEXT")
+            db.execute("INSERT INTO research_evidence_tasks VALUES ('old_bookmark', 'https://example.test/bookmark')")
+    store = TaskStore(path)
+    if transitional:
+        assert store.evidence_link("old_bookmark") == "https://example.test/bookmark"
+    current = queue._submit(store, "alice", "bookmark", link="https://example.test/current")
+    legacy, _ = store.create(COLLECT, "bob")
+    with sqlite3.connect(path) as db:
+        assert [row[1] for row in db.execute("PRAGMA table_info(research_evidence_tasks)")] == ["task_id"]
+        # Exact SQL used by the old store in create(..., evidence_only=True).
+        db.execute("INSERT INTO research_evidence_tasks VALUES (?)", (legacy.id,))
+
+    async def search(owner, query):
+        assert query == COLLECT.keywords[0]
+        return []
+
+    monkeypatch.setattr(queue, "search_xhs", search)
+    await execute_task_async(legacy.id, TaskStore(path))
+    assert store.get(legacy.id, "bob", include_evidence=True).status == "succeeded"
+    assert store.evidence_link(legacy.id) is None
+    assert store.evidence_link(current.id) == "https://example.test/current"
+    # The previous release only deletes from the marker during evidence cleanup.
+    with sqlite3.connect(path) as db:
+        db.execute("DELETE FROM research_evidence_tasks WHERE task_id = ?", (current.id,))
+    assert store.evidence_link(current.id) is None

@@ -140,16 +140,23 @@ class LibraryStore:
                 'SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner, str(folder)),
             ).fetchone():
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
-            if row and expected_revision is not None and row['revision'] != expected_revision:
-                # Network reads run outside the write transaction. A later archive/edit wins.
-                if row['active'] and (Snapshot.model_validate_json(row['snapshot']).text or
-                                      (expected_revision == 0 and row['revision'] == 1 and not snapshot.text)):
-                    return public(row)
-                raise Conflict('LIBRARY_REVISION_CONFLICT')
             if row:
+                previous = Snapshot.model_validate_json(row['snapshot'])
+                if expected_revision is not None and row['revision'] != expected_revision:
+                    # An in-flight first read can fill an untouched empty bookmark
+                    # left by a simultaneous save. Later edits and archives win.
+                    if not row['active']:
+                        raise Conflict('LIBRARY_REVISION_CONFLICT')
+                    if previous.text:
+                        return public(row)
+                    if expected_revision != 0 or row['revision'] != 1:
+                        raise Conflict('LIBRARY_REVISION_CONFLICT')
+                    if not snapshot.text:
+                        return public(row)
+                    if not fill_missing:
+                        raise Conflict('LIBRARY_REVISION_CONFLICT')
                 # Preserve the first frozen source unless a native result can complete
                 # an existing link that lacks the source body.
-                previous = Snapshot.model_validate_json(row['snapshot'])
                 if not previous.text and snapshot.text and (fill_missing or (previous.kind == 'xhs' and snapshot.origin_path)):
                     db.execute('UPDATE information_items SET snapshot=?, search_text=?,'
                                'revision=revision+1, updated_at=? WHERE id=?',
