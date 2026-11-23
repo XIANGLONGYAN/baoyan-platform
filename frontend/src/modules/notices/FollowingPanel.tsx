@@ -28,13 +28,14 @@ export default function FollowingPanel() {
   const cache = useQueryClient();
   const state = useQuery({ queryKey: ['notice-following'], queryFn: api.following, refetchInterval: 5000 });
   const [enabled, setEnabled] = useState(false);
+  const [periodic, setPeriodic] = useState(false);
   const [year, setYear] = useState(new Date().getFullYear() + 1);
   const [targets, setTargets] = useState<api.FollowTarget[]>([blank(), blank(), blank()]);
   const revision = state.data?.revision;
   useEffect(() => {
     const data = state.data;
     if (data) {
-      setEnabled(data.enabled); setYear(data.entry_year);
+      setEnabled(data.enabled); setPeriodic(data.periodic ?? false); setYear(data.entry_year);
       const rows = data.targets ?? [];
       setTargets((rows.length ? rows : [blank(), blank(), blank()]).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' })));
     }
@@ -46,12 +47,12 @@ export default function FollowingPanel() {
   }, [progress, cache]);
   const check = useMutation({ mutationFn: api.checkFollowing, onSuccess: result => cache.setQueryData(['notice-following'], result) });
   const save = useMutation({
-    mutationFn: () => api.saveFollowing({ expected_revision: state.data?.revision ?? 0, enabled, entry_year: year, targets }),
+    mutationFn: () => api.saveFollowing({ expected_revision: state.data?.revision ?? 0, enabled, periodic: enabled && periodic, entry_year: year, targets }),
     onSuccess: result => { cache.setQueryData(['notice-following'], result); if (result.enabled) check.mutate(); },
   });
   const complete = targets.filter(t => t.school.trim() && t.department.trim()).length;
   const busy = state.isPending || save.isPending || check.isPending || !!state.data?.running;
-  const dirty = state.data && (enabled !== state.data.enabled || year !== state.data.entry_year || JSON.stringify(targets) !== JSON.stringify((state.data.targets ?? []).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' }))));
+  const dirty = state.data && (enabled !== state.data.enabled || (enabled && periodic) !== !!state.data.periodic || year !== state.data.entry_year || JSON.stringify(targets) !== JSON.stringify((state.data.targets ?? []).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' }))));
   const update = (index: number, key: keyof api.FollowTarget, value: string) => setTargets(rows => rows.map((row, i) => i === index ? { ...row, [key]: value } : row));
   return <section className="notice-following notice-search" aria-labelledby="following-title">
     <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">选择3—7个学校和学院；登录或回到网站时检查更新，同一账号10分钟内不重复启动。首次检查建立基线，之后的新通知和内容更新会进入站内通知与顶部新闻栏。</p></div><span className="notice-following-count">{complete}/7</span></div>
@@ -61,6 +62,7 @@ export default function FollowingPanel() {
         <div className="notice-following-settings">
           <label>关注通知的研究生入学年份<input type="number" min={2000} max={2100} value={year} onChange={e => setYear(Number(e.target.value))}/></label>
           <label className="notice-check"><input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)}/>启用登录时自动检查</label>
+          <label className="notice-check"><input type="checkbox" disabled={!enabled} checked={enabled && periodic} onChange={e => setPeriodic(e.target.checked)}/>启用后台每日检查</label>
           <button className="button button--secondary" disabled={!!dirty || !state.data?.enabled} onClick={() => check.mutate()}>立即检查关注院校</button>
         </div>
         <div className="notice-following-targets">{targets.map((target, index) => <div className="notice-following-row" key={index}>
