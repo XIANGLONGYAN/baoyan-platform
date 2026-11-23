@@ -151,3 +151,103 @@ def test_unapproved_challenge_keeps_legacy_access_if_pilot_config_is_removed(web
     challenge(client, endpoint)
     monkeypatch.setenv('BAOYAN_QQ_PILOT_GROUPS', '{}')
     assert 'qq:' + GROUP in client.get(BASE + '/sources', headers=HEADERS).json()['available']
+
+
+def test_group_number_request_is_private_and_needs_verified_mapping_and_admin(web, monkeypatch):
+    client, _, _, _, accounts, current = web
+    endpoint = configure(monkeypatch)
+    request_url = BASE + '/qq/group-requests'
+    number = '12345678'
+    pending = client.post(request_url, headers=HEADERS, json={'number': number}).json()['requests']
+    assert pending == [{'number': number, 'code': None, 'failure': None}]
+    assert client.post(request_url, headers=HEADERS, json={'number': number}).json()['requests'] == pending
+    issued = client.post(f'{request_url}/{number}/challenge', headers=HEADERS).json()['command']
+    assert message(client, issued).status_code == 200
+    assert state(client)['state'] == 'unbound'
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', json.dumps({number: GROUP}))
+    assert message(client, issued, group=OTHER_GROUP).status_code == 200
+    assert message(client, issued, signed=False).status_code == 403
+    assert message(client, issued, role='member').status_code == 200
+    assert state(client)['state'] == 'unbound'
+    assert message(client, issued).status_code == 200
+    assert state(client)['monitoring'] and state(client)['rules']['mode'] == 'default'
+    assert state(client)['full_state'] == 'mentions_only'
+    client.post(request_url, headers=HEADERS, json={'number': '98765432'})
+    assert len(client.get(CONNECT, headers=HEADERS).json()['requests']) == 2
+    assert message(client, '请问什么时候报名？', event_id='question').status_code == 200
+    assert message(client, '今天的材料真难', event_id='chat').status_code == 200
+    assert not alerts(client)
+    assert message(client, '报名通知：请于周一提交材料', event_id='notice').status_code == 200
+    assert len(alerts(client)) == 1
+    monkeypatch.setenv('BAOYAN_QQ_FULL_MESSAGE_GROUPS', json.dumps([GROUP]))
+    assert state(client)['full_state'] == 'awaiting_event'
+    for _ in range(2):
+        assert event(client, 'GROUP_MESSAGE_CREATE', id='full', content='材料提交截止时间调整至周二',
+                     author={'member_openid': 'teacher'}).status_code == 200
+    assert len(alerts(client)) == 2
+    assert state(client)['full_state'] == 'verified'
+    assert client.put(endpoint, headers=HEADERS, json={'state': 'paused'}).status_code == 200
+    message(client, '复试通知，明天参加', event_id='paused')
+    assert client.put(endpoint, headers=HEADERS, json={'state': 'active'}).status_code == 200
+    assert len(alerts(client)) == 2
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, accounts, 'qq-rules-other@example.com')
+    assert not client.get(CONNECT, headers=HEADERS).json()['requests']
+    assert state(client)['full_state'] == 'awaiting_event'
+    assert client.put(endpoint + '/rules', headers=HEADERS, json={'mode': 'custom', 'includes': ['面试']}).status_code == 409
+    client.post(request_url, headers=HEADERS, json={'number': number})
+    assert message(client, challenge(client, endpoint)).status_code == 200
+    assert client.put(endpoint + '/rules', headers=HEADERS, json={
+        'mode': 'custom', 'includes': ['讲座'], 'excludes': ['广告'], 'targets': ['计算机学院'],
+    }).status_code == 200
+    message(client, '计算机学院讲座通知', event_id='special')
+    message(client, '计算机学院讲座广告', event_id='excluded')
+    message(client, '软件学院讲座通知', event_id='later')
+    assert [row['target_match'] for row in alerts(client)] == ['计算机学院', '']
+    from baoyan.modules.message_sources.inbox import database
+    with database(client.app.state.message_path) as db:
+        stored = {r[0] for r in db.execute('SELECT event FROM alerts WHERE owner=?', (current['id'],))}
+    assert stored == {'notice', 'full'}
+    client.put(endpoint, headers=HEADERS, json={'state': 'unbound'})
+    assert message(client, issued).status_code == 200
+    assert state(client)['state'] == 'unbound'
+    assert not client.get(CONNECT, headers=HEADERS).json()['requests']
+
+
+def test_default_requires_actionable_evidence_and_custom_terms_take_precedence():
+    from baoyan.modules.message_sources.qq_subscriptions import matches
+    default = {'mode': 'default', 'includes': [], 'excludes': [], 'targets': []}
+    for chat in ['我今天已经报名啦，哈哈', '报名好麻烦', '请问复试几号开始？', '这材料好难']:
+        assert not matches(default, chat)
+    for notice in ['报名时间调整至周三', '材料须于明天上传', '复试名单已公布', '请尽快报名']:
+        assert matches(default, notice)
+    custom = {**default, 'mode': 'custom', 'includes': ['报名'], 'excludes': ['广告']}
+    assert matches(custom, '报名好麻烦') and matches(custom, '请问如何报名？')
+    assert not matches(custom, '报名广告')
+
+
+def test_second_verified_group_keeps_first_group_rules_and_pause_state(web, monkeypatch):
+    client, *_ = web
+    first = configure(monkeypatch)
+    second = CONNECT + '/' + bindings.group_code(OTHER_GROUP)
+    mapping = {'111110': GROUP, '222220': OTHER_GROUP}
+    monkeypatch.setenv('BAOYAN_QQ_VERIFIED_GROUP_NUMBERS', json.dumps(mapping))
+    for number, group in mapping.items():
+        client.post(BASE + '/qq/group-requests', headers=HEADERS, json={'number': number}).raise_for_status()
+        url = BASE + '/qq/group-requests/' + number + '/challenge'
+        issued = client.post(url, headers=HEADERS).json()['command']
+        message(client, issued, group=group)
+        if group == GROUP:
+            client.put(first + '/rules', headers=HEADERS, json={'mode': 'custom', 'includes': ['英语']}).raise_for_status()
+            client.put(first, headers=HEADERS, json={'state': 'paused'}).raise_for_status()
+    active, other = client.get(CONNECT, headers=HEADERS).json()['groups']
+    assert active['state'] == 'paused' and active['rules']['includes'] == ['英语']
+    assert other['state'] == 'active' and other['rules']['mode'] == 'default'
+    message(client, '英语复试通知', group=GROUP, event_id='one')
+    message(client, '复试名单公布', group=OTHER_GROUP, event_id='two')
+    assert [row['event'] for row in alerts(client)] == ['two']
+    client.put(second, headers=HEADERS, json={'state': 'unbound'}).raise_for_status()
+    assert len(client.get(CONNECT, headers=HEADERS).json()['requests']) == 1
+    client.put(first, headers=HEADERS, json={'state': 'active'}).raise_for_status()
+    message(client, '英语复试通知', group=GROUP, event_id='three')
+    assert [row['event'] for row in alerts(client)] == ['three']

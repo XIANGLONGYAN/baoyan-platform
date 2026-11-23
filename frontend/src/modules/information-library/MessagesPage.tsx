@@ -141,6 +141,7 @@ export default function MessagesPage() {
     path: string;
     sourceUrl?: string;
     provenance?: components['schemas']['Alert']['provenance'];
+    priority?: boolean;
     label: string;
   };
   const rows: FeedRow[] = [
@@ -156,7 +157,8 @@ export default function MessagesPage() {
         : row.created.replace(' ', 'T') + 'Z',
       read: !!row.read_at,
       path: '',
-      label: row.source === 'wechat' ? '微信转入' : 'QQ 获准群消息',
+      priority: !!row.target_match && !row.read_at,
+      label: row.source === 'wechat' ? '微信转入' : row.target_match ? '目标院校 · ' + row.target_match : 'QQ 获准群消息',
     })),
     ...(following.data?.items || []).map((row) => ({
       kind: 'following' as const,
@@ -183,7 +185,7 @@ export default function MessagesPage() {
       (row) =>
         (filter === 'all' || row.kind === filter) && (!unread || !row.read),
     )
-    .sort((a, b) => b.at.localeCompare(a.at));
+    .sort((a: FeedRow, b: FeedRow) => Number(!!b.priority) - Number(!!a.priority) || b.at.localeCompare(a.at));
   const failure =
     sources.isError || alerts.isError || following.isError || platform.isError;
   return (
