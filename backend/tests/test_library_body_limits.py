@@ -129,3 +129,29 @@ def test_library_text_byte_exception_is_limited_to_two_routes(web, streamed):
             ).status_code
             == 413
         )
+
+@pytest.mark.parametrize("streamed", [False, True])
+def test_maximum_batch_move_and_rollback(web, streamed):
+    from baoyan.web import LIBRARY_MOVE_BODY_BYTES
+
+    client = web[0]
+    store = client.app.state.information_library
+    owner = web[-1]["id"]
+    folder = client.post(BASE + "/folders", headers=HEADERS, json={"name": "batch"}).json()["id"]
+    ids = [str(uuid4()) for _ in range(2000)]
+    with store.db() as db:
+        db.executemany(
+            "INSERT INTO information_items VALUES(?, ?, ?, 'wechat', '{}', 1, 1, '[]', '', '', '', '')",
+            [(identifier, owner, identifier) for identifier in ids],
+        )
+
+    def move(batch, destination):
+        return send(client, "POST", "/move", json.dumps({"ids": batch, "folder_id": destination}).encode(), streamed)
+
+    assert move(ids, folder).status_code == 204
+    assert move(ids + [str(uuid4())], None).status_code == 422
+    assert move(ids[:-1] + [str(uuid4())], None).status_code == 409
+    with store.db() as db:
+        assert {r[0] for r in db.execute("SELECT item_id FROM library_placements WHERE folder_id=?", (folder,))} == set(ids)
+    assert send(client, "POST", "/move", b" " * (LIBRARY_MOVE_BODY_BYTES + 1), streamed).status_code == 413
+    assert send(client, "PATCH", "/move", b" " * (MAX_BODY_BYTES + 1), streamed).status_code == 413
