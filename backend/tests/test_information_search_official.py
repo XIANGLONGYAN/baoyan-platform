@@ -368,7 +368,8 @@ def test_notice_search_matches_tuimian_abbreviation_without_dropping_constraints
         r = client.post(URL,json={'query':query,'sources':['official'],'official_notices_only':True})
         assert [s['url'] for s in r.json()['blocks'][0]['sources']] == ([url] if wanted else []), query
 
-def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(monkeypatch):
+@pytest.mark.parametrize('prefix, wrapped', [([],False), (['附件1'],False), (['天津大学'],False), (['附件1','天津大学'],True)])
+def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(monkeypatch,prefix,wrapped):
     from io import BytesIO
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.cidfonts import UnicodeCIDFont
@@ -382,9 +383,11 @@ def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(mo
         raw = BytesIO()
         page = Canvas(raw)
         page.setFont('STSong-Light', 18)
-        page.drawString(50, 750, heading)
+        lines = ['天津大学夏令营', '报名通知'] if wrapped and name == 'details.pdf' else [heading]
+        for index, line in enumerate(prefix + lines):
+            page.drawString(50, 790 - 28 * index, line)
         page.setFont('STSong-Light', 11)
-        page.drawString(50, 680, '正文引用天津大学夏令营报名通知，请留意相关材料要求。' * 3)
+        page.drawString(50, 610, '正文引用天津大学夏令营报名通知，请留意相关材料要求。' * 3)
         page.save()
         documents[ROOT + '/' + name] = raw.getvalue()
     async def search(self, query):
