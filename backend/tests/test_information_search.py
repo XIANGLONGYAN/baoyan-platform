@@ -358,3 +358,25 @@ def test_source_choices_intersect_with_hard_routing_and_keep_bare_url_intact(mon
         assert client.post(URL, json={'query':'招生', 'sources':invalid_sources}).status_code == 422
     assert client.post(URL, json={'query':'招生', 'sources':['official']}).status_code == 200
     assert calls[-1] == ('account', '招生')
+
+
+def test_notice_only_route_preserves_topic_and_separates_no_match_from_unavailable(monkeypatch):
+    from baoyan.modules.information_search import official
+    from baoyan.web_sources import WebError
+
+    async def search(owner, query, *, notices_only):
+        assert owner == 'account' and notices_only
+        if query == '奖学金':
+            return [result('official', 'https://cs.tju.edu.cn/1.html', '评选结果',
+                           title='研究生奖学金公示')]
+        if query == '不可用':
+            raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
+        return []
+
+    monkeypatch.setattr(official, 'search_official', search)
+    client = workbench(unexpected_source)
+    for query, expected in [('奖学金', 'evidence'), ('其他关键词', 'no_evidence'), ('不可用', 'source_blocked')]:
+        response = client.post(URL, json={'query': query, 'sources': ['official'], 'official_notices_only': True})
+        assert response.status_code == 200
+        assert response.json()['blocks'][0]['status'] == expected
+    assert client.post(URL, json={'query': '奖学金', 'sources': ['wechat'], 'official_notices_only': True}).status_code == 422

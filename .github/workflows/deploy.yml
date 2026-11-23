@@ -86,6 +86,19 @@ jobs:
           name: research-form-${{ github.sha }}
           path: var/research-form-proof
           if-no-files-found: error
+      - name: Verify the announcement page in desktop and narrow Chromium
+        id: notice_page
+        shell: bash
+        run: |
+          mkdir -p var/notice-page-proof
+          backend/.venv/bin/python frontend/tests/notice_page_browser.py 2>&1 | tee var/notice-page-proof/run.log
+      - name: Preserve announcement page browser evidence
+        if: ${{ !cancelled() && (steps.notice_page.outcome == 'success' || steps.notice_page.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notice-page-${{ github.sha }}
+          path: var/notice-page-proof
+          if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
       - name: Package this commit

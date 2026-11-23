@@ -237,3 +237,213 @@ async def test_department_notice_uses_cms_issuer_and_actual_admission_year(monke
     assert [item['url'] for item in results] == [url]
     assert await official.search_official('owner', f'示例大学信息学院 2026 夏令营 {url}') == []
     assert await official.search_official('owner', f'另一大学信息学院 2021 夏令营 {url}') == []
+
+
+@pytest.mark.asyncio
+async def test_notice_keyword_reaches_official_search_and_excludes_other_genres(monkeypatch):
+    titles = ['研究生奖学金公示', '研究生夏令营报名通知', '教师主页']
+    hits = [{'url': f'{ROOT}/{i}.html', 'title': title} for i, title in enumerate(titles)]
+
+    async def browser(url):
+        index = int(url.rsplit('/', 1)[1].split('.')[0])
+        text = ['奖学金评选结果如下，本次评选已经完成，请相关同学查看获奖名单。',
+                '本次夏令营面向全国高校学生开放申请，请有意申请的同学按时提交资料。',
+                '教师研究方向包括社会经济和管理，负责研究生奖学金评审工作。'][index]
+        return {'url': url, 'title': titles[index], 'text': text}
+
+    setup_search(monkeypatch, hits, browser)
+    result = await official.search_official('owner', '奖学金', notices_only=True)
+    assert [row['title'] for row in result] == titles[:1]
+    assert '评选结果' in result[0]['excerpt']
+    assert not await official.search_official('owner', '交流资助', notices_only=True)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('heading', ['学术交流大会召开', ''])
+async def test_notice_search_does_not_classify_site_suffix_as_article_heading(monkeypatch, heading):
+    title = '学术交流大会召开 - 学院通知公告'
+    async def browser(url):
+        return {'url': url, 'title': title, 'article_heading': heading,
+                'text': '今年学术交流大会顺利召开，来自全国的学者共同参与了交流。'}
+    setup_search(monkeypatch, [{'url': ROOT + '/article.html', 'title': title}], browser)
+    assert not await official.search_official('owner', '学术交流', notices_only=True)
+
+@pytest.mark.asyncio
+async def test_verified_cms_department_suffix_survives_notice_title_cleanup(monkeypatch):
+    hits = [{'url': ROOT + f'/{unit}.html', 'title': '2026年夏令营通知'} for unit in ('software', 'other')]
+    async def browser(url):
+        unit = '软件学院' if '/software.' in url else '化学学院'
+        return {'url':url, 'title':'2026年夏令营通知-天津大学' + unit + ' - 通知公告',
+                'text':'本院将举办暑期夏令营，欢迎同学报名参加，本次活动的材料要求如下。'}
+    setup_search(monkeypatch, hits, browser)
+    rows = await official.search_official('owner', '天津大学软件学院夏令营', notices_only=True)
+    assert [(r['url'],r['title']) for r in rows] == [(hits[0]['url'], '2026年夏令营通知')]
+
+def test_notice_api_department_and_leading_verbs_share_results(monkeypatch):
+    from test_information_search import URL, workbench
+    expected = ROOT + '/software.html'
+    wrong = ROOT + '/chem.html'
+    async def browser(url):
+        unit = '软件学院' if url == expected else '化学学院'
+        return {'url': url, 'title': '2026年夏令营通知-天津大学' + unit,
+                'text': '本院将举办暑期夏令营，欢迎同学报名参加，本次活动的材料要求如下。'}
+    setup_search(monkeypatch, [{'url':url, 'title':'夏令营通知'} for url in (wrong, expected)], browser)
+    client = workbench(None)
+    for scope in ('软件学院', '天津大学软件学院', '天津大学的软件学院', '天津大学下设的软件学院'):
+        for prefix in ('', '查', '请帮我查一下', '查询 '):
+            response = client.post(URL, json={'query':prefix + scope + '夏令营',
+                                              'sources':['official'], 'official_notices_only':True})
+            assert response.status_code == 200
+            sources = response.json()['blocks'][0]['sources']
+            assert [item['url'] for item in sources] == [expected]
+
+    missing = client.post(URL, json={'query':'天津大学的软件学院夏令营 奖学金',
+                                      'sources':['official'], 'official_notices_only':True})
+    assert missing.json()['blocks'][0]['sources'] == []
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('heading', ['通知公告', '研究生院'])
+async def test_generic_site_heading_keeps_article_title_with_internal_dashes(monkeypatch, heading):
+    async def browser(url):
+        return {'url':url, 'title':'暑期夏令营—报名安排通知 - 天津大学研究生院 - 通知公告',
+                'article_heading':heading, 'text':'申请材料和日期如下，本院欢迎同学报名参加暑期活动，具体报名安排见附件。'}
+    setup_search(monkeypatch,[{'url':ROOT+'/x.html','title':'夏令营通知'}],browser)
+    rows = await official.search_official('owner', '夏令营', notices_only=True)
+    assert [r['title'] for r in rows] == ['暑期夏令营—报名安排通知']
+
+@pytest.mark.parametrize(('term','heading'), [
+    ('推荐免试','2027年接收推荐免试研究生工作办法'),
+    ('招收','2027年招收优秀研究生工作办法'),
+    ('免试','2027年接收免试攻读研究生工作办法'),
+])
+def test_admission_genre_and_stacked_publisher_labels_at_api(monkeypatch, term, heading):
+    from test_information_search import URL, workbench
+    rows = {'right':(heading,'天津大学软件学院'), 'dept':(heading,'天津大学化学学院'),
+            'wrong-school':(heading,'南开大学软件学院'), 'news':(term+'工作会议顺利召开','天津大学软件学院')}
+    async def browser(url):
+        article, publisher = rows[url.rsplit('/',1)[1].split('.')[0]]
+        return {'url':url,'title':article+' - '+publisher+' - 通知公告',
+                'text':'本院申请材料与具体安排详见附件，请按要求填写材料并提交申请。'}
+    setup_search(monkeypatch, [{'url':ROOT+'/'+key+'.html','title':title+' - '+publisher}
+                              for key,(title,publisher) in rows.items() if key != 'news'],browser)
+    client = workbench(None)
+    def results():
+        r = client.post(URL,json={'query':'天津大学的软件学院'+term,'sources':['official'],'official_notices_only':True})
+        assert r.status_code == 200
+        return [(s['title'],s['url']) for s in r.json()['blocks'][0]['sources']]
+    assert results() == [(heading, ROOT+'/right.html')]
+    setup_search(monkeypatch,[{'url':ROOT+'/news.html','title':rows['news'][0]}],browser)
+    assert results() == []
+
+def test_admissions_meeting_notice_and_meeting_coverage_have_distinct_results(monkeypatch):
+    from test_information_search import URL, workbench
+    titles = ['学院召开2027年研究生招生工作会议','学院举行研究生招生宣传活动','关于召开研究生招生工作会议的通知']
+    pages = {ROOT+f'/meeting{i}.html':title for i,title in enumerate(titles)}
+    async def browser(url):
+        return {'url':url,'title':pages[url],'text':'我院研究生招生工作涉及各相关部门，请参阅本院公开发布的详细安排。'}
+    setup_search(monkeypatch,[{'title':title,'url':url} for url,title in pages.items()],browser)
+    r = workbench(None).post(URL,json={'query':'招生','sources':['official'],'official_notices_only':True})
+    assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [(ROOT+'/meeting2.html',titles[2])]
+
+@pytest.mark.parametrize('closing', ['即将结束','将于6月20日结束'])
+def test_pending_registration_deadline_is_not_a_past_event_report(monkeypatch, closing):
+    from test_information_search import URL, workbench
+    titles = ['2026年暑期夏令营报名'+closing,'2026年暑期夏令营圆满落幕']
+    async def browser(url):
+        return {'url':url,'title':titles[int(url[-6])],
+                'text':'夏令营申请材料请在2026年9月1日17时前提交，具体时间以报名系统为准。'}
+    setup_search(monkeypatch,[{'title':t,'url':ROOT+f'/{i}.html'} for i,t in enumerate(titles)],browser)
+    r = workbench(None).post(URL,json={'query':'夏令营','sources':['official'],'official_notices_only':True})
+    assert [s['url'] for s in r.json()['blocks'][0]['sources']] == [ROOT+'/0.html']
+
+def test_notice_search_matches_tuimian_abbreviation_without_dropping_constraints(monkeypatch):
+    from test_information_search import URL, workbench
+    title = '2026年接收推荐免试研究生报名通知'
+    url = ROOT + '/recommended.html'
+    async def browser(target):
+        return {'url':target, 'title':title, 'text':'本院面向全国接收推荐免试研究生，申请人请准备申请材料并在规定时间完成报名。'}
+    setup_search(monkeypatch,[{'title':title,'url':url}],browser)
+    client = workbench(None)
+    for query, wanted in [('推荐免试',True),('推免',True),('预推免',False),('推免 奖学金',False)]:
+        r = client.post(URL,json={'query':query,'sources':['official'],'official_notices_only':True})
+        assert [s['url'] for s in r.json()['blocks'][0]['sources']] == ([url] if wanted else []), query
+
+@pytest.mark.parametrize('prefix, wrapped', [([],False), (['附件1'],False), (['天津大学'],False), (['附件1','天津大学'],True)])
+def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(monkeypatch,prefix,wrapped):
+    from io import BytesIO
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+    from reportlab.pdfgen.canvas import Canvas
+    from baoyan.modules.official_notices import reader
+    from test_information_search import URL, workbench
+
+    documents = {}
+    pdfmetrics.registerFont(UnicodeCIDFont('STSong-Light'))
+    for name, heading in [('details.pdf','天津大学夏令营报名通知'), ('35abcd.pdf','天津大学工作交流纪要')]:
+        raw = BytesIO()
+        page = Canvas(raw)
+        page.setFont('STSong-Light', 18)
+        lines = ['天津大学夏令营', '报名通知'] if wrapped and name == 'details.pdf' else [heading]
+        for index, line in enumerate(prefix + lines):
+            page.drawString(50, 790 - 28 * index, line)
+        page.setFont('STSong-Light', 11)
+        page.drawString(50, 610, '正文引用天津大学夏令营报名通知，请留意相关材料要求。' * 3)
+        page.save()
+        documents[ROOT + '/' + name] = raw.getvalue()
+    async def search(self, query):
+        return [{'url':url, 'title':'天津大学夏令营报名通知'} for url in documents]
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: object())
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(reader, 'download', lambda url, domains:(url,'application/pdf',documents[url]))
+    r = workbench(None).post(URL,json={'query':'天津大学夏令营','sources':['official'],'official_notices_only':True})
+    assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [
+        (ROOT+'/details.pdf','天津大学夏令营报名通知')]
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('site_label',['通知公告','通知公示','公告','新闻通告','面向学生的通知'])
+async def test_section_is_only_a_hint_and_discovered_details_share_the_page_budget(monkeypatch,site_label):
+    section = ROOT + '/tzgg/18.htm'
+    wrong = ROOT + '/news/other.html'
+    matching = ROOT + '/news/current.html'
+    seen = []
+    async def browser(url):
+        seen.append(url)
+        if url == section:
+            return {'url':url,'title':site_label+'-天津大学软件学院（新）','article_heading':site_label,
+                    'text':'研究生招生有关公告，请查看下列文章。' * 5,
+                    'links':[{'url':'https://elsewhere.edu.cn/x.html','label':'夏令营报名通知'},
+                             {'url':wrong,'label':'夏令营报名通知'}, {'url':matching,'label':'夏令营报名通知'}]}
+        unit = '化学学院' if url == wrong else '软件学院'
+        return {'url':url,'title':'夏令营报名通知-天津大学'+unit,
+                'text':'本院夏令营报名相关材料要求与日程安排如下，请报名学生核对。'}
+    setup_search(monkeypatch,[{'url':section,'title':'通知公告-天津大学软件学院（新）'}],browser)
+    rows = await official.search_official('local','天津大学软件学院',notices_only=True)
+    assert seen == [section,wrong,matching]
+    assert [row['url'] for row in rows] == [matching]
+
+@pytest.mark.parametrize('fast_first', [True,False])
+def test_notice_api_returns_completed_pages_when_remaining_time_runs_out(monkeypatch, fast_first):
+    import asyncio
+    from test_information_search import URL, workbench
+    hits = [{'title':'夏令营报名通知','url':ROOT+f'/{i}.html'} for i in range(3)]
+    attempts = []
+    async def read(url):
+        attempts.append(url)
+        if fast_first and url == hits[0]['url']:
+            return {'url':url,'title':'夏令营报名通知','text':'夏令营报名时间及申请材料要求如下。' * 4}, 'browser'
+        await asyncio.sleep(1)
+        raise AssertionError('test candidate should have been cancelled')
+    # Compress the actual upstream source timeout and the adapter's budgets together.
+    wait = asyncio.wait_for
+    async def compressed(coroutine, timeout):
+        return await wait(coroutine, 0.25 if timeout == 48 else timeout)
+    setup_search(monkeypatch, hits, None)
+    monkeypatch.setattr(asyncio, 'wait_for', compressed)
+    monkeypatch.setattr(official, 'NOTICE_TOTAL_SECONDS', 0.12, raising=False)
+    monkeypatch.setattr(official, 'NOTICE_PAGE_SECONDS', 0.08, raising=False)
+    monkeypatch.setattr(official, 'read_candidate', read)
+    r = workbench(None).post(URL,json={'query':'夏令营','sources':['official'],'official_notices_only':True})
+    block = r.json()['blocks'][0]
+    assert block['status'] == ('evidence' if fast_first else 'source_blocked')
+    assert [s['url'] for s in block['sources']] == ([hits[0]['url']] if fast_first else [])
+    assert len(attempts) == (3 if fast_first else 2)

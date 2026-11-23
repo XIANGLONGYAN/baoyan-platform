@@ -4,11 +4,15 @@ import re
 from urllib.parse import urlsplit
 
 from baoyan.modules.official_notices.discovery import SECTION, inspect_text, pdf_target
+from baoyan.modules.official_notices.service import CUE
 from baoyan.modules.official_notices.reader import direct_read
 from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
 
 DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
+# The source router allows 48s. Leave time for cancellation, filtering and serialization.
+NOTICE_TOTAL_SECONDS = 40
+NOTICE_PAGE_SECONDS = 18
 URL_PATTERN = re.compile(r'https?://[^\s<>"\'，。！？；、]+', re.I)
 INSTITUTION = re.compile(r'[\u3400-\u9fff]{2,24}?(?:大学(?!生)|理工学院|研究院|研究所)')
 DEPARTMENT = re.compile(r'[\u3400-\u9fff]{2,22}?(?:学院|学部|学系)')
@@ -40,11 +44,16 @@ SCHOOL_DOMAINS = {
 def query_scope(query, *, explicit=False):
     cleaned = LEADING.sub('', query.strip()).strip()
     school = INSTITUTION.search(cleaned)
+    remaining = cleaned
     if school:
         query_after_school = re.sub(r'^(?:的|下设的)\s*', '', cleaned[school.end():].strip())
         department = DEPARTMENT.match(query_after_school)
+        tail = query_after_school[department.end():] if department else cleaned[school.end():]
+        remaining = cleaned[:school.start()] + ' ' + tail
     else:
         department = DEPARTMENT.match(cleaned)
+        if department:
+            remaining = cleaned[department.end():]
     topic_patterns = [pattern for cue, pattern in TOPICS if re.search(cue, query)]
     if not topic_patterns and explicit:
         topic_patterns = [r'.']
@@ -53,7 +62,7 @@ def query_scope(query, *, explicit=False):
     return (
         school.group() if school else '',
         department.group() if department else '',
-        re.compile('|'.join(topic_patterns)),
+        re.compile('|'.join(topic_patterns)), remaining,
     )
 
 
@@ -65,6 +74,51 @@ def portal(url, title):
         or bool(LIST_PATH.search(path))
         or bool(INDEX_PATH.search(path) and SECTION.fullmatch(heading))
     )
+
+
+def section_heading(title):
+    # The CMS may append a publisher or a site-version label to the section name.
+    heading = re.split(r'[-|｜—]', title, maxsplit=1)[0].strip()
+    return bool(re.fullmatch(
+        r'(?:(?:面向学生的|培养|招生|学院|学生|教务|新闻|研究生|本科生|重要|最新)?'
+        r'(?:通知|通告|公告|公示){1,2}(?:栏目|列表|栏)?|招生信息)', heading
+    ))
+
+
+async def read_notice_candidates(urls, topic, deadline):
+    pending = list(urls)
+    attempted = set()
+    pages = []
+    while pending and len(attempted) < MAX_PAGES:
+        url = pending.pop(0)
+        if url in attempted:
+            continue
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining <= 0:
+            pages.append(WebError('OFFICIAL_READ_TIMEOUT'))
+            break
+        attempted.add(url)
+        try:
+            page, method = await asyncio.wait_for(read_candidate(url), min(remaining, NOTICE_PAGE_SECONDS))
+        except TimeoutError:
+            pages.append(WebError('OFFICIAL_READ_TIMEOUT'))
+            continue
+        except WebError as error:
+            pages.append(error)
+            continue
+        discovery = page.get('_discovery') or {}
+        heading = page.get('article_heading') or ''
+        if (discovery.get('kind') in ('home', 'section') or
+                (section_heading(page['title']) and (not heading or is_site_label(heading, page.get('site_name')) or section_heading(heading)))):
+            links = [(link['label'], official_url(link['url'], DOMAINS)) for link in
+                     (page.get('links') or discovery.get('links', []))]
+            observed = [href for label, href in sorted(links, key=lambda pair: not bool(topic.search(pair[0])))
+                        if href and urlsplit(href).netloc == urlsplit(page['url']).netloc
+                        and NOTICE_TITLE.search(label) and not section_heading(label) and not portal(href, label)]
+            pending[:0] = list(dict.fromkeys(observed))
+            continue
+        pages.append((page, method))
+    return pages
 
 
 def competing_school(title, school):
@@ -80,6 +134,22 @@ def institution_domain(url):
     return '.'.join((urlsplit(url).hostname or '').lower().split('.')[-3:])
 
 
+def is_site_label(value, site_name):
+    return (value == site_name or value in {'通知公告', '研究生院', '官网', '新闻中心', '招生网'}
+            or re.fullmatch(r'[㐀-鿿]{1,40}(?:大学|学院|学部|系|研究生院|研究院|研究所|官网|通知公告|新闻中心|招生网)', value))
+
+
+def split_site_labels(title, site_name):
+    labels = []
+    for match in reversed(list(re.finditer(r'\s*[-|｜—]+\s*([^-|｜—]+)', title))):
+        label = match[1].strip()
+        if not is_site_label(label, site_name):
+            break
+        labels.append(label)
+        title = title[:match.start()].strip()
+    return title, labels
+
+
 def school_owns_page(page, school):
     if not school:
         return True
@@ -93,10 +163,8 @@ def school_owns_page(page, school):
     if any(label.startswith(school) for label in re.split(r'[|｜·—]', site_name)):
         return True
     # University CMS templates often put the issuing unit after the article title.
-    suffix = re.split(r'[-|｜—]+', page.get('site_title', ''))[-1].strip()
-    if suffix != page.get('site_title', '').strip() and re.fullmatch(
-        re.escape(school) + r'(?:[\u3400-\u9fff]{1,24}(?:学院|学部|系|研究院|研究生院))?', suffix
-    ):
+    if any(re.fullmatch(re.escape(school) + r'(?:[㐀-鿿]{1,24}(?:学院|学部|系|研究院|研究生院))?', label)
+           for label in page.get('site_labels', ())):
         return True
     # A footer or header counts only when it identifies its issuing institution.
     # A reference in article text or a school listed among partner links does not.
@@ -111,6 +179,10 @@ def department_owns_page(page, department, school):
     titled_department = DEPARTMENT.search(re.sub(r'\s+', '', title))
     if titled_department:
         return department in titled_department.group()
+    for label in page.get('site_labels', ()):
+        prefix = label.removesuffix(department)
+        if label.endswith(department) and (prefix == school or (not school and INSTITUTION.fullmatch(prefix))):
+            return True
     name = re.escape(department)
     site_name = re.sub(r'\s+', '', page.get('site_name') or '')
     if department in site_name:
@@ -129,7 +201,7 @@ def department_owns_page(page, department, school):
     )
 
 
-def excerpt_from(page, school, department, topic):
+def excerpt_from(page, school, department, topic, *, allow_title_evidence=False):
     title, text = page['title'], page['text']
     if competing_school(title, school) or REPOST.match(text.lstrip('【[\t\n ')) or not school_owns_page(page, school):
         return ''
@@ -146,7 +218,9 @@ def excerpt_from(page, school, department, topic):
         concrete = bool(DETAIL_TERMS.search(part))
         if relevant or (concrete and topic.search(title)):
             candidates.append((relevant + 2 * concrete, part))
-    return max(candidates, key=lambda candidate: candidate[0])[1][:260] if candidates else ''
+    if candidates:
+        return max(candidates, key=lambda candidate: candidate[0])[1][:260]
+    return text.strip()[:260] if allow_title_evidence and topic.search(title) else ''
 
 
 async def read_candidate(url):
@@ -180,12 +254,30 @@ async def read_candidate(url):
         raise WebError('OFFICIAL_CONNECTION_FAILED') from error
 
 
-async def search_official(owner, query):
+NOTICE_TITLE = re.compile(
+    r'通知|公告|通告|招生简章|报名|公示|拟录取|遴选|工作安排|实施办法'
+    + rf'|(?:{CUE}|复试).*?(?:办法|简章|细则|安排|方案|指南|须知|章程|名单|要求|流程|计划)'
+)
+NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落幕|结束)(?:会议|大会|仪式|活动)?$')
+PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
+
+
+async def search_official(owner, query, *, notices_only=False):
     """Share public search while retaining the owner-bound adapter interface."""
+    deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
     explicit_urls = URL_PATTERN.findall(query)
     question = URL_PATTERN.sub(' ', query)
-    school, department, topic = query_scope(question, explicit=bool(explicit_urls))
+    school, department, topic, remaining = query_scope(question, explicit=bool(explicit_urls))
     requested_years = set(YEAR.findall(question))
+    notice_terms = []
+    if notices_only:
+        remaining = YEAR.sub(' ', remaining)
+        remaining = re.sub(r'官方公告|通知公告|公告|通知|(?<=\s)年', ' ', remaining)
+        for term in re.findall(r'[^\s，、,]+', remaining):
+            # Preserve literal context, especially the distinct pre-admission stage.
+            pattern = re.sub(r'(?<!预)(?:推荐免试|推免)', '(?:推荐免试|推免)', re.escape(term))
+            notice_terms.append(re.compile(pattern))
+        topic = re.compile('|'.join(term.pattern for term in notice_terms)) if notice_terms else NOTICE_TITLE
     if explicit_urls:
         hits = [
             {'url': url.rstrip('.,!?;)]}'), 'title': ''}
@@ -194,24 +286,33 @@ async def search_official(owner, query):
     else:
         web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
         try:
-            hits = await asyncio.wait_for(web.search(query[:128]), timeout=14)
+            hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
         except TimeoutError as error:
             raise WebError('OFFICIAL_SEARCH_TIMEOUT') from error
     candidates = {}
     for hit in hits:
         url = official_url(hit['url'], DOMAINS)
         title = hit['title']
-        if not url or (not explicit_urls and portal(url, title)) or competing_school(title, school):
+        if not url or (not explicit_urls and portal(url, title) and not (notices_only and section_heading(title))) or competing_school(title, school):
             continue
         if school in SCHOOL_DOMAINS and institution_domain(url) != SCHOOL_DOMAINS[school]:
             continue
         score = 2 * bool(topic.search(title)) + 2 * bool(requested_years.intersection(YEAR.findall(title)))
         score += sum(bool(name and name in title) for name in (school, department))
+        if notices_only:
+            score += 5 * bool(NOTICE_TITLE.search(title)) + sum(bool(term.search(title)) for term in notice_terms)
+            if section_heading(title):
+                score -= 12
+            if PROFILE_TITLE.search(title):
+                continue
         candidates.setdefault(url, score)
     selected = sorted(candidates, key=candidates.get, reverse=True)[:MAX_PAGES]
     if explicit_urls and not selected:
         raise WebError('OFFICIAL_URL_REQUIRED')
-    pages = await asyncio.gather(*(read_candidate(url) for url in selected), return_exceptions=True)
+    if notices_only:
+        pages = await read_notice_candidates(selected, topic, deadline)
+    else:
+        pages = await asyncio.gather(*(read_candidate(url) for url in selected), return_exceptions=True)
     results = []
     seen = set()
     blocked = False
@@ -224,7 +325,11 @@ async def search_official(owner, query):
         page, method = item
         site_title, text = page['title'], page['text']
         title = page.get('article_heading') or site_title
-        if (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
+        cleaned_title, site_labels = split_site_labels(site_title, page.get('site_name'))
+        if notices_only:
+            if not page.get('article_heading') or is_site_label(title, page.get('site_name')):
+                title = cleaned_title
+        elif (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
         if requested_years:
             article_years = set(YEAR.findall(title)) or set(YEAR.findall(text[:1200]))
@@ -239,7 +344,15 @@ async def search_official(owner, query):
         kind = (page.get('_discovery') or inspect_text(url, title, text)).get('kind')
         if kind in ('home', 'section'):
             continue
-        excerpt = excerpt_from({**page, 'title': title, 'site_title': site_title, 'text': text}, school, department, topic)
+        if notices_only:
+            if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title) or (NEWS_TITLE.search(title) and not re.search(r'报名(?:即将|即刻|即日|将于[0-9一二三四五六七八九十年月日号时分点：:./ -]{0,30})?结束$', title)):
+                continue
+            if not all(term.search(title) or term.search(text) for term in notice_terms):
+                continue
+        excerpt = excerpt_from(
+            {**page, 'title': title, 'site_labels': site_labels, 'text': text},
+            school, department, topic, allow_title_evidence=notices_only,
+        )
         if excerpt:
             seen.add(url)
             results.append({
