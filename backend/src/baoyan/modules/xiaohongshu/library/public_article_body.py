@@ -1,11 +1,11 @@
 """Extract a complete public article from static or browser-rendered HTML."""
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from baoyan.modules.message_sources.wechat import article_url
 from baoyan.modules.message_sources.wechat_search import article_key
-from baoyan.modules.official_notices.reader import download
+from baoyan.modules.official_notices import reader
 from baoyan.web_sources import WebError
 
 
@@ -38,12 +38,16 @@ def _answer(soup, question_id, answer_id):
             pass
         for meta in card.select('meta[itemprop="url"], link[itemprop="url"]'):
             url = meta.get('content') or meta.get('href') or ''
-            match = ANSWER.fullmatch(urlsplit(url).path)
-            if match:
-                if match[1] != question_id:
-                    ids.add('different-question')
-                ids.add(match[2])
+            if url:
+                target = f'https://www.zhihu.com/question/{question_id}/answer/{answer_id}'
+                try:
+                    marker = _target('zhihu', urljoin(target, url))
+                except ValueError:
+                    marker = None
+                ids.add(answer_id if marker == ('answer', question_id, answer_id) else None)
         if ids == {answer_id}:
+            for nested in card.select('.AnswerItem, [itemtype$="/Answer"]'):
+                nested.decompose()
             return card
 
 
@@ -108,7 +112,7 @@ def download_public_article(kind, url):
     if not wanted:
         raise WebError('PUBLIC_ARTICLE_INVALID')
     options = {'max_bytes': 6 * 1024 * 1024} if kind == 'wechat' else {}
-    final_url, mime, content = download(url, DOMAINS[kind], **options)
+    final_url, mime, content = reader.download(url, DOMAINS[kind], **options)
     if _target(kind, final_url) != wanted or 'html' not in mime.lower():
         raise WebError('PUBLIC_ARTICLE_INVALID')
     return final_url, mime, content

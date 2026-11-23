@@ -29,7 +29,7 @@ def test_answer_bound_to_own_card_and_conflicting_metadata_rejected():
 
 def test_transport_encoding_and_foreign_redirect(monkeypatch):
     markup='<h1 id="activity-name">招生公告</h1><div id="js_content">请提交材料</div>'
-    monkeypatch.setattr('baoyan.modules.xiaohongshu.library.public_article_body.download',
+    monkeypatch.setattr('baoyan.modules.official_notices.reader.download',
                         lambda *_, **options:(WX,'text/html; charset=GBK',markup.encode('gbk')))
     assert read_public_article('wechat',WX)==('招生公告','请提交材料')
     assert parse_public_article('wechat',WX,'https://mp.weixin.qq.com/s/another',markup) is None

@@ -22,6 +22,7 @@ import {
   stageIndex,
 } from "./journey";
 import "./home.css";
+import DailyCheckinCard from '../modules/daily-checkin/DailyCheckinCard';
 
 async function allProjects() {
   const result: applications.Project[] = [];
@@ -379,6 +380,8 @@ export default function HomePage() {
             )}
           </section>
         </div>
+        <div className="home-side">
+        <DailyCheckinCard />
         <aside className="home-todos" aria-labelledby="todos-title">
           <div className="section-heading">
             <h2 id="todos-title">重要事项</h2>
@@ -455,6 +458,7 @@ export default function HomePage() {
               </p>
             )}
         </aside>
+        </div>
       </div>
     </div>
   );
