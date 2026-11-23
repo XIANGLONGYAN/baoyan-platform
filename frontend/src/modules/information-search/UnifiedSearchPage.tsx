@@ -35,7 +35,12 @@ function sourceDate(value: number | null | undefined) {
   return value && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
 }
 
-function SourceCard({ source }: { source: Source }) {
+function QQSourceBookmark({ url }: { url: string }) {
+  const match = /^\/research\/messages\?alert=([1-9]\d{0,18})#source-message$/.exec(url);
+  return match ? <MessageBookmark id={match[1]} /> : null;
+}
+
+function SourceCard({ source, savedId }: { source: Source; savedId?: string | null }) {
   const created = sourceDate(source.created_at);
   const edited = sourceDate(source.edited_at);
   return <div className="wechat-result">
@@ -43,8 +48,9 @@ function SourceCard({ source }: { source: Source }) {
       source.bucket && publisherGroup[source.bucket], source.publisher, readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
     <h4><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></h4>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
-    {source.platform==='qq' && /^\/research\/messages\?alert=(\d+)#source-message$/.test(source.url) && <MessageBookmark id={new URL(source.url,location.origin).searchParams.get('alert')!}/>}
-    {source.platform!=='qq' && <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
+    {savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
+      : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
+      : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
   </div>;
 }
@@ -74,6 +80,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
   const [progress,setProgress] = useState<Progress[]>([]);
   const [cached,setCached] = useState<components['schemas']['CachedSource'][]>([]);
   const [partial,setPartial] = useState<Result>({blocks:[]});
+  const savedBySource = new Map(cached.filter(hit=>hit.saved_item_id).map(hit=>[sourceKey(hit.source),hit.saved_item_id]));
   const [covered,setCovered] = useState<Platform[]>([]);
   const search = useMutation({
     mutationFn: async (body: Query) => {
@@ -81,7 +88,14 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       const plan = await request<components['schemas']['TopicPlan']>('/information-search/topic-plan',{
         method:'POST',body:JSON.stringify(body),
       });
-      setCached([...new Map(plan.cached.map(item=>[sourceKey(item.source),item])).values()]); setCovered(plan.covered);
+      const unique = new Map<string,components['schemas']['CachedSource']>();
+      for (const item of plan.cached) {
+        const key=sourceKey(item.source);
+        const previous=unique.get(key);
+        if (!previous || (!previous.saved_item_id && item.saved_item_id)) unique.set(key,item);
+      }
+      setCached([...unique.values()]);
+      setCovered(plan.covered);
       setProgress(plan.online.map(p=>({platform:p,status:'搜索中',seconds:plan.estimates[p]})));
       const settled = await Promise.allSettled(plan.online.map(async p=>{
         let status:Progress['status']='已完成';
@@ -148,7 +162,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       {progress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
     {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>!partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
-      <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source}/></article>)}</section>}
+      <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source} savedId={c.saved_item_id}/></article>)}</section>}
     {search.isError && <p role="alert">{search.error instanceof ApiError && search.error.code === 'INFORMATION_SEARCH_SOURCE_CONFLICT'
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped

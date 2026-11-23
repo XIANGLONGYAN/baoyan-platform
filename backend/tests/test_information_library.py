@@ -288,3 +288,12 @@ def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch)
         assert first['id']==second['id'] and second['note']=='保留笔记' and second['snapshot']['text']
         assert client.get(BASE+'/saved-link',headers=HEADERS,params={'url':link['url']}).json()['id']==first['id']
     assert client.get(BASE+'/items?folder='+folder,headers=HEADERS).json()['total']==2
+
+
+def test_public_article_variants_preserve_one_bookmark_and_distinct_issue(web):
+    client=web[0]
+    base='https://mp.weixin.qq.com/s?__biz=sample&mid=123&idx='
+    urls=[base+'1&utm_source=test',base+'1&scene=another',base+'2']
+    ids=[client.post(BASE+'/links',headers=HEADERS,json={'url':url,'text':'明确补录'}).json()['id'] for url in urls]
+    assert ids[0]==ids[1] and ids[0]!=ids[2]
+    assert client.get(BASE+'/saved-link',headers=HEADERS,params={'url':base+'1'}).json()['id']==ids[0]

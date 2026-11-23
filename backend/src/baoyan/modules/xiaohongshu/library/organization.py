@@ -8,6 +8,8 @@ from uuid import UUID, uuid4
 from fastapi import Depends, HTTPException, Query
 from pydantic import Field
 
+from baoyan.web_sources import DEFAULT_DOMAINS
+
 from .schemas import Entry, Input, Item, Snapshot, Summary
 from .store import Conflict, freeze, now
 
@@ -54,7 +56,7 @@ def link_data(link):
         ),
         None,
     )
-    if host.endswith(".edu.cn"):
+    if any(host == domain or host.endswith('.'+domain) for domain in DEFAULT_DOMAINS):
         kind = "official"
     if (
         not kind
@@ -73,6 +75,12 @@ def link_data(link):
         query=quote(url.query, safe="/?!$&'()*+,;=:@%"),
     ).geturl()
     key = "link:" + sha256(address.encode()).hexdigest()
+    if kind == "wechat" and host == "mp.weixin.qq.com":
+        from baoyan.modules.message_sources.wechat_search import article_key
+        from .store import dump
+        identity = article_key(address)
+        if isinstance(identity, tuple) or url.path.startswith('/s/'):
+            key = 'wechat:' + sha256(dump(identity).encode()).hexdigest()
     if kind == "xhs" and host in {
         "xiaohongshu.com",
         "www.xiaohongshu.com",
@@ -105,7 +113,7 @@ def read_public_link(snapshot):
 
     try:
         if snapshot.kind == "official":
-            page = direct_read(snapshot.url, ("edu.cn",), attachments=False)
+            page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
             title, text = page["title"], page["text"]
         else:
             _, mime, content = download(snapshot.url, PLATFORMS[snapshot.kind])
