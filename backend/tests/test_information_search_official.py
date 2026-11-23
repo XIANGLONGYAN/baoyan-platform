@@ -400,7 +400,8 @@ def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(mo
         (ROOT+'/details.pdf','天津大学夏令营报名通知')]
 
 @pytest.mark.asyncio
-async def test_section_is_only_a_hint_and_discovered_details_share_the_page_budget(monkeypatch):
+@pytest.mark.parametrize('site_label',['通知公告','通知公示','公告','新闻通告','面向学生的通知'])
+async def test_section_is_only_a_hint_and_discovered_details_share_the_page_budget(monkeypatch,site_label):
     section = ROOT + '/tzgg/18.htm'
     wrong = ROOT + '/news/other.html'
     matching = ROOT + '/news/current.html'
@@ -408,7 +409,7 @@ async def test_section_is_only_a_hint_and_discovered_details_share_the_page_budg
     async def browser(url):
         seen.append(url)
         if url == section:
-            return {'url':url,'title':'通知公告-天津大学软件学院（新）','article_heading':'通知公告',
+            return {'url':url,'title':site_label+'-天津大学软件学院（新）','article_heading':site_label,
                     'text':'研究生招生有关公告，请查看下列文章。' * 5,
                     'links':[{'url':'https://elsewhere.edu.cn/x.html','label':'夏令营报名通知'},
                              {'url':wrong,'label':'夏令营报名通知'}, {'url':matching,'label':'夏令营报名通知'}]}

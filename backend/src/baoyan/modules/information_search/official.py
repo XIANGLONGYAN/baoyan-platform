@@ -75,9 +75,11 @@ def portal(url, title):
 
 def section_heading(title):
     # The CMS may append a publisher or a site-version label to the section name.
-    parts = re.split(r'[-|｜—]', title)
-    return any(re.fullmatch(r'(?:通知公告|公告公示|通知通告|公告通知|培养通知|面向学生的通知|招生信息|通知栏目|通知列表|通知公告栏)', part.strip())
-               for part in parts[:1])
+    heading = re.split(r'[-|｜—]', title, maxsplit=1)[0].strip()
+    return bool(re.fullmatch(
+        r'(?:(?:面向学生的|培养|招生|学院|学生|教务|新闻|研究生|本科生|重要|最新)?'
+        r'(?:通知|通告|公告|公示){1,2}(?:栏目|列表|栏)?|招生信息)', heading
+    ))
 
 
 async def read_notice_candidates(urls, topic):
