@@ -129,7 +129,10 @@ async def read_in_browser(url):
                     }
                     return '';
                 }""")
-                return {'title': title, 'text': body, 'url': final_url, 'publisher_text': publisher,
+                links = await page.evaluate("""() => Array.from(document.querySelectorAll('a[href]'))
+                    .filter(a => a.host === location.host && a.textContent.trim().length >= 4)
+                    .slice(0, 250).map(a => ({url:a.href, label:a.textContent.trim().slice(0, 300)}))""")
+                return {'links': links, 'title': title, 'text': body, 'url': final_url, 'publisher_text': publisher,
                         'site_name': site_name.strip()[:150], 'article_heading': heading[:300]}
             finally:
                 await browser.close()

@@ -73,6 +73,42 @@ def portal(url, title):
     )
 
 
+def section_heading(title):
+    # The CMS may append a publisher or a site-version label to the section name.
+    parts = re.split(r'[-|｜—]', title)
+    return any(re.fullmatch(r'(?:通知公告|公告公示|通知通告|公告通知|培养通知|面向学生的通知|招生信息|通知栏目|通知列表|通知公告栏)', part.strip())
+               for part in parts[:1])
+
+
+async def read_notice_candidates(urls, topic):
+    pending = list(urls)
+    attempted = set()
+    pages = []
+    while pending and len(attempted) < MAX_PAGES:
+        url = pending.pop(0)
+        if url in attempted:
+            continue
+        attempted.add(url)
+        try:
+            page, method = await read_candidate(url)
+        except WebError as error:
+            pages.append(error)
+            continue
+        discovery = page.get('_discovery') or {}
+        heading = page.get('article_heading') or ''
+        if (discovery.get('kind') in ('home', 'section') or
+                (section_heading(page['title']) and (not heading or is_site_label(heading, page.get('site_name')) or section_heading(heading)))):
+            links = [(link['label'], official_url(link['url'], DOMAINS)) for link in
+                     (page.get('links') or discovery.get('links', []))]
+            observed = [href for label, href in sorted(links, key=lambda pair: not bool(topic.search(pair[0])))
+                        if href and urlsplit(href).netloc == urlsplit(page['url']).netloc
+                        and NOTICE_TITLE.search(label) and not section_heading(label) and not portal(href, label)]
+            pending[:0] = list(dict.fromkeys(observed))
+            continue
+        pages.append((page, method))
+    return pages
+
+
 def competing_school(title, school):
     if REPOST.search(title):
         return True
@@ -244,7 +280,7 @@ async def search_official(owner, query, *, notices_only=False):
     for hit in hits:
         url = official_url(hit['url'], DOMAINS)
         title = hit['title']
-        if not url or (not explicit_urls and portal(url, title)) or competing_school(title, school):
+        if not url or (not explicit_urls and portal(url, title) and not (notices_only and section_heading(title))) or competing_school(title, school):
             continue
         if school in SCHOOL_DOMAINS and institution_domain(url) != SCHOOL_DOMAINS[school]:
             continue
@@ -252,13 +288,18 @@ async def search_official(owner, query, *, notices_only=False):
         score += sum(bool(name and name in title) for name in (school, department))
         if notices_only:
             score += 5 * bool(NOTICE_TITLE.search(title)) + sum(bool(term.search(title)) for term in notice_terms)
+            if section_heading(title):
+                score -= 12
             if PROFILE_TITLE.search(title):
                 continue
         candidates.setdefault(url, score)
     selected = sorted(candidates, key=candidates.get, reverse=True)[:MAX_PAGES]
     if explicit_urls and not selected:
         raise WebError('OFFICIAL_URL_REQUIRED')
-    pages = await asyncio.gather(*(read_candidate(url) for url in selected), return_exceptions=True)
+    if notices_only:
+        pages = await read_notice_candidates(selected, topic)
+    else:
+        pages = await asyncio.gather(*(read_candidate(url) for url in selected), return_exceptions=True)
     results = []
     seen = set()
     blocked = False

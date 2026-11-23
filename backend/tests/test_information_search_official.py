@@ -398,3 +398,24 @@ def test_real_pdf_title_controls_notice_api_instead_of_filename_or_search_hit(mo
     r = workbench(None).post(URL,json={'query':'天津大学夏令营','sources':['official'],'official_notices_only':True})
     assert [(s['url'],s['title']) for s in r.json()['blocks'][0]['sources']] == [
         (ROOT+'/details.pdf','天津大学夏令营报名通知')]
+
+@pytest.mark.asyncio
+async def test_section_is_only_a_hint_and_discovered_details_share_the_page_budget(monkeypatch):
+    section = ROOT + '/tzgg/18.htm'
+    wrong = ROOT + '/news/other.html'
+    matching = ROOT + '/news/current.html'
+    seen = []
+    async def browser(url):
+        seen.append(url)
+        if url == section:
+            return {'url':url,'title':'通知公告-天津大学软件学院（新）','article_heading':'通知公告',
+                    'text':'研究生招生有关公告，请查看下列文章。' * 5,
+                    'links':[{'url':'https://elsewhere.edu.cn/x.html','label':'夏令营报名通知'},
+                             {'url':wrong,'label':'夏令营报名通知'}, {'url':matching,'label':'夏令营报名通知'}]}
+        unit = '化学学院' if url == wrong else '软件学院'
+        return {'url':url,'title':'夏令营报名通知-天津大学'+unit,
+                'text':'本院夏令营报名相关材料要求与日程安排如下，请报名学生核对。'}
+    setup_search(monkeypatch,[{'url':section,'title':'通知公告-天津大学软件学院（新）'}],browser)
+    rows = await official.search_official('local','天津大学软件学院',notices_only=True)
+    assert seen == [section,wrong,matching]
+    assert [row['url'] for row in rows] == [matching]
