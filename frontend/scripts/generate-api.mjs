@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import openapiTS, { astToString } from 'openapi-typescript';
@@ -13,6 +14,15 @@ from fastapi import FastAPI
 from baoyan.modules.message_sources.identity import create_router
 app = FastAPI()
 app.include_router(create_router(Path('unused.sqlite3'), lambda: 'schema-only', 'https://example.org'))
+print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'daily-checkin': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.daily_checkin.api import create_router
+from baoyan.modules.daily_checkin.store import CheckinStore
+app = FastAPI()
+app.include_router(create_router(CheckinStore(Path('unused.sqlite3')), lambda: 'schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'information-search': `
 import json
@@ -183,11 +193,17 @@ app.include_router(create_router(ReadingStore(Path('unused')), MaterialStore(Pat
 print(json.dumps(app.openapi(), ensure_ascii=False))
 ` };
 for (const [module, source] of Object.entries(sources)) {
-const schema = JSON.parse(execFileSync(python, ['-c', source], {
-  cwd: root,
+const generationDir = await mkdtemp(path.join(tmpdir(), 'baoyan-openapi-'));
+let schema;
+try {
+schema = JSON.parse(execFileSync(python, ['-c', source], {
+  cwd: generationDir,
   env: { ...process.env, PYTHONPATH: path.join(root, 'backend/src'), PYTHONIOENCODING: 'utf-8' },
   encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
 }));
+} finally {
+  await rm(generationDir, { recursive: true, force: true });
+}
 const output = '// Generated from the actual Python API. Run npm run api:generate; do not edit.\n'
   + astToString(await openapiTS(schema, { alphabetize: true }));
 const target = path.join(root, `frontend/src/modules/${module}/api.generated.ts`);
