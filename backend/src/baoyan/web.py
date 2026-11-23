@@ -30,6 +30,8 @@ from baoyan.modules.xiaohongshu.library.api import create_router as create_libra
 from baoyan.modules.message_sources.api import create_router as create_message_router
 from baoyan.modules.information_search.api import create_router as create_information_search_router
 from baoyan.modules.message_sources.inbox import prepare as prepare_messages
+from baoyan.modules.daily_checkin.api import create_router as create_checkin_router
+from baoyan.modules.daily_checkin.store import CheckinStore
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
@@ -402,6 +404,7 @@ def create_web_app(
         collection_enabled=settings.collection_enabled,
         follow_path=settings.data_dir / 'information-follows.sqlite3', source_stores=(store, notices, library),
     ))
+    app.include_router(create_checkin_router(CheckinStore(settings.data_dir / 'daily-checkin.sqlite3'), owner))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
