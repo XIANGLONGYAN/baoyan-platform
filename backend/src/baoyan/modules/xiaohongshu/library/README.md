@@ -25,7 +25,9 @@
 
 ## 主题文件夹与公开链接
 
-打开正在整理的记录时，详情会自动刷新到完成或失败；完成后可以直接保存为文件夹笔记。浏览器回归使用两个标签页和模拟接口，覆盖最近列表及列表外的详情。先在 frontend 运行 `npm run build`，再从仓库根目录使用带 Playwright 和 Chromium 的 Python 运行 `python frontend/tests/library-summary-browser.py`。
+打开正在整理的记录时，详情会自动刷新到完成或失败。成功后保存为文件夹笔记，可从目标文件夹重新打开。历史资料仅支持小红书和官方通知筛选，从收藏切换到历史或直达历史链接时会清除不兼容的筛选。
+
+CI 在构建前端后通过沙箱 Chromium 执行 `frontend/tests/library-summary-browser.py`。测试使用模拟接口，覆盖来源切换及直链、两个标签页中的成功与失败、最近列表外详情和文件夹笔记保存。先在 frontend 运行 `npm run build`，再从仓库根目录运行 `uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py`。本机可用 `BAOYAN_CHROMIUM_EXECUTABLE` 指定已安装的 Chromium 或 Chrome。
 
 创建公开链接收藏和补录单条收藏正文均支持最多 40000 个 Unicode 字符。两条写入路由允许最大 576 KiB 的 JSON 请求，以容纳 UTF-8 正文、转义字符和链接字段。字节与字符上限的回归测试见 `backend/tests/test_library_body_limits.py`。
 

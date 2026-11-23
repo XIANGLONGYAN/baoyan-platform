@@ -1,9 +1,11 @@
 """After npm run build, run with the project's Python Playwright + Chromium."""
 
 import asyncio
+import os
 import re
+import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.async_api import async_playwright, expect
 
@@ -62,8 +64,11 @@ async def check(browser, status, width):
                 detail_reads += 1
             value = record
         elif path == BASE + "/folders/f1/notes/r1" and route.request.method == "POST":
+            assert route.request.post_data_json == {}
             saves.append(path)
             return await route.fulfill(status=204)
+        elif path == BASE + "/folders/f1/notes":
+            value = [record] if saves else []
         elif path == BASE + "/folders":
             value = [{"id": "f1", "name": "目标学校"}]
         elif path == BASE + "/capabilities":
@@ -124,6 +129,8 @@ async def check(browser, status, width):
             await article.get_by_role("button", name="保存为文件夹笔记").click()
             await expect(article.get_by_text("已保存", exact=True)).to_be_visible()
             assert len(saves) == 1
+            await viewer.get_by_label("浏览文件夹").select_option("f1")
+            await expect(viewer.get_by_role("link", name="文件夹笔记 · 跨页整理")).to_be_visible()
         else:
             await expect(article.get_by_role("status")).to_contain_text(
                 "未完成", timeout=9000
@@ -144,12 +151,73 @@ async def check(browser, status, width):
         await context.close()
 
 
+async def check_filters(browser):
+    context = await browser.new_context(viewport={"width": 375, "height": 850})
+    requests = []
+
+    async def route_request(route):
+        url = urlsplit(route.request.url)
+        path = url.path
+        if path == "/web-api/auth/me":
+            value = dict(id="u1", email="one@example.test", display_name="验收", is_verified=True)
+        elif path in (BASE + "/items", BASE + "/sources"):
+            kind = parse_qs(url.query).get("kind", [None])[0]
+            requests.append((path, kind))
+            if path.endswith("/sources") and kind not in (None, "xhs", "notice"):
+                return await route.fulfill(status=422, json={"detail": "unsupported kind"})
+            value = {"items": [], "total": 0, "tags": []}
+        elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
+            value = []
+        elif path.startswith("/web-api/"):
+            value = {}
+        elif path == "/research/library":
+            return await route.fulfill(path=DIST / "index.html")
+        elif path.startswith("/assets/"):
+            return await route.fulfill(path=DIST / "assets" / Path(path).name)
+        else:
+            return await route.fulfill(status=404)
+        await route.fulfill(json=value)
+
+    try:
+        await context.route("**/*", route_request)
+        page = await context.new_page()
+        for kind in ("wechat", "zhihu", "official", "message", "xhs", "notice"):
+            await page.goto(PAGE)
+            await page.get_by_text("筛选来源与标签", exact=True).click()
+            source = page.get_by_label("来源", exact=True)
+            async with page.expect_response(lambda r: BASE + "/items" in r.url and "kind=" + kind in r.url):
+                await source.select_option(kind)
+            assert parse_qs(urlsplit(page.url).query).get("kind") == [kind]
+            async with page.expect_response(lambda r: BASE + "/sources" in r.url) as response:
+                await page.get_by_role("button", name="搜索已存资料").click()
+            assert (await response.value).status == 200
+            expected = kind if kind in ("xhs", "notice") else ""
+            assert parse_qs(urlsplit(page.url).query).get("kind", [""]) == [expected]
+            await expect(source).to_have_value(expected)
+            await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
+        await page.goto(PAGE + "?scope=history&kind=wechat")
+        await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
+        await expect(page).to_have_url(re.compile(r"\?scope=history$"))
+        assert all(kind in (None, "xhs", "notice") for path, kind in requests if path.endswith("/sources"))
+    finally:
+        await context.close()
+
+
 async def main():
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch(channel="chromium")
+        executable = os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE")
+        browser = await pw.chromium.launch(
+            executable_path=executable,
+            channel=None if executable else "chromium",
+            chromium_sandbox=sys.platform.startswith("linux"),
+        )
         try:
             await check(browser, "succeeded", 1440)
+            print("Library summary reaches success and saves a visible folder note at 1440px.")
             await check(browser, "failed", 375)
+            print("Library summary outside the recent list reaches failure at 375px.")
+            await check_filters(browser)
+            print("Library/history transitions and direct URLs use compatible source filters at 375px.")
         finally:
             await browser.close()
 
