@@ -4,6 +4,8 @@ React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。
 
 ## 页面与代码
 
+每日打卡已在本地首页右侧接入（窄屏在申请进度下方），实现位于 `src/modules/daily-checkin/`。使用实际后端生成类型，公共请求封装自动添加 `/web-api` 前缀；查询、点击打卡分别调用 `/daily-checkin/today` 与 `/daily-checkin`。失败可重试，切换账号清理私有缓存，零点和窗口恢复后刷新。服务端规则及发布验证边界见[模块说明](../backend/src/baoyan/modules/daily_checkin/README.md)。上线必须同步部署前后端并重启后端；只更新前端会导致新接口404。2026-11-22已本地查看桌面与375px窄屏，线上交互仍需发布后独立验收。
+
 ```text
 src/
 ├── app/                       # 工作台布局、导航、首页与样式
