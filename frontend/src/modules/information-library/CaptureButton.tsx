@@ -14,7 +14,7 @@ export default function CaptureButton({ source }: { source: api.Capture }) {
     mutationFn: () =>
       saved.data?.active
         ? api.edit(saved.data, { active: false })
-        : api.capture(source,folder),
+        : api.capture(source, folders.data?.length ? folder || null : undefined),
     onSuccess: (entry) => {
       cache.setQueryData(api.savedKey(source), entry);
       void cache.invalidateQueries({ queryKey: api.key });

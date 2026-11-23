@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
+import pytest
+
 from test_web import HEADERS, signup, web
 from test_official_notices import data, source, TEXT
 from baoyan.modules.xiaohongshu.schemas import ResearchRequest, ResearchResult, SourceRecord
@@ -55,6 +57,68 @@ def test_edit_conflicts_filters_archive_restore_and_persistent_notes(web):
     reopened = LibraryStore(client.app.state.information_library.path)
     reopened.init()
     assert reopened.get(web[-1]['id'], item['id']).note == edit['note']
+
+
+@pytest.mark.parametrize('kind', ['native', 'link'])
+@pytest.mark.parametrize('destination', ['omitted', 'unfiled', 'other-folder'])
+def test_restore_respects_selected_folder_and_retains_owned_record(web, kind, destination):
+    client, _, _, _, account_dir, owner = web
+    owner_id = owner['id']
+    folder_a = client.post(BASE + '/folders', headers=HEADERS, json={'name': '原文件夹'}).json()['id']
+    folder_b = client.post(BASE + '/folders', headers=HEADERS, json={'name': '目标文件夹'}).json()['id']
+    endpoint = BASE + ('/items' if kind == 'native' else '/links')
+    payload = seed(web) if kind == 'native' else {
+        'url': 'https://mp.weixin.qq.com/s/synthetic-folder-test',
+        'title': '合成正文',
+        'text': '首次收藏的测试正文。',
+    }
+
+    # Preserve compatibility for native clients using the legacy query parameter.
+    initial_url = endpoint + '?folder=' + folder_a if kind == 'native' else endpoint
+    initial_body = payload if kind == 'native' else {**payload, 'folder_id': folder_a}
+    initial = client.post(initial_url, headers=HEADERS, json=initial_body)
+    assert initial.status_code == (201 if kind == 'native' else 200), initial.text
+    item = initial.json()
+    archived = client.patch(BASE + '/items/' + item['id'], headers=HEADERS, json={
+        'expected_revision': item['revision'], 'active': False, 'tags': ['核对'], 'note': '私人原笔记',
+    })
+    assert archived.status_code == 200 and not archived.json()['active']
+
+    restore_body = dict(payload)
+    if destination != 'omitted':
+        restore_body['folder_id'] = None if destination == 'unfiled' else folder_b
+    restored = client.post(endpoint, headers=HEADERS, json=restore_body)
+    assert restored.status_code == initial.status_code, restored.text
+    restored = restored.json()
+    assert restored['active'] and restored['id'] == item['id']
+    assert restored['note'] == '私人原笔记' and restored['tags'] == ['核对']
+    assert restored['snapshot'] == item['snapshot']
+    expected = {'omitted': folder_a, 'unfiled': 'unfiled', 'other-folder': folder_b}[destination]
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    for folder in (folder_a, folder_b, 'unfiled'):
+        query = {'folder': folder}
+        rows = client.get(BASE + '/items', headers=HEADERS, params=query)
+        assert rows.status_code == 200
+        ids = [entry['id'] for entry in rows.json()['items']]
+        expected_ids = [item['id']] if folder == expected else []
+        assert ids == expected_ids
+        assert [str(entry.id) for entry in reopened.list(owner_id, folder=folder).items] == expected_ids
+    persisted = reopened.get(owner_id, item['id'])
+    assert persisted.note == restored['note'] and persisted.snapshot.model_dump(mode='json') == restored['snapshot']
+
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    other = signup(client, account_dir, 'other-restore@example.com')
+    assert client.get(BASE + '/items/' + item['id'], headers=HEADERS).status_code == 404
+    assert reopened.get(other['id'], item['id']) is None
+    if kind == 'native':
+        assert client.post(endpoint, headers=HEADERS, json=restore_body).status_code == 404
+        other_payload = seed((*web[:-1], other))
+    else:
+        other_payload = payload
+    denied = client.post(endpoint, headers=HEADERS, json={**other_payload, 'folder_id': folder_a})
+    assert denied.status_code == 409 and denied.json()['detail']['code'] == 'LIBRARY_FOLDER_NOT_FOUND'
+    assert client.get(BASE + '/items', headers=HEADERS).json()['total'] == 0
 
 
 def test_owned_sources_only_cookie_identity_and_foreign_metadata_never_readable(web):

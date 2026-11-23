@@ -154,18 +154,35 @@ async def check(browser, status, width):
 async def check_filters(browser):
     context = await browser.new_context(viewport={"width": 375, "height": 850})
     requests = []
+    restoring = False
+    restored = []
 
     async def route_request(route):
         url = urlsplit(route.request.url)
         path = url.path
         if path == "/web-api/auth/me":
             value = dict(id="u1", email="one@example.test", display_name="验收", is_verified=True)
+        elif restoring and route.request.method == "POST" and path in (BASE + "/items", BASE + "/links"):
+            payload = route.request.post_data_json
+            assert "folder_id" in payload and payload["folder_id"] is None
+            restored.append(path)
+            value = {"id": "s1", "active": True}
+        elif restoring and path == BASE + "/saved":
+            value = {"id": "s1", "active": False}
+        elif restoring and path == BASE + "/folders":
+            value = [{"id": "f1", "name": "原文件夹"}]
         elif path in (BASE + "/items", BASE + "/sources"):
             kind = parse_qs(url.query).get("kind", [None])[0]
             requests.append((path, kind))
             if path.endswith("/sources") and kind not in (None, "xhs", "notice"):
                 return await route.fulfill(status=422, json={"detail": "unsupported kind"})
             value = {"items": [], "total": 0, "tags": []}
+            if restoring and path.endswith("/sources"):
+                value = {"total": 1, "items": [{
+                    "title": "已存小红书正文", "excerpt": "合成原文", "origin_path": "/research/task-1",
+                    "fetched_at": "2026-11-23T10:00:00Z",
+                    "capture": {"kind": "xhs", "task_id": "task-1", "note_id": "note-1"},
+                }]}
         elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
             value = []
         elif path.startswith("/web-api/"):
@@ -199,6 +216,19 @@ async def check_filters(browser):
         await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
         await expect(page).to_have_url(re.compile(r"\?scope=history$"))
         assert all(kind in (None, "xhs", "notice") for path, kind in requests if path.endswith("/sources"))
+
+        restoring = True
+        await page.goto(PAGE + "?scope=history")
+        await expect(page.get_by_label("收藏至")).to_have_value("")
+        async with page.expect_response(lambda r: r.url.endswith(BASE + "/items") and r.request.method == "POST"):
+            await page.get_by_role("button", name="收藏到信息库").click()
+        await page.goto(PAGE)
+        await page.get_by_text("粘贴链接添加资料", exact=True).click()
+        await page.get_by_label("原文链接", exact=True).fill("https://mp.weixin.qq.com/s/synthetic")
+        await expect(page.get_by_label("收藏至")).to_have_value("")
+        async with page.expect_response(lambda r: r.url.endswith(BASE + "/links") and r.request.method == "POST"):
+            await page.get_by_role("button", name="保存链接").click()
+        assert restored == [BASE + "/items", BASE + "/links"]
     finally:
         await context.close()
 
@@ -217,7 +247,7 @@ async def main():
             await check(browser, "failed", 375)
             print("Library summary outside the recent list reaches failure at 375px.")
             await check_filters(browser)
-            print("Library/history transitions and direct URLs use compatible source filters at 375px.")
+            print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
         finally:
             await browser.close()
 

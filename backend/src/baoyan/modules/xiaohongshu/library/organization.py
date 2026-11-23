@@ -12,7 +12,7 @@ from pydantic import Field
 from baoyan.web_sources import DEFAULT_DOMAINS
 
 from .schemas import Entry, Input, Item, Snapshot, Summary
-from .store import Conflict, freeze, now
+from .store import Conflict, UNSPECIFIED_FOLDER, freeze, now
 
 PLATFORMS = {
     "wechat": ("mp.weixin.qq.com",),
@@ -306,7 +306,8 @@ def add_routes(router, store, owner_dependency, message_path):
             source = link_data(payload)
             if not payload.text and not store.by_key(owner, source.key):
                 source = read_public_link(source)
-            return store.capture(owner, source, folder=payload.folder_id)
+            destination = payload.folder_id if 'folder_id' in payload.model_fields_set else UNSPECIFIED_FOLDER
+            return store.capture(owner, source, folder=destination)
         except Conflict as error:
             raise HTTPException(409, detail={"code": str(error)}) from None
 

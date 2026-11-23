@@ -2,9 +2,9 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .schemas import Capture, Edit, Entry, Item, Kind, SourceKind, Page, SourcePage, Summarize, Summary
+from .schemas import CaptureWrite, Edit, Entry, Item, Kind, SourceKind, Page, SourcePage, Summarize, Summary
 from .service import SourceError, capture_source, source_search
-from .store import Conflict
+from .store import Conflict, UNSPECIFIED_FOLDER
 
 
 def create_router(store, tasks, notices, owner_dependency, materials=None, message_path=None):
@@ -28,10 +28,15 @@ def create_router(store, tasks, notices, owner_dependency, materials=None, messa
         return Entry(**result.model_dump(exclude={'snapshot'})) if result else None
 
     @router.post('/items', response_model=Item, status_code=201)
-    def capture(payload: Capture, owner: str = Depends(owner_dependency), folder: UUID | None = None):
+    def capture(payload: CaptureWrite, owner: str = Depends(owner_dependency), folder: UUID | None = None):
+        destination = folder if folder is not None else UNSPECIFIED_FOLDER
+        if 'folder_id' in payload.model_fields_set:
+            if folder is not None and folder != payload.folder_id:
+                raise HTTPException(422, detail={'code': 'LIBRARY_FOLDER_CONFLICT'})
+            destination = payload.folder_id
         try:
             snapshot = capture_source(owner, payload, tasks, notices)
-            return store.capture(owner, snapshot, folder=folder)
+            return store.capture(owner, snapshot, folder=destination)
         except SourceError as error:
             raise HTTPException(404 if str(error) == 'LIBRARY_SOURCE_NOT_FOUND' else 409, detail={'code': str(error)}) from None
         except Conflict as error:

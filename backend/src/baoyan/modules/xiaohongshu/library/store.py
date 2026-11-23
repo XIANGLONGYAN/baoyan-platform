@@ -23,6 +23,10 @@ class Conflict(ValueError):
     pass
 
 
+# On restore, an omitted destination retains placement; None explicitly unfiles it.
+UNSPECIFIED_FOLDER = object()
+
+
 def freeze(data):
     snapshot = Snapshot(**data, sha256='')
     canonical = snapshot.model_dump(exclude={'sha256'})
@@ -101,12 +105,14 @@ class LibraryStore:
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                                      (owner, key)).fetchone())
 
-    def capture(self, owner, snapshot, *, folder=None):
+    def capture(self, owner, snapshot, *, folder=UNSPECIFIED_FOLDER):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                              (owner, snapshot.key)).fetchone()
-            if folder and not db.execute('SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner,str(folder))).fetchone():
+            if folder is not UNSPECIFIED_FOLDER and folder is not None and not db.execute(
+                'SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner, str(folder)),
+            ).fetchone():
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row:
                 # Repeated capture reactivates the first frozen source. No metadata or
@@ -127,8 +133,11 @@ class LibraryStore:
                 db.execute('INSERT INTO information_items VALUES(?,?,?,?,?,1,1,?,?,?,?,?)',
                            (identifier, owner, snapshot.key, snapshot.kind, snapshot.model_dump_json(), '[]', '',
                             '\n'.join((snapshot.title,snapshot.text,snapshot.preview)).casefold(), instant, instant))
-            if folder and (not row or not row['active']):
-                db.execute('INSERT OR REPLACE INTO library_placements VALUES(?,?)', (identifier,str(folder)))
+            if folder is not UNSPECIFIED_FOLDER and (not row or not row['active']):
+                if folder is None:
+                    db.execute('DELETE FROM library_placements WHERE item_id=?', (identifier,))
+                else:
+                    db.execute('INSERT OR REPLACE INTO library_placements VALUES(?,?)', (identifier, str(folder)))
             return public(db.execute('SELECT * FROM information_items WHERE id=?', (identifier,)).fetchone())
 
     def edit(self, owner, identifier, payload):

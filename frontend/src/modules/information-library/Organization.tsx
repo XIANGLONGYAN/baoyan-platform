@@ -56,8 +56,7 @@ export function LinkBookmark({
         title: title || caption,
         text: body,
         excerpt: excerpt.slice(0, 2000),
-        folder_id:
-          destination && destination !== 'unfiled' ? destination : null,
+        folder_id: destination === 'unfiled' ? null : destination || (folders.data?.length ? null : undefined),
       }),
     onSuccess: (entry) => {
       cache.setQueryData([...api.key, 'link', address], entry);
