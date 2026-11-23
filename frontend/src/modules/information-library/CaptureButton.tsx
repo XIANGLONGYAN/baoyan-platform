@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { useFolders } from './Organization';
 import { Link } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Bookmark } from 'lucide-react';
@@ -5,12 +7,14 @@ import * as api from './api';
 
 export default function CaptureButton({ source }: { source: api.Capture }) {
   const saved = api.useSaved(source);
+  const folders = useFolders();
+  const [folder,setFolder]=useState('');
   const cache = useQueryClient();
   const mutation = useMutation({
     mutationFn: () =>
       saved.data?.active
         ? api.edit(saved.data, { active: false })
-        : api.capture(source),
+        : api.capture(source,folder),
     onSuccess: (entry) => {
       cache.setQueryData(api.savedKey(source), entry);
       void cache.invalidateQueries({ queryKey: api.key });
@@ -18,6 +22,7 @@ export default function CaptureButton({ source }: { source: api.Capture }) {
   });
   return (
     <div className="information-save">
+      {!saved.data?.active && !!folders.data?.length && <label>收藏至<select value={folder} onChange={e=>setFolder(e.target.value)}><option value="">未归档</option>{folders.data.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>}
       <button
         type="button"
         className="button button--secondary"
@@ -47,7 +52,7 @@ export default function CaptureButton({ source }: { source: api.Capture }) {
       )}
       {saved.data?.active && (
         <Link to={`/research/library?item=${saved.data.id}`}>
-          标签与私人笔记
+          查看收藏与笔记
         </Link>
       )}
       {mutation.isError && <p role="alert">{api.message(mutation.error)}</p>}

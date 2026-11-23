@@ -1,3 +1,4 @@
+import { LinkBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
@@ -96,6 +97,7 @@ export default function FollowPanel({ discovery, candidates }: { discovery: stri
         </div>
         {follow.evidence.length > 0 && <ul>{follow.evidence.map(item => <li key={item.url}>
           <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
+          <LinkBookmark url={item.url} title={item.title} excerpt={item.excerpt ?? undefined}/>
           <p>{item.excerpt}</p><small>发现于 {showDate(item.found)}</small>
         </li>)}</ul>}
       </article>)}

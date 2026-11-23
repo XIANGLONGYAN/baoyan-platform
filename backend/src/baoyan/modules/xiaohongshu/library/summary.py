@@ -19,7 +19,7 @@ async def generate(summary):
         '每段只归纳该段引用原话支持的内容，用source_id填写来源的id、quote填写逐字原话。'
         '不要把个人经验当官方政策，不把历史年份改成当前年份，不补造日期或资格。'
         '不同来源矛盾分别保留，不足写入caveats。仅使用提供的正文，不读取图片或联网，不输出新网址。',
-        {'question': summary.question, 'sources': [dict(id=identifier, **source.model_dump())
+        {'question': summary.question, 'sources': [dict(id=identifier, **source.model_dump(exclude={'preview'}))
             for identifier, source in zip(summary.source_ids, summary.sources)]},
         SummaryResult, max_tokens=4500)
     eligible = dict(zip(summary.source_ids, summary.sources))

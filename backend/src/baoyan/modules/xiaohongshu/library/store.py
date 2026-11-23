@@ -24,7 +24,10 @@ class Conflict(ValueError):
 
 
 def freeze(data):
-    return Snapshot(**data, sha256=hashlib.sha256(dump(data).encode()).hexdigest())
+    snapshot = Snapshot(**data, sha256='')
+    canonical = snapshot.model_dump(exclude={'sha256'})
+    snapshot.sha256 = hashlib.sha256(dump(canonical).encode()).hexdigest()
+    return snapshot
 
 
 def public(row, full=True):
@@ -36,7 +39,7 @@ def public(row, full=True):
                   updated_at=row['updated_at'], kind=snapshot.kind, source_key=snapshot.key,
                   title=snapshot.title, url=snapshot.url, origin_path=snapshot.origin_path,
                   fetched_at=snapshot.fetched_at, snapshot_sha256=snapshot.sha256,
-                  excerpt=snapshot.text[:400])
+                  excerpt=(snapshot.text or snapshot.preview)[:400])
     return Item(**fields, snapshot=snapshot) if full else Entry(**fields)
 
 
@@ -60,6 +63,13 @@ class LibraryStore:
                 search_text TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
                 UNIQUE(owner,source_key));
                 CREATE INDEX IF NOT EXISTS information_owner ON information_items(owner,active,updated_at);
+                CREATE TABLE IF NOT EXISTS library_folders(
+                    id TEXT PRIMARY KEY, owner TEXT NOT NULL, name TEXT NOT NULL, UNIQUE(owner,name));
+                CREATE TABLE IF NOT EXISTS library_placements(
+                    item_id TEXT PRIMARY KEY, folder_id TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS library_folder_notes(
+                    owner TEXT NOT NULL, folder_id TEXT NOT NULL, summary_id TEXT NOT NULL,
+                    UNIQUE(owner,folder_id,summary_id));
                 CREATE TABLE IF NOT EXISTS information_summaries(
                     id TEXT PRIMARY KEY,owner TEXT NOT NULL,request_id TEXT NOT NULL,
                     fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,
@@ -91,14 +101,21 @@ class LibraryStore:
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                                      (owner, key)).fetchone())
 
-    def capture(self, owner, snapshot):
+    def capture(self, owner, snapshot, *, folder=None):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                              (owner, snapshot.key)).fetchone()
+            if folder and not db.execute('SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner,str(folder))).fetchone():
+                raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row:
                 # Repeated capture reactivates the first frozen source. No metadata or
                 # source replacement, including when another task found the same note.
+                previous = Snapshot.model_validate_json(row['snapshot'])
+                if not previous.text and snapshot.text and previous.kind == 'xhs' and snapshot.origin_path:
+                    db.execute('UPDATE information_items SET snapshot=?, search_text=search_text||char(10)||?,'
+                               'revision=revision+1, updated_at=? WHERE id=?',
+                               (snapshot.model_dump_json(),snapshot.text.casefold(),now(),row['id']))
                 if not row['active']:
                     db.execute('UPDATE information_items SET active=1,revision=revision+1,updated_at=? WHERE id=?',
                                (now(), row['id']))
@@ -109,7 +126,9 @@ class LibraryStore:
                 identifier, instant = str(uuid4()), now()
                 db.execute('INSERT INTO information_items VALUES(?,?,?,?,?,1,1,?,?,?,?,?)',
                            (identifier, owner, snapshot.key, snapshot.kind, snapshot.model_dump_json(), '[]', '',
-                            (snapshot.title+'\n'+snapshot.text).casefold(), instant, instant))
+                            '\n'.join((snapshot.title,snapshot.text,snapshot.preview)).casefold(), instant, instant))
+            if folder and (not row or not row['active']):
+                db.execute('INSERT OR REPLACE INTO library_placements VALUES(?,?)', (identifier,str(folder)))
             return public(db.execute('SELECT * FROM information_items WHERE id=?', (identifier,)).fetchone())
 
     def edit(self, owner, identifier, payload):
@@ -121,13 +140,18 @@ class LibraryStore:
             if row['revision'] != payload.expected_revision:
                 raise Conflict('LIBRARY_REVISION_CONFLICT')
             snapshot = Snapshot.model_validate_json(row['snapshot'])
-            searchable = '\n'.join([snapshot.title, snapshot.text, payload.note, *payload.tags]).casefold()
+            searchable = '\n'.join([snapshot.title, snapshot.text, snapshot.preview, payload.note, *payload.tags]).casefold()
             db.execute('UPDATE information_items SET revision=revision+1,active=?,tags=?,note=?,search_text=?,updated_at=? WHERE owner=? AND id=?',
                        (int(payload.active), dump(payload.tags), payload.note, searchable, now(), owner, str(identifier)))
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND id=?', (owner, str(identifier))).fetchone())
 
-    def list(self, owner, *, query='', kind=None, tag='', active=True, offset=0, limit=20):
+    def list(self, owner, *, query='', kind=None, tag='', active=True, folder='', offset=0, limit=20):
         where, values = ['owner=?', 'active=?'], [owner, int(active)]
+        if folder == 'unfiled':
+            where.append('id NOT IN (SELECT item_id FROM library_placements)')
+        elif folder:
+            where.append('id IN (SELECT item_id FROM library_placements WHERE folder_id=?)')
+            values.append(folder)
         if kind:
             where.append('kind=?'); values.append(kind)
         if tag:
@@ -142,7 +166,7 @@ class LibraryStore:
             tags = [r[0] for r in db.execute('SELECT DISTINCT j.value FROM information_items i,json_each(i.tags) j WHERE i.owner=? AND i.active=1 ORDER BY j.value', (owner,))]
         return Page(items=[public(r, False) for r in rows], total=total, offset=offset, limit=limit, tags=tags)
 
-    def begin_summary(self, owner, payload):
+    def begin_summary(self, owner, payload, *, check_message=None):
         fingerprint = hashlib.sha256(payload.model_dump_json().encode()).hexdigest()
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -166,6 +190,12 @@ class LibraryStore:
                 snapshot = Snapshot.model_validate_json(row['snapshot'])
                 if snapshot.sha256 != selected.snapshot_sha256:
                     raise Conflict('LIBRARY_SELECTION_CHANGED')
+                if snapshot.kind == 'message':
+                    if check_message:
+                        check_message(int(snapshot.key.split(':')[1]))
+                    raise Conflict('LIBRARY_PRIVATE_REFERENCE')
+                if not snapshot.text.strip():
+                    raise Conflict('LIBRARY_BODY_MISSING')
                 snapshots.append(snapshot); identifiers.append(str(selected.id))
             if sum(len(source.text) for source in snapshots) > 40000:
                 raise Conflict('LIBRARY_SUMMARY_INPUT_LIMIT')

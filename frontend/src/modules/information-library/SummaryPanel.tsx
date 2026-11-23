@@ -3,9 +3,10 @@ import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
+import { SaveFolderNote } from './Organization';
 import * as api from './api';
 
-export type Picked = { id: string; snapshot_sha256: string; title: string };
+import type { Picked } from './selection';
 const draftKey = 'baoyan.information-summary.v1';
 const names: Record<api.Summary['status'], string> = {
   running: '正在整理',
@@ -52,7 +53,8 @@ export default function SummaryPanel({
       q.state.data?.some((row) => row.status === 'running') ? 2500 : false,
   });
   const identifier = params.get('summary');
-  const record = summaries.data?.find((row) => row.id === identifier);
+  const selectedRecord=useQuery({queryKey:[...api.key,'summary',identifier],enabled:!!identifier,queryFn:()=>request<api.Summary>('/information-library/summaries/'+identifier)});
+  const record = selectedRecord.data || summaries.data?.find((row) => row.id === identifier);
   const generate = useMutation({
     mutationFn: (payload: api.Summarize) =>
       request<api.Summary>('/information-library/summaries', {
@@ -104,15 +106,16 @@ export default function SummaryPanel({
   return (
     <section className="information-summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading">整理所选资料</h2>
-      <p>
+      {selected.length>0 && <p>
         最多选择12份收藏，正文合计不超过40000字。只使用收藏时的固定正文，图片和私人笔记不会自动加入。
-      </p>
+      </p>}
       <p role="status">
         已选{selected.length}份
         {selected.length > 0
           ? '：' + selected.map((s) => s.title).join('、')
           : '；在“我的收藏”列表勾选资料。'}
       </p>
+      {selected.length>12 && <p role="status">选中了 {selected.length} 份，可批量移动。单次整理最多 12 份，请取消勾选部分资料后再整理。</p>}
       {selected.length > 0 && (
         <form
           onSubmit={(e) => {
@@ -145,7 +148,7 @@ export default function SummaryPanel({
               className="button button--primary"
               disabled={
                 generate.isPending ||
-                !selected.length ||
+                !selected.length || selected.length>12 ||
                 !title.trim() ||
                 !question.trim() ||
                 capabilities.data?.model_configured !== true
@@ -242,7 +245,7 @@ export default function SummaryPanel({
             )}
             {(record.result?.paragraphs || []).map((p, i) => (
               <div key={i}>
-                <p>{p.text}</p>
+                <p>{p.text}</p><Link to={'?item='+p.source_id+'&summary='+record.id}>查看引用资料</Link>
                 <blockquote>{p.quote}</blockquote>
                 <p className="information-muted">
                   来源：
@@ -275,6 +278,7 @@ export default function SummaryPanel({
                 </section>
               ))}
             </details>
+            {record.status === 'succeeded' && <SaveFolderNote key={record.id} id={record.id}/>}
             {record.status === 'succeeded' && (
               <button
                 className="button button--secondary"

@@ -1,3 +1,4 @@
+import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
@@ -28,6 +29,8 @@ function SourceCard({ source }: { source: Source }) {
       source.bucket && publisherGroup[source.bucket], source.publisher, readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
     <h4><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></h4>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
+    {source.platform==='qq' && /^\/research\/messages\?alert=(\d+)#source-message$/.test(source.url) && <MessageBookmark id={new URL(source.url,location.origin).searchParams.get('alert')!}/>}
+    {source.platform!=='qq' && <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
   </div>;
 }

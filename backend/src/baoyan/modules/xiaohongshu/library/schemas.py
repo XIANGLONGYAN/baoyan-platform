@@ -7,6 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 Kind = Literal['xhs', 'notice']
 
 
+SourceKind = Literal['xhs', 'notice', 'wechat', 'zhihu', 'official', 'message']
+
+
 class Input(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
 
@@ -30,13 +33,14 @@ class Capture(Input):
 
 class Snapshot(Input):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=False)
-    kind: Kind
+    kind: SourceKind
     key: str
     title: str
     url: str
     origin_path: str
     fetched_at: str
     text: str
+    preview: str = ''
     text_truncated: bool = False
     source_revision: int | None = None
     queries: list[str] = Field(default_factory=list)
@@ -68,7 +72,7 @@ class Entry(Input):
     note: str
     created_at: str
     updated_at: str
-    kind: Kind
+    kind: SourceKind
     source_key: str
     title: str
     url: str

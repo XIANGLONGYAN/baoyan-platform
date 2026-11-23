@@ -1,0 +1,377 @@
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link, useSearchParams } from 'react-router';
+import { request } from '../../shared/http';
+import * as api from './api';
+
+type Folder = { id: string; name: string };
+export const sourceNames = {
+  xhs: '小红书',
+  notice: '官方通知',
+  wechat: '微信',
+  zhihu: '知乎',
+  official: '院校官网',
+  message: '工作台消息',
+};
+const base = '/information-library';
+const send = <T,>(path: string, body: unknown, method = 'POST') =>
+  request<T>(base + path, { method, body: JSON.stringify(body) });
+export function useFolders() {
+  return useQuery({
+    queryKey: [...api.key, 'folders'],
+    queryFn: () => request<Folder[]>(base + '/folders'),
+  });
+}
+
+export function LinkBookmark({
+  url,
+  title = '',
+  excerpt = '',
+  folder = '',
+}: {
+  url?: string;
+  title?: string;
+  excerpt?: string;
+  folder?: string;
+}) {
+  const [value, setValue] = useState(''),
+    [caption, setCaption] = useState(''),
+    [body, setBody] = useState('');
+  const address = url || value.trim();
+  const [destination, setDestination] = useState(folder);
+  const folders = useFolders();
+  const cache = useQueryClient();
+  const saved = useQuery({
+    queryKey: [...api.key, 'link', address],
+    enabled: !!url,
+    queryFn: () =>
+      request<api.Entry | null>(
+        base + '/saved-link?' + new URLSearchParams({ url: address }),
+      ),
+  });
+  const capture = useMutation({
+    mutationFn: () =>
+      send<api.Item>('/links', {
+        url: address,
+        title: title || caption,
+        text: body,
+        excerpt: excerpt.slice(0, 2000),
+        folder_id:
+          destination && destination !== 'unfiled' ? destination : null,
+      }),
+    onSuccess: (entry) => {
+      cache.setQueryData([...api.key, 'link', address], entry);
+      void cache.invalidateQueries({ queryKey: api.key });
+    },
+  });
+  const current = saved.data?.active ? saved.data : !url ? capture.data : null;
+  if (current)
+    return (
+      <span>
+        <Link to={'/research/library?item=' + current.id}>查看已收藏资料</Link>
+        {!url && (
+          <button
+            type="button"
+            onClick={() => {
+              capture.reset();
+              setValue('');
+              setCaption('');
+              setBody('');
+            }}
+          >
+            继续添加
+          </button>
+        )}
+      </span>
+    );
+  return (
+    <div>
+      {!url && (
+        <>
+          <label>
+            原文链接
+            <input
+              type="url"
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              placeholder="微信、知乎或小红书链接"
+            />
+          </label>
+          <label>
+            标题（可选）
+            <input
+              maxLength={200}
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+            />
+          </label>
+          <label>
+            可取得的原文（可后补）
+            <textarea
+              maxLength={40000}
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+            />
+          </label>
+        </>
+      )}
+      {!!folders.data?.length && (
+        <label>
+          收藏至
+          <select
+            value={destination === 'unfiled' ? '' : destination}
+            onChange={(e) => setDestination(e.target.value)}
+          >
+            <option value="">未归档</option>
+            {folders.data.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <button
+        type="button"
+        className="text-link"
+        disabled={!address || capture.isPending}
+        onClick={() => capture.mutate()}
+      >
+        {url ? '收藏' : '保存链接'}
+      </button>
+      {capture.isError && <p role="alert">{api.message(capture.error)}</p>}
+    </div>
+  );
+}
+
+export function CompleteBody({
+  entry,
+  onComplete,
+}: {
+  entry: api.Item;
+  onComplete: (updated: api.Item) => void;
+}) {
+  const [text, setText] = useState('');
+  const cache = useQueryClient();
+  const save = useMutation({
+    mutationFn: () =>
+      send<api.Item>(
+        '/items/' + entry.id + '/body',
+        { text, expected_revision: entry.revision },
+        'PATCH',
+      ),
+    onSuccess: (updated) => {
+      onComplete(updated);
+      return cache.invalidateQueries({ queryKey: api.key });
+    },
+  });
+  return (
+    <div>
+      <label>
+        补充来源正文
+        <textarea
+          maxLength={40000}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </label>
+      <button
+        type="button"
+        disabled={!text.trim() || save.isPending}
+        onClick={() => save.mutate()}
+      >
+        保存正文
+      </button>
+      {save.isError && <p role="alert">{api.message(save.error)}</p>}
+    </div>
+  );
+}
+
+export function FolderTools({
+  folder,
+  choose,
+  ids,
+  clear,
+}: {
+  folder: string;
+  choose: (id: string) => void;
+  ids: string[];
+  clear: () => void;
+}) {
+  const [name, setName] = useState(''),
+    [target, setTarget] = useState('');
+  const folders = useFolders(),
+    cache = useQueryClient();
+  const add = useMutation({
+    mutationFn: () => send<Folder>('/folders', { name }),
+    onSuccess: (f) => {
+      setName('');
+      void cache.invalidateQueries({ queryKey: api.key });
+      choose(f.id);
+    },
+  });
+  const move = useMutation({
+    mutationFn: () => send<void>('/move', { ids, folder_id: target || null }),
+    onSuccess: () => {
+      clear();
+      void cache.invalidateQueries({ queryKey: api.key });
+    },
+  });
+  const notes = useQuery({
+    queryKey: [...api.key, 'folder-notes', folder],
+    enabled: !!folder && folder !== 'unfiled',
+    queryFn: () =>
+      request<api.Summary[]>(base + '/folders/' + folder + '/notes'),
+  });
+  return (
+    <section>
+      <label>
+        浏览文件夹
+        <select value={folder} onChange={(e) => choose(e.target.value)}>
+          <option value="">全部收藏</option>
+          <option value="unfiled">未归档</option>
+          {folders.data?.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <details>
+        <summary>新建文件夹</summary>
+        <label>
+          文件夹名称
+          <input
+            value={name}
+            maxLength={80}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </label>
+        <button
+          type="button"
+          disabled={!name.trim() || add.isPending}
+          onClick={() => add.mutate()}
+        >
+          创建文件夹
+        </button>
+      </details>
+      <details id="library-link-form">
+        <summary>粘贴链接添加资料</summary>
+        <LinkBookmark key={folder} folder={folder} />
+      </details>
+      {ids.length > 0 && (
+        <div>
+          <label>
+            将所选资料移至
+            <select value={target} onChange={(e) => setTarget(e.target.value)}>
+              <option value="">未归档</option>
+              {folders.data?.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            disabled={move.isPending}
+            onClick={() => move.mutate()}
+          >
+            移动 {ids.length} 条
+          </button>
+        </div>
+      )}
+      {notes.data?.map((note) => (
+        <p key={note.id}>
+          <Link to={'?folder=' + folder + '&summary=' + note.id}>
+            文件夹笔记 · {note.title}
+          </Link>
+        </p>
+      ))}
+      {(folders.isError || add.isError || move.isError || notes.isError) && (
+        <p role="alert">
+          {api.message(add.error || move.error || notes.error || folders.error)}
+        </p>
+      )}
+    </section>
+  );
+}
+
+export function SaveFolderNote({ id }: { id: string }) {
+  const [params] = useSearchParams();
+  const [chosen, setChosen] = useState('');
+  const folder =
+    chosen ||
+    (params.get('folder') === 'unfiled' ? '' : params.get('folder')) ||
+    '';
+  const folders = useFolders(),
+    cache = useQueryClient();
+  const save = useMutation({
+    mutationFn: () => send<void>('/folders/' + folder + '/notes/' + id, {}),
+    onSuccess: () =>
+      cache.invalidateQueries({ queryKey: [...api.key, 'folder-notes'] }),
+  });
+  return (
+    <div>
+      <label>
+        笔记文件夹
+        <select
+          value={folder}
+          onChange={(e) => {
+            setChosen(e.target.value);
+            save.reset();
+          }}
+        >
+          <option value="">请选择</option>
+          {folders.data?.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button
+        type="button"
+        disabled={!folder || save.isPending}
+        onClick={() => save.mutate()}
+      >
+        保存为文件夹笔记
+      </button>
+      {save.isSuccess && <span>已保存</span>}
+      {save.isError && <p role="alert">{api.message(save.error)}</p>}
+    </div>
+  );
+}
+
+export function MessageBookmark({ id }: { id: string }) {
+  const cache = useQueryClient();
+  const key = [...api.key, 'message-bookmark', id];
+  const saved = useQuery({
+    queryKey: key,
+    queryFn: () => request<api.Entry | null>(base + '/saved?key=message:' + id),
+  });
+  const save = useMutation({
+    mutationFn: () => send<api.Item>('/message-bookmarks/' + id, {}),
+    onSuccess: (entry) => {
+      cache.setQueryData(key, entry);
+      void cache.invalidateQueries({ queryKey: api.key });
+    },
+  });
+  if (saved.data?.active)
+    return (
+      <Link to={'/research/library?item=' + saved.data.id}>查看已收藏资料</Link>
+    );
+  return (
+    <>
+      <button
+        type="button"
+        disabled={save.isPending}
+        className="text-link"
+        onClick={() => save.mutate()}
+      >
+        收藏消息链接
+      </button>
+      {save.isError && <p role="alert">{api.message(save.error)}</p>}
+    </>
+  );
+}

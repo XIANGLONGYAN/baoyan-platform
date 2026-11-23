@@ -208,3 +208,83 @@ def test_summary_invalid_selection_and_restart_never_reissue_model(web):
     reopened=LibraryStore(store.path);reopened.init()
     assert reopened.summary(web[-1]['id'],summary.id).status=='interrupted'
     assert client.post(BASE+'/summaries',json=payload,headers=HEADERS).json()['status']=='interrupted'
+
+
+def test_folders_links_supplement_and_folder_note_reopen(web, monkeypatch):
+    client, _, _, _, accounts, _ = web
+    from baoyan.modules.xiaohongshu.library import organization, summary
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-only')
+    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    folder = client.post(BASE+'/folders', headers=HEADERS, json={'name':'厦大夏令营'}).json()['id']
+    def post(path, data):
+        return client.post(BASE+path, json=data, headers=HEADERS)
+    urls = ['https://mp.weixin.qq.com/s/sample', 'https://www.zhihu.com/question/123', 'https://www.xiaohongshu.com/explore/123']
+    entries = [post('/links', {'url':url, 'excerpt':'检索摘录，不能作为正文', 'text':'学校报名要求' if index==0 else '我的面试经验' if index==1 else ''}).json()
+               for index,url in enumerate(urls)]
+    assert entries[-1]['snapshot']['text']=='' and entries[-1]['excerpt']=='检索摘录，不能作为正文'
+    ids = [row['id'] for row in entries]
+    assert client.get(BASE+'/items?folder=unfiled', headers=HEADERS).json()['total']==3
+    assert post('/move', {'ids':ids+[str(uuid4())], 'folder_id':folder}).status_code==409
+    assert client.get(BASE+'/items?folder='+folder, headers=HEADERS).json()['total']==0
+    assert post('/move', {'ids':ids, 'folder_id':folder}).status_code==204
+    assert post('/links', {'url':urls[0]+'#source'}).json()['id']==ids[0]
+    selected=[{'id':r['id'], 'snapshot_sha256':r['snapshot_sha256']} for r in entries]
+    payload={'request_id':str(uuid4()), 'items':selected,'title':'厦大夏令营','question':'比较官方要求与经验'}
+    assert post('/summaries', payload).json()['detail']['code']=='LIBRARY_BODY_MISSING'
+    completed = client.patch(BASE+'/items/'+ids[-1]+'/body',headers=HEADERS,json={'expected_revision':1,'text':'申请经验'}).json()
+    assert post('/summaries',payload).json()['detail']['code']=='LIBRARY_SELECTION_CHANGED'
+    selected[-1]['snapshot_sha256']=completed['snapshot_sha256']
+    async def model(config,instructions,data,schema,**kwargs):
+        return SummaryResult(paragraphs=[Paragraph(text=row['text'],source_id=row['id'],quote=row['text'])
+                                          for row in data['sources']]), {'total_tokens':30}, 'mock'
+    monkeypatch.setattr(summary,'json_completion',model)
+    result=post('/summaries',payload).json()
+    assert result['status']=='succeeded' and result['source_ids']==ids
+    note='/folders/'+folder+'/notes'
+    assert post(note+'/'+result['id'],{}).status_code==204
+    assert post(note+'/'+result['id'],{}).status_code==204
+    assert [r['id'] for r in client.get(BASE+note,headers=HEADERS).json()]==[result['id']]
+    client.post('/web-api/auth/logout',headers=HEADERS)
+    signup(client,accounts,'folder-other@example.com')
+    assert client.get(BASE+'/folders',headers=HEADERS).json()==[]
+    assert client.get(BASE+note,headers=HEADERS).status_code==404
+    assert client.get(BASE+'/items?folder='+folder,headers=HEADERS).json()['total']==0
+    assert post('/links', {'url':urls[0],'folder_id':folder,'text':'example'}).status_code==409
+
+
+def test_message_bookmark_rechecks_permissions_without_storing_message_text(web,monkeypatch):
+    import json
+    from baoyan.modules.message_sources.inbox import database
+    client,*_=web
+    owner=web[-1]['id']
+    monkeypatch.setenv('BAOYAN_QQ_GROUPS',json.dumps({owner:['sandbox-qq']}))
+    with database(client.app.state.message_path) as db:
+        identifier=db.execute("INSERT INTO alerts(owner,source,event,content) VALUES(?,?,?,?)",
+                              (owner,'qq:sandbox-qq','fixture','群内私有原文')).lastrowid
+    item=client.post(BASE+f'/message-bookmarks/{identifier}',headers=HEADERS).json()
+    assert item['kind']=='message' and '群内私有原文' not in json.dumps(item,ensure_ascii=False)
+    assert client.patch(BASE+'/items/'+item['id']+'/body',headers=HEADERS,json={'expected_revision':1,'text':'禁止覆盖'}).status_code==409
+    payload={'request_id':str(uuid4()),'title':'消息','question':'整理','items':[{'id':item['id'],'snapshot_sha256':item['snapshot_sha256']}]}
+    assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).json()['detail']['code']=='LIBRARY_PRIVATE_REFERENCE'
+    monkeypatch.setenv('BAOYAN_QQ_GROUPS','{}')
+    assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).status_code==404
+    assert client.get('/web-api/information-messages/alerts/'+str(identifier),headers=HEADERS).status_code==404
+
+
+def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch):
+    from baoyan.modules.xiaohongshu.library import organization
+    monkeypatch.setattr(organization,'read_public_link',lambda source:source)
+    client=web[0]
+    folder=client.post(BASE+'/folders',headers=HEADERS,json={'name':'我的面经'}).json()['id']
+    for index, external_first in enumerate((False,True)):
+        note_id=f'{index+1:024x}'
+        source=seed(web,note_id=note_id)
+        link={'url':'https://www.xiaohongshu.com/explore/'+note_id+'?app_platform=ios'}
+        first=client.post(BASE+('/links' if external_first else '/items?folder='+folder),headers=HEADERS,
+                          json={**link,'folder_id':folder} if external_first else source).json()
+        client.patch(BASE+'/items/'+first['id'],headers=HEADERS,json={'expected_revision':first['revision'],'note':'保留笔记'})
+        second=client.post(BASE+('/items' if external_first else '/links'),headers=HEADERS,
+                           json=source if external_first else link).json()
+        assert first['id']==second['id'] and second['note']=='保留笔记' and second['snapshot']['text']
+        assert client.get(BASE+'/saved-link',headers=HEADERS,params={'url':link['url']}).json()['id']==first['id']
+    assert client.get(BASE+'/items?folder='+folder,headers=HEADERS).json()['total']==2

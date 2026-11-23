@@ -28,8 +28,8 @@ export const useSaved = (source: Capture) =>
         { signal },
       ),
   });
-export const capture = (body: Capture) =>
-  request<Item>('/information-library/items', {
+export const capture = (body: Capture, folder?: string) =>
+  request<Item>('/information-library/items'+(folder?'?folder='+encodeURIComponent(folder):''), {
     method: 'POST',
     body: JSON.stringify(body),
   });
@@ -60,6 +60,10 @@ export function message(error: unknown) {
       LIBRARY_SOURCE_NOT_FOUND:
         '原来源不存在或不属于当前账号，请返回原调研记录核对。',
       LIBRARY_SOURCE_UNREAD: '这份资料还没有可收藏的正文，请先完成读取。',
+      LIBRARY_PRIVATE_REFERENCE: '工作台消息保留受权限保护的链接。请取消勾选消息后整理公开资料。',
+      LIBRARY_BODY_MISSING: '所选资料还有正文待补，请打开对应收藏补充正文，再重新勾选。',
+      LIBRARY_LINK_UNSUPPORTED: '请使用微信、知乎、小红书或高校官网的 HTTPS 原文链接。',
+      LIBRARY_FOLDER_NOT_FOUND: '找不到这个文件夹，请刷新后重选。',
       LIBRARY_LIMIT_REACHED:
         '信息库已达2000条保存上限。现有收藏仍可查看和编辑。',
       LIBRARY_ITEM_NOT_FOUND: '当前账号没有这条收藏，请返回列表。',
