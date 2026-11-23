@@ -354,3 +354,15 @@ def test_pending_registration_deadline_is_not_a_past_event_report(monkeypatch):
     setup_search(monkeypatch,[{'title':t,'url':ROOT+f'/{i}.html'} for i,t in enumerate(titles)],browser)
     r = workbench(None).post(URL,json={'query':'夏令营','sources':['official'],'official_notices_only':True})
     assert [s['url'] for s in r.json()['blocks'][0]['sources']] == [ROOT+'/0.html']
+
+def test_notice_search_matches_tuimian_abbreviation_without_dropping_constraints(monkeypatch):
+    from test_information_search import URL, workbench
+    title = '2026年接收推荐免试研究生报名通知'
+    url = ROOT + '/recommended.html'
+    async def browser(target):
+        return {'url':target, 'title':title, 'text':'本院面向全国接收推荐免试研究生，申请人请准备申请材料并在规定时间完成报名。'}
+    setup_search(monkeypatch,[{'title':title,'url':url}],browser)
+    client = workbench(None)
+    for query, wanted in [('推荐免试',True),('推免',True),('预推免',False),('推免 奖学金',False)]:
+        r = client.post(URL,json={'query':query,'sources':['official'],'official_notices_only':True})
+        assert [s['url'] for s in r.json()['blocks'][0]['sources']] == ([url] if wanted else []), query

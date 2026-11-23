@@ -224,8 +224,11 @@ async def search_official(owner, query, *, notices_only=False):
     if notices_only:
         remaining = YEAR.sub(' ', remaining)
         remaining = re.sub(r'官方公告|通知公告|公告|通知|(?<=\s)年', ' ', remaining)
-        notice_terms = re.findall(r'[^\s，、,]+', remaining)
-        topic = re.compile('|'.join(map(re.escape, notice_terms))) if notice_terms else NOTICE_TITLE
+        for term in re.findall(r'[^\s，、,]+', remaining):
+            # Preserve literal context, especially the distinct pre-admission stage.
+            pattern = re.sub(r'(?<!预)(?:推荐免试|推免)', '(?:推荐免试|推免)', re.escape(term))
+            notice_terms.append(re.compile(pattern))
+        topic = re.compile('|'.join(term.pattern for term in notice_terms)) if notice_terms else NOTICE_TITLE
     if explicit_urls:
         hits = [
             {'url': url.rstrip('.,!?;)]}'), 'title': ''}
@@ -248,7 +251,7 @@ async def search_official(owner, query, *, notices_only=False):
         score = 2 * bool(topic.search(title)) + 2 * bool(requested_years.intersection(YEAR.findall(title)))
         score += sum(bool(name and name in title) for name in (school, department))
         if notices_only:
-            score += 5 * bool(NOTICE_TITLE.search(title)) + sum(term in title for term in notice_terms)
+            score += 5 * bool(NOTICE_TITLE.search(title)) + sum(bool(term.search(title)) for term in notice_terms)
             if PROFILE_TITLE.search(title):
                 continue
         candidates.setdefault(url, score)
@@ -290,7 +293,7 @@ async def search_official(owner, query, *, notices_only=False):
         if notices_only:
             if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title) or (NEWS_TITLE.search(title) and not re.search(r'报名(?:即将|将于|即刻|即日)?结束$', title)):
                 continue
-            if not all(term in title or term in text for term in notice_terms):
+            if not all(term.search(title) or term.search(text) for term in notice_terms):
                 continue
         excerpt = excerpt_from(
             {**page, 'title': title, 'site_labels': site_labels, 'text': text},
