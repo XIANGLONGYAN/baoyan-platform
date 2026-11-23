@@ -53,7 +53,13 @@ export default function SummaryPanel({
       q.state.data?.some((row) => row.status === 'running') ? 2500 : false,
   });
   const identifier = params.get('summary');
-  const selectedRecord=useQuery({queryKey:[...api.key,'summary',identifier],enabled:!!identifier,queryFn:()=>request<api.Summary>('/information-library/summaries/'+identifier)});
+  const selectedRecord = useQuery({
+    queryKey: [...api.key, 'summary', identifier],
+    enabled: !!identifier,
+    queryFn: ({ signal }) =>
+      request<api.Summary>('/information-library/summaries/' + identifier, { signal }),
+    refetchInterval: (query) => query.state.data?.status === 'running' ? 2500 : false,
+  });
   const record = selectedRecord.data || summaries.data?.find((row) => row.id === identifier);
   const generate = useMutation({
     mutationFn: (payload: api.Summarize) =>

@@ -373,3 +373,56 @@ def test_zhihu_question_redirected_answer_and_column_have_distinct_read_rules(we
         assert response.status_code == 200, response.text
         item = response.json()
         assert item['url'] == requested and item['snapshot']['text'] == expected
+
+def test_official_reader_truncation_survives_capture_reopen_and_summary(web, monkeypatch):
+    from io import BytesIO
+    from reportlab.pdfgen.canvas import Canvas
+    from baoyan.modules.official_notices import reader
+    from baoyan.modules.xiaohongshu.library import summary as service
+
+    pdf_bytes = BytesIO()
+    pdf = Canvas(pdf_bytes)
+    for page in range(1, 14):
+        pdf.drawString(40, 700, f'Application materials for section {page}.')
+        pdf.showPage()
+    pdf.save()
+    body = 'Application materials. ' * 900 + 'Omitted tail.'
+    short = 'Application materials. ' * 4
+    documents = {
+        'long.html': ('text/html', f'<article>{body}</article>'.encode(), True),
+        'long.pdf': ('application/pdf', pdf_bytes.getvalue(), True),
+        'short.html': ('text/html', f'<article>{short}</article>'.encode(), False),
+    }
+
+    def download(url, domains):
+        mime, content, _ = documents[url.rsplit('/', 1)[1]]
+        return url, mime, content
+
+    monkeypatch.setattr(reader, 'download', download)
+    client = web[0]
+    items = []
+    for name, (_, _, truncated) in documents.items():
+        url = 'https://example.edu.cn/' + name
+        response = client.post(BASE+'/links', json={'url':url}, headers=HEADERS)
+        assert response.status_code == 200, response.text
+        item = response.json()
+        snapshot = client.get(BASE+'/items/'+item['id'], headers=HEADERS).json()['snapshot']
+        assert snapshot == item['snapshot']
+        assert snapshot['text_truncated'] is truncated
+        assert 'Application materials' in snapshot['text']
+        assert 'Omitted tail.' not in snapshot['text'] and 'section 13.' not in snapshot['text']
+        items.append({'id':item['id'], 'snapshot_sha256':item['snapshot_sha256']})
+
+    async def model(config, instructions, payload, schema, **kwargs):
+        flags = {s['url'].rsplit('/', 1)[1]:s['text_truncated'] for s in payload['sources']}
+        assert flags == {name:truncated for name, (_, _, truncated) in documents.items()}
+        source = payload['sources'][0]
+        paragraph = Paragraph(text='Materials.', source_id=source['id'], quote='Application materials')
+        return SummaryResult(paragraphs=[paragraph]), {'total_tokens':7}, 'test'
+
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic')
+    monkeypatch.setattr(service, 'json_completion', model)
+    result = client.post(BASE+'/summaries', headers=HEADERS, json={
+        'request_id':str(uuid4()), 'title':'Sources', 'question':'List materials', 'items':items,
+    })
+    assert result.status_code == 201 and result.json()['status'] == 'succeeded', result.text

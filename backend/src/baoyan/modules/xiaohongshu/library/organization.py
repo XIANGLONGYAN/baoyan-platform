@@ -111,12 +111,12 @@ def link_data(link):
     )
 
 
-def with_public_body(snapshot, title, text):
+def with_public_body(snapshot, title, text, *, upstream_truncated=False):
     return freeze({
         **snapshot.model_dump(exclude={"sha256"}),
         "title": title or snapshot.title,
         "text": text[:40000],
-        "text_truncated": len(text) > 40000,
+        "text_truncated": upstream_truncated or len(text) > 40000,
         "warnings": [],
     })
 
@@ -130,7 +130,7 @@ def read_public_link(snapshot):
     try:
         if snapshot.kind == "official":
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
-            return with_public_body(snapshot, page["title"], page["text"])
+            return with_public_body(snapshot, page["title"], page["text"], upstream_truncated=page["text_truncated"])
         if snapshot.kind not in {"wechat", "zhihu"}:
             return snapshot
         domains = PLATFORMS[snapshot.kind]
