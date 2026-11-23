@@ -19,3 +19,13 @@
 发起外部查询前核对工作台账号仍有效且已验证，账号停用或删除后暂停关注。查询期间停用账号时丢弃当前结果。无法读取账号状态时跳过本次更新。
 
 运行 `uv run --project backend --extra api --extra model --extra message-sources --frozen pytest backend/tests/test_information_search_follows.py -q`。真实渠道的持续发现能力以部署后使用已授权连接器验收为准。
+
+### 浏览器复验
+
+前端构建后在仓库根目录运行：
+
+```bash
+uv run --project backend --extra api --extra model --extra message-sources --frozen python frontend/tests/zhihu_follow_browser.py
+```
+
+测试使用隔离账号、当前构建的前端、真实 Cookie 接口、Huey 周期任务和 SQLite。知乎配额及搜索的 HTTP 响应使用合成数据。覆盖 1280 px、375 px 的创建、启用、入箱、相关性筛选、原文链接、仅看未读、暂停及确认移除。CI 产物 `zhihu-follow-<sha>` 包含测试提交、父提交、两个尺寸的核验结果和脱敏截图。
