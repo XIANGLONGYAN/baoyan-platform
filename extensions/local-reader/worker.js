@@ -1,0 +1,151 @@
+import { identify, inspectPage } from "./reader.js";
+
+const origins = new Set([
+  "https://yanluai.cn",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+]);
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const pending = new Set();
+async function paired(origin, userId) {
+  const { binding } = await chrome.storage.local.get("binding");
+  return !!userId && binding?.origin === origin && binding.userId === userId;
+}
+let bindingQueue = Promise.resolve();
+chrome.action.onClicked.addListener((tab) => {
+  bindingQueue = bindingQueue.catch(() => {}).then(() => bindTab(tab));
+});
+async function bindTab(tab) {
+  let ok = false;
+  try {
+    let identity;
+    try {
+      identity = await chrome.tabs.sendMessage(tab.id, { action: "identify" });
+    } catch {
+      // Installation can happen while the workbench is already open.
+      const current = await chrome.tabs.get(tab.id);
+      if (!origins.has(new URL(current.url).origin))
+        throw new Error("not a workbench");
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: ["bridge.js"],
+      });
+      identity = await chrome.tabs.sendMessage(tab.id, { action: "identify" });
+    }
+    const { userId, origin } = identity;
+    const { binding } = await chrome.storage.local.get("binding");
+    if (
+      origins.has(origin) &&
+      userId &&
+      (!binding || (await paired(origin, userId)))
+    ) {
+      await chrome.storage.local.set({ binding: { origin, userId } });
+      await chrome.tabs.sendMessage(tab.id, { action: "connected" });
+      ok = true;
+    }
+  } catch {
+    /* Not a signed-in workbench page. */
+  }
+  await chrome.action.setBadgeText({ tabId: tab.id, text: ok ? "✓" : "!" });
+  await chrome.action.setTitle({
+    tabId: tab.id,
+    title: ok
+      ? "已绑定当前工作台账号"
+      : "请在已登录工作台绑定；其他账号请使用独立浏览器配置",
+  });
+}
+chrome.runtime.onConnect.addListener((port) => {
+  const sender = port.sender;
+  if (
+    port.name !== "yanlu-local-reader-v1" ||
+    !origins.has(sender?.origin) ||
+    sender.frameId !== 0 ||
+    sender.tab?.id == null
+  )
+    return port.disconnect();
+  let closed = false;
+  let started = false;
+  let tabId;
+  const post = (value) => {
+    if (!closed) port.postMessage(value);
+  };
+  const cleanup = async () => {
+    if (tabId != null) {
+      const id = tabId;
+      tabId = undefined;
+      await chrome.tabs.remove(id).catch(() => {});
+    }
+  };
+  port.onDisconnect.addListener(() => {
+    closed = true;
+    void cleanup();
+  });
+  port.onMessage.addListener(async (job) => {
+    if (started) return;
+    started = true;
+    let key;
+    try {
+      if (!(await paired(sender.origin, job.userId)))
+        return post({ status: "unpaired" });
+      if (job.action === "ping") return post({ status: "ready" });
+      const target = identify(job.url);
+      if (job.action !== "read" || !target || !job.itemId)
+        return post({ status: "unavailable" });
+      key = JSON.stringify([sender.origin, job.userId, job.itemId]);
+      if (pending.has(key)) {
+        key = undefined;
+        return post({ status: "unavailable" });
+      }
+      pending.add(key);
+      if (closed) return;
+      tabId = (await chrome.tabs.create({ url: job.url, active: false })).id;
+      if (closed) return;
+      post({ status: "reading" });
+      let signalled = false;
+      let returned = false;
+      let deadline = Date.now() + 30000;
+      while (!closed && Date.now() < deadline) {
+        const tab = await chrome.tabs.get(tabId);
+        if (tab.status === "complete") {
+          if (!tab.url) return post({ status: "unavailable" });
+          const [{ result }] = await chrome.scripting.executeScript({
+            target: { tabId },
+            func: inspectPage,
+            args: [target, job.url, tab.url, identify(tab.url) === target],
+          });
+          if (closed) break;
+          if (result?.status === "login_required" && !signalled) {
+            signalled = true;
+            deadline = Date.now() + 8 * 60 * 1000;
+            await chrome.tabs.update(tabId, { active: true });
+            post({ status: "login_required" });
+          } else if (result?.status === "ok") {
+            if (
+              identify(result.url) !== target ||
+              !(await paired(sender.origin, job.userId))
+            )
+              return post({ status: "unavailable" });
+            return post({ ...result, requestedUrl: job.url });
+          } else if (
+            signalled &&
+            !returned &&
+            tab.url &&
+            new URL(tab.url).origin === new URL(job.url).origin &&
+            new URL(tab.url).pathname === "/"
+          ) {
+            returned = true;
+            await chrome.tabs.update(tabId, { url: job.url });
+          } else if (result?.status === "unavailable")
+            return post({ status: "unavailable" });
+        }
+        await wait(signalled ? 1500 : 450);
+      }
+      post({ status: "unavailable" });
+    } catch {
+      post({ status: "unavailable" });
+    } finally {
+      if (key) pending.delete(key);
+      await cleanup();
+    }
+  });
+});
