@@ -372,3 +372,51 @@ def test_short_link_keys_upgrade_in_place_before_delivery(tmp_path, monkeypatch)
     with sqlite3.connect(store.path) as db:
         assert dict(db.execute('SELECT source_key,title FROM follow_evidence WHERE follow_id=?', (ident,))) == {
             canonical: 'existing', new[0]: 'new'}
+
+
+@pytest.mark.parametrize("wrong_link", ["short", "long"])
+def test_targeted_wechat_follow_retries_wrong_publisher_before_baseline(tmp_path, monkeypatch, wrong_link):
+    import json
+    from baoyan.modules.message_sources import wechat_search
+
+    store = Store(tmp_path / "follow.db")
+    monkeypatch.setattr("baoyan.modules.information_search.follows.time.time", lambda: 100)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic")
+    monkeypatch.setenv("BAOYAN_WECHAT_SELECTED_IDS", '["selected01"]')
+    monkeypatch.setenv("BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS", "{}")
+    site = "https://mp.weixin.qq.com/s"
+    store.add("alice", "wechat", "selected01", "Target publisher",
+              {"publisher_id": "selected01", "name": "Target publisher"}, enabled=True,
+              seed=(json.dumps("/s/seed"), "Seed article", site + "/seed", "Seed excerpt"))
+    wrong = site + ("/wrong" if wrong_link == "short" else "?__biz=other000&mid=1&idx=1")
+    results = []
+    read_urls = []
+
+    async def search(self, query):
+        return [{"title": "Index title", "url": url} for url in results]
+
+    def read(url, *, include_publisher):
+        read_urls.append(url)
+        return dict(title=url.rsplit("/", 1)[-1], text="Synthetic article", publisher="Test",
+                    publisher_id="other000" if url == wrong else "selected01", publisher_alias="")
+
+    monkeypatch.setattr(wechat_search.NativeWeb, "search", search)
+    monkeypatch.setattr(wechat_search.wechat, "read_article", read)
+
+    def tick(day, urls, *, error, baselined, expected):
+        results[:] = urls
+        reopened = Store(store.path)
+        run_due(reopened, task_store=None, xhs_enabled=False, clock=lambda: 100 + day * INTERVAL_SECONDS,
+                owner_active=lambda _: True)
+        row, = reopened.list("alice")
+        assert row["enabled"] and row["error"] == error
+        with reopened.database() as db:
+            assert bool(db.execute("SELECT 1 FROM wechat_baselines").fetchone()) == baselined
+        assert [item["title"] for item in reopened.inbox("alice", False)] == expected
+
+    tick(0, [wrong], error="FOLLOW_TEMPORARILY_UNAVAILABLE", baselined=False, expected=[])
+    assert read_urls == ([wrong] if wrong_link == "short" else [])
+    historical = [site + "/seed", site + "/old-article"]
+    tick(1, historical, error=None, baselined=True, expected=[])
+    for day in (2, 3):
+        tick(day, historical + [site + "/new-article"], error=None, baselined=True, expected=["new-article"])

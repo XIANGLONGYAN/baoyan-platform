@@ -123,11 +123,6 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
         hits.setdefault(key, WeChatHit(title=row['title'], url=url))
         if len(hits) == 6:
             break
-    if not hits and other_accounts:
-        # The search failed to locate the account. Retry without baselining it.
-        raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
-    if not hits:
-        return WeChatResults(items=[])
 
     publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
     checked = []
@@ -135,6 +130,7 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
         if campus_alias is not None and hit.read_status == 'readable' and alias != campus_alias:
             continue
         if publisher_id is not None and hit.read_status == 'readable' and publisher != publisher_id:
+            other_accounts = True
             continue
         checked.append(hit)
         by_id = campus_accounts.get(publisher)
@@ -150,4 +146,8 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
             hit.bucket = 'selected'
         if publisher and hit.bucket != 'unverified' and not hit.follow_account:
             hit.follow_account = 'biz:' + publisher
+    if not checked and other_accounts:
+        # Wrong-account hits are not a successful empty result, regardless of
+        # whether the URL or the article body identified the publisher.
+        raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
     return WeChatResults(items=checked)
