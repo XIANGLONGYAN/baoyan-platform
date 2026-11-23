@@ -1,6 +1,7 @@
 import json
 from uuid import uuid4
 
+import httpx
 import pytest
 
 from baoyan.modules.xiaohongshu.library import organization
@@ -13,10 +14,28 @@ JSON_HEADERS = {**HEADERS, "Content-Type": "application/json"}
 
 
 def send(client, method, path, data, streamed):
-    content = iter([data[:32001], data[32001:]]) if streamed else data
-    response = client.request(
-        method, BASE + path, headers=JSON_HEADERS, content=content
-    )
+    async def chunks():
+        yield data[:32001]
+        yield data[32001:]
+
+    async def send_stream():
+        # Sync TestClient joins iterables before emitting an ASGI request event.
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=client.app),
+            base_url=str(client.base_url),
+            cookies=dict(client.cookies),
+        ) as sender:
+            return await sender.request(
+                method, BASE + path, headers=JSON_HEADERS, content=chunks()
+            )
+
+    if streamed:
+        response = client.portal.call(send_stream)
+        assert response.request.headers["transfer-encoding"] == "chunked"
+    else:
+        response = client.request(
+            method, BASE + path, headers=JSON_HEADERS, content=data
+        )
     assert ("content-length" in response.request.headers) == (not streamed)
     return response
 
