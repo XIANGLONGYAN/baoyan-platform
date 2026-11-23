@@ -356,7 +356,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
-                  follow_path=None):
+                  follow_path=None, source_stores=None):
     from pathlib import Path
     from .follow_api import create_router as create_follow_router
     from .follows import Store
@@ -420,5 +420,34 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
         ) for mentor in mentors))
         return SearchResponse(blocks=blocks)
+
+    from . import topic
+    import time
+
+    topic_path = Path(message_path).with_name('topic-evidence.sqlite3')
+
+    @router.post('/topic-plan', response_model=topic.TopicPlan)
+    def topic_plan(payload: InformationQuery, owner: str = Depends(owner_dependency)):
+        question = normalize(payload.query)
+        platforms = tuple(p for p in source_plan(question, selected_sources=payload.sources)
+                          if not payload.sources or p in payload.sources)
+        if not platforms:
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+        scoped = payload.discovery_id is not None or payload.candidate_indices is not None
+        fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
+        explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I))
+        platforms = topic.route(question, platforms, scoped or explicit)
+        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+
+    @router.post('/topic-source', response_model=SearchResponse)
+    async def topic_source(payload: InformationQuery, owner: str = Depends(owner_dependency)):
+        if not payload.sources or len(payload.sources) != 1:
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+        started = time.monotonic()
+        result = await search(payload, owner)
+        if payload.discovery_id is None and payload.candidate_indices is None:
+            await asyncio.to_thread(topic.record, topic_path, owner, normalize(payload.query), payload.sources[0],
+                                    result, time.monotonic()-started)
+        return result
 
     return router

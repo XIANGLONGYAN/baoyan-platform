@@ -400,7 +400,7 @@ def create_web_app(
     app.include_router(create_information_search_router(
         message_path, discoveries, owner, xhs_search=queued_xhs,
         collection_enabled=settings.collection_enabled,
-        follow_path=settings.data_dir / 'information-follows.sqlite3',
+        follow_path=settings.data_dir / 'information-follows.sqlite3', source_stores=(store, notices, library),
     ))
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
