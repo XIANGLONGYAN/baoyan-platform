@@ -1,12 +1,14 @@
 """Owner-scoped cache of previously verified public pages and observed search timings."""
 from contextlib import closing, contextmanager
 from datetime import datetime
+import json
 import re
 import sqlite3
 import time
-from urllib.parse import urldefrag
+from urllib.parse import urldefrag, urlsplit
 
 from pydantic import BaseModel
+from baoyan.modules.message_sources.wechat_search import article_key
 
 from .api import EVIDENCE_TOPICS, Platform, Source, source_url
 from baoyan.modules.xiaohongshu.library.service import SourceError, capture_source, source_search
@@ -15,6 +17,8 @@ from baoyan.modules.xiaohongshu.library.service import SourceError, capture_sour
 class CachedSource(BaseModel):
     source: Source
     fetched_at: int
+    user_supplied_text: bool | None = None
+    saved_item_id: str | None = None
 
 
 class TopicPlan(BaseModel):
@@ -31,6 +35,13 @@ def database(path):
             body TEXT NOT NULL, fetched INTEGER NOT NULL, PRIMARY KEY(owner,platform,query,url))""")
         db.execute("""CREATE TABLE IF NOT EXISTS timings(owner TEXT,platform TEXT,ms INTEGER)""")
         yield db
+
+
+def identity(platform, url):
+    clean = urldefrag(url).url
+    if platform == 'wechat' and re.fullmatch(r'/s(?:/[a-zA-Z0-9_-]+)?',urlsplit(clean).path):
+        return (platform, article_key(clean))
+    return (platform, clean)
 
 
 def record(path, owner, query, platform, response, elapsed):
@@ -89,9 +100,9 @@ def saved_pages(library, owner, terms, platforms):
             || ' ' || coalesce(json_extract(snapshot,'$.preview'),'')),?)>0""")
         params.append(term.casefold())
     with library.db() as db:
-        rows=db.execute("""SELECT kind,json_extract(snapshot,'$.url') AS url,json_extract(snapshot,'$.title') AS title,
+        rows=db.execute("""SELECT id,kind,json_extract(snapshot,'$.url') AS url,json_extract(snapshot,'$.title') AS title,
             substr(json_extract(snapshot,'$.text'),1,260) AS text,substr(json_extract(snapshot,'$.preview'),1,260) AS preview,
-            json_extract(snapshot,'$.fetched_at') AS fetched FROM information_items WHERE """+' AND '.join(conditions)
+            json_extract(snapshot,'$.fetched_at') AS fetched,json_extract(snapshot,'$.warnings') AS warnings FROM information_items WHERE """+' AND '.join(conditions)
             +' ORDER BY updated_at DESC LIMIT 60',params).fetchall()
     for row in rows:
         p=mapping[row['kind']]
@@ -101,8 +112,9 @@ def saved_pages(library, owner, terms, platforms):
             fetched=int(datetime.fromisoformat(row['fetched'].replace('Z','+00:00')).timestamp())
         except (ValueError, OSError, OverflowError):
             continue
-        yield CachedSource(source=Source(platform=p,title=row['title'],url=row['url'],
-            excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] else 'excerpt_only'),fetched_at=fetched)
+        user_supplied = any(warning in ('用户提供的正文','用户补充的正文') for warning in json.loads(row['warnings'] or '[]'))
+        yield CachedSource(saved_item_id=row['id'],user_supplied_text=user_supplied,source=Source(platform=p,title=row['title'],url=row['url'],
+            excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
 
 
 def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False):
@@ -121,7 +133,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                 hit=Source.model_validate_json(body)
                 if query!=term and not all(word.casefold() in (hit.title+' '+hit.excerpt).casefold() for word in lookup.split()):
                     continue
-                found.setdefault(url,CachedSource(source=hit,fetched_at=fetched))
+                found.setdefault(identity(p,hit.url),CachedSource(source=hit,fetched_at=fetched))
                 if term==query and now-fetched<=86400 and not fresh:
                     recent.setdefault(p,[]).append(hit)
             covered.update(p for p,hits in recent.items() if covers_question(query,hits))
@@ -129,7 +141,11 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
         tasks,notices,library=stores
         saved_recent={}
         for item in saved_pages(library,owner,lookup,platforms):
-            found.setdefault(urldefrag(item.source.url).url,item)
+            key = identity(item.source.platform,item.source.url)
+            # Expose the actual saved snapshot with its ID, not a newer web excerpt
+            # incorrectly attributed to an older notice revision.
+            if key not in found or found[key].saved_item_id is None:
+                found[key] = item
             if not fresh and item.source.read_status=='readable' and 0 <= now-item.fetched_at <= 86400:
                 saved_recent.setdefault(item.source.platform,[]).append(item.source)
         covered.update(p for p,hits in saved_recent.items() if covers_question(query,hits))
@@ -144,7 +160,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                     continue
                 if not source_url(p,snap.url):
                     continue
-                url=urldefrag(snap.url).url
+                url=identity(p,snap.url)
                 try:
                     fetched=int(datetime.fromisoformat(snap.fetched_at.replace('Z','+00:00')).timestamp())
                 except (ValueError, OverflowError, OSError):

@@ -439,15 +439,33 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         platforms = topic.route(question, platforms, scoped or explicit)
         return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
 
-    @router.post('/topic-source', response_model=SearchResponse)
-    async def topic_source(payload: InformationQuery, owner: str = Depends(owner_dependency)):
-        if not payload.sources or len(payload.sources) != 1:
-            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+    in_flight = {}
+
+    async def run_topic_source(payload, owner):
         started = time.monotonic()
         result = await search(payload, owner)
         if payload.discovery_id is None and payload.candidate_indices is None:
             await asyncio.to_thread(topic.record, topic_path, owner, normalize(payload.query), payload.sources[0],
                                     result, time.monotonic()-started)
         return result
+
+    @router.post('/topic-source', response_model=SearchResponse)
+    async def topic_source(payload: InformationQuery, owner: str = Depends(owner_dependency)):
+        if not payload.sources or len(payload.sources) != 1:
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+        # Private inbox queries must recheck current group membership on each access.
+        if payload.sources == ['qq'] or payload.discovery_id is not None:
+            return await run_topic_source(payload, owner)
+        key = asyncio.get_running_loop(), owner, payload.model_dump_json()
+        task = in_flight.get(key)
+        if task is None:
+            task = asyncio.create_task(run_topic_source(payload, owner))
+            in_flight[key] = task
+            def finished(done):
+                in_flight.pop(key, None)
+                if not done.cancelled():
+                    done.exception()
+            task.add_done_callback(finished)
+        return await asyncio.shield(task)
 
     return router

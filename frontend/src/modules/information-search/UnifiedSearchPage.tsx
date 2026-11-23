@@ -18,6 +18,7 @@ const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'n
 function sourceKey(source:Source) {
   const url=new URL(source.url,window.location.origin);
   url.hash='';
+  if(source.platform==='wechat' && /^\/s\/[a-zA-Z0-9_-]+$/.test(url.pathname))return 'wechat:'+url.pathname;
   if(source.platform==='wechat' && url.pathname==='/s' && ['__biz','mid','idx'].every(k=>url.searchParams.getAll(k).length===1)) {
     return JSON.stringify(['wechat',...['__biz','mid','idx'].map(k=>url.searchParams.get(k))]);
   }
@@ -89,7 +90,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
           if(result.blocks.some(b=>b.blocked_sources.length || b.busy_sources?.length)) status='需处理';
           setPartial(old=>({blocks:result.blocks.map((block,index)=>{
             const previous=old.blocks[index];
-            if(!previous)return block;
+            if(!previous)return {...block,sources:[...new Map(block.sources.map(s=>[sourceKey(s),s])).values()]};
             const sources=[...new Map([...previous.sources,...block.sources].map(s=>[sourceKey(s),s])).values()];
             const blocked=[...new Set([...previous.blocked_sources,...block.blocked_sources])];
             return {...block,sources,status:sources.some(s=>s.read_status==='readable')?'evidence':blocked.length?'source_blocked':'no_evidence',
@@ -145,7 +146,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       {progress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
     {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>!partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
-      <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source}/></article>)}</section>}
+      <article key={c.source.url}><span>{c.user_supplied_text ? '用户提供正文 · 待核对 · ' : ''}取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source}/></article>)}</section>}
     {search.isError && <p role="alert">{search.error instanceof ApiError && search.error.code === 'INFORMATION_SEARCH_SOURCE_CONFLICT'
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped

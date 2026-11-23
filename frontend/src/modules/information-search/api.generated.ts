@@ -102,7 +102,11 @@ export interface components {
         CachedSource: {
             /** Fetched At */
             fetched_at: number;
+            /** Saved Item Id */
+            saved_item_id?: string | null;
             source: components["schemas"]["Source"];
+            /** User Supplied Text */
+            user_supplied_text?: boolean | null;
         };
         /** Created */
         Created: {
