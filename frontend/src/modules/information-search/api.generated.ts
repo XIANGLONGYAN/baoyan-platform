@@ -53,6 +53,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/topic-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Topic Plan */
+        post: operations["topic_plan_web_api_information_search_topic_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/topic-source": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Topic Source */
+        post: operations["topic_source_web_api_information_search_topic_source_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -63,6 +97,12 @@ export interface components {
             id: string;
             /** Label */
             label: string;
+        };
+        /** CachedSource */
+        CachedSource: {
+            /** Fetched At */
+            fetched_at: number;
+            source: components["schemas"]["Source"];
         };
         /** Created */
         Created: {
@@ -227,6 +267,19 @@ export interface components {
             /** Enabled */
             enabled: boolean;
         };
+        /** TopicPlan */
+        TopicPlan: {
+            /** Cached */
+            cached: components["schemas"]["CachedSource"][];
+            /** Covered */
+            covered: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            /** Estimates */
+            estimates: {
+                [key: string]: number;
+            };
+            /** Online */
+            online: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -365,6 +418,72 @@ export interface operations {
         };
     };
     search_web_api_information_search_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InformationQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    topic_plan_web_api_information_search_topic_plan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InformationQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicPlan"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    topic_source_web_api_information_search_topic_source_post: {
         parameters: {
             query?: never;
             header?: never;

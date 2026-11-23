@@ -16,6 +16,20 @@ const publisherGroup = { university: '高校 / 学院官方', selected: '精选�
 const readStatus = { readable: '已读材料', verification_required: '原文需验证', unavailable: '原文暂不可读', excerpt_only: '索引摘要 · 原文未读取' };
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
 
+function sourceKey(source:Source) {
+  const url=new URL(source.url,window.location.origin);
+  url.hash='';
+  if(source.platform==='wechat' && url.pathname==='/s' && ['__biz','mid','idx'].every(k=>url.searchParams.getAll(k).length===1)) {
+    return JSON.stringify(['wechat',...['__biz','mid','idx'].map(k=>url.searchParams.get(k))]);
+  }
+  if(source.platform==='xiaohongshu') {
+    const match=url.pathname.match(/^\/(?:explore|discovery\/item)\/([a-f0-9]{24})\/?$/i);
+    if(match)return 'xhs:'+match[1].toLowerCase();
+  }
+  for(const key of Array.from(url.searchParams.keys())) if(key.startsWith('utm_'))url.searchParams.delete(key);
+  return url.href;
+}
+
 function sourceDate(value: number | null | undefined) {
   const date = new Date((value ?? 0) * 1000);
   return value && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
@@ -55,12 +69,50 @@ function SearchForm({ params }: { params: URLSearchParams }) {
   const candidates = selected.map(index => report.data?.result?.candidates?.[index]);
   const ready = !scoped || (validScope && ['succeeded', 'partial'].includes(report.data?.status ?? '') && candidates.every(Boolean));
   const followCandidates = ready ? candidates.flatMap((item, i) => item?.department ? [{ ...item, index: selected[i] }] : []) : [];
+  type Platform = keyof typeof platform;
+  type Progress = {platform:Platform; status:'搜索中'|'已完成'|'需处理'|'失败'; seconds?:number};
+  const [progress,setProgress] = useState<Progress[]>([]);
+  const [cached,setCached] = useState<components['schemas']['CachedSource'][]>([]);
+  const [partial,setPartial] = useState<Result>({blocks:[]});
+  const [covered,setCovered] = useState<Platform[]>([]);
   const search = useMutation({
-    mutationFn: (body: Query) => request<Result>('/information-search/search', {
-      method: 'POST', body: JSON.stringify(body),
-    }),
+    mutationFn: async (body: Query) => {
+      setPartial({blocks:[]}); setCached([]); setProgress([]); setCovered([]);
+      const plan = await request<components['schemas']['TopicPlan']>('/information-search/topic-plan',{
+        method:'POST',body:JSON.stringify(body),
+      });
+      setCached([...new Map(plan.cached.map(item=>[sourceKey(item.source),item])).values()]); setCovered(plan.covered);
+      setProgress(plan.online.map(p=>({platform:p,status:'搜索中',seconds:plan.estimates[p]})));
+      const settled = await Promise.allSettled(plan.online.map(async p=>{
+        let status:Progress['status']='已完成';
+        try {
+          const result = await request<Result>('/information-search/topic-source',{
+            method:'POST',body:JSON.stringify({...body,sources:[p]}),
+          });
+          if(result.blocks.some(b=>b.blocked_sources.length || b.busy_sources?.length)) status='需处理';
+          setPartial(old=>({blocks:result.blocks.map((block,index)=>{
+            const previous=old.blocks[index];
+            if(!previous)return block;
+            const sources=[...new Map([...previous.sources,...block.sources].map(s=>[sourceKey(s),s])).values()];
+            const blocked=[...new Set([...previous.blocked_sources,...block.blocked_sources])];
+            return {...block,sources,status:sources.some(s=>s.read_status==='readable')?'evidence':blocked.length?'source_blocked':'no_evidence',
+              points:[...new Map([...previous.points,...block.points].map(point=>[point.topic+'|'+point.source_url,point])).values()],blocked_sources:blocked,
+              busy_sources:[...(previous.busy_sources??[]),...(block.busy_sources??[])],
+              unavailable_reasons:{...previous.unavailable_reasons,...block.unavailable_reasons},
+              unattributed_sources:[...(previous.unattributed_sources??[]),...(block.unattributed_sources??[])]};
+          })}));
+        } catch(error) {
+          status='失败';
+          if(scoped && error instanceof ApiError && [404,409,422].includes(error.status)) throw error;
+        } finally {
+          setProgress(old=>old.map(row=>row.platform===p?{...row,status}:row));
+        }
+      }));
+      const failed = settled.find(r=>r.status==='rejected');
+      if (failed?.status==='rejected') throw failed.reason;
+    },
   });
-  const unattributed = [...new Map(search.data?.blocks.flatMap(block =>
+  const unattributed = [...new Map(partial.blocks.flatMap(block =>
     (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
   return <section className="information-page">
     <header className="information-header"><div>
@@ -91,17 +143,22 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       </label>
       <button className="button button--primary" disabled={!ready || !query.trim() || search.isPending}>开始跨来源检索</button>
     </form>
-    {search.isPending && <p role="status">正在查找并核对来源…</p>}
+    {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
+    {!!progress.length && <div aria-live="polite"><p>已结束 {progress.filter(row=>row.status!=='搜索中').length}/{progress.length} 个来源</p>
+      {progress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
+    {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
+    {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>!partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
+      <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source}/></article>)}</section>}
     {search.isError && <p role="alert">{search.error instanceof ApiError && search.error.code === 'INFORMATION_SEARCH_SOURCE_CONFLICT'
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
       ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
     <FollowPanel discovery={discovery} candidates={followCandidates} />
-    {search.data && <section aria-label="检索结果">
+    {partial.blocks.length > 0 && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
-      {search.data.blocks.map((block, index) => <article className="information-summary" key={index}>
+      {partial.blocks.map((block, index) => <article className="information-summary" key={index}>
         <h3>{block.mentor ? [block.mentor.name, block.mentor.school, block.mentor.department].filter(Boolean).join(' · ') : '本次找到的资料'}</h3>
-        {block.points.map(point => <blockquote key={point.topic}>
+        {block.points.map(point => <blockquote key={point.topic+'|'+point.source_url}>
           <strong>{point.topic}</strong><p>{point.excerpt}</p>
           <a href={point.source_url} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
