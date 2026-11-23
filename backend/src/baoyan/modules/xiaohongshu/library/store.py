@@ -23,11 +23,40 @@ class Conflict(ValueError):
     pass
 
 
+# On restore, an omitted destination retains placement; None explicitly unfiles it.
+UNSPECIFIED_FOLDER = object()
+
+
 def freeze(data):
     snapshot = Snapshot(**data, sha256='')
     canonical = snapshot.model_dump(exclude={'sha256'})
     snapshot.sha256 = hashlib.sha256(dump(canonical).encode()).hexdigest()
     return snapshot
+
+
+def searchable_text(snapshot, note='', tags=()):
+    return '\n'.join((snapshot.title, snapshot.text, snapshot.preview, note, *tags)).casefold()
+
+
+def repair_native_search_text(db):
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 1:
+        return
+    db.execute('BEGIN IMMEDIATE')
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 1:
+        return
+    # Old link-to-native upgrades replaced the snapshot but left the old title
+    # and excerpt in the index. Only snapshots with an exported native body can match.
+    candidates = db.execute("""
+        SELECT id, snapshot, note, tags, search_text FROM information_items
+        WHERE kind='xhs' AND json_extract(snapshot, '$.origin_path') GLOB '/research/*'
+          AND json_extract(snapshot, '$.text') != ''
+    """)
+    for row in candidates:
+        snapshot = Snapshot.model_validate_json(row['snapshot'])
+        current = searchable_text(snapshot, row['note'], json.loads(row['tags']))
+        if row['search_text'].rstrip('\n') != current.rstrip('\n'):
+            db.execute('UPDATE information_items SET search_text=? WHERE id=?', (current, row['id']))
+    db.execute('PRAGMA user_version=1')
 
 
 def public(row, full=True):
@@ -75,6 +104,7 @@ class LibraryStore:
                     fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,
                     UNIQUE(owner,request_id));
             ''')
+            repair_native_search_text(db)
             for row in db.execute("SELECT id,body FROM information_summaries WHERE status='running'").fetchall():
                 body = json.loads(row['body'])
                 body.update(status='interrupted', error='LIBRARY_SUMMARY_INTERRUPTED')
@@ -101,12 +131,14 @@ class LibraryStore:
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                                      (owner, key)).fetchone())
 
-    def capture(self, owner, snapshot, *, folder=None, fill_missing=False, expected_revision=None):
+    def capture(self, owner, snapshot, *, folder=UNSPECIFIED_FOLDER, fill_missing=False, expected_revision=None):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                              (owner, snapshot.key)).fetchone()
-            if folder and not db.execute('SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner,str(folder))).fetchone():
+            if folder is not UNSPECIFIED_FOLDER and folder is not None and not db.execute(
+                'SELECT 1 FROM library_folders WHERE owner=? AND id=?', (owner, str(folder)),
+            ).fetchone():
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row and expected_revision is not None and row['revision'] != expected_revision:
                 # Network reads run outside the write transaction. A later archive/edit wins.
@@ -115,13 +147,14 @@ class LibraryStore:
                     return public(row)
                 raise Conflict('LIBRARY_REVISION_CONFLICT')
             if row:
-                # Repeated capture reactivates the first frozen source. No metadata or
-                # source replacement, including when another task found the same note.
+                # Preserve the first frozen source unless a native result can complete
+                # an existing link that lacks the source body.
                 previous = Snapshot.model_validate_json(row['snapshot'])
                 if not previous.text and snapshot.text and (fill_missing or (previous.kind == 'xhs' and snapshot.origin_path)):
-                    db.execute('UPDATE information_items SET snapshot=?, search_text=search_text||char(10)||?,'
+                    db.execute('UPDATE information_items SET snapshot=?, search_text=?,'
                                'revision=revision+1, updated_at=? WHERE id=?',
-                               (snapshot.model_dump_json(),snapshot.text.casefold(),now(),row['id']))
+                               (snapshot.model_dump_json(),
+                                searchable_text(snapshot, row['note'], json.loads(row['tags'])), now(), row['id']))
                 if not row['active']:
                     db.execute('UPDATE information_items SET active=1,revision=revision+1,updated_at=? WHERE id=?',
                                (now(), row['id']))
@@ -132,9 +165,12 @@ class LibraryStore:
                 identifier, instant = str(uuid4()), now()
                 db.execute('INSERT INTO information_items VALUES(?,?,?,?,?,1,1,?,?,?,?,?)',
                            (identifier, owner, snapshot.key, snapshot.kind, snapshot.model_dump_json(), '[]', '',
-                            '\n'.join((snapshot.title,snapshot.text,snapshot.preview)).casefold(), instant, instant))
-            if folder and (not row or not row['active']):
-                db.execute('INSERT OR REPLACE INTO library_placements VALUES(?,?)', (identifier,str(folder)))
+                            searchable_text(snapshot), instant, instant))
+            if folder is not UNSPECIFIED_FOLDER and (not row or not row['active']):
+                if folder is None:
+                    db.execute('DELETE FROM library_placements WHERE item_id=?', (identifier,))
+                else:
+                    db.execute('INSERT OR REPLACE INTO library_placements VALUES(?,?)', (identifier, str(folder)))
             return public(db.execute('SELECT * FROM information_items WHERE id=?', (identifier,)).fetchone())
 
     def edit(self, owner, identifier, payload):
@@ -146,7 +182,7 @@ class LibraryStore:
             if row['revision'] != payload.expected_revision:
                 raise Conflict('LIBRARY_REVISION_CONFLICT')
             snapshot = Snapshot.model_validate_json(row['snapshot'])
-            searchable = '\n'.join([snapshot.title, snapshot.text, snapshot.preview, payload.note, *payload.tags]).casefold()
+            searchable = searchable_text(snapshot, payload.note, payload.tags)
             db.execute('UPDATE information_items SET revision=revision+1,active=?,tags=?,note=?,search_text=?,updated_at=? WHERE owner=? AND id=?',
                        (int(payload.active), dump(payload.tags), payload.note, searchable, now(), owner, str(identifier)))
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND id=?', (owner, str(identifier))).fetchone())

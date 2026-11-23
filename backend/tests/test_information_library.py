@@ -1,6 +1,9 @@
 """Collections freeze owned evidence without changing legacy task or notice data."""
 from concurrent.futures import ThreadPoolExecutor
+import sqlite3
 from uuid import uuid4
+
+import pytest
 
 from test_web import HEADERS, signup, web
 from test_official_notices import data, source, TEXT
@@ -11,11 +14,12 @@ from baoyan.modules.xiaohongshu.library.schemas import Capture, Paragraph, Summa
 BASE = '/web-api/information-library'
 
 
-def seed(web, *, note_id='synthetic_note', text='合成社会学面经：方法论与英语问答。', read=True):
+def seed(web, *, note_id='synthetic_note', text='合成社会学面经：方法论与英语问答。', read=True,
+         title='合成面经'):
     client, tasks, _, _, _, user = web
     task, _ = tasks.create(ResearchRequest(mode='collect', keywords=['合成面经']), user['id'])
     tasks.claim(task.id)
-    tasks.finish(task.id, 'succeeded', ResearchResult(sources=[SourceRecord(note_id=note_id, title='合成面经',
+    tasks.finish(task.id, 'succeeded', ResearchResult(sources=[SourceRecord(note_id=note_id, title=title,
                  source_url='https://www.xiaohongshu.com/explore/'+note_id, fetched_at='2026-11-18T00:00:00Z',
                  detail_read=read, text=text if read else None, image_urls=['https://image.xhscdn.com/synthetic.jpg'])]))
     return dict(kind='xhs', task_id=task.id, note_id=note_id)
@@ -55,6 +59,96 @@ def test_edit_conflicts_filters_archive_restore_and_persistent_notes(web):
     reopened = LibraryStore(client.app.state.information_library.path)
     reopened.init()
     assert reopened.get(web[-1]['id'], item['id']).note == edit['note']
+
+
+def test_public_link_title_limit_and_snapshot_reopen(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.library import organization
+
+    client, *_ = web
+    owner = web[-1]['id']
+    monkeypatch.setattr(organization, 'read_public_link', lambda snapshot: snapshot)
+    title = '研🔎' * 250
+    url = 'https://mp.weixin.qq.com/s/synthetic-long-title?year=2026'
+    response = client.post(BASE + '/links', json={
+        'title': title + '尾', 'url': url + '#section',
+    }, headers=HEADERS)
+    assert response.status_code == 422
+    assert client.get(BASE + '/items', headers=HEADERS).json()['total'] == 0
+
+    response = client.post(BASE + '/links', json={
+        'title': title, 'url': url + '#section', 'excerpt': '来源摘要',
+    }, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    saved = response.json()
+    assert saved['title'] == saved['snapshot']['title'] == title
+    assert saved['url'] == saved['snapshot']['url'] == url
+    assert saved['snapshot']['preview'] == '来源摘要'
+    assert saved['snapshot']['text'] == '' and not saved['snapshot']['text_truncated']
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    assert reopened.get(owner, saved['id']).model_dump(mode='json') == saved
+
+
+@pytest.mark.parametrize('kind', ['native', 'link'])
+@pytest.mark.parametrize('destination', ['omitted', 'unfiled', 'other-folder'])
+def test_restore_respects_selected_folder_and_retains_owned_record(web, kind, destination):
+    client, _, _, _, account_dir, owner = web
+    owner_id = owner['id']
+    folder_a = client.post(BASE + '/folders', headers=HEADERS, json={'name': '原文件夹'}).json()['id']
+    folder_b = client.post(BASE + '/folders', headers=HEADERS, json={'name': '目标文件夹'}).json()['id']
+    endpoint = BASE + ('/items' if kind == 'native' else '/links')
+    payload = seed(web) if kind == 'native' else {
+        'url': 'https://mp.weixin.qq.com/s/synthetic-folder-test',
+        'title': '合成正文',
+        'text': '首次收藏的测试正文。',
+    }
+
+    # Preserve compatibility for native clients using the legacy query parameter.
+    initial_url = endpoint + '?folder=' + folder_a if kind == 'native' else endpoint
+    initial_body = payload if kind == 'native' else {**payload, 'folder_id': folder_a}
+    initial = client.post(initial_url, headers=HEADERS, json=initial_body)
+    assert initial.status_code == (201 if kind == 'native' else 200), initial.text
+    item = initial.json()
+    archived = client.patch(BASE + '/items/' + item['id'], headers=HEADERS, json={
+        'expected_revision': item['revision'], 'active': False, 'tags': ['核对'], 'note': '私人原笔记',
+    })
+    assert archived.status_code == 200 and not archived.json()['active']
+
+    restore_body = dict(payload)
+    if destination != 'omitted':
+        restore_body['folder_id'] = None if destination == 'unfiled' else folder_b
+    restored = client.post(endpoint, headers=HEADERS, json=restore_body)
+    assert restored.status_code == initial.status_code, restored.text
+    restored = restored.json()
+    assert restored['active'] and restored['id'] == item['id']
+    assert restored['note'] == '私人原笔记' and restored['tags'] == ['核对']
+    assert restored['snapshot'] == item['snapshot']
+    expected = {'omitted': folder_a, 'unfiled': 'unfiled', 'other-folder': folder_b}[destination]
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    for folder in (folder_a, folder_b, 'unfiled'):
+        query = {'folder': folder}
+        rows = client.get(BASE + '/items', headers=HEADERS, params=query)
+        assert rows.status_code == 200
+        ids = [entry['id'] for entry in rows.json()['items']]
+        expected_ids = [item['id']] if folder == expected else []
+        assert ids == expected_ids
+        assert [str(entry.id) for entry in reopened.list(owner_id, folder=folder).items] == expected_ids
+    persisted = reopened.get(owner_id, item['id'])
+    assert persisted.note == restored['note'] and persisted.snapshot.model_dump(mode='json') == restored['snapshot']
+
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    other = signup(client, account_dir, 'other-restore@example.com')
+    assert client.get(BASE + '/items/' + item['id'], headers=HEADERS).status_code == 404
+    assert reopened.get(other['id'], item['id']) is None
+    if kind == 'native':
+        assert client.post(endpoint, headers=HEADERS, json=restore_body).status_code == 404
+        other_payload = seed((*web[:-1], other))
+    else:
+        other_payload = payload
+    denied = client.post(endpoint, headers=HEADERS, json={**other_payload, 'folder_id': folder_a})
+    assert denied.status_code == 409 and denied.json()['detail']['code'] == 'LIBRARY_FOLDER_NOT_FOUND'
+    assert client.get(BASE + '/items', headers=HEADERS).json()['total'] == 0
 
 
 def test_owned_sources_only_cookie_identity_and_foreign_metadata_never_readable(web):
@@ -232,6 +326,9 @@ def test_folders_links_supplement_and_folder_note_reopen(web, monkeypatch):
     payload={'request_id':str(uuid4()), 'items':selected,'title':'厦大夏令营','question':'比较官方要求与经验'}
     assert post('/summaries', payload).json()['detail']['code']=='LIBRARY_BODY_MISSING'
     completed = client.patch(BASE+'/items/'+ids[-1]+'/body',headers=HEADERS,json={'expected_revision':1,'text':'申请经验'}).json()
+    assert completed['snapshot']['preview'] == '检索摘录，不能作为正文'
+    search = client.get(BASE + '/items', headers=HEADERS, params={'query': '检索摘录 申请经验'})
+    assert [row['id'] for row in search.json()['items']] == [ids[-1]]
     assert post('/summaries',payload).json()['detail']['code']=='LIBRARY_SELECTION_CHANGED'
     selected[-1]['snapshot_sha256']=completed['snapshot_sha256']
     async def model(config,instructions,data,schema,**kwargs):
@@ -271,6 +368,59 @@ def test_message_bookmark_rechecks_permissions_without_storing_message_text(web,
     assert client.get('/web-api/information-messages/alerts/'+str(identifier),headers=HEADERS).status_code==404
 
 
+@pytest.mark.parametrize('archived', [False, True])
+def test_native_body_completion_refreshes_saved_title_and_keeps_personal_fields(web, monkeypatch, archived):
+    from baoyan.modules.xiaohongshu.library import organization
+
+    client, _, _, _, accounts, owner = web
+    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    note_id = 'a' * 24
+    url = 'https://www.xiaohongshu.com/explore/' + note_id
+    old_title, old_excerpt = '旧链接标题甲', '旧检索摘录乙'
+    new_title, new_text = '目标院校面试安排', '六月一日线上答辩'
+    note, tag = '私人备注丙', '自设标签丁'
+    response = client.post(BASE + '/links', headers=HEADERS, json={
+        'url': url, 'title': old_title, 'excerpt': old_excerpt,
+    })
+    assert response.status_code == 200 and not response.json()['snapshot']['text']
+    item = response.json()
+    item_path = BASE + '/items/' + item['id']
+    assert client.patch(item_path, headers=HEADERS, json={
+        'expected_revision': item['revision'], 'note': note, 'tags': [tag], 'active': not archived,
+    }).status_code == 200
+
+    def search(query, active=True):
+        response = client.get(BASE + '/items', headers=HEADERS, params={'query': query, 'active': active})
+        assert response.status_code == 200
+        return [row['id'] for row in response.json()['items']]
+
+    assert search(old_title, not archived) == search(old_excerpt, not archived) == [item['id']]
+    source = seed(web, note_id=note_id, text=new_text, title=new_title)
+    completed = client.post(BASE + '/items', headers=HEADERS, json=source)
+    assert completed.status_code == 201, completed.text
+    saved = completed.json()
+    assert saved['id'] == item['id'] and saved['active']
+    assert saved['title'] == new_title and saved['snapshot']['text'] == new_text
+    assert saved['snapshot']['preview'] == '' and saved['snapshot_sha256'] != item['snapshot_sha256']
+    assert saved['note'] == note and saved['tags'] == [tag]
+
+    reopened = LibraryStore(client.app.state.information_library.path)
+    reopened.init()
+    for query in (new_title, new_text, note, tag, f'{new_title} {tag}'):
+        assert search(query) == [item['id']]
+        assert [str(row.id) for row in reopened.list(owner['id'], query=query).items] == [item['id']]
+    for query in (old_title, old_excerpt):
+        assert search(query) == []
+        assert reopened.list(owner['id'], query=query).total == 0
+    assert reopened.get(owner['id'], item['id']).model_dump(mode='json') == saved
+
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    other = signup(client, accounts, 'native-completion-other@example.com')
+    assert client.get(item_path, headers=HEADERS).status_code == 404
+    assert search(new_title) == search(note) == search(tag) == []
+    assert reopened.list(other['id'], query=new_title).total == 0
+
+
 def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch):
     from baoyan.modules.xiaohongshu.library import organization
     monkeypatch.setattr(organization,'read_public_link',lambda source:source)
@@ -288,6 +438,89 @@ def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch)
         assert first['id']==second['id'] and second['note']=='保留笔记' and second['snapshot']['text']
         assert client.get(BASE+'/saved-link',headers=HEADERS,params={'url':link['url']}).json()['id']==first['id']
     assert client.get(BASE+'/items?folder='+folder,headers=HEADERS).json()['total']==2
+
+
+def test_native_search_index_upgrade_repairs_only_stale_fields_and_retries_atomically(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.library import organization
+
+    client, _, _, _, _, owner = web
+    owner_id = owner['id']
+    old_title, old_excerpt, body = '旧标题甲', '旧摘录乙', '旧版补全正文'
+    note, tag = '私人备注', '自设标签'
+    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    store = client.app.state.information_library
+    folder = client.post(BASE + '/folders', headers=HEADERS, json={'name': '我的目录'}).json()['id']
+    records = []
+
+    def set_state(item, active):
+        response = client.patch(BASE + '/items/' + item['id'], headers=HEADERS, json={
+            'expected_revision': item['revision'], 'note': note, 'tags': [tag], 'active': active,
+        })
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    for index, active in enumerate((True, False), start=1):
+        note_id = f'{index:024x}'
+        native_title = f'补全的新标题{index}'
+        link = client.post(BASE + '/links', headers=HEADERS, json={
+            'url': 'https://www.xiaohongshu.com/explore/' + note_id,
+            'title': old_title, 'excerpt': old_excerpt, 'folder_id': folder,
+        }).json()
+        set_state(link, True)
+        payload = seed(web, note_id=note_id, title=native_title, text=body)
+        completed = client.post(BASE + '/items', headers=HEADERS, json=payload).json()
+        if not active:
+            completed = set_state(completed, False)
+        records.append(completed)
+    healthy = client.post(BASE + '/items', headers=HEADERS,
+                          json=seed(web, note_id='f' * 24, title='无须修复的原生标题')).json()
+
+    def rows():
+        with store.db() as db:
+            return {row['id']: dict(row) for row in db.execute('SELECT * FROM information_items')}
+
+    # The old capture appended the native body to the exact pre-completion
+    # index, while storing the new native snapshot separately.
+    stale = '\n'.join((old_title, '', old_excerpt, note, tag, body)).casefold()
+    healthy_index = '\n'.join((healthy['title'], healthy['snapshot']['text'], '')).casefold()
+    with store.db() as db:
+        db.execute('PRAGMA user_version=0')
+        db.executemany('UPDATE information_items SET search_text=? WHERE id=?',
+                       [(stale, item['id']) for item in records] + [(healthy_index, healthy['id'])])
+        db.execute(f"""CREATE TRIGGER fail_migration BEFORE UPDATE OF search_text ON information_items
+            WHEN old.id = '{records[-1]['id']}' BEGIN SELECT RAISE(ABORT, 'injected upgrade failure'); END""")
+    before = rows()
+    assert store.list(owner_id, query=old_excerpt).total == 1
+    assert not store.list(owner_id, query=records[0]['title']).items
+
+    with pytest.raises(sqlite3.IntegrityError, match='injected upgrade failure'):
+        LibraryStore(store.path).init()
+    assert rows() == before
+    with store.db() as db:
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 0
+        db.execute('DROP TRIGGER fail_migration')
+
+    reopened = LibraryStore(store.path)
+    reopened.init()
+    repaired = rows()
+    for record in records:
+        identifier = record['id']
+        assert {**repaired[identifier], 'search_text': stale} == before[identifier]
+        assert reopened.get(owner_id, identifier).model_dump(mode='json') == record
+        match = reopened.list(owner_id, query=f"{record['title']} {note} {tag} {body}",
+                              active=record['active'], folder=folder)
+        assert [str(item.id) for item in match.items] == [identifier]
+        assert not reopened.list(owner_id, query=old_title, active=record['active']).items
+        assert not reopened.list(owner_id, query=old_excerpt, active=record['active']).items
+        assert not reopened.list('another-owner', query=record['title'], active=record['active']).items
+    assert repaired[healthy['id']] == before[healthy['id']]
+
+    with store.db() as db:
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 1
+        db.execute("""CREATE TRIGGER no_rewrite BEFORE UPDATE OF search_text ON information_items
+                      BEGIN SELECT RAISE(ABORT, 'unexpected re-run'); END""")
+    LibraryStore(store.path).init()
+    assert rows() == repaired
 
 
 def test_public_article_variants_preserve_one_bookmark_and_distinct_issue(web):

@@ -13,7 +13,7 @@ from pydantic import Field
 from baoyan.web_sources import DEFAULT_DOMAINS
 
 from .schemas import Entry, Input, Item, Snapshot, Summary
-from .store import Conflict, freeze, now
+from .store import Conflict, UNSPECIFIED_FOLDER, freeze, now
 
 PLATFORMS = {
     "wechat": ("mp.weixin.qq.com",),
@@ -34,7 +34,7 @@ class Move(Input):
 class LinkInput(Input):
     folder_id: UUID | None = None
     url: str = Field(min_length=1, max_length=2048)
-    title: str = Field(default="", max_length=200)
+    title: str = Field(default="", max_length=500)
     text: str = Field(default="", max_length=40000)
     excerpt: str = Field(default="", max_length=2000)
 
@@ -310,7 +310,8 @@ def add_routes(router, store, owner_dependency, message_path, tasks, collection_
             if not payload.text and not (existing and existing.snapshot.text):
                 expected_revision = existing.revision if existing else 0
                 source = shared_fetch(owner, source)
-            return store.capture(owner, source, folder=payload.folder_id, fill_missing=not payload.text,
+            destination = payload.folder_id if 'folder_id' in payload.model_fields_set else UNSPECIFIED_FOLDER
+            return store.capture(owner, source, folder=destination, fill_missing=not payload.text,
                                  expected_revision=expected_revision)
         except Conflict as error:
             raise HTTPException(409, detail={"code": str(error)}) from None

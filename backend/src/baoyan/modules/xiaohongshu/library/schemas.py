@@ -31,6 +31,10 @@ class Capture(Input):
         return self
 
 
+class CaptureWrite(Capture):
+    folder_id: UUID | None = None
+
+
 class Snapshot(Input):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=False)
     kind: SourceKind

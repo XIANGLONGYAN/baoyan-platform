@@ -1,11 +1,22 @@
 """After npm run build, run with the project's Python Playwright + Chromium."""
 
 import asyncio
+import os
 import re
+import sys
+from contextlib import ExitStack
 from pathlib import Path
-from urllib.parse import urlsplit
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from playwright.async_api import async_playwright, expect
+
+from baoyan.modules.xiaohongshu.library.api import create_router
+from baoyan.modules.xiaohongshu.library.store import LibraryStore
+from baoyan.web_sources import WebError
 
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
@@ -62,8 +73,11 @@ async def check(browser, status, width):
                 detail_reads += 1
             value = record
         elif path == BASE + "/folders/f1/notes/r1" and route.request.method == "POST":
+            assert route.request.post_data_json == {}
             saves.append(path)
             return await route.fulfill(status=204)
+        elif path == BASE + "/folders/f1/notes":
+            value = [record] if saves else []
         elif path == BASE + "/folders":
             value = [{"id": "f1", "name": "目标学校"}]
         elif path == BASE + "/capabilities":
@@ -124,6 +138,8 @@ async def check(browser, status, width):
             await article.get_by_role("button", name="保存为文件夹笔记").click()
             await expect(article.get_by_text("已保存", exact=True)).to_be_visible()
             assert len(saves) == 1
+            await viewer.get_by_label("浏览文件夹").select_option("f1")
+            await expect(viewer.get_by_role("link", name="文件夹笔记 · 跨页整理")).to_be_visible()
         else:
             await expect(article.get_by_role("status")).to_contain_text(
                 "未完成", timeout=9000
@@ -144,12 +160,241 @@ async def check(browser, status, width):
         await context.close()
 
 
+async def check_filters(browser):
+    context = await browser.new_context(viewport={"width": 375, "height": 850})
+    requests = []
+    restoring = False
+    restored = []
+
+    async def route_request(route):
+        url = urlsplit(route.request.url)
+        path = url.path
+        if path == "/web-api/auth/me":
+            value = dict(id="u1", email="one@example.test", display_name="验收", is_verified=True)
+        elif restoring and route.request.method == "POST" and path in (BASE + "/items", BASE + "/links"):
+            payload = route.request.post_data_json
+            assert "folder_id" in payload and payload["folder_id"] is None
+            restored.append(path)
+            value = {"id": "s1", "active": True}
+        elif restoring and path == BASE + "/saved":
+            value = {"id": "s1", "active": False}
+        elif restoring and path == BASE + "/folders":
+            value = [{"id": "f1", "name": "原文件夹"}]
+        elif path in (BASE + "/items", BASE + "/sources"):
+            kind = parse_qs(url.query).get("kind", [None])[0]
+            requests.append((path, kind))
+            if path.endswith("/sources") and kind not in (None, "xhs", "notice"):
+                return await route.fulfill(status=422, json={"detail": "unsupported kind"})
+            value = {"items": [], "total": 0, "tags": []}
+            if restoring and path.endswith("/sources"):
+                value = {"total": 1, "items": [{
+                    "title": "已存小红书正文", "excerpt": "合成原文", "origin_path": "/research/task-1",
+                    "fetched_at": "2026-11-23T10:00:00Z",
+                    "capture": {"kind": "xhs", "task_id": "task-1", "note_id": "note-1"},
+                }]}
+        elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
+            value = []
+        elif path.startswith("/web-api/"):
+            value = {}
+        elif path == "/research/library":
+            return await route.fulfill(path=DIST / "index.html")
+        elif path.startswith("/assets/"):
+            return await route.fulfill(path=DIST / "assets" / Path(path).name)
+        else:
+            return await route.fulfill(status=404)
+        await route.fulfill(json=value)
+
+    try:
+        await context.route("**/*", route_request)
+        page = await context.new_page()
+        for kind in ("wechat", "zhihu", "official", "message", "xhs", "notice"):
+            await page.goto(PAGE)
+            await page.get_by_text("筛选来源与标签", exact=True).click()
+            source = page.get_by_label("来源", exact=True)
+            async with page.expect_response(lambda r: BASE + "/items" in r.url and "kind=" + kind in r.url):
+                await source.select_option(kind)
+            assert parse_qs(urlsplit(page.url).query).get("kind") == [kind]
+            async with page.expect_response(lambda r: BASE + "/sources" in r.url) as response:
+                await page.get_by_role("button", name="搜索已存资料").click()
+            assert (await response.value).status == 200
+            expected = kind if kind in ("xhs", "notice") else ""
+            assert parse_qs(urlsplit(page.url).query).get("kind", [""]) == [expected]
+            await expect(source).to_have_value(expected)
+            await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
+        await page.goto(PAGE + "?scope=history&kind=wechat")
+        await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
+        await expect(page).to_have_url(re.compile(r"\?scope=history$"))
+        assert all(kind in (None, "xhs", "notice") for path, kind in requests if path.endswith("/sources"))
+
+        restoring = True
+        await page.goto(PAGE + "?scope=history")
+        await expect(page.get_by_label("收藏至")).to_have_value("")
+        async with page.expect_response(lambda r: r.url.endswith(BASE + "/items") and r.request.method == "POST"):
+            await page.get_by_role("button", name="收藏到信息库").click()
+        await page.goto(PAGE)
+        await page.get_by_text("粘贴链接添加资料", exact=True).click()
+        await page.get_by_label("原文链接", exact=True).fill("https://mp.weixin.qq.com/s/synthetic")
+        await expect(page.get_by_label("收藏至")).to_have_value("")
+        async with page.expect_response(lambda r: r.url.endswith(BASE + "/links") and r.request.method == "POST"):
+            await page.get_by_role("button", name="保存链接").click()
+        assert restored == [BASE + "/items", BASE + "/links"]
+    finally:
+        await context.close()
+
+
+async def check_search_bookmarks(browser):
+    context = await browser.new_context(viewport={"width": 375, "height": 850})
+    search_path = "/web-api/information-search"
+    search_page = "/research/unified"
+    timestamp = "2026-11-23T10:00:00Z"
+    saved_official = dict(
+        platform="official", title="已收藏的在线公告",
+        url="https://example.edu.cn/notices/one?utm_source=search",
+        read_status="readable",
+    )
+    long_title = "未收藏的在线公告" + "研🔎" * 246
+    unsaved_official = dict(
+        saved_official, title=long_title, url="https://example.edu.cn/notices/two?year=2026",
+        excerpt="招生公告摘要",
+    )
+    legacy_official = dict(
+        unsaved_official, title="历史调研的未存公告" + "研🔎" * 247 + "尾",
+        url="https://example.edu.cn/notices/three",
+    )
+    zhihu_lead = dict(
+        platform="zhihu", title="名单检索的待核对线索",
+        url="https://www.zhihu.com/question/123/answer/456#source",
+        read_status="excerpt_only",
+    )
+    cached = [
+        dict(source=dict(saved_official, title="缓存中的公告", url=saved_official["url"].split("?")[0]),
+             saved_item_id="official-item", fetched_at=1795428000),
+        dict(source=legacy_official, fetched_at=1795428000),
+    ]
+    resources = ExitStack()
+    library = LibraryStore(Path(resources.enter_context(TemporaryDirectory())) / "library.sqlite3")
+    library.init()
+    app = FastAPI()
+    app.include_router(create_router(library, None, None, lambda: "u1"))
+    api = resources.enter_context(TestClient(app))
+    resources.enter_context(patch(
+        "baoyan.modules.official_notices.reader.direct_read", side_effect=WebError("FIXTURE_UNAVAILABLE"),
+    ))
+
+    async def route_request(route):
+        path = urlsplit(route.request.url).path
+        if path == "/web-api/auth/me":
+            value = dict(id="u1", email="one@example.test", display_name="验收", is_verified=True)
+        elif path == "/web-api/mentor-discovery/jobs/report-1":
+            value = {"status": "succeeded", "result": {"candidates": [
+                {"name": "示例导师", "school": "目标学校", "department": "目标学院"},
+            ]}}
+        elif path == search_path + "/topic-plan":
+            scoped = route.request.post_data_json.get("discovery_id") == "report-1"
+            value = dict(cached=[] if scoped else cached, covered=[],
+                         online=["zhihu" if scoped else "official"], estimates={})
+        elif path == search_path + "/topic-source":
+            payload = route.request.post_data_json
+            scoped = payload.get("discovery_id") == "report-1"
+            assert payload["sources"] == ["zhihu" if scoped else "official"]
+            value = {"blocks": [{
+                "status": "no_evidence" if scoped else "evidence",
+                "sources": [] if scoped else [saved_official, unsaved_official],
+                "unattributed_sources": [zhihu_lead] if scoped else [],
+                "points": [], "blocked_sources": [],
+            }]}
+        elif path == search_path + "/follows":
+            value = {"follows": []}
+        elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
+            value = []
+        elif path in (BASE + "/saved-link", BASE + "/links"):
+            response = api.request(
+                route.request.method, path + ("?" + urlsplit(route.request.url).query if path.endswith("saved-link") else ""),
+                json=route.request.post_data_json if route.request.method == "POST" else None,
+            )
+            return await route.fulfill(status=response.status_code, json=response.json())
+        elif path == BASE + "/items":
+            value = {"items": [], "total": 0, "tags": []}
+        elif path == BASE + "/items/official-item":
+            value = dict(
+                id="official-item", kind="official", title=saved_official["title"], active=True,
+                revision=1, fetched_at=timestamp, tags=[], note="",
+                snapshot=dict(title=saved_official["title"], text="该收藏的固定正文", warnings=[]),
+            )
+        elif path.startswith("/web-api/"):
+            value = {}
+        elif path in (search_page, "/research/library"):
+            return await route.fulfill(path=DIST / "index.html")
+        elif path.startswith("/assets/"):
+            return await route.fulfill(path=DIST / "assets" / Path(path).name)
+        else:
+            return await route.fulfill(status=404)
+        await route.fulfill(json=value)
+
+    try:
+        await context.route("**/*", route_request)
+        page = await context.new_page()
+        await page.goto(ORIGIN + search_page)
+        await page.get_by_label("想了解什么？").fill("目标学校招生材料")
+        await page.get_by_role("button", name="开始跨来源检索").click()
+        results = page.get_by_role("region", name="检索结果", exact=True)
+        saved_card = results.locator(".wechat-result").filter(has_text=saved_official["title"])
+        unsaved_card = results.locator(".wechat-result").filter(has_text=unsaved_official["title"])
+        await expect(unsaved_card.get_by_role("button", name="收藏", exact=True)).to_be_visible()
+        await expect(unsaved_card.get_by_role("link", name="查看已收藏资料")).to_have_count(0)
+        await expect(page.get_by_text("缓存中的公告")).to_have_count(0)
+        legacy_card = page.get_by_role("region", name="已存资料").locator(".wechat-result")
+        assert len(unsaved_official["title"]) == 500 and len(legacy_official["title"]) > 500
+        for card, source in ((unsaved_card, unsaved_official), (legacy_card, legacy_official)):
+            async with page.expect_response(lambda r: r.url.endswith(BASE + "/links") and r.request.method == "POST") as capture:
+                await card.get_by_role("button", name="收藏", exact=True).click()
+            response = await capture.value
+            assert response.status == 200, await response.text()
+            captured = await response.json()
+            await expect(card.get_by_role("link", name="查看已收藏资料")).to_have_attribute(
+                "href", "/research/library?item=" + captured["id"],
+            )
+            reopened = LibraryStore(library.path)
+            reopened.init()
+            item = reopened.get("u1", captured["id"])
+            assert item.title == item.snapshot.title == source["title"][:500]
+            assert item.url == item.snapshot.url == source["url"]
+            assert item.snapshot.preview == source["excerpt"]
+            assert not item.snapshot.text and not item.snapshot.text_truncated
+            assert item.snapshot_sha256 == item.snapshot.sha256 == captured["snapshot_sha256"]
+        link = saved_card.get_by_role("link", name="查看已收藏资料")
+        await expect(link).to_have_attribute("href", "/research/library?item=official-item")
+        await link.click()
+        await expect(page.get_by_text("该收藏的固定正文")).to_be_visible()
+
+        await page.goto(ORIGIN + search_page + "?discovery=report-1&candidate=0")
+        await page.get_by_label("检索来源").select_option("zhihu")
+        await page.get_by_role("button", name="开始跨来源检索").click()
+        leads = page.get_by_role("region", name="待核对知乎线索", exact=True)
+        await expect(leads.get_by_role("button", name="收藏", exact=True)).to_be_visible()
+        await expect(leads.get_by_role("link", name="查看已收藏资料")).to_have_count(0)
+    finally:
+        await context.close()
+        resources.close()
+
+
 async def main():
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch(channel="chromium")
+        executable = os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE")
+        browser = await pw.chromium.launch(
+            executable_path=executable,
+            channel=None if executable else "chromium",
+            chromium_sandbox=sys.platform.startswith("linux"),
+        )
         try:
             await check(browser, "succeeded", 1440)
+            print("Library summary reaches success and saves a visible folder note at 1440px.")
             await check(browser, "failed", 375)
+            print("Library summary outside the recent list reaches failure at 375px.")
+            await check_filters(browser)
+            print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
+            await check_search_bookmarks(browser)
+            print("Saved results open their fixed text; long-title result saves through the library API and survives reopen.")
         finally:
             await browser.close()
 

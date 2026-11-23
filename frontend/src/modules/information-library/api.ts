@@ -28,10 +28,10 @@ export const useSaved = (source: Capture) =>
         { signal },
       ),
   });
-export const capture = (body: Capture, folder?: string) =>
-  request<Item>('/information-library/items'+(folder?'?folder='+encodeURIComponent(folder):''), {
+export const capture = (body: Capture, folder?: string | null) =>
+  request<Item>('/information-library/items', {
     method: 'POST',
-    body: JSON.stringify(body),
+    body: JSON.stringify({ ...body, folder_id: folder }),
   });
 export const edit = (
   entry: Entry,
@@ -64,6 +64,7 @@ export function message(error: unknown) {
       LIBRARY_BODY_MISSING: '所选资料还有正文待补，请打开对应收藏补充正文，再重新勾选。',
       LIBRARY_LINK_UNSUPPORTED: '请使用微信、知乎、小红书或高校官网的 HTTPS 原文链接。',
       LIBRARY_FOLDER_NOT_FOUND: '找不到这个文件夹，请刷新后重选。',
+      LIBRARY_FOLDER_CONFLICT: '收藏目标不一致，请重新选择。',
       LIBRARY_LIMIT_REACHED:
         '信息库已达2000条保存上限。现有收藏仍可查看和编辑。',
       LIBRARY_ITEM_NOT_FOUND: '当前账号没有这条收藏，请返回列表。',

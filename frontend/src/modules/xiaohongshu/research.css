@@ -1,6 +1,7 @@
+.xhs-keyword-option { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
 .xhs-page { min-width: 0; }
 .xhs-page h1, .xhs-page h2, .xhs-page h3, .xhs-page h4 { text-wrap: pretty; }
-.xhs-mode-picker button:hover, .xhs-source-link:hover, .xhs-source-detail summary:hover { color: var(--accent); background: #f0f6f8; }
+.xhs-source-link:hover, .xhs-source-detail summary:hover { color: var(--accent); background: #f0f6f8; }
 .xhs-text-button:hover, .xhs-text-link:hover { color: #0b526d; }
 .xhs-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
 .xhs-back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 16px; color: var(--muted); text-decoration: none; font-size: 14px; }
@@ -14,10 +15,6 @@
 .xhs-intro-icon { display: grid; flex-shrink: 0; place-items: center; width: 47px; height: 47px; border-radius: 14px; color: var(--accent); background: #edf5f7; }
 .xhs-intro h2 { margin: 1px 0 8px; font-size: 20px; font-weight: 600; }
 .xhs-intro p { margin: 0; max-width: 35em; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.xhs-mode-picker { display: flex; gap: 5px; border-bottom: 1px solid var(--border); margin: 0 0 26px; }
-.xhs-mode-picker button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative; border: 0; background: none; padding: 12px 17px 15px; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
-.xhs-mode-picker button[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
-.xhs-mode-picker button[aria-pressed="true"]::after { content: ''; position: absolute; bottom: -1px; left: 12px; right: 12px; height: 3px; background: var(--accent); border-radius: 3px 3px 0 0; }
 .xhs-field-hint { margin: 7px 0 12px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .xhs-textarea { box-sizing: border-box; display: block; width: 100%; min-height: 140px; padding: 16px; resize: vertical; border: 1px solid #bdcbd5; border-radius: 8px; background: #fcfdfe; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.9; }
 .xhs-textarea::placeholder { color: #627064; }
@@ -135,7 +132,6 @@
   .xhs-intro-icon svg { width: 21px; }
   .xhs-intro h2 { font-size: 17px; }
   .xhs-intro p { font-size: 14px; }
-  .xhs-mode-picker button { padding-inline: 13px; font-size: 14px; }
   .xhs-textarea { font-size: 16px; padding: 12px; }
   .xhs-options { gap: 17px; }
   .xhs-options select { font-size: 16px; }

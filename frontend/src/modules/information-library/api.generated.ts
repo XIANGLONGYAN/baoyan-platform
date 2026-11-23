@@ -310,6 +310,24 @@ export interface components {
             /** Task Id */
             task_id?: string | null;
         };
+        /** CaptureWrite */
+        CaptureWrite: {
+            /** Folder Id */
+            folder_id?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "xhs" | "notice";
+            /** Note Id */
+            note_id?: string | null;
+            /** Notice Id */
+            notice_id?: string | null;
+            /** Source Revision */
+            source_revision?: number | null;
+            /** Task Id */
+            task_id?: string | null;
+        };
         /** Edit */
         Edit: {
             /**
@@ -836,7 +854,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Capture"];
+                "application/json": components["schemas"]["CaptureWrite"];
             };
         };
         responses: {

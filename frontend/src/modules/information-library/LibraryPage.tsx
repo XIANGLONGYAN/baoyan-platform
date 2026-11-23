@@ -12,6 +12,9 @@ import { afterBodyCompletion, type Picked } from './selection';
 import * as api from './api';
 import './library.css';
 
+const historyKinds = ['xhs', 'notice'] as const;
+const libraryKinds = [...historyKinds, 'wechat', 'zhihu', 'official', 'message'] as const;
+
 function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(updated:api.Item)=>void }) {
   const cache = useQueryClient();
   const draftKey = `baoyan.information-note.${entry.id}`;
@@ -207,9 +210,15 @@ export default function LibraryPage() {
   const folder=params.get('folder') || '';
   const scope = params.get('scope') === 'history' ? 'history' : 'library';
   const query = (params.get('q') || '').slice(0, 200);
-  const kind = Object.keys(sourceNames).includes(params.get('kind') || '')
-    ? params.get('kind')!
-    : '';
+  const rawKind = params.get('kind');
+  const availableKinds = scope === 'history' ? historyKinds : libraryKinds;
+  const kind = availableKinds.find(value => value === rawKind) ?? '';
+  useEffect(() => {
+    if (rawKind === null || kind) return;
+    const next = new URLSearchParams(params);
+    next.delete('kind');
+    setParams(next, { replace: true });
+  }, [kind, params, rawKind, setParams]);
   const tag = (params.get('tag') || '').slice(0, 40);
   const archived = params.get('archived') === 'true';
   const offset = Math.min(
@@ -285,7 +294,10 @@ export default function LibraryPage() {
           type="button"
           aria-pressed={scope === 'history'}
           onClick={() =>
-            update({ scope: 'history', item: '', tag: '', archived: '' })
+            update({
+              scope: 'history', item: '', tag: '', archived: '',
+              kind: historyKinds.find(value => value === kind) ?? '',
+            })
           }
         >
           <Search size={16} aria-hidden="true" />
@@ -312,8 +324,7 @@ export default function LibraryPage() {
             onChange={(e) => update({ kind: e.target.value })}
           >
             <option value="">全部来源</option>
-            <option value="xhs">小红书</option>
-            <option value="notice">官方通知</option>{scope==='library' && <><option value="wechat">微信</option><option value="zhihu">知乎</option><option value="official">院校官网</option><option value="message">工作台消息</option></>}
+            {availableKinds.map(value => <option key={value} value={value}>{sourceNames[value]}</option>)}
           </select>
         </label>
         {scope === 'library' && (
