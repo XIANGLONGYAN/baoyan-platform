@@ -101,8 +101,29 @@ test("sidebar entries retain merged sections and include the database library", 
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
-  assert.equal(currentFeature("/research/library")?.title, "私人信息库");
+  assert.equal(currentFeature("/research/library")?.title, "收藏与笔记");
   assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
   assert.equal(currentFeature("/research/example")?.title, "信息搜集");
+});
+
+test('scholarship search results expose the original page and no admission save action', async () => {
+  const { createServer } = await import('vite');
+  const { createElement } = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+  try {
+    const { NoticeResult } = await server.ssrLoadModule('/src/modules/notices/NoticeSearch.tsx');
+    const render = (title: string) => renderToStaticMarkup(createElement(NoticeResult, {
+      source: { title, url: 'https://tju.edu.cn/notice', excerpt: '公告原文摘录' },
+      canSave: true, saving: false, onSave: () => assert.fail('Unexpected extraction'),
+    }));
+    const scholarship = render('研究生奖学金公示');
+    assert.match(scholarship, /href="https:\/\/tju.edu.cn\/notice"/);
+    assert.match(scholarship, /仅支持提取招生类公告/);
+    assert.doesNotMatch(scholarship, /<button/);
+    assert.match(render('夏令营通知'), /提取并保存通知/);
+  } finally {
+    await server.close();
+  }
 });

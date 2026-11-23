@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getIntake } from '../profile-intake/api';
 import * as api from './api';
 import './library.css';
@@ -26,10 +26,10 @@ export default function MatchingPage() {
   const [selected, setSelected] = useState<string[]>([]);
   const pending = useRef<string | null>(null);
   const profiles = useQuery({ queryKey: ['profile-intake'], queryFn: () => getIntake() });
-  const history = useQuery({ queryKey: ['mentor-library-history'], queryFn: api.history });
+  const history = useInfiniteQuery({ queryKey: ['mentor-library-history'], initialPageParam: 1, queryFn: ({ pageParam }) => api.history(pageParam), getNextPageParam: (last, pages) => last.length === 20 ? pages.length + 1 : undefined });
   const current = useQuery({ queryKey: ['mentor-library-job', id], queryFn: () => api.job(id), enabled: !!id, retry: false, refetchInterval: q => api.active(q.state.data) ? 2500 : false });
   const create = useMutation({ mutationFn: api.create, retry: false, onSuccess: job => { pending.current = null; setSelected([]); cache.setQueryData(['mentor-library-job', job.id], job); setParams({ job: job.id }); void cache.invalidateQueries({ queryKey: ['mentor-library-history'] }); } });
-  const action = useMutation({ mutationFn: (name: 'resume' | 'cancel') => api.action(id, name), onSuccess: job => cache.setQueryData(['mentor-library-job', id], job) });
+  const action = useMutation({ mutationFn: (name: 'resume' | 'cancel') => api.action(id, name), onSuccess: job => { cache.setQueryData(['mentor-library-job', job.id], job); void cache.invalidateQueries({ queryKey: ['mentor-library-history'] }); } });
   const comparison = useMutation({ mutationFn: () => api.compare(id, selected) });
   const versions = profiles.data?.revisions || [];
   const job = current.data;
@@ -41,7 +41,7 @@ export default function MatchingPage() {
       <button className="button button--primary" disabled={!versions.length || create.isPending}>生成推荐</button>
       {!versions.length && <p>{profiles.isPending ? '正在读取画像…' : <Link to="/application-profile">请先建立并确认研究画像</Link>}</p>}
       {create.isError && <p role="alert">{api.message(create.error)}</p>}{profiles.isError && <p role="alert">{api.message(profiles.error)}</p>}</form>
-    <details><summary>历史推荐</summary>{history.isError && <p role="alert">{api.message(history.error)}</p>}{history.data?.map(h => <p key={h.id}><Link to={`?job=${h.id}`} onClick={() => { setSelected([]); comparison.reset(); }}>画像v{h.profile_revision} · {statusText[h.status] || h.status} · {new Date(h.created_at).toLocaleString()}</Link></p>)}</details>
+    <details><summary>历史推荐</summary>{history.isError && <p role="alert">{api.message(history.error)}</p>}{history.data?.pages.flat().map(h => <p key={h.id}><Link to={`?job=${h.id}`} onClick={() => { setSelected([]); comparison.reset(); }}>画像v{h.profile_revision} · {statusText[h.status] || h.status} · {new Date(h.created_at).toLocaleString()}</Link></p>)}{history.hasNextPage && <button disabled={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>加载更多历史</button>}</details>
     {current.isError && <p role="alert">{api.message(current.error)}</p>}{id && current.isPending && <p role="status">正在读取推荐…</p>}
     {job && <section aria-label="推荐结果"><h2>{statusText[job.status] || job.status}</h2><p className="ml-muted">画像v{job.profile_revision} · 数据{job.dataset_version} · 规则{job.rule_version}</p>
       {job.warnings.map(w => <p className="ml-notice" key={w}>{w}</p>)}{job.error && <p role="alert">解释任务：{job.error}。基础候选仍可查看。</p>}

@@ -2,13 +2,16 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .schemas import Capture, Edit, Entry, Item, Kind, Page, SourcePage, Summarize, Summary
+from .schemas import CaptureWrite, Edit, Entry, Item, Kind, SourceKind, Page, SourcePage, Summarize, Summary
 from .service import SourceError, capture_source, source_search
-from .store import Conflict
+from .store import Conflict, UNSPECIFIED_FOLDER
 
 
-def create_router(store, tasks, notices, owner_dependency, materials=None):
+def create_router(store, tasks, notices, owner_dependency, materials=None, message_path=None):
     router = APIRouter(prefix='/web-api/information-library', tags=['information-library'])
+
+    from .organization import add_routes, check_message
+    add_routes(router, store, owner_dependency, message_path)
 
     @router.get('/capabilities', response_model=dict[str, bool])
     def capabilities(owner: str = Depends(owner_dependency)):
@@ -25,10 +28,15 @@ def create_router(store, tasks, notices, owner_dependency, materials=None):
         return Entry(**result.model_dump(exclude={'snapshot'})) if result else None
 
     @router.post('/items', response_model=Item, status_code=201)
-    def capture(payload: Capture, owner: str = Depends(owner_dependency)):
+    def capture(payload: CaptureWrite, owner: str = Depends(owner_dependency), folder: UUID | None = None):
+        destination = folder if folder is not None else UNSPECIFIED_FOLDER
+        if 'folder_id' in payload.model_fields_set:
+            if folder is not None and folder != payload.folder_id:
+                raise HTTPException(422, detail={'code': 'LIBRARY_FOLDER_CONFLICT'})
+            destination = payload.folder_id
         try:
             snapshot = capture_source(owner, payload, tasks, notices)
-            return store.capture(owner, snapshot)
+            return store.capture(owner, snapshot, folder=destination)
         except SourceError as error:
             raise HTTPException(404 if str(error) == 'LIBRARY_SOURCE_NOT_FOUND' else 409, detail={'code': str(error)}) from None
         except Conflict as error:
@@ -36,9 +44,9 @@ def create_router(store, tasks, notices, owner_dependency, materials=None):
 
     @router.get('/items', response_model=Page)
     def items(owner: str = Depends(owner_dependency), query: str = Query(default='', max_length=200),
-              kind: Kind | None = None, tag: str = Query(default='', max_length=40), active: bool = True,
+              kind: SourceKind | None = None, folder: str = Query(default='', max_length=40), tag: str = Query(default='', max_length=40), active: bool = True,
               offset: int = Query(default=0, ge=0, le=100000), limit: int = Query(default=20, ge=1, le=50)):
-        return store.list(owner, query=query, kind=kind, tag=tag, active=active, offset=offset, limit=limit)
+        return store.list(owner, query=query, kind=kind, folder=folder, tag=tag, active=active, offset=offset, limit=limit)
 
     @router.get('/items/{identifier}', response_model=Item)
     def item(identifier: UUID, owner: str = Depends(owner_dependency)):
@@ -69,7 +77,9 @@ def create_router(store, tasks, notices, owner_dependency, materials=None):
         from baoyan.model_api import ModelError
         from .summary import generate
         try:
-            summary, created = store.begin_summary(owner, payload)
+            summary, created = store.begin_summary(
+                owner, payload, check_message=lambda identifier: check_message(message_path, owner, identifier),
+            )
         except Conflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None
         if not created:
