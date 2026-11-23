@@ -4,7 +4,7 @@
 
 1. 将工作台提供的扩展 ZIP 解压到固定目录。开发者可直接使用本目录。
 2. 在 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions` 开启开发者模式，选择「加载已解压的扩展」，选中含 `manifest.json` 的目录。
-3. 打开已登录的研路工作台，点击浏览器工具栏中的「研路 · 本机原文阅读器」。绿色对勾（✓）表示绑定成功。浏览器配置文件一次绑定一个工作台账号。其他工作台账号请使用各自的浏览器配置文件。
+3. 打开已登录的研路工作台，点击浏览器工具栏中的「研路 · 本机原文阅读器」。对勾（✓）表示绑定成功。浏览器配置文件一次绑定一个工作台账号。其他工作台账号请使用各自的浏览器配置文件。
 4. 保持该工作台页面打开。读取已收藏文章时，扩展在后台打开原文。需要官方登录或验证时才将对应标签切到前台。完成后会在同一任务内继续读取。一次登录可以供同一浏览器后续任务使用，是否要求重新登录取决于原平台。等待登录最长八分钟。
 
 微信支持公众号文章，知乎支持具体回答、专栏文章和问题描述，小红书支持含完整笔记 ID 的笔记链接。知乎答案在文章内按回答 ID 定位。短链缺少可核验身份、站点阻止访问、正文折叠或页面结构无法识别时，工作台可以继续保留链接。图片、评论和推荐列表不作为正文。
@@ -31,4 +31,3 @@ window.postMessage({
 `node --test extensions/local-reader/tests/reader.test.mjs` 检查平台链接身份及权限清单。安装项目的 Playwright、cryptography 和完整 Chromium 后，运行 `python extensions/local-reader/tests/test_browser.py`。浏览器专项使用临时配置、本机 HTTPS 测试文章、模拟工作台账号和收藏接口。
 
 扩展采用 Chrome 官方 [消息通信](https://developer.chrome.com/docs/extensions/develop/concepts/messaging) 和 [限定标签下的脚本执行](https://developer.chrome.com/docs/extensions/reference/api/scripting)。
-

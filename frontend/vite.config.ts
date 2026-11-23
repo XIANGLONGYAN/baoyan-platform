@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { localReaderPackage } from './scripts/local-reader-package';
+import { localReaderPackage } from './scripts/local-reader-package.ts';
 
 export default defineConfig({
   plugins: [react(), localReaderPackage()],
