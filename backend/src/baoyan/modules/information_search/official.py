@@ -113,7 +113,9 @@ def department_owns_page(page, department, school):
         return department in titled_department.group()
     site_title = page.get('site_title', '')
     suffix = re.split(r'[-|｜—]+', site_title)[-1].strip()
-    if school and suffix != site_title.strip() and suffix == school + department:
+    prefix = suffix.removesuffix(department)
+    if (suffix != site_title.strip() and suffix.endswith(department)
+            and (prefix == school or (not school and INSTITUTION.fullmatch(prefix)))):
         return True
     name = re.escape(department)
     site_name = re.sub(r'\s+', '', page.get('site_name') or '')
@@ -198,7 +200,7 @@ async def search_official(owner, query, *, notices_only=False):
     requested_years = set(YEAR.findall(question))
     notice_terms = []
     if notices_only:
-        remaining = question
+        remaining = LEADING.sub('', question.strip())
         for entity in (school, department):
             if entity:
                 remaining = remaining.replace(entity, ' ', 1)

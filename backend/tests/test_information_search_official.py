@@ -278,3 +278,21 @@ async def test_verified_cms_department_suffix_survives_notice_title_cleanup(monk
     setup_search(monkeypatch, hits, browser)
     rows = await official.search_official('owner', '天津大学软件学院夏令营', notices_only=True)
     assert [(r['url'],r['title']) for r in rows] == [(hits[0]['url'], '2026年夏令营通知')]
+
+def test_notice_api_department_and_leading_verbs_share_results(monkeypatch):
+    from test_information_search import URL, workbench
+    expected = ROOT + '/software.html'
+    wrong = ROOT + '/chem.html'
+    async def browser(url):
+        unit = '软件学院' if url == expected else '化学学院'
+        return {'url': url, 'title': '2026年夏令营通知-天津大学' + unit,
+                'text': '本院将举办暑期夏令营，欢迎同学报名参加，本次活动的材料要求如下。'}
+    setup_search(monkeypatch, [{'url':url, 'title':'夏令营通知'} for url in (wrong, expected)], browser)
+    client = workbench(None)
+    for scope in ('软件学院', '天津大学软件学院'):
+        for prefix in ('', '查', '请帮我查一下', '查询 '):
+            response = client.post(URL, json={'query':prefix + scope + '夏令营',
+                                              'sources':['official'], 'official_notices_only':True})
+            assert response.status_code == 200
+            sources = response.json()['blocks'][0]['sources']
+            assert [item['url'] for item in sources] == [expected]
