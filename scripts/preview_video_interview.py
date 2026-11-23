@@ -59,7 +59,7 @@ def main():
                              account_settings=AccountSettings(root/'accounts',public_origin=origin),
                              enqueue=lambda _:None,frontend_dir=dist)
         email = 'video-preview@example.com'
-        password = 'video-interview-demo' if args.demo else secrets.token_urlsafe(16)
+        password = 'video-interview-demo' if args.demo else (os.environ.pop('YANLU_LOCAL_PREVIEW_PASSWORD', '') or secrets.token_urlsafe(16))
         headers = {'X-Workspace-Client':'web','Origin':origin}
         with TestClient(app,base_url=origin,client=('127.0.0.1',12345)) as client:
             client.post('/web-api/auth/register', headers=headers, json={'email':email,'password':password,'display_name':'本地面试体验'}).raise_for_status()

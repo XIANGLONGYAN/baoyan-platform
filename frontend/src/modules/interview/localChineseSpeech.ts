@@ -49,10 +49,10 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
       if (stopped) return;
       decoder = new model.KaldiRecognizer(sound.sampleRate);
       status('麦克风已开启 · 请开始回答');
-      decoder.on('partialresult', m => { if ('result' in m && 'partial' in m.result) { partial=m.result.partial; publish(); } });
+      decoder.on('partialresult', m => { if ('result' in m && 'partial' in m.result) { if (!flushing || m.result.partial) { partial=m.result.partial; publish(); } } });
       decoder.on('result', m => {
         if ('result' in m && 'text' in m.result) {
-          committed+=m.result.text; partial=''; publish();
+          committed += m.result.text || (flushing ? partial : ''); partial=''; publish();
           if (flushing) end();
         }
       });

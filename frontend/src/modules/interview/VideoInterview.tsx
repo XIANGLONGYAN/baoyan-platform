@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, Mic, Volume2 } from 'lucide-react';
-import { videoFollowUp, message, tracks, type Track } from './api';
+import { useQuery } from '@tanstack/react-query';
+import { capabilities, videoFollowUp, message, tracks, type Track } from './api';
 import { localChineseSpeech, loadChineseModel } from './localChineseSpeech';
 import { speechInput } from './speechInput';
 import idleImage from './media/teacher-idle.webp';
@@ -16,6 +17,13 @@ const openings: Record<Track,string> = {
 type Turn = {question:string; answer:string};
 type Phase = 'setup' | 'asking' | 'answering' | 'submitting' | 'done';
 
+const practiceQuestions: Record<Track, [string,string]> = {
+  research: ['请选一个你亲自做过的方法选择，说说另一个备选方案，以及你取舍的依据。','如果再做一次，你会怎样检验结果是否可靠？'],
+  comprehensive: ['请举一个你解决困难的例子，说明你本人采取了哪些行动。','如果给你更多时间，你最想改进哪一步？为什么？'],
+  foundations: ['请举出刚才这个概念的一个适用条件，并说明它为什么重要。','能否给出一个反例，说明超出这个条件会怎样？'],
+  english: ['Could you explain one decision you made and an alternative you considered?', 'What would you change if you could repeat the project, and how would you test it?'],
+};
+
 export default function VideoInterview() {
   const [phase,setPhase] = useState<Phase>('setup');
   const [track,setTrack] = useState<Track>('research');
@@ -25,6 +33,11 @@ export default function VideoInterview() {
   const [text,setText] = useState('');
   const [listening,setListening] = useState(false);
   const [speaking,setSpeaking] = useState(false);
+  const model = useQuery({queryKey:['interview-capabilities'],queryFn:capabilities,staleTime:0,refetchOnWindowFocus:'always'});
+  const [fixedPractice,setFixedPractice] = useState(false);
+  const [pendingTurns,setPendingTurns] = useState<Turn[] | null>(null);
+  const [offerSkip,setOfferSkip] = useState(false);
+  const [fixedQuestion,setFixedQuestion] = useState(false);
   const [camera,setCamera] = useState(false);
   const [cameraNote,setCameraNote] = useState('');
   const [voiceNote,setVoiceNote] = useState('');
@@ -60,7 +73,7 @@ export default function VideoInterview() {
   }
   function release() {
     epoch.current++;
-    request.current?.abort();
+    request.current?.abort(); request.current = null;
     silence(); stopInput();
     stream.current?.getTracks().forEach(t => t.stop()); stream.current = null;
   }
@@ -120,7 +133,8 @@ export default function VideoInterview() {
     startupTimer.current = window.setTimeout(() => { if (voice.current === u) { takeTurn(); setVoiceNote('朗读未启动，请阅读题目或重听。'); } },5000);
     speechSynthesis.speak(u);
   }
-  function start() {
+  function start(fixed:boolean) {
+    setFixedPractice(fixed); setFixedQuestion(false); setPendingTurns(null); setOfferSkip(false);
     release(); busy.current = false; setError(''); setTurns([]); write(''); setCamera(false);
     if (language === 'zh-CN') void loadChineseModel().catch(()=>{});
     void enableCamera();
@@ -129,11 +143,39 @@ export default function VideoInterview() {
       '你选择了“'+topic+'”。请结合一个具体例子，说明你对这个主题的理解。') : openings[track];
     ask(opening);
   }
+  function advance(history:Turn[], prompt:string, fixed:boolean) {
+    setPendingTurns(null); setOfferSkip(false); setError(''); setFixedQuestion(fixed);
+    setTurns(history); write(''); busy.current = false; ask(prompt);
+  }
+  function usePracticeQuestion(history:Turn[]) {
+    request.current?.abort(); request.current = null;
+    advance(history,practiceQuestions[track][history.length-1],true);
+  }
+  async function requestNext(history:Turn[]) {
+    const controller = new AbortController();
+    request.current = controller;
+    setPhase('submitting'); setError(''); setPendingTurns(history); setOfferSkip(false);
+    const slow = window.setTimeout(()=>setOfferSkip(true),3500);
+    const timeout = window.setTimeout(()=>controller.abort(),18000);
+    try {
+      const next = await videoFollowUp({track,focus:focus.trim(),turns:history},controller.signal);
+      if (request.current === controller && !controller.signal.aborted) advance(history,next.question,false);
+    } catch (err) {
+      if (request.current === controller) {
+        setError(controller.signal.aborted ? '等待追问超时。' : message(err));
+        setOfferSkip(true); busy.current = false;
+      }
+    } finally {
+      window.clearTimeout(slow); window.clearTimeout(timeout);
+      if (request.current === controller) request.current = null;
+    }
+  }
   async function finishAnswer() {
     if (busy.current) return;
     busy.current = true;
     const generation = epoch.current;
     const rec = input.current;
+    const beforeFlush = transcript.current.trim();
     setPhase('submitting'); setError('');
     // stop() lets the recognizer deliver its final words before submission.
     if (rec) await new Promise<void>(resolve => {
@@ -143,45 +185,46 @@ export default function VideoInterview() {
     });
     if (generation !== epoch.current) return;
     stopInput(); setListening(false);
-    const answer = transcript.current.trim();
-    if (!answer) { busy.current = false; setPhase('answering'); setVoiceNote('还没有收到回答，请重新收音或输入文字。'); return; }
+    const answer = transcript.current.trim() || beforeFlush;
+    if (!answer) { busy.current = false; setPhase('answering'); listen(); setVoiceNote('还没收到回答，已重新开始收音。也可以输入文字。'); return; }
     const history = [...turns,{question,answer}];
     if (history.length === 3) {
       setTurns(history); release(); setCamera(false); setPhase('done'); busy.current = false; return;
     }
-    const controller = new AbortController();
-    request.current = controller;
-    try {
-      const next = await videoFollowUp({track,focus:focus.trim(),turns:history},controller.signal);
-      if (generation === epoch.current) { setTurns(history); write(''); ask(next.question); }
-    } catch (err) {
-      if (generation === epoch.current) { setError(message(err)); setPhase('answering'); }
-    } finally { if (generation === epoch.current) busy.current = false; }
+    if (fixedPractice) usePracticeQuestion(history);
+    else await requestNext(history);
   }
 
   return <section className="vi-page"><header className="vi-heading"><h1>视频面试</h1>
     {phase !== 'setup' && phase !== 'done' && <button className="text-link" onClick={()=>{
       if(window.confirm('退出本次练习并关闭摄像头和麦克风？')) { release(); setPhase('setup'); }
     }}>退出练习</button>}</header>
-    {phase === 'setup' ? <div className="vi-setup"><img src={idleImage} alt="真人采访画面"/>
-      <form onSubmit={e=>{e.preventDefault();start();}}><h2>准备三轮口语练习</h2>
+    {phase === 'setup' ? <div className="vi-setup"><img src={idleImage} alt="女教授面试画面"/>
+      <form onSubmit={e=>{e.preventDefault();if(model.data || model.isError) start(model.data?.ready === false);}}><h2>准备三轮口语练习</h2>
       <label>面试方向<select value={track} onChange={e=>setTrack(e.target.value as Track)}>{Object.entries(tracks).map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
       <label>想重点练什么（选填）<input maxLength={300} value={focus} onChange={e=>setFocus(e.target.value)} placeholder="例如：科研项目中的数据处理"/></label>
       <p>摄像头画面仅在本机预览。中文回答在本机实时转写；英文使用浏览器的语音服务。点击「回答完毕」后，前两轮的问答文字会发给陪练模型生成追问。</p>
-      <button className="button button--primary">开始面试</button></form></div>
+      {model.data?.ready === false && <p role="status">DeepSeek 尚未连接。可以先练固定题，或连接后使用回答追问。</p>}
+      <button className="button button--primary" disabled={model.isPending}>{model.isPending?'正在检查面试服务…':model.data?.ready===false?'开始固定题练习':'开始面试'}</button></form></div>
     : phase === 'done' ? <div className="vi-summary"><h2>已完成三轮面试</h2><ol>{turns.map((t,i)=><li key={i}><h3>{t.question}</h3><p>{t.answer}</p></li>)}</ol>
       <button className="button button--primary" onClick={()=>setPhase('setup')}>再练一次</button></div>
     : <><div className="vi-round"><strong>{tracks[track]}</strong><span>第 {turns.length+1} / 3 轮</span></div>
-      <div className="vi-stage"><figure><img src={idleImage} alt="真人出镜的面试画面"/><video className={speaking?'vi-speaking':''} ref={teacher} muted playsInline loop preload="auto" src={talkingVideo}/><figcaption>模拟面试 · {speaking?'正在提问':'倾听中'}</figcaption></figure>
+      <div className="vi-stage"><figure><video poster={idleImage} aria-label="面试官" ref={teacher} muted playsInline loop preload="auto" src={talkingVideo}/><figcaption>模拟面试 · {speaking?'正在提问':phase==='submitting'?'准备下一步':'倾听中'}</figcaption></figure>
       <figure><video ref={self} className="vi-self" autoPlay muted playsInline/>{!camera && <div className="vi-camera-note"><Camera/><span>{cameraNote || '摄像头未开启'}</span>{!cameraNote.startsWith('等待') && <button type="button" onClick={enableCamera}>开启摄像头</button>}</div>}<figcaption>我的画面</figcaption></figure></div>
-      <div className="vi-question"><Volume2 aria-hidden="true"/><h2>{question}</h2></div>
+      {phase==='submitting' ? <section className="vi-answer vi-between" aria-live="polite">
+        <h2>{pendingTurns ? (error ? '本轮回答已保留' : '正在准备第 '+(pendingTurns.length+1)+' 题…') : '正在收尾转写…'}</h2>
+        {pendingTurns && <><p>{error || '老师正在根据你的回答组织追问。'}</p>
+          {offerSkip && <div className="vi-actions">
+            {error && <button className="button button--primary" onClick={()=>{if(!request.current) void requestNext(pendingTurns);}}>重试追问</button>}
+            <button className="button button--secondary" onClick={()=>usePracticeQuestion(pendingTurns)}>用固定题继续</button></div>}</>}
+      </section> : <div className="vi-question"><Volume2 aria-hidden="true"/><h2>{fixedQuestion && <small>固定练习题 · </small>}{question}</h2></div>}
       {phase==='asking' && <button className="button button--secondary" onClick={takeTurn}>跳过朗读，开始回答</button>}
-      {phase!=='asking' && <div className="vi-answer"><label>我的回答<textarea maxLength={4000} rows={3} value={text} disabled={phase==='submitting'} onChange={e=>{stopInput();setListening(false);write(e.target.value);}} placeholder="回答会转写在这里，也可以直接输入。"/></label>
-      <div className="vi-actions"><button className="button button--primary" disabled={phase==='submitting' || (!text.trim()&&!listening)} onClick={finishAnswer}>{phase==='submitting'?'正在处理回答…':'回答完毕'}</button>
-      <button className="text-link" disabled={phase==='submitting'} onClick={()=>{if(listening){input.current?.stop();}else listen();}}><Mic size={16}/>{listening?'暂停收音':'继续收音'}</button>
-      <button className="text-link" disabled={phase==='submitting'} onClick={()=>ask(question)}>重听题目</button></div></div>}
-      {voiceNote&&<p role="status">{voiceNote}</p>}{error&&<p role="alert">{error} 可以再次提交本轮回答。</p>}
+      {phase==='answering' && <div className="vi-answer"><label>我的回答<textarea maxLength={4000} rows={3} value={text} onChange={e=>{stopInput();setListening(false);write(e.target.value);}} placeholder="回答会转写在这里，也可以直接输入。"/></label>
+      <div className="vi-actions"><button className="button button--primary" disabled={!text.trim()&&!listening} onClick={finishAnswer}>回答完毕</button>
+      <button className="text-link" onClick={()=>{if(listening){input.current?.stop();}else listen();}}><Mic size={16}/>{listening?'暂停收音':'继续收音'}</button>
+      <button className="text-link" onClick={()=>ask(question)}>重听题目</button></div></div>}
+      {phase==='answering' && voiceNote && <p role="status">{voiceNote}</p>}
     </>}
-    <small className="vi-credit">真人影像 · <a href="https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Chengxi_speaking_Hanghzounese.webm" target="_blank" rel="noreferrer">Wikitongues / Anass Sedrati 拍摄 Chengxi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · 节选与静帧，题目由系统配音。</small>
+
   </section>;
 }

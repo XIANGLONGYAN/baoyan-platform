@@ -52,7 +52,7 @@
 
 ## 三轮视频面试
 
-入口为 `/interview/video`。选择方向后浏览器播放真人访谈节选，用系统语音朗读题目；摄像头画面在本机预览。中文使用浏览器内 Vosk 模型实时转写，英文沿用浏览器语音服务。中文模型在首次使用时加载约 42 MB。前两轮点击「回答完毕」向已登录用户的 `POST /web-api/interview/video/follow-up` 提交已完成的问答，由原有服务端模型配置生成下一问。第三轮结束后可在当前页面回看三轮问答。页面退出或结束时释放设备。真人节选来自 Wikitongues，采用 CC BY-SA 4.0；来源及改编说明见页面和 media/LICENSE.txt。
+入口为 `/interview/video`。选择方向后浏览器播放项目提供的宽景女教授视频，用系统语音朗读题目；摄像头画面在本机预览。中文使用浏览器内 Vosk 模型实时转写，英文沿用浏览器语音服务。中文模型在首次使用时加载约 42 MB。前两轮点击「回答完毕」向已登录用户的 `POST /web-api/interview/video/follow-up` 提交已完成的问答，由原有服务端模型配置生成下一问。第三轮结束后可在当前页面回看三轮问答。页面退出或结束时释放设备。未配置模型时，开始页可选择固定题练习。模型追问等待较久时可手动切换到固定题；失败后可用已提交的回答重试。视频来源记录见前端 media/LICENSE.txt。
 
 本机预览：先构建 frontend。在仓库根目录执行 `backend/.venv/bin/python scripts/preview_video_interview.py --demo` 可以用临时账号演练流程；页面标注规则追问。接入真实服务可另开终端运行 `backend/.venv/bin/python scripts/preview_video_interview.py --prompt-key --port 18086`，在终端隐藏输入 DeepSeek Key；已有服务端环境变量时省略 --prompt-key。按终端显示的临时账号登录。预览仅监听回环地址。
 
