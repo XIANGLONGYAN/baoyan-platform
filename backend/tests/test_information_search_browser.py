@@ -111,3 +111,76 @@ async def test_official_dynamic_body_uses_code_points_and_preserves_truncation(m
     notice, warnings = service.validate(PageExtraction(notice=data(), follow_refs=[]), snapshot, [])
     assert notice is not None
     assert ("SOURCE_TEXT_TRUNCATED" in warnings) is bool(extra)
+
+
+def test_dynamic_notice_tail_changes_version_without_advancing_truncated_baseline(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import hashlib
+    import json
+    from baoyan.modules.official_notices import following, reader, service
+    from baoyan.modules.official_notices.schemas import PageExtraction
+    from baoyan.web_sources import NativeSettings
+    from test_following import configured_store
+    from test_official_notices import TEXT, data, source
+
+    if not browser.browser_executable():
+        pytest.skip("System Chromium is not available")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic-only")
+    store = configured_store(tmp_path)
+    department = "\u5b66\u96620"
+    url = "https://college.example.edu.cn/notice.html"
+    prefix = "\U0001f4c4\U00020000" + TEXT.replace("\n", " ") + " " + department + " "
+    body_limit = prefix.ljust(18000, "\u7532")
+    full_body = body_limit
+
+    def download(target, domains):
+        assert target == url
+        script = f"document.querySelector('article').textContent={json.dumps(full_body)};"
+        html = f'<meta charset="utf-8"><title>Synthetic notice</title><article></article><script>{script}</script>'
+        return target, "text/html;charset=utf-8", html.encode()
+
+    monkeypatch.setattr(reader, "download", download)
+    monkeypatch.setattr(browser, "download", download)
+    browser_web = reader.NoticeWeb(NativeSettings("fixture", "fixture"))
+
+    def engine(job, db):
+        target = job["_follow"]["department"]
+        page = source(TEXT + "\n" + target)
+        page["url"] = url if target == department else f"https://college.example.edu.cn/{target}.html"
+
+        class Web:
+            async def search(self, query):
+                return [{"url": page["url"], "title": page["title"]}]
+
+            async def read(self, reference):
+                return await browser_web.read(reference) if reference == url else page
+
+        async def model(*_):
+            notice = data()
+            notice.department = target
+            return PageExtraction(notice=notice, follow_refs=[]), {"total_tokens": 1}, "synthetic"
+
+        return service.run(job, db, web=Web(), model=model)
+
+    baseline = None
+    initial = datetime.now(timezone.utc)
+    for cycle, (suffix, revision) in enumerate((("", 1), (" appended", 2), (" revised", 3), (" revised", 3))):
+        full_body = body_limit + suffix
+        _, identifier = following.start(store, "one", instant=initial + timedelta(days=cycle))
+        assert identifier
+        first_id = identifier
+        while identifier:
+            service.execute(identifier, store, engine=engine)
+            identifier = following.finish(store, store.get(identifier))
+        record = store.notice("one", None, url=url)
+        assert record["revision"] == revision
+        assert record["source"]["text"].split("\n", 1)[1] == body_limit
+        assert record["source"]["sha256"] == hashlib.sha256(full_body.encode()).hexdigest()
+        assert record["source"]["text_truncated"] is bool(suffix)
+        assert ("SOURCE_TEXT_TRUNCATED" in store.get(first_id)["warnings"]) is bool(suffix)
+        prior = following.read(store, "one")["targets"][0]["last_success_at"]
+        if cycle == 0:
+            baseline = prior
+        assert baseline and prior == baseline
+        assert following.feed(store, "one").total == int(cycle > 0)
+    assert store.get(first_id)["usage"]["model_requests"] == 0

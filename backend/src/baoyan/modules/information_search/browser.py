@@ -1,5 +1,6 @@
 """Render a public university article in an isolated Chromium context."""
 import asyncio
+import hashlib
 import os
 import re
 import shutil
@@ -9,7 +10,7 @@ from urllib.parse import urlsplit
 
 from playwright.async_api import Error as BrowserError, TimeoutError as BrowserTimeout, async_playwright
 
-from baoyan.modules.official_notices.reader import download
+from baoyan.modules.official_notices.reader import MAX_BYTES, download
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
 
 
@@ -114,21 +115,20 @@ async def read_in_browser(url):
                         raise WebError('OFFICIAL_PAGE_UNREADABLE') from None
                 if page.url != final_url or not served_document:
                     raise WebError('OFFICIAL_REDIRECT_BLOCKED')
-                article_data = await page.evaluate("""selector => {
+                full_body = await page.evaluate("""([selector, maxLength]) => {
                     const nodes = [...document.querySelectorAll(selector)];
                     const article = nodes.map(n => n.innerText?.trim()).find(t => t && t.length >= 60);
                     const text = (article || document.querySelector('main, [role="main"]')?.innerText ||
-                        document.body?.innerText || '').trim();
-                    const chars = [];
-                    for (const char of text) {
-                        if (chars.length === 18000) {
-                            return {text: chars.join(''), truncated: true};
-                        }
-                        chars.push(char);
-                    }
-                    return {text: chars.join(''), truncated: false};
-                }""", selector)
-                body = article_data['text']
+                        document.body?.innerText || '').trim().toWellFormed();
+                    return text.length <= maxLength ? text : null;
+                }""", [selector, MAX_BYTES])
+                if full_body is None:
+                    raise WebError('OFFICIAL_PAGE_TOO_LARGE')
+                encoded_body = full_body.encode('utf-8')
+                if len(encoded_body) > MAX_BYTES:
+                    raise WebError('OFFICIAL_PAGE_TOO_LARGE')
+                body = full_body[:18000]
+                digest = hashlib.sha256(encoded_body).hexdigest()
                 title = await page.title()
                 if len(body) < 60 or is_unavailable_page(title, body):
                     raise WebError('OFFICIAL_PAGE_UNREADABLE')
@@ -151,7 +151,7 @@ async def read_in_browser(url):
                 links = await page.evaluate("""() => Array.from(document.querySelectorAll('a[href]'))
                     .filter(a => a.host === location.host && a.textContent.trim().length >= 4)
                     .slice(0, 250).map(a => ({url:a.href, label:a.textContent.trim().slice(0, 300)}))""")
-                return {'links': links, 'title': title, 'text': body, 'text_truncated': article_data['truncated'],
+                return {'links': links, 'title': title, 'text': body, 'text_truncated': len(full_body) > len(body), 'sha256': digest,
                         'url': final_url, 'publisher_text': publisher,
                         'site_name': site_name.strip()[:150], 'article_heading': heading[:300]}
             finally:

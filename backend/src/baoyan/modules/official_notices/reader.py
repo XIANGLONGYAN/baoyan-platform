@@ -200,7 +200,7 @@ async def render_notice(url):
     from ..information_search.browser import read_in_browser
     rendered = await read_in_browser(url)
     title = (rendered['article_heading'] or rendered['title'])[:500]
-    text = rendered['text'].encode('utf-8', errors='replace').decode('utf-8')
+    text = rendered['text']
     # Keep the DOM-derived navigation separate from the quoted article body.
     links = ''.join(f'<a href="{escape(link["url"], quote=True)}">{escape(link["label"])}</a>'
                     for link in rendered['links'])
@@ -209,7 +209,7 @@ async def render_notice(url):
     discovery['identity_text'] = identity['identity_text']
     return {'url':rendered['url'], 'title':title, 'text':title+'\n'+text,
             'text_truncated':rendered['text_truncated'], 'fetched_at':now(),
-            'sha256':hashlib.sha256(text.encode('utf-8')).hexdigest(),
+            'sha256':rendered['sha256'],
             '_discovery':discovery, '_retrieval_method':'browser'}
 
 
