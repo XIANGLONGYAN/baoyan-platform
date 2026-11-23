@@ -360,7 +360,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
-                  follow_path=None):
+                  follow_path=None, source_stores=None):
     from pathlib import Path
     from .follow_api import create_router as create_follow_router
     from .follows import Store
@@ -429,5 +429,52 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             official_notices_only=payload.official_notices_only,
         ) for mentor in mentors))
         return SearchResponse(blocks=blocks)
+
+    from . import topic
+    import time
+
+    topic_path = Path(message_path).with_name('topic-evidence.sqlite3')
+
+    @router.post('/topic-plan', response_model=topic.TopicPlan)
+    def topic_plan(payload: InformationQuery, owner: str = Depends(owner_dependency)):
+        question = normalize(payload.query)
+        platforms = tuple(p for p in source_plan(question, selected_sources=payload.sources)
+                          if not payload.sources or p in payload.sources)
+        if not platforms:
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+        scoped = payload.discovery_id is not None or payload.candidate_indices is not None
+        fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
+        explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I))
+        platforms = topic.route(question, platforms, scoped or explicit)
+        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+
+    in_flight = {}
+
+    async def run_topic_source(payload, owner):
+        started = time.monotonic()
+        result = await search(payload, owner)
+        if payload.discovery_id is None and payload.candidate_indices is None:
+            await asyncio.to_thread(topic.record, topic_path, owner, normalize(payload.query), payload.sources[0],
+                                    result, time.monotonic()-started)
+        return result
+
+    @router.post('/topic-source', response_model=SearchResponse)
+    async def topic_source(payload: InformationQuery, owner: str = Depends(owner_dependency)):
+        if not payload.sources or len(payload.sources) != 1:
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+        # Private inbox queries must recheck current group membership on each access.
+        if payload.sources == ['qq'] or payload.discovery_id is not None:
+            return await run_topic_source(payload, owner)
+        key = asyncio.get_running_loop(), owner, payload.model_dump_json()
+        task = in_flight.get(key)
+        if task is None:
+            task = asyncio.create_task(run_topic_source(payload, owner))
+            in_flight[key] = task
+            def finished(done):
+                in_flight.pop(key, None)
+                if not done.cancelled():
+                    done.exception()
+            task.add_done_callback(finished)
+        return await asyncio.shield(task)
 
     return router

@@ -4,12 +4,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpRight, Bookmark, Search } from 'lucide-react';
 import { request } from '../../shared/http';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { FolderTools, CompleteBody, sourceNames } from './Organization';
 import CaptureButton from './CaptureButton';
-import SummaryPanel, { type Picked } from './SummaryPanel';
+import SummaryPanel from './SummaryPanel';
+import { afterBodyCompletion, type Picked } from './selection';
 import * as api from './api';
 import './library.css';
 
-function ItemEditor({ entry }: { entry: api.Item }) {
+const historyKinds = ['xhs', 'notice'] as const;
+const libraryKinds = [...historyKinds, 'wechat', 'zhihu', 'official', 'message'] as const;
+
+function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(updated:api.Item)=>void }) {
   const cache = useQueryClient();
   const draftKey = `baoyan.information-note.${entry.id}`;
   const [draft] = useState<{ tags: string; note: string } | null>(() => {
@@ -63,9 +68,7 @@ function ItemEditor({ entry }: { entry: api.Item }) {
     <article className="information-detail">
       <div className="information-detail-heading">
         <span>
-          {entry.kind === 'xhs'
-            ? '小红书正文'
-            : `官方通知 v${entry.snapshot.source_revision}`}
+          {sourceNames[entry.kind]}
         </span>
         <span>{entry.active ? '已收藏' : '已取消收藏'}</span>
       </div>
@@ -75,7 +78,7 @@ function ItemEditor({ entry }: { entry: api.Item }) {
         。这份收藏保留首次加入的正文快照。
       </p>
       <div className="information-actions">
-        <Link to={entry.origin_path}>回到来源记录</Link>
+        {entry.origin_path && <Link to={entry.origin_path}>回到来源记录</Link>}
         {url && (
           <a href={url} target="_blank" rel="noopener noreferrer">
             打开原文 <ArrowUpRight size={15} aria-hidden="true" />
@@ -157,7 +160,7 @@ function ItemEditor({ entry }: { entry: api.Item }) {
       </form>
       <details open>
         <summary>收藏时的原文</summary>
-        <pre className="information-source">{entry.snapshot.text}</pre>
+        {entry.snapshot.text ? <pre className="information-source">{entry.snapshot.text}</pre> : entry.kind==='message' ? <p>打开来源记录查看当前可访问的消息。</p> : <><p>{entry.snapshot.preview && '检索摘录：'+entry.snapshot.preview}</p><CompleteBody entry={entry} onComplete={onComplete}/></>}
       </details>
       {(entry.snapshot.text_truncated ||
         (entry.snapshot.warnings || []).length > 0) && (
@@ -187,7 +190,7 @@ export default function LibraryPage() {
                 typeof p.snapshot_sha256 === 'string' &&
                 typeof p.title === 'string',
             )
-            .slice(0, 12)
+            .slice(0, 2000)
         : [];
     } catch {
       return [];
@@ -203,11 +206,18 @@ export default function LibraryPage() {
       /* Optional storage. */
     }
   }, [picked]);
+  const folder=params.get('folder') || '';
   const scope = params.get('scope') === 'history' ? 'history' : 'library';
   const query = (params.get('q') || '').slice(0, 200);
-  const kind = ['xhs', 'notice'].includes(params.get('kind') || '')
-    ? params.get('kind')!
-    : '';
+  const rawKind = params.get('kind');
+  const availableKinds = scope === 'history' ? historyKinds : libraryKinds;
+  const kind = availableKinds.find(value => value === rawKind) ?? '';
+  useEffect(() => {
+    if (rawKind === null || kind) return;
+    const next = new URLSearchParams(params);
+    next.delete('kind');
+    setParams(next, { replace: true });
+  }, [kind, params, rawKind, setParams]);
   const tag = (params.get('tag') || '').slice(0, 40);
   const archived = params.get('archived') === 'true';
   const offset = Math.min(
@@ -224,6 +234,7 @@ export default function LibraryPage() {
   });
   if (kind) options.set('kind', kind);
   if (scope === 'library') {
+    if(folder) options.set('folder',folder);
     options.set('active', String(!archived));
     if (tag) options.set('tag', tag);
   }
@@ -254,7 +265,7 @@ export default function LibraryPage() {
     <section className="information-page">
       <header className="information-header">
         <div>
-          <h1>私人信息库</h1>
+          <h1>收藏与笔记</h1>
           <p>收藏正文、标签与笔记仅当前账号可见。搜索旧调研无需再次采集。</p>
         </div>
         <div className="information-actions">
@@ -277,14 +288,18 @@ export default function LibraryPage() {
           type="button"
           aria-pressed={scope === 'history'}
           onClick={() =>
-            update({ scope: 'history', item: '', tag: '', archived: '' })
+            update({
+              scope: 'history', item: '', tag: '', archived: '',
+              kind: historyKinds.find(value => value === kind) ?? '',
+            })
           }
         >
           <Search size={16} aria-hidden="true" />
           搜索已存资料
         </button>
       </div>
-      <form className="information-filters" onSubmit={submit}>
+      {scope==='library'&&<FolderTools folder={folder} choose={folder=>update({folder,item:'',summary:''})} ids={picked.map(p=>p.id)} clear={()=>setPicked([])}/>}
+      <form className="information-filters"  onSubmit={submit}>
         <label>
           检索正文、标题{scope === 'library' ? '或笔记' : ''}
           <input
@@ -295,7 +310,7 @@ export default function LibraryPage() {
             placeholder="多个关键词用空格分开"
           />
         </label>
-        <label>
+        <details><summary>筛选来源与标签</summary><label>
           来源
           <select
             aria-label="来源"
@@ -303,8 +318,7 @@ export default function LibraryPage() {
             onChange={(e) => update({ kind: e.target.value })}
           >
             <option value="">全部来源</option>
-            <option value="xhs">小红书</option>
-            <option value="notice">官方通知</option>
+            {availableKinds.map(value => <option key={value} value={value}>{sourceNames[value]}</option>)}
           </select>
         </label>
         {scope === 'library' && (
@@ -337,7 +351,7 @@ export default function LibraryPage() {
             </label>
           </>
         )}
-        <button className="button button--primary">搜索</button>
+        </details><button className="button button--primary">搜索</button>
       </form>
       <SummaryPanel selected={picked} clear={() => setPicked([])} />
       {list.isError && (
@@ -361,6 +375,7 @@ export default function LibraryPage() {
           </p>
           {list.data?.total === 0 && (
             <div className="information-empty">
+              {scope==='library' && <div><Link to="/research">去信息搜集</Link> · <button type="button" className="text-link" onClick={()=>{const form=document.getElementById('library-link-form') as HTMLDetailsElement | null;if(form){form.open=true;form.querySelector('input')?.focus();}}}>粘贴链接</button></div>}
               <h2>
                 {scope === 'library'
                   ? '当前没有符合条件的收藏'
@@ -395,10 +410,6 @@ export default function LibraryPage() {
                       <input
                         type="checkbox"
                         checked={picked.some((p) => p.id === row.id)}
-                        disabled={
-                          picked.length >= 12 &&
-                          !picked.some((p) => p.id === row.id)
-                        }
                         onChange={(e) =>
                           setPicked((current) =>
                             e.target.checked
@@ -414,11 +425,11 @@ export default function LibraryPage() {
                           )
                         }
                       />
-                      选择整理
+                      选择资料
                     </label>
                   )}
                   <span className="information-muted">
-                    {row.kind === 'xhs' ? '小红书' : '官方通知'} ·{' '}
+                    {sourceNames[row.kind]} ·{' '}
                     {formatDate(row.fetched_at)}
                   </span>
                   <h2>
@@ -492,6 +503,7 @@ export default function LibraryPage() {
                 <ItemEditor
                   key={`${detail.data.id}:${detail.data.revision}`}
                   entry={detail.data}
+                  onComplete={updated=>setPicked(rows=>afterBodyCompletion(rows, updated))}
                 />
               )
             )}

@@ -99,6 +99,8 @@ jobs:
           name: notice-page-${{ github.sha }}
           path: var/notice-page-proof
           if-no-files-found: error
+      - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
+        run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
       - name: Package this commit
         run: python scripts/deploy.py package --revision "$GITHUB_SHA"
       - name: Preserve the verified release for publishing

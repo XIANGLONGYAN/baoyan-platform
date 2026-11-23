@@ -1,3 +1,4 @@
+import { LinkBookmark } from './Organization';
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { ApiError, errorMessage, request } from '../../shared/http';
@@ -70,6 +71,7 @@ export default function WechatSearch() {
             <h3><a href={item.url} target="_blank" rel="noreferrer">{item.title || '打开微信原文'}</a></h3>
             <p>{groups[item.bucket]} · {item.publisher || '发布账号待核'} · {item.read_status === 'readable' ? '已读取原文'
               : item.read_status === 'verification_required' ? '微信要求验证，可打开原文查看' : '原文暂时无法读取'}</p>
+            <LinkBookmark url={item.url} title={item.title} excerpt={item.excerpt ?? undefined}/>
             {item.excerpt && <p>{item.excerpt}</p>}
             {item.evidence_url && <a href={item.evidence_url} target="_blank" rel="noreferrer">查看来源核验依据</a>}
           </article>)}
