@@ -182,11 +182,11 @@ function SearchForm({ params }: { params: URLSearchParams }) {
         {block.unavailable_reasons?.zhihu === 'quota_unavailable' && <p role="status">知乎免费额度不足或暂时无法确认，本次未执行知乎搜索。</p>}
         {block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).length > 0 && <p>来源暂不可用：{block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).map(name => platform[name]).join('、')}</p>}
         {!block.sources.length && <p>{block.status === 'source_blocked' && !block.busy_sources?.length ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
-        {block.sources.map(source => <SourceCard key={source.url} source={source} />)}
+        {block.sources.map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
       </article>)}
       {unattributed.length > 0 && <section className="information-summary" aria-label="待核对知乎线索">
         <h3>待核对知乎线索</h3><p>这些索引摘要尚未核实导师身份。</p>
-        {unattributed.map(source => <SourceCard key={source.url} source={source} />)}
+        {unattributed.map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
       </section>}
     </section>}
   </section>;
