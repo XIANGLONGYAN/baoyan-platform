@@ -47,7 +47,12 @@ def verify(browser, width, scenario):
         field.fill('导师面试如何准备')
         notes, model = 5, 'deepseek-flash'
     elif scenario == 'keywords':
-        manual.check()
+        # Keyword mode is URL-backed. The router can commit after the click returns.
+        expect(page.locator('#research-model')).to_have_value('deepseek-flash')
+        manual.click()
+        expect(page).to_have_url(SITE + '/research?mode=collect')
+        expect(manual).to_be_checked()
+        expect(field).to_have_attribute('name', 'keywords')
         field.fill('夏令营\n预推免\n面试\n第四组')
         page.locator('button[type=submit]').click()
         expect(page.get_by_text('最多填写 3 组关键词，每行一组。', exact=True)).to_be_visible()
