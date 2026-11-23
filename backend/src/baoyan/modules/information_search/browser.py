@@ -114,14 +114,21 @@ async def read_in_browser(url):
                         raise WebError('OFFICIAL_PAGE_UNREADABLE') from None
                 if page.url != final_url or not served_document:
                     raise WebError('OFFICIAL_REDIRECT_BLOCKED')
-                body = await page.evaluate("""selector => {
+                article_data = await page.evaluate("""selector => {
                     const nodes = [...document.querySelectorAll(selector)];
                     const article = nodes.map(n => n.innerText?.trim()).find(t => t && t.length >= 60);
                     const text = (article || document.querySelector('main, [role="main"]')?.innerText ||
-                        document.body?.innerText || '').trim().slice(0, 18001);
-                    const last = text.charCodeAt(text.length - 1);
-                    return last >= 0xD800 && last <= 0xDBFF ? text.slice(0, -1) : text;
+                        document.body?.innerText || '').trim();
+                    const chars = [];
+                    for (const char of text) {
+                        if (chars.length === 18000) {
+                            return {text: chars.join(''), truncated: true};
+                        }
+                        chars.push(char);
+                    }
+                    return {text: chars.join(''), truncated: false};
                 }""", selector)
+                body = article_data['text']
                 title = await page.title()
                 if len(body) < 60 or is_unavailable_page(title, body):
                     raise WebError('OFFICIAL_PAGE_UNREADABLE')
@@ -144,7 +151,7 @@ async def read_in_browser(url):
                 links = await page.evaluate("""() => Array.from(document.querySelectorAll('a[href]'))
                     .filter(a => a.host === location.host && a.textContent.trim().length >= 4)
                     .slice(0, 250).map(a => ({url:a.href, label:a.textContent.trim().slice(0, 300)}))""")
-                return {'links': links, 'title': title, 'text': body[:18000], 'text_truncated': len(body) >= 18000,
+                return {'links': links, 'title': title, 'text': body, 'text_truncated': article_data['truncated'],
                         'url': final_url, 'publisher_text': publisher,
                         'site_name': site_name.strip()[:150], 'article_heading': heading[:300]}
             finally:

@@ -79,3 +79,35 @@ def test_notice_api_uses_article_heading_before_site_h1_and_falls_back_to_docume
     rows = response.json()['blocks'][0]['sources']
     assert {(r['title'],r['retrieval_method']) for r in rows} == {
         ('夏令营报名通知','browser'), ('2026夏令营通知','browser')}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("extra", [0, 2])
+async def test_official_dynamic_body_uses_code_points_and_preserves_truncation(monkeypatch, extra):
+    import json
+    from baoyan.modules.official_notices import reader, service
+    from baoyan.modules.official_notices.schemas import PageExtraction
+    from baoyan.web_sources import NativeSettings
+    from test_official_notices import TEXT, data
+
+    if not browser.browser_executable():
+        pytest.skip("System Chromium is not available")
+    url = "https://college.example.edu.cn/notice"
+    prefix = "\U0001f4c4\U00020000" + TEXT.replace("\n", " ") + " "
+    article_text = prefix + "\u7532" * (18000 + extra - len(prefix))
+    script = f"document.querySelector('article').textContent={json.dumps(article_text)};"
+    html = f'<meta charset="utf-8"><title>Synthetic notice</title><article></article><script>{script}</script>'
+
+    def download(target, domains):
+        assert target == url
+        return target, "text/html;charset=utf-8", html.encode()
+
+    monkeypatch.setattr(reader, "download", download)
+    monkeypatch.setattr(browser, "download", download)
+    snapshot = await reader.NoticeWeb(NativeSettings("fixture", "fixture")).read(url)
+    assert snapshot["url"] == url and snapshot["_retrieval_method"] == "browser"
+    assert snapshot["text"].split("\n", 1)[1] == article_text[:18000]
+    assert snapshot["text_truncated"] is bool(extra)
+    notice, warnings = service.validate(PageExtraction(notice=data(), follow_refs=[]), snapshot, [])
+    assert notice is not None
+    assert ("SOURCE_TEXT_TRUNCATED" in warnings) is bool(extra)

@@ -1,4 +1,7 @@
 from uuid import uuid4
+
+import pytest
+
 from test_web import HEADERS, web
 
 BASE = '/web-api/notices/following'
@@ -210,3 +213,56 @@ def test_legacy_login_follow_and_revoked_periodic_follow_do_not_run(tmp_path, mo
     assert store.get(identifier)['error'] == 'FOLLOW_OWNER_INACTIVE'
     assert f.finish(store, store.get(identifier)) is None
     assert not f.read(store, 'one')['running'] and f.feed(store, 'one').total == 0
+
+
+@pytest.mark.parametrize("page_kind", ["section", "cached_notice"])
+def test_revocation_during_page_read_prevents_all_source_writes(tmp_path, monkeypatch, page_kind):
+    import baoyan.accounts as accounts
+    from baoyan.modules.official_notices import following as f, service
+    from test_official_notices import TEXT, data, source
+
+    store = configured_store(tmp_path)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic-only")
+    active = True
+    monkeypatch.setattr(accounts, "can_run_background_job", lambda owner: active and owner == "one")
+    state = f.read(store, "one")
+    f.save(store, "one", f.FollowWrite(expected_revision=state["revision"], periodic=True,
+           entry_year=state["entry_year"], targets=[
+               {key: target[key] for key in ("school", "department", "source_url")} for target in state["targets"]
+           ]))
+    school, department = state["targets"][0]["school"], state["targets"][0]["department"]
+    page = source(TEXT + "\n" + school + department)
+    cached = None
+    if page_kind == "section":
+        page["_discovery"] = {"kind": "section", "identity_text": school + department, "links": []}
+    else:
+        notice = data()
+        notice.department = department
+        cached, _ = store.upsert("one", page, notice, [], None)
+
+    class Web:
+        async def search(self, query):
+            return [{"url": page["url"], "title": page["title"]}]
+
+        async def read(self, url):
+            nonlocal active
+            assert active and url == page["url"]
+            active = False
+            return page
+
+    async def model(*_):
+        pytest.fail("Revoked account must not initiate model extraction.")
+
+    queued = []
+    identifier = f.dispatch_due(store, queued.append)
+    assert queued == [identifier]
+    service.execute(identifier, store, engine=lambda job, db: service.run(job, db, web=Web(), model=model))
+    job = store.get(identifier)
+    assert job["error"] == "FOLLOW_OWNER_INACTIVE"
+    assert job["_state"]["sources"] == {}
+    assert store.sections("one", job["request"]["criteria"]) == []
+    assert not any(step["step"] in {"read", "unchanged", "saved"} for step in job["trace"])
+    if cached:
+        assert store.notice("one", cached["id"])["last_seen_at"] == cached["last_seen_at"]
+    assert f.finish(store, job) is None
+    assert f.feed(store, "one").total == 0

@@ -145,6 +145,7 @@ async def run(job,store,*,web=None,model=extract):
             check_follow_owner(job)
             query=planned[state['query_index']];job['usage']['search_requests']+=1;persist('searching')
             rows=await web.search(query)
+            check_follow_owner(job)
             for row in rows:
                 ref=reference(row['url'],row['title'])
                 if ref and row['url'] not in state['processed'] and ref not in state['pending']:state['pending'].append(ref)
@@ -160,9 +161,11 @@ async def run(job,store,*,web=None,model=extract):
             job['usage']['fetch_requests']+=1;persist('reading')
             try:source=await web.read(url)
             except WebError as error:
+                check_follow_owner(job)
                 if error.code=='MODEL_QUOTA_OR_AUTH':raise
                 job['trace'].append({'step':'read_failed','url':url,'error':error.code,'at':now()})
                 job['warnings'].append(error.code);state['processed'].append(url);state['pending'].pop(0);persist('reading');continue
+            check_follow_owner(job)
             state['sources'][url]=source
             job['trace'].append({'step':'read','url':source['url'],'title':source['title'],
                                  'retrieval_method':source.get('_retrieval_method', 'official_reader'),'at':now()})
