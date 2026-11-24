@@ -45,6 +45,7 @@ class InformationQuery(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
 
     query: str = Field(min_length=1, max_length=1000)
+    exclude_saved: bool | None = None
     official_notices_only: bool | None = None
     discovery_id: UUID | None = None
     candidate_indices: list[StrictInt] | None = Field(default=None, max_length=MAX_TARGETS)
@@ -249,7 +250,7 @@ async def run_source(call):
 
 async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
                       platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False,
-                      include_source=None, result_limit=MAX_SOURCES) -> SearchBlock:
+                      include_source=None, result_limit=MAX_SOURCES, school_targets=None) -> SearchBlock:
     from .qq import search_qq
 
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
@@ -284,6 +285,8 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         if any(term in query.casefold() for term in terms)
     }
     schools = explicit_schools(search_term) if mentor is None else ()
+    if school_targets is not None:
+        schools = school_targets
     for platform, (records, unavailable, reason) in zip(platforms, sources_status, strict=True):
         evidence = []
         candidates = []
@@ -382,6 +385,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     except ValueError:
         zhihu_searcher = None
 
+    def discovery_filter(owner):
+        from .experience import library_context, unsaved_filter
+        saved, _, _ = library_context(source_stores[2] if source_stores else None, owner, None, ())
+        return unsaved_filter(saved)
+
     @router.post('/search', response_model=SearchResponse)
     async def search(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         from .scope import ScopeError, resolve_scope
@@ -425,9 +433,10 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             except TimeoutError:
                 raise XhsSearchUnavailable('XHS_WORKER_BUSY', []) from None
 
+        include = await asyncio.to_thread(discovery_filter, owner) if payload.exclude_saved else None
         blocks = await asyncio.gather(*(build_block(
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
-            official_notices_only=payload.official_notices_only,
+            official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
         return SearchResponse(blocks=blocks)
 
@@ -447,14 +456,15 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I))
         platforms = topic.route(question, platforms, scoped or explicit)
-        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit,
+                          include_source=discovery_filter(owner) if payload.exclude_saved else None)
 
     in_flight = {}
 
     async def run_topic_source(payload, owner):
         started = time.monotonic()
         result = await search(payload, owner)
-        if payload.discovery_id is None and payload.candidate_indices is None:
+        if not payload.exclude_saved and payload.discovery_id is None and payload.candidate_indices is None:
             await asyncio.to_thread(topic.record, topic_path, owner, normalize(payload.query), payload.sources[0],
                                     result, time.monotonic()-started)
         return result

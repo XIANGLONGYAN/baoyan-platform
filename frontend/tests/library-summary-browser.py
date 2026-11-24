@@ -416,6 +416,7 @@ async def check_library_actions(browser, width):
                 if endpoint in ("experience-recommendations", "topic-plan", "topic-source"):
                     requests.append((endpoint, route.request.post_data_json))
                 if endpoint == "topic-plan":
+                    assert route.request.post_data_json["exclude_saved"] is True
                     plans.append(route.request.post_data_json["query"])
                 if url.path.startswith((BASE + "/", "/web-api/information-search/")):
                     response = api.request(route.request.method, url.path + "?" + url.query,

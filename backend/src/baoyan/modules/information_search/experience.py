@@ -13,7 +13,8 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from .api import Platform, build_block, normalize, source_url
+from ..zhihu.connector import canonical_content_url
+from .api import Platform, build_block, explicit_schools, normalize, source_url
 from .topic import identity
 
 Label = Annotated[str, StringConstraints(min_length=1, max_length=40, strip_whitespace=True)]
@@ -87,9 +88,19 @@ def canonical(platform, url):
         note = re.fullmatch(r'/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?', parsed.path)
         if note and parsed.hostname in {'xiaohongshu.com', 'www.xiaohongshu.com', 'rednote.com', 'www.rednote.com'}:
             return platform, note[1].lower()
-    if platform in ('xiaohongshu', 'zhihu'):
+    if platform == 'zhihu':
+        address = canonical_content_url(url)
+        return (platform, address) if address else None
+    if platform == 'xiaohongshu':
         url = urlsplit(url)._replace(query='', fragment='').geturl()
     return identity(platform, url)
+
+
+def unsaved_filter(saved):
+    def include(platform, url):
+        key = canonical(platform, url)
+        return key is not None and key not in saved
+    return include
 
 
 def library_context(library, owner, folder_id, interests):
@@ -100,22 +111,26 @@ def library_context(library, owner, folder_id, interests):
             if folder_id:
                 folder = db.execute('SELECT name FROM library_folders WHERE owner=? AND id=?',
                                     (owner, str(folder_id))).fetchone()
-            rows = db.execute("""SELECT i.kind, json_extract(i.snapshot,'$.url') url,
+            rows = db.execute("""SELECT i.kind, CASE WHEN i.kind='message' THEN json_extract(i.snapshot,'$.origin_path')
+                ELSE json_extract(i.snapshot,'$.url') END url,
                 json_extract(i.snapshot,'$.title') title, i.active, p.folder_id
                 FROM information_items i LEFT JOIN library_placements p ON i.id=p.item_id
                 WHERE i.owner=?""", (owner,)).fetchall()
     if folder_id and folder is None:
         raise HTTPException(404, detail={'code': 'EXPERIENCE_FOLDER_NOT_FOUND'})
-    kinds = {'xhs':'xiaohongshu','zhihu':'zhihu','wechat':'wechat','official':'official','notice':'official'}
+    kinds = {'message':'qq','xhs':'xiaohongshu','zhihu':'zhihu','wechat':'wechat','official':'official','notice':'official'}
     excluded, weights = set(), Counter()
     for row in rows:
         platform = kinds.get(row['kind'])
         if platform and row['url'] and (
-            source_url(platform, row['url']) or (platform == 'xiaohongshu' and row['url'].startswith(
+            platform == 'zhihu' or source_url(platform, row['url']) or (platform == 'xiaohongshu' and row['url'].startswith(
                 ('https://www.rednote.com/', 'https://rednote.com/')
             ))
         ):
-            excluded.add(canonical(platform, row['url']))
+            key = canonical(platform, row['url'])
+            if key is None:
+                continue
+            excluded.add(key)
             if row['active'] and (not folder_id or row['folder_id'] == str(folder_id)):
                 weights.update(topics_in(row['title'] or '', interests))
     return excluded, weights, folder['name'] if folder else ''
@@ -130,12 +145,13 @@ def preference_context(path, owner):
 
 
 def recommendation_query(preferences, folder, weights):
-    labels = (*preferences.schools[:2], *preferences.majors[:2], *preferences.stages[:2])
+    target = folder or '、'.join(dict.fromkeys(preferences.schools))
+    labels = [value for value in (target, *preferences.majors[:2], *preferences.stages[:2]) if value]
     choices = [*preferences.interests, *(topic for topic in TOPICS if weights[topic] > 0)]
     topic = max((item for item in choices if weights[item] >= 0), key=lambda item: weights[item], default='')
     if not (labels or folder or topic or preferences.interests):
         return ''
-    return normalize(' '.join(dict.fromkeys([*labels, folder, topic or '保研经验'])).strip())
+    return normalize(' '.join(dict.fromkeys([*labels, topic or '保研经验'])).strip())
 
 
 def create_experience_router(path, owner_dependency, message_path, library, xhs_search, zhihu_searcher):
@@ -184,10 +200,16 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
         official = bool(payload.query and OFFICIAL_QUERY.search(payload.query))
         public = ('wechat', 'xiaohongshu', 'zhihu')
         platforms = ('official', *public) if official else public
+        # Keep all configured targets even if a provider shortens its search phrase.
+        school_targets = None
+        if not payload.query and not folder and preferences.schools:
+            groups = [explicit_schools(normalize(name)) for name in preferences.schools]
+            # An unrecognized alias remains a search hint, without imposing a partial filter.
+            school_targets = tuple(s for group in groups for s in group) if all(groups) else ()
         block = await build_block(
             owner, message_path, xhs_search, query, None, platforms, zhihu_searcher=zhihu_searcher,
-            include_source=lambda platform, url: canonical(platform, url) not in saved,
-            result_limit=20,
+            include_source=unsaved_filter(saved),
+            result_limit=20, school_targets=school_targets,
         )
         ranked = []
         for index, source in enumerate(block.sources):
@@ -200,6 +222,8 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
             if not issuer and not topics:
                 continue
             key = canonical(source.platform, source.url)
+            if key is None:
+                continue
             identifier = sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
             if key in saved or (identifier in reduced and not payload.query):
                 continue

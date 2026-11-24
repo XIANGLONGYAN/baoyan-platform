@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Header
 from fastapi.testclient import TestClient
 
-from baoyan.modules.information_search import api
+from baoyan.modules.information_search import api, topic
 from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data
 from baoyan.modules.xiaohongshu.library.store import LibraryStore
 
@@ -84,3 +84,66 @@ def test_discovery_preferences_feedback_mixed_and_folder_scope(tmp_path, monkeyp
         assert {item["url"] for item in mixed} == {OFFICIAL, INTERVIEW}
 
     assert not (tmp_path / "information-follows.sqlite3").exists()
+
+def test_recommendation_school_scope_and_zhihu_identities(tmp_path, monkeypatch):
+    library = LibraryStore(tmp_path / "library.db")
+    library.init()
+    folder = "f6619cdc-7914-4dfe-a4dc-cf3425688124"
+    with library.db() as db:
+        db.execute("INSERT INTO library_folders VALUES (?,?,?)", (folder, "owner", "厦门大学夏令营"))
+
+    schools = ["北京大学", "武汉大学", "南京大学", "厦门大学"]
+    async def notes(owner, query):
+        return [dict(title=s + "面试经验", excerpt=s + "夏令营面试复盘", read_status="readable",
+                     url=f"https://www.xiaohongshu.com/explore/{i:024x}") for i,s in enumerate(schools)]
+
+    urls = ["https://www.zhihu.com/question/1/answer/2",
+            "https://www.zhihu.com/question/1", "https://zhuanlan.zhihu.com/p/2",
+            "https://www.zhihu.com/question/1/answer/3"]
+    async def zhihu(searcher, query):
+        return [dict(title="往届面试经验", url=url, excerpt="面试复盘", read_status="excerpt_only")
+                for url in urls]
+
+    async def wechat(query):
+        return []
+
+    monkeypatch.setattr(api, "wechat_sources", wechat)
+    monkeypatch.setattr(api, "zhihu_sources", zhihu)
+    app = FastAPI()
+    app.include_router(api.create_router(tmp_path / "messages.db", None, lambda user=Header(default="owner"): user,
+                                        source_stores=(None, None, library), xhs_search=notes))
+    with TestClient(app) as client:
+        assert client.patch(BASE + "/experience-preferences", json={"schools":schools[:3]}).is_success
+        def items(**payload):
+            response = client.post(BASE + "/experience-recommendations", json=payload)
+            assert response.is_success, response.text
+            return response.json()["items"]
+        def titles(rows):
+            return {r["title"] for r in rows if r["platform"] == "xiaohongshu"}
+        assert titles(items(folder_id=folder)) == {"厦门大学面试经验"}
+        assert titles(items()) == {s + "面试经验" for s in schools[:3]}
+        for index, url in enumerate(urls[:3]):
+            alias = url.replace("www.zhihu.com", "zhihu.com") + "/?utm_source=old#note"
+            library.capture("owner", link_data(LinkInput(url=alias, title="旧收藏")), folder=folder)
+            assert [r["url"] for r in items() if r["platform"] == "zhihu"] == urls[index + 1:]
+
+        query = {"query": "面试经验", "sources": ["zhihu"]}
+        for fresh, owner, expected in [(False, "owner", urls), (True, "owner", urls[3:]), (True, "other", urls)]:
+            payload = {**query, "exclude_saved": fresh}
+            plan = client.post(BASE + "/topic-plan", json=payload, headers={"user":owner}).json()
+            assert plan["online"] == ["zhihu"]
+            result = client.post(BASE + "/topic-source", json=payload, headers={"user":owner}).json()
+            assert [r["url"] for r in result["blocks"][0]["sources"]] == expected
+
+        cached = "https://mp.weixin.qq.com/s/example"
+        library.capture("owner", link_data(LinkInput(url=cached, title="面试经验", text="面试经验")))
+        readable = api.Source(platform="wechat", title="面试经验", excerpt="面试经验",
+                              url=cached, read_status="readable")
+        topic.record(tmp_path / "topic-evidence.sqlite3", "owner", "面试经验", "wechat",
+                     api.SearchResponse(blocks=[api.SearchBlock(status="evidence", sources=[readable],
+                                                               points=[], blocked_sources=[])]), 0.1)
+        query = {"query": "面试经验", "sources": ["wechat"]}
+        for fresh in [False, True, False]:
+            plan = client.post(BASE + "/topic-plan", json={**query, "exclude_saved":fresh}).json()
+            assert [hit["source"]["url"] for hit in plan["cached"]] == ([] if fresh else [cached])
+            assert plan["online"] == (["wechat"] if fresh else [])

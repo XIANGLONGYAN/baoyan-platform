@@ -146,7 +146,7 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
     <form className="information-filters" onSubmit={event => {
       event.preventDefault();
       if (!ready || !query.trim() || search.isPending) return;
-      search.mutate({ query: query.trim(), ...(source ? { sources: [source] } : experience ? { sources: experienceSources } : {}),
+      search.mutate({ query: query.trim(), ...(experience ? {exclude_saved: true} : {}), ...(source ? { sources: [source] } : experience ? { sources: experienceSources } : {}),
         ...(scoped ? { discovery_id: discovery, candidate_indices: selected } : {}) });
     }}>
       <label>{experience ? '想找哪方面的经验？' : '想了解什么？'}

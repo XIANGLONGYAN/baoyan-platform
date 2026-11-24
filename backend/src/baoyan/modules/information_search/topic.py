@@ -117,7 +117,7 @@ def saved_pages(library, owner, terms, platforms):
             excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
 
 
-def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False):
+def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False, include_source=None):
     found,covered = {},set()
     lookup = re.sub(r'强制联网|重新核验|重新查询|查最新|查最近|最新|近期|最近|实时|联网', '', query).strip(' ，,。') or query
     now=int(time.time())
@@ -128,7 +128,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
             recent={}
             rows=db.execute('SELECT platform,query,url,body,fetched FROM pages WHERE owner=? ORDER BY fetched DESC',(owner,))
             for p,term,url,body,fetched in rows:
-                if p not in platforms or not source_url(p,url):
+                if p not in platforms or not source_url(p,url) or (include_source and not include_source(p,url)):
                     continue
                 hit=Source.model_validate_json(body)
                 if query!=term and not all(word.casefold() in (hit.title+' '+hit.excerpt).casefold() for word in lookup.split()):
@@ -140,7 +140,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
     if not scoped and stores:
         tasks,notices,library=stores
         saved_recent={}
-        for item in saved_pages(library,owner,lookup,platforms):
+        for item in (() if include_source else saved_pages(library,owner,lookup,platforms)):
             key = identity(item.source.platform,item.source.url)
             # Expose the actual saved snapshot with its ID, not a newer web excerpt
             # incorrectly attributed to an older notice revision.
@@ -158,7 +158,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                     snap=capture_source(owner,hit.capture,tasks,notices)
                 except SourceError:
                     continue
-                if not source_url(p,snap.url):
+                if not source_url(p,snap.url) or (include_source and not include_source(p,snap.url)):
                     continue
                 url=identity(p,snap.url)
                 try:
