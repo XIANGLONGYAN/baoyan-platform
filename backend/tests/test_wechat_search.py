@@ -268,3 +268,62 @@ def test_short_article_cannot_claim_a_different_canonical_link(monkeypatch):
     monkeypatch.setattr(wechat, 'download', lambda *args, **kwargs: (url, 'text/html', page))
     with pytest.raises(ValueError, match='MESSAGE_ARTICLE_ID_MISMATCH'):
         wechat.read_article(url, include_publisher=True)
+
+
+@pytest.mark.asyncio
+async def test_targeted_recall_uses_only_current_owners_matching_original(monkeypatch, tmp_path):
+    import json
+    from baoyan.modules.information_search.follows import Store
+
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["selected01"]')
+    source = Store(tmp_path/'follows.db')
+    target = ('selected01', '123', '1')
+    long = 'https://mp.weixin.qq.com/s?__biz=selected01&mid=123&idx=1'
+    short = 'https://mp.weixin.qq.com/s/shortSeed'
+    other = 'https://mp.weixin.qq.com/s/foreignShort'
+    follow = source.add('one','wechat','biz:selected01','精选',{},enabled=True,
+                        seed=(json.dumps(target),'title',short,'excerpt'))
+    foreign = source.add('two','wechat','biz:selected01','精选',{},enabled=True,
+                         seed=(json.dumps(target),'title',other,'excerpt'))
+    assert source.publisher_short_links('two',follow) == source.publisher_short_links('one',foreign) == {}
+    another = source.add('one','wechat','biz:other001','另一个号',{},enabled=True)
+    assert source.publisher_short_links('one',another) == {}
+    calls, recalls = [], [long]
+    verified = target
+    async def search(self, query):
+        return [dict(url=url,title='索引') for url in recalls]
+    def read(url, *, include_publisher):
+        calls.append(url)
+        if not verified:
+            raise WebError('VERIFICATION_REQUIRED')
+        return dict(title='title',text='body',publisher='精选',publisher_id=verified[0],
+                    publisher_alias='',article_key=verified)
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat, 'read_article', read)
+    async def run(owner, identifier):
+        return await wechat_search.search_wechat('query', publisher_id='selected01',
+                  short_links=source.publisher_short_links(owner, identifier))
+    recalls.append(short)
+    result = await run('one', follow)
+    assert calls == [short] and [h.source_key() for h in result.items] == [target]
+    recalls[:] = [long]
+    await run('two', foreign)
+    assert calls[-1] == other
+    for verified in [('selected01','124','1'), ('other001','123','1'), ('selected01','','')]:
+        with pytest.raises(WebError, match='FOLLOW_TEMPORARILY_UNAVAILABLE'):
+            await run('one', follow)
+    verified = None
+    calls.clear()
+    result = await run('one', follow)
+    assert calls == [short] and result.items[0].read_status == 'verification_required'
+    recalls.clear()
+    calls.clear()
+    assert not (await run('one',follow)).items and not calls
+    recalls[:] = [long.replace('selected01','other001')]
+    with pytest.raises(WebError, match='FOLLOW_TEMPORARILY_UNAVAILABLE'):
+        await run('one', follow)
+    assert not calls
+    recalls[:] = ['https://mp.weixin.qq.com/s?__biz=selected01&mid=123']
+    await run('one', follow)
+    assert calls == recalls

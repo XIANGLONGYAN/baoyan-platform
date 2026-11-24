@@ -119,6 +119,16 @@ class Store:
                        (token, now + LEASE_SECONDS, row['id']))
             return dict(row, lease_token=token, criteria=json.loads(row['criteria']))
 
+    def publisher_short_links(self, owner, follow_id):
+        # A short link has no tuple in its URL. A tuple stored beside it came from the original page.
+        with self.database() as db:
+            rows = db.execute("""SELECT e.source_key,e.url FROM follow_evidence e
+                JOIN follows f ON f.id=e.follow_id
+                WHERE f.owner=? AND f.id=? AND f.platform='wechat' AND f.enabled=1
+                  AND e.url LIKE 'https://mp.weixin.qq.com/s/%'
+                ORDER BY e.found DESC,e.source_key LIMIT 48""", (owner, follow_id))
+            return {row['source_key']: row['url'] for row in rows}
+
     def finish(self, follow, evidence, error, *, now, pause=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')

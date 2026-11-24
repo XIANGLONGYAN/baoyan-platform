@@ -75,7 +75,7 @@ def test_upgrade_saved_pr84_database(tmp_path, monkeypatch):
     hits = [own]
     revoke_during_search = False
 
-    async def search(_query, *, publisher_id):
+    async def search(_query, *, publisher_id, short_links=None):
         assert publisher_id == 'fixture01'
         if revoke_during_search:
             monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
@@ -108,7 +108,7 @@ async def test_reclassified_publisher_is_excluded_only_for_selected_invitations(
     hit = WeChatHit(title='通知', url='https://mp.weixin.qq.com/s/sample', read_status='readable',
                     bucket='university', follow_account='biz:fixture01')
     calls = []
-    async def search(_query, *, publisher_id):
+    async def search(_query, *, publisher_id, short_links=None):
         calls.append(publisher_id)
         return WeChatResults(items=[hit])
     monkeypatch.setattr(follow_runner, 'search_wechat', search)

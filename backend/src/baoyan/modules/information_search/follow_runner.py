@@ -50,7 +50,8 @@ async def collect(follow, *, task_store, xhs_enabled):
             selected_only = criteria.get('selected_only')
             if selected_only and not selected_publisher(publisher):
                 raise WebError('FOLLOW_TARGET_INVALID')
-            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=publisher)
+            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=publisher,
+                                        short_links=follow.get('short_links'))
             if selected_only and (not selected_publisher(publisher) or any(
                 hit.read_status == 'readable' and (hit.bucket != 'selected' or hit.follow_account != 'biz:' + publisher)
                 for hit in result.items
@@ -97,6 +98,8 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
         if not owner_active(follow['owner']):
             error = 'FOLLOW_OWNER_INACTIVE'
         else:
+            if follow['platform'] == 'wechat' and 'publisher_id' in follow['criteria']:
+                follow['short_links'] = store.publisher_short_links(follow['owner'], follow['id'])
             evidence, error = asyncio.run(asyncio.wait_for(
                 collect(follow, task_store=task_store, xhs_enabled=xhs_enabled), timeout=50,
             ))
