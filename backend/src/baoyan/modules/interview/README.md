@@ -57,3 +57,5 @@
 本机预览：先构建 frontend。在仓库根目录执行 `backend/.venv/bin/python scripts/preview_video_interview.py --demo` 可以用临时账号演练流程；页面标注规则追问。接入真实服务可另开终端运行 `backend/.venv/bin/python scripts/preview_video_interview.py --prompt-key --port 18086`，在终端隐藏输入 DeepSeek Key；已有服务端环境变量时省略 --prompt-key。按终端显示的临时账号登录。预览仅监听回环地址。
 
 在本机使用 --local-setup 启动可从预览页连接 DeepSeek；仅临时预览账号可操作，凭据随服务退出释放。
+
+视频追问的 POST 返回持久回执（202）。客户端按回执 ID 查询状态，成功后读取下一问；网络错误或轮询超时沿用同一个 request_id。明确收到失败回执后，点击重试才增加 attempt。存储按账号、会话、轮次和尝试编号识别同一份回答，在同一个 SQLite 写事务中检查文字及视频命令的共享容量（每人 2 个、全站 20 个），单轮至多 3 次。生产 Web 仅入队，原面试 Huey worker 领取、调用模型并保存结果。运行中断会消耗本次尝试：供应商已执行但结果尚未来得及落盘时，无法承诺供应商侧恰好执行一次。

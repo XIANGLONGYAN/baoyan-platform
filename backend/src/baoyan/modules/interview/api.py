@@ -10,7 +10,7 @@ from .store import Conflict, public
 def create_router(store, profiles, materials, owner_dependency, enqueue):
     router = APIRouter(prefix='/web-api/interview', tags=['interview'])
     from .video import create_router as video_router
-    router.include_router(video_router(owner_dependency))
+    router.include_router(video_router(store, owner_dependency, enqueue))
     from .question_bank import create_router as bank_router
     router.include_router(bank_router(store, owner_dependency))
 

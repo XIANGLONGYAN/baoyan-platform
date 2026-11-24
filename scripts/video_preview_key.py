@@ -18,7 +18,7 @@ try{const value=field.value.trim();field.value='';const r=await fetch('/web-api/
 msg.textContent=r.ok?'已连接，可以返回视频面试。':r.status===401?'请先返回视频面试，登录本地预览账号。':r.status===503?'暂时连不上 DeepSeek，请稍后重试。':'验证失败，请检查密钥与模型访问权限。';}catch{msg.textContent='连接失败，请重试。'}finally{b.disabled=false}};</script></html>"""
 
 
-def install(app, email):
+def install(app, email, on_connected=None):
     @app.get('/preview/deepseek', include_in_schema=False)
     def form():
         return HTMLResponse(PAGE, headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
@@ -39,4 +39,7 @@ def install(app, email):
                 raise HTTPException(400)
         except (httpx.HTTPError, ValueError, KeyError):
             raise HTTPException(503) from None
-        os.environ.update(MODEL_API_KEY=key,MODEL_API_BASE='https://api.deepseek.com/v1',MODEL_NAME='deepseek-flash')
+        config = dict(MODEL_API_KEY=key,MODEL_API_BASE='https://api.deepseek.com/v1',MODEL_NAME='deepseek-flash')
+        if on_connected is not None:
+            on_connected(config)
+        os.environ.update(config)

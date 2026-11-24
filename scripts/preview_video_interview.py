@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+from multiprocessing import get_context
+from baoyan.jobs import build_queue
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
@@ -32,6 +34,24 @@ async def sample_followup(config, instructions, payload, schema, **kwargs):
     return schema(question=question), {}, 'local-scripted-demo'
 
 
+def consume_preview(state, demo, control, stopped):
+    """Run the same serialized Huey command in a separate preview worker process."""
+    queue, _ = build_queue(Settings(state, 'local-preview-interview-queue', collection_enabled=False))
+    if demo:
+        video.json_completion = sample_followup
+    try:
+        while not stopped.is_set():
+            while control.poll():
+                os.environ.update(control.recv())
+            task = queue.dequeue()
+            if task is None:
+                stopped.wait(.1)
+            else:
+                queue.execute(task)
+    finally:
+        control.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -42,7 +62,6 @@ def main():
     args = parser.parse_args()
     if args.demo:
         os.environ['MODEL_API_KEY'] = 'offline-demo'
-        video.json_completion = sample_followup
     elif args.prompt_key:
         os.environ['MODEL_API_KEY'] = getpass('DeepSeek API Key（仅当前进程）：').strip()
     if not args.local_setup:
@@ -67,6 +86,8 @@ def main():
             body = BytesParser(policy=policy.default).parsebytes(mail.read_bytes()).get_body(preferencelist=('plain',)).get_content()
             token = unquote(re.search(r'#token=([^\s<>]+)',body).group(1))
             client.post('/web-api/auth/verify',headers=headers,json={'token':token}).raise_for_status()
+        processes = get_context('spawn')
+        reader, sender = processes.Pipe(duplex=False)
         if args.local_setup:
             # Only the seeded preview account can use this billable process.
             from dataclasses import replace
@@ -74,11 +95,20 @@ def main():
             app = create_web_app(Settings(root/'state', secrets.token_urlsafe(32), collection_enabled=False),
                 account_settings=replace(app.state.accounts.settings,registration_mode='closed'),
                 enqueue=lambda _:None,frontend_dir=dist)
-            install(app,email)
+            install(app,email, on_connected=sender.send)
             index=dist/'index.html'
             index.write_text(index.read_text().replace('<body>', '<body><aside style="background:#edf3e8;padding:.45rem;text-align:center"><a href="/preview/deepseek" target="_blank" rel="noreferrer">连接本机 DeepSeek</a> · 配置后可提交回答进行真实追问</aside>'))
         print(f'{origin}/interview/video\n本次预览账号 {email}\n密码 {password}', flush=True)
-        uvicorn.run(app,host='127.0.0.1',port=args.port,access_log=False)
+        stop = processes.Event()
+        worker = processes.Process(target=consume_preview,args=(root/'state',args.demo,reader,stop))
+        worker.start()
+        reader.close()
+        try:
+            uvicorn.run(app,host='127.0.0.1',port=args.port,access_log=False)
+        finally:
+            stop.set()
+            worker.join()
+            sender.close()
 
 
 if __name__ == '__main__':

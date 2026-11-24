@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, Mic, Volume2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { capabilities, videoFollowUp, message, tracks, type Track } from './api';
+import { capabilities, videoReceipt, videoFollowUp, message, tracks, type Track } from './api';
 import { localChineseSpeech, loadChineseModel } from './localChineseSpeech';
 import { speechInput } from './speechInput';
 import idleImage from './media/teacher-idle.webp';
@@ -52,6 +52,9 @@ export default function VideoInterview() {
   const epoch = useRef(0);
   const request = useRef<AbortController | null>(null);
   const busy = useRef(false);
+  const sessionId = useRef('');
+  const stepRequest = useRef({id:'',attempt:1});
+  const [exhausted,setExhausted] = useState(false);
   const language = track === 'english' ? 'en-US' : 'zh-CN';
 
   function write(value:string) {
@@ -134,6 +137,9 @@ export default function VideoInterview() {
     speechSynthesis.speak(u);
   }
   function start(fixed:boolean) {
+    sessionId.current = crypto.randomUUID();
+    stepRequest.current = {id:crypto.randomUUID(),attempt:1};
+    setExhausted(false);
     setFixedPractice(fixed); setFixedQuestion(false); setPendingTurns(null); setOfferSkip(false);
     release(); busy.current = false; setError(''); setTurns([]); write(''); setCamera(false);
     if (language === 'zh-CN') void loadChineseModel().catch(()=>{});
@@ -145,6 +151,8 @@ export default function VideoInterview() {
   }
   function advance(history:Turn[], prompt:string, fixed:boolean) {
     setPendingTurns(null); setOfferSkip(false); setError(''); setFixedQuestion(fixed);
+    stepRequest.current = {id:crypto.randomUUID(),attempt:1};
+    setExhausted(false);
     setTurns(history); write(''); busy.current = false; ask(prompt);
   }
   function usePracticeQuestion(history:Turn[]) {
@@ -158,8 +166,22 @@ export default function VideoInterview() {
     const slow = window.setTimeout(()=>setOfferSkip(true),3500);
     const timeout = window.setTimeout(()=>controller.abort(),18000);
     try {
-      const next = await videoFollowUp({track,focus:focus.trim(),turns:history},controller.signal);
-      if (request.current === controller && !controller.signal.aborted) advance(history,next.question,false);
+      let receipt = await videoFollowUp({track,focus:focus.trim(),turns:history,session_id:sessionId.current,
+        request_id:stepRequest.current.id,attempt:stepRequest.current.attempt},controller.signal);
+      while (receipt.status === 'queued' || receipt.status === 'running') {
+        await new Promise(resolve=>window.setTimeout(resolve,500));
+        controller.signal.throwIfAborted();
+        receipt = await videoReceipt(receipt.id,controller.signal);
+      }
+      if (request.current !== controller || controller.signal.aborted) return;
+      if (receipt.status === 'failed') {
+        if (receipt.attempt < 3) stepRequest.current = {id:crypto.randomUUID(),attempt:receipt.attempt+1};
+        else setExhausted(true);
+        setError(receipt.attempt === 3 ? '本题的三次追问尝试已用完。' : message(receipt.error));
+        setOfferSkip(true);
+        busy.current = false;
+      } else if (receipt.question) advance(history,receipt.question,false);
+
     } catch (err) {
       if (request.current === controller) {
         setError(controller.signal.aborted ? '等待追问超时。' : message(err));
@@ -215,7 +237,7 @@ export default function VideoInterview() {
         <h2>{pendingTurns ? (error ? '本轮回答已保留' : '正在准备第 '+(pendingTurns.length+1)+' 题…') : '正在收尾转写…'}</h2>
         {pendingTurns && <><p>{error || '老师正在根据你的回答组织追问。'}</p>
           {offerSkip && <div className="vi-actions">
-            {error && <button className="button button--primary" onClick={()=>{if(!request.current) void requestNext(pendingTurns);}}>重试追问</button>}
+            {error && !exhausted && <button className="button button--primary" onClick={()=>{if(!request.current) void requestNext(pendingTurns);}}>重试追问</button>}
             <button className="button button--secondary" onClick={()=>usePracticeQuestion(pendingTurns)}>用固定题继续</button></div>}</>}
       </section> : <div className="vi-question"><Volume2 aria-hidden="true"/><h2>{fixedQuestion && <small>固定练习题 · </small>}{question}</h2></div>}
       {phase==='asking' && <button className="button button--secondary" onClick={takeTurn}>跳过朗读，开始回答</button>}
