@@ -261,3 +261,29 @@ def test_reader_bound_short_upgrade_preserves_latest_rating_and_read(tmp_path):
             JOIN personal_wechat_ratings r ON r.article=a.id WHERE a.owner='alice'""")]==[(saved,1,'helpful',2)]
         assert db.execute("SELECT is_read FROM wechat_inbox WHERE owner='alice' AND source_key=?",(canonical,)).fetchone()[0]==1
         assert tuple(db.execute("SELECT source_key,is_read FROM personal_wechat_articles WHERE owner='bob'").fetchone())==(short,0)
+
+
+def test_personal_search_before_delivery_upgrades_legacy_read_only_with_publisher_proof(tmp_path):
+    import json
+    store=Store(tmp_path/'early.db')
+    url='https://mp.weixin.qq.com/s/new'
+    old=json.dumps('/s/new')
+    hit=WeChatHit(title='article',url=url,bucket='selected',read_status='readable',
+                  publisher='example',follow_account='biz:example01')
+    hit._article_key=('example01','10','1')
+    with store.database() as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox(id INTEGER PRIMARY KEY,owner,source_key,label,title,url,excerpt,found,is_read,UNIQUE(owner,source_key))""")
+    for owner,target,expected in [('alice','biz:example01',1),('bob','biz:other001',0),('unknown','',0)]:
+        follow=store.add(owner,'wechat',target or 'unknown','example',{})
+        with store.database() as db:
+            db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,1)',(follow,old,'article',url,''))
+            db.execute('INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found,is_read) VALUES(?,?,?,?,?,?,1,1)',
+                       (owner,old,'example','article',url,''))
+            db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+                VALUES(?,?,?,?,?,?,?,1)""",(owner,old,target,'example','article',url,''))
+            prefs.remember_articles(db,owner,[hit])
+        with Store(store.path).database() as db:
+            assert db.execute("SELECT is_read FROM personal_wechat_articles WHERE owner=? AND source_key=?",
+                              (owner,json.dumps(hit.source_key()))).fetchone()[0]==expected
+            assert bool(db.execute("SELECT id FROM personal_wechat_articles WHERE owner=? AND source_key=?",
+                                    (owner,old)).fetchone()) == (not expected)

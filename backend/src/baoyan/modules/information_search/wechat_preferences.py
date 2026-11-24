@@ -163,12 +163,30 @@ def reconcile_verified_short_link(db, owner, hit):
     return True
 
 
+def import_verified_short_read(db, owner, hit, canonical_key):
+    # A legacy inbox row has no publisher field. Require its original link and
+    # the owner's sole matching publisher in the tracked evidence before importing its read bit.
+    path = urlsplit(hit.url).path
+    old_key = json.dumps(path)
+    row = db.execute("""SELECT url FROM wechat_inbox WHERE owner=? AND source_key=? AND is_read=1""",
+                     (owner,old_key)).fetchone()
+    if not row or not same_short_original(row['url'],path,hit._article_key):
+        return
+    sources = db.execute("""SELECT f.target,e.url FROM follow_evidence e JOIN follows f ON f.id=e.follow_id
+        WHERE e.source_key=? AND f.owner=? AND f.platform='wechat'""",(old_key,owner)).fetchall()
+    if sources and all(r['target']==hit.follow_account and same_short_original(r['url'],path,hit._article_key)
+                       for r in sources):
+        db.execute("UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND target=? AND source_key=?",
+                   (owner,hit.follow_account,canonical_key))
+
+
 def remember_articles(db, owner, hits):
     for hit in hits:
         if hit.read_status != 'readable' or hit.bucket == 'unverified' or not hit.follow_account or not candidate_url(hit.url):
             continue
         key = json.dumps(hit.source_key())
-        if hit._article_key and urlsplit(hit.url).path.startswith('/s/') and hit.follow_account.startswith('biz:'):
+        verified_short = hit._article_key and urlsplit(hit.url).path.startswith('/s/') and hit.follow_account.startswith('biz:')
+        if verified_short:
             if not reconcile_verified_short_link(db,owner,hit):
                 continue
         db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
@@ -177,6 +195,9 @@ def remember_articles(db, owner, hits):
             WHERE personal_wechat_articles.target=excluded.target
             OR (personal_wechat_articles.target='' AND substr(excluded.source_key,1,1)='[')""",
             (owner,key,hit.follow_account,hit.publisher,hit.title,hit.url,hit.excerpt or '',int(time.time())))
+
+        if verified_short and delivery_inbox_exists(db):
+            import_verified_short_read(db,owner,hit,key)
 
     import_read_state(db, owner)
 
