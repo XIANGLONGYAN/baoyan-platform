@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { FolderPlus, Link2 } from 'lucide-react';
+import { Dialog } from '../../shared/Dialog';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import { request } from '../../shared/http';
@@ -29,11 +31,13 @@ export function LinkBookmark({
   title = '',
   excerpt = '',
   folder = '',
+  onOpenSaved,
 }: {
   url?: string;
   title?: string;
   excerpt?: string;
   folder?: string;
+  onOpenSaved?: () => void;
 }) {
   const [value, setValue] = useState(''),
     [caption, setCaption] = useState(''),
@@ -69,7 +73,7 @@ export function LinkBookmark({
   if (current)
     return (
       <span>
-        <Link to={'/research/library?item=' + current.id}>查看已收藏资料</Link>
+        <Link onClick={onOpenSaved} to={'/research/library?item=' + current.id}>查看已收藏资料</Link>
         {!url && (
           <button
             type="button"
@@ -134,7 +138,7 @@ export function LinkBookmark({
       )}
       <button
         type="button"
-        className="text-link"
+        className={url ? "text-link" : "button button--primary"}
         disabled={!address || capture.isPending}
         onClick={() => capture.mutate()}
       >
@@ -188,17 +192,27 @@ export function CompleteBody({
   );
 }
 
+type LibraryAction = "link" | "folder" | null;
+
 export function FolderTools({
+  action,
+  setAction,
   folder,
   choose,
   ids,
   clear,
 }: {
   folder: string;
+  action: LibraryAction;
+  setAction: (value: LibraryAction) => void;
   choose: (id: string) => void;
   ids: string[];
   clear: () => void;
 }) {
+  const formRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (action) formRef.current?.querySelector('input')?.focus();
+  }, [action]);
   const [name, setName] = useState(''),
     [target, setTarget] = useState('');
   const folders = useFolders(),
@@ -208,6 +222,7 @@ export function FolderTools({
     onSuccess: (f) => {
       setName('');
       void cache.invalidateQueries({ queryKey: api.key });
+      setAction(null);
       choose(f.id);
     },
   });
@@ -226,40 +241,43 @@ export function FolderTools({
   });
   return (
     <section>
-      <label>
-        浏览文件夹
-        <select value={folder} onChange={(e) => choose(e.target.value)}>
-          <option value="">全部收藏</option>
-          <option value="unfiled">未归档</option>
-          {folders.data?.map((f) => (
-            <option key={f.id} value={f.id}>
-              {f.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <details>
-        <summary>新建文件夹</summary>
+      <div className="library-tools">
         <label>
-          文件夹名称
-          <input
-            value={name}
-            maxLength={80}
-            onChange={(e) => setName(e.target.value)}
-          />
+          浏览文件夹
+          <select value={folder} onChange={(e) => choose(e.target.value)}>
+            <option value="">全部收藏</option>
+            <option value="unfiled">未归档</option>
+            {folders.data?.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.name}
+              </option>
+            ))}
+          </select>
         </label>
-        <button
-          type="button"
-          disabled={!name.trim() || add.isPending}
-          onClick={() => add.mutate()}
-        >
-          创建文件夹
+        <button type="button" className="button" onClick={() => setAction('folder')}>
+          <FolderPlus size={18} aria-hidden="true" />新建文件夹
         </button>
-      </details>
-      <details id="library-link-form">
-        <summary>粘贴链接添加资料</summary>
-        <LinkBookmark key={folder} folder={folder} />
-      </details>
+        <button type="button" className="button button--primary library-link-action" onClick={() => setAction('link')}>
+          <Link2 size={18} aria-hidden="true" />粘贴链接
+        </button>
+      </div>
+      <Dialog open={action !== null} title={action === 'folder' ? '新建文件夹' : '粘贴链接添加资料'}
+        className="library-action-dialog" onClose={() => setAction(null)}>
+        <div ref={formRef}>
+          {action === 'folder' ? (
+            <form onSubmit={event => {
+              event.preventDefault();
+              if (name.trim() && !add.isPending) add.mutate();
+            }}>
+              <label>文件夹名称
+                <input value={name} maxLength={80} onChange={event => setName(event.target.value)} />
+              </label>
+              {add.isError && <p role="alert">{api.message(add.error)}</p>}
+              <button className="button button--primary" disabled={!name.trim() || add.isPending}>创建文件夹</button>
+            </form>
+          ) : action === 'link' && <LinkBookmark key={folder} folder={folder} onOpenSaved={() => setAction(null)} />}
+        </div>
+      </Dialog>
       {ids.length > 0 && (
         <div>
           <label>
@@ -289,9 +307,9 @@ export function FolderTools({
           </Link>
         </p>
       ))}
-      {(folders.isError || add.isError || move.isError || notes.isError) && (
+      {(folders.isError || move.isError || notes.isError) && (
         <p role="alert">
-          {api.message(add.error || move.error || notes.error || folders.error)}
+          {api.message(move.error || notes.error || folders.error)}
         </p>
       )}
     </section>
