@@ -19,6 +19,9 @@ const groups: Record<Bucket, string> = {
 
 function searchError(error: unknown) {
   if (error instanceof ApiError) {
+    if (error.code === 'VERIFICATION_REQUIRED') return '微信要求验证，请在微信中打开原文查看。';
+    if (error.code === 'FOLLOW_ARTICLE_UNAVAILABLE') return '暂时无法读取并核验这篇原文。';
+    if (error.code === 'FOLLOW_TARGET_INVALID') return '此发布账号尚不在可关注的来源名单中。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '微信公开搜索尚未配置，请联系管理员。';
     if (error.code === 'MODEL_QUOTA_OR_AUTH') return '检索服务授权或额度暂不可用，请联系管理员。';
     if (error.code === 'WECHAT_SEARCH_CONFIGURATION') return '公众号来源配置有误，请联系管理员。';
@@ -157,7 +160,7 @@ export default function WechatSearch() {
       <details><summary>管理公开发现</summary><ul>{follows.data?.follows.filter(f=>f.platform==='wechat' && !feeds.data?.some(feed=>feed.id===f.id)).map(f=><li key={f.id} id={'wechat-setting-'+f.id} tabIndex={-1}>
         <strong>{f.label}</strong> · {followControls(f)}</li>)}</ul></details>
       {follows.isError && <p role="alert">公众号列表读取失败。</p>}
-      {update.isError && <p role="alert">{update.error instanceof ApiError && update.error.code==='FOLLOW_LIMIT_REACHED'?'已达到定时关注数量上限，可解除旧关注后再添加。':errorMessage(update.error)}</p>}
+      {update.isError && <p role="alert">{update.error instanceof ApiError && update.error.code==='FOLLOW_LIMIT_REACHED'?'已达到定时关注数量上限，可解除旧关注后再添加。':searchError(update.error)}</p>}
       <form className="information-filters" onSubmit={event => {
         event.preventDefault();
         if (query.trim() && !search.isPending) {

@@ -129,7 +129,7 @@ def test_suppressed_articles_remain_seen_when_preferences_change(tmp_path, monke
         return profile
     queries = []
     batch = []
-    async def search(query, *, publisher_id):
+    async def search(query, *, publisher_id, short_links):
         assert publisher_id == publisher
         queries.append(query)
         return WeChatResults(items=batch.copy())

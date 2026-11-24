@@ -48,7 +48,27 @@ class Store:
                 found INTEGER NOT NULL,is_read INTEGER NOT NULL DEFAULT 0,UNIQUE(owner,source_key))""")
             # Earlier stores tracked evidence but never recorded an explicit delivery baseline.
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_baselines(
-                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
+                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, verified_key TEXT NOT NULL)""")
+            columns = {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}
+            # Only a marker backed by evidence from its own follow proves a completed baseline.
+            invalid = """SELECT b.follow_id FROM wechat_baselines b WHERE b.verified_key IS NULL
+                OR b.verified_key='' OR NOT EXISTS (SELECT 1 FROM follow_evidence e
+                    WHERE e.follow_id=b.follow_id AND e.source_key=b.verified_key)"""
+            if 'verified_key' not in columns or db.execute(invalid + ' LIMIT 1').fetchone():
+                db.execute('BEGIN IMMEDIATE')
+                if 'verified_key' not in {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}:
+                    db.execute('ALTER TABLE wechat_baselines ADD COLUMN verified_key TEXT')
+                db.execute(f"""UPDATE follows SET due=COALESCE(due,?),lease_token=NULL,lease_until=NULL
+                    WHERE enabled AND id IN ({invalid})""", (int(time.time()),))
+                db.execute(f'DELETE FROM wechat_baselines WHERE follow_id IN ({invalid})')
+                db.commit()
+            # Baseline-only releases intentionally cleared due after the first trusted result.
+            parked = """platform='wechat' AND enabled=1 AND due IS NULL AND EXISTS
+                        (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id AND b.verified_key IS NOT NULL)"""
+            if db.execute('SELECT 1 FROM follows WHERE ' + parked + ' LIMIT 1').fetchone():
+                db.execute('UPDATE follows SET due=COALESCE(last_checked,?) + ? WHERE ' + parked,
+                           (int(time.time()), INTERVAL_SECONDS))
+                db.commit()
             preferences.init(db)
             yield db
 
@@ -65,10 +85,11 @@ class Store:
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error
-                FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
+            follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error,
+                EXISTS(SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id
+                       AND b.verified_key IS NOT NULL) AS baseline_ready FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, updates_available=True, evidence=[dict(item) for item in db.execute(
+                dict(row, baseline_only=False, updates_available=True, evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
@@ -121,9 +142,23 @@ class Store:
                        (token, now + LEASE_SECONDS, row['id']))
             return dict(row, lease_token=token, criteria=json.loads(row['criteria']))
 
+    def publisher_short_links(self, owner, follow_id):
+        # A short link has no tuple in its URL. A tuple stored beside it came from the original page.
+        with self.database() as db:
+            rows = db.execute("""SELECT e.source_key,e.url FROM follow_evidence e
+                JOIN follows f ON f.id=e.follow_id
+                WHERE f.owner=? AND f.id=? AND f.platform='wechat' AND f.enabled=1
+                  AND e.url LIKE 'https://mp.weixin.qq.com/s/%'
+                ORDER BY e.found DESC,e.source_key LIMIT 48""", (owner, follow_id))
+            return {row['source_key']: row['url'] for row in rows}
+
     def finish(self, follow, evidence, error, *, now, pause=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
+            if follow['platform'] == 'wechat' and not error and not evidence:
+                ready = db.execute('SELECT 1 FROM wechat_baselines WHERE follow_id=?', (follow['id'],)).fetchone()
+                if not ready:
+                    error = 'FOLLOW_NO_VERIFIED_ARTICLES'
             changed = db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                 last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?""",
                                  (not pause, None if pause else now + INTERVAL_SECONDS, now,
@@ -136,6 +171,12 @@ class Store:
                     if key.startswith('[') and path.startswith('/s/'):
                         # Older runners used only the share path, even with a query string.
                         old = json.dumps(path)
+                        db.execute('UPDATE wechat_baselines SET verified_key=? WHERE follow_id=? AND verified_key=?',
+                                   (key, follow['id'], old))
+                        db.execute("""UPDATE wechat_inbox SET is_read=1
+                            WHERE owner=? AND source_key=? AND is_read=0 AND EXISTS (
+                                SELECT 1 FROM wechat_inbox WHERE owner=? AND source_key=? AND is_read=1)""",
+                                   (follow['owner'], key, follow['owner'], old))
                         for table, scope, value in (
                             ('follow_evidence', 'follow_id', follow['id']),
                             ('wechat_inbox', 'owner', follow['owner']),
@@ -156,8 +197,9 @@ class Store:
         ready = db.execute('SELECT 1 FROM wechat_baselines WHERE follow_id=?',
                            (follow['id'],)).fetchone()
         if not ready:
-            if not error:
-                db.execute('INSERT INTO wechat_baselines VALUES (?)', (follow['id'],))
+            if not error and evidence:
+                db.execute('INSERT INTO wechat_baselines(follow_id,verified_key) VALUES (?,?)',
+                           (follow['id'],evidence[0][0]))
             return
         suppressed = follow.get('suppressed_keys', ())
         for key, title, url, excerpt in evidence:

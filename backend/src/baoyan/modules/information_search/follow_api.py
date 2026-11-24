@@ -4,7 +4,6 @@ import json
 from . import wechat_preferences as preferences
 from typing import Literal
 
-import httpx2
 from baoyan.modules.message_sources.wechat import read_article
 from baoyan.modules.message_sources.wechat_search import article_key, selected_ids, university_accounts
 from baoyan.web_sources import WebError
@@ -47,6 +46,8 @@ class Evidence(BaseModel):
 
 
 class Follow(BaseModel):
+    baseline_only: bool
+    baseline_ready: bool
     updates_available: bool
     id: str
     platform: Platform
@@ -178,7 +179,11 @@ def create_router(store, discoveries, owner_dependency):
             article = read_article(payload.url, include_publisher=True)
             publisher, alias = article['publisher_id'], article['publisher_alias']
             selected, campus = selected_ids(), university_accounts()
-        except (ValueError, httpx2.HTTPError, WebError):
+        except WebError as error:
+            if error.code == 'VERIFICATION_REQUIRED':
+                raise HTTPException(422, detail={'code': error.code}) from None
+            raise HTTPException(422, detail={'code': 'FOLLOW_ARTICLE_UNAVAILABLE'}) from None
+        except ValueError:
             raise HTTPException(422, detail={'code': 'FOLLOW_ARTICLE_UNAVAILABLE'}) from None
         by_alias, by_id = UNIVERSITY_WECHAT_IDS.get(alias), campus.get(publisher)
         if ((by_alias and by_id and by_alias != by_id) or ((by_alias or by_id) and publisher in selected)):

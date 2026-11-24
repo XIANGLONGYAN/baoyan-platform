@@ -240,6 +240,10 @@ def create_router(path, owner_dependency, *, follow_path=None):
         sources_for(owner)
         try:
             result = read_article(payload.url)
+        except WebError as error:
+            if error.code == 'VERIFICATION_REQUIRED':
+                raise HTTPException(422, detail={'code': error.code}) from None
+            raise HTTPException(502, detail={'code': 'MESSAGE_ARTICLE_UNREADABLE'}) from None
         except ValueError as error:
             raise HTTPException(422, detail={'code': str(error) if str(error).startswith('MESSAGE_') else 'MESSAGE_ARTICLE_UNREADABLE'}) from None
         except Exception:

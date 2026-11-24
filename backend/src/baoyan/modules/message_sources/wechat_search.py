@@ -6,14 +6,12 @@ import re
 from typing import Literal
 from urllib.parse import parse_qs, urlsplit
 
-import httpx2
 from pydantic import BaseModel, PrivateAttr
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
 from . import wechat
 
 WECHAT_DOMAIN = 'mp.weixin.qq.com'
-ARTICLE_VERIFICATION_PATH = '/mp/wappoc_appmsgcaptcha'
 UNIVERSITY_WECHAT_IDS = {
     'tju_yz': 'https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm',
     'SJTUME-PG': 'https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html',
@@ -89,12 +87,11 @@ def university_accounts():
 async def read_hit(hit):
     try:
         data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True)
-    except httpx2.HTTPStatusError as error:
-        location = error.response.headers.get('location', '')
-        if ARTICLE_VERIFICATION_PATH in location:
+    except WebError as error:
+        if error.code == 'VERIFICATION_REQUIRED':
             hit.read_status = 'verification_required'
         return '', ''
-    except (ValueError, httpx2.RequestError):
+    except ValueError:
         return '', ''
     hit._article_key = data.get('article_key')
     hit.title = data['title'][:500]
@@ -104,23 +101,37 @@ async def read_hit(hit):
     return data['publisher_id'], data['publisher_alias']
 
 
-async def search_wechat(query, *, campus_alias=None, publisher_id=None):
+async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_links=None):
     selected = selected_ids()
     campus_accounts = university_accounts()
     settings = NativeSettings.from_env()
     search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
     rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
+    expected_by_url = {}
     rejected_identity = False
     targeted = campus_alias is not None or publisher_id is not None
     for row in rows:
         url = candidate_url(row['url'])
         if not url:
             continue
-        key = article_key(url)
+        if publisher_id:
+            try:
+                key = wechat.link_key(url)
+            except ValueError:
+                rejected_identity = True
+                continue
+        else:
+            key = article_key(url)
         if publisher_id and isinstance(key, tuple) and key[0] != publisher_id:
             rejected_identity = True
             continue
+        if publisher_id and isinstance(key, tuple) and short_links:
+            original = short_links.get(json.dumps(key))
+            if original and candidate_url(original) == original and urlsplit(original).path.startswith('/s/'):
+                expected_by_url[original] = key
+                url = original
+                key = article_key(original)
         hits.setdefault(key, WeChatHit(title=row['title'], url=url))
         if len(hits) == 6:
             break
@@ -128,6 +139,10 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
     publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
     checked = []
     for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
+        expected = expected_by_url.get(hit.url)
+        if expected and hit.read_status == 'readable' and (hit._article_key != expected or publisher != expected[0]):
+            rejected_identity = True
+            continue
         by_id = campus_accounts.get(publisher)
         by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
         conflicting = (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected)

@@ -1,7 +1,6 @@
 import hashlib
 import os
 
-import httpx2
 from mcp.server import MCPServer
 
 from .inbox import allowed, database, deliver, subscribe
