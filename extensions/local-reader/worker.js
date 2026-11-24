@@ -63,7 +63,7 @@ async function bindTab(tab) {
 chrome.runtime.onConnect.addListener((port) => {
   const sender = port.sender;
   if (
-    port.name !== "yanlu-local-reader-v1" ||
+    port.name !== "yanlu-local-reader-v2" ||
     !origins.has(sender?.origin) ||
     sender.frameId !== 0 ||
     sender.tab?.id == null
@@ -123,7 +123,6 @@ chrome.runtime.onConnect.addListener((port) => {
           if (result?.status === "login_required" && !signalled) {
             signalled = true;
             deadline = Date.now() + 8 * 60 * 1000;
-            await chrome.tabs.update(tabId, { active: true });
             post({ status: "login_required" });
           } else if (result?.status === "ok") {
             if (

@@ -5,7 +5,7 @@
 1. 将工作台提供的扩展 ZIP 解压到固定目录。开发者可直接使用本目录。
 2. 在 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions` 开启开发者模式，选择「加载已解压的扩展」，选中含 `manifest.json` 的目录。
 3. 打开已登录的研路工作台，点击浏览器工具栏中的「研路 · 本机原文阅读器」。对勾（✓）表示绑定成功。浏览器配置文件一次绑定一个工作台账号。其他工作台账号请使用各自的浏览器配置文件。
-4. 保持该工作台页面打开。读取已收藏文章时，扩展在后台打开原文。需要官方登录或验证时才将对应标签切到前台。完成后会在同一任务内继续读取。一次登录可以供同一浏览器后续任务使用，是否要求重新登录取决于原平台。等待登录最长八分钟。
+4. 保持该工作台页面打开。扩展使用当前浏览器已有的授权在后台读取原文。遇到平台验证，工作台保留链接并提示正文待补。如果后台标签在八分钟内取得有效会话，阅读器会继续尝试读取。现有安装请更新至 1.1.0 或以上，以使用新的工作台通信版本。
 
 微信支持公众号文章，知乎支持具体回答、专栏文章和问题描述，小红书支持含完整笔记 ID 的笔记链接。知乎答案在文章内按回答 ID 定位。短链缺少可核验身份、站点阻止访问、正文折叠或页面结构无法识别时，工作台可以继续保留链接。图片、评论和推荐列表不作为正文。
 
@@ -19,7 +19,7 @@
 const {port1, port2} = new MessageChannel();
 port1.onmessage = ({data}) => handleReaderStatus(data);
 window.postMessage({
-  channel: 'yanlu-local-reader-v1', action: 'read',
+  channel: 'yanlu-local-reader-v2', action: 'read',
   userId, itemId, url, requestId: crypto.randomUUID(),
 }, location.origin, [port2]);
 ```

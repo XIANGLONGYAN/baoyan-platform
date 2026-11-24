@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import * as api from './api';
 
-const channel = 'yanlu-local-reader-v1';
+const channel = 'yanlu-local-reader-v2';
 const enqueueEvent = 'yanlu-reader-queue';
 export const completedEvent = 'yanlu-reader-complete';
 const statusEvent = 'yanlu-reader-status';
@@ -56,7 +56,7 @@ function exchange(userId: string, item: api.Item, signal: AbortSignal) {
       if (data.status === 'reading' || data.status === 'login_required') {
         clearTimeout(timer);
         timer = window.setTimeout(cancel, 10 * 60 * 1000);
-        report(item.id, data.status === 'reading' ? '正在用本机浏览器读取正文…' : '请在平台页面完成登录，登录后会继续读取。');
+        report(item.id, data.status === 'reading' ? '正在用本机浏览器读取正文…' : '原平台要求验证。原链接已保存，正文待补。');
       } else {
         finish(data);
       }
@@ -111,7 +111,7 @@ export function useArticleReader(owner?: string) {
             } else if (result.status === 'unpaired') {
               report(id, '公开页面未取到全文。可连接本机阅读器后自动补读。');
             } else {
-              report(id, '这篇原文暂时无法自动读取，链接已保存。');
+              report(id, '暂时无法自动读取。原链接已保存，正文待补。');
               if (result.status === 'unavailable') pending.delete(id);
             }
           } catch {

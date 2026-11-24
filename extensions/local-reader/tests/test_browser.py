@@ -193,7 +193,7 @@ def run():
               const c=new MessageChannel(), requestId=crypto.randomUUID();
               window.messages=[];
               c.port1.onmessage=e=>window.messages.push(e.data);
-              window.postMessage({channel:'yanlu-local-reader-v1',action,url,itemId,userId,requestId},location.origin,[c.port2]);
+              window.postMessage({channel:'yanlu-local-reader-v2',action,url,itemId,userId,requestId},location.origin,[c.port2]);
             };
         }""")
 
@@ -295,12 +295,25 @@ def run():
             assert library.get("first", entry.id).snapshot.text == expected
             workbench.close()
             print(f"{variant}: extension -> built workbench -> library PATCH -> SQLite reopened.")
+        entry = library.capture("first", link_data(LinkInput(url=COLUMN)))
+        state.update(url=COLUMN, login=True, variant="", item_id=str(entry.id))
+        workbench = ctx.new_page()
+        workbench.goto(SITE + "/research/library?item=" + str(entry.id))
+        workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
+            timeout=12000,
+        )
+        assert workbench.get_by_role("link", name="打开原文").get_attribute("href") == COLUMN
+        assert not library.get("first", entry.id).snapshot.text
+        workbench.close()
         state["item_id"] = ITEM
         state["variant"] = ""
         state.update(url=COLUMN, login=True)
         start()
         result("login_required")
         target = next(p for p in ctx.pages if p.url == SIGNIN)
+        assert worker.evaluate(
+            "async url => (await chrome.tabs.query({url}))[0]?.active", SIGNIN
+        ) is False
         state["login"] = False
         target.goto("https://www.zhihu.com/")
         assert result("ok")["text"] == "column text"

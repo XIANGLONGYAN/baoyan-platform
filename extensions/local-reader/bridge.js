@@ -1,5 +1,5 @@
 (() => {
-  const channel = "yanlu-local-reader-v1";
+  const channel = "yanlu-local-reader-v2";
   if (
     ![
       "https://yanluai.cn",
