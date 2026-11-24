@@ -86,6 +86,15 @@ jobs:
           name: research-form-${{ github.sha }}
           path: var/research-form-proof
           if-no-files-found: error
+      - name: Verify WeChat invitation consent and destination in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/wechat_invitation_browser.py
+      - name: Preserve WeChat invitation journeys
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wechat-invitations-${{ github.sha }}
+          path: var/wechat-invite-proof
+          if-no-files-found: error
       - name: Verify the announcement page in desktop and narrow Chromium
         id: notice_page
         shell: bash

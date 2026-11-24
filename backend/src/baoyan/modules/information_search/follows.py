@@ -15,6 +15,14 @@ LEASE_SECONDS = 120
 MAX_FOLLOWS = 5
 
 
+class UpdatesUnavailable(Exception):
+    pass
+
+
+# This baseline supports campus aliases; stable publisher IDs require the targeted collector.
+SCHEDULABLE = "NOT (platform='wechat' AND target LIKE 'biz:%')"
+
+
 class Store:
     def __init__(self, path: Path):
         self.path = path
@@ -39,11 +47,12 @@ class Store:
                 source_key TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
+            db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
             yield db
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error
+            follows = db.execute(f"""SELECT id,platform,label,enabled,due,last_checked,error, {SCHEDULABLE} AS updates_available
                 FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
                 dict(row, evidence=[dict(item) for item in db.execute(
@@ -71,9 +80,11 @@ class Store:
     def toggle(self, owner, identifier, enabled):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            found = db.execute('SELECT enabled FROM follows WHERE owner=? AND id=?', (owner, identifier)).fetchone()
+            found = db.execute(f'SELECT enabled, {SCHEDULABLE} AS updates_available FROM follows WHERE owner=? AND id=?', (owner, identifier)).fetchone()
             if not found:
                 return False
+            if enabled and not found['updates_available']:
+                raise UpdatesUnavailable
             if bool(found['enabled']) != enabled:
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                     error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
@@ -87,7 +98,7 @@ class Store:
     def claim(self, *, now):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute("""SELECT * FROM follows WHERE enabled=1 AND due<=?
+            row = db.execute(f"""SELECT * FROM follows WHERE enabled=1 AND {SCHEDULABLE} AND due<=?
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
             if row is None:
                 return None

@@ -139,6 +139,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-source-invitations/{identifier}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_wechat_source_invitations__identifier__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -280,6 +297,8 @@ export interface components {
              * @enum {string}
              */
             platform: "wechat" | "xiaohongshu";
+            /** Updates Available */
+            updates_available: boolean;
         };
         /** FollowInput */
         FollowInput: {
@@ -395,6 +414,7 @@ export interface components {
             title: string;
             /** Url */
             url: string;
+            wechat_invitation?: components["schemas"]["WechatInvitation"] | null;
         };
         /** Toggle */
         Toggle: {
@@ -426,6 +446,28 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** WechatInvitation */
+        WechatInvitation: {
+            /** Account */
+            account: string;
+            /**
+             * Destination
+             * @enum {string}
+             */
+            destination: "notices" | "messages";
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Subscribed
+             * @default false
+             */
+            subscribed: boolean;
         };
     };
     responses: never;
@@ -759,6 +801,35 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SearchResponse"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_web_api_information_search_wechat_source_invitations__identifier__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

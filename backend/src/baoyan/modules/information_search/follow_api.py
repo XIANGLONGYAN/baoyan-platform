@@ -39,6 +39,7 @@ class Evidence(BaseModel):
 
 
 class Follow(BaseModel):
+    updates_available: bool
     id: str
     platform: Platform
     label: str
@@ -103,7 +104,12 @@ def create_router(store, discoveries, owner_dependency):
 
     @router.patch('/follows/{identifier}', status_code=204)
     def toggle(identifier: str, payload: Toggle, owner: str = Depends(owner_dependency)):
-        if not store.toggle(owner, identifier, payload.enabled):
+        from .follows import UpdatesUnavailable
+        try:
+            found = store.toggle(owner, identifier, payload.enabled)
+        except UpdatesUnavailable:
+            raise HTTPException(409, detail={'code': 'FOLLOW_UPDATES_UNAVAILABLE'}) from None
+        if not found:
             raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
 
     @router.delete('/follows/{identifier}', status_code=204)
