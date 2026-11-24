@@ -1,0 +1,83 @@
+name: Hong Kong service diagnostics
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Inspect startup errors or reset failed services without changing code or data
+        type: choice
+        required: true
+        default: diagnostics
+        options: [diagnostics, restart-services]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yanluai-hong-kong-ops
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.repository == 'XIANGLONGYAN/baoyan-platform' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      YANLUAI_INSTANCE_ID: ${{ vars.YANLUAI_INSTANCE_ID }}
+    steps:
+      - name: Prepare storage
+        run: |
+          test -d /mnt
+          realpath /mnt
+          findmnt -T /mnt
+          install -d -m 700 /mnt/yanluai-ops /mnt/yanluai-ops/tmp /mnt/yanluai-ops/workbench
+          echo 'TMPDIR=/mnt/yanluai-ops/tmp' >> "$GITHUB_ENV"
+          echo 'TMP=/mnt/yanluai-ops/tmp' >> "$GITHUB_ENV"
+          echo 'TEMP=/mnt/yanluai-ops/tmp' >> "$GITHUB_ENV"
+          test ! -e "$HOME/.workbench"
+          ln -s /mnt/yanluai-ops/workbench "$HOME/.workbench"
+      - name: Authenticate using the existing deployment role
+        id: cloud
+        uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6
+        with:
+          oidc-provider-arn: ${{ vars.YANLUAI_OIDC_PROVIDER_ARN }}
+          role-to-assume: ${{ vars.YANLUAI_DEPLOY_ROLE_ARN }}
+          role-session-name: yanluai-ops-${{ github.run_id }}
+          role-session-expiration: 900
+          audience: sts.aliyuncs.com
+      - name: Prepare Workbench
+        env:
+          OPS_KEY_ID: ${{ steps.cloud.outputs.aliyun-access-key-id }}
+          OPS_KEY_SECRET: ${{ steps.cloud.outputs.aliyun-access-key-secret }}
+          OPS_SECURITY_TOKEN: ${{ steps.cloud.outputs.aliyun-security-token }}
+        run: |
+          curl -fsSL https://workbench-cli.oss-cn-hangzhou.aliyuncs.com/install.sh -o "$TMPDIR/workbench-install.sh"
+          bash "$TMPDIR/workbench-install.sh" --version v1.0.4 --dir /mnt/yanluai-ops/bin
+          echo '/mnt/yanluai-ops/bin' >> "$GITHUB_PATH"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          profile = {'mode': 'StsToken', 'access_key_id': os.environ['OPS_KEY_ID'],
+                     'access_key_secret': os.environ['OPS_KEY_SECRET'], 'sts_token': os.environ['OPS_SECURITY_TOKEN']}
+          assert all(profile.values())
+          target = Path('/mnt/yanluai-ops/workbench/config.json')
+          target.write_text(json.dumps({'current': 'ops', 'profiles': {'ops': profile}}))
+          target.chmod(0o600)
+          PY
+      - name: Read service status and startup errors
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'id -un; findmnt -T /srv/yanluai; findmnt -T /var/lib/yanluai; readlink -f /srv/yanluai/current; systemctl show yanluai-web yanluai-worker yanluai-mentor caddy --property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus; journalctl -u yanluai-web -u yanluai-worker -u yanluai-mentor --since "2026-11-24 09:45:00 UTC" --no-pager -n 100 | grep -E "Traceback|Error|error|failed|Failed|File |ModuleNotFound|Permission|Start request|status=|Exception|No such|Cannot|cannot|unable" | sed -E "s/((key|token|secret|password)[=:])[[:graph:]]+/\1[redacted]/Ig"'
+      - name: Reset failed services and restart the current release
+        if: inputs.operation == 'restart-services'
+        run: |
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'systemctl reset-failed yanluai-web yanluai-worker yanluai-mentor && systemctl restart yanluai-mentor yanluai-web yanluai-worker && systemctl is-active yanluai-web yanluai-worker yanluai-mentor caddy && curl -fsS -H "Host: yanluai.cn" http://127.0.0.1:18080/health'
+      - name: Check public health
+        if: always()
+        run: curl --fail --silent --show-error --max-time 20 https://yanluai.cn/health
+      - name: Remove temporary credentials
+        if: always()
+        run: rm -f /mnt/yanluai-ops/workbench/config.json
