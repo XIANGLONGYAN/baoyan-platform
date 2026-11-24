@@ -11,7 +11,7 @@ from reportlab.platypus.flowables import Flowable
 
 from .layout import (BOLD, REGULAR, Block, Dot, SectionTitle, Side, Stack, Style, atoms, baseline, break_lines,
                      draw_line, ensure_fonts, line_width)
-from .model import ROW_KINDS, ResumeContent, contact_items, dates, is_empty, pair_text, section_title
+from .model import ROW_KINDS, ResumeContent, contact_items, dates, is_empty, pair_text, section_title, strings
 
 TEMPLATES = {'classic': '经典学术', 'modern': '现代简约'}
 MAX_PAGES = 12
@@ -201,17 +201,6 @@ def _modern(content: ResumeContent, width):
                 part.keepWithNext = True
             story += parts
     return story
-
-
-def strings(content: ResumeContent):
-    b = content.basics
-    yield from (b.name, b.phone, b.email, b.intent, *b.extra_lines)
-    for section in content.sections:
-        yield section.title
-        for e in section.entries:
-            yield from (e.title, e.subtitle, e.meta, e.start, e.end, *e.bullets)
-            for p in e.pairs:
-                yield from (p.label, p.value)
 
 
 def missing_glyphs(content: ResumeContent):

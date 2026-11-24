@@ -97,6 +97,18 @@ def text_length(content: ResumeContent) -> int:
     return total
 
 
+def strings(content: ResumeContent):
+    """Every text field of a resume."""
+    b = content.basics
+    yield from (b.name, b.phone, b.email, b.intent, *b.extra_lines)
+    for section in content.sections:
+        yield section.title
+        for e in section.entries:
+            yield from (e.title, e.subtitle, e.meta, e.start, e.end, *e.bullets)
+            for p in e.pairs:
+                yield from (p.label, p.value)
+
+
 def section_title(section: Section) -> str:
     return section.title or SECTION_TITLES[section.kind]
 
