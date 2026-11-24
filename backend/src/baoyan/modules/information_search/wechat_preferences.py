@@ -1,5 +1,7 @@
 """Personal search preferences derived from the owner's latest article feedback."""
 import asyncio
+from contextlib import contextmanager
+from .follows import Store as FollowStore
 import json
 import time
 from urllib.parse import urlsplit
@@ -56,6 +58,15 @@ def init(db):
         owner TEXT NOT NULL, target TEXT NOT NULL, label TEXT NOT NULL, url TEXT NOT NULL,
         title TEXT NOT NULL, reason TEXT NOT NULL, dismissed INTEGER NOT NULL DEFAULT 0,
         PRIMARY KEY(owner,target))""")
+
+
+class PersonalStore(FollowStore):
+    @contextmanager
+    def database(self):
+        with super().database() as db:
+            initialize(db)
+            db.commit()
+            yield db
 
 
 def initialize(db):

@@ -48,14 +48,11 @@ class Store:
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
-            from .wechat_preferences import initialize
-            initialize(db)
-            db.commit()
             yield db
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute(f"""SELECT id,platform,target,label,enabled,due,last_checked,error, {SCHEDULABLE} AS updates_available
+            follows = db.execute(f"""SELECT id,platform,label,enabled,due,last_checked,error, {SCHEDULABLE} AS updates_available
                 FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
                 dict(row, evidence=[dict(item) for item in db.execute(

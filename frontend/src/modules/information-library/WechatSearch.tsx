@@ -7,7 +7,7 @@ import type { paths } from '../information-messages/api.generated';
 import type { components } from '../information-search/api.generated';
 type Article = components['schemas']['Article'];
 type Suggestion = components['schemas']['Suggestion'];
-type FollowList = components['schemas']['FollowList'];
+type FollowedAccount = components['schemas']['FollowedAccount'];
 type Search = paths['/web-api/information-messages/wechat/search']['post'];
 type Results = Search['responses'][200]['content']['application/json'];
 type Bucket = Results['items'][number]['bucket'];
@@ -33,7 +33,7 @@ export default function WechatSearch() {
   const [name, setName] = useState('');
   const [finding, setFinding] = useState('');
   const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles')});
-  const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowList>(base+'/follows')});
+  const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowedAccount[]>(base+'/wechat-accounts')});
   const suggested = useQuery({queryKey: [...key,'suggestions'], queryFn: () => request<Suggestion[]>(base+'/wechat-suggestions')});
   const matches = useQuery({queryKey: [...key,'matches',finding], enabled: !!finding,
     queryFn: () => request<Suggestion[]>(base+'/wechat-account-search?q='+encodeURIComponent(finding))});
@@ -55,7 +55,7 @@ export default function WechatSearch() {
           url:'/wechat-articles/'+a.id+'/rating',method:'PUT',body:{rating:value}})}>{label}</button>)}
     </div>;
   }
-  const accounts = follows.data?.follows.filter(f=>f.platform==='wechat' && !f.target.startsWith('discovery:')) ?? [];
+  const accounts = follows.data ?? [];
   const otherArticles = articles.data?.filter(a=>!accounts.some(f=>f.target===a.target)) ?? [];
   const already = (id:string) => accounts.some(f=>f.target===id);
   const [query, setQuery] = useState('');

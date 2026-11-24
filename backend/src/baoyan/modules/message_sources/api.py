@@ -250,9 +250,8 @@ def create_router(path, owner_dependency, *, follow_path=None):
     @router.post('/wechat/search', response_model=WeChatResults)
     async def search(payload: WeChatQuery, owner: str = Depends(owner_dependency)):
         try:
-            from baoyan.modules.information_search.follows import Store
             from baoyan.modules.information_search import wechat_preferences as preferences
-            store = Store(follow_path if follow_path is not None else FilePath(path).with_name('information-follows.sqlite3'))
+            store = preferences.PersonalStore(follow_path if follow_path is not None else FilePath(path).with_name('information-follows.sqlite3'))
             profile = await preferences.refresh(store, owner)
             result = await search_wechat(profile.query(payload.query))
             result.items.sort(key=lambda hit: profile.relevance(hit, payload.query), reverse=True)

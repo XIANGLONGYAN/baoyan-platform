@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from baoyan.model_api import ModelError
 from baoyan.modules.information_search import wechat_preferences as prefs
 from baoyan.modules.information_search.follow_api import create_router
-from baoyan.modules.information_search.follows import Store
+from baoyan.modules.information_search.wechat_preferences import PersonalStore as Store
 from baoyan.modules.message_sources.api import create_router as create_messages
 from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
 
@@ -75,7 +75,7 @@ def test_feedback_changes_next_search_and_account_suggestions(tmp_path, monkeypa
         assert manual[0]['target'] == target
         monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["camp/us01"]')
         assert client.post('/wechat-suggestions/confirm',headers=user,json={'target':target}).status_code==200
-        assert store.list('alice')[0]['target']==target
+        assert client.get('/wechat-accounts',headers=user).json()[0]['target']==target
         assert store.list('bob')==[]
         async def fail(*args, **kwargs):
             raise ModelError('MODEL_UNAVAILABLE')

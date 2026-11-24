@@ -40,7 +40,6 @@ class Evidence(BaseModel):
 
 
 class Follow(BaseModel):
-    target: str
     updates_available: bool
     id: str
     platform: Platform
@@ -76,6 +75,12 @@ class Suggestion(BaseModel):
     reason: str
 
 
+class FollowedAccount(BaseModel):
+    id: str
+    label: str
+    target: str
+
+
 class AccountSelection(BaseModel):
     model_config = ConfigDict(extra='forbid')
     target: str = Field(max_length=200)
@@ -106,9 +111,17 @@ def create_router(store, discoveries, owner_dependency):
             'follows': store.list(owner),
         }
 
+    personal = preferences.PersonalStore(store.path)
+
+    @router.get('/wechat-accounts',response_model=list[FollowedAccount])
+    def accounts(owner: str = Depends(owner_dependency)):
+        with personal.database() as db:
+            return [dict(row) for row in db.execute("""SELECT id,label,target FROM follows
+                WHERE owner=? AND platform='wechat' AND target NOT LIKE 'discovery:%' ORDER BY label,id""",(owner,))]
+
     @router.get('/wechat-articles', response_model=list[Article])
     def articles(owner: str = Depends(owner_dependency)):
-        with store.database() as db:
+        with personal.database() as db:
             db.execute("""INSERT OR IGNORE INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
                 SELECT f.owner,e.source_key,f.target,f.label,e.title,e.url,e.excerpt,e.found
                 FROM follows f JOIN follow_evidence e ON e.follow_id=f.id WHERE f.owner=? AND f.platform='wechat'
@@ -120,7 +133,7 @@ def create_router(store, discoveries, owner_dependency):
 
     @router.post('/wechat-articles/{identifier}/read', status_code=204)
     def read(identifier: int, owner: str = Depends(owner_dependency)):
-        with store.database() as db:
+        with personal.database() as db:
             if not db.execute('UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND id=?',
                               (owner,identifier)).rowcount:
                 raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
@@ -129,7 +142,7 @@ def create_router(store, discoveries, owner_dependency):
     def confirm_account(payload: AccountSelection, owner: str = Depends(owner_dependency)):
         from baoyan.modules.message_sources.wechat_search import selected_ids, university_accounts
         target = payload.target
-        with store.database() as db:
+        with personal.database() as db:
             row = db.execute('SELECT label FROM wechat_suggestions WHERE owner=? AND target=?',(owner,target)).fetchone()
         if not row:
             raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
@@ -148,21 +161,21 @@ def create_router(store, discoveries, owner_dependency):
 
     @router.put('/wechat-articles/{identifier}/rating', status_code=204)
     def rate(identifier: int, payload: RatingInput, tasks: BackgroundTasks, owner: str = Depends(owner_dependency)):
-        if not preferences.rate(store, owner, identifier, payload.rating):
+        if not preferences.rate(personal, owner, identifier, payload.rating):
             raise HTTPException(404, detail={'code':'FOLLOW_NOT_FOUND'})
 
-        tasks.add_task(preferences.refresh, store, owner)
+        tasks.add_task(preferences.refresh, personal, owner)
 
     @router.get('/wechat-suggestions', response_model=list[Suggestion])
     def recommend(owner: str = Depends(owner_dependency)):
-        return preferences.suggestions(store, owner)
+        return preferences.suggestions(personal, owner)
 
     @router.get('/wechat-account-search', response_model=list[Suggestion])
     def search_accounts(q: str, owner: str = Depends(owner_dependency)):
         term = q.strip()
         if not term:
             return []
-        with store.database() as db:
+        with personal.database() as db:
             return [dict(row) for row in db.execute(
                 "SELECT target,label,url,title,reason FROM wechat_suggestions WHERE owner=? "
                 "AND (instr(lower(label),lower(?)) OR instr(lower(target),lower(?))) ORDER BY label,target LIMIT 15",
@@ -170,7 +183,7 @@ def create_router(store, discoveries, owner_dependency):
 
     @router.delete('/wechat-suggestions', status_code=204)
     def dismiss(target: str, owner: str = Depends(owner_dependency)):
-        with store.database() as db:
+        with personal.database() as db:
             db.execute('UPDATE wechat_suggestions SET dismissed=1 WHERE owner=? AND target=?', (owner,target))
 
     @router.post('/follows', response_model=Created)
