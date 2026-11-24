@@ -136,6 +136,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/profile-intake/original/visit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Original Visit */
+        post: operations["original_visit_web_api_profile_intake_original_visit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/profile-intake/revisions/{revision}": {
         parameters: {
             query?: never;
@@ -611,11 +628,21 @@ export interface components {
         ProfileStatus: {
             draft: components["schemas"]["DraftRead"] | null;
             latest: components["schemas"]["ProfileRead"] | null;
+            /**
+             * Questionnaire Started
+             * @default false
+             */
+            questionnaire_started: boolean;
             /** Revisions */
             revisions: components["schemas"]["RevisionSummary"][];
         };
         /** ProfileWrite */
         ProfileWrite: {
+            /**
+             * Allow Incomplete
+             * @default false
+             */
+            allow_incomplete: boolean;
             /**
              * Confirmed
              * @constant
@@ -973,6 +1000,24 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["OriginalStateRead"];
                 };
+            };
+        };
+    };
+    original_visit_web_api_profile_intake_original_visit_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

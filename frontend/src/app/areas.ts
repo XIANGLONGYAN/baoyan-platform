@@ -1,13 +1,9 @@
-import { featureSections, navigationGroups } from "./navigation";
+import { featureSections, navigationGroups } from "./navigation.ts";
 
 // Top navigation is derived from the existing route metadata, so a page added to a
 // group or a section in navigation.ts appears here without a second list to maintain.
-const areaTitles: Record<string, string> = {
-  导师推荐: "导师",
-  信息搜集: "信息",
-  面试准备: "面试",
-  申请与进度: "申请",
-};
+// Every area name is four characters, matching 我的资料.
+const areaTitles: Record<string, string> = { 申请与进度: "申请进度" };
 const tabTitles: Record<string, string> = { "/mentor-outreach": "联系准备" };
 
 export type AreaTab = { path: string; title: string };
