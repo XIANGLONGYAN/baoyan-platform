@@ -86,8 +86,8 @@ def verify(browser, width, origin, primary, other, gate):
 
         def search(term, channel):
             page.locator("textarea").first.fill(term)
-            page.locator("select").first.select_option(channel)
-            submit = page.get_by_role("button", name="开始跨来源检索")
+            page.get_by_label("检索来源").select_option(channel)
+            submit = page.get_by_role("button", name="开始搜索")
             with page.expect_response(lambda r: r.url.endswith("/topic-plan")) as planned:
                 submit.click()
             assert planned.value.status == 200
