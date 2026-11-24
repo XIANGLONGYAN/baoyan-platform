@@ -51,14 +51,15 @@ async def test_partial_other_publisher_does_not_pause_verified_account(monkeypat
     monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["Abcdefgh"]')
     blocked=WeChatHit(title='其他未知作者',url='https://mp.weixin.qq.com/s/other',read_status='verification_required')
     own=WeChatHit(title='申请通知',url='https://mp.weixin.qq.com/s/ours',bucket='selected',
-                  verified_account='Abcdefgh',read_status='readable')
-    items=[own,blocked]
+                  follow_account='biz:Abcdefgh',read_status='readable')
+    unrelated=own.model_copy(update={'follow_account':'biz:Other001','url':'https://mp.weixin.qq.com/s/theirs'})
+    items=[own,unrelated,blocked]
     async def search(_):
         return WeChatResults(items=items)
     monkeypatch.setattr(follow_runner,'search_wechat',search)
     follow={'platform':'wechat','label':'示例资讯','criteria':{'publisher_id':'Abcdefgh'}}
     evidence,error=await follow_runner.collect(follow, task_store=None,xhs_enabled=False)
-    assert len(evidence)==1 and error is None
+    assert [item[2] for item in evidence] == [own.url] and error is None
     items.remove(own)
     evidence,error=await follow_runner.collect(follow, task_store=None,xhs_enabled=False)
     assert not evidence and error=='FOLLOW_TEMPORARILY_UNAVAILABLE'

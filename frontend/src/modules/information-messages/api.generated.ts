@@ -420,6 +420,8 @@ export interface components {
             evidence_url?: string | null;
             /** Excerpt */
             excerpt?: string | null;
+            /** Follow Account */
+            follow_account?: string | null;
             /**
              * Publisher
              * @default
@@ -435,11 +437,6 @@ export interface components {
             title: string;
             /** Url */
             url: string;
-            /**
-             * Verified Account
-             * @default
-             */
-            verified_account: string;
         };
         /** WeChatQuery */
         WeChatQuery: {

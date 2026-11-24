@@ -39,7 +39,7 @@ async def official_read(url):
 async def wechat_search(_query):
     return WeChatResults(items=[
         WeChatHit(title=TITLE, url="https://mp.weixin.qq.com/s/invitefixture",
-                  publisher=PUBLISHER, verified_account="fixture01", bucket="selected",
+                  publisher=PUBLISHER, follow_account="biz:fixture01", bucket="selected",
                   read_status="readable", excerpt="夏令营通知"),
         WeChatHit(title="未核验的夏令营线索", url="https://mp.weixin.qq.com/s/unknownfixture",
                   read_status="readable", excerpt="夏令营线索"),

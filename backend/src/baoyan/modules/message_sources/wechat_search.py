@@ -7,7 +7,7 @@ from typing import Literal
 from urllib.parse import parse_qs, urlsplit
 
 import httpx2
-from pydantic import BaseModel
+from pydantic import BaseModel, PrivateAttr
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
 from . import wechat
@@ -28,8 +28,12 @@ class WeChatHit(BaseModel):
     bucket: Literal['university', 'selected', 'unverified'] = 'unverified'
     read_status: Literal['readable', 'verification_required', 'unavailable'] = 'unavailable'
     evidence_url: str | None = None
-    verified_account: str = ''
+    follow_account: str | None = None
     excerpt: str | None = None
+    _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
+
+    def source_key(self):
+        return self._article_key or article_key(self.url)
 
 
 class WeChatResults(BaseModel):
@@ -92,6 +96,7 @@ async def read_hit(hit):
         return '', ''
     except (ValueError, httpx2.RequestError):
         return '', ''
+    hit._article_key = data.get('article_key')
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
     hit.read_status = 'readable'
@@ -106,28 +111,38 @@ async def search_wechat(query, *, campus_alias=None):
     search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
     rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
-    for row in rows[:6]:
+    for row in rows:
         url = candidate_url(row['url'])
-        if url:
-            hits.setdefault(article_key(url), WeChatHit(title=row['title'], url=url))
-    if not hits:
-        return WeChatResults(items=[])
+        if not url:
+            continue
+        key = article_key(url)
+        hits.setdefault(key, WeChatHit(title=row['title'], url=url))
+        if len(hits) == 6:
+            break
 
     publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
     checked = []
     for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
+        by_id = campus_accounts.get(publisher)
+        by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
+        conflicting = (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected)
+        if not conflicting:
+            hit.evidence_url = by_alias or by_id
+            if by_alias:
+                hit.follow_account = alias
+            if hit.evidence_url:
+                hit.bucket = 'university'
+            elif publisher in selected:
+                hit.bucket = 'selected'
+            if publisher and hit.bucket != 'unverified' and not hit.follow_account:
+                hit.follow_account = 'biz:' + publisher
         if campus_alias is not None and hit.read_status == 'readable' and alias != campus_alias:
             continue
         checked.append(hit)
-        by_id = campus_accounts.get(publisher)
-        by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
-        if (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected):
-            continue
-        hit.evidence_url = by_alias or by_id
-        if hit.evidence_url:
-            hit.bucket = 'university'
-            hit.verified_account = alias if by_alias else ''
-        elif publisher in selected:
-            hit.bucket = 'selected'
-            hit.verified_account = publisher
-    return WeChatResults(items=checked)
+    unique = {}
+    for hit in checked:
+        key = hit.source_key()
+        previous = unique.get(key)
+        if previous is None or (previous.read_status != 'readable' and hit.read_status == 'readable'):
+            unique[key] = hit
+    return WeChatResults(items=list(unique.values()))
