@@ -420,6 +420,7 @@ async def check_xhs_clues(browser, width):
         elif path == "/web-api/xhs/tasks/task-clues":
             date = "2026-11-23T10:00:00Z"
             value = dict(id="task-clues",status="partial",created_at=date,
+                error=dict(code="LOGIN_REQUIRED", message="正文未读取"),
                 request=dict(mode="collect", keywords=["面经"], limits={"max_notes": 5}),
                 result=dict(counts=dict(searches=1, notes_read=1), sources=[
                     dict(note_id=str(i+1)*24, title=title, source_url=url, fetched_at=date,
@@ -475,6 +476,8 @@ async def check_xhs_clues(browser, width):
 
         await page.goto(ORIGIN + "/research/task-clues")
         await expect(page.get_by_text("已搜索 1 次，已读取 1 篇正文", exact=True)).to_be_visible()
+        await expect(page.get_by_text("已保留本次搜索的候选线索与原链接，正文暂未读取。")).to_be_visible()
+        await expect(page.get_by_text("完成扫码登录", exact=False)).to_have_count(0)
         await expect(page.get_by_role("button", name="复制标题")).to_have_count(2)
         await page.get_by_label("只看已读正文").check()
         await expect(page.locator(".xhs-source")).to_have_count(1)

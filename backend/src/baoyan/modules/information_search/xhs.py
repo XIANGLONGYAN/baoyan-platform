@@ -53,6 +53,23 @@ def query_terms(query: str):
     return keywords, topics, set(YEAR.findall(query))
 
 
+def _search_candidate(note, schools, topics, years):
+    note_id = note['note_id']
+    url = 'https://www.xiaohongshu.com/explore/' + note_id
+    if not re.fullmatch(r'[0-9a-fA-F]{24}', note_id) or note.get('source_url') != url:
+        return None
+    title = note.get('title')
+    title = title.strip() if isinstance(title, str) else ''
+    if (schools and not any(school in title.casefold() for school in schools)
+            or years and years.isdisjoint(YEAR.findall(title))
+            or title and topics and not any(term in title.casefold() for term in topics)):
+        return None
+    return {
+        'platform': 'xiaohongshu', 'title': title, 'url': url,
+        'excerpt': '', 'read_status': 'excerpt_only',
+    }
+
+
 async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuClient.from_env) -> list[dict]:
     # The authenticated owner is resolved by the caller; do not send it upstream.
     query = ' '.join(query.split())
@@ -79,13 +96,20 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
                     if not isinstance(note, dict):
                         continue
                     note_id = note.get('note_id', '')
-                    if note.get('note_ref') and isinstance(note_id, str) and NOTE_ID.fullmatch(note_id):
+                    if isinstance(note_id, str) and NOTE_ID.fullmatch(note_id) and (
+                        note.get('note_ref') or _search_candidate(note, schools, topics, years)
+                    ):
                         candidates.setdefault(note_id, note)
                 ranked = sorted(candidates.values(), key=lambda note: sum(
                     term in (note.get('title') or '').casefold() for term in keywords + topics
                 ), reverse=True)
                 last_error = None
                 for note in ranked[:MAX_READS]:
+                    candidate = _search_candidate(note, schools, topics, years)
+                    if candidate:
+                        records.append(candidate)
+                    if not note.get('note_ref'):
+                        continue
                     try:
                         detail = _result_data(await connector.call_tool(
                             'xhs_read_note', {'note_ref': note['note_ref']},
@@ -100,10 +124,14 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
                     note_id = note['note_id']
                     expected_url = 'https://www.xiaohongshu.com/explore/' + note_id
                     if detail.get('note_id') != note_id or url != expected_url:
+                        if candidate:
+                            records.pop()
                         last_error = XhsSearchUnavailable('NOTE_ID_MISMATCH', records)
                         continue
                     if not isinstance(text, str) or not text.strip():
                         continue
+                    if candidate:
+                        records.pop()
                     normalized_text = text.casefold()
                     if schools and not any(school in normalized_text for school in schools):
                         continue
@@ -116,8 +144,8 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
                         'url': url, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
                         'match_text': text[:12_000], 'read_status': 'readable',
                     })
-                if last_error and not records:
-                    raise last_error
+                if last_error and not any(row['read_status'] == 'readable' for row in records):
+                    raise XhsSearchUnavailable(last_error.code, records)
                 if notes and not candidates:
                     raise XhsSearchUnavailable('NO_READABLE_EVIDENCE', records)
     except TimeoutError as error:

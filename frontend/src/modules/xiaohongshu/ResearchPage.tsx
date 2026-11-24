@@ -246,6 +246,10 @@ function TaskDetail({ id }: { id: string }) {
   const filteredSources = sources.filter(source => (!readOnly || (source.detail_read && source.text?.trim())) && (source.title + '\n' + (source.detail_read ? source.text || '' : '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
   const status = task.cancel_requested && active ? '正在停止' : statusLabels[task.status];
+  const hasSearchClues = sources.some(source => !source.detail_read && safeExternalUrl(source.source_url));
+  const sourceAccessBlocked = task.error?.code === 'LOGIN_REQUIRED' || task.error?.code === 'VERIFICATION_REQUIRED';
+  const taskNotice = task.error && (hasSearchClues && sourceAccessBlocked
+    ? '已保留本次搜索的候选线索与原链接，正文暂未读取。' : issueText(task.error.code));
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));
   return <article className="xhs-task" aria-labelledby="task-title">
     <div className="xhs-task-topline"><span className="status-badge" data-status={task.status}>{active ? <LoaderCircle size={13} className="xhs-spin" aria-hidden="true" /> : task.status === 'succeeded' ? <Check size={13} aria-hidden="true" /> : null}{status}</span><span>{formatDate(task.created_at)} 创建</span></div>
@@ -257,7 +261,7 @@ function TaskDetail({ id }: { id: string }) {
     </div>
     {taskQuery.isError && <RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} />}
     {cancel.isError && <div className="inline-notice xhs-error" role="alert">未能确认停止请求。<button className="xhs-text-button" type="button" onClick={() => cancel.mutate()}>重试停止</button></div>}
-    {task.error && <div className="inline-notice xhs-task-notice" role="alert">{issueText(task.error.code)}</div>}
+    {taskNotice && <div className="inline-notice xhs-task-notice" role="alert">{taskNotice}</div>}
     {warnings.length > 0 && <details className="xhs-warnings"><summary aria-live="polite">本次资料说明（{warnings.length} 项）</summary><ul>{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></details>}
     {result.answer && <section className="xhs-answer" aria-labelledby="answer-heading"><h3 id="answer-heading">调研整理</h3><div className="xhs-markdown"><ReactMarkdown skipHtml components={{
       img: () => null,
