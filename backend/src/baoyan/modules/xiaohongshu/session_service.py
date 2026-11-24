@@ -27,14 +27,14 @@ class Instance:
     qr_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     qr: dict = field(default_factory=dict)
 
-    async def get_qr(self):
+    async def get_qr(self, replace_qr=None):
         async with self.qr_lock:
-            if self.qr.get("expires_at", 0) > time.time():
+            if self.qr.get("expires_at", 0) > time.time() and self.qr["qr_id"] != replace_qr:
                 return self.qr
             async with asyncio.timeout(25):
                 async with XiaohongshuClient(f"http://127.0.0.1:{self.port}/mcp", token=self.token) as client:
                     image = await client.login_qr_image()
-            self.qr = {"image": base64.b64encode(image).decode(), "expires_at": int(time.time()) + 230} if image else {}
+            self.qr = {"qr_id": secrets.token_hex(16), "image": base64.b64encode(image).decode(), "expires_at": int(time.time()) + 230} if image else {}
             return self.qr
 
 
@@ -105,7 +105,7 @@ class Pool:
                     else:
                         return
                 if action == "qr":
-                    binding = await item.get_qr()
+                    binding = await item.get_qr(request.get("replace_qr"))
                 else:
                     if action == "recovered_lease":
                         async with item.qr_lock:

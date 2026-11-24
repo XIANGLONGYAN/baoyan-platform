@@ -193,6 +193,8 @@ export interface components {
             expires_at?: number | null;
             /** Image */
             image?: string | null;
+            /** Qr Id */
+            qr_id?: string | null;
         };
         /** ResearchRequest */
         ResearchRequest: {
@@ -517,7 +519,9 @@ export interface operations {
     };
     demo_login_qr_api_xhs_tasks__task_id__demo_login_qr_post: {
         parameters: {
-            query?: never;
+            query?: {
+                replace_qr?: string | null;
+            };
             header?: never;
             path: {
                 task_id: string;

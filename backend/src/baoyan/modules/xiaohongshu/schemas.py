@@ -130,5 +130,6 @@ class TaskRecord(Model):
 
 
 class LoginDemoQr(Model):
+    qr_id: str | None = None
     image: str | None = None
     expires_at: int | None = None

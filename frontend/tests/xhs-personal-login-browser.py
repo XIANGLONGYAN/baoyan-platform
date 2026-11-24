@@ -12,6 +12,8 @@ ORIGIN = "http://localhost:5173"
 # Synthetic 1px PNG; never store an active login code in test evidence.
 PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZXsAAAAASUVORK5CYII="
 
+SECOND_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC"
+
 
 def check(browser, width, exhausted=False):
     page = browser.new_page(viewport={"width": width, "height": 850})
@@ -28,8 +30,8 @@ def check(browser, width, exhausted=False):
         if url == "/web-api/auth/me":
             payload = dict(id="owner", email="sample@example.test", display_name="测试账号", is_verified=True)
         elif url.endswith("/demo-login-qr"):
-            qr_calls.append(url)
-            payload = {"image": PNG, "expires_at": int(time.time()) + 230}
+            qr_calls.append(urlsplit(route.request.url).query)
+            payload = {"image": PNG if len(qr_calls) == 1 else SECOND_PNG, "qr_id": str(len(qr_calls)), "expires_at": int(time.time()) + 194}
         elif url.endswith("/retry-login"):
             retried.append(url)
             task.update(status="succeeded", error=None, login_retry_available=False, login_demo_qr_available=False)
@@ -56,11 +58,14 @@ def check(browser, width, exhausted=False):
             dialog = page.locator("dialog[open]")
             expect(dialog.locator("img")).to_be_visible()
             assert dialog.bounding_box()["width"] <= width
+            dialog.get_by_role("button", name="获取新二维码").click()
+            expect(dialog.locator("img")).to_be_visible()
+            expect(dialog.locator("img")).to_have_attribute("src", "data:image/png;base64," + SECOND_PNG)
             screenshots = os.environ.get("XHS_QA_SCREENSHOTS")
             if screenshots:
                 page.screenshot(path=str(Path(screenshots) / f"扫码恢复-{width}.png"))
             expect(page.get_by_text("这次调研已完成")).to_be_visible(timeout=9000)
-            assert qr_calls == ["/web-api/xhs/tasks/owner-task/demo-login-qr"]
+            assert qr_calls == ["", "replace_qr=1"]
             assert retried == ["/web-api/xhs/tasks/owner-task/retry-login"]
         assert page.url == ORIGIN + path
     finally:

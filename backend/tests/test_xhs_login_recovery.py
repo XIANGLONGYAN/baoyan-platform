@@ -125,10 +125,15 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
     assert base64.b64decode(response.json()["image"]) == png + b"\x01"
     assert response.json()["expires_at"] == 240 and calls == [True]
     assert client.post(path, headers=HEADERS).json() == response.json()
+    replace = {"replace_qr": response.json()["qr_id"]}
+    replacement = client.post(path, headers=HEADERS, params=replace).json()
+    assert replacement["image"] != response.json()["image"]
+    assert client.post(second_path, headers=HEADERS, params=replace).json() == replacement
+    assert calls == [True, True]
     now = 241
     refreshed = client.post(second_path, headers=HEADERS).json()
     assert refreshed != response.json() and refreshed["expires_at"] > now
-    assert client.post(path, headers=HEADERS).json() == refreshed and calls == [True, True]
+    assert client.post(path, headers=HEADERS).json() == refreshed and calls == [True, True, True]
 
 
 def test_restart_and_enqueue_failure_allow_one_successful_retry(tmp_path):

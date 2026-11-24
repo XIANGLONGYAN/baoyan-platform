@@ -101,6 +101,12 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         assert responses[0].json()["image"] == responses[1].json()["image"]
         first = state(account["id"])
         assert (first / "qr-count").read_text() == "Q"
+        replace = {"replace_qr": responses[0].json()["qr_id"]}
+        with ThreadPoolExecutor(2) as pool:
+            updates = list(pool.map(lambda _: client.post(url, params=replace, headers=HEADERS).json(), range(2)))
+        assert updates[0] == updates[1] == client.post(url, headers=HEADERS).json()
+        assert updates[0]["image"] != responses[0].json()["image"]
+        assert (first / "qr-count").read_text() == "QQ"
         with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12345)) as other:
             other_id = signup(other, directory, "personal-second@example.com")["id"]
             assert other.post(url, headers=HEADERS).status_code == 404
@@ -151,7 +157,7 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         sock.unlink(missing_ok=True)
         service = start()
         assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
-        assert (first / "qr-count").read_text() == "Q"
+        assert (first / "qr-count").read_text() == "QQ"
         assert not (state(other_id) / "cookies.json").exists()
         (first / "cookies.json").unlink()
         failure = first / "search-error"

@@ -6,6 +6,7 @@ import base64
 from collections.abc import Callable
 import hmac
 import os
+import secrets
 import time
 from typing import Annotated
 from urllib.parse import urlsplit
@@ -176,7 +177,7 @@ def create_router(
 
     @router.post("/tasks/{task_id}/demo-login-qr", response_model=LoginDemoQr, tags=["tasks"])
     async def demo_login_qr(task_id: str, request: Request, response: Response,
-                            owner: Annotated[str, Depends(operator)]):
+                            owner: Annotated[str, Depends(operator)], replace_qr: str | None = Query(None, max_length=64)):
         nonlocal recent_qr
         response.headers["Cache-Control"] = "no-store"
         if not collection_enabled or not _qr_allowed(owner, request):
@@ -186,7 +187,7 @@ def create_router(
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         if personal_sessions():
             try:
-                async with session_request(owner, "qr") as payload:
+                async with session_request(owner, "qr", replace_qr=replace_qr) as payload:
                     return LoginDemoQr.model_validate(payload)
             except ConnectorError:
                 raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
@@ -196,7 +197,8 @@ def create_router(
             if not eligible or login_issue(record) != "LOGIN_REQUIRED":
                 raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
             key = (owner, os.environ.get("XHS_RECOVERY_DEMO_MCP_URL"))
-            if recent_qr and recent_qr[0] == key and recent_qr[1].expires_at > time.time():
+            if (recent_qr and recent_qr[0] == key and recent_qr[1].expires_at > time.time()
+                    and recent_qr[1].qr_id != replace_qr):
                 return recent_qr[1]
             try:
                 async with asyncio.timeout(25):
@@ -206,8 +208,9 @@ def create_router(
                 raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
                     "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
             if image is None:
+                recent_qr = None
                 return LoginDemoQr()
-            qr = LoginDemoQr(image=base64.b64encode(image).decode("ascii"), expires_at=int(time.time()) + 230)
+            qr = LoginDemoQr(qr_id=secrets.token_hex(16), image=base64.b64encode(image).decode("ascii"), expires_at=int(time.time()) + 230)
             recent_qr = (key, qr)
             return qr
 

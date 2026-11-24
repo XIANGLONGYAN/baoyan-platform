@@ -43,4 +43,4 @@ export const createTask = (body: TaskRequest, idempotencyKey: string) => request
 });
 export const cancelTask = (id: string) => request<Task>(`/xhs/tasks/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
 export const retryTaskAfterLogin = (id: string) => request<Task>(`/xhs/tasks/${encodeURIComponent(id)}/retry-login`, { method: 'POST' });
-export const getLoginDemoQr = (id: string) => request<LoginDemoQr>(`/xhs/tasks/${encodeURIComponent(id)}/demo-login-qr`, { method: 'POST' });
+export const getLoginDemoQr = (id: string, replaceQr?: string) => request<LoginDemoQr>(`/xhs/tasks/${encodeURIComponent(id)}/demo-login-qr${replaceQr ? `?replace_qr=${encodeURIComponent(replaceQr)}` : ''}`, { method: 'POST' });

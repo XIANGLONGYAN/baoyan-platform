@@ -228,7 +228,12 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
   const [open, setOpen] = useState(false);
   const [remaining, setRemaining] = useState(0);
   const [pollError, setPollError] = useState('');
-  const qr = useMutation({ mutationFn: () => getLoginDemoQr(id), onMutate: () => setPollError('') });
+  const lastQrId = useRef<string | undefined>(undefined);
+  const qr = useMutation({
+    mutationFn: (replaceQr: string | undefined) => getLoginDemoQr(id, replaceQr),
+    onMutate: () => setPollError(''),
+    onSuccess: data => { lastQrId.current = data.qr_id ?? undefined; },
+  });
   const expiresAt = qr.data?.expires_at ?? 0;
   const openedInitially = useRef(false);
   const loadQr = qr.mutate;
@@ -238,7 +243,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     openedInitially.current = true;
     dialog.current?.showModal();
     setOpen(true);
-    loadQr();
+    loadQr(undefined);
   }, [disabled, loadQr]);
 
   useEffect(() => {
@@ -272,7 +277,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
   function show() {
     dialog.current?.showModal();
     setOpen(true);
-    if (!qr.data?.expires_at || Date.now() >= qr.data.expires_at * 1000) qr.mutate();
+    if (!qr.data?.expires_at || Date.now() >= qr.data.expires_at * 1000) qr.mutate(undefined);
   }
 
   return <>
@@ -281,12 +286,12 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     <h3>扫码登录小红书</h3>
     <p>请用你的小红书 App 扫码。登录成功后，这项任务会自动继续。</p>
     <button className="button button--secondary" type="button"
-      disabled={disabled || qr.isPending || Boolean(qr.data?.image && remaining && !pollError)}
-      onClick={() => qr.mutate()}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
+      disabled={disabled || qr.isPending}
+      onClick={() => qr.mutate(lastQrId.current)}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
     {qr.data?.image && remaining > 0 && <>
       <img width={224} height={224} style={{ display: 'block', maxWidth: '100%', objectFit: 'contain' }}
         src={`data:image/png;base64,${qr.data.image}`} alt="使用小红书 App 扫描的登录二维码" />
-      <p>二维码还有 {remaining} 秒有效</p>
+      <p>如果小红书提示二维码已过期，可立即获取新二维码。</p>
     </>}
     {qr.data?.image && remaining === 0 && <p>二维码已过期，可获取新二维码。</p>}
     {qr.isError && <p role="alert">{errorMessage(qr.error)}</p>}

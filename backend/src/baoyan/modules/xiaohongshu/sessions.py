@@ -12,14 +12,14 @@ def personal_sessions():
 
 
 @asynccontextmanager
-async def session_request(owner, action):
+async def session_request(owner, action, *, replace_qr=None):
     path = os.environ.get("XHS_SESSION_SOCKET")
     writer = None
     try:
         try:
             async with asyncio.timeout(35 if action == "qr" else 10):
                 reader, writer = await asyncio.open_unix_connection(path, limit=800_000)
-                writer.write(json.dumps({"owner": owner, "action": action}).encode() + b"\n")
+                writer.write(json.dumps({"owner": owner, "action": action, "replace_qr": replace_qr}).encode() + b"\n")
                 await writer.drain()
                 binding = json.loads(await reader.readline())
                 if binding.get("busy"):
