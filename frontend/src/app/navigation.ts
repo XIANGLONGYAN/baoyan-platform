@@ -82,9 +82,9 @@ const featureGroups = [
       {
         path: "/research",
         title: "信息搜集",
-        description: "搜索保研经验，保留正文和出处。",
+        description: "搜索保研公告、经验与导师线索，保留出处。",
         icon: FileSearch,
-        help: "输入学校、专业或关键词开始查询。提交后可以离开页面，稍后从历史记录查看结果。",
+        help: "输入问题后按主题选择来源。从导师报告进入时，搜索限定在所选名单。",
       },
       {
         path: "/notices",
@@ -149,8 +149,6 @@ navigationItems.push({
   help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
 });
 navigationItems.push(
-  { path: "/research/unified", title: "跨来源检索", description: "查找院校官网、公众号、小红书和已收 QQ 通知。", icon: Search,
-    help: "按问题查找来源，也可以从导师报告带入限定名单。" },
   { path: "/research/library", title: "收藏与笔记", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
     help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
   { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
@@ -171,8 +169,7 @@ export const featureSections = [
     { path: "/mentor-intents", title: "意向导师" },
   ],
   [
-    { path: "/research", title: "经验搜集" },
-    { path: "/research/unified", title: "跨来源检索" },
+    { path: "/research", title: "搜索资料" },
     { path: "/research/library", title: "收藏与笔记" },
     { path: "/research/messages", title: "关注与消息" },
     { path: "/notices", title: "官方公告" },
