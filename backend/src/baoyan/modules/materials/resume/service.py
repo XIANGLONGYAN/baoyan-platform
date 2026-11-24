@@ -42,8 +42,11 @@ def numbers(value):
 
 
 def period(value):
-    parts = [p.strip() for p in re.split(r'\s*(?:–|—|-|~|～|至|到)\s*', text(value, 60)) if p.strip()]
-    return (parts[0][:20], parts[1][:20]) if len(parts) == 2 else (text(value, 20), '')
+    """'2025.03-至今' -> ('2025.03', '至今'); one split at the first separator, 至今 kept whole."""
+    value = text(value, 60).replace('至今', '\0')
+    match = re.match(r'^(.+?)\s*(?:–|—|-|~|～|至|到)\s*(.+)$', value)
+    start, end = (match[1], match[2]) if match else (value[:-1], value[-1]) if len(value) > 1 and value.endswith('\0') else (value, '')
+    return start.replace('\0', '至今').strip()[:20], end.replace('\0', '至今').strip()[:20]
 
 
 def entry(title='', subtitle='', meta='', start='', end='', bullets=(), pairs=()):
@@ -240,7 +243,10 @@ async def from_profile(profile, template):
                          entries=[e for e in [skills(student)] if e]))
     if topics := interests(student):
         sections.append(dict(id=new_id(), kind='custom', title='研究兴趣', entries=[topics]))
-    content = ResumeContent.model_validate(dict(basics=basics(profile, student, template), sections=sections))
+    try:
+        content = ResumeContent.model_validate(dict(basics=basics(profile, student, template), sections=sections))
+    except ValueError:
+        raise ModelError('RESUME_CONTENT_TOO_LARGE', 422) from None
     if not content.basics.name:
         missing.append('姓名与联系方式未在个人资料中填写')
     if any(s.kind == 'education' for s in content.sections) and not any(e.start for s in content.sections for e in s.entries if s.kind == 'education'):

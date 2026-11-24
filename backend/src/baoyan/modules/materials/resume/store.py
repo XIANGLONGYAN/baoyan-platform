@@ -40,3 +40,30 @@ def write_version(db, owner, record):
 
 def remove(db, owner, identifier):
     db.execute('DELETE FROM resume_contents WHERE document_id=? AND owner=?', (str(identifier), owner))
+
+
+def reserve_extraction(store, owner, request_id, fingerprint):
+    """Stored result of an earlier identical request, or None after reserving the request id."""
+    from datetime import datetime, timedelta, timezone
+    from ..store import Conflict, GenerationState, now
+    from .schemas import ExtractRead
+    with store.connection() as db:
+        db.execute('BEGIN IMMEDIATE')
+        row = db.execute('SELECT * FROM resume_extractions WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
+        if row:
+            if row['fingerprint'] != fingerprint:
+                raise Conflict()
+            if row['state'] == 'completed':
+                return ExtractRead.model_validate_json(row['result'])
+            raise GenerationState(row['error'] or ('EXTRACTION_IN_PROGRESS' if row['state'] == 'pending' else 'EXTRACTION_NOT_REPLAYABLE'))
+        cutoff = (datetime.now(timezone.utc) - timedelta(minutes=3)).isoformat()
+        if db.execute("SELECT 1 FROM resume_extractions WHERE owner=? AND state='pending' AND created_at>?", (owner, cutoff)).fetchone():
+            raise GenerationState('EXTRACTION_IN_PROGRESS')
+        db.execute('INSERT INTO resume_extractions VALUES(?,?,?,?,?,?,?)', (owner, str(request_id), fingerprint, 'pending', now(), None, None))
+    return None
+
+
+def finish_extraction(store, owner, request_id, result=None, error=None):
+    with store.connection() as db:
+        db.execute('UPDATE resume_extractions SET state=?, result=?, error=? WHERE owner=? AND request_id=?',
+                   ('completed' if result else 'failed', result.model_dump_json() if result else None, error, owner, str(request_id)))

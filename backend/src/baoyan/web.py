@@ -188,7 +188,7 @@ class BrowserBoundary:
             )) else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
-            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/applications/projects')):
+            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
                 body_limit = 256 * 1024
             elif scope['path'] == '/web-api/information-messages/imports/text' and request.method == 'POST':
                 # PR40 accepts 50k Unicode characters; allow their UTF-8 bytes

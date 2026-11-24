@@ -13,6 +13,7 @@ from .documents import MAX_UPLOAD, MIME, export_document, filename, read_documen
 from .schemas import (Capabilities, KINDS, DocumentRead, DocumentSummary, DocumentWrite, EditWrite,
                       FileRead, GenerateWrite, CopyWrite, PackageWrite, PackageRead, PdfPreview)
 from .store import Conflict, GenerationState, MaterialStore
+from .resume.api import add_routes as add_resume_routes
 
 
 def create_router(store: MaterialStore, profiles, owner_dependency):
@@ -211,4 +212,5 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
         return Response(content, media_type=media_type, headers={
             'Content-Disposition': "attachment; filename*=UTF-8''" + quote(output_name, safe=''), 'Cache-Control': 'no-store'})
 
+    add_resume_routes(router, store, profiles, owner_dependency)
     return router
