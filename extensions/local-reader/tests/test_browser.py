@@ -353,6 +353,7 @@ def run():
         opens_before = state["source_opens"]
         workbench = ctx.new_page()
         workbench.add_init_script(
+            "sessionStorage.setItem('baoyan.draft-owner', 'first');"
             "sessionStorage.setItem('baoyan.reader.first', JSON.stringify([" +
             json.dumps(str(entry.id)) + "]))"
         )
