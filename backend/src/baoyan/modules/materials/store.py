@@ -8,6 +8,7 @@ import sqlite3
 from uuid import uuid4
 
 from .schemas import DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead
+from .resume import store as resume_store
 
 
 def now():
@@ -51,6 +52,7 @@ class MaterialStore:
             ''')
             from .packages import init_packages
             init_packages(db)
+            resume_store.init_resume(db)
 
     @contextmanager
     def connection(self):
@@ -150,41 +152,86 @@ class MaterialStore:
             self._insert(db, owner, record)
         return record
 
+    @staticmethod
+    def _json(record):
+        # Structured content is stored per revision in resume_contents, not in the document JSON.
+        return record.model_dump_json(exclude=resume_store.EXCLUDED)
+
     def _insert(self, db, owner, record):
-        db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, record.model_dump_json()))
-        db.execute('INSERT INTO versions VALUES(?,?,?,?)', (str(record.id), owner, record.revision, record.model_dump_json()))
+        db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
+        self._version(db, owner, record)
+
+    def _version(self, db, owner, record):
+        db.execute('INSERT INTO versions VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
+        resume_store.write_version(db, owner, record)
+
+    def _update(self, db, owner, record):
+        db.execute('UPDATE documents SET revision=?,body=? WHERE id=? AND owner=?', (record.revision, self._json(record), str(record.id), owner))
+        self._version(db, owner, record)
+
+    def _current(self, db, owner, identifier):
+        row = db.execute('SELECT body FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
+        return resume_store.attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
 
     def read(self, owner, identifier, revision=None):
         with self.connection() as db:
             if revision is None:
-                row = db.execute('SELECT body FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
-            else:
-                row = db.execute('SELECT body FROM versions WHERE id=? AND owner=? AND revision=?', (str(identifier), owner, revision)).fetchone()
-        return DocumentRead.model_validate_json(row[0]) if row else None
+                return self._current(db, owner, identifier)
+            row = db.execute('SELECT body FROM versions WHERE id=? AND owner=? AND revision=?', (str(identifier), owner, revision)).fetchone()
+            return resume_store.attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+
+    @staticmethod
+    def _summaries(rows):
+        fields = set(DocumentSummary.model_fields) - {'template'}
+        return [DocumentSummary(**DocumentRead.model_validate_json(r['body']).model_dump(include=fields), template=r['template'])
+                for r in rows]
 
     def list(self, owner):
         with self.connection() as db:
-            rows = db.execute('SELECT body FROM documents WHERE owner=? ORDER BY rowid DESC', (owner,)).fetchall()
-        return [DocumentSummary(**DocumentRead.model_validate_json(r[0]).model_dump(include=set(DocumentSummary.model_fields))) for r in rows]
+            rows = db.execute('SELECT d.body, r.template FROM documents d LEFT JOIN resume_contents r ON r.document_id=d.id '
+                              'AND r.revision=d.revision AND r.owner=d.owner WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
+        return self._summaries(rows)
 
     def versions(self, owner, identifier):
         with self.connection() as db:
-            rows = db.execute('SELECT body FROM versions WHERE id=? AND owner=? ORDER BY revision DESC', (str(identifier), owner)).fetchall()
-        return [DocumentSummary(**DocumentRead.model_validate_json(r[0]).model_dump(include=set(DocumentSummary.model_fields))) for r in rows]
+            rows = db.execute('SELECT v.body, r.template FROM versions v LEFT JOIN resume_contents r ON r.document_id=v.id '
+                              'AND r.revision=v.revision AND r.owner=v.owner WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',
+                              (str(identifier), owner)).fetchall()
+        return self._summaries(rows)
+
+    @staticmethod
+    def _keep_structure(previous, body):
+        # A text edit keeps the structured resume only while the text is still its derived body.
+        return {} if body == previous.body else {'content': None, 'template': None}
 
     def edit(self, owner, identifier, payload: EditWrite):
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute('SELECT body FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
-            if not row:
+            record = self._current(db, owner, identifier)
+            if record is None:
                 return None
-            record = DocumentRead.model_validate_json(row[0])
             if payload.expected_revision != record.revision:
                 raise Conflict()
             record = record.model_copy(update=dict(title=payload.title, body=payload.body, reviewed=payload.reviewed,
-                                                   revision=record.revision + 1, updated_at=now()))
-            db.execute('UPDATE documents SET revision=?,body=? WHERE id=? AND owner=?', (record.revision, record.model_dump_json(), str(identifier), owner))
-            db.execute('INSERT INTO versions VALUES(?,?,?,?)', (str(identifier), owner, record.revision, record.model_dump_json()))
+                                                   revision=record.revision + 1, updated_at=now(),
+                                                   **self._keep_structure(record, payload.body)))
+            self._update(db, owner, record)
+        return record
+
+    def save_resume(self, owner, identifier, *, expected_revision, title, template, content, body, reviewed):
+        """New revision of a resume from structured content; `body` is its derived text."""
+        with self.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            record = self._current(db, owner, identifier)
+            if record is None:
+                raise GenerationState('DOCUMENT_NOT_FOUND')
+            if record.kind != 'resume':
+                raise GenerationState('RESUME_KIND_REQUIRED')
+            if expected_revision != record.revision:
+                raise Conflict()
+            record = record.model_copy(update=dict(title=title, body=body, content=content, template=template,
+                                                   reviewed=reviewed, revision=record.revision + 1, updated_at=now()))
+            self._update(db, owner, record)
         return record
 
     def delete(self, owner, identifier):
@@ -192,6 +239,7 @@ class MaterialStore:
             if not db.execute('DELETE FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).rowcount:
                 return False
             db.execute('DELETE FROM versions WHERE id=? AND owner=?', (str(identifier), owner))
+            resume_store.remove(db, owner, identifier)
             db.execute('UPDATE material_commits SET document_id=NULL WHERE document_id=? AND owner=?',(str(identifier),owner))
             db.execute('UPDATE generations SET document_id=NULL WHERE document_id=? AND owner=?', (str(identifier), owner))
         return True
@@ -234,7 +282,7 @@ class MaterialStore:
         if not row['document_id']:raise GenerationState('REVISION_COMMIT_REMOVED')
         record=db.execute('SELECT body FROM versions WHERE owner=? AND id=? AND revision=?',(owner,row['document_id'],row['revision'])).fetchone()
         if not record:raise GenerationState('REVISION_COMMIT_REMOVED')
-        return DocumentRead.model_validate_json(record[0])
+        return resume_store.attach(db,owner,DocumentRead.model_validate_json(record[0]))
 
     def commit(self,owner,request_id,fingerprint,payload,*,identifier=None,expected_revision=None,metadata=None):
         from uuid import uuid5,NAMESPACE_URL
@@ -243,14 +291,12 @@ class MaterialStore:
             if old:return old
             previous=None
             if identifier:
-                row=db.execute('SELECT body FROM documents WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
-                if not row:raise GenerationState('DOCUMENT_NOT_FOUND')
-                previous=DocumentRead.model_validate_json(row[0])
+                previous=self._current(db,owner,identifier)
+                if previous is None:raise GenerationState('DOCUMENT_NOT_FOUND')
                 if previous.revision!=expected_revision:raise Conflict()
-                data=previous.model_dump(mode='json');data.update({**(metadata or {}),'body':payload.body,'title':payload.title,'reviewed':False,'updated_at':now(),'revision':previous.revision+1})
+                data=previous.model_dump(mode='json');data.update({**self._keep_structure(previous,payload.body),**(metadata or {}),'body':payload.body,'title':payload.title,'reviewed':False,'updated_at':now(),'revision':previous.revision+1})
                 record=DocumentRead.model_validate(data)
-                db.execute('UPDATE documents SET revision=?,body=? WHERE owner=? AND id=?',(record.revision,record.model_dump_json(),owner,str(record.id)))
-                db.execute('INSERT INTO versions VALUES(?,?,?,?)',(str(record.id),owner,record.revision,record.model_dump_json()))
+                self._update(db,owner,record)
             else:
                 record=DocumentRead(id=uuid5(NAMESPACE_URL,'material-commit:'+owner+':'+str(request_id)),kind=payload.kind,title=payload.title,body=payload.body,revision=1,created_at=now(),updated_at=now(),reviewed=False,**(metadata or {}));self._insert(db,owner,record)
             db.execute('INSERT INTO material_commits VALUES(?,?,?,?,?)',(owner,str(request_id),fingerprint,str(record.id),record.revision))

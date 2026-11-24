@@ -1,9 +1,10 @@
 """Manage only the authenticated workbench owner's follow targets."""
 
-from typing import Literal
+import unicodedata
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Path
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
@@ -15,13 +16,14 @@ CAMPUS_NAMES = {
     'SJTUME-PG': '上海交通大学机械与动力工程学院研究生',
     'shsmuyzb': '上海交通大学医学院研究生招生',
 }
-Platform = Literal['wechat', 'xiaohongshu']
+Platform = Literal['wechat', 'xiaohongshu', 'zhihu']
 
 
 class FollowInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     platform: Platform
     account: str | None = Field(default=None, max_length=32)
+    query: str | None = Field(default=None, max_length=96)
     discovery_id: UUID | None = None
     candidate_index: StrictInt | None = None
 
@@ -36,6 +38,15 @@ class Evidence(BaseModel):
     url: str
     excerpt: str
     found: int
+
+
+class InboxItem(Evidence):
+    id: str
+    read: bool
+
+
+class ZhihuInbox(BaseModel):
+    items: list[InboxItem]
 
 
 class Follow(BaseModel):
@@ -80,13 +91,23 @@ def create_router(store, discoveries, owner_dependency):
         if payload.platform == 'wechat':
             alias = payload.account
             if alias not in CAMPUS_NAMES or alias not in UNIVERSITY_WECHAT_IDS or (
-                payload.discovery_id is not None or payload.candidate_index is not None
+                payload.discovery_id is not None or payload.candidate_index is not None or payload.query is not None
             ):
                 raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
             label, criteria = CAMPUS_NAMES[alias], {'account': alias}
             target = alias
+        elif payload.platform == 'zhihu':
+            words = unicodedata.normalize('NFKC', payload.query or '').casefold().split()
+            if (payload.account is not None or payload.discovery_id is not None or payload.candidate_index is not None
+                    or not 2 <= len(' '.join(words)) <= 96 or not 1 <= len(words) <= 6
+                    or any(not all(char.isalnum() or char in '-·' for char in word) for word in words)):
+                raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+            label = ' '.join(dict.fromkeys(words))
+            target = ' '.join(sorted(set(words)))
+            criteria = {'query': label}
         else:
-            if payload.account is not None or payload.discovery_id is None or payload.candidate_index is None:
+            if (payload.account is not None or payload.query is not None or
+                    payload.discovery_id is None or payload.candidate_index is None):
                 raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
             try:
                 criteria, = resolve_scope(discoveries, owner, payload.discovery_id, [payload.candidate_index])
@@ -116,5 +137,15 @@ def create_router(store, discoveries, owner_dependency):
     def remove(identifier: str, owner: str = Depends(owner_dependency)):
         if not store.remove(owner, identifier):
             raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
+
+    @router.get('/zhihu-inbox', response_model=ZhihuInbox)
+    def zhihu_inbox(unread_only: bool = False, owner: str = Depends(owner_dependency)):
+        return {'items': store.zhihu_inbox(owner, unread_only=unread_only)}
+
+    @router.post('/zhihu-inbox/{identifier}/read', status_code=204)
+    def read_zhihu(identifier: Annotated[str, Path(pattern=r'^[a-f0-9]{64}$')],
+                   owner: str = Depends(owner_dependency)):
+        if not store.read_zhihu(owner, identifier):
+            raise HTTPException(404, detail={'code': 'FOLLOW_EVIDENCE_NOT_FOUND'})
 
     return router
