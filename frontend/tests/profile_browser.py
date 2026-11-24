@@ -229,6 +229,19 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         page.wait_for_timeout(1500)
         files = call(client, "GET", "/materials/files")
         assert [(f["filename"], f["current_resume"]) for f in files] == [("【示例】问卷简历.txt", True)], files
+        # A → B → A: B is stored and becomes current; choosing A again only moves the mark back, no third file.
+        writes = []
+        page.on("request", lambda r: writes.append((r.method, r.url.split("/web-api")[1])) if "/web-api/materials/" in r.url and r.method != "GET" else None)
+        picker.set_input_files(resume_file("【示例】问卷简历二.txt", "【示例】另一份问卷简历"))
+        wait_for(lambda: (call(client, "GET", "/materials/current-resume") or {}).get("filename") == "【示例】问卷简历二.txt",
+                 "the second questionnaire resume did not become current")
+        picker.set_input_files(resume_file("【示例】问卷简历.txt"))
+        wait_for(lambda: (call(client, "GET", "/materials/current-resume") or {}).get("filename") == "【示例】问卷简历.txt",
+                 "choosing the first resume again did not make it current")
+        files = call(client, "GET", "/materials/files")
+        assert sorted((f["filename"], f["current_resume"]) for f in files) == [("【示例】问卷简历.txt", True), ("【示例】问卷简历二.txt", False)], files
+        page.wait_for_timeout(500)  # let Playwright deliver the request events
+        assert writes == [("POST", "/materials/files"), ("PUT", "/materials/current-resume")], repr(writes)
         no_overflow(page)
         shot(page, "intake", width)
 
@@ -461,6 +474,13 @@ def browse_edit_conflict_replace(browser, origin, width, client):
         chooser.value.set_files(resume_file("【示例】新简历.txt"))
         page.wait_for_timeout(1000)
         expect(resume.get_by_role("button", name="替换")).to_be_enabled()
+        assert len(posts) == 1 and len(call(client, "GET", "/materials/files")) == 2
+        # The file stored before this page opened, chosen again: the mark moves back, nothing is stored again.
+        with page.expect_file_chooser() as chooser:
+            resume.get_by_role("button", name="替换").click()
+        chooser.value.set_files(resume_file("【示例】旧简历.txt", "【示例】旧简历 华东某大学"))
+        expect(resume).to_contain_text("【示例】旧简历.txt")
+        assert call(client, "GET", "/materials/current-resume")["filename"] == "【示例】旧简历.txt"
         assert len(posts) == 1 and len(call(client, "GET", "/materials/files")) == 2
         no_overflow(page)
         shot(page, "replaced", width, full=False)

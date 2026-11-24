@@ -26,14 +26,21 @@ export function uploadResume(file: File, expectedUser: string) {
 
 /** Makes `file` the current resume of `user`, the account the operation started under. Every request names
  * that account, and nothing more is sent once `live()` turns false (page left or account changed).
- * Returns null when stopped. `known` maps file hashes this page already stored to their file ids, so choosing
- * an earlier file again only moves the current mark instead of storing another copy. */
+ * Returns null when stopped. Choosing a file already stored (looked up by content, cached in `known` as
+ * hash → file id) only moves the current mark instead of storing another copy. */
 export async function keepCurrentResume(file: File, user: string, known: Map<string, string>, live: () => boolean) {
   checkResume(file);
   const hash = await fileHash(file);
   if (!live()) return null;
   const current = await getCurrentResume(undefined, user);
   if (current?.sha256 === hash) { known.set(hash, current.id); return current; }
+  if (!known.has(hash)) {
+    // Stored before this page was opened (another session or the 申请材料 page): find it by content.
+    if (!live()) return null;
+    const files = await request<ResumeFile[]>('/materials/files', { expectedUser: user });
+    const match = files.find(item => item.sha256 === hash);
+    if (match) known.set(hash, match.id);
+  }
   const stored = known.get(hash);
   if (stored) {
     if (!live()) return null;
