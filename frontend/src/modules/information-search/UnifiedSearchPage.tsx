@@ -205,7 +205,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
     if (attempt !== searchAttempt.current) return;
     setPartial(current => ({ blocks: current.blocks.map((old, index) => {
       const recovered = result.blocks[index];
-      if (!recovered) return old;
+      if (!recovered || recoveryTaskId(old) !== id) return old;
       const sources = [...new Map([...old.sources, ...recovered.sources].map(hit => [sourceKey(hit), hit])).values()];
       const blocked_sources = old.blocked_sources.filter(value => value !== 'xiaohongshu');
       const unavailable_reasons = { ...old.unavailable_reasons };
@@ -218,6 +218,11 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   }
   const unattributed = [...new Map(partial.blocks.flatMap(block =>
     (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
+  const displayProgress = progress.map(row =>
+    row.platform === 'xiaohongshu' && row.status === '已完成' &&
+    partial.blocks.some(block => block.blocked_sources.includes('xiaohongshu'))
+      ? { ...row, status: '需处理' } : row
+  );
   const output = <>
     {scoped && <section className="information-summary" aria-label="导师检索范围">
       <h2>本次检索的导师</h2>
@@ -227,8 +232,8 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       <Link to="/mentor-discovery">返回导师发现</Link>
     </section>}
     {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
-    {!!progress.length && <div aria-live="polite"><p>已结束 {progress.filter(row=>row.status!=='搜索中').length}/{progress.length} 个来源</p>
-      {progress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
+    {!!progress.length && <div aria-live="polite"><p>已结束 {displayProgress.filter(row=>row.status!=='搜索中').length}/{displayProgress.length} 个来源</p>
+      {displayProgress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
     {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>!partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
       <article key={c.source.url}><span>{c.user_supplied_text ? '用户提供正文 · 待核对 · ' : ''}取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source} savedId={c.saved_item_id}/></article>)}</section>}
