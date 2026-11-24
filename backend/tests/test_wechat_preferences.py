@@ -162,9 +162,10 @@ def test_verified_publisher_query_precedes_learned_topics():
     def hit(source, account, title, bucket):
         return WeChatHit(publisher=source, follow_account=account, title=title, bucket=bucket,
                          read_status='readable', url='https://mp.weixin.qq.com/s/article')
-    wanted = hit('甲学院','biz:SOURCE001','今日简讯','university')
-    other = hit('乙学院','biz:OTHER0001','报名延期','selected')
-    unverified = hit('甲学院','biz:SOURCE001','报名','unverified')
+    wanted = hit('甲学院','biz:AbCd1234','今日简讯','university')
+    other = hit('乙学院招生办','biz:abcd1234','招生报名延期','selected')
+    unverified = hit('甲学院','biz:AbCd1234','报名','unverified')
     candidates = [unverified, other, wanted]
-    for query in ('甲学院', 'SOURCE001', 'biz:SOURCE001'):
+    for query in ('甲学院', '甲学院 招生', 'AbCd1234', 'biz:AbCd1234'):
         assert sorted(candidates, key=lambda article: profile.relevance(article, query), reverse=True)[0] is wanted
+    assert max(candidates, key=lambda article: profile.relevance(article, 'biz:abcd1234')) is other
