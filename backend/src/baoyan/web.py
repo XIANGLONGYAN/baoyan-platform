@@ -408,8 +408,11 @@ def create_web_app(
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)
 
+    async def recoverable_queued_xhs(identity, query):
+        return await search_queued_xhs(store, enqueue, identity, query, retain_login_recovery=True)
+
     app.include_router(create_information_search_router(
-        message_path, discoveries, owner, xhs_search=queued_xhs,
+        message_path, discoveries, owner, xhs_search=queued_xhs, recoverable_xhs_search=recoverable_queued_xhs,
         collection_enabled=settings.collection_enabled,
         follow_path=settings.data_dir / 'information-follows.sqlite3', source_stores=(store, notices, library),
     ))
