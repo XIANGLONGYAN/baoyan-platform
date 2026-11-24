@@ -422,7 +422,7 @@ def create_web_app(
     app.include_router(create_notice_router(notices, profiles, applications, owner, notice_enqueue, accounts.current_user))
     app.include_router(create_subscription_router(applications, owner, lambda: accounts.secret))
     app.include_router(create_applications_router(applications, profiles, materials, owner))
-    app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
+    app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue, applications))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
     app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
     app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))

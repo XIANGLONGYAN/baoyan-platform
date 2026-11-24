@@ -111,3 +111,15 @@
 .bank-pagination button:disabled { color:var(--muted); opacity:.65; cursor:default; }
 /* The back link starts its own line under the in-page switch. */
 .interview-page .back-link { display: flex; width: fit-content; }
+
+.practice-goals,.practice-compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.practice-goals button,.practice-target,.practice-compare article {border:1px solid #d1ded4;background:var(--surface,#fff);padding:1rem;border-radius:10px;text-align:left;overflow-wrap:anywhere}
+.practice-goals button {cursor:pointer;font:inherit}.practice-goals span {display:block;color:var(--muted);margin-top:.4rem}
+.practice-goals button[aria-pressed=true]{border-color:#357257;background:#edf5ef}
+.practice-options {display:grid;gap:.8rem;border:0;padding:1rem 0}.practice-options label{display:flex;gap:.6rem;align-items:center}
+.practice-options select{min-width:0;max-width:100%}.practice-links {display:flex;gap:1.3rem;flex-wrap:wrap;margin:1.4rem 0}
+.practice-compare p {white-space:pre-wrap}.practice-redo textarea {display:block;width:100%;margin:.5rem 0;padding:.65rem;box-sizing:border-box}
+@media(max-width:620px){.practice-goals,.practice-compare{grid-template-columns:1fr}}
+
+.practice-review-list {list-style:none;padding:0}.practice-review-list li {padding:1rem 0;border-bottom:1px solid var(--line)}
+.practice-review-list blockquote {margin:.5rem 0;color:var(--ink)}

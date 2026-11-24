@@ -23,6 +23,7 @@ export const areas: Area[] = navigationGroups.map((group) => {
     if (section) section.forEach(add);
     else add(item);
   }
+  if (group.title === "面试准备") return { title:"面试", path:"/interview", tabs:[{path:"/interview",title:"模拟面试"}] };
   return { title: areaTitles[group.title] || group.title, path: tabs[0]?.path || "/", tabs };
 });
 

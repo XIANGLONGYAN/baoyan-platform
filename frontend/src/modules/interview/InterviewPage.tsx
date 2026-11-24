@@ -9,13 +9,28 @@ import { formatDate } from '../../shared/format';
 import { Dialog } from '../../shared/Dialog';
 import * as api from './api';
 import './interview.css';
+import PracticeStart from './PracticeStart';
+import VideoInterview from './VideoInterview';
 import QuestionBank, { SaveHistoryQuestion } from './QuestionBank';
 
-function RoundView({ round, session, onPractice }: { round: api.Round; session: api.Session; onPractice: (round: api.Round) => void }) {
-  return <details className="interview-round" open={round.number === session.rounds.length}><summary>第 {round.number} 题{round.stage ? ` · ${round.stage}` : ''} · {round.question.prompt}</summary><div className="interview-round-content"><SaveHistoryQuestion session={session.id} number={round.number} /><p className="interview-purpose">练习目的：{round.question.purpose}</p>
+function RoundView({ round, session, onPractice, editing, edit }: { editing:boolean; edit:()=>void; round: api.Round; session: api.Session; onPractice: (round: api.Round) => void }) {
+  const cache=useQueryClient();
+  const [second,setSecond]=useState('');
+  const field=useRef<HTMLTextAreaElement>(null);
+  useEffect(()=>{if(editing) field.current?.focus();},[editing]);
+  const redo=useMutation({mutationFn:()=>api.saveReanswer(session.id,round.number,second.trim()),onSuccess:saved=>{
+    cache.setQueryData(['interview-session',saved.id],saved); setSecond('');
+  }});
+  return <details id={'review-round-'+round.number} className="interview-round" open={editing || round.number === session.rounds.length}><summary>第 {round.number} 题{round.stage ? ` · ${round.stage}` : ''} · {round.question.prompt}</summary><div className="interview-round-content"><SaveHistoryQuestion session={session.id} number={round.number} /><p className="interview-purpose">练习目的：{round.question.purpose}</p>
     {round.question.evidence_ids.length > 0 && <details className="interview-evidence"><summary>提问参考的本人资料</summary><ul>{round.question.evidence_ids.map(id => { const fact = session.evidence.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong><p>{fact.text}</p></li> : null; })}</ul></details>}
-    {round.answer !== null && <><h3>你的回答</h3><p className="interview-answer">{round.answer}</p></>}
-    {round.feedback && <section className="interview-feedback"><h3>这一题的反馈</h3><div className="interview-criteria">{round.feedback.criteria.map((criterion, index) => <article key={index}><header><strong>{criterion.name}</strong><span>{criterion.score} / 5</span></header><p>{criterion.comment}</p><blockquote>“{criterion.quote}”</blockquote></article>)}</div><h4>做得好的部分</h4><ul>{round.feedback.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul><h4>下一次可以这样改</h4><ul>{round.feedback.improvements.map((s, i) => <li key={i}>{s}</li>)}</ul><h4>回答结构提示</h4><p>{round.feedback.answer_outline}</p><button type="button" className="text-link" onClick={() => onPractice(round)}>用这道题开始新练习</button></section>}
+    {round.answer !== null && !round.second_answer && <><h3>你的回答</h3><p className="interview-answer">{round.answer}</p></>}
+    {round.feedback && <section className="interview-feedback"><h3>这一题的反馈</h3><div className="interview-criteria">{round.feedback.criteria.map((criterion, index) => <article key={index}><header><strong>{criterion.name}</strong><span>{criterion.score} / 5</span></header><p>{criterion.comment}</p><blockquote>“{criterion.quote}”</blockquote></article>)}</div><h4>做得好的部分</h4><ul>{round.feedback.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul><h4>下一次可以这样改</h4><ul>{round.feedback.improvements.map((s, i) => <li key={i}>{s}</li>)}</ul><h4>回答结构提示</h4><p>{round.feedback.answer_outline}</p>{session.status==='completed' && <div className="practice-redo">{round.feedback.retry_prompt && <p><strong>重答时想一想：</strong>{round.feedback.retry_prompt}</p>}{round.second_answer ? <div className="practice-compare">
+      <article><strong>第一次回答</strong><p>{round.answer}</p></article><article><strong>第二次回答</strong><p>{round.second_answer}</p></article></div> :
+      editing ? <><label>重新回答第 {round.number} 题<textarea ref={field} value={second} rows={4} maxLength={8000} onChange={e=>setSecond(e.target.value)}/></label>
+      <button className="button button--primary" disabled={redo.isPending || !second.trim()} onClick={()=>redo.mutate()}>保存并对照</button>
+      {redo.isError && <p role="alert">{api.message(redo.error)}</p>}</> :
+      <button className="button button--secondary" onClick={edit}>重答这题</button>}</div>}
+      <button type="button" className="text-link" onClick={() => onPractice(round)}>用这道题开始新练习</button></section>}
   </div></details>;
 }
 
@@ -36,6 +51,7 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
 export default function InterviewPage() {
   const cache = useQueryClient();
   const [params, setParams] = useSearchParams();
+  const [redoTarget,setRedoTarget]=useState('');
   const selected = params.get('session') || '';
   const [track, setTrack] = useState<api.Track>('comprehensive');
   const [revision, setRevision] = useState(0);
@@ -82,12 +98,14 @@ export default function InterviewPage() {
   const last = record?.rounds[record.rounds.length - 1];
   const answered = record?.rounds.filter(r => r.answer !== null).length || 0;
   useEffect(() => { if (seed.data) { setTrack(seed.data.track || 'comprehensive'); setMaxQuestions(2); setMode('quick'); } }, [seed.data?.id]);
-  useEffect(() => { if (parent.data) { setRevision(parent.data.request.profile_revision); setTrack(parent.data.request.track || 'comprehensive'); setMaterial(parent.data.material?.id || ''); setMaterialRevision(parent.data.material?.revision || 0); setMaxQuestions(2); setMode('quick');
+  useEffect(() => { if (parent.data) { setRevision(parent.data.request.profile_revision || 0); setTrack(parent.data.request.track || 'comprehensive'); setMaterial(parent.data.material?.id || ''); setMaterialRevision(parent.data.material?.revision || 0); setMaxQuestions(2); setMode('quick');
     const step = Number(params.get('step')); setTarget(params.has('step') ? parent.data.report?.next_steps[step] || '' : '围绕原题再次练习，说明本人依据、方法与局限。'); } }, [parent.data?.id, params.get('step'), params.get('round')]);
   const practice = (round: api.Round) => { setParams({ from: record!.id, round: String(round.number) }); window.scrollTo({ top: 0, behavior: 'instant' }); };
   const clearSelection = () => { setParams(selected ? { session: selected } : {}); };
   if (params.get('view') === 'preparation') return <div className="interview-page"><QuestionBank tabs={<InterviewTabs preparation />} /></div>;
-  return <div className="interview-page">{!selected ? <div className="page-narrow"><InterviewTabs /><div className="page-head"><div><h1>模拟面试<span className="sub">按你的画像出题，逐题追问，结束后给复盘。</span></h1></div></div><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
+  if (!selected && !parentId && !seedId && params.get('view')!=='advanced') return <PracticeStart key={params.get('application')} application={params.get('application')}/>;
+  const guidedVideo = record?.preparation?.medium === 'video' && !['completed','cancelled'].includes(record.status);
+  return <div className="interview-page">{!selected ? <div className="page-narrow"><InterviewTabs /><div className="page-head"><div><h1>模拟面试<span className="sub">按你的画像出题，逐题追问，结束后给复盘。</span></h1></div></div><p><Link to="/interview/video">打开独立视频练习</Link></p><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
     {(seedId || parentId) && <div className="interview-selection"><strong>{seedId ? '选题练习' : '关联重练'}</strong>{seed.isPending && seedId || parent.isPending && parentId ? <p role="status">正在读取练习依据…</p> : null}{seed.isError || parent.isError ? <p role="alert">练习依据读取失败，请取消选择后重试。</p> : null}{seed.data && <p>{seed.data.prompt}</p>}{parent.data && <p>原练习：{formatDate(parent.data.created_at)}{params.has('round') ? ` · 第${params.get('round')}题` : ' · 复盘项'}</p>}<button className="text-link" type="button" onClick={clearSelection}>取消选择</button></div>}
     <div className="interview-fields">
     <label>练习模式<select value={mode} disabled={!!seedId || params.has('round')} onChange={e => { const next = e.target.value as 'quick' | 'structured'; setMode(next); setMaxQuestions(next === 'structured' ? 6 : 5); }}><option value="quick">快速专项练习</option><option value="structured">完整环节面试</option></select></label>
@@ -106,12 +124,16 @@ export default function InterviewPage() {
       <div className="interview-status" role="status"><strong>{api.states[record.status]}</strong><span>已回答 {answered} / {record.request.max_questions || 5} 题</span>{record.cancel_requested && api.active(record) && <p>正在停止…</p>}</div>
       <div className="interview-actions">{record.status === 'ready' && <button type="button" className="button button--secondary" disabled={action.isPending} onClick={() => action.mutate('pause')}>暂停练习</button>}{record.status === 'paused' && <button type="button" className="button button--secondary" disabled={action.isPending} onClick={() => action.mutate('resume')}>继续练习</button>}{(record.status === 'ready' || record.status === 'paused') && answered > 0 && <button type="button" className="button button--secondary" disabled={action.isPending} onClick={() => action.mutate('finish')}>结束并生成复盘</button>}{record.can_retry && <button className="button button--primary" type="button" disabled={action.isPending} onClick={() => action.mutate('retry')}>重试这一步</button>}{!['completed', 'cancelled'].includes(record.status) && <button type="button" className="text-link" disabled={action.isPending || record.cancel_requested} onClick={() => setConfirmCancel(true)}>停止本轮</button>}</div>
       {record.status === 'error' && !record.can_retry && <p className="interview-muted">已达到重试上限。</p>}{record.error && <p role="alert" className="interview-error">{api.message(record.error)}</p>}{action.isError && <p role="alert" className="interview-error">{api.message(action.error)}</p>}
-      {record.report && <section className="interview-report" id="interview-report"><h2>这一轮的复盘</h2><p>{record.report.summary}</p><h3>已经做到</h3><ul>{record.report.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul><h3>接下来练什么</h3><ol>{record.report.next_steps.map((s, i) => <li key={i}>{s} <Link className="text-link" to={`?from=${record.id}&step=${i}`}>按此项开始重练</Link></li>)}</ol><h3>建议重练的主题</h3><ul>{record.report.practice_topics.map((s, i) => <li key={i}>{s}</li>)}</ul></section>}
+      {record.report && <section className="interview-report" id="interview-report"><h2>这一轮的复盘</h2><p>{record.report.summary}</p><ul className="practice-review-list">{record.rounds.filter(r=>r.feedback).map(r=><li key={r.number}>
+      <strong>第 {r.number} 题</strong><blockquote>“{r.feedback!.criteria[0].quote}”</blockquote>
+      <p>{r.feedback!.criteria[0].comment}</p>{r.feedback!.retry_prompt && <p>{r.feedback!.retry_prompt}</p>}
+      <a href={'#review-round-'+r.number} onClick={()=>setRedoTarget(record.id+':'+r.number)}>{r.second_answer ? '查看两次回答' : '重答这题'}</a>
+    </li>)}</ul><h3>已经做到</h3><ul>{record.report.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul><h3>接下来练什么</h3><ol>{record.report.next_steps.map((s, i) => <li key={i}>{s} <Link className="text-link" to={`?from=${record.id}&step=${i}`}>按此项开始重练</Link></li>)}</ol><h3>建议重练的主题</h3><ul>{record.report.practice_topics.map((s, i) => <li key={i}>{s}</li>)}</ul></section>}
       {record.preparation && <PreparationSummary session={record} />}
       {related.isError && <p role="alert">关联重练读取失败。<button type="button" onClick={() => related.refetch()}>重试</button></p>}
       {!!related.data?.length && <section><h3>后续重练</h3><ul>{related.data.map(item => <li key={item.id}><Link to={`?session=${item.id}`}>{formatDate(item.created_at)} · {api.states[item.status as api.Session['status']] || item.status}</Link></li>)}</ul></section>}
-      <div className="interview-rounds">{record.rounds.map(round => <RoundView key={`${record.id}:${round.number}`} round={round} session={record} onPractice={practice} />)}</div>{record.report && <a className="interview-report-link" href="#interview-report">查看本轮复盘</a>}
-      {last && last.answer === null && (record.status === 'ready' || record.status === 'paused') && <AnswerForm key={`${record.id}:${last.number}`} session={record} onSaved={saved} />}
+      {guidedVideo && record && <VideoInterview key={record.id} guided={record} onSaved={saved}/>}<div className="interview-rounds">{record.rounds.map(round => <RoundView key={`${record.id}:${round.number}`} round={round} session={record} onPractice={practice} editing={redoTarget===record.id+':'+round.number} edit={()=>setRedoTarget(record.id+':'+round.number)} />)}</div>{record.report && <a className="interview-report-link" href="#interview-report">查看本轮复盘</a>}
+      {!guidedVideo && last && last.answer === null && (record.status === 'ready' || record.status === 'paused') && <AnswerForm key={`${record.id}:${last.number}`} session={record} onSaved={saved} />}
     </>}</section></div>}<Dialog open={confirmCancel} onClose={() => setConfirmCancel(false)} title="停止这轮练习？"><p>已保存的问答会保留，当前生成结束后不再继续。你可以从记录回看，或另开一轮练习。</p><div className="interview-actions"><button className="button button--secondary" type="button" onClick={() => setConfirmCancel(false)}>继续练习</button><button className="button button--primary" type="button" disabled={action.isPending} onClick={() => action.mutate('cancel')}>停止本轮</button></div></Dialog>
   </div>;
 }
@@ -122,5 +144,6 @@ function InterviewTabs({ preparation = false }: { preparation?: boolean }) {
 
 function PreparationSummary({ session }: { session: api.Session }) {
   const data = session.preparation as { mode?: string; question?: { id: string; revision: number; source_kind: api.BankQuestion['source_kind'] }; parent?: { session_id: string; question_number?: number }; review_step?: string };
-  return <section className="interview-selection"><h3>本轮练习依据</h3><p>{data.mode === 'structured' ? '完整环节面试' : '快速专项练习'}</p>{data.question && <p>首题来自题库 v{data.question.revision} · {api.sourceKinds[data.question.source_kind]}。<Link to={`?view=preparation&question=${data.question.id}`}>查看题库</Link></p>}{data.parent && <p><Link to={`?session=${data.parent.session_id}`}>回看原练习{data.parent.question_number ? `第${data.parent.question_number}题` : '与复盘'}</Link></p>}{data.review_step && <p>本次改进项：{data.review_step}</p>}</section>;
+  const application = session.preparation?.application as {school:string;department:string;program:string;interview_at:string|null}|undefined;
+  return <section className="interview-selection"><h3>本轮练习依据</h3>{application && <p>{[application.school,application.department,application.program].filter(Boolean).join(' · ')} {application.interview_at && new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(application.interview_at))}</p>}{session.material && <p>{session.material.title} · v{session.material.revision}</p>}<p>{data.mode === 'structured' ? '完整环节面试' : '快速专项练习'}</p>{data.question && <p>首题来自题库 v{data.question.revision} · {api.sourceKinds[data.question.source_kind]}。<Link to={`?view=preparation&question=${data.question.id}`}>查看题库</Link></p>}{data.parent && <p><Link to={`?session=${data.parent.session_id}`}>回看原练习{data.parent.question_number ? `第${data.parent.question_number}题` : '与复盘'}</Link></p>}{data.review_step && <p>本次改进项：{data.review_step}</p>}</section>;
 }
