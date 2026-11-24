@@ -239,7 +239,7 @@ export default function MaterialsPage() {
     </section>
   </div>;
 
-  return <div className="materials-page">
+  return <div className={`materials-page${selected ? ' is-document' : ''}`}>
     <div className="page-head">
       <div><h1>材料<span className="sub">起草、修改和导出申请材料，整理成材料包。</span></h1></div>
       <div className="page-actions">{upload}<Link className="button button--primary" to={href({ view: 'new', document: null })} onClick={clearMessages}><Plus size={16} aria-hidden="true" />新建材料</Link></div>
