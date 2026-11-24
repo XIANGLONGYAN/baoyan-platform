@@ -124,7 +124,7 @@ def scoped_query(mentor: Mentor, question: str) -> str:
     return ' '.join((identity, *years, *(cues or ['招生', '评价'])))[:96]
 
 
-def source_plan(question: str, *, selected_sources=None, authoritative=False):
+def source_plan(question: str, *, selected_sources=None, authoritative=False, defaults=DEFAULT_PLATFORMS):
     if authoritative and selected_sources is not None:
         return tuple(platform for platform in PLATFORMS if platform in selected_sources)
     if bare_official_url(question):
@@ -146,7 +146,7 @@ def source_plan(question: str, *, selected_sources=None, authoritative=False):
             excluded.append(platform)
         elif re.search(aliases, question, re.I):
             selected.append(platform)
-    fallback = tuple(platform for platform in PLATFORMS if platform in selected_sources) if selected_sources else DEFAULT_PLATFORMS
+    fallback = tuple(platform for platform in PLATFORMS if platform in selected_sources) if selected_sources else defaults
     return tuple(platform for platform in (selected or fallback)
                  if platform not in excluded)
 
@@ -162,7 +162,7 @@ def has_official_link(question: str) -> bool:
 def active_query(question: str) -> str:
     for aliases in PLATFORM_TERMS.values():
         question = re.sub(aliases, ' ', question, flags=re.I)
-    question = re.sub(r'^\s*(?:只查|只搜|仅查|仅搜|优先查|查一下|搜一下|查|搜|在|从)+(?:[ 的里:：]*)', '', question)
+    question = re.sub(r'^\s*(?:只查|只搜|只看|仅查|仅搜|仅看|优先查|查一下|搜一下|查|搜|在|从)+(?:[ 的里:：]*)', '', question)
     question = ' '.join(question.split())
     if len(question) <= 96:
         return question
@@ -473,15 +473,13 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     @router.post('/topic-plan', response_model=topic.TopicPlan)
     def topic_plan(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         question = normalize(payload.query)
-        platforms = tuple(p for p in source_plan(question, selected_sources=payload.sources, authoritative=True)
-                          if not payload.sources or p in payload.sources)
+        platforms = source_plan(question, selected_sources=payload.sources,
+                                authoritative=True, defaults=PUBLIC_PLATFORMS)
         if not platforms:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
         scoped = payload.discovery_id is not None or payload.candidate_indices is not None
         fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I) or has_official_link(question))
-        if not explicit:
-            platforms = tuple(channel for channel in source_plan(question, selected_sources=PUBLIC_PLATFORMS, authoritative=True))
         return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
 
     in_flight = {}

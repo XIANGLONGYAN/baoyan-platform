@@ -45,6 +45,7 @@ def test_topic_plan_routes_explicit_four_and_never_adds_sources_to_a_single_sele
 
         public = list(api.PUBLIC_PLATFORMS)
         assert plan(query='夏令营面经') == public
+        assert plan(query='不要查知乎 夏令营面经') == [p for p in public if p != 'zhihu']
         assert plan(query='只看微信公众号的夏令营面经') == ['wechat']
         assert plan(query='只看微信公众号的夏令营面经', sources=public) == public
         for channel in (*public, 'qq'):

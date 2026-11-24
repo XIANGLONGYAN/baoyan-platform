@@ -124,9 +124,13 @@ def covers_question(query, hits):
 
 def saved_pages(library, owner, terms, platforms):
     # Search fixed source fields only. User tags, private notes and group snapshots stay outside this path.
-    mapping={'notice':'official','official':'official','xhs':'xiaohongshu','wechat':'wechat','zhihu':'zhihu'}
-    conditions=['owner=?','active=1',"kind IN ('notice','official','xhs','wechat','zhihu')"]
-    params=[owner]
+    mapping = {'notice':'official', 'official':'official', 'xhs':'xiaohongshu', 'wechat':'wechat', 'zhihu':'zhihu'}
+    kinds = tuple(kind for kind, platform in mapping.items() if platform in platforms)
+    if not kinds:
+        return
+    placeholders = ','.join('?' for _ in kinds)
+    conditions = ['owner=?', 'active=1', f'kind IN ({placeholders})']
+    params = [owner, *kinds]
     for term in terms.split()[:12]:
         conditions.append("""instr(lower(json_extract(snapshot,'$.title') || ' ' || json_extract(snapshot,'$.text')
             || ' ' || coalesce(json_extract(snapshot,'$.preview'),'')),?)>0""")
