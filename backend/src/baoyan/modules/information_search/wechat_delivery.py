@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from baoyan.modules.message_sources.wechat_search import candidate_url, selected_ids, university_accounts
+from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, candidate_url, selected_ids, university_accounts
 from baoyan.web_sources import WebError
 
 
@@ -91,7 +91,7 @@ def carry_legacy_rating(db, owner, old_key, canonical_key):
 
 
 def same_short_url(stored, current, identity):
-    if not candidate_url(stored) or urlsplit(stored).path != urlsplit(current).path:
+    if not candidate_url(stored) or urlsplit(stored).scheme != 'https' or urlsplit(stored).path != urlsplit(current).path:
         return False
     query = parse_qs(urlsplit(stored).query, keep_blank_values=True)
     return all(name not in query or query[name] == [part]
@@ -112,6 +112,20 @@ def normalize_key(db, follow, key, url):
             or (not follow['target'].startswith('discovery:') and follow['target'] not in (hit.follow_account,'biz:'+publisher))
             or not same_short_url(url,url,identity) or json.dumps(identity)!=key):
         return
+    if not hit.follow_account.startswith('biz:'):
+        alias = hit.follow_account
+        university = UNIVERSITY_WECHAT_IDS.get(alias)
+        if (not university or hit.bucket != 'university' or hit._publisher_alias != alias
+                or hit.evidence_url != university):
+            return
+        try:
+            if publisher in selected_ids() or university_accounts().get(publisher,university) != university:
+                return
+        except WebError:
+            return
+        if not db.execute("""SELECT 1 FROM follows WHERE owner=? AND platform='wechat'
+                AND target=? AND json_extract(criteria,'$.account')=?""",(follow['owner'],alias,alias)).fetchone():
+            return
     if personal_articles_exist(db) and find_spec(__package__+'.wechat_preferences'):
         from . import wechat_preferences
         reconcile = getattr(wechat_preferences, 'reconcile_verified_short_link', None)

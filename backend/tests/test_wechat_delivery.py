@@ -169,6 +169,8 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
     with store.database() as db:
         db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,old_key,'通知',url,'招生',1))
     hit=WeChatHit(title='通知',url=url,read_status='readable',bucket='university',follow_account='tju_yz')
+    hit._publisher_alias='tju_yz'
+    hit.evidence_url=UNIVERSITY_WECHAT_IDS['tju_yz']
     hit._article_key=('fixture01','1','1')
     hit._publisher_id='fixture01'
     from baoyan.modules.information_search import wechat_delivery
@@ -185,6 +187,13 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
     with store.database() as db:
         db.execute('UPDATE follow_evidence SET url=? WHERE follow_id=?',(url,identifier))
     hit._publisher_id,hit._article_key='fixture01',('fixture01','1','1')
+    for alias,proof in (('',hit.evidence_url),('wrong_alias',hit.evidence_url),('tju_yz',None)):
+        hit._publisher_alias,hit.evidence_url=alias,proof
+        follow_runner.wechat_evidence(batch,[hit])
+        with store.database() as db:
+            wechat_delivery.normalize_key(db,batch,new_key,url)
+            assert db.execute('SELECT count(*) FROM wechat_inbox WHERE owner=?',('alice',)).fetchone()[0]==2
+    hit._publisher_alias,hit.evidence_url='tju_yz',UNIVERSITY_WECHAT_IDS['tju_yz']
     evidence=follow_runner.wechat_evidence(batch,[hit])
     store.finish(batch,evidence,None,now=2**32)
     with store.database() as db:
