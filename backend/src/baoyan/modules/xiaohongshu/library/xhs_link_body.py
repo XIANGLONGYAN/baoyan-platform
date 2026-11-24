@@ -34,7 +34,9 @@ async def _detail(note_id, token):
                 if detail["text"].strip() and not detail["text_truncated"]:
                     return title, detail["text"]
                 return (title, "") if title else None
-    except (ConnectorError, TimeoutError, OSError, ValueError):
+    except ConnectorError as error:
+        return (candidate_title, "") if candidate_title and error.code != "NOTE_ID_MISMATCH" else None
+    except (TimeoutError, OSError, ValueError):
         return (candidate_title, "") if candidate_title else None
 
 

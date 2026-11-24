@@ -145,6 +145,8 @@ class LibraryStore:
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row:
                 previous = Snapshot.model_validate_json(row['snapshot'])
+                fill_title = (fill_missing and not previous.text and previous.kind == 'xhs'
+                              and XHS_TITLE_ONLY in snapshot.warnings and XHS_TITLE_ONLY not in previous.warnings)
                 if expected_revision is not None and row['revision'] != expected_revision:
                     # An in-flight first read can fill an untouched empty bookmark
                     # left by a simultaneous save. Later edits and archives win.
@@ -154,7 +156,7 @@ class LibraryStore:
                         return public(row)
                     if expected_revision != 0 or row['revision'] != 1:
                         raise Conflict('LIBRARY_REVISION_CONFLICT')
-                    if not snapshot.text:
+                    if not snapshot.text and not fill_title:
                         return public(row)
                     if not fill_missing:
                         raise Conflict('LIBRARY_REVISION_CONFLICT')
@@ -165,8 +167,7 @@ class LibraryStore:
                                'revision=revision+1, updated_at=? WHERE id=?',
                                (snapshot.model_dump_json(),
                                 searchable_text(snapshot, row['note'], json.loads(row['tags'])), now(), row['id']))
-                elif (fill_missing and not previous.text and previous.kind == 'xhs'
-                      and XHS_TITLE_ONLY in snapshot.warnings and XHS_TITLE_ONLY not in previous.warnings):
+                elif fill_title:
                     metadata = freeze({
                         **previous.model_dump(exclude={'sha256'}),
                         'title': snapshot.title,
