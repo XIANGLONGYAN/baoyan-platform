@@ -11,7 +11,9 @@ import * as api from './api';
 import { CopyMaterial, CopyOrigin, TextDiagnosis, SavedPdfPreview } from './MaterialTools';
 import { MaterialPackages } from './MaterialPackages';
 import { filterMaterials, profileSelection } from './library';
+import { TemplateCards } from './resume/TemplateCards';
 import './materials.css';
+import './resume/resume.css';
 
 type Panel = 'edit' | 'preview' | 'export' | 'history' | 'copy';
 const panels: [Panel, string][] = [['edit', '编辑'], ['preview', '预览'], ['export', '导出'], ['history', '版本与依据'], ['copy', '另存副本']];
@@ -241,11 +243,15 @@ export default function MaterialsPage() {
 
   return <div className={`materials-page${selected ? ' is-document' : ''}`}>
     <div className="page-head">
-      <div><h1>材料<span className="sub">起草、修改和导出申请材料，整理成材料包。</span></h1></div>
+      <div><h1>申请材料<span className="sub">制作简历和申请材料，导出或整理成材料包。</span></h1></div>
       <div className="page-actions">{upload}<Link className="button button--primary" to={href({ view: 'new', document: null })} onClick={clearMessages}><Plus size={16} aria-hidden="true" />新建材料</Link></div>
     </div>
     {messages}
-    <section aria-labelledby="documents-title">
+    <section className="resume-library" aria-labelledby="templates-title">
+      <div className="page-section-head"><h2 id="templates-title">简历模板</h2></div>
+      <TemplateCards link={id => `/materials?view=new&template=${id}`} />
+    </section>
+    <section className="page-section" aria-labelledby="documents-title">
       <div className="page-section-head"><h2 id="documents-title">我的材料</h2><button className="icon-button" type="button" aria-label="刷新材料列表" onClick={() => documents.refetch()}><RefreshCw size={16} aria-hidden="true" /></button></div>
       <div className="material-filters">
         <label className="material-filter-name"><span className="sr-only">按名称查找</span><input type="search" value={nameFilter} maxLength={200} onChange={event => updateParam('name', event.target.value)} placeholder="按名称查找" /></label>
