@@ -90,7 +90,7 @@ FRESHNESS_TERMS = r'强制联网|重新核验|重新查询|重新查|查最新|�
 ADMISSIONS = re.compile(r'招生|夏令营|推免|简章|报名|截止|名额|开营')
 QUESTION_WORDS = re.compile(
     r'我想了解|我想知道|我想找|帮我查找|帮我找|想了解|想知道|请问|请帮我|查一下|给我找|'
-    r'有哪些|是什么|有没有|什么时候|以及|还有|同时|分别|相关的|的相关|的通知|和'
+    r'有哪些|是什么|有没有|什么时候|以及|还有|同时|分别|相关的|的相关|的通知'
 )
 
 
@@ -150,15 +150,17 @@ def saved_pages(library, owner, terms, platforms):
 
 
 def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False):
-    found,covered = {},set()
+    found = {}
     terms = lookup_terms(query)
     lookup = ' '.join(terms)
     now=int(time.time())
+    def covers(item):
+        return not fresh and 0 <= now - item.fetched_at <= 86400 and covers_question(query, [item.source])
+
     with database(path) as db:
         estimates={p: max(1,round(ms/1000)) for p,ms in db.execute(
             'SELECT platform,avg(ms) FROM timings WHERE owner=? GROUP BY platform',(owner,)) if p in platforms}
         if not scoped and terms:
-            recent={}
             rows=db.execute('SELECT platform,query,url,body,fetched FROM pages WHERE owner=? ORDER BY fetched DESC',(owner,))
             for p,term,url,body,fetched in rows:
                 if p not in platforms or not source_url(p,url):
@@ -167,21 +169,15 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                 if query != term and not all(word in compact(hit.title + ' ' + hit.excerpt) for word in terms):
                     continue
                 found.setdefault(identity(p,hit.url),CachedSource(source=hit,fetched_at=fetched))
-                if not fresh and 0 <= now-fetched <= 86400:
-                    recent.setdefault(p,[]).append(hit)
-            covered.update(p for p,hits in recent.items() if covers_question(query,hits))
     if not scoped and terms and stores:
         tasks,notices,library=stores
-        saved_recent={}
         for item in saved_pages(library,owner,lookup,platforms):
             key = identity(item.source.platform,item.source.url)
             # Expose the actual saved snapshot with its ID, not a newer web excerpt
             # incorrectly attributed to an older notice revision.
-            if key not in found or found[key].saved_item_id is None:
+            previous = found.get(key)
+            if previous is None or (previous.saved_item_id is None and (covers(item) or not covers(previous))):
                 found[key] = item
-            if not fresh and item.source.read_status=='readable' and 0 <= now-item.fetched_at <= 86400:
-                saved_recent.setdefault(item.source.platform,[]).append(item.source)
-        covered.update(p for p,hits in saved_recent.items() if covers_question(query,hits))
         for p,kind in [('official','notice'),('xiaohongshu','xhs')]:
             if p not in platforms or (notices if kind == 'notice' else tasks) is None:
                 continue
@@ -200,12 +196,14 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                     continue
                 source = Source(platform=p, title=snap.title, url=snap.url,
                                 excerpt=hit.excerpt[:260], read_status='readable')
-                if not fresh and 0 <= now-fetched <= 86400 and covers_question(query, [source]):
-                    covered.add(p)
-                found.setdefault(url, CachedSource(source=source, fetched_at=fetched))
+                item = CachedSource(source=source, fetched_at=fetched)
+                if url not in found or (covers(item) and not covers(found[url])):
+                    found[url] = item
+    cached = sorted(found.values(), key=lambda item: not covers(item))[:30]
+    covered = {item.source.platform for item in cached if covers(item)}
     if explicit or scoped:
         online = [p for p in platforms if p not in covered]
     else:
         online = [] if covered else list(platforms)
-    return TopicPlan(cached=list(found.values())[:30],online=online,
+    return TopicPlan(cached=cached,online=online,
                      covered=[p for p in platforms if p in covered],estimates=estimates)
