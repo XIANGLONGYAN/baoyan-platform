@@ -10,7 +10,10 @@ import { formatDate } from '../../shared/format';
 import * as api from './api';
 import { CopyMaterial, CopyOrigin, TextDiagnosis, SavedPdfPreview } from './MaterialTools';
 import { MaterialPackages } from './MaterialPackages';
-import { filterMaterials } from './library';
+import * as applications from '../applications/api';
+import { filterMaterials, kindForItem } from './library';
+import { NewResume } from './resume/NewResume';
+import { isTemplate } from './resume/model';
 import { TemplateCards } from './resume/TemplateCards';
 import './materials.css';
 import './resume/resume.css';
@@ -37,7 +40,7 @@ export default function MaterialsPage() {
   const setSelected = (id: string | null) => setParams(before => {
     const next = new URLSearchParams(before);
     if (id) next.set('document', id); else next.delete('document');
-    next.delete('view');
+    ['view', 'template', 'item'].forEach(name => next.delete(name));
     return next;
   }, { replace: true });
   const href = (changes: Record<string, string | null>) => {
@@ -53,10 +56,19 @@ export default function MaterialsPage() {
   const filtering = !!(nameFilter || kindFilter || reviewFilter !== 'all');
   const filteredDocuments = filterMaterials(documents.data || [], nameFilter, kindFilter, reviewFilter);
   const profileRevision = profile.data?.latest?.profile_revision;
+  // From 申请进度: /materials?view=new&application=<id>&item=<checklist item id>.
+  const applicationId = params.get('application') || null;
+  const itemId = params.get('item') || null;
+  const templateParam = params.get('template');
+  const application = useQuery({ queryKey: ['application', applicationId], queryFn: () => applications.project(applicationId!), enabled: !!applicationId, retry: false });
+  const applicationItem = application.data?.data.checklist?.find(item => item.id === itemId) ?? null;
+  const applicationLine = application.data ? `用于 ${[application.data.data.school, application.data.data.department, application.data.data.program].filter(Boolean).join(' ')}${applicationItem ? ` · ${applicationItem.title}` : ''}` : '';
   const current = useQuery({ queryKey: [...key, 'document', selected], queryFn: () => api.material(selected!), enabled: !!selected });
   const history = useQuery({ queryKey: [...key, 'versions', selected], queryFn: () => api.versions(selected!), enabled: !!selected });
   const [form, setForm] = useState({ title: '', body: '', reviewed: false });
   const [kind, setKind] = useState<api.Kind>('resume');
+  const [resumeBusy, setResumeBusy] = useState(false);
+  const prefilled = useRef('');
   const [language, setLanguage] = useState<'zh' | 'en'>('zh');
   const [requirements, setRequirements] = useState('');
   const [attachmentIds, setAttachmentIds] = useState<string[]>([]);
@@ -115,6 +127,14 @@ export default function MaterialsPage() {
     return () => window.removeEventListener('beforeunload', guard);
   }, [dirty]);
   useEffect(() => { setPanel('edit'); }, [selected]);
+  useEffect(() => {
+    const marker = `${applicationId}:${itemId}`;
+    if (!composing || !applicationItem || prefilled.current === marker) return;
+    prefilled.current = marker;
+    const inferred = kindForItem(applicationItem.title);
+    if (inferred) setKind(inferred);
+  }, [composing, applicationItem, applicationId, itemId]);
+  useEffect(() => { if (composing && isTemplate(templateParam)) setKind('resume'); }, [composing, templateParam]);
   const canLeave = () => !dirty || window.confirm('当前修改还未保存。确定离开这份编辑吗？');
   const fail = (value: unknown) => { setError(api.materialError(value)); setNotice(''); };
   const clearMessages = () => { setError(''); setNotice(''); };
@@ -127,6 +147,29 @@ export default function MaterialsPage() {
     setSelected(record.id); setForm({ title: record.title, body: record.body, reviewed: record.reviewed });
     setError(''); refreshed();
   };
+  /** Link a material made from 申请进度 to its checklist item, as the application editor's 关联材料 does. */
+  const linkApplication = async (record: api.Material) => {
+    if (!applicationId || !itemId) return;
+    for (let attempt = 0; ; attempt++) {
+      const project = await applications.project(applicationId);
+      const items = project.data.checklist ?? [];
+      if (!items.some(item => item.id === itemId)) return;
+      const checklist = items.map(item => item.id === itemId ? { ...item, material_id: record.id, material_revision: null } : item);
+      try {
+        const saved = await applications.edit(applicationId, { request_id: crypto.randomUUID(), expected_revision: project.revision, data: { ...project.data, checklist } });
+        cache.setQueryData(['application', applicationId], saved);
+        void cache.invalidateQueries({ queryKey: ['applications'] });
+        return;
+      } catch (value) {
+        if (attempt || !(value instanceof ApiError) || value.status !== 409) throw value;
+      }
+    }
+  };
+  const created = (record: api.Material, message: string) => {
+    open(record);
+    setNotice(message);
+    linkApplication(record).catch(() => setError('材料已保存，但没能关联到申请项目。'));
+  };
   const generation = useMutation({
     mutationFn: async () => {
       const body = { kind, language, requirements, profile_revision: profileRevision!, attachment_ids: attachmentIds };
@@ -134,10 +177,10 @@ export default function MaterialsPage() {
       if (generationRequest.current?.fingerprint !== fingerprint) generationRequest.current = { fingerprint, id: crypto.randomUUID() };
       return api.generate({ ...body, request_id: generationRequest.current!.id });
     },
-    onSuccess: record => { generationRequest.current = null; open(record); setNotice('草稿已生成。'); },
+    onSuccess: record => { generationRequest.current = null; created(record, '草稿已生成。'); },
     onError: value => { if (value instanceof ApiError && !['GENERATION_IN_PROGRESS', 'INTERNAL_ERROR'].includes(value.code)) generationRequest.current = null; fail(value); },
   });
-  const manual = useMutation({ mutationFn: () => api.create(kind), onSuccess: record => { open(record); setNotice('空白材料已新建。'); }, onError: fail });
+  const manual = useMutation({ mutationFn: () => api.create(kind), onSuccess: record => created(record, '空白材料已新建。'), onError: fail });
   const save = useMutation({
     mutationFn: () => api.edit(selected!, { ...form, expected_revision: loaded.current!.revision }),
     onSuccess: record => { open(record); setHistorySource(null); setNotice('已保存。'); }, onError: fail,
@@ -217,13 +260,17 @@ export default function MaterialsPage() {
   if (composing) return <div className="materials-page page-narrow">
     <Link className="back-link" to={listHref} onClick={clearMessages}>← 全部材料</Link>
     <section className="material-compose" aria-labelledby="compose-title">
-      <div className="page-head"><div><h1 id="compose-title">新建材料<span className="sub">按个人资料生成草稿，或从空白开始写。</span></h1></div></div>
+      <div className="page-head"><div><h1 id="compose-title">{kind === 'resume' ? '新建简历' : '新建材料'}<span className="sub">{applicationLine || (kind === 'resume' ? '选模板和起点，开始编辑。' : '按个人资料生成草稿，或从空白开始写。')}</span></h1></div></div>
       {messages}
+      {application.isError && <p className="material-error" role="alert">{api.materialError(application.error)}</p>}
       <div className="material-compose-form">
         <div className="material-fields">
-          <label>材料类型<select value={kind} onChange={event => setKind(event.target.value as api.Kind)} disabled={generation.isPending}>{Object.entries(api.kinds).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
-          <label>语言<select value={language} onChange={event => setLanguage(event.target.value as 'zh' | 'en')} disabled={generation.isPending}><option value="zh">中文</option><option value="en">英文</option></select></label>
+          <label>材料类型<select value={kind} onChange={event => setKind(event.target.value as api.Kind)} disabled={generation.isPending || resumeBusy}>{Object.entries(api.kinds).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
+          {kind !== 'resume' && <label>语言<select value={language} onChange={event => setLanguage(event.target.value as 'zh' | 'en')} disabled={generation.isPending}><option value="zh">中文</option><option value="en">英文</option></select></label>}
         </div>
+        {kind === 'resume' ? <NewResume initialTemplate={isTemplate(templateParam) ? templateParam : 'classic'} busy={resumeBusy} onBusy={setResumeBusy}
+          onError={message => { setError(message); if (message) setNotice(''); }}
+          onCreated={(record, missing) => created(record, missing?.length ? `待补充：${missing.join('；')}` : '简历已新建。')} /> : <>
         {profile.isPending ? <p role="status">正在读取个人资料…</p> : profile.data?.latest ? <div className="material-profile"><Link className="text-link" to="/profile">查看个人资料</Link></div> : !profile.isError && <p>先完善<Link to="/profile">个人资料</Link>。</p>}
         {profile.isError && <p role="alert">个人资料读取失败。<button type="button" className="text-button" onClick={() => profile.refetch()}>重试</button></p>}
         <label>目标与要求<textarea value={requirements} onChange={event => setRequirements(event.target.value)} maxLength={6000} rows={4} placeholder="例如：目标专业、字数或介绍时长；套磁邮件可写导师姓名和论文片段" disabled={generation.isPending} /></label>
@@ -234,6 +281,7 @@ export default function MaterialsPage() {
         {caps.isError && <p role="alert">暂时无法读取生成服务状态。<button type="button" className="text-button" onClick={() => caps.refetch()}>重试</button></p>}
         {caps.data?.generation_ready === false && <p className="material-hint">智能生成暂未配置，可先手动新建。</p>}
         <div className="material-actions"><button className="button button--primary" disabled={busy || !caps.data?.generation_ready || !profileRevision} onClick={() => { if (canLeave()) generation.mutate(); }}><Sparkles size={16} aria-hidden="true" />{generation.isPending ? '正在生成并保存…' : '生成草稿'}</button><button className="button button--secondary" disabled={busy} onClick={() => { if (canLeave()) manual.mutate(); }}><FilePlus2 size={16} aria-hidden="true" />手动新建</button></div>
+        </>}
       </div>
     </section>
   </div>;

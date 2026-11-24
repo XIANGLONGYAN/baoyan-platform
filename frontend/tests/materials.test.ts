@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { diagnoseText, filterMaterials } from '../src/modules/materials/library.ts';
+import { diagnoseText, filterMaterials, kindForItem } from '../src/modules/materials/library.ts';
 import type { MaterialSummary } from '../src/modules/materials/api.ts';
 
 const records = [
@@ -24,4 +24,16 @@ test('text diagnosis counts unicode characters, words and paragraphs without tre
   assert.deepEqual(result.issues.map(row => row.line), [4, 5]);
   assert.deepEqual(diagnoseText('   \n'), { characters: 0, englishWords: 0, paragraphs: 0, issues: [] });
   assert.equal(diagnoseText('中'.repeat(80) + '。' + '短句').issues.length, 0);
+});
+
+test('checklist item titles from 申请进度 prefill the material kind', () => {
+  assert.equal(kindForItem('个人简历'), 'resume');
+  assert.equal(kindForItem('中文CV'), 'resume');
+  assert.equal(kindForItem('个人陈述（1500字）'), 'statement');
+  assert.equal(kindForItem('研究计划书'), 'research_plan');
+  assert.equal(kindForItem('专家推荐信'), 'recommender_brief');
+  assert.equal(kindForItem('自我介绍视频稿'), 'introduction');
+  assert.equal(kindForItem('联系导师邮件'), 'outreach');
+  assert.equal(kindForItem('成绩单'), null);
+  assert.equal(kindForItem(undefined), null);
 });
