@@ -24,6 +24,7 @@ class Invitations:
                     source.invitation = None
                     continue
                 body = invite.model_dump(exclude={'id','subscribed'})
+                body['platform'] = source.platform
                 data = json.dumps(body, ensure_ascii=False, sort_keys=True)
                 key = hashlib.sha256(data.encode()).hexdigest()
                 db.execute('INSERT OR IGNORE INTO source_invitations VALUES(?,?,?)', (owner,key,data))
@@ -42,7 +43,7 @@ class Invitations:
             if not row:
                 raise HTTPException(404,detail={'code':'SOURCE_INVITATION_NOT_FOUND'})
             item = json.loads(row[0])
-            if item['kind']=='notice' and self.notices:
+            if item.get('platform') == 'official' and item['kind']=='notice' and self.notices:
                 try:
                     following.add_verified(self.notices,owner,following.FollowTarget(
                         school=item['school'],department=item['department'],source_url=item['source_url']))
