@@ -184,8 +184,11 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
         official = bool(payload.query and OFFICIAL_QUERY.search(payload.query))
         public = ('wechat', 'xiaohongshu', 'zhihu')
         platforms = ('official', *public) if official else public
-        block = await build_block(owner, message_path, xhs_search, query, None, platforms,
-                                  zhihu_searcher=zhihu_searcher)
+        block = await build_block(
+            owner, message_path, xhs_search, query, None, platforms, zhihu_searcher=zhihu_searcher,
+            include_source=lambda platform, url: canonical(platform, url) not in saved,
+            result_limit=20,
+        )
         ranked = []
         for index, source in enumerate(block.sources):
             if not source.title or source.read_status not in ('readable', 'excerpt_only'):
