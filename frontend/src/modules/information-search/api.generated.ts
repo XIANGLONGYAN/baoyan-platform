@@ -214,11 +214,6 @@ export interface components {
         /** Invitation */
         Invitation: {
             /**
-             * Account
-             * @default
-             */
-            account: string;
-            /**
              * Department
              * @default
              */
@@ -230,9 +225,9 @@ export interface components {
             id: string;
             /**
              * Kind
-             * @enum {string}
+             * @constant
              */
-            kind: "notice" | "wechat";
+            kind: "notice";
             /** Label */
             label: string;
             /**

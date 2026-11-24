@@ -30,8 +30,8 @@ function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
 
-export default function FollowPanel({ discovery, candidates, initialOpen=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean }) {
-  const [opened, setOpened] = useState(initialOpen);
+export default function FollowPanel({ discovery, candidates }: { discovery: string; candidates: Candidate[] }) {
+  const [opened, setOpened] = useState(false);
   const [account, setAccount] = useState('');
   const [candidate, setCandidate] = useState('');
   const cache = useQueryClient();
@@ -52,7 +52,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
     onSuccess: changed,
   });
   const error = add.error || toggle.error || remove.error;
-  return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
+  return <details className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
     <summary>定时关注与近期来源</summary>
     <p>创建后手动启用，首次检查后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}

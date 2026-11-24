@@ -16,8 +16,7 @@ import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
 from baoyan.accounts import AccountSettings
-from baoyan.modules.information_search import api, official
-from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
+from baoyan.modules.information_search import official
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
 
@@ -28,22 +27,11 @@ import test_web
 PROOF = ROOT / "var/source-invite-proof"
 URL = "https://me.sjtu.edu.cn/YanJS/mainnotice/7524.html"
 TITLE = "示例夏令营通知"
-PUBLISHER = "示例保研资讯"
 
 
 async def official_read(url):
     assert url == URL
     return {"url": URL, "title": TITLE, "text": "上海交通大学机械与动力工程学院夏令营报名通知。请查看申请要求。"}, "official_reader"
-
-
-async def wechat_search(_query):
-    return WeChatResults(items=[
-        WeChatHit(title=TITLE, url="https://mp.weixin.qq.com/s/invitefixture",
-                  publisher=PUBLISHER, follow_account="biz:fixture01", bucket="selected",
-                  read_status="readable", excerpt="夏令营通知"),
-        WeChatHit(title="未核验的夏令营线索", url="https://mp.weixin.qq.com/s/unknownfixture",
-                  read_status="readable", excerpt="夏令营线索"),
-    ])
 
 
 def use_account(context, client):
@@ -111,6 +99,7 @@ def verify(browser, width, origin, primary, other, gate):
         search(URL, "official")
         button("跟踪该院系公告").click()
         expect(button("确认加入公告跟踪")).to_be_visible()
+        page.screenshot(path=PROOF/f"notice-offer-{width}.png")
         button("跳过").click()
         page.reload()
         assert subscriptions(primary) == ([], []) and not confirms
@@ -164,28 +153,12 @@ def verify(browser, width, origin, primary, other, gate):
         expect(section.get_by_role("checkbox", name="启用后台每日检查")).not_to_be_checked()
         section.screenshot(path=PROOF/f"notice-{width}.png")
 
-        page.goto(origin + "/research/unified")
-        search("夏令营", "wechat")
-        expect(page.get_by_text("跟踪来源待核", exact=True).first).to_be_visible()
-        button("关注该来源").click()
-        expect(button("确认关注该来源")).to_be_visible()
-        assert subscriptions(primary)[1] == []
-        page.screenshot(path=PROOF/f"invite-{width}.png")
-        button("确认关注该来源").click()
-        page.get_by_role("link", name="已关注 · 查看来源关注").first.click()
-        expect(page).to_have_url(origin+"/research/messages#source-follows")
-        follow = page.locator("#source-follows")
-        expect(follow.get_by_role("heading", name=PUBLISHER)).to_be_visible()
-        page.reload()
-        expect(follow.get_by_role("heading", name=PUBLISHER)).to_be_visible()
-        follow.screenshot(path=PROOF/f"following-{width}.png")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         notices, follows = subscriptions(primary)
-        assert len(confirms)==3 and len(notices)==len(follows)==1
-        assert follows[0]["label"]==PUBLISHER and follows[0]["enabled"]
-        assert subscriptions(other)==([],[])
-        return dict(width=width, verified_unit=notices[0]["department"], follow_id=follows[0]["id"],
-                    publisher=PUBLISHER, switch_status=refused.value.status, in_flight_owner_isolated=True, confirmation_requests=len(confirms))
+        assert len(confirms) == 2 and len(notices) == 1 and not follows
+        assert subscriptions(other) == ([], [])
+        return dict(width=width, verified_unit=notices[0]["department"], switch_status=refused.value.status,
+                    in_flight_owner_isolated=True, confirmation_requests=len(confirms))
 
 
 def main():
@@ -199,8 +172,7 @@ def main():
         gate = ConfirmationGate(app)
         server = uvicorn.Server(uvicorn.Config(gate,log_level="warning",access_log=False))
         worker = threading.Thread(target=server.run,kwargs={"sockets":[listener]},daemon=True)
-        with (patch.object(official, "read_candidate", official_read), patch.object(api, "search_wechat", wechat_search),
-              patch.dict(os.environ, {"BAOYAN_WECHAT_SELECTED_IDS":'["fixture01"]'}),
+        with (patch.object(official, "read_candidate", official_read),
               patch.object(test_web, "HEADERS", {"Origin":origin,"X-Workspace-Client":"web"})):
             worker.start()
             try:

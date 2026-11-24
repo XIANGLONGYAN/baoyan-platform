@@ -65,11 +65,10 @@ class Mentor(BaseModel):
 
 
 class Invitation(BaseModel):
-    kind: Literal['notice','wechat']
+    kind: Literal['notice']
     label: str
     school: str = ''
     department: str = ''
-    account: str = ''
     id: str = ''
     subscribed: bool = False
     source_url: str = ''
@@ -224,18 +223,7 @@ def source_url(platform: Platform, url: str) -> bool:
 
 async def wechat_sources(query: str) -> list[dict]:
     results = await search_wechat(query)
-    records = []
-    from .invites import CAMPUS_UNITS
-    for hit in results.items:
-        row = {'platform':'wechat', **hit.model_dump()}
-        if hit.read_status == 'readable':
-            unit = CAMPUS_UNITS.get(hit.follow_account)
-            if hit.bucket == 'university' and unit:
-                row['invitation'] = dict(kind='notice', school=unit[0], department=unit[1], label=' · '.join(unit))
-            elif hit.bucket == 'selected' and (hit.follow_account or '').startswith('biz:') and hit.publisher:
-                row['invitation'] = dict(kind='wechat', account=hit.follow_account.removeprefix('biz:'), label=hit.publisher)
-        records.append(row)
-    return records
+    return [{'platform': 'wechat', **hit.model_dump()} for hit in results.items]
 
 
 async def official_sources(owner: str, query: str) -> list[dict]:

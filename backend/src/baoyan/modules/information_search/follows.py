@@ -55,7 +55,7 @@ class Store:
                 for row in follows
             ]
 
-    def add(self, owner, platform, target, label, criteria, *, enabled=False):
+    def add(self, owner, platform, target, label, criteria):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
@@ -66,8 +66,8 @@ class Store:
             if count >= MAX_FOLLOWS:
                 return None
             identifier = uuid4().hex
-            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
-                       (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
+            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria) VALUES (?,?,?,?,?,?)',
+                       (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False)))
             return identifier
 
     def toggle(self, owner, identifier, enabled):

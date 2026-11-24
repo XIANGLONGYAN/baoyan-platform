@@ -161,13 +161,9 @@ def notice_invitation(page, labels, school, department):
     # can name a different institution. A known domain can supply the school.
     domain = institution_domain(page['url'])
     known = next((name for name, host in SCHOOL_DOMAINS.items() if host == domain), '')
-    from .invites import CAMPUS_UNITS
-    from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
-    # This department teaching site is explicitly identified by its published account proof.
-    teaching_url = urlsplit(UNIVERSITY_WECHAT_IDS['SJTUME-PG'])
     article_url = urlsplit(page['url'])
-    verified_site = (article_url.hostname == teaching_url.hostname and article_url.path.startswith('/YanJS/'))
-    unit_label = ''.join(CAMPUS_UNITS['SJTUME-PG']) if verified_site else ''
+    verified_site = article_url.hostname == 'me.sjtu.edu.cn' and article_url.path.startswith('/YanJS/')
+    unit_label = '上海交通大学机械与动力工程学院' if verified_site else ''
     for label in [page.get('site_name') or '', *labels, unit_label]:
         issuer = re.sub(r'\s+', '', label)
         named = INSTITUTION.match(issuer)
