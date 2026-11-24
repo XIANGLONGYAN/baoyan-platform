@@ -1,5 +1,57 @@
 // Generated from the actual Python API. Run npm run api:generate; do not edit.
 export interface paths {
+    "/web-api/information-search/experience-feedback/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Feedback */
+        put: operations["feedback_web_api_information_search_experience_feedback__identifier__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preferences */
+        get: operations["preferences_web_api_information_search_experience_preferences_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Preferences */
+        patch: operations["update_preferences_web_api_information_search_experience_preferences_patch"];
+        trace?: never;
+    };
+    "/web-api/information-search/experience-recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recommendations */
+        post: operations["recommendations_web_api_information_search_experience_recommendations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/follows": {
         parameters: {
             query?: never;
@@ -70,23 +122,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/web-api/information-search/topic-recover": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Topic Recover */
-        post: operations["topic_recover_web_api_information_search_topic_recover_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/web-api/information-search/topic-source": {
         parameters: {
             query?: never;
@@ -150,6 +185,80 @@ export interface components {
             /** Topic */
             topic: string;
         };
+        /** ExperienceFeedback */
+        ExperienceFeedback: {
+            /**
+             * Preference
+             * @enum {string}
+             */
+            preference: "more" | "less" | "neutral";
+        };
+        /** ExperienceItem */
+        ExperienceItem: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "experience" | "official_notice";
+            /**
+             * Evidence Level
+             * @enum {string}
+             */
+            evidence_level: "full_text" | "search_excerpt";
+            /** Excerpt */
+            excerpt: string;
+            /** Id */
+            id: string;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** ExperiencePreferences */
+        ExperiencePreferences: {
+            /** Interests */
+            interests?: string[];
+            /** Majors */
+            majors?: string[];
+            /** Schools */
+            schools?: string[];
+            /** Stages */
+            stages?: string[];
+        };
+        /** ExperienceRecommendationQuery */
+        ExperienceRecommendationQuery: {
+            /** Folder Id */
+            folder_id?: string | null;
+            /**
+             * Limit
+             * @default 12
+             */
+            limit: number;
+            /**
+             * Query
+             * @default
+             */
+            query: string;
+        };
+        /** ExperienceRecommendations */
+        ExperienceRecommendations: {
+            /** Blocked Sources */
+            blocked_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            /** Busy Sources */
+            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            /** Items */
+            items: components["schemas"]["ExperienceItem"][];
+            /**
+             * Needs Preferences
+             * @default false
+             */
+            needs_preferences: boolean;
+        };
         /** Follow */
         Follow: {
             /** Due */
@@ -204,6 +313,8 @@ export interface components {
             candidate_indices?: number[] | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Exclude Saved */
+            exclude_saved?: boolean | null;
             /** Official Notices Only */
             official_notices_only?: boolean | null;
             /** Query */
@@ -242,8 +353,6 @@ export interface components {
             unavailable_reasons?: {
                 [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited";
             };
-            /** Xhs Recovery Task Id */
-            xhs_recovery_task_id?: string | null;
         };
         /** SearchResponse */
         SearchResponse: {
@@ -305,21 +414,6 @@ export interface components {
             /** Online */
             online: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
         };
-        /** TopicRecoveryQuery */
-        TopicRecoveryQuery: {
-            /** Candidate Indices */
-            candidate_indices?: number[] | null;
-            /** Discovery Id */
-            discovery_id?: string | null;
-            /** Official Notices Only */
-            official_notices_only?: boolean | null;
-            /** Query */
-            query: string;
-            /** Recovery Task Id */
-            recovery_task_id: string;
-            /** Sources */
-            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
-        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -342,6 +436,127 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    feedback_web_api_information_search_experience_feedback__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExperienceFeedback"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceFeedback"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preferences_web_api_information_search_experience_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperiencePreferences"];
+                };
+            };
+        };
+    };
+    update_preferences_web_api_information_search_experience_preferences_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExperiencePreferences"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperiencePreferences"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recommendations_web_api_information_search_experience_recommendations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExperienceRecommendationQuery"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceRecommendations"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     follows_web_api_information_search_follows_get: {
         parameters: {
             query?: never;
@@ -510,39 +725,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TopicPlan"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    topic_recover_web_api_information_search_topic_recover_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TopicRecoveryQuery"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SearchResponse"];
                 };
             };
             /** @description Validation Error */

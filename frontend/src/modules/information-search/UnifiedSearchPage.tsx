@@ -1,16 +1,16 @@
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import { job as getReport } from '../mentor-discovery/api';
 import type { components } from './api.generated';
 import FollowPanel from './FollowPanel';
-import XhsSearchRecovery from './XhsSearchRecovery';
 import '../information-library/library.css';
 
 type Result = components['schemas']['SearchResponse'];
 type Query = components['schemas']['InformationQuery'];
+const experienceSources: NonNullable<Query['sources']> = ['xiaohongshu', 'zhihu', 'wechat', 'official'];
 type Source = components['schemas']['Source'];
 const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
 type Platform = keyof typeof platform;
@@ -25,28 +25,20 @@ export function requestedSources(choice: SourceChoice): Platform[] | undefined {
   return choice === 'public' ? publicSources : choice ? [choice] : undefined;
 }
 const accessMessages: Partial<Record<string, string>> = {
-  login_required: '需要本次搜索专用的账号授权，目前没有可用的扫码会话。',
+  login_required: '需要登录授权，暂时无法读取该来源。',
   verification_required: '原网站要求验证，相关原文待核。',
   not_configured: '工作台尚未配置该来源，请联系管理员。',
   quota_unavailable: '服务授权或额度暂不可用。',
   rate_limited: '该来源请求较频繁，请稍后重试。',
 };
 
-function recoveryTaskId(block: Result['blocks'][number]) {
-  return 'xhs_recovery_task_id' in block && typeof block.xhs_recovery_task_id === 'string'
-    ? block.xhs_recovery_task_id || undefined : undefined;
-}
-
-function SourceAccessPanel({ blocks, requested, onRecovered }: {
+function SourceAccessPanel({ blocks, requested }: {
   blocks: Result['blocks'];
   requested?: Platform[];
-  onRecovered: (id: string) => Promise<void>;
 }) {
   const unavailable = new Map<Platform, Set<string>>();
   const allowed = (channel: Platform) => !requested || requested.includes(channel);
-  let recoveryId: string | undefined;
   for (const block of blocks) {
-    if (allowed('xiaohongshu')) recoveryId ??= recoveryTaskId(block);
     for (const channel of block.blocked_sources) {
       if (!allowed(channel)) continue;
       const messages = unavailable.get(channel) ?? new Set<string>();
@@ -64,7 +56,7 @@ function SourceAccessPanel({ blocks, requested, onRecovered }: {
   }
   const official = allowed('official') && sources.some(source => source.platform === 'official');
   const zhihu = allowed('zhihu') && sources.some(source => source.platform === 'zhihu');
-  if (!unavailable.size && !official && !zhihu && !recoveryId) return null;
+  if (!unavailable.size && !official && !zhihu) return null;
   return <section className="information-summary" aria-labelledby="source-access-heading">
     <h2 id="source-access-heading">来源与授权</h2>
     <ul>
@@ -73,10 +65,7 @@ function SourceAccessPanel({ blocks, requested, onRecovered }: {
       {[...unavailable].map(([channel, messages]) => <li key={channel}>
         <strong>{platform[channel]}</strong>
         <ul>{[...messages].map(message =>
-          <li key={message}>{channel === 'xiaohongshu' && recoveryId && message === accessMessages.login_required
-            ? '需要小红书授权。可以查看本次任务的授权状态。' : message}</li>)}</ul>
-        {channel === 'xiaohongshu' && recoveryId && <XhsSearchRecovery key={recoveryId}
-          id={recoveryId} onRecovered={() => onRecovered(recoveryId)} />}
+          <li key={message}>{message}</li>)}</ul>
       </li>)}
     </ul>
   </section>;
@@ -126,7 +115,7 @@ function SourceCard({ source, savedId }: { source: Source; savedId?: string | nu
   </div>;
 }
 
-export function useFederatedSearch(params: URLSearchParams, query: string, source: SourceChoice) {
+export function useFederatedSearch(params: URLSearchParams, query: string, source: SourceChoice, experience = false) {
   const scoped = params.has('discovery') || params.has('candidate');
   const discovery = params.get('discovery') || '';
   const indices = params.getAll('candidate');
@@ -145,10 +134,8 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   const [partial,setPartial] = useState<Result>({blocks:[]});
   const savedBySource = new Map(cached.filter(hit=>hit.saved_item_id).map(hit=>[sourceKey(hit.source),hit.saved_item_id]));
   const [covered,setCovered] = useState<Platform[]>([]);
-  const searchAttempt = useRef(0);
   const search = useMutation({
     mutationFn: async (body: Query) => {
-      searchAttempt.current += 1;
       setPartial({blocks:[]}); setCached([]); setProgress([]); setCovered([]);
       const plan = await request<components['schemas']['TopicPlan']>('/information-search/topic-plan',{
         method:'POST',body:JSON.stringify(body),
@@ -181,7 +168,6 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
               points:[...new Map([...previous.points,...block.points].map(point=>[point.topic+'|'+point.source_url,point])).values()],blocked_sources:blocked,
               busy_sources:[...(previous.busy_sources??[]),...(block.busy_sources??[])],
               unavailable_reasons:{...previous.unavailable_reasons,...block.unavailable_reasons},
-              xhs_recovery_task_id: recoveryTaskId(block) ?? recoveryTaskId(previous),
               unattributed_sources:[...(previous.unattributed_sources??[]),...(block.unattributed_sources??[])]};
           })}));
         } catch(error) {
@@ -195,27 +181,6 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       if (failed?.status==='rejected') throw failed.reason;
     },
   });
-  async function recover(id: string) {
-    if (!search.variables) return;
-    const attempt = searchAttempt.current;
-    const result = await request<Result>('/information-search/topic-recover', {
-      method: 'POST',
-      body: JSON.stringify({ ...search.variables, sources: ['xiaohongshu'], recovery_task_id: id }),
-    });
-    if (attempt !== searchAttempt.current) return;
-    setPartial(current => ({ blocks: current.blocks.map((old, index) => {
-      const recovered = result.blocks[index];
-      if (!recovered || recoveryTaskId(old) !== id) return old;
-      const sources = [...new Map([...old.sources, ...recovered.sources].map(hit => [sourceKey(hit), hit])).values()];
-      const blocked_sources = old.blocked_sources.filter(value => value !== 'xiaohongshu');
-      const unavailable_reasons = { ...old.unavailable_reasons };
-      delete unavailable_reasons.xiaohongshu;
-      return { ...old, sources, blocked_sources, unavailable_reasons, xhs_recovery_task_id: null,
-        status: sources.some(hit => hit.read_status === 'readable') ? 'evidence' : blocked_sources.length ? 'source_blocked' : 'no_evidence',
-        points: [...new Map([...old.points, ...recovered.points].map(point => [point.topic + '|' + point.source_url, point])).values()] };
-    }) }));
-    setProgress(old => old.map(row => row.platform === 'xiaohongshu' ? { ...row, status: '已完成' } : row));
-  }
   const unattributed = [...new Map(partial.blocks.flatMap(block =>
     (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
   const displayProgress = progress.map(row =>
@@ -241,9 +206,8 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
       ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
-    <SourceAccessPanel blocks={partial.blocks} requested={search.variables?.sources ?? undefined}
-      onRecovered={recover} />
-    <FollowPanel discovery={discovery} candidates={followCandidates} />
+    <SourceAccessPanel blocks={partial.blocks} requested={search.variables?.sources ?? undefined} />
+    {!experience && <FollowPanel discovery={discovery} candidates={followCandidates} />}
     {partial.blocks.length > 0 && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
       {partial.blocks.map((block, index) => <article className="information-summary" key={index}>
@@ -264,9 +228,28 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   </>;
   function submit() {
     if (!ready || !query.trim() || search.isPending) return;
-    const sources = requestedSources(source);
-    search.mutate({ query: query.trim(), ...(sources ? { sources } : {}),
+    const sources = requestedSources(source) ?? (experience ? experienceSources : undefined);
+    search.mutate({ query: query.trim(), ...(experience ? { exclude_saved: true } : {}), ...(sources ? { sources } : {}),
       ...(scoped ? { discovery_id: discovery, candidate_indices: selected } : {}) });
   }
   return { ready: Boolean(ready), pending: search.isPending, submit, output };
+}
+
+export function SearchForm({ params, initialQuery = '', experience = false }: {
+  params: URLSearchParams; initialQuery?: string; experience?: boolean;
+}) {
+  const [query, setQuery] = useState(initialQuery);
+  const [source, setSource] = useState<SourceChoice>('');
+  const search = useFederatedSearch(params, query, source, experience);
+  return <section className="information-page"><form className="information-filters" onSubmit={event => {
+    event.preventDefault();
+    search.submit();
+  }}>
+    <label>想找哪方面的经验？<textarea rows={3} maxLength={1000} value={query} onChange={e => setQuery(e.target.value)} /></label>
+    <label>检索来源<select value={source} onChange={e => setSource(sourceChoice(e.target.value))}>
+      <option value="">跨公开来源搜索</option>
+      {(Object.keys(platform) as Platform[]).map(key => <option key={key} value={key}>{platform[key]}</option>)}
+    </select></label>
+    <button className="button button--primary" disabled={!search.ready || !query.trim() || search.pending}>搜索新经验</button>
+  </form>{search.output}</section>;
 }

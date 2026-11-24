@@ -6,7 +6,6 @@ export type Task = components['schemas']['TaskRecord'];
 export type TaskRequest = components['schemas']['ResearchRequest'];
 export type Source = components['schemas']['SourceRecord'];
 export type Capabilities = components['schemas']['WorkspaceCapabilities'];
-export type LoginDemoQr = components['schemas']['LoginDemoQr'];
 
 export const keys = {
   tasks: ['xhs', 'tasks'] as const,
@@ -42,5 +41,3 @@ export const createTask = (body: TaskRequest, idempotencyKey: string) => request
   method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify(body),
 });
 export const cancelTask = (id: string) => request<Task>(`/xhs/tasks/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
-export const retryTaskAfterLogin = (id: string) => request<Task>(`/xhs/tasks/${encodeURIComponent(id)}/retry-login`, { method: 'POST' });
-export const getLoginDemoQr = (id: string) => request<LoginDemoQr>(`/xhs/tasks/${encodeURIComponent(id)}/demo-login-qr`, { method: 'POST' });

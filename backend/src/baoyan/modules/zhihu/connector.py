@@ -23,6 +23,23 @@ _SOURCE_PATHS = {
 }
 
 
+def canonical_content_url(url: str) -> str | None:
+    """Stable public URL for a supported question, individual answer or column article."""
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return None
+    if parsed.scheme not in {"https", "http"}:
+        return None
+    host = parsed.netloc.lower()
+    if host == "zhihu.com":
+        host = "www.zhihu.com"
+    for expected, pattern in _SOURCE_PATHS.values():
+        if host == expected and pattern.fullmatch(parsed.path):
+            return f"https://{host}{parsed.path.rstrip('/')}"
+    return None
+
+
 class ZhihuSearchError(RuntimeError):
     """A bounded source error suitable for recording without request metadata."""
 

@@ -1,12 +1,11 @@
 """Owner-scoped cache of previously verified public pages and observed search timings."""
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
-from hashlib import sha256
 import json
 import re
 import sqlite3
 import time
-from urllib.parse import urldefrag, urlsplit
+from urllib.parse import unquote_plus, urldefrag, urlsplit
 
 from pydantic import BaseModel
 from baoyan.modules.message_sources.wechat_search import article_key
@@ -35,32 +34,17 @@ def database(path):
         db.execute("""CREATE TABLE IF NOT EXISTS pages(owner TEXT, platform TEXT, query TEXT, url TEXT,
             body TEXT NOT NULL, fetched INTEGER NOT NULL, PRIMARY KEY(owner,platform,query,url))""")
         db.execute("""CREATE TABLE IF NOT EXISTS timings(owner TEXT,platform TEXT,ms INTEGER)""")
-        db.execute("""CREATE TABLE IF NOT EXISTS retrieval_recoveries(
-            task_id TEXT PRIMARY KEY, owner TEXT NOT NULL, request_digest TEXT NOT NULL)""")
         yield db
-
-
-def recovery_digest(query):
-    return sha256(query.model_dump_json().encode()).hexdigest()
-
-
-def store_recoveries(path, owner, query, identifiers):
-    digest = recovery_digest(query)
-    with database(path) as db:
-        db.executemany('INSERT OR IGNORE INTO retrieval_recoveries VALUES (?, ?, ?)',
-                       [(identifier, owner, digest) for identifier in identifiers])
-
-
-def recovery_matches(path, owner, query, identifier):
-    with database(path) as db:
-        return db.execute(
-            'SELECT 1 FROM retrieval_recoveries WHERE task_id=? AND owner=? AND request_digest=?',
-            (identifier, owner, recovery_digest(query)),
-        ).fetchone() is not None
 
 
 def identity(platform, url):
     clean = urldefrag(url).url
+    if platform == 'official':
+        parsed = urlsplit(clean)
+        # Preserve content parameters verbatim, including duplicates, order and encoding.
+        query = '&'.join(field for field in parsed.query.split('&')
+                         if not unquote_plus(field.partition('=')[0]).startswith('utm_'))
+        return platform, parsed._replace(query=query).geturl()
     if platform == 'wechat' and re.fullmatch(r'/s(?:/[a-zA-Z0-9_-]+)?',urlsplit(clean).path):
         return (platform, article_key(clean))
     return (platform, clean)
@@ -112,7 +96,7 @@ def covers_question(query, hits):
     for hit in hits:
         if hit.read_status != 'readable' or not hit.excerpt.strip():
             continue
-        if hit.platform == 'wechat' and hit.bucket not in ('university', 'selected'):
+        if hit.platform == 'wechat' and ADMISSIONS.search(query) and hit.bucket not in ('university', 'selected'):
             continue
         excerpt = compact(hit.excerpt)
         if not years.issubset(YEAR.findall(excerpt)):
@@ -153,7 +137,7 @@ def saved_pages(library, owner, terms, platforms):
             excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
 
 
-def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False):
+def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False, include_source=None):
     found = {}
     terms = lookup_terms(query)
     lookup = ' '.join(terms)
@@ -167,7 +151,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
         if not scoped and terms:
             rows=db.execute('SELECT platform,query,url,body,fetched FROM pages WHERE owner=? ORDER BY fetched DESC',(owner,))
             for p,term,url,body,fetched in rows:
-                if p not in platforms or not source_url(p,url):
+                if p not in platforms or not source_url(p,url) or (include_source and not include_source(p,url)):
                     continue
                 hit=Source.model_validate_json(body)
                 if query != term and not all(word in compact(hit.title + ' ' + hit.excerpt) for word in terms):
@@ -175,13 +159,15 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                 found.setdefault(identity(p,hit.url),CachedSource(source=hit,fetched_at=fetched))
     if not scoped and terms and stores:
         tasks,notices,library=stores
-        for item in saved_pages(library,owner,lookup,platforms):
+        for item in (() if include_source else saved_pages(library,owner,lookup,platforms)):
             key = identity(item.source.platform,item.source.url)
-            # Expose the actual saved snapshot with its ID, not a newer web excerpt
-            # incorrectly attributed to an older notice revision.
             previous = found.get(key)
-            if previous is None or (previous.saved_item_id is None and (covers(item) or not covers(previous))):
-                found[key] = item
+            if previous is None or previous.saved_item_id is None:
+                # Link to the stored copy even when a newer web reading answers the question.
+                if previous and covers(previous) and not covers(item):
+                    found[key] = previous.model_copy(update={'saved_item_id': item.saved_item_id})
+                else:
+                    found[key] = item
         for p,kind in [('official','notice'),('xiaohongshu','xhs')]:
             if p not in platforms or (notices if kind == 'notice' else tasks) is None:
                 continue
@@ -191,7 +177,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                     snap=capture_source(owner,hit.capture,tasks,notices)
                 except SourceError:
                     continue
-                if not source_url(p,snap.url):
+                if not source_url(p,snap.url) or (include_source and not include_source(p,snap.url)):
                     continue
                 url=identity(p,snap.url)
                 try:
@@ -201,7 +187,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                 source = Source(platform=p, title=snap.title, url=snap.url,
                                 excerpt=hit.excerpt[:260], read_status='readable')
                 item = CachedSource(source=source, fetched_at=fetched)
-                if url not in found or (covers(item) and not covers(found[url])):
+                if url not in found or (not found[url].saved_item_id and covers(item) and not covers(found[url])):
                     found[url] = item
     cached = sorted(found.values(), key=lambda item: not covers(item))[:30]
     covered = {item.source.platform for item in cached if covers(item)}

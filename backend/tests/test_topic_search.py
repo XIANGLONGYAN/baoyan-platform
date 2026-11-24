@@ -77,6 +77,17 @@ def test_saved_article_suffices_without_private_notes_or_other_owners(tmp_path):
     assert manual.online==['official'] and manual.cached[0].user_supplied_text
     assert manual.cached[0].source.read_status=='excerpt_only'
 
+    # A newer web hit must not detach the older saved snapshot from its library ID.
+    verified = api.Source(platform='official', title='夏令营', excerpt=snapshot['text'],
+                          url=snapshot['url'], read_status='readable')
+    from baoyan.modules.information_search import topic
+    topic.record(tmp_path/'cache.db','alice','夏令营','official',
+                 api.SearchResponse(blocks=[api.SearchBlock(status='evidence',sources=[verified],
+                                                            points=[],blocked_sources=[])]),0.1)
+    retained = prepared('alice','夏令营').cached[0]
+    assert retained.saved_item_id == '1' and not retained.user_supplied_text
+    assert retained.source == verified
+
 def test_cache_requires_unknown_query_constraints_as_well_as_known_facets():
     from baoyan.modules.information_search.topic import covers_question
     source=api.Source(platform='official',title='2026夏令营开放报名',url='https://xmu.edu.cn/info/1.htm',
@@ -131,57 +142,6 @@ def test_simultaneous_topic_requests_share_one_call_per_owner_and_retry_errors(t
             assert (await send('a')).json()['blocks'][0]['blocked_sources']==[]
             assert calls.count('a')==2
     asyncio.run(exercise())
-
-
-def test_topic_recovery_owns_task_and_context_without_new_provider_request(tmp_path):
-    from baoyan.modules.information_search.xhs import XhsSearchUnavailable
-    from baoyan.modules.xiaohongshu.schemas import Issue, ResearchRequest, ResearchResult, SourceRecord
-    from baoyan.modules.xiaohongshu.store import TaskStore
-
-    store = TaskStore(tmp_path / 'research.db')
-    calls = []
-
-    async def blocked(owner, term):
-        calls.append((owner, term))
-        task, _ = store.create(ResearchRequest(mode='collect', keywords=[term]), owner,
-                               evidence_only=True)
-        store.finish(task.id, 'failed', ResearchResult(), Issue(code='LOGIN_REQUIRED', message='扫码'))
-        assert store.expose_login_recovery(task.id, owner)
-        raise XhsSearchUnavailable('LOGIN_REQUIRED', [], recovery_task_id=task.id)
-
-    app = FastAPI()
-    app.include_router(api.create_router(tmp_path/'messages.db', None, lambda user=Header(...):user,
-                                        recoverable_xhs_search=blocked, source_stores=(store, None, None)))
-    request = {'query':'小红书夏令营面经', 'sources':['xiaohongshu']}
-    with TestClient(app) as client:
-        def post(endpoint, body, owner='alice'):
-            return client.post('/web-api/information-search/'+endpoint, json=body, headers={'user':owner})
-
-        response = post('topic-source', request)
-        assert response.status_code == 200, response.text
-        block = response.json()['blocks'][0]
-        identifier = block['xhs_recovery_task_id']
-        assert block['unavailable_reasons'] == {'xiaohongshu':'login_required'}
-        assert store.get(identifier, 'alice').status == 'failed'
-        assert store.get(identifier, 'bob') is None
-        recovery = dict(request, recovery_task_id=identifier)
-        assert post('topic-recover', recovery, 'bob').status_code == 404
-        assert post('topic-recover', dict(recovery, query='另一个问题')).status_code == 404
-        assert post('topic-recover', dict(recovery, sources=['official'])).status_code == 404
-        assert post('topic-recover', recovery).status_code == 409
-        source = SourceRecord(note_id='verified', title='夏令营面经',
-                              source_url='https://www.xiaohongshu.com/explore/verified',
-                              text='这是一次夏令营的面试经验。', detail_read=True,
-                              fetched_at=datetime.now(timezone.utc).isoformat())
-        # Model the retry transition performed by the task recovery API.
-        with store._connection(write=True) as db:
-            db.execute("UPDATE research_tasks SET status='queued', error_json=NULL WHERE id=?", (identifier,))
-        assert store.claim(identifier)
-        store.finish(identifier, 'succeeded', ResearchResult(sources=[source]))
-        result = post('topic-recover', recovery)
-        assert result.status_code == 200, result.text
-        assert result.json()['blocks'][0]['sources'][0]['url'] == source.source_url
-        assert calls == [('alice','夏令营面经')]
 
 
 def test_default_refresh_requires_same_recent_body_to_cover_full_question(tmp_path):

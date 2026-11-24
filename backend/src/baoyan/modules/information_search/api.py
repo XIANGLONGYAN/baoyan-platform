@@ -49,6 +49,7 @@ class InformationQuery(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
 
     query: str = Field(min_length=1, max_length=1000)
+    exclude_saved: bool | None = None
     official_notices_only: bool | None = None
     discovery_id: UUID | None = None
     candidate_indices: list[StrictInt] | None = Field(default=None, max_length=MAX_TARGETS)
@@ -60,10 +61,6 @@ class InformationQuery(BaseModel):
         if sources is not None and len(sources) != len(set(sources)):
             raise ValueError('来源不能重复')
         return sources
-
-
-class TopicRecoveryQuery(InformationQuery):
-    recovery_task_id: str = Field(pattern=r'^[0-9a-f]{32}$')
 
 
 class Mentor(BaseModel):
@@ -101,7 +98,6 @@ class SearchBlock(BaseModel):
     points: list[EvidencePoint]
     unavailable_reasons: dict[Platform, UnavailableReason] = Field(default_factory=dict)
     unattributed_sources: list[Source] = Field(default_factory=list)
-    xhs_recovery_task_id: str | None = None
 
 
 class SearchResponse(BaseModel):
@@ -262,19 +258,20 @@ async def run_source(call):
     from .xhs_queue import BUSY_CODES
 
     try:
-        return await asyncio.wait_for(call(), timeout=48), None, None, None
+        return await asyncio.wait_for(call(), timeout=48), None, None
     except XhsSearchUnavailable as error:
-        return error.records, 'busy' if error.code in BUSY_CODES else 'blocked', unavailable_reason(error.code), error.recovery_task_id
+        return error.records, 'busy' if error.code in BUSY_CODES else 'blocked', unavailable_reason(error.code)
     except ZhihuSearchError as error:
-        return [], 'blocked', unavailable_reason(str(error)), None
+        return [], 'blocked', unavailable_reason(str(error))
     except WebError as error:
-        return [], 'blocked', unavailable_reason(error.code), None
+        return [], 'blocked', unavailable_reason(error.code)
     except (TimeoutError, ValueError, OSError, sqlite3.Error):
-        return [], 'blocked', None, None
+        return [], 'blocked', None
 
 
 async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
-                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False) -> SearchBlock:
+                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False,
+                      include_source=None, result_limit=MAX_SOURCES, school_targets=None) -> SearchBlock:
     from .qq import search_qq
 
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
@@ -309,10 +306,9 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         if any(term in query.casefold() for term in terms)
     }
     schools = explicit_schools(search_term) if mentor is None else ()
-    recovery_task_id = None
-    for platform, (records, unavailable, reason, task_id) in zip(platforms, sources_status, strict=True):
-        if platform == 'xiaohongshu':
-            recovery_task_id = task_id
+    if school_targets is not None:
+        schools = school_targets
+    for platform, (records, unavailable, reason) in zip(platforms, sources_status, strict=True):
         evidence = []
         candidates = []
         if unavailable == 'busy':
@@ -325,7 +321,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             unavailable_reasons[platform] = 'verification_required'
         for record in records[:MAX_SOURCES]:
             url = record['url']
-            if not source_url(platform, url):
+            if not source_url(platform, url) or (include_source is not None and not include_source(platform, url)):
                 continue
             title = str(record['title'] or '')[:500]
             excerpt = str(record.get('excerpt') or '')[:260]
@@ -378,7 +374,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         for groups in (evidence_by_platform, candidates_by_platform)
         for row in zip_longest(*groups)
         for source in row if source is not None
-    ][:MAX_SOURCES]
+    ][:result_limit]
     points = []
     for topic, terms in requested_topics.items():
         for source in sources:
@@ -387,12 +383,11 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
                 points.append(EvidencePoint(topic=topic, excerpt=source.excerpt, source_url=source.url))
                 break
     return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, busy_sources=busy,
-                       points=points, unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed,
-                       xhs_recovery_task_id=recovery_task_id)
+                       points=points, unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed)
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
-                  follow_path=None, source_stores=None, recoverable_xhs_search=None):
+                  follow_path=None, source_stores=None):
     from pathlib import Path
     from .follow_api import create_router as create_follow_router
     from .follows import Store
@@ -412,6 +407,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         zhihu_searcher = ZhihuSearch.from_environment()
     except ValueError:
         zhihu_searcher = None
+
+    def discovery_filter(owner):
+        from .experience import library_context, unsaved_filter
+        saved, _, _ = library_context(source_stores[2] if source_stores else None, owner, None, ())
+        return unsaved_filter(saved)
 
     @router.post('/search', response_model=SearchResponse)
     async def search(payload: InformationQuery, owner: str = Depends(owner_dependency)):
@@ -459,9 +459,10 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             except TimeoutError:
                 raise XhsSearchUnavailable('XHS_WORKER_BUSY', []) from None
 
+        include = await asyncio.to_thread(discovery_filter, owner) if payload.exclude_saved else None
         blocks = await asyncio.gather(*(build_block(
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
-            official_notices_only=payload.official_notices_only,
+            official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
         return SearchResponse(blocks=blocks)
 
@@ -480,18 +481,15 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         scoped = payload.discovery_id is not None or payload.candidate_indices is not None
         fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I) or has_official_link(question))
-        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit,
+                          include_source=discovery_filter(owner) if payload.exclude_saved else None)
 
     in_flight = {}
 
     async def run_topic_source(payload, owner):
         started = time.monotonic()
-        handler = recoverable_xhs_search if collection_enabled and payload.sources == ['xiaohongshu'] else None
-        result = await execute_search(payload, owner, handler or xhs_search, authoritative=True)
-        recoveries = [block.xhs_recovery_task_id for block in result.blocks if block.xhs_recovery_task_id]
-        if recoveries:
-            await asyncio.to_thread(topic.store_recoveries, topic_path, owner, payload, recoveries)
-        if payload.discovery_id is None and payload.candidate_indices is None:
+        result = await execute_search(payload, owner, xhs_search, authoritative=True)
+        if not payload.exclude_saved and payload.discovery_id is None and payload.candidate_indices is None:
             await asyncio.to_thread(topic.record, topic_path, owner, normalize(payload.query), payload.sources[0],
                                     result, time.monotonic()-started)
         return result
@@ -515,24 +513,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             task.add_done_callback(finished)
         return await asyncio.shield(task)
 
-    @router.post('/topic-recover', response_model=SearchResponse)
-    async def topic_recover(payload: TopicRecoveryQuery, owner: str = Depends(owner_dependency)):
-        from .xhs_queue import evidence_records
+    from .experience import create_experience_router
 
-        query = InformationQuery.model_validate(payload.model_dump(exclude={'recovery_task_id'}))
-        if query.sources != ['xiaohongshu'] or not source_stores or not await asyncio.to_thread(
-            topic.recovery_matches, topic_path, owner, query, payload.recovery_task_id,
-        ):
-            raise HTTPException(404, detail={'code': 'INFORMATION_SEARCH_RECOVERY_NOT_FOUND'})
-        task = await asyncio.to_thread(source_stores[0].get, payload.recovery_task_id, owner)
-        if task is None:
-            raise HTTPException(404, detail={'code': 'INFORMATION_SEARCH_RECOVERY_NOT_FOUND'})
-        if task.status not in ('succeeded', 'partial') or task.error:
-            raise HTTPException(409, detail={'code': 'INFORMATION_SEARCH_RECOVERY_NOT_READY'})
-
-        async def recovered_xhs(identity, term):
-            return evidence_records(task) if identity == owner and task.request.keywords == [term] else []
-
-        return await execute_search(query, owner, recovered_xhs, authoritative=True)
+    router.include_router(create_experience_router(
+        Path(message_path).with_name('experience-discovery.sqlite3'), owner_dependency,
+        message_path, source_stores[2] if source_stores else None, xhs_search, zhihu_searcher,
+    ))
 
     return router

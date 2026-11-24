@@ -150,24 +150,3 @@
 }
 @media (prefers-reduced-motion: reduce) { .xhs-spin { animation: none; } }
 .xhs-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
-.xhs-login-dialog {
-  box-sizing: border-box;
-  width: min(26rem, calc(100% - 2rem));
-  padding: 1.25rem;
-  border: 1px solid #d7dfeb;
-  border-radius: 1rem;
-  background: #fff;
-  color: #25334a;
-}
-
-.xhs-login-dialog::backdrop {
-  background: rgb(17 29 48 / 55%);
-}
-
-.xhs-login-dialog img {
-  margin: 1rem auto;
-}
-
-.xhs-login-dialog form {
-  margin-top: 1rem;
-}
