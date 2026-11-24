@@ -59,7 +59,7 @@
   --shadow: 0 6px 20px rgb(21 27 24 / .07);
   --shadow-lg: 0 18px 50px rgb(21 27 24 / .16);
   --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Segoe UI", Roboto, sans-serif;
-  --content: 1080px;
+  --content: 1280px;
   --gutter: 32px;
   --header-h: 60px;
 
@@ -157,7 +157,7 @@ body, input, textarea { caret-color: var(--accent); }
 .page-head h1 .sub { display: block; margin-top: 2px; color: var(--gray-400); font-weight: 500; }
 .page-head p { margin: 10px 0 0; max-width: 62ch; font-size: 16px; color: var(--muted); }
 .page-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.page-narrow { max-width: 760px; }
+.page-narrow { max-width: 760px; margin-inline: auto; }
 .page-section { padding-top: 28px; margin-top: 36px; border-top: 1px solid var(--line); }
 .page-section > h2, .page-section-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
 .page-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
