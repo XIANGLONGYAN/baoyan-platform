@@ -273,14 +273,15 @@ def test_personal_search_before_delivery_upgrades_legacy_read_only_with_publishe
     hit._article_key=('example01','10','1')
     with store.database() as db:
         db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox(id INTEGER PRIMARY KEY,owner,source_key,label,title,url,excerpt,found,is_read,UNIQUE(owner,source_key))""")
-    for owner,target,expected in [('alice','biz:example01',1),('bob','biz:other001',0),('unknown','',0)]:
+    for owner,target,expected in [('alice','biz:example01',1),('bob','biz:other001',0),('unknown','',0),('new-user','biz:example01',1)]:
         follow=store.add(owner,'wechat',target or 'unknown','example',{})
         with store.database() as db:
             db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,1)',(follow,old,'article',url,''))
             db.execute('INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found,is_read) VALUES(?,?,?,?,?,?,1,1)',
                        (owner,old,'example','article',url,''))
-            db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
-                VALUES(?,?,?,?,?,?,?,1)""",(owner,old,target,'example','article',url,''))
+            if owner != 'new-user':
+                db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+                    VALUES(?,?,?,?,?,?,?,1)""",(owner,old,target,'example','article',url,''))
             prefs.remember_articles(db,owner,[hit])
         with Store(store.path).database() as db:
             assert db.execute("SELECT is_read FROM personal_wechat_articles WHERE owner=? AND source_key=?",
