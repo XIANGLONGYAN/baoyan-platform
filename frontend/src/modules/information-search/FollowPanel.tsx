@@ -54,7 +54,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
   const error = add.error || toggle.error || remove.error;
   return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
     <summary>定时关注与近期来源</summary>
-    <p>创建后手动启用，首次检查后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    <p>支持持续更新的来源可手动启用，启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
