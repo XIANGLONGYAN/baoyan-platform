@@ -3,8 +3,9 @@ import asyncio
 from contextlib import contextmanager
 from .follows import Store as FollowStore
 import json
+import re
 import time
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from baoyan.modules.message_sources.wechat_search import candidate_url
 from uuid import uuid4
@@ -96,7 +97,7 @@ def delivery_inbox_exists(db):
 def import_read_state(db, owner):
     if delivery_inbox_exists(db):
         db.execute("""UPDATE personal_wechat_articles AS a SET is_read=1
-            WHERE a.owner=? AND a.is_read=0 AND EXISTS (
+            WHERE a.owner=? AND a.is_read=0 AND substr(a.source_key,1,1)='[' AND EXISTS (
                 SELECT 1 FROM wechat_inbox i WHERE i.owner=a.owner AND i.source_key=a.source_key AND i.is_read=1
             )""", (owner,))
 
@@ -106,8 +107,59 @@ def mark_read(db, owner, identifier):
         WHERE owner=? AND id=? RETURNING source_key""", (owner,identifier)).fetchone()
     if row is None:
         return False
-    if delivery_inbox_exists(db):
+    if row[0].startswith('[') and delivery_inbox_exists(db):
         db.execute("UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0", (owner,row[0]))
+    return True
+
+
+def same_short_original(url, path, identity):
+    if not candidate_url(url):
+        return False
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https' or parsed.netloc != 'mp.weixin.qq.com' or parsed.path != path:
+        return False
+    params = parse_qs(parsed.query, keep_blank_values=True)
+    return all(name not in params or params[name] == [value]
+               for name,value in zip(('__biz','mid','idx'),identity))
+
+
+def reconcile_verified_short_link(db, owner, hit):
+    # Only reader metadata can bind a short URL to a canonical publisher/article tuple.
+    identity = hit._article_key
+    if (hit.read_status != 'readable' or hit.bucket not in ('selected','university')
+            or not isinstance(identity,tuple) or len(identity) != 3
+            or not all(isinstance(part,str) for part in identity)
+            or not re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}',identity[0])
+            or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])
+            or hit.follow_account != 'biz:' + identity[0]):
+        return False
+    path = urlsplit(hit.url).path
+    if not path.startswith('/s/') or not same_short_original(hit.url,path,identity):
+        return False
+    key = json.dumps(identity)
+    old = db.execute("""SELECT id,is_read,url FROM personal_wechat_articles
+        WHERE owner=? AND source_key=? AND target=?""", (owner,json.dumps(path),hit.follow_account)).fetchone()
+    if not old or not same_short_original(old['url'],path,identity):
+        return True
+    current = db.execute("SELECT id,target FROM personal_wechat_articles WHERE owner=? AND source_key=?",
+                         (owner,key)).fetchone()
+    if current:
+        if current['target'] != hit.follow_account:
+            return False
+        db.execute("UPDATE personal_wechat_articles SET is_read=max(is_read,?) WHERE id=?",(old['is_read'],current['id']))
+        db.execute("""INSERT INTO personal_wechat_ratings(article,rating,revision)
+            SELECT ?,rating,revision FROM personal_wechat_ratings WHERE article=?
+            ON CONFLICT(article) DO UPDATE SET rating=excluded.rating,revision=excluded.revision
+            WHERE excluded.revision>personal_wechat_ratings.revision""",(current['id'],old['id']))
+        if db.execute("SELECT 1 FROM personal_wechat_ratings WHERE article=?",(old['id'],)).fetchone():
+            db.execute("UPDATE wechat_profiles SET revision=revision+1 WHERE owner=?",(owner,))
+        db.execute("DELETE FROM personal_wechat_articles WHERE id=?",(old['id'],))
+    else:
+        db.execute("UPDATE personal_wechat_articles SET source_key=? WHERE id=?",(key,old['id']))
+    if delivery_inbox_exists(db):
+        db.execute("""UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0
+            AND EXISTS(SELECT 1 FROM personal_wechat_articles WHERE owner=? AND source_key=? AND is_read=1)""",
+                   (owner,key,owner,key))
     return True
 
 
@@ -116,28 +168,14 @@ def remember_articles(db, owner, hits):
         if hit.read_status != 'readable' or hit.bucket == 'unverified' or not hit.follow_account or not candidate_url(hit.url):
             continue
         key = json.dumps(hit.source_key())
-        path = urlsplit(hit.url).path
-        if path.startswith('/s/') and isinstance(hit.source_key(), tuple):
-            old = db.execute("""SELECT id,is_read FROM personal_wechat_articles WHERE owner=? AND source_key=?
-                AND target IN (?, '')""", (owner,json.dumps(path),hit.follow_account)).fetchone()
-            if old:
-                current = db.execute('SELECT id FROM personal_wechat_articles WHERE owner=? AND source_key=?',
-                                     (owner,key)).fetchone()
-                if current:
-                    db.execute("""UPDATE personal_wechat_articles SET is_read=max(is_read,?) WHERE id=?""",
-                               (old['is_read'],current['id']))
-                    db.execute("""INSERT INTO personal_wechat_ratings(article,rating,revision)
-                        SELECT ?,rating,revision FROM personal_wechat_ratings WHERE article=?
-                        ON CONFLICT(article) DO UPDATE SET rating=excluded.rating,revision=excluded.revision
-                        WHERE excluded.revision>personal_wechat_ratings.revision""",(current['id'],old['id']))
-                    if db.execute("SELECT 1 FROM personal_wechat_ratings WHERE article=?",(old['id'],)).fetchone():
-                        db.execute("UPDATE wechat_profiles SET revision=revision+1 WHERE owner=?",(owner,))
-                    db.execute("DELETE FROM personal_wechat_articles WHERE id=?",(old['id'],))
-                else:
-                    db.execute("UPDATE personal_wechat_articles SET source_key=? WHERE id=?",(key,old['id']))
+        if hit._article_key and urlsplit(hit.url).path.startswith('/s/') and hit.follow_account.startswith('biz:'):
+            if not reconcile_verified_short_link(db,owner,hit):
+                continue
         db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
             VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(owner,source_key) DO UPDATE SET target=excluded.target,
-            label=excluded.label,title=excluded.title,url=excluded.url,excerpt=excluded.excerpt""",
+            label=excluded.label,title=excluded.title,url=excluded.url,excerpt=excluded.excerpt
+            WHERE personal_wechat_articles.target=excluded.target
+            OR (personal_wechat_articles.target='' AND substr(excluded.source_key,1,1)='[')""",
             (owner,key,hit.follow_account,hit.publisher,hit.title,hit.url,hit.excerpt or '',int(time.time())))
 
     import_read_state(db, owner)

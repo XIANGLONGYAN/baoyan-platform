@@ -214,3 +214,50 @@ def test_delivery_and_article_read_state_survives_reopen_and_is_owner_scoped(tmp
         assert db.execute("SELECT is_read FROM wechat_inbox ORDER BY id").fetchall()==[(1,),(1,),(0,)]
     with TestClient(app()) as client:
         assert client.get('/wechat-articles',headers={'user':'bob'}).json()[0]['is_read']
+
+
+def test_reader_bound_short_upgrade_preserves_latest_rating_and_read(tmp_path):
+    import json
+    store=Store(tmp_path/'case.db')
+    target='biz:example01'
+    hit=WeChatHit(title='new',url='https://mp.weixin.qq.com/s/new?scene=1',
+                  read_status='readable',bucket='selected',publisher='Example',follow_account=target)
+    identity=('example01','31','2')
+    short,canonical=json.dumps('/s/new'),json.dumps(identity)
+    with store.database() as db:
+        for owner in ('alice','bob'):
+            prefs.remember_articles(db,owner,[hit])
+        old_id=db.execute("SELECT id FROM personal_wechat_articles WHERE owner='alice'").fetchone()[0]
+        # A canonical row may already exist for the same verified article.
+        saved=db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+            VALUES(?,?,?,?,?,?,?,1) RETURNING id""",('alice',canonical,target,'Example','new',hit.url,'')).fetchone()[0]
+        db.execute('CREATE TABLE IF NOT EXISTS wechat_inbox(id INTEGER PRIMARY KEY,owner,source_key,label,title,url,excerpt,found,is_read,UNIQUE(owner,source_key))')
+        db.execute("INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found,is_read) VALUES(?,?,?,?,?,?,1,0)",
+                   ('alice',canonical,'Example','title',hit.url,''))
+    assert prefs.rate(store,'alice',saved,'less')
+    assert prefs.rate(store,'alice',old_id,'helpful')
+    with store.database() as db:
+        assert prefs.mark_read(db,'alice',old_id)
+        hit._article_key=identity
+        for bad in (hit.model_copy(update={'follow_account':'biz:example02'}),
+                    hit.model_copy(update={'url':'https://mp.weixin.qq.com/s/new?__biz=example02'}),
+                    hit.model_copy(update={'read_status':'verification_required'})):
+            assert not prefs.reconcile_verified_short_link(db,'alice',bad)
+        missing=hit.model_copy()
+        missing._article_key=None
+        assert not prefs.reconcile_verified_short_link(db,'alice',missing)
+        for bad in (('example02','31','2'),('example01','nan','2'),('example01','31','')):
+            invalid=hit.model_copy()
+            invalid._article_key=bad
+            assert not prefs.reconcile_verified_short_link(db,'alice',invalid)
+        db.execute("UPDATE personal_wechat_articles SET url=? WHERE id=?",('https://mp.weixin.qq.com/s/clone',old_id))
+        prefs.reconcile_verified_short_link(db,'alice',hit)
+        assert db.execute("SELECT source_key FROM personal_wechat_articles WHERE id=?",(old_id,)).fetchone()[0]==short
+        db.execute("UPDATE personal_wechat_articles SET url=? WHERE id=?",('https://mp.weixin.qq.com/s/new',old_id))
+        prefs.remember_articles(db,'alice',[hit])
+        prefs.remember_articles(db,'alice',[hit])
+    with Store(store.path).database() as db:
+        assert [tuple(r) for r in db.execute("""SELECT a.id,a.is_read,r.rating,r.revision FROM personal_wechat_articles a
+            JOIN personal_wechat_ratings r ON r.article=a.id WHERE a.owner='alice'""")]==[(saved,1,'helpful',2)]
+        assert db.execute("SELECT is_read FROM wechat_inbox WHERE owner='alice' AND source_key=?",(canonical,)).fetchone()[0]==1
+        assert tuple(db.execute("SELECT source_key,is_read FROM personal_wechat_articles WHERE owner='bob'").fetchone())==(short,0)
