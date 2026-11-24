@@ -64,7 +64,7 @@ class FrozenOrigin(Input):
     session_id: UUID
     question_number: int
     session_created_at: str
-    profile_revision: int
+    profile_revision: int | None
     material: dict | None
     round: dict
 

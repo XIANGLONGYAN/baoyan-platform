@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, model_validator
 
-from .schemas import Start, Session, SessionSummary
+from .schemas import Round, Start, Session, SessionSummary
 from .question_bank import QuestionBank
 from .store import Conflict
 
@@ -76,7 +76,7 @@ def create_router(store, profiles, materials, owner_dependency, queued):
                     raise HTTPException(404, detail={'code': 'INTERVIEW_NOT_FOUND'})
                 source = parent.get('preparation') or {}
                 question_source = (source.get('question') or (source.get('parent') or {}).get('question_source')) if payload.previous_question_number == 1 else None
-                preparation['parent'] = {'session_id': parent['id'], 'question_number': payload.previous_question_number, 'round': round, 'question_source': question_source}
+                preparation['parent'] = {'session_id': parent['id'], 'question_number': payload.previous_question_number, 'round': Round.model_validate(round).model_dump(mode='json') if round else None, 'question_source': question_source}
                 if payload.review_step_index is not None:
                     steps = (parent.get('report') or {}).get('next_steps', [])
                     if payload.review_step_index >= len(steps):
