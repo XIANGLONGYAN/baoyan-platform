@@ -6,6 +6,8 @@ export type Editing = {
   save: (apply: (profile: Profile) => void, displayName?: string) => void;
   fail: (message: string) => void;
   cancel: () => void;
+  /** Marks the open form as changed, so leaving the page asks first. */
+  touch: () => void;
   saving: boolean;
   error: string;
   /** First save ever: no confirmed profile carries the consent yet. */
@@ -16,14 +18,16 @@ export type Editing = {
 
 export function EditForm({ ctx, onSubmit, children, className = '' }: { ctx: Editing; onSubmit: () => void; children: ReactNode; className?: string }) {
   const submit = (event: FormEvent) => { event.preventDefault(); onSubmit(); };
-  return <form className={`pb-form ${className}`} onSubmit={submit}>
+  // Inputs bubble change; add/remove buttons count as edits too (not 取消).
+  return <form className={`pb-form ${className}`} onSubmit={submit} onChange={ctx.touch}
+    onClickCapture={event => { if ((event.target as Element).closest('button[type="button"]:not([data-cancel])')) ctx.touch(); }}>
     <div className="pb-form-grid">{children}</div>
     {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
       <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
     {ctx.error && <p className="pb-error" role="alert">{ctx.error}</p>}
     <div className="form-actions">
       <button className="button button--primary" type="submit" disabled={ctx.saving}>{ctx.saving ? '正在保存…' : '保存'}</button>
-      <button className="button button--secondary" type="button" disabled={ctx.saving} onClick={ctx.cancel}>取消</button>
+      <button className="button button--secondary" type="button" data-cancel disabled={ctx.saving} onClick={ctx.cancel}>取消</button>
     </div>
   </form>;
 }
@@ -110,6 +114,8 @@ export function ScoresEditor({ profile, ctx }: { profile: Profile; ctx: Editing 
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
   const submit = () => {
     const { grade, scale, rank, cohort } = draft;
+    if (grade.trim() && !(Number.isFinite(Number(grade)) && Number(grade) >= 0)) return ctx.fail('成绩要填数字。');
+    if ([rank, cohort].some(v => v.trim() && !(Number.isInteger(Number(v)) && Number(v) >= 1))) return ctx.fail('排名和总人数要填正整数。');
     if (!!rank.trim() !== !!cohort.trim()) return ctx.fail('排名与总人数要一起填写。');
     if (rank.trim() && Number(rank) > Number(cohort)) return ctx.fail('排名不能大于总人数。');
     if (!!grade.trim() !== !!scale.trim()) return ctx.fail('成绩与计分制要一起填写。');
