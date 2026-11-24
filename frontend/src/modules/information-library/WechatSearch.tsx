@@ -81,9 +81,9 @@ export default function WechatSearch() {
         onChange={e=>setAccountQuery(e.target.value)}/></label>
         <ul>{accounts.filter(a=>(a.label+a.id).toLowerCase().includes(accountQuery.toLowerCase())).map(a=>
           <li key={a.id}>{a.label} {matchesSchool(a.label) && <small>已关注院校</small>} <button type="button" disabled={update.isPending} onClick={()=>update.mutate({account:a.id})}>关注</button></li>)}</ul></div>}
-      <p>系统保存首次核验到的公开文章，完成后停止检查。</p>
+      <p>按发布者 ID 关注的账号在首次核验成功后停止检查，校园名单中的账号每天检查。</p>
       <ul>{follows.data?.follows.filter(f=>f.platform==='wechat').map(f=><li key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}>
-        <strong>{f.label}</strong> · {followStatus(f).label} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}
+        <strong>{f.label}</strong> · {f.enabled && !f.baseline_only ? '已启用每日检查' : followStatus(f).label} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}
         {f.error && <span> · 最近检查受阻（{f.error}）</span>}
         {!f.baseline_ready && <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!f.enabled})}>{followStatus(f).action}</button>}
         <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>

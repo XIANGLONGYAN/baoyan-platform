@@ -19,6 +19,9 @@ MAX_FOLLOWS = 5
 ACTIVE_SCOPE = "NOT (platform='wechat' AND target LIKE 'discovery:%')"
 
 
+PUBLISHER_BASELINE = "(platform='wechat' AND json_type(criteria,'$.publisher_id')='text')"
+
+
 class Store:
     def __init__(self, path: Path):
         self.path = path
@@ -49,9 +52,10 @@ class Store:
                 follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, verified_key TEXT NOT NULL)""")
             columns = {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}
             # Only a marker backed by evidence from its own follow proves a completed baseline.
-            invalid = """SELECT b.follow_id FROM wechat_baselines b WHERE b.verified_key IS NULL
+            invalid = f"""SELECT b.follow_id FROM wechat_baselines b JOIN follows ON follows.id=b.follow_id
+                WHERE {ACTIVE_SCOPE} AND (NOT COALESCE({PUBLISHER_BASELINE},0) OR b.verified_key IS NULL
                 OR b.verified_key='' OR NOT EXISTS (SELECT 1 FROM follow_evidence e
-                    WHERE e.follow_id=b.follow_id AND e.source_key=b.verified_key)"""
+                    WHERE e.follow_id=b.follow_id AND e.source_key=b.verified_key))"""
             if 'verified_key' not in columns or db.execute(invalid + ' LIMIT 1').fetchone():
                 db.execute('BEGIN IMMEDIATE')
                 if 'verified_key' not in {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}:
@@ -66,7 +70,7 @@ class Store:
         with self.database() as db:
             follows = db.execute(f"""SELECT id,platform,label,enabled,
                 CASE WHEN b.follow_id IS NULL THEN due END AS due,last_checked,error,
-                b.follow_id IS NOT NULL AS baseline_ready
+                COALESCE({PUBLISHER_BASELINE},0) AS baseline_only, b.follow_id IS NOT NULL AS baseline_ready
                 FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
                 dict(row, updates_available=not row['baseline_ready'], evidence=[dict(item) for item in db.execute(
@@ -138,9 +142,10 @@ class Store:
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             is_wechat = follow['platform'] == 'wechat'
-            if is_wechat and not error and not evidence:
+            one_check = is_wechat and bool(follow.get('criteria', {}).get('publisher_id'))
+            if one_check and not error and not evidence:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'
-            completed = is_wechat and bool(evidence) and not error
+            completed = one_check and bool(evidence) and not error
             changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                 last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}
                 AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)""",
@@ -148,7 +153,7 @@ class Store:
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return
-            if follow['platform'] == 'wechat':
+            if one_check:
                 for key, _, url, _ in evidence:
                     path = urlsplit(url).path
                     if key.startswith('[') and path.startswith('/s/'):

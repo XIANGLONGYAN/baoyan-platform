@@ -300,6 +300,8 @@ export interface components {
         };
         /** Follow */
         Follow: {
+            /** Baseline Only */
+            baseline_only: boolean;
             /** Baseline Ready */
             baseline_ready: boolean;
             /** Due */

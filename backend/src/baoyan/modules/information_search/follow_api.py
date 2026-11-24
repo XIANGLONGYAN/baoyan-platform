@@ -45,6 +45,7 @@ class Evidence(BaseModel):
 
 
 class Follow(BaseModel):
+    baseline_only: bool
     baseline_ready: bool
     updates_available: bool
     id: str

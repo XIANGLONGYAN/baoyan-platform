@@ -6,7 +6,7 @@ import sqlite3
 import time
 
 from baoyan.accounts import can_run_background_job
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat
+from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, article_key, search_wechat
 from baoyan.web_sources import WebError
 from .api import Mentor, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
@@ -55,10 +55,11 @@ async def collect(follow, *, task_store, xhs_enabled):
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
         result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
-        evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
+        evidence = [(json.dumps(article_key(hit.url)), hit.title, hit.url, hit.excerpt or '')
                     for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
-        return evidence, wechat_check_error(result.items)
+        return evidence, ('VERIFICATION_REQUIRED' if any(
+            hit.read_status == 'verification_required' for hit in result.items) else None)
 
     if not xhs_enabled:
         raise WebError('XHS_COLLECTION_DISABLED')
