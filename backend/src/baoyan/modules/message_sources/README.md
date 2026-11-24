@@ -54,3 +54,5 @@
 暂停时隐藏该群历史并停止接收，恢复后继续使用原关键词。解绑撤销权限并取消该群关键词。签名退群事件立即撤销该群各账号绑定及挑战，清除订阅并隐藏历史；重新加群事件也需要重新绑定。试点群由绑定管理，旧 `BAOYAN_QQ_GROUPS` 仍适用未纳入试点且未退群的旧群。已经通过管理员签名绑定或收到退群事件的群永久停止通过旧环境变量授予访问，重新接入需走试点绑定。
 
 上线验收使用获准群，分别观察腾讯挑战、真实管理员绑定、本人测试时间、群 @ 通知入箱、匿名或其他账号隔离和退群撤销。合成回调专项与真实腾讯沙箱验收分别记录。 [群 @ 回调](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html) · [加群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_add_robot.html) · [离群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_del_robot.html) · [成员详情权限](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)
+
+一次性检索以公开原文的发布者元数据核对来源。使用平台正文外的账号、消息编号、篇序核对同一原文，有完整一致身份时合并不同的原文链接。验证受阻的候选保留已发现的原链和待核状态。一次检索不会建立公众号关注或写入推送收件箱。
