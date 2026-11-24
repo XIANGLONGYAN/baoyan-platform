@@ -86,7 +86,7 @@ export default function InterviewPage() {
     const step = Number(params.get('step')); setTarget(params.has('step') ? parent.data.report?.next_steps[step] || '' : '围绕原题再次练习，说明本人依据、方法与局限。'); } }, [parent.data?.id, params.get('step'), params.get('round')]);
   const practice = (round: api.Round) => { setParams({ from: record!.id, round: String(round.number) }); window.scrollTo({ top: 0, behavior: 'instant' }); };
   const clearSelection = () => { setParams(selected ? { session: selected } : {}); };
-  if (params.get('view') === 'preparation') return <div className="interview-page"><InterviewTabs preparation /><div className="page-head"><div><h1>题库与专项练习<span className="sub">整理常见题和答案要点，选题开始练习。</span></h1></div></div><QuestionBank /></div>;
+  if (params.get('view') === 'preparation') return <div className="interview-page"><InterviewTabs preparation /><QuestionBank /></div>;
   return <div className="interview-page"><InterviewTabs />{!selected ? <div className="page-narrow"><div className="page-head"><div><h1>模拟面试<span className="sub">按你的画像出题，逐题追问，结束后给复盘。</span></h1></div></div><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
     {(seedId || parentId) && <div className="interview-selection"><strong>{seedId ? '选题练习' : '关联重练'}</strong>{seed.isPending && seedId || parent.isPending && parentId ? <p role="status">正在读取练习依据…</p> : null}{seed.isError || parent.isError ? <p role="alert">练习依据读取失败，请取消选择后重试。</p> : null}{seed.data && <p>{seed.data.prompt}</p>}{parent.data && <p>原练习：{formatDate(parent.data.created_at)}{params.has('round') ? ` · 第${params.get('round')}题` : ' · 复盘项'}</p>}<button className="text-link" type="button" onClick={clearSelection}>取消选择</button></div>}
     <div className="interview-fields">
