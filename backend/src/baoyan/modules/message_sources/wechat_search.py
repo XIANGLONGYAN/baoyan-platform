@@ -32,6 +32,13 @@ class WeChatHit(BaseModel):
     excerpt: str | None = None
     _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
 
+    _publisher_id: str = PrivateAttr(default='')
+    _publisher_alias: str = PrivateAttr(default='')
+
+    @property
+    def verified_publisher_id(self):
+        return self._publisher_id
+
     def source_key(self):
         return self._article_key or article_key(self.url)
 
@@ -127,6 +134,8 @@ async def search_wechat(query, *, campus_alias=None):
         by_alias = UNIVERSITY_WECHAT_IDS.get(alias)
         conflicting = (by_id and by_alias and by_id != by_alias) or ((by_id or by_alias) and publisher in selected)
         if not conflicting:
+            hit._publisher_id = publisher
+            hit._publisher_alias = alias
             hit.evidence_url = by_alias or by_id
             if by_alias:
                 hit.follow_account = alias
