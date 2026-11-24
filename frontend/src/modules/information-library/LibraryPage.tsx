@@ -1,5 +1,7 @@
+import { SearchForm } from '../information-search/UnifiedSearchPage';
 import CandidateClue, { verifiedXhsTitleWarning } from '../xiaohongshu/CandidateClue';
 import { completedEvent } from './articleReader';
+import ExperienceRecommendations from './ExperienceRecommendations';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -185,6 +187,34 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
 }
 
 export default function LibraryPage() {
+  const [params] = useSearchParams();
+  const saved = ['item', 'summary', 'folder', 'scope', 'q', 'kind', 'tag', 'archived', 'offset']
+    .some(key => params.has(key));
+  return <section className="information-page">
+      <header className="information-header">
+        <div>
+          <h1>收藏与笔记</h1>
+        </div>
+        <div className="information-actions">
+          <Link to="/research/messages">关注与消息</Link>
+          <Link className="button button--secondary" to="/research">
+            返回信息搜集
+          </Link>
+        </div>
+      </header>
+    <nav className="information-tabs library-view-tabs" aria-label="收藏与笔记栏目">
+      <Link to="/research/library" aria-current={!saved ? 'page' : undefined}>发现经验</Link>
+      <Link to="?scope=library" aria-current={saved ? 'page' : undefined}>我的收藏</Link>
+    </nav>
+    {saved ? <SavedLibrary /> : <>
+      <SearchForm key={params.toString()} params={new URLSearchParams()} experience
+        initialQuery={(params.get('topic') || '').slice(0, 1000)} />
+      <ExperienceRecommendations folderId={params.get('experienceFolder')} />
+    </>}
+  </section>;
+}
+
+function SavedLibrary() {
   const [action, setAction] = useState<"folder" | "link" | null>(null);
   const [params, setParams] = useSearchParams();
   const [picked, setPicked] = useState<Picked[]>(() => {
@@ -226,6 +256,7 @@ export default function LibraryPage() {
     if (rawKind === null || kind) return;
     const next = new URLSearchParams(params);
     next.delete('kind');
+    if (!next.size) next.set('scope', 'library');
     setParams(next, { replace: true });
   }, [kind, params, rawKind, setParams]);
   const tag = (params.get('tag') || '').slice(0, 40);
@@ -270,6 +301,7 @@ export default function LibraryPage() {
     next.delete('offset');
     for (const [k, v] of Object.entries(change))
       v ? next.set(k, v) : next.delete(k);
+    if (!next.size) next.set('scope', 'library');
     setParams(next);
   };
   const submit = (e: FormEvent) => {
@@ -278,18 +310,6 @@ export default function LibraryPage() {
   };
   return (
     <section className="information-page">
-      <header className="information-header">
-        <div>
-          <h1>收藏与笔记</h1>
-          <p>收藏正文、标签与笔记仅当前账号可见。搜索旧调研无需再次采集。</p>
-        </div>
-        <div className="information-actions">
-          <Link to="/research/messages">关注与消息</Link>
-          <Link className="button button--secondary" to="/research">
-            返回信息搜集
-          </Link>
-        </div>
-      </header>
       <div className="information-tabs" role="group" aria-label="资料范围">
         <button
           type="button"
@@ -297,7 +317,7 @@ export default function LibraryPage() {
           onClick={() => update({ scope: '', item: '' })}
         >
           <Bookmark size={16} aria-hidden="true" />
-          我的收藏
+          收藏资料
         </button>
         <button
           type="button"

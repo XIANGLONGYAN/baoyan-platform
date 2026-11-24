@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 import json
 import datetime
 import ssl
@@ -72,6 +72,9 @@ def run():
                         "url": state["url"],
                     }
                 elif path == "/web-api/information-library/items":
+                    if state["item_id"] != ITEM:
+                        response = api.get(path + "?" + urlsplit(url).query)
+                        return route.fulfill(status=response.status_code, content_type="application/json", body=response.text)
                     value = {"items": [], "total": 0, "tags": []}
                 elif path.endswith(("/folders", "/summaries", "/xhs/tasks")):
                     value = []
@@ -280,19 +283,25 @@ def run():
         ]:
             # Each exact saved article needs an independent body row.
             source_url = WECHAT_SECOND if truncated else WECHAT
-            entry = library.capture("first", link_data(LinkInput(url=source_url)))
+            label = "筛选补读实验 " + variant
+            entry = library.capture("first", link_data(LinkInput(url=source_url, title=label)))
             item_id = str(entry.id)
             state.update(url=source_url, variant=variant, item_id=item_id)
             workbench = ctx.new_page()
             with workbench.expect_response(
                 lambda r: r.url.endswith(f"/items/{item_id}/body") and r.request.method == "PATCH"
             ) as capture:
-                workbench.goto(SITE + "/research/library?item=" + item_id)
+                workbench.goto(SITE + "/research/library?scope=library&kind=wechat&q=" +
+                               quote(label.split()[0]) + "&item=" + item_id)
             saved = capture.value
             assert saved.status == 200, saved.text()
             assert saved.json()["snapshot"]["text"] == expected
             assert saved.json()["snapshot"]["text_truncated"] is truncated
             assert library.get("first", entry.id).snapshot.text == expected
+            workbench.reload()
+            assert workbench.get_by_label("来源", exact=True).input_value() == "wechat"
+            workbench.get_by_role("link", name=label, exact=True).wait_for(timeout=12000)
+            assert workbench.locator(".information-source").text_content() == expected
             workbench.close()
             print(f"{variant}: extension -> built workbench -> library PATCH -> SQLite reopened.")
         entry = library.capture("first", link_data(LinkInput(url=COLUMN)))
