@@ -81,7 +81,7 @@ const featureGroups = [
     items: [
       {
         path: "/research",
-        title: "信息搜集",
+        title: "经验搜集",
         description: "搜索保研公告、经验与导师线索，保留出处。",
         icon: FileSearch,
         help: "输入问题后按主题选择来源。从导师报告进入时，搜索限定在所选名单。",
@@ -169,7 +169,7 @@ export const featureSections = [
     { path: "/mentor-intents", title: "意向导师" },
   ],
   [
-    { path: "/research", title: "搜索资料" },
+    { path: "/research", title: "经验搜集" },
     { path: "/research/library", title: "收藏与笔记" },
     { path: "/research/messages", title: "关注与消息" },
     { path: "/notices", title: "官方公告" },

@@ -166,9 +166,6 @@ function PreferenceEditor({ initial }: { initial: api.Preference }) {
   return (
     <section className="application-progress-panel">
       <h2>优先级与选择理由</h2>
-      <p className="application-muted">
-        单独保存，可在左侧按优先级或自定顺序查看项目。
-      </p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -322,9 +319,6 @@ export function TasksPanel({ projectId }: { projectId?: string }) {
           添加待办
         </button>
       </div>
-      <p className="application-muted">
-        任务可独立保存，也可关联申请。有日期的任务会显示在申请日历；原日历标记继续保留。
-      </p>
       <div className="application-inline">
         <label>
           任务状态
@@ -580,7 +574,7 @@ export function TasksPanel({ projectId }: { projectId?: string }) {
           </ul>
           {!list.data.total && (
             <p className="application-muted">
-              当前范围没有任务，可添加一条待办。
+              暂无任务。
             </p>
           )}
           <Pager offset={offset} total={list.data.total} move={setOffset} />
@@ -641,9 +635,6 @@ export function EventsPanel({ record }: { record: api.Project }) {
   return (
     <section className="application-progress-panel">
       <h2>联系依据与阶段结果</h2>
-      <p className="application-muted">
-        按本人确认或指定外部记录保存。入营、优营、导师回复与正式录取分别记录；保存这里不会自动修改申请阶段或Offer。
-      </p>
       <div className="application-inline">
         <button
           className="button button--secondary"
@@ -901,7 +892,7 @@ export function EventsPanel({ record }: { record: api.Project }) {
           </ul>
           {!list.data.total && (
             <p className="application-muted">
-              暂无依据记录；原有联系记录仍保存在项目编辑页。
+              暂无记录。
             </p>
           )}
           <Pager offset={offset} total={list.data.total} move={setOffset} />
@@ -926,9 +917,6 @@ export function PersonalExport() {
   return (
     <details className="application-personal-export">
       <summary>导出我的申请数据</summary>
-      <p className="application-muted">
-        导出当前申请（含归档）、排序与理由、任务、依据及日历标记。材料仅含引用，不含正文、附件或全部历史版本。文件含个人记录，请妥善保存。
-      </p>
       <button
         className="button button--secondary"
         disabled={query.isPending}
