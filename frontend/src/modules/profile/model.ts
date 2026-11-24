@@ -87,7 +87,7 @@ export function timeline(experience: Section): { year: string; entries: Timeline
   });
   rows(experience.independent_outcomes).forEach((o, index) => {
     const date = str(o.date) || str(o.period);
-    entries.push({ key: `o${index}`, year: yearOf(date), kind: str(o.type) || '成果', when: '', title: str(o.name) || '未命名成果',
+    entries.push({ key: `o${index}`, year: yearOf(date), kind: str(o.type) || '成果', when: date, title: str(o.name) || '未命名成果',
       detail: [str(o.award) || str(o.level), str(o.status), str(o.authorship), str(o.venue)].filter(Boolean).join(' · ') || str(o.contribution), outcomes: [], current: false });
   });
   const years = [...new Set(entries.map(e => e.year))].sort((a, b) => (b || '0').localeCompare(a || '0'));

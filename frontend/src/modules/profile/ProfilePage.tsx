@@ -20,7 +20,8 @@ const tiles: { key: SectionKey; title: string; className: string; resume?: FillS
   { key: 'interests', title: '研究兴趣', className: 't-interests' },
   { key: 'goals', title: '目标与偏好', className: 't-goals' },
 ];
-const day = new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
+const dayParts = new Intl.DateTimeFormat('en-US', { month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
+const day = (value: string) => { const parts = Object.fromEntries(dayParts.formatToParts(new Date(value)).map(p => [p.type, p.value])); return `${parts.month}月${parts.day}日`; };
 
 function saveError(error: unknown) {
   if (error instanceof ApiError) {
@@ -169,7 +170,7 @@ export default function ProfilePage() {
       {!resume.isError && <div className="pb-resume">
         <span className="pb-resume-icon"><FileText size={20} aria-hidden="true" /></span>
         <span className="pb-resume-text">{resume.data
-          ? <><strong>{resume.data.filename}</strong><span>{day.format(new Date(resume.data.created_at))}上传</span></>
+          ? <><strong>{resume.data.filename}</strong><span>{day(resume.data.created_at)}上传</span></>
           : <><strong>简历</strong><span>{resume.isPending ? '正在读取…' : '未上传'}</span></>}</span>
         <button className="text-button" type="button" disabled={uploading || resume.isPending} onClick={() => chooseFile(null)}>{uploading ? '正在上传…' : resume.data ? '替换' : '上传'}</button>
       </div>}

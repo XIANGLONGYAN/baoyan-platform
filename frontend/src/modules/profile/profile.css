@@ -7,7 +7,8 @@
 
 /* ---------- identity ---------- */
 .pb-head { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap; padding-top: 8px; margin-bottom: 40px; }
-.pb-id { display: flex; align-items: center; gap: 28px; min-width: 0; }
+/* The identity block shrinks (its line wraps) so the resume chip stays on the right, as in the mockup. */
+.pb-id { display: flex; align-items: center; gap: 28px; flex: 1 1 480px; min-width: 0; }
 .pb-avatar { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--ink); color: var(--gray-0); font-size: 44px; font-weight: 600; flex-shrink: 0; }
 .pb-id h1 { margin: 0; font-size: 40px; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; min-width: 0; overflow-wrap: anywhere; }
 .pb-id h1 .sub { display: block; margin-top: 2px; color: var(--gray-400); font-weight: 500; }
@@ -97,7 +98,7 @@
 .pb-field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .pb-field.wide { grid-column: 1 / -1; }
 .pb-field > label, .pb-field > legend { display: block; margin-bottom: 6px; padding: 0; font-size: 14px; font-weight: 500; color: var(--ink-2); }
-.pb-field input:not([type="checkbox"]), .pb-field select, .pb-field textarea { width: 100%; }
+.pb-field > input, .pb-field > select, .pb-field > textarea { width: 100%; }
 .pb-field textarea { resize: vertical; }
 .pb-checks > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .pb-check { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--gray-300); border-radius: 999px; font-size: 14px; line-height: 1.4; cursor: pointer; }
@@ -144,8 +145,8 @@
   .t-basic, .t-scores, .t-exp, .t-interests, .t-goals { grid-column: span 12; grid-row: auto; }
 }
 @media (max-width: 560px) {
-  .pb-head { flex-direction: column; align-items: stretch; padding-top: 0; margin-bottom: 28px; gap: 20px; }
-  .pb-id { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pb-head { flex-direction: column; flex-wrap: nowrap; align-items: stretch; padding-top: 0; margin-bottom: 28px; gap: 20px; }
+  .pb-id { flex: none; flex-direction: column; align-items: flex-start; gap: 16px; }
   .pb-avatar { width: 64px; height: 64px; font-size: 28px; }
   .pb-id h1 { font-size: 28px; }
   .pb-resume { padding-right: 16px; }
