@@ -246,6 +246,7 @@ export function FolderTools({
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });
+  const currentFolder = folders.data?.find(item => item.id === folder);
   const notes = useQuery({
     queryKey: [...api.key, 'folder-notes', folder],
     enabled: !!folder && folder !== 'unfiled',
@@ -270,6 +271,10 @@ export function FolderTools({
         <button type="button" className="button" onClick={() => setAction('folder')}>
           <FolderPlus size={18} aria-hidden="true" />新建文件夹
         </button>
+        {currentFolder && <Link className="button" to={'?' + new URLSearchParams({
+          topic: currentFolder.name + ' 近期申请经验与面试分享',
+          experienceFolder: currentFolder.id,
+        })}>找更多相关经验</Link>}
         <button type="button" className="button button--primary library-link-action" onClick={() => setAction('link')}>
           <Link2 size={18} aria-hidden="true" />粘贴链接
         </button>
