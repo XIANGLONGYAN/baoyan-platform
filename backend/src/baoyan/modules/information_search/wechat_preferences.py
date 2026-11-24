@@ -89,6 +89,28 @@ def initialize(db):
     db.execute("INSERT OR IGNORE INTO personal_wechat_migrations VALUES('inbox-v1')")
 
 
+def delivery_inbox_exists(db):
+    return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wechat_inbox'").fetchone() is not None
+
+
+def import_read_state(db, owner):
+    if delivery_inbox_exists(db):
+        db.execute("""UPDATE personal_wechat_articles AS a SET is_read=1
+            WHERE a.owner=? AND a.is_read=0 AND EXISTS (
+                SELECT 1 FROM wechat_inbox i WHERE i.owner=a.owner AND i.source_key=a.source_key AND i.is_read=1
+            )""", (owner,))
+
+
+def mark_read(db, owner, identifier):
+    row = db.execute("""UPDATE personal_wechat_articles SET is_read=1
+        WHERE owner=? AND id=? RETURNING source_key""", (owner,identifier)).fetchone()
+    if row is None:
+        return False
+    if delivery_inbox_exists(db):
+        db.execute("UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0", (owner,row[0]))
+    return True
+
+
 def remember_articles(db, owner, hits):
     for hit in hits:
         if hit.read_status != 'readable' or hit.bucket == 'unverified' or not hit.follow_account or not candidate_url(hit.url):
@@ -117,6 +139,8 @@ def remember_articles(db, owner, hits):
             VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(owner,source_key) DO UPDATE SET target=excluded.target,
             label=excluded.label,title=excluded.title,url=excluded.url,excerpt=excluded.excerpt""",
             (owner,key,hit.follow_account,hit.publisher,hit.title,hit.url,hit.excerpt or '',int(time.time())))
+
+    import_read_state(db, owner)
 
 
 def rate(store, owner, identifier, rating):

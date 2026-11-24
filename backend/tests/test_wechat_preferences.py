@@ -182,3 +182,35 @@ def test_fresh_install_only_records_server_verified_articles(tmp_path):
         prefs.remember_articles(db,'one',[hit,hit])
         assert [tuple(r) for r in db.execute("""SELECT a.id,r.rating FROM personal_wechat_articles a
                     JOIN personal_wechat_ratings r ON a.id=r.article""")] == [(article,'helpful')]
+
+
+def test_delivery_and_article_read_state_survives_reopen_and_is_owner_scoped(tmp_path):
+    path = tmp_path/'shared.db'
+    hit = WeChatHit(title='verified',url='https://mp.weixin.qq.com/s/sample',bucket='selected',
+                    read_status='readable',follow_account='biz:example01',publisher='example')
+    hit._article_key=('example01','35','1')
+    import json
+    key = json.dumps(hit.source_key())
+    # Delivery was installed first. Its row IDs are independent from article IDs.
+    with sqlite3.connect(path) as db:
+        db.execute("""CREATE TABLE wechat_inbox(id INTEGER PRIMARY KEY,owner TEXT,source_key TEXT,label TEXT,
+            title TEXT,url TEXT,excerpt TEXT,found INTEGER,is_read INTEGER,UNIQUE(owner,source_key))""")
+        db.executemany("INSERT INTO wechat_inbox(id,owner,source_key,is_read) VALUES(?,?,?,?)",
+                       [(51,'alice',key,1),(52,'bob',key,0),(53,'bob','another-key',0)])
+    def app():
+        result=FastAPI()
+        result.include_router(create_router(Store(path),None,lambda user=Header(...):user))
+        return result
+    with Store(path).database() as db:
+        for owner in ('alice','bob'):
+            prefs.remember_articles(db,owner,[hit])
+    with TestClient(app()) as client:
+        alice,=client.get('/wechat-articles',headers={'user':'alice'}).json()
+        bob,=client.get('/wechat-articles',headers={'user':'bob'}).json()
+        assert alice['is_read'] and not bob['is_read']
+        assert client.post(f"/wechat-articles/{bob['id']}/read",headers={'user':'alice'}).status_code==404
+        assert client.post(f"/wechat-articles/{bob['id']}/read",headers={'user':'bob'}).status_code==204
+    with sqlite3.connect(path) as db:
+        assert db.execute("SELECT is_read FROM wechat_inbox ORDER BY id").fetchall()==[(1,),(1,),(0,)]
+    with TestClient(app()) as client:
+        assert client.get('/wechat-articles',headers={'user':'bob'}).json()[0]['is_read']

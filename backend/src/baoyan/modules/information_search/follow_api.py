@@ -128,14 +128,14 @@ def create_router(store, discoveries, owner_dependency):
                 AND f.target NOT LIKE 'discovery:%' AND NOT EXISTS (SELECT 1 FROM personal_wechat_articles a
                 WHERE a.owner=f.owner AND a.target=f.target AND substr(a.url,1,instr(a.url||'?','?')-1)=substr(e.url,1,instr(e.url||'?','?')-1)
                 AND e.url LIKE 'https://mp.weixin.qq.com/s/%')""",(owner,))
+            preferences.import_read_state(db, owner)
             return [dict(r) for r in db.execute("""SELECT a.*,r.rating FROM personal_wechat_articles a
                 LEFT JOIN personal_wechat_ratings r ON r.article=a.id WHERE owner=? ORDER BY found DESC,a.id DESC""",(owner,))]
 
     @router.post('/wechat-articles/{identifier}/read', status_code=204)
     def read(identifier: int, owner: str = Depends(owner_dependency)):
         with personal.database() as db:
-            if not db.execute('UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND id=?',
-                              (owner,identifier)).rowcount:
+            if not preferences.mark_read(db, owner, identifier):
                 raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
 
     @router.post('/wechat-suggestions/confirm', response_model=Created)
