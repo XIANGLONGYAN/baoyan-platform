@@ -102,9 +102,10 @@ test("我的资料 has three tabs and resume review stays routable without a tab
   assert.deepEqual(mine?.tabs, [
     { path: "/application-profile", title: "入门问卷" },
     { path: "/profile", title: "个人资料" },
-    { path: "/materials", title: "材料" },
+    { path: "/materials", title: "申请材料" },
   ]);
   assert.equal(locate("/profile")?.tab.title, "个人资料");
+  assert.deepEqual(areas.map((area) => area.title), ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]);
   assert.equal(locate("/resume-review"), undefined);
   assert.ok(!areas.some((area) => area.tabs.some((tab) => tab.path === "/resume-review")));
   for (const item of navigationGroups.flatMap((group) => group.items))
