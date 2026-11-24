@@ -76,7 +76,7 @@ def add_routes(router, store, profiles, owner_dependency):
             raise HTTPException(503, detail={'code': 'RENDER_BUSY'})
         try:
             pdf, pages, missing = render_pdf(payload.content, payload.template)
-            page = min(payload.page, pages)
+            page = max(1, min(payload.page, pages))
             image, width, height = page_image(pdf, page, payload.width)
         except ValueError as error:
             raise HTTPException(422, detail={'code': str(error) if str(error).startswith('RESUME_') else 'RENDER_FAILED'}) from None

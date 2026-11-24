@@ -139,6 +139,55 @@ def test_live_render_of_unsaved_content(web):
     assert client.post(BASE + '/resume/render', json=body, headers=HEADERS).status_code == 401
 
 
+EMPTY_CASES = [{}, {'sections': []}, {'basics': {'name': '　 ', 'extra_lines': [' ']}, 'sections': []}]
+
+
+@pytest.mark.parametrize('template', ['classic', 'modern'])
+def test_empty_content_previews_saves_and_exports_one_blank_page(web, template):
+    """Clearing everything in the editor is a normal state: one blank page everywhere, never 0 pages or a 500."""
+    import pypdfium2 as pdfium
+    from docx import Document
+    client, *_ = web
+    for data in EMPTY_CASES:
+        response = client.post(BASE + '/resume/render', json={'content': data, 'template': template, 'page': 2}, headers=HEADERS)
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result['page'] == 1 and result['page_count'] == 1 and result['missing_glyphs'] == []
+        assert base64.b64decode(result['image'].removeprefix('data:image/png;base64,')).startswith(PNG)
+    for data in EMPTY_CASES[:2]:
+        created = client.post(BASE + '/resume', json={'request_id': str(uuid4()), 'title': '空白简历', 'template': template,
+                              'content': data}, headers=HEADERS)
+        assert created.status_code == 201, created.text
+        record = created.json()
+        empty = {'basics': {'name': '', 'phone': '', 'email': '', 'intent': '', 'extra_lines': []}, 'sections': []}
+        assert record['content'] == empty and record['template'] == template and record['body'] == ''
+        read = client.get(f"{BASE}/documents/{record['id']}", headers=HEADERS).json()
+        assert read['content'] == empty and read['template'] == template and read == record
+        exported = client.get(f"{BASE}/documents/{record['id']}/export/pdf", headers=HEADERS)
+        assert exported.status_code == 200 and exported.content.startswith(b'%PDF-')
+        document = pdfium.PdfDocument(exported.content)
+        try:
+            assert len(document) == 1
+            bitmap = document[0].render(scale=0.5)
+            assert bitmap.to_pil().size[0] > 0
+            bitmap.close()
+        finally:
+            document.close()
+        assert len(PdfReader(BytesIO(exported.content)).pages) == 1
+        preview = client.get(f"{BASE}/documents/{record['id']}/preview?revision=1", headers=HEADERS)
+        assert preview.status_code == 200 and preview.json()['page_count'] == 1
+        word = client.get(f"{BASE}/documents/{record['id']}/export/docx", headers=HEADERS)
+        assert word.status_code == 200 and len(Document(BytesIO(word.content)).paragraphs) >= 1
+        assert not Document(BytesIO(word.content)).tables  # no header table or rule without header content
+        # Saving empty content over a filled resume and reading it back keeps it empty.
+        filled = create(client, template=template)
+        saved = client.put(f"{BASE}/resume/{filled['id']}", json={'expected_revision': 1, 'title': '清空', 'template': template,
+                           'content': data}, headers=HEADERS)
+        assert saved.status_code == 200 and saved.json()['content'] == empty
+        exported = client.get(f"{BASE}/documents/{filled['id']}/export/pdf?revision=2", headers=HEADERS)
+        assert exported.status_code == 200 and len(PdfReader(BytesIO(exported.content)).pages) == 1
+
+
 def test_render_limiter_window():
     limiter = Limiter(2, window=60)
     assert limiter.allow('a') and limiter.allow('a') and not limiter.allow('a') and limiter.allow('b')

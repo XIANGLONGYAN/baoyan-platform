@@ -6,7 +6,7 @@ from threading import Lock
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
-from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate
+from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Spacer
 from reportlab.platypus.doctemplate import LayoutError
 from reportlab.platypus.flowables import Flowable
 
@@ -231,7 +231,8 @@ def render_pdf(content: ResumeContent, template: str, *, title='', strict=False)
         content = ResumeContent.model_validate(_replace(content.model_dump(), set(missing)))
     top, side, bottom = (17 * mm, 19 * mm, 15 * mm) if template == 'classic' else (17 * mm, 17 * mm, 15 * mm)
     width = A4[0] - 2 * side
-    story = (_classic if template == 'classic' else _modern)(content, width)
+    # Empty content (the editor cleared everything) still gets one blank page; an empty story makes a 0-page PDF.
+    story = (_classic if template == 'classic' else _modern)(content, width) or [Spacer(width, 0)]
     output = BytesIO()
     with RENDER_LOCK:
         document = BaseDocTemplate(output, pagesize=A4, leftMargin=side, rightMargin=side, topMargin=top,
@@ -245,6 +246,8 @@ def render_pdf(content: ResumeContent, template: str, *, title='', strict=False)
         except LayoutError:
             raise ValueError('RESUME_LAYOUT_FAILED') from None
         pages = document.page
+    if pages < 1:
+        raise ValueError('RESUME_LAYOUT_FAILED')
     return output.getvalue(), pages, missing
 
 

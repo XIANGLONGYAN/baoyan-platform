@@ -92,7 +92,7 @@ def _classic(content: ResumeContent, w: Writer):
             if index:
                 w.run(paragraph, '  |  ', 9.5, color='888888')
             w.run(paragraph, item, 9.5, color='222222')
-    for line in b.extra_lines:
+    for line in (v for v in b.extra_lines if v):
         w.run(w.paragraph(14, align=WD_ALIGN_PARAGRAPH.CENTER), line, 9.5, color='222222')
     for number, section in enumerate(content.sections):
         heading = w.paragraph(18.75, 16 if number == 0 else 15, keep=True)
@@ -150,6 +150,14 @@ def _classic(content: ResumeContent, w: Writer):
 def _modern(content: ResumeContent, w: Writer):
     column = Mm(30)
     b = content.basics
+    extra, contact = [v for v in b.extra_lines if v], contact_items(b)
+    if b.name or extra or contact:
+        _modern_header(b, extra, contact, w)
+    for section in content.sections:
+        _modern_section(section, column, w)
+
+
+def _modern_header(b, extra, contact, w: Writer):
     table = w.document.add_table(rows=1, cols=2)
     table.autofit = False
     left, right = table.rows[0].cells
@@ -158,11 +166,11 @@ def _modern(content: ResumeContent, w: Writer):
     left.paragraphs[0].paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
     left.paragraphs[0].paragraph_format.line_spacing = Pt(34)
     w.run(left.paragraphs[0], b.name, 28, True, spacing=1.68)
-    for line in b.extra_lines:
+    for line in extra:
         w.run(w.paragraph(15, 3, container=left), line, 10.5, color='444444')
     right.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.BOTTOM
     first = True
-    for item in contact_items(b):
+    for item in contact:
         paragraph = right.paragraphs[0] if first else w.paragraph(15, container=right)
         paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         paragraph.paragraph_format.line_spacing_rule, paragraph.paragraph_format.line_spacing = WD_LINE_SPACING.EXACTLY, Pt(15)
@@ -185,56 +193,60 @@ def _modern(content: ResumeContent, w: Writer):
             element.set(qn('w:w'), str(value)), element.set(qn('w:type'), 'dxa')
             margins.append(element)
         cell._tc.get_or_add_tcPr().insert_element_before(margins, 'w:textDirection', 'w:tcFitText', 'w:vAlign', 'w:hideMark')
-    for section in content.sections:
-        heading = w.paragraph(15, 15, keep=True)
-        w.run(heading, section_title(section), 10.5, True, GREEN, spacing=0.84)
-        w.rule(heading, 'bottom', 0.5, 'BDBDBD', 2)
-        rows = section.kind in ROW_KINDS or section.kind == 'skills'
-        for index, entry in enumerate(e for e in section.entries if not is_empty(e)):
-            first = 6 + ((3 if rows else 8) if index else 0)
-            tabs = [(column, WD_TAB_ALIGNMENT.LEFT)]
-            parts = []
-            if section.kind in ROW_KINDS:
+
+
+def _modern_section(section, column, w: Writer):
+    heading = w.paragraph(15, 15, keep=True)
+    w.run(heading, section_title(section), 10.5, True, GREEN, spacing=0.84)
+    w.rule(heading, 'bottom', 0.5, 'BDBDBD', 2)
+    rows = section.kind in ROW_KINDS or section.kind == 'skills'
+    for index, entry in enumerate(e for e in section.entries if not is_empty(e)):
+        first = 6 + ((3 if rows else 8) if index else 0)
+        tabs = [(column, WD_TAB_ALIGNMENT.LEFT)]
+        parts = []
+        if section.kind in ROW_KINDS:
+            paragraph = w.paragraph(before=first, indent=column.pt, hanging=column.pt, tabs=tabs, keep=True)
+            w.run(paragraph, dates(entry), 9, color='555555')
+            w.run(paragraph, '\t' + _entry_text(entry))
+            parts.append(paragraph)
+            for text in [entry.meta] + [pair_text(p) for p in entry.pairs]:
+                if text:
+                    parts.append(w.paragraph(indent=column.pt, keep=True))
+                    w.run(parts[-1], text)
+        else:
+            if entry.title or entry.subtitle or dates(entry):
                 paragraph = w.paragraph(before=first, indent=column.pt, hanging=column.pt, tabs=tabs, keep=True)
                 w.run(paragraph, dates(entry), 9, color='555555')
-                w.run(paragraph, '\t' + _entry_text(entry))
+                w.run(paragraph, '\t')
+                if entry.title:
+                    w.run(paragraph, entry.title, 10.5, True)
+                if entry.subtitle:
+                    w.run(paragraph, ('　' if entry.title else '') + entry.subtitle, color='444444')
                 parts.append(paragraph)
-                for text in [entry.meta] + [pair_text(p) for p in entry.pairs]:
-                    if text:
-                        parts.append(w.paragraph(indent=column.pt, keep=True))
-                        w.run(parts[-1], text)
-            else:
-                if entry.title or entry.subtitle or dates(entry):
-                    paragraph = w.paragraph(before=first, indent=column.pt, hanging=column.pt, tabs=tabs, keep=True)
-                    w.run(paragraph, dates(entry), 9, color='555555')
-                    w.run(paragraph, '\t')
-                    if entry.title:
-                        w.run(paragraph, entry.title, 10.5, True)
-                    if entry.subtitle:
-                        w.run(paragraph, ('　' if entry.title else '') + entry.subtitle, color='444444')
-                    parts.append(paragraph)
-                if entry.meta:
+            if entry.meta:
+                parts.append(w.paragraph(before=0 if parts else first, indent=column.pt, keep=True))
+                w.run(parts[-1], entry.meta, color='222222')
+            for p in (q for q in entry.pairs if q.label or q.value):
+                if section.kind == 'skills':
+                    parts.append(w.paragraph(before=3 if parts else first, indent=column.pt, hanging=column.pt,
+                                             tabs=tabs, keep=True))
+                    w.run(parts[-1], p.label, 9.5, color='444444')
+                    w.run(parts[-1], '\t' + p.value)
+                else:
                     parts.append(w.paragraph(before=0 if parts else first, indent=column.pt, keep=True))
-                    w.run(parts[-1], entry.meta, color='222222')
-                for p in (q for q in entry.pairs if q.label or q.value):
-                    if section.kind == 'skills':
-                        parts.append(w.paragraph(before=3 if parts else first, indent=column.pt, hanging=column.pt,
-                                                 tabs=tabs, keep=True))
-                        w.run(parts[-1], p.label, 9.5, color='444444')
-                        w.run(parts[-1], '\t' + p.value)
-                    else:
-                        parts.append(w.paragraph(before=0 if parts else first, indent=column.pt, keep=True))
-                        w.run(parts[-1], pair_text(p))
-            for text in (t for t in entry.bullets if t):
-                parts.append(w.paragraph(before=1.5 if parts else first, indent=column.pt + 10, hanging=10,
-                                         tabs=[(Pt(column.pt + 10), WD_TAB_ALIGNMENT.LEFT)], keep=True))
-                w.run(parts[-1], '•\t', 7, color='777777')
-                w.run(parts[-1], text)
-            if parts:
-                parts[-1].paragraph_format.keep_with_next = False
+                    w.run(parts[-1], pair_text(p))
+        for text in (t for t in entry.bullets if t):
+            parts.append(w.paragraph(before=1.5 if parts else first, indent=column.pt + 10, hanging=10,
+                                     tabs=[(Pt(column.pt + 10), WD_TAB_ALIGNMENT.LEFT)], keep=True))
+            w.run(parts[-1], '•\t', 7, color='777777')
+            w.run(parts[-1], text)
+        if parts:
+            parts[-1].paragraph_format.keep_with_next = False
 
 
 def resume_docx(content: ResumeContent, template: str, *, title='', reviewed=False):
     writer = Writer((17, 19, 15, 19) if template == 'classic' else (17, 17, 15, 17))
     (_classic if template == 'classic' else _modern)(content, writer)
+    if not writer.document.paragraphs and not writer.document.tables:
+        writer.paragraph()  # empty content: one empty paragraph, like a new Word document
     return writer.save(title or content.basics.name or '简历', reviewed)
