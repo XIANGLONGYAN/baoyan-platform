@@ -1,5 +1,5 @@
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
@@ -145,8 +145,10 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   const [partial,setPartial] = useState<Result>({blocks:[]});
   const savedBySource = new Map(cached.filter(hit=>hit.saved_item_id).map(hit=>[sourceKey(hit.source),hit.saved_item_id]));
   const [covered,setCovered] = useState<Platform[]>([]);
+  const searchAttempt = useRef(0);
   const search = useMutation({
     mutationFn: async (body: Query) => {
+      searchAttempt.current += 1;
       setPartial({blocks:[]}); setCached([]); setProgress([]); setCovered([]);
       const plan = await request<components['schemas']['TopicPlan']>('/information-search/topic-plan',{
         method:'POST',body:JSON.stringify(body),
@@ -195,10 +197,12 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   });
   async function recover(id: string) {
     if (!search.variables) return;
+    const attempt = searchAttempt.current;
     const result = await request<Result>('/information-search/topic-recover', {
       method: 'POST',
       body: JSON.stringify({ ...search.variables, sources: ['xiaohongshu'], recovery_task_id: id }),
     });
+    if (attempt !== searchAttempt.current) return;
     setPartial(current => ({ blocks: current.blocks.map((old, index) => {
       const recovered = result.blocks[index];
       if (!recovered) return old;
