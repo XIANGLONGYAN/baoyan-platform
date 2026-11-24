@@ -10,6 +10,7 @@ import re
 import sqlite3
 from urllib.parse import unquote
 
+from fastapi.routing import iter_route_contexts
 from fastapi.testclient import TestClient
 import pytest
 
@@ -166,6 +167,58 @@ def test_two_users_cannot_list_read_cancel_each_others_tasks(web):
     assert store.get(first["id"]).status == "queued"
 
 
+def test_page_confirmed_for_one_account_cannot_act_for_the_next(web):
+    client, _, queued, _, account_dir, first = web
+    # Another tab signs in as a second account; this page still names the first one.
+    second = signup(client, account_dir, "second@example.com")
+    profile = client.get("/web-api/account/profile", headers=HEADERS).json()
+    stale = {**HEADERS, "X-Workspace-User": first["id"]}
+    refused = [
+        client.patch("/web-api/account/profile", headers=stale, json={"display_name": "旧页面", "bio": "旧页面的草稿"}),
+        client.post("/web-api/xhs/tasks", headers={**stale, "Idempotency-Key": "stale-page"}, json=COLLECT),
+        client.get("/web-api/xhs/tasks", headers=stale),
+        client.get("/web-api/account/profile",
+                   headers=[*HEADERS.items(), ("X-Workspace-User", second["id"]), ("X-Workspace-User", first["id"])]),
+    ]
+    for response in refused:
+        assert response.status_code == 409
+        assert response.json()["detail"]["code"] == "SESSION_CHANGED"
+    assert client.get("/web-api/account/profile", headers=HEADERS).json() == profile
+    assert client.get("/web-api/xhs/tasks", headers=HEADERS).json() == [] and queued == []
+    # The page can always learn who is signed in now.
+    assert client.get("/web-api/auth/me", headers=stale).json()["id"] == second["id"]
+
+    current = {**HEADERS, "X-Workspace-User": second["id"]}
+    saved = client.patch("/web-api/account/profile", headers=current, json={"bio": "第二个账号的简介"})
+    assert saved.status_code == 200 and saved.json()["bio"] == "第二个账号的简介"
+    task = client.post("/web-api/xhs/tasks", headers={**current, "Idempotency-Key": "current-page"}, json=COLLECT)
+    assert task.status_code == 202 and task.json()["owner_id"] == second["id"]
+    # Clients that do not name an account keep working as before.
+    assert client.patch("/web-api/account/profile", headers=HEADERS, json={"major": "合成专业"}).status_code == 200
+    assert [item["id"] for item in client.get("/web-api/xhs/tasks", headers=HEADERS).json()] == [task.json()["id"]]
+
+
+def test_every_signed_in_route_checks_the_expected_account(web):
+    client, *_ = web
+    accounts = client.app.state.accounts
+
+    def calls(dependant):
+        yield dependant.call
+        for child in dependant.dependencies:
+            yield from calls(child)
+
+    checked, unchecked = [], []
+    for context in iter_route_contexts(client.app.routes):
+        found = set(calls(context.route.dependant)) if hasattr(context.route, "dependant") else set()
+        if accounts.current_user in found:
+            checked.append(context.path)
+        elif accounts.session_user in found:
+            unchecked.append(context.path)
+    # Only /auth/me answers for whoever holds the cookie, so a tab can always learn its real identity.
+    assert unchecked == ["/web-api/auth/me"]
+    assert len(checked) > 100 and "/web-api/account/profile" in checked
+
+
 def test_legacy_internal_tasks_remain_private(web):
     client, store, *_ = web
     old, _ = store.create(ResearchRequest(**COLLECT), "internal")
@@ -223,7 +276,7 @@ def test_development_origin_is_explicitly_allowed_and_preflight_is_bounded(web):
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == headers["Origin"]
     preflight = {"Origin": headers["Origin"], "Access-Control-Request-Method": "POST",
-                 "Access-Control-Request-Headers": "content-type, x-workspace-client"}
+                 "Access-Control-Request-Headers": "content-type, x-workspace-client, x-workspace-user"}
     accepted = client.options("/web-api/xhs/tasks", headers=preflight)
     assert accepted.status_code == 204 and "*" not in str(accepted.headers)
     assert accepted.headers["access-control-allow-credentials"] == "true"
