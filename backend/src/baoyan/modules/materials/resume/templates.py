@@ -6,7 +6,8 @@ from threading import Lock
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
-from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate
+from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Spacer
+from reportlab.platypus.doctemplate import LayoutError
 from reportlab.platypus.flowables import Flowable
 
 from .layout import (BOLD, REGULAR, Block, Dot, SectionTitle, Side, Stack, Style, atoms, baseline, break_lines,
@@ -14,7 +15,6 @@ from .layout import (BOLD, REGULAR, Block, Dot, SectionTitle, Side, Stack, Style
 from .model import ROW_KINDS, ResumeContent, contact_items, dates, is_empty, pair_text, section_title, strings
 
 TEMPLATES = {'classic': '经典学术', 'modern': '现代简约'}
-MAX_PAGES = 12
 REPLACEMENT = '□'
 RENDER_LOCK = Lock()
 INK = '#111111'
@@ -231,7 +231,8 @@ def render_pdf(content: ResumeContent, template: str, *, title='', strict=False)
         content = ResumeContent.model_validate(_replace(content.model_dump(), set(missing)))
     top, side, bottom = (17 * mm, 19 * mm, 15 * mm) if template == 'classic' else (17 * mm, 17 * mm, 15 * mm)
     width = A4[0] - 2 * side
-    story = (_classic if template == 'classic' else _modern)(content, width)
+    # Empty content (the editor cleared everything) still gets one blank page; an empty story makes a 0-page PDF.
+    story = (_classic if template == 'classic' else _modern)(content, width) or [Spacer(width, 0)]
     output = BytesIO()
     with RENDER_LOCK:
         document = BaseDocTemplate(output, pagesize=A4, leftMargin=side, rightMargin=side, topMargin=top,
@@ -240,10 +241,13 @@ def render_pdf(content: ResumeContent, template: str, *, title='', strict=False)
         document.addPageTemplates([PageTemplate('page', [Frame(side, bottom, width, A4[1] - top - bottom, id='body',
                                                                leftPadding=0, rightPadding=0, topPadding=0,
                                                                bottomPadding=0)])])
-        document.build(story)
+        try:
+            document.build(story)
+        except LayoutError:
+            raise ValueError('RESUME_LAYOUT_FAILED') from None
         pages = document.page
-    if pages > MAX_PAGES:
-        raise ValueError('RESUME_TOO_MANY_PAGES')
+    if pages < 1:
+        raise ValueError('RESUME_LAYOUT_FAILED')
     return output.getvalue(), pages, missing
 
 

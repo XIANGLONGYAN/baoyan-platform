@@ -68,8 +68,11 @@ def plain(line):
 
 
 def export_document(record, kind):
-    if getattr(record, 'content', None) is not None and kind == 'pdf':
+    if getattr(record, 'content', None) is not None and kind in ('pdf', 'docx'):
         # Structured resumes export in their template; text formats keep using the derived body.
+        if kind == 'docx':
+            from .resume.docx import resume_docx
+            return resume_docx(record.content, record.template or 'classic', title=record.title, reviewed=record.reviewed), MIME['docx']
         from .resume.templates import render_pdf
         return render_pdf(record.content, record.template or 'classic', title=record.title, strict=True)[0], MIME['pdf']
     title, body = record.title, record.body

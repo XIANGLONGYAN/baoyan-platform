@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import pytest
 from pydantic import ValidationError
+from docx.shared import RGBColor
 from pypdf import PdfReader
 
 from test_web import HEADERS, signup, web
@@ -138,6 +139,55 @@ def test_live_render_of_unsaved_content(web):
     assert client.post(BASE + '/resume/render', json=body, headers=HEADERS).status_code == 401
 
 
+EMPTY_CASES = [{}, {'sections': []}, {'basics': {'name': '　 ', 'extra_lines': [' ']}, 'sections': []}]
+
+
+@pytest.mark.parametrize('template', ['classic', 'modern'])
+def test_empty_content_previews_saves_and_exports_one_blank_page(web, template):
+    """Clearing everything in the editor is a normal state: one blank page everywhere, never 0 pages or a 500."""
+    import pypdfium2 as pdfium
+    from docx import Document
+    client, *_ = web
+    for data in EMPTY_CASES:
+        response = client.post(BASE + '/resume/render', json={'content': data, 'template': template, 'page': 2}, headers=HEADERS)
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result['page'] == 1 and result['page_count'] == 1 and result['missing_glyphs'] == []
+        assert base64.b64decode(result['image'].removeprefix('data:image/png;base64,')).startswith(PNG)
+    for data in EMPTY_CASES[:2]:
+        created = client.post(BASE + '/resume', json={'request_id': str(uuid4()), 'title': '空白简历', 'template': template,
+                              'content': data}, headers=HEADERS)
+        assert created.status_code == 201, created.text
+        record = created.json()
+        empty = {'basics': {'name': '', 'phone': '', 'email': '', 'intent': '', 'extra_lines': []}, 'sections': []}
+        assert record['content'] == empty and record['template'] == template and record['body'] == ''
+        read = client.get(f"{BASE}/documents/{record['id']}", headers=HEADERS).json()
+        assert read['content'] == empty and read['template'] == template and read == record
+        exported = client.get(f"{BASE}/documents/{record['id']}/export/pdf", headers=HEADERS)
+        assert exported.status_code == 200 and exported.content.startswith(b'%PDF-')
+        document = pdfium.PdfDocument(exported.content)
+        try:
+            assert len(document) == 1
+            bitmap = document[0].render(scale=0.5)
+            assert bitmap.to_pil().size[0] > 0
+            bitmap.close()
+        finally:
+            document.close()
+        assert len(PdfReader(BytesIO(exported.content)).pages) == 1
+        preview = client.get(f"{BASE}/documents/{record['id']}/preview?revision=1", headers=HEADERS)
+        assert preview.status_code == 200 and preview.json()['page_count'] == 1
+        word = client.get(f"{BASE}/documents/{record['id']}/export/docx", headers=HEADERS)
+        assert word.status_code == 200 and len(Document(BytesIO(word.content)).paragraphs) >= 1
+        assert not Document(BytesIO(word.content)).tables  # no header table or rule without header content
+        # Saving empty content over a filled resume and reading it back keeps it empty.
+        filled = create(client, template=template)
+        saved = client.put(f"{BASE}/resume/{filled['id']}", json={'expected_revision': 1, 'title': '清空', 'template': template,
+                           'content': data}, headers=HEADERS)
+        assert saved.status_code == 200 and saved.json()['content'] == empty
+        exported = client.get(f"{BASE}/documents/{filled['id']}/export/pdf?revision=2", headers=HEADERS)
+        assert exported.status_code == 200 and len(PdfReader(BytesIO(exported.content)).pages) == 1
+
+
 def test_render_limiter_window():
     limiter = Limiter(2, window=60)
     assert limiter.allow('a') and limiter.allow('a') and not limiter.allow('a') and limiter.allow('b')
@@ -201,6 +251,38 @@ def test_create_save_versions_and_templated_exports(web):
     assert client.delete(f'{BASE}/documents/{identifier}', headers=HEADERS).status_code == 204
     with client.app.state.materials.connection() as db:
         assert db.execute('SELECT COUNT(*) FROM resume_contents WHERE document_id=?', (identifier,)).fetchone()[0] == 0
+
+
+def test_docx_export_follows_each_template(web):
+    from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    client, *_ = web
+    record = create(client)
+    texts = {}
+    for revision, template in ((1, 'classic'), (2, 'modern')):
+        if revision == 2:
+            save = {'expected_revision': 1, 'title': '合成结构化简历', 'template': 'modern', 'content': sample('modern').model_dump(mode='json')}
+            assert client.put(f"{BASE}/resume/{record['id']}", json=save, headers=HEADERS).status_code == 200
+        response = client.get(f"{BASE}/documents/{record['id']}/export/docx?revision={revision}", headers=HEADERS)
+        assert response.status_code == 200
+        document = Document(BytesIO(response.content))
+        section = document.sections[0]
+        assert (round(section.page_width.mm), round(section.page_height.mm)) == (210, 297)
+        cells = [p.text for t in document.tables for c in t.rows[0].cells for p in c.paragraphs]
+        texts[template] = '\n'.join(cells + [p.text for p in document.paragraphs])
+        for expected in ('林知远', '教育背景', '科研经历', '负责访谈提纲设计', '研究方法\tNVivo 质性编码', '2025.03 – 至今'):
+            assert expected in texts[template], (template, expected)
+        if template == 'classic':
+            assert not document.tables and document.paragraphs[0].text == '林知远'
+            assert document.paragraphs[0].alignment == WD_ALIGN_PARAGRAPH.CENTER
+            assert '138-0000-0000  |  lin.zhiyuan@example.com' in document.paragraphs[1].text
+        else:
+            assert len(document.tables) == 1 and cells[0] == '林知远' and '新闻传播学　本科　2023 级' in cells
+            assert document.paragraphs[0].runs[0].font.color.rgb == RGBColor.from_string('1B6A4F')
+    # Text documents keep the plain single-column DOCX.
+    text = client.post(BASE + '/documents', json={'kind': 'resume', 'title': '文字简历', 'body': '## 教育\n合成大学'}, headers=HEADERS).json()
+    plain = Document(BytesIO(client.get(f"{BASE}/documents/{text['id']}/export/docx", headers=HEADERS).content))
+    assert plain.paragraphs[0].text == '文字简历'
 
 
 def test_structured_resumes_are_isolated_between_owners(web):
@@ -305,7 +387,9 @@ def test_resume_from_latest_profile_uses_only_profile_facts(web, monkeypatch):
     async def bullets(config, items, evidence):
         calls.append(items)
         assert [i['index'] for i in items] == [0, 1] and items[0]['answers']['本人贡献'] == '完成20份深度访谈的转录与编码'
-        assert any(e.field_path == 'student_profile.background.entry_year' and e.role == 'target_time' for e in evidence)
+        paths = [e.field_path for e in evidence]
+        assert paths and all('.experience.' in p or '.skills.' in p or '.methods.' in p for p in paths)
+        assert any(e.role == 'preference' and '.methods.' in e.field_path for e in evidence)
         return BulletResult(items=[
             BulletItem(index=0, bullets=['负责短视频平台公共议题传播研究的访谈调查', '完成20份深度访谈的转录与编码']),
             # A number the answers do not contain: replaced by the plain answers.

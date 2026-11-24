@@ -19,7 +19,7 @@ class RenderWrite(Model):
     """Unsaved content, rendered as the editor types."""
     content: ResumeContent
     template: TemplateId = 'classic'
-    page: int = Field(1, ge=1, le=12)
+    page: int = Field(1, ge=1, le=80)
     width: int = Field(1240, ge=480, le=1600)
 
 
