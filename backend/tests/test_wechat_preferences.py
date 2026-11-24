@@ -1,4 +1,5 @@
 import asyncio
+import sqlite3
 
 from fastapi import FastAPI, Header
 from fastapi.testclient import TestClient
@@ -129,26 +130,24 @@ def test_verified_publisher_query_precedes_learned_topics():
 
 
 def test_legacy_ratings_read_and_profile_version_survive_reopen(tmp_path):
-    import sqlite3
     path = tmp_path/'follow.db'
     store = Store(path)
-    with store.database() as db:
-        assert db.execute('SELECT count(*) FROM personal_wechat_migrations').fetchone()[0] == 0
+    # Build a historical fixture before opening either product store.
     with sqlite3.connect(path) as db:
-        db.executescript("""
-            CREATE TABLE wechat_inbox(id INTEGER PRIMARY KEY,owner,source_key,label,title,url,excerpt,found,is_read);
-
-
-            INSERT INTO wechat_inbox VALUES(42,'alice','key','source','title','https://mp.weixin.qq.com/s/id','text',100,1);
-
-            INSERT INTO wechat_profiles VALUES('alice',3,3,NULL,0,'{"prefer":["报名"]}');
-        """)
-    with store.database() as db:
+        db.row_factory = sqlite3.Row
+        prefs.initialize(db)
+        db.execute("""CREATE TABLE wechat_inbox(id INTEGER PRIMARY KEY, owner TEXT,source_key TEXT,
+            label TEXT,title TEXT,url TEXT,excerpt TEXT,found INTEGER,is_read INTEGER, UNIQUE(owner,source_key))""")
+        db.execute("""INSERT INTO wechat_inbox VALUES(
+            42,'alice','key','source','title','https://mp.weixin.qq.com/s/id','text',100,1)""")
+        db.execute("""INSERT INTO wechat_profiles VALUES('alice',3,3,NULL,0,'{"prefer":["报名"]}')""")
+        prefs.initialize(db)
         assert db.execute('SELECT count(*) FROM personal_wechat_migrations').fetchone()[0] == 0
         assert db.execute('SELECT count(*) FROM personal_wechat_articles').fetchone()[0] == 0
         assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_ratings'").fetchone()
         db.execute('CREATE TABLE wechat_ratings(article INTEGER PRIMARY KEY,rating,revision)')
         db.execute("INSERT INTO wechat_ratings VALUES(42,'helpful',3)")
+    # Reopen through the application to install shared tables and consume the completed fixture.
     for _ in range(2):
         with store.database() as db:
             assert [tuple(r) for r in db.execute("""SELECT a.owner,a.is_read,r.rating,r.revision
@@ -160,9 +159,17 @@ def test_fresh_install_only_records_server_verified_articles(tmp_path):
     store = Store(tmp_path/'fresh.db')
     hit = WeChatHit(title='article',url='https://mp.weixin.qq.com/s/item',bucket='selected',
                     read_status='readable',follow_account='biz:example01',publisher='example')
-    with store.database() as db:
+    with sqlite3.connect(store.path) as db:
+        db.row_factory = sqlite3.Row
+        prefs.initialize(db)
         tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         assert not {'wechat_inbox','wechat_ratings','wechat_baselines'} & tables
+        assert not db.execute('SELECT 1 FROM personal_wechat_migrations').fetchone()
+        db.execute('CREATE TABLE wechat_ratings(article INTEGER PRIMARY KEY,rating,revision)')
+        prefs.initialize(db)
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox'").fetchone()
+        assert not db.execute('SELECT 1 FROM personal_wechat_migrations').fetchone()
+    with store.database() as db:
         for change in ({'bucket':'unverified'},{'read_status':'verification_required'},
                        {'url':'https://unrelated.example/article'},{'follow_account':None}):
             prefs.remember_articles(db,'one',[hit.model_copy(update=change)])
