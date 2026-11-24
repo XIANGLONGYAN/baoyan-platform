@@ -170,3 +170,30 @@ def test_public_search_deduplicates_two_links_after_reading_same_article(monkeyp
     monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
     monkeypatch.setattr(wechat_search, 'read_hit', read)
     assert [hit.url for hit in asyncio.run(wechat_search.search_wechat('test')).items] == [short]
+
+def test_wrong_publishers_do_not_exhaust_budget_or_pause_follow(monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    prefix = 'https://mp.weixin.qq.com/s?__biz='
+    wrong = [dict(url=f'{prefix}wrong000&mid={mid}&idx=1', title='other') for mid in range(6)]
+    target = dict(url=f'{prefix}target001&mid=99&idx=1', title='target')
+    rows = wrong.copy()
+
+    async def search(self, query):
+        return rows
+
+    async def read(hit):
+        assert hit.url == target['url']
+        hit.read_status = 'verification_required'
+        return '', ''
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat_search, 'read_hit', read)
+    with pytest.raises(WebError) as error:
+        asyncio.run(wechat_search.search_wechat('test', publisher_id='target001'))
+    assert error.value.code == 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    rows.append(target)
+    result = asyncio.run(wechat_search.search_wechat('test', publisher_id='target001'))
+    assert [(hit.url, hit.bucket, hit.read_status) for hit in result.items] == [
+        (target['url'], 'unverified', 'verification_required')]
+    rows.clear()
+    assert asyncio.run(wechat_search.search_wechat('test', publisher_id='target001')).items == []

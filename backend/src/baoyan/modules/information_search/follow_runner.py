@@ -6,7 +6,7 @@ import sqlite3
 import time
 
 from baoyan.accounts import can_run_background_job
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, article_key, search_wechat
+from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat
 from baoyan.web_sources import WebError
 from .api import Mentor, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
@@ -21,19 +21,44 @@ PAUSE = {
 }
 
 
+def wechat_check_error(items):
+    statuses = {hit.read_status for hit in items}
+    if 'verification_required' in statuses:
+        return 'VERIFICATION_REQUIRED'
+    if 'unavailable' in statuses:
+        return 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    return None
+
+
 async def collect(follow, *, task_store, xhs_enabled):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
+        if 'topic' in criteria:
+            topic = criteria['topic']
+            result = await search_wechat(f'{topic} 保研 推免 招生通知')
+            evidence = []
+            for hit in result.items:
+                text = hit.title + ' ' + (hit.excerpt or '')
+                if (hit.read_status == 'readable' and hit.bucket in ('selected', 'university')
+                        and source_url('wechat', hit.url) and all(word in text for word in topic.split())
+                        and any(word in text for word in ('保研', '推免', '夏令营', '招生'))):
+                    evidence.append((json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or ''))
+            return evidence, wechat_check_error(result.items)
+        if 'publisher_id' in criteria:
+            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=criteria['publisher_id'])
+            evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
+                        for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
+                        and source_url('wechat', hit.url)]
+            return evidence, wechat_check_error(result.items)
         account = criteria['account']
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
         result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
-        evidence = [(json.dumps(article_key(hit.url)), hit.title, hit.url, hit.excerpt or '')
+        evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
                     for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
-        return evidence, ('VERIFICATION_REQUIRED' if any(
-            hit.read_status == 'verification_required' for hit in result.items) else None)
+        return evidence, wechat_check_error(result.items)
 
     if not xhs_enabled:
         raise WebError('XHS_COLLECTION_DISABLED')

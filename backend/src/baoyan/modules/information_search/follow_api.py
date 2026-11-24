@@ -1,6 +1,12 @@
 """Manage only the authenticated workbench owner's follow targets."""
 
+import json
 from typing import Literal
+
+import httpx2
+from baoyan.modules.message_sources.wechat import read_article
+from baoyan.modules.message_sources.wechat_search import article_key, selected_ids, university_accounts
+from baoyan.web_sources import WebError
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -21,6 +27,7 @@ Platform = Literal['wechat', 'xiaohongshu']
 class FollowInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     platform: Platform
+    enable_on_create: bool | None = None
     account: str | None = Field(default=None, max_length=32)
     discovery_id: UUID | None = None
     candidate_index: StrictInt | None = None
@@ -49,6 +56,20 @@ class Follow(BaseModel):
     evidence: list[Evidence]
 
 
+class WechatInboxItem(Evidence):
+    id: int
+    label: str
+    is_read: bool
+
+
+class ArticleInput(BaseModel):
+    url: str = Field(max_length=2000)
+
+
+class DiscoveryInput(BaseModel):
+    topic: str = Field(min_length=1, max_length=60)
+
+
 class Account(BaseModel):
     id: str
     label: str
@@ -74,6 +95,50 @@ def create_router(store, discoveries, owner_dependency):
             'follows': store.list(owner),
         }
 
+    @router.get('/wechat-inbox', response_model=list[WechatInboxItem])
+    def inbox(unread: bool = False, owner: str = Depends(owner_dependency)):
+        return store.inbox(owner, unread)
+
+    @router.post('/wechat-inbox/{identifier}/read', status_code=204)
+    def read(identifier: int, owner: str = Depends(owner_dependency)):
+        if not store.read(owner, identifier):
+            raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
+
+    @router.post('/wechat-article-follows', response_model=Created)
+    def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
+        try:
+            article = read_article(payload.url, include_publisher=True)
+            publisher, alias = article['publisher_id'], article['publisher_alias']
+            selected, campus = selected_ids(), university_accounts()
+        except (ValueError, httpx2.HTTPError, WebError):
+            raise HTTPException(422, detail={'code': 'FOLLOW_ARTICLE_UNAVAILABLE'}) from None
+        by_alias, by_id = UNIVERSITY_WECHAT_IDS.get(alias), campus.get(publisher)
+        if ((by_alias and by_id and by_alias != by_id) or ((by_alias or by_id) and publisher in selected)):
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        if by_alias and alias in CAMPUS_NAMES:
+            target, label, criteria = alias, CAMPUS_NAMES[alias], {'account': alias}
+        elif article['publisher'] and publisher and (by_id or publisher in selected):
+            target, label = 'biz:' + publisher, article['publisher']
+            criteria = {'publisher_id': publisher, 'name': label}
+        else:
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
+        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed)
+        if not identifier:
+            raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
+        return {'id': identifier}
+
+    @router.post('/wechat-discoveries', response_model=Created)
+    def discover(payload: DiscoveryInput, owner: str = Depends(owner_dependency)):
+        topic = ' '.join(payload.topic.split())
+        if not topic:
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        identifier = store.add(owner, 'wechat', 'discovery:' + topic, '公开发现 · ' + topic,
+                               {'topic': topic}, enabled=True)
+        if not identifier:
+            raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
+        return {'id': identifier}
+
     @router.post('/follows', response_model=Created)
     def create(payload: FollowInput, owner: str = Depends(owner_dependency)):
         if payload.platform == 'wechat':
@@ -96,7 +161,7 @@ def create_router(store, discoveries, owner_dependency):
                 raise HTTPException(422, detail={'code': 'FOLLOW_MENTOR_DEPARTMENT_REQUIRED'})
             label = ' · '.join(criteria.values())
             target = label
-        identifier = store.add(owner, payload.platform, target, label, criteria)
+        identifier = store.add(owner, payload.platform, target, label, criteria, enabled=bool(payload.enable_on_create))
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}
