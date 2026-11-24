@@ -96,7 +96,7 @@ def covers_question(query, hits):
     for hit in hits:
         if hit.read_status != 'readable' or not hit.excerpt.strip():
             continue
-        if hit.platform == 'wechat' and hit.bucket not in ('university', 'selected'):
+        if hit.platform == 'wechat' and ADMISSIONS.search(query) and hit.bucket not in ('university', 'selected'):
             continue
         excerpt = compact(hit.excerpt)
         if not years.issubset(YEAR.findall(excerpt)):
@@ -164,7 +164,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
             # Expose the actual saved snapshot with its ID, not a newer web excerpt
             # incorrectly attributed to an older notice revision.
             previous = found.get(key)
-            if previous is None or (previous.saved_item_id is None and (covers(item) or not covers(previous))):
+            if previous is None or previous.saved_item_id is None:
                 found[key] = item
         for p,kind in [('official','notice'),('xiaohongshu','xhs')]:
             if p not in platforms or (notices if kind == 'notice' else tasks) is None:
@@ -185,7 +185,7 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                 source = Source(platform=p, title=snap.title, url=snap.url,
                                 excerpt=hit.excerpt[:260], read_status='readable')
                 item = CachedSource(source=source, fetched_at=fetched)
-                if url not in found or (covers(item) and not covers(found[url])):
+                if url not in found or (not found[url].saved_item_id and covers(item) and not covers(found[url])):
                     found[url] = item
     cached = sorted(found.values(), key=lambda item: not covers(item))[:30]
     covered = {item.source.platform for item in cached if covers(item)}

@@ -77,6 +77,16 @@ def test_saved_article_suffices_without_private_notes_or_other_owners(tmp_path):
     assert manual.online==['official'] and manual.cached[0].user_supplied_text
     assert manual.cached[0].source.read_status=='excerpt_only'
 
+    # A newer web hit must not detach the older saved snapshot from its library ID.
+    verified = api.Source(platform='official', title='夏令营', excerpt=snapshot['text'],
+                          url=snapshot['url'], read_status='readable')
+    from baoyan.modules.information_search import topic
+    topic.record(tmp_path/'cache.db','alice','夏令营','official',
+                 api.SearchResponse(blocks=[api.SearchBlock(status='evidence',sources=[verified],
+                                                            points=[],blocked_sources=[])]),0.1)
+    retained = prepared('alice','夏令营').cached[0]
+    assert retained.saved_item_id == '1' and retained.user_supplied_text
+
 def test_cache_requires_unknown_query_constraints_as_well_as_known_facets():
     from baoyan.modules.information_search.topic import covers_question
     source=api.Source(platform='official',title='2026夏令营开放报名',url='https://xmu.edu.cn/info/1.htm',

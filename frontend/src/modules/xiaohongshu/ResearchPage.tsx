@@ -84,9 +84,7 @@ function ResearchForm() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scoped = params.has('discovery') || params.has('candidate');
-  const [source, setSource] = useState<SourceChoice>(() =>
-    sourceChoice(params.get('source')) || (!scoped && params.has('mode') ? 'xiaohongshu' : '')
-  );
+  const source: SourceChoice = sourceChoice(params.get('source')) || (!scoped && params.has('mode') ? 'xiaohongshu' : '');
   const requestedMode = params.get('mode');
   const canUseXhsControls = source === 'xiaohongshu' && !scoped;
   const legacyXhs = canUseXhsControls && (requestedMode === 'collect' || requestedMode === 'research');
@@ -128,7 +126,6 @@ function ResearchForm() {
   }
   function changeMode(next: Mode) {
     if (submitRef.current) return;
-    if (!legacyXhs) setSource('xiaohongshu');
     const nextParams = new URLSearchParams(params);
     nextParams.set('mode', next);
     nextParams.set('source', 'xiaohongshu');
@@ -197,13 +194,11 @@ function ResearchForm() {
         onChange={event => update(mode === 'collect' ? { keywords: event.target.value } : { question: event.target.value })} />
       <div className="xhs-options"><div><label className="field-label" htmlFor="research-source">检索来源</label>
         <select id="research-source" value={source} onChange={event => {
-          setSource(sourceChoice(event.target.value));
-          if (params.has('mode')) {
-            const next = new URLSearchParams(params);
-            next.delete('mode');
-            next.delete('source');
-            setParams(next, { replace: true });
-          }
+          const next = new URLSearchParams(params);
+          next.delete('mode');
+          if (event.target.value) next.set('source', event.target.value);
+          else next.delete('source');
+          setParams(next);
           setValidation('');
         }}>
           <option value="">按问题选择来源</option>

@@ -411,7 +411,7 @@ async def check_search_bookmarks(browser, width):
             "按问题选择来源", "跨来源搜索", "学校 / 学院官网", "微信公众号", "我的 QQ 群通知", "小红书", "知乎",
         ]
         await page.get_by_role("button", name="开始搜索").click()
-        await expect(panel.get_by_text("小红书登录已失效", exact=False)).to_be_visible()
+        await expect(panel.get_by_text("需要登录授权", exact=False)).to_be_visible()
         await expect(panel.get_by_role("button", name="授权小红书")).to_have_count(0)
         await expect(panel.get_by_text("学校 / 学院官网", exact=False)).to_be_visible()
         await expect(chooser).to_have_value("public")
@@ -424,6 +424,9 @@ async def check_search_bookmarks(browser, width):
         for selected, label in platform_names.items():
             start = len(phases)
             await chooser.select_option(selected)
+            assert parse_qs(urlsplit(page.url).query)["source"] == [selected]
+            await page.reload()
+            await expect(chooser).to_have_value(selected)
             await page.get_by_label("你想了解什么？").fill("测试单来源限制")
             await page.get_by_role("button", name="开始搜索").click()
             await expect(panel.get_by_text(label, exact=True)).to_be_visible()

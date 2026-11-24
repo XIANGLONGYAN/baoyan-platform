@@ -25,7 +25,7 @@ export function requestedSources(choice: SourceChoice): Platform[] | undefined {
   return choice === 'public' ? publicSources : choice ? [choice] : undefined;
 }
 const accessMessages: Partial<Record<string, string>> = {
-  login_required: '小红书登录已失效，暂时无法读取该来源。',
+  login_required: '需要登录授权，暂时无法读取该来源。',
   verification_required: '原网站要求验证，相关原文待核。',
   not_configured: '工作台尚未配置该来源，请联系管理员。',
   quota_unavailable: '服务授权或额度暂不可用。',
