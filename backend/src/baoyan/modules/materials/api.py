@@ -13,6 +13,7 @@ from .documents import MAX_UPLOAD, MIME, export_document, filename, read_documen
 from .schemas import (Capabilities, KINDS, CurrentResumeWrite, DocumentRead, DocumentSummary, DocumentWrite, EditWrite,
                       FileRead, GenerateWrite, CopyWrite, PackageWrite, PackageRead, PdfPreview)
 from .store import Conflict, GenerationState, MaterialStore
+from .resume.api import add_routes as add_resume_routes
 
 
 def create_router(store: MaterialStore, profiles, owner_dependency):
@@ -215,11 +216,12 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
         try:
             content, media_type = export_document(record, format)
         except ValueError as error:
-            if str(error) == 'PDF_GLYPH_UNSUPPORTED':
-                raise HTTPException(422, detail={'code': 'PDF_GLYPH_UNSUPPORTED'}) from None
+            if str(error) == 'PDF_GLYPH_UNSUPPORTED' or str(error).startswith('RESUME_'):
+                raise HTTPException(422, detail={'code': str(error)}) from None
             raise
         output_name = filename(record.title) + f'-v{record.revision}.' + format
         return Response(content, media_type=media_type, headers={
             'Content-Disposition': "attachment; filename*=UTF-8''" + quote(output_name, safe=''), 'Cache-Control': 'no-store'})
 
+    add_resume_routes(router, store, profiles, owner_dependency)
     return router
