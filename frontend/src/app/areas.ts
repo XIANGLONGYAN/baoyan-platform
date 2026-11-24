@@ -1,4 +1,4 @@
-import { featureSections, navigationGroups } from "./navigation";
+import { featureSections, navigationGroups } from "./navigation.ts";
 
 // Top navigation is derived from the existing route metadata, so a page added to a
 // group or a section in navigation.ts appears here without a second list to maintain.
