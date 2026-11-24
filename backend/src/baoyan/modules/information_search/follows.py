@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import sqlite3
 import time
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 
@@ -20,6 +20,30 @@ ACTIVE_SCOPE = "NOT (platform='wechat' AND target LIKE 'discovery:%')"
 
 
 PUBLISHER_BASELINE = "(platform='wechat' AND json_type(criteria,'$.publisher_id')='text')"
+
+
+def upgrade_short_key(db, identifier, key, url):
+    # Both the original-article endpoint and the verified worker can learn the tuple first.
+    parsed = urlsplit(url)
+    if not key.startswith('[') or not parsed.path.startswith('/s/'):
+        return
+    old_key = json.dumps(parsed.path)
+    old = db.execute('SELECT url FROM follow_evidence WHERE follow_id=? AND source_key=?',
+                     (identifier, old_key)).fetchone()
+    if not old:
+        return
+    identity = json.loads(key)
+    for original in (parsed, urlsplit(old['url'])):
+        query = parse_qs(original.query, keep_blank_values=True)
+        if (original.scheme != 'https' or original.netloc != 'mp.weixin.qq.com' or original.path != parsed.path
+                or any(name in query and query[name] != [value]
+                       for name, value in zip(('__biz', 'mid', 'idx'), identity, strict=True))):
+            return
+    db.execute('UPDATE OR IGNORE follow_evidence SET source_key=? WHERE follow_id=? AND source_key=?',
+               (key, identifier, old_key))
+    db.execute('DELETE FROM follow_evidence WHERE follow_id=? AND source_key=?', (identifier, old_key))
+    db.execute('UPDATE wechat_baselines SET verified_key=? WHERE follow_id=? AND verified_key=?',
+               (key, identifier, old_key))
 
 
 class Store:
@@ -97,6 +121,8 @@ class Store:
                 db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
                            (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
             if seed is not None:
+                if platform == 'wechat':
+                    upgrade_short_key(db, identifier, seed[0], seed[2])
                 db.execute("""INSERT INTO follow_evidence(follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)
                     ON CONFLICT(follow_id,source_key) DO UPDATE SET url=excluded.url
                     WHERE follow_evidence.url NOT LIKE 'https://mp.weixin.qq.com/s/%'
@@ -188,15 +214,9 @@ class Store:
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return
-            if one_check:
+            if is_wechat:
                 for key, _, url, _ in evidence:
-                    path = urlsplit(url).path
-                    if key.startswith('[') and path.startswith('/s/'):
-                        # Older runners used only the share path, even with a query string.
-                        old = json.dumps(path)
-                        db.execute('UPDATE OR IGNORE follow_evidence SET source_key=? WHERE follow_id=? AND source_key=?',
-                                   (key, follow['id'], old))
-                        db.execute('DELETE FROM follow_evidence WHERE follow_id=? AND source_key=?', (follow['id'], old))
+                    upgrade_short_key(db, follow['id'], key, url)
                 if completed:
                     db.execute('INSERT INTO wechat_baselines(follow_id,verified_key) VALUES (?,?)',
                                (follow['id'], evidence[0][0]))

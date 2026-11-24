@@ -265,6 +265,53 @@ def test_legacy_empty_marker_with_seed_does_not_prove_first_verified_baseline(tm
         assert db.execute('SELECT verified_key FROM wechat_baselines').fetchone()[0] == 'verified'
         assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox'").fetchone()
 
+@pytest.mark.parametrize('seed_first', [True, False])
+def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypatch, seed_first):
+    import json
+    from baoyan.modules.message_sources import wechat_search
+
+    store = Store(tmp_path/'campus.db')
+    app = FastAPI()
+    app.include_router(create_router(store,None,lambda:'alice'))
+    client = TestClient(app)
+    monkeypatch.setenv('DEEPSEEK_API_KEY','fixture')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','[]')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS','{}')
+    short = 'https://mp.weixin.qq.com/s/campus'
+    old_key = json.dumps('/s/campus')
+    bob = store.add('bob','wechat','tju_yz','校园号',{'account':'tju_yz'},seed=(old_key,'old',short,'body'))
+    has_tuple = seed_first
+    def download(url,*args,**kwargs):
+        alias = 'wrong_alias' if url.endswith('/wrong') else 'tju_yz'
+        meta = 'var mid = "7";\nvar idx = "1";' if has_tuple else ''
+        page = f'<head><script>var biz = "campus001";\nvar alias = "{alias}";\n{meta}</script></head><h1 id="activity-name">招生</h1><div id="js_content">正文</div>'
+        return url,'text/html',page.encode()
+    async def search(self,query):
+        return [{'url':url,'title':'index'} for url in ('https://mp.weixin.qq.com/s/wrong',short)]
+    monkeypatch.setattr(wechat_search.wechat,'download',download)
+    monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
+    def submit():
+        response = client.post('/wechat-article-follows',json={'url':short})
+        assert response.is_success
+        return response.json()['id']
+    if seed_first:
+        alice = submit()
+    else:
+        alice = store.add('alice','wechat','tju_yz','校园号',{'account':'tju_yz'},enabled=True)
+    def tick(at):
+        run_due(store,task_store=None,xhs_enabled=False,clock=lambda:at,owner_active=lambda _:True)
+    tick(2**32)
+    has_tuple = True
+    assert submit() == alice
+    tick(2**32 + INTERVAL_SECONDS)
+    with store.database() as db:
+        def keys(identifier):
+            return [r[0] for r in db.execute('SELECT source_key FROM follow_evidence WHERE follow_id=?',(identifier,))]
+        assert keys(alice) == [json.dumps(['campus001','7','1'])] and keys(bob) == [old_key]
+    row, = store.list('alice')
+    assert len(row['evidence'])==1 and row['due']==2**32 + 2*INTERVAL_SECONDS and not row['baseline_ready']
+
+
 
 @pytest.mark.parametrize('criteria', [
     {'publisher_id': 'selected01', 'name': '测试公众号'},

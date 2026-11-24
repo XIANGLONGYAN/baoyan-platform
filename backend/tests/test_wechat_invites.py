@@ -114,6 +114,18 @@ def test_duplicate_seed_prefers_verified_short_url_without_resetting_original_ev
     assert not row['enabled'] and row['due'] is None and not row['baseline_ready']
 
 
+def test_newly_verified_tuple_preserves_completed_short_key_baseline(tmp_path):
+    store = Store(tmp_path/'completed.db')
+    url = 'https://mp.weixin.qq.com/s/fixture'
+    args = ('alice','wechat','biz:fixture01','Original',{'publisher_id':'fixture01'})
+    identifier = store.add(*args, enabled=True)
+    store.finish(store.claim(now=2**32), [('"/s/fixture"','Original',url,'body')], None, now=2**32)
+    assert store.add(*args, enabled=True, seed=('["fixture01", "7", "1"]','Article',url,'body')) == identifier
+    row, = Store(store.path).list('alice')
+    assert row['baseline_ready'] and row['due'] is None and len(row['evidence']) == 1
+    assert store.claim(now=2**32 + 86400) is None
+
+
 
 def test_upgrade_saved_pr84_database(tmp_path, monkeypatch):
     import sqlite3
