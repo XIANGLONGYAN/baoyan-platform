@@ -50,6 +50,19 @@ def init(db):
         PRIMARY KEY(owner,target))""")
 
 
+def reconcile_article_rating(db, owner, old_key, canonical_key):
+    # Both rows can exist when earlier versions saw a shared URL under two identities.
+    duplicate = db.execute("""SELECT old_rating.rating,old_rating.revision,current.id
+        FROM wechat_inbox old JOIN wechat_ratings old_rating ON old_rating.article=old.id
+        JOIN wechat_inbox current ON current.owner=old.owner AND current.source_key=?
+        WHERE old.owner=? AND old.source_key=?""", (canonical_key, owner, old_key)).fetchone()
+    if duplicate:
+        db.execute("""INSERT INTO wechat_ratings(article,rating,revision) VALUES(?,?,?)
+            ON CONFLICT(article) DO UPDATE SET rating=excluded.rating,revision=excluded.revision
+            WHERE excluded.revision > wechat_ratings.revision""", (duplicate['id'],duplicate['rating'],duplicate['revision']))
+        db.execute('UPDATE wechat_profiles SET revision=revision+1 WHERE owner=?', (owner,))
+
+
 def rate(store, owner, identifier, rating):
     with store.database() as db:
         db.execute('BEGIN IMMEDIATE')

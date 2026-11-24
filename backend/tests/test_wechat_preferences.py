@@ -1,4 +1,7 @@
 import asyncio
+import json
+
+import pytest
 
 from fastapi import FastAPI, Header
 from fastapi.testclient import TestClient
@@ -171,3 +174,24 @@ def test_verified_publisher_query_precedes_learned_topics():
     for query in ('甲学院', '甲学院 招生', 'AbCd1234', 'biz:AbCd1234'):
         assert sorted(candidates, key=lambda article: profile.relevance(article, query), reverse=True)[0] is wanted
     assert max(candidates, key=lambda article: profile.relevance(article, 'biz:abcd1234')) is other
+
+
+@pytest.mark.parametrize('latest_old', [False, True])
+def test_alias_consolidation_preserves_latest_owner_feedback(tmp_path, latest_old):
+    store = Store(tmp_path / 'follows.db')
+    store.add('alice','wechat','source','account',{},enabled=True)
+    url = 'https://mp.weixin.qq.com/s/oldShort'
+    old, canonical = json.dumps('/s/oldShort'), json.dumps(['verified01','12','1'])
+    order = [canonical,old] if latest_old else [old,canonical]
+    for owner in ('alice','bob'):
+        for key,rating in zip(order, ('helpful','less')):
+            with store.database() as db:
+                article = db.execute('''INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
+                    VALUES(?,?,?,?,?,?,1) RETURNING id''',(owner,key,'account','article',url,'')).fetchone()[0]
+            assert prefs.rate(store, owner, article, rating)
+    store.finish(store.claim(now=2**40), [(canonical,'article',url,'')], None, now=2**40)
+    with store.database() as db:
+        rows = db.execute('''SELECT owner,source_key,rating FROM wechat_inbox JOIN wechat_ratings
+            ON wechat_inbox.id=wechat_ratings.article ORDER BY owner''').fetchall()
+        assert [tuple(row) for row in rows if row['owner']=='alice'] == [('alice',canonical,'less')]
+        assert len([row for row in rows if row['owner']=='bob']) == 2

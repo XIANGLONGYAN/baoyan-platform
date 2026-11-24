@@ -177,6 +177,7 @@ class Store:
                             WHERE owner=? AND source_key=? AND is_read=0 AND EXISTS (
                                 SELECT 1 FROM wechat_inbox WHERE owner=? AND source_key=? AND is_read=1)""",
                                    (follow['owner'], key, follow['owner'], old))
+                        preferences.reconcile_article_rating(db, follow['owner'], old, key)
                         for table, scope, value in (
                             ('follow_evidence', 'follow_id', follow['id']),
                             ('wechat_inbox', 'owner', follow['owner']),
