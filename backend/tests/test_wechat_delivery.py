@@ -166,7 +166,27 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
                 db.execute('INSERT INTO wechat_ratings VALUES(?,?,?)',(article,score,rev))
     store.toggle('alice',identifier,True)
     batch=store.claim(now=2**32)
-    store.finish(batch,[(new_key,'通知',url,'招生')],None,now=2**32)
+    with store.database() as db:
+        db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,old_key,'通知',url,'招生',1))
+    hit=WeChatHit(title='通知',url=url,read_status='readable',bucket='university',follow_account='tju_yz')
+    hit._article_key=('fixture01','1','1')
+    hit._publisher_id='fixture01'
+    from baoyan.modules.information_search import wechat_delivery
+    # URL alone, another publisher, or a cloned host cannot upgrade the owner's old read/rating.
+    for provided_id, original_key, stored_url in (
+            ('fixture01',None,url),('foreign01',('fixture01','1','1'),url),
+            ('fixture01',('fixture01','1','1'),'https://example.org/s/short')):
+        hit._publisher_id,hit._article_key=provided_id,original_key
+        follow_runner.wechat_evidence(batch,[hit])
+        with store.database() as db:
+            db.execute('UPDATE follow_evidence SET url=? WHERE follow_id=?',(stored_url,identifier))
+            wechat_delivery.normalize_key(db,batch,new_key,url)
+            assert db.execute('SELECT count(*) FROM wechat_inbox WHERE owner=?',('alice',)).fetchone()[0]==2
+    with store.database() as db:
+        db.execute('UPDATE follow_evidence SET url=? WHERE follow_id=?',(url,identifier))
+    hit._publisher_id,hit._article_key='fixture01',('fixture01','1','1')
+    evidence=follow_runner.wechat_evidence(batch,[hit])
+    store.finish(batch,evidence,None,now=2**32)
     with store.database() as db:
         def ratings(owner):
             return [tuple(r) for r in db.execute("""SELECT source_key,is_read,rating,revision

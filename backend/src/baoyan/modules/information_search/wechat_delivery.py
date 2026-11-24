@@ -1,11 +1,13 @@
 """Personal delivery once a verified non-empty check has established the seen history."""
+from importlib.util import find_spec
 import json
-from urllib.parse import urlsplit
+import re
+from urllib.parse import parse_qs, urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from baoyan.modules.message_sources.wechat_search import selected_ids, university_accounts
+from baoyan.modules.message_sources.wechat_search import candidate_url, selected_ids, university_accounts
 from baoyan.web_sources import WebError
 
 
@@ -88,16 +90,51 @@ def carry_legacy_rating(db, owner, old_key, canonical_key):
                        (canonical['id'], old['rating'], old['revision']))
 
 
+def same_short_url(stored, current, identity):
+    if not candidate_url(stored) or urlsplit(stored).path != urlsplit(current).path:
+        return False
+    query = parse_qs(urlsplit(stored).query, keep_blank_values=True)
+    return all(name not in query or query[name] == [part]
+               for name, part in zip(('__biz','mid','idx'), identity, strict=True))
+
+
 def normalize_key(db, follow, key, url):
-    path = urlsplit(url).path
-    if not (key.startswith('[') and path.startswith('/s/')):
+    hit = follow.get('verified_articles', {}).get((key, url))
+    if not hit or hit.read_status != 'readable' or hit.bucket not in ('university','selected'):
         return
-    old = json.dumps(path)
+    identity = hit._article_key
+    publisher = hit.verified_publisher_id
+    if (not isinstance(identity,tuple) or len(identity)!=3 or identity[0]!=publisher
+            or not all(isinstance(part,str) for part in identity) or not re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}',publisher)
+            or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])
+            or not candidate_url(url) or not re.fullmatch(r'/s/[A-Za-z0-9_-]+',urlsplit(url).path)
+            or not hit.follow_account or (hit.follow_account.startswith('biz:') and hit.follow_account != 'biz:'+publisher)
+            or (not follow['target'].startswith('discovery:') and follow['target'] not in (hit.follow_account,'biz:'+publisher))
+            or not same_short_url(url,url,identity) or json.dumps(identity)!=key):
+        return
+    if personal_articles_exist(db) and find_spec(__package__+'.wechat_preferences'):
+        from . import wechat_preferences
+        reconcile = getattr(wechat_preferences, 'reconcile_verified_short_link', None)
+        if reconcile:
+            reconcile(db, follow['owner'], hit)
+    old = json.dumps(urlsplit(url).path)
+    previous = db.execute('SELECT url FROM follow_evidence WHERE follow_id=? AND source_key=?',
+                          (follow['id'],old)).fetchone()
+    if not previous or not same_short_url(previous['url'],url,identity):
+        return
+    sources = db.execute("""SELECT f.target,e.url FROM follows f JOIN follow_evidence e ON e.follow_id=f.id
+        WHERE f.owner=? AND f.platform='wechat' AND e.source_key=?""",(follow['owner'],old)).fetchall()
+    inbox = db.execute('SELECT url FROM wechat_inbox WHERE owner=? AND source_key=?',(follow['owner'],old)).fetchone()
+    merge_inbox = inbox and same_short_url(inbox['url'],url,identity) and all(
+        source['target'] in (hit.follow_account,'biz:'+publisher) and same_short_url(source['url'],url,identity)
+        for source in sources)
     if has_prior_baseline(db, follow['id']):
         db.execute('UPDATE wechat_baselines SET verified_key=? WHERE follow_id=? AND verified_key=?',
                    (key, follow['id'], old))
     for table, scope, value in (('follow_evidence','follow_id',follow['id']), ('wechat_inbox','owner',follow['owner'])):
         if table == 'wechat_inbox':
+            if not merge_inbox:
+                continue
             carry_legacy_rating(db, value, old, key)
             db.execute("""UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND EXISTS(
                 SELECT 1 FROM wechat_inbox WHERE owner=? AND source_key=? AND is_read=1)""",

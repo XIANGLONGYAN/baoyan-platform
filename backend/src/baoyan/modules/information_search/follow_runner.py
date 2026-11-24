@@ -31,6 +31,18 @@ def wechat_error(items):
     return None
 
 
+def wechat_evidence(follow, hits):
+    evidence = []
+    verified = {}
+    for hit in hits:
+        key = json.dumps(hit.source_key())
+        evidence.append((key, hit.title, hit.url, hit.excerpt or ''))
+        if hit._article_key and hit.verified_publisher_id:
+            verified[(key, hit.url)] = hit
+    follow['verified_articles'] = verified
+    return evidence
+
+
 async def collect(follow, *, task_store, xhs_enabled):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
@@ -48,8 +60,7 @@ async def collect(follow, *, task_store, xhs_enabled):
             error = wechat_error(result.items)
             if not matching and not error:
                 error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
-            return [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
-                    for hit in matching], error
+            return wechat_evidence(follow, matching), error
         if 'topic' in criteria:
             topic = criteria['topic']
             result = await search_wechat(f'{topic} 保研 推免 招生通知')
@@ -59,17 +70,16 @@ async def collect(follow, *, task_store, xhs_enabled):
                 if (hit.read_status == 'readable' and hit.bucket in ('selected', 'university')
                         and source_url('wechat', hit.url) and all(word in text for word in topic.split())
                         and any(word in text for word in ('保研','推免','夏令营','招生'))):
-                    evidence.append((json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or ''))
-            return evidence, wechat_error(result.items)
+                    evidence.append(hit)
+            return wechat_evidence(follow, evidence), wechat_error(result.items)
         account = criteria['account']
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
         result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
-        evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
-                    for hit in result.items if hit.read_status == 'readable'
+        evidence = [hit for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
-        return evidence, wechat_error(result.items)
+        return wechat_evidence(follow, evidence), wechat_error(result.items)
 
     if not xhs_enabled:
         raise WebError('XHS_COLLECTION_DISABLED')
