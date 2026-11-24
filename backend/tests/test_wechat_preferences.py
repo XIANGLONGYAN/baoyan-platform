@@ -288,3 +288,56 @@ def test_personal_search_before_delivery_upgrades_legacy_read_only_with_publishe
                               (owner,json.dumps(hit.source_key()))).fetchone()[0]==expected
             assert bool(db.execute("SELECT id FROM personal_wechat_articles WHERE owner=? AND source_key=?",
                                     (owner,old)).fetchone()) == (not expected)
+
+
+def test_campus_short_upgrade_requires_original_alias_publisher_and_mapped_school(tmp_path,monkeypatch):
+    import json
+    from baoyan.modules.message_sources import wechat_search as search
+    from baoyan.modules.message_sources.wechat import parse_article
+    alias='tju_yz'
+    proof=search.UNIVERSITY_WECHAT_IDS[alias]
+    url='https://mp.weixin.qq.com/s/campusExample'
+    issuer='issuer001'
+    html = b"""<head><script>var biz = "issuer001";
+var alias = "tju_yz";
+var mid = "51";
+var idx = "2";</script></head><h1 id="activity-name">sample</h1>
+<a id="js_name">campus</a><div id="js_content">sample</div>"""
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS','{}')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','[]')
+    monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic')
+    async def results(self,query):
+        return [{'title':'sample','url':url}]
+    monkeypatch.setattr(search.NativeWeb,'search',results)
+    monkeypatch.setattr(search.wechat,'read_article',lambda url,**kwargs:parse_article(html,url,**kwargs))
+    hit,=asyncio.run(search.search_wechat('campus')).items
+    assert (hit.follow_account,hit._publisher_alias,hit.verified_publisher_id,hit.evidence_url)==(alias,alias,issuer,proof)
+    assert hit._article_key==(issuer,'51','2')
+    old=hit.model_copy()
+    old._article_key=None
+    store=Store(tmp_path/'campus.db')
+    with store.database() as db:
+        for owner in ('one','two'):
+            prefs.remember_articles(db,owner,[old])
+        first=db.execute("SELECT id FROM personal_wechat_articles WHERE owner='one'").fetchone()[0]
+        assert prefs.mark_read(db,'one',first)
+    assert prefs.rate(store,'one',first,'helpful')
+    with store.database() as db:
+        for field,value in [('_publisher_alias','shsmuyzb'),('_publisher_alias',''),('_publisher_id','other0001'),
+                            ('evidence_url','https://other.edu.cn'),('follow_account','shsmuyzb'),
+                            ('_article_key',('other0001','51','2'))]:
+            bad=hit.model_copy()
+            setattr(bad,field,value)
+            assert not prefs.reconcile_verified_short_link(db,'one',bad)
+        monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS',json.dumps({issuer:'https://other.edu.cn'}))
+        assert not prefs.reconcile_verified_short_link(db,'one',hit)
+        monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS',json.dumps({issuer:proof}))
+        monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS',json.dumps([issuer]))
+        assert not prefs.reconcile_verified_short_link(db,'one',hit)
+        monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','[]')
+        prefs.remember_articles(db,'one',[hit])
+        assert tuple(db.execute("""SELECT a.id,a.source_key,a.is_read,r.rating FROM personal_wechat_articles a
+            JOIN personal_wechat_ratings r ON r.article=a.id WHERE owner='one'""").fetchone())==(
+            first,json.dumps(hit._article_key),1,'helpful')
+        assert tuple(db.execute("SELECT source_key,is_read FROM personal_wechat_articles WHERE owner='two'").fetchone())==(
+            json.dumps('/s/campusExample'),0)

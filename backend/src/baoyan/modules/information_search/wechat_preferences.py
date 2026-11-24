@@ -7,7 +7,7 @@ import re
 import time
 from urllib.parse import parse_qs, urlsplit
 
-from baoyan.modules.message_sources.wechat_search import candidate_url
+from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, candidate_url, selected_ids, university_accounts
 from uuid import uuid4
 from typing import Annotated, Literal
 
@@ -130,8 +130,17 @@ def reconcile_verified_short_link(db, owner, hit):
             or not isinstance(identity,tuple) or len(identity) != 3
             or not all(isinstance(part,str) for part in identity)
             or not re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}',identity[0])
-            or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])
-            or hit.follow_account != 'biz:' + identity[0]):
+            or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])):
+        return False
+    publisher = identity[0]
+    if hit.follow_account != 'biz:' + publisher:
+        alias = hit._publisher_alias
+        proof = UNIVERSITY_WECHAT_IDS.get(alias)
+        if (not proof or hit.bucket != 'university' or hit.follow_account != alias
+                or hit.verified_publisher_id != publisher or hit.evidence_url != proof
+                or university_accounts().get(publisher,proof) != proof or publisher in selected_ids()):
+            return False
+    elif hit.verified_publisher_id and hit.verified_publisher_id != publisher:
         return False
     path = urlsplit(hit.url).path
     if not path.startswith('/s/') or not same_short_original(hit.url,path,identity):
@@ -185,7 +194,7 @@ def remember_articles(db, owner, hits):
         if hit.read_status != 'readable' or hit.bucket == 'unverified' or not hit.follow_account or not candidate_url(hit.url):
             continue
         key = json.dumps(hit.source_key())
-        verified_short = hit._article_key and urlsplit(hit.url).path.startswith('/s/') and hit.follow_account.startswith('biz:')
+        verified_short = hit._article_key and urlsplit(hit.url).path.startswith('/s/')
         if verified_short:
             if not reconcile_verified_short_link(db,owner,hit):
                 continue
