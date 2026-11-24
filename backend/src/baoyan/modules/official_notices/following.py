@@ -35,7 +35,7 @@ class FollowWrite(Input):
     enabled: bool = True
     periodic: bool = False
     entry_year: int = Field(ge=2000, le=2100)
-    targets: list[FollowTarget] = Field(min_length=3, max_length=7)
+    targets: list[FollowTarget] = Field(min_length=1, max_length=7)
 
     @model_validator(mode='after')
     def unique(self):
@@ -107,6 +107,7 @@ def save(store, owner, payload):
         row = db.execute('SELECT body FROM notice_follows WHERE owner=?', (owner,)).fetchone()
         state = json.loads(row[0]) if row else empty()
         if state['revision'] != payload.expected_revision: raise Conflict('FOLLOW_REVISION_CONFLICT')
+        if len(payload.targets)<3 and not (0<len(state['targets'])<3): raise Conflict('FOLLOW_MINIMUM_TARGETS')
         if state['running']: raise Conflict('FOLLOW_CHECK_ACTIVE')
         targets = []
         for target in payload.targets:
@@ -118,6 +119,22 @@ def save(store, owner, payload):
         state.pop('_remaining', None)
         save_db(db,owner,state)
     return state
+
+
+def add_verified(store, owner, target):
+    with store.db() as db:
+        db.execute('BEGIN IMMEDIATE')
+        row = db.execute('SELECT body FROM notice_follows WHERE owner=?', (owner,)).fetchone()
+        state = json.loads(row[0]) if row else empty()
+        if any(t['school']==target.school and t['department']==target.department for t in state['targets']):
+            return
+        if state['running']: raise Conflict('FOLLOW_CHECK_ACTIVE')
+        if len(state['targets']) >= 7: raise Conflict('FOLLOW_LIMIT_REACHED')
+        if not row:
+            state.update(enabled=True, periodic=True)
+        state['targets'].append(dict(target.model_dump(),id=str(uuid4()),last_success_at=None,last_error=None,last_job_id=None))
+        state['revision'] += 1
+        save_db(db,owner,state)
 
 
 def next_job(store, db, owner, state, *, background=False):
@@ -281,7 +298,7 @@ def create_router(store,owner_dependency,enqueue):
     @router.put('',response_model=FollowState)
     def put(payload:FollowWrite,owner:str=Depends(owner_dependency)):
         try:state=save(store,owner,payload)
-        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
+        except Conflict as error:raise HTTPException(422 if str(error)=='FOLLOW_MINIMUM_TARGETS' else 409,detail={'code':str(error)}) from None
         return FollowState(**{k:v for k,v in state.items() if not k.startswith('_')})
 
     @router.post('/check',response_model=FollowState)
