@@ -5,6 +5,7 @@ import { CircleHelp } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
 import { checkFollowing, followingFeed } from "../modules/notices/api";
 import { Dialog } from "../shared/Dialog";
+import { Spinner } from "../shared/Spinner";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
 import AppHeader, { DrawerNavigation } from "./AppHeader";
@@ -93,13 +94,7 @@ function Workbench() {
         onOpenHelp={() => setHelpOpen(true)}
       />
       <main className="main-content" id="main-content" tabIndex={-1}>
-          <Suspense
-            fallback={
-              <div className="page-loading" role="status">
-                正在打开页面…
-              </div>
-            }
-          >
+          <Suspense fallback={<Spinner delay={350} />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
@@ -196,13 +191,7 @@ function Workbench() {
 
 export default function App() {
   return (
-    <Suspense
-      fallback={
-        <div className="page-loading" role="status">
-          正在打开页面…
-        </div>
-      }
-    >
+    <Suspense fallback={<Spinner delay={350} />}>
       <Routes>
         {[
           "login",

@@ -210,7 +210,18 @@ class Accounts:
         )
         backend = AuthenticationBackend(name="cookie", transport=transport, get_strategy=get_strategy)
         self.users = FastAPIUsers[User, uuid.UUID](get_manager, [backend])
-        self.current_user = self.users.current_user(active=True, verified=True)
+        # Whoever the cookie belongs to; only /auth/me uses it, so a tab can always learn its real identity.
+        self.session_user = self.users.current_user(active=True, verified=True)
+
+        async def current_user(request: Request, user: User = Depends(self.session_user)) -> User:
+            # A page sends the account it last confirmed. If another tab has since signed in as someone
+            # else, the shared cookie must not act on the new account with the old page's data.
+            expected = request.headers.getlist("x-workspace-user")
+            if expected and expected != [str(user.id)]:
+                raise HTTPException(409, {"code": "SESSION_CHANGED", "message": "登录账号已变化，请重新确认后继续。"})
+            return user
+
+        self.current_user = current_user
         self.router = APIRouter(prefix="/web-api")
         self.router.include_router(self.users.get_register_router(UserRead, UserCreate), prefix="/auth", tags=["accounts"])
         self.router.include_router(self.users.get_auth_router(backend, requires_verification=True), prefix="/auth", tags=["accounts"])
@@ -222,7 +233,7 @@ class Accounts:
             return AuthConfig(registration_mode=settings.registration_mode, email_delivery=settings.mail_backend)
 
         @self.router.get("/auth/me", response_model=UserRead, tags=["accounts"])
-        async def me(user=Depends(self.current_user)):
+        async def me(user=Depends(self.session_user)):
             return user
 
         @self.router.get("/account/profile", response_model=ProfileRead, tags=["accounts"])
