@@ -10,6 +10,7 @@ import '../information-library/library.css';
 
 type Result = components['schemas']['SearchResponse'];
 type Query = components['schemas']['InformationQuery'];
+const experienceSources: NonNullable<Query['sources']> = ['xiaohongshu', 'zhihu', 'wechat', 'official'];
 type Source = components['schemas']['Source'];
 const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
 type Platform = keyof typeof platform;
@@ -114,7 +115,7 @@ function SourceCard({ source, savedId }: { source: Source; savedId?: string | nu
   </div>;
 }
 
-export function useFederatedSearch(params: URLSearchParams, query: string, source: SourceChoice) {
+export function useFederatedSearch(params: URLSearchParams, query: string, source: SourceChoice, experience = false) {
   const scoped = params.has('discovery') || params.has('candidate');
   const discovery = params.get('discovery') || '';
   const indices = params.getAll('candidate');
@@ -206,7 +207,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
       ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
     <SourceAccessPanel blocks={partial.blocks} requested={search.variables?.sources ?? undefined} />
-    <FollowPanel discovery={discovery} candidates={followCandidates} />
+    {!experience && <FollowPanel discovery={discovery} candidates={followCandidates} />}
     {partial.blocks.length > 0 && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
       {partial.blocks.map((block, index) => <article className="information-summary" key={index}>
@@ -227,9 +228,28 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   </>;
   function submit() {
     if (!ready || !query.trim() || search.isPending) return;
-    const sources = requestedSources(source);
-    search.mutate({ query: query.trim(), ...(sources ? { sources } : {}),
+    const sources = requestedSources(source) ?? (experience ? experienceSources : undefined);
+    search.mutate({ query: query.trim(), ...(experience ? { exclude_saved: true } : {}), ...(sources ? { sources } : {}),
       ...(scoped ? { discovery_id: discovery, candidate_indices: selected } : {}) });
   }
   return { ready: Boolean(ready), pending: search.isPending, submit, output };
+}
+
+export function SearchForm({ params, initialQuery = '', experience = false }: {
+  params: URLSearchParams; initialQuery?: string; experience?: boolean;
+}) {
+  const [query, setQuery] = useState(initialQuery);
+  const [source, setSource] = useState<SourceChoice>('');
+  const search = useFederatedSearch(params, query, source, experience);
+  return <section className="information-page"><form className="information-filters" onSubmit={event => {
+    event.preventDefault();
+    search.submit();
+  }}>
+    <label>想找哪方面的经验？<textarea rows={3} maxLength={1000} value={query} onChange={e => setQuery(e.target.value)} /></label>
+    <label>检索来源<select value={source} onChange={e => setSource(sourceChoice(e.target.value))}>
+      <option value="">跨公开来源搜索</option>
+      {(Object.keys(platform) as Platform[]).map(key => <option key={key} value={key}>{platform[key]}</option>)}
+    </select></label>
+    <button className="button button--primary" disabled={!search.ready || !query.trim() || search.pending}>搜索新经验</button>
+  </form>{search.output}</section>;
 }
