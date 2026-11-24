@@ -133,8 +133,8 @@ def reconcile_verified_short_link(db, owner, hit):
             or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])):
         return False
     publisher = identity[0]
-    if hit.follow_account != 'biz:' + publisher:
-        alias = hit._publisher_alias
+    alias = hit._publisher_alias
+    if alias in UNIVERSITY_WECHAT_IDS or hit.follow_account != 'biz:' + publisher:
         proof = UNIVERSITY_WECHAT_IDS.get(alias)
         if (not proof or hit.bucket != 'university' or hit.follow_account != alias
                 or hit.verified_publisher_id != publisher or hit.evidence_url != proof

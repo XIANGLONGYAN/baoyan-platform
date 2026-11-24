@@ -324,7 +324,7 @@ var idx = "2";</script></head><h1 id="activity-name">sample</h1>
     assert prefs.rate(store,'one',first,'helpful')
     with store.database() as db:
         for field,value in [('_publisher_alias','shsmuyzb'),('_publisher_alias',''),('_publisher_id','other0001'),
-                            ('evidence_url','https://other.edu.cn'),('follow_account','shsmuyzb'),
+                            ('evidence_url','https://other.edu.cn'),('follow_account','shsmuyzb'),('follow_account','biz:issuer001'),
                             ('_article_key',('other0001','51','2'))]:
             bad=hit.model_copy()
             setattr(bad,field,value)
