@@ -153,6 +153,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-messages/qq/connections/{code}/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Qq Rules */
+        put: operations["save_qq_rules_web_api_information_messages_qq_connections__code__rules_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/qq/group-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Group */
+        post: operations["add_group_web_api_information_messages_qq_group_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/qq/group-requests/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel Group */
+        delete: operations["cancel_group_web_api_information_messages_qq_group_requests__number__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/qq/group-requests/{number}/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Group Handoff */
+        post: operations["group_handoff_web_api_information_messages_qq_group_requests__number__challenge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-messages/sources": {
         parameters: {
             query?: never;
@@ -228,6 +296,11 @@ export interface components {
             read_at: string | null;
             /** Source */
             source: string;
+            /**
+             * Target Match
+             * @default
+             */
+            target_match: string;
             /**
              * Url
              * @default
@@ -307,16 +380,26 @@ export interface components {
             enabled: boolean;
             /** Groups */
             groups: components["schemas"]["QQGroup"][];
+            /** Requests */
+            requests: components["schemas"]["QQRequested"][];
         };
         /** QQGroup */
         QQGroup: {
             /** Code */
             code: string;
+            /**
+             * Full State
+             * @enum {string}
+             */
+            full_state: "mentions_only" | "awaiting_event" | "verified";
             /** Label */
             label: string;
             /** Last Test At */
             last_test_at: number | null;
+            /** Monitoring */
+            monitoring: boolean;
             pending: components["schemas"]["QQPending"] | null;
+            rules: components["schemas"]["QQRules"] | null;
             /**
              * State
              * @enum {string}
@@ -330,6 +413,11 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** QQNumber */
+        QQNumber: {
+            /** Number */
+            number: string;
+        };
         /** QQPending */
         QQPending: {
             /** Expires At */
@@ -341,6 +429,29 @@ export interface components {
              * @enum {string}
              */
             kind: "bind" | "test";
+        };
+        /** QQRequested */
+        QQRequested: {
+            /** Code */
+            code: string | null;
+            /** Failure */
+            failure: ("role_unavailable" | "administrator_required") | null;
+            /** Number */
+            number: string;
+        };
+        /** QQRules */
+        QQRules: {
+            /** Excludes */
+            excludes?: string[];
+            /** Includes */
+            includes?: string[];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "default" | "custom";
+            /** Targets */
+            targets?: string[];
         };
         /** QQState */
         QQState: {
@@ -718,6 +829,134 @@ export interface operations {
                 "application/json": components["schemas"]["QQChallengeRequest"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QQChallenge"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_qq_rules_web_api_information_messages_qq_connections__code__rules_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QQRules"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QQConnections"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_group_web_api_information_messages_qq_group_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QQNumber"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QQConnections"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_group_web_api_information_messages_qq_group_requests__number__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                number: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    group_handoff_web_api_information_messages_qq_group_requests__number__challenge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                number: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

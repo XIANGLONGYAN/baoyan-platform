@@ -3,13 +3,14 @@ import hashlib
 import importlib.util
 import json
 import os
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from baoyan.web_sources import WebError
 
+from . import qq_subscriptions as qq_subs
 from .bindings import BindingError, begin_challenge, connection_details, set_binding_state
 from .inbox import allowed, database, deliver, subscribe
 from .wechat import article_url
@@ -70,6 +71,7 @@ class Imported(Input):
 
 
 class Alert(Input):
+    target_match: str = ''
     id: int
     source: str
     event: str
@@ -111,7 +113,30 @@ class QQPending(Input):
     failure: Literal['role_unavailable', 'administrator_required', 'different_administrator'] | None
 
 
+Word = Annotated[str, Field(min_length=1, max_length=80)]
+GroupNumber = Annotated[str, Field(pattern=r'^[1-9][0-9]{4,11}$')]
+
+
+class QQNumber(Input):
+    number: GroupNumber
+
+
+class QQRequested(QQNumber):
+    failure: Literal['role_unavailable', 'administrator_required'] | None
+    code: str | None
+
+
+class QQRules(Input):
+    mode: Literal['default', 'custom']
+    includes: list[Word] = Field(default_factory=list, max_length=20)
+    excludes: list[Word] = Field(default_factory=list, max_length=20)
+    targets: list[Word] = Field(default_factory=list, max_length=20)
+
+
 class QQGroup(Input):
+    full_state: Literal['mentions_only', 'awaiting_event', 'verified']
+    monitoring: bool
+    rules: QQRules | None
     code: str
     label: str
     state: Literal['unbound', 'active', 'paused', 'departed']
@@ -120,6 +145,7 @@ class QQGroup(Input):
 
 
 class QQConnections(Input):
+    requests: list[QQRequested]
     enabled: bool
     card_url: str
     groups: list[QQGroup]
@@ -157,6 +183,33 @@ def create_router(path, owner_dependency):
     def qq_connections(owner: str = Depends(owner_dependency)):
         try:
             return connection_details(path, owner)
+        except BindingError as error:
+            raise binding_http_error(error) from None
+
+    @router.post('/qq/group-requests', response_model=QQConnections)
+    def add_group(payload: QQNumber, owner: str = Depends(owner_dependency)):
+        qq_subs.add_request(path, owner, payload.number)
+        return qq_connections(owner)
+
+    @router.delete('/qq/group-requests/{number}', status_code=204)
+    def cancel_group(number: GroupNumber, owner: str = Depends(owner_dependency)):
+        with database(path) as db:
+            db.execute('DELETE FROM qq_requests WHERE owner=? AND number=?', (owner, number))
+
+    @router.post('/qq/group-requests/{number}/challenge', response_model=QQChallenge)
+    def group_handoff(number: GroupNumber, owner: str = Depends(owner_dependency)):
+        try:
+            return qq_subs.issue_handoff(path, owner, number)
+        except BindingError as error:
+            raise binding_http_error(error) from None
+
+    @router.put('/qq/connections/{code}/rules', response_model=QQConnections)
+    def save_qq_rules(code: str, payload: QQRules, owner: str = Depends(owner_dependency)):
+        if payload.mode == 'custom' and not payload.includes:
+            raise HTTPException(422, detail={'code': 'MESSAGE_SUBSCRIPTION_INVALID'})
+        try:
+            qq_subs.save_rules(path, owner, code, payload)
+            return qq_connections(owner)
         except BindingError as error:
             raise binding_http_error(error) from None
 
@@ -218,6 +271,8 @@ def create_router(path, owner_dependency):
     @router.delete('/subscriptions', status_code=204)
     def remove(source: str = Query(min_length=1, max_length=200), owner: str = Depends(owner_dependency)):
         with database(path) as db:
+            if source.startswith('qq:'):
+                db.execute('DELETE FROM qq_rules WHERE owner=? AND group_id=?', (owner, source[3:]))
             db.execute('DELETE FROM subscriptions WHERE owner=? AND source=?', (owner, source))
             db.execute('DELETE FROM paused_subscriptions WHERE owner=? AND source=?', (owner, source))
 
@@ -263,12 +318,12 @@ def create_router(path, owner_dependency):
             placeholders = ','.join('?' for _ in available)
             where = f'a.owner=? AND a.source IN ({placeholders})'
             values = [owner, *available]
-            join = ' FROM alerts a LEFT JOIN alert_reads r ON a.id=r.alert_id AND a.owner=r.owner WHERE '
+            join = ' FROM alerts a LEFT JOIN qq_alert_matches m ON a.id=m.alert_id LEFT JOIN alert_reads r ON a.id=r.alert_id AND a.owner=r.owner WHERE '
             unread = db.execute('SELECT count(*)'+join+where+' AND r.read_at IS NULL', values).fetchone()[0]
             if unread_only:
                 where += ' AND r.read_at IS NULL'
             total = db.execute('SELECT count(*)'+join+where, values).fetchone()[0]
-            rows = db.execute('SELECT a.id,a.source,a.event,a.content,a.created,r.read_at'+join+where+' ORDER BY a.id DESC LIMIT ? OFFSET ?',
+            rows = db.execute('SELECT a.id,a.source,a.event,a.content,a.created,r.read_at,coalesce(m.target,\'\') AS target_match'+join+where+' ORDER BY (r.read_at IS NULL AND coalesce(length(m.target),0)>0) DESC,a.id DESC LIMIT ? OFFSET ?',
                               [*values, limit, offset]).fetchall()
         return Alerts(items=[alert_from_row(row) for row in rows], total=total, unread=unread, offset=offset, limit=limit)
 
@@ -278,7 +333,8 @@ def create_router(path, owner_dependency):
             db.execute('BEGIN')
             available = sources_for(owner, db=db)
             row = db.execute(
-                'SELECT a.id,a.source,a.event,a.content,a.created,r.read_at FROM alerts a '
+                "SELECT a.id,a.source,a.event,a.content,a.created,r.read_at,coalesce(m.target,'') AS target_match FROM alerts a "
+                'LEFT JOIN qq_alert_matches m ON a.id=m.alert_id '
                 'LEFT JOIN alert_reads r ON a.id=r.alert_id AND a.owner=r.owner WHERE a.id=? AND a.owner=?',
                 (identifier, owner),
             ).fetchone()

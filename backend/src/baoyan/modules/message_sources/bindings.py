@@ -16,6 +16,8 @@ class BindingError(ValueError):
 
 
 def initialize(db):
+    from . import qq_subscriptions as subs
+    subs.initialize(db)
     db.execute("""CREATE TABLE IF NOT EXISTS qq_group_presence (
         group_id TEXT PRIMARY KEY, event_at INTEGER NOT NULL, departed INTEGER NOT NULL,
         legacy_revoked INTEGER NOT NULL)""")
@@ -76,17 +78,24 @@ def group_presence(db, group_id):
 
 def update_presence(path, group_id, event_at, *, departed):
     from .inbox import database
+    from .qq_subscriptions import revoke_group_handoffs
 
     with database(path) as db:
         db.execute('BEGIN IMMEDIATE')
         seen = group_presence(db, group_id)
-        if seen and (event_at < seen['event_at'] or (event_at == seen['event_at'] and not departed)):
+        if seen and (
+            event_at < seen['event_at'] or
+            (event_at == seen['event_at'] and (seen['departed'] or not departed))
+        ):
             return
         db.execute("""INSERT INTO qq_group_presence VALUES (?, ?, ?, ?)
             ON CONFLICT(group_id) DO UPDATE SET event_at=excluded.event_at,departed=excluded.departed,
             legacy_revoked=max(qq_group_presence.legacy_revoked,excluded.legacy_revoked)""",
             (group_id, event_at, departed, departed))
         if departed:
+            db.execute('DELETE FROM qq_rules WHERE group_id=?', (group_id,))
+            db.execute('DELETE FROM qq_full_receipts WHERE group_id=?', (group_id,))
+            revoke_group_handoffs(db, group_id)
             db.execute('DELETE FROM qq_bindings WHERE group_id=?', (group_id,))
             db.execute('DELETE FROM qq_challenges WHERE group_id=?', (group_id,))
             db.execute('DELETE FROM subscriptions WHERE source=?', ('qq:' + group_id,))
@@ -108,10 +117,17 @@ def active_group_ids(db, owner, legacy_groups):
 def connection_details(path, owner):
     from .inbox import database
 
+    from . import qq_subscriptions as subs
     enabled = binding_enabled()
     groups = []
     with database(path) as db:
         db.execute('BEGIN')
+        try:
+            mapping = subs.numbers()
+        except BindingError:
+            # Group status and revocation remain accessible during a number-mapping outage.
+            mapping = {}
+        requests = subs.request_status(db, owner, mapping)
         for group_id, label in pilot_groups().items():
             seen = group_presence(db, group_id)
             row = db.execute(
@@ -123,12 +139,20 @@ def connection_details(path, owner):
             state = 'departed' if seen and seen['departed'] else (
                 'unbound' if not row else 'paused' if row['paused'] else 'active'
             )
+            full = subs.full_enabled(group_id)
+            receipt = db.execute('SELECT received_at FROM qq_full_receipts WHERE owner=? AND group_id=?', (owner, group_id)).fetchone() if row and full else None
+            source = 'qq:' + group_id
+            subscribed = db.execute('SELECT 1 FROM subscriptions WHERE owner=? AND source=?', (owner, source)).fetchone()
+            paused = db.execute('SELECT 1 FROM paused_subscriptions WHERE owner=? AND source=?', (owner, source)).fetchone()
             groups.append({
+                'full_state': 'verified' if receipt else 'awaiting_event' if full else 'mentions_only',
+                'monitoring': bool(state == 'active' and subscribed and not paused),
+                'rules': subs.rule_for(db, owner, group_id) if row else None,
                 'code': group_code(group_id), 'label': label, 'state': state,
                 'last_test_at': row['tested_at'] if row else None,
                 'pending': dict(pending) if pending else None,
             })
-    return {'enabled': enabled, 'card_url': card_url(), 'groups': groups}
+    return {'enabled': enabled, 'card_url': card_url(), 'groups': groups, 'requests': requests}
 
 
 def begin_challenge(path, owner, code, kind):
@@ -188,6 +212,11 @@ def accept_command(path, group_id, content, author):
             db.execute('UPDATE qq_challenges SET failure=? WHERE digest=?', (failure, digest))
             return
         if kind == 'bind':
+            from . import qq_subscriptions as subs
+            for req in subs.request_status(db, owner, subs.numbers()):
+                if req['code'] == group_code(group_id):
+                    subs.enable_default(db, owner, group_id)
+                    subs.remember_number(db, owner, group_id, req['number'])
             db.execute('INSERT OR IGNORE INTO qq_bindings VALUES (?, ?, ?, 0, NULL)', (owner, group_id, member))
             db.execute("""INSERT INTO qq_group_presence VALUES (?, 0, 0, 1)
                 ON CONFLICT(group_id) DO UPDATE SET legacy_revoked=1""", (group_id,))
@@ -207,6 +236,10 @@ def set_binding_state(path, owner, code, state):
     with database(path) as db:
         db.execute('BEGIN IMMEDIATE')
         if state == 'unbound':
+            from .qq_subscriptions import forget_number
+            forget_number(db, owner, group_id)
+            db.execute('DELETE FROM qq_rules WHERE owner=? AND group_id=?', (owner, group_id))
+            db.execute('DELETE FROM qq_full_receipts WHERE owner=? AND group_id=?', (owner, group_id))
             db.execute('DELETE FROM qq_bindings WHERE owner=? AND group_id=?', (owner, group_id))
             fields = (owner, 'qq:' + group_id)
             db.execute('DELETE FROM subscriptions WHERE owner=? AND source=?', fields)

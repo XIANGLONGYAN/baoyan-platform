@@ -12,6 +12,7 @@ from starlette.routing import Route
 
 from .bindings import accept_command, update_presence
 from .inbox import deliver
+from . import qq_subscriptions as subs
 
 
 async def callback(request: Request):
@@ -55,16 +56,24 @@ async def callback(request: Request):
                 return Response(status_code=400)
             if not isinstance(content, str) or (packet["t"] == "GROUP_AT_MESSAGE_CREATE" and not content):
                 return Response(status_code=400)
+            if content.strip().startswith('/connect '):
+                token = content.strip().removeprefix('/connect ')
+                if packet['t'] == 'GROUP_AT_MESSAGE_CREATE' and re.fullmatch(r'[A-Za-z0-9_-]{32}', token):
+                    await run_in_threadpool(subs.accept_handoff, path, group, token, data.get('author'))
+                return JSONResponse({"op": 12, "d": 0})
             if content.lstrip().startswith(("/bind ", "/test ")):
                 if packet["t"] == "GROUP_AT_MESSAGE_CREATE":
                     await run_in_threadpool(accept_command, path, group, content, data.get("author"))
                 return JSONResponse({"op": 12, "d": 0})
             if packet["t"] == "GROUP_MESSAGE_CREATE":
-                groups = json.loads(os.environ.get("BAOYAN_QQ_FULL_MESSAGE_GROUPS", "[]"))
-                if not isinstance(groups, list) or group not in groups:
+                if not subs.full_enabled(group):
                     return JSONResponse({"op": 12, "d": 0})
             if content.strip():
-                await run_in_threadpool(deliver, "qq:" + group, event, content, path=path)
+                await run_in_threadpool(deliver, "qq:" + group, event, content, path=path,
+                                        ordinary=packet["t"] == "GROUP_MESSAGE_CREATE" and not data.get("mentions")
+                                        and not re.search(r"<@!?[^>]+>", content)
+                                        and isinstance(data.get("author"), dict)
+                                        and bool(data["author"].get("member_openid")) and not data["author"].get("bot"))
     except InvalidSignature:
         return Response(status_code=403)
     except (KeyError, ValueError, TypeError):

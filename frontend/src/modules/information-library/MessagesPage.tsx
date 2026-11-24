@@ -144,6 +144,7 @@ export default function MessagesPage() {
     sourceUrl?: string;
     noticeRevision?: number;
     provenance?: components['schemas']['Alert']['provenance'];
+    priority?: boolean;
     label: string;
   };
   const rows: FeedRow[] = [
@@ -159,7 +160,8 @@ export default function MessagesPage() {
         : row.created.replace(' ', 'T') + 'Z',
       read: !!row.read_at,
       path: '',
-      label: row.source === 'wechat' ? '微信转入' : 'QQ 获准群消息',
+      priority: !!row.target_match && !row.read_at,
+      label: row.source === 'wechat' ? '微信转入' : row.target_match ? '目标院校 · ' + row.target_match : 'QQ 获准群消息',
     })),
     ...(following.data?.items || []).map((row) => ({
       kind: 'following' as const,
@@ -187,7 +189,7 @@ export default function MessagesPage() {
       (row) =>
         (filter === 'all' || row.kind === filter) && (!unread || !row.read),
     )
-    .sort((a, b) => b.at.localeCompare(a.at));
+    .sort((a: FeedRow, b: FeedRow) => Number(!!b.priority) - Number(!!a.priority) || b.at.localeCompare(a.at));
   const failure =
     sources.isError || alerts.isError || following.isError || platform.isError;
   return (
@@ -219,7 +221,7 @@ export default function MessagesPage() {
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>
         <p>
-          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。所有关键词均命中时，消息才进入个人收件箱。
+          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。微信手工转入按所选关键词匹配；群消息按该群的通知规则筛选。
         </p>
         {sources.isPending && <p role="status">正在读取可用来源…</p>}
         {sources.data && (
