@@ -145,6 +145,14 @@ jobs:
           name: video-interview-${{ github.sha }}
           path: var/video-interview-proof
           if-no-files-found: warn
+      - name: Verify application to interview and second-answer comparison
+        run: backend/.venv/bin/python frontend/tests/application_practice_browser.py
+      - name: Preserve application practice screens
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: guided-practice-${{ github.sha }}
+          path: var/guided-proof
+          if-no-files-found: error
       - name: Package this commit
         run: python scripts/deploy.py package --revision "$GITHUB_SHA"
       - name: Preserve the verified release for publishing

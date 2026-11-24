@@ -190,3 +190,5 @@
   .application-overview .application-library li > a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .application-overview .application-library li > a span:last-child { grid-column: 1 / -1; justify-self: start; }
 }
+
+.application-overview .application-library li > a.practice-entry {display:inline-flex;padding:.3rem .6rem;margin:0 0 .65rem;color:var(--accent);border:1px solid var(--line);border-radius:6px;font-size:.88rem}

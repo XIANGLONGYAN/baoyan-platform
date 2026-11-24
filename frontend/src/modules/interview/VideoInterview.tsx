@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import {useNavigate} from 'react-router';
+import {answer as submitSessionAnswer, type Session} from './api';
 import { Camera, Mic, Volume2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { capabilities, videoReceipt, videoFollowUp, message, tracks, type Track } from './api';
@@ -24,8 +26,11 @@ const practiceQuestions: Record<Track, [string,string]> = {
   english: ['Could you explain one decision you made and an alternative you considered?', 'What would you change if you could repeat the project, and how would you test it?'],
 };
 
-export default function VideoInterview() {
-  const [phase,setPhase] = useState<Phase>('setup');
+export default function VideoInterview({guided,onSaved}: {guided?:Session; onSaved?:(s:Session)=>void} = {}) {
+  const navigate = useNavigate();
+  const guidedNumber = useRef(0);
+  const guidedRequest = useRef({signature:'',id:''});
+  const [phase,setPhase] = useState<Phase>(guided?'submitting':'setup');
   const [track,setTrack] = useState<Track>('research');
   const [focus,setFocus] = useState('');
   const [question,setQuestion] = useState('');
@@ -136,6 +141,23 @@ export default function VideoInterview() {
     startupTimer.current = window.setTimeout(() => { if (voice.current === u) { takeTurn(); setVoiceNote('朗读未启动，请阅读题目或重听。'); } },5000);
     speechSynthesis.speak(u);
   }
+  const activeRound = guided?.rounds.at(-1);
+  const promptNumber = useRef(0);
+  useEffect(()=>{
+    if (!guided) return;
+    if (guided.status !== 'ready' || !activeRound || activeRound.answer != null) {
+      stopInput(); silence(); setSpeaking(false); setListening(false); setPhase('submitting');
+      if(guided.status==='paused') { release(); setCamera(false); }
+      return;
+    }
+    if (guidedNumber.current===activeRound.number) return;
+    if(!stream.current) void enableCamera();
+    guidedNumber.current=activeRound.number; busy.current=false; setError('');
+    if (promptNumber.current !== activeRound.number) write('');
+    promptNumber.current = activeRound.number;
+    ask(activeRound.question.prompt);
+    return () => { guidedNumber.current=0; };
+  },[guided?.id,guided?.status,activeRound?.number]);
   function start(fixed:boolean) {
     sessionId.current = crypto.randomUUID();
     stepRequest.current = {id:crypto.randomUUID(),attempt:1};
@@ -209,6 +231,17 @@ export default function VideoInterview() {
     stopInput(); setListening(false);
     const answer = transcript.current.trim() || beforeFlush;
     if (!answer) { busy.current = false; setPhase('answering'); listen(); setVoiceNote('还没收到回答，已重新开始收音。也可以输入文字。'); return; }
+    if (guided && activeRound && onSaved) {
+      const signature=JSON.stringify([guided.id,guided.revision,activeRound.number,answer]);
+      if(guidedRequest.current.signature!==signature) guidedRequest.current={signature,id:crypto.randomUUID()};
+      try {
+        const saved=await submitSessionAnswer(guided.id,{request_id:guidedRequest.current.id,expected_revision:guided.revision,question_number:activeRound.number,text:answer});
+        if(epoch.current===generation) onSaved(saved);
+      } catch(err) {
+        if(epoch.current===generation){setError(message(err));setPhase('answering');}
+      } finally {if(epoch.current===generation)busy.current=false;}
+      return;
+    }
     const history = [...turns,{question,answer}];
     if (history.length === 3) {
       setTurns(history); release(); setCamera(false); setPhase('done'); busy.current = false; return;
@@ -219,7 +252,7 @@ export default function VideoInterview() {
 
   return <section className="vi-page"><header className="vi-heading"><h1>视频面试</h1>
     {phase !== 'setup' && phase !== 'done' && <button className="text-link" onClick={()=>{
-      if(window.confirm('退出本次练习并关闭摄像头和麦克风？')) { release(); setPhase('setup'); }
+      if(window.confirm('退出本次练习并关闭摄像头和麦克风？')) { release(); if(guided) navigate('/interview'); else setPhase('setup'); }
     }}>退出练习</button>}</header>
     {phase === 'setup' ? <div className="vi-setup"><img src={idleImage} alt="女教授面试画面"/>
       <form onSubmit={e=>{e.preventDefault();if(model.data || model.isError) start(model.data?.ready === false);}}><h2>准备三轮口语练习</h2>
@@ -230,11 +263,11 @@ export default function VideoInterview() {
       <button className="button button--primary" disabled={model.isPending}>{model.isPending?'正在检查面试服务…':model.data?.ready===false?'开始固定题练习':'开始面试'}</button></form></div>
     : phase === 'done' ? <div className="vi-summary"><h2>已完成三轮面试</h2><ol>{turns.map((t,i)=><li key={i}><h3>{t.question}</h3><p>{t.answer}</p></li>)}</ol>
       <button className="button button--primary" onClick={()=>setPhase('setup')}>再练一次</button></div>
-    : <><div className="vi-round"><strong>{tracks[track]}</strong><span>第 {turns.length+1} / 3 轮</span></div>
+    : <><div className="vi-round"><strong>{tracks[guided?.request.track || track]}</strong><span>第 {guided ? activeRound?.number || 1 : turns.length+1} / {guided?.request.max_questions || 3} 轮</span></div>
       <div className="vi-stage"><figure><video poster={idleImage} aria-label="面试官" ref={teacher} muted playsInline loop preload="auto" src={talkingVideo}/><figcaption>模拟面试 · {speaking?'正在提问':phase==='submitting'?'准备下一步':'倾听中'}</figcaption></figure>
       <figure><video ref={self} className="vi-self" autoPlay muted playsInline/>{!camera && <div className="vi-camera-note"><Camera/><span>{cameraNote || '摄像头未开启'}</span>{!cameraNote.startsWith('等待') && <button type="button" onClick={enableCamera}>开启摄像头</button>}</div>}<figcaption>我的画面</figcaption></figure></div>
       {phase==='submitting' ? <section className="vi-answer vi-between" aria-live="polite">
-        <h2>{pendingTurns ? (error ? '本轮回答已保留' : '正在准备第 '+(pendingTurns.length+1)+' 题…') : '正在收尾转写…'}</h2>
+        <h2>{pendingTurns ? (error ? '本轮回答已保留' : '正在准备第 '+(pendingTurns.length+1)+' 题…') : guided?.status === 'error' ? '本步未完成，请查看上方提示' : guided?.status === 'paused' ? '练习已暂停' : guided ? '正在准备面试环节…' : '正在收尾转写…'}</h2>
         {pendingTurns && <><p>{error || '老师正在根据你的回答组织追问。'}</p>
           {offerSkip && <div className="vi-actions">
             {error && !exhausted && <button className="button button--primary" onClick={()=>{if(!request.current) void requestNext(pendingTurns);}}>重试追问</button>}
@@ -245,7 +278,7 @@ export default function VideoInterview() {
       <div className="vi-actions"><button className="button button--primary" disabled={!text.trim()&&!listening} onClick={finishAnswer}>回答完毕</button>
       <button className="text-link" onClick={()=>{if(listening){input.current?.stop();}else listen();}}><Mic size={16}/>{listening?'暂停收音':'继续收音'}</button>
       <button className="text-link" onClick={()=>ask(question)}>重听题目</button></div></div>}
-      {phase==='answering' && voiceNote && <p role="status">{voiceNote}</p>}
+      {guided && error && <p role="alert">{error}</p>}{phase==='answering' && voiceNote && <p role="status">{voiceNote}</p>}
     </>}
 
   </section>;

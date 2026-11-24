@@ -17,6 +17,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/interview/guided-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start */
+        post: operations["start_web_api_interview_guided_sessions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/interview/prepared-sessions": {
         parameters: {
             query?: never;
@@ -224,6 +241,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/interview/sessions/{identifier}/rounds/{number}/reanswer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reanswer */
+        post: operations["reanswer_web_api_interview_sessions__identifier__rounds__number__reanswer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/interview/video/follow-up": {
         parameters: {
             query?: never;
@@ -410,6 +444,8 @@ export interface components {
             criteria: components["schemas"]["Criterion"][];
             /** Improvements */
             improvements: string[];
+            /** Retry Prompt */
+            retry_prompt?: string | null;
             /** Strengths */
             strengths: string[];
         };
@@ -444,7 +480,7 @@ export interface components {
                 [key: string]: unknown;
             } | null;
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision: number | null;
             /** Question Number */
             question_number: number;
             /** Question Source */
@@ -462,6 +498,35 @@ export interface components {
              * Format: uuid
              */
             session_id: string;
+        };
+        /** GuidedStart */
+        GuidedStart: {
+            /** Application Id */
+            application_id?: string | null;
+            /** Application Revision */
+            application_revision?: number | null;
+            /**
+             * Goal
+             * @enum {string}
+             */
+            goal: "resume" | "full";
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Material Revision */
+            material_revision: number;
+            /**
+             * Medium
+             * @enum {string}
+             */
+            medium: "text" | "video";
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -690,6 +755,11 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** Reanswer */
+        Reanswer: {
+            /** Text */
+            text: string;
+        };
         /** Report */
         Report: {
             /** Answer Refs */
@@ -713,6 +783,8 @@ export interface components {
             /** Number */
             number: number;
             question: components["schemas"]["Question"];
+            /** Second Answer */
+            second_answer?: string | null;
             /** Stage */
             stage?: string | null;
         };
@@ -743,7 +815,7 @@ export interface components {
                 [key: string]: unknown;
             } | null;
             report: components["schemas"]["Report"] | null;
-            request: components["schemas"]["Start"];
+            request: components["schemas"]["SessionSettings"];
             /** Revision */
             revision: number;
             /** Rounds */
@@ -758,6 +830,34 @@ export interface components {
             /** Updated At */
             updated_at: string;
         };
+        /** SessionSettings */
+        SessionSettings: {
+            /** Material Id */
+            material_id?: string | null;
+            /**
+             * Max Questions
+             * @default 5
+             */
+            max_questions: number;
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Target
+             * @default
+             */
+            target: string;
+            /**
+             * Track
+             * @default comprehensive
+             * @enum {string}
+             */
+            track: "comprehensive" | "research" | "foundations" | "english";
+        };
         /** SessionSummary */
         SessionSummary: {
             /** Created At */
@@ -769,7 +869,7 @@ export interface components {
             id: string;
             /** Model Requests */
             model_requests: number;
-            request: components["schemas"]["Start"];
+            request: components["schemas"]["SessionSettings"];
             /** Revision */
             revision: number;
             /** Status */
@@ -869,6 +969,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
+    };
+    start_web_api_interview_guided_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuidedStart"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -1355,6 +1488,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SessionSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reanswer_web_api_interview_sessions__identifier__rounds__number__reanswer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reanswer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
                 };
             };
             /** @description Validation Error */

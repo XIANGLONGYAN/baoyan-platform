@@ -15,7 +15,7 @@ TRACKS = {'comprehensive': '综合保研面试：研究经历、专业基础、�
 
 
 def context(session):
-    facts = profile_facts(ProfileRead.model_validate(session['_profile']))
+    facts = profile_facts(ProfileRead.model_validate(session['_profile'])) if session['_profile'] else []
     material = session.get('_material')
     if material:
         facts.append(Evidence(id='M1', source='本人所选材料 v' + str(material['revision']) + '：' + material['title'],
@@ -61,6 +61,7 @@ async def generate(session, kind):
         '问题prompt只提问题，不泄露参考答案；purpose说明练习目的，evidence_ids仅引用给定资料编号，通用基础题可空。'
         '反馈必须针对实际回答：criteria给1至5分及明确理由，每项quote逐字引用本轮原回答，保留否定和时态。'
         '评分只是表达练习的模型建议，不是学术能力排名或录取评估。不要声称事实已独立核实；知识判断有不确定性时明确建议查教材或原论文。'
+        'retry_prompt针对本轮回答的一处具体缺口，用一句可以直接重答的追问，引导考生补充自己的行动或者判断依据。'
         'strengths说具体已做到的事；improvements给下一次能做的改进；answer_outline只给结构与待本人补充项，不代写未经本人提供的成果。'
         '结束报告综合已回答内容，answer_refs引用有回答的题号；next_steps是具体练习任务，不把建议写成已完成。'
         '三个顶层字段question/feedback/report都必须出现，未使用的字段明确为null。'
@@ -89,6 +90,9 @@ async def generate(session, kind):
                'target': session['request']['target'], 'max_questions': session['request']['max_questions'],
                'profile_facts': [f.model_dump(mode='json') for f in facts],
                'rounds': [{k: r[k] for k in ('number', 'question', 'answer')} for r in session['rounds']]}
+    if preparation.get('goal'):
+        payload['application'] = preparation.get('application')
+        instructions += '按确认的简历版本和真实申请目标组织后续问题；不能推断院系考核习惯。'
     if preparation.get('review_step'):
         payload['practice_focus'] = preparation['review_step']
     if len(json.dumps(payload, ensure_ascii=False)) > 180000: raise ModelError('INTERVIEW_CONTEXT_TOO_LARGE', 422)
