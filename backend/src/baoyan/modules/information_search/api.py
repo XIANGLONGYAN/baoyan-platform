@@ -408,6 +408,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     except ValueError:
         zhihu_searcher = None
 
+    @router.get('/platform-capabilities', response_model=dict[str, bool])
+    def platform_capabilities(_owner: str = Depends(owner_dependency)):
+        return {'zhihu_search_configured': zhihu_searcher is not None,
+                'xhs_collection_enabled': collection_enabled}
+
     def discovery_filter(owner):
         from .experience import library_context, unsaved_filter
         saved, _, _ = library_context(source_stores[2] if source_stores else None, owner, None, ())
