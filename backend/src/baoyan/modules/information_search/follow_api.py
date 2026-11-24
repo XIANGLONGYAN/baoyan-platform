@@ -121,7 +121,7 @@ def create_router(store, discoveries, owner_dependency):
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
-        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed)
+        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed, seed_publisher=publisher)
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}

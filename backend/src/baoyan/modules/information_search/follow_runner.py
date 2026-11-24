@@ -83,6 +83,7 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
         result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
+        follow['original_publishers'] = {hit.url: hit._publisher_id for hit in result.items}
         evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
                     for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]

@@ -22,28 +22,53 @@ ACTIVE_SCOPE = "NOT (platform='wechat' AND target LIKE 'discovery:%')"
 PUBLISHER_BASELINE = "(platform='wechat' AND json_type(criteria,'$.publisher_id')='text')"
 
 
-def upgrade_short_key(db, identifier, key, url):
+def same_original(parsed, path, identity):
+    query = parse_qs(parsed.query, keep_blank_values=True)
+    return (parsed.scheme == 'https' and parsed.netloc == 'mp.weixin.qq.com' and parsed.path == path
+            and all(name not in query or query[name] == [value]
+                    for name, value in zip(('__biz', 'mid', 'idx'), identity, strict=True)))
+
+
+def verified_evidence_key(db, identifier, key, url, publisher):
     # Both the original-article endpoint and the verified worker can learn the tuple first.
     parsed = urlsplit(url)
-    if not key.startswith('[') or not parsed.path.startswith('/s/'):
-        return
+    if not parsed.path.startswith('/s/'):
+        return key
     old_key = json.dumps(parsed.path)
+    if key == old_key and publisher:
+        # Only this follow's unique, previously verified tuple can bridge a later incomplete page.
+        bare = 'https://mp.weixin.qq.com' + parsed.path
+        rows = db.execute("""SELECT source_key,url FROM follow_evidence WHERE follow_id=?
+            AND substr(source_key,1,1)='[' AND json_valid(source_key)
+            AND (url=? OR instr(url,?||'?')=1 OR instr(url,?||'#')=1)
+            LIMIT 2""", (identifier,bare,bare,bare)).fetchall()
+        if len(rows) != 1:
+            return key
+        saved = rows[0]
+        identity = json.loads(saved['source_key'])
+        if (len(identity) != 3 or identity[0] != publisher
+                or not all(isinstance(part,str) and part.isascii() and part.isdigit() for part in identity[1:])
+                or not same_original(urlsplit(saved['url']),parsed.path,identity)):
+            return key
+        if not same_original(parsed,parsed.path,identity):
+            return key
+        key = saved['source_key']
+    if not key.startswith('['):
+        return key
     old = db.execute('SELECT url FROM follow_evidence WHERE follow_id=? AND source_key=?',
                      (identifier, old_key)).fetchone()
     if not old:
-        return
+        return key
     identity = json.loads(key)
     for original in (parsed, urlsplit(old['url'])):
-        query = parse_qs(original.query, keep_blank_values=True)
-        if (original.scheme != 'https' or original.netloc != 'mp.weixin.qq.com' or original.path != parsed.path
-                or any(name in query and query[name] != [value]
-                       for name, value in zip(('__biz', 'mid', 'idx'), identity, strict=True))):
-            return
+        if not same_original(original, parsed.path, identity):
+            return key
     db.execute('UPDATE OR IGNORE follow_evidence SET source_key=? WHERE follow_id=? AND source_key=?',
                (key, identifier, old_key))
     db.execute('DELETE FROM follow_evidence WHERE follow_id=? AND source_key=?', (identifier, old_key))
     db.execute('UPDATE wechat_baselines SET verified_key=? WHERE follow_id=? AND verified_key=?',
                (key, identifier, old_key))
+    return key
 
 
 class Store:
@@ -106,7 +131,7 @@ class Store:
                 for row in follows
             ]
 
-    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None):
+    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None, seed_publisher=None):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
@@ -122,7 +147,8 @@ class Store:
                            (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
             if seed is not None:
                 if platform == 'wechat':
-                    upgrade_short_key(db, identifier, seed[0], seed[2])
+                    key = verified_evidence_key(db, identifier, seed[0], seed[2], seed_publisher)
+                    seed = (key, *seed[1:])
                 db.execute("""INSERT INTO follow_evidence(follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)
                     ON CONFLICT(follow_id,source_key) DO UPDATE SET url=excluded.url
                     WHERE follow_evidence.url NOT LIKE 'https://mp.weixin.qq.com/s/%'
@@ -215,8 +241,10 @@ class Store:
             if not changed:
                 return
             if is_wechat:
-                for key, _, url, _ in evidence:
-                    upgrade_short_key(db, follow['id'], key, url)
+                publishers = follow.get('original_publishers', {})
+                evidence = [(verified_evidence_key(db, follow['id'], key, url,
+                             publishers.get(url, follow['criteria'].get('publisher_id'))), title, url, excerpt)
+                            for key,title,url,excerpt in evidence]
                 if completed:
                     db.execute('INSERT INTO wechat_baselines(follow_id,verified_key) VALUES (?,?)',
                                (follow['id'], evidence[0][0]))

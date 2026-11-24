@@ -304,12 +304,29 @@ def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypat
     has_tuple = True
     assert submit() == alice
     tick(2**32 + INTERVAL_SECONDS)
+    # The same official page sometimes stops including mid/idx while still exposing its publisher ID.
+    has_tuple = False
+    assert submit() == alice
+    tick(2**32 + 2*INTERVAL_SECONDS)
     with store.database() as db:
         def keys(identifier):
             return [r[0] for r in db.execute('SELECT source_key FROM follow_evidence WHERE follow_id=?',(identifier,))]
         assert keys(alice) == [json.dumps(['campus001','7','1'])] and keys(bob) == [old_key]
     row, = store.list('alice')
-    assert len(row['evidence'])==1 and row['due']==2**32 + 2*INTERVAL_SECONDS and not row['baseline_ready']
+    assert len(row['evidence'])==1 and row['due']==2**32 + 3*INTERVAL_SECONDS and not row['baseline_ready']
+
+
+@pytest.mark.parametrize('publisher,mids', [('other001',['7']), ('',['7']), ('campus001',['7','8'])])
+def test_incomplete_campus_article_cannot_guess_an_existing_identity(tmp_path, publisher, mids):
+    import json
+    store = Store(tmp_path/'evidence.db')
+    args = ('alice','wechat','tju_yz','校园号',{'account':'tju_yz'})
+    url = 'https://mp.weixin.qq.com/s/fixture'
+    for mid in mids:
+        store.add(*args,seed=(json.dumps(['campus001',mid,'1']),mid,url,'verified'))
+    store.add(*args, seed=(json.dumps('/s/fixture'),'Unresolved',url,'missing tuple'),seed_publisher=publisher)
+    row, = store.list('alice')
+    assert len(row['evidence']) == len(mids)+1
 
 
 
