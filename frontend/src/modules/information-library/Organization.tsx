@@ -192,6 +192,29 @@ export function CompleteBody({
   );
 }
 
+function CreateFolderForm({ onCreated }: { onCreated: (id: string) => void }) {
+  const [name, setName] = useState('');
+  const cache = useQueryClient();
+  const add = useMutation({
+    mutationFn: (value: string) => send<Folder>('/folders', { name: value }),
+    onSuccess: () => { void cache.invalidateQueries({ queryKey: api.key }); },
+  });
+  return (
+    <form onSubmit={event => {
+      event.preventDefault();
+      if (!name.trim() || add.isPending) return;
+      // Per-call callbacks only run while this form is still mounted.
+      add.mutate(name, { onSuccess: folder => onCreated(folder.id) });
+    }}>
+      <label>文件夹名称
+        <input value={name} maxLength={80} onChange={event => setName(event.target.value)} />
+      </label>
+      {add.isError && <p role="alert">{api.message(add.error)}</p>}
+      <button className="button button--primary" disabled={!name.trim() || add.isPending}>创建文件夹</button>
+    </form>
+  );
+}
+
 type LibraryAction = "link" | "folder" | null;
 
 export function FolderTools({
@@ -213,19 +236,9 @@ export function FolderTools({
   useEffect(() => {
     if (action) formRef.current?.querySelector('input')?.focus();
   }, [action]);
-  const [name, setName] = useState(''),
-    [target, setTarget] = useState('');
+  const [target, setTarget] = useState('');
   const folders = useFolders(),
     cache = useQueryClient();
-  const add = useMutation({
-    mutationFn: () => send<Folder>('/folders', { name }),
-    onSuccess: (f) => {
-      setName('');
-      void cache.invalidateQueries({ queryKey: api.key });
-      setAction(null);
-      choose(f.id);
-    },
-  });
   const move = useMutation({
     mutationFn: () => send<void>('/move', { ids, folder_id: target || null }),
     onSuccess: () => {
@@ -265,16 +278,10 @@ export function FolderTools({
         className="library-action-dialog" onClose={() => setAction(null)}>
         <div ref={formRef}>
           {action === 'folder' ? (
-            <form onSubmit={event => {
-              event.preventDefault();
-              if (name.trim() && !add.isPending) add.mutate();
-            }}>
-              <label>文件夹名称
-                <input value={name} maxLength={80} onChange={event => setName(event.target.value)} />
-              </label>
-              {add.isError && <p role="alert">{api.message(add.error)}</p>}
-              <button className="button button--primary" disabled={!name.trim() || add.isPending}>创建文件夹</button>
-            </form>
+            <CreateFolderForm key={folder} onCreated={id => {
+              setAction(null);
+              choose(id);
+            }} />
           ) : action === 'link' && <LinkBookmark key={folder} folder={folder} onOpenSaved={() => setAction(null)} />}
         </div>
       </Dialog>

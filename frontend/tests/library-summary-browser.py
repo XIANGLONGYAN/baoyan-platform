@@ -386,12 +386,19 @@ async def check_library_actions(browser, width):
         app = FastAPI()
         app.include_router(create_router(store, None, None, lambda: "u1"))
         with TestClient(app) as api:
+            created, release = asyncio.Event(), asyncio.Event()
+
             async def route_request(route):
                 url = urlsplit(route.request.url)
                 if url.path.startswith(BASE + "/"):
                     response = api.request(route.request.method, url.path + "?" + url.query,
                                            content=route.request.post_data,
                                            headers={"Content-Type": "application/json"})
+                    if (url.path == BASE + "/folders" and route.request.method == "POST"
+                            and route.request.post_data_json["name"] == "稍后返回"):
+                        assert response.is_success
+                        created.set()
+                        await asyncio.wait_for(release.wait(), 15)
                     return await route.fulfill(status=response.status_code, body=response.content,
                                                content_type="application/json")
                 if url.path == "/web-api/auth/me":
@@ -436,11 +443,24 @@ async def check_library_actions(browser, width):
             await expect(name).to_have_value("厦大夏令营")
             await page.keyboard.press("Escape")
             await expect(create).to_be_focused()
+            await create.click()
+            await name.fill("稍后返回")
+            await name.press("Enter")
+            await asyncio.wait_for(created.wait(), 5)
+            await page.keyboard.press("Escape")
             await page.locator(".library-tools").get_by_role("button", name="粘贴链接").click()
             address = dialog.get_by_label("原文链接")
             await address.fill("https://mp.weixin.qq.com/s/library-dialog-example")
             await dialog.get_by_label("标题（可选）").fill("夏令营报名资料")
             await dialog.get_by_label("可取得的原文").fill("请准备个人简历和成绩单。")
+            release.set()
+            folders = page.locator(".library-tools select")
+            await expect(folders.locator("option", has_text="稍后返回")).to_have_count(1)
+            await expect(folders.locator("option:checked")).to_have_text("厦大夏令营")
+            await expect(address).to_have_value("https://mp.weixin.qq.com/s/library-dialog-example")
+            await expect(dialog.get_by_label("标题（可选）")).to_have_value("夏令营报名资料")
+            await expect(dialog.get_by_label("可取得的原文")).to_have_value("请准备个人简历和成绩单。")
+            await expect(dialog.get_by_label("收藏至").locator("option:checked")).to_have_text("厦大夏令营")
             await screenshot("link")
             await dialog.get_by_role("button", name="保存链接").click()
             await dialog.get_by_role("link", name="查看已收藏资料").click()
