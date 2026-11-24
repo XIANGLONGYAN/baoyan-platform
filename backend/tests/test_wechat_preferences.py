@@ -1,0 +1,112 @@
+import asyncio
+
+from fastapi import FastAPI, Header
+from fastapi.testclient import TestClient
+
+from baoyan.model_api import ModelError
+from baoyan.modules.information_search import wechat_preferences as prefs
+from baoyan.modules.information_search.follow_api import create_router
+from baoyan.modules.information_search.follows import Store
+from baoyan.modules.message_sources.api import create_router as create_messages
+from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
+
+
+def test_feedback_changes_next_search_and_account_suggestions(tmp_path, monkeypatch):
+    store = Store(tmp_path / 'information-follows.sqlite3')
+    app = FastAPI()
+    def owner(user: str = Header()):
+        return user
+    app.include_router(create_router(store, None, owner))
+    app.include_router(create_messages(tmp_path / 'messages.sqlite3', owner))
+    target = 'biz:camp/us01'
+    def hit(title, key):
+        return WeChatHit(title=title, url='https://mp.weixin.qq.com/s/' + key, publisher='示例学院',
+                         read_status='readable', bucket='selected', follow_account=target)
+    candidates = [hit('招生季活动回顾', 'old'), hit('招生报名延期', 'new')]
+    queries = []
+    async def search(query):
+        queries.append(query)
+        return WeChatResults(items=candidates.copy())
+    monkeypatch.setattr('baoyan.modules.message_sources.api.search_wechat', search)
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'test-only')
+    ratings = []
+    async def completion(config, instructions, samples, schema, **kwargs):
+        ratings.append(samples[0]['rating'])
+        if samples[0]['rating'] == 'less':
+            return prefs.Profile(prefer=['报名'], reduce=['回顾']), {}, 'simulated'
+        return prefs.Profile(prefer=['回顾']), {}, 'simulated'
+    monkeypatch.setattr(prefs, 'json_completion', completion)
+    user = {'user':'alice'}
+    bob = {'user':'bob'}
+    with store.database() as db:
+        article = db.execute("""INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
+                                VALUES(?,?,?,?,?,?,1) RETURNING id""", ('alice','old','示例学院',
+                                candidates[0].title,candidates[0].url,'回顾')).fetchone()[0]
+    with TestClient(app) as client:
+        route = f'/wechat-inbox/{article}/rating'
+        assert client.put(route, headers=bob, json={'rating':'less'}).status_code == 404
+        assert client.put(route, headers=user, json={'rating':'less'}).status_code == 204
+        route_search = '/web-api/information-messages/wechat/search'
+        def request_search(headers, query='招生'):
+            result = client.post(route_search, headers=headers, json={'query':query})
+            assert result.status_code == 200, result.text
+            return [item['title'] for item in result.json()['items']]
+        assert request_search(user)[0] == candidates[1].title
+        assert queries[-1] == '招生 报名'
+        assert request_search(bob)[0] == candidates[0].title
+        assert queries[-1] == '招生'
+        assert request_search(user,'活动回顾')[0] == candidates[0].title
+        assert queries[-1] == '活动回顾'
+        assert client.put(route, headers=user, json={'rating':'helpful'}).status_code == 204
+        assert request_search(user)[0] == candidates[0].title
+        assert queries[-1] == '招生 回顾'
+        assert ratings == ['less','helpful']
+        assert len(client.get('/wechat-suggestions',headers=user).json()) == 1
+        assert client.delete('/wechat-suggestions',params={'target':target},headers=user).status_code == 204
+        request_search(user)
+        assert client.get('/wechat-suggestions',headers=user).json() == []
+        assert len(client.get('/wechat-suggestions',headers=bob).json()) == 1
+        manual = client.get('/wechat-account-search',params={'q':'示例'},headers=user).json()
+        assert manual[0]['target'] == target
+        monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["camp/us01"]')
+        monkeypatch.setattr('baoyan.modules.information_search.follow_api.read_article',
+                            lambda url, **kwargs: dict(publisher_id='camp/us01', publisher_alias='', publisher='示例学院',
+                                                      url=url, title=candidates[0].title,text='推免'))
+        payload={'url':manual[0]['url'],'expected_target':target}
+        assert client.post('/wechat-article-follows',headers=user,json=payload).status_code == 200
+        assert client.get('/wechat-feeds',headers=user).json()[0]['target'] == target
+        assert client.get('/wechat-feeds',headers=bob).json() == []
+        async def fail(*args, **kwargs):
+            raise ModelError('MODEL_UNAVAILABLE')
+        monkeypatch.setattr(prefs,'json_completion',fail)
+        assert client.put(route, headers=user, json={'rating':'neutral'}).status_code == 204
+        assert asyncio.run(prefs.refresh(store,'alice')).prefer == ['回顾']
+
+
+
+def test_inflight_model_cannot_replace_newer_feedback(tmp_path, monkeypatch):
+    store = Store(tmp_path / 'follows.sqlite3')
+    with store.database() as db:
+        article = db.execute("""INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
+                                VALUES('alice','one','学院','标题','url','摘要',1) RETURNING id""").fetchone()[0]
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'test-only')
+    async def scenario():
+        started, release = asyncio.Event(), asyncio.Event()
+        calls = []
+        async def complete(config, instructions, samples, schema, **kwargs):
+            calls.append(samples[0]['rating'])
+            started.set()
+            await release.wait()
+            return prefs.Profile(prefer=[samples[0]['rating']]), {}, 'simulated'
+        monkeypatch.setattr(prefs, 'json_completion', complete)
+        prefs.rate(store, 'alice', article, 'less')
+        first = asyncio.create_task(prefs.refresh(store, 'alice'))
+        await started.wait()
+        prefs.rate(store, 'alice', article, 'helpful')
+        assert await prefs.refresh(store, 'alice') == prefs.Profile()
+        release.set()
+        assert await first == prefs.Profile()
+        assert (await prefs.refresh(store, 'alice')).prefer == ['helpful']
+        assert (await prefs.refresh(store, 'alice')).prefer == ['helpful']
+        assert calls == ['less', 'helpful']
+    asyncio.run(scenario())

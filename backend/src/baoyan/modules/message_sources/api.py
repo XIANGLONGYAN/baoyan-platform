@@ -5,6 +5,7 @@ import json
 import os
 from typing import Literal
 
+from pathlib import Path as FilePath
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -249,7 +250,18 @@ def create_router(path, owner_dependency):
     @router.post('/wechat/search', response_model=WeChatResults)
     async def search(payload: WeChatQuery, owner: str = Depends(owner_dependency)):
         try:
-            return await search_wechat(payload.query)
+            from baoyan.modules.information_search.follows import Store
+            from baoyan.modules.information_search import wechat_preferences as preferences
+            store = Store(FilePath(path).with_name('information-follows.sqlite3'))
+            profile = await preferences.refresh(store, owner)
+            result = await search_wechat(profile.query(payload.query))
+            result.items.sort(key=lambda hit: profile.relevance(hit, payload.query), reverse=True)
+            matching = [hit for hit in result.items if any(term in (hit.publisher + ' ' + hit.title
+                        + ' ' + (hit.excerpt or '') + ' ' + (hit.follow_account or ''))
+                        for term in payload.query.split())]
+            with store.database() as db:
+                preferences.remember_hits(db, owner, matching, '与本次检索「' + payload.query + '」相关')
+            return result
         except WebError as error:
             status = 503 if error.code in {'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'MODEL_QUOTA_OR_AUTH'} else 502
             raise HTTPException(status, detail={'code': error.code}) from None

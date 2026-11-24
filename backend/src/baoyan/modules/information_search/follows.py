@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sqlite3
 import time
+from . import wechat_preferences as preferences
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -54,6 +55,7 @@ class Store:
                     WHERE platform='wechat' AND ((last_checked IS NOT NULL AND error IS NULL)
                     OR EXISTS (SELECT 1 FROM follow_evidence e WHERE e.follow_id=f.id))""")
                 db.commit()
+            preferences.init(db)
             yield db
 
     def inbox(self, owner, unread):
@@ -148,6 +150,9 @@ class Store:
                                        (key, value, old))
                             # A previous run may already have stored both keys.
                             db.execute(f'DELETE FROM {table} WHERE {scope}=? AND source_key=?', (value, old))
+                if not error and follow.get('recommendation_hits'):
+                    preferences.remember_hits(db, follow['owner'], follow['recommendation_hits'],
+                                              '关注主题：' + follow['criteria']['topic'])
                 self._deliver_wechat(db, follow, evidence, error, now)
             db.executemany("""INSERT OR IGNORE INTO follow_evidence
                 (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",

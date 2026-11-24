@@ -133,6 +133,7 @@ export default function MessagesPage() {
     },
     onSuccess: () => {
       changed();
+      void cache.invalidateQueries({ queryKey: ['unified-search-follows','feeds'] });
       void cache.invalidateQueries({ queryKey: ['following-feed'] });
       void cache.invalidateQueries({ queryKey: ['notice-records'] });
       void cache.invalidateQueries({ queryKey: ['platform-bulletins'] });

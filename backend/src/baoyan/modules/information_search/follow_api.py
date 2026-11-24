@@ -1,6 +1,7 @@
 """Manage only the authenticated workbench owner's follow targets."""
 
 import json
+from . import wechat_preferences as preferences
 from typing import Literal
 
 import httpx2
@@ -9,7 +10,7 @@ from baoyan.modules.message_sources.wechat_search import article_key, selected_i
 from baoyan.web_sources import WebError
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
@@ -62,7 +63,32 @@ class WechatInboxItem(Evidence):
     is_read: bool
 
 
+class RatingInput(BaseModel):
+    rating: preferences.Rating
+
+
+class Article(WechatInboxItem):
+    rating: preferences.Rating | None
+
+
+class AccountFeed(BaseModel):
+    id: str
+    target: str
+    label: str
+    unread: int
+    articles: list[Article]
+
+
+class Suggestion(BaseModel):
+    target: str
+    label: str
+    title: str
+    url: str
+    reason: str
+
+
 class ArticleInput(BaseModel):
+    expected_target: str | None = Field(default=None, max_length=200)
     url: str = Field(max_length=2000)
 
 
@@ -95,6 +121,47 @@ def create_router(store, discoveries, owner_dependency):
             'follows': store.list(owner),
         }
 
+    @router.get('/wechat-feeds', response_model=list[AccountFeed])
+    def feeds(owner: str = Depends(owner_dependency)):
+        with store.database() as db:
+            rows = db.execute("""SELECT id,target,label FROM follows WHERE owner=? AND platform='wechat'
+                AND target NOT LIKE 'discovery:%' ORDER BY label,id""", (owner,)).fetchall()
+            result = []
+            for row in rows:
+                items = [dict(i) for i in db.execute("""SELECT i.*,r.rating FROM follow_evidence e
+                    JOIN wechat_inbox i ON i.source_key=e.source_key AND i.owner=?
+                    LEFT JOIN wechat_ratings r ON r.article=i.id WHERE e.follow_id=?
+                    ORDER BY i.is_read ASC,i.found DESC,i.id DESC""", (owner,row['id']))]
+                result.append(dict(row, articles=items, unread=sum(not i['is_read'] for i in items)))
+            return result
+
+    @router.put('/wechat-inbox/{identifier}/rating', status_code=204)
+    def rate(identifier: int, payload: RatingInput, tasks: BackgroundTasks, owner: str = Depends(owner_dependency)):
+        if not preferences.rate(store, owner, identifier, payload.rating):
+            raise HTTPException(404, detail={'code':'FOLLOW_NOT_FOUND'})
+
+        tasks.add_task(preferences.refresh, store, owner)
+
+    @router.get('/wechat-suggestions', response_model=list[Suggestion])
+    def recommend(owner: str = Depends(owner_dependency)):
+        return preferences.suggestions(store, owner)
+
+    @router.get('/wechat-account-search', response_model=list[Suggestion])
+    def search_accounts(q: str, owner: str = Depends(owner_dependency)):
+        term = q.strip()
+        if not term:
+            return []
+        with store.database() as db:
+            return [dict(row) for row in db.execute(
+                "SELECT target,label,url,title,reason FROM wechat_suggestions WHERE owner=? "
+                "AND (instr(lower(label),lower(?)) OR instr(lower(target),lower(?))) ORDER BY label,target LIMIT 15",
+                (owner,term,term))]
+
+    @router.delete('/wechat-suggestions', status_code=204)
+    def dismiss(target: str, owner: str = Depends(owner_dependency)):
+        with store.database() as db:
+            db.execute('UPDATE wechat_suggestions SET dismissed=1 WHERE owner=? AND target=?', (owner,target))
+
     @router.get('/wechat-inbox', response_model=list[WechatInboxItem])
     def inbox(unread: bool = False, owner: str = Depends(owner_dependency)):
         return store.inbox(owner, unread)
@@ -122,6 +189,8 @@ def create_router(store, discoveries, owner_dependency):
             criteria = {'publisher_id': publisher, 'name': label}
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        if payload.expected_target is not None and payload.expected_target != target:
+            raise HTTPException(409, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
         identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed)
         if not identifier:

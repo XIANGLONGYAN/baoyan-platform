@@ -87,6 +87,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-account-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Accounts */
+        get: operations["search_accounts_web_api_information_search_wechat_account_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-article-follows": {
         parameters: {
             query?: never;
@@ -121,6 +138,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-feeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Feeds */
+        get: operations["feeds_web_api_information_search_wechat_feeds_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-inbox": {
         parameters: {
             query?: never;
@@ -131,6 +165,23 @@ export interface paths {
         /** Inbox */
         get: operations["inbox_web_api_information_search_wechat_inbox_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-inbox/{identifier}/rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rate */
+        put: operations["rate_web_api_information_search_wechat_inbox__identifier__rating_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -155,6 +206,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recommend */
+        get: operations["recommend_web_api_information_search_wechat_suggestions_get"];
+        put?: never;
+        post?: never;
+        /** Dismiss */
+        delete: operations["dismiss_web_api_information_search_wechat_suggestions_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -166,8 +235,42 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** AccountFeed */
+        AccountFeed: {
+            /** Articles */
+            articles: components["schemas"]["Article"][];
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Target */
+            target: string;
+            /** Unread */
+            unread: number;
+        };
+        /** Article */
+        Article: {
+            /** Excerpt */
+            excerpt: string;
+            /** Found */
+            found: number;
+            /** Id */
+            id: number;
+            /** Is Read */
+            is_read: boolean;
+            /** Label */
+            label: string;
+            /** Rating */
+            rating: ("helpful" | "neutral" | "less") | null;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** ArticleInput */
         ArticleInput: {
+            /** Expected Target */
+            expected_target?: string | null;
             /** Url */
             url: string;
         };
@@ -283,6 +386,14 @@ export interface components {
             /** School */
             school: string;
         };
+        /** RatingInput */
+        RatingInput: {
+            /**
+             * Rating
+             * @enum {string}
+             */
+            rating: "helpful" | "neutral" | "less";
+        };
         /** SearchBlock */
         SearchBlock: {
             /** Blocked Sources */
@@ -343,6 +454,19 @@ export interface components {
             read_status: "readable" | "verification_required" | "unavailable" | "excerpt_only";
             /** Retrieval Method */
             retrieval_method?: ("browser" | "official_reader") | null;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** Suggestion */
+        Suggestion: {
+            /** Label */
+            label: string;
+            /** Reason */
+            reason: string;
+            /** Target */
+            target: string;
             /** Title */
             title: string;
             /** Url */
@@ -619,6 +743,37 @@ export interface operations {
             };
         };
     };
+    search_accounts_web_api_information_search_wechat_account_search_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestion"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     follow_article_web_api_information_search_wechat_article_follows_post: {
         parameters: {
             query?: never;
@@ -685,6 +840,26 @@ export interface operations {
             };
         };
     };
+    feeds_web_api_information_search_wechat_feeds_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountFeed"][];
+                };
+            };
+        };
+    };
     inbox_web_api_information_search_wechat_inbox_get: {
         parameters: {
             query?: {
@@ -716,6 +891,39 @@ export interface operations {
             };
         };
     };
+    rate_web_api_information_search_wechat_inbox__identifier__rating_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatingInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     read_web_api_information_search_wechat_inbox__identifier__read_post: {
         parameters: {
             query?: never;
@@ -723,6 +931,55 @@ export interface operations {
             path: {
                 identifier: number;
             };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recommend_web_api_information_search_wechat_suggestions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestion"][];
+                };
+            };
+        };
+    };
+    dismiss_web_api_information_search_wechat_suggestions_delete: {
+        parameters: {
+            query: {
+                target: string;
+            };
+            header?: never;
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;

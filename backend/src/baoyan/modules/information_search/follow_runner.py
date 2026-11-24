@@ -8,6 +8,7 @@ import time
 from baoyan.accounts import can_run_background_job
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat
 from baoyan.web_sources import WebError
+from . import wechat_preferences as preferences
 from .api import Mentor, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
 from .xhs import XhsSearchUnavailable
@@ -31,21 +32,33 @@ def wechat_check_error(items):
 
 
 async def collect(follow, *, task_store, xhs_enabled):
+    profile = follow.get('profile', preferences.Profile())
+    async def search(query, **kwargs):
+        result = await search_wechat(profile.query(query), **kwargs)
+        # New inbox rows sort by descending ID within the same polling tick.
+        result.items.sort(key=profile.score)
+        if 'topic' not in criteria:
+            result.items = [hit for hit in result.items if profile.score(hit) >= 0 or hit.read_status != 'readable']
+        return result
+
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
         if 'topic' in criteria:
             topic = criteria['topic']
-            result = await search_wechat(f'{topic} 保研 推免 招生通知')
+            result = await search(f'{topic} 保研 推免 招生通知')
+            candidates = []
             evidence = []
             for hit in result.items:
                 text = hit.title + ' ' + (hit.excerpt or '')
                 if (hit.read_status == 'readable' and hit.bucket in ('selected', 'university')
                         and source_url('wechat', hit.url) and all(word in text for word in topic.split())
                         and any(word in text for word in ('保研', '推免', '夏令营', '招生'))):
+                    candidates.append(hit)
                     evidence.append((json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or ''))
+            follow['recommendation_hits'] = candidates
             return evidence, wechat_check_error(result.items)
         if 'publisher_id' in criteria:
-            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=criteria['publisher_id'])
+            result = await search(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=criteria['publisher_id'])
             evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
                         for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
                         and source_url('wechat', hit.url)]
@@ -54,7 +67,7 @@ async def collect(follow, *, task_store, xhs_enabled):
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
-        result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
+        result = await search(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
         evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
                     for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
@@ -87,6 +100,8 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
         if not owner_active(follow['owner']):
             error = 'FOLLOW_OWNER_INACTIVE'
         else:
+            if follow['platform'] == 'wechat':
+                follow['profile'] = asyncio.run(preferences.refresh(store, follow['owner']))
             evidence, error = asyncio.run(asyncio.wait_for(
                 collect(follow, task_store=task_store, xhs_enabled=xhs_enabled), timeout=50,
             ))
