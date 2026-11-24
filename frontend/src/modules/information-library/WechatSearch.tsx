@@ -29,7 +29,7 @@ function searchError(error: unknown) {
 export default function WechatSearch() {
   const base = '/information-search';
   const cache = useQueryClient();
-  const key = ['personal-wechat'];
+  const key = ['information-follows', 'personal-wechat'];
   const [name, setName] = useState('');
   const [finding, setFinding] = useState('');
   const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles')});
@@ -40,7 +40,9 @@ export default function WechatSearch() {
   const action = useMutation({
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
       request(base+url,{method,body:body && JSON.stringify(body)}),
-    onSuccess: () => cache.invalidateQueries({queryKey:key})
+    onSuccess: (_, {url}) => cache.invalidateQueries({
+      queryKey: url === '/wechat-suggestions/confirm' ? ['information-follows'] : key,
+    })
   });
   const lookup = useMutation({
     mutationFn: (term:string) => request('/information-messages/wechat/search', {method:'POST',body:JSON.stringify({query:term})}),

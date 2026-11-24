@@ -18,6 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from baoyan.accounts import AccountSettings
 from baoyan.modules.information_search import api
+from baoyan.modules.message_sources import api as message_api
 from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
@@ -186,6 +187,89 @@ def verify(browser, width, origin, primary, other, gate):
                     publisher=PUBLISHER, switch_status=refused.value.status, in_flight_owner_isolated=True, confirmation_requests=len(confirms))
 
 
+def verify_feedback(browser, width, origin, primary, other):
+    with browser.new_context(viewport={"width": width, "height": 940}) as context:
+        use_account(context, primary)
+        context.route("https://mp.weixin.qq.com/**", lambda route: route.fulfill(body="fixture"))
+        page = context.new_page()
+        url = origin + "/research/messages#source-follows"
+        page.goto(url)
+        panel = page.locator("#source-follows")
+        manager = panel.get_by_role("heading", name=PUBLISHER, exact=True)
+        personal = page.get_by_role("region", name="我关注的公众号")
+        invitation = personal.get_by_role("heading", name=f"需要关注「{PUBLISHER}」吗？")
+
+        def search():
+            personal.get_by_label("学校、学院或检索关键词").fill(PUBLISHER)
+            with page.expect_response(lambda r: r.url.endswith("/wechat/search")) as found:
+                personal.get_by_role("button", name="搜索公众号文章").click()
+            assert found.value.status == 200
+
+        def lookup():
+            personal.get_by_label("还想关注哪个公众号？").fill(PUBLISHER)
+            personal.get_by_role("button", name="查找公众号").click()
+
+        search()
+        expect(invitation).to_be_visible()
+        personal.get_by_role("button", name="暂不关注").click()
+        expect(invitation).to_have_count(0)
+        page.reload()
+        search()
+        expect(invitation).to_have_count(0)
+        lookup()
+        add = personal.get_by_role("button", name="关注", exact=True)
+        add.click()
+        expect(manager).to_be_visible()
+        account = personal.locator("section").filter(has=page.get_by_role("heading", name=f"{PUBLISHER} · 1 篇未读"))
+        expect(account).to_be_visible()
+        expect(personal.get_by_role("button", name="已关注", exact=True)).to_be_disabled()
+        page.once("dialog", lambda d: d.accept())
+        panel.get_by_role("article").filter(has=page.get_by_role("heading", name=PUBLISHER, exact=True)).get_by_role("button", name="移除").click()
+        expect(manager).to_have_count(0)
+        expect(account).to_have_count(0)
+        expect(add).to_be_enabled()
+        add.click()
+        expect(manager).to_be_visible()
+        article = personal.locator("section article").filter(has_text=TITLE)
+        helpful = article.get_by_role("button", name="很有帮助")
+        less = article.get_by_role("button", name="不想看到此类")
+        helpful.click()
+        expect(helpful).to_have_attribute("aria-pressed", "true")
+        less.click()
+        expect(less).to_have_attribute("aria-pressed", "true")
+        expect(helpful).to_have_attribute("aria-pressed", "false")
+        with page.expect_popup() as opened:
+            article.get_by_role("link", name=TITLE).click()
+        opened.value.close()
+        zero = personal.get_by_role("heading", name=f"{PUBLISHER} · 0 篇未读")
+        expect(zero).to_be_visible()
+        page.reload()
+        expect(zero).to_be_visible()
+        expect(less).to_have_attribute("aria-pressed", "true")
+        personal.screenshot(path=PROOF/f"feedback-owner-{width}.png")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        use_account(context, other)
+        with page.expect_response(lambda r: r.url.endswith('/auth/me')) as switched:
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        assert switched.value.json()['email'] == f'other-{width}@example.org'
+        expect(manager).to_have_count(0)
+        expect(personal.get_by_text("还没有关注公众号。")).to_be_visible()
+        search()
+        expect(invitation).to_be_visible()
+        personal.get_by_role("button", name="关注公众号", exact=True).click()
+        expect(manager).to_be_visible()
+        expect(account).to_be_visible()
+        expect(less).to_have_attribute("aria-pressed", "false")
+        expect(helpful).to_have_attribute("aria-pressed", "false")
+        personal.screenshot(path=PROOF/f"feedback-peer-{width}.png")
+        use_account(context, primary)
+        with page.expect_response(lambda r: r.url.endswith('/auth/me')) as switched:
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        assert switched.value.json()['email'] == f'primary-{width}@example.org'
+        expect(zero).to_be_visible()
+        expect(less).to_have_attribute("aria-pressed", "true")
+
+
 def main():
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -198,6 +282,7 @@ def main():
         server = uvicorn.Server(uvicorn.Config(gate,log_level="warning",access_log=False))
         worker = threading.Thread(target=server.run,kwargs={"sockets":[listener]},daemon=True)
         with (patch.object(api, "search_wechat", wechat_search),
+              patch.object(message_api, "search_wechat", wechat_search),
               patch.dict(os.environ, {"BAOYAN_WECHAT_SELECTED_IDS":'["fixture01"]'}),
               patch.object(test_web, "HEADERS", {"Origin":origin,"X-Workspace-Client":"web"})):
             worker.start()
@@ -213,7 +298,9 @@ def main():
                         with httpx.Client(base_url=origin,trust_env=False) as primary, httpx.Client(base_url=origin,trust_env=False) as other:
                             for label,client in [("primary",primary),("other",other)]:
                                 test_web.signup(client,root/"accounts",f"{label}-{width}@example.org")
-                            report["viewports"].append(verify(browser,width,origin,primary,other,gate))
+                            journey = verify(browser,width,origin,primary,other,gate)
+                            verify_feedback(browser,width,origin,primary,other)
+                            report["viewports"].append(dict(journey, feedback_and_follow_sync=True))
                     browser.close()
             finally:
                 server.should_exit=True

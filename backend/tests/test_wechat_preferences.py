@@ -341,3 +341,93 @@ var idx = "2";</script></head><h1 id="activity-name">sample</h1>
             first,json.dumps(hit._article_key),1,'helpful')
         assert tuple(db.execute("SELECT source_key,is_read FROM personal_wechat_articles WHERE owner='two'").fetchone())==(
             json.dumps('/s/campusExample'),0)
+
+
+def add_learning_article(path, owner):
+    with Store(path).database() as db:
+        return db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+            VALUES(?,'key','account','label','title','url','excerpt',1) RETURNING id""",(owner,)).fetchone()[0]
+
+
+def test_learning_budget_survives_restarts_feedback_changes_and_failures(tmp_path, monkeypatch):
+    path = tmp_path/'usage.db'
+    monkeypatch.setenv('DEEPSEEK_API_KEY','test-only')
+    monkeypatch.setenv('DAILY_AI_CALL_LIMIT','3')
+    monkeypatch.setattr(prefs,'OWNER_DAILY_LEARNING_LIMIT',2)
+    clock = [1_800_000_000]
+    monkeypatch.setattr(prefs.time,'time',lambda:clock[0])
+    alice = add_learning_article(path,'alice')
+    bob = add_learning_article(path,'bob')
+    calls = []
+    async def completion(*args, **kwargs):
+        # Another connection can already see the charge while the transport is running.
+        with Store(path).database() as db:
+            used, = db.execute('SELECT SUM(calls) FROM wechat_learning_usage').fetchone()
+        calls.append(used)
+        if len(calls)==2:
+            raise ModelError('MODEL_UNAVAILABLE')
+        return prefs.Profile(prefer=['报名']), {'total_tokens':19}, 'controlled'
+    monkeypatch.setattr(prefs,'json_completion',completion)
+    def change(owner, article, rating):
+        assert prefs.rate(Store(path),owner,article,rating)
+        return asyncio.run(prefs.refresh(Store(path),owner))
+    assert change('alice',alice,'helpful').prefer==['报名']
+    assert change('alice',alice,'less').prefer==['报名']
+    clock[0] += prefs.LEASE_SECONDS+1
+    for r in ['helpful','less','neutral']:
+        assert change('alice',alice,r).prefer==['报名']
+    assert change('bob',bob,'helpful').prefer==['报名']
+    assert change('bob',bob,'less').prefer==['报名']
+    assert calls==[1,2,3]
+    with Store(path).database() as db:
+        assert [tuple(r) for r in db.execute('SELECT owner,calls,reported_tokens FROM wechat_learning_usage ORDER BY owner')]==[
+            ('alice',2,19),('bob',1,19)]
+        assert db.execute('SELECT rating FROM personal_wechat_ratings WHERE article=?',(alice,)).fetchone()[0]=='neutral'
+        revision, version = db.execute("SELECT revision,version FROM wechat_profiles WHERE owner='alice'").fetchone()
+        assert revision==5 and version==1
+    # A fresh interpreter has no process-local knowledge of any previous calls.
+    import subprocess
+    import sys
+    subprocess.run([sys.executable,'-c',"""
+import asyncio,sys
+from unittest.mock import AsyncMock, patch
+from pathlib import Path
+from baoyan.modules.information_search import wechat_preferences as p
+with patch.object(p.time,'time',return_value=int(sys.argv[2])), patch.object(p,'json_completion',new_callable=AsyncMock) as send:
+    profile=asyncio.run(p.refresh(p.PersonalStore(Path(sys.argv[1])),'bob'))
+    assert profile.prefer == ['报名']
+    send.assert_not_awaited()
+""", str(path),str(clock[0])],check=True)
+    clock[0] += 86400
+    assert asyncio.run(prefs.refresh(Store(path),'alice')).prefer==['报名']
+    assert calls==[1,2,3,4]
+
+
+def test_global_learning_capacity_is_shared_by_owners_and_connections(tmp_path,monkeypatch):
+    path = tmp_path/'concurrency.db'
+    monkeypatch.setenv('DEEPSEEK_API_KEY','test-only')
+    monkeypatch.setenv('DAILY_AI_CALL_LIMIT','20')
+    monkeypatch.setattr(prefs,'MAX_CONCURRENT_LEARNING',1)
+    for owner in ('alice','bob'):
+        assert prefs.rate(Store(path),owner,add_learning_article(path,owner),'helpful')
+    async def scenario():
+        started, release = asyncio.Event(), asyncio.Event()
+        calls = []
+        async def completion(*args,**kwargs):
+            calls.append(True)
+            if len(calls)==1:
+                started.set()
+                await release.wait()
+                raise ModelError('MODEL_UNAVAILABLE')
+            return prefs.Profile(prefer=['报名']),{},'controlled'
+        monkeypatch.setattr(prefs,'json_completion',completion)
+        first = asyncio.create_task(prefs.refresh(Store(path),'alice'))
+        await started.wait()
+        assert await prefs.refresh(Store(path),'bob')==prefs.Profile()
+        with Store(path).database() as db:
+            assert [tuple(r) for r in db.execute('SELECT owner,calls FROM wechat_learning_usage')]==[('alice',1)]
+        release.set()
+        assert await first==prefs.Profile()
+        assert (await prefs.refresh(Store(path),'bob')).prefer==['报名']
+        assert len(calls)==2
+    asyncio.run(scenario())
