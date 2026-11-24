@@ -7,8 +7,10 @@ from .schemas import Start, Action, Answer, Session, SessionSummary, Capabilitie
 from .store import Conflict, public
 
 
-def create_router(store, profiles, materials, owner_dependency, enqueue):
+def create_router(store, profiles, materials, owner_dependency, enqueue, applications):
     router = APIRouter(prefix='/web-api/interview', tags=['interview'])
+    from .guided import create_router as guided_router
+    router.include_router(guided_router(store, materials, applications, owner_dependency))
     from .video import create_router as video_router
     router.include_router(video_router(store, owner_dependency, enqueue))
     from .question_bank import create_router as bank_router

@@ -11,13 +11,17 @@ class Input(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
 
-class Start(Input):
+class SessionSettings(Input):
     request_id: UUID
-    profile_revision: int = Field(ge=1)
+    profile_revision: int | None = Field(default=None, ge=1)
     track: Track = 'comprehensive'
     max_questions: int = Field(default=5, ge=2, le=10)
     target: str = Field(default='', max_length=2000)
     material_id: UUID | None = None
+
+
+class Start(SessionSettings):
+    profile_revision: int = Field(ge=1)
 
 
 class Action(Input):
@@ -45,6 +49,7 @@ class Criterion(Input):
 
 
 class Feedback(Input):
+    retry_prompt: Text | None = None
     criteria: list[Criterion] = Field(min_length=1, max_length=4)
     strengths: list[Text] = Field(max_length=5)
     improvements: list[Text] = Field(min_length=1, max_length=5)
@@ -90,6 +95,7 @@ class Ending(Generated):
 
 
 class Round(Input):
+    second_answer: str | None = None
     stage: str | None = None
     number: int
     question: Question
@@ -107,7 +113,7 @@ class MaterialReference(Input):
 class Session(Input):
     preparation: dict | None = None
     id: UUID
-    request: Start
+    request: SessionSettings
     revision: int
     status: Literal['queued', 'generating', 'ready', 'paused', 'error', 'completed', 'cancelled']
     created_at: str
@@ -126,7 +132,7 @@ class Session(Input):
 
 class SessionSummary(Input):
     id: UUID
-    request: Start
+    request: SessionSettings
     revision: int
     status: str
     created_at: str
