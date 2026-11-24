@@ -38,7 +38,7 @@ def verify(browser, width, scenario):
         route.fulfill(json=data)
 
     page.route('**/*', serve)
-    query = '?mode=research&q=旧链接面经' if not ready else ''
+    query = '?mode=research&q=旧链接面经' if not ready else ('?mode=research' if scenario == 'default' else '')
     page.goto(SITE + '/research' + query)
     manual = page.get_by_label('自己指定关键词')
     field = page.locator('#research-input')
@@ -50,7 +50,7 @@ def verify(browser, width, scenario):
         # Keyword mode is URL-backed. The router can commit after the click returns.
         expect(page.locator('#research-model')).to_have_value('deepseek-flash')
         manual.click()
-        expect(page).to_have_url(SITE + '/research?mode=collect')
+        expect(page).to_have_url(SITE + '/research?mode=collect&source=xiaohongshu')
         expect(manual).to_be_checked()
         expect(field).to_have_attribute('name', 'keywords')
         field.fill('夏令营\n预推免\n面试\n第四组')
