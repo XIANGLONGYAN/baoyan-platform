@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, Search } from 'lucide-react';
@@ -54,10 +54,10 @@ function QuestionEditor({ record, onSaved, onReload }: { record?: api.BankQuesti
   </div>;
 }
 
-function CreateView({ onSaved }: { onSaved: (item: api.BankQuestion) => void }) {
+function CreateView({ tabs, onSaved }: { tabs: ReactNode; onSaved: (item: api.BankQuestion) => void }) {
   const location = useLocation();
   const [mode, setMode] = useState<'question' | 'defense'>((location.state as { mode?: string } | null)?.mode === 'defense' ? 'defense' : 'question');
-  return <div className="page-narrow bank-detail"><Link className="back-link" to="?view=preparation">← 个人题库</Link>
+  return <div className="page-narrow bank-detail">{tabs}<Link className="back-link" to="?view=preparation">← 个人题库</Link>
     <div className="page-head"><div><h1>新建题目</h1></div></div>
     <div className="segmented bank-modes" role="group" aria-label="新建方式"><button type="button" aria-pressed={mode === 'question'} onClick={() => setMode('question')}>手动录入</button><button type="button" aria-pressed={mode === 'defense'} onClick={() => setMode('defense')}>按经历准备答辩</button></div>
     {/* Both forms stay mounted so switching keeps what was typed. */}
@@ -66,7 +66,8 @@ function CreateView({ onSaved }: { onSaved: (item: api.BankQuestion) => void }) 
   </div>;
 }
 
-export default function QuestionBank() {
+/** `tabs` is the interview page's switch; it sits at the start of whichever column the view uses. */
+export default function QuestionBank({ tabs }: { tabs: ReactNode }) {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const id = params.get('question') || '';
@@ -84,14 +85,14 @@ export default function QuestionBank() {
     void cache.invalidateQueries({ queryKey: ['interview-bank-versions', item.id] });
     setParams({ view: 'preparation', question: item.id }); setSavedNotice('已保存。');
   };
-  if (id === 'new') return <CreateView key={location.key} onSaved={onSaved} />;
-  if (id) return <div className="page-narrow bank-detail"><Link className="back-link" to="?view=preparation" onClick={() => setSavedNotice('')}>← 个人题库</Link>
+  if (id === 'new') return <CreateView key={location.key} tabs={tabs} onSaved={onSaved} />;
+  if (id) return <div className="page-narrow bank-detail">{tabs}<Link className="back-link" to="?view=preparation" onClick={() => setSavedNotice('')}>← 个人题库</Link>
     {current.isPending ? <p role="status">正在读取题目…</p> : current.isError ? <div role="alert"><p>{api.bankMessage(current.error)}</p><button type="button" className="button button--secondary" onClick={() => current.refetch()}>读取最新版本</button></div> : <>
       <div className="page-head"><div><h1>编辑题目</h1></div>{!current.data.archived && <div className="page-actions"><Link className="button button--secondary" to={practiceLink(current.data)}>开始练习</Link></div>}</div>
       {savedNotice && <p role="status" className="bank-notice">{savedNotice}</p>}
       <QuestionEditor key={`${current.data.id}:${current.data.revision}`} record={current.data} onSaved={onSaved} onReload={() => { setSavedNotice(''); void current.refetch(); }} />
     </>}</div>;
-  return <div className="bank-page">
+  return <div className="bank-page">{tabs}
     <div className="page-head"><div><h1>题库与专项练习<span className="sub">整理常见题和答案要点，选题开始练习。</span></h1></div><div className="page-actions"><Link className="button button--secondary" to="?view=preparation&question=new" state={{ mode: 'defense' }}>按经历准备答辩</Link><Link className="button button--primary" to="?view=preparation&question=new"><Plus size={16} aria-hidden="true" />新建题目</Link></div></div>
     <form className="bank-filters" role="search" onSubmit={e => { e.preventDefault(); setSearch(query); setOffset(0); }}>
       <label className="bank-query"><span className="sr-only">搜索题目、学校或答案要点</span><input type="search" maxLength={160} value={query} placeholder="搜索题目、学校或答案要点" onChange={e => setQuery(e.target.value)} /></label>

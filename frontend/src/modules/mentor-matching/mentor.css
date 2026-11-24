@@ -1,1 +1,6 @@
-.mentor-page{min-width:0}.mentor-start{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:24px}.mentor-start label{display:grid;gap:7px;color:var(--muted);font-size:14px}.mentor-start select{min-width:180px;background:white;border:1px solid var(--border);border-radius:6px;padding:10px;color:var(--ink);font-size:14px}.mentor-start p{width:100%;font-size:14px;color:var(--muted);line-height:1.8;margin:0}.mentor-start h2{font-size:20px;margin:0}.mentor-workspace-frame{width:100%;min-height:900px;border:0;display:block;background:transparent}.mentor-error{padding:16px;background:#fff4ee;color:#894529;border-radius:7px;font-size:14px;line-height:1.8}@media(max-width:600px){.mentor-start select{font-size:16px}}
+.mentor-page { min-width: 0; }
+.mentor-page .page-actions select { min-width: 160px; }
+.mentor-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.mentor-start p { margin: 0; }
+.mentor-workspace-frame { display: block; width: 100%; min-height: 900px; border: 0; background: transparent; }
+.mentor-error { margin: 0 0 20px; padding: 12px 16px; border-radius: var(--radius); background: var(--danger-50); color: var(--danger-600); font-size: 15px; line-height: 1.7; }
