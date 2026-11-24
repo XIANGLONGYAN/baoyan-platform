@@ -39,6 +39,8 @@ class Store:
                 source_key TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS source_invitations(owner TEXT NOT NULL,id TEXT NOT NULL,
+                body TEXT NOT NULL,PRIMARY KEY(owner,id))""")
             yield db
 
     def list(self, owner):
@@ -53,7 +55,7 @@ class Store:
                 for row in follows
             ]
 
-    def add(self, owner, platform, target, label, criteria):
+    def add(self, owner, platform, target, label, criteria, *, enabled=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
@@ -64,8 +66,8 @@ class Store:
             if count >= MAX_FOLLOWS:
                 return None
             identifier = uuid4().hex
-            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria) VALUES (?,?,?,?,?,?)',
-                       (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False)))
+            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
+                       (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
             return identifier
 
     def toggle(self, owner, identifier, enabled):

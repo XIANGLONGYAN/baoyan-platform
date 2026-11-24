@@ -435,6 +435,11 @@ export interface components {
             title: string;
             /** Url */
             url: string;
+            /**
+             * Verified Account
+             * @default
+             */
+            verified_account: string;
         };
         /** WeChatQuery */
         WeChatQuery: {

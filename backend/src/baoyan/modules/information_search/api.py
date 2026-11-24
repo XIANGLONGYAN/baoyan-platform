@@ -64,7 +64,19 @@ class Mentor(BaseModel):
     department: str
 
 
+class Invitation(BaseModel):
+    kind: Literal['notice','wechat']
+    label: str
+    school: str = ''
+    department: str = ''
+    account: str = ''
+    id: str = ''
+    subscribed: bool = False
+    source_url: str = ''
+
+
 class Source(BaseModel):
+    invitation: Invitation | None = None
     platform: Platform
     title: str
     url: str
@@ -212,7 +224,18 @@ def source_url(platform: Platform, url: str) -> bool:
 
 async def wechat_sources(query: str) -> list[dict]:
     results = await search_wechat(query)
-    return [{'platform': 'wechat', **hit.model_dump()} for hit in results.items]
+    records = []
+    from .invites import CAMPUS_UNITS
+    for hit in results.items:
+        row = {'platform':'wechat', **hit.model_dump()}
+        if hit.read_status == 'readable':
+            unit = CAMPUS_UNITS.get(hit.verified_account)
+            if hit.bucket == 'university' and unit:
+                row['invitation'] = dict(kind='notice', school=unit[0], department=unit[1], label=' · '.join(unit))
+            elif hit.bucket == 'selected' and hit.verified_account and hit.publisher:
+                row['invitation'] = dict(kind='wechat', account=hit.verified_account, label=hit.publisher)
+        records.append(row)
+    return records
 
 
 async def official_sources(owner: str, query: str) -> list[dict]:
@@ -337,7 +360,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable else '',
                             read_status=record['read_status'], publisher=record.get('publisher') or '',
                             bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
-                            retrieval_method=record.get('retrieval_method'))
+                            retrieval_method=record.get('retrieval_method'), invitation=record.get('invitation') if readable else None)
             (evidence if readable else candidates).append(source)
         evidence_by_platform.append(evidence)
         candidates_by_platform.append(candidates)
@@ -368,6 +391,10 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
     follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
     router.include_router(create_follow_router(follow_store, discoveries, owner_dependency))
+
+    from .invites import Invitations
+    invitations = Invitations(follow_store, source_stores[1] if source_stores else None)
+    router.include_router(invitations.router(owner_dependency))
 
     if not collection_enabled:
         async def xhs_search(owner, query):
@@ -428,6 +455,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
             official_notices_only=payload.official_notices_only,
         ) for mentor in mentors))
+        invitations.prepare(owner, [s for block in blocks for s in block.sources])
         return SearchResponse(blocks=blocks)
 
     from . import topic
@@ -446,7 +474,9 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I))
         platforms = topic.route(question, platforms, scoped or explicit)
-        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+        plan = topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+        invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
+        return plan
 
     in_flight = {}
 

@@ -24,6 +24,17 @@ PAUSE = {
 async def collect(follow, *, task_store, xhs_enabled):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
+        if 'publisher_id' in criteria:
+            from baoyan.modules.message_sources.wechat_search import selected_ids
+            publisher = criteria['publisher_id']
+            if publisher not in selected_ids():
+                raise WebError('FOLLOW_TARGET_INVALID')
+            result = await search_wechat(f"{follow['label']} 推免 夏令营 最新通知")
+            evidence = [(json.dumps(article_key(h.url)), h.title, h.url, h.excerpt or '') for h in result.items
+                        if h.bucket == 'selected' and h.verified_account == publisher and h.read_status == 'readable'
+                        and source_url('wechat', h.url)]
+            incomplete = any(h.read_status != 'readable' for h in result.items)
+            return evidence, 'FOLLOW_TEMPORARILY_UNAVAILABLE' if incomplete and not evidence else None
         account = criteria['account']
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:

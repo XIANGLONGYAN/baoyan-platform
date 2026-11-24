@@ -28,6 +28,7 @@ class WeChatHit(BaseModel):
     bucket: Literal['university', 'selected', 'unverified'] = 'unverified'
     read_status: Literal['readable', 'verification_required', 'unavailable'] = 'unavailable'
     evidence_url: str | None = None
+    verified_account: str = ''
     excerpt: str | None = None
 
 
@@ -125,6 +126,8 @@ async def search_wechat(query, *, campus_alias=None):
         hit.evidence_url = by_alias or by_id
         if hit.evidence_url:
             hit.bucket = 'university'
+            hit.verified_account = alias if by_alias else ''
         elif publisher in selected:
             hit.bucket = 'selected'
+            hit.verified_account = publisher
     return WeChatResults(items=checked)

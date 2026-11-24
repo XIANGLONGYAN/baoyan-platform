@@ -41,6 +41,29 @@ function QQSourceBookmark({ url }: { url: string }) {
   return match ? <MessageBookmark id={match[1]} /> : null;
 }
 
+function SourceInvitation({ source }: { source: Source }) {
+  const invite = source.invitation;
+  const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
+  const mutation = useMutation({
+    mutationFn: () => request('/information-search/source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
+    onSuccess: () => setStage('done'),
+  });
+  if (!invite?.id) return ['official','wechat'].includes(source.platform) ? <p>跟踪来源待核</p> : null;
+  const official = invite.kind === 'notice';
+  if (stage === 'done' || invite.subscribed) return <Link to={official ? '/notices#following-title' : '/research/messages#source-follows'}>已关注 · 查看{official ? '公告跟踪' : '来源关注'}</Link>;
+  if (stage === 'skip') return null;
+  return <div className="information-actions">
+    <span>{invite.label}</span>
+    {official && (invite.source_url ? <a href={invite.source_url} target="_blank" rel="noreferrer">跟踪此官网栏目</a> : <span>按该单位官网检索公告</span>)}
+    {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
+      {official ? '跟踪该院系公告' : '关注该来源'}</button> :
+      <button type="button" className="button button--primary" disabled={mutation.isPending}
+        onClick={()=>mutation.mutate()}>{official ? '确认加入公告跟踪' : '确认关注该来源'}</button>}
+    <button type="button" className="text-link" disabled={mutation.isPending} onClick={()=>setStage('skip')}>跳过</button>
+    {mutation.isError && <p role="alert">{errorMessage(mutation.error)}</p>}
+  </div>;
+}
+
 function SourceCard({ source, savedId }: { source: Source; savedId?: string | null }) {
   const created = sourceDate(source.created_at);
   const edited = sourceDate(source.edited_at);
@@ -53,6 +76,7 @@ function SourceCard({ source, savedId }: { source: Source; savedId?: string | nu
       : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
+    <SourceInvitation key={source.invitation?.id ?? source.url} source={source} />
   </div>;
 }
 
