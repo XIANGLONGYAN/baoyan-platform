@@ -55,7 +55,7 @@ function WechatSourceInvitation({ source }: { source: Source }) {
   return <div className="information-actions">
     <span>{invite.label}</span>
     {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
-      关注该来源</button> :
+      {campus ? '跟踪该院系公告' : '关注该来源'}</button> :
       <button type="button" className="button button--primary" disabled={mutation.isPending}
         onClick={()=>mutation.mutate()}>{campus ? '确认加入公告跟踪' : '确认关注该来源'}</button>}
     <button type="button" className="text-link" disabled={mutation.isPending} onClick={()=>setStage('skip')}>跳过</button>
