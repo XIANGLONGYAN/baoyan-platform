@@ -108,6 +108,9 @@ def verify(browser, width):
         dialog.get_by_role('button',name='关闭',exact=True).click()
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')
+        page.reload()
+        expect(field).to_have_value('本人的原问题')
+        expect(chooser).to_have_value('zhihu')
         optional=True
         trigger.click()
         expect(dialog.get_by_text('已绑定身份')).to_have_count(2)
@@ -124,6 +127,8 @@ def verify(browser, width):
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         expect(dialog).to_have_count(0)
         expect(guide).to_be_visible()
+        expect(field).to_have_value('')
+        expect(chooser).to_have_value('')
         trigger.click()
         expect(dialog.get_by_text('未绑定',exact=True)).to_have_count(2)
         expect(dialog.get_by_text('本人未登录')).to_be_visible()
@@ -139,6 +144,11 @@ def verify(browser, width):
         expect(dialog.get_by_text('本人登录状态待确认')).to_be_visible()
         dialog.get_by_role('button',name='获取小红书二维码').click()
         expect(dialog.get_by_text('本人已登录')).to_be_visible()
+        optional=False
+        expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(2, timeout=12000)
+        expect(dialog.get_by_role('link',name='打开微信官方授权页')).to_have_count(0)
+        expect(dialog.locator('iframe')).to_have_count(0)
+        expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
     finally:
         context.close()
 

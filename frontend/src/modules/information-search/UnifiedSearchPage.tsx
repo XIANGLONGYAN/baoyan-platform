@@ -1,7 +1,7 @@
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import { job as getReport } from '../mentor-discovery/api';
 import type { components } from './api.generated';
@@ -96,8 +96,21 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
   const validScope = !scoped || (discovery && params.getAll('discovery').length === 1 &&
     selected.length > 0 && selected.length <= 3 && new Set(selected).size === selected.length &&
     indices.every(value => /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value))));
-  const [query, setQuery] = useState(scoped ? '查找近期招生信息和学生亲历评价' : initialQuery);
-  const [source, setSource] = useState<keyof typeof platform | ''>('');
+  const location = useLocation();
+  const draftKey = 'baoyan.source-search.' + location.key;
+  const [draft] = useState(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem(draftKey) || 'null') as {query?: string; source?: string} | null;
+    } catch { return null; }
+  });
+  const initial = scoped ? '查找近期招生信息和学生亲历评价' : initialQuery;
+  const [query, setQuery] = useState(typeof draft?.query === 'string' ? draft.query : initial);
+  const [source, setSource] = useState<keyof typeof platform | ''>(
+    draft?.source && Object.hasOwn(platform, draft.source) ? draft.source as keyof typeof platform : ''
+  );
+  useEffect(() => {
+    try { sessionStorage.setItem(draftKey, JSON.stringify({query, source})); } catch { /* Storage is optional. */ }
+  }, [draftKey, query, source]);
   const report = useQuery({ queryKey: ['unified-search-scope', discovery], queryFn: () => getReport(discovery),
     enabled: Boolean(scoped && validScope), retry: false });
   const candidates = selected.map(index => report.data?.result?.candidates?.[index]);

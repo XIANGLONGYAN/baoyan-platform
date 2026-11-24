@@ -28,10 +28,10 @@ export function SourceAccountConnections({ provider, inDialog = false }: {
     mutationFn: (p: Provider) => request<void>('/message-identities/' + p, { method: 'DELETE' }),
     onSuccess: () => cache.invalidateQueries({ queryKey: key }),
   });
-  const active = open && (!provider || provider === begin.variables) ? begin.variables : undefined;
+  const unavailable = accounts.error instanceof ApiError && accounts.error.status === 404;
+  const active = open && !unavailable && (!provider || provider === begin.variables) ? begin.variables : undefined;
   const linked = accounts.data?.some(row => row.provider === active && row.linked);
   const title = active ? names[active] + '账号授权' : '';
-  const unavailable = accounts.error instanceof ApiError && accounts.error.status === 404;
   const authorization = active && begin.data && <>
     {linked ? <p role="status">已绑定，可以关闭此窗口。</p> : <>
       {begin.data.embedded_url && <>
@@ -48,7 +48,7 @@ export function SourceAccountConnections({ provider, inDialog = false }: {
     {accounts.isPending && <p role="status">正在读取账号状态…</p>}
     {unavailable && <p role="status">网站授权尚未启用。</p>}
     {accounts.isError && !unavailable && <button type="button" onClick={() => accounts.refetch()}>重试读取账号状态</button>}
-    {accounts.data?.filter(row => !provider || row.provider === provider).map(row => <div className="source-account-status" key={row.provider}>
+    {!unavailable && accounts.data?.filter(row => !provider || row.provider === provider).map(row => <div className="source-account-status" key={row.provider}>
       <strong>{names[row.provider]}</strong><span>{row.linked ? '已绑定身份' : row.configured ? '未绑定' : '网站授权待配置'}</span>
       {row.linked ? <button type="button" className="button button--secondary" disabled={unlink.isPending} onClick={() => unlink.mutate(row.provider)}>解除{names[row.provider]}身份绑定</button>
         : row.configured && <button type="button" className="button button--secondary" disabled={begin.isPending || Boolean(active)} onClick={() => begin.mutate(row.provider)}>连接{names[row.provider]}</button>}
