@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from uuid import uuid4
 
 import httpx
 import uvicorn
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "backend/tests"))
 import test_web
 
 PROOF = ROOT / "var/session-switch-proof"
-DRAFT = "甲同学尚未保存的私人简介"
+DRAFT = "甲同学尚未保存的专业草稿"
 # The other tab's sign-in cannot reach this tab (e.g. storage is blocked or full).
 BLOCK_NOTIFICATION = """(() => {
   const setItem = Storage.prototype.setItem;
@@ -69,8 +70,19 @@ class MeGate:
         await send({"type": "http.response.body", "body": b'{"detail":"UNAVAILABLE"}'})
 
 
-def profile(client):
-    return client.get("/web-api/account/profile", headers=test_web.HEADERS).json()
+def stored(account):
+    """Everything this test could write for one account: account profile, confirmed revisions and the latest content."""
+    client = account["client"]
+    status = client.get("/web-api/profile-intake", headers=test_web.HEADERS).json()
+    latest = status["latest"]
+    return (client.get("/web-api/account/profile", headers=test_web.HEADERS).json(),
+            [r["profile_revision"] for r in status["revisions"]],
+            latest["profile_revision"], latest["profile_hash"], latest["student_profile"])
+
+
+def shown(page):
+    return page.evaluate("""() => [document.body.innerText,
+        ...[...document.querySelectorAll('input, textarea, select')].map(field => field.value)].join('\\n')""")
 
 
 def verify(context, origin, gate, first, second, recheck):
@@ -81,16 +93,19 @@ def verify(context, origin, gate, first, second, recheck):
     page.bring_to_front()
     page.goto(origin + "/profile")
     chip = page.locator(".account-chip")
-    expect(chip).to_have_attribute("aria-label", f"个人资料：{first['name']}")
-    bio = page.locator("#profile-bio")
-    expect(bio).to_have_value(first["bio"])
-    bio.fill(DRAFT)
-    expect(page.get_by_text("有尚未保存的修改")).to_be_visible()
+    expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
+    basic = page.get_by_role("region", name="基本情况", exact=True)
+    expect(basic).to_contain_text(first["school"])
+    basic.get_by_role("button", name="编辑基本情况").click()
+    major = basic.get_by_label("本科专业", exact=True)
+    expect(major).to_have_value(first["major"])
+    major.fill(DRAFT)
+    expect(major).to_have_value(DRAFT)
 
     # Another tab signs in as the second account; its notification to this tab fails.
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
     assert other.evaluate(NOTIFY) == "failed"
-    before = profile(second["client"]), profile(first["client"])
+    before = stored(second), stored(first)
     gate.arm("hold" if recheck == "pending" else "fail")
     try:
         if recheck == "pending":
@@ -100,31 +115,37 @@ def verify(context, origin, gate, first, second, recheck):
             with page.expect_response(lambda r: r.url.endswith("/web-api/auth/me")) as checked:
                 page.evaluate("window.dispatchEvent(new Event('focus'))")
             assert checked.value.status == 500
-        # The old account's form is still on screen and can be submitted.
+        # The old account's 基本情况 form is still on screen and can be submitted.
         expect(page.locator("#main-content")).to_be_visible()
-        expect(chip).to_have_attribute("aria-label", f"个人资料：{first['name']}")
-        expect(bio).to_have_value(DRAFT)
+        expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
+        expect(major).to_have_value(DRAFT)
         page.screenshot(path=PROOF / f"{recheck}-before-save.png")
-        with page.expect_response(lambda r: r.url.endswith("/web-api/account/profile") and r.request.method == "PATCH") as saved:
-            page.get_by_role("button", name="保存个人资料").click()
+        with page.expect_response(lambda r: r.url.endswith("/web-api/profile-intake/confirm") and r.request.method == "POST") as saved:
+            basic.get_by_role("button", name="保存", exact=True).click()
         assert saved.value.request.headers.get("x-workspace-user") == first["id"]
         assert saved.value.status == 409 and saved.value.json()["detail"]["code"] == "SESSION_CHANGED"
-        assert (profile(second["client"]), profile(first["client"])) == before
+        assert (stored(second), stored(first)) == before
 
         # The page drops the old account and remounts under the one the server confirms.
-        expect(chip).to_have_attribute("aria-label", f"个人资料：{second['name']}", timeout=10000)
-        expect(bio).to_have_value(second["bio"])
-        expect(page.locator("#profile-name")).to_have_value(second["name"])
-        visible = page.evaluate("""() => [document.body.innerText,
-            ...[...document.querySelectorAll('input, textarea')].map(field => field.value)].join('\\n')""")
-        assert not any(text in visible for text in (DRAFT, first["name"], first["bio"], first["email"]))
+        expect(chip).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
+        expect(page.get_by_role("heading", level=1)).to_contain_text(second["name"])
+        expect(basic).to_contain_text(second["school"])
+        expect(basic).to_contain_text(second["major"])
+        leaked = (DRAFT, first["name"], first["school"], first["major"], first["email"])
+        assert not any(text in shown(page) for text in leaked)
+        # A form opened now starts from the second account's stored values, not the old draft.
+        basic.get_by_role("button", name="编辑基本情况").click()
+        expect(basic.get_by_label("本科专业", exact=True)).to_have_value(second["major"])
+        expect(basic.get_by_label("称呼", exact=True)).to_have_value(second["name"])
+        assert not any(text in shown(page) for text in leaked)
         assert page.evaluate("window.__authChanges") == 0
         page.screenshot(path=PROOF / f"{recheck}-after-save.png")
+        basic.get_by_role("button", name="取消", exact=True).click()
     finally:
         gate.release.set()
-    assert (profile(second["client"]), profile(first["client"])) == before
+    assert (stored(second), stored(first)) == before
     other.close()
-    return dict(recheck=recheck, save_status=saved.value.status, second_unchanged=True, remounted_as_second=True)
+    return dict(recheck=recheck, save_status=saved.value.status, both_accounts_unchanged=True, remounted_as_second=True)
 
 
 def main():
@@ -148,12 +169,19 @@ def main():
                 with (httpx.Client(base_url=origin, trust_env=False) as one, httpx.Client(base_url=origin, trust_env=False) as two,
                       sync_playwright() as pw):
                     accounts = []
-                    for client, email, name, bio in [(one, "first@example.org", "甲同学", "甲同学的已保存简介"),
-                                                     (two, "second@example.org", "乙同学", "乙同学的已保存简介")]:
+                    for client, email, name, prefix in [(one, "first@example.org", "甲同学", "甲同学"),
+                                                        (two, "second@example.org", "乙同学", "乙同学")]:
                         user = test_web.signup(client, root/"accounts", email)
                         assert client.patch("/web-api/account/profile", headers=test_web.HEADERS,
-                                            json={"display_name": name, "bio": bio}).status_code == 200
-                        accounts.append(dict(client=client, id=user["id"], email=email, name=name, bio=bio))
+                                            json={"display_name": name}).status_code == 200
+                        account = dict(client=client, id=user["id"], email=email, name=name,
+                                       school=f"{prefix}的已保存院校", major=f"{prefix}的已保存专业")
+                        # A confirmed 个人资料 the 基本情况 tile shows and edits.
+                        assert client.post("/web-api/profile-intake/confirm", headers=test_web.HEADERS, json=dict(
+                            student_profile={"background": {"school": account["school"], "major": account["major"]}},
+                            expected_revision=0, request_id=str(uuid4()), confirmed=True, data_processing_consent=True,
+                            allow_incomplete=True)).status_code == 200
+                        accounts.append(account)
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
                     with browser.new_context(viewport={"width": 1440, "height": 940}) as context:
@@ -173,7 +201,7 @@ if __name__ == "__main__":
     PROOF.mkdir(parents=True, exist_ok=True)
     commits = subprocess.check_output(["git", "rev-list", "--parents", "-n", "1", "HEAD"], cwd=ROOT, text=True).split()
     report = dict(checkout=commits[0], parents=commits[1:], checks=[], status="failed",
-                  scope="Built application, real accounts API and SQLite; /auth/me is held or failed once by the test.")
+                  scope="Built application, real accounts and 个人资料 API with SQLite; /auth/me is held or failed once by the test.")
     try:
         main()
         report["status"] = "passed"
