@@ -285,3 +285,31 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
         assert len(evidence_calls) == 2
         assert peak == 1
         assert [task.id for task in store.list(alice_user["id"])] == [response.json()["id"]]
+
+
+@pytest.mark.asyncio
+async def test_only_owner_interactive_login_failure_becomes_recoverable(monkeypatch, tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    worker = TaskStore(store.path)
+    runs = []
+
+    async def adapter(owner, query):
+        raise XhsSearchUnavailable("LOGIN_REQUIRED", [])
+
+    monkeypatch.setattr(queue, "search_xhs", adapter)
+
+    def enqueue(task_id):
+        runs.append(asyncio.create_task(execute_task_async(task_id, worker)))
+
+    with pytest.raises(XhsSearchUnavailable) as retained:
+        await queue.search_queued_xhs(store, enqueue, "alice", "sample", retain_login_recovery=True)
+    identifier = retained.value.recovery_task_id
+    assert identifier and store.get(identifier, "alice").error.code == "LOGIN_REQUIRED"
+    assert not store.list("bob")
+    assert not store.is_evidence_task(identifier)
+
+    with pytest.raises(XhsSearchUnavailable) as transient:
+        await queue.search_queued_xhs(store, enqueue, "alice", "sample")
+    assert transient.value.recovery_task_id is None
+    await asyncio.gather(*runs)
+    assert [item.id for item in store.list("alice")] == [identifier]
