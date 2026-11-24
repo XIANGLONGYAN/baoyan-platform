@@ -14,7 +14,7 @@ import * as applications from '../applications/api';
 import { filterMaterials, kindForItem } from './library';
 import { NewResume } from './resume/NewResume';
 import { ResumeEditor } from './resume/ResumeEditor';
-import { isTemplate } from './resume/model';
+import { isTemplate, templateNames } from './resume/model';
 import { TemplateCards } from './resume/TemplateCards';
 import './materials.css';
 import './resume/resume.css';
@@ -206,7 +206,7 @@ export default function MaterialsPage() {
       if (selection.current !== identifier || historyRequest.current !== request) return;
       setForm({ title: record.title, body: record.body, reviewed: false });
       setHistorySource(revision); setError(''); setPanel('edit');
-      setNotice(`已载入 v${revision}，保存后生效。`);
+      setNotice(`已载入${formatDate(record.updated_at)}保存的版本，保存后生效。`);
     } catch (value) { fail(value); }
   };
 
@@ -231,7 +231,6 @@ export default function MaterialsPage() {
       {messages}
       <div className="segmented material-panels" role="group" aria-label="材料功能">{panels.map(([id, label]) => <button key={id} type="button" aria-pressed={panel === id} onClick={() => setPanel(id)}>{label}</button>)}</div>
       <section className="material-panel" aria-label="材料编辑" hidden={panel !== 'edit'}>
-        {current.data.model && current.data.generation_version === 'materials.v1' && <p className="material-notice">这份草稿生成较早，请重点核对入学年份与能力表述。</p>}
         {current.data.mentor_context && <p className="material-notice">导师：{current.data.mentor_context.mentor_name} · {current.data.mentor_context.school}。<Link to={`/mentor-outreach?job=${current.data.mentor_context.preparation_id}`}>查看论文依据</Link></p>}
         {current.data.file_origin && <p className="material-notice">来自原文件：{current.data.file_origin.filename}。{current.data.file_origin.warning}</p>}
         {current.data.copy_context && <CopyOrigin context={current.data.copy_context} />}
@@ -255,7 +254,7 @@ export default function MaterialsPage() {
       </section>
       <section className="material-panel" aria-label="版本与依据" hidden={panel !== 'history'}>
         <h2>保存历史</h2>
-        <ul className="material-versions">{history.data?.map(record => <li key={record.revision}><span><strong>v{record.revision}</strong>{formatDate(record.updated_at)} · {record.reviewed ? '已核对' : '待核对'}</span>{historySource === record.revision ? <span className="material-loaded">已载入</span> : <button className="text-button" type="button" disabled={busy} aria-label={`载入 v${record.revision}`} onClick={() => loadVersion(record.revision)}>载入</button>}</li>)}</ul>
+        <ul className="material-versions">{history.data?.map((record, index) => <li key={record.revision}><span><strong>{formatDate(record.updated_at)}</strong>{index === 0 ? '最新 · ' : ''}{record.reviewed ? '已核对' : '待核对'}</span>{historySource === record.revision ? <span className="material-loaded">已载入</span> : <button className="text-button" type="button" disabled={busy} aria-label={`载入${formatDate(record.updated_at)}保存的版本`} onClick={() => loadVersion(record.revision)}>载入</button>}</li>)}</ul>
         {!!(current.data.missing_information ?? []).length && <><h2>生成时的待补充项</h2><ul className="material-missing">{(current.data.missing_information ?? []).map((value, index) => <li key={index}>{value}</li>)}</ul></>}
         {(current.data.evidence ?? []).some(item => (current.data!.evidence_ids ?? []).includes(item.id)) && <><h2>生成依据</h2><ul className="material-evidence">{(current.data.evidence ?? []).filter(item => (current.data!.evidence_ids ?? []).includes(item.id)).map(item => <li key={item.id}><strong>{item.source}</strong><span> · {item.role === 'mentor_research' ? '导师公开资料' : item.confirmed ? '个人资料' : '未确认附件'}</span><p>{item.text}</p></li>)}</ul></>}
       </section>
@@ -312,7 +311,7 @@ export default function MaterialsPage() {
         <label><span className="sr-only">本人核对状态</span><select value={reviewFilter} onChange={event => updateParam('review', event.target.value)}><option value="all">全部状态</option><option value="reviewed">本人已核对</option><option value="pending">待本人核对</option></select></label>
         {filtering && <>{documents.data && <span className="material-hint" role="status">{filteredDocuments.length} / {documents.data.length} 份</span>}<button className="text-button" type="button" onClick={() => setParams(before => { const next = new URLSearchParams(before); ['name', 'kind', 'review'].forEach(key => next.delete(key)); return next; }, { replace: true })}>清除筛选</button></>}
       </div>
-      {documents.isPending ? <p role="status">读取材料中…</p> : documents.isError ? <p role="alert">材料列表暂不可用。<button type="button" className="text-button" onClick={() => documents.refetch()}>重试</button></p> : !documents.data?.length ? <p className="material-empty">还没有材料。</p> : !filteredDocuments.length ? <p className="material-empty">没有符合条件的材料。</p> : <ul className="row-list material-documents">{filteredDocuments.map(record => <li key={record.id}><Link to={href({ document: record.id, view: null })} onClick={clearMessages}><FileText className="material-row-icon" size={18} aria-hidden="true" /><span className="material-row-text"><strong>{record.title}</strong><small>{api.kinds[record.kind]}</small></span><span className="status-badge" data-status={record.reviewed ? 'succeeded' : undefined}>{record.reviewed ? '已核对' : '待核对'}</span><time>{formatDate(record.updated_at)}</time></Link></li>)}</ul>}
+      {documents.isPending ? <p role="status">读取材料中…</p> : documents.isError ? <p role="alert">材料列表暂不可用。<button type="button" className="text-button" onClick={() => documents.refetch()}>重试</button></p> : !documents.data?.length ? <p className="material-empty">还没有材料。</p> : !filteredDocuments.length ? <p className="material-empty">没有符合条件的材料。</p> : <ul className="row-list material-documents">{filteredDocuments.map(record => <li key={record.id}><Link to={href({ document: record.id, view: null })} onClick={clearMessages}><FileText className="material-row-icon" size={18} aria-hidden="true" /><span className="material-row-text"><strong>{record.title}</strong><small>{api.kinds[record.kind]}{record.template ? ` · ${templateNames[record.template]}` : ''}</small></span><span className="status-badge" data-status={record.reviewed ? 'succeeded' : undefined}>{record.reviewed ? '已核对' : '待核对'}</span><time>{formatDate(record.updated_at)}</time></Link></li>)}</ul>}
     </section>
     <section className="page-section" aria-labelledby="files-title">
       <div className="page-section-head"><h2 id="files-title">原文件</h2></div>
