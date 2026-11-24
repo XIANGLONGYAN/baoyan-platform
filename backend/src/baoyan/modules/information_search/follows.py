@@ -40,6 +40,7 @@ class Store:
                 source_key TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
+            db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox(
                 id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
                 label TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,excerpt TEXT NOT NULL,
@@ -54,7 +55,6 @@ class Store:
                     WHERE platform='wechat' AND ((last_checked IS NOT NULL AND error IS NULL)
                     OR EXISTS (SELECT 1 FROM follow_evidence e WHERE e.follow_id=f.id))""")
                 db.commit()
-            db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
             yield db
 
     def inbox(self, owner, unread):
