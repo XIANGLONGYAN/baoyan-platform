@@ -146,3 +146,24 @@ def test_legacy_ratings_read_and_profile_version_survive_reopen(tmp_path):
             assert [tuple(r) for r in db.execute("""SELECT a.owner,a.is_read,r.rating,r.revision
                 FROM personal_wechat_articles a JOIN personal_wechat_ratings r ON r.article=a.id""")] == [('alice',1,'helpful',3)]
         assert asyncio.run(prefs.refresh(store,'alice')).prefer == ['报名']
+
+
+def test_fresh_install_only_records_server_verified_articles(tmp_path):
+    store = Store(tmp_path/'fresh.db')
+    hit = WeChatHit(title='article',url='https://mp.weixin.qq.com/s/item',bucket='selected',
+                    read_status='readable',follow_account='biz:example01',publisher='example')
+    with store.database() as db:
+        tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert not {'wechat_inbox','wechat_ratings','wechat_baselines'} & tables
+        for change in ({'bucket':'unverified'},{'read_status':'verification_required'},
+                       {'url':'https://unrelated.example/article'},{'follow_account':None}):
+            prefs.remember_articles(db,'one',[hit.model_copy(update=change)])
+        assert db.execute('SELECT count(*) FROM personal_wechat_articles').fetchone()[0]==0
+        prefs.remember_articles(db,'one',[hit])
+        article,=db.execute('SELECT id FROM personal_wechat_articles').fetchone()
+    assert prefs.rate(store,'one',article,'helpful')
+    hit._article_key=('example01','9','1')
+    with store.database() as db:
+        prefs.remember_articles(db,'one',[hit,hit])
+        assert [tuple(r) for r in db.execute("""SELECT a.id,r.rating FROM personal_wechat_articles a
+                    JOIN personal_wechat_ratings r ON a.id=r.article""")] == [(article,'helpful')]

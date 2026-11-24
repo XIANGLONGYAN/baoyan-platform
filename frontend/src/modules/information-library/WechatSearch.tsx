@@ -136,7 +136,7 @@ export default function WechatSearch() {
             {item.excerpt && <p>{item.excerpt}</p>}
             {item.evidence_url && <a href={item.evidence_url} target="_blank" rel="noreferrer">查看来源核验依据</a>}
             {saved && ratings(saved)}
-          </article>;})
+          </article>;})}
         </>}
       </>}
     </section>

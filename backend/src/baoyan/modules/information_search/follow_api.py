@@ -59,6 +59,7 @@ class PersonalArticle(Evidence):
 
 
 class RatingInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     rating: preferences.Rating
 
 
@@ -76,6 +77,7 @@ class Suggestion(BaseModel):
 
 
 class AccountSelection(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     target: str = Field(max_length=200)
 
 
