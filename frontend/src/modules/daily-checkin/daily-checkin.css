@@ -1,6 +1,6 @@
 .daily-checkin { min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); }
 .daily-checkin header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.daily-checkin h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 600; }
+.daily-checkin h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 600; }
 .daily-checkin h2 svg { color: var(--brand-600); }
 .checkin-tag { padding: 1px 9px; border-radius: 999px; background: var(--gray-100); color: var(--muted); font-size: 14px; }
 .checkin-date { display: flex; justify-content: flex-end; margin: 2px 0 12px; font-size: 14px; color: var(--subtle); font-variant-numeric: tabular-nums; }
@@ -29,8 +29,8 @@
 .checkin-sun span, .checkin-sun i { display: none; }
 .checkin-empty h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
 .checkin-empty p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-.daily-checkin .checkin-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 40px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; }
-.daily-checkin .checkin-button:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.daily-checkin .checkin-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 40px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; }
+.daily-checkin .checkin-button:hover:not(:disabled) { background: var(--gray-700); border-color: var(--gray-700); }
 .checkin-empty small { display: block; margin-top: 10px; font-size: 14px; color: var(--subtle); }
 
 .checkin-stats { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
