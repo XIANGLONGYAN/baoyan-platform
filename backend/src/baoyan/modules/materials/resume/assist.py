@@ -284,7 +284,9 @@ def compose(base: ResumeContent, proposal: ResumeContent, adopted: set[str]) -> 
 # ---------- facts ----------
 
 TITLES = re.compile(r'《([^》]{1,80})》|“([^”]{1,80})”|"([^"]{1,80})"')
-ORGS = re.compile(r'[一-鿿]{2}(?:大学|学院|研究院|研究所|实验室|医院|公司|集团|协会|学会|委员会|基金会|奖学金|大赛|竞赛|杯)')
+# Two name characters before the suffix; particles such as 获/在/赴 start a phrase, not a name (获学院优秀论文).
+ORGS = re.compile(r'(?:(?![获在于赴和与及的为从到由任入经至向对将把被给并或])[一-鿿]){2}'
+                  r'(?:大学|学院|研究院|研究所|实验室|医院|公司|集团|协会|学会|委员会|基金会|奖学金|大赛|竞赛|杯)')
 LEVELS = re.compile(r'[一二三特]等奖|金奖|银奖|铜奖|优秀奖|国家级|省级|市级|校级|院级')
 LATIN = re.compile(r'[A-Za-z][A-Za-z0-9+#.\-]*[A-Za-z0-9+#]|[A-Za-z]{2,}')
 CLAIMS = ('已发表', '发表于', '第一作者', '独立作者', '通讯作者', '独立完成', '主导', '牵头', '负责人', '组长', '队长', '主持',
@@ -410,11 +412,15 @@ def with_fixes(base: ResumeContent, result: ModelReview):
 
 # ---------- requests: idempotency and limits ----------
 
+def init_assist(db):
+    """Created on startup by MaterialStore.init; idempotent on existing databases."""
+    for statement in SCHEMA:
+        db.execute(statement)
+
+
 def reserve(store, owner, request_id, operation, digest):
     """Stored result of an identical earlier request, or None after reserving the id."""
     with store.connection() as db:
-        for statement in SCHEMA:
-            db.execute(statement)
         db.execute('BEGIN IMMEDIATE')
         row = db.execute('SELECT * FROM resume_assists WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
         if row:

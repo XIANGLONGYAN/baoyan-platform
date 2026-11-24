@@ -61,8 +61,9 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const shown = useMemo(() => assist && undecided.length ? assistApi.previewContent(assist) : content, [assist, content, undecided.length]);
   const pendingTargets = useMemo(() => assistApi.pendingTargets(assist), [assist]);
   // A newer revision saved elsewhere replaces the editor only while nothing here is unsaved.
+  // An older one (a refetch that started before this tab saved) is ignored.
   useEffect(() => {
-    if (record.id !== saved.id || record.revision === saved.revision) return;
+    if (record.id !== saved.id || record.revision <= saved.revision) return;
     if (!dirtyRef.current) adopt(record);
     else { setConflict(true); fail(new ApiError('DOCUMENT_REVISION_CONFLICT', 409)); }
   }, [record]);
@@ -118,11 +119,15 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
     onError: fail,
   });
   const exportFile = useMutation({
+    // Export reads a saved revision, so unsaved edits are saved first; a failed save reports its own error.
     mutationFn: async (format: 'pdf' | 'docx') => {
-      const target = dirty ? await save.mutateAsync(snapshot()) : saved;
+      let target = saved;
+      if (dirty) {
+        try { target = await save.mutateAsync(snapshot()); } catch { return; }
+      }
       await materials.download(`documents/${target.id}/export/${format}?revision=${target.revision}`, `${target.title}.${format}`);
     },
-    onError: error => { if (!save.isError) fail(error); },
+    onError: fail,
   });
   const remove = useMutation({
     mutationFn: () => materials.remove(saved.id),

@@ -102,6 +102,7 @@ def test_diff_splits_a_proposal_into_changes_that_compose_back():
     ('回收有效问卷 999 份', '数字'),
     ('发表《一篇不存在的论文》', '《一篇不存在的论文》'),
     ('在清华大学访学', '清华大学'),
+    ('获北京大学优秀论文奖', '北京大学'),
     ('获省级一等奖', '一等奖'),
     ('熟练使用 Stata 完成回归', 'Stata'),
     ('以第一作者身份完成报告', '第一作者'),
@@ -116,6 +117,8 @@ def test_facts_reject_what_the_inputs_do_not_contain(text, reason):
     '获全国大学生广告艺术大赛省级二等奖',
     '用 python 完成数据清洗',  # case does not matter
     '尚未以第一作者发表论文',  # a negated claim adds nothing
+    '课程论文获学院优秀课程论文',  # 获 starts a phrase, not the name 文获学院
+    '随课题组赴县级融媒体中心调研，在校报融媒体中心任副主编',
 ])
 def test_facts_accept_rephrasing_of_the_inputs(text):
     assert Facts(content(), []).problem(text) is None
@@ -351,13 +354,16 @@ def test_one_request_at_a_time_and_a_daily_limit(tmp_path, monkeypatch):
     assert error.value.code == 'ASSIST_BUSY' and assist.state_error(error.value).status_code == 503
 
 
-def test_existing_database_gains_the_assist_table_on_first_use(tmp_path):
+def test_existing_database_gains_the_assist_table_on_startup(tmp_path):
     root = tmp_path / 'materials'
     MaterialStore(root).init()
-    with sqlite3.connect(root / 'materials.sqlite3') as db:
-        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='resume_assists'").fetchone()
+    with sqlite3.connect(root / 'materials.sqlite3') as db:  # a database from before AI 修改 existed
+        db.execute('DROP TABLE resume_assists')
     store = MaterialStore(root)
-    store.init()  # startup again: unchanged
+    store.init()
+    store.init()  # idempotent
+    with sqlite3.connect(root / 'materials.sqlite3') as db:
+        assert db.execute("SELECT 1 FROM sqlite_master WHERE name='resume_assists'").fetchone()
     request = uuid4()
     assert assist.reserve(store, 'owner', request, 'resume-review', 'x') is None
     assist.finish(store, 'owner', request, assist.AssistRead(content=content(), changes=[]))
