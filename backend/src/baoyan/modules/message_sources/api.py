@@ -145,7 +145,7 @@ def binding_http_error(error):
     return HTTPException(status.get(code, 409), detail={'code': code})
 
 
-def create_router(path, owner_dependency):
+def create_router(path, owner_dependency, *, follow_path=None):
     router = APIRouter(prefix='/web-api/information-messages', tags=['information-messages'])
 
     def sources_for(owner, *, db=None):
@@ -252,7 +252,7 @@ def create_router(path, owner_dependency):
         try:
             from baoyan.modules.information_search.follows import Store
             from baoyan.modules.information_search import wechat_preferences as preferences
-            store = Store(FilePath(path).with_name('information-follows.sqlite3'))
+            store = Store(follow_path if follow_path is not None else FilePath(path).with_name('information-follows.sqlite3'))
             profile = await preferences.refresh(store, owner)
             result = await search_wechat(profile.query(payload.query))
             result.items.sort(key=lambda hit: profile.relevance(hit, payload.query), reverse=True)

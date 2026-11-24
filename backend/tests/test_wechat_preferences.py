@@ -17,7 +17,9 @@ def test_feedback_changes_next_search_and_account_suggestions(tmp_path, monkeypa
     def owner(user: str = Header()):
         return user
     app.include_router(create_router(store, None, owner))
-    app.include_router(create_messages(tmp_path / 'messages.sqlite3', owner))
+    message_dir = tmp_path / 'custom-messages'
+    message_dir.mkdir()
+    app.include_router(create_messages(message_dir / 'messages.sqlite3', owner, follow_path=store.path))
     target = 'biz:camp/us01'
     def hit(title, key):
         return WeChatHit(title=title, url='https://mp.weixin.qq.com/s/' + key, publisher='示例学院',
