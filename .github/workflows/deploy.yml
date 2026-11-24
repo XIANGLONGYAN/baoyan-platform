@@ -119,6 +119,16 @@ jobs:
           if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
+      - name: Verify Zhihu follows in desktop and narrow Chromium
+        id: zhihu_follow
+        run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py
+      - name: Preserve Zhihu follow browser evidence
+        if: ${{ !cancelled() && (steps.zhihu_follow.outcome == 'success' || steps.zhihu_follow.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zhihu-follow-${{ github.sha }}
+          path: var/zhihu-follow-proof
+          if-no-files-found: error
       - name: Package this commit
         run: python scripts/deploy.py package --revision "$GITHUB_SHA"
       - name: Preserve the verified release for publishing
