@@ -116,6 +116,8 @@ def no_overflow(page):
 
 
 def shot(page, name, width, full=True):
+    if full:
+        page.evaluate("scrollTo(0, 0)")  # a full-page capture taken mid-scroll draws the sticky header mid-page
     page.screenshot(path=PROOF / f"{name}-{width}.png", full_page=full)
 
 
@@ -145,7 +147,8 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
     context, page = open_page(browser, client, width)
     with context:
         page.goto(origin + "/")
-        mine = page.locator(".primary-nav").get_by_role("link", name="我的资料", exact=True)
+        # CSS locator: below 900px the top nav is hidden (drawer instead) but its link target must still follow the flag.
+        mine = page.locator('.primary-nav a:text-is("我的资料")')
         expect(mine).to_have_attribute("href", "/application-profile")
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/original/visit")) as visit:
             if width > 900:
@@ -221,6 +224,9 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         assert latest["profile_revision"] == 3 and latest["questionnaire_state"] is not None
 
         # Account menu: name, login email, closes on Escape and outside click, keyboard reaches 退出登录.
+        # Fresh load: a client-side navigation moves focus to #main-content on the next frame, which would race these focus checks.
+        page.goto(origin + "/profile")
+        expect(tile(page, "基本情况")).to_be_visible()
         trigger = page.get_by_role("button", name=re.compile("^账号："))
         panel = page.locator(".account-menu-panel")
         expect(trigger).to_have_attribute("aria-expanded", "false")

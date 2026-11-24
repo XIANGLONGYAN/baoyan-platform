@@ -69,7 +69,7 @@ export function ResumeFill({ section, file, owner, profile, needsConsent, saving
           <span><strong>{item.label}</strong>{item.value}{item.current && <span className="pb-block muted">现有：{item.current}</span>}</span>
         </label></li>)}
       </ul>}
-      {needsConsent && items.length > 0 && <label className="pb-consent"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} />
+      {needsConsent && items.length > 0 && <label className="pb-consent"><input type="checkbox" checked={consent} onChange={event => { setConsent(event.target.checked); setProblem(''); }} />
         <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
       {(problem || error) && <p className="pb-error" role="alert">{problem || error}</p>}
       <div className="form-actions">
