@@ -20,5 +20,22 @@
   "fonttools_version": "4.68.0",
   "method": "Static weight400 instance, renamed Yanlu Material Sans; all original glyphs retained, OFL notice preserved",
   "sha256": "57ca709c22445934bd59c995f089c27ebca54ef83cda14062a735149824bd772",
-  "bytes": 10595936
+  "bytes": 10595936,
+  "script": "scripts/build_material_fonts.py",
+  "generated_fonts": [
+    {
+      "name": "YanluMaterialSans-Regular.ttf",
+      "weight": 400,
+      "method": "Static wght=400 instance (fontTools.varLib.instancer, source head timestamp kept), renamed Yanlu Material Sans Regular; all 31036 glyphs retained, copyright/license/OFL name records preserved. Re-running the script reproduces this file byte for byte.",
+      "sha256": "57ca709c22445934bd59c995f089c27ebca54ef83cda14062a735149824bd772",
+      "bytes": 10595936
+    },
+    {
+      "name": "YanluMaterialSans-Bold.ttf",
+      "weight": 700,
+      "method": "Static wght=700 instance from the same source and script, renamed Yanlu Material Sans Bold; OS/2 fsSelection BOLD and head.macStyle bold set; all 31036 glyphs retained, copyright/license/OFL name records preserved. Needed because ReportLab cannot load the .ttc Noto Sans CJK Bold used by the mockup.",
+      "sha256": "013ca8a40aace7ff1acef5c3b3683c6e1197828abcc89aebc7d9a7ede69d4938",
+      "bytes": 10585468
+    }
+  ]
 }
