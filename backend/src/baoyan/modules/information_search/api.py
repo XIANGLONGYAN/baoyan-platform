@@ -477,4 +477,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             task.add_done_callback(finished)
         return await asyncio.shield(task)
 
+    from .experience import create_experience_router
+
+    router.include_router(create_experience_router(
+        Path(message_path).with_name('experience-discovery.sqlite3'), owner_dependency,
+        message_path, source_stores[2] if source_stores else None, xhs_search, zhihu_searcher,
+    ))
+
     return router
