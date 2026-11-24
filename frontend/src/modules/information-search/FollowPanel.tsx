@@ -10,7 +10,7 @@ type FollowInput = components['schemas']['FollowInput'];
 type FollowList = components['schemas']['FollowList'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
-const key = ['unified-search-follows'];
+export const sourceFollowsKey = ['unified-search-follows'];
 const reasons: Record<string, string> = {
   VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
   LOGIN_REQUIRED: '小红书采集账号需要登录。',
@@ -35,8 +35,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
   const [account, setAccount] = useState('');
   const [candidate, setCandidate] = useState('');
   const cache = useQueryClient();
-  const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
-  const changed = () => cache.invalidateQueries({ queryKey: key });
+  const data = useQuery({ queryKey: sourceFollowsKey, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
+  const changed = () => cache.invalidateQueries({ queryKey: sourceFollowsKey });
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
     onSuccess: changed,

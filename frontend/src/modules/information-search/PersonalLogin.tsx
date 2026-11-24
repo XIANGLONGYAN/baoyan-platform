@@ -38,7 +38,7 @@ export default function PersonalLogin({ owner, collection }: {owner: string; col
     <button type="button" onClick={() => void status.refetch()}>重新检查小红书</button></>;
   if (!status.data) return <p>正在检查本人登录状态…</p>;
   return <><p>{logged ? '本人已登录' : status.data.status === 'not_logged_in' ? '本人未登录' : '本人登录状态待确认'}</p>
-    {!logged && status.data.status === 'not_logged_in' && <button type="button" disabled={issue.isPending || status.isFetching}
+    {!logged && <button type="button" disabled={issue.isPending || status.isFetching}
       onClick={() => {setExpired(true); issue.mutate(code?.qr_id);}}>{code ? '更换二维码' : '获取小红书二维码'}</button>}
     {code && !logged && (expired ? <p>当前二维码已失效。</p> :
       <img className="platform-qr" alt="小红书登录二维码" src={'data:image/png;base64,' + code.image} />)}

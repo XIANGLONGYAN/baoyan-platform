@@ -12,7 +12,7 @@ type Kind = components['schemas']['QQChallengeRequest']['kind'];
 
 const endpoint = '/information-messages/qq/connections';
 const messageKey = ['information-messages'];
-const bindingKey = [...messageKey, 'qq-connections'];
+export const qqConnectionsKey = [...messageKey, 'qq-connections'];
 const status = { unbound: '待绑定', active: '已绑定', paused: '已暂停', departed: '机器人已离群' };
 const failure = {
   role_unavailable: '腾讯回调暂未提供发送者角色，需团队管理员核查平台权限。',
@@ -24,7 +24,7 @@ export default function QQConnections() {
   const cache = useQueryClient();
   const [command, setCommand] = useState<(Challenge & { group: string }) | null>(null);
   const connections = useQuery({
-    queryKey: bindingKey,
+    queryKey: qqConnectionsKey,
     queryFn: ({ signal }) => request<Connections>(endpoint, { signal }),
     refetchInterval: current => current.state.data?.groups.some(group => group.pending) ? 3000 : 15000,
   });

@@ -19,8 +19,12 @@ def verify(browser, width):
     optional = False
     logged = False
     issued = []
+    group_state = 'active'
+    subscribed = True
+    null_qr = False
 
     def serve(route):
+        nonlocal group_state, subscribed, logged
         url = urlsplit(route.request.url)
         path = url.path.removeprefix('/web-api')
         if not url.path.startswith('/web-api/'):
@@ -31,9 +35,15 @@ def verify(browser, width):
         elif path == '/information-search/platform-capabilities':
             data = dict(zhihu_search_configured=True, xhs_collection_enabled=True)
         elif path == '/information-messages/qq/connections':
-            data = dict(enabled=True, groups=[], card_url=None)
+            data = dict(enabled=True, groups=[dict(code='group',state=group_state,label='试点群',last_test_at=None,pending=None)], card_url=None)
+        elif path == '/information-messages/qq/connections/group':
+            group_state=route.request.post_data_json['state']
+            data={}
         elif path == '/information-search/follows':
-            data = dict(follows=[], accounts=[])
+            data=dict(follows=[dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[])] if subscribed else [],accounts=[])
+        elif path == '/information-search/follows/f':
+            subscribed=False
+            return route.fulfill(status=204)
         elif path == '/message-identities':
             if not optional:
                 return route.fulfill(status=404,json={})
@@ -48,9 +58,12 @@ def verify(browser, width):
             assert route.request.method == 'POST'
             if not optional:
                 return route.fulfill(status=503,json={'detail':{'code':'PERSONAL_SESSIONS_UNAVAILABLE'}})
-            data = {'status':'logged_in' if logged else 'not_logged_in'}
+            data = {'status':'logged_in' if logged else ('unknown' if null_qr else 'not_logged_in')}
         elif path == '/xhs/connection/qr':
             assert route.request.method == 'POST'
+            if null_qr:
+                logged=True
+                return route.fulfill(json=dict(qr_id=None,image=None,expires_at=None))
             assert url.query == ('replace_qr=qr1' if issued else '')
             issued.append(url.query)
             data = dict(qr_id='qr'+str(len(issued)),image=PNG,expires_at=4102444800)
@@ -81,12 +94,17 @@ def verify(browser, width):
         expect(dialog.get_by_text('工作台公开检索凭据已配置')).to_be_visible()
         expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(2)
         expect(dialog.get_by_role('button',name='获取小红书二维码')).to_have_count(0)
+        dialog.screenshot(path=PROOF/f'platform-{width}.png')
         dialog.get_by_role('button',name='管理 QQ 群连接').click()
         expect(dialog.get_by_role('heading',name='QQ 群连接')).to_be_visible()
+        dialog.get_by_role('button',name='暂停',exact=True).click()
+        expect(dialog.get_by_text('已绑定并启用的群 0 个')).to_be_visible()
         dialog.get_by_role('button',name='管理来源关注').click()
         expect(dialog.get_by_label('高校或院系公众号')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        dialog.screenshot(path=PROOF/f'platform-{width}.png')
+        page.once('dialog',lambda confirm:confirm.accept())
+        dialog.get_by_role('button',name='移除').click()
+        expect(dialog.get_by_text('已关注公众号来源 0 个')).to_be_visible()
         dialog.get_by_role('button',name='关闭',exact=True).click()
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')
@@ -116,6 +134,11 @@ def verify(browser, width):
         dialog.get_by_role('button',name='返回身份连接').click()
         dialog.get_by_role('button',name='连接微信',exact=True).click()
         expect(dialog.locator('iframe[title="微信官方扫码授权"]')).to_be_visible()
+        null_qr=True
+        dialog.get_by_role('button',name='刷新登录状态').click()
+        expect(dialog.get_by_text('本人登录状态待确认')).to_be_visible()
+        dialog.get_by_role('button',name='获取小红书二维码').click()
+        expect(dialog.get_by_text('本人已登录')).to_be_visible()
     finally:
         context.close()
 

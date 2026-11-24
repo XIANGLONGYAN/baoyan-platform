@@ -380,3 +380,14 @@ def test_notice_only_route_preserves_topic_and_separates_no_match_from_unavailab
         assert response.status_code == 200
         assert response.json()['blocks'][0]['status'] == expected
     assert client.post(URL, json={'query': '奖学金', 'sources': ['wechat'], 'official_notices_only': True}).status_code == 422
+
+def test_platform_capabilities_report_configuration_for_authenticated_accounts(monkeypatch):
+    path = '/web-api/information-search/platform-capabilities'
+    monkeypatch.delenv('ZHIHU_ACCESS_SECRET', raising=False)
+    with workbench(None, enabled=False) as client:
+        assert client.get(path).json() == {'zhihu_search_configured': False, 'xhs_collection_enabled': False}
+    monkeypatch.setenv('ZHIHU_ACCESS_SECRET', 'fixture')
+    with workbench(None) as client:
+        assert client.get(path).json() == {'zhihu_search_configured': True, 'xhs_collection_enabled': True}
+    with workbench(None, owner=None) as client:
+        assert client.get(path).status_code == 401

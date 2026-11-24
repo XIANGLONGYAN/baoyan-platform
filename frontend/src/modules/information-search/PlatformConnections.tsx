@@ -4,22 +4,22 @@ import { useQuery } from '@tanstack/react-query';
 import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import { useAuth } from '../accounts/AuthProvider';
-import QQConnections from '../information-library/QQConnections';
-import FollowPanel from './FollowPanel';
+import QQConnections, { qqConnectionsKey } from '../information-library/QQConnections';
+import FollowPanel, { sourceFollowsKey } from './FollowPanel';
 import PersonalLogin from './PersonalLogin';
 import './platform-connections.css';
 
 import { SourceAccountConnections } from '../source-accounts/SourceAccounts';
 
-function useStatus<T>(owner: string, path: string) {
-  return useQuery({queryKey:['platform-connections',owner,path], retry:false, gcTime:0,
+function useStatus<T>(key: readonly string[], path: string) {
+  return useQuery({queryKey:key, retry:false, gcTime:0,
     queryFn: ({signal}) => request<T>(path,{signal})});
 }
 
 function Contents({owner}: {owner:string}) {
-  const capability = useStatus<{zhihu_search_configured:boolean; xhs_collection_enabled:boolean}>(owner,'/information-search/platform-capabilities');
-  const groups = useStatus<{groups:{state:string}[]}>(owner,'/information-messages/qq/connections');
-  const follows = useStatus<{follows:{platform:string}[]}>(owner,'/information-search/follows');
+  const capability = useStatus<{zhihu_search_configured:boolean; xhs_collection_enabled:boolean}>(['platform-capabilities',owner],'/information-search/platform-capabilities');
+  const groups = useStatus<{groups:{state:string}[]}>(qqConnectionsKey,'/information-messages/qq/connections');
+  const follows = useStatus<{follows:{platform:string}[]}>(sourceFollowsKey,'/information-search/follows');
   const [section,setSection] = useState<'wechat' | 'qq' | null>(null);
   return <div className="platform-list">
     <section><h3>小红书</h3><PersonalLogin owner={owner} collection={capability.data?.xhs_collection_enabled} /></section>

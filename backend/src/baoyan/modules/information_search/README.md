@@ -42,3 +42,9 @@
 - `PUT /web-api/information-search/experience-feedback/{identifier}` 保存或更新本账号收到的推荐反馈。反馈和已收藏材料影响之后的候选选择和排序。偏好和反馈不会写入来源订阅。
 
 排序采用已有来源检索生成候选，再结合主题反馈、收藏和来源可读状态排序。可参考 [Google 推荐系统的候选生成与重排序](https://developers.google.com/machine-learning/recommendation/overview/types)。
+
+## 平台连接
+
+工作台顶栏提供四渠道连接窗口。首次检索提示按工作台账号保存，关闭窗口后继续原问题。QQ 群连接与公众号关注使用消息模块已有管理操作。知乎公开检索显示服务端配置状态，受限文章由用户在原文页面确认本人身份。
+
+小红书通过本人会话的 `POST /web-api/xhs/connection/status` 和 `/qr` 探测、取码和换码；接口未启用时提示工作台采集状态。微信、QQ 身份面板读取 `GET /web-api/message-identities`，根据服务端配置提供官方授权，授权确认以绑定状态回读为准。关闭窗口或切换账号后，当前窗口的二维码不再显示。
