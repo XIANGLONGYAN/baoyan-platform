@@ -299,11 +299,6 @@ class XiaohongshuClient:
         finally:
             self._access.pop(ref, None)
 
-    def is_fresh_note_reference(self, note_ref: str, note_id: str, previous_token: str) -> bool:
-        """Check the identity and freshness of a search reference in this client only."""
-        access = self._access.get(note_ref)
-        return bool(access and access.note_id == note_id and access.token != previous_token)
-
     async def read_note_to_comment_end(self, note_ref: str) -> dict:
         """Direct Python entry point; requires the patched upstream reader."""
         return await self.read_note(
