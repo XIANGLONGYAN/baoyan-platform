@@ -33,7 +33,7 @@ jobs:
           test -d /mnt
           realpath /mnt
           findmnt -T /mnt
-          install -d -m 700 /mnt/yanluai-ops /mnt/yanluai-ops/tmp /mnt/yanluai-ops/workbench
+          sudo install -d -o "$(id -u)" -g "$(id -g)" -m 700 /mnt/yanluai-ops /mnt/yanluai-ops/tmp /mnt/yanluai-ops/workbench
           echo 'TMPDIR=/mnt/yanluai-ops/tmp' >> "$GITHUB_ENV"
           echo 'TMP=/mnt/yanluai-ops/tmp' >> "$GITHUB_ENV"
           echo 'TEMP=/mnt/yanluai-ops/tmp' >> "$GITHUB_ENV"
