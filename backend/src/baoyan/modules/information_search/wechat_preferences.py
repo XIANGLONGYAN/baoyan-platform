@@ -23,7 +23,14 @@ class Profile(BaseModel):
 
     def relevance(self, article, query):
         text = article.title + ' ' + (article.excerpt or '')
-        return (sum(word in text for word in query.split()), self.score(article))
+        terms = query.casefold().split()
+        publisher = article.publisher.casefold()
+        account = (article.follow_account or '').casefold()
+        verified = article.read_status == 'readable' and article.bucket in ('university', 'selected') and account
+        source_match = bool(verified and any(
+            term in publisher or term in (account, account.removeprefix('biz:')) for term in terms
+        ))
+        return (source_match, sum(word in text.casefold() for word in terms), self.score(article))
 
     def score(self, article):
         text = article.title + ' ' + (article.excerpt or '')

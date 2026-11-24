@@ -155,3 +155,16 @@ def test_suppressed_articles_remain_seen_when_preferences_change(tmp_path, monke
     tick(4)
     assert store.list('alice')[0]['error'] == 'FOLLOW_TARGET_INVALID'
     assert len(store.inbox('alice', False)) == 1
+
+
+def test_verified_publisher_query_precedes_learned_topics():
+    profile = prefs.Profile(prefer=['报名'])
+    def hit(source, account, title, bucket):
+        return WeChatHit(publisher=source, follow_account=account, title=title, bucket=bucket,
+                         read_status='readable', url='https://mp.weixin.qq.com/s/article')
+    wanted = hit('甲学院','biz:SOURCE001','今日简讯','university')
+    other = hit('乙学院','biz:OTHER0001','报名延期','selected')
+    unverified = hit('甲学院','biz:SOURCE001','报名','unverified')
+    candidates = [unverified, other, wanted]
+    for query in ('甲学院', 'SOURCE001', 'biz:SOURCE001'):
+        assert sorted(candidates, key=lambda article: profile.relevance(article, query), reverse=True)[0] is wanted
