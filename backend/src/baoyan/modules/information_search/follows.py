@@ -15,6 +15,9 @@ BUSY_RETRY_SECONDS = 5 * 60
 LEASE_SECONDS = 120
 MAX_FOLLOWS = 5
 
+# Topic discovery rows from preview builds remain stored until the discovery worker is available.
+ACTIVE_SCOPE = "NOT (platform='wechat' AND target LIKE 'discovery:%')"
+
 
 class Store:
     def __init__(self, path: Path):
@@ -61,10 +64,10 @@ class Store:
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute("""SELECT id,platform,label,enabled,
+            follows = db.execute(f"""SELECT id,platform,label,enabled,
                 CASE WHEN b.follow_id IS NULL THEN due END AS due,last_checked,error,
                 b.follow_id IS NOT NULL AS baseline_ready
-                FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
+                FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
                 dict(row, updates_available=not row['baseline_ready'], evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
@@ -80,7 +83,7 @@ class Store:
                                   (owner, platform, target)).fetchone()
             if existing:
                 return existing['id']
-            count = db.execute('SELECT count(*) FROM follows WHERE owner=?', (owner,)).fetchone()[0]
+            count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
             if count >= MAX_FOLLOWS:
                 return None
             identifier = uuid4().hex
@@ -94,8 +97,8 @@ class Store:
     def toggle(self, owner, identifier, enabled):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            found = db.execute('''SELECT enabled, EXISTS(SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) AS ready
-                                  FROM follows WHERE owner=? AND id=?''', (owner, identifier)).fetchone()
+            found = db.execute(f'''SELECT enabled, EXISTS(SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) AS ready
+                                  FROM follows WHERE owner=? AND id=? AND {ACTIVE_SCOPE}''', (owner, identifier)).fetchone()
             if not found:
                 return False
             if bool(found['enabled']) != enabled:
@@ -106,12 +109,12 @@ class Store:
 
     def remove(self, owner, identifier):
         with self.database() as db:
-            return bool(db.execute('DELETE FROM follows WHERE owner=? AND id=?', (owner, identifier)).rowcount)
+            return bool(db.execute(f'DELETE FROM follows WHERE owner=? AND id=? AND {ACTIVE_SCOPE}', (owner, identifier)).rowcount)
 
     def claim(self, *, now):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute("""SELECT * FROM follows WHERE enabled=1 AND due<=?
+            row = db.execute(f"""SELECT * FROM follows WHERE enabled=1 AND due<=? AND {ACTIVE_SCOPE}
                 AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
             if row is None:
@@ -138,8 +141,8 @@ class Store:
             if is_wechat and not error and not evidence:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'
             completed = is_wechat and bool(evidence) and not error
-            changed = db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
-                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?
+            changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
+                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}
                 AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)""",
                                  (not pause, None if pause or completed else now + INTERVAL_SECONDS, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
@@ -163,6 +166,6 @@ class Store:
 
     def defer_busy(self, follow, *, now):
         with self.database() as db:
-            db.execute("""UPDATE follows SET due=?,lease_token=NULL,lease_until=NULL,error='FOLLOW_SOURCE_BUSY'
-                WHERE id=? AND enabled=1 AND lease_token=?""",
+            db.execute(f"""UPDATE follows SET due=?,lease_token=NULL,lease_until=NULL,error='FOLLOW_SOURCE_BUSY'
+                WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}""",
                        (now + BUSY_RETRY_SECONDS, follow['id'], follow['lease_token']))

@@ -156,23 +156,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/web-api/information-search/wechat-discoveries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Discover */
-        post: operations["discover_web_api_information_search_wechat_discoveries_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/web-api/information-search/wechat-source-invitations/{identifier}/confirm": {
         parameters: {
             query?: never;
@@ -220,11 +203,6 @@ export interface components {
         Created: {
             /** Id */
             id: string;
-        };
-        /** DiscoveryInput */
-        DiscoveryInput: {
-            /** Topic */
-            topic: string;
         };
         /** Evidence */
         Evidence: {
@@ -871,39 +849,6 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ArticleInput"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Created"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    discover_web_api_information_search_wechat_discoveries_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DiscoveryInput"];
             };
         };
         responses: {

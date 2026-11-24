@@ -267,7 +267,6 @@ def test_legacy_empty_marker_with_seed_does_not_prove_first_verified_baseline(tm
 
 
 @pytest.mark.parametrize('criteria', [
-    {'topic': '天津大学'},
     {'publisher_id': 'selected01', 'name': '测试公众号'},
     {'account': 'tju_yz'},
 ])
@@ -281,7 +280,7 @@ def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, m
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
     monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
     monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
-    # Run the real search, publisher checks, scheduler, baseline and inbox.
+    # Run the real search, publisher checks, scheduler and first verified baseline.
     candidates = {}
 
     async def search(self, query):
@@ -320,9 +319,9 @@ def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, m
 def test_no_wechat_candidates_remain_pending(tmp_path, monkeypatch):
     store = Store(tmp_path / 'follow.db')
     monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
-    store.add('alice', 'wechat', 'topic', '夏令营', {'topic':'夏令营'}, enabled=True)
+    store.add('alice', 'wechat', 'tju_yz', '天津大学', {'account':'tju_yz'}, enabled=True)
 
-    async def no_candidates(query):
+    async def no_candidates(query, *, campus_alias):
         return WeChatResults(items=[])
 
     monkeypatch.setattr('baoyan.modules.information_search.follow_runner.search_wechat', no_candidates)
@@ -434,3 +433,21 @@ def test_restart_reschedules_only_unbacked_marker(tmp_path, missing_key, monkeyp
     assert claim['id'] == pending
     reopened.finish(claim, [('actual', *seed[1:])], None, now=100)
     assert Store(store.path).claim(now=2**32) is None
+
+
+def test_preview_topic_rows_remain_stored_but_are_not_visible_or_scheduled(tmp_path):
+    store = Store(tmp_path/'old-topic.db')
+    ident = store.add('one', 'wechat', 'discovery:天津大学', '旧版主题', {'topic':'天津大学'}, enabled=True)
+    with store.database() as db:
+        db.execute("UPDATE follows SET lease_token='legacy',due=1,lease_until=2 WHERE id=?", (ident,))
+    store.finish({'platform':'wechat', 'id':ident, 'lease_token':'legacy'},
+                 [('key','old','https://mp.weixin.qq.com/s/sample','')], None, now=10)
+    assert store.claim(now=10) is None and not store.list('one')
+    assert not store.remove('one',ident) and not store.toggle('one',ident,False)
+    with store.database() as db:
+        row, = db.execute('SELECT enabled,due,criteria FROM follows WHERE id=?', (ident,))
+        assert row['enabled'] and row['due']==1 and 'topic' in row['criteria']
+        assert not db.execute('SELECT 1 FROM follow_evidence').fetchone()
+    app = FastAPI()
+    app.include_router(create_router(store,None,lambda:'one'))
+    assert TestClient(app).post('/wechat-discoveries',json={'topic':'天津大学'}).status_code == 404

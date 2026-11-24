@@ -33,7 +33,6 @@ export default function WechatSearch() {
   const cache = useQueryClient();
   const [showAccounts, setShowAccounts] = useState(false);
   const [accountQuery, setAccountQuery] = useState('');
-  const [topic, setTopic] = useState('');
   const [selectedId, setSelectedId] = useState('');
   const base = '/information-search';
   const key = ['unified-search-follows'];
@@ -42,14 +41,14 @@ export default function WechatSearch() {
   const matchesSchool = (label:string) => preferences.data?.targets?.some(t=>t.school && label.includes(t.school));
   const accounts = [...(follows.data?.accounts ?? [])].sort((a,b)=>Number(Boolean(matchesSchool(b.label)))-Number(Boolean(matchesSchool(a.label))));
   const update = useMutation({
-    mutationFn: async (action: {account: string} | {url: string} | {topic: string} | {id: string; enabled?: boolean}) => {
+    mutationFn: async (action: {account: string} | {url: string} | {id: string; enabled?: boolean}) => {
       if ('id' in action) {
         await request(base + '/follows/' + action.id, action.enabled === undefined ? {method:'DELETE'} :
           {method:'PATCH', body: JSON.stringify({enabled: action.enabled})});
         return action.id;
       }
-      const result = await request<{id:string}>(base + ('url' in action ? '/wechat-article-follows' : 'topic' in action ? '/wechat-discoveries' : '/follows'), {
-        method:'POST', body:JSON.stringify('topic' in action || 'url' in action ? action : {platform:'wechat',account:action.account,enable_on_create:true})
+      const result = await request<{id:string}>(base + ('url' in action ? '/wechat-article-follows' : '/follows'), {
+        method:'POST', body:JSON.stringify('url' in action ? action : {platform:'wechat',account:action.account,enable_on_create:true})
       });
       return result.id;
     },
@@ -82,9 +81,6 @@ export default function WechatSearch() {
         onChange={e=>setAccountQuery(e.target.value)}/></label>
         <ul>{accounts.filter(a=>(a.label+a.id).toLowerCase().includes(accountQuery.toLowerCase())).map(a=>
           <li key={a.id}>{a.label} {matchesSchool(a.label) && <small>已关注院校</small>} <button type="button" disabled={update.isPending} onClick={()=>update.mutate({account:a.id})}>关注</button></li>)}</ul></div>}
-      <details><summary>按院校或主题发现公开文章</summary><form onSubmit={e=>{e.preventDefault();if(topic.trim()) update.mutate({topic:topic.trim()});}}>
-        <label>院校或保研主题<input maxLength={60} required value={topic} onChange={e=>setTopic(e.target.value)}/></label>
-        <button disabled={update.isPending || !topic.trim()}>开启公开发现</button></form></details>
       <p>系统保存首次核验到的公开文章，完成后停止检查。</p>
       <ul>{follows.data?.follows.filter(f=>f.platform==='wechat').map(f=><li key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}>
         <strong>{f.label}</strong> · {followStatus(f).label} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}

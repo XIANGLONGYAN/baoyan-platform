@@ -34,17 +34,6 @@ def wechat_check_error(items):
 async def collect(follow, *, task_store, xhs_enabled):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
-        if 'topic' in criteria:
-            topic = criteria['topic']
-            result = await search_wechat(f'{topic} 保研 推免 招生通知')
-            evidence = []
-            for hit in result.items:
-                text = hit.title + ' ' + (hit.excerpt or '')
-                if (hit.read_status == 'readable' and hit.bucket in ('selected', 'university')
-                        and source_url('wechat', hit.url) and all(word in text for word in topic.split())
-                        and any(word in text for word in ('保研', '推免', '夏令营', '招生'))):
-                    evidence.append((json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or ''))
-            return evidence, wechat_check_error(result.items)
         if 'publisher_id' in criteria:
             publisher = criteria['publisher_id']
             selected_only = criteria.get('selected_only')
@@ -61,7 +50,7 @@ async def collect(follow, *, task_store, xhs_enabled):
                         for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
                         and source_url('wechat', hit.url)]
             return evidence, wechat_check_error(result.items)
-        account = criteria['account']
+        account = criteria.get('account')
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
