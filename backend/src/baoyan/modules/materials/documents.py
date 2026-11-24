@@ -68,6 +68,10 @@ def plain(line):
 
 
 def export_document(record, kind):
+    if getattr(record, 'content', None) is not None and kind == 'pdf':
+        # Structured resumes export in their template; text formats keep using the derived body.
+        from .resume.templates import render_pdf
+        return render_pdf(record.content, record.template or 'classic', title=record.title, strict=True)[0], MIME['pdf']
     title, body = record.title, record.body
     if kind in ('md', 'txt'):
         value = f'# {title}\n\n{body}\n' if kind == 'md' else title + '\n\n' + '\n'.join(plain(v) for v in body.splitlines())
