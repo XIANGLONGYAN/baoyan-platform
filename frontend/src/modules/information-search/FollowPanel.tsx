@@ -56,7 +56,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
   const error = add.error || toggle.error || remove.error;
   return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
     <summary>定时关注与近期来源</summary>
-    <p>按发布者 ID 添加的公众号首次核验成功后停止检查。校园名单和导师来源启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    <p>支持持续更新的来源可手动启用，启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
@@ -87,7 +87,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
       {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
       {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {followStatus(follow).label}</p>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : followStatus(follow).label}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
         {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}

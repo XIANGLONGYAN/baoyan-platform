@@ -58,8 +58,18 @@ class Follow(BaseModel):
     evidence: list[Evidence]
 
 
+class WechatInboxItem(Evidence):
+    id: int
+    label: str
+    is_read: bool
+
+
 class ArticleInput(BaseModel):
     url: str = Field(max_length=2000)
+
+
+class DiscoveryInput(BaseModel):
+    topic: str = Field(min_length=1, max_length=60)
 
 
 class Account(BaseModel):
@@ -87,6 +97,15 @@ def create_router(store, discoveries, owner_dependency):
             'follows': store.list(owner),
         }
 
+    @router.get('/wechat-inbox', response_model=list[WechatInboxItem])
+    def inbox(unread: bool = False, owner: str = Depends(owner_dependency)):
+        return store.inbox(owner, unread)
+
+    @router.post('/wechat-inbox/{identifier}/read', status_code=204)
+    def read(identifier: int, owner: str = Depends(owner_dependency)):
+        if not store.read(owner, identifier):
+            raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
+
     @router.post('/wechat-article-follows', response_model=Created)
     def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
         try:
@@ -111,6 +130,17 @@ def create_router(store, discoveries, owner_dependency):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
         identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed)
+        if not identifier:
+            raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
+        return {'id': identifier}
+
+    @router.post('/wechat-discoveries', response_model=Created)
+    def discover(payload: DiscoveryInput, owner: str = Depends(owner_dependency)):
+        topic = ' '.join(payload.topic.split())
+        if not topic:
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        identifier = store.add(owner, 'wechat', 'discovery:' + topic, '公开发现 · ' + topic,
+                               {'topic': topic}, enabled=True)
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}

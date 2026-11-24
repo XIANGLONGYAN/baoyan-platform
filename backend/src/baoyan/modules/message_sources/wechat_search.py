@@ -164,7 +164,7 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
             rejected_identity = True
             continue
         checked.append(hit)
-    if publisher_id and not checked and rejected_identity:
+    if not checked and rejected_identity:
         # An explicitly targeted follow retries when every candidate fails identity checks.
         raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
     unique = {}

@@ -86,10 +86,16 @@ def test_upgrade_saved_pr84_database(tmp_path, monkeypatch):
         now = store.list('kept')[0]['due']
         follow_runner.run_due(store, task_store=None, xhs_enabled=False, clock=lambda: now, owner_active=lambda _: True)
     tick()
-    completed, = store.list('kept')
-    assert completed['baseline_ready'] and completed['due'] is None
-    assert [row['url'] for row in completed['evidence']] == [own.url]
-    assert not store.list('removed') and store.claim(now=2**32) is None
+    assert len(store.list('kept')[0]['evidence']) == 1 and not store.inbox('kept', False)
+    hits.append(new)
+    tick()
+    tick()
+    assert [row['url'] for row in store.inbox('kept', False)] == [new.url]
+    assert not store.list('removed') and not store.inbox('removed', False)
+    revoke_during_search = True
+    hits.append(own.model_copy(update={'url':'https://mp.weixin.qq.com/s/revoked'}))
+    tick()
+    assert not store.list('kept')[0]['enabled'] and len(store.list('kept')[0]['evidence']) == 2
 
 
 @pytest.mark.asyncio
