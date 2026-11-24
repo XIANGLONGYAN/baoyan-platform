@@ -161,11 +161,13 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
         tasks,notices,library=stores
         for item in (() if include_source else saved_pages(library,owner,lookup,platforms)):
             key = identity(item.source.platform,item.source.url)
-            # Expose the actual saved snapshot with its ID, not a newer web excerpt
-            # incorrectly attributed to an older notice revision.
             previous = found.get(key)
             if previous is None or previous.saved_item_id is None:
-                found[key] = item
+                # Link to the stored copy even when a newer web reading answers the question.
+                if previous and covers(previous) and not covers(item):
+                    found[key] = previous.model_copy(update={'saved_item_id': item.saved_item_id})
+                else:
+                    found[key] = item
         for p,kind in [('official','notice'),('xiaohongshu','xhs')]:
             if p not in platforms or (notices if kind == 'notice' else tasks) is None:
                 continue

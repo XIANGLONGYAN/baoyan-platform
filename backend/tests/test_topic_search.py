@@ -85,7 +85,8 @@ def test_saved_article_suffices_without_private_notes_or_other_owners(tmp_path):
                  api.SearchResponse(blocks=[api.SearchBlock(status='evidence',sources=[verified],
                                                             points=[],blocked_sources=[])]),0.1)
     retained = prepared('alice','夏令营').cached[0]
-    assert retained.saved_item_id == '1' and retained.user_supplied_text
+    assert retained.saved_item_id == '1' and not retained.user_supplied_text
+    assert retained.source == verified
 
 def test_cache_requires_unknown_query_constraints_as_well_as_known_facets():
     from baoyan.modules.information_search.topic import covers_question
