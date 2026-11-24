@@ -13,6 +13,7 @@ import { MaterialPackages } from './MaterialPackages';
 import * as applications from '../applications/api';
 import { filterMaterials, kindForItem } from './library';
 import { NewResume } from './resume/NewResume';
+import { ResumeEditor } from './resume/ResumeEditor';
 import { isTemplate } from './resume/model';
 import { TemplateCards } from './resume/TemplateCards';
 import './materials.css';
@@ -49,7 +50,7 @@ export default function MaterialsPage() {
     const search = next.toString();
     return `/materials${search ? `?${search}` : ''}`;
   };
-  const listHref = href({ document: null, view: null });
+  const listHref = href({ document: null, view: null, application: null, item: null, template: null });
   const nameFilter = params.get('name') || '';
   const kindFilter = params.get('kind') || '';
   const reviewFilter = params.get('review') || 'all';
@@ -208,6 +209,9 @@ export default function MaterialsPage() {
     {error && <p className="material-error" role="alert">{error}</p>}
   </>;
   const upload = <label className="button button--secondary material-upload"><Upload size={16} aria-hidden="true" />{uploader.isPending ? '上传中…' : '上传文件'}<input type="file" aria-label="上传原文件" accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp,.gif" disabled={uploader.isPending} onChange={event => { const file = event.target.files?.[0]; if (file) { if (file.size > 5 * 1024 * 1024) setError('文件超过5MB，请压缩后上传。'); else uploader.mutate(file); } event.currentTarget.value = ''; }} /></label>;
+
+  if (selected && current.data?.content) return <ResumeEditor key={current.data.id} record={current.data} listHref={listHref} banner={messages}
+    applicationId={applicationId} notify={message => { setError(''); setNotice(message); }} fail={fail} clear={clearMessages} onDeleted={() => setSelected(null)} />;
 
   if (selected) return <div className="materials-page material-document page-narrow">
     <Link className="back-link" to={listHref} onClick={leave}>← 全部材料</Link>
