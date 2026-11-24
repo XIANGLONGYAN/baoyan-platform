@@ -56,6 +56,7 @@ class ExperienceRecommendations(BaseModel):
 
 
 class ExperienceFeedback(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     preference: Literal['more', 'less', 'neutral']
 
 
@@ -122,8 +123,8 @@ def preference_context(path, owner):
 def recommendation_query(preferences, folder, weights):
     labels = (*preferences.schools[:2], *preferences.majors[:2], *preferences.stages[:2])
     choices = [*preferences.interests, *(topic for topic in TOPICS if weights[topic] > 0)]
-    topic = max(choices, key=lambda item: weights[item], default='')
-    if not (labels or folder or topic):
+    topic = max((item for item in choices if weights[item] >= 0), key=lambda item: weights[item], default='')
+    if not (labels or folder or topic or preferences.interests):
         return ''
     return normalize(' '.join(dict.fromkeys([*labels, folder, topic or '保研经验'])).strip())
 
@@ -211,4 +212,3 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
                                          busy_sources=block.busy_sources)
 
     return router
-
