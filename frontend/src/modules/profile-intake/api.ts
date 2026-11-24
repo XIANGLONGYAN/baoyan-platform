@@ -16,7 +16,7 @@ export const confirmProfile = (body: components['schemas']['ProfileWrite']) => r
 
 export function intakeError(error: unknown) {
   if (error instanceof ApiError) {
-    if (error.status === 409) return '其他页面已更新这份资料。请先下载当前答案，再刷新读取最新版本，避免覆盖他人的更新。';
+    if (error.status === 409) return '其他页面已更新这份资料。请先下载当前答案，再刷新读取最新内容，避免覆盖他人的更新。';
     if (error.code === 'PROFILE_INCOMPLETE') return '还有必填信息待确认，请返回检查。';
     if (error.status === 422) return '请检查填写格式：排名与总人数、成绩与计分制需要成对填写；数值须在有效范围内。';
     if (error.status === 413) return '资料超过单次保存上限，请减少长文本或结构化经历后重试。';

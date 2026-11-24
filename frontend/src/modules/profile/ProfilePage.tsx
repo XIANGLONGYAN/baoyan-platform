@@ -60,6 +60,8 @@ export default function ProfilePage() {
   const [error, setError] = useState('');
   const [consent, setConsent] = useState(false);
   const [dirty, setDirty] = useState(false);
+  // Bumped after a conflict so the open form re-reads the latest stored values.
+  const [generation, setGeneration] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [uploadProblem, setUploadProblem] = useState('');
   const busy = useRef(false);
@@ -108,8 +110,10 @@ export default function ProfilePage() {
       return true;
     } catch (problem) {
       if (problem instanceof ApiError && problem.status === 409) {
+        // The open form holds the whole section, so it must not re-save values read before the other save.
         await cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
-        setError('这份资料刚在别处更新过，已读取最新内容。请核对后再保存。');
+        setGeneration(value => value + 1); setDirty(false);
+        setError('这份资料刚在别处更新过，已换成最新内容，请重新修改后保存。');
       } else setError(saveError(problem));
       return false;
     } finally { busy.current = false; setSaving(false); }
@@ -181,7 +185,7 @@ export default function ProfilePage() {
       {tiles.map(tile => {
         const empty = sectionEmpty(profile, tile.key), isEditing = editing === tile.key;
         return <Tile key={tile.key} tile={tile} empty={empty} editing={isEditing} saved={saved === tile.key} onEdit={() => open(tile.key)}>
-          {isEditing ? forms[tile.key]() : empty ? <div className="pb-empty">
+          {isEditing ? <Fragment key={generation}>{forms[tile.key]()}</Fragment> : empty ? <div className="pb-empty">
             <p>未填写。</p>
             <div className="pb-empty-actions">
               <Link className="button button--secondary" to="/application-profile"><ClipboardList size={16} aria-hidden="true" />用入门问卷填写</Link>
