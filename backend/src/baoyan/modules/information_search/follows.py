@@ -44,14 +44,18 @@ class Store:
             # Earlier stores tracked evidence but never recorded an explicit delivery baseline.
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_baselines(
                 follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, verified_key TEXT NOT NULL)""")
-            if 'verified_key' not in {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}:
+            columns = {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}
+            # Only a marker backed by evidence from its own follow proves a completed baseline.
+            invalid = """SELECT b.follow_id FROM wechat_baselines b WHERE b.verified_key IS NULL
+                OR b.verified_key='' OR NOT EXISTS (SELECT 1 FROM follow_evidence e
+                    WHERE e.follow_id=b.follow_id AND e.source_key=b.verified_key)"""
+            if 'verified_key' not in columns or db.execute(invalid + ' LIMIT 1').fetchone():
                 db.execute('BEGIN IMMEDIATE')
                 if 'verified_key' not in {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}:
-                    # A legacy marker could come from an empty search; historical seed evidence cannot disambiguate it.
-                    db.execute("""UPDATE follows SET due=COALESCE(due,?),lease_token=NULL,lease_until=NULL
-                        WHERE enabled AND id IN (SELECT follow_id FROM wechat_baselines)""", (int(time.time()),))
-                    db.execute('DELETE FROM wechat_baselines')
-                    db.execute("ALTER TABLE wechat_baselines ADD COLUMN verified_key TEXT")
+                    db.execute('ALTER TABLE wechat_baselines ADD COLUMN verified_key TEXT')
+                db.execute(f"""UPDATE follows SET due=COALESCE(due,?),lease_token=NULL,lease_until=NULL
+                    WHERE enabled AND id IN ({invalid})""", (int(time.time()),))
+                db.execute(f'DELETE FROM wechat_baselines WHERE follow_id IN ({invalid})')
                 db.commit()
             yield db
 

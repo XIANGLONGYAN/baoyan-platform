@@ -414,3 +414,23 @@ def test_targeted_wechat_follow_checks_identity_before_baseline(tmp_path, monkey
     historical = [wrong, site + "/seed", site + "/old-article"]
     tick(1, historical, error=None, baselined=True, expected=[])
     assert store.claim(now=2**32) is None
+
+
+@pytest.mark.parametrize('missing_key', [None, '', 'unrelated'])
+def test_restart_reschedules_only_unbacked_marker(tmp_path, missing_key, monkeypatch):
+    store = Store(tmp_path / 'baseline.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
+    seed = ('healthy', 'seed', 'https://mp.weixin.qq.com/s/seed', '')
+    healthy = store.add('one', 'wechat', 'one', 'one', {}, enabled=True, seed=seed)
+    pending = store.add('two', 'wechat', 'two', 'two', {}, enabled=True)
+    with store.database() as db:
+        db.execute('DROP TABLE wechat_baselines')
+        db.execute('CREATE TABLE wechat_baselines(follow_id TEXT PRIMARY KEY, verified_key TEXT)')
+        db.executemany('INSERT INTO wechat_baselines VALUES (?,?)', [(healthy, 'healthy'), (pending, missing_key)])
+        db.execute('UPDATE follows SET due=NULL,lease_token="stale",lease_until=2000')
+    reopened = Store(store.path)
+    assert reopened.list('one')[0]['baseline_ready'] and not reopened.list('two')[0]['baseline_ready']
+    claim = reopened.claim(now=100)
+    assert claim['id'] == pending
+    reopened.finish(claim, [('actual', *seed[1:])], None, now=100)
+    assert Store(store.path).claim(now=2**32) is None
