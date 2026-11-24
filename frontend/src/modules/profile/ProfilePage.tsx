@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { Link, useBlocker } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, FileText, Pencil, Upload } from 'lucide-react';
@@ -165,7 +165,7 @@ export default function ProfilePage() {
     <header className="pb-head">
       <div className="pb-id">
         <span className="pb-avatar" aria-hidden="true">{Array.from(name.trim())[0]?.toUpperCase() || '我'}</span>
-        <h1>{name}<span className="sub">{identity.length ? identity.map((part, i) => <span className="nw" key={part}>{part}{i < identity.length - 1 ? ' · ' : ''}</span>) : '补全背景、经历与目标。'}</span></h1>
+        <h1>{name}<span className="sub">{identity.length ? identity.map((part, i) => <Fragment key={part}>{i > 0 && ' '}<span className="nw">{part}{i < identity.length - 1 ? ' ·' : ''}</span></Fragment>) : '补全背景、经历与目标。'}</span></h1>
       </div>
       {!resume.isError && <div className="pb-resume">
         <span className="pb-resume-icon"><FileText size={20} aria-hidden="true" /></span>
