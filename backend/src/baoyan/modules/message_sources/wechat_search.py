@@ -115,7 +115,14 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
         url = candidate_url(row['url'])
         if not url:
             continue
-        key = article_key(url)
+        if publisher_id:
+            try:
+                key = wechat.link_key(url)
+            except ValueError:
+                rejected_identity = True
+                continue
+        else:
+            key = article_key(url)
         if publisher_id and isinstance(key, tuple) and key[0] != publisher_id:
             rejected_identity = True
             continue

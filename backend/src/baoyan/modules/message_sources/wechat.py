@@ -78,13 +78,7 @@ def read_article(url, *, include_publisher=False):
     check_target(final)
     if mime.partition(';')[0].strip().lower() not in ('text/html', 'application/xhtml+xml'):
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
-    result = parse_article(content, url, include_publisher=True)
-    if isinstance(expected, tuple) and result.get('article_key') != expected:
-        raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
-    if not include_publisher:
-        for field in ('article_key', 'publisher', 'publisher_id', 'publisher_alias'):
-            result.pop(field, None)
-    return result
+    return parse_article(content, url, include_publisher=include_publisher)
 
 
 def parse_article(data, url, *, include_publisher=False):
@@ -102,8 +96,11 @@ def parse_article(data, url, *, include_publisher=False):
             raise WebError('VERIFICATION_REQUIRED')
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
     requested = link_key(url)
+    full_keys = {requested} if isinstance(requested, tuple) else set()
     for node in soup.select('head meta[property="og:url"], head link[rel~="canonical"]'):
         canonical = link_key(node.get('content') or node.get('href') or '')
+        if isinstance(canonical, tuple):
+            full_keys.add(canonical)
         if isinstance(requested, type(canonical)) and canonical != requested:
             raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
     heading, article = title.get_text(strip=True), body.get_text(' ', strip=True)
@@ -111,7 +108,7 @@ def parse_article(data, url, *, include_publisher=False):
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
     result = {'title': heading, 'text': article, 'url': url,
               'deadline_excerpts': re.findall(r'[^。！？]{0,50}(?:截止|截至)[^。！？]{0,80}', article)[:30]}
-    if include_publisher:
+    if include_publisher or full_keys:
         result['publisher'], result['publisher_id'], result['publisher_alias'] = article_identity(soup, url)
         if result['publisher_id']:
             keys = set()
@@ -125,4 +122,9 @@ def parse_article(data, url, *, include_publisher=False):
                     keys.add((result['publisher_id'], mids[0], indexes[0]))
             if len(keys) == 1:
                 result['article_key'] = keys.pop()
+        if full_keys and full_keys != {result.get('article_key')}:
+            raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
+        if not include_publisher:
+            for field in ('article_key', 'publisher', 'publisher_id', 'publisher_alias'):
+                result.pop(field, None)
     return result

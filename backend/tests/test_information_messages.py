@@ -235,3 +235,14 @@ def test_qq_signed_full_group_message_requires_group_opt_in_and_deduplicates(web
     client.post("/web-api/auth/logout", headers=HEADERS)
     signup(client, accounts, "qq-other@example.com")
     assert client.get(BASE + "/alerts", headers=HEADERS).json()["total"] == 0
+
+
+def test_manual_wechat_import_reports_platform_verification(web, monkeypatch):
+    from baoyan.modules.message_sources import wechat
+    from baoyan.web_sources import WebError
+    def verification(*args, **kwargs):
+        raise WebError('VERIFICATION_REQUIRED')
+    monkeypatch.setattr(wechat, 'read_article', verification)
+    client, *_ = web
+    response = client.post(BASE+'/imports/article', headers=HEADERS,json={'url':'https://mp.weixin.qq.com/s/fixture'})
+    assert response.status_code == 422 and response.json()['detail']['code'] == 'VERIFICATION_REQUIRED'

@@ -324,6 +324,25 @@ async def test_targeted_recall_uses_only_current_owners_matching_original(monkey
     with pytest.raises(WebError, match='FOLLOW_TEMPORARILY_UNAVAILABLE'):
         await run('one', follow)
     assert not calls
-    recalls[:] = ['https://mp.weixin.qq.com/s?__biz=selected01&mid=123']
-    await run('one', follow)
-    assert calls == recalls
+    for invalid in (long.replace('mid=123', 'mid=&mid=123'), long.replace('&idx=1', '')):
+        recalls[:] = [invalid]
+        with pytest.raises(WebError, match='FOLLOW_TEMPORARILY_UNAVAILABLE'):
+            await run('one', follow)
+        assert not calls
+
+
+@pytest.mark.parametrize('canonical_mid,success', [('77', True), ('88', False)])
+def test_short_original_requires_agreement_with_long_canonical(canonical_mid, success):
+    url = 'https://mp.weixin.qq.com/s/short'
+    markup = f'''<head><meta property="og:url"
+        content="https://mp.weixin.qq.com/s?__biz=selected01&amp;mid={canonical_mid}&amp;idx=1">
+        <script>var biz = "selected01";
+var mid = "77";
+var idx = "1";</script></head><h1 id="activity-name">Title</h1><div id="js_content">Body</div>'''.encode()
+    for details in (False, True):
+        if success:
+            result = wechat.parse_article(markup, url, include_publisher=details)
+            assert result['title'] == 'Title' and ('publisher_id' in result) == details
+        else:
+            with pytest.raises(ValueError, match='MESSAGE_ARTICLE_ID_MISMATCH'):
+                wechat.parse_article(markup, url, include_publisher=details)
