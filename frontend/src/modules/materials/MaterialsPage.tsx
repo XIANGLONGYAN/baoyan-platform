@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import Markdown from 'react-markdown';
-import { Download, FilePenLine, FilePlus2, FileText, Plus, RefreshCw, Save, Sparkles, Trash2, Upload } from 'lucide-react';
+import { Download, FilePlus2, FileText, Plus, RefreshCw, Save, Sparkles, Trash2, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
 import { getIntake } from '../profile-intake/api';
 import { ApiError } from '../../shared/http';
@@ -135,7 +135,13 @@ export default function MaterialsPage() {
     const inferred = kindForItem(applicationItem.title);
     if (inferred) setKind(inferred);
   }, [composing, applicationItem, applicationId, itemId]);
-  useEffect(() => { if (composing && isTemplate(templateParam)) setKind('resume'); }, [composing, templateParam]);
+  // A kind in the URL (the list's kind filter, or a link) picks the material to start; a template means a resume.
+  const kindParam = params.get('kind');
+  useEffect(() => {
+    if (!composing) return;
+    if (isTemplate(templateParam)) setKind('resume');
+    else if (kindParam && kindParam in api.kinds) setKind(kindParam as api.Kind);
+  }, [composing, templateParam, kindParam]);
   const canLeave = () => !dirty || window.confirm('当前修改还未保存。确定离开这份编辑吗？');
   const fail = (value: unknown) => { setError(api.materialError(value)); setNotice(''); };
   const clearMessages = () => { setError(''); setNotice(''); };
@@ -219,7 +225,6 @@ export default function MaterialsPage() {
       <div className="page-head">
         <div><h1>{current.data.title}<span className="sub">{api.kinds[current.data.kind]}</span></h1></div>
         <div className="page-actions">
-          {current.data.kind === 'resume' && <Link className="button button--secondary" to={`/resume-review?document=${current.data.id}&revision=${current.data.revision}`}><FilePenLine size={16} aria-hidden="true" />逐条修改</Link>}
           <button type="button" className="button button--ghost" disabled={busy} onClick={() => { if (canLeave()) execute(async () => open(await api.material(selected!)), '已读取最新内容。'); }}><RefreshCw size={15} aria-hidden="true" />读取最新</button>
         </div>
       </div>
@@ -229,7 +234,6 @@ export default function MaterialsPage() {
         {current.data.model && current.data.generation_version === 'materials.v1' && <p className="material-notice">这份草稿生成较早，请重点核对入学年份与能力表述。</p>}
         {current.data.mentor_context && <p className="material-notice">导师：{current.data.mentor_context.mentor_name} · {current.data.mentor_context.school}。<Link to={`/mentor-outreach?job=${current.data.mentor_context.preparation_id}`}>查看论文依据</Link></p>}
         {current.data.file_origin && <p className="material-notice">来自原文件：{current.data.file_origin.filename}。{current.data.file_origin.warning}</p>}
-        {current.data.revision_context && <p className="material-notice">来自简历逐条修改。<Link to={`/resume-review?job=${current.data.revision_context.review_id}`}>查看修改记录</Link></p>}
         {current.data.copy_context && <CopyOrigin context={current.data.copy_context} />}
         <label>材料标题<input value={form.title} disabled={busy} maxLength={200} onChange={event => setForm(values => ({ ...values, title: event.target.value, reviewed: false }))} /></label>
         <label className="material-body-label">正文<textarea aria-label="正文" value={form.body} disabled={busy} maxLength={40000} onChange={event => setForm(values => ({ ...values, body: event.target.value, reviewed: false }))} rows={22} spellCheck={false} /></label>
