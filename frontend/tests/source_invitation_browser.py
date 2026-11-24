@@ -1,4 +1,5 @@
 """Exercise source invitations in the production UI with two authenticated accounts."""
+import asyncio
 import json
 import os
 import socket
@@ -51,7 +52,39 @@ def use_account(context, client):
                          for c in client.cookies.jar])
 
 
-def verify(browser, width, origin, primary, other):
+class ConfirmationGate:
+    """Hold one successful HTTP response after the actual handler has committed."""
+    def __init__(self, app):
+        self.app = app
+        self.armed = threading.Event()
+        self.committed = threading.Event()
+        self.release = threading.Event()
+        self.finished = threading.Event()
+
+    def arm(self):
+        self.committed.clear()
+        self.release.clear()
+        self.finished.clear()
+        self.armed.set()
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or not scope["path"].endswith("/confirm") or not self.armed.is_set():
+            return await self.app(scope, receive, send)
+        self.armed.clear()
+
+        async def delayed(message):
+            if message["type"] == "http.response.start":
+                assert message["status"] == 204
+                self.committed.set()
+                assert await asyncio.to_thread(self.release.wait, 30)
+            await send(message)
+            if message["type"] == "http.response.body" and not message.get("more_body"):
+                self.finished.set()
+
+        await self.app(scope, receive, delayed)
+
+
+def verify(browser, width, origin, primary, other, gate):
     def subscriptions(client):
         return (client.get("/web-api/notices/following",headers=test_web.HEADERS).json()["targets"],
                 client.get("/web-api/information-search/follows",headers=test_web.HEADERS).json()["follows"])
@@ -92,7 +125,28 @@ def verify(browser, width, origin, primary, other):
         page.reload()
         search(URL, "official")
         button("跟踪该院系公告").click()
+        gate.arm()
         button("确认加入公告跟踪").click()
+        assert gate.committed.wait(10)
+        try:
+            assert len(subscriptions(primary)[0]) == 1 and subscriptions(other) == ([], [])
+            # Another tab changes the shared session. The mounted page must adopt its new owner.
+            use_account(context, other)
+            with page.expect_response(lambda r: r.url.endswith("/auth/me")) as switched:
+                page.evaluate("window.dispatchEvent(new Event('focus'))")
+            assert switched.value.json()["email"] == f"other-{width}@example.org"
+            search(URL, "official")
+            expect(button("跟踪该院系公告")).to_be_visible()
+        finally:
+            gate.release.set()
+        assert gate.finished.wait(10)
+        expect(page.get_by_role("link", name="已关注 · 查看公告跟踪")).to_have_count(0)
+        expect(button("跟踪该院系公告")).to_be_visible()
+        assert subscriptions(other) == ([], [])
+        page.screenshot(path=PROOF/f"inflight-switch-{width}.png")
+        use_account(context, primary)
+        page.reload()
+        search(URL, "official")
         page.get_by_role("link", name="已关注 · 查看公告跟踪").first.click()
         expect(page).to_have_url(origin + "/notices#following-title")
         section = page.get_by_role("region", name="关注高校与学院")
@@ -131,7 +185,7 @@ def verify(browser, width, origin, primary, other):
         assert follows[0]["label"]==PUBLISHER and follows[0]["enabled"]
         assert subscriptions(other)==([],[])
         return dict(width=width, verified_unit=notices[0]["department"], follow_id=follows[0]["id"],
-                    publisher=PUBLISHER, switch_status=refused.value.status, confirmation_requests=len(confirms))
+                    publisher=PUBLISHER, switch_status=refused.value.status, in_flight_owner_isolated=True, confirmation_requests=len(confirms))
 
 
 def main():
@@ -142,7 +196,8 @@ def main():
         app = create_web_app(Settings(root/"data", "test-server-key", collection_enabled=False),
                              account_settings=AccountSettings(data_dir=root/"accounts", public_origin=origin),
                              frontend_dir=ROOT/"frontend/dist", enqueue=lambda _: None, notice_enqueue=lambda _: None)
-        server = uvicorn.Server(uvicorn.Config(app,log_level="warning",access_log=False))
+        gate = ConfirmationGate(app)
+        server = uvicorn.Server(uvicorn.Config(gate,log_level="warning",access_log=False))
         worker = threading.Thread(target=server.run,kwargs={"sockets":[listener]},daemon=True)
         with (patch.object(official, "read_candidate", official_read), patch.object(api, "search_wechat", wechat_search),
               patch.dict(os.environ, {"BAOYAN_WECHAT_SELECTED_IDS":'["fixture01"]'}),
@@ -160,7 +215,7 @@ def main():
                         with httpx.Client(base_url=origin,trust_env=False) as primary, httpx.Client(base_url=origin,trust_env=False) as other:
                             for label,client in [("primary",primary),("other",other)]:
                                 test_web.signup(client,root/"accounts",f"{label}-{width}@example.org")
-                            report["viewports"].append(verify(browser,width,origin,primary,other))
+                            report["viewports"].append(verify(browser,width,origin,primary,other,gate))
                     browser.close()
             finally:
                 server.should_exit=True
