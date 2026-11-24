@@ -84,7 +84,7 @@ export default function AppHeader({
           ))}
         </nav>
         <div className="header-actions">
-          <PlatformConnections />
+          <PlatformConnections key={pathname} />
           {connectionFailed && (
             <div className="connection" role="status">
               <WifiOff size={16} aria-hidden="true" />
