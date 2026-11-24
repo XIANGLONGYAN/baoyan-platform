@@ -27,7 +27,7 @@ export function requestedSources(choice: SourceChoice): Platform[] | undefined {
 const accessMessages: Partial<Record<string, string>> = {
   login_required: '需要登录授权，暂时无法读取该来源。',
   verification_required: '原网站要求验证，相关原文待核。',
-  not_configured: '工作台尚未配置该来源，请联系管理员。',
+  not_configured: '服务配置或授权不可用，需要平台处理。你可以先查看其他来源的结果。',
   quota_unavailable: '服务授权或额度暂不可用。',
   rate_limited: '该来源请求较频繁，请稍后重试。',
 };

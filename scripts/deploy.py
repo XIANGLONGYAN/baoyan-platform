@@ -196,6 +196,36 @@ def configure_profile_ai(source, env_file=Path('/etc/yanluai/workbench.env')):
     print(json.dumps({'profile_ai_configuration': 'installed', 'secrets_logged': False}))
 
 
+def configure_zhihu_search(source, env_file=Path('/etc/yanluai/workbench.env')):
+    """Install one operator-supplied Zhihu secret without changing other settings."""
+    root_only()
+    source, env_file = Path(source), Path(env_file)
+    if (source.is_symlink() or env_file.is_symlink() or not env_file.is_file()
+            or source.resolve() == env_file.resolve()):
+        raise ValueError('Private configuration path is invalid')
+    try:
+        values = json.loads(source.read_text())
+        if (not isinstance(values, dict) or set(values) != {'ZHIHU_ACCESS_SECRET'}
+                or not isinstance(values['ZHIHU_ACCESS_SECRET'], str)
+                or not re.fullmatch(r'[A-Za-z0-9_.-]{20,512}', values['ZHIHU_ACCESS_SECRET'])):
+            raise ValueError('Only a valid Zhihu search credential is accepted')
+        with lock('yanluai-deploy.lock'):
+            lines = [line for line in env_file.read_text().splitlines()
+                     if line.partition('=')[0].strip() != 'ZHIHU_ACCESS_SECRET']
+            text = '\n'.join(lines + [f"ZHIHU_ACCESS_SECRET={values['ZHIHU_ACCESS_SECRET']}"]) + '\n'
+            fd, filename = tempfile.mkstemp(prefix='.zhihu-search-', dir=env_file.parent)
+            try:
+                os.fchmod(fd, 0o600)
+                with os.fdopen(fd, 'w') as handle:
+                    handle.write(text)
+                Path(filename).replace(env_file)
+            finally:
+                Path(filename).unlink(missing_ok=True)
+    finally:
+        source.unlink(missing_ok=True)
+    print(json.dumps({'zhihu_search_configuration': 'installed', 'secrets_logged': False}))
+
+
 def bootstrap():
     root_only()
     for directory in [ROOT, ROOT / 'releases', ROOT / 'tools', ROOT / 'incoming', ROOT / 'python']:
@@ -617,6 +647,8 @@ def main():
     commands.add_parser('prepare-codex')
     profile_ai = commands.add_parser('configure-profile-ai')
     profile_ai.add_argument('--file', type=Path, required=True)
+    zhihu_search = commands.add_parser('configure-zhihu-search')
+    zhihu_search.add_argument('--file', type=Path, required=True)
     deploy = commands.add_parser('install')
     deploy.add_argument('--archive', type=Path, required=True)
     deploy.add_argument('--revision', required=True)
@@ -635,6 +667,8 @@ def main():
         prepare_codex()
     elif args.command == 'configure-profile-ai':
         configure_profile_ai(args.file)
+    elif args.command == 'configure-zhihu-search':
+        configure_zhihu_search(args.file)
     else:
         install(args.archive, args.revision)
 
