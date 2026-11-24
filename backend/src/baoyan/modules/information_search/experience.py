@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from ..zhihu.connector import canonical_content_url
-from .api import Platform, build_block, explicit_schools, normalize, source_url
+from .api import Platform, build_block, compact, explicit_schools, normalize, source_url
 from .topic import identity
 
 Label = Annotated[str, StringConstraints(min_length=1, max_length=40, strip_whitespace=True)]
@@ -154,6 +154,16 @@ def recommendation_query(preferences, folder, weights):
     return normalize(' '.join(dict.fromkeys([*labels, topic or '保研经验'])).strip())
 
 
+def conflicting_excerpt(source, targets):
+    if not targets or source.read_status != 'excerpt_only':
+        return False
+    text = compact(f'{source.title} {source.excerpt}')
+    if any(target in text for target in targets):
+        return False
+    # Only an explicit school attribution can disqualify an otherwise unverified excerpt.
+    return any(explicit_schools(part.lstrip()) for part in (source.title, source.excerpt))
+
+
 def create_experience_router(path, owner_dependency, message_path, library, xhs_search, zhihu_searcher):
     router = APIRouter()
 
@@ -211,9 +221,12 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
             include_source=unsaved_filter(saved),
             result_limit=20, school_targets=school_targets,
         )
+        excerpt_targets = explicit_schools(query) if school_targets is None else school_targets
         ranked = []
         for index, source in enumerate(block.sources):
             if not source.title or source.read_status not in ('readable', 'excerpt_only'):
+                continue
+            if conflicting_excerpt(source, excerpt_targets):
                 continue
             topics = topics_in(f'{source.title} {source.excerpt}', preferences.interests)
             issuer = source.platform == 'official' or (source.platform == 'wechat' and source.bucket == 'university')

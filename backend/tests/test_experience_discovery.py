@@ -116,9 +116,10 @@ def test_recommendation_school_scope_and_zhihu_identities(tmp_path, monkeypatch)
     urls = ["https://www.zhihu.com/question/1/answer/2",
             "https://www.zhihu.com/question/1", "https://zhuanlan.zhihu.com/p/2",
             "https://www.zhihu.com/question/1/answer/3"]
+    snippets = [("往届面试经验", "面试复盘")] * len(urls)
     async def zhihu(searcher, query):
-        return [dict(title="往届面试经验", url=url, excerpt="面试复盘", read_status="excerpt_only")
-                for url in urls]
+        return [dict(title=title, url=url, excerpt=excerpt, read_status="excerpt_only")
+                for url, (title, excerpt) in zip(urls, snippets, strict=True)]
 
     async def wechat(query):
         return []
@@ -138,6 +139,17 @@ def test_recommendation_school_scope_and_zhihu_identities(tmp_path, monkeypatch)
             return {r["title"] for r in rows if r["platform"] == "xiaohongshu"}
         assert titles(items(folder_id=folder)) == {"厦门大学面试经验"}
         assert titles(items()) == {s + "面试经验" for s in schools[:3]}
+        snippets[:] = [("武汉大学夏令营面试经验", "申请复盘"),
+                       ("往届面试经验", "厦门大学夏令营面试复盘"),
+                       ("武汉大学与厦门大学面经对比", "往届面试复盘"),
+                       ("往届申请经验", "面试复盘")]
+        def excerpt_urls(rows):
+            return {r["url"] for r in rows if r["platform"] == "zhihu"}
+        assert excerpt_urls(items(folder_id=folder)) == set(urls[1:])
+        assert excerpt_urls(items()) == {urls[0], urls[2], urls[3]}
+        general = client.post(BASE + "/topic-source", json={"query":"厦门大学面试经验","sources":["zhihu"]})
+        assert general.is_success and {r["url"] for r in general.json()["blocks"][0]["sources"]} == set(urls)
+        snippets[:] = [("往届面试经验", "面试复盘")] * len(urls)
         for index, url in enumerate(urls[:3]):
             alias = url.replace("www.zhihu.com", "zhihu.com") + "/?utm_source=old#note"
             library.capture("owner", link_data(LinkInput(url=alias, title="旧收藏")), folder=folder)
