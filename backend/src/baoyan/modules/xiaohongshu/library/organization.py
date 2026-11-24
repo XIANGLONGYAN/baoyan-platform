@@ -122,6 +122,23 @@ def with_public_body(snapshot, title, text, *, upstream_truncated=False):
     })
 
 
+def with_xhs_read(snapshot, article):
+    if article is None:
+        return snapshot
+    title, text = article
+    if text:
+        return with_public_body(snapshot, title, text)
+    if not title:
+        return snapshot
+    from .store import XHS_TITLE_ONLY
+
+    return freeze({
+        **snapshot.model_dump(exclude={"sha256"}),
+        "title": title,
+        "warnings": [*snapshot.warnings, XHS_TITLE_ONLY],
+    })
+
+
 def read_public_link(snapshot):
     import asyncio
     from baoyan.modules.official_notices.reader import direct_read
@@ -281,7 +298,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
             return saved
         from .xhs_link_body import read_public_xhs
         body = read_public_xhs(source.url)
-        return with_public_body(source, *body) if body else source
+        return with_xhs_read(source, body)
 
     def shared_fetch(owner, source):
         key = (owner, source.url)
@@ -320,8 +337,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
                         source = saved
                     else:
                         body = await xhs_link_reader(owner, source.url, disconnected=request.is_disconnected)
-                        if body:
-                            source = with_public_body(source, *body)
+                        source = with_xhs_read(source, body)
                 else:
                     source = await asyncio.to_thread(shared_fetch, owner, source)
             destination = payload.folder_id if 'folder_id' in payload.model_fields_set else UNSPECIFIED_FOLDER

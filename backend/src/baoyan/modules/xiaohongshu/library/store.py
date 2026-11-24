@@ -27,6 +27,9 @@ class Conflict(ValueError):
 UNSPECIFIED_FOLDER = object()
 
 
+XHS_TITLE_ONLY = "小红书平台标题，正文未读取"
+
+
 def freeze(data):
     snapshot = Snapshot(**data, sha256='')
     canonical = snapshot.model_dump(exclude={'sha256'})
@@ -162,6 +165,17 @@ class LibraryStore:
                                'revision=revision+1, updated_at=? WHERE id=?',
                                (snapshot.model_dump_json(),
                                 searchable_text(snapshot, row['note'], json.loads(row['tags'])), now(), row['id']))
+                elif (fill_missing and not previous.text and previous.kind == 'xhs'
+                      and XHS_TITLE_ONLY in snapshot.warnings and XHS_TITLE_ONLY not in previous.warnings):
+                    metadata = freeze({
+                        **previous.model_dump(exclude={'sha256'}),
+                        'title': snapshot.title,
+                        'warnings': [*previous.warnings, XHS_TITLE_ONLY],
+                    })
+                    db.execute('UPDATE information_items SET snapshot=?, search_text=?,'
+                               'revision=revision+1, updated_at=? WHERE id=?',
+                               (metadata.model_dump_json(),
+                                searchable_text(metadata, row['note'], json.loads(row['tags'])), now(), row['id']))
                 if not row['active']:
                     db.execute('UPDATE information_items SET active=1,revision=revision+1,updated_at=? WHERE id=?',
                                (now(), row['id']))

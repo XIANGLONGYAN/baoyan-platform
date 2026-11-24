@@ -13,20 +13,29 @@ DEADLINE_SECONDS = 15
 
 
 async def _detail(note_id, token):
-    async with asyncio.timeout(DEADLINE_SECONDS):
-        async with XiaohongshuClient.from_env() as client:
-            if token:
-                detail = await client.read_shared_note(note_id, token)
-            else:
-                results = await client.search(SearchInput(keyword=note_id, limit=8))
-                ref = next((row["note_ref"] for row in results["notes"]
-                            if row["note_id"] == note_id and row.get("note_ref")), None)
-                if not ref:
+    candidate_title = ""
+    try:
+        async with asyncio.timeout(DEADLINE_SECONDS):
+            async with XiaohongshuClient.from_env() as client:
+                if token:
+                    detail = await client.read_shared_note(note_id, token)
+                else:
+                    results = await client.search(SearchInput(keyword=note_id, limit=8))
+                    card = next((row for row in results["notes"] if row["note_id"] == note_id), None)
+                    if not card:
+                        return None
+                    candidate_title = card["title"].strip()
+                    if not card.get("note_ref"):
+                        return (candidate_title, "") if candidate_title else None
+                    detail = await client.read_note(ReadNoteInput(note_ref=card["note_ref"]))
+                if detail["note_id"] != note_id:
                     return None
-                detail = await client.read_note(ReadNoteInput(note_ref=ref))
-            if detail["note_id"] == note_id and detail["text"].strip() and not detail["text_truncated"]:
-                return detail["title"], detail["text"]
-    return None
+                title = detail["title"].strip() or candidate_title
+                if detail["text"].strip() and not detail["text_truncated"]:
+                    return title, detail["text"]
+                return (title, "") if title else None
+    except (ConnectorError, TimeoutError, OSError, ValueError):
+        return (candidate_title, "") if candidate_title else None
 
 
 async def read_xhs_link(url: str) -> tuple[str, str] | None:
@@ -79,10 +88,25 @@ def _public_page(url: str) -> tuple[tuple[str, str] | None, str | None]:
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
         if GATE.search(title) or soup.select_one("#captcha, #login-container"):
             return None, None
-        for marker in soup.select('link[rel~="canonical"][href], meta[property="og:url"][content]'):
+        markers = soup.select('link[rel~="canonical"][href], meta[property="og:url"][content]')
+        for marker in markers:
             address = marker.get("href") or marker.get("content")
             if _page_note(urljoin(final, address)) != actual:
                 return None, None
+        headings = soup.select("#detail-title")
+        heading_title = ""
+        if len(headings) == 1:
+            heading = headings[0]
+            lineage = (heading, *heading.parents)
+            identifiers = {node["data-note-id"].lower() for node in lineage if node.has_attr("data-note-id")}
+            if identifiers and identifiers != {actual}:
+                return None, None
+            if (markers or identifiers) and not any(
+                node.has_attr("hidden") or node.get("aria-hidden") == "true" for node in lineage
+            ):
+                heading_title = heading.get_text(" ", strip=True)[:500]
+                if GATE.search(heading_title):
+                    heading_title = ""
         bodies = soup.select("#detail-desc")
         if len(bodies) > 1:
             return None, None
@@ -99,7 +123,7 @@ def _public_page(url: str) -> tuple[tuple[str, str] | None, str | None]:
             if text and len(text) <= 40000 and not GATE.search(text) and not re.search(r"(?:…|\.\.\.)\s*(?:展开(?:全文)?|查看全文)?$", text):
                 heading = soup.select_one("#detail-title")
                 return ((heading.get_text(" ", strip=True) if heading else ""), text), None
-        return None, final if not original else None
+        return ((heading_title, "") if heading_title else None), final if not original else None
     except (WebError, ValueError, ImportError):
         return None, None
 
@@ -111,7 +135,12 @@ def read_public_xhs(url: str) -> tuple[str, str] | None:
 
 async def collect_link(url: str) -> tuple[str, str] | None:
     """Run inside the sole durable collection worker."""
-    if _page_note(url) and (detail := await read_xhs_link(url)):
+    detail = await read_xhs_link(url) if _page_note(url) else None
+    if detail and detail[1]:
         return detail
     public, resolved = await asyncio.to_thread(_public_page, url)
-    return await read_xhs_link(resolved) if resolved else public
+    if public and public[1]:
+        return public
+    if resolved:
+        return await read_xhs_link(resolved) or public
+    return detail or public

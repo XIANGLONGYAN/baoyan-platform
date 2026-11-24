@@ -117,10 +117,10 @@ async def run_link_task(url, _request, *, on_progress):
     if article:
         title, body = article
         result.sources.append(SourceRecord(
-            note_id='saved-link', title=title, text=body, detail_read=True,
+            note_id='saved-link', title=title, text=body or None, detail_read=bool(body),
             source_url=url.split('?', 1)[0], fetched_at=datetime.now(timezone.utc).isoformat(),
         ))
-        result.counts.notes_read = 1
+        result.counts.notes_read = int(bool(body))
     await on_progress('collecting', result)
     return ExecutionOutcome(status='succeeded', result=result)
 
@@ -134,7 +134,7 @@ async def read_queued_xhs_link(store, enqueue, owner, url, *, disconnected=None)
         return None
     if latest and latest.status == 'succeeded' and latest.result.sources:
         source = latest.result.sources[0]
-        return source.title, source.text
+        return source.title, source.text or ''
     return None
 
 

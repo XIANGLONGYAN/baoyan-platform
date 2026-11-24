@@ -119,3 +119,47 @@ def test_static_short_share_reads_only_note_body(monkeypatch):
     from baoyan.modules.official_notices import reader as public
     monkeypatch.setattr(public, "download", lambda *_: (URL, "text/html", '<nav>skip</nav><h1 id="detail-title">title</h1><div id="detail-desc">complete</div>'))
     assert reader.read_public_xhs("https://xhslink.com/a/demo") == ("title", "complete")
+
+
+def test_exact_search_card_survives_blocked_detail(upstream):
+    calls, responses = upstream
+    responses["search_feeds"]["feeds"][1]["noteCard"]["displayTitle"] = "verified platform card"
+    responses["get_feed_detail"] = ConnectorError("VERIFICATION_REQUIRED", "verification")
+    assert read(URL) == ("verified platform card", "")
+    assert [name for name, _ in calls] == ["search_feeds", "get_feed_detail"]
+    assert read(URL + "?xsec_token=provided") is None
+
+
+def test_static_title_only_requires_matching_platform_page(monkeypatch):
+    from baoyan.modules.official_notices import reader as public
+    title = '<h1 id="detail-title">platform heading</h1>'
+    for identity, expected in (
+        ("", None),
+        (f'<link rel="canonical" href="/explore/{NOTE}">', ("platform heading", "")),
+        (f'<link rel="canonical" href="/explore/{OTHER}">', None),
+    ):
+        monkeypatch.setattr(public, "download", lambda *_: (URL, "text/html", identity + title))
+        assert reader.read_public_xhs(URL) == expected
+
+
+def test_xhs_title_only_persists_without_body_and_upgrades_same_item(tmp_path):
+    from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data, with_xhs_read
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore, XHS_TITLE_ONLY
+
+    store = LibraryStore(tmp_path / "bookmarks.db")
+    store.init()
+    url = "https://www.xiaohongshu.com/explore/1234567890abcdef12345678"
+    original = link_data(LinkInput(url=url, title="user title"))
+    initial = store.capture("alice", original)
+    candidate = with_xhs_read(original, ("platform title", ""))
+    saved = store.capture("alice", candidate, fill_missing=True, expected_revision=initial.revision)
+    reopened = store.by_key("alice", original.key)
+    assert saved.id == initial.id == reopened.id
+    assert reopened.snapshot.title == "platform title" and reopened.snapshot.url == url
+    assert reopened.snapshot.warnings == [XHS_TITLE_ONLY]
+    assert not reopened.snapshot.text and store.by_key("bob", original.key) is None
+
+    full = with_xhs_read(original, ("platform title", "verified complete text"))
+    complete = store.capture("alice", full, fill_missing=True, expected_revision=reopened.revision)
+    assert complete.id == initial.id and complete.snapshot.text == "verified complete text"
+    assert XHS_TITLE_ONLY not in complete.snapshot.warnings
