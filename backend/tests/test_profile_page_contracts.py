@@ -1,5 +1,6 @@
 """Profile-page contracts: questionnaire visit flag, section saves and schema v2 → v3."""
 import hashlib
+import json
 import sqlite3
 
 from test_web import HEADERS, signup, web
@@ -72,6 +73,32 @@ def test_profile_page_save_keeps_questionnaire_answers(web):
     state = client.get(BASE + "/original/state", headers=HEADERS).json()
     assert state["profile_revision"] == 2 and state["latest"]["profile_revision"] == 2
     assert state["state"]["data"] == questionnaire["questionnaire_state"]["data"]
+
+
+def test_section_save_accepts_a_profile_the_questionnaire_saved_over_64_kib(web):
+    client, *_ = web
+    request = confirmation()
+    student = request["profile"]["student_profile"]
+    long_text = "【示例】" + "长" * 5990  # within each field's 6000-character limit
+    student["experience"]["manual_story"] = long_text
+    student["interests"]["custom_topic"] = long_text
+    student["application"]["notes"] = long_text
+    student["english"]["notes"] = long_text
+    assert len(json.dumps(request, ensure_ascii=False).encode()) > 65_536
+    saved = client.post(BASE + "/original/confirm", headers=HEADERS, json=request)
+    assert saved.status_code == 200, saved.text
+    edited = saved.json()["student_profile"]
+    edited["background"]["major"] = "【示例】改一个短字段"
+    body = submission(1, profile=edited, allow_incomplete=True)
+    assert len(json.dumps(body, ensure_ascii=False).encode()) > 65_536
+    response = client.post(BASE + "/confirm", json=body, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    record = response.json()
+    assert record["profile_revision"] == 2 and record["student_profile"]["background"]["major"] == "【示例】改一个短字段"
+    assert record["student_profile"]["experience"]["manual_story"] == long_text
+    # The raised limit is the questionnaire's, not unbounded.
+    huge = submission(2, profile={**edited, "supplement": {"notes": "x", "blob": "长" * 300_000}}, allow_incomplete=True)
+    assert client.post(BASE + "/confirm", json=huge, headers=HEADERS).status_code == 413
 
 
 def test_stored_fingerprint_ignores_default_flag(tmp_path):

@@ -58,6 +58,12 @@ STUDENT = {
     "strategy": {"strategy": "挑战与较匹配目标兼顾"},
     "constraints": {"mode": "暂无硬性条件"},
 }
+# The questionnaire may save long answers: four 6000-character fields put the profile over 64 KiB of UTF-8.
+LONG = "【示例】" + "长" * 5990
+LONG_STUDENT = deepcopy(STUDENT)
+LONG_STUDENT["experience"]["manual_story"] = LONG_STUDENT["interests"]["custom_topic"] = LONG
+LONG_STUDENT["application"]["notes"] = LONG_STUDENT["english"]["notes"] = LONG
+assert len(json.dumps(LONG_STUDENT, ensure_ascii=False).encode()) > 65_536
 RESUME_TEXT = "【示例】林同学\n华东某大学 新闻传播学\n均分 88.5/100 专业排名 5/90\nCET-6 600\n校园媒体调研 主要参与者"
 FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某大学", "major": "新闻传播学", "rank": "5", "cohort": "90",
          "rank_basis": "专业成绩排名", "grade_value": "88.5", "grade_scale": "100分制",
@@ -189,7 +195,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         no_overflow(page)
         shot(page, "intake-final", width)
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/original/confirm")) as saved:
-            frame.evaluate(SAVE, STUDENT)
+            frame.evaluate(SAVE, LONG_STUDENT)
         assert saved.value.status == 200
         expect(page).to_have_url(origin + "/profile")
         latest = status(client)["latest"]
@@ -200,10 +206,14 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         goals = tile(page, "目标与偏好")
         goals.get_by_role("button", name="编辑目标与偏好").click()
         goals.get_by_label("申请策略", exact=True).select_option("以挑战性目标为主")
-        goals.get_by_role("button", name="保存", exact=True).click()
+        # The whole profile, long answers included, is sent again for a one-field section save.
+        with page.expect_response(lambda r: r.url.endswith("/profile-intake/confirm")) as long_save:
+            goals.get_by_role("button", name="保存", exact=True).click()
+        assert long_save.value.status == 200 and len(long_save.value.request.post_data_buffer) > 65_536
         expect(goals.get_by_role("status")).to_have_text("已保存。")
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 2 and latest["questionnaire_state"] is None
+        assert latest["student_profile"]["experience"]["manual_story"] == LONG
 
         page.goto(origin + "/application-profile")
         frame = questionnaire(page)
