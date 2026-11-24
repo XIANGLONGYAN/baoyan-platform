@@ -41,6 +41,16 @@ LOGIN = """async ([email, password]) => (await fetch('/web-api/auth/login', {
   method: 'POST', credentials: 'same-origin', headers: {'X-Workspace-Client': 'web'},
   body: new URLSearchParams({username: email, password}),
 })).status"""
+# Hold the next file hash until the test releases it, so the account can change while a resume is being prepared.
+HOLD_HASH = """(() => {
+  const digest = SubtleCrypto.prototype.digest;
+  window.__hashHeld = 0;
+  SubtleCrypto.prototype.digest = function (...args) {
+    if (!window.__holdHash) return digest.apply(this, args);
+    window.__hashHeld++;
+    return new Promise((resolve, reject) => { window.__releaseHash = () => digest.apply(this, args).then(resolve, reject); });
+  };
+})();"""
 NOTIFY = """() => { try { localStorage.setItem('baoyan.auth-change', crypto.randomUUID()); return 'sent'; } catch { return 'failed'; } }"""
 
 
@@ -78,6 +88,13 @@ def stored(account):
     return (client.get("/web-api/account/profile", headers=test_web.HEADERS).json(),
             [r["profile_revision"] for r in status["revisions"]],
             latest["profile_revision"], latest["profile_hash"], latest["student_profile"])
+
+
+def materials(account):
+    client = account["client"]
+    files = client.get("/web-api/materials/files", headers=test_web.HEADERS).json()
+    current = client.get("/web-api/materials/current-resume", headers=test_web.HEADERS).json()
+    return sorted((f["id"], f["filename"], f["current_resume"]) for f in files), current and current["id"]
 
 
 def shown(page):
@@ -148,6 +165,50 @@ def verify(context, origin, gate, first, second, recheck):
     return dict(recheck=recheck, save_status=saved.value.status, both_accounts_unchanged=True, remounted_as_second=True)
 
 
+def verify_resume(context, origin, first, second, path):
+    """A resume chosen by the first account must not reach the second when this tab switches while the file is hashed."""
+    page = context.pages[0]
+    other = context.new_page()
+    assert other.goto(origin + "/login").ok and other.evaluate(LOGIN, [first["email"], test_web.PASSWORD]) == 204
+    page.bring_to_front()
+    page.goto(origin + ("/profile" if path == "profile" else "/application-profile"))
+    chip = page.locator(".account-chip")
+    expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
+    before = materials(second), materials(first)
+    private = {"name": f"{first['name']}的私人简历.txt", "mimeType": "text/plain", "buffer": f"{first['name']}的私人简历内容".encode()}
+    page.evaluate("window.__holdHash = true; window.__hashHeld = 0")
+    if path == "profile":
+        resume = page.locator(".pb-resume")
+        expect(resume).to_contain_text(first["resume"])
+        with page.expect_file_chooser() as chooser:
+            resume.get_by_role("button", name="替换").click()
+        chooser.value.set_files(private)
+    else:
+        frame = page.locator("iframe.original-questionnaire-frame").element_handle().content_frame()
+        frame.wait_for_function("() => typeof window.__workspaceCall === 'function'")
+        frame.locator('input[type="file"][aria-label="上传个人材料"]').set_input_files(private)
+    page.wait_for_function("window.__hashHeld > 0")
+
+    # Another tab signs in as the second account, and this tab learns it before the hash finishes.
+    assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
+    with page.expect_response(lambda r: r.url.endswith("/web-api/auth/me")) as checked:
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+    assert checked.value.status == 200
+    expect(chip).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
+    writes = []
+    page.on("request", lambda r: writes.append((r.method, r.url)) if "/web-api/materials/" in r.url and r.method != "GET" else None)
+    page.evaluate("window.__holdHash = false; window.__releaseHash()")
+    page.wait_for_timeout(2000)
+    assert not writes, writes
+    assert (materials(second), materials(first)) == before
+    if path == "profile":
+        expect(page.locator(".pb-resume")).to_contain_text(second["resume"])
+    assert not any(text in shown(page) for text in (private["name"], first["name"], first["resume"], first["email"]))
+    page.screenshot(path=PROOF / f"resume-{path}-after-switch.png")
+    other.close()
+    return dict(resume_path=path, writes_after_switch=len(writes), both_accounts_unchanged=True)
+
+
 def main():
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -181,13 +242,19 @@ def main():
                             student_profile={"background": {"school": account["school"], "major": account["major"]}},
                             expected_revision=0, request_id=str(uuid4()), confirmed=True, data_processing_consent=True,
                             allow_incomplete=True)).status_code == 200
+                        account["resume"] = f"{prefix}的已保存简历.txt"
+                        assert client.post("/web-api/materials/files", headers=test_web.HEADERS, data={"current_resume": "true"},
+                                           files={"file": (account["resume"], f"{prefix}的简历内容".encode(), "text/plain")}).status_code == 201
                         accounts.append(account)
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
                     with browser.new_context(viewport={"width": 1440, "height": 940}) as context:
                         context.add_init_script(BLOCK_NOTIFICATION)
+                        context.add_init_script(HOLD_HASH)
                         for recheck in ("pending", "failed"):
                             report["checks"].append(verify(context, origin, gate, *accounts, recheck))
+                        for path in ("profile", "questionnaire"):
+                            report["checks"].append(verify_resume(context, origin, *accounts, path))
                     browser.close()
             finally:
                 server.should_exit = True

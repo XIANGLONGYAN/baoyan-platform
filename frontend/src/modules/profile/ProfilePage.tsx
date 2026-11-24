@@ -3,12 +3,12 @@ import { Link, useBlocker } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, FileText, Pencil, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
-import { getProfile, saveProfile } from '../accounts/api';
+import { getProfile, type Profile as AccountProfile } from '../accounts/api';
 import { confirmProfile, profileStatusQuery, type StudentProfile } from '../profile-intake/api';
 import { Dialog } from '../../shared/Dialog';
-import { ApiError } from '../../shared/http';
+import { ApiError, request } from '../../shared/http';
 import { num, sec, sectionEmpty, str, type Profile, type ProfileStatus, type SectionKey } from './model';
-import { fileHash, getCurrentResume, resumeAccept, resumeKey, uploadError, uploadResume, type FillSection } from './resume';
+import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError, type FillSection } from './resume';
 import { ResumeFill } from './ResumeFill';
 import { BasicEditor, BasicView, ExperienceEditor, ExperienceView, GoalsEditor, GoalsView, InterestsEditor, InterestsView, ScoresEditor, ScoresView, type Editing } from './sections';
 import './profile.css';
@@ -65,6 +65,12 @@ export default function ProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [uploadProblem, setUploadProblem] = useState('');
   const busy = useRef(false);
+  // An operation that awaits must not continue for another account, nor after this page left.
+  const alive = useRef(true);
+  const signedIn = useRef(owner);
+  signedIn.current = owner;
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const known = useRef(new Map<string, string>());
   const attempt = useRef({ signature: '', id: '' });
   // Revision the open form or fill dialog was based on; a save made elsewhere since then is a conflict.
   const opened = useRef(0);
@@ -86,7 +92,8 @@ export default function ProfilePage() {
   const revisionNow = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
   /** Applies one section's change to the latest stored profile and saves it as a new confirmed revision. */
   async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean) {
-    if (busy.current) return false;
+    const user = owner;
+    if (busy.current || !user) return false;
     const current = cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest ?? null;
     const base = (current?.student_profile ?? {}) as unknown as Profile;
     const next = structuredClone(base);
@@ -102,13 +109,13 @@ export default function ProfilePage() {
         const signature = JSON.stringify([next, expected]);
         if (attempt.current.signature !== signature) attempt.current = { signature, id: crypto.randomUUID() };
         const record = await confirmProfile({ student_profile: next as unknown as StudentProfile, expected_revision: expected, request_id: attempt.current.id,
-          confirmed: true, data_processing_consent: true, allow_incomplete: true });
+          confirmed: true, data_processing_consent: true, allow_incomplete: true }, user);
         cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], ...old, latest: record, questionnaire_started: true }));
         void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
         opened.current = record.profile_revision;
       }
       if (displayName !== undefined && displayName !== name) {
-        const updated = await saveProfile({ display_name: displayName });
+        const updated = await request<AccountProfile>('/account/profile', { method: 'PATCH', body: JSON.stringify({ display_name: displayName }), expectedUser: user });
         cache.setQueryData(['account', 'profile'], updated);
         void auth.refresh();
       }
@@ -146,15 +153,16 @@ export default function ProfilePage() {
     if (!file) return;
     setUploading(true); setUploadProblem('');
     try {
+      const user = owner;
+      if (!user) return;
       // Re-selecting the current resume does not store a second copy.
-      if (!resume.data || (await fileHash(file)) !== resume.data.sha256) {
-        const record = await uploadResume(file);
-        cache.setQueryData(resumeKey(owner), record);
-        void cache.invalidateQueries({ queryKey: ['materials', owner] });
-      }
+      const record = await keepCurrentResume(file, user, known.current, () => alive.current && signedIn.current === user);
+      if (!record || !alive.current) return;
+      cache.setQueryData(resumeKey(user), record);
+      void cache.invalidateQueries({ queryKey: ['materials', user] });
       if (target) startFill(target);
-    } catch (problem) { setUploadProblem(uploadError(problem)); }
-    finally { setUploading(false); }
+    } catch (problem) { if (alive.current) setUploadProblem(uploadError(problem)); }
+    finally { if (alive.current) setUploading(false); }
   }
 
   if (status.isPending) return <div className="pb"><div className="page-loading" role="status">正在读取个人资料…</div></div>;

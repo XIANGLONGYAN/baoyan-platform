@@ -3,7 +3,7 @@ import { useBlocker, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, Save } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
-import { fileHash, getCurrentResume, resumeKey, uploadError, uploadResume } from '../profile/resume';
+import { keepCurrentResume, resumeKey, uploadError } from '../profile/resume';
 import { Dialog } from '../../shared/Dialog';
 import { ApiError, request } from '../../shared/http';
 import { getIntake, intakeError, profileStatusQuery, recordVisit, type ProfileRecord, type ProfileStatus } from './api';
@@ -51,7 +51,9 @@ function QuestionnaireSession({ initial, owner }: { initial: OriginalState; owne
   const confirmAttempt = useRef<{ signature: string; body: components['schemas']['OriginalConfirmWrite'] | null }>({ signature: '', body: null });
   const busyRef = useRef(false);
   const alive = useRef(true);
-  const resumes = useRef(new Set<string>());
+  // File hash → stored file id for resumes this session sent, and the queue that keeps their order.
+  const resumes = useRef(new Map<string, string>());
+  const resumeQueue = useRef(Promise.resolve());
   const blocker = useBlocker(dirty && !leave);
   // Keep the running original document stable when a draft or status query updates.
   const document = useMemo(() => originalDocument({ channel, owner, state: initial.state, ai: initial.ai, profileRevision: initial.profile_revision, origin: window.location.origin }), [channel, owner]);
@@ -60,21 +62,19 @@ function QuestionnaireSession({ initial, owner }: { initial: OriginalState; owne
   const askOverwrite = () => new Promise<boolean>(resolve => { overwriteAnswer.current = resolve; setOverwrite(true); });
   const answerOverwrite = (ok: boolean) => { overwriteAnswer.current?.(ok); overwriteAnswer.current = null; setOverwrite(false); };
 
-  /** A resume chosen inside the questionnaire also becomes the account's current resume, once per file. */
-  async function keepResume(file: File) {
-    let hash = '';
-    try {
-      hash = await fileHash(file);
-      if (resumes.current.has(hash)) return;
-      resumes.current.add(hash);
-      const current = await cache.fetchQuery({ queryKey: resumeKey(owner), queryFn: ({ signal }) => getCurrentResume(signal), staleTime: 30_000 });
-      if (current?.sha256 === hash) return;
-      cache.setQueryData(resumeKey(owner), await uploadResume(file));
-      void cache.invalidateQueries({ queryKey: ['materials', owner] });
-    } catch (problem) {
-      resumes.current.delete(hash);
-      if (alive.current) setError('简历未能保存到申请材料：' + uploadError(problem));
-    }
+  /** A resume chosen inside the questionnaire also becomes this session's account's current resume.
+   * Choices are handled in order, so the last file chosen ends up current; a file stored earlier is re-marked, not re-sent. */
+  function keepResume(file: File) {
+    resumeQueue.current = resumeQueue.current.then(async () => {
+      try {
+        const record = await keepCurrentResume(file, owner, resumes.current, () => alive.current);
+        if (!record || !alive.current) return;
+        cache.setQueryData(resumeKey(owner), record);
+        void cache.invalidateQueries({ queryKey: ['materials', owner] });
+      } catch (problem) {
+        if (alive.current) setError('简历未能保存到申请材料：' + uploadError(problem));
+      }
+    });
   }
 
   useEffect(() => {
@@ -91,14 +91,14 @@ function QuestionnaireSession({ initial, owner }: { initial: OriginalState; owne
       const respond = (ok: boolean, data?: unknown, text?: string) => { if (alive.current) frame.current?.contentWindow?.postMessage({ type: 'yanlu-original-response', channel, id: message.id, ok, data, message: text }, window.location.origin); };
       try {
         if (message.action === 'assist' && assistOperations.has(message.body?.operation)) {
-          const value = await request<unknown>(`/profile-intake/assist/${message.body.operation}`, { method: 'POST', body: JSON.stringify({ payload: message.body.payload, consent: true, request_id: message.body.request_id }) });
+          const value = await request<unknown>(`/profile-intake/assist/${message.body.operation}`, { method: 'POST', body: JSON.stringify({ payload: message.body.payload, consent: true, request_id: message.body.request_id }), expectedUser: owner });
           respond(true, value); return;
         }
         if (message.action === 'confirm') {
           if (busyRef.current) throw Error('正在保存，请稍候。');
           busyRef.current = true; setBusy(true); setError('');
           // A save from the 个人资料 page (no questionnaire answers) or another tab is newer than this session.
-          const fresh = await getIntake();
+          const fresh = await getIntake(undefined, owner);
           if (fresh.latest && (fresh.latest.questionnaire_state == null || fresh.latest.profile_revision !== profileRevision.current)) {
             if (!await askOverwrite()) { respond(false, undefined, '已取消，个人资料未更新。'); return; }
             profileRevision.current = fresh.latest.profile_revision;
@@ -107,7 +107,7 @@ function QuestionnaireSession({ initial, owner }: { initial: OriginalState; owne
           const { exported_at: _exportedAt, ...stableProfile } = body.profile;
           const signature = JSON.stringify([stableProfile, profileRevision.current]);
           if (confirmAttempt.current.signature !== signature) confirmAttempt.current = { signature, body: { profile: body.profile, state: body.state, expected_revision: profileRevision.current, request_id: crypto.randomUUID(), confirmed: true, data_processing_consent: true } };
-          const value = await request<ProfileRecord>('/profile-intake/original/confirm', { method: 'POST', body: JSON.stringify(confirmAttempt.current.body) });
+          const value = await request<ProfileRecord>('/profile-intake/original/confirm', { method: 'POST', body: JSON.stringify(confirmAttempt.current.body), expectedUser: owner });
           if (!alive.current) return;
           profileRevision.current = value.profile_revision; snapshot.current = body.state; saved.current = JSON.stringify(body.state); setDirty(false); setNotice('已保存到个人资料。');
           cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => old && { ...old, latest: value, questionnaire_started: true });
@@ -130,7 +130,7 @@ function QuestionnaireSession({ initial, owner }: { initial: OriginalState; owne
     if (!snapshot.current || busyRef.current) return;
     busyRef.current = true; setBusy(true); setError('');
     const submitted = structuredClone(snapshot.current);
-    try { const value = await request<OriginalDraft>('/profile-intake/original/draft', { method: 'POST', body: JSON.stringify({ state: submitted, expected_revision: draftRevision.current }) }); if (!alive.current) return; draftRevision.current = value.draft_revision; saved.current = JSON.stringify(submitted); setDirty(JSON.stringify(snapshot.current) !== saved.current); setNotice('已保存账号草稿。'); }
+    try { const value = await request<OriginalDraft>('/profile-intake/original/draft', { method: 'POST', body: JSON.stringify({ state: submitted, expected_revision: draftRevision.current }), expectedUser: owner }); if (!alive.current) return; draftRevision.current = value.draft_revision; saved.current = JSON.stringify(submitted); setDirty(JSON.stringify(snapshot.current) !== saved.current); setNotice('已保存账号草稿。'); }
     catch (problem) { if (alive.current) setError(errorText(problem)); }
     finally { busyRef.current = false; if (alive.current) setBusy(false); }
   }

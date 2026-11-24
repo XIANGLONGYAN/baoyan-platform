@@ -5,14 +5,14 @@ export type StudentProfile = components['schemas']['StudentProfile'];
 export type ProfileRecord = components['schemas']['ProfileRead'];
 export type ProfileStatus = components['schemas']['ProfileStatus'];
 export type Issue = components['schemas']['Issue'];
-export const getIntake = (signal?: AbortSignal) => request<ProfileStatus>('/profile-intake', { signal });
+export const getIntake = (signal?: AbortSignal, expectedUser?: string) => request<ProfileStatus>('/profile-intake', { signal, expectedUser });
 /** Shared by the header, the questionnaire and the profile page so one fetch serves all three. */
 export const profileStatusQuery = { queryKey: ['profile-intake'] as const, queryFn: ({ signal }: { signal: AbortSignal }) => getIntake(signal) };
 export const recordVisit = () => request<void>('/profile-intake/original/visit', { method: 'POST' });
 export const getRevision = (revision: number) => request<ProfileRecord>(`/profile-intake/revisions/${revision}`);
 export const validateProfile = (student_profile: StudentProfile) => request<components['schemas']['ValidationRead']>('/profile-intake/validate', { method: 'POST', body: JSON.stringify(student_profile) });
 export const saveDraft = (body: components['schemas']['DraftWrite']) => request<components['schemas']['DraftRead']>('/profile-intake/draft', { method: 'POST', body: JSON.stringify(body) });
-export const confirmProfile = (body: components['schemas']['ProfileWrite']) => request<ProfileRecord>('/profile-intake/confirm', { method: 'POST', body: JSON.stringify(body) });
+export const confirmProfile = (body: components['schemas']['ProfileWrite'], expectedUser?: string) => request<ProfileRecord>('/profile-intake/confirm', { method: 'POST', body: JSON.stringify(body), expectedUser });
 
 export function intakeError(error: unknown) {
   if (error instanceof ApiError) {

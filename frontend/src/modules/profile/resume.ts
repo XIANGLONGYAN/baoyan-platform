@@ -4,18 +4,46 @@ import { list, num, obj, rows, scaleMaximum, sec, str, type Profile, type Sectio
 
 export type ResumeFile = components['schemas']['FileRead'];
 export const resumeKey = (owner: string | undefined) => ['materials', owner, 'current-resume'] as const;
-export const getCurrentResume = (signal?: AbortSignal) => request<ResumeFile | null>('/materials/current-resume', { signal });
+export const getCurrentResume = (signal?: AbortSignal, expectedUser?: string) => request<ResumeFile | null>('/materials/current-resume', { signal, expectedUser });
+export const markCurrentResume = (fileId: string, expectedUser: string) =>
+  request<ResumeFile>('/materials/current-resume', { method: 'PUT', body: JSON.stringify({ file_id: fileId }), expectedUser });
 export const resumeAccept = '.pdf,.docx,.txt';
 const maxBytes = 5 * 1024 * 1024;
 
-/** Stores the file in the materials file store and marks it as the current resume. */
-export function uploadResume(file: File) {
-  if (file.size > maxBytes) return Promise.reject(new Error('简历需小于 5 MB。'));
-  if (!/\.(pdf|docx|txt)$/i.test(file.name)) return Promise.reject(new Error('请上传 PDF、Word 或 TXT 文件。'));
+function checkResume(file: File) {
+  if (file.size > maxBytes) throw new Error('简历需小于 5 MB。');
+  if (!/\.(pdf|docx|txt)$/i.test(file.name)) throw new Error('请上传 PDF、Word 或 TXT 文件。');
+}
+
+/** Stores the file in the materials file store and marks it as the current resume of `expectedUser`. */
+export function uploadResume(file: File, expectedUser: string) {
+  checkResume(file);
   const body = new FormData();
   body.append('file', file);
   body.append('current_resume', 'true');
-  return request<ResumeFile>('/materials/files', { method: 'POST', body });
+  return request<ResumeFile>('/materials/files', { method: 'POST', body, expectedUser });
+}
+
+/** Makes `file` the current resume of `user`, the account the operation started under. Every request names
+ * that account, and nothing more is sent once `live()` turns false (page left or account changed).
+ * Returns null when stopped. `known` maps file hashes this page already stored to their file ids, so choosing
+ * an earlier file again only moves the current mark instead of storing another copy. */
+export async function keepCurrentResume(file: File, user: string, known: Map<string, string>, live: () => boolean) {
+  checkResume(file);
+  const hash = await fileHash(file);
+  if (!live()) return null;
+  const current = await getCurrentResume(undefined, user);
+  if (current?.sha256 === hash) { known.set(hash, current.id); return current; }
+  const stored = known.get(hash);
+  if (stored) {
+    if (!live()) return null;
+    try { return await markCurrentResume(stored, user); }
+    catch (problem) { if (!(problem instanceof ApiError && problem.status === 404)) throw problem; known.delete(hash); }
+  }
+  if (!live()) return null;
+  const record = await uploadResume(file, user);
+  known.set(hash, record.id);
+  return record;
 }
 
 export function uploadError(error: unknown) {
