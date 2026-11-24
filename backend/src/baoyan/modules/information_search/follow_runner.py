@@ -1,14 +1,17 @@
 """Collect one due follow per tick using existing read-only evidence adapters."""
 
 import asyncio
+import hashlib
 import json
 import sqlite3
 import time
+from urllib.parse import urlsplit
 
 from baoyan.accounts import can_run_background_job
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, article_key, search_wechat
+from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import WebError
-from .api import Mentor, identity_excerpt, scoped_query, source_url
+from .api import Mentor, compact, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
 from .wechat_invites import selected_publisher
 from .xhs import XhsSearchUnavailable
@@ -19,7 +22,7 @@ PAUSE = {
     'OFFICIAL_ACCESS_RESTRICTED',
     'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED', 'MODEL_QUOTA_OR_AUTH',
     'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'FOLLOW_TARGET_INVALID', 'XHS_COLLECTION_DISABLED',
-    'FOLLOW_OWNER_INACTIVE',
+    'FOLLOW_OWNER_INACTIVE', 'ZHIHU_NOT_CONFIGURED', 'ZHIHU_AUTH_REQUIRED',
 }
 
 
@@ -32,7 +35,31 @@ def wechat_check_error(items):
     return None
 
 
-async def collect(follow, *, task_store, xhs_enabled):
+async def collect_zhihu(query, searcher):
+    if searcher is None:
+        raise WebError('ZHIHU_NOT_CONFIGURED')
+    if not isinstance(query, str) or not 2 <= len(query) <= 96:
+        raise WebError('FOLLOW_TARGET_INVALID')
+    terms = tuple(compact(word) for word in query.split())
+    evidence = []
+    try:
+        hits = await searcher.search(query, count=3)
+    except ZhihuSearchError as failure:
+        reason = str(failure)
+        if reason in {'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403', 'ZHIHU_API_20001'}:
+            reason = 'ZHIHU_AUTH_REQUIRED'
+        raise WebError(reason) from None
+    for hit in hits:
+        passage = compact(f'{hit.title} {hit.excerpt}')
+        if not hit.excerpt or not all(word in passage for word in terms) or not source_url('zhihu', hit.url):
+            continue
+        url = urlsplit(hit.url)
+        key = hashlib.sha256((url.netloc + url.path.rstrip('/')).encode()).hexdigest()
+        evidence.append((key, hit.title, hit.url, hit.excerpt))
+    return evidence, None
+
+
+async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
         if 'publisher_id' in criteria:
@@ -62,6 +89,10 @@ async def collect(follow, *, task_store, xhs_enabled):
         return evidence, ('VERIFICATION_REQUIRED' if any(
             hit.read_status == 'verification_required' for hit in result.items) else None)
 
+    if follow['platform'] == 'zhihu':
+        return await collect_zhihu(criteria.get('query'), zhihu_searcher)
+    if follow['platform'] != 'xiaohongshu':
+        raise WebError('FOLLOW_TARGET_INVALID')
     if not xhs_enabled:
         raise WebError('XHS_COLLECTION_DISABLED')
     mentor = Mentor.model_validate(criteria)
@@ -80,7 +111,8 @@ async def collect(follow, *, task_store, xhs_enabled):
     return evidence, error
 
 
-def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can_run_background_job):
+def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can_run_background_job,
+            zhihu_searcher=None):
     follow = store.claim(now=int(clock()))
     if follow is None:
         return
@@ -92,7 +124,7 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
             if follow['platform'] == 'wechat' and 'publisher_id' in follow['criteria']:
                 follow['short_links'] = store.publisher_short_links(follow['owner'], follow['id'])
             evidence, error = asyncio.run(asyncio.wait_for(
-                collect(follow, task_store=task_store, xhs_enabled=xhs_enabled), timeout=50,
+                collect(follow, task_store=task_store, xhs_enabled=xhs_enabled, zhihu_searcher=zhihu_searcher), timeout=50,
             ))
             if not owner_active(follow['owner']):
                 evidence, error = [], 'FOLLOW_OWNER_INACTIVE'
@@ -102,10 +134,10 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
         evidence, error = [], 'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'
     except (TimeoutError, OSError):
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
-    if error in BUSY_CODES:
+    if error in BUSY_CODES or error == 'ZHIHU_QUOTA_BUSY':
         store.defer_busy(follow, now=int(clock()))
         return
-    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'}:
+    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE', 'ZHIHU_FREE_QUOTA_UNAVAILABLE'}:
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     store.finish(follow, [(key, title[:500], url, excerpt[:260])
                           for key, title, url, excerpt in evidence],
