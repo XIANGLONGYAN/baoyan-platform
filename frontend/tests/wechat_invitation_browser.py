@@ -17,6 +17,7 @@ import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
 from baoyan.accounts import AccountSettings
+from baoyan.modules.information_search.follows import Store
 from baoyan.modules.information_search import api
 from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.settings import Settings
@@ -82,7 +83,7 @@ class ConfirmationGate:
         await self.app(scope, receive, delayed)
 
 
-def verify(browser, width, origin, primary, other, gate):
+def verify(browser, width, origin, primary, other, gate, store):
     def subscriptions(client):
         return (client.get("/web-api/notices/following",headers=test_web.HEADERS).json()["targets"],
                 client.get("/web-api/information-search/follows",headers=test_web.HEADERS).json()["follows"])
@@ -159,10 +160,21 @@ def verify(browser, width, origin, primary, other, gate):
         assert follows[0]["label"]==PUBLISHER and not follows[0]["enabled"] and follows[0]["updates_available"]
         assert subscriptions(other)==([],[])
         expect(follow.get_by_text("微信公众号 · 未启用")).to_be_visible()
+        row = page.locator("#wechat-follow-" + follows[0]["id"])
+        expect(row).to_contain_text("未启用")
+        expect(row.get_by_role("button", name="启用", exact=True)).to_be_visible()
         follow.get_by_role("button", name="启用", exact=True).click()
         expect(follow.get_by_role("button", name="暂停", exact=True)).to_be_visible()
         enabled, = subscriptions(primary)[1]
         assert enabled["id"] == follows[0]["id"] and enabled["enabled"] and enabled["due"]
+        due = enabled["due"]
+        claim = store.claim(now=due)
+        assert claim["id"] == enabled["id"]
+        store.finish(claim, [], None, now=due)
+        follow.get_by_role("button", name="暂停", exact=True).click()
+        expect(row).to_contain_text("已暂停")
+        expect(row.get_by_role("button", name="恢复", exact=True)).to_be_visible()
+        expect(follow.get_by_role("button", name="恢复", exact=True)).to_be_visible()
         page.once("dialog", lambda dialog: dialog.accept())
         follow.get_by_role("button", name="移除").click()
         expect(follow.get_by_role("heading", name=PUBLISHER)).to_have_count(0)
@@ -211,7 +223,7 @@ def main():
                         with httpx.Client(base_url=origin,trust_env=False) as primary, httpx.Client(base_url=origin,trust_env=False) as other:
                             for label,client in [("primary",primary),("other",other)]:
                                 test_web.signup(client,root/"accounts",f"{label}-{width}@example.org")
-                            report["viewports"].append(verify(browser,width,origin,primary,other,gate))
+                            report["viewports"].append(verify(browser,width,origin,primary,other,gate,Store(root/"data/information-follows.sqlite3")))
                     browser.close()
             finally:
                 server.should_exit=True

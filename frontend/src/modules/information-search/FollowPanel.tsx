@@ -1,3 +1,4 @@
+import { followStatus } from './followStatus';
 import { LinkBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -85,13 +86,13 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
       {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
       {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : followStatus(follow).label}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
         {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
         <div className="information-actions">
           {follow.updates_available && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
-            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.enabled ? '暂停' : '启用'}</button>}
+            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{followStatus(follow).action}</button>}
           <button type="button" className="button button--secondary" disabled={remove.isPending || toggle.isPending}
             onClick={() => { if (window.confirm('移除此关注和已发现的历史链接？')) remove.mutate(follow.id); }}>移除</button>
         </div>

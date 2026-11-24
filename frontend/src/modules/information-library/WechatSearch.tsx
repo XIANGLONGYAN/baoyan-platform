@@ -1,3 +1,4 @@
+import { followStatus } from '../information-search/followStatus';
 import { LinkBookmark } from './Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -83,9 +84,9 @@ export default function WechatSearch() {
         <button disabled={update.isPending || !topic.trim()}>开启公开发现</button></form></details>
       <p>首次成功检查建立基线，后续新发现的文章进入个人收件箱。</p>
       <ul>{follows.data?.follows.filter(f=>f.platform==='wechat').map(f=><li key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}>
-        <strong>{f.label}</strong> · {f.enabled ? '每24小时检查公开文章' : '已暂停'} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}
+        <strong>{f.label}</strong> · {f.enabled ? '每24小时检查公开文章' : followStatus(f).label} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}
         {f.error && <span> · 最近检查受阻（{f.error}）</span>}
-        <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!f.enabled})}>{f.enabled?'暂停':'恢复'}</button>
+        <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!f.enabled})}>{followStatus(f).action}</button>
         <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
         {selectedId===f.id && <span role="status">已定位此关注</span>}</li>)}</ul>
       {follows.isError && <p role="alert">公众号列表读取失败。</p>}

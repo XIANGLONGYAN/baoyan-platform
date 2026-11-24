@@ -45,16 +45,9 @@ class Store:
                 id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
                 label TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,excerpt TEXT NOT NULL,
                 found INTEGER NOT NULL,is_read INTEGER NOT NULL DEFAULT 0,UNIQUE(owner,source_key))""")
-            migrate_baselines = not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wechat_baselines'").fetchone()
-            if migrate_baselines:
-                db.execute('BEGIN IMMEDIATE')
-                if not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_baselines'").fetchone():
-                    db.execute("""CREATE TABLE wechat_baselines(
-                        follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
-                    db.execute("""INSERT OR IGNORE INTO wechat_baselines SELECT f.id FROM follows f
-                    WHERE platform='wechat' AND ((last_checked IS NOT NULL AND error IS NULL)
-                    OR EXISTS (SELECT 1 FROM follow_evidence e WHERE e.follow_id=f.id))""")
-                db.commit()
+            # Earlier stores tracked evidence but never recorded an explicit delivery baseline.
+            db.execute("""CREATE TABLE IF NOT EXISTS wechat_baselines(
+                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
             yield db
 
     def inbox(self, owner, unread):
