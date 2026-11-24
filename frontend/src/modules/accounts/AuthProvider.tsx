@@ -1,8 +1,11 @@
+import bumiluImage from '../../assets/bumilu.png';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Navigate, useLocation } from 'react-router';
 import { ApiError, cancelPrivateRequests, sessionExpiredEvent } from '../../shared/http';
+import { Spinner } from '../../shared/Spinner';
 import { currentUser, logout, type User } from './api';
+import './session.css';
 
 const changeKey = 'baoyan.auth-change';
 const ownerKey = 'baoyan.draft-owner';
@@ -52,7 +55,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const controller = new AbortController();
     check.current = controller;
     const ticket = ++sequence.current;
-    setStatus('checking');
+    // A user the server already confirmed in this tab stays on screen while we re-check quietly.
+    // Without one, the workbench stays hidden until the server answers.
+    const background = identity.current !== null;
+    if (!background) setStatus('checking');
     try {
       const next = await currentUser(controller.signal);
       if (ticket !== sequence.current) return null;
@@ -68,7 +74,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (ticket !== sequence.current || controller.signal.aborted) return null;
       if (error instanceof ApiError && error.status === 401) {
         discard(); identity.current = null; setUser(null); setStatus('guest');
-      } else setStatus('error');
+      } else if (!background) setStatus('error');
+      // After a network error in a quiet check, the current session stays; the next focus retries.
       return null;
     }
   }, [discard]);
@@ -81,7 +88,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       notifyOtherTabs();
     };
     const focus = () => { if (document.visibilityState === 'visible') void refresh(); };
-    const storage = (event: StorageEvent) => { if (event.key === changeKey) { discard(); void refresh(); } };
+    // Another tab signed in or out, so the identity may have changed: hide the workbench until confirmed.
+    const storage = (event: StorageEvent) => { if (event.key === changeKey) { discard(); identity.current = null; void refresh(); } };
     window.addEventListener(sessionExpiredEvent, expired);
     window.addEventListener('focus', focus);
     document.addEventListener('visibilitychange', focus);
@@ -125,9 +133,22 @@ export function useAuth() {
 
 export function SessionStatus() {
   const auth = useAuth();
-  return <div className="session-status" role={auth.status === 'error' ? 'alert' : 'status'}>
-    <h1>{auth.status === 'error' ? '暂时无法确认登录状态' : '正在打开你的工作台…'}</h1>
-    {auth.status === 'error' && <><p>检查网络连接后重试。你的资料仍保存在工作台中。</p><button className="button button--primary" type="button" onClick={() => void auth.refresh()}>重新连接</button></>}
+  return <div className="app-shell session-frame">
+    <header className="app-header">
+      <div className="app-header-bar">
+        <span className="icon-button mobile-menu-trigger" aria-hidden="true" />
+        <span className="brand"><span className="brand-mark"><img src={bumiluImage} alt="" /></span><span>研路 AI</span></span>
+      </div>
+    </header>
+    <div className="main-content">
+      {auth.status === 'error'
+        ? <div className="session-error" role="alert">
+          <h1>暂时无法确认登录状态</h1>
+          <p>检查网络连接后重试。</p>
+          <button className="button button--primary" type="button" onClick={() => void auth.refresh()}>重新连接</button>
+        </div>
+        : <Spinner delay={600} />}
+    </div>
   </div>;
 }
 
