@@ -86,7 +86,8 @@ def period(value):
     value = text(value, 60).strip()
     match = PERIOD.fullmatch(value)
     if match:
-        return {'start': match['start'].strip(), 'end': (match['end'] or match['open'] or '').strip()}
+        # Runs of spaces inside a date collapse, so a matched date always fits the 20-character field.
+        return {'start': ' '.join(match['start'].split()), 'end': ' '.join((match['end'] or match['open'] or '').split())}
     return {'start': value} if len(value) <= 20 else {'meta': value}
 
 

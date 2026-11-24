@@ -549,6 +549,7 @@ def test_extract_rejects_a_changed_decimal_score(web, monkeypatch):
     ('2023.09至今', {'start': '2023.09', 'end': '至今'}),
     ('2023.09 至今', {'start': '2023.09', 'end': '至今'}),
     ('2023.09—现在', {'start': '2023.09', 'end': '现在'}),
+    ('2024      年  7    月 至 2024 年 9 月', {'start': '2024 年 7 月', 'end': '2024 年 9 月'}),
     # Unsure: the student's text stays whole in one field, never guessed apart.
     ('2024.07-09', {'start': '2024.07-09', 'end': ''}),
     ('2024年7月至9月', {'start': '2024年7月至9月'}),
