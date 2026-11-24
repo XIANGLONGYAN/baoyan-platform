@@ -15,8 +15,6 @@ import { normalize, sameContent, templateNames, type Content, type TemplateId } 
 
 type Tab = 'content' | 'template' | 'preview';
 type Snapshot = { title: string; template: TemplateId; content: Content };
-// DOCX export of the templated layout is still being added by the resume engine.
-const WORD_EXPORT = false;
 
 const savedOn = (value: string) => {
   const date = new Date(value);
@@ -119,7 +117,7 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
     onSuccess: next => { cache.setQueryData([...key, 'document', next.id], next); adopt(next); notify('已读取最新内容。'); },
     onError: fail,
   });
-  const exportPdf = useMutation({
+  const exportFile = useMutation({
     mutationFn: async (format: 'pdf' | 'docx') => {
       const target = dirty ? await save.mutateAsync(snapshot()) : saved;
       await materials.download(`documents/${target.id}/export/${format}?revision=${target.revision}`, `${target.title}.${format}`);
@@ -169,8 +167,8 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
             {pageCount > 1 && <span className="status-badge resume-overflow">超出一页</span>}
           </div>
           <div className="page-actions">
-            <button type="button" className="button button--secondary" disabled={exportPdf.isPending || busy} onClick={() => exportPdf.mutate('pdf')}><Download size={15} aria-hidden="true" />导出 PDF</button>
-            {WORD_EXPORT && <button type="button" className="button button--secondary" disabled={exportPdf.isPending || busy} onClick={() => exportPdf.mutate('docx')}><Download size={15} aria-hidden="true" />导出 Word</button>}
+            <button type="button" className="button button--secondary" disabled={exportFile.isPending || busy} onClick={() => exportFile.mutate('pdf')}><Download size={15} aria-hidden="true" />导出 PDF</button>
+            <button type="button" className="button button--secondary" disabled={exportFile.isPending || busy} onClick={() => exportFile.mutate('docx')}><Download size={15} aria-hidden="true" />导出 Word</button>
           </div>
         </div>
         {undecided.length > 0 && <div className="resume-preview-change">
