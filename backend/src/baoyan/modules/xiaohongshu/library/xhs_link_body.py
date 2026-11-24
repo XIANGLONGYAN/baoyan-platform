@@ -1,30 +1,16 @@
 """Read one caller-specified public note through the configured read-only collector."""
 
 import asyncio
-import os
 import re
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from ..connector import ConnectorError, XiaohongshuClient
+from ..connector.client import isolated_demo_owner
 from ..connector.schemas import ReadNoteInput, SearchInput
 
 NOTE_PATH = re.compile(r"/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?")
 NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "rednote.com"}
 DEADLINE_SECONDS = 15
-
-
-def _owner_has_isolated_collector(owner: str | None) -> bool:
-    endpoint = os.environ.get("XHS_RECOVERY_DEMO_MCP_URL")
-    if not owner or owner != os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID") or not endpoint:
-        return False
-    if endpoint != os.environ.get("XHS_MCP_URL"):
-        return False
-    try:
-        parsed = urlsplit(endpoint)
-        return bool(parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "::1", "localhost"}
-                    and parsed.port is not None and 1024 < parsed.port != 18060)
-    except ValueError:
-        return False
 
 
 async def _detail(note_id, token, *, refresh_expired=False):
@@ -65,6 +51,9 @@ async def _detail(note_id, token, *, refresh_expired=False):
 
 async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str] | None:
     """Read in the collection worker; pass the resolved URL for a short share."""
+    bound_owner = isolated_demo_owner()
+    if bound_owner is not None and (not bound_owner or owner != bound_owner):
+        return None
     try:
         parsed = urlsplit(url)
         note_id = _page_note(url)
@@ -74,7 +63,7 @@ async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str
         if len(tokens) > 1:
             return None
         return await _detail(note_id, tokens[0] if tokens else None,
-                             refresh_expired=_owner_has_isolated_collector(owner))
+                             refresh_expired=bound_owner is not None)
     except (ConnectorError, TimeoutError, OSError, ValueError):
         return None
 

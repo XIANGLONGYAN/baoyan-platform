@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sys
 
+from .connector.client import isolated_demo_owner
 from .schemas import Issue, ResearchResult
 from .settings import Settings
 from .store import TaskStore
@@ -84,12 +85,20 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
             from ..information_search.xhs_queue import run_link_task
 
             engine = partial(run_link_task, url, owner=record.owner_id)
-        elif store.is_evidence_task(task_id):
-            from ..information_search.xhs_queue import run_evidence_task
-            engine = run_evidence_task
         else:
-            from .research.engine import run_research
-            engine = run_research
+            bound_owner = isolated_demo_owner()
+            if bound_owner is not None and (not bound_owner or record.owner_id != bound_owner):
+                store.finish(record.id, "failed", ResearchResult(),
+                             Issue(code="XHS_PERSONAL_SESSION_REQUIRED", message="当前小红书采集会话仅供已绑定账号使用。"))
+                return
+            if store.is_evidence_task(task_id):
+                from ..information_search.xhs_queue import run_evidence_task
+
+                engine = partial(run_evidence_task, owner=record.owner_id)
+            else:
+                from .research.engine import run_research
+
+                engine = run_research
     await _execute(record, store, engine)
 
 

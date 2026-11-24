@@ -237,7 +237,8 @@ def test_automatic_title_does_not_discard_an_inflight_complete_body(tmp_path, mo
     ("second_blocked", ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"], ("search title", "")),
     ("unchanged", ["get_feed_detail", "check_login_status", "search_feeds"], ("search title", "")),
     ("wrong_result", ["get_feed_detail", "check_login_status", "search_feeds"], None),
-    ("wrong_owner", ["get_feed_detail"], None),
+    ("wrong_owner", [], None),
+    ("wrong_owner_no_token", [], None),
     ("shared", ["get_feed_detail"], None),
     ("logout", ["get_feed_detail", "check_login_status"], None),
     ("deleted", ["get_feed_detail"], None),
@@ -283,7 +284,9 @@ def test_expired_share_can_only_refresh_once_in_current_owners_isolated_session(
 
     monkeypatch.setattr(XiaohongshuClient, "__aenter__", enter)
     monkeypatch.setattr(XiaohongshuClient, "_request", request)
-    result = asyncio.run(reader.read_xhs_link(URL + "?xsec_token=old",
-                        owner="bob" if case == "wrong_owner" else "alice"))
+    link = URL if case == "wrong_owner_no_token" else URL + "?xsec_token=old"
+    result = asyncio.run(reader.read_xhs_link(link, owner="bob" if case.startswith("wrong_owner") else "alice"))
+    if case.startswith("wrong_owner"):
+        assert not instances
     assert result == expected
     assert seen == calls

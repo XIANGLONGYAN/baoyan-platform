@@ -31,6 +31,30 @@ READ_TOOLS = frozenset({"check_login_status", "search_feeds", "get_feed_detail"}
 NOTE_ID = re.compile(r"^[a-zA-Z0-9_-]{1,128}$")
 
 
+def isolated_demo_owner() -> str | None:
+    """Return the assigned owner, an empty string for invalid binding, or None for shared mode."""
+    declared = os.environ.get("XHS_RECOVERY_DEMO_MCP_URL")
+    if not declared:
+        return None
+    configured = os.environ.get("XHS_MCP_URL") or os.environ.get(
+        "XHS_CONNECTOR_BASE_URL", "http://127.0.0.1:18060",
+    ).rstrip("/") + "/mcp"
+    loopback = {"127.0.0.1", "::1", "localhost"}
+    try:
+        demo, actual = urlsplit(declared), urlsplit(configured)
+        same_listener = (demo.hostname in loopback and actual.hostname in loopback
+                         and demo.port is not None and demo.port == actual.port)
+        if declared != configured and not same_listener:
+            return None
+        if (same_listener and demo.scheme == actual.scheme == "http"
+                and 1024 < demo.port != 18060):
+            return os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID") or ""
+    except ValueError:
+        if declared != configured:
+            return None
+    return ""
+
+
 class ConnectorError(Exception):
     def __init__(self, code: str, message: str):
         self.code = code

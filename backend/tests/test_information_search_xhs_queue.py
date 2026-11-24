@@ -409,3 +409,47 @@ async def test_bookmark_metadata_preserves_the_old_evidence_marker(monkeypatch, 
     with sqlite3.connect(path) as db:
         db.execute("DELETE FROM research_evidence_tasks WHERE task_id = ?", (current.id,))
     assert store.evidence_link(current.id) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("scope", ["owner", "alias", "base_url_alias", "shared", "no_owner", "invalid_endpoint"])
+async def test_dedicated_collector_guard_covers_normal_and_evidence_worker_jobs(monkeypatch, tmp_path, scope):
+    from baoyan.modules.xiaohongshu.research import engine
+
+    address = "http://127.0.0.1:18060/mcp" if scope == "invalid_endpoint" else "http://127.0.0.1:18189/mcp"
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", "" if scope == "no_owner" else "alice")
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_MCP_URL", address)
+    if scope == "base_url_alias":
+        monkeypatch.delenv("XHS_MCP_URL", raising=False)
+        monkeypatch.setenv("XHS_CONNECTOR_BASE_URL", "http://localhost:18189")
+    else:
+        current = {"shared": "http://127.0.0.1:18060/mcp", "alias": "http://localhost:18189/mcp"}
+        monkeypatch.setenv("XHS_MCP_URL", current.get(scope, address))
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    reached = []
+
+    async def ordinary(request, *, on_progress):
+        reached.append(("task", request.keywords[0]))
+        return ExecutionOutcome(status="succeeded", result=ResearchResult())
+
+    async def evidence(owner, query):
+        reached.append(("evidence", owner))
+        return []
+
+    monkeypatch.setattr(engine, "run_research", ordinary)
+    monkeypatch.setattr(queue, "search_xhs", evidence)
+    owner_can_use = scope in {"owner", "alias", "base_url_alias", "shared"}
+    for owner in ("alice", "bob"):
+        normal, _ = store.create(ResearchRequest(mode="collect", keywords=[owner]), owner)
+        internal = queue._submit(store, owner, "query")
+        for task in (normal, internal):
+            await execute_task_async(task.id, store)
+            checked = store.get(task.id, owner, include_evidence=True)
+            if scope != "shared" and (not owner_can_use or owner != "alice"):
+                assert checked.status == "failed" and checked.error.code == "XHS_PERSONAL_SESSION_REQUIRED"
+            else:
+                assert checked.status == "succeeded"
+    expected = [("task", "alice"), ("evidence", "alice")] if owner_can_use else []
+    if scope == "shared":
+        expected += [("task", "bob"), ("evidence", "bob")]
+    assert reached == expected

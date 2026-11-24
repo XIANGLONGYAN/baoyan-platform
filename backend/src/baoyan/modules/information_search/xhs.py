@@ -4,6 +4,7 @@ import asyncio
 import re
 
 from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector.client import isolated_demo_owner
 from baoyan.web_sources import WebError
 
 MAX_CANDIDATES = 8
@@ -72,6 +73,9 @@ def _search_candidate(note, schools, topics, years):
 
 async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuClient.from_env) -> list[dict]:
     # The authenticated owner is resolved by the caller; do not send it upstream.
+    bound_owner = isolated_demo_owner()
+    if bound_owner is not None and (not bound_owner or owner != bound_owner):
+        raise XhsSearchUnavailable('XHS_PERSONAL_SESSION_REQUIRED', [])
     query = ' '.join(query.split())
     if not owner or not 1 <= len(query) <= 96:
         raise XhsSearchUnavailable('SEARCH_QUERY_INVALID', [])

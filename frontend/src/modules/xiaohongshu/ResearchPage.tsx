@@ -31,6 +31,7 @@ const issueMessages: Record<string, string> = {
   UPSTREAM_TIMEOUT: '小红书页面等待超时，本次查询未完成，不能视为没有相关笔记。请稍后再试；反复出现时联系管理员检查采集端。',
   UPSTREAM_RATE_LIMITED: '小红书提示访问频率限制，本次采集已停止。请稍后再试，暂勿继续批量提交。',
 
+  XHS_PERSONAL_SESSION_REQUIRED: '当前小红书采集会话仅供已绑定账号使用。',
   LOGIN_REQUIRED: '小红书登录已失效，请联系工作台管理员完成扫码登录，再新建调研。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
   MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
