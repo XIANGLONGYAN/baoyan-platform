@@ -14,9 +14,10 @@ from .schemas import (Capabilities, KINDS, CurrentResumeWrite, DocumentRead, Doc
                       FileRead, GenerateWrite, CopyWrite, PackageWrite, PackageRead, PdfPreview)
 from .store import Conflict, GenerationState, MaterialStore
 from .resume.api import add_routes as add_resume_routes
+from .resume.assist import add_routes as add_assist_routes
 
 
-def create_router(store: MaterialStore, profiles, owner_dependency):
+def create_router(store: MaterialStore, profiles, owner_dependency, applications=None):
     router = APIRouter(prefix='/web-api/materials', tags=['materials'])
 
     def require_document(owner, identifier, revision=None):
@@ -224,4 +225,5 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
             'Content-Disposition': "attachment; filename*=UTF-8''" + quote(output_name, safe=''), 'Cache-Control': 'no-store'})
 
     add_resume_routes(router, store, profiles, owner_dependency)
+    add_assist_routes(router, store, profiles, applications, owner_dependency)
     return router

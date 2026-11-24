@@ -415,7 +415,7 @@ def create_web_app(
     ))
     app.include_router(create_checkin_router(CheckinStore(settings.data_dir / 'daily-checkin.sqlite3'), owner))
     app.include_router(create_profile_router(profiles, owner))
-    app.include_router(create_materials_router(materials, profiles, owner))
+    app.include_router(create_materials_router(materials, profiles, owner, applications))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
     app.include_router(create_reading_router(reading, materials, store, owner, reading_enqueue))
     app.include_router(create_notice_router(notices, profiles, applications, owner, notice_enqueue, accounts.current_user))
