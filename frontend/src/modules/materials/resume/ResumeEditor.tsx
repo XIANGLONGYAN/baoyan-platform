@@ -6,6 +6,8 @@ import { useAuth } from '../../accounts/AuthProvider';
 import { ApiError } from '../../../shared/http';
 import * as materials from '../api';
 import * as api from './api';
+import { AssistPanel } from './AssistPanel';
+import * as assistApi from './assist';
 import { ResumeBlocks } from './ResumeBlocks';
 import { TemplateCards } from './TemplateCards';
 import { renderWidth, usePreview } from './usePreview';
@@ -39,6 +41,8 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const [page, setPage] = useState(1);
   const [conflict, setConflict] = useState(false);
   const [width, setWidth] = useState(0);
+  const [assist, setAssist] = useState<assistApi.Assist | null>(null);
+  const [assistBusy, setAssistBusy] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const savedContent = useMemo(() => normalize(saved.content), [saved]);
   const dirty = title !== saved.title || template !== (saved.template ?? 'classic') || !sameContent(content, savedContent);
@@ -46,8 +50,18 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   dirtyRef.current = dirty;
 
   const adopt = (next: materials.Material) => {
-    setSaved(next); setTitle(next.title); setTemplate(next.template ?? 'classic'); setContent(normalize(next.content)); setConflict(false);
+    setSaved(next); setTitle(next.title); setTemplate(next.template ?? 'classic'); setContent(normalize(next.content)); setConflict(false); setAssist(null);
   };
+  const undecided = assistApi.undecided(assist);
+  const decide = (ids: string[], decision: assistApi.Decision) => {
+    if (!assist) return;
+    const next = { ...assist, decisions: { ...assist.decisions, ...Object.fromEntries(ids.map(id => [id, decision])) } };
+    setAssist(next);
+    if (decision === 'adopted') setContent(assistApi.adoptedContent(next));
+  };
+  // While AI changes wait for a decision the preview shows them applied; the content list holds only what was adopted.
+  const shown = useMemo(() => assist && undecided.length ? assistApi.previewContent(assist) : content, [assist, content, undecided.length]);
+  const pendingTargets = useMemo(() => assistApi.pendingTargets(assist), [assist]);
   // A newer revision saved elsewhere replaces the editor only while nothing here is unsaved.
   useEffect(() => {
     if (record.id !== saved.id || record.revision === saved.revision) return;
@@ -55,7 +69,7 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
     else { setConflict(true); fail(new ApiError('DOCUMENT_REVISION_CONFLICT', 409)); }
   }, [record]);
 
-  const preview = usePreview(content, template, page, renderWidth(width));
+  const preview = usePreview(shown, template, page, renderWidth(width));
   const rendered = preview.result;
   useEffect(() => { if (rendered && rendered.page !== page) setPage(rendered.page); }, [rendered]);
   useEffect(() => {
@@ -138,7 +152,8 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
           <button type="button" className="resume-phone-only" aria-pressed={tab === 'preview'} onClick={() => setTab('preview')}>预览</button>
         </div>
         <div className="resume-panel resume-panel--content">
-          <ResumeBlocks content={content} title={title} onChange={setContent} onTitle={setTitle} pending={new Set()} />
+          <ResumeBlocks content={content} title={title} onChange={setContent} onTitle={setTitle} pending={pendingTargets} locked={assistBusy || undecided.length > 0} />
+          <AssistPanel documentId={saved.id} content={content} applicationId={applicationId} assist={assist} onResult={setAssist} onDecide={decide} onBusy={setAssistBusy} />
           <div className="resume-danger"><button type="button" className="text-button" disabled={busy} onClick={() => { if (window.confirm('删除这份简历及全部版本？')) remove.mutate(); }}><Trash2 size={15} aria-hidden="true" />删除简历</button></div>
         </div>
         <div className="resume-panel resume-panel--template">
@@ -158,6 +173,11 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
             {WORD_EXPORT && <button type="button" className="button button--secondary" disabled={exportPdf.isPending || busy} onClick={() => exportPdf.mutate('docx')}><Download size={15} aria-hidden="true" />导出 Word</button>}
           </div>
         </div>
+        {undecided.length > 0 && <div className="resume-preview-change">
+          <p>AI 修改了 {undecided.length} 处</p>
+          <button type="button" className="button button--secondary" onClick={() => decide(undecided.map(c => c.id), 'rejected')}>撤销</button>
+          <button type="button" className="button button--primary" onClick={() => decide(undecided.map(c => c.id), 'adopted')}>采用</button>
+        </div>}
         {preview.error && <p className="material-error resume-preview-error" role="alert">{preview.error}</p>}
         {!!rendered?.missing_glyphs.length && <p className="material-error resume-preview-error" role="alert">这些字符无法导出：{rendered.missing_glyphs.join(' ')}</p>}
         <div className="resume-stage" ref={stage}>

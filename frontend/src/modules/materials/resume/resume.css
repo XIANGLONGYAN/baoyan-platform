@@ -101,6 +101,50 @@
 .resume-pair .icon-button, .resume-bullet .icon-button { width: 32px; height: 32px; margin-top: 3px; }
 .resume-form-actions { display: flex; gap: 10px; }
 
+/* AI 修改 / AI 审阅 */
+.resume-ai { margin-top: 40px; }
+.resume-ai .page-section-head { align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.resume-ai-review { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.resume-ai-review label { min-width: 0; }
+.resume-ai-review select { max-width: 240px; }
+.resume-ask { width: fit-content; max-width: 88%; margin: 0 0 12px auto; padding: 8px 14px; border-radius: 14px 14px 4px 14px; background: var(--gray-100); color: var(--ink); overflow-wrap: anywhere; }
+.resume-ai-wait { margin: 0 0 12px; color: var(--muted); }
+.resume-ai .material-error { margin: 0 0 12px; }
+.resume-change { border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: 16px 18px 18px; }
+.resume-change-sum { margin: 0 0 12px; color: var(--ink); }
+.resume-change-sum span { color: var(--muted); }
+.resume-changes, .resume-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.resume-change-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.resume-change-head > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.resume-change-actions { display: inline-flex; flex: none; gap: 14px; }
+.resume-change-actions .text-button { font-size: 14px; }
+.resume-change-actions .resume-undo { color: var(--muted); }
+.resume-change-state { flex: none; font-size: 14px; font-weight: 500; color: var(--muted); }
+.resume-diff { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.resume-diff li { padding: 3px 10px; border-radius: 6px; line-height: 1.7; overflow-wrap: anywhere; }
+.resume-diff-del { color: var(--subtle); text-decoration: line-through; text-decoration-color: var(--gray-400); }
+.resume-diff-add { background: var(--accent-soft); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
+.resume-diff-del + .resume-diff-add { margin-bottom: 6px; }
+.resume-diff li:last-child { margin-bottom: 0; }
+.resume-issues > li { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.resume-issues > li:first-child { padding-top: 0; border-top: 0; }
+.resume-issue { margin: 0; color: var(--ink); }
+.resume-issue-where { display: block; font-size: 14px; color: var(--muted); }
+.resume-issues .resume-change-actions, .resume-issues .resume-change-state { justify-self: start; }
+.resume-dropped { margin-top: 14px; color: var(--muted); }
+.resume-dropped p { margin: 0; }
+.resume-dropped ul { margin: 2px 0 0; padding-left: 20px; }
+.resume-change-all { display: flex; gap: 10px; margin-top: 16px; }
+.resume-change-done { margin: 12px 0 0; color: var(--ink-2); }
+.resume-composer { display: grid; gap: 4px; margin-top: 16px; padding: 8px 8px 8px 14px; border: 1px solid var(--gray-300); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.resume-composer:focus-within { border-color: var(--brand-500); box-shadow: 0 0 0 3px var(--focus); }
+.materials-page .resume-composer textarea { min-height: 0; padding: 5px 0; border: 0; box-shadow: none; resize: none; background: transparent; line-height: 1.7; }
+.materials-page .resume-composer textarea:focus { box-shadow: none; outline: none; }
+.resume-composer-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.materials-page .resume-composer-bar select { width: auto; max-width: 180px; min-height: 32px; padding: 3px 28px 3px 8px; border-color: transparent; box-shadow: none; background-color: var(--gray-50); font-size: 14px; color: var(--ink-2); }
+.resume-send { width: 38px; min-height: 38px; padding: 0; }
+.resume-preview-change { display: none; }
+
 /* preview */
 .resume-preview { position: sticky; top: calc(var(--header-h) + 47px + 24px); min-width: 0; }
 .resume-preview-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; min-height: 44px; margin-bottom: 22px; }
@@ -132,4 +176,13 @@
   .resume-pair > .icon-button { grid-row: 1; grid-column: 2; }
   .resume-preview-bar { margin-bottom: 14px; }
   .resume-stage { padding: 14px; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+  .resume-ask { max-width: 92%; }
+  .resume-change { padding: 14px 14px 16px; }
+  .resume-change-all .button { flex: 1; }
+  .resume-ai-review { flex: 1 1 100%; }
+  .resume-ai-review label { flex: 1; }
+  .resume-ai-review select { max-width: none; }
+  .resume-preview-change { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 10px 12px; border-radius: var(--radius); background: var(--accent-soft); }
+  .resume-preview-change p { flex: 1; min-width: 0; margin: 0; font-size: 14px; color: var(--brand-800); }
+  .resume-preview-change .button { min-height: 34px; padding: 5px 12px; font-size: 14px; }
 }
