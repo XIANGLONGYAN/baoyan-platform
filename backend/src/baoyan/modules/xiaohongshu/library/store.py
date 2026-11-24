@@ -173,8 +173,8 @@ class LibraryStore:
                         'title': snapshot.title,
                         'warnings': [*previous.warnings, XHS_TITLE_ONLY],
                     })
-                    db.execute('UPDATE information_items SET snapshot=?, search_text=?,'
-                               'revision=revision+1, updated_at=? WHERE id=?',
+                    # Automatic title metadata does not change the user-edit revision.
+                    db.execute('UPDATE information_items SET snapshot=?, search_text=?, updated_at=? WHERE id=?',
                                (metadata.model_dump_json(),
                                 searchable_text(metadata, row['note'], json.loads(row['tags'])), now(), row['id']))
                 if not row['active']:

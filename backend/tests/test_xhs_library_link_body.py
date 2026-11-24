@@ -167,3 +167,60 @@ def test_xhs_title_only_persists_without_body_and_upgrades_same_item(tmp_path):
     complete = store.capture("alice", full, fill_missing=True, expected_revision=reopened.revision)
     assert complete.id == initial.id and complete.snapshot.text == "verified complete text"
     assert XHS_TITLE_ONLY not in complete.snapshot.warnings
+
+
+@pytest.mark.parametrize("archive", [False, True])
+def test_automatic_title_does_not_discard_an_inflight_complete_body(tmp_path, monkeypatch, archive):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from baoyan.modules.xiaohongshu.library import service
+    from baoyan.modules.xiaohongshu.library.api import create_router
+    from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore
+
+    store = LibraryStore(tmp_path / "bookmarks.db")
+    store.init()
+    previous = store.capture("alice", link_data(LinkInput(url=URL)))
+    started, release = Event(), Event()
+    monkeypatch.setattr(service, "owned_note_snapshot", lambda *_: None)
+
+    async def fetch(_owner, url, **_kwargs):
+        if "xsec_token" in url:
+            started.set()
+            assert await asyncio.to_thread(release.wait, 10)
+            return "platform body title", "complete platform body"
+        return "platform candidate", ""
+
+    app = FastAPI()
+    app.include_router(create_router(store, None, None, lambda: "alice", xhs_link_reader=fetch))
+    base = "/web-api/information-library"
+    detail = base + "/items/" + str(previous.id)
+    with TestClient(app) as client, ThreadPoolExecutor() as pool:
+        pending = pool.submit(client.post, base + "/links", json={"url": URL + "?xsec_token=synthetic"})
+        try:
+            assert started.wait(10)
+            title_only = client.post(base + "/links", json={"url": URL})
+            assert title_only.status_code == 200
+            updated = title_only.json()
+            assert updated["id"] == str(previous.id) and updated["snapshot"]["title"] == "platform candidate"
+            assert not updated["snapshot"]["text"]
+            if archive:
+                edited = client.patch(detail, json={"expected_revision": updated["revision"],
+                    "tags": ["private tag"], "note": "private note", "active": False})
+                assert edited.status_code == 200
+        finally:
+            release.set()
+        response = pending.result(timeout=10)
+        reopened = client.get(detail).json()
+    if archive:
+        assert response.status_code == 409
+        assert reopened == edited.json() and not reopened["snapshot"]["text"]
+    else:
+        assert response.status_code == 200, response.text
+        assert reopened == response.json()
+        assert reopened["id"] == str(previous.id)
+        assert reopened["snapshot"]["text"] == "complete platform body"

@@ -383,14 +383,21 @@ async def check_xhs_clues(browser, width):
         viewport={"width": width, "height": 850}, permissions=["clipboard-read", "clipboard-write"],
     )
     original = "https://www.xiaohongshu.com/explore/"
-    titles = ["平台有摘要", "平台仅标题", "未命名笔记", "平台可读正文"]
-    links = [original + str(n) * 24 for n in range(1, 5)]
+    titles = ["平台有摘要", "平台仅标题", "未命名笔记", "平台可读正文", "手工补录收藏", "从个人浏览器保存的收藏"]
+    links = [original + str(n) * 24 for n in range(1, 7)]
+    private_warnings = {4: "用户补充的正文", 5: "个人浏览器读取的正文"}
     warning = "小红书平台标题，正文未读取"
 
     async def route_request(route):
         path = urlsplit(route.request.url).path
         if path == "/web-api/auth/me":
             value = dict(id="u1", email="one@example.test", display_name="验收", is_verified=True)
+        elif path == "/web-api/information-search/topic-plan" and route.request.post_data_json["query"] == "私人资料":
+            value = dict(cached=[
+                dict(source=dict(platform="xiaohongshu", title=titles[i], url=links[i], read_status="excerpt_only",
+                    excerpt="我的已有私人正文"), saved_item_id=str(i), user_supplied_text=True, fetched_at=1795428000)
+                for i in (4, 5)
+            ], covered=[], online=[], estimates={})
         elif path == "/web-api/information-search/topic-plan":
             value = dict(cached=[dict(source=dict(platform="xiaohongshu", title="不算命中的旧标题",
                 url=links[0], read_status="excerpt_only"), fetched_at=1795428000)],
@@ -400,18 +407,19 @@ async def check_xhs_clues(browser, width):
                 dict(platform="xiaohongshu", title=title, url=url,
                      read_status="readable" if i == 3 else "excerpt_only",
                      excerpt="平台摘要文本" if i == 0 else "已读取的正文摘要" if i == 3 else "")
-                for i, (title, url) in enumerate(zip(titles, links))
+                for i, (title, url) in enumerate(zip(titles[:4], links[:4]))
             ]
             value = {"blocks": [{
                 "blocked_sources": [], "points": [], "status": "evidence", "sources": sources,
             }]}
         elif path.startswith(BASE + "/items/"):
             i = int(path[-1])
-            body = "已经核验并入库的正文" if i == 3 else ""
+            body = "我的已有私人正文" if i in (4, 5) else "已经核验并入库的正文" if i == 3 else ""
             value = dict(
                 id=str(i), kind="xhs", title=titles[i] if i != 2 else links[i], active=True,
                 url=links[i], revision=1, fetched_at="2026-11-23T10:00:00Z", tags=[], note="",
-                snapshot=dict(title=titles[i], text=body, warnings=[warning] if i == 1 else []),
+                snapshot=dict(title=titles[i], text=body,
+                    warnings=[private_warnings[i]] if i in private_warnings else [warning] if i == 1 else []),
             )
         elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
             value = []
@@ -425,7 +433,7 @@ async def check_xhs_clues(browser, width):
                 result=dict(counts=dict(searches=1, notes_read=1), sources=[
                     dict(note_id=str(i+1)*24, title=title, source_url=url, fetched_at=date,
                          detail_read=i==3, text="采集返回的正文" if i==3 else "未经证实的旧字段")
-                    for i,(title,url) in enumerate(zip(titles,links))
+                    for i,(title,url) in enumerate(zip(titles[:4],links[:4]))
                 ]))
         elif path.startswith("/web-api/"):
             value = {}
@@ -484,6 +492,21 @@ async def check_xhs_clues(browser, width):
         await page.get_by_text("查看采集内容").click()
         await expect(page.get_by_role("region", name="笔记正文")).to_have_text("采集返回的正文")
         await expect(page.get_by_text("未经证实的旧字段")).to_have_count(0)
+
+        for i in (4, 5):
+            await page.goto(ORIGIN + "/research/unified")
+            await page.get_by_label("想了解什么？").fill("私人资料")
+            await page.get_by_label("检索来源").select_option("xiaohongshu")
+            await page.get_by_role("button", name="开始跨来源检索").click()
+            saved = page.get_by_role("region", name="已存资料")
+            card = saved.locator(".wechat-result").filter(has=page.get_by_role("heading", name=titles[i]))
+            await expect(card.get_by_text("我的已有私人正文", exact=True)).to_be_visible()
+            await expect(card.get_by_text("来源摘要", exact=False)).to_have_count(0)
+            await expect(card.get_by_text("个人收藏正文", exact=False)).to_be_visible()
+            action = card.get_by_role("link", name="查看已收藏资料")
+            await expect(action).to_have_attribute("href", "/research/library?item=" + str(i))
+            await action.click()
+            await expect(page.get_by_text(private_warnings[i], exact=True)).to_be_visible()
     finally:
         await context.close()
 
