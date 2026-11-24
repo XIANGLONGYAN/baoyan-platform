@@ -263,6 +263,27 @@ def verify(browser, width):
     expect(main.locator('h1 .sub')).to_contain_text('现代简约')
     expect(main.get_by_role('button', name='编辑科研经历')).to_be_visible()
 
+    # An empty resume previews as one blank page, and so does one with every section cleared; it still saves.
+    show('预览')
+    expect(main.get_by_role('img', name='简历预览，第 1 页')).to_be_visible()
+    expect(main.get_by_text('第 1 / 1 页')).to_be_visible()
+    show('内容')
+    for section in SKELETON['sections']:
+        main.get_by_role('button', name=f"编辑{section['title']}").click()
+        main.get_by_role('button', name='删除分节').click()
+    expect(main.locator('.resume-block')).to_have_count(1)  # 基本信息 stays
+    until(page, lambda: renders()[-1]['content']['sections'] == [] and renders()[-1]['template'] == 'modern', 'cleared content rendered')
+    show('预览')
+    expect(main.get_by_role('img', name='简历预览，第 1 页')).to_be_visible()
+    expect(main.get_by_text('第 1 / 1 页')).to_be_visible()
+    expect(main.get_by_text('超出一页')).to_have_count(0)
+    expect(main.locator('.resume-preview [role=alert]')).to_have_count(0)
+    settled(page, 'cleared', width)
+    main.get_by_role('button', name='保存', exact=True).click()
+    expect(main.get_by_role('button', name='已保存', exact=True)).to_be_visible()
+    blank = list(api.documents)[-1]
+    assert api.sent(f'/materials/resume/{blank}')[-1]['content'] == {**SKELETON, 'sections': []}
+
     # An existing current resume is reused: no second upload, its name and 替换 show, extract → confirm → editor.
     page.goto(SITE + '/materials?view=new')
     current = main.locator('.resume-current')
