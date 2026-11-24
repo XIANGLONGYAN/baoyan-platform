@@ -40,12 +40,16 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
     @router.post("/confirm", response_model=ProfileRead)
     def confirm(payload: ProfileWrite, owner: str = Depends(owner_dependency)):
         issues = profile_issues(payload.student_profile)
-        if issues:
+        if issues and not payload.allow_incomplete:
             raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "issues": [i.model_dump() for i in issues]})
         try:
-            return store.confirm(owner, payload)
+            return store.confirm(owner, payload, [i.field for i in issues])
         except RevisionConflict:
             raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"}) from None
+
+    @router.post("/original/visit", status_code=204)
+    def original_visit(owner: str = Depends(owner_dependency)):
+        store.record_visit(owner)
 
     @router.get("/original/state", response_model=OriginalStateRead)
     def original_state(owner: str = Depends(owner_dependency)):

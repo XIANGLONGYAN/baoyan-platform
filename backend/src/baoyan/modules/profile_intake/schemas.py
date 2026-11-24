@@ -195,6 +195,8 @@ class ProfileWrite(BaseModel):
     data_processing_consent: Literal[True]
     original_profile: dict | None = None
     questionnaire_state: dict | None = None
+    # The profile page saves one section at a time; missing answers are recorded as gaps.
+    allow_incomplete: bool = Field(default=False, strict=True)
 
 
 class DraftWrite(BaseModel):
@@ -245,6 +247,8 @@ class ProfileStatus(BaseModel):
     latest: ProfileRead | None
     draft: DraftRead | None
     revisions: list[RevisionSummary]
+    # A visit, a questionnaire draft or any confirmed profile counts as started.
+    questionnaire_started: bool = False
 
 
 class ValidationRead(BaseModel):

@@ -24,6 +24,12 @@ class FileRead(Input):
     created_at: str
     text: str
     parse_warning: str | None = None
+    # Derived from current_resumes on every read; never stored in the file body.
+    current_resume: bool = False
+
+
+class CurrentResumeWrite(Input):
+    file_id: UUID
 
 
 class DocumentWrite(Input):
