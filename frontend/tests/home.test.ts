@@ -104,7 +104,7 @@ test("new nested research pages resolve their own title instead of a generic anc
   assert.equal(currentFeature("/research/library")?.title, "收藏与笔记");
   assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
-  assert.equal(currentFeature("/research/example")?.title, "信息搜集");
+  assert.equal(currentFeature("/research/example")?.title, "经验搜集");
 });
 
 test('scholarship search results expose the original page and no admission save action', async () => {

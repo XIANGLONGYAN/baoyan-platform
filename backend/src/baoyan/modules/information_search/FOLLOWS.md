@@ -11,3 +11,7 @@
 发起外部查询前核对工作台账号仍有效且已验证，账号停用或删除后暂停关注。查询期间停用账号时丢弃当前结果。无法读取账号状态时跳过本次更新。
 
 运行 `uv run --project backend --extra api --extra model --extra message-sources --frozen pytest backend/tests/test_information_search_follows.py -q`。真实渠道的持续发现能力以部署后使用已授权连接器验收为准。
+
+从已核验微信文章确认非官方来源后，关注记录按账号、平台及稳定的 `biz:<publisher_id>` 去重。用户可在来源关注列表移除记录。当前版本保存该选择，定向更新待接入；查询返回 `updates_available=false`，开启接口返回 409，周期队列跳过该来源。既有院校别名关注沿用原调度。
+
+接入定向采集时应复用同一条关注及其 ID，保留用户取消和已暂停的状态。仅在目标具备精确读取能力后开放其更新开关。邀请产生的 `selected_only` 目标须在实际采集前后复核当前精选身份与每条文章的发布者；已由用户通过其他入口建立的同一目标保留原条件。
