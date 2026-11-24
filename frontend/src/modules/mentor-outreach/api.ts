@@ -18,7 +18,7 @@ export const remove=(id:string)=>request<void>(`/mentor-outreach/jobs/${id}`,{me
 export const active=(job?:Job)=>job?.status==='queued'||job?.status==='running';
 export const states:Record<string,string>={queued:'排队中',running:'正在准备',succeeded:'论文线索已保存',partial:'暂缺可用论文依据',failed:'本次未完成',interrupted:'已中断',cancelled:'已取消'};
 export const stages:Record<string,string>={queued:'等待开始',searching:'检索公开论文信息',reading:'读取网页',analyzing:'对照论文与个人画像',complete:'本次记录已保存',stopped:'已停止',interrupted:'等待手动恢复',failed:'本次未完成',cancelled:'已取消'};
-export const levels={metadata:'公开元数据',abstract:'模型标记为摘要，需核对',excerpt:'模型标记为正文节选，需核对'};
+export const levels={metadata:'公开元数据',abstract:'摘要',excerpt:'正文节选'};
 export function message(error:unknown){
  const code=error instanceof ApiError?error.code:typeof error==='string'?error:'';
  if(code==='MODEL_UNSUPPORTED_CAPABILITY')return '草稿把方法意向写成了已有能力，修正后仍未通过检查，未保存。请核对画像后重新生成，或使用材料库手工编辑。';
