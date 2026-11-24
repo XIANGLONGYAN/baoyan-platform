@@ -131,16 +131,24 @@ def test_verified_publisher_query_precedes_learned_topics():
 def test_legacy_ratings_read_and_profile_version_survive_reopen(tmp_path):
     import sqlite3
     path = tmp_path/'follow.db'
+    store = Store(path)
+    with store.database() as db:
+        assert db.execute('SELECT count(*) FROM personal_wechat_migrations').fetchone()[0] == 0
     with sqlite3.connect(path) as db:
         db.executescript("""
             CREATE TABLE wechat_inbox(id INTEGER PRIMARY KEY,owner,source_key,label,title,url,excerpt,found,is_read);
-            CREATE TABLE wechat_ratings(article INTEGER PRIMARY KEY,rating,revision);
-            CREATE TABLE wechat_profiles(owner TEXT PRIMARY KEY,revision,version,lease,lease_until,profile);
+
+
             INSERT INTO wechat_inbox VALUES(42,'alice','key','source','title','https://mp.weixin.qq.com/s/id','text',100,1);
-            INSERT INTO wechat_ratings VALUES(42,'helpful',3);
+
             INSERT INTO wechat_profiles VALUES('alice',3,3,NULL,0,'{"prefer":["报名"]}');
         """)
-    store = Store(path)
+    with store.database() as db:
+        assert db.execute('SELECT count(*) FROM personal_wechat_migrations').fetchone()[0] == 0
+        assert db.execute('SELECT count(*) FROM personal_wechat_articles').fetchone()[0] == 0
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_ratings'").fetchone()
+        db.execute('CREATE TABLE wechat_ratings(article INTEGER PRIMARY KEY,rating,revision)')
+        db.execute("INSERT INTO wechat_ratings VALUES(42,'helpful',3)")
     for _ in range(2):
         with store.database() as db:
             assert [tuple(r) for r in db.execute("""SELECT a.owner,a.is_read,r.rating,r.revision
