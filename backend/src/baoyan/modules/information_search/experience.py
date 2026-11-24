@@ -82,6 +82,11 @@ def topics_in(text, interests=()):
 
 
 def canonical(platform, url):
+    if platform == 'xiaohongshu':
+        parsed = urlsplit(url)
+        note = re.fullmatch(r'/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?', parsed.path)
+        if note and parsed.hostname in {'xiaohongshu.com', 'www.xiaohongshu.com', 'rednote.com', 'www.rednote.com'}:
+            return platform, note[1].lower()
     if platform in ('xiaohongshu', 'zhihu'):
         url = urlsplit(url)._replace(query='', fragment='').geturl()
     return identity(platform, url)
@@ -105,7 +110,11 @@ def library_context(library, owner, folder_id, interests):
     excluded, weights = set(), Counter()
     for row in rows:
         platform = kinds.get(row['kind'])
-        if platform and row['url'] and source_url(platform, row['url']):
+        if platform and row['url'] and (
+            source_url(platform, row['url']) or (platform == 'xiaohongshu' and row['url'].startswith(
+                ('https://www.rednote.com/', 'https://rednote.com/')
+            ))
+        ):
             excluded.add(canonical(platform, row['url']))
             if row['active'] and (not folder_id or row['folder_id'] == str(folder_id)):
                 weights.update(topics_in(row['title'] or '', interests))
