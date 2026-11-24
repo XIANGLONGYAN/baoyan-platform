@@ -22,7 +22,7 @@ function Result({ job }: { job: api.Job }) {
   const searchCandidates = (indices: number[]) => {
     const params = new URLSearchParams({ discovery: job.id });
     indices.forEach(index => params.append('candidate', String(index)));
-    return `/research/unified?${params}`;
+    return `/research?${params}`;
   };
   const candidateGroups = Array.from({ length: Math.ceil(result.candidates.length / 3) }, (_, group) =>
     result.candidates.slice(group * 3, group * 3 + 3).map((_, index) => group * 3 + index));

@@ -120,10 +120,14 @@ def verify(browser, width):
         page.reload()
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')
+        saved_url = page.url
         page.goto(SITE+'/research/unified?discovery=different&candidate=0')
         expect(field).to_have_value('查找近期招生信息和学生亲历评价')
         expect(chooser).to_have_value('')
-        page.goto(SITE+'/research/unified')
+        field.fill('导师范围草稿')
+        page.reload()
+        expect(field).to_have_value('导师范围草稿')
+        page.goto(saved_url)
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')
         personal_session=True
@@ -152,7 +156,7 @@ def verify(browser, width):
         expect(dialog).to_have_count(0)
         expect(guide).to_be_visible()
         expect(field).to_have_value('')
-        expect(chooser).to_have_value('')
+        expect(chooser).to_have_value('zhihu')  # Explicit URL filter survives sign-in changes.
         trigger.click()
         expect(dialog.get_by_text('本人未登录')).to_be_visible()
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
