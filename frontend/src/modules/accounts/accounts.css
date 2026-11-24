@@ -81,3 +81,16 @@
 @media (prefers-reduced-motion: reduce) { .account-spin { animation: none; } }
 
 .account-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+
+/* Account menu in the header: avatar opens name, login email and 退出登录. */
+.account-menu { position: relative; }
+.account-menu > .account-chip { border: 0; background: transparent; }
+.account-menu > .account-chip[aria-expanded="true"] { background: var(--gray-100); }
+.account-menu-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 260px; padding: 16px 16px 10px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-lg); }
+.account-menu-panel[hidden] { display: none; }
+.account-menu-name { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.account-menu-email { margin: 2px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.account-menu-logout { display: flex; align-items: center; gap: 8px; width: calc(100% + 16px); min-height: 40px; margin: 12px -8px 0; padding: 0 8px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: transparent; color: var(--ink); font-size: 15px; text-align: left; }
+.account-menu-logout:hover { background: var(--gray-50); }
+.account-menu-error { margin: 6px 0 4px; font-size: 14px; color: var(--danger-600); }
+@media (max-width: 560px) { .account-menu-panel { position: fixed; right: 12px; top: calc(var(--header-h) + 4px); width: min(280px, calc(100vw - 24px)); } }
