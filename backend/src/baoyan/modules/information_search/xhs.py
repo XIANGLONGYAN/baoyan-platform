@@ -24,10 +24,11 @@ TOPIC_WORDS = (
 
 
 class XhsSearchUnavailable(WebError):
-    def __init__(self, code: str, records: list[dict]):
+    def __init__(self, code: str, records: list[dict], *, recovery_task_id: str | None = None):
         super().__init__(code)
         self.status = 'verification_required' if code == 'VERIFICATION_REQUIRED' else 'unavailable'
         self.records = records.copy()
+        self.recovery_task_id = recovery_task_id
 
 
 def _result_data(response: dict, records: list[dict]) -> dict:

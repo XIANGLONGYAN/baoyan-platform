@@ -34,7 +34,7 @@ def _submit(store, owner, query):
     return record
 
 
-def _evidence(record):
+def evidence_records(record):
     if record is None:
         raise XhsSearchUnavailable('XHS_WORKER_UNAVAILABLE', [])
     sources = []
@@ -74,7 +74,7 @@ async def run_evidence_task(request, *, on_progress):
                             result=result, error=issue)
 
 
-async def search_queued_xhs(store, enqueue, owner, query):
+async def search_queued_xhs(store, enqueue, owner, query, *, retain_login_recovery=False):
     """Admit one HTTP request; timeout or handler cancellation cancels only its own task."""
     record = _submit(store, owner, query)
     try:
@@ -89,14 +89,18 @@ async def search_queued_xhs(store, enqueue, owner, query):
                 while True:
                     latest = store.get(record.id, owner, include_evidence=True)
                     if latest is None or latest.status in TERMINAL_STATUSES:
-                        return _evidence(latest)
+                        return evidence_records(latest)
                     await asyncio.sleep(.15)
         except TimeoutError:
             latest = store.request_cancel(record.id, owner, include_evidence=True)
             # A worker completion winning the timeout race still supplies its result.
             if latest and latest.status in {'succeeded', 'partial', 'failed', 'interrupted'}:
-                return _evidence(latest)
+                return evidence_records(latest)
             raise XhsSearchUnavailable('XHS_WORKER_BUSY', []) from None
+    except XhsSearchUnavailable as error:
+        if retain_login_recovery and store.expose_login_recovery(record.id, owner):
+            error.recovery_task_id = record.id
+        raise
     except asyncio.CancelledError:
         store.request_cancel(record.id, owner, include_evidence=True)
         raise
@@ -111,6 +115,6 @@ async def search_xhs_in_worker(store, owner, query):
     record = _submit(store, owner, query)
     try:
         await execute_task_async(record.id, store)
-        return _evidence(store.get(record.id, owner, include_evidence=True))
+        return evidence_records(store.get(record.id, owner, include_evidence=True))
     finally:
         store.discard_evidence(record.id, owner)

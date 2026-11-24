@@ -70,6 +70,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/topic-recover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Topic Recover */
+        post: operations["topic_recover_web_api_information_search_topic_recover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/topic-source": {
         parameters: {
             query?: never;
@@ -223,8 +240,10 @@ export interface components {
             unattributed_sources?: components["schemas"]["Source"][];
             /** Unavailable Reasons */
             unavailable_reasons?: {
-                [key: string]: "not_configured" | "quota_unavailable";
+                [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited";
             };
+            /** Xhs Recovery Task Id */
+            xhs_recovery_task_id?: string | null;
         };
         /** SearchResponse */
         SearchResponse: {
@@ -285,6 +304,21 @@ export interface components {
             };
             /** Online */
             online: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+        };
+        /** TopicRecoveryQuery */
+        TopicRecoveryQuery: {
+            /** Candidate Indices */
+            candidate_indices?: number[] | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Official Notices Only */
+            official_notices_only?: boolean | null;
+            /** Query */
+            query: string;
+            /** Recovery Task Id */
+            recovery_task_id: string;
+            /** Sources */
+            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -476,6 +510,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TopicPlan"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    topic_recover_web_api_information_search_topic_recover_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TopicRecoveryQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
                 };
             };
             /** @description Validation Error */
