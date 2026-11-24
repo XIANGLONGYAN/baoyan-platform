@@ -86,15 +86,19 @@ class Store:
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
                                   (owner, platform, target)).fetchone()
             if existing:
-                return existing['id']
-            count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
-            if count >= MAX_FOLLOWS:
-                return None
-            identifier = uuid4().hex
-            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
-                       (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
+                identifier = existing['id']
+            else:
+                count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
+                if count >= MAX_FOLLOWS:
+                    return None
+                identifier = uuid4().hex
+                db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
+                           (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
             if seed is not None:
-                db.execute('INSERT INTO follow_evidence(follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)',
+                db.execute("""INSERT INTO follow_evidence(follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)
+                    ON CONFLICT(follow_id,source_key) DO UPDATE SET url=excluded.url
+                    WHERE follow_evidence.url NOT LIKE 'https://mp.weixin.qq.com/s/%'
+                      AND excluded.url LIKE 'https://mp.weixin.qq.com/s/%'""",
                            (identifier, *seed, int(time.time())))
             return identifier
 

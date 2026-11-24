@@ -13,6 +13,7 @@ type Candidate = { name: string; school: string; department: string; index: numb
 const path = '/information-search/follows';
 const key = ['unified-search-follows'];
 const reasons: Record<string, string> = {
+  OFFICIAL_ACCESS_RESTRICTED: '微信限制了原文访问，已暂停检查。',
   FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
   VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
   LOGIN_REQUIRED: '小红书采集账号需要登录。',

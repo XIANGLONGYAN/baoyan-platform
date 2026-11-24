@@ -260,6 +260,44 @@ def test_verification_redirect_stops_before_a_second_request(monkeypatch):
         wechat.read_article('https://mp.weixin.qq.com/s/fixture')
     assert calls == ['/s/fixture']
 
+@pytest.mark.parametrize('status', [401, 403, 429, 500, 'timeout'])
+def test_publisher_follow_http_response_controls_next_check(tmp_path, monkeypatch, status):
+    from unittest.mock import Mock
+    from baoyan.modules.information_search.follow_runner import run_due
+    from baoyan.modules.information_search.follows import Store, INTERVAL_SECONDS
+    from baoyan.modules.official_notices import reader
+
+    store = Store(tmp_path/'follow.db')
+    monkeypatch.setenv('DEEPSEEK_API_KEY','fixture')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["fixture01"]')
+    store.add('alice','wechat','biz:fixture01','来源',{'publisher_id':'fixture01','name':'来源'},enabled=True)
+    calls = []
+    async def search(self, query):
+        calls.append(query)
+        return [{'title':'来源','url':'https://mp.weixin.qq.com/s/fixture'}]
+    monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
+    connection = Mock()
+    connection.getresponse.return_value.status = status
+    if status == 'timeout':
+        connection.getresponse.side_effect = TimeoutError
+    monkeypatch.setattr(reader, 'public_addresses', lambda *args: ['93.184.216.34'])
+    monkeypatch.setattr(reader.socket, 'create_connection', Mock())
+    monkeypatch.setattr(reader.ssl, 'create_default_context', Mock())
+    monkeypatch.setattr(reader.http.client, 'HTTPConnection', Mock(return_value=connection))
+    start = 2**32
+    def tick(at):
+        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:at,owner_active=lambda _:True)
+    tick(start)
+    row, = store.list('alice')
+    restricted = status in (401,403,429)
+    assert bool(row['enabled']) == (not restricted)
+    assert row['due'] == (None if restricted else start + INTERVAL_SECONDS)
+    assert row['error'] == ('OFFICIAL_ACCESS_RESTRICTED' if restricted else 'FOLLOW_TEMPORARILY_UNAVAILABLE')
+    assert not row['baseline_ready'] and not row['evidence']
+    tick(start + INTERVAL_SECONDS)
+    assert len(calls) == (1 if restricted else 2)
+
+
 
 def test_short_article_cannot_claim_a_different_canonical_link(monkeypatch):
     url = 'https://mp.weixin.qq.com/s/expected'

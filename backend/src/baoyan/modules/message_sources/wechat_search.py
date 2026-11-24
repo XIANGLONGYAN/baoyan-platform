@@ -29,6 +29,7 @@ class WeChatHit(BaseModel):
     follow_account: str | None = None
     excerpt: str | None = None
     _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
+    _access_restricted: bool = PrivateAttr(default=False)
 
     def source_key(self):
         return self._article_key or article_key(self.url)
@@ -88,7 +89,8 @@ async def read_hit(hit):
     try:
         data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True)
     except WebError as error:
-        if error.code == 'VERIFICATION_REQUIRED':
+        hit._access_restricted = error.code == 'OFFICIAL_ACCESS_RESTRICTED'
+        if hit._access_restricted or error.code == 'VERIFICATION_REQUIRED':
             hit.read_status = 'verification_required'
         return '', ''
     except ValueError:
@@ -137,6 +139,8 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
             break
 
     publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
+    if targeted and any(hit._access_restricted for hit in hits.values()):
+        raise WebError('OFFICIAL_ACCESS_RESTRICTED')
     checked = []
     for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
         expected = expected_by_url.get(hit.url)

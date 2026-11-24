@@ -50,6 +50,70 @@ async def test_selected_invitation_saved_without_scheduling(tmp_path, monkeypatc
     assert client.post(url, headers={'user': 'one'}).status_code == 204
     assert len(store.list('one')) == 1
 
+def test_duplicate_article_supplies_original_for_invited_publisher(tmp_path, monkeypatch):
+    from baoyan.modules.information_search import follow_runner
+    from baoyan.modules.message_sources import wechat_search
+
+    store = Store(tmp_path/'follow.db')
+    invites = Invitations(store,None)
+    app = FastAPI()
+    app.include_router(invites.router(lambda:'alice'))
+    app.include_router(follow_api.create_router(store,None,lambda:'alice'))
+    client = TestClient(app)
+    monkeypatch.setenv('DEEPSEEK_API_KEY','fixture')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["fixture01"]')
+    short = 'https://mp.weixin.qq.com/s/verified'
+    long = 'https://mp.weixin.qq.com/s?__biz=fixture01&mid=7&idx=1'
+    with store.database() as db:
+        db.execute("INSERT INTO wechat_invitations VALUES('alice','offer','biz:fixture01','旧名称')")
+    assert client.post('/wechat-source-invitations/offer/confirm').status_code == 204
+    original, = store.list('alice')
+    with store.database() as db:
+        criteria, = db.execute('SELECT criteria FROM follows WHERE id=?',(original['id'],)).fetchone()
+    def download(url,*args,**kwargs):
+        assert url == short
+        pages.append(url)
+        return url,'text/html',b'<head><script>var biz = "fixture01";\nvar mid = "7";\nvar idx = "1";</script></head><h1 id="activity-name">seed</h1><a id="js_name">verified</a><div id="js_content">body</div>'
+    pages = []
+    monkeypatch.setattr(wechat_search.wechat,'download',download)
+    def submit():
+        res=client.post('/wechat-article-follows',json={'url':short})
+        assert res.is_success and res.json()['id']==original['id']
+    submit()
+    submit()
+    row, = store.list('alice')
+    assert len(row['evidence'])==1 and row['evidence'][0]['url']==short
+    assert (row['enabled'],row['due'],row['label'],row['baseline_ready'])==(False,None,original['label'],False)
+    assert not store.list('bob')
+    assert client.patch('/follows/'+row['id'],json={'enabled':True}).status_code==204
+    async def search(self,query):
+        return [{'title':'index','url':long}]
+    monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
+    follow_runner.run_due(store,task_store=None,xhs_enabled=False,clock=lambda:2**32,owner_active=lambda _:True)
+    assert pages==[short,short,short]
+    submit()
+    row, = store.list('alice')
+    assert row['baseline_ready'] and row['enabled'] and row['due'] is None and len(row['evidence'])==1
+    with store.database() as db:
+        assert db.execute('SELECT criteria FROM follows WHERE id=?',(row['id'],)).fetchone()[0]==criteria
+
+
+def test_duplicate_seed_prefers_verified_short_url_without_resetting_original_evidence(tmp_path):
+    store = Store(tmp_path/'follow.db')
+    long = 'https://mp.weixin.qq.com/s?__biz=fixture01&mid=7&idx=1'
+    short = 'https://mp.weixin.qq.com/s/verified'
+    key = '["fixture01", "7", "1"]'
+    def save(url, title):
+        return store.add('alice','wechat','biz:fixture01','Original',{'publisher_id':'fixture01'},
+                         seed=(key,title,url,'body'))
+    identifier = save(long, 'Original')
+    assert save(short,'Changed') == save(long,'Changed') == identifier
+    row, = store.list('alice')
+    article, = row['evidence']
+    assert article['title'] == 'Original' and article['url'] == short
+    assert not row['enabled'] and row['due'] is None and not row['baseline_ready']
+
+
 
 def test_upgrade_saved_pr84_database(tmp_path, monkeypatch):
     import sqlite3
