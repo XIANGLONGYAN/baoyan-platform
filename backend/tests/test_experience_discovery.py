@@ -149,6 +149,11 @@ def test_recommendation_school_scope_and_zhihu_identities(tmp_path, monkeypatch)
         assert excerpt_urls(items()) == {urls[0], urls[2], urls[3]}
         general = client.post(BASE + "/topic-source", json={"query":"厦门大学面试经验","sources":["zhihu"]})
         assert general.is_success and {r["url"] for r in general.json()["blocks"][0]["sources"]} == set(urls)
+        snippets[:] = [("【武汉大学】夏令营面试经验", "申请复盘"),
+                       ("【厦门大学】夏令营面试经验", "申请复盘"),
+                       ("【面试经验】夏令营复盘", "申请复盘"),
+                       ("【面试经验】【武汉大学】夏令营复盘", "申请复盘")]
+        assert excerpt_urls(items(folder_id=folder)) == {urls[1], urls[2]}
         snippets[:] = [("往届面试经验", "面试复盘")] * len(urls)
         for index, url in enumerate(urls[:3]):
             alias = url.replace("www.zhihu.com", "zhihu.com") + "/?utm_source=old#note"

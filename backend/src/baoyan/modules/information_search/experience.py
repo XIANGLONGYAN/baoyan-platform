@@ -161,7 +161,13 @@ def conflicting_excerpt(source, targets):
     if any(target in text for target in targets):
         return False
     # Only an explicit school attribution can disqualify an otherwise unverified excerpt.
-    return any(explicit_schools(part.lstrip()) for part in (source.title, source.excerpt))
+    title = source.title.lstrip()
+    while tag := re.match(r'^(?:【([^】]+)】|\[([^\]]+)\])\s*', title):
+        label = (tag[1] or tag[2]).strip()
+        if compact(label) in explicit_schools(label):
+            return True
+        title = title[tag.end():]
+    return bool(explicit_schools(title) or explicit_schools(source.excerpt.lstrip()))
 
 
 def create_experience_router(path, owner_dependency, message_path, library, xhs_search, zhihu_searcher):
