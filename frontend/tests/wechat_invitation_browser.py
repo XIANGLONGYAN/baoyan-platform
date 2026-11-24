@@ -164,6 +164,7 @@ def verify(browser, width, origin, primary, other, gate):
         page.get_by_role("link", name="已关注 · 查看公告跟踪").first.click()
         expect(page).to_have_url(origin + "/notices#following-title")
         section = page.get_by_role("region", name="关注高校与学院")
+        expect(section.get_by_label("学院", exact=True)).to_have_count(1)
         expect(section.get_by_label("学院", exact=True)).to_have_value("机械与动力工程学院")
         section.screenshot(path=PROOF/f"campus-{width}.png")
         assert len(subscriptions(primary)[0]) == 1 and subscriptions(other) == ([], [])
