@@ -34,6 +34,7 @@ NOTE = "https://www.xiaohongshu.com/explore/abcdef0123456789abcdef01"
 WECHAT = "https://mp.weixin.qq.com/s/AbC-01"
 WECHAT_SECOND = "https://mp.weixin.qq.com/s/AbC-02"
 COLUMN = "https://zhuanlan.zhihu.com/p/62"
+COLUMN_SECOND = "https://zhuanlan.zhihu.com/p/63"
 SIGNIN = "https://www.zhihu.com/signin"
 
 
@@ -70,7 +71,8 @@ def run():
                     value = {
                         "id": state["item_id"],
                         "active": state["active"],
-                        "kind": {URL: "zhihu", COLUMN: "zhihu", NOTE: "xhs", WECHAT: "wechat", WECHAT_SECOND: "wechat"}[
+                        "kind": {URL: "zhihu", COLUMN: "zhihu", COLUMN_SECOND: "zhihu", NOTE: "xhs",
+                                 WECHAT: "wechat", WECHAT_SECOND: "wechat"}[
                             state["url"]
                         ],
                         "url": state["url"],
@@ -112,7 +114,7 @@ def run():
                     html = f'<div id="js_content">{text}</div>'
                 else:
                     html = '<div id="js_content">微信正文<span style="display:none">隐藏文字</span></div><div>其他文章</div>'
-            elif url == COLUMN:
+            elif url in (COLUMN, COLUMN_SECOND):
                 html = '<article><div class="Post-RichText">column text</div></article>'
             elif url == NOTE:
                 html = '<div id="noteContainer"><div id="detail-desc">笔记正文</div></div><aside>推荐笔记</aside>'
@@ -132,7 +134,7 @@ def run():
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 url = "https://" + self.headers["Host"] + self.path
-                if url == COLUMN and state["login"]:
+                if url in (COLUMN, COLUMN_SECOND) and state["login"]:
                     self.send_response(302)
                     self.send_header("Location", SIGNIN)
                     self.end_headers()
@@ -324,32 +326,42 @@ def run():
         workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
             timeout=12000,
         )
-        workbench.reload()
-        workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
-            timeout=12000,
-        )
+        target = next(p for p in ctx.pages if p.url == SIGNIN)
+        assert worker.evaluate(
+            "async url => (await chrome.tabs.query({url}))[0]?.active", SIGNIN
+        ) is False
         assert workbench.get_by_role("link", name="打开原文").get_attribute("href") == COLUMN
         assert library.get("first", entry.id) == entry
         assert state["body_writes"] == writes_before
+        with workbench.expect_response(
+            lambda r: r.url.endswith(f"/items/{entry.id}/body") and r.request.method == "PATCH"
+        ) as capture:
+            state["login"] = False
+            target.goto("https://www.zhihu.com/")
+        response = capture.value
+        assert response.status == 200, response.text()
+        recovered = library.get("first", entry.id)
+        assert recovered.snapshot.text == "column text"
+        assert recovered.snapshot.url == COLUMN and recovered.revision == entry.revision + 1
+        workbench.reload()
+        body = workbench.locator(".information-source")
+        body.wait_for(timeout=12000)
+        assert body.text_content() == "column text"
+        assert library.get("first", entry.id) == recovered
         workbench.close()
+        print("Zhihu login flow returned once to the exact original article and persisted its body.")
         state["item_id"] = ITEM
         state["variant"] = ""
         state.update(url=COLUMN, login=True)
         start()
-        assert "text" not in result("verification_required")
-        assert worker.evaluate(
-            """async url => {
-                for (let i = 0; i < 40; i++) {
-                    if (!(await chrome.tabs.query({url})).length) return true;
-                    await new Promise(resolve => setTimeout(resolve, 50));
-                }
-                return false;
-            }""",
-            SIGNIN,
-        )
-        assert page.evaluate("!window.messages.some(x => x.status === 'login_required')")
-        print("Restricted Zhihu left an unchanged bookmark after reopening and closed the verification tab.")
-        state.update(login=False, item_id=str(entry.id))
+        result("login_required")
+        target = next(p for p in ctx.pages if p.url == SIGNIN)
+        state["login"] = False
+        target.goto(COLUMN_SECOND, wait_until="commit")
+        assert "text" not in result("unavailable")
+        entry = library.capture("first", link_data(LinkInput(url=COLUMN_SECOND)))
+        state.update(url=COLUMN_SECOND, item_id=str(entry.id))
+        writes_before = state["body_writes"]
         opens_before = state["source_opens"]
         workbench = ctx.new_page()
         workbench.add_init_script(
@@ -415,5 +427,5 @@ def run():
 if __name__ == "__main__":
     run()
     print(
-        "Passed: pairing, exact saved article, three sites, restricted Zhihu, XHS resume, logout, revoked bookmark."
+        "Passed: pairing, exact saved article, three sites, Zhihu and XHS resume, logout, revoked bookmark."
     )

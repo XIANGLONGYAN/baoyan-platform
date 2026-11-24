@@ -7,9 +7,11 @@ const origins = new Set([
 ]);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const pending = new Set();
-function loginHome(url, original) {
+function loginHome(url, original, target) {
   const landed = new URL(url);
-  return landed.pathname === "/" && landed.origin === new URL(original).origin;
+  return landed.pathname === "/" &&
+    (landed.origin === new URL(original).origin ||
+     (target.startsWith("zhihu:") && landed.origin === "https://www.zhihu.com"));
 }
 async function paired(origin, userId) {
   const { binding } = await chrome.storage.local.get("binding");
@@ -118,8 +120,6 @@ chrome.runtime.onConnect.addListener((port) => {
             args: [target, job.url, tab.url, identify(tab.url) === target],
           });
           if (closed) break;
-          if (result?.status === "login_required" && target.startsWith("zhihu:"))
-            return post({ status: "verification_required" });
           if (result?.status === "login_required" && !signalled) {
             signalled = true;
             deadline = Date.now() + 8 * 60 * 1000;
@@ -134,7 +134,7 @@ chrome.runtime.onConnect.addListener((port) => {
           } else if (
             signalled &&
             !returned &&
-            loginHome(tab.url, job.url)
+            loginHome(tab.url, job.url, target)
           ) {
             returned = true;
             await chrome.tabs.update(tabId, { url: job.url });
