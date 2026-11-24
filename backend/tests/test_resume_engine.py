@@ -574,3 +574,33 @@ def test_resume_from_profile_keeps_profile_periods_intact(web):
     assert (entries['合成融媒体中心']['start'], entries['合成融媒体中心']['end']) == ('2024-07', '')
     long = entries['合成长时段实践']
     assert (long['start'], long['end'], long['meta']) == ('', '', '大一下学期至大二上学期的寒暑假期间（约半年）')
+
+
+def test_cross_origin_resume_save_preflight_allows_put_only_on_this_route(web):
+    """The dev origin's browser sends OPTIONS before PUT; only the resume save route accepts PUT."""
+    client, *_ = web
+    record = create(client)
+    dev, path = 'http://127.0.0.1:5173', f"{BASE}/resume/{record['id']}"
+    preflight = {'Origin': dev, 'Access-Control-Request-Method': 'PUT',
+                 'Access-Control-Request-Headers': 'content-type, x-workspace-client'}
+    accepted = client.options(path, headers=preflight)
+    assert accepted.status_code == 204 and '*' not in str(accepted.headers)
+    assert accepted.headers['access-control-allow-origin'] == dev and accepted.headers['access-control-allow-credentials'] == 'true'
+    assert accepted.headers['access-control-allow-methods'] == 'GET, POST, PATCH, PUT'
+    save = {'expected_revision': 1, 'title': '跨源保存', 'template': 'modern', 'content': sample('modern').model_dump(mode='json')}
+    saved = client.put(path, json=save, headers={**HEADERS, 'Origin': dev})
+    assert saved.status_code == 200 and saved.json()['revision'] == 2 and saved.json()['template'] == 'modern'
+    assert saved.headers['access-control-allow-origin'] == dev
+    # A foreign origin is refused for both the preflight and the request itself; nothing is saved.
+    attacker = 'https://attacker.example'
+    assert client.options(path, headers={**preflight, 'Origin': attacker}).status_code == 403
+    assert client.put(path, json={**save, 'expected_revision': 2}, headers={**HEADERS, 'Origin': attacker}).status_code == 403
+    assert client.get(f"{BASE}/documents/{record['id']}", headers=HEADERS).json()['revision'] == 2
+    # Nothing else is loosened: other headers, other methods, and PUT on any other path stay refused.
+    assert client.options(path, headers={**preflight, 'Access-Control-Request-Headers': 'authorization'}).status_code == 403
+    assert client.options(path, headers={**preflight, 'Access-Control-Request-Method': 'DELETE'}).status_code == 403
+    for other in (f"{BASE}/documents/{record['id']}", f'{BASE}/resume/render', f'{BASE}/resume/not-a-uuid',
+                  f"{BASE}/resume/{record['id']}/extra", f'/web-api/applications/projects/{uuid4()}/preferences'):
+        assert client.options(other, headers=preflight).status_code == 403, other
+    patch = client.options(f"{BASE}/documents/{record['id']}", headers={**preflight, 'Access-Control-Request-Method': 'PATCH'})
+    assert patch.status_code == 204 and patch.headers['access-control-allow-methods'] == 'GET, POST, PATCH'

@@ -66,6 +66,9 @@ LIBRARY_ITEM_BODY_PATH = compile_path("/web-api/information-library/items/{ident
 PROFILE_BODY_BYTES = 650_000
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
+PREFLIGHT_METHODS = ("GET", "POST", "PATCH")
+# Cross-origin PUT is allowed only on these routes (the structured resume save).
+PREFLIGHT_PUT_PATHS = (compile_path("/web-api/materials/resume/{identifier:uuid}")[0],)
 
 
 def _loopback(host: str) -> bool:
@@ -207,11 +210,12 @@ class BrowserBoundary:
                 cors = {"Access-Control-Allow-Origin": origins[0], "Access-Control-Allow-Credentials": "true", "Vary": "Origin"}
             if request.method == "OPTIONS":
                 requested_headers = {v.strip().lower() for v in request.headers.get("access-control-request-headers", "").split(",") if v.strip()}
-                if (not origin or request.headers.get("access-control-request-method") not in {"GET", "POST", "PATCH"}
+                methods = PREFLIGHT_METHODS + (("PUT",) if any(path.fullmatch(scope["path"]) for path in PREFLIGHT_PUT_PATHS) else ())
+                if (not origin or request.headers.get("access-control-request-method") not in methods
                     or "x-workspace-client" not in requested_headers or not requested_headers <= SAFE_HEADERS):
                     return await _error(403, "PREFLIGHT_REJECTED", "页面请求不受支持。")(scope, receive, send)
                 return await Response(status_code=204, headers={**cors, "Cache-Control": "no-store",
-                    "Access-Control-Allow-Methods": "GET, POST, PATCH",
+                    "Access-Control-Allow-Methods": ", ".join(methods),
                     "Access-Control-Allow-Headers": ", ".join(sorted(SAFE_HEADERS))})(scope, receive, send)
             if request.headers.getlist("x-workspace-client") != ["web"]:
                 return await _error(403, "BROWSER_HEADER_REQUIRED", "请使用工作台页面访问。")(scope, receive, send)
