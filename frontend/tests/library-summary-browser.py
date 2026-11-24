@@ -232,7 +232,7 @@ async def check_filters(browser):
         async with page.expect_response(lambda r: r.url.endswith(BASE + "/items") and r.request.method == "POST"):
             await page.get_by_role("button", name="收藏到信息库").click()
         await page.goto(PAGE)
-        await page.get_by_text("粘贴链接添加资料", exact=True).click()
+        await page.locator(".library-tools").get_by_role("button", name="粘贴链接").click()
         await page.get_by_label("原文链接", exact=True).fill("https://mp.weixin.qq.com/s/synthetic")
         await expect(page.get_by_label("收藏至")).to_have_value("")
         async with page.expect_response(lambda r: r.url.endswith(BASE + "/links") and r.request.method == "POST"):
@@ -488,6 +488,99 @@ async def check_xhs_clues(browser, width):
         await context.close()
 
 
+async def check_library_actions(browser, width):
+    context = await browser.new_context(viewport={"width": width, "height": 850})
+    with TemporaryDirectory() as tmp:
+        store = LibraryStore(Path(tmp) / "library.sqlite3")
+        store.init()
+        app = FastAPI()
+        app.include_router(create_router(store, None, None, lambda: "u1"))
+        with TestClient(app) as api:
+            created, release = asyncio.Event(), asyncio.Event()
+
+            async def route_request(route):
+                url = urlsplit(route.request.url)
+                if url.path.startswith(BASE + "/"):
+                    response = api.request(route.request.method, url.path + "?" + url.query,
+                                           content=route.request.post_data,
+                                           headers={"Content-Type": "application/json"})
+                    if (url.path == BASE + "/folders" and route.request.method == "POST"
+                            and route.request.post_data_json["name"] == "稍后返回"):
+                        assert response.is_success
+                        created.set()
+                        await asyncio.wait_for(release.wait(), 15)
+                    return await route.fulfill(status=response.status_code, body=response.content,
+                                               content_type="application/json")
+                if url.path == "/web-api/auth/me":
+                    return await route.fulfill(json={"id":"u1", "email":"one@example.test",
+                                                     "display_name":"验收", "is_verified":True})
+                if url.path.startswith("/web-api/"):
+                    return await route.fulfill(json=[])
+                if url.path.startswith("/assets/"):
+                    return await route.fulfill(path=DIST / url.path.lstrip("/"))
+                return await route.fulfill(path=DIST / "index.html")
+
+            await context.route("**/*", route_request)
+            page = await context.new_page()
+            await page.goto(PAGE)
+            dialog = page.get_by_role("dialog")
+            create = page.get_by_role("button", name="新建文件夹")
+            empty = page.locator(".information-empty").get_by_role("button", name="粘贴链接")
+            await empty.click()
+            await expect(dialog.get_by_label("原文链接")).to_be_focused()
+            await page.keyboard.press("Escape")
+            await expect(empty).to_be_focused()
+
+            async def screenshot(name):
+                if directory := os.environ.get("BAOYAN_LIBRARY_SCREENSHOTS"):
+                    await page.screenshot(path=Path(directory) / f"{width}-{name}.png")
+
+            await screenshot("toolbar")
+            await create.click()
+            name = dialog.get_by_label("文件夹名称")
+            await expect(name).to_be_focused()
+            await name.fill("厦大夏令营")
+            await screenshot("folder")
+            await name.press("Enter")
+            await expect(dialog).to_have_count(0)
+            await expect(page.get_by_label("浏览文件夹").locator("option:checked")).to_have_text("厦大夏令营")
+            await page.route("**" + BASE + "/folders", lambda route: route.fulfill(
+                status=503, json={"detail": "temporary failure"}), times=1)
+            await create.click()
+            await name.fill("厦大夏令营")
+            await name.press("Enter")
+            await expect(dialog.get_by_role("alert")).to_be_visible()
+            await expect(name).to_have_value("厦大夏令营")
+            await page.keyboard.press("Escape")
+            await expect(create).to_be_focused()
+            await create.click()
+            await name.fill("稍后返回")
+            await name.press("Enter")
+            await asyncio.wait_for(created.wait(), 5)
+            await page.keyboard.press("Escape")
+            await page.locator(".library-tools").get_by_role("button", name="粘贴链接").click()
+            address = dialog.get_by_label("原文链接")
+            await address.fill("https://mp.weixin.qq.com/s/library-dialog-example")
+            await dialog.get_by_label("标题（可选）").fill("夏令营报名资料")
+            await dialog.get_by_label("可取得的原文").fill("请准备个人简历和成绩单。")
+            release.set()
+            folders = page.locator(".library-tools select")
+            await expect(folders.locator("option", has_text="稍后返回")).to_have_count(1)
+            await expect(folders.locator("option:checked")).to_have_text("厦大夏令营")
+            await expect(address).to_have_value("https://mp.weixin.qq.com/s/library-dialog-example")
+            await expect(dialog.get_by_label("标题（可选）")).to_have_value("夏令营报名资料")
+            await expect(dialog.get_by_label("可取得的原文")).to_have_value("请准备个人简历和成绩单。")
+            await expect(dialog.get_by_label("收藏至").locator("option:checked")).to_have_text("厦大夏令营")
+            await screenshot("link")
+            await dialog.get_by_role("button", name="保存链接").click()
+            await dialog.get_by_role("link", name="查看已收藏资料").click()
+            await page.reload()
+            await expect(page.get_by_text("请准备个人简历和成绩单。", exact=True).last).to_be_visible()
+            await page.get_by_label("浏览文件夹").select_option(label="厦大夏令营")
+            await expect(page.get_by_role("link", name="夏令营报名资料", exact=True)).to_be_visible()
+    await context.close()
+
+
 async def main():
     async with async_playwright() as pw:
         executable = os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE")
@@ -501,6 +594,8 @@ async def main():
             print("Library summary reaches success and saves a visible folder note at 1440px.")
             await check(browser, "failed", 375)
             print("Library summary outside the recent list reaches failure at 375px.")
+            for width in (1440, 375):
+                await check_library_actions(browser, width)
             await check_filters(browser)
             print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
             await check_search_bookmarks(browser)

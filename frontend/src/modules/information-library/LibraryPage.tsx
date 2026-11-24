@@ -185,6 +185,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
 }
 
 export default function LibraryPage() {
+  const [action, setAction] = useState<"folder" | "link" | null>(null);
   const [params, setParams] = useSearchParams();
   const [picked, setPicked] = useState<Picked[]>(() => {
     try {
@@ -312,7 +313,7 @@ export default function LibraryPage() {
           搜索已存资料
         </button>
       </div>
-      {scope==='library'&&<FolderTools folder={folder} choose={folder=>update({folder,item:'',summary:''})} ids={picked.map(p=>p.id)} clear={()=>setPicked([])}/>}
+      {scope==='library'&&<FolderTools action={action} setAction={setAction} folder={folder} choose={folder=>update({folder,item:'',summary:''})} ids={picked.map(p=>p.id)} clear={()=>setPicked([])}/>}
       <form className="information-filters"  onSubmit={submit}>
         <label>
           检索正文、标题{scope === 'library' ? '或笔记' : ''}
@@ -389,7 +390,7 @@ export default function LibraryPage() {
           </p>
           {list.data?.total === 0 && (
             <div className="information-empty">
-              {scope==='library' && <div><Link to="/research">去信息搜集</Link> · <button type="button" className="text-link" onClick={()=>{const form=document.getElementById('library-link-form') as HTMLDetailsElement | null;if(form){form.open=true;form.querySelector('input')?.focus();}}}>粘贴链接</button></div>}
+              {scope==='library' && <div><Link to="/research">去信息搜集</Link> · <button type="button" className="text-link" onClick={() => setAction('link')}>粘贴链接</button></div>}
               <h2>
                 {scope === 'library'
                   ? '当前没有符合条件的收藏'
