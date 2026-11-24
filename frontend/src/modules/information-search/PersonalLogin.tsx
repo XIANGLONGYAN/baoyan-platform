@@ -7,7 +7,7 @@ type Code = {qr_id: string; image: string; expires_at: number};
 type QrResponse = Code | {qr_id: null; image: null; expires_at: null};
 const endpoint = '/xhs/connection';
 const pollInterval = 3000;
-const initialBackoff = 8000;
+const failureBackoff = 8000;
 const maximumQrWait = 240000;
 function unsupported(error: unknown) {
   return error instanceof ApiError && (error.status === 404 || error.code === 'PERSONAL_SESSIONS_UNAVAILABLE');
@@ -25,7 +25,7 @@ export default function PersonalLogin({ owner, collection }: {owner: string; col
       if (!code || expired || state.fetchStatus !== 'idle' || unsupported(state.error) || state.data?.status === 'logged_in') {
         return false;
       }
-      const delay = state.fetchFailureCount ? Math.min(30000, initialBackoff * 2 ** (state.fetchFailureCount - 1)) : pollInterval;
+      const delay = state.status === 'error' ? failureBackoff : pollInterval;
       return Date.now() + delay < code.deadline ? delay : false;
     },
   });
