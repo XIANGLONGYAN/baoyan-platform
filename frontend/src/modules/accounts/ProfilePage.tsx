@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useBlocker } from 'react-router';
 import { Dialog } from '../../shared/Dialog';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, LoaderCircle, LogOut, UserRound } from 'lucide-react';
+import { Check, LoaderCircle, LogOut } from 'lucide-react';
 import { useAuth } from './AuthProvider';
 import { accountError, getProfile, saveProfile, type Profile } from './api';
 import './accounts.css';
@@ -57,9 +57,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
     <Dialog open={blocker.state === 'blocked'} onClose={() => { if (blocker.state === 'blocked') blocker.reset(); }} title="个人资料尚未保存">
       <p className="account-description">离开后，这次未保存的修改会丢失。</p><div className="account-dialog-actions"><button className="button button--secondary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.reset(); }}>继续编辑</button><button className="button button--primary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.proceed(); }}>放弃修改并离开</button></div>
     </Dialog>
-    <section className="profile-account" aria-labelledby="account-heading"><div className="profile-avatar"><UserRound size={24} aria-hidden="true" /></div><div><h2 id="account-heading">登录账号</h2><p>{auth.user?.email}</p><span><Check size={13} aria-hidden="true" />账号已启用</span></div><button className="button button--secondary" type="button" disabled={pending} onClick={() => void signOut()}><LogOut size={15} aria-hidden="true" />退出登录</button></section>
     <form className="profile-form account-form" onSubmit={submit} ref={formRef}>
-      <div className="profile-section-heading"><h2>基本资料</h2><p>称呼用于识别你的账号。其他内容可以按准备进度逐步补充。</p></div>
       <fieldset disabled={pending}>
         <div className="profile-grid">
           <div className="account-field"><label htmlFor="profile-name">称呼</label><input id="profile-name" name="display_name" autoComplete="nickname" required maxLength={80} value={draft.display_name} onChange={event => change('display_name', event.target.value)} /></div>
@@ -68,17 +66,21 @@ function ProfileForm({ profile }: { profile: Profile }) {
           <div className="account-field"><label htmlFor="profile-major">本科专业 <span>选填</span></label><input id="profile-major" name="major" autoComplete="off" maxLength={160} value={draft.major} onChange={event => change('major', event.target.value)} placeholder="填写你的本科专业…" /></div>
         </div>
         <div className="account-field"><label htmlFor="profile-direction">意向研究方向 <span>选填</span></label><input id="profile-direction" name="target_direction" autoComplete="off" maxLength={160} value={draft.target_direction} onChange={event => change('target_direction', event.target.value)} placeholder="例如：传播学、社会计算…" /></div>
-        <div className="account-field"><div className="account-label-row"><label htmlFor="profile-bio">个人简介 <span>选填</span></label><span className="account-counter">{new Intl.NumberFormat('zh-CN').format(draft.bio.length)} / 2,000</span></div><textarea id="profile-bio" name="bio" autoComplete="off" rows={5} maxLength={2000} value={draft.bio} onChange={event => change('bio', event.target.value)} placeholder="可以记录你的研究兴趣、项目经历，或当前最想解决的问题…" /><p className="account-hint">目前用于保存你的资料；调研任务仍以你提交的需求为准。</p></div>
+        <div className="account-field"><div className="account-label-row"><label htmlFor="profile-bio">个人简介 <span>选填</span></label><span className="account-counter">{new Intl.NumberFormat('zh-CN').format(draft.bio.length)} / 2,000</span></div><textarea id="profile-bio" name="bio" autoComplete="off" rows={5} maxLength={2000} value={draft.bio} onChange={event => change('bio', event.target.value)} placeholder="可以记录你的研究兴趣、项目经历，或当前最想解决的问题…" /></div>
         {Boolean(error) && <div className="account-error" role="alert">{error instanceof Error && error.message === 'empty_name' ? '请填写称呼，不要只输入空格。' : accountError(error)}</div>}
-        <div className="profile-save"><p role="status">{notice ? <><Check size={15} aria-hidden="true" />{notice}</> : dirty ? '有尚未保存的修改' : '资料保存在当前账号下'}</p><button className="button button--primary" type="submit" disabled={pending}>{pending && <LoaderCircle size={16} className="account-spin" aria-hidden="true" />}{pending ? '正在保存…' : '保存个人资料'}</button></div>
+        <div className="profile-save"><button className="button button--primary" type="submit" disabled={pending}>{pending && <LoaderCircle size={16} className="account-spin" aria-hidden="true" />}{pending ? '正在保存…' : '保存个人资料'}</button><p role="status">{notice ? <><Check size={15} aria-hidden="true" />{notice}</> : dirty ? '有尚未保存的修改' : ''}</p></div>
       </fieldset>
     </form>
+    <section className="page-section profile-account" aria-labelledby="account-heading">
+      <div className="page-section-head"><h2 id="account-heading">登录账号</h2></div>
+      <div className="profile-account-row"><p><span>{auth.user?.email}</span><span className="profile-account-state"><Check size={15} aria-hidden="true" />账号已启用</span></p><button className="button button--secondary" type="button" disabled={pending} onClick={() => void signOut()}><LogOut size={15} aria-hidden="true" />退出登录</button></div>
+    </section>
   </>;
 }
 
 export default function ProfilePage() {
   const profile = useQuery({ queryKey: ['account', 'profile'], queryFn: ({ signal }) => getProfile(signal), retry: false, refetchOnWindowFocus: false });
-  return <div className="profile-page"><div className="welcome-heading"><div><h1>个人资料</h1></div></div>
+  return <div className="profile-page page-narrow"><div className="page-head"><div><h1>基本资料<span className="sub">填写称呼、本科院校和意向研究方向。</span></h1></div></div>
     {profile.isPending ? <div className="page-loading" role="status">正在读取个人资料…</div> : profile.data ? <ProfileForm profile={profile.data} /> : <div className="account-error" role="alert">{accountError(profile.error)}<button className="button button--secondary" type="button" onClick={() => void profile.refetch()}>重新读取</button></div>}
   </div>;
 }

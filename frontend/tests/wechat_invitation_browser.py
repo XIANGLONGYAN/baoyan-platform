@@ -122,7 +122,8 @@ def verify(browser, width, origin, primary, other, gate):
         use_account(context, other)
         with page.expect_response(lambda r: r.url.endswith("/confirm")) as refused:
             button("确认关注该来源").click()
-        assert refused.value.status == 404
+        # The page still names the first account, so the server refuses before reaching the follow.
+        assert refused.value.status == 409 and refused.value.json()["detail"]["code"] == "SESSION_CHANGED"
         assert subscriptions(other) == subscriptions(primary) == ([], [])
         use_account(context, primary)
         page.reload()

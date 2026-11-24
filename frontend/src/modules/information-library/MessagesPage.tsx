@@ -10,6 +10,7 @@ import FollowPanel from '../information-search/FollowPanel';
 import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
 import QQConnections from './QQConnections';
+import type { components as SearchComponents } from '../information-search/api.generated';
 import './library.css';
 
 import type { components as FollowTypes } from '../information-search/api.generated';
@@ -18,7 +19,9 @@ type Sources = components['schemas']['Sources'];
 type Alerts = components['schemas']['Alerts'];
 type Alert = components['schemas']['Alert'];
 type Imported = components['schemas']['Imported'];
+type ZhihuInbox = SearchComponents['schemas']['ZhihuInbox'];
 const key = ['information-messages'];
+const zhihuInboxPath = '/information-search/zhihu-inbox';
 const readableError =
   '暂时无法读取消息或保存设置，请重试。公众号正文不可读时可改用转入文本。';
 const date = (value: string) =>
@@ -65,6 +68,11 @@ export default function MessagesPage() {
     queryKey: ['following-feed'],
     queryFn: notices.followingFeed,
     refetchInterval: 15000,
+  });
+  const zhihu = useQuery({
+    queryKey: [...key, 'zhihu', unread],
+    queryFn: ({ signal }) => request<ZhihuInbox>(`${zhihuInboxPath}?unread_only=${unread}`, { signal }),
+    refetchInterval: 30000,
   });
   const platform = useQuery({
     queryKey: ['platform-bulletins', 'message-overview'],
@@ -129,6 +137,7 @@ export default function MessagesPage() {
         await request<void>(`/information-messages/alerts/${row.id}/read`, {
           method: 'POST',
         });
+      else if (row.kind === 'zhihu') await request<void>(`${zhihuInboxPath}/${row.id}/read`, { method: 'POST' });
       else if (row.kind === 'following') await notices.markRead(row.id);
       else await notices.readBulletin(row.id);
     },
@@ -140,7 +149,7 @@ export default function MessagesPage() {
     },
   });
   type FeedRow = {
-    kind: 'message' | 'wechat-follow' | 'following' | 'platform';
+    kind: 'message' | 'wechat-follow' | 'following' | 'platform' | 'zhihu';
     id: string;
     title: string;
     content: string;
@@ -180,6 +189,17 @@ export default function MessagesPage() {
       path: `/notices?notice=${row.notice.id}`,
       label: '院校关注',
     })),
+    ...(zhihu.data?.items || []).map((row) => ({
+      kind: 'zhihu' as const,
+      id: row.id,
+      title: row.title,
+      content: row.excerpt,
+      at: new Date(row.found * 1000).toISOString(),
+      read: row.read,
+      path: '',
+      sourceUrl: row.url,
+      label: '知乎关注 · 索引摘要',
+    })),
     ...(platform.data?.items || []).map((row) => ({
       kind: 'platform' as const,
       id: row.id,
@@ -197,17 +217,18 @@ export default function MessagesPage() {
     )
     .sort((a, b) => b.at.localeCompare(a.at));
   const failure =
-    wechatInbox.isError || sources.isError || alerts.isError || following.isError || platform.isError;
+    wechatInbox.isError || sources.isError || alerts.isError || following.isError || platform.isError || zhihu.isError;
   return (
     <section className="information-page">
       <header className="information-header">
         <div>
           <h1>关注与消息</h1>
-          <p>汇总本人院校关注、平台通知、主动转入的微信内容和获准 QQ 群消息。</p>
+          <p>汇总本人院校与知乎关注、平台通知、转入微信内容和获准 QQ 群消息。</p>
         </div>
         <div className="information-actions">
           <Link to="/research/library">收藏与笔记</Link>
           <Link to="/notices">官网关注设置</Link>
+          <Link to="/research/unified">知乎关注设置</Link>
           <Link to="/research">返回信息搜集</Link>
         </div>
       </header>
@@ -413,6 +434,7 @@ export default function MessagesPage() {
             <option value="following">院校关注</option>
             <option value="platform">平台通知</option>
             <option value="message">微信与QQ</option>
+            <option value="zhihu">知乎关注</option>
           </select>
         </label>
         <label className="information-pick">
@@ -438,9 +460,9 @@ export default function MessagesPage() {
         </button>
       </div>
       <p className="information-muted">
-        院校更新最近50条，平台通知最近20条；微信QQ按20条分页。更多公告及平台通知可到官方公告页查看。
+        院校更新最近50条，平台通知和知乎关注分别显示最近20条，微信QQ按20条分页。更多公告及平台通知可到官方公告页查看。
       </p>
-      {(wechatInbox.isPending || alerts.isPending || following.isPending || platform.isPending) && (
+      {(wechatInbox.isPending || alerts.isPending || following.isPending || platform.isPending || zhihu.isPending) && (
         <p role="status">正在读取消息…</p>
       )}
       {failure && (
@@ -453,7 +475,8 @@ export default function MessagesPage() {
         !wechatInbox.isPending &&
         !alerts.isPending &&
         !following.isPending &&
-        !platform.isPending && (
+        !platform.isPending &&
+        !zhihu.isPending && (
           <p>
             当前没有符合条件的消息。首次院校检查只建立基线；微信转入需先保存关键词订阅。
           </p>
@@ -477,7 +500,7 @@ export default function MessagesPage() {
                 {row.path && <Link to={row.path}>查看原记录</Link>}
                 {row.sourceUrl && (
                   <a href={row.sourceUrl} target="_blank" rel="noreferrer">
-                    {row.provenance === 'article' || row.kind === 'wechat-follow' ? '打开公众号原文' : '打开用户提供的链接'}
+                    {row.kind === 'zhihu' ? '打开知乎原文' : row.provenance === 'article' || row.kind === 'wechat-follow' ? '打开公众号原文' : '打开用户提供的链接'}
                   </a>
                 )}
                 <button
