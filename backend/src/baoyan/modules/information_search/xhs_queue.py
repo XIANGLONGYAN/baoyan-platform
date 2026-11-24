@@ -52,12 +52,12 @@ def _evidence(record):
     return sources
 
 
-async def run_evidence_task(request, *, on_progress):
+async def run_evidence_task(request, *, on_progress, owner):
     records = []
     issue = None
     try:
         # Owner and query admission are checked before the task enters the private worker.
-        records = await search_xhs('worker', request.keywords[0])
+        records = await search_xhs(owner, request.keywords[0])
     except XhsSearchUnavailable as error:
         records = error.records
         issue = Issue(code=error.code, message='小红书证据采集暂未完成。')

@@ -1,0 +1,156 @@
+"""Local unprivileged supervisor for the pinned Linux collector."""
+import asyncio
+import base64
+from dataclasses import dataclass, field
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import signal
+import socket
+import subprocess
+import time
+
+from .store import MAX_ACTIVE_TOTAL
+from .connector.client import ConnectorError, XiaohongshuClient
+
+
+@dataclass
+class Instance:
+    process: subprocess.Popen
+    port: int
+    token: str
+    state: Path
+    leases: int = 0
+    idle_since: float = 0
+    qr_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    qr: dict = field(default_factory=dict)
+
+    async def get_qr(self):
+        async with self.qr_lock:
+            if self.qr.get("expires_at", 0) > time.time():
+                return self.qr
+            async with asyncio.timeout(25):
+                async with XiaohongshuClient(f"http://127.0.0.1:{self.port}/mcp", token=self.token) as client:
+                    image = await client.login_qr_image()
+            self.qr = {"image": base64.b64encode(image).decode(), "expires_at": int(time.time()) + 230} if image else {}
+            return self.qr
+
+
+class Pool:
+    def __init__(self, root, binary, limit):
+        self.root = root
+        self.binary = binary
+        self.limit = limit
+        self.instances = {}
+
+    def reap(self):
+        for owner, item in list(self.instances.items()):
+            if item.process.poll() is not None or (
+                not item.leases and time.monotonic() - item.idle_since > 250
+            ):
+                self.stop(owner)
+
+    def stop(self, owner):
+        item = self.instances.pop(owner)
+        try:
+            os.killpg(item.process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        item.process.wait()
+
+    def acquire(self, owner):
+        self.reap()
+        item = self.instances.get(owner)
+        if item is None:
+            if len(self.instances) >= self.limit:
+                return None
+            state = self.root / hashlib.sha256(owner.encode()).hexdigest()
+            state.mkdir(mode=0o700, parents=True, exist_ok=True)
+            with socket.socket() as reservation:
+                reservation.bind(("127.0.0.1", 0))
+                port = reservation.getsockname()[1]
+            token = secrets.token_urlsafe(48)
+            env = dict(os.environ, AUTH_TOKEN=token, COOKIES_PATH=str(state / "cookies.json"),
+                       HOME=str(state))
+            process = subprocess.Popen([self.binary, "-port", f"127.0.0.1:{port}"],
+                cwd=state, env=env, start_new_session=True, stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            item = self.instances[owner] = Instance(process, port, token, state)
+        item.leases += 1
+        return item
+
+    async def handle(self, reader, writer):
+        item = None
+        try:
+            request = json.loads(await asyncio.wait_for(reader.readline(), 3))
+            owner = request["owner"]
+            if not isinstance(owner, str) or not 1 <= len(owner) <= 128:
+                return
+            item = self.acquire(owner)
+            if item:
+                async with asyncio.timeout(8):
+                    while item.process.poll() is None:
+                        try:
+                            _, probe = await asyncio.open_connection("127.0.0.1", item.port)
+                        except OSError:
+                            await asyncio.sleep(.08)
+                            continue
+                        probe.close()
+                        break
+                    else:
+                        return
+                if request.get("action") == "qr":
+                    binding = await item.get_qr()
+                elif request.get("action") == "confirm_login":
+                    async with item.qr_lock:
+                        item.qr = {}
+                        (item.state / "confirmed-login").touch(mode=0o600, exist_ok=True)
+                    binding = {}
+                else:
+                    binding = {"port": item.port, "token": item.token,
+                               "prior_login": (item.state / "confirmed-login").exists()}
+            else:
+                binding = {"busy": True}
+            writer.write(json.dumps(binding).encode() + b"\n")
+            await writer.drain()
+            if item:
+                await reader.read(1)
+        except (ConnectorError, OSError, TimeoutError, KeyError, ValueError, TypeError):
+            pass
+        finally:
+            if item:
+                item.leases -= 1
+                item.idle_since = time.monotonic()
+            writer.close()
+
+
+async def main():
+    os.umask(0o077)
+    path = Path(os.environ["XHS_SESSION_SOCKET"])
+    root = Path(os.environ["XHS_SESSION_ROOT"]).resolve()
+    limit = int(os.environ.get("XHS_SESSION_LIMIT", MAX_ACTIVE_TOTAL))
+    if not 1 <= limit <= MAX_ACTIVE_TOTAL:
+        raise ValueError("XHS_SESSION_LIMIT outside task capacity")
+    pool = Pool(root, os.environ["XHS_SESSION_BINARY"], limit)
+    path.unlink(missing_ok=True)  # systemd owns this private runtime directory.
+    server = await asyncio.start_unix_server(pool.handle, path, limit=2048)
+    loop = asyncio.get_running_loop()
+    task = asyncio.current_task()
+    loop.add_signal_handler(signal.SIGTERM, task.cancel)
+    async with server:
+        try:
+            while True:
+                await asyncio.sleep(30)
+                pool.reap()
+        finally:
+            for owner in list(pool.instances):
+                pool.stop(owner)
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except asyncio.CancelledError:
+        pass

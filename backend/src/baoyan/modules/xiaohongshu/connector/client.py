@@ -49,7 +49,7 @@ class NoteAccess:
 
 class XiaohongshuClient:
     def __init__(self, url: str = "http://127.0.0.1:18060/mcp", *, token: str | None = None,
-                 timeout: float = 180):
+                 timeout: float = 180, corroborate_logout: bool = False):
         parsed = urlsplit(url)
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise ValueError("MCP URL must not contain credentials, query parameters or fragments")
@@ -60,6 +60,7 @@ class XiaohongshuClient:
         if not 1 <= timeout <= 600:
             raise ValueError("Timeout must be between 1 and 600 seconds")
         self.url, self._token, self.timeout = url, token, timeout
+        self.corroborate_logout = corroborate_logout
         self._stack: AsyncExitStack | None = None
         self._session: Any = None
         self._access: dict[str, NoteAccess] = {}
@@ -153,6 +154,10 @@ class XiaohongshuClient:
             args = TOOLS[name][0].model_validate(arguments)
             if name == "xhs_check_login":
                 data = await self.check_login()
+                # v2.7.3 infers logout from a missing navigation element. For an
+                # established session let the requested search confirm a login redirect.
+                if self.corroborate_logout and data["status"] == "not_logged_in":
+                    data = {"status": "unknown"}
             elif name == "xhs_search":
                 data = await self.search(args)
             else:

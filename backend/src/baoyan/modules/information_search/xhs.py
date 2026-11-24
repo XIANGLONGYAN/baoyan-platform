@@ -3,7 +3,8 @@
 import asyncio
 import re
 
-from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector import ConnectorError
+from baoyan.modules.xiaohongshu.sessions import owner_client
 from baoyan.web_sources import WebError
 
 MAX_CANDIDATES = 8
@@ -53,7 +54,7 @@ def query_terms(query: str):
     return keywords, topics, set(YEAR.findall(query))
 
 
-async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuClient.from_env) -> list[dict]:
+async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[dict]:
     # The authenticated owner is resolved by the caller; do not send it upstream.
     query = ' '.join(query.split())
     if not owner or not 1 <= len(query) <= 96:
@@ -66,7 +67,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
     records: list[dict] = []
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
-            async with connector_factory() as connector:
+            async with (connector_factory() if connector_factory else owner_client(owner)) as connector:
                 login = _result_data(await connector.call_tool('xhs_check_login', {}), records)
                 if login.get('status') == 'not_logged_in':
                     raise XhsSearchUnavailable('LOGIN_REQUIRED', records)

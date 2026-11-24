@@ -124,6 +124,7 @@ class TaskRecord(Model):
     result: ResearchResult = Field(default_factory=ResearchResult)
     error: Issue | None = None
     cancel_requested: bool = False
+    login_retry_exhausted: bool = False
     login_retry_available: bool = False
     login_demo_qr_available: bool = False
 

@@ -50,6 +50,11 @@ def test_login_recovery_reuses_task_and_limits_enqueue(web, monkeypatch, request
     assert client.get(path, headers=HEADERS).json()["login_retry_available"]
     assert client.post(path + "/retry-login", headers=HEADERS).status_code == 409
     assert not queued
+    state = "unknown"
+    uncertain = client.post(path + "/retry-login", headers=HEADERS)
+    assert uncertain.status_code == 503
+    assert uncertain.json()["detail"]["code"] == "LOGIN_CHECK_UNAVAILABLE"
+    assert not queued
     state = "logged_in"
     response = client.post(path + "/retry-login", headers=HEADERS)
     assert response.status_code == 202 and response.json()["id"] == task.id
@@ -59,9 +64,10 @@ def test_login_recovery_reuses_task_and_limits_enqueue(web, monkeypatch, request
     persisted = TaskStore(store.path).get(task.id, owner["id"])
     assert persisted.request == request and persisted.result == prior
     assert client.post(path + "/retry-login", headers=HEADERS).status_code == 202
-    assert queued == [task.id] and probes == ["not_logged_in", "logged_in"]
+    assert queued == [task.id] and probes == ["not_logged_in", "unknown", "logged_in"]
     store.finish(task.id, "failed", prior, Issue(code=error_code, message="again"))
-    assert not client.get(path, headers=HEADERS).json()["login_retry_available"]
+    final = client.get(path, headers=HEADERS).json()
+    assert not final["login_retry_available"] and final["login_retry_exhausted"]
     assert client.post(path + "/retry-login", headers=HEADERS).status_code == 202
     assert queued == [task.id]
 

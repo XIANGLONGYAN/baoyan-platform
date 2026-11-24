@@ -26,11 +26,12 @@ const stages: Record<string, string> = {
   reading: '读取笔记正文', summarizing: '整理资料与出处', researching: '分析与补充资料', finalizing: '保存结果',
 };
 const issueMessages: Record<string, string> = {
-  VERIFICATION_REQUIRED: '小红书要求后台采集账号本人完成安全验证，本次采集已停止。请联系管理员处理后重试；重新登录研路账号不能替代这项验证。',
+  VERIFICATION_REQUIRED: '小红书要求账号本人完成安全验证。请在小红书处理后，回到这里确认恢复。',
   UPSTREAM_TIMEOUT: '小红书页面等待超时，本次查询未完成，不能视为没有相关笔记。请稍后再试；反复出现时联系管理员检查采集端。',
   UPSTREAM_RATE_LIMITED: '小红书提示访问频率限制，本次采集已停止。请稍后再试，暂勿继续批量提交。',
 
-  LOGIN_REQUIRED: '小红书采集账号已失效，请联系负责该账号的管理员扫码登录。',
+  TASK_LIMIT_REACHED: '个人采集器已达到服务并发上限，请稍后重试。',
+  LOGIN_REQUIRED: '小红书采集账号需要登录。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
   MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
   NO_RESULTS: '这次搜索没有找到资料，可以缩短关键词或换一个说法。',
@@ -67,7 +68,7 @@ function readDraft(): Draft {
 function issueText(code: string) {
   if (issueMessages[code]) return issueMessages[code];
   if (['CONNECTION_FAILED', 'NOT_CONNECTED', 'CONNECTOR_FAILURE', 'UPSTREAM_ERROR', 'UPSTREAM_FAILURE'].includes(code)) {
-    return '小红书采集暂时不可用，请联系工作台管理员检查采集服务与登录状态。';
+    return '小红书采集暂时不可用，请稍后重试。';
   }
   return '部分内容未能完成。已取得的资料仍可查看，可以稍后新建调研重试。';
 }
@@ -276,9 +277,9 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
 
   return <>
     <button className="button button--primary" type="button" disabled={disabled} onClick={show}>在工作台扫码登录</button>
-    <dialog className="xhs-login-dialog" ref={dialog} aria-label="小红书登录演示" onClose={() => setOpen(false)}>
+    <dialog className="xhs-login-dialog" ref={dialog} aria-label="小红书登录" onClose={() => setOpen(false)}>
     <h3>扫码登录小红书</h3>
-    <p>隔离演示采集器。请用演示账号的小红书 App 扫码。确认登录后会自动重试本任务。</p>
+    <p>请用你的小红书 App 扫码。登录成功后，这项任务会自动继续。</p>
     <button className="button button--secondary" type="button"
       disabled={disabled || qr.isPending || Boolean(qr.data?.image && remaining && !pollError)}
       onClick={() => qr.mutate()}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
@@ -334,7 +335,7 @@ function TaskDetail({ id }: { id: string }) {
     </div>
     {taskQuery.isError && <RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} />}
     {cancel.isError && <div className="inline-notice xhs-error" role="alert">未能确认停止请求。<button className="xhs-text-button" type="button" onClick={() => cancel.mutate()}>重试停止</button></div>}
-    {task.error && <div className="inline-notice xhs-task-notice" role="alert">{issueText(task.error.code)}</div>}
+    {task.error && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : issueText(task.error.code)}</div>}
     {task.login_retry_available && <div className="inline-notice">
       <p>采集账号处理完成后，可以用原来的调研设置再执行一次。</p>
       {task.login_demo_qr_available && <DemoLogin id={id} disabled={cancel.isPending || recovery.isPending} onRecovered={updateTask} />}

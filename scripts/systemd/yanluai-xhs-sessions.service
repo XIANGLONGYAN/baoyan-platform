@@ -1,0 +1,28 @@
+[Unit]
+Description=Yanlu AI personal Xiaohongshu collectors
+After=network.target
+PartOf=yanluai-web.service
+
+[Service]
+User=yanluai
+Group=yanluai
+RuntimeDirectory=yanluai-xhs-sessions
+RuntimeDirectoryMode=0700
+StateDirectory=yanluai-xhs-sessions
+StateDirectoryMode=0700
+Environment=XHS_SESSION_SOCKET=/run/yanluai-xhs-sessions/service.sock
+Environment=XHS_SESSION_ROOT=/var/lib/yanluai-xhs-sessions
+Environment=XHS_SESSION_BINARY=/var/lib/yanluai/xhs-mcp/bin/xiaohongshu-mcp-linux-amd64
+Environment=XDG_CACHE_HOME=/var/lib/yanluai/xhs-mcp/cache
+WorkingDirectory=/srv/yanluai/current
+ExecStart=/srv/yanluai/current/backend/.venv/bin/python -m baoyan.modules.xiaohongshu.session_service
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/yanluai/xhs-mcp/cache
+
+[Install]
+WantedBy=multi-user.target

@@ -304,6 +304,11 @@ export interface components {
              * @default false
              */
             login_retry_available: boolean;
+            /**
+             * Login Retry Exhausted
+             * @default false
+             */
+            login_retry_exhausted: boolean;
             /** Owner Id */
             owner_id: string;
             request: components["schemas"]["ResearchRequest"];

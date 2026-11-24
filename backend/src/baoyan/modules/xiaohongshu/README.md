@@ -355,3 +355,13 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 演示工作台用一个网页进程服务同一个隔离采集器。该进程只在当前扫码窗口内保留二维码，多个标签页和任务共用同一张有效二维码。账号和任务权限在每次请求时核验。已进入重排的原任务从同一数据库读取任务状态及重排标记，迟到的登录检查不会把任务退回扫码前。
 
 团队共享采集器继续由账号本人通过私有运维流程扫码。锁定的 [v2.7.3 采集器](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/service.go) 会直接保存扫码后取得的 Cookie，无法通过现有接口撤回扫码会话。公开工作台不打开演示二维码。平台要求安全验证时，由账号本人完成平台验证，再回到任务页确认恢复。
+
+### 工作台个人采集会话
+
+Linux 部署的 Web 与 worker 使用同一私有 Unix socket。采集器供应进程按工作台认证账号或持久任务的 owner 分配回环实例，每个实例使用独立随机令牌。Cookie 保存在 `/var/lib/yanluai-xhs-sessions/<owner 的 SHA-256>/cookies.json`。该目录只允许服务账号访问。账号首次采集时才启动实例。关闭进程或发布后，下一次按需启动会读取原 Cookie。
+
+启用前由管理员一次性安装项目锁定的 Linux 采集器和浏览器依赖（现有 `prepare-xhs` 部署命令），部署本版的三个 systemd unit，并沿用工作台的采集启用配置。部署会自动安装 unit，Web 和 worker 启动时会拉起供应进程。可在供应服务的 systemd override 设置 `XHS_SESSION_LIMIT`，范围为 1 到任务全局上限，默认使用任务全局上限。用 `systemctl status yanluai-xhs-sessions` 检查服务。单独启动开发进程时，给供应端、Web 和 worker 配置同一个 `XHS_SESSION_SOCKET`；供应端另需 `XHS_SESSION_BINARY` 和 `XHS_SESSION_ROOT`。旧共享账号的 Cookie 不迁入私人目录。
+
+达到资源上限时返回繁忙。最后一个调用结束后实例至少保留 250 秒，覆盖官方码的扫码时间；后台周期性回收空闲实例并保留 Cookie。供应进程按实例复用有效二维码。原任务明确报告未登录后，工作台内弹码并检查登录；成功后沿用同一任务 ID 重排一次。
+
+上游依据见 [v2.7.3 登录检查](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/xiaohongshu/login.go)、[扫码与详情服务](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/service.go) 和 [Cookie 路径与读写](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/cookies/cookies.go)。登录检查通过导航元素判断状态。工作台已确认登录过的个人会话若只收到“未登录”，worker 继续用本次任务的搜索核实；遇到明确登录重定向时才走恢复。超时、安全验证和限流分别报告。详情仍按搜索取得的笔记 ID 与对应访问参数读取。线上频繁掉线的具体原因还需线上证据。

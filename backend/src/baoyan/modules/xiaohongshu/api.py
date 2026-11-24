@@ -15,14 +15,17 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.concurrency import run_in_threadpool
 
-from baoyan.modules.xiaohongshu.connector.client import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector.client import ConnectorError
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
 from .schemas import LoginDemoQr, ResearchRequest, TaskRecord, WorkspaceCapabilities
+from .sessions import owner_client, personal_sessions, session_request
 from .settings import Settings
-from .store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
+from .store import LOGIN_ISSUES, MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
 
 
-def _demo_qr_allowed(owner: str, request: Request) -> bool:
+def _qr_allowed(owner: str, request: Request) -> bool:
+    if personal_sessions():
+        return True
     local = {"127.0.0.1", "localhost", "::1"}
     endpoint = os.environ.get("XHS_RECOVERY_DEMO_MCP_URL")
     if not endpoint or endpoint != os.environ.get("XHS_MCP_URL"):
@@ -158,14 +161,15 @@ def create_router(
 
     @router.get("/tasks/{task_id}", response_model=TaskRecord, tags=["tasks"])
     def status(task_id: str, request: Request, owner: Annotated[str, Depends(operator)]):
-        record, eligible, _ = store.login_retry_state(task_id, owner)
+        record, eligible, used = store.login_retry_state(task_id, owner)
         if record is None:
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         can_retry = collection_enabled and eligible
         return record.model_copy(update={
             "login_retry_available": can_retry,
+            "login_retry_exhausted": bool(used and record.error and record.error.code in LOGIN_ISSUES),
             "login_demo_qr_available": bool(can_retry and record.error and record.error.code == "LOGIN_REQUIRED"
-                and _demo_qr_allowed(owner, request)),
+                and _qr_allowed(owner, request)),
         })
 
     @router.post("/tasks/{task_id}/demo-login-qr", response_model=LoginDemoQr, tags=["tasks"])
@@ -173,20 +177,28 @@ def create_router(
                             owner: Annotated[str, Depends(operator)]):
         nonlocal recent_qr
         response.headers["Cache-Control"] = "no-store"
-        if not collection_enabled or not _demo_qr_allowed(owner, request):
+        if not collection_enabled or not _qr_allowed(owner, request):
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+        record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
+        if not eligible or not record.error or record.error.code != "LOGIN_REQUIRED":
+            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+        if personal_sessions():
+            try:
+                async with session_request(owner, "qr") as payload:
+                    return LoginDemoQr.model_validate(payload)
+            except ConnectorError:
+                raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
+                    "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
         async with qr_lock:
             record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
             if not eligible or not record.error or record.error.code != "LOGIN_REQUIRED":
                 raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
             key = (owner, os.environ.get("XHS_RECOVERY_DEMO_MCP_URL"))
-            # The isolated collector allows only one live scan, including across tasks.
-            if recent_qr is not None and recent_qr[0] == key and recent_qr[1].expires_at > time.time():
+            if recent_qr and recent_qr[0] == key and recent_qr[1].expires_at > time.time():
                 return recent_qr[1]
-            recent_qr = None
             try:
                 async with asyncio.timeout(25):
-                    async with XiaohongshuClient.from_env() as client:
+                    async with owner_client(owner) as client:
                         image = await client.login_qr_image()
             except (ConnectorError, TimeoutError, OSError, ValueError):
                 raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
@@ -210,7 +222,7 @@ def create_router(
                 "message": "此任务当前无法在登录恢复后重试。"})
         try:
             async with asyncio.timeout(12):
-                async with XiaohongshuClient.from_env() as client:
+                async with owner_client(owner) as client:
                     login = await client.check_login()
         except (ConnectorError, TimeoutError, OSError, ValueError):
             raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
@@ -219,9 +231,19 @@ def create_router(
             current, _, used = await run_in_threadpool(store.login_retry_state, task_id, owner)
             if used:
                 return current
+            if login["status"] != "not_logged_in":
+                raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
+                    "message": "暂时无法确认登录状态，请稍后再检查。"})
             raise HTTPException(409, detail={"code": "LOGIN_NOT_READY",
                 "message": "采集账号尚未恢复登录。请稍后再确认。"})
         recent_qr = None
+        if personal_sessions():
+            try:
+                async with session_request(owner, "confirm_login"):
+                    pass
+            except ConnectorError:
+                raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
+                    "message": "个人采集器暂时不可用，请稍后再确认。"}) from None
         try:
             updated, started = await run_in_threadpool(
                 store.retry_after_login, task_id, owner,

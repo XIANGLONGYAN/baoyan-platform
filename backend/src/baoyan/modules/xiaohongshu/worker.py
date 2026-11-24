@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from contextlib import contextmanager
+from functools import partial
 import os
 from pathlib import Path
 import sys
@@ -79,12 +80,13 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
     if record is None:
         return
     if engine is None:
+        from .sessions import owner_client
         if store.is_evidence_task(task_id):
             from ..information_search.xhs_queue import run_evidence_task
-            engine = run_evidence_task
+            engine = partial(run_evidence_task, owner=record.owner_id)
         else:
             from .research.engine import run_research
-            engine = run_research
+            engine = partial(run_research, connector_factory=partial(owner_client, record.owner_id))
     await _execute(record, store, engine)
 
 

@@ -1,0 +1,45 @@
+"""Lease a server-selected collector for the authenticated task owner."""
+import asyncio
+from contextlib import asynccontextmanager
+import json
+import os
+
+from .connector.client import ConnectorError, XiaohongshuClient
+
+
+def personal_sessions():
+    return bool(os.environ.get("XHS_SESSION_SOCKET"))
+
+
+@asynccontextmanager
+async def session_request(owner, action):
+    path = os.environ.get("XHS_SESSION_SOCKET")
+    writer = None
+    try:
+        try:
+            async with asyncio.timeout(35 if action == "qr" else 10):
+                reader, writer = await asyncio.open_unix_connection(path, limit=800_000)
+                writer.write(json.dumps({"owner": owner, "action": action}).encode() + b"\n")
+                await writer.drain()
+                binding = json.loads(await reader.readline())
+                if binding.get("busy"):
+                    raise ConnectorError("TASK_LIMIT_REACHED", "个人采集器当前已满，请稍后重试。")
+        except (OSError, TimeoutError, ValueError, KeyError):
+            raise ConnectorError("CONNECTION_FAILED", "个人采集器暂时不可用，请稍后重试。") from None
+        yield binding
+    finally:
+        if writer:
+            writer.close()
+
+
+@asynccontextmanager
+async def owner_client(owner):
+    if not personal_sessions():
+        async with XiaohongshuClient.from_env() as client:
+            yield client
+        return
+    async with session_request(owner, "lease") as binding:
+        connector = XiaohongshuClient(f"http://127.0.0.1:{binding['port']}/mcp",
+                                      token=binding["token"], corroborate_logout=binding["prior_login"])
+        async with connector as client:
+            yield client

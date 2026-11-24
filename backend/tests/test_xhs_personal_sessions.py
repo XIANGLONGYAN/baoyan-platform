@@ -1,0 +1,154 @@
+"""Linux integration: real supervisor, HTTP MCP, web accounts, worker and durable store."""
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from fastapi.testclient import TestClient
+import pytest
+
+from baoyan.modules.xiaohongshu.worker import execute_task
+from test_web import COLLECT, HEADERS, ORIGIN, signup, web
+
+
+pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux deployment")
+FAKE = '''
+import base64, os, sys
+from pathlib import Path
+import uvicorn
+from mcp.server.mcpserver import MCPServer
+from mcp.types import CallToolResult, ImageContent, TextContent
+server = MCPServer("personal-collector-test")
+cookie = Path(os.environ["COOKIES_PATH"])
+@server.tool()
+def check_login_status() -> str:
+    return "✅ 已登录" if cookie.exists() else "❌ 未登录"
+@server.tool()
+def search_feeds(keyword: str, filters: dict) -> CallToolResult:
+    failure = Path("search-error")
+    if failure.exists():
+        return CallToolResult(is_error=True, content=[TextContent(type="text", text=failure.read_text())])
+    if not cookie.exists():
+        return CallToolResult(is_error=True, content=[TextContent(type="text", text="重定向到登录页")])
+    return CallToolResult(content=[], structured_content={"feeds": []})
+@server.tool()
+def get_feed_detail() -> str:
+    return ""
+@server.tool()
+def get_login_qrcode() -> CallToolResult:
+    with open("qr-count", "a") as f:
+        f.write("Q")
+    data = base64.b64encode(b"\\x89PNG\\r\\n\\x1a\\n" + os.urandom(8)).decode()
+    return CallToolResult(content=[ImageContent(type="image", mime_type="image/png", data=data)])
+app = server.streamable_http_app(stateless_http=True, json_response=True)
+async def authorized(scope, receive, send):
+    if scope["type"] == "http":
+        headers = dict(scope["headers"])
+        assert headers.get(b"authorization") == ("Bearer " + os.environ["AUTH_TOKEN"]).encode()
+    await app(scope, receive, send)
+uvicorn.run(authorized, host="127.0.0.1", port=int(sys.argv[-1].split(":")[-1]), log_level="error")
+'''
+
+
+def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
+    client, store, queued, _, directory, account = web
+    monkeypatch.setenv("XHS_SESSION_LIMIT", "2")
+    sock = tmp_path / "s"
+    binary = tmp_path / "collector"
+    binary.write_text("#!" + sys.executable + "\n" + FAKE)
+    binary.chmod(0o700)
+    root = tmp_path / "owners"
+    monkeypatch.setenv("XHS_SESSION_ROOT", str(root))
+    monkeypatch.setenv("XHS_SESSION_SOCKET", str(sock))
+    monkeypatch.setenv("XHS_SESSION_BINARY", str(binary))
+
+    def start():
+        process = subprocess.Popen([sys.executable, "-m", "baoyan.modules.xiaohongshu.session_service"])
+        for _ in range(150):
+            if sock.exists():
+                return process
+            time.sleep(.04)
+        process.kill()
+        pytest.fail("supervisor did not start")
+
+    def submit(browser):
+        response = browser.post("/web-api/xhs/tasks", headers=HEADERS, json=COLLECT)
+        assert response.status_code == 202
+        task = response.json()["id"]
+        assert queued.pop(0) == task
+        execute_task(task, store)
+        return "/web-api/xhs/tasks/" + task
+
+    def state(owner):
+        return root / hashlib.sha256(owner.encode()).hexdigest()
+
+    service = start()
+    try:
+        path = submit(client)
+        assert client.get(path, headers=HEADERS).json()["login_demo_qr_available"]
+        url = path + "/demo-login-qr"
+        with ThreadPoolExecutor(2) as pool:
+            responses = list(pool.map(lambda _: client.post(url, headers=HEADERS), range(2)))
+        assert responses[0].status_code == 200
+        assert responses[0].json()["image"] == responses[1].json()["image"]
+        first = state(account["id"])
+        assert (first / "qr-count").read_text() == "Q"
+        with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12345)) as other:
+            other_id = signup(other, directory, "personal-second@example.com")["id"]
+            assert other.post(url, headers=HEADERS).status_code == 404
+            other_path = submit(other)
+            other_qr = other.post(other_path + "/demo-login-qr", headers=HEADERS)
+            assert other_qr.json()["image"] != responses[0].json()["image"]
+            assert (state(other_id) / "qr-count").read_text() == "Q"
+        with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12346)) as third:
+            signup(third, directory, "personal-capacity@example.com")
+            full = third.get(submit(third), headers=HEADERS).json()
+            assert full["error"]["code"] == "TASK_LIMIT_REACHED"
+            assert not full["login_demo_qr_available"]
+        # Simulated official scan writes to the collector's own persistent location.
+        (first / "cookies.json").write_text("synthetic")
+        resumed = client.post(path + "/retry-login", headers=HEADERS)
+        assert resumed.status_code == 202
+        assert path.endswith(queued[0])
+        execute_task(queued.pop(), store)
+        assert client.get(path, headers=HEADERS).json()["status"] == "succeeded"
+        assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
+        service.terminate()
+        service.wait(10)
+        sock.unlink(missing_ok=True)
+        service = start()
+        assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
+        assert (first / "qr-count").read_text() == "Q"
+        assert not (state(other_id) / "cookies.json").exists()
+        (first / "cookies.json").unlink()
+        failure = first / "search-error"
+        for reason, code in [("ERR_TIMED_OUT", "UPSTREAM_TIMEOUT"),
+                             ("小红书要求安全验证", "VERIFICATION_REQUIRED"),
+                             ("HTTP 429", "UPSTREAM_RATE_LIMITED")]:
+            failure.write_text(reason)
+            failure_path = submit(client)
+            record = client.get(failure_path, headers=HEADERS).json()
+            assert record["error"]["code"] == code
+            assert not record["login_demo_qr_available"]
+            assert client.post(failure_path + "/demo-login-qr", headers=HEADERS).status_code == 404
+        failure.unlink()
+        expired = submit(client)
+        assert client.get(expired, headers=HEADERS).json()["login_demo_qr_available"]
+        assert client.post(expired + "/demo-login-qr", headers=HEADERS).json()["image"]
+        (first / "cookies.json").write_text("synthetic renewed")
+        assert client.post(expired + "/retry-login", headers=HEADERS).status_code == 202
+        assert expired.endswith(queued[0])
+        execute_task(queued.pop(), store)
+        assert client.get(expired, headers=HEADERS).json()["status"] == "succeeded"
+    finally:
+        service.terminate()
+        service.wait(10)
+
+    # An unavailable personal service fails closed, even when a shared URL is configured.
+    monkeypatch.setenv("XHS_MCP_URL", "http://127.0.0.1:18060/mcp")
+    unavailable = client.get(submit(client), headers=HEADERS).json()
+    assert unavailable["error"]["code"] == "CONNECTION_FAILED"
+    assert not unavailable["login_demo_qr_available"]
