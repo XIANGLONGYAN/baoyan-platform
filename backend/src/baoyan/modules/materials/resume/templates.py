@@ -1,5 +1,6 @@
 """经典学术 and 现代简约 PDF templates. Sizes copy the approved CSS mockups 1:1 (pt, mm)."""
 from io import BytesIO
+import re
 from threading import Lock
 
 from reportlab.lib.colors import HexColor
@@ -60,6 +61,23 @@ class Contact(Flowable):
                     x += self.SEPARATOR
                 draw_line(self.canv, piece, x, y)
                 x += line_width(piece)
+
+
+SCORE = re.compile(r'(\d+(?:\.\d+)?)(?=\s*/\s*\d)')
+
+
+def _meta_runs(text):
+    """Modern meta line: the value of each "value / max" pair in bold 10.5pt; U+3000 becomes a 14pt gap."""
+    plain, strong, runs = Style(REGULAR, 10, '#222222'), Style(BOLD, 10.5, '#222222'), []
+    for index, part in enumerate(text.split('\u3000')):
+        if index:
+            runs.append(('', 14))
+        position = 0
+        for match in SCORE.finditer(part):
+            runs += [(part[position:match.start()], plain), (match.group(1), strong)]
+            position = match.end()
+        runs.append((part[position:], plain))
+    return [run for run in runs if run[0] or not isinstance(run[1], Style)]
 
 
 def _row_text(entry):
@@ -167,7 +185,7 @@ def _modern(content: ResumeContent, width):
                 if runs or side:
                     add(Block(runs, indent=when, left=side), 0)
                 if entry.meta:
-                    add(Block([(entry.meta, Style(REGULAR, 10, '#222222'))], indent=when), 0)
+                    add(Block(_meta_runs(entry.meta), indent=when), 0)
                 if section.kind == 'skills':
                     label = Style(REGULAR, 9.5, '#444444')
                     for number, p in enumerate(pairs):

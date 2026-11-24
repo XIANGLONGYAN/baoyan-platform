@@ -158,14 +158,17 @@ def skeleton() -> ResumeContent:
                                    for kind in ('education', 'research', 'projects', 'awards', 'skills')])
 
 
-def sample() -> ResumeContent:
-    """Fictional 【示例】 resume used by the template previews; identical to the approved mockups."""
+def sample(template: str = 'modern') -> ResumeContent:
+    """Fictional 【示例】 resume used by the template previews; identical to the approved mockups.
+
+    The 经典学术 mockup has no line under the name, so its sample leaves `extra_lines` empty.
+    """
     def entry(key, title, subtitle='', start='', end='', meta='', bullets=(), pairs=()):
         return dict(id=key, title=title, subtitle=subtitle, start=start, end=end, meta=meta,
                     bullets=list(bullets), pairs=[dict(label=a, value=b) for a, b in pairs])
     return ResumeContent.model_validate(dict(
         basics=dict(name='林知远', phone='138-0000-0000', email='lin.zhiyuan@example.com',
-                    intent='新闻传播学 学术型硕士', extra_lines=['新闻传播学　本科　2023 级']),
+                    intent='新闻传播学 学术型硕士', extra_lines=[] if template == 'classic' else ['新闻传播学　本科　2023 级']),
         sections=[
             dict(id='education', kind='education', title='教育背景', entries=[
                 entry('edu-1', '【示例】华东某大学', '新闻与传播学院　新闻传播学（本科）', '2023.09', '2027.06',

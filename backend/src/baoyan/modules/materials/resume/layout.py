@@ -68,14 +68,24 @@ class Atom:
     trim: str = ''  # '' | 'left' | 'right': half of a fullwidth mark removed
 
 
-def baseline(leading, size):
-    """Distance from a CSS line-box top to its baseline (half-leading model).
+def line_box(leading, sizes):
+    """(height, baseline from top) of a CSS line box holding inline text of these font sizes.
 
-    Like Chromium, ascent and descent are rounded to whole CSS pixels (0.75 pt) before the
-    half-leading is split, so lines land where the browser-made mockups put them.
+    Chromium model, measured on the mockups: ascent and descent round to whole CSS pixels, the
+    half-leading is floored to a whole pixel, and a larger inline font grows the line box.
     """
-    ascent, descent = round(ASCENT * size / 0.75) * 0.75, round(DESCENT * size / 0.75) * 0.75
-    return (leading - ascent - descent) / 2 + ascent
+    total = leading / PX
+    above = below = 0
+    for size in sizes:
+        pixels = size / PX
+        ascent, descent = math.floor(ASCENT * pixels + 0.5), math.floor(DESCENT * pixels + 0.5)
+        top = ascent + math.floor((total - ascent - descent) / 2)
+        above, below = max(above, top), max(below, total - top)
+    return (above + below) * PX, above * PX
+
+
+def baseline(leading, size):
+    return line_box(leading, (size,))[1]
 
 
 @lru_cache(maxsize=65536)
@@ -226,7 +236,7 @@ class Side:
 
 
 class Block(Flowable):
-    """Lines of runs with one leading; splits between lines across pages."""
+    """Lines of runs with one line-height; splits between lines across pages."""
 
     def __init__(self, runs, *, size=10, leading=16.5, indent=0, align='left', dot=None, left=None, right=None,
                  space_before=0, keep_with_next=False, lines=None):
@@ -235,7 +245,7 @@ class Block(Flowable):
         self.dot, self.left, self.right = dot, left, right
         self.spaceBefore, self.keepWithNext = space_before, keep_with_next
         self._fixed = lines
-        self.lines, self.side_lines, self.width, self.height = [], [], 0, 0
+        self.lines, self.side_lines, self.boxes, self.width, self.height = [], [], [], 0, 0
 
     def _text_width(self, available):
         width = available - self.indent
@@ -248,13 +258,20 @@ class Block(Flowable):
         self.text_width = self._text_width(available_width)
         self.lines = self._fixed if self._fixed is not None else break_lines(self.runs, self.text_width)
         self.side_lines = break_lines(self.left.runs, self.left.width - self.left.gap) if self.left else []
-        count = max(len(self.lines), len(self.side_lines), 1 if (self.left or self.right) else 0)
-        self.height = count * self.leading
+        self.boxes = [line_box(self.leading, {self.size} | {a.style.size for a in line if a.kind != 'gap'})
+                      for line in self.lines]
+        if not self.boxes and (self.left or self.right):
+            self.boxes = [line_box(self.leading, (self.size,))]
+        side = len(self.side_lines) * line_box(self.leading, (self.left.size,))[0] if self.left else 0
+        self.height = max(sum(height for height, _ in self.boxes), side)
         return self.width, self.height
 
     def split(self, available_width, available_height):
         self.wrap(available_width, available_height)
-        count = int((available_height + 1e-6) // self.leading)
+        count, used = 0, 0.0
+        while count < len(self.boxes) and used + self.boxes[count][0] <= available_height + 1e-6:
+            used += self.boxes[count][0]
+            count += 1
         if count <= 0 or count >= len(self.lines) or len(self.side_lines) > 1:
             return []
         common = dict(size=self.size, leading=self.leading, indent=self.indent, align=self.align)
@@ -264,20 +281,24 @@ class Block(Flowable):
         return [head, tail]
 
     def draw(self):
-        canvas, offset = self.canv, baseline(self.leading, self.size)
-        for number, line in enumerate(self.lines):
+        canvas, top = self.canv, self.height
+        first = self.boxes[0][1] if self.boxes else 0
+        for line, (height, offset) in zip(self.lines, self.boxes):
             x = self.indent
             visible = line_width(line) - (line[-1].style.space if line else 0)
             if self.align == 'center':
                 x += (self.text_width - visible) / 2
             elif self.align == 'right':
                 x += self.text_width - visible
-            draw_line(canvas, line, x, self.height - number * self.leading - offset)
+            draw_line(canvas, line, x, top - offset)
+            top -= height
         if self.right:
             line = atoms(self.right.runs)
-            draw_line(canvas, line, self.width - line_width(line), self.height - offset)
-        for number, line in enumerate(self.side_lines):
-            draw_line(canvas, line, 0, self.height - number * self.leading - baseline(self.leading, self.left.size))
+            draw_line(canvas, line, self.width - line_width(line), self.height - first)
+        if self.left:
+            height, offset = line_box(self.leading, (self.left.size,))
+            for number, line in enumerate(self.side_lines):
+                draw_line(canvas, line, 0, self.height - number * height - offset)
         if self.dot:
             radius = self.dot.size / 2
             canvas.setFillColor(HexColor(self.dot.color))
