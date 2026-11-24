@@ -11,12 +11,12 @@ from fastapi.testclient import TestClient
 import pytest
 
 from baoyan.modules.xiaohongshu.worker import execute_task
-from test_web import COLLECT, HEADERS, ORIGIN, signup, web
+from test_web import COLLECT, HEADERS, ORIGIN, PASSWORD, signup, web
 
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux deployment")
 FAKE = '''
-import base64, os, sys
+import base64, os, sys, time
 from pathlib import Path
 import uvicorn
 from mcp.server.mcpserver import MCPServer
@@ -25,6 +25,11 @@ server = MCPServer("personal-collector-test")
 cookie = Path(os.environ["COOKIES_PATH"])
 @server.tool()
 def check_login_status() -> str:
+    if Path("hold-probe").exists():
+        Path("probe-started").touch()
+        deadline = time.monotonic() + 8
+        while Path("hold-probe").exists() and time.monotonic() < deadline:
+            time.sleep(.02)
     return "✅ 已登录" if cookie.exists() else "❌ 未登录"
 @server.tool()
 def search_feeds(keyword: str, filters: dict) -> CallToolResult:
@@ -102,7 +107,31 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
             other_path = submit(other)
             other_qr = other.post(other_path + "/demo-login-qr", headers=HEADERS)
             assert other_qr.json()["image"] != responses[0].json()["image"]
-            assert (state(other_id) / "qr-count").read_text() == "Q"
+            second = state(other_id)
+            assert (second / "qr-count").read_text() == "Q"
+            # Complete an in-flight probe only after revoking this real Web session.
+            (second / "cookies.json").write_text("synthetic")
+            hold = second / "hold-probe"
+            hold.touch()
+            with ThreadPoolExecutor(1) as pool:
+                pending = pool.submit(other.post, other_path + "/retry-login", headers=HEADERS)
+                try:
+                    for _ in range(150):
+                        if (second / "probe-started").exists():
+                            break
+                        time.sleep(.02)
+                    assert (second / "probe-started").exists()
+                    assert other.post("/web-api/auth/logout", headers=HEADERS).status_code == 204
+                finally:
+                    hold.unlink()
+                assert pending.result().status_code == 401
+            assert not queued and not (second / "confirmed-login").exists()
+            assert other.post("/web-api/auth/login", headers=HEADERS, data={
+                "username": "personal-second@example.com", "password": PASSWORD
+            }).status_code == 204
+            assert other.post(other_path + "/demo-login-qr", headers=HEADERS).json() == other_qr.json()
+            assert (second / "qr-count").read_text() == "Q"
+            (second / "cookies.json").unlink()
         with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12346)) as third:
             signup(third, directory, "personal-capacity@example.com")
             full = third.get(submit(third), headers=HEADERS).json()
@@ -112,8 +141,9 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         (first / "cookies.json").write_text("synthetic")
         resumed = client.post(path + "/retry-login", headers=HEADERS)
         assert resumed.status_code == 202
-        assert path.endswith(queued[0])
+        assert path.endswith(queued[0]) and not (first / "confirmed-login").exists()
         execute_task(queued.pop(), store)
+        assert (first / "confirmed-login").exists()
         assert client.get(path, headers=HEADERS).json()["status"] == "succeeded"
         assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
         service.terminate()

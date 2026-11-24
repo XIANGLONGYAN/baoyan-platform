@@ -404,6 +404,10 @@ class TaskStore:
             used = bool(row and row["retry_used"])
             return task, bool(task and self._waiting_for_login(task, used)), used
 
+    def is_login_retry(self, task_id):
+        with self._connection() as conn:
+            return conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone() is not None
+
     def retry_after_login(
         self, task_id: str, owner_id: str, *, max_active_per_owner=None, max_active_total=None
     ) -> tuple[TaskRecord | None, bool]:

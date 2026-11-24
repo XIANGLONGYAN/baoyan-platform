@@ -88,6 +88,9 @@ class Pool:
             owner = request["owner"]
             if not isinstance(owner, str) or not 1 <= len(owner) <= 128:
                 return
+            action = request.get("action")
+            if action not in {"lease", "recovered_lease", "qr"}:
+                return
             item = self.acquire(owner)
             if item:
                 async with asyncio.timeout(8):
@@ -101,14 +104,13 @@ class Pool:
                         break
                     else:
                         return
-                if request.get("action") == "qr":
+                if action == "qr":
                     binding = await item.get_qr()
-                elif request.get("action") == "confirm_login":
-                    async with item.qr_lock:
-                        item.qr = {}
-                        (item.state / "confirmed-login").touch(mode=0o600, exist_ok=True)
-                    binding = {}
                 else:
+                    if action == "recovered_lease":
+                        async with item.qr_lock:
+                            item.qr = {}
+                            (item.state / "confirmed-login").touch(mode=0o600, exist_ok=True)
                     binding = {"port": item.port, "token": item.token,
                                "prior_login": (item.state / "confirmed-login").exists()}
             else:

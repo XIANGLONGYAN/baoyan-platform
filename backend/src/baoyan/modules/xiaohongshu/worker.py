@@ -86,7 +86,9 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
             engine = partial(run_evidence_task, owner=record.owner_id)
         else:
             from .research.engine import run_research
-            engine = partial(run_research, connector_factory=partial(owner_client, record.owner_id))
+            # Only the worker claiming a committed recovery can update personal login state.
+            connector = partial(owner_client, record.owner_id, recovered=store.is_login_retry(task_id))
+            engine = partial(run_research, connector_factory=connector)
     await _execute(record, store, engine)
 
 

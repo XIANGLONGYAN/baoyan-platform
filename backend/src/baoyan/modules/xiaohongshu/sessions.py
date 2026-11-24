@@ -33,12 +33,12 @@ async def session_request(owner, action):
 
 
 @asynccontextmanager
-async def owner_client(owner):
+async def owner_client(owner, *, recovered=False):
     if not personal_sessions():
         async with XiaohongshuClient.from_env() as client:
             yield client
         return
-    async with session_request(owner, "lease") as binding:
+    async with session_request(owner, "recovered_lease" if recovered else "lease") as binding:
         connector = XiaohongshuClient(f"http://127.0.0.1:{binding['port']}/mcp",
                                       token=binding["token"], corroborate_logout=binding["prior_login"])
         async with connector as client:

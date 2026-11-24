@@ -244,15 +244,8 @@ def create_router(
                     "message": "暂时无法确认登录状态，请稍后再检查。"})
             raise HTTPException(409, detail={"code": "LOGIN_NOT_READY",
                 "message": "采集账号尚未恢复登录。请稍后再确认。"})
-        recent_qr = None
-        if personal_sessions():
-            try:
-                async with session_request(owner, "confirm_login"):
-                    pass
-            except ConnectorError:
-                raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
-                    "message": "个人采集器暂时不可用，请稍后再确认。"}) from None
         def commit():
+            nonlocal recent_qr
             with commit_guard(request, owner) if commit_guard else nullcontext():
                 try:
                     updated, started = store.retry_after_login(
@@ -267,6 +260,7 @@ def create_router(
                 if started:
                     try:
                         enqueue(updated.id)
+                        recent_qr = None
                     except Exception:
                         store.rollback_login_retry(updated.id)
                         raise HTTPException(503, detail={"code": "QUEUE_UNAVAILABLE",
