@@ -5,7 +5,7 @@ import json
 import re
 import sqlite3
 import time
-from urllib.parse import urldefrag, urlsplit
+from urllib.parse import unquote_plus, urldefrag, urlsplit
 
 from pydantic import BaseModel
 from baoyan.modules.message_sources.wechat_search import article_key
@@ -39,6 +39,12 @@ def database(path):
 
 def identity(platform, url):
     clean = urldefrag(url).url
+    if platform == 'official':
+        parsed = urlsplit(clean)
+        # Preserve content parameters verbatim, including duplicates, order and encoding.
+        query = '&'.join(field for field in parsed.query.split('&')
+                         if not unquote_plus(field.partition('=')[0]).startswith('utm_'))
+        return platform, parsed._replace(query=query).geturl()
     if platform == 'wechat' and re.fullmatch(r'/s(?:/[a-zA-Z0-9_-]+)?',urlsplit(clean).path):
         return (platform, article_key(clean))
     return (platform, clean)

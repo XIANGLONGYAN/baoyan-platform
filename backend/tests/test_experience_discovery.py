@@ -23,10 +23,12 @@ def test_discovery_preferences_feedback_mixed_and_folder_scope(tmp_path, monkeyp
             {"title": "示例大学申请背景", "url": BACKGROUND, "excerpt": "示例大学夏令营绩点排名。", "read_status": "readable"},
         ]
 
+    official_urls = [OFFICIAL]
+
     async def official(owner, query):
         calls.append(("official", owner, query))
-        return [{"title": "示例大学夏令营通知", "url": OFFICIAL,
-                 "excerpt": "示例大学已公布夏令营申请条件。", "read_status": "readable"}]
+        return [{"title": "示例大学夏令营通知", "url": url,
+                 "excerpt": "示例大学已公布夏令营申请条件。", "read_status": "readable"} for url in official_urls]
 
     async def wechat(query):
         calls.append(("wechat", query))
@@ -82,6 +84,20 @@ def test_discovery_preferences_feedback_mixed_and_folder_scope(tmp_path, monkeyp
         mixed = find(query="示例大学夏令营通知和往届面试经验")
         assert {item["category"] for item in mixed} == {"official_notice", "experience"}
         assert {item["url"] for item in mixed} == {OFFICIAL, INTERVIEW}
+
+        # Both a plain saved URL and a tracked saved URL must exclude their aliases.
+        library.capture("first", link_data(LinkInput(url=OFFICIAL, title="官方通知")))
+        library.capture("first", link_data(LinkInput(url=OFFICIAL + "?id=42&utm_medium=email", title="第二篇通知")))
+        official_urls[:] = [OFFICIAL + "?utm_source=search#notice", OFFICIAL + "?id=42",
+                            OFFICIAL + "?utm_campaign=summer&id=43"]
+        query = {"query": "示例大学夏令营通知和往届面试经验", "sources": ["official"]}
+        for user, exclude, expected in [("first", True, official_urls[2:]),
+                                        ("second", True, official_urls), ("first", False, official_urls)]:
+            result = send("POST", "/topic-source", user, json={**query, "exclude_saved": exclude})
+            assert result.is_success, result.text
+            assert [s["url"] for s in result.json()["blocks"][0]["sources"]] == expected
+        mixed = find(query=query["query"])
+        assert {item["url"] for item in mixed} == {official_urls[2], INTERVIEW}
 
     assert not (tmp_path / "information-follows.sqlite3").exists()
 
