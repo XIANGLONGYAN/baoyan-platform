@@ -47,13 +47,23 @@ def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
     assert row['title'] == news.title and row['found'] > 1700000000 and 'published' not in row
     with store.database() as db:
         assert db.execute('SELECT source_key FROM wechat_inbox').fetchone()[0]==json.dumps(news.source_key())
+        db.execute('CREATE TABLE personal_wechat_articles(owner TEXT,source_key TEXT,is_read INTEGER)')
+        owner = db.execute('SELECT owner FROM wechat_inbox').fetchone()[0]
+        for person in (owner,'bob'):
+            db.execute('INSERT INTO personal_wechat_articles VALUES(?,?,0)',(person,json.dumps(news.source_key())))
     assert client.post(api+'/wechat-inbox/'+str(row['id'])+'/read',headers=HEADERS).status_code==204
+    with store.database() as db:
+        assert [tuple(r) for r in db.execute('SELECT owner,is_read FROM personal_wechat_articles ORDER BY is_read DESC')]==[(owner,1),('bob',0)]
     assert tick([news])[0]['is_read'] and client.get(api+'/wechat-inbox?unread=true',headers=HEADERS).json()==[]
+    already_read = article('seen-in-account','07')
+    with store.database() as db:
+        db.execute('INSERT INTO personal_wechat_articles VALUES(?,?,1)',(owner,json.dumps(already_read.source_key())))
+    assert all(item['is_read'] for item in tick([already_read,news]))
     client.patch(api+'/follows/'+store_id,headers=HEADERS,json={'enabled':False})
     tick([article('skipped','03')])
     client.delete(api+'/follows/'+store_id,headers=HEADERS)
     tick([article('removed','04')])
-    assert len(calls)==5
+    assert len(calls)==6
     signup(client,account_dir,'second@example.com')
     assert client.get(api+'/wechat-inbox',headers=HEADERS).json()==[]
     assert client.post(api+'/wechat-inbox/'+str(row['id'])+'/read',headers=HEADERS).status_code==404
@@ -70,7 +80,15 @@ def test_previous_verified_publisher_baseline_can_supply_delivery_cursor(tmp_pat
         db.execute('INSERT INTO wechat_baselines VALUES(?,?)',(identifier,old[0]))
         db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,*old,1))
         db.execute('UPDATE follows SET enabled=1,due=NULL,last_checked=1 WHERE id=?',(identifier,))
-    claim = store.claim(now=86401)
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["selected01"]')
+    assert not store.list(owner)[0]['enabled']
+    assert store.claim(now=2**32) is None
+    with store.database() as db:
+        db.execute('UPDATE follows SET due=0 WHERE id=?',(identifier,))
+    assert store.claim(now=2**32) is None
+    assert not store.toggle('bob',identifier,True)
+    assert store.toggle(owner,identifier,True)
+    claim = store.claim(now=2**32)
     assert claim and claim['id'] == identifier
     store.finish(claim,[old,news],None,now=5)
     store.finish(claim,[old,news],None,now=6)

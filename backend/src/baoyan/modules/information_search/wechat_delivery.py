@@ -23,7 +23,7 @@ class WechatInboxItem(BaseModel):
     is_read: bool
 
 
-def init(db, interval_seconds):
+def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox(
         id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
         label TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,excerpt TEXT NOT NULL,
@@ -31,15 +31,17 @@ def init(db, interval_seconds):
     db.execute("""CREATE TABLE IF NOT EXISTS wechat_delivery_cursors(
         follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
 
-    # Resume only opt-ins parked after a successful one-time publisher baseline.
-    parked = """SELECT id,last_checked FROM follows WHERE enabled=1 AND platform='wechat'
-                AND target LIKE 'biz:%' AND due IS NULL"""
-    for row in db.execute(parked).fetchall():
-        if has_prior_baseline(db, row['id']):
-            db.execute('UPDATE follows SET due=COALESCE(last_checked,0)+? WHERE id=? AND enabled=1 AND due IS NULL',
-                       (interval_seconds, row['id']))
-    if db.in_transaction:
-        db.commit()
+    db.execute("""CREATE TABLE IF NOT EXISTS wechat_delivery_permissions(
+        follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, owner TEXT NOT NULL)""")
+
+
+def has_permission(db, owner, identifier):
+    return bool(db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE owner=? AND follow_id=?',
+                           (owner, identifier)).fetchone())
+
+
+def personal_articles_exist(db):
+    return bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='personal_wechat_articles'").fetchone())
 
 
 def publisher_bucket(target, criteria):
@@ -106,6 +108,8 @@ def normalize_key(db, follow, key, url):
 
 def record(db, follow, evidence, error, now):
     identifier = follow['id']
+    if follow['target'].startswith('biz:') and not has_permission(db, follow['owner'], identifier):
+        return
     ready = db.execute('SELECT 1 FROM wechat_delivery_cursors WHERE follow_id=?', (identifier,)).fetchone()
     if not ready:
         ready = has_prior_baseline(db, identifier)
@@ -118,6 +122,10 @@ def record(db, follow, evidence, error, now):
                 SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (
                     SELECT 1 FROM follow_evidence WHERE follow_id=? AND source_key=?)""",
                        (follow['owner'],key,follow['label'],title,url,excerpt,now,identifier,key))
+            if personal_articles_exist(db):
+                db.execute("""UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0
+                    AND EXISTS(SELECT 1 FROM personal_wechat_articles WHERE owner=? AND source_key=? AND is_read=1)""",
+                           (follow['owner'],key,follow['owner'],key))
 
 
 def create_router(store, owner_dependency):
@@ -144,4 +152,7 @@ def create_router(store, owner_dependency):
         with store.database() as db:
             if not db.execute('UPDATE wechat_inbox SET is_read=1 WHERE id=? AND owner=?', (identifier,owner)).rowcount:
                 raise HTTPException(404, detail={'code':'FOLLOW_NOT_FOUND'})
+            if personal_articles_exist(db):
+                db.execute("""UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND source_key=(
+                    SELECT source_key FROM wechat_inbox WHERE id=? AND owner=?)""",(owner,identifier,owner))
     return router

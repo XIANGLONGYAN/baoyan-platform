@@ -15,6 +15,8 @@ INTERVAL_SECONDS = 24 * 60 * 60
 BUSY_RETRY_SECONDS = 5 * 60
 LEASE_SECONDS = 120
 MAX_FOLLOWS = 5
+DELIVERY_SCOPE = """(platform<>'wechat' OR target NOT LIKE 'biz:%' OR EXISTS(
+    SELECT 1 FROM wechat_delivery_permissions p WHERE p.follow_id=follows.id AND p.owner=follows.owner))"""
 
 
 class UpdatesUnavailable(Exception):
@@ -46,7 +48,7 @@ class Store:
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
-            wechat_delivery.init(db, INTERVAL_SECONDS)
+            wechat_delivery.init(db)
             yield db
 
     def list(self, owner):
@@ -54,7 +56,8 @@ class Store:
             follows = db.execute("""SELECT id,platform,target,criteria,label,enabled,due,last_checked,error
                 FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, updates_available=wechat_delivery.can_enable(row), evidence=[dict(item) for item in db.execute(
+                dict(row, enabled=bool(row['enabled']) and (not row['target'].startswith('biz:') or
+                    wechat_delivery.has_permission(db,owner,row['id'])), updates_available=wechat_delivery.can_enable(row), evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
@@ -84,7 +87,14 @@ class Store:
                 return False
             if enabled and not wechat_delivery.can_enable(found):
                 raise UpdatesUnavailable
-            if bool(found['enabled']) != enabled:
+            publisher = found['platform'] == 'wechat' and found['target'].startswith('biz:')
+            consent_changed = publisher and enabled != wechat_delivery.has_permission(db,owner,identifier)
+            if publisher:
+                if enabled:
+                    db.execute('INSERT OR IGNORE INTO wechat_delivery_permissions VALUES(?,?)',(identifier,owner))
+                else:
+                    db.execute('DELETE FROM wechat_delivery_permissions WHERE follow_id=? AND owner=?',(identifier,owner))
+            if bool(found['enabled']) != enabled or consent_changed:
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                     error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
                            (enabled, int(time.time()) if enabled else None, enabled, owner, identifier))
@@ -97,7 +107,8 @@ class Store:
     def claim(self, *, now):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute("""SELECT * FROM follows WHERE enabled=1 AND due<=?
+            row = db.execute(f"""SELECT * FROM follows WHERE enabled=1 AND due<=?
+                AND {DELIVERY_SCOPE}
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
             if row is None:
                 return None
@@ -109,11 +120,15 @@ class Store:
     def finish(self, follow, evidence, error, *, now, pause=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            changed = db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
-                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?""",
+            changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
+                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?
+                AND {DELIVERY_SCOPE}""",
                                  (not pause, None if pause else now + INTERVAL_SECONDS, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
             if changed:
+                if pause:
+                    db.execute('DELETE FROM wechat_delivery_permissions WHERE owner=? AND follow_id=?',
+                               (follow['owner'],follow['id']))
                 if follow['platform'] == 'wechat':
                     wechat_delivery.record(db, follow, evidence, error, now)
                 db.executemany("""INSERT OR IGNORE INTO follow_evidence
@@ -122,6 +137,7 @@ class Store:
 
     def defer_busy(self, follow, *, now):
         with self.database() as db:
-            db.execute("""UPDATE follows SET due=?,lease_token=NULL,lease_until=NULL,error='FOLLOW_SOURCE_BUSY'
-                WHERE id=? AND enabled=1 AND lease_token=?""",
+            db.execute(f"""UPDATE follows SET due=?,lease_token=NULL,lease_until=NULL,error='FOLLOW_SOURCE_BUSY'
+                WHERE id=? AND enabled=1 AND lease_token=?
+                AND {DELIVERY_SCOPE}""",
                        (now + BUSY_RETRY_SECONDS, follow['id'], follow['lease_token']))

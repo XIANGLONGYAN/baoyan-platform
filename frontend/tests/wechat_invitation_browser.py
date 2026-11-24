@@ -163,8 +163,8 @@ def verify(browser, width, origin, primary, other, gate):
         assert follows[0]["label"]==PUBLISHER and not follows[0]["enabled"] and follows[0]["updates_available"]
         assert subscriptions(other)==([],[])
         expect(follow.get_by_text("微信公众号 · 未启用")).to_be_visible()
-        follow.get_by_role("button", name="启用", exact=True).click()
-        follow.get_by_role("button", name="暂停", exact=True).click()
+        follow.get_by_role("button", name="启用持续更新", exact=True).click()
+        follow.get_by_role("button", name="暂停持续更新", exact=True).click()
         page.once("dialog", lambda dialog: dialog.accept())
         follow.get_by_role("button", name="移除").click()
         expect(follow.get_by_role("heading", name=PUBLISHER)).to_have_count(0)
