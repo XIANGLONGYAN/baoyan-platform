@@ -19,13 +19,15 @@ def verify(browser, width):
     personal_session = False
     logged = False
     issued = []
+    status_calls = []
+    probe_failure = None
     group_state = 'active'
     subscribed = True
     null_qr = False
     identity_requests = []
 
     def serve(route):
-        nonlocal group_state, subscribed, logged
+        nonlocal group_state, subscribed, logged, probe_failure
         url = urlsplit(route.request.url)
         path = url.path.removeprefix('/web-api')
         if not url.path.startswith('/web-api/'):
@@ -52,15 +54,22 @@ def verify(browser, width):
             return route.fulfill(status=404,json={})
         elif path == '/xhs/connection/status':
             assert route.request.method == 'POST'
+            status_calls.append(owner)
             if not personal_session:
                 return route.fulfill(status=503,json={'detail':{'code':'PERSONAL_SESSIONS_UNAVAILABLE'}})
+            if probe_failure:
+                status, code = probe_failure
+                probe_failure = None
+                return route.fulfill(status=status, headers={'Retry-After':'8'} if status == 429 else {},
+                                     json={'detail':{'code':code}})
             data = {'status':'logged_in' if logged else ('unknown' if null_qr else 'not_logged_in')}
         elif path == '/xhs/connection/qr':
             assert route.request.method == 'POST'
             if null_qr:
                 logged=True
                 return route.fulfill(json=dict(qr_id=None,image=None,expires_at=None))
-            assert url.query == ('replace_qr=qr1' if issued else '')
+            if url.query:
+                assert url.query == 'replace_qr=qr' + str(len(issued))
             issued.append(url.query)
             data = dict(qr_id='qr'+str(len(issued)),image=PNG,expires_at=4102444800)
         elif path.endswith('/xhs/capabilities'):
@@ -123,10 +132,20 @@ def verify(browser, width):
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
         dialog.get_by_role('button',name='更换二维码').click()
         page.wait_for_function("document.querySelector('img.platform-qr') !== null")
+        probe_failure, message = ((429, 'LOGIN_PROBE_BUSY'), '登录检查过于频繁，稍后再试。') if width == 1440 else (
+            (503, 'LOGIN_CHECK_UNAVAILABLE'), '暂时无法确认本人登录状态。')
+        expect(dialog.get_by_text(message)).to_be_visible(timeout=6000)
+        expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
+        limited_count=len(status_calls)
+        page.wait_for_timeout(3500)
+        assert len(status_calls)==limited_count
         logged=True
-        dialog.get_by_role('button',name='已扫码，确认登录').click()
-        expect(dialog.get_by_text('本人已登录')).to_be_visible()
-        assert len(issued)==2
+        expect(dialog.get_by_text('本人已登录')).to_be_visible(timeout=10000)
+        expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
+        assert issued==['','replace_qr=qr1']
+        confirmed_count=len(status_calls)
+        page.wait_for_timeout(3500)
+        assert len(status_calls)==confirmed_count
         owner='b'
         logged=False
         page.evaluate("window.dispatchEvent(new Event('focus'))")
@@ -142,6 +161,17 @@ def verify(browser, width):
         expect(dialog.get_by_text('本人登录状态待确认')).to_be_visible()
         dialog.get_by_role('button',name='获取小红书二维码').click()
         expect(dialog.get_by_text('本人已登录')).to_be_visible()
+        null_qr=False
+        logged=False
+        dialog.get_by_role('button',name='刷新登录状态').click()
+        expect(dialog.get_by_text('本人未登录')).to_be_visible()
+        dialog.get_by_role('button',name='获取小红书二维码').click()
+        expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
+        dialog.get_by_role('button',name='关闭',exact=True).click()
+        closed_count=len(status_calls)
+        page.wait_for_timeout(3500)
+        assert len(status_calls)==closed_count
+        assert issued==['','replace_qr=qr1','']
         assert not identity_requests
     finally:
         context.close()
