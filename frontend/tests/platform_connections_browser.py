@@ -74,8 +74,10 @@ def verify(browser, width):
             data = dict(qr_id='qr'+str(len(issued)),image=PNG,expires_at=4102444800)
         elif path.endswith('/xhs/capabilities'):
             data = dict(collection_enabled=True, model_configured=True)
+        elif path == '/notices/following/feed':
+            data = dict(items=[],unread=0)
         else:
-            data = []
+            return route.fulfill(status=404,json={})
         route.fulfill(json=data)
 
     try:
