@@ -36,7 +36,7 @@ const featureGroups = [
       },
       {
         path: "/materials",
-        title: "材料",
+        title: "申请材料",
         description: "保存文件，起草、编辑和导出材料。",
         icon: Files,
         help: "上传原文件或新建材料。智能起草会使用你的个人资料，核对后再保存和导出。",
@@ -158,7 +158,7 @@ export const featureSections = [
   [
     { path: "/application-profile", title: "入门问卷" },
     { path: "/profile", title: "个人资料" },
-    { path: "/materials", title: "材料" },
+    { path: "/materials", title: "申请材料" },
   ],
   [
     { path: "/mentor-discovery", title: "发现导师" },
