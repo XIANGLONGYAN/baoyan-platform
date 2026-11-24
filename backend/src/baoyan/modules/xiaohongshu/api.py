@@ -94,6 +94,8 @@ def create_router(
 ) -> APIRouter:
     """Share business routes while each application supplies its own identity boundary."""
     router = APIRouter(prefix=prefix)
+    qr_lock = asyncio.Lock()
+    recent_qr: tuple[tuple[str, str | None], LoginDemoQr] | None = None
 
     @router.get("/capabilities", response_model=WorkspaceCapabilities, tags=["service"])
     def capabilities(_owner: Annotated[str, Depends(operator)]):
@@ -156,10 +158,10 @@ def create_router(
 
     @router.get("/tasks/{task_id}", response_model=TaskRecord, tags=["tasks"])
     def status(task_id: str, request: Request, owner: Annotated[str, Depends(operator)]):
-        record = store.get(task_id, owner)
+        record, eligible, _ = store.login_retry_state(task_id, owner)
         if record is None:
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
-        can_retry = collection_enabled and store.login_retry_eligible(task_id, owner)
+        can_retry = collection_enabled and eligible
         return record.model_copy(update={
             "login_retry_available": can_retry,
             "login_demo_qr_available": bool(can_retry and record.error and record.error.code == "LOGIN_REQUIRED"
@@ -169,32 +171,41 @@ def create_router(
     @router.post("/tasks/{task_id}/demo-login-qr", response_model=LoginDemoQr, tags=["tasks"])
     async def demo_login_qr(task_id: str, request: Request, response: Response,
                             owner: Annotated[str, Depends(operator)]):
+        nonlocal recent_qr
         response.headers["Cache-Control"] = "no-store"
         if not collection_enabled or not _demo_qr_allowed(owner, request):
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
-        record = await run_in_threadpool(store.get, task_id, owner)
-        if (record is None or not record.error or record.error.code != "LOGIN_REQUIRED"
-                or not await run_in_threadpool(store.login_retry_eligible, task_id, owner)):
-            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
-        try:
-            async with asyncio.timeout(25):
-                async with XiaohongshuClient.from_env() as client:
-                    image = await client.login_qr_image()
-        except (ConnectorError, TimeoutError, OSError, ValueError):
-            raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
-                "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
-        if image is None:
-            return LoginDemoQr()
-        return LoginDemoQr(image=base64.b64encode(image).decode("ascii"), expires_at=int(time.time()) + 230)
+        async with qr_lock:
+            record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
+            if not eligible or not record.error or record.error.code != "LOGIN_REQUIRED":
+                raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+            key = (owner, os.environ.get("XHS_RECOVERY_DEMO_MCP_URL"))
+            # The isolated collector allows only one live scan, including across tasks.
+            if recent_qr is not None and recent_qr[0] == key and recent_qr[1].expires_at > time.time():
+                return recent_qr[1]
+            recent_qr = None
+            try:
+                async with asyncio.timeout(25):
+                    async with XiaohongshuClient.from_env() as client:
+                        image = await client.login_qr_image()
+            except (ConnectorError, TimeoutError, OSError, ValueError):
+                raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
+                    "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
+            if image is None:
+                return LoginDemoQr()
+            qr = LoginDemoQr(image=base64.b64encode(image).decode("ascii"), expires_at=int(time.time()) + 230)
+            recent_qr = (key, qr)
+            return qr
 
     @router.post("/tasks/{task_id}/retry-login", response_model=TaskRecord, status_code=202, tags=["tasks"])
     async def retry_login(task_id: str, owner: Annotated[str, Depends(operator)]):
-        record = await run_in_threadpool(store.get, task_id, owner)
+        nonlocal recent_qr
+        record, eligible, used = await run_in_threadpool(store.login_retry_state, task_id, owner)
         if record is None:
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
-        if await run_in_threadpool(store.used_login_retry, task_id):
+        if used:
             return record
-        if not collection_enabled or not await run_in_threadpool(store.login_retry_eligible, task_id, owner):
+        if not collection_enabled or not eligible:
             raise HTTPException(409, detail={"code": "LOGIN_RETRY_NOT_AVAILABLE",
                 "message": "此任务当前无法在登录恢复后重试。"})
         try:
@@ -205,8 +216,12 @@ def create_router(
             raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
                 "message": "暂时无法检查采集账号的登录状态。"}) from None
         if login["status"] != "logged_in":
+            current, _, used = await run_in_threadpool(store.login_retry_state, task_id, owner)
+            if used:
+                return current
             raise HTTPException(409, detail={"code": "LOGIN_NOT_READY",
                 "message": "采集账号尚未恢复登录。请稍后再确认。"})
+        recent_qr = None
         try:
             updated, started = await run_in_threadpool(
                 store.retry_after_login, task_id, owner,
@@ -224,7 +239,7 @@ def create_router(
                 await run_in_threadpool(store.rollback_login_retry, updated.id)
                 raise HTTPException(503, detail={"code": "QUEUE_UNAVAILABLE",
                     "message": "任务未能加入执行队列，请稍后重试。"}) from None
-        return updated
+        return await run_in_threadpool(store.get, task_id, owner)
 
     @router.post("/tasks/{task_id}/cancel", response_model=TaskRecord, tags=["tasks"])
     def cancel(task_id: str, owner: Annotated[str, Depends(operator)]):

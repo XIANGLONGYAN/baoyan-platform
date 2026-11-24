@@ -359,29 +359,33 @@ class TaskStore:
             return self._get(conn, task_id)
 
     @staticmethod
-    def _waiting_for_login(conn, task):
+    def _waiting_for_login(task, retry_used):
         return (
             task.status in {"failed", "partial"}
             and not task.cancel_requested
             and task.error is not None and task.error.code in LOGIN_ISSUES
-            and conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task.id,)).fetchone() is None
+            and not retry_used
         )
 
-    def login_retry_eligible(self, task_id: str, owner_id: str) -> bool:
+    def login_retry_state(self, task_id: str, owner_id: str) -> tuple[TaskRecord | None, bool, bool]:
         with self._connection() as conn:
-            task = self._public_task(conn, task_id, owner_id)
-            return bool(task and self._waiting_for_login(conn, task))
-
-    def used_login_retry(self, task_id: str) -> bool:
-        with self._connection() as conn:
-            return conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone() is not None
+            row = conn.execute(
+                """SELECT t.*, EXISTS(SELECT 1 FROM research_login_retries r WHERE r.task_id=t.id) AS retry_used
+                   FROM research_tasks t WHERE t.id=? AND t.owner_id=?
+                   AND t.id NOT IN (SELECT task_id FROM research_evidence_tasks)""",
+                (task_id, owner_id),
+            ).fetchone()
+            task = self._record(row)
+            used = bool(row and row["retry_used"])
+            return task, bool(task and self._waiting_for_login(task, used)), used
 
     def retry_after_login(
         self, task_id: str, owner_id: str, *, max_active_per_owner=None, max_active_total=None
     ) -> tuple[TaskRecord | None, bool]:
         with self._connection(write=True) as conn:
             task = self._public_task(conn, task_id, owner_id)
-            if task is None or not self._waiting_for_login(conn, task):
+            used = conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone()
+            if task is None or not self._waiting_for_login(task, used):
                 return task, False
             self._check_capacity(conn, owner_id, max_active_per_owner, max_active_total)
             conn.execute(
@@ -423,7 +427,8 @@ class TaskStore:
             task = self._public_task(conn, task_id, owner_id, include_evidence=include_evidence)
             if task is None or task.cancel_requested:
                 return task
-            waiting_for_login = not include_evidence and self._waiting_for_login(conn, task)
+            used = conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone()
+            waiting_for_login = not include_evidence and self._waiting_for_login(task, used)
             if task.status in TERMINAL_STATUSES and not waiting_for_login:
                 return task
             now = _now()

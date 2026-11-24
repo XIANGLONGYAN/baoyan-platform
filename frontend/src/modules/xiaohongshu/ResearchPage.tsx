@@ -302,7 +302,9 @@ function TaskDetail({ id }: { id: string }) {
   const [sourceQuery, setSourceQuery] = useState('');
   const [readOnly, setReadOnly] = useState(false);
   const updateTask = useCallback((updated: Task) => {
-    queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
+    queryClient.setQueryData<Task>(keys.task(id), current =>
+      current && Date.parse(current.updated_at) > Date.parse(updated.updated_at) ? current : updated);
+    void queryClient.invalidateQueries({ queryKey: keys.tasks });
   }, [queryClient, id]);
   const cancel = useMutation({ mutationFn: () => cancelTask(id), onSuccess: updated => {
     queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });

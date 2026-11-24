@@ -1,11 +1,15 @@
 """Recover a real owner-scoped task without issuing a fresh task ID."""
 
+import asyncio
 import base64
 from concurrent.futures import ThreadPoolExecutor
+from threading import Event, Lock
+from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
 import pytest
 
+from baoyan.modules.xiaohongshu import api
 from baoyan.modules.xiaohongshu.connector.client import XiaohongshuClient
 from baoyan.modules.xiaohongshu.schemas import Issue, ResearchRequest, ResearchResult
 from baoyan.modules.xiaohongshu.store import TaskStore
@@ -73,6 +77,8 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
     client, store, _, _, directory, owner = web
     png = b"\x89PNG\r\n\x1a\nimage"
     calls = []
+    now = 10
+    monkeypatch.setattr(api, "time", SimpleNamespace(time=lambda: now))
 
     class Probe:
         async def __aenter__(self):
@@ -83,7 +89,8 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
 
         async def login_qr_image(self):
             calls.append(True)
-            return png
+            await asyncio.sleep(0.05)
+            return png + bytes([len(calls)])
 
     monkeypatch.setattr(XiaohongshuClient, "from_env", Probe)
     task, _ = store.create(ResearchRequest(mode="collect", keywords=["sample"]), owner["id"])
@@ -102,10 +109,20 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
         signup(other, directory, "second-qr@example.com")
         assert other.post(path, headers=HEADERS).status_code == 404
     assert not calls
-    response = client.post(path, headers=HEADERS)
+    second, _ = store.create(task.request, owner["id"])
+    store.finish(second.id, "failed", ResearchResult(), Issue(code="LOGIN_REQUIRED", message="login problem"))
+    second_path = f"/web-api/xhs/tasks/{second.id}/demo-login-qr"
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        response, other_tab = pool.map(lambda url: client.post(url, headers=HEADERS), [path, second_path])
     assert response.status_code == 200 and response.headers["Cache-Control"] == "no-store"
-    assert base64.b64decode(response.json()["image"]) == png
-    assert response.json()["expires_at"] and calls == [True]
+    assert other_tab.status_code == 200 and other_tab.json() == response.json()
+    assert base64.b64decode(response.json()["image"]) == png + b"\x01"
+    assert response.json()["expires_at"] == 240 and calls == [True]
+    assert client.post(path, headers=HEADERS).json() == response.json()
+    now = 241
+    refreshed = client.post(second_path, headers=HEADERS).json()
+    assert refreshed != response.json() and refreshed["expires_at"] > now
+    assert client.post(path, headers=HEADERS).json() == refreshed and calls == [True, True]
 
 
 def test_restart_and_enqueue_failure_allow_one_successful_retry(tmp_path):
@@ -128,3 +145,44 @@ def test_restart_and_enqueue_failure_allow_one_successful_retry(tmp_path):
         results = list(pool.map(lambda _: reopened.retry_after_login(task.id, "owner"), range(2)))
     assert sum(created for _, created in results) == 1
     assert len(reopened.queued_ids()) == 1 and reopened.queued_ids() == [task.id]
+
+
+def test_concurrent_tabs_do_not_replace_resumed_task_with_stale_failure(web, monkeypatch):
+    client, store, queued, _, _, owner = web
+    earlier_started, release_earlier = Event(), Event()
+    guard = Lock()
+    probe_count = 0
+
+    class Probe:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def check_login(self):
+            nonlocal probe_count
+            with guard:
+                probe_count += 1
+                first = probe_count == 1
+            if first:
+                earlier_started.set()
+                assert await asyncio.to_thread(release_earlier.wait, 5)
+                return {"status": "not_logged_in"}
+            return {"status": "logged_in"}
+
+    monkeypatch.setattr(XiaohongshuClient, "from_env", Probe)
+    task, _ = store.create(ResearchRequest(mode="collect", keywords=["sample"]), owner["id"])
+    store.finish(task.id, "failed", ResearchResult(), Issue(code="LOGIN_REQUIRED", message="old failure"))
+    path = f"/web-api/xhs/tasks/{task.id}/retry-login"
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        earlier = pool.submit(client.post, path, headers=HEADERS)
+        assert earlier_started.wait(5)
+        try:
+            later = client.post(path, headers=HEADERS)
+            assert later.status_code == 202 and later.json()["status"] == "queued"
+        finally:
+            release_earlier.set()
+        replay = earlier.result(timeout=5)
+    assert replay.status_code == 202 and replay.json() == later.json()
+    assert replay.json()["id"] == task.id and queued == [task.id]
