@@ -110,10 +110,10 @@ async def search_queued_xhs(store, enqueue, owner, query):
     return _evidence(await _wait_for_worker(store, enqueue, owner, _submit(store, owner, query)))
 
 
-async def run_link_task(url, _request, *, on_progress):
+async def run_link_task(url, _request, *, owner, on_progress):
     from ..xiaohongshu.library.xhs_link_body import collect_link
 
-    article = await collect_link(url)
+    article = await collect_link(url, owner=owner)
     result = ResearchResult()
     if article:
         title, body = article

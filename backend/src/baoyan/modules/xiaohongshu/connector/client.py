@@ -184,6 +184,15 @@ class XiaohongshuClient:
                 raise ConnectorError("UPSTREAM_TIMEOUT", "小红书页面等待超时，不能据此认定没有相关笔记。")
             if re.search(r"HTTP\s*429|访问过于频繁|请求过于频繁|触发频率限制", text):
                 raise ConnectorError("UPSTREAM_RATE_LIMITED", "小红书提示访问频率限制，已停止本次采集，请稍后再试。")
+            if name == "get_feed_detail":
+                if re.search(r"(?:该笔记已被删除|该内容因违规已被删除|内容不存在|笔记不存在)", text):
+                    raise ConnectorError("NOTE_NOT_FOUND", "平台提示该笔记已删除或不存在。")
+                if re.search(r"(?:私密笔记|仅作者可见|因用户设置，你无法查看|因违规无法查看)", text):
+                    raise ConnectorError("NOTE_NOT_VISIBLE", "平台提示当前账号不能查看此笔记。")
+                if re.search(r"(?:xsec[_ -]?token\s*(?:已)?(?:过期|失效)|分享链接已过期)", text, re.I):
+                    raise ConnectorError("NOTE_SHARE_EXPIRED", "平台提示分享访问参数已过期。")
+                if "笔记不可访问" in text:
+                    raise ConnectorError("NOTE_UNAVAILABLE", "平台暂未提供这篇笔记的正文。")
             raise ConnectorError("UPSTREAM_ERROR", "小红书工具返回错误，请在采集端检查登录、访问限制或服务状态。")
         return result
 
@@ -265,6 +274,11 @@ class XiaohongshuClient:
             return await self.read_note(ReadNoteInput(note_ref=ref))
         finally:
             self._access.pop(ref, None)
+
+    def is_fresh_note_reference(self, note_ref: str, note_id: str, previous_token: str) -> bool:
+        """Check the identity and freshness of a search reference in this client only."""
+        access = self._access.get(note_ref)
+        return bool(access and access.note_id == note_id and access.token != previous_token)
 
     async def read_note_to_comment_end(self, note_ref: str) -> dict:
         """Direct Python entry point; requires the patched upstream reader."""

@@ -83,7 +83,7 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
         if url := store.evidence_link(task_id):
             from ..information_search.xhs_queue import run_link_task
 
-            engine = partial(run_link_task, url)
+            engine = partial(run_link_task, url, owner=record.owner_id)
         elif store.is_evidence_task(task_id):
             from ..information_search.xhs_queue import run_evidence_task
             engine = run_evidence_task

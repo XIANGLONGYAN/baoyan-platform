@@ -1,6 +1,7 @@
 """Read one caller-specified public note through the configured read-only collector."""
 
 import asyncio
+import os
 import re
 from urllib.parse import parse_qs, urljoin, urlsplit
 
@@ -12,22 +13,44 @@ NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "redn
 DEADLINE_SECONDS = 15
 
 
-async def _detail(note_id, token):
+def _owner_has_isolated_collector(owner: str | None) -> bool:
+    endpoint = os.environ.get("XHS_RECOVERY_DEMO_MCP_URL")
+    if not owner or owner != os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID") or not endpoint:
+        return False
+    if endpoint != os.environ.get("XHS_MCP_URL"):
+        return False
+    try:
+        parsed = urlsplit(endpoint)
+        return bool(parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "::1", "localhost"}
+                    and parsed.port is not None and 1024 < parsed.port != 18060)
+    except ValueError:
+        return False
+
+
+async def _detail(note_id, token, *, refresh_expired=False):
     candidate_title = ""
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
             async with XiaohongshuClient.from_env() as client:
+                detail = None
                 if token:
-                    detail = await client.read_shared_note(note_id, token)
-                else:
+                    try:
+                        detail = await client.read_shared_note(note_id, token)
+                    except ConnectorError as error:
+                        if error.code != "NOTE_SHARE_EXPIRED" or not refresh_expired:
+                            raise
+                        if (await client.check_login())["status"] != "logged_in":
+                            return None
+                if detail is None:
                     results = await client.search(SearchInput(keyword=note_id, limit=8))
                     card = next((row for row in results["notes"] if row["note_id"] == note_id), None)
                     if not card:
                         return None
                     candidate_title = card["title"].strip()
-                    if not card.get("note_ref"):
+                    ref = card.get("note_ref")
+                    if not ref or (token and not client.is_fresh_note_reference(ref, note_id, token)):
                         return (candidate_title, "") if candidate_title else None
-                    detail = await client.read_note(ReadNoteInput(note_ref=card["note_ref"]))
+                    detail = await client.read_note(ReadNoteInput(note_ref=ref))
                 if detail["note_id"] != note_id:
                     return None
                 title = detail["title"].strip() or candidate_title
@@ -40,7 +63,7 @@ async def _detail(note_id, token):
         return (candidate_title, "") if candidate_title else None
 
 
-async def read_xhs_link(url: str) -> tuple[str, str] | None:
+async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str] | None:
     """Read in the collection worker; pass the resolved URL for a short share."""
     try:
         parsed = urlsplit(url)
@@ -50,7 +73,8 @@ async def read_xhs_link(url: str) -> tuple[str, str] | None:
         tokens = parse_qs(parsed.query, keep_blank_values=True).get("xsec_token", [])
         if len(tokens) > 1:
             return None
-        return await _detail(note_id, tokens[0] if tokens else None)
+        return await _detail(note_id, tokens[0] if tokens else None,
+                             refresh_expired=_owner_has_isolated_collector(owner))
     except (ConnectorError, TimeoutError, OSError, ValueError):
         return None
 
@@ -135,14 +159,14 @@ def read_public_xhs(url: str) -> tuple[str, str] | None:
     return _public_page(url)[0]
 
 
-async def collect_link(url: str) -> tuple[str, str] | None:
+async def collect_link(url: str, *, owner: str | None = None) -> tuple[str, str] | None:
     """Run inside the sole durable collection worker."""
-    detail = await read_xhs_link(url) if _page_note(url) else None
+    detail = await read_xhs_link(url, owner=owner) if _page_note(url) else None
     if detail and detail[1]:
         return detail
     public, resolved = await asyncio.to_thread(_public_page, url)
     if public and public[1]:
         return public
     if resolved:
-        return await read_xhs_link(resolved) or public
+        return await read_xhs_link(resolved, owner=owner) or public
     return detail or public
