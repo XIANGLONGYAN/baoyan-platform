@@ -223,8 +223,10 @@ async def from_profile(profile, template):
             missing.append('智能整理未启用，经历要点直接取自个人资料原文')
         if config:
             evidence = profile_facts(profile)
+            # The model sees only what bullets may draw on; contact details and preferences elsewhere stay local.
+            relevant = [e for e in evidence if e.field_path and any(part in e.field_path for part in ('.experience.', '.skills.', '.methods.'))]
             items = [{'index': i, **fields, 'answers': facts} for i, (_, fields, facts) in enumerate(rows)]
-            result, usage, model = await model_bullets(config, items, evidence)
+            result, usage, model = await model_bullets(config, items, relevant)
             missing += [clean_line(m)[:300] for m in result.missing_information if clean_line(m)]
             for item in result.items:
                 if item.index < len(rows) and (kept := checked(item.bullets, rows[item.index][2], evidence)):

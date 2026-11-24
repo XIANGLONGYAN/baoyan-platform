@@ -338,7 +338,9 @@ def test_resume_from_latest_profile_uses_only_profile_facts(web, monkeypatch):
     async def bullets(config, items, evidence):
         calls.append(items)
         assert [i['index'] for i in items] == [0, 1] and items[0]['answers']['本人贡献'] == '完成20份深度访谈的转录与编码'
-        assert any(e.field_path == 'student_profile.background.entry_year' and e.role == 'target_time' for e in evidence)
+        paths = [e.field_path for e in evidence]
+        assert paths and all('.experience.' in p or '.skills.' in p or '.methods.' in p for p in paths)
+        assert any(e.role == 'preference' and '.methods.' in e.field_path for e in evidence)
         return BulletResult(items=[
             BulletItem(index=0, bullets=['负责短视频平台公共议题传播研究的访谈调查', '完成20份深度访谈的转录与编码']),
             # A number the answers do not contain: replaced by the plain answers.
