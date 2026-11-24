@@ -78,6 +78,21 @@ FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某�
 SAVE = """(s) => { window.__probe = null; window.__workspaceCall('confirm', { profile: { schema_version: 'baoyan_student_profile.v1.0', student_profile: s },
   state: window.__workspaceGetSnapshot() }).then(() => { window.__probe = 'saved'; }, e => { window.__probe = e.message; }); }"""
 model_calls = []
+MODEL_GATE = threading.Event()  # cleared to hold the synthetic model, as a slow extraction
+MODEL_GATE.set()
+# Lose the next resume extraction response after the server has finished it, as a dropped connection would.
+DROP_PARSE = """(() => {
+  const original = window.fetch;
+  window.fetch = async (...args) => {
+    const response = await original(...args);
+    if (window.__dropNextParse && String(args[0]?.url ?? args[0]).includes('/assist/parse-resume')) {
+      window.__dropNextParse = false;
+      await response.text();
+      throw new TypeError('Failed to fetch');
+    }
+    return response;
+  };
+})();"""
 SERVER = {}  # the running app's stores and gates
 
 
@@ -106,6 +121,7 @@ def mentor_accepts(client):
 async def synthetic_model(_settings, operation, content):
     model_calls.append(operation)
     assert operation == "parse-resume" and "【示例】" in content
+    assert await asyncio.to_thread(MODEL_GATE.wait, 30)
     return deepcopy(FACTS), {"provider": "synthetic"}
 
 
@@ -159,6 +175,7 @@ def open_page(browser, client, width):
     context.add_cookies([dict(name=c.name, value=c.value, domain="127.0.0.1", path="/") for c in client.cookies.jar])
     # Keep 不迷鹿 out of the way of bottom-right controls; it is a user preference, not under test here.
     context.add_init_script("try { localStorage.setItem('yanlu.bumilu.hidden', 'true'); } catch {}")
+    context.add_init_script(DROP_PARSE)
     page = context.new_page()
     page.on("dialog", lambda dialog: dialog.accept())
     return context, page
@@ -501,7 +518,19 @@ def empty_sections_and_resume_fill(browser, origin, width, client):
         read = dialog.get_by_role("button", name="读取简历")
         expect(read).to_be_disabled()
         dialog.get_by_label("同意将简历文字发送至 DeepSeek").check()
-        read.click()
+        # A slow extraction: closing and reopening the dialog joins the request in flight; the model is called once.
+        MODEL_GATE.clear()
+        try:
+            read.click()
+            wait_for(lambda: len(model_calls) == calls + 1, "the extraction did not reach the model")
+            expect(dialog.get_by_role("button", name="正在读取…")).to_be_disabled()
+            dialog.get_by_role("button", name="取消", exact=True).click()
+            expect(page.locator("dialog[open]")).to_have_count(0)
+            experience.get_by_role("button", name="从简历补全").click()
+            dialog = page.locator("dialog[open]")
+            expect(dialog.get_by_role("button", name="正在读取…")).to_be_disabled()
+        finally:
+            MODEL_GATE.set()
         expect(dialog.get_by_role("checkbox", name=re.compile("【示例】校园媒体调研"))).to_be_checked()
         assert len(model_calls) == calls + 1
         dialog.get_by_role("button", name="填入所选").click()
@@ -530,6 +559,24 @@ def empty_sections_and_resume_fill(browser, origin, width, client):
         assert background["grade_value"] == 88.5 and background["rank"] is None and len(model_calls) == calls + 1
         no_overflow(page)
         shot(page, "filled", width)
+
+        # A lost response: the retry reuses the request id, so the server replays the result and the model is not called again.
+        with page.expect_file_chooser() as chooser:
+            page.locator(".pb-resume").get_by_role("button", name="替换").click()
+        chooser.value.set_files(resume_file("【示例】另一份简历.txt", RESUME_TEXT + "\n【示例】另一版"))
+        expect(page.locator(".pb-resume")).to_contain_text("【示例】另一份简历.txt")
+        before = len(model_calls)
+        tile(page, "基本情况").get_by_role("button", name="从简历补全").click()
+        dialog = page.locator("dialog[open]")
+        dialog.get_by_label("同意将简历文字发送至 DeepSeek").check()
+        page.evaluate("window.__dropNextParse = true")
+        dialog.get_by_role("button", name="读取简历").click()
+        expect(dialog.get_by_role("alert")).to_have_text("读取没有成功，请稍后重试。")
+        assert len(model_calls) == before + 1
+        dialog.get_by_role("button", name="读取简历").click()
+        expect(dialog.get_by_role("checkbox", name=re.compile("本科院校"))).to_be_visible()
+        assert len(model_calls) == before + 1
+        dialog.get_by_role("button", name="取消", exact=True).click()
         return dict(model_calls=len(model_calls) - calls, revisions=2)
 
 
