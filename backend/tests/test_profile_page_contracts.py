@@ -142,6 +142,29 @@ def test_cross_discipline_target_meets_the_mentor_contract(web):
     assert not refused["accepted"] and refused["status"] == 400 and "请确认想转向的学科" in refused["message"]
 
 
+def test_written_hard_condition_meets_the_mentor_contract(web):
+    client, *_ = web
+    profile = sample()
+    assert profile["constraints"] == {"mode": "暂无限制"}
+    save(client, profile, strict=True)
+    # What 个人资料 writes when switching from no condition to a written one.
+    profile["constraints"] = {"mode": "有必须满足的条件", "hard_constraints": {"其他条件稍后补充": {"description": "【示例】必须有明确资助"}}}
+    record = save(client, profile, strict=True).json()
+    assert record["profile_revision"] == 2 and not any(g.endswith("未填写") for g in record["gaps"])
+    assert mentor_intake(for_mentor(client, 2)) == {"accepted": True, "status": "complete"}
+    # A top-level description without an entry, or an entry that says nothing, is refused on both sides alike.
+    for constraints in ({"mode": "有必须满足的条件", "description": "【示例】必须有明确资助"},
+                        {"mode": "有必须满足的条件", "hard_constraints": {"资助": {"description": " "}}},
+                        {"mode": "暂无硬性条件", "hard_constraints": {"资助": True}}):
+        profile["constraints"] = constraints
+        strict = save(client, profile, strict=True)
+        assert strict.status_code == 422 and {i["field"] for i in strict.json()["detail"]["issues"]} == {"constraints"}, constraints
+        record = save(client, profile).json()
+        assert "本人限制条件未填写" in record["gaps"]
+        refused = mentor_intake(for_mentor(client, record["profile_revision"]))
+        assert not refused["accepted"] and refused["status"] == 400, (constraints, refused)
+
+
 def test_stored_fingerprint_ignores_default_flag(tmp_path):
     store = ProfileStore(tmp_path / "profile-intake.sqlite3")
     store.init()

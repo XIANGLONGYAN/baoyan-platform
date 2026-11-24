@@ -343,6 +343,8 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
 
 /* ---------- 目标与偏好 ---------- */
 
+/** The questionnaire's entry for a condition the student writes in their own words. */
+const WRITTEN_CONDITION = '其他条件稍后补充';
 const guidanceKeys = [['style', '指导方式'], ['topic_choice', '选题'], ['pace', '节奏'], ['support', '支持'], ['boundaries', '边界']] as const;
 const flat = (value: unknown) => Array.isArray(value) ? join(list(value)) : str(value);
 
@@ -353,7 +355,8 @@ export function GoalsView({ profile }: { profile: Profile }) {
   const regions = list(loc.preferred_regions).length ? list(loc.preferred_regions) : list(loc.preferred);
   const avoid = list(loc.excluded_regions).length ? list(loc.excluded_regions) : list(loc.excluded);
   const guidance = [...guidanceKeys.map(([key, label]) => flat(g[key]) && `${label}：${flat(g[key])}`), str(g.notes)].filter(Boolean) as string[];
-  const hard = Object.keys(obj(c.hard_constraints));
+  const hard = Object.entries(obj(c.hard_constraints)).map(([name, value]) =>
+    name === WRITTEN_CONDITION ? str(obj(value).description) : str(obj(value).description) ? `${name}：${str(obj(value).description)}` : name);
   return <dl className="pb-lines">
     <Line label="升学路径" show={paths.length > 0}><Chips items={paths} primary={primaryOf(path, 'preferred_path')} />{str(path.after_master) && <span className="pb-block muted">{str(path.after_master)}</span>}</Line>
     <Line label="想了解" show={list(goal.goals).length > 0}>{join(list(goal.goals))}</Line>
@@ -373,11 +376,13 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
     paths: list(path.accepted_paths), pathPrimary: primaryOf(path, 'preferred_path'), goals: list(goal.goals), career: list(career.routes), careerNotes: str(career.notes),
     factors: list(pr.selected).length ? list(pr.selected) : list(pr.important_factors), factorPrimary: primaryOf(pr, 'top_factor'), guidance: str(g.notes),
     mode: str(loc.mode), regions: list(loc.preferred_regions).length ? list(loc.preferred_regions) : list(loc.preferred), locationNotes: str(loc.notes),
-    strategy: str(strategy.strategy), constraint: str(c.mode), constraintText: str(c.description),
+    strategy: str(strategy.strategy), constraint: str(c.mode),
+    constraintText: str(obj(obj(c.hard_constraints)[WRITTEN_CONDITION]).description) || str(c.description),
   });
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
   const submit = () => {
-    if (draft.constraint === '有必须满足的条件' && !draft.constraintText.trim() && !Object.keys(obj(c.hard_constraints)).length) return ctx.fail('请写明必须满足的条件。');
+    const others = Object.keys(obj(c.hard_constraints)).filter(name => name !== WRITTEN_CONDITION);
+    if (draft.constraint === '有必须满足的条件' && !draft.constraintText.trim() && !others.length) return ctx.fail('请写明必须满足的条件。');
     ctx.save(p => {
       const pa = { ...sec(p, 'path') }, go = { ...sec(p, 'goal') }, ca = { ...sec(p, 'career') }, pi = { ...sec(p, 'priorities') }, gu = { ...sec(p, 'guidance') };
       const lo = { ...sec(p, 'location') }, st = { ...sec(p, 'strategy') }, co = { ...sec(p, 'constraints') };
@@ -393,9 +398,15 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
       put(lo, 'mode', draft.mode); put(lo, 'notes', draft.locationNotes.trim());
       put(lo, 'preferred_regions', draft.mode === '有地区偏好或限制' ? draft.regions : []);
       put(st, 'strategy', draft.strategy);
-      put(co, 'mode', draft.constraint); put(co, 'description', draft.constraint === '有必须满足的条件' ? draft.constraintText.trim() : '');
+      put(co, 'mode', draft.constraint);
+      // A written condition is a hard_constraints entry, as the questionnaire writes it and mentor matching requires;
+      // the old top-level description moves into that entry.
+      const hard = { ...obj(co.hard_constraints) }, text = draft.constraintText.trim();
+      if (draft.constraint === '有必须满足的条件' && text) hard[WRITTEN_CONDITION] = { ...obj(hard[WRITTEN_CONDITION]), description: text };
+      else delete hard[WRITTEN_CONDITION];
       // Conditions the user just removed must not keep acting as hard limits downstream.
-      if (draft.constraint !== '有必须满足的条件' && Object.keys(obj(co.hard_constraints)).length) co.hard_constraints = {};
+      put(co, 'hard_constraints', draft.constraint === '有必须满足的条件' ? hard : {});
+      put(co, 'description', '');
       Object.assign(p, { path: pa, goal: go, career: ca, priorities: pi, guidance: gu, location: lo, strategy: st, constraints: co });
     });
   };

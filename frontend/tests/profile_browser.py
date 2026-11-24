@@ -369,6 +369,21 @@ def browse_edit_conflict_replace(browser, origin, width, client):
             assert mentor_accepts(client)["accepted"], mentor_accepts(client)
         expect(interests).not_to_contain_text(first["name"])
 
+        # 暂无硬性条件 → a written condition: stored as the questionnaire's hard_constraints entry; mentor matching accepts it.
+        goals = tile(page, "目标与偏好")
+        goals.get_by_role("button", name="编辑目标与偏好").click()
+        goals.get_by_label("硬性条件", exact=True).select_option("有必须满足的条件")
+        goals.get_by_role("button", name="保存", exact=True).click()
+        expect(goals.get_by_role("alert")).to_have_text("请写明必须满足的条件。")
+        goals.get_by_label("必须满足的条件", exact=True).fill("【示例】必须有明确资助")
+        goals.get_by_role("button", name="保存", exact=True).click()
+        expect(goals.get_by_role("status")).to_have_text("已保存。")
+        expect(goals).to_contain_text("【示例】必须有明确资助")
+        constraints = status(client)["latest"]["student_profile"]["constraints"]
+        assert constraints["mode"] == "有必须满足的条件" and not constraints["description"], constraints
+        assert constraints["hard_constraints"] == {"其他条件稍后补充": {"description": "【示例】必须有明确资助"}}, constraints
+        assert mentor_accepts(client)["accepted"], mentor_accepts(client)
+
         # 替换: the new file becomes current, the old one stays in the file store; re-choosing it adds nothing.
         posts = []
         page.on("request", lambda r: posts.append(r.url) if r.method == "POST" and r.url.endswith("/materials/files") else None)
