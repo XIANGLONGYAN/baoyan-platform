@@ -111,6 +111,12 @@ def verify(browser, width):
         page.reload()
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')
+        page.goto(SITE+'/research/unified?discovery=different&candidate=0')
+        expect(field).to_have_value('查找近期招生信息和学生亲历评价')
+        expect(chooser).to_have_value('')
+        page.goto(SITE+'/research/unified')
+        expect(field).to_have_value('本人的原问题')
+        expect(chooser).to_have_value('zhihu')
         optional=True
         trigger.click()
         expect(dialog.get_by_text('已绑定身份')).to_have_count(2)

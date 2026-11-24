@@ -97,7 +97,7 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
     selected.length > 0 && selected.length <= 3 && new Set(selected).size === selected.length &&
     indices.every(value => /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value))));
   const location = useLocation();
-  const draftKey = 'baoyan.source-search.' + location.key;
+  const draftKey = 'baoyan.source-search.' + JSON.stringify([location.key, location.pathname, location.search, experience, initialQuery]);
   const [draft] = useState(() => {
     try {
       return JSON.parse(sessionStorage.getItem(draftKey) || 'null') as {query?: string; source?: string} | null;
