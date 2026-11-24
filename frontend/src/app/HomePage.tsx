@@ -47,7 +47,7 @@ export default function HomePage() {
   const navigate = useNavigate();
   const cache = useQueryClient();
   const [query, setQuery] = useState("");
-  const [source, setSource] = useState("research");
+  const [source, setSource] = useState("research/unified");
   const [params, setParams] = useSearchParams();
   const selected = params.get("project") || "";
   const [notice, setNotice] = useState("");
@@ -270,8 +270,8 @@ export default function HomePage() {
               >
                 <button
                   type="button"
-                  aria-pressed={source === "research"}
-                  onClick={() => setSource("research")}
+                  aria-pressed={source === "research/unified"}
+                  onClick={() => setSource("research/unified")}
                 >
                   经验与信息
                 </button>

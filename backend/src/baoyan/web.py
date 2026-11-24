@@ -266,6 +266,9 @@ class BrowserBoundary:
                 started = True
                 headers = list(message.get("headers", []))
                 extra = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", **cors}
+                if scope["path"] in ("/connect-source/qq", "/connect-source/wechat"):
+                    extra["Referrer-Policy"] = "no-referrer"
+                    extra["Cache-Control"] = "no-store"
                 if api:
                     extra["Cache-Control"] = "no-store"
                 if not self.development:
@@ -403,6 +406,8 @@ def create_web_app(
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     app.include_router(create_message_router(message_path, owner))
+    from baoyan.modules.message_sources.identity import create_router as create_identity_router
+    app.include_router(create_identity_router(message_path, owner, account_settings.public_origin))
     from baoyan.modules.information_search.xhs_queue import search_queued_xhs
 
     async def queued_xhs(identity, query):
@@ -457,6 +462,8 @@ def create_web_app(
 
     @app.get("/", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
+    @app.get("/connect-source/qq", include_in_schema=False)
+    @app.get("/connect-source/wechat", include_in_schema=False)
     @app.get("/research/messages", include_in_schema=False)
     @app.get("/research/unified", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)

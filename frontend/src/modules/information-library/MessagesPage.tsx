@@ -194,7 +194,7 @@ export default function MessagesPage() {
     <section className="information-page">
       <header className="information-header">
         <div>
-          <h1>关注与消息</h1>
+          <h1>关注动态</h1>
           <p>汇总本人院校关注、平台通知、主动转入的微信内容和获准 QQ 群消息。</p>
         </div>
         <div className="information-actions">

@@ -336,7 +336,7 @@ async def check_search_bookmarks(browser):
         page = await context.new_page()
         await page.goto(ORIGIN + search_page)
         await page.get_by_label("想了解什么？").fill("目标学校招生材料")
-        await page.get_by_role("button", name="开始跨来源检索").click()
+        await page.get_by_role("button", name="搜索资料").click()
         results = page.get_by_role("region", name="检索结果", exact=True)
         saved_card = results.locator(".wechat-result").filter(has_text=saved_official["title"])
         unsaved_card = results.locator(".wechat-result").filter(has_text=unsaved_official["title"])
@@ -369,7 +369,7 @@ async def check_search_bookmarks(browser):
 
         await page.goto(ORIGIN + search_page + "?discovery=report-1&candidate=0")
         await page.get_by_label("检索来源").select_option("zhihu")
-        await page.get_by_role("button", name="开始跨来源检索").click()
+        await page.get_by_role("button", name="搜索资料").click()
         leads = page.get_by_role("region", name="待核对知乎线索", exact=True)
         await expect(leads.get_by_role("button", name="收藏", exact=True)).to_be_visible()
         await expect(leads.get_by_role("link", name="查看已收藏资料")).to_have_count(0)

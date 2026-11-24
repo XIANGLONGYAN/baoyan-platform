@@ -149,11 +149,12 @@ navigationItems.push({
   help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
 });
 navigationItems.push(
-  { path: "/research/unified", title: "跨来源检索", description: "查找院校官网、公众号、小红书和已收 QQ 通知。", icon: Search,
+  { path: "/research/unified", title: "资料搜索", description: "查找院校官网、公众号、小红书和已收 QQ 通知。", icon: Search,
     help: "按问题查找来源，也可以从导师报告带入限定名单。" },
   { path: "/research/library", title: "收藏与笔记", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
     help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
-  { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
+  { path: "/research/accounts", title: "账号连接", description: "管理平台账号连接。", icon: MessagesSquare, help: "在平台官方页面授权，返回查看连接状态。" },
+  { path: "/research/messages", title: "关注动态", description: "查看订阅和个人消息。", icon: MessagesSquare,
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
 export const featureSections = [
@@ -171,10 +172,10 @@ export const featureSections = [
     { path: "/mentor-intents", title: "意向导师" },
   ],
   [
-    { path: "/research", title: "经验搜集" },
-    { path: "/research/unified", title: "跨来源检索" },
+    { path: "/research/unified", title: "资料搜索" },
     { path: "/research/library", title: "收藏与笔记" },
-    { path: "/research/messages", title: "关注与消息" },
+    { path: "/research/messages", title: "关注动态" },
+    { path: "/research", title: "经验搜集" },
     { path: "/notices", title: "官方公告" },
     { path: "/reading", title: "图文读取" },
   ],
@@ -197,9 +198,13 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/calendar",
         ].includes(item.path),
     )
+    .map(item => item.path === "/research" ? navigationItems.find(feature => feature.path === "/research/unified")! : item)
     .concat(group.title === "面试准备" ? [videoFeature] : []),
 }));
 export function sectionFor(pathname: string) {
+  if (pathname === "/notices" || pathname === "/reading" || pathname === "/research" || pathname.startsWith("/research/")) {
+    return featureSections.find(section => section[0].path === "/research/unified");
+  }
   return featureSections.find((section) =>
     section.some(
       (item) => pathname === item.path || pathname.startsWith(item.path + "/"),
