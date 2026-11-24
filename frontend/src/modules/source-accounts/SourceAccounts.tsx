@@ -34,7 +34,7 @@ export default function SourceAccounts() {
       {row.linked ? <button type="button" disabled={unlink.isPending} onClick={() => unlink.mutate(row.provider)}>解除{names[row.provider]}身份绑定</button>
         : row.configured && <button type="button" disabled={begin.isPending} onClick={() => begin.mutate(row.provider)}>{names[row.provider]}扫码授权</button>}
     </div>)}
-    <p>小红书使用工作台采集账号，知乎公开搜索使用工作台开发者凭据。可在<Link to="/research/unified">跨来源检索</Link>查看每次查询的来源状态。</p>
+    <p>小红书使用工作台采集账号，知乎公开搜索使用工作台开发者凭据。可在<Link to="/research/unified">资料搜索</Link>查看每次查询的来源状态。</p>
     {(begin.isError || unlink.isError) && <p role="alert">账号连接操作未完成，请刷新状态后重试。</p>}
     {open && begin.data && begin.variables && <Dialog open onClose={() => setOpen(false)} title={names[begin.variables] + '账号授权'}>
       {linked ? <p role="status">已绑定，可以关闭此窗口。</p> : <>

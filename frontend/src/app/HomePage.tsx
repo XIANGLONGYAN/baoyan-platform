@@ -1,28 +1,43 @@
+import bumiluImage from "../assets/bumilu.png";
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
   ArrowRight,
   Check,
+  ClipboardPlus,
   FileText,
+  Files,
+  MessagesSquare,
   Search,
-  Sprout,
-  TreeDeciduous,
+  UsersRound,
 } from "lucide-react";
 import * as applications from "../modules/applications/api";
-import { materials, kinds } from "../modules/materials/api";
+import { materials } from "../modules/materials/api";
 import { statusLabels, taskTitle, useTasks } from "../modules/xiaohongshu/api";
+import { useAuth } from "../modules/accounts/AuthProvider";
 import { formatDate } from "../shared/format";
 import {
   countdown,
   daysUntil,
   journeyStages,
   milestones,
-  nextEvent,
   stageIndex,
 } from "./journey";
 import "./home.css";
 import DailyCheckinCard from '../modules/daily-checkin/DailyCheckinCard';
+
+const shortcuts = [
+  { to: "/mentor-discovery", title: "发现导师", icon: UsersRound },
+  { to: "/materials", title: "制作材料", icon: Files },
+  { to: "/interview", title: "练习面试", icon: MessagesSquare },
+  { to: "/applications?project=new", title: "添加申请", icon: ClipboardPlus },
+];
+
+function greeting(now: number) {
+  const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Shanghai" }).format(now));
+  return hour < 5 ? "夜深了" : hour < 11 ? "早上好" : hour < 13 ? "中午好" : hour < 18 ? "下午好" : "晚上好";
+}
 
 async function allProjects() {
   const result: applications.Project[] = [];
@@ -46,6 +61,7 @@ function ReadError({ title, retry }: { title: string; retry: () => unknown }) {
 export default function HomePage() {
   const navigate = useNavigate();
   const cache = useQueryClient();
+  const auth = useAuth();
   const [query, setQuery] = useState("");
   const [source, setSource] = useState("research/unified");
   const [params, setParams] = useSearchParams();
@@ -80,7 +96,6 @@ export default function HomePage() {
     rows.find((row) => stageIndex(row.data) >= 0) ||
     rows[0];
   const index = current ? stageIndex(current.data) : -1;
-  const event = current && nextEvent(current, now);
   const dates = current ? milestones(current.data) : [];
   const mark = useMutation({
     mutationFn: (item: applications.Reminder) =>
@@ -126,40 +141,73 @@ export default function HomePage() {
       Number(a.dismissed) - Number(b.dismissed) ||
       a.due_at.localeCompare(b.due_at),
   );
+  const name = auth.user?.display_name?.trim();
+  const nearest = reminders.find((item) => !item.dismissed && daysUntil(item.due_at, now) >= 0);
   return (
-    <div className="home-page home-refresh">
-      <header className="welcome-heading">
-        <h1>工作台</h1>
-        <time className="today-label">
-          {new Intl.DateTimeFormat("zh-CN", {
-            month: "long",
-            day: "numeric",
-            weekday: "long",
-            timeZone: "Asia/Shanghai",
-          }).format(now)}
-        </time>
-      </header>
-      <section className="journey" aria-labelledby="journey-title">
-        <div className="journey-heading">
-          <div>
-            <h2 id="journey-title">我的申请进度</h2>
-            {current && (
-              <p>
-                {index < 0
-                  ? applications.stages[current.data.stage || "planning"]
-                  : `当前在${journeyStages[index]}`}
-                {event && (
-                  <>
-                    {" "}
-                    · {event.title}
-                    <strong> {countdown(event.at, now)}</strong>
-                  </>
-                )}
-              </p>
-            )}
-          </div>
+    <div className="home">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <h1 id="home-title">
+            {greeting(now)}
+            {name && `，${name}`}
+            <span className="sub">
+              {nearest ? (
+                <>
+                  {nearest.title}
+                  {applications.reminderKinds[nearest.kind]}
+                  <em data-near={daysUntil(nearest.due_at, now) <= 7 || undefined}>{countdown(nearest.due_at, now)}</em>
+                </>
+              ) : (
+                "今天想先查点什么？"
+              )}
+            </span>
+          </h1>
+          <form className="home-search" onSubmit={search} role="search">
+            <div className="home-search-field">
+              <Search size={20} aria-hidden="true" />
+              <label className="sr-only" htmlFor="home-search">
+                搜索内容
+              </label>
+              <input
+                id="home-search"
+                required
+                maxLength={160}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={source === "notices" ? "输入院校或学科，查找招生公告" : "搜索院校、导师、夏令营或面试经验"}
+              />
+              <button className="button button--primary" type="submit" disabled={!query.trim()}>
+                搜索
+              </button>
+            </div>
+            <div className="home-search-options">
+              <div className="segmented" role="group" aria-label="搜索范围">
+                <button type="button" aria-pressed={source === "research/unified"} onClick={() => setSource("research/unified")}>
+                  经验与信息
+                </button>
+                <button type="button" aria-pressed={source === "notices"} onClick={() => setSource("notices")}>
+                  院校公告
+                </button>
+              </div>
+              <nav className="home-shortcuts" aria-label="常用功能">
+                {shortcuts.map((item) => (
+                  <Link key={item.to} to={item.to}>
+                    <item.icon size={15} aria-hidden="true" />
+                    {item.title}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </form>
+        </div>
+        <img className="home-hero-art" src={bumiluImage} alt="" />
+      </section>
+
+      <section className="page-section" aria-labelledby="journey-title">
+        <div className="page-section-head">
+          <h2 id="journey-title">申请进度</h2>
           {rows.length > 0 && (
-            <label className="journey-select">
+            <label className="home-project-select">
               <span className="sr-only">查看申请目标</span>
               <select
                 value={current?.id || ""}
@@ -179,256 +227,110 @@ export default function HomePage() {
           )}
         </div>
         {projects.isPending ? (
-          <p role="status">正在读取申请进度…</p>
+          <p className="home-status" role="status">正在读取申请进度…</p>
         ) : projects.isError ? (
           <ReadError title="申请进度" retry={projects.refetch} />
-        ) : (
+        ) : current ? (
           <>
-            <ol className="journey-track" aria-label="申请阶段">
+            <ol className="home-stepper" aria-label="申请阶段">
               {journeyStages.map((title, step) => {
                 const complete =
                   index >= 0 &&
                   (step < index ||
                     (step === 5 &&
-                      current?.data.offer?.decision === "accepted"));
+                      current.data.offer?.decision === "accepted"));
                 const active = step === index;
-                const near = dates[step] && daysUntil(dates[step]!, now) <= 14;
-                const Tree =
-                  complete || active || near ? TreeDeciduous : Sprout;
+                const near = !complete && !active && dates[step] && daysUntil(dates[step]!, now) <= 14;
                 return (
                   <li
                     key={title}
-                    className={
-                      complete ? "is-complete" : active ? "is-current" : ""
-                    }
+                    className={complete ? "is-complete" : active ? "is-current" : near ? "is-near" : ""}
                     aria-current={active ? "step" : undefined}
                   >
-                    <span className="journey-tree">
-                      <Tree
-                        size={complete ? 43 : active ? 35 : near ? 28 : 21}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                      {complete && (
-                        <Check
-                          size={13}
-                          className="tree-check"
-                          aria-hidden="true"
-                        />
-                      )}
+                    <span className="step-dot" aria-hidden="true">
+                      {complete ? <Check size={14} strokeWidth={2.5} /> : step + 1}
                     </span>
                     <strong>{title}</strong>
                     <span>
                       {complete
-                        ? "已到达"
+                        ? "已完成"
                         : active
-                          ? "当前阶段"
+                          ? "进行中"
                           : dates[step]
                             ? countdown(dates[step]!, now)
-                            : "待安排"}
+                            : ""}
                     </span>
                   </li>
                 );
               })}
             </ol>
-            <div className="journey-footer">
-              {current ? (
-                <>
-                  <span>
-                    {event
-                      ? formatDate(event.at)
-                      : "添加时间后可查看下一项倒计时"}
-                  </span>
-                  <Link
-                    className="text-link"
-                    to={`/applications?project=${current.id}`}
-                  >
-                    更新进度 <ArrowRight size={14} />
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <span>添加申请目标，开始记录你的准备进度。</span>
-                  <Link className="text-link" to="/applications?project=new">
-                    添加申请 <ArrowRight size={14} />
-                  </Link>
-                </>
-              )}
-            </div>
+            <p className="home-stepper-foot">
+              <Link className="text-link" to={`/applications?project=${current.id}`}>
+                更新进度 <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </p>
           </>
+        ) : (
+          <div className="home-empty home-empty-row">
+            <p>还没有申请。</p>
+            <Link className="button button--secondary" to="/applications?project=new">
+              添加申请
+            </Link>
+          </div>
         )}
       </section>
-      <div className="home-workspace">
-        <div className="home-primary">
-          <section className="home-search" aria-labelledby="search-title">
-            <h2 id="search-title">今天想了解什么？</h2>
-            <form onSubmit={search}>
-              <div
-                className="search-sources"
-                role="group"
-                aria-label="搜索范围"
-              >
-                <button
-                  type="button"
-                  aria-pressed={source === "research/unified"}
-                  onClick={() => setSource("research/unified")}
-                >
-                  经验与信息
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={source === "notices"}
-                  onClick={() => setSource("notices")}
-                >
-                  院校公告
-                </button>
-              </div>
-              <div className="home-search-field">
-                <Search size={21} aria-hidden="true" />
-                <label className="sr-only" htmlFor="home-search">
-                  搜索内容
-                </label>
-                <input
-                  id="home-search"
-                  required
-                  maxLength={160}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜索院校、导师、夏令营或面试经验"
-                />
-                <button
-                  className="button"
-                  type="submit"
-                  disabled={!query.trim()}
-                >
-                  搜索 <ArrowRight size={16} />
-                </button>
-              </div>
-            </form>
-          </section>
-          <section className="home-research">
-            <div className="section-heading">
-              <h2>最近调研</h2>
-              <Link className="text-link" to="/research">
-                全部记录 <ArrowRight size={14} />
-              </Link>
-            </div>
-            {recent.isPending ? (
-              <p role="status">正在读取调研记录…</p>
-            ) : recent.isError ? (
-              <ReadError title="调研记录" retry={recent.refetch} />
-            ) : recent.data?.length ? (
-              <ul className="recent-list">
-                {recent.data.slice(0, 4).map((task) => (
-                  <li key={task.id}>
-                    <Link to={`/research/${task.id}`}>
-                      <FileText size={19} aria-hidden="true" />
-                      <span className="recent-info">
-                        <strong>{taskTitle(task)}</strong>
-                        <span>{formatDate(task.created_at)}</span>
-                      </span>
-                      <span className="status-badge" data-status={task.status}>
-                        {statusLabels[task.status]}
-                      </span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="home-empty">搜索后，你的调研记录会保存在这里。</p>
-            )}
-          </section>
-          <section className="home-recent">
-            <div className="section-heading">
-              <h2>最近材料</h2>
-              <Link className="text-link" to="/materials">
-                全部材料 <ArrowRight size={14} />
-              </Link>
-            </div>
-            {documents.isPending ? (
-              <p role="status">正在读取材料…</p>
-            ) : documents.isError ? (
-              <ReadError title="材料" retry={documents.refetch} />
-            ) : documents.data?.length ? (
-              <ul className="home-document-list">
-                {[...documents.data]
-                  .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
-                  .slice(0, 3)
-                  .map((doc) => (
-                    <li key={doc.id}>
-                      <Link to={`/materials?document=${doc.id}`}>
-                        <FileText size={20} aria-hidden="true" />
-                        <span>
-                          <strong>{doc.title}</strong>
-                          <small>
-                            {kinds[doc.kind]} · 第 {doc.revision} 版
-                          </small>
-                        </span>
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            ) : (
-              <div className="home-empty">
-                <p>暂无材料</p>
-                <Link className="text-link" to="/materials">
-                  制作或上传材料 <ArrowRight size={14} />
-                </Link>
-              </div>
-            )}
-          </section>
-        </div>
-        <div className="home-side">
-        <DailyCheckinCard />
-        <aside className="home-todos" aria-labelledby="todos-title">
-          <div className="section-heading">
-            <h2 id="todos-title">重要事项</h2>
+
+      <div className="home-columns">
+        <section className="page-section" aria-labelledby="todos-title">
+          <div className="page-section-head">
+            <h2 id="todos-title">待办与提醒</h2>
             <Link className="text-link" to="/applications">
               管理
             </Link>
           </div>
-          <p className="todo-feedback" role="status">
-            {notice || "完成一项，勾选记录下来。"}
-          </p>
+          <p className="todo-feedback" role="status">{notice}</p>
           {(mark.isError || checklist.isError) && (
             <p role="alert" className="todo-error">
               {applications.message(mark.error || checklist.error)}
             </p>
           )}
           {upcoming.isPending ? (
-            <p role="status">正在读取事项…</p>
+            <p className="home-status" role="status">正在读取事项…</p>
           ) : upcoming.isError ? (
             <ReadError title="提醒事项" retry={upcoming.refetch} />
           ) : (
-            <ul className="todo-list">
-              {reminders.map((item) => (
-                <li key={item.id} className={item.dismissed ? "is-done" : ""}>
-                  <input
-                    type="checkbox"
-                    aria-label={`${item.title} ${applications.reminderKinds[item.kind]}提醒已完成`}
-                    checked={item.dismissed}
-                    disabled={mark.isPending}
-                    onChange={() => mark.mutate(item)}
-                  />
-                  <div>
-                    <Link to={`/applications?project=${item.project_id}`}>
-                      {item.title} · {applications.reminderKinds[item.kind]}
-                    </Link>
-                    <span>
-                      {item.dismissed ? "已完成" : countdown(item.due_at, now)}{" "}
-                      · {formatDate(item.due_at)}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            reminders.length > 0 && (
+              <ul className="todo-list">
+                {reminders.map((item) => (
+                  <li key={item.id} className={item.dismissed ? "is-done" : ""}>
+                    <input
+                      type="checkbox"
+                      aria-label={`${item.title} ${applications.reminderKinds[item.kind]}提醒已完成`}
+                      checked={item.dismissed}
+                      disabled={mark.isPending}
+                      onChange={() => mark.mutate(item)}
+                    />
+                    <div>
+                      <Link to={`/applications?project=${item.project_id}`}>
+                        {item.title}
+                      </Link>
+                      <span data-near={!item.dismissed && daysUntil(item.due_at, now) <= 7 || undefined}>
+                        {applications.reminderKinds[item.kind]} ·{" "}
+                        {item.dismissed ? "已完成" : countdown(item.due_at, now)}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )
           )}
           {current && (current.data.checklist || []).length > 0 && (
             <>
               <h3 className="todo-subtitle">
-                {current.data.school} · 材料准备
+                {current.data.school} · 材料
+                <span>
+                  {current.data.checklist!.filter((item) => item.done).length}/{current.data.checklist!.length}
+                </span>
               </h3>
               <ul className="todo-list">
                 {current.data.checklist!.map((item) => (
@@ -442,7 +344,6 @@ export default function HomePage() {
                     />
                     <div>
                       <span className="todo-title">{item.title}</span>
-                      <span>{item.done ? "已完成" : "待准备"}</span>
                     </div>
                   </li>
                 ))}
@@ -454,11 +355,84 @@ export default function HomePage() {
             !reminders.length &&
             !current?.data.checklist?.length && (
               <p className="home-empty">
-                暂无待办。可以在申请管理中添加时间和材料清单。
+                暂无待办。
               </p>
             )}
-        </aside>
+        </section>
+        <div className="page-section home-checkin">
+          <DailyCheckinCard />
         </div>
+      </div>
+
+      <div className="home-columns">
+        <section className="page-section" aria-labelledby="research-title">
+          <div className="page-section-head">
+            <h2 id="research-title">最近调研</h2>
+            <Link className="text-link" to="/research">
+              全部 <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          {recent.isPending ? (
+            <p className="home-status" role="status">正在读取调研记录…</p>
+          ) : recent.isError ? (
+            <ReadError title="调研记录" retry={recent.refetch} />
+          ) : recent.data?.length ? (
+            <ul className="row-list">
+              {recent.data.slice(0, 4).map((task) => (
+                <li key={task.id}>
+                  <Link to={`/research/${task.id}`}>
+                    <span className="home-row-text">
+                      <strong>{taskTitle(task)}</strong>
+                    </span>
+                    <span className="status-badge" data-status={task.status}>
+                      {statusLabels[task.status]}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="home-empty">还没有调研记录。</p>
+          )}
+        </section>
+
+        <section className="page-section" aria-labelledby="materials-title">
+          <div className="page-section-head">
+            <h2 id="materials-title">最近材料</h2>
+            <Link className="text-link" to="/materials">
+              全部 <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+          {documents.isPending ? (
+            <p className="home-status" role="status">正在读取材料…</p>
+          ) : documents.isError ? (
+            <ReadError title="材料" retry={documents.refetch} />
+          ) : documents.data?.length ? (
+            <ul className="row-list">
+              {[...documents.data]
+                .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
+                .slice(0, 4)
+                .map((doc) => (
+                  <li key={doc.id}>
+                    <Link to={`/materials?document=${doc.id}`}>
+                      <FileText className="home-row-icon" size={18} aria-hidden="true" />
+                      <span className="home-row-text">
+                        <strong>{doc.title}</strong>
+                      </span>
+                      <time>{formatDate(doc.updated_at)}</time>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          ) : (
+            <div className="home-empty">
+              <p>还没有材料。</p>
+              <Link className="text-link" to="/materials">
+                制作或上传材料 <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );
