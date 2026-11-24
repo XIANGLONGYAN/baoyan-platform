@@ -1,7 +1,6 @@
 """Cookie identity bridge preserves independent MCP and revocable group scope."""
 import json
 import pytest
-from contextlib import contextmanager
 
 from test_web import HEADERS, signup, web
 from baoyan.modules.message_sources.inbox import database, deliver
@@ -83,14 +82,11 @@ def test_qq_monitoring_can_pause_without_losing_subscription_or_alerts(web, monk
 def test_article_bridge_matches_own_subscription_and_rejects_other_hosts(web,monkeypatch):
     client,*_=web
     from baoyan.modules.message_sources import wechat
-    from httpx2 import Request,Response
     calls=[]
-    @contextmanager
-    def fetch(method,url,**options):
+    def fetch(url, domains, *, max_bytes, check_redirect):
         calls.append(url)
-        assert not options['follow_redirects'] and options['trust_env'] is False
-        yield Response(200,request=Request(method,url),content='<h1 id="activity-name">合成招生</h1><div id="js_content">报名截止六月。<script>不执行</script></div>'.encode())
-    monkeypatch.setattr(wechat.httpx2,'stream',fetch)
+        return url, 'text/html', '<h1 id="activity-name">合成招生</h1><div id="js_content">报名截止六月。<script>不执行</script></div>'.encode()
+    monkeypatch.setattr(wechat,'download',fetch)
     client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['招生','报名']})
     bad=client.post(BASE+'/imports/article',headers=HEADERS,json={'url':'https://mp.weixin.qq.com.evil.invalid/s/a'})
     assert bad.status_code==422 and calls==[]
@@ -108,7 +104,7 @@ def test_text_import_retains_optional_wechat_article_link_without_fetching(web, 
     def unexpected_fetch(*args, **options):
         raise AssertionError('A user-supplied excerpt does not require a network request.')
 
-    monkeypatch.setattr(wechat.httpx2, 'stream', unexpected_fetch)
+    monkeypatch.setattr(wechat, 'download', unexpected_fetch)
     client.put(BASE+'/subscriptions', headers=HEADERS, json={'source':'wechat', 'keywords':['夏令营']})
     url = 'https://mp.weixin.qq.com/s/linked-article'
     payload = {'text':'夏令营开始报名。', 'url':url+'#fragment'}

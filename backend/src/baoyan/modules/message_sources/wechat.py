@@ -2,7 +2,11 @@
 import re
 from urllib.parse import parse_qs, urlsplit
 
-import httpx2
+from baoyan.modules.official_notices.reader import download
+from baoyan.web_sources import WebError
+
+MAX_ARTICLE_BYTES = 6 * 1024 * 1024
+VERIFICATION_PATH = "/mp/wappoc_appmsgcaptcha"
 
 
 def article_url(url):
@@ -39,21 +43,53 @@ def article_identity(soup, url):
     return publisher, next(iter(identifiers), ''), next(iter(aliases), '')
 
 
+def link_key(url):
+    parsed = urlsplit(article_url(url))
+    if parsed.path != '/s':
+        return parsed.path
+    query = parse_qs(parsed.query, keep_blank_values=True)
+    parts = []
+    for key, pattern in [('__biz', r'[A-Za-z0-9_+/=-]{1,80}'), ('mid', r'\d{1,20}'), ('idx', r'\d{1,4}')]:
+        values = query.get(key, [])
+        if len(values) != 1 or not re.fullmatch(pattern, values[0]):
+            raise ValueError('MESSAGE_ARTICLE_URL_INVALID')
+        parts.append(values[0])
+    return tuple(parts)
+
+
 def read_article(url, *, include_publisher=False):
     url = article_url(url)
-    with httpx2.stream('GET', url, follow_redirects=False, timeout=10, trust_env=False) as response:
-        response.raise_for_status()
-        data = bytearray()
-        for chunk in response.iter_bytes():
-            data.extend(chunk)
-            if len(data) > 6 * 1024 * 1024:
-                raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
-    return parse_article(data, url, include_publisher=include_publisher)
+    expected = link_key(url)
+
+    def check_target(target):
+        loc = urlsplit(target)
+        if loc.scheme == 'https' and loc.netloc == 'mp.weixin.qq.com' and loc.path == VERIFICATION_PATH:
+            raise WebError('VERIFICATION_REQUIRED')
+        if link_key(target) != expected:
+            raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
+
+    try:
+        final, mime, content = download(url, ('mp.weixin.qq.com',), max_bytes=MAX_ARTICLE_BYTES,
+                                        check_redirect=check_target)
+    except WebError as error:
+        if error.code == 'OFFICIAL_PAGE_TOO_LARGE':
+            raise ValueError('MESSAGE_ARTICLE_TOO_LARGE') from None
+        raise
+    check_target(final)
+    if mime.partition(';')[0].strip().lower() not in ('text/html', 'application/xhtml+xml'):
+        raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
+    result = parse_article(content, url, include_publisher=True)
+    if isinstance(expected, tuple) and result.get('article_key') != expected:
+        raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
+    if not include_publisher:
+        for field in ('article_key', 'publisher', 'publisher_id', 'publisher_alias'):
+            result.pop(field, None)
+    return result
 
 
 def parse_article(data, url, *, include_publisher=False):
     url = article_url(url)
-    if len(data) > 6 * 1024 * 1024:
+    if len(data) > MAX_ARTICLE_BYTES:
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
     try:
         from bs4 import BeautifulSoup
@@ -62,7 +98,14 @@ def parse_article(data, url, *, include_publisher=False):
     soup = BeautifulSoup(data.decode('utf-8', errors='replace'), 'html.parser')
     title, body = soup.select_one('#activity-name'), soup.select_one('#js_content')
     if not title or not body or not body.get_text(strip=True):
+        if (soup.title and soup.title.get_text(strip=True) in {'环境异常', '安全验证'}) or soup.select_one('#js_verify'):
+            raise WebError('VERIFICATION_REQUIRED')
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
+    requested = link_key(url)
+    for node in soup.select('head meta[property="og:url"], head link[rel~="canonical"]'):
+        canonical = link_key(node.get('content') or node.get('href') or '')
+        if isinstance(requested, type(canonical)) and canonical != requested:
+            raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
     heading, article = title.get_text(strip=True), body.get_text(' ', strip=True)
     if len(article) > 200000:
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')

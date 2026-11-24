@@ -297,7 +297,7 @@ def test_old_follow_first_post_upgrade_delivery(tmp_path,monkeypatch,legacy_erro
     {'account': 'tju_yz'},
 ])
 def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, monkeypatch, criteria):
-    import httpx2
+    from baoyan.web_sources import WebError
     from baoyan.modules.message_sources import wechat_search
 
     store = Store(tmp_path / 'follow.db')
@@ -315,9 +315,9 @@ def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, m
     def read(url, *, include_publisher):
         slug = url.rsplit('/', 1)[-1]
         if candidates[slug] == 'timeout':
-            raise httpx2.ReadTimeout('timeout')
+            raise WebError('OFFICIAL_CONNECTION_FAILED')
         if candidates[slug] == '500':
-            httpx2.Response(500, request=httpx2.Request('GET', url)).raise_for_status()
+            raise WebError('OFFICIAL_HTTP_ERROR')
         return dict(title=slug, text='天津大学夏令营招生', publisher='测试公众号',
                     publisher_id='selected01', publisher_alias='tju_yz')
 

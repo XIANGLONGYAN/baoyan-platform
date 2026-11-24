@@ -6,14 +6,12 @@ import re
 from typing import Literal
 from urllib.parse import parse_qs, urlsplit
 
-import httpx2
 from pydantic import BaseModel, PrivateAttr
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
 from . import wechat
 
 WECHAT_DOMAIN = 'mp.weixin.qq.com'
-ARTICLE_VERIFICATION_PATH = '/mp/wappoc_appmsgcaptcha'
 UNIVERSITY_WECHAT_IDS = {
     'tju_yz': 'https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm',
     'SJTUME-PG': 'https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html',
@@ -89,12 +87,11 @@ def university_accounts():
 async def read_hit(hit):
     try:
         data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True)
-    except httpx2.HTTPStatusError as error:
-        location = error.response.headers.get('location', '')
-        if ARTICLE_VERIFICATION_PATH in location:
+    except WebError as error:
+        if error.code == 'VERIFICATION_REQUIRED':
             hit.read_status = 'verification_required'
         return '', ''
-    except (ValueError, httpx2.RequestError):
+    except ValueError:
         return '', ''
     hit._article_key = data.get('article_key')
     hit.title = data['title'][:500]
