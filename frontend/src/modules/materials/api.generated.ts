@@ -17,6 +17,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/current-resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current Resume */
+        get: operations["current_resume_web_api_materials_current_resume_get"];
+        /** Mark Current Resume */
+        put: operations["mark_current_resume_web_api_materials_current_resume_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/documents": {
         parameters: {
             query?: never;
@@ -267,6 +285,11 @@ export interface components {
     schemas: {
         /** Body_upload_web_api_materials_files_post */
         Body_upload_web_api_materials_files_post: {
+            /**
+             * Current Resume
+             * @default false
+             */
+            current_resume: boolean;
             /** File */
             file: string;
         };
@@ -326,6 +349,14 @@ export interface components {
             target: string;
             /** Title */
             title: string;
+        };
+        /** CurrentResumeWrite */
+        CurrentResumeWrite: {
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
         };
         /** DocumentRead */
         DocumentRead: {
@@ -478,6 +509,11 @@ export interface components {
             bytes: number;
             /** Created At */
             created_at: string;
+            /**
+             * Current Resume
+             * @default false
+             */
+            current_resume: boolean;
             /** Filename */
             filename: string;
             /**
@@ -748,6 +784,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
+    };
+    current_resume_web_api_materials_current_resume_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"] | null;
+                };
+            };
+        };
+    };
+    mark_current_resume_web_api_materials_current_resume_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CurrentResumeWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
