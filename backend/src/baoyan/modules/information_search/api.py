@@ -64,7 +64,16 @@ class Mentor(BaseModel):
     department: str
 
 
+class WechatInvitation(BaseModel):
+    destination: Literal["notices", "messages"]
+    account: str
+    label: str
+    id: str = ''
+    subscribed: bool = False
+
+
 class Source(BaseModel):
+    wechat_invitation: WechatInvitation | None = None
     platform: Platform
     title: str
     url: str
@@ -212,7 +221,17 @@ def source_url(platform: Platform, url: str) -> bool:
 
 async def wechat_sources(query: str) -> list[dict]:
     results = await search_wechat(query)
-    return [{'platform': 'wechat', **hit.model_dump()} for hit in results.items]
+    records = []
+    from .wechat_invites import CAMPUS_UNITS
+    for hit in results.items:
+        row = {'platform': 'wechat', **hit.model_dump()}
+        if hit.read_status == 'readable' and hit.bucket == 'selected' and (hit.follow_account or '').startswith('biz:') and hit.publisher:
+            row['wechat_invitation'] = dict(destination='messages', account=hit.follow_account, label=hit.publisher)
+        elif hit.read_status == 'readable' and hit.bucket == 'university' and hit.follow_account in CAMPUS_UNITS:
+            row['wechat_invitation'] = dict(destination='notices', account=hit.follow_account,
+                                            label=' · '.join(CAMPUS_UNITS[hit.follow_account]))
+        records.append(row)
+    return records
 
 
 async def official_sources(owner: str, query: str) -> list[dict]:
@@ -337,7 +356,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable else '',
                             read_status=record['read_status'], publisher=record.get('publisher') or '',
                             bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
-                            retrieval_method=record.get('retrieval_method'))
+                            retrieval_method=record.get('retrieval_method'), wechat_invitation=record.get('wechat_invitation') if readable else None)
             (evidence if readable else candidates).append(source)
         evidence_by_platform.append(evidence)
         candidates_by_platform.append(candidates)
@@ -368,6 +387,10 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
     follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
     router.include_router(create_follow_router(follow_store, discoveries, owner_dependency))
+
+    from .wechat_invites import Invitations
+    invitations = Invitations(follow_store, source_stores[1] if source_stores else None)
+    router.include_router(invitations.router(owner_dependency))
 
     if not collection_enabled:
         async def xhs_search(owner, query):
@@ -428,6 +451,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
             official_notices_only=payload.official_notices_only,
         ) for mentor in mentors))
+        invitations.prepare(owner, [s for block in blocks for s in block.sources])
         return SearchResponse(blocks=blocks)
 
     from . import topic
@@ -446,7 +470,9 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         fresh = bool(re.search(r'最新|最近|近期|今天|刚刚|实时|联网|重新核验|重新查', payload.query))
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I))
         platforms = topic.route(question, platforms, scoped or explicit)
-        return topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+        plan = topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit)
+        invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
+        return plan
 
     in_flight = {}
 
