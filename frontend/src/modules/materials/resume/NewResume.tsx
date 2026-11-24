@@ -15,7 +15,7 @@ import { normalize, type Content, type TemplateId } from './model';
 
 type Start = 'profile' | 'resume' | 'blank';
 const actions: Record<Start, [string, string]> = { profile: ['生成简历', '正在生成…'], resume: ['读取简历', '正在读取简历…'], blank: ['新建简历', '正在新建…'] };
-const retryable = (error: unknown) => !(error instanceof ApiError) || ['GENERATION_IN_PROGRESS', 'EXTRACTION_IN_PROGRESS', 'INTERNAL_ERROR'].includes(error.code);
+const retryable = (error: unknown) => !(error instanceof ApiError) || ['GENERATION_IN_PROGRESS', 'EXTRACTION_IN_PROGRESS', 'INTERNAL_ERROR', 'REQUEST_FAILED'].includes(error.code);
 
 /** One request id per distinct request, kept across retries of the same request after a lost response. */
 function useRequestId() {

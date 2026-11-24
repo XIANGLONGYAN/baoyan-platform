@@ -13,7 +13,8 @@ type Props = {
   onResult: (assist: api.Assist) => void; onDecide: (ids: string[], decision: api.Decision) => void; onBusy: (busy: boolean) => void;
 };
 
-const retryable = (error: unknown) => !(error instanceof ApiError) || ['ASSIST_IN_PROGRESS', 'INTERNAL_ERROR'].includes(error.code);
+// Keep the request id when the answer may still arrive: a proxy timeout or an unreadable error replays the stored result.
+const retryable = (error: unknown) => !(error instanceof ApiError) || ['ASSIST_IN_PROGRESS', 'INTERNAL_ERROR', 'REQUEST_FAILED'].includes(error.code);
 
 function Diff({ change }: { change: api.Change }) {
   return <ul className="resume-diff">{change.lines.map((line, index) => <li key={index} className={line.kind === 'added' ? 'resume-diff-add' : 'resume-diff-del'}>
@@ -44,12 +45,14 @@ export function AssistPanel({ documentId, content, applicationId, assist, onResu
   const projects = useQuery({ queryKey: ['applications', 'active', '', 0, 'recent', user?.id], queryFn: () => applications.projects('active', '', 0) });
   const linked = projects.data?.items.find(p => p.id === applicationId) ?? projects.data?.items.find(p => p.material_refs.some(r => r.material_id === documentId));
   const chosenTarget = target ?? linked?.id ?? '';
+  // A section removed since it was chosen falls back to the whole resume.
+  const activeScope = content.sections.some(s => s.id === scope) ? scope : '';
   const pending = api.undecided(assist);
   const run = useMutation({
     mutationFn: async (kind: api.Assist['kind']) => {
       const sent = content;
       if (kind === 'revise') {
-        const body = { document_id: documentId, content: sent, instruction: ask.trim(), section_id: scope || null };
+        const body = { document_id: documentId, content: sent, instruction: ask.trim(), section_id: activeScope || null };
         return api.fromResult(kind, body.instruction, sent, await api.revise({ ...body, request_id: take(JSON.stringify(['revise', body])) }));
       }
       const body = { document_id: documentId, content: sent, application_id: chosenTarget || null };
@@ -108,7 +111,7 @@ export function AssistPanel({ documentId, content, applicationId, assist, onResu
         onChange={event => setAsk(event.target.value)}
         onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); if (ask.trim() && !blocked) run.mutate('revise'); } }} />
       <div className="resume-composer-bar">
-        <label><span className="sr-only">修改范围</span><select value={scope} disabled={run.isPending} onChange={event => setScope(event.target.value)}>
+        <label><span className="sr-only">修改范围</span><select value={activeScope} disabled={run.isPending} onChange={event => setScope(event.target.value)}>
           <option value="">全部内容</option>{content.sections.map(s => <option key={s.id} value={s.id}>{sectionTitle(s)}</option>)}
         </select></label>
         <button type="submit" className="button button--primary resume-send" aria-label="发送" disabled={!ask.trim() || blocked}><ArrowUp size={18} aria-hidden="true" /></button>

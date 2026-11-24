@@ -12,6 +12,7 @@ import pytest
 from test_web import HEADERS, signup, web
 from test_profile_intake import sample as profile_sample, submission
 from baoyan.model_api import ModelError
+from baoyan.modules.profile_intake.context import Evidence
 from baoyan.modules.materials.resume import assist
 from baoyan.modules.materials.resume.assist import Facts, ModelIssue, ModelReview, ModelRevision, compose, diff, merge
 from baoyan.modules.materials.resume.model import ResumeContent, sample
@@ -122,6 +123,55 @@ def test_facts_reject_what_the_inputs_do_not_contain(text, reason):
 ])
 def test_facts_accept_rephrasing_of_the_inputs(text):
     assert Facts(content(), []).problem(text) is None
+
+
+def fact(text, role='self_report', path='student_profile.experience.manual_story'):
+    return Evidence(id='P1', source='合成', text=text, confirmed=True, field_path=path, role=role)
+
+
+def test_wishes_and_target_year_are_not_facts():
+    target = fact('2028', 'target_time', 'student_profile.background.entry_year')
+    wish = fact('希望到北京大学读研', 'preference', 'student_profile.goal.goals[0]')
+    facts = Facts(content(), [target, wish])
+    assert '2028' in facts.problem('【示例】华东某大学（2024.09 – 2028.06）')
+    assert '北京大学' in facts.problem('北京大学新闻与传播学院')
+
+
+def test_institutions_compare_the_whole_name():
+    facts = Facts(content(), [fact('本科就读于华东师范大学传播学院')])
+    assert '北京师范大学' in facts.problem('在北京师范大学交换')
+    assert '上海交通大学' in Facts(content(), [fact('西安交通大学')]).problem('上海交通大学')
+    for same in ('华东师范大学', '在华东师范大学访学', '师范大学'):
+        assert facts.problem(same) is None, same
+
+
+def test_chinese_numerals_and_negated_claims():
+    facts = Facts(content(), [])
+    assert '15' in facts.problem('带领十五人团队完成调研')
+    assert '17' in facts.problem('整理十七篇论文')
+    assert '发表' in facts.problem('发表课程论文《地方媒体融合转型中的编辑角色》')
+    assert facts.problem('带领十二人编辑团队，推动建立选题会与三审流程') is None  # 12 and 三审 are in the resume
+    assert facts.problem('大三期间参与调研') is None
+    refused = Facts(content(), [], '别把我写成主导，我只是参与')
+    assert '主导' in refused.problem('主导访谈提纲设计')
+    assert Facts(content(), [], '其实这个课题是我主导的').problem('主导访谈提纲设计') is None
+
+
+def test_an_update_draws_numbers_and_levels_from_its_own_entry():
+    base = content()
+    value = data()
+    entry(value, 'res-2')['bullets'][0] += '，回收问卷 412 份'  # 412 belongs to res-1
+    entry(value, 'awd-1')['subtitle'] = '校级二等奖'  # 校级 appears only in other awards
+    entry(value, 'res-1')['bullets'][0] = '负责访谈提纲设计，完成 20 份深度访谈的转录与编码'
+    proposal, changes, dropped = assist.checked(base, ResumeContent.model_validate(value), Facts(base, []))
+    assert [c.id for c in changes] == ['entry:res-1']
+    assert {d.label: d.reason for d in dropped} == {'科研经历 · 县级融媒体中心的用户参与机制': '资料中没有的数字：412',
+                                                    '获奖 · 全国大学生广告艺术大赛': '资料中没有的名称：校级'}
+    # A new entry may still draw on the whole resume.
+    value = data()
+    section(value, 'research')['entries'].append({'id': 'merged', 'title': '短视频平台中的公共议题传播（续）', 'bullets': ['回收有效问卷 412 份']})
+    proposal, changes, dropped = assist.checked(base, ResumeContent.model_validate(value), Facts(base, []))
+    assert [c.id for c in changes] == ['entry:merged'] and not dropped
 
 
 def test_instruction_and_profile_are_sources_too():

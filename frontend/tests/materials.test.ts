@@ -35,5 +35,6 @@ test('checklist item titles from 申请进度 prefill the material kind', () => 
   assert.equal(kindForItem('自我介绍视频稿'), 'introduction');
   assert.equal(kindForItem('联系导师邮件'), 'outreach');
   assert.equal(kindForItem('成绩单'), null);
+  assert.equal(kindForItem('推荐免试申请表'), null);
   assert.equal(kindForItem(undefined), null);
 });

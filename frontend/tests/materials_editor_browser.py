@@ -367,6 +367,7 @@ def verify(browser, width):
     until(page, lambda: bullets_of(renders()[-1]['content'], 'res-1') == RES1_NEW
           and bullets_of(renders()[-1]['content'], 'res-2') == [RES2_REVISED], 'preview shows the proposal')
     settled(page, 'ai-proposal', width)
+    expect(main.get_by_role('button', name='导出 PDF', include_hidden=True)).to_be_disabled()  # undecided changes are not in any export
     if phone:
         show('预览')
         expect(main.locator('.resume-preview-change')).to_contain_text('AI 修改了 2 处')
@@ -376,6 +377,7 @@ def verify(browser, width):
     main.get_by_role('button', name='撤销：科研经历 · 县级融媒体中心的用户参与机制').click()
     expect(main.locator('.resume-change-done')).to_have_text('已采用 1 处，撤销 1 处。')
     expect(main.locator('.resume-entry .status-badge')).to_have_count(0)
+    expect(main.get_by_role('button', name='导出 PDF', include_hidden=True)).to_be_enabled()
     until(page, lambda: bullets_of(renders()[-1]['content'], 'res-1') == RES1_NEW
           and bullets_of(renders()[-1]['content'], 'res-2') == [RES2_OLD], 'preview holds only the adopted change')
     main.get_by_role('button', name='编辑科研经历').click()
@@ -403,9 +405,15 @@ def verify(browser, width):
         page.keyboard.press('Control+s')
         expect(main.get_by_role('alert').filter(has_text='这份材料已在其他页面更新')).to_be_visible()
         expect(main.get_by_role('button', name='读取最新')).to_be_visible()
-        page.once('dialog', lambda dialog: dialog.dismiss())
-        main.get_by_role('link', name='← 全部材料').click()
-        expect(page).to_have_url(OPENED)  # unsaved changes keep the page
+        # Unsaved changes hold the page against the back link and the header alike.
+        for link in (main.get_by_role('link', name='← 全部材料'),
+                     page.get_by_role('navigation', name='主要导航').get_by_role('link', name='首页', exact=True)):
+            link.click()
+            leave = page.get_by_role('dialog', name='修改尚未保存')
+            expect(leave).to_be_visible()
+            leave.get_by_role('button', name='继续编辑').click()
+            expect(leave).to_be_hidden()
+            expect(page).to_have_url(OPENED)
         page.keyboard.press('Control+s')
     else:
         main.get_by_role('button', name='保存', exact=True).click()

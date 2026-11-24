@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compose, merge, pendingTargets, previewContent, adoptedContent, type Assist } from '../src/modules/materials/resume/changes.ts';
-import type { Content, Entry } from '../src/modules/materials/resume/model.ts';
+import { withinLimits, type Content, type Entry } from '../src/modules/materials/resume/model.ts';
 
 // The same cases as test_merge_keeps_unadopted_items_in_place in backend/tests/test_resume_assist.py.
 test('merge keeps unadopted items in place, like the server', () => {
@@ -47,4 +47,11 @@ test('the editor holds adopted changes; the preview also shows undecided ones', 
   assert.deepEqual(shown.sections.map(s => s.id), ['projects', 'research']);
   assert.deepEqual(shown.sections.map(s => s.entries.map(e => e.id)), [['p1', 'n1'], ['r1', 'r2']]);
   assert.deepEqual([...pendingTargets(assist)].sort(), ['projects']);
+});
+
+test('adopting an addition without its removal is caught before it exceeds the limits', () => {
+  const full: Content = { basics: base.basics, sections: Array.from({ length: 12 }, (_, i) => ({ id: `s${i}`, kind: 'custom', title: `分节${i}`, entries: [] })) };
+  const swapped: Content = { ...full, sections: [...full.sections.slice(1), { id: 'new', kind: 'custom', title: '新分节', entries: [] }] };
+  assert.ok(withinLimits(compose(full, swapped, new Set(['section:s0', 'section:new']))));
+  assert.ok(!withinLimits(compose(full, swapped, new Set(['section:new']))));
 });

@@ -67,6 +67,10 @@ export function textLength(content: Content) {
 
 export const entryCount = (content: Content) => content.sections.reduce((sum, section) => sum + section.entries.length, 0);
 
+/** The server's limits on a whole resume (ResumeContent in resume/model.py). */
+export const withinLimits = (content: Content) => content.sections.length <= limits.sections && entryCount(content) <= limits.total
+  && content.sections.every(section => section.entries.length <= limits.entries) && textLength(content) <= limits.text;
+
 /** Every field is one line on the server; strip line breaks as the user types. */
 export const oneLine = (value: string) => value.replace(/[\r\n\u2028\u2029]+/g, ' ');
 

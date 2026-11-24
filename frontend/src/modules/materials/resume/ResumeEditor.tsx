@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Link } from 'react-router';
+import { Link, useBlocker } from 'react-router';
 import { ChevronLeft, ChevronRight, Download, RefreshCw, Trash2 } from 'lucide-react';
 import { useAuth } from '../../accounts/AuthProvider';
 import { ApiError } from '../../../shared/http';
+import { Dialog } from '../../../shared/Dialog';
 import * as materials from '../api';
 import * as api from './api';
 import { AssistPanel } from './AssistPanel';
@@ -11,7 +12,7 @@ import * as assistApi from './assist';
 import { ResumeBlocks } from './ResumeBlocks';
 import { TemplateCards } from './TemplateCards';
 import { renderWidth, usePreview } from './usePreview';
-import { normalize, sameContent, templateNames, type Content, type TemplateId } from './model';
+import { normalize, sameContent, templateNames, withinLimits, type Content, type TemplateId } from './model';
 
 type Tab = 'content' | 'template' | 'preview';
 type Snapshot = { title: string; template: TemplateId; content: Content };
@@ -46,6 +47,10 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const dirty = title !== saved.title || template !== (saved.template ?? 'classic') || !sameContent(content, savedContent);
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
+  const contentRef = useRef(content);
+  contentRef.current = content;
+  // Set once the document is gone, so leaving it is never blocked.
+  const leaving = useRef(false);
 
   const adopt = (next: materials.Material) => {
     setSaved(next); setTitle(next.title); setTemplate(next.template ?? 'classic'); setContent(normalize(next.content)); setConflict(false); setAssist(null);
@@ -54,11 +59,21 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const decide = (ids: string[], decision: assistApi.Decision) => {
     if (!assist) return;
     const next = { ...assist, decisions: { ...assist.decisions, ...Object.fromEntries(ids.map(id => [id, decision])) } };
+    if (decision === 'adopted') {
+      const adopted = assistApi.adoptedContent(next);
+      // Adopting an addition without the matching removal can exceed the section and entry limits.
+      if (!withinLimits(adopted)) { fail(new ApiError('RESUME_LIMIT_REACHED', 422)); return; }
+      setContent(adopted);
+    }
     setAssist(next);
-    if (decision === 'adopted') setContent(assistApi.adoptedContent(next));
   };
+  // A result that arrives after the editor reloaded other content belongs to text that is no longer here.
+  const receive = (result: assistApi.Assist) => { if (sameContent(result.base, contentRef.current)) setAssist(result); };
   // While AI changes wait for a decision the preview shows them applied; the content list holds only what was adopted.
-  const shown = useMemo(() => assist && undecided.length ? assistApi.previewContent(assist) : content, [assist, content, undecided.length]);
+  const shown = useMemo(() => {
+    const proposed = assist && undecided.length ? assistApi.previewContent(assist) : null;
+    return proposed && withinLimits(proposed) ? proposed : content;
+  }, [assist, content, undecided.length]);
   const pendingTargets = useMemo(() => assistApi.pendingTargets(assist), [assist]);
   // A newer revision saved elsewhere replaces the editor only while nothing here is unsaved.
   // An older one (a refetch that started before this tab saved) is ignored.
@@ -111,7 +126,9 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
     window.addEventListener('beforeunload', guard);
     return () => window.removeEventListener('beforeunload', guard);
   }, [dirty]);
-  const leave = (event: MouseEvent) => { if (dirty && !window.confirm('当前修改还未保存。确定离开吗？')) event.preventDefault(); else clear(); };
+  // Any navigation away from this document (links, the header, Back) asks first while edits are unsaved.
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !leaving.current
+    && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search));
 
   const reload = useMutation({
     mutationFn: () => materials.material(saved.id),
@@ -131,14 +148,14 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   });
   const remove = useMutation({
     mutationFn: () => materials.remove(saved.id),
-    onSuccess: () => { void cache.invalidateQueries({ queryKey: [...key, 'documents'] }); notify('简历已删除。'); onDeleted(); },
+    onSuccess: () => { leaving.current = true; void cache.invalidateQueries({ queryKey: [...key, 'documents'] }); notify('简历已删除。'); onDeleted(); },
     onError: fail,
   });
   const busy = save.isPending || reload.isPending || remove.isPending;
   const pageCount = rendered?.page_count ?? 1;
 
   return <div className="materials-page resume-editor" data-tab={tab}>
-    <Link className="back-link" to={listHref} onClick={leave}>← 全部材料</Link>
+    <Link className="back-link" to={listHref} onClick={() => { if (!dirty) clear(); }}>← 全部材料</Link>
     <div className="page-head">
       <div><h1>{title.trim() || saved.title}<span className="sub">{[templateNames[template], savedOn(saved.updated_at)].filter(Boolean).join(' · ')}</span></h1></div>
       <div className="page-actions">
@@ -156,7 +173,7 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
         </div>
         <div className="resume-panel resume-panel--content">
           <ResumeBlocks content={content} title={title} onChange={setContent} onTitle={setTitle} pending={pendingTargets} locked={assistBusy || undecided.length > 0} />
-          <AssistPanel documentId={saved.id} content={content} applicationId={applicationId} assist={assist} onResult={setAssist} onDecide={decide} onBusy={setAssistBusy} />
+          <AssistPanel documentId={saved.id} content={content} applicationId={applicationId} assist={assist} onResult={receive} onDecide={decide} onBusy={setAssistBusy} />
           <div className="resume-danger"><button type="button" className="text-button" disabled={busy} onClick={() => { if (window.confirm('删除这份简历及全部版本？')) remove.mutate(); }}><Trash2 size={15} aria-hidden="true" />删除简历</button></div>
         </div>
         <div className="resume-panel resume-panel--template">
@@ -172,8 +189,8 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
             {pageCount > 1 && <span className="status-badge resume-overflow">超出一页</span>}
           </div>
           <div className="page-actions">
-            <button type="button" className="button button--secondary" disabled={exportFile.isPending || busy} onClick={() => exportFile.mutate('pdf')}><Download size={15} aria-hidden="true" />导出 PDF</button>
-            <button type="button" className="button button--secondary" disabled={exportFile.isPending || busy} onClick={() => exportFile.mutate('docx')}><Download size={15} aria-hidden="true" />导出 Word</button>
+            <button type="button" className="button button--secondary" disabled={exportFile.isPending || busy || undecided.length > 0} onClick={() => exportFile.mutate('pdf')}><Download size={15} aria-hidden="true" />导出 PDF</button>
+            <button type="button" className="button button--secondary" disabled={exportFile.isPending || busy || undecided.length > 0} onClick={() => exportFile.mutate('docx')}><Download size={15} aria-hidden="true" />导出 Word</button>
           </div>
         </div>
         {undecided.length > 0 && <div className="resume-preview-change">
@@ -190,5 +207,11 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
         </div>
       </section>
     </div>
+    <Dialog open={blocker.state === 'blocked'} onClose={() => { if (blocker.state === 'blocked') blocker.reset(); }} title="修改尚未保存">
+      <div className="resume-dialog-actions">
+        <button className="button button--secondary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.reset(); }}>继续编辑</button>
+        <button className="button button--primary" type="button" onClick={() => { if (blocker.state === 'blocked') { clear(); blocker.proceed(); } }}>放弃修改并离开</button>
+      </div>
+    </Dialog>
   </div>;
 }

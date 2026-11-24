@@ -21,7 +21,6 @@ from baoyan.model_api import ModelConfig, ModelError, json_completion
 from ...profile_intake.context import SEMANTICS, profile_facts
 from ...profile_intake.store import canonical
 from ..claims import preference_conflicts
-from ..revision.service import asserted
 from ..store import Conflict, GenerationState, now
 from .model import (Basics, Entry, Id, Line, Model, Pair, ResumeContent, Section, SectionKind, clean_line, dates, new_id,
                     pair_text, section_title, strings)
@@ -283,42 +282,104 @@ def compose(base: ResumeContent, proposal: ResumeContent, adopted: set[str]) -> 
 
 # ---------- facts ----------
 
+# 个人资料 roles that state what the student has done or holds. Preferences and the target entry year describe wishes
+# and plans, so they never make a new fact acceptable; they still feed `preference_conflicts`.
+FACT_ROLES = {'self_report', 'eligibility_status', 'attachment', 'unspecified'}
 TITLES = re.compile(r'《([^》]{1,80})》|“([^”]{1,80})”|"([^"]{1,80})"')
-# Two name characters before the suffix; particles such as 获/在/赴 start a phrase, not a name (获学院优秀论文).
-ORGS = re.compile(r'(?:(?![获在于赴和与及的为从到由任入经至向对将把被给并或])[一-鿿]){2}'
-                  r'(?:大学|学院|研究院|研究所|实验室|医院|公司|集团|协会|学会|委员会|基金会|奖学金|大赛|竞赛|杯)')
+SUFFIX = re.compile(r'大学|学院|研究院|研究所|实验室|医院|公司|集团|协会|学会|委员会|基金会|奖学金|大赛|竞赛|杯')
+# Words that start a phrase rather than a name: 获学院优秀论文, 在北京师范大学.
+PARTICLES = re.compile(r'[获在于赴和与及的为从到由任入经至向对将把被给并或]')
 LEVELS = re.compile(r'[一二三特]等奖|金奖|银奖|铜奖|优秀奖|国家级|省级|市级|校级|院级')
 LATIN = re.compile(r'[A-Za-z][A-Za-z0-9+#.\-]*[A-Za-z0-9+#]|[A-Za-z]{2,}')
-CLAIMS = ('已发表', '发表于', '第一作者', '独立作者', '通讯作者', '独立完成', '主导', '牵头', '负责人', '组长', '队长', '主持',
+CLAIMS = ('发表', '第一作者', '独立作者', '通讯作者', '独立完成', '主导', '牵头', '负责人', '组长', '队长', '主持',
           '推免资格', 'published', 'first author', 'led a team')
+NEGATION = re.compile(r'尚未|未|没有|没|不曾|不是|并非|而非|不要|别|不能|不该|不算|计划|拟|希望|待|not|never|plan|intend', re.I)
+# Chinese numerals count only before a measure word (五人团队, 三篇论文), never in 第一, 大三 or 一等奖.
+CN_NUMBER = re.compile(r'(?<![大第初高零一二两三四五六七八九十百千万])([零一二两三四五六七八九十百千万]+)'
+                       r'(?=[个名人位篇份项次场家所门部本条届年月天周种类章节组批轮])')
+CN_DIGITS = dict(zip('零一二两三四五六七八九', (0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9)))
+CN_UNITS = {'十': 10, '百': 100, '千': 1000}
+
+
+def cn_value(text):
+    total = section = digit = 0
+    for char in text:
+        if char in CN_DIGITS:
+            digit = CN_DIGITS[char]
+        elif char == '万':
+            total += (section + digit) * 10000
+            section = digit = 0
+        else:
+            section += (digit or 1) * CN_UNITS[char]
+            digit = 0
+    return total + section + digit
+
+
+def all_numbers(text):
+    return numbers(text) | {cn_value(m) for m in CN_NUMBER.findall(text)}
+
+
+def stated(text, marker):
+    """`marker` occurs in `text` without a negation or plan just before it in the same clause."""
+    for clause in re.split(r'[。！？；，,\n]', text):
+        for match in re.finditer(re.escape(marker), clause, re.I):
+            if not NEGATION.search(clause[max(0, match.start() - 16):match.start()]):
+                return True
+    return False
+
+
+def institutions(text, cut):
+    """Names ending in an institution suffix, with the whole run of Han characters before it.
+
+    With `cut` the name starts after the last particle, so 在北京师范大学 gives 北京师范大学 and 获学院 gives none.
+    """
+    for match in SUFFIX.finditer(text):
+        start = match.start()
+        while start and '\u4e00' <= text[start - 1] <= '\u9fff':
+            start -= 1
+        prefix = text[start:match.start()]
+        if cut:
+            prefix = PARTICLES.split(prefix)[-1]
+        if len(prefix) >= 2:
+            yield prefix + match.group(0)
 
 
 class Facts:
-    """Everything a change may draw on: the resume as sent, the latest 个人资料 and the instruction."""
+    """Everything a change may draw on: the resume as sent, the student's own 个人资料 and the instruction."""
 
     def __init__(self, content, evidence, instruction=''):
         self.evidence = evidence
-        self.text = '\n'.join([*strings(content), *(e.text for e in evidence), instruction])
+        self.shared = '\n'.join([*(e.text for e in evidence if e.role in FACT_ROLES), instruction])
+        self.text = '\n'.join([*strings(content), self.shared])
         self.folded = self.text.casefold()
-        self.numbers = numbers(self.text)
+        self.numbers = all_numbers(self.text)
+        self.known = set(institutions(self.text, cut=False))
 
-    def problem(self, text):
-        """A short reason when `text` states something the inputs do not, else None."""
-        if extra := sorted(numbers(text) - self.numbers):
+    def problem(self, text, local=None):
+        """A short reason when `text` states something the inputs do not, else None.
+
+        `local` is the text the change replaces: numbers and award levels must then come from it or from the
+        profile and instruction, so a figure or level from another entry cannot be moved in.
+        """
+        scope = self.text if local is None else local + '\n' + self.shared
+        if extra := sorted(all_numbers(text) - (self.numbers if local is None else all_numbers(scope))):
             return '资料中没有的数字：' + '、'.join(map(str, extra[:3]))
         for match in TITLES.finditer(text):
             title = next(g for g in match.groups() if g)
             if title not in self.text:
                 return f'资料中没有的名称：{match.group(0)}'
-        for pattern in (ORGS, LEVELS):
-            for match in pattern.finditer(text):
-                if match.group(0) not in self.text:
-                    return f'资料中没有的名称：{match.group(0)}'
+        for name in institutions(text, cut=True):
+            # 北京师范大学 is not 华东师范大学; a shorter or longer form of a known name is the same institution.
+            if not any(name.endswith(known) or known.endswith(name) for known in self.known):
+                return f'资料中没有的名称：{name}'
+        for match in LEVELS.finditer(text):
+            if match.group(0) not in scope:
+                return f'资料中没有的名称：{match.group(0)}'
         for word in LATIN.findall(text):
             if word.casefold() not in self.folded:
                 return f'资料中没有的名称：{word}'
         for marker in CLAIMS:
-            if asserted(text, marker) and not asserted(self.text, marker):
+            if stated(text, marker) and not stated(self.text, marker):
                 return f'资料中没有的说法：{marker}'
         if preference_conflicts(text, self.evidence):
             return '把方法意向写成了已有能力'
@@ -337,6 +398,18 @@ def added_text(change, proposal):
     return '\n'.join(entry_lines(next(e for e in section.entries if e.id == change.entry_id)))
 
 
+def replaced_text(change, base):
+    """For an update, the text it replaces; None for additions, which may draw on the whole resume."""
+    if change.op != 'update':
+        return None
+    if change.target == 'basics':
+        return '\n'.join(basics_lines(base.basics))
+    section = next(s for s in base.sections if s.id == change.section_id)
+    if change.target == 'section':
+        return section.title
+    return '\n'.join(entry_lines(next(e for e in section.entries if e.id == change.entry_id)))
+
+
 def checked(base, proposal, facts, allowed=lambda change: True):
     """(proposal with failing or disallowed changes reverted, its changes, dropped reasons)."""
     changes = diff(base, proposal)
@@ -344,7 +417,7 @@ def checked(base, proposal, facts, allowed=lambda change: True):
     for change in changes:
         if not allowed(change):
             continue
-        if reason := facts.problem(added_text(change, proposal)):
+        if reason := facts.problem(added_text(change, proposal), replaced_text(change, base)):
             dropped.append(Dropped(label=change.label, reason=reason))
         else:
             keep.add(change.id)

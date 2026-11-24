@@ -73,6 +73,7 @@ export function materialError(error: unknown) {
       ASSIST_LIMIT_REACHED: '今天的 AI 修改次数已用完，请明天再试。',
       ASSIST_BUSY: 'AI 暂时繁忙，请稍后再试。',
       ASSIST_INTERRUPTED: '上次 AI 请求已中断，请重新发送。',
+      RESUME_LIMIT_REACHED: '采用后分节或条目会超出上限，请先采用删除的部分或撤销这一处。',
       ASSIST_SECTION_NOT_FOUND: '所选分节已不存在，请重新选择范围。',
       APPLICATION_NOT_FOUND: '关联的申请项目不存在，可能已删除。',
       PDF_GLYPH_UNSUPPORTED: '正文含当前PDF字体未覆盖的字符。可先导出DOCX，或替换特殊符号后再导出PDF。',
