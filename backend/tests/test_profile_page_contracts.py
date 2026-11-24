@@ -3,9 +3,11 @@ import hashlib
 import json
 import sqlite3
 
+from mentor_contract import disciplines, mentor_intake
 from test_web import HEADERS, signup, web
 from test_profile_intake import sample, submission
 from test_profile_intake_original import confirmation
+from baoyan.modules.mentor_matching.api import Gateway
 from baoyan.modules.profile_intake.schemas import ProfileWrite
 from baoyan.modules.profile_intake.store import ProfileStore, canonical
 
@@ -99,6 +101,45 @@ def test_section_save_accepts_a_profile_the_questionnaire_saved_over_64_kib(web)
     # The raised limit is the questionnaire's, not unbounded.
     huge = submission(2, profile={**edited, "supplement": {"notes": "x", "blob": "长" * 300_000}}, allow_incomplete=True)
     assert client.post(BASE + "/confirm", json=huge, headers=HEADERS).status_code == 413
+
+
+def for_mentor(client, revision):
+    """What mentor matching hands its Node intake for this account's revision."""
+    owner = client.get("/web-api/auth/me", headers=HEADERS).json()["id"]
+    return Gateway(client.app.state.profiles, lambda: "").profile(owner, revision)
+
+
+def save(client, profile, strict=False):
+    latest = client.get(BASE, headers=HEADERS).json()["latest"]
+    return client.post(BASE + "/confirm", headers=HEADERS, json=submission(
+        latest["profile_revision"] if latest else 0, profile=profile, **({} if strict else {"allow_incomplete": True})))
+
+
+def test_cross_discipline_target_meets_the_mentor_contract(web):
+    client, *_ = web
+    first, second = disciplines()[0], disciplines()[51]
+    assert first["group"] != second["group"]
+    record = save(client, sample()).json()
+    assert mentor_intake(for_mentor(client, 1))["accepted"]
+    # What 个人资料 writes for a new target: the questionnaire's own structure with a catalog id.
+    profile = sample()
+    profile["transition"] = {"cross_scope": "想跨到其他学科", "target_discipline": {**first, "selection_source": "user_selected"}}
+    record = save(client, profile, strict=True).json()
+    assert record["profile_revision"] == 2 and not any(g.endswith("未填写") for g in record["gaps"])
+    assert mentor_intake(for_mentor(client, 2)) == {"accepted": True, "status": "complete"}
+    # An edited target replaces the whole object: no id or name of the earlier discipline remains.
+    profile["transition"]["target_discipline"] = {**second, "selection_source": "user_selected"}
+    record = save(client, profile, strict=True).json()
+    assert record["student_profile"]["transition"]["target_discipline"] == {**second, "selection_source": "user_selected"}
+    assert mentor_intake(for_mentor(client, 3))["accepted"]
+    # A typed name alone (what the page used to write) is refused on both sides alike.
+    profile["transition"] = {"cross_scope": "想跨到其他学科", "target_name": second["name"]}
+    strict = save(client, profile, strict=True)
+    assert strict.status_code == 422 and [i["field"] for i in strict.json()["detail"]["issues"]] == ["transition"]
+    record = save(client, profile).json()
+    assert "跨方向意向未填写" in record["gaps"]
+    refused = mentor_intake(for_mentor(client, record["profile_revision"]))
+    assert not refused["accepted"] and refused["status"] == 400 and "请确认想转向的学科" in refused["message"]
 
 
 def test_stored_fingerprint_ignores_default_flag(tmp_path):

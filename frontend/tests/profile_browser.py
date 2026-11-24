@@ -22,6 +22,7 @@ import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
 from baoyan.accounts import AccountSettings
+from baoyan.modules.mentor_matching.api import Gateway
 from baoyan.modules.profile_intake import assist
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
@@ -29,6 +30,7 @@ from baoyan.web import create_web_app
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend/tests"))
 import test_web
+from mentor_contract import disciplines, mentor_intake
 
 PROOF = ROOT / "var/profile-proof"
 AREAS = ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]
@@ -75,6 +77,14 @@ FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某�
 SAVE = """(s) => { window.__probe = null; window.__workspaceCall('confirm', { profile: { schema_version: 'baoyan_student_profile.v1.0', student_profile: s },
   state: window.__workspaceGetSnapshot() }).then(() => { window.__probe = 'saved'; }, e => { window.__probe = e.message; }); }"""
 model_calls = []
+SERVER = {}  # the running app's stores, for checks that read what mentor matching would receive
+
+
+def mentor_accepts(client):
+    """Mentor matching's own Node intake on what it would be handed for this account's latest revision."""
+    owner = call(client, "GET", "/auth/me")["id"]
+    latest = status(client)["latest"]["profile_revision"]
+    return mentor_intake(Gateway(SERVER["profiles"], lambda: "").profile(owner, latest))
 
 
 async def synthetic_model(_settings, operation, content):
@@ -339,6 +349,26 @@ def browse_edit_conflict_replace(browser, origin, width, client):
         background = latest["student_profile"]["background"]
         assert latest["profile_revision"] == 4 and background["major"] == "【示例】页面修改的专业" and background["minor"] == "【示例】别处保存的辅修"
 
+        # Cross-discipline target: written as the questionnaire's catalog object; mentor matching accepts it.
+        first, second = disciplines()[0], disciplines()[51]
+        interests = tile(page, "研究兴趣")
+        for target in (first, second):
+            interests.get_by_role("button", name="编辑研究兴趣").click()
+            interests.get_by_label("跨方向", exact=True).select_option("想跨到其他学科")
+            if target is first:
+                interests.get_by_role("button", name="保存", exact=True).click()
+                expect(interests.get_by_role("alert")).to_have_text("请选择想转向的学科。")
+            interests.get_by_label("目标学科门类", exact=True).select_option(target["group"])
+            interests.get_by_label("目标学科", exact=True).select_option(target["id"])
+            interests.get_by_role("button", name="保存", exact=True).click()
+            expect(interests.get_by_role("status")).to_have_text("已保存。")
+            expect(interests).to_contain_text(target["name"])
+            transition = status(client)["latest"]["student_profile"]["transition"]
+            # An edited target replaces the whole object, so no id or name of the earlier discipline remains.
+            assert transition["target_discipline"] == {**target, "selection_source": "user_selected"}, transition
+            assert mentor_accepts(client)["accepted"], mentor_accepts(client)
+        expect(interests).not_to_contain_text(first["name"])
+
         # 替换: the new file becomes current, the old one stays in the file store; re-choosing it adds nothing.
         posts = []
         page.on("request", lambda r: posts.append(r.url) if r.method == "POST" and r.url.endswith("/materials/files") else None)
@@ -374,7 +404,8 @@ def browse_edit_conflict_replace(browser, origin, width, client):
                     page: document.documentElement.scrollWidth <= innerWidth }; }""")
                 assert fits[size] == {"bar": 60, "overflow": 0, "tallest": 36, "clear": True, "page": True}, (size, fits[size])
                 page.screenshot(path=PROOF / f"nav-{size}.png", clip={"x": 0, "y": 0, "width": size, "height": 120})
-        return dict(revisions=4, conflict_status=clash.value.status, resume_files=2, nav=fits)
+        return dict(revisions=status(client)["latest"]["profile_revision"], conflict_status=clash.value.status, resume_files=2,
+                    mentor_contract="accepted", nav=fits)
 
 
 def empty_sections_and_resume_fill(browser, origin, width, client):
@@ -451,6 +482,7 @@ def main():
         app = create_web_app(Settings(root / "data", "test-server-key", collection_enabled=False),
                              account_settings=AccountSettings(data_dir=root / "accounts", public_origin=origin),
                              frontend_dir=ROOT / "frontend/dist", enqueue=lambda _: None, notice_enqueue=lambda _: None)
+        SERVER["profiles"] = app.state.profiles
         server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
         worker = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         with (patch.object(assist, "call_model", synthetic_model),

@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Checks, Choice, Chips, Line, Lines, Repeat, Tags, Text } from './controls';
+import { disciplineGroups, disciplines } from './disciplines';
 import { figures, list, num, obj, options, primaryOf, put, rows, scaleMaximum, sec, str, timeline, type Profile, type Section } from './model';
 
 export type Editing = {
@@ -270,7 +271,7 @@ export function InterestsView({ profile }: { profile: Profile }) {
   const i = sec(profile, 'interests'), m = sec(profile, 'methods'), t = sec(profile, 'transition');
   const domains = list(obj(i.future_goal).priority_domains), topics = list(i.accepted_topics);
   const methods = list(m.accepted_methods), excluded = [...list(i.excluded_topics), ...list(i.excluded_activities)];
-  const target = str(t.target_name) || str(obj(t.target_discipline).name) || str(obj(t.target_discipline).id);
+  const target = str(t.cross_scope) === '想跨到其他学科' ? str(obj(t.target_discipline).name) || str(t.target_name) : '';
   return <dl className="pb-lines pb-groups">
     <Line label="明确程度" show={!!str(i.clarity)}>{str(i.clarity)}</Line>
     <Line label="领域" show={domains.length > 0}><Chips items={domains} primary={domains[0]} /></Line>
@@ -288,10 +289,15 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
   const i = sec(profile, 'interests'), m = sec(profile, 'methods'), t = sec(profile, 'transition');
   const [draft, setDraft] = useState({
     clarity: str(i.clarity), domains: list(obj(i.future_goal).priority_domains), topics: list(i.accepted_topics), custom: str(i.custom_topic),
-    methods: list(m.accepted_methods), primary: primaryOf(m, 'preferred_method'), scope: str(t.cross_scope), target: str(t.target_name), attitude: str(t.attitude),
+    methods: list(m.accepted_methods), primary: primaryOf(m, 'preferred_method'), scope: str(t.cross_scope), attitude: str(t.attitude),
+    discipline: str(obj(t.target_discipline).id), group: str(obj(t.target_discipline).group),
   });
+  const choices = disciplines.filter(item => item.group === draft.group);
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
-  const submit = () => ctx.save(p => {
+  const submit = () => {
+    const chosen = disciplines.find(item => item.id === draft.discipline);
+    if (draft.scope === '想跨到其他学科' && !chosen) return ctx.fail('请选择想转向的学科。');
+    ctx.save(p => {
     const it = { ...sec(p, 'interests') }, me = { ...sec(p, 'methods') }, tr = { ...sec(p, 'transition') };
     const goal = { ...obj(it.future_goal) };
     put(goal, 'priority_domains', draft.domains);
@@ -301,9 +307,23 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
     const primary = draft.methods.includes(draft.primary) ? draft.primary : '';
     put(me, 'accepted_methods', draft.methods); put(me, 'primary', primary);
     if ('preferred_method' in me) me.preferred_method = primary || null;
-    put(tr, 'cross_scope', draft.scope); put(tr, 'target_name', draft.target.trim()); put(tr, 'attitude', draft.attitude);
+    put(tr, 'cross_scope', draft.scope); put(tr, 'attitude', draft.attitude);
+    // Written exactly as the questionnaire writes it; mentor matching requires target_discipline.id.
+    const previous = obj(tr.target_discipline);
+    if (draft.scope === '想跨到其他学科' && chosen) {
+      if (chosen.id !== str(previous.id) || previous.selection_source !== 'user_selected') {
+        tr.target_discipline = { ...chosen, selection_source: 'user_selected' };
+        if ('unconfirmed_ai_suggestions' in tr) tr.unconfirmed_ai_suggestions = null;
+      }
+    } else if (str(previous.id) && !(draft.scope === '本专业及相近领域' && previous.selection_source === 'major_suggestion')) {
+      // A target chosen for crossing over no longer applies; a suggestion from the own major stays.
+      tr.target_discipline = {};
+      if ('unconfirmed_ai_suggestions' in tr) tr.unconfirmed_ai_suggestions = null;
+    }
+    if (draft.scope !== '想跨到其他学科') put(tr, 'target_name', '');
     Object.assign(p, { interests: it, methods: me, transition: tr });
-  });
+    });
+  };
   return <EditForm ctx={ctx} onSubmit={submit}>
     <Choice label="明确程度" value={draft.clarity} options={options.clarity} onChange={set('clarity')} wide />
     <Tags label="领域" value={draft.domains} onChange={set('domains')} placeholder="例如：新闻传播学" />
@@ -312,7 +332,11 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
     <Checks label="方法" value={draft.methods} options={options.methods} onChange={set('methods')} />
     <Choice label="首选方法" value={draft.primary} options={draft.methods} onChange={set('primary')} />
     <Choice label="跨方向" value={draft.scope} options={options.crossScope} onChange={set('scope')} />
-    {draft.scope === '想跨到其他学科' && <Text label="想转向的学科" value={draft.target} onChange={set('target')} />}
+    {draft.scope === '想跨到其他学科' && <>
+      <Choice label="目标学科门类" value={draft.group} options={disciplineGroups}
+        onChange={group => setDraft(current => ({ ...current, group, discipline: disciplines.find(item => item.id === current.discipline)?.group === group ? current.discipline : '' }))} />
+      <Choice label="目标学科" value={draft.discipline} options={choices.map(item => item.id)} labels={Object.fromEntries(disciplines.map(item => [item.id, item.name]))} onChange={set('discipline')} />
+    </>}
     <Choice label="对新方向的态度" value={draft.attitude} options={options.attitude} onChange={set('attitude')} wide />
   </EditForm>;
 }

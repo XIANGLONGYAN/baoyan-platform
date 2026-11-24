@@ -173,8 +173,8 @@ def profile_issues(p: StudentProfile) -> list[Issue]:
     require(any(s.strip() for s in p.methods.accepted_methods), "methods", "请选择研究方法，也可保留未知。")
     require(p.transition.cross_scope.strip(), "transition", "请选择跨专业意向。")
     if p.transition.cross_scope == "想跨到其他学科":
-        require(p.transition.target_name.strip() or p.transition.target_discipline.get("id"),
-                "transition", "请补充希望转向的学科或领域。")
+        # Same rule as mentor matching's profile-contract.mjs: a catalog discipline, not just a typed name.
+        require(p.transition.target_discipline.get("id"), "transition", "请确认想转向的学科。")
     require(any(s.strip() for s in p.career.routes), "career", "请选择长期发展意向，也可保留未知。")
     require(any(s.strip() for s in p.priorities.selected), "priorities", "请选择关注因素，也可保留未知。")
     require(p.location.mode.strip(), "location", "请确认地区偏好。")
