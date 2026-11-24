@@ -378,6 +378,113 @@ async def check_search_bookmarks(browser):
         resources.close()
 
 
+async def check_xhs_clues(browser, width):
+    context = await browser.new_context(
+        viewport={"width": width, "height": 850}, permissions=["clipboard-read", "clipboard-write"],
+    )
+    original = "https://www.xiaohongshu.com/explore/"
+    titles = ["平台有摘要", "平台仅标题", "未命名笔记", "平台可读正文"]
+    links = [original + str(n) * 24 for n in range(1, 5)]
+    warning = "小红书平台标题，正文未读取"
+
+    async def route_request(route):
+        path = urlsplit(route.request.url).path
+        if path == "/web-api/auth/me":
+            value = dict(id="u1", email="one@example.test", display_name="验收", is_verified=True)
+        elif path == "/web-api/information-search/topic-plan":
+            value = dict(cached=[dict(source=dict(platform="xiaohongshu", title="不算命中的旧标题",
+                url=links[0], read_status="excerpt_only"), fetched_at=1795428000)],
+                covered=[], online=["xiaohongshu"], estimates={})
+        elif path == "/web-api/information-search/topic-source":
+            sources = [
+                dict(platform="xiaohongshu", title=title, url=url,
+                     read_status="readable" if i == 3 else "excerpt_only",
+                     excerpt="平台摘要文本" if i == 0 else "已读取的正文摘要" if i == 3 else "")
+                for i, (title, url) in enumerate(zip(titles, links))
+            ]
+            value = {"blocks": [{
+                "blocked_sources": [], "points": [], "status": "evidence", "sources": sources,
+            }]}
+        elif path.startswith(BASE + "/items/"):
+            i = int(path[-1])
+            body = "已经核验并入库的正文" if i == 3 else ""
+            value = dict(
+                id=str(i), kind="xhs", title=titles[i] if i != 2 else links[i], active=True,
+                url=links[i], revision=1, fetched_at="2026-11-23T10:00:00Z", tags=[], note="",
+                snapshot=dict(title=titles[i], text=body, warnings=[warning] if i == 1 else []),
+            )
+        elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
+            value = []
+        elif path == BASE + "/items":
+            value = {"items": [], "total": 0, "tags": []}
+        elif path == "/web-api/xhs/tasks/task-clues":
+            date = "2026-11-23T10:00:00Z"
+            value = dict(id="task-clues",status="partial",created_at=date,
+                request=dict(mode="collect", keywords=["面经"], limits={"max_notes": 5}),
+                result=dict(counts=dict(searches=1, notes_read=1), sources=[
+                    dict(note_id=str(i+1)*24, title=title, source_url=url, fetched_at=date,
+                         detail_read=i==3, text="采集返回的正文" if i==3 else "未经证实的旧字段")
+                    for i,(title,url) in enumerate(zip(titles,links))
+                ]))
+        elif path.startswith("/web-api/"):
+            value = {}
+        elif path in ("/research/unified", "/research/library", "/research/task-clues"):
+            return await route.fulfill(path=DIST / "index.html")
+        elif path.startswith("/assets/"):
+            return await route.fulfill(path=DIST / "assets" / Path(path).name)
+        else:
+            return await route.fulfill(status=404)
+        await route.fulfill(json=value)
+
+    try:
+        await context.route("**/*", route_request)
+        page = await context.new_page()
+        await page.goto(ORIGIN + "/research/unified")
+        await page.get_by_label("想了解什么？").fill("面试经验")
+        await page.get_by_label("检索来源").select_option("xiaohongshu")
+        await page.get_by_role("button", name="开始跨来源检索").click()
+        results = page.get_by_role("region", name="检索结果", exact=True)
+        cards = results.locator(".wechat-result")
+        await expect(cards).to_have_count(4)
+        await expect(page.get_by_role("region", name="已存资料")).to_have_count(0)
+        await expect(page.get_by_text("不算命中的旧标题")).to_have_count(0)
+        await expect(cards.nth(0).get_by_text("平台摘要文本", exact=True)).to_be_visible()
+        await expect(cards.nth(0).get_by_text("正文未读取。以下为来源摘要。")).to_be_visible()
+        await expect(cards.nth(1).get_by_text("正文未读取。主题线索仅据平台标题。")).to_be_visible()
+        await cards.nth(1).get_by_role("button", name="复制标题").click()
+        assert await page.evaluate("navigator.clipboard.readText()") == titles[1]
+        await expect(cards.nth(2).get_by_text("暂无可核对的标题", exact=False)).to_be_visible()
+        await expect(cards.nth(2).get_by_role("button", name="复制标题")).to_have_count(0)
+        await expect(cards.nth(2).get_by_role("link", name="在小红书打开原文")).to_have_attribute("href", links[2])
+        await expect(cards.nth(3).get_by_role("button", name="收藏")).to_be_visible()
+        assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        for i in (1, 2, 3):
+            await page.goto(PAGE + "?item=" + str(i))
+            await expect(page.get_by_role("link", name="打开原文")).to_have_attribute("href", links[i])
+            if i == 1:
+                await page.get_by_role("button", name="复制标题").click()
+                assert await page.evaluate("navigator.clipboard.readText()") == titles[i]
+            elif i == 2:
+                await expect(page.get_by_text("暂无可核对的标题", exact=False)).to_be_visible()
+                await expect(page.get_by_role("button", name="复制标题")).to_have_count(0)
+            else:
+                await expect(page.get_by_text("已经核验并入库的正文", exact=True)).to_be_visible()
+                await expect(page.get_by_text("正文未读取", exact=False)).to_have_count(0)
+            await expect(page.get_by_role("img", name=re.compile("二维码"))).to_have_count(0)
+
+        await page.goto(ORIGIN + "/research/task-clues")
+        await expect(page.get_by_text("已搜索 1 次，已读取 1 篇正文", exact=True)).to_be_visible()
+        await expect(page.get_by_role("button", name="复制标题")).to_have_count(2)
+        await page.get_by_label("只看已读正文").check()
+        await expect(page.locator(".xhs-source")).to_have_count(1)
+        await page.get_by_text("查看采集内容").click()
+        await expect(page.get_by_role("region", name="笔记正文")).to_have_text("采集返回的正文")
+        await expect(page.get_by_text("未经证实的旧字段")).to_have_count(0)
+    finally:
+        await context.close()
+
+
 async def main():
     async with async_playwright() as pw:
         executable = os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE")
@@ -394,6 +501,9 @@ async def main():
             await check_filters(browser)
             print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
             await check_search_bookmarks(browser)
+            for width in (1440, 375):
+                await check_xhs_clues(browser, width)
+            print("XHS candidate sources retain reliable titles, optional attributed previews and available links.")
             print("Saved results open their fixed text; long-title result saves through the library API and survives reopen.")
         finally:
             await browser.close()

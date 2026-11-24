@@ -7,6 +7,7 @@ import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCap
 import { formatDate, safeExternalUrl } from '../../shared/format';
 import { errorMessage } from '../../shared/http';
 import './research.css';
+import CandidateClue, { xhsCandidateTitle } from './CandidateClue';
 import CaptureButton from '../information-library/CaptureButton';
 import '../information-library/library.css';
 
@@ -204,14 +205,17 @@ function ResearchForm() {
 
 function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
   const href = safeExternalUrl(source.source_url);
+  const body = source.detail_read && source.text?.trim() ? source.text : '';
+  const title = xhsCandidateTitle(source.title);
   return <li className="xhs-source" id={`source-${index + 1}`}>
     <div className="xhs-source-heading"><span className="xhs-source-index">{index + 1}</span><div>
-      <h4>{source.title || '未命名笔记'}</h4><p>{source.detail_read ? '已读取正文' : '正文未读取'}<span aria-hidden="true"> / </span>{formatDate(source.fetched_at)} 采集</p>
-    </div>{href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-source-link" aria-label={`打开小红书原文：${source.title || '未命名笔记'}（新窗口）`}><ArrowUpRight size={19} aria-hidden="true" /><span>原文</span></a>}</div>
+      <h4>{title || '小红书候选链接'}</h4><p>{body && <>已读取正文<span aria-hidden="true"> / </span></>}{formatDate(source.fetched_at)} 采集</p>
+    </div>{href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-source-link" aria-label={`打开小红书原文：${title || '小红书候选链接'}（新窗口）`}><ArrowUpRight size={19} aria-hidden="true" /><span>原文</span></a>}</div>
+    {!body && <CandidateClue title={title} />}
     <details className="xhs-source-detail"><summary><FileText size={15} aria-hidden="true" />查看采集内容<ChevronDown size={15} aria-hidden="true" /></summary>
       <div className="xhs-source-body">
-        {source.text ? <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{source.text}</div> : <p className="muted">{source.detail_read ? '这篇笔记没有取得可显示的正文。' : '目前只有搜索结果，未取得这篇笔记的正文。'}</p>}
-        {source.detail_read && source.text?.trim() && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
+        {body && <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{body}</div>}
+        {body && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
         {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
@@ -239,7 +243,7 @@ function TaskDetail({ id }: { id: string }) {
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
-  const filteredSources = sources.filter(source => (!readOnly || source.detail_read) && (source.title + '\n' + (source.text || '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
+  const filteredSources = sources.filter(source => (!readOnly || (source.detail_read && source.text?.trim())) && (source.title + '\n' + (source.detail_read ? source.text || '' : '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
   const status = task.cancel_requested && active ? '正在停止' : statusLabels[task.status];
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));

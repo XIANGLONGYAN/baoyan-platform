@@ -1,3 +1,4 @@
+import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -42,6 +43,15 @@ function QQSourceBookmark({ url }: { url: string }) {
 }
 
 function SourceCard({ source, savedId }: { source: Source; savedId?: string | null }) {
+  if (source.platform === 'xiaohongshu' && source.read_status !== 'readable') {
+    const title = xhsCandidateTitle(source.title);
+    return <div className="wechat-result">
+      <p>小红书 · 平台搜索候选</p>
+      <h4>{title || '小红书候选链接'}</h4>
+      <a href={source.url} target="_blank" rel="noreferrer">在小红书打开原文</a>
+      <CandidateClue title={title} excerpt={source.excerpt} />
+    </div>;
+  }
   const created = sourceDate(source.created_at);
   const edited = sourceDate(source.edited_at);
   return <div className="wechat-result">
@@ -91,6 +101,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       });
       const unique = new Map<string,components['schemas']['CachedSource']>();
       for (const item of plan.cached) {
+        if (item.source.platform === 'xiaohongshu' && item.source.read_status !== 'readable' && !item.user_supplied_text) continue;
         const key=sourceKey(item.source);
         const previous=unique.get(key);
         if (!previous || (!previous.saved_item_id && item.saved_item_id)) unique.set(key,item);

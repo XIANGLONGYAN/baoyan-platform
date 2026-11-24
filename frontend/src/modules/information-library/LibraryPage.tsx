@@ -1,3 +1,4 @@
+import CandidateClue, { verifiedXhsTitleWarning } from '../xiaohongshu/CandidateClue';
 import { completedEvent } from './articleReader';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
@@ -65,6 +66,8 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
     },
   });
   const url = safeExternalUrl(entry.url);
+  const platformTitle = entry.snapshot.warnings?.includes(verifiedXhsTitleWarning) ? entry.snapshot.title : undefined;
+  const warnings = (entry.snapshot.warnings ?? []).filter(warning => warning !== verifiedXhsTitleWarning);
   return (
     <article className="information-detail">
       <div className="information-detail-heading">
@@ -76,7 +79,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       <h2>{entry.title}</h2>
       <p className="information-muted">
         来源读取于 {formatDate(entry.fetched_at)}
-        。这份收藏保留首次加入的正文快照。
+        。{entry.snapshot.text ? '这份收藏保留首次加入的正文快照。' : '这份收藏已保留来源链接。'}
       </p>
       <div className="information-actions">
         {entry.origin_path && <Link to={entry.origin_path}>回到来源记录</Link>}
@@ -161,15 +164,20 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       </form>
       <details open>
         <summary>收藏时的原文</summary>
-        {entry.snapshot.text ? <pre className="information-source">{entry.snapshot.text}</pre> : entry.kind==='message' ? <p>打开来源记录查看当前可访问的消息。</p> : <><p>{entry.snapshot.preview && '检索摘录：'+entry.snapshot.preview}</p><CompleteBody entry={entry} onComplete={onComplete}/></>}
+        {entry.snapshot.text ? <pre className="information-source">{entry.snapshot.text}</pre>
+          : entry.kind === 'message' ? <p>打开来源记录查看当前可访问的消息。</p> : <>
+            {entry.kind === 'xhs' ? <CandidateClue title={platformTitle} />
+              : entry.snapshot.preview && <p>检索摘录：{entry.snapshot.preview}</p>}
+            <CompleteBody entry={entry} onComplete={onComplete} />
+          </>}
       </details>
       {(entry.snapshot.text_truncated ||
-        (entry.snapshot.warnings || []).length > 0) && (
+        warnings.length > 0) && (
         <p className="information-muted">
           {entry.snapshot.text_truncated
             ? '正文保存范围有限，已标记截断。'
             : ''}{' '}
-          {(entry.snapshot.warnings || []).join('；')}
+          {warnings.join('；')}
         </p>
       )}
     </article>
