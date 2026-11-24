@@ -8,6 +8,7 @@ import datetime
 import ssl
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from cryptography import x509
@@ -39,7 +40,8 @@ SIGNIN = "https://www.zhihu.com/signin"
 def run():
     with TemporaryDirectory() as profile, sync_playwright() as pw:
         state = dict(
-            user="first", active=True, url=URL, login=False, source_opens=0, variant="", item_id=ITEM
+            user="first", active=True, url=URL, login=False, source_opens=0, variant="", item_id=ITEM,
+            body_writes=0,
         )
         library = LibraryStore(Path(profile) / "reader.sqlite3")
         library.init()
@@ -57,6 +59,8 @@ def run():
             if url.startswith(SITE + "/web-api/"):
                 item_path = "/web-api/information-library/items/" + state["item_id"]
                 if state["item_id"] != ITEM and path in (item_path, item_path + "/body"):
+                    if route.request.method == "PATCH":
+                        state["body_writes"] += 1
                     response = api.request(route.request.method, path, json=route.request.post_data_json)
                     return route.fulfill(status=response.status_code, content_type="application/json", body=response.text)
                 if path == "/web-api/auth/me":
@@ -304,40 +308,81 @@ def run():
             assert workbench.locator(".information-source").text_content() == expected
             workbench.close()
             print(f"{variant}: extension -> built workbench -> library PATCH -> SQLite reopened.")
-        entry = library.capture("first", link_data(LinkInput(url=COLUMN)))
+        with (
+            patch("baoyan.modules.xiaohongshu.library.public_article_body.download_public_article",
+                  return_value=(SIGNIN, "text/html", b"<p>login</p>")),
+            patch("baoyan.modules.information_search.browser.render_public_article", return_value=""),
+        ):
+            saved = api.post("/web-api/information-library/links", json={"url": COLUMN})
+        assert saved.status_code == 200
+        entry = library.get("first", saved.json()["id"])
+        assert not entry.snapshot.text and entry.snapshot.url == COLUMN
         state.update(url=COLUMN, login=True, variant="", item_id=str(entry.id))
+        writes_before = state["body_writes"]
         workbench = ctx.new_page()
         workbench.goto(SITE + "/research/library?item=" + str(entry.id))
         workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
             timeout=12000,
         )
+        workbench.reload()
+        workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
+            timeout=12000,
+        )
         assert workbench.get_by_role("link", name="打开原文").get_attribute("href") == COLUMN
-        assert not library.get("first", entry.id).snapshot.text
+        assert library.get("first", entry.id) == entry
+        assert state["body_writes"] == writes_before
         workbench.close()
         state["item_id"] = ITEM
         state["variant"] = ""
         state.update(url=COLUMN, login=True)
         start()
-        result("login_required")
-        target = next(p for p in ctx.pages if p.url == SIGNIN)
+        assert "text" not in result("verification_required")
         assert worker.evaluate(
-            "async url => (await chrome.tabs.query({url}))[0]?.active", SIGNIN
-        ) is False
-        state["login"] = False
-        target.goto("https://www.zhihu.com/")
-        assert result("ok")["text"] == "column text"
-        print("Zhihu column resumed the exact original article after login on the main site.")
-        state.update(url=URL, login=True)
+            """async url => {
+                for (let i = 0; i < 40; i++) {
+                    if (!(await chrome.tabs.query({url})).length) return true;
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
+                return false;
+            }""",
+            SIGNIN,
+        )
+        assert page.evaluate("!window.messages.some(x => x.status === 'login_required')")
+        print("Restricted Zhihu left an unchanged bookmark after reopening and closed the verification tab.")
+        state.update(login=False, item_id=str(entry.id))
+        opens_before = state["source_opens"]
+        workbench = ctx.new_page()
+        workbench.add_init_script(
+            "sessionStorage.setItem('baoyan.reader.first', JSON.stringify([" +
+            json.dumps(str(entry.id)) + "]))"
+        )
+        workbench.goto(SITE + "/research/library")
+        workbench.wait_for_function(
+            "sessionStorage.getItem('baoyan.reader.first') === '[]'",
+            timeout=12000,
+        )
+        assert state["source_opens"] == opens_before
+        assert state["body_writes"] == writes_before
+        assert library.get("first", entry.id) == entry
+        with workbench.expect_response(
+            lambda r: r.url.endswith(f"/items/{entry.id}/body") and r.request.method == "PATCH"
+        ) as capture:
+            workbench.goto(SITE + "/research/library?item=" + str(entry.id))
+        assert capture.value.status == 200, capture.value.text()
+        assert library.get("first", entry.id).snapshot.text == "column text"
+        workbench.close()
+        state["item_id"] = ITEM
+        state.update(url=NOTE, login=True)
         start()
         result("login_required")
-        target = next(p for p in ctx.pages if p.url == URL)
+        target = next(p for p in ctx.pages if p.url == NOTE)
         state["login"] = False
         target.reload()
-        assert result("ok")["text"] == "target answer"
+        assert result("ok")["text"] == "笔记正文"
         state["login"] = True
         start()
         result("login_required")
-        target = next(p for p in ctx.pages if p.url == URL)
+        target = next(p for p in ctx.pages if p.url == NOTE)
         state.update(active=False,login=False)
         target.reload()
         assert "text" not in result("cancelled")
@@ -369,5 +414,5 @@ def run():
 if __name__ == "__main__":
     run()
     print(
-        "Passed: pairing, exact saved article, three sites, hidden text, login/resume, logout, revoked bookmark."
+        "Passed: pairing, exact saved article, three sites, restricted Zhihu, XHS resume, logout, revoked bookmark."
     )
