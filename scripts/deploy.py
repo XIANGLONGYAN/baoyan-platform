@@ -30,6 +30,8 @@ import zipfile
 ROOT = Path('/srv/yanluai')
 STATE = Path('/var/lib/yanluai')
 BACKUPS = Path('/var/backups/yanluai')
+PERSONAL_ENV = Path('/etc/yanluai/xhs-personal.env')
+PERSONAL_SOCKET = '/run/yanluai-xhs-sessions/service.sock'
 UV_VERSION = '0.11.2'
 CODEX_VERSION = '0.166.0'
 ORIGIN = 'https://yanluai.cn'
@@ -325,6 +327,48 @@ def configure_xhs_credentials(state, config_dir):
     return token_file, env_file
 
 
+def probe_personal_collector():
+    # Service UID, pinned release Python, same owner-client path as the worker.
+    run(['timeout', '75', 'runuser', '-u', 'yanluai', '--', 'env',
+         f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}', ROOT / 'current/backend/.venv/bin/python',
+         '-m', 'baoyan.modules.xiaohongshu.sessions'])
+
+
+def verify_personal_routing():
+    if not PERSONAL_ENV.exists():
+        return
+    expected = f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}'.encode()
+    for unit in ('yanluai-web', 'yanluai-worker'):
+        pid = int(run(['systemctl', 'show', '--property=MainPID', '--value', unit]))
+        if pid <= 0 or expected not in (Path('/proc') / str(pid) / 'environ').read_bytes().split(b'\x00'):
+            raise RuntimeError(f'{unit} has not loaded personal session routing')
+    probe_personal_collector()
+
+
+def enable_personal_sessions():
+    root_only()
+    with lock('yanluai-deploy.lock'):
+        configured = PERSONAL_ENV.exists()
+        binary = STATE / 'xhs-mcp/bin/xiaohongshu-mcp-linux-amd64'
+        if not os.access(binary, os.X_OK) or not (STATE / 'xhs-mcp/cache').is_dir():
+            raise ValueError('Run prepare-xhs before enabling personal collectors')
+        run(['systemctl', 'start', 'yanluai-xhs-sessions'])
+        try:
+            probe_personal_collector()
+            if not configured:
+                with PERSONAL_ENV.open('x') as stream:
+                    stream.write(f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}\n')
+            run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            verify_personal_routing()
+            run(['systemctl', 'enable', 'yanluai-xhs-sessions'])
+        except Exception:
+            if not configured:
+                PERSONAL_ENV.unlink(missing_ok=True)
+                run(['systemctl', 'stop', 'yanluai-xhs-sessions'])
+                run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            raise
+
+
 def prepare_official_browser():
     """Install the release-matched Chromium and verify access as the service user."""
     root_only()
@@ -526,6 +570,7 @@ def install(archive, revision):
         if release.exists():
             if current.is_symlink() and previous == release:
                 check_health(revision)
+                verify_personal_routing()
                 print(json.dumps({'revision': revision, 'status': 'already-active'}))
                 return
             raise ValueError('Release directory already exists; preserving it for inspection')
@@ -578,6 +623,7 @@ def install(archive, revision):
             run(['systemctl', 'enable', 'yanluai-web', 'yanluai-worker', 'yanluai-mentor', 'yanluai-backup.timer'])
             run(['systemctl', 'restart', 'yanluai-mentor', 'yanluai-web', 'yanluai-worker'])
             check_health(revision)
+            verify_personal_routing()
         except Exception:
             if previous is not None:
                 link.symlink_to(previous)
@@ -612,6 +658,7 @@ def main():
     pack.add_argument('--revision', required=True)
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
+    commands.add_parser('enable-xhs-sessions')
     commands.add_parser('prepare-xhs')
     commands.add_parser('prepare-official-browser')
     commands.add_parser('prepare-codex')
@@ -627,6 +674,8 @@ def main():
         bootstrap()
     elif args.command == 'backup':
         print(json.dumps({'backup': str(backup())}))
+    elif args.command == 'enable-xhs-sessions':
+        enable_personal_sessions()
     elif args.command == 'prepare-xhs':
         prepare_xhs()
     elif args.command == 'prepare-official-browser':

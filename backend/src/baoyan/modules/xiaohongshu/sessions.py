@@ -43,3 +43,18 @@ async def owner_client(owner):
                                       token=binding["token"], corroborate_logout=binding["prior_login"])
         async with connector as client:
             yield client
+
+
+async def probe_deployment():
+    if not personal_sessions():
+        raise RuntimeError("Personal session socket is required")
+    async with owner_client("deployment-health-check") as client:
+        # A real browser login check validates browser dependencies and cache.
+        # A fresh probe owner is intentionally logged out.
+        result = await client.check_login()
+        if result.get("status") not in {"logged_in", "not_logged_in"}:
+            raise RuntimeError("Personal collector login check was inconclusive")
+
+
+if __name__ == "__main__":
+    asyncio.run(probe_deployment())

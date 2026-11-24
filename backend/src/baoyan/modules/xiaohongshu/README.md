@@ -360,8 +360,16 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 
 Linux 部署的 Web 与 worker 使用同一私有 Unix socket。采集器供应进程按工作台认证账号或持久任务的 owner 分配回环实例，每个实例使用独立随机令牌。Cookie 保存在 `/var/lib/yanluai-xhs-sessions/<owner 的 SHA-256>/cookies.json`。该目录只允许服务账号访问。账号首次采集时才启动实例。关闭进程或发布后，下一次按需启动会读取原 Cookie。
 
-启用前由管理员一次性安装项目锁定的 Linux 采集器和浏览器依赖（现有 `prepare-xhs` 部署命令），部署本版的三个 systemd unit，并沿用工作台的采集启用配置。部署会自动安装 unit，Web 和 worker 启动时会拉起供应进程。可在供应服务的 systemd override 设置 `XHS_SESSION_LIMIT`，范围为 1 到任务全局上限，默认使用任务全局上限。用 `systemctl status yanluai-xhs-sessions` 检查服务。单独启动开发进程时，给供应端、Web 和 worker 配置同一个 `XHS_SESSION_SOCKET`；供应端另需 `XHS_SESSION_BINARY` 和 `XHS_SESSION_ROOT`。旧共享账号的 Cookie 不迁入私人目录。
+启用前由管理员一次性安装项目锁定的 Linux 采集器和浏览器依赖（现有 `prepare-xhs` 部署命令），部署本版后运行 `python3 /srv/yanluai/current/scripts/deploy.py enable-xhs-sessions`。命令先用服务账号实际租用个人采集器并执行浏览器登录检查，成功后写入专属配置，重启 Web 和 worker，检查两者实际加载的 socket 并再次探测。首次启用失败会撤销切换。旧站点普通升级保留原有路由；显式启用后每次发布复核实际租用结果。可在供应服务的 systemd override 设置 `XHS_SESSION_LIMIT`，范围为 1 到任务全局上限，默认使用任务全局上限。用 `systemctl status yanluai-xhs-sessions` 检查服务。单独启动开发进程时，给供应端、Web 和 worker 配置同一个 `XHS_SESSION_SOCKET`；供应端另需 `XHS_SESSION_BINARY` 和 `XHS_SESSION_ROOT`。旧共享账号的 Cookie 不迁入私人目录。
 
 达到资源上限时返回繁忙。最后一个调用结束后实例至少保留 250 秒，覆盖官方码的扫码时间；后台周期性回收空闲实例并保留 Cookie。供应进程按实例复用有效二维码。原任务明确报告未登录后，工作台内弹码并检查登录；成功后沿用同一任务 ID 重排一次。
 
 上游依据见 [v2.7.3 登录检查](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/xiaohongshu/login.go)、[扫码与详情服务](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/service.go) 和 [Cookie 路径与读写](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/cookies/cookies.go)。登录检查通过导航元素判断状态。工作台已确认登录过的个人会话若只收到“未登录”，worker 继续用本次任务的搜索核实；遇到明确登录重定向时才走恢复。超时、安全验证和限流分别报告。详情仍按搜索取得的笔记 ID 与对应访问参数读取。线上频繁掉线的具体原因还需线上证据。
+
+#### 管理员回滚与私有状态备份
+
+供应服务把 Cookie、已确认登录标记保存在 `/var/lib/yanluai-xhs-sessions/`，目录模式 0700，服务 umask 为 0077。发布目录切换、停止服务和回滚不会清理该目录。`/run/yanluai-xhs-sessions/` 内的 socket 以及每个运行实例的令牌只在运行期使用，重启时重建。
+
+常规 `deploy.py backup` 收存主业务 SQLite 和 workbench.env。个人 Cookie 目录和独立启用文件 `/etc/yanluai/xhs-personal.env` 需由管理员另行处理。需要保留登录时，选择维护窗口，暂停新采集并等待在途任务结束，停止供应服务后将个人状态目录、启用文件与对应工作台账号数据库做同批加密备份，仅向受权运维开放。恢复时核对工作台账号 ID 与原库一致，私有目录恢复为 yanluai 服务用户所有、0700，Cookie 文件 0600；随后执行启用命令复验。缺少个人状态备份时，用户下次用官方码重新授权。
+
+首次启用中途失败会移除本次新增的启用文件并重启两端，保留个人状态目录。已启用站点需要退回旧发布时，先暂停采集（在 workbench.env 设置 XHS_COLLECTION_ENABLED=0 并重启两端），停止并禁用 yanluai-xhs-sessions，将 xhs-personal.env 移出启用路径，恢复原发布及相应 unit，执行 daemon-reload 并重启 Web 与 worker。确认两端配置和运维选择的采集模式后再开放采集。保留个人 Cookie 的私有目录可用于后续重新启用。

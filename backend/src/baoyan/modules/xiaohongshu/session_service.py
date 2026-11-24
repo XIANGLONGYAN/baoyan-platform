@@ -123,6 +123,8 @@ class Pool:
             if item:
                 item.leases -= 1
                 item.idle_since = time.monotonic()
+                if owner == "deployment-health-check" and not item.leases and self.instances.get(owner) is item:
+                    self.stop(owner)
             writer.close()
 
 

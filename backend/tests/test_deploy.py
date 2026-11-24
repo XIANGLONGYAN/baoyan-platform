@@ -244,3 +244,55 @@ def test_sqlite_backup_contains_committed_wal_and_preserves_live_data(tmp_path, 
             assert restored.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
         assert live.execute('SELECT value FROM sample').fetchone()[0] == 'after update'
     assert stat.S_IMODE((snapshot / 'accounts.sqlite3').stat().st_mode) == 0o600
+
+
+def test_legacy_xhs_install_is_opt_in_and_missing_collector_preserves_route(tmp_path, monkeypatch):
+    env = tmp_path / 'xhs-personal.env'
+    monkeypatch.setattr(deploy, 'PERSONAL_ENV', env)
+    monkeypatch.setattr(deploy, 'STATE', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    monkeypatch.setattr(deploy, 'run', lambda args: pytest.fail(str(args)))
+    deploy.verify_personal_routing()
+    with pytest.raises(ValueError, match='prepare-xhs'):
+        deploy.enable_personal_sessions()
+    assert not env.exists()
+    for name in ('web', 'worker'):
+        unit = (Path(deploy.__file__).parent / f'systemd/yanluai-{name}.service').read_text()
+        assert 'EnvironmentFile=-/etc/yanluai/xhs-personal.env' in unit
+        assert 'Wants=yanluai-xhs-sessions.service' not in unit
+
+
+@pytest.mark.parametrize('fail_after_switch', [False, True])
+def test_enable_personal_sessions_checks_lease_and_recovers_old_route(tmp_path, monkeypatch, fail_after_switch):
+    env = tmp_path / 'xhs-personal.env'
+    binary = tmp_path / 'xhs-mcp/bin/xiaohongshu-mcp-linux-amd64'
+    binary.parent.mkdir(parents=True)
+    binary.touch(mode=0o700)
+    (tmp_path / 'xhs-mcp/cache').mkdir()
+    monkeypatch.setattr(deploy, 'PERSONAL_ENV', env)
+    monkeypatch.setattr(deploy, 'STATE', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    calls = []
+    monkeypatch.setattr(deploy, 'run', calls.append)
+    def probe():
+        assert not env.exists()
+        calls.append('first lease')
+    def verify():
+        assert env.read_text() == f'XHS_SESSION_SOCKET={deploy.PERSONAL_SOCKET}\n'
+        calls.append('worker lease')
+        if fail_after_switch:
+            raise RuntimeError('lease failed')
+    monkeypatch.setattr(deploy, 'probe_personal_collector', probe)
+    monkeypatch.setattr(deploy, 'verify_personal_routing', verify)
+    if fail_after_switch:
+        with pytest.raises(RuntimeError, match='lease failed'):
+            deploy.enable_personal_sessions()
+        assert not env.exists()
+        assert calls[-1] == ['systemctl', 'restart', 'yanluai-web', 'yanluai-worker']
+    else:
+        deploy.enable_personal_sessions()
+        assert env.exists()
+        assert calls[-1] == ['systemctl', 'enable', 'yanluai-xhs-sessions']
+    assert calls.index('first lease') < calls.index('worker lease')

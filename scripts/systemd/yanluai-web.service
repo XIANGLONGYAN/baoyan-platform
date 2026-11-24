@@ -1,6 +1,5 @@
 [Unit]
 Description=Yanlu AI workbench
-Wants=yanluai-xhs-sessions.service
 After=network.target yanluai-xhs-sessions.service
 StartLimitIntervalSec=60
 StartLimitBurst=3
@@ -11,7 +10,7 @@ User=yanluai
 Group=yanluai
 WorkingDirectory=/srv/yanluai/current
 EnvironmentFile=/etc/yanluai/workbench.env
-Environment=XHS_SESSION_SOCKET=/run/yanluai-xhs-sessions/service.sock
+EnvironmentFile=-/etc/yanluai/xhs-personal.env
 Environment=PLAYWRIGHT_BROWSERS_PATH=/srv/yanluai/tools/official-browser
 ExecStart=/srv/yanluai/current/backend/.venv/bin/baoyan-web serve --host 127.0.0.1 --port 18080
 Restart=on-failure
