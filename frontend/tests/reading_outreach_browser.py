@@ -93,6 +93,8 @@ def verify_reading(browser, width, scan_png):
     posts = []
 
     def routes(method, path, query, body):
+        if path == '/profile-intake':  # the header reads it to choose where 我的资料 leads
+            return {'draft': None, 'latest': None, 'revisions': [], 'questionnaire_started': True}
         if path == '/reading/capabilities':
             return {'ready': True, 'note': '', 'max_units': 8, 'max_source_pixels': 40_000_000}
         if path == '/materials/files':
