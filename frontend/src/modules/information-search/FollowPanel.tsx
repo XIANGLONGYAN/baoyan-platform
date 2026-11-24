@@ -30,7 +30,9 @@ function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
 
-export default function FollowPanel({ discovery, candidates, initialOpen=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean }) {
+export default function FollowPanel({ discovery, candidates, initialOpen=false, wechatOnly=false }: {
+  discovery: string; candidates: Candidate[]; initialOpen?: boolean; wechatOnly?: boolean;
+}) {
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
   const [candidate, setCandidate] = useState('');
@@ -52,8 +54,9 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
     onSuccess: changed,
   });
   const error = add.error || toggle.error || remove.error;
+  const follows = data.data?.follows.filter(follow => !wechatOnly || follow.platform === 'wechat') ?? [];
   return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
-    <summary>定时关注与近期来源</summary>
+    <summary>{wechatOnly ? '公众号关注与近期文章' : '定时关注与近期来源'}</summary>
     <p>支持持续更新的来源可手动启用，启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
@@ -68,7 +71,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
         <button type="button" className="button button--secondary" disabled={!account || add.isPending}
           onClick={() => add.mutate({ platform: 'wechat', account })}>添加公众号关注</button>
       </div>
-      {candidates.length > 0 ? <div className="information-filters">
+      {!wechatOnly && (candidates.length > 0 ? <div className="information-filters">
         <label>小红书导师证据
           <select value={candidate} onChange={e => setCandidate(e.target.value)}>
             <option value="">选择报告中的导师</option>
@@ -79,11 +82,11 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
           onClick={() => add.mutate({ platform: 'xiaohongshu', discovery_id: discovery, candidate_index: Number(candidate) })}>
           添加导师关注
         </button>
-      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>}
+      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>)}
       {error && <p role="alert">{errorMessage(error)}</p>}
       {add.isSuccess && <p role="status">关注已保存，可在列表启用。</p>}
-      {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
-      {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
+      {follows.length === 0 && <p>{wechatOnly ? '还没有关注的公众号。' : '还没有关注的对象。'}</p>}
+      {follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
         <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}

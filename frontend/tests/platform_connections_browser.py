@@ -16,12 +16,13 @@ def verify(browser, width):
     context = browser.new_context(viewport={'width': width, 'height': 920})
     page = context.new_page()
     owner = 'a'
-    optional = False
+    personal_session = False
     logged = False
     issued = []
     group_state = 'active'
     subscribed = True
     null_qr = False
+    identity_requests = []
 
     def serve(route):
         nonlocal group_state, subscribed, logged
@@ -40,23 +41,18 @@ def verify(browser, width):
             group_state=route.request.post_data_json['state']
             data={}
         elif path == '/information-search/follows':
-            data=dict(follows=[dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[])] if subscribed else [],accounts=[])
+            saved_wechat = [dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[])] if subscribed else []
+            saved_xhs = dict(id='x',label='保留的小红书导师关注',platform='xiaohongshu',updates_available=False,evidence=[])
+            data=dict(follows=[*saved_wechat, saved_xhs],accounts=[])
         elif path == '/information-search/follows/f':
             subscribed=False
             return route.fulfill(status=204)
-        elif path == '/message-identities':
-            if not optional:
-                return route.fulfill(status=404,json={})
-            data = [dict(provider=p,configured=True,linked=owner=='a') for p in ['qq','wechat']]
-        elif path == '/message-identities/qq/start':
-            assert route.request.method == 'POST'
-            data = {'url':'https://graph.qq.com/oauth2.0/authorize?state=fixture'}
-        elif path == '/message-identities/wechat/start':
-            data = {'url':'https://open.weixin.qq.com/connect/qrconnect?state=fixture',
-                    'embedded_url':'https://open.weixin.qq.com/connect/qrconnect?state=embed'}
+        elif path.startswith('/message-identities'):
+            identity_requests.append(path)
+            return route.fulfill(status=404,json={})
         elif path == '/xhs/connection/status':
             assert route.request.method == 'POST'
-            if not optional:
+            if not personal_session:
                 return route.fulfill(status=503,json={'detail':{'code':'PERSONAL_SESSIONS_UNAVAILABLE'}})
             data = {'status':'logged_in' if logged else ('unknown' if null_qr else 'not_logged_in')}
         elif path == '/xhs/connection/qr':
@@ -74,7 +70,6 @@ def verify(browser, width):
         route.fulfill(json=data)
 
     try:
-        page.route('https://open.weixin.qq.com/**', lambda route: route.fulfill(body='官方授权测试页面'))
         page.route(SITE+'/**',serve)
         page.goto(SITE+'/research/unified')
         trigger = page.get_by_role('button',name='平台连接',exact=True)
@@ -92,15 +87,20 @@ def verify(browser, width):
         for name in ('小红书','微信','QQ','知乎'):
             expect(dialog.get_by_role('heading',name=name,exact=True)).to_be_visible()
         expect(dialog.get_by_text('工作台公开检索凭据已配置')).to_be_visible()
-        expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(2)
+        expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(0)
+        expect(dialog.locator('iframe')).to_have_count(0)
+        expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
+        expect(dialog.get_by_role('button',name='连接微信',exact=True)).to_have_count(0)
         expect(dialog.get_by_role('button',name='获取小红书二维码')).to_have_count(0)
         dialog.screenshot(path=PROOF/f'platform-{width}.png')
         dialog.get_by_role('button',name='管理 QQ 群连接').click()
         expect(dialog.get_by_role('heading',name='QQ 群连接')).to_be_visible()
         dialog.get_by_role('button',name='暂停',exact=True).click()
         expect(dialog.get_by_text('已绑定并启用的群 0 个')).to_be_visible()
-        dialog.get_by_role('button',name='管理来源关注').click()
+        dialog.get_by_role('button',name='管理公众号关注').click()
         expect(dialog.get_by_label('高校或院系公众号')).to_be_visible()
+        expect(dialog.get_by_text('保留的小红书导师关注')).to_have_count(0)
+        expect(dialog.get_by_role('link',name='从导师发现报告选择已确认院系的导师')).to_have_count(0)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.once('dialog',lambda confirm:confirm.accept())
         dialog.get_by_role('button',name='移除').click()
@@ -117,9 +117,8 @@ def verify(browser, width):
         page.goto(SITE+'/research/unified')
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')
-        optional=True
+        personal_session=True
         trigger.click()
-        expect(dialog.get_by_text('已绑定身份')).to_have_count(2)
         dialog.get_by_role('button',name='获取小红书二维码').click()
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
         dialog.get_by_role('button',name='更换二维码').click()
@@ -136,25 +135,14 @@ def verify(browser, width):
         expect(field).to_have_value('')
         expect(chooser).to_have_value('')
         trigger.click()
-        expect(dialog.get_by_text('未绑定',exact=True)).to_have_count(2)
         expect(dialog.get_by_text('本人未登录')).to_be_visible()
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
-        dialog.get_by_role('button',name='连接QQ',exact=True).click()
-        expect(dialog.get_by_role('link',name='打开QQ官方授权页')).to_have_attribute('target','_blank')
-        assert len(context.pages)==1
-        dialog.get_by_role('button',name='返回身份连接').click()
-        dialog.get_by_role('button',name='连接微信',exact=True).click()
-        expect(dialog.locator('iframe[title="微信官方扫码授权"]')).to_be_visible()
         null_qr=True
         dialog.get_by_role('button',name='刷新登录状态').click()
         expect(dialog.get_by_text('本人登录状态待确认')).to_be_visible()
         dialog.get_by_role('button',name='获取小红书二维码').click()
         expect(dialog.get_by_text('本人已登录')).to_be_visible()
-        optional=False
-        expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(2, timeout=12000)
-        expect(dialog.get_by_role('link',name='打开微信官方授权页')).to_have_count(0)
-        expect(dialog.locator('iframe')).to_have_count(0)
-        expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
+        assert not identity_requests
     finally:
         context.close()
 
