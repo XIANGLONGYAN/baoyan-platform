@@ -546,6 +546,18 @@ async def check_library_actions(browser, width):
             panel = await open_folder_feed()
             await expect(panel.locator("article")).to_have_count(1)
             await expect(panel.get_by_role("link", name="往届面试经验")).to_be_visible()
+            bookmark = panel.get_by_role("button", name="收藏", exact=True)
+            await page.route("**" + BASE + "/links", lambda route: route.fulfill(
+                status=503, json={"detail": "temporary failure"}), times=1)
+            await bookmark.click()
+            await expect(panel.get_by_role("alert")).to_be_visible()
+            await expect(bookmark).to_be_enabled()
+            assert api.get(BASE + "/saved-link", params={"url":source.url}).json() is None
+            with patch("baoyan.modules.official_notices.reader.download", side_effect=WebError("FIXTURE_UNAVAILABLE")):
+                await bookmark.click()
+                await expect(panel.locator("article")).to_have_count(0)
+            assert api.get(BASE + "/saved-link", params={"url":source.url}).json()["active"]
+            assert requests == [("experience-recommendations", {"folder_id":folder_id})]
             await page.goto(folder_url)
             candidates.return_value = block(duplicates)
             panel = await open_folder_feed()

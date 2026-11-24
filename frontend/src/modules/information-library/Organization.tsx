@@ -32,12 +32,14 @@ export function LinkBookmark({
   excerpt = '',
   folder = '',
   onOpenSaved,
+  onSaved,
 }: {
   url?: string;
   title?: string;
   excerpt?: string;
   folder?: string;
   onOpenSaved?: () => void;
+  onSaved?: () => void;
 }) {
   const [value, setValue] = useState(''),
     [caption, setCaption] = useState(''),
@@ -66,6 +68,7 @@ export function LinkBookmark({
       }),
     onSuccess: (entry) => {
       cache.setQueryData([...api.key, 'link', address], entry);
+      onSaved?.();
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });

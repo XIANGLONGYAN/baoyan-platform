@@ -50,6 +50,13 @@ export default function ExperienceRecommendations({ folderId }: { folderId: stri
   const feed = useQuery({queryKey: [...key, folderId], queryFn: ({ signal }) => request<Feed>(prefix + 'recommendations', {
     signal, method: 'POST', body: JSON.stringify(folderId ? { folder_id: folderId } : {}),
   }), retry: false, staleTime: folderId ? 0 : 60_000, gcTime: folderId ? 0 : 300_000, refetchOnWindowFocus: false});
+  async function removeSaved(id: string) {
+    await cache.cancelQueries({queryKey: [...key, folderId], exact: true});
+    cache.setQueriesData<Feed>({queryKey: key}, current => {
+      if (!current?.items.some(item => item.id === id)) return current;
+      return {...current, items: current.items.filter(item => item.id !== id)};
+    });
+  }
   const feedback = useMutation({
     mutationFn: ({id, preference}: {id: string; preference: Feedback}) =>
       request(prefix + 'feedback/' + encodeURIComponent(id), {method:'PUT', body: JSON.stringify({ preference })}),
@@ -73,7 +80,8 @@ export default function ExperienceRecommendations({ folderId }: { folderId: stri
         <h3><a href={url} target="_blank" rel="noreferrer">{item.title}</a></h3>
         <p>{platforms[item.platform]} · {item.evidence_level === 'full_text' ? '已读原文' : '搜索摘要'} · {item.category === 'official_notice' ? '官方公告' : '经验分享'}</p>
         <p>{item.excerpt}</p>
-        <LinkBookmark url={url} title={item.title} excerpt={item.excerpt ?? ''} />
+        <LinkBookmark url={url} title={item.title} excerpt={item.excerpt ?? ''}
+          onSaved={() => void removeSaved(item.id)} />
         <div className="experience-feedback">{(['more','less'] as const).map(preference =>
           <button className="text-link" key={preference} disabled={feedback.isPending}
             onClick={() => feedback.mutate({id: item.id, preference})}>{preference === 'more' ? '多看这类' : '减少这类'}</button>
