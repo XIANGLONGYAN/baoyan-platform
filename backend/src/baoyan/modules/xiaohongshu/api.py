@@ -112,13 +112,17 @@ def create_router(
         with commit_guard(request, owner):
             pass
 
-    async def personal_qr(owner, replace_qr):
+    async def personal_qr(request, owner, replace_qr):
         try:
             async with session_request(owner, "qr", replace_qr=replace_qr) as payload:
-                return LoginDemoQr.model_validate(payload)
+                qr = LoginDemoQr.model_validate(payload)
         except ConnectorError:
             raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
                 "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
+
+        if commit_guard is not None:
+            await run_in_threadpool(verify_session, request, owner)
+        return qr
 
     async def probe_login(owner, *, corroborate_logout=False):
         lease = await run_in_threadpool(store.begin_probe, owner)
@@ -151,9 +155,7 @@ def create_router(
                             replace_qr: str | None = Query(None, max_length=64)):
         require_personal_session()
         response.headers["Cache-Control"] = "no-store"
-        qr = await personal_qr(owner, replace_qr)
-        await run_in_threadpool(verify_session, request, owner)
-        return qr
+        return await personal_qr(request, owner, replace_qr)
 
     @router.get("/capabilities", response_model=WorkspaceCapabilities, tags=["service"])
     def capabilities(_owner: Annotated[str, Depends(operator)]):
@@ -238,7 +240,7 @@ def create_router(
         if not eligible or login_issue(record) != "LOGIN_REQUIRED":
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         if personal_sessions():
-            return await personal_qr(owner, replace_qr)
+            return await personal_qr(request, owner, replace_qr)
         async with qr_lock:
             record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
             if not eligible or login_issue(record) != "LOGIN_REQUIRED":

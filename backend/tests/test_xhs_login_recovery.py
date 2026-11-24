@@ -79,8 +79,8 @@ def test_login_recovery_reuses_task_and_limits_enqueue(web, monkeypatch, request
     assert queued == [task.id]
 
 
-@pytest.mark.parametrize("action", ["qr", "status"])
-def test_standalone_connection_rechecks_account_before_reply(web, monkeypatch, action):
+@pytest.mark.parametrize("action", ["qr", "status", "task_qr"])
+def test_personal_session_rechecks_account_before_reply(web, monkeypatch, action):
     from contextlib import asynccontextmanager
 
     client, store, queued, _, _, owner = web
@@ -91,7 +91,7 @@ def test_standalone_connection_rechecks_account_before_reply(web, monkeypatch, a
     async def delayed(*args, **kwargs):
         waiting.set()
         assert await asyncio.to_thread(release.wait, 5)
-        yield {"image": "synthetic", "qr_id": "synthetic"} if action == "qr" else Probe()
+        yield {"image": "synthetic", "qr_id": "synthetic"} if action != "status" else Probe()
 
     class Probe:
         corroborate_logout = False
@@ -99,9 +99,14 @@ def test_standalone_connection_rechecks_account_before_reply(web, monkeypatch, a
         async def check_login(self):
             return {"status": "logged_in"}
 
-    monkeypatch.setattr(api, "session_request" if action == "qr" else "owner_client", delayed)
+    path = f"/web-api/xhs/connection/{action}"
+    if action == "task_qr":
+        task, _ = store.create(ResearchRequest(mode="collect", keywords=["sample"]), owner["id"])
+        store.finish(task.id, "failed", ResearchResult(), Issue(code="LOGIN_REQUIRED", message="logged out"))
+        path = f"/web-api/xhs/tasks/{task.id}/demo-login-qr"
+    monkeypatch.setattr(api, "owner_client" if action == "status" else "session_request", delayed)
     with ThreadPoolExecutor(1) as pool:
-        pending = pool.submit(client.post, f"/web-api/xhs/connection/{action}", headers=HEADERS)
+        pending = pool.submit(client.post, path, headers=HEADERS)
         assert waiting.wait(5)
         try:
             assert client.post("/web-api/auth/logout", headers=HEADERS).status_code == 204
@@ -109,7 +114,7 @@ def test_standalone_connection_rechecks_account_before_reply(web, monkeypatch, a
             release.set()
         result = pending.result()
     assert result.status_code == 401 and "synthetic" not in result.text
-    assert not queued and not store.list(owner["id"])
+    assert not queued and len(store.list(owner["id"])) == int(action == "task_qr")
 
 
 def test_standalone_connection_never_uses_shared_collector(web, monkeypatch):
