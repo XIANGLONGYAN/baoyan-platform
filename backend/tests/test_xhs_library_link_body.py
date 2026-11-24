@@ -152,12 +152,16 @@ def test_xhs_title_only_persists_without_body_and_upgrades_same_item(tmp_path):
     original = link_data(LinkInput(url=url, title="user title"))
     initial = store.capture("alice", original)
     candidate = with_xhs_read(original, ("platform title", ""))
-    saved = store.capture("alice", candidate, fill_missing=True, expected_revision=initial.revision)
+    saved = store.capture("alice", candidate, fill_missing=True, expected_revision=0)
     reopened = store.by_key("alice", original.key)
     assert saved.id == initial.id == reopened.id
     assert reopened.snapshot.title == "platform title" and reopened.snapshot.url == url
     assert reopened.snapshot.warnings == [XHS_TITLE_ONLY]
     assert not reopened.snapshot.text and store.by_key("bob", original.key) is None
+    from baoyan.modules.information_search.topic import saved_pages
+
+    assert not list(saved_pages(store, "alice", "platform", ("xiaohongshu",)))
+
 
     full = with_xhs_read(original, ("platform title", "verified complete text"))
     complete = store.capture("alice", full, fill_missing=True, expected_revision=reopened.revision)

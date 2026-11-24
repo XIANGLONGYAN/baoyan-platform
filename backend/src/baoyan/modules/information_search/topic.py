@@ -108,6 +108,8 @@ def saved_pages(library, owner, terms, platforms):
         p=mapping[row['kind']]
         if p not in platforms or not source_url(p,row['url']):
             continue
+        if p == 'xiaohongshu' and not row['text']:
+            continue
         try:
             fetched=int(datetime.fromisoformat(row['fetched'].replace('Z','+00:00')).timestamp())
         except (ValueError, OSError, OverflowError):
