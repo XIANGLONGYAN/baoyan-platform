@@ -16,6 +16,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
 }) {
   const path = '/xhs/tasks/' + encodeURIComponent(id);
   const [open, setOpen] = useState(false);
+  const [manual, setManual] = useState(false);
   const [notice, setNotice] = useState('');
   const callback = useRef(onRecovered);
   callback.current = onRecovered;
@@ -30,10 +31,10 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
   });
 
   useEffect(() => {
-    if (!open || !qr.data) return;
+    if ((!open || !qr.data) && !manual) return;
     const controller = new AbortController();
     const signal = controller.signal;
-    const scanDeadline = qr.data.expires_at ? qr.data.expires_at * 1000 : Date.now() + 1000;
+    const scanDeadline = qr.data?.expires_at ? qr.data.expires_at * 1000 : 0;
     let timer: number;
     async function check(queued = false) {
       try {
@@ -42,12 +43,13 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
         if (signal.aborted) return;
         if (['succeeded', 'partial'].includes(record.status)) {
           await callback.current();
-          if (!signal.aborted) setOpen(false);
+          if (!signal.aborted) { setOpen(false); setManual(false); }
         } else if (['queued', 'running'].includes(record.status)) {
           setNotice('授权已确认，正在继续本次搜索。');
           timer = window.setTimeout(() => void check(true), 3000);
         } else {
           setNotice('本次小红书读取未完成。可以保留其他来源的结果。');
+          setManual(false);
         }
       } catch (error) {
         if (signal.aborted) return;
@@ -55,19 +57,26 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
           if (Date.now() < scanDeadline) {
             timer = window.setTimeout(() => void check(), 6000);
           } else {
-            setNotice('二维码已过期，可以重新获取。');
+            setNotice(manual ? '尚未检测到服务端授权恢复。' : '二维码已过期，可以重新获取。');
+            setManual(false);
           }
         } else {
           setNotice('暂时无法继续本次搜索，请稍后重试。');
+          setManual(false);
         }
       }
     }
-    timer = window.setTimeout(() => void check(), qr.data.image ? 3000 : 0);
+    timer = window.setTimeout(() => void check(), qr.data?.image ? 3000 : 0);
     return () => { controller.abort(); window.clearTimeout(timer); };
-  }, [open, path, qr.data]);
+  }, [open, manual, path, qr.data]);
 
   if (task.isPending) return <p role="status">正在核对本次授权条件…</p>;
-  if (!task.data?.login_demo_qr_available) return <p>当前没有可用的个人扫码会话。请联系工作台管理员。</p>;
+  if (!task.data?.login_demo_qr_available) return <>
+    <p>当前没有可用的个人扫码会话。请联系工作台管理员。</p>
+    {task.data?.login_retry_available && <button type="button" className="button button--secondary"
+      disabled={manual} onClick={() => { setNotice(''); setManual(true); }}>检查授权并继续</button>}
+    {notice && <p role="status">{notice}</p>}
+  </>;
   return <>
     <button type="button" className="button button--secondary" onClick={() => setOpen(true)}>授权小红书</button>
     <Dialog open={open} onClose={() => { setOpen(false); qr.reset(); setNotice(''); }} title="授权小红书">

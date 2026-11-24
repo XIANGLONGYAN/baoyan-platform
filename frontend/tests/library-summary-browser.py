@@ -247,6 +247,7 @@ async def check_search_bookmarks(browser, width):
     context = await browser.new_context(viewport={"width": width, "height": 850})
     phases = []
     recovery_id = "evidence-task"
+    qr_allowed = True
     sources = ["official", "wechat", "xiaohongshu", "zhihu"]
     search_path = "/web-api/information-search"
     search_page = "/research/unified"
@@ -326,7 +327,7 @@ async def check_search_bookmarks(browser, width):
                 "points": [], "blocked_sources": [],
             }]}
         elif path == "/web-api/xhs/tasks/" + recovery_id:
-            value = {"status": "failed", "login_demo_qr_available": True}
+            value = {"status": "failed", "login_demo_qr_available": qr_allowed, "login_retry_available": True}
         elif path == "/web-api/xhs/tasks/" + recovery_id + "/demo-login-qr":
             value = {"image": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=",
                      "expires_at": time.time() + 120}
@@ -435,6 +436,12 @@ async def check_search_bookmarks(browser, width):
         assert ("plan", sources) in phases
         assert all(("source", [name]) in phases for name in sources)
         assert ("source", ["qq"]) not in phases
+        qr_allowed = False
+        await page.goto(ORIGIN + search_page + "?q=测试公开来源协作&source=public")
+        await page.get_by_role("button", name="开始搜索").click()
+        await expect(panel.get_by_role("button", name="授权小红书")).to_have_count(0)
+        await panel.get_by_role("button", name="检查授权并继续").click()
+        await expect(page.get_by_role("link", name="授权后回读的笔记")).to_be_visible()
         assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         platform_names = dict(official="学校 / 学院官网", wechat="微信公众号",
             qq="我的 QQ 群通知", xiaohongshu="小红书", zhihu="知乎")
