@@ -156,6 +156,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/zhihu-inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Zhihu Inbox */
+        get: operations["zhihu_inbox_web_api_information_search_zhihu_inbox_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/zhihu-inbox/{identifier}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read Zhihu */
+        post: operations["read_zhihu_web_api_information_search_zhihu_inbox__identifier__read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -296,7 +330,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "wechat" | "xiaohongshu";
+            platform: "wechat" | "xiaohongshu" | "zhihu";
             /** Updates Available */
             updates_available: boolean;
         };
@@ -312,7 +346,9 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "wechat" | "xiaohongshu";
+            platform: "wechat" | "xiaohongshu" | "zhihu";
+            /** Query */
+            query?: string | null;
         };
         /** FollowList */
         FollowList: {
@@ -325,6 +361,21 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** InboxItem */
+        InboxItem: {
+            /** Excerpt */
+            excerpt: string;
+            /** Found */
+            found: number;
+            /** Id */
+            id: string;
+            /** Read */
+            read: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
         };
         /** InformationQuery */
         InformationQuery: {
@@ -468,6 +519,11 @@ export interface components {
              * @default false
              */
             subscribed: boolean;
+        };
+        /** ZhihuInbox */
+        ZhihuInbox: {
+            /** Items */
+            items: components["schemas"]["InboxItem"][];
         };
     };
     responses: never;
@@ -814,6 +870,66 @@ export interface operations {
         };
     };
     confirm_web_api_information_search_wechat_source_invitations__identifier__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    zhihu_inbox_web_api_information_search_zhihu_inbox_get: {
+        parameters: {
+            query?: {
+                unread_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ZhihuInbox"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_zhihu_web_api_information_search_zhihu_inbox__identifier__read_post: {
         parameters: {
             query?: never;
             header?: never;

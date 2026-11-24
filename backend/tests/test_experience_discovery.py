@@ -36,7 +36,7 @@ def test_discovery_preferences_feedback_mixed_and_folder_scope(tmp_path, monkeyp
 
     monkeypatch.setattr(api, "official_sources", official)
     monkeypatch.setattr(api, "wechat_sources", wechat)
-    monkeypatch.setattr(api.ZhihuSearch, "from_environment", lambda: None)
+    monkeypatch.setattr(api.ZhihuSearch, "from_environment", lambda *, quota_lock: None)
     app = FastAPI()
     app.include_router(api.create_router(
         tmp_path / "messages.db", None, lambda user=Header(...): user,
