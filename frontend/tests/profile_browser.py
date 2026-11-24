@@ -2,6 +2,7 @@
 
 Real accounts, API and SQLite. The only model call (从简历补全 → parse-resume) returns a fixed
 synthetic result; nothing reaches the network. All seeded data is fictional and marked 【示例】."""
+import asyncio
 import gc
 import json
 import os
@@ -77,7 +78,22 @@ FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某�
 SAVE = """(s) => { window.__probe = null; window.__workspaceCall('confirm', { profile: { schema_version: 'baoyan_student_profile.v1.0', student_profile: s },
   state: window.__workspaceGetSnapshot() }).then(() => { window.__probe = 'saved'; }, e => { window.__probe = e.message; }); }"""
 model_calls = []
-SERVER = {}  # the running app's stores, for checks that read what mentor matching would receive
+SERVER = {}  # the running app's stores and gates
+
+
+class SaveGate:
+    """Hold the next 个人资料 save before the app sees it, so the page can be used while a save is slow."""
+    def __init__(self, app):
+        self.app, self.armed, self.arrived, self.release = app, threading.Event(), threading.Event(), threading.Event()
+
+    def arm(self):
+        self.arrived.clear(); self.release.clear(); self.armed.set()
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"] == "/web-api/profile-intake/confirm" and self.armed.is_set():
+            self.armed.clear(); self.arrived.set()
+            await asyncio.to_thread(self.release.wait, 30)
+        return await self.app(scope, receive, send)
 
 
 def mentor_accepts(client):
@@ -384,6 +400,34 @@ def browse_edit_conflict_replace(browser, origin, width, client):
         assert constraints["hard_constraints"] == {"其他条件稍后补充": {"description": "【示例】必须有明确资助"}}, constraints
         assert mentor_accepts(client)["accepted"], mentor_accepts(client)
 
+        # A slow save: while it is in flight its form is locked and no other section opens; afterwards a new draft stays open.
+        gate = SERVER["save_gate"]
+        scores = tile(page, "成绩与语言")
+        scores.get_by_role("button", name="编辑成绩与语言").click()
+        scores.get_by_label("成绩", exact=True).fill("92.5")
+        gate.arm()
+        try:
+            scores.get_by_role("button", name="保存", exact=True).click()
+            assert gate.arrived.wait(10)
+            expect(scores.get_by_label("成绩", exact=True)).to_be_disabled()
+            for title in TILES:
+                if title != "成绩与语言":
+                    expect(page.get_by_role("button", name=f"编辑{title}")).to_be_disabled()
+            page.get_by_role("button", name="编辑基本情况").click(force=True)
+            expect(tile(page, "基本情况").get_by_label("辅修（可选）", exact=True)).to_have_count(0)
+            no_overflow(page)
+            shot(page, "slow-save", width, full=False)
+        finally:
+            gate.release.set()
+        expect(scores.get_by_role("status")).to_have_text("已保存。")
+        basic = tile(page, "基本情况")
+        basic.get_by_role("button", name="编辑基本情况").click()
+        basic.get_by_label("辅修（可选）", exact=True).fill("【示例】保存之后的草稿")
+        page.wait_for_timeout(1000)
+        expect(basic.get_by_label("辅修（可选）", exact=True)).to_have_value("【示例】保存之后的草稿")
+        assert status(client)["latest"]["student_profile"]["background"]["grade_value"] == 92.5
+        basic.get_by_role("button", name="取消", exact=True).click()
+
         # 替换: the new file becomes current, the old one stays in the file store; re-choosing it adds nothing.
         posts = []
         page.on("request", lambda r: posts.append(r.url) if r.method == "POST" and r.url.endswith("/materials/files") else None)
@@ -498,7 +542,8 @@ def main():
                              account_settings=AccountSettings(data_dir=root / "accounts", public_origin=origin),
                              frontend_dir=ROOT / "frontend/dist", enqueue=lambda _: None, notice_enqueue=lambda _: None)
         SERVER["profiles"] = app.state.profiles
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
+        SERVER["save_gate"] = SaveGate(app)
+        server = uvicorn.Server(uvicorn.Config(SERVER["save_gate"], log_level="warning", access_log=False))
         worker = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         with (patch.object(assist, "call_model", synthetic_model),
               patch.dict(os.environ, {"DEEPSEEK_API_KEY": "synthetic-key-never-sent", "DEEPSEEK_MODEL": "deepseek-flash"}),

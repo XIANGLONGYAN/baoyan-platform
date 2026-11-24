@@ -22,9 +22,12 @@ export function EditForm({ ctx, onSubmit, children, className = '' }: { ctx: Edi
   // Inputs bubble change; add/remove buttons count as edits too (not 取消).
   return <form className={`pb-form ${className}`} onSubmit={submit} onChange={ctx.touch}
     onClickCapture={event => { if ((event.target as Element).closest('button[type="button"]:not([data-cancel])')) ctx.touch(); }}>
-    <div className="pb-form-grid">{children}</div>
-    {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
-      <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
+    {/* Locked while saving: what is sent is what was on screen when 保存 was pressed. */}
+    <fieldset className="pb-lock" disabled={ctx.saving}>
+      <div className="pb-form-grid">{children}</div>
+      {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
+        <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
+    </fieldset>
     {ctx.error && <p className="pb-error" role="alert">{ctx.error}</p>}
     <div className="form-actions">
       <button className="button button--primary" type="submit" disabled={ctx.saving}>{ctx.saving ? '正在保存…' : '保存'}</button>
