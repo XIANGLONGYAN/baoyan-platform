@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Dialog } from '../../shared/Dialog';
 import { ApiError, request } from '../../shared/http';
@@ -9,11 +9,33 @@ const titles: Record<FillSection, string> = { basic: '基本情况', scores: '�
 
 function readError(error: unknown) {
   if (error instanceof ApiError) {
+    if (error.code === 'MODEL_REQUEST_RUNNING') return '仍在读取，请稍后再试。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '智能读取暂未启用，可以手动填写。';
     if (error.code === 'MODEL_DAILY_LIMIT' || error.code === 'MODEL_QUOTA' || error.status === 429) return '今日智能读取已达上限，请稍后再试。';
     if (error.status === 401) return '登录已过期，请重新登录。';
   }
   return '读取没有成功，请稍后重试。';
+}
+
+type Extraction = { requestId: string; pending: Promise<Facts> | null };
+/** Per account and resume file: the request id of the paid extraction and the request in flight. A retry after a
+ * lost response reuses the id, so the server replays the finished result instead of calling the model again; a
+ * dialog closed and reopened while reading joins the same request. */
+const extractions = new Map<string, Extraction>();
+// The server recorded a definite failure for this id (and would replay it), so a new attempt needs a new id.
+const definite = (error: unknown) => error instanceof ApiError && error.code !== 'MODEL_REQUEST_RUNNING'
+  && (error.code.startsWith('MODEL_') || error.code === 'INVALID_ASSIST_INPUT');
+
+function extract(owner: string, file: ResumeFile) {
+  const key = `${owner}:${file.sha256}`;
+  const job = extractions.get(key) ?? { requestId: crypto.randomUUID(), pending: null };
+  extractions.set(key, job);
+  job.pending ??= request<{ facts: Facts }>('/profile-intake/assist/parse-resume', { method: 'POST', expectedUser: owner,
+    body: JSON.stringify({ payload: { text: file.text.slice(0, 45000) }, consent: true, request_id: job.requestId }) })
+    .then(result => result.facts)
+    .catch(error => { if (definite(error)) job.requestId = crypto.randomUUID(); throw error; })
+    .finally(() => { job.pending = null; });
+  return job.pending;
 }
 
 /** Proposes values from the current resume; nothing is saved until the user ticks items and saves. */
@@ -30,20 +52,30 @@ export function ResumeFill({ section, file, owner, profile, needsConsent, saving
   const [reading, setReading] = useState(false);
   const [problem, setProblem] = useState('');
   const [picked, setPicked] = useState<Set<string> | null>(null);
+  const alive = useRef(true);
   const items = facts && section ? proposals(facts, profile, section) : [];
   const chosen = picked ?? new Set(items.filter(item => !item.current).map(item => item.id));
 
-  async function read() {
-    if (!file) return;
-    if (!file.text.trim()) { setProblem('这份简历没有读到文字，请换成可复制文字的 PDF 或 Word。'); return; }
+  async function follow(pending: Promise<Facts>) {
     setReading(true); setProblem('');
     try {
-      const result = await request<{ facts: Facts }>('/profile-intake/assist/parse-resume', { method: 'POST',
-        body: JSON.stringify({ payload: { text: file.text.slice(0, 45000) }, consent: true, request_id: crypto.randomUUID() }) });
-      cache.setQueryData(factsKey, result.facts);
-      setFacts(result.facts); setPicked(null);
-    } catch (failure) { setProblem(readError(failure)); }
-    finally { setReading(false); }
+      const result = await pending;
+      cache.setQueryData(factsKey, result);
+      if (alive.current) { setFacts(result); setPicked(null); }
+    } catch (failure) { if (alive.current) setProblem(readError(failure)); }
+    finally { if (alive.current) setReading(false); }
+  }
+  // Reopened while this resume is still being read: show that reading instead of offering a second one.
+  useEffect(() => {
+    alive.current = true;
+    const pending = file && !facts ? extractions.get(`${owner}:${file.sha256}`)?.pending : null;
+    if (pending) void follow(pending);
+    return () => { alive.current = false; };
+  }, []);
+  function read() {
+    if (!file) return;
+    if (!file.text.trim()) { setProblem('这份简历没有读到文字，请换成可复制文字的 PDF 或 Word。'); return; }
+    void follow(extract(owner, file));
   }
   function save() {
     if (needsConsent && !consent) { setProblem('请先勾选同意保存。'); return; }

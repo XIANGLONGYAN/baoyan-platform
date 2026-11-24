@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Checks, Choice, Chips, Line, Lines, Repeat, Tags, Text } from './controls';
+import { disciplineGroups, disciplines } from './disciplines';
 import { figures, list, num, obj, options, primaryOf, put, rows, scaleMaximum, sec, str, timeline, type Profile, type Section } from './model';
 
 export type Editing = {
@@ -21,9 +22,12 @@ export function EditForm({ ctx, onSubmit, children, className = '' }: { ctx: Edi
   // Inputs bubble change; add/remove buttons count as edits too (not 取消).
   return <form className={`pb-form ${className}`} onSubmit={submit} onChange={ctx.touch}
     onClickCapture={event => { if ((event.target as Element).closest('button[type="button"]:not([data-cancel])')) ctx.touch(); }}>
-    <div className="pb-form-grid">{children}</div>
-    {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
-      <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
+    {/* Locked while saving: what is sent is what was on screen when 保存 was pressed. */}
+    <fieldset className="pb-lock" disabled={ctx.saving}>
+      <div className="pb-form-grid">{children}</div>
+      {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
+        <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
+    </fieldset>
     {ctx.error && <p className="pb-error" role="alert">{ctx.error}</p>}
     <div className="form-actions">
       <button className="button button--primary" type="submit" disabled={ctx.saving}>{ctx.saving ? '正在保存…' : '保存'}</button>
@@ -270,7 +274,7 @@ export function InterestsView({ profile }: { profile: Profile }) {
   const i = sec(profile, 'interests'), m = sec(profile, 'methods'), t = sec(profile, 'transition');
   const domains = list(obj(i.future_goal).priority_domains), topics = list(i.accepted_topics);
   const methods = list(m.accepted_methods), excluded = [...list(i.excluded_topics), ...list(i.excluded_activities)];
-  const target = str(t.target_name) || str(obj(t.target_discipline).name) || str(obj(t.target_discipline).id);
+  const target = str(t.cross_scope) === '想跨到其他学科' ? str(obj(t.target_discipline).name) || str(t.target_name) : '';
   return <dl className="pb-lines pb-groups">
     <Line label="明确程度" show={!!str(i.clarity)}>{str(i.clarity)}</Line>
     <Line label="领域" show={domains.length > 0}><Chips items={domains} primary={domains[0]} /></Line>
@@ -288,10 +292,15 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
   const i = sec(profile, 'interests'), m = sec(profile, 'methods'), t = sec(profile, 'transition');
   const [draft, setDraft] = useState({
     clarity: str(i.clarity), domains: list(obj(i.future_goal).priority_domains), topics: list(i.accepted_topics), custom: str(i.custom_topic),
-    methods: list(m.accepted_methods), primary: primaryOf(m, 'preferred_method'), scope: str(t.cross_scope), target: str(t.target_name), attitude: str(t.attitude),
+    methods: list(m.accepted_methods), primary: primaryOf(m, 'preferred_method'), scope: str(t.cross_scope), attitude: str(t.attitude),
+    discipline: str(obj(t.target_discipline).id), group: str(obj(t.target_discipline).group),
   });
+  const choices = disciplines.filter(item => item.group === draft.group);
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
-  const submit = () => ctx.save(p => {
+  const submit = () => {
+    const chosen = disciplines.find(item => item.id === draft.discipline);
+    if (draft.scope === '想跨到其他学科' && !chosen) return ctx.fail('请选择想转向的学科。');
+    ctx.save(p => {
     const it = { ...sec(p, 'interests') }, me = { ...sec(p, 'methods') }, tr = { ...sec(p, 'transition') };
     const goal = { ...obj(it.future_goal) };
     put(goal, 'priority_domains', draft.domains);
@@ -301,9 +310,23 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
     const primary = draft.methods.includes(draft.primary) ? draft.primary : '';
     put(me, 'accepted_methods', draft.methods); put(me, 'primary', primary);
     if ('preferred_method' in me) me.preferred_method = primary || null;
-    put(tr, 'cross_scope', draft.scope); put(tr, 'target_name', draft.target.trim()); put(tr, 'attitude', draft.attitude);
+    put(tr, 'cross_scope', draft.scope); put(tr, 'attitude', draft.attitude);
+    // Written exactly as the questionnaire writes it; mentor matching requires target_discipline.id.
+    const previous = obj(tr.target_discipline);
+    if (draft.scope === '想跨到其他学科' && chosen) {
+      if (chosen.id !== str(previous.id) || previous.selection_source !== 'user_selected') {
+        tr.target_discipline = { ...chosen, selection_source: 'user_selected' };
+        if ('unconfirmed_ai_suggestions' in tr) tr.unconfirmed_ai_suggestions = null;
+      }
+    } else if (str(previous.id) && !(draft.scope === '本专业及相近领域' && previous.selection_source === 'major_suggestion')) {
+      // A target chosen for crossing over no longer applies; a suggestion from the own major stays.
+      tr.target_discipline = {};
+      if ('unconfirmed_ai_suggestions' in tr) tr.unconfirmed_ai_suggestions = null;
+    }
+    if (draft.scope !== '想跨到其他学科') put(tr, 'target_name', '');
     Object.assign(p, { interests: it, methods: me, transition: tr });
-  });
+    });
+  };
   return <EditForm ctx={ctx} onSubmit={submit}>
     <Choice label="明确程度" value={draft.clarity} options={options.clarity} onChange={set('clarity')} wide />
     <Tags label="领域" value={draft.domains} onChange={set('domains')} placeholder="例如：新闻传播学" />
@@ -312,13 +335,19 @@ export function InterestsEditor({ profile, ctx }: { profile: Profile; ctx: Editi
     <Checks label="方法" value={draft.methods} options={options.methods} onChange={set('methods')} />
     <Choice label="首选方法" value={draft.primary} options={draft.methods} onChange={set('primary')} />
     <Choice label="跨方向" value={draft.scope} options={options.crossScope} onChange={set('scope')} />
-    {draft.scope === '想跨到其他学科' && <Text label="想转向的学科" value={draft.target} onChange={set('target')} />}
+    {draft.scope === '想跨到其他学科' && <>
+      <Choice label="目标学科门类" value={draft.group} options={disciplineGroups}
+        onChange={group => setDraft(current => ({ ...current, group, discipline: disciplines.find(item => item.id === current.discipline)?.group === group ? current.discipline : '' }))} />
+      <Choice label="目标学科" value={draft.discipline} options={choices.map(item => item.id)} labels={Object.fromEntries(disciplines.map(item => [item.id, item.name]))} onChange={set('discipline')} />
+    </>}
     <Choice label="对新方向的态度" value={draft.attitude} options={options.attitude} onChange={set('attitude')} wide />
   </EditForm>;
 }
 
 /* ---------- 目标与偏好 ---------- */
 
+/** The questionnaire's entry for a condition the student writes in their own words. */
+const WRITTEN_CONDITION = '其他条件稍后补充';
 const guidanceKeys = [['style', '指导方式'], ['topic_choice', '选题'], ['pace', '节奏'], ['support', '支持'], ['boundaries', '边界']] as const;
 const flat = (value: unknown) => Array.isArray(value) ? join(list(value)) : str(value);
 
@@ -329,7 +358,8 @@ export function GoalsView({ profile }: { profile: Profile }) {
   const regions = list(loc.preferred_regions).length ? list(loc.preferred_regions) : list(loc.preferred);
   const avoid = list(loc.excluded_regions).length ? list(loc.excluded_regions) : list(loc.excluded);
   const guidance = [...guidanceKeys.map(([key, label]) => flat(g[key]) && `${label}：${flat(g[key])}`), str(g.notes)].filter(Boolean) as string[];
-  const hard = Object.keys(obj(c.hard_constraints));
+  const hard = Object.entries(obj(c.hard_constraints)).map(([name, value]) =>
+    name === WRITTEN_CONDITION ? str(obj(value).description) : str(obj(value).description) ? `${name}：${str(obj(value).description)}` : name);
   return <dl className="pb-lines">
     <Line label="升学路径" show={paths.length > 0}><Chips items={paths} primary={primaryOf(path, 'preferred_path')} />{str(path.after_master) && <span className="pb-block muted">{str(path.after_master)}</span>}</Line>
     <Line label="想了解" show={list(goal.goals).length > 0}>{join(list(goal.goals))}</Line>
@@ -349,11 +379,13 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
     paths: list(path.accepted_paths), pathPrimary: primaryOf(path, 'preferred_path'), goals: list(goal.goals), career: list(career.routes), careerNotes: str(career.notes),
     factors: list(pr.selected).length ? list(pr.selected) : list(pr.important_factors), factorPrimary: primaryOf(pr, 'top_factor'), guidance: str(g.notes),
     mode: str(loc.mode), regions: list(loc.preferred_regions).length ? list(loc.preferred_regions) : list(loc.preferred), locationNotes: str(loc.notes),
-    strategy: str(strategy.strategy), constraint: str(c.mode), constraintText: str(c.description),
+    strategy: str(strategy.strategy), constraint: str(c.mode),
+    constraintText: str(obj(obj(c.hard_constraints)[WRITTEN_CONDITION]).description) || str(c.description),
   });
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
   const submit = () => {
-    if (draft.constraint === '有必须满足的条件' && !draft.constraintText.trim() && !Object.keys(obj(c.hard_constraints)).length) return ctx.fail('请写明必须满足的条件。');
+    const others = Object.keys(obj(c.hard_constraints)).filter(name => name !== WRITTEN_CONDITION);
+    if (draft.constraint === '有必须满足的条件' && !draft.constraintText.trim() && !others.length) return ctx.fail('请写明必须满足的条件。');
     ctx.save(p => {
       const pa = { ...sec(p, 'path') }, go = { ...sec(p, 'goal') }, ca = { ...sec(p, 'career') }, pi = { ...sec(p, 'priorities') }, gu = { ...sec(p, 'guidance') };
       const lo = { ...sec(p, 'location') }, st = { ...sec(p, 'strategy') }, co = { ...sec(p, 'constraints') };
@@ -369,9 +401,15 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
       put(lo, 'mode', draft.mode); put(lo, 'notes', draft.locationNotes.trim());
       put(lo, 'preferred_regions', draft.mode === '有地区偏好或限制' ? draft.regions : []);
       put(st, 'strategy', draft.strategy);
-      put(co, 'mode', draft.constraint); put(co, 'description', draft.constraint === '有必须满足的条件' ? draft.constraintText.trim() : '');
+      put(co, 'mode', draft.constraint);
+      // A written condition is a hard_constraints entry, as the questionnaire writes it and mentor matching requires;
+      // the old top-level description moves into that entry.
+      const hard = { ...obj(co.hard_constraints) }, text = draft.constraintText.trim();
+      if (draft.constraint === '有必须满足的条件' && text) hard[WRITTEN_CONDITION] = { ...obj(hard[WRITTEN_CONDITION]), description: text };
+      else delete hard[WRITTEN_CONDITION];
       // Conditions the user just removed must not keep acting as hard limits downstream.
-      if (draft.constraint !== '有必须满足的条件' && Object.keys(obj(co.hard_constraints)).length) co.hard_constraints = {};
+      put(co, 'hard_constraints', draft.constraint === '有必须满足的条件' ? hard : {});
+      put(co, 'description', '');
       Object.assign(p, { path: pa, goal: go, career: ca, priorities: pi, guidance: gu, location: lo, strategy: st, constraints: co });
     });
   };

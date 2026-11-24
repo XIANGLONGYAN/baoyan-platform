@@ -2,6 +2,7 @@
 
 Real accounts, API and SQLite. The only model call (从简历补全 → parse-resume) returns a fixed
 synthetic result; nothing reaches the network. All seeded data is fictional and marked 【示例】."""
+import asyncio
 import gc
 import json
 import os
@@ -22,6 +23,7 @@ import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
 from baoyan.accounts import AccountSettings
+from baoyan.modules.mentor_matching.api import Gateway
 from baoyan.modules.profile_intake import assist
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
@@ -29,6 +31,7 @@ from baoyan.web import create_web_app
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend/tests"))
 import test_web
+from mentor_contract import disciplines, mentor_intake
 
 PROOF = ROOT / "var/profile-proof"
 AREAS = ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]
@@ -58,6 +61,12 @@ STUDENT = {
     "strategy": {"strategy": "挑战与较匹配目标兼顾"},
     "constraints": {"mode": "暂无硬性条件"},
 }
+# The questionnaire may save long answers: four 6000-character fields put the profile over 64 KiB of UTF-8.
+LONG = "【示例】" + "长" * 5990
+LONG_STUDENT = deepcopy(STUDENT)
+LONG_STUDENT["experience"]["manual_story"] = LONG_STUDENT["interests"]["custom_topic"] = LONG
+LONG_STUDENT["application"]["notes"] = LONG_STUDENT["english"]["notes"] = LONG
+assert len(json.dumps(LONG_STUDENT, ensure_ascii=False).encode()) > 65_536
 RESUME_TEXT = "【示例】林同学\n华东某大学 新闻传播学\n均分 88.5/100 专业排名 5/90\nCET-6 600\n校园媒体调研 主要参与者"
 FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某大学", "major": "新闻传播学", "rank": "5", "cohort": "90",
          "rank_basis": "专业成绩排名", "grade_value": "88.5", "grade_scale": "100分制",
@@ -69,11 +78,50 @@ FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某�
 SAVE = """(s) => { window.__probe = null; window.__workspaceCall('confirm', { profile: { schema_version: 'baoyan_student_profile.v1.0', student_profile: s },
   state: window.__workspaceGetSnapshot() }).then(() => { window.__probe = 'saved'; }, e => { window.__probe = e.message; }); }"""
 model_calls = []
+MODEL_GATE = threading.Event()  # cleared to hold the synthetic model, as a slow extraction
+MODEL_GATE.set()
+# Lose the next resume extraction response after the server has finished it, as a dropped connection would.
+DROP_PARSE = """(() => {
+  const original = window.fetch;
+  window.fetch = async (...args) => {
+    const response = await original(...args);
+    if (window.__dropNextParse && String(args[0]?.url ?? args[0]).includes('/assist/parse-resume')) {
+      window.__dropNextParse = false;
+      await response.text();
+      throw new TypeError('Failed to fetch');
+    }
+    return response;
+  };
+})();"""
+SERVER = {}  # the running app's stores and gates
+
+
+class SaveGate:
+    """Hold the next 个人资料 save before the app sees it, so the page can be used while a save is slow."""
+    def __init__(self, app):
+        self.app, self.armed, self.arrived, self.release = app, threading.Event(), threading.Event(), threading.Event()
+
+    def arm(self):
+        self.arrived.clear(); self.release.clear(); self.armed.set()
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"] == "/web-api/profile-intake/confirm" and self.armed.is_set():
+            self.armed.clear(); self.arrived.set()
+            await asyncio.to_thread(self.release.wait, 30)
+        return await self.app(scope, receive, send)
+
+
+def mentor_accepts(client):
+    """Mentor matching's own Node intake on what it would be handed for this account's latest revision."""
+    owner = call(client, "GET", "/auth/me")["id"]
+    latest = status(client)["latest"]["profile_revision"]
+    return mentor_intake(Gateway(SERVER["profiles"], lambda: "").profile(owner, latest))
 
 
 async def synthetic_model(_settings, operation, content):
     model_calls.append(operation)
     assert operation == "parse-resume" and "【示例】" in content
+    assert await asyncio.to_thread(MODEL_GATE.wait, 30)
     return deepcopy(FACTS), {"provider": "synthetic"}
 
 
@@ -127,6 +175,7 @@ def open_page(browser, client, width):
     context.add_cookies([dict(name=c.name, value=c.value, domain="127.0.0.1", path="/") for c in client.cookies.jar])
     # Keep 不迷鹿 out of the way of bottom-right controls; it is a user preference, not under test here.
     context.add_init_script("try { localStorage.setItem('yanlu.bumilu.hidden', 'true'); } catch {}")
+    context.add_init_script(DROP_PARSE)
     page = context.new_page()
     page.on("dialog", lambda dialog: dialog.accept())
     return context, page
@@ -180,6 +229,19 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         page.wait_for_timeout(1500)
         files = call(client, "GET", "/materials/files")
         assert [(f["filename"], f["current_resume"]) for f in files] == [("【示例】问卷简历.txt", True)], files
+        # A → B → A: B is stored and becomes current; choosing A again only moves the mark back, no third file.
+        writes = []
+        page.on("request", lambda r: writes.append((r.method, r.url.split("/web-api")[1])) if "/web-api/materials/" in r.url and r.method != "GET" else None)
+        picker.set_input_files(resume_file("【示例】问卷简历二.txt", "【示例】另一份问卷简历"))
+        wait_for(lambda: (call(client, "GET", "/materials/current-resume") or {}).get("filename") == "【示例】问卷简历二.txt",
+                 "the second questionnaire resume did not become current")
+        picker.set_input_files(resume_file("【示例】问卷简历.txt"))
+        wait_for(lambda: (call(client, "GET", "/materials/current-resume") or {}).get("filename") == "【示例】问卷简历.txt",
+                 "choosing the first resume again did not make it current")
+        files = call(client, "GET", "/materials/files")
+        assert sorted((f["filename"], f["current_resume"]) for f in files) == [("【示例】问卷简历.txt", True), ("【示例】问卷简历二.txt", False)], files
+        page.wait_for_timeout(500)  # let Playwright deliver the request events
+        assert writes == [("POST", "/materials/files"), ("PUT", "/materials/current-resume")], repr(writes)
         no_overflow(page)
         shot(page, "intake", width)
 
@@ -189,7 +251,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         no_overflow(page)
         shot(page, "intake-final", width)
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/original/confirm")) as saved:
-            frame.evaluate(SAVE, STUDENT)
+            frame.evaluate(SAVE, LONG_STUDENT)
         assert saved.value.status == 200
         expect(page).to_have_url(origin + "/profile")
         latest = status(client)["latest"]
@@ -200,10 +262,14 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         goals = tile(page, "目标与偏好")
         goals.get_by_role("button", name="编辑目标与偏好").click()
         goals.get_by_label("申请策略", exact=True).select_option("以挑战性目标为主")
-        goals.get_by_role("button", name="保存", exact=True).click()
+        # The whole profile, long answers included, is sent again for a one-field section save.
+        with page.expect_response(lambda r: r.url.endswith("/profile-intake/confirm")) as long_save:
+            goals.get_by_role("button", name="保存", exact=True).click()
+        assert long_save.value.status == 200 and len(long_save.value.request.post_data_buffer) > 65_536
         expect(goals.get_by_role("status")).to_have_text("已保存。")
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 2 and latest["questionnaire_state"] is None
+        assert latest["student_profile"]["experience"]["manual_story"] == LONG
 
         page.goto(origin + "/application-profile")
         frame = questionnaire(page)
@@ -329,6 +395,69 @@ def browse_edit_conflict_replace(browser, origin, width, client):
         background = latest["student_profile"]["background"]
         assert latest["profile_revision"] == 4 and background["major"] == "【示例】页面修改的专业" and background["minor"] == "【示例】别处保存的辅修"
 
+        # Cross-discipline target: written as the questionnaire's catalog object; mentor matching accepts it.
+        first, second = disciplines()[0], disciplines()[51]
+        interests = tile(page, "研究兴趣")
+        for target in (first, second):
+            interests.get_by_role("button", name="编辑研究兴趣").click()
+            interests.get_by_label("跨方向", exact=True).select_option("想跨到其他学科")
+            if target is first:
+                interests.get_by_role("button", name="保存", exact=True).click()
+                expect(interests.get_by_role("alert")).to_have_text("请选择想转向的学科。")
+            interests.get_by_label("目标学科门类", exact=True).select_option(target["group"])
+            interests.get_by_label("目标学科", exact=True).select_option(target["id"])
+            interests.get_by_role("button", name="保存", exact=True).click()
+            expect(interests.get_by_role("status")).to_have_text("已保存。")
+            expect(interests).to_contain_text(target["name"])
+            transition = status(client)["latest"]["student_profile"]["transition"]
+            # An edited target replaces the whole object, so no id or name of the earlier discipline remains.
+            assert transition["target_discipline"] == {**target, "selection_source": "user_selected"}, transition
+            assert mentor_accepts(client)["accepted"], mentor_accepts(client)
+        expect(interests).not_to_contain_text(first["name"])
+
+        # 暂无硬性条件 → a written condition: stored as the questionnaire's hard_constraints entry; mentor matching accepts it.
+        goals = tile(page, "目标与偏好")
+        goals.get_by_role("button", name="编辑目标与偏好").click()
+        goals.get_by_label("硬性条件", exact=True).select_option("有必须满足的条件")
+        goals.get_by_role("button", name="保存", exact=True).click()
+        expect(goals.get_by_role("alert")).to_have_text("请写明必须满足的条件。")
+        goals.get_by_label("必须满足的条件", exact=True).fill("【示例】必须有明确资助")
+        goals.get_by_role("button", name="保存", exact=True).click()
+        expect(goals.get_by_role("status")).to_have_text("已保存。")
+        expect(goals).to_contain_text("【示例】必须有明确资助")
+        constraints = status(client)["latest"]["student_profile"]["constraints"]
+        assert constraints["mode"] == "有必须满足的条件" and not constraints["description"], constraints
+        assert constraints["hard_constraints"] == {"其他条件稍后补充": {"description": "【示例】必须有明确资助"}}, constraints
+        assert mentor_accepts(client)["accepted"], mentor_accepts(client)
+
+        # A slow save: while it is in flight its form is locked and no other section opens; afterwards a new draft stays open.
+        gate = SERVER["save_gate"]
+        scores = tile(page, "成绩与语言")
+        scores.get_by_role("button", name="编辑成绩与语言").click()
+        scores.get_by_label("成绩", exact=True).fill("92.5")
+        gate.arm()
+        try:
+            scores.get_by_role("button", name="保存", exact=True).click()
+            assert gate.arrived.wait(10)
+            expect(scores.get_by_label("成绩", exact=True)).to_be_disabled()
+            for title in TILES:
+                if title != "成绩与语言":
+                    expect(page.get_by_role("button", name=f"编辑{title}")).to_be_disabled()
+            page.get_by_role("button", name="编辑基本情况").click(force=True)
+            expect(tile(page, "基本情况").get_by_label("辅修（可选）", exact=True)).to_have_count(0)
+            no_overflow(page)
+            shot(page, "slow-save", width, full=False)
+        finally:
+            gate.release.set()
+        expect(scores.get_by_role("status")).to_have_text("已保存。")
+        basic = tile(page, "基本情况")
+        basic.get_by_role("button", name="编辑基本情况").click()
+        basic.get_by_label("辅修（可选）", exact=True).fill("【示例】保存之后的草稿")
+        page.wait_for_timeout(1000)
+        expect(basic.get_by_label("辅修（可选）", exact=True)).to_have_value("【示例】保存之后的草稿")
+        assert status(client)["latest"]["student_profile"]["background"]["grade_value"] == 92.5
+        basic.get_by_role("button", name="取消", exact=True).click()
+
         # 替换: the new file becomes current, the old one stays in the file store; re-choosing it adds nothing.
         posts = []
         page.on("request", lambda r: posts.append(r.url) if r.method == "POST" and r.url.endswith("/materials/files") else None)
@@ -345,6 +474,13 @@ def browse_edit_conflict_replace(browser, origin, width, client):
         chooser.value.set_files(resume_file("【示例】新简历.txt"))
         page.wait_for_timeout(1000)
         expect(resume.get_by_role("button", name="替换")).to_be_enabled()
+        assert len(posts) == 1 and len(call(client, "GET", "/materials/files")) == 2
+        # The file stored before this page opened, chosen again: the mark moves back, nothing is stored again.
+        with page.expect_file_chooser() as chooser:
+            resume.get_by_role("button", name="替换").click()
+        chooser.value.set_files(resume_file("【示例】旧简历.txt", "【示例】旧简历 华东某大学"))
+        expect(resume).to_contain_text("【示例】旧简历.txt")
+        assert call(client, "GET", "/materials/current-resume")["filename"] == "【示例】旧简历.txt"
         assert len(posts) == 1 and len(call(client, "GET", "/materials/files")) == 2
         no_overflow(page)
         shot(page, "replaced", width, full=False)
@@ -364,7 +500,8 @@ def browse_edit_conflict_replace(browser, origin, width, client):
                     page: document.documentElement.scrollWidth <= innerWidth }; }""")
                 assert fits[size] == {"bar": 60, "overflow": 0, "tallest": 36, "clear": True, "page": True}, (size, fits[size])
                 page.screenshot(path=PROOF / f"nav-{size}.png", clip={"x": 0, "y": 0, "width": size, "height": 120})
-        return dict(revisions=4, conflict_status=clash.value.status, resume_files=2, nav=fits)
+        return dict(revisions=status(client)["latest"]["profile_revision"], conflict_status=clash.value.status, resume_files=2,
+                    mentor_contract="accepted", nav=fits)
 
 
 def empty_sections_and_resume_fill(browser, origin, width, client):
@@ -401,7 +538,19 @@ def empty_sections_and_resume_fill(browser, origin, width, client):
         read = dialog.get_by_role("button", name="读取简历")
         expect(read).to_be_disabled()
         dialog.get_by_label("同意将简历文字发送至 DeepSeek").check()
-        read.click()
+        # A slow extraction: closing and reopening the dialog joins the request in flight; the model is called once.
+        MODEL_GATE.clear()
+        try:
+            read.click()
+            wait_for(lambda: len(model_calls) == calls + 1, "the extraction did not reach the model")
+            expect(dialog.get_by_role("button", name="正在读取…")).to_be_disabled()
+            dialog.get_by_role("button", name="取消", exact=True).click()
+            expect(page.locator("dialog[open]")).to_have_count(0)
+            experience.get_by_role("button", name="从简历补全").click()
+            dialog = page.locator("dialog[open]")
+            expect(dialog.get_by_role("button", name="正在读取…")).to_be_disabled()
+        finally:
+            MODEL_GATE.set()
         expect(dialog.get_by_role("checkbox", name=re.compile("【示例】校园媒体调研"))).to_be_checked()
         assert len(model_calls) == calls + 1
         dialog.get_by_role("button", name="填入所选").click()
@@ -430,6 +579,24 @@ def empty_sections_and_resume_fill(browser, origin, width, client):
         assert background["grade_value"] == 88.5 and background["rank"] is None and len(model_calls) == calls + 1
         no_overflow(page)
         shot(page, "filled", width)
+
+        # A lost response: the retry reuses the request id, so the server replays the result and the model is not called again.
+        with page.expect_file_chooser() as chooser:
+            page.locator(".pb-resume").get_by_role("button", name="替换").click()
+        chooser.value.set_files(resume_file("【示例】另一份简历.txt", RESUME_TEXT + "\n【示例】另一版"))
+        expect(page.locator(".pb-resume")).to_contain_text("【示例】另一份简历.txt")
+        before = len(model_calls)
+        tile(page, "基本情况").get_by_role("button", name="从简历补全").click()
+        dialog = page.locator("dialog[open]")
+        dialog.get_by_label("同意将简历文字发送至 DeepSeek").check()
+        page.evaluate("window.__dropNextParse = true")
+        dialog.get_by_role("button", name="读取简历").click()
+        expect(dialog.get_by_role("alert")).to_have_text("读取没有成功，请稍后重试。")
+        assert len(model_calls) == before + 1
+        dialog.get_by_role("button", name="读取简历").click()
+        expect(dialog.get_by_role("checkbox", name=re.compile("本科院校"))).to_be_visible()
+        assert len(model_calls) == before + 1
+        dialog.get_by_role("button", name="取消", exact=True).click()
         return dict(model_calls=len(model_calls) - calls, revisions=2)
 
 
@@ -441,7 +608,9 @@ def main():
         app = create_web_app(Settings(root / "data", "test-server-key", collection_enabled=False),
                              account_settings=AccountSettings(data_dir=root / "accounts", public_origin=origin),
                              frontend_dir=ROOT / "frontend/dist", enqueue=lambda _: None, notice_enqueue=lambda _: None)
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
+        SERVER["profiles"] = app.state.profiles
+        SERVER["save_gate"] = SaveGate(app)
+        server = uvicorn.Server(uvicorn.Config(SERVER["save_gate"], log_level="warning", access_log=False))
         worker = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         with (patch.object(assist, "call_model", synthetic_model),
               patch.dict(os.environ, {"DEEPSEEK_API_KEY": "synthetic-key-never-sent", "DEEPSEEK_MODEL": "deepseek-flash"}),

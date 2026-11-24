@@ -16,14 +16,14 @@ export function Text({ label, value, onChange, wide, multiline, type = 'text', .
 }
 
 /** Single choice; a stored value outside the known options stays selectable. */
-export function Choice({ label, value, options, onChange, wide }: { label: string; value: string; options: string[]; onChange: (value: string) => void; wide?: boolean }) {
+export function Choice({ label, value, options, onChange, wide, labels }: { label: string; value: string; options: string[]; onChange: (value: string) => void; wide?: boolean; labels?: Record<string, string> }) {
   const id = useId();
   const all = value && !options.includes(value) ? [...options, value] : options;
   return <div className={`pb-field${wide ? ' wide' : ''}`}>
     <label htmlFor={id}>{label}</label>
     <select id={id} value={value} onChange={event => onChange(event.target.value)}>
       <option value="">未选择</option>
-      {all.map(option => <option key={option} value={option}>{option}</option>)}
+      {all.map(option => <option key={option} value={option}>{labels?.[option] ?? option}</option>)}
     </select>
   </div>;
 }

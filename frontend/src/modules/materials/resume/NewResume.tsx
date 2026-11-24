@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { FileText, Upload } from 'lucide-react';
 import { useAuth } from '../../accounts/AuthProvider';
 import { getIntake } from '../../profile-intake/api';
-import { getCurrentResume, resumeAccept, resumeKey, uploadError, uploadResume, type ResumeFile } from '../../profile/resume';
+import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError, type ResumeFile } from '../../profile/resume';
 import { ApiError } from '../../../shared/http';
 import type { Material } from '../api';
 import { materialError } from '../api';
@@ -36,7 +36,7 @@ export function NewResume({ initialTemplate, onCreated, onError, busy, onBusy }:
   const { user } = useAuth();
   const cache = useQueryClient();
   const profile = useQuery({ queryKey: ['material-profile', user?.id], queryFn: () => getIntake() });
-  const current = useQuery({ queryKey: resumeKey(user?.id), queryFn: ({ signal }) => getCurrentResume(signal), refetchOnWindowFocus: false });
+  const current = useQuery({ queryKey: resumeKey(user?.id), queryFn: ({ signal }) => getCurrentResume(signal, user?.id), refetchOnWindowFocus: false });
   const [template, setTemplate] = useState<TemplateId>(initialTemplate);
   const [chosen, setChosen] = useState<Start | null>(null);
   const [extracted, setExtracted] = useState<{ file: ResumeFile; content: Content; missing: string[] } | null>(null);
@@ -44,10 +44,27 @@ export function NewResume({ initialTemplate, onCreated, onError, busy, onBusy }:
   const hasProfile = !!profile.data?.latest;
   const start: Start = chosen ?? (hasProfile ? 'profile' : current.data ? 'resume' : 'blank');
 
+  // 替换 works like the 个人资料 page: bound to the account it started under, and a file already stored is
+  // only marked current again instead of being uploaded twice.
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const signedIn = useRef(user?.id);
+  signedIn.current = user?.id;
+  const known = useRef(new Map<string, string>());
   const upload = useMutation({
-    mutationFn: uploadResume,
-    onSuccess: file => { cache.setQueryData(resumeKey(user?.id), file); void cache.invalidateQueries({ queryKey: ['materials', user?.id, 'files'] }); setChosen('resume'); },
-    onError: error => onError(uploadError(error)),
+    mutationFn: async (file: File) => {
+      const owner = user?.id;
+      if (!owner) return null;
+      const record = await keepCurrentResume(file, owner, known.current, () => alive.current && signedIn.current === owner);
+      return record && { record, owner };
+    },
+    onSuccess: result => {
+      if (!result || !alive.current || signedIn.current !== result.owner) return;
+      cache.setQueryData(resumeKey(result.owner), result.record);
+      void cache.invalidateQueries({ queryKey: ['materials', result.owner, 'files'] });
+      setChosen('resume');
+    },
+    onError: error => { if (alive.current) onError(uploadError(error)); },
   });
   const run = useMutation({
     mutationFn: async (): Promise<void> => {

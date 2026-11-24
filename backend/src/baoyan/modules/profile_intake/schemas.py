@@ -173,16 +173,22 @@ def profile_issues(p: StudentProfile) -> list[Issue]:
     require(any(s.strip() for s in p.methods.accepted_methods), "methods", "请选择研究方法，也可保留未知。")
     require(p.transition.cross_scope.strip(), "transition", "请选择跨专业意向。")
     if p.transition.cross_scope == "想跨到其他学科":
-        require(p.transition.target_name.strip() or p.transition.target_discipline.get("id"),
-                "transition", "请补充希望转向的学科或领域。")
+        # Same rule as mentor matching's profile-contract.mjs: a catalog discipline, not just a typed name.
+        require(p.transition.target_discipline.get("id"), "transition", "请确认想转向的学科。")
     require(any(s.strip() for s in p.career.routes), "career", "请选择长期发展意向，也可保留未知。")
     require(any(s.strip() for s in p.priorities.selected), "priorities", "请选择关注因素，也可保留未知。")
     require(p.location.mode.strip(), "location", "请确认地区偏好。")
     require(p.strategy.strategy.strip(), "strategy", "请选择申请策略。")
     require(p.constraints.mode.strip(), "constraints", "请确认硬性条件。")
+    # Same rules as mentor matching's profile-contract.mjs: a required condition is an entry in
+    # hard_constraints, and every entry says what it allows or describes itself.
     if p.constraints.mode == "有必须满足的条件":
-        require(p.constraints.description.strip() or p.constraints.hard_constraints,
-                "constraints", "请说明必须满足的条件。")
+        require(p.constraints.hard_constraints, "constraints", "请明确必须满足的条件。")
+    texts = lambda v: isinstance(v, list) and bool(v) and all(isinstance(x, str) and x.strip() for x in v)
+    for name, item in p.constraints.hard_constraints.items():
+        if not isinstance(item, dict) or not (texts(item.get("allowed")) or texts(item.get("preferred_regions"))
+                                              or str(item.get("description") or "").strip()):
+            issues.append(Issue(field="constraints", message=f"请写清“{name}”的具体条件。"))
     return issues
 
 

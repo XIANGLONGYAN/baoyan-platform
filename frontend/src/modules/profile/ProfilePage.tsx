@@ -3,12 +3,12 @@ import { Link, useBlocker } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, FileText, Pencil, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
-import { getProfile, saveProfile } from '../accounts/api';
+import { getProfile, type Profile as AccountProfile } from '../accounts/api';
 import { confirmProfile, profileStatusQuery, type StudentProfile } from '../profile-intake/api';
 import { Dialog } from '../../shared/Dialog';
-import { ApiError } from '../../shared/http';
+import { ApiError, request } from '../../shared/http';
 import { num, sec, sectionEmpty, str, type Profile, type ProfileStatus, type SectionKey } from './model';
-import { fileHash, getCurrentResume, resumeAccept, resumeKey, uploadError, uploadResume, type FillSection } from './resume';
+import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError, type FillSection } from './resume';
 import { ResumeFill } from './ResumeFill';
 import { BasicEditor, BasicView, ExperienceEditor, ExperienceView, GoalsEditor, GoalsView, InterestsEditor, InterestsView, ScoresEditor, ScoresView, type Editing } from './sections';
 import './profile.css';
@@ -32,15 +32,15 @@ function saveError(error: unknown) {
   return '保存没有成功，请稍后重试。';
 }
 
-function Tile({ tile, empty, editing, saved, onEdit, children }: {
-  tile: (typeof tiles)[number]; empty: boolean; editing: boolean; saved: boolean; onEdit: () => void; children: ReactNode;
+function Tile({ tile, empty, editing, saved, locked, onEdit, children }: {
+  tile: (typeof tiles)[number]; empty: boolean; editing: boolean; saved: boolean; locked: boolean; onEdit: () => void; children: ReactNode;
 }) {
   const id = `pb-${tile.key}`;
   return <section className={`tile ${tile.className}${editing ? ' is-editing' : empty ? ' is-empty' : ''}`} aria-labelledby={id}>
     <div className="tile-head">
       <h2 id={id}>{tile.title}</h2>
       {saved && <span className="pb-saved" role="status">已保存。</span>}
-      {!editing && <button className="tile-edit" type="button" aria-label={`编辑${tile.title}`} onClick={onEdit}><Pencil size={14} aria-hidden="true" />{empty ? '填写' : '编辑'}</button>}
+      {!editing && <button className="tile-edit" type="button" aria-label={`编辑${tile.title}`} disabled={locked} onClick={onEdit}><Pencil size={14} aria-hidden="true" />{empty ? '填写' : '编辑'}</button>}
     </div>
     {children}
   </section>;
@@ -65,7 +65,15 @@ export default function ProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [uploadProblem, setUploadProblem] = useState('');
   const busy = useRef(false);
+  // An operation that awaits must not continue for another account, nor after this page left.
+  const alive = useRef(true);
+  const signedIn = useRef(owner);
+  signedIn.current = owner;
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const known = useRef(new Map<string, string>());
   const attempt = useRef({ signature: '', id: '' });
+  // Each opened form or fill dialog is one edit session; a save only closes the session it was made from.
+  const session = useRef(0);
   // Revision the open form or fill dialog was based on; a save made elsewhere since then is a conflict.
   const opened = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -86,7 +94,8 @@ export default function ProfilePage() {
   const revisionNow = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
   /** Applies one section's change to the latest stored profile and saves it as a new confirmed revision. */
   async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean) {
-    if (busy.current) return false;
+    const user = owner;
+    if (busy.current || !user) return false;
     const current = cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest ?? null;
     const base = (current?.student_profile ?? {}) as unknown as Profile;
     const next = structuredClone(base);
@@ -102,13 +111,13 @@ export default function ProfilePage() {
         const signature = JSON.stringify([next, expected]);
         if (attempt.current.signature !== signature) attempt.current = { signature, id: crypto.randomUUID() };
         const record = await confirmProfile({ student_profile: next as unknown as StudentProfile, expected_revision: expected, request_id: attempt.current.id,
-          confirmed: true, data_processing_consent: true, allow_incomplete: true });
+          confirmed: true, data_processing_consent: true, allow_incomplete: true }, user);
         cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], ...old, latest: record, questionnaire_started: true }));
         void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
         opened.current = record.profile_revision;
       }
       if (displayName !== undefined && displayName !== name) {
-        const updated = await saveProfile({ display_name: displayName });
+        const updated = await request<AccountProfile>('/account/profile', { method: 'PATCH', body: JSON.stringify({ display_name: displayName }), expectedUser: user });
         cache.setQueryData(['account', 'profile'], updated);
         void auth.refresh();
       }
@@ -125,15 +134,22 @@ export default function ProfilePage() {
   }
 
   function open(key: SectionKey) {
-    if (editing === key) return;
+    // While a save is in flight no other section opens, so its result cannot close a newer draft.
+    if (editing === key || busy.current) return;
     if (dirty && !window.confirm('当前修改尚未保存，确定放弃吗？')) return;
-    opened.current = revisionNow(); setEditing(key); setSaved(null); setError(''); setDirty(false);
+    session.current++; opened.current = revisionNow(); setEditing(key); setSaved(null); setError(''); setDirty(false);
   }
-  function startFill(section: FillSection) { opened.current = revisionNow(); setError(''); setFill(section); }
+  function startFill(section: FillSection) {
+    if (busy.current) return;
+    session.current++; opened.current = revisionNow(); setError(''); setFill(section);
+  }
   const ctx: Editing = {
-    save: (apply, displayName) => { const section = editing; void persist(apply, displayName, consent).then(ok => { if (ok) { setDirty(false); setEditing(null); setSaved(section); } }); },
+    save: (apply, displayName) => {
+      const section = editing, mine = session.current;
+      void persist(apply, displayName, consent).then(ok => { if (ok && session.current === mine) { setDirty(false); setEditing(null); setSaved(section); } });
+    },
     fail: setError,
-    cancel: () => { setEditing(null); setError(''); setDirty(false); },
+    cancel: () => { session.current++; setEditing(null); setError(''); setDirty(false); },
     touch: () => setDirty(true),
     saving, error, needsConsent, consent,
     setConsent: value => { setConsent(value); setError(''); },
@@ -146,15 +162,16 @@ export default function ProfilePage() {
     if (!file) return;
     setUploading(true); setUploadProblem('');
     try {
+      const user = owner;
+      if (!user) return;
       // Re-selecting the current resume does not store a second copy.
-      if (!resume.data || (await fileHash(file)) !== resume.data.sha256) {
-        const record = await uploadResume(file);
-        cache.setQueryData(resumeKey(owner), record);
-        void cache.invalidateQueries({ queryKey: ['materials', owner] });
-      }
+      const record = await keepCurrentResume(file, user, known.current, () => alive.current && signedIn.current === user);
+      if (!record || !alive.current) return;
+      cache.setQueryData(resumeKey(user), record);
+      void cache.invalidateQueries({ queryKey: ['materials', user] });
       if (target) startFill(target);
-    } catch (problem) { setUploadProblem(uploadError(problem)); }
-    finally { setUploading(false); }
+    } catch (problem) { if (alive.current) setUploadProblem(uploadError(problem)); }
+    finally { if (alive.current) setUploading(false); }
   }
 
   if (status.isPending) return <div className="pb"><div className="page-loading" role="status">正在读取个人资料…</div></div>;
@@ -191,14 +208,14 @@ export default function ProfilePage() {
     <div className={`pb-grid${editing ? ' is-editing' : ''}`}>
       {tiles.map(tile => {
         const empty = sectionEmpty(profile, tile.key), isEditing = editing === tile.key;
-        return <Tile key={tile.key} tile={tile} empty={empty} editing={isEditing} saved={saved === tile.key} onEdit={() => open(tile.key)}>
+        return <Tile key={tile.key} tile={tile} empty={empty} editing={isEditing} saved={saved === tile.key} locked={saving} onEdit={() => open(tile.key)}>
           {isEditing ? <Fragment key={generation}>{forms[tile.key]()}</Fragment> : empty ? <div className="pb-empty">
             <p>未填写。</p>
             <div className="pb-empty-actions">
               <Link className="button button--secondary" to="/application-profile"><ClipboardList size={16} aria-hidden="true" />用入门问卷填写</Link>
               {tile.resume && (resume.data
-                ? <button className="button button--secondary" type="button" onClick={() => startFill(tile.resume!)}><FileText size={16} aria-hidden="true" />从简历补全</button>
-                : <button className="button button--secondary" type="button" disabled={uploading || resume.isPending} onClick={() => chooseFile(tile.resume!)}><Upload size={16} aria-hidden="true" />上传简历</button>)}
+                ? <button className="button button--secondary" type="button" disabled={saving} onClick={() => startFill(tile.resume!)}><FileText size={16} aria-hidden="true" />从简历补全</button>
+                : <button className="button button--secondary" type="button" disabled={saving || uploading || resume.isPending} onClick={() => chooseFile(tile.resume!)}><Upload size={16} aria-hidden="true" />上传简历</button>)}
             </div>
           </div> : views[tile.key]()}
         </Tile>;
@@ -206,7 +223,7 @@ export default function ProfilePage() {
     </div>
     <ResumeFill key={fill ?? 'closed'} section={fill} file={resume.data ?? null} owner={owner ?? ''} profile={profile} needsConsent={needsConsent}
       saving={saving} error={fill ? error : ''} onClose={() => { setFill(null); setError(''); }}
-      onSave={apply => { const section = fill; void persist(apply, undefined, true).then(ok => { if (ok) { setFill(null); setSaved(section); } }); }} />
+      onSave={apply => { const section = fill, mine = session.current; void persist(apply, undefined, true).then(ok => { if (ok && session.current === mine) { setFill(null); setSaved(section); } }); }} />
     <Dialog open={blocker.state === 'blocked'} onClose={() => { if (blocker.state === 'blocked') blocker.reset(); }} title="修改尚未保存">
       <div className="form-actions pb-dialog-actions">
         <button className="button button--secondary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.reset(); }}>继续编辑</button>
