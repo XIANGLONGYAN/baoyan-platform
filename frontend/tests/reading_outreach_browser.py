@@ -316,7 +316,8 @@ def verify_outreach(browser, width):
     page.goto(f'{SITE}/mentor-outreach?discovery={DISCOVERY}&candidate=1')
     expect(page.locator('select[name=source-discovery]')).to_have_value(DISCOVERY)
     expect(page.locator('select[name=target-candidate]')).to_have_value('1')
-    expect(page.locator('select[name=outreach-profile]')).to_have_value('2')
+    # No profile-version picker: the request below carries the latest confirmed profile (2).
+    expect(page.locator('select[name=outreach-profile]')).to_have_count(0)
     shot(page, width, 'outreach-setup')
     page.get_by_role('button', name='查找论文并准备依据').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach?job={OUT_JOB}')
