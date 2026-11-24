@@ -3,7 +3,6 @@
 import json
 from typing import Literal
 
-import httpx2
 from baoyan.modules.message_sources.wechat import read_article
 from baoyan.modules.message_sources.wechat_search import article_key, selected_ids, university_accounts
 from baoyan.web_sources import WebError

@@ -3,7 +3,7 @@ import { LinkBookmark, MessageBookmark } from './Organization';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { request } from '../../shared/http';
+import { ApiError, request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
 import FollowPanel from '../information-search/FollowPanel';
@@ -395,7 +395,8 @@ export default function MessagesPage() {
           </div>
         )}
         {(subscribe.isError || remove.isError || imported.isError) && (
-          <p role="alert">{readableError}</p>
+          <p role="alert">{imported.error instanceof ApiError && imported.error.code === 'VERIFICATION_REQUIRED'
+            ? '微信要求验证，请在微信中打开原文查看。' : readableError}</p>
         )}
       </details>
       <div className="information-filters">
