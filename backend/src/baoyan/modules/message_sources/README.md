@@ -35,6 +35,12 @@
 
 高校账号按平台原文身份信息核对。预设名单的依据来自[天津大学研招办](https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm)、[上海交大机械与动力工程学院](https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html)和[上海交大医学院研招联系方式](https://yzb.sjtu.edu.cn/contact)。管理员可用 `BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS` 配置经核验的账号 biz 到高校证明网址的 JSON 映射，用 `BAOYAN_WECHAT_SELECTED_IDS` 配置精选资讯号的 biz 数组。精选名单默认空。身份缺失或冲突的候选留在待核组。
 
+### 工作台账号连接
+
+从顶栏「账号连接」打开私人身份绑定页。QQ 互联网站应用使用 BAOYAN_QQ_CONNECT_APP_ID 和 BAOYAN_QQ_CONNECT_APP_SECRET；微信开放平台网站应用使用 BAOYAN_WECHAT_OPEN_APP_ID 和 BAOYAN_WECHAT_OPEN_APP_SECRET。管理员需为各自网站应用登记 HTTPS 的 ACCOUNT_PUBLIC_ORIGIN，并核准对应回调路径 /connect-source/qq 或 /connect-source/wechat。机器人资料卡与网站应用分别配置。
+
+用户在平台官方窗口确认后，工作台用一次性 state 核对发起人、平台和应用，通过服务端交换验证平台身份。数据库保留应用范围内的身份摘要和工作台账号关联。未配置网站凭据时展示待配置。新添群需要相应群授权；个人微信网站授权仅验证身份，公众号文章来自已接入的公开来源。[QQ 互联授权码说明](https://wiki.connect.qq.com/使用authorization_code获取access_token/) · [微信网站应用登录指南](https://developers.weixin.qq.com/doc/oplatform/Website_App/WeChat_Login/Wechat_Login.html)
+
 ## QQ 团队机器人试点绑定
 
 运营者在 QQ 开放平台审核并配置团队机器人，平台侧将试点群限制在获准范围。部署时在工作台服务的私有配置中设置下列项，工作台与可选的独立回调使用同一个 `BAOYAN_MESSAGE_DB`。真实凭据、群 OpenID 和本地数据库均保留于私有配置。
@@ -56,9 +62,3 @@
 上线验收使用获准群，分别观察腾讯挑战、真实管理员绑定、本人测试时间、群 @ 通知入箱、匿名或其他账号隔离和退群撤销。合成回调专项与真实腾讯沙箱验收分别记录。 [群 @ 回调](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html) · [加群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_add_robot.html) · [离群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_del_robot.html) · [成员详情权限](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)
 
 一次性检索以公开原文的发布者元数据核对来源。使用平台正文外的账号、消息编号、篇序核对同一原文，有完整一致身份时合并不同的原文链接。验证受阻的候选保留已发现的原链和待核状态。一次检索不会建立公众号关注或写入推送收件箱。
-
-### 工作台账号连接
-
-从顶栏「账号连接」打开私人身份绑定页。QQ 互联网站应用使用 BAOYAN_QQ_CONNECT_APP_ID 和 BAOYAN_QQ_CONNECT_APP_SECRET；微信开放平台网站应用使用 BAOYAN_WECHAT_OPEN_APP_ID 和 BAOYAN_WECHAT_OPEN_APP_SECRET。管理员需为各自网站应用登记 HTTPS 的 ACCOUNT_PUBLIC_ORIGIN，并核准对应回调路径 /connect-source/qq 或 /connect-source/wechat。机器人资料卡与网站应用分别配置。
-
-用户在平台官方窗口确认后，工作台用一次性 state 核对发起人、平台和应用，通过服务端交换验证平台身份。数据库保留应用范围内的身份摘要和工作台账号关联。未配置网站凭据时展示待配置。新添群需要相应群授权；个人微信网站授权仅验证身份，公众号文章来自已接入的公开来源。[QQ 互联授权码说明](https://wiki.connect.qq.com/使用authorization_code获取access_token/) · [微信网站应用登录指南](https://developers.weixin.qq.com/doc/oplatform/Website_App/WeChat_Login/Wechat_Login.html)
