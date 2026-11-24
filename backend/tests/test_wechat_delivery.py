@@ -194,6 +194,12 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
             wechat_delivery.normalize_key(db,batch,new_key,url)
             assert db.execute('SELECT count(*) FROM wechat_inbox WHERE owner=?',('alice',)).fetchone()[0]==2
     hit._publisher_alias,hit.evidence_url='tju_yz',UNIVERSITY_WECHAT_IDS['tju_yz']
+    hit.follow_account='biz:fixture01'
+    follow_runner.wechat_evidence(batch,[hit])
+    with store.database() as db:
+        wechat_delivery.normalize_key(db,batch,new_key,url)
+        assert db.execute('SELECT count(*) FROM wechat_inbox WHERE owner=?',('alice',)).fetchone()[0]==2
+    hit.follow_account='tju_yz'
     evidence=follow_runner.wechat_evidence(batch,[hit])
     store.finish(batch,evidence,None,now=2**32)
     with store.database() as db:

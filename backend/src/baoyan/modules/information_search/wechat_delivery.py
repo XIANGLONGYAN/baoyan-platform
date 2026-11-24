@@ -112,7 +112,7 @@ def normalize_key(db, follow, key, url):
             or (not follow['target'].startswith('discovery:') and follow['target'] not in (hit.follow_account,'biz:'+publisher))
             or not same_short_url(url,url,identity) or json.dumps(identity)!=key):
         return
-    if not hit.follow_account.startswith('biz:'):
+    if hit._publisher_alias in UNIVERSITY_WECHAT_IDS or not hit.follow_account.startswith('biz:'):
         alias = hit.follow_account
         university = UNIVERSITY_WECHAT_IDS.get(alias)
         if (not university or hit.bucket != 'university' or hit._publisher_alias != alias
