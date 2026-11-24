@@ -135,7 +135,8 @@ export default function ProfilePage() {
     fail: setError,
     cancel: () => { setEditing(null); setError(''); setDirty(false); },
     touch: () => setDirty(true),
-    saving, error, needsConsent, consent, setConsent,
+    saving, error, needsConsent, consent,
+    setConsent: value => { setConsent(value); setError(''); },
   };
 
   function chooseFile(section: FillSection | null) { uploadFor.current = section; fileInput.current?.click(); }
