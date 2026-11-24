@@ -79,6 +79,49 @@ def test_login_recovery_reuses_task_and_limits_enqueue(web, monkeypatch, request
     assert queued == [task.id]
 
 
+@pytest.mark.parametrize("action", ["qr", "status"])
+def test_standalone_connection_rechecks_account_before_reply(web, monkeypatch, action):
+    from contextlib import asynccontextmanager
+
+    client, store, queued, _, _, owner = web
+    waiting, release = Event(), Event()
+    monkeypatch.setenv("XHS_SESSION_SOCKET", "/synthetic")
+
+    @asynccontextmanager
+    async def delayed(*args, **kwargs):
+        waiting.set()
+        assert await asyncio.to_thread(release.wait, 5)
+        yield {"image": "synthetic", "qr_id": "synthetic"} if action == "qr" else Probe()
+
+    class Probe:
+        corroborate_logout = False
+
+        async def check_login(self):
+            return {"status": "logged_in"}
+
+    monkeypatch.setattr(api, "session_request" if action == "qr" else "owner_client", delayed)
+    with ThreadPoolExecutor(1) as pool:
+        pending = pool.submit(client.post, f"/web-api/xhs/connection/{action}", headers=HEADERS)
+        assert waiting.wait(5)
+        try:
+            assert client.post("/web-api/auth/logout", headers=HEADERS).status_code == 204
+        finally:
+            release.set()
+        result = pending.result()
+    assert result.status_code == 401 and "synthetic" not in result.text
+    assert not queued and not store.list(owner["id"])
+
+
+def test_standalone_connection_never_uses_shared_collector(web, monkeypatch):
+    client, store, queued, _, _, owner = web
+    monkeypatch.delenv("XHS_SESSION_SOCKET", raising=False)
+    for action in ("status", "qr"):
+        response = client.post(f"/web-api/xhs/connection/{action}", headers=HEADERS)
+        assert response.status_code == 503
+        assert response.json()["detail"]["code"] == "PERSONAL_SESSIONS_UNAVAILABLE"
+    assert not queued and store.list(owner["id"]) == []
+
+
 def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkeypatch):
     client, store, _, _, directory, owner = web
     png = b"\x89PNG\r\n\x1a\nimage"

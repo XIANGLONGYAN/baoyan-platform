@@ -358,6 +358,15 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 
 ### 工作台个人采集会话
 
+工作台连接窗口在搜索前通过以下接口使用当前账号的个人采集器，账号从工作台登录态取得。取码和确认都无需创建任务。
+
+| 接口 | 用途与返回 |
+| --- | --- |
+| `POST /web-api/xhs/connection/status` | 实时检查，也用于扫码后确认。返回 `status`，取值 `logged_in`、`not_logged_in` 或 `unknown`。同账号已有检查时返回 429 和 `Retry-After`，上游检查失败返回 503。 |
+| `POST /web-api/xhs/connection/qr` | 初次获取或重开时取当前码，主动换码时带 `?replace_qr=<当前 qr_id>`。返回 `qr_id`、base64 PNG `image` 与 Unix 秒 `expires_at`。空图时再次调用状态接口。失败时收起旧图并允许重试。 |
+
+两个请求都沿用工作台 POST 身份和来源校验。工作台未启用个人采集器时返回 503 和 `PERSONAL_SESSIONS_UNAVAILABLE`。任务恢复窗口和连接窗口共享同一账号的码与探测限额。
+
 Linux 部署的 Web 与 worker 使用同一私有 Unix socket。采集器供应进程按工作台认证账号或持久任务的 owner 分配回环实例，每个实例使用独立随机令牌。Cookie 保存在 `/var/lib/yanluai-xhs-sessions/<owner 的 SHA-256>/cookies.json`。该目录只允许服务账号访问。账号首次采集时才启动实例。关闭进程或发布后，下一次按需启动会读取原 Cookie。
 
 启用前由管理员一次性安装项目锁定的 Linux 采集器和浏览器依赖（现有 `prepare-xhs` 部署命令），部署本版后运行 `python3 /srv/yanluai/current/scripts/deploy.py enable-xhs-sessions`。命令先用服务账号实际租用个人采集器并执行浏览器登录检查，成功后写入专属配置，重启 Web 和 worker，检查两者实际加载的 socket 并再次探测。首次启用失败会撤销切换。旧站点普通升级保留原有路由；显式启用后每次发布复核实际租用结果。可在供应服务的 systemd override 设置 `XHS_SESSION_LIMIT`，范围为 1 到任务全局上限，默认使用任务全局上限。用 `systemctl status yanluai-xhs-sessions` 检查服务。单独启动开发进程时，给供应端、Web 和 worker 配置同一个 `XHS_SESSION_SOCKET`；供应端另需 `XHS_SESSION_BINARY` 和 `XHS_SESSION_ROOT`。旧共享账号的 Cookie 不迁入私人目录。

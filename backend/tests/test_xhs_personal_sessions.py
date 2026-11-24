@@ -92,20 +92,32 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
     def state(owner):
         return root / hashlib.sha256(owner.encode()).hexdigest()
 
+    status_path = "/web-api/xhs/connection/status"
+    qr_path = "/web-api/xhs/connection/qr"
     service = start()
     try:
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "not_logged_in"}
+        standalone = client.post(qr_path, headers=HEADERS).json()
+        assert standalone["qr_id"] and standalone["image"]
+        assert not queued and store.list(account["id"]) == []
+        cookie = state(account["id"]) / "cookies.json"
+        cookie.write_text("synthetic")
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "logged_in"}
+        assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
+        cookie.unlink()
         path = submit(client)
         assert client.get(path, headers=HEADERS).json()["login_demo_qr_available"]
         url = path + "/demo-login-qr"
         with ThreadPoolExecutor(2) as pool:
             responses = list(pool.map(lambda _: client.post(url, headers=HEADERS), range(2)))
+        assert responses[0].json() == standalone
         assert responses[0].status_code == 200
         assert responses[0].json()["image"] == responses[1].json()["image"]
         first = state(account["id"])
         assert (first / "qr-count").read_text() == "Q"
         replace = {"replace_qr": responses[0].json()["qr_id"]}
         with ThreadPoolExecutor(2) as pool:
-            updates = list(pool.map(lambda _: client.post(url, params=replace, headers=HEADERS).json(), range(2)))
+            updates = list(pool.map(lambda endpoint: client.post(endpoint, params=replace, headers=HEADERS).json(), [qr_path, url]))
         assert updates[0] == updates[1] == client.post(url, headers=HEADERS).json()
         assert updates[0]["image"] != responses[0].json()["image"]
         assert (first / "qr-count").read_text() == "QQ"
@@ -120,8 +132,10 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
             other_id = signup(other, directory, "personal-second@example.com")["id"]
             assert other.post(url, headers=HEADERS).status_code == 404
             other_path = submit(other)
+            assert other.post(status_path, headers=HEADERS).json() == {"status": "not_logged_in"}
             other_qr = other.post(other_path + "/demo-login-qr", headers=HEADERS)
             assert other_qr.json()["image"] != responses[0].json()["image"]
+            assert other.post(qr_path, headers=HEADERS).json() == other_qr.json()
             second = state(other_id)
             assert (second / "qr-count").read_text() == "Q"
             # Complete an in-flight probe only after revoking this real Web session.
@@ -154,6 +168,8 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
             assert not full["login_demo_qr_available"]
         # Simulated official scan writes to the collector's own persistent location.
         (first / "cookies.json").write_text("synthetic")
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "logged_in"}
+        assert not queued
         resumed = client.post(path + "/retry-login", headers=HEADERS)
         assert resumed.status_code == 202
         assert path.endswith(queued[0]) and not (first / "confirmed-login").exists()
@@ -166,9 +182,11 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         sock.unlink(missing_ok=True)
         service = start()
         assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "logged_in"}
         assert (first / "qr-count").read_text() == "QQQQ"
         assert not (state(other_id) / "cookies.json").exists()
         (first / "cookies.json").unlink()
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "unknown"}
         failure = first / "search-error"
         for reason, code in [("ERR_TIMED_OUT", "UPSTREAM_TIMEOUT"),
                              ("小红书要求安全验证", "VERIFICATION_REQUIRED"),
