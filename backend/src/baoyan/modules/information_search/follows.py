@@ -54,6 +54,7 @@ class Store:
                     WHERE platform='wechat' AND ((last_checked IS NOT NULL AND error IS NULL)
                     OR EXISTS (SELECT 1 FROM follow_evidence e WHERE e.follow_id=f.id))""")
                 db.commit()
+            db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
             yield db
 
     def inbox(self, owner, unread):
@@ -72,7 +73,7 @@ class Store:
             follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error
                 FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, evidence=[dict(item) for item in db.execute(
+                dict(row, updates_available=True, evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
