@@ -4,13 +4,13 @@ import { Link, useSearchParams } from 'react-router';
 import Markdown from 'react-markdown';
 import { Download, FilePenLine, FilePlus2, FileText, Plus, RefreshCw, Save, Sparkles, Trash2, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
-import { getIntake, getRevision } from '../profile-intake/api';
+import { getIntake } from '../profile-intake/api';
 import { ApiError } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as api from './api';
 import { CopyMaterial, CopyOrigin, TextDiagnosis, SavedPdfPreview } from './MaterialTools';
 import { MaterialPackages } from './MaterialPackages';
-import { filterMaterials, profileSelection } from './library';
+import { filterMaterials } from './library';
 import { TemplateCards } from './resume/TemplateCards';
 import './materials.css';
 import './resume/resume.css';
@@ -52,8 +52,7 @@ export default function MaterialsPage() {
   const reviewFilter = params.get('review') || 'all';
   const filtering = !!(nameFilter || kindFilter || reviewFilter !== 'all');
   const filteredDocuments = filterMaterials(documents.data || [], nameFilter, kindFilter, reviewFilter);
-  const profileRevision = profileSelection(params.get('profileRevision'), profile.data?.revisions.map(row => row.profile_revision) || [], profile.data?.latest?.profile_revision);
-  const selectedProfile = useQuery({ queryKey: ['material-profile-version', user?.id, profileRevision], queryFn: () => getRevision(profileRevision!), enabled: !!profileRevision });
+  const profileRevision = profile.data?.latest?.profile_revision;
   const current = useQuery({ queryKey: [...key, 'document', selected], queryFn: () => api.material(selected!), enabled: !!selected });
   const history = useQuery({ queryKey: [...key, 'versions', selected], queryFn: () => api.versions(selected!), enabled: !!selected });
   const [form, setForm] = useState({ title: '', body: '', reviewed: false });
@@ -207,7 +206,7 @@ export default function MaterialsPage() {
         <h2>保存历史</h2>
         <ul className="material-versions">{history.data?.map(record => <li key={record.revision}><span><strong>v{record.revision}</strong>{formatDate(record.updated_at)} · {record.reviewed ? '已核对' : '待核对'}</span>{historySource === record.revision ? <span className="material-loaded">已载入</span> : <button className="text-button" type="button" disabled={busy} aria-label={`载入 v${record.revision}`} onClick={() => loadVersion(record.revision)}>载入</button>}</li>)}</ul>
         {!!(current.data.missing_information ?? []).length && <><h2>生成时的待补充项</h2><ul className="material-missing">{(current.data.missing_information ?? []).map((value, index) => <li key={index}>{value}</li>)}</ul></>}
-        {(current.data.evidence ?? []).some(item => (current.data!.evidence_ids ?? []).includes(item.id)) && <><h2>生成依据</h2><ul className="material-evidence">{(current.data.evidence ?? []).filter(item => (current.data!.evidence_ids ?? []).includes(item.id)).map(item => <li key={item.id}><strong>{item.source}</strong><span> · {item.role === 'mentor_research' ? '导师公开资料' : item.confirmed ? '已确认画像' : '未确认附件'}</span><p>{item.text}</p></li>)}</ul></>}
+        {(current.data.evidence ?? []).some(item => (current.data!.evidence_ids ?? []).includes(item.id)) && <><h2>生成依据</h2><ul className="material-evidence">{(current.data.evidence ?? []).filter(item => (current.data!.evidence_ids ?? []).includes(item.id)).map(item => <li key={item.id}><strong>{item.source}</strong><span> · {item.role === 'mentor_research' ? '导师公开资料' : item.confirmed ? '个人资料' : '未确认附件'}</span><p>{item.text}</p></li>)}</ul></>}
       </section>
       <section className="material-panel" aria-label="另存副本" hidden={panel !== 'copy'}>
         <CopyMaterial key={`${current.data.id}:${current.data.revision}`} record={current.data} versions={history.data || []} canLeave={canLeave} onCopied={record => { open(record); setNotice('副本已保存。'); }} />
@@ -218,17 +217,15 @@ export default function MaterialsPage() {
   if (composing) return <div className="materials-page page-narrow">
     <Link className="back-link" to={listHref} onClick={clearMessages}>← 全部材料</Link>
     <section className="material-compose" aria-labelledby="compose-title">
-      <div className="page-head"><div><h1 id="compose-title">新建材料<span className="sub">按研究画像生成草稿，或从空白开始写。</span></h1></div></div>
+      <div className="page-head"><div><h1 id="compose-title">新建材料<span className="sub">按个人资料生成草稿，或从空白开始写。</span></h1></div></div>
       {messages}
       <div className="material-compose-form">
         <div className="material-fields">
           <label>材料类型<select value={kind} onChange={event => setKind(event.target.value as api.Kind)} disabled={generation.isPending}>{Object.entries(api.kinds).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
           <label>语言<select value={language} onChange={event => setLanguage(event.target.value as 'zh' | 'en')} disabled={generation.isPending}><option value="zh">中文</option><option value="en">英文</option></select></label>
         </div>
-        {profile.isPending ? <p role="status">正在读取画像…</p> : profile.data?.latest ? <div className="material-profile"><label>起草采用的档案版本<select value={params.get('profileRevision') || ''} disabled={generation.isPending} onChange={event => updateParam('profileRevision', event.target.value)}><option value="">最新确认版 v{profile.data.latest.profile_revision}</option>{profile.data.revisions.map(row => <option key={row.profile_revision} value={row.profile_revision}>v{row.profile_revision} · {formatDate(row.created_at)}</option>)}</select></label><Link className="text-link" to="/application-profile">查看档案</Link></div> : !profile.isError && <p>先确认一版研究画像，再生成草稿。<Link to="/application-profile">完善画像</Link></p>}
-        {profile.isError && <p role="alert">档案读取失败。<button type="button" className="text-button" onClick={() => profile.refetch()}>重新读取档案</button></p>}
-        {profile.data?.latest && !profileRevision && <p className="material-error" role="alert">所选档案版本不存在，请重新选择后起草。</p>}
-        {profileRevision && (selectedProfile.isPending ? <p className="material-hint" role="status">正在读取档案…</p> : selectedProfile.isError && <p role="alert">档案版本读取失败。<button type="button" className="text-button" onClick={() => selectedProfile.refetch()}>重试</button></p>)}
+        {profile.isPending ? <p role="status">正在读取个人资料…</p> : profile.data?.latest ? <div className="material-profile"><Link className="text-link" to="/profile">查看个人资料</Link></div> : !profile.isError && <p>先完善<Link to="/profile">个人资料</Link>。</p>}
+        {profile.isError && <p role="alert">个人资料读取失败。<button type="button" className="text-button" onClick={() => profile.refetch()}>重试</button></p>}
         <label>目标与要求<textarea value={requirements} onChange={event => setRequirements(event.target.value)} maxLength={6000} rows={4} placeholder="例如：目标专业、字数或介绍时长；套磁邮件可写导师姓名和论文片段" disabled={generation.isPending} /></label>
         <fieldset className="material-attachments"><legend>参考原文件（可选，最多 3 份）</legend>
           {sourceFiles.isPending ? <p role="status">读取文件中…</p> : sourceFiles.isError ? <p role="alert">文件读取失败。<button type="button" className="text-button" onClick={() => sourceFiles.refetch()}>重试</button></p> : !sourceFiles.data?.length ? <p className="material-empty">还没有原文件。</p> : <ul>{sourceFiles.data.map(file => <li key={file.id}><label><input type="checkbox" aria-label={`用${file.filename}辅助生成`} checked={attachmentIds.includes(file.id)} disabled={!file.text.trim() || (!attachmentIds.includes(file.id) && attachmentIds.length >= 3)} onChange={event => setAttachmentIds(values => event.target.checked ? [...values, file.id] : values.filter(id => id !== file.id))} /><span>{file.filename}</span><small>{file.parse_warning ? '文字提取待检查' : '文字已提取'}</small></label></li>)}</ul>}
@@ -236,7 +233,7 @@ export default function MaterialsPage() {
         </fieldset>
         {caps.isError && <p role="alert">暂时无法读取生成服务状态。<button type="button" className="text-button" onClick={() => caps.refetch()}>重试</button></p>}
         {caps.data?.generation_ready === false && <p className="material-hint">智能生成暂未配置，可先手动新建。</p>}
-        <div className="material-actions"><button className="button button--primary" disabled={busy || !caps.data?.generation_ready || !profileRevision || !selectedProfile.data || selectedProfile.isError} onClick={() => { if (canLeave()) generation.mutate(); }}><Sparkles size={16} aria-hidden="true" />{generation.isPending ? '正在生成并保存…' : '生成草稿'}</button><button className="button button--secondary" disabled={busy} onClick={() => { if (canLeave()) manual.mutate(); }}><FilePlus2 size={16} aria-hidden="true" />手动新建</button></div>
+        <div className="material-actions"><button className="button button--primary" disabled={busy || !caps.data?.generation_ready || !profileRevision} onClick={() => { if (canLeave()) generation.mutate(); }}><Sparkles size={16} aria-hidden="true" />{generation.isPending ? '正在生成并保存…' : '生成草稿'}</button><button className="button button--secondary" disabled={busy} onClick={() => { if (canLeave()) manual.mutate(); }}><FilePlus2 size={16} aria-hidden="true" />手动新建</button></div>
       </div>
     </section>
   </div>;
