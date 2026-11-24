@@ -12,6 +12,10 @@ CAMPUS_UNITS = {
 }
 
 
+def selected_publisher(publisher):
+    return publisher in selected_ids() and publisher not in university_accounts()
+
+
 class Invitations:
     def __init__(self, store, notices):
         self.notices = notices
@@ -56,10 +60,10 @@ class Invitations:
                     raise HTTPException(409, detail={'code': str(exc)}) from None
                 return
             publisher = account.removeprefix('biz:')
-            if not account.startswith('biz:') or publisher not in selected_ids() or publisher in university_accounts():
+            if not account.startswith('biz:') or not selected_publisher(publisher):
                 raise HTTPException(409, detail={'code': 'FOLLOW_TARGET_INVALID'})
             if not self.store.add(owner, 'wechat', account, label,
-                                  {'publisher_id': publisher, 'name': label}, enabled=True):
+                                  {'publisher_id': publisher, 'name': label, 'selected_only': True}, enabled=True):
                 raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
 
         return router

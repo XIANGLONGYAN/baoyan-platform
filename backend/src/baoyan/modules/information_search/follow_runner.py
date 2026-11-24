@@ -10,6 +10,7 @@ from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, 
 from baoyan.web_sources import WebError
 from .api import Mentor, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
+from .wechat_invites import selected_publisher
 from .xhs import XhsSearchUnavailable
 from .xhs_queue import BUSY_CODES, search_xhs_in_worker
 
@@ -45,7 +46,16 @@ async def collect(follow, *, task_store, xhs_enabled):
                     evidence.append((json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or ''))
             return evidence, wechat_check_error(result.items)
         if 'publisher_id' in criteria:
-            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=criteria['publisher_id'])
+            publisher = criteria['publisher_id']
+            selected_only = criteria.get('selected_only')
+            if selected_only and not selected_publisher(publisher):
+                raise WebError('FOLLOW_TARGET_INVALID')
+            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=publisher)
+            if selected_only and (not selected_publisher(publisher) or any(
+                hit.read_status == 'readable' and (hit.bucket != 'selected' or hit.follow_account != 'biz:' + publisher)
+                for hit in result.items
+            )):
+                raise WebError('FOLLOW_TARGET_INVALID')
             evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
                         for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
                         and source_url('wechat', hit.url)]

@@ -53,3 +53,14 @@ async def test_selected_invitation_preserves_target_and_partial_evidence(tmp_pat
     assert not store.inbox('one', False)
     with store.database() as db:
         assert not db.execute('SELECT 1 FROM wechat_baselines').fetchone()
+
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
+    with pytest.raises(follow_runner.WebError, match='FOLLOW_TARGET_INVALID'):
+        await follow_runner.collect(claimed, task_store=None, xhs_enabled=False)
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["fixture01"]')
+    own.bucket = 'university'
+    with pytest.raises(follow_runner.WebError, match='FOLLOW_TARGET_INVALID'):
+        await follow_runner.collect(claimed, task_store=None, xhs_enabled=False)
+    manual = dict(claimed, criteria={'publisher_id': 'fixture01', 'name': '示例资讯'})
+    retained, _ = await follow_runner.collect(manual, task_store=None, xhs_enabled=False)
+    assert [row[2] for row in retained] == [own.url]
