@@ -65,7 +65,7 @@ LIBRARY_TEXT_BODY_BYTES = 576 * 1024
 LIBRARY_ITEM_BODY_PATH = compile_path("/web-api/information-library/items/{identifier:uuid}/body")[0]
 PROFILE_BODY_BYTES = 650_000
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
-SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client"}
+SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
 
 
 def _loopback(host: str) -> bool:
