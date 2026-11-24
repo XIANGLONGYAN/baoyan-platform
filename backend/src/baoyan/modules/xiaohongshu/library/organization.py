@@ -149,7 +149,7 @@ def read_public_link(snapshot):
         if snapshot.kind == "official":
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
             return with_public_body(snapshot, page["title"], page["text"], upstream_truncated=page["text_truncated"])
-        if snapshot.kind not in {"wechat", "zhihu"}:
+        if snapshot.kind != "wechat":
             return snapshot
         domains = PLATFORMS[snapshot.kind]
         document = download_public_article(snapshot.kind, snapshot.url)
@@ -171,15 +171,7 @@ def same_browser_article(snapshot, reported_url):
     if snapshot.kind != reported.kind:
         return False
     original = link_data(LinkInput(url=snapshot.url))
-    if snapshot.kind in {"xhs", "wechat"}:
-        return original.key.startswith(snapshot.kind + ":") and original.key == reported.key
-    wanted, actual = urlsplit(original.url), urlsplit(reported.url)
-    path = wanted.path.rstrip("/")
-    if wanted.hostname == "zhuanlan.zhihu.com":
-        return actual.hostname == wanted.hostname and bool(re.fullmatch(r"/p/\d+", path)) and path == actual.path.rstrip("/")
-    hosts = {"zhihu.com", "www.zhihu.com"}
-    return (wanted.hostname in hosts and actual.hostname in hosts and
-            bool(re.fullmatch(r"/question/\d+(?:/answer/\d+)?", path)) and path == actual.path.rstrip("/"))
+    return original.key.startswith(snapshot.kind + ":") and original.key == reported.key
 
 
 def check_folder(db, owner, folder):
@@ -366,7 +358,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
             data = snapshot.model_dump(exclude={"sha256"})
             if payload.browser_source is not None:
                 # A browser import is private evidence. Keep it distinct from a server-verified public page.
-                if not row["active"] or snapshot.kind not in {"wechat", "zhihu", "xhs"}:
+                if not row["active"] or snapshot.kind not in {"wechat", "xhs"}:
                     raise HTTPException(409, detail={"code": "LIBRARY_REVISION_CONFLICT"})
                 if not same_browser_article(snapshot, payload.browser_source):
                     raise HTTPException(409, detail={"code": "LIBRARY_SOURCE_MISMATCH"})

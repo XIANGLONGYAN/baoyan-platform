@@ -182,6 +182,7 @@ export function CompleteBody({
   return (
     <div>
       {reading && <p role="status">{reading}</p>}
+      {entry.kind === 'zhihu' && <p>知乎原链接已保存。可打开原文，或手动补充正文。</p>}
       {reading.includes('连接本机阅读器') && <details>
         <summary>连接本机阅读器（桌面 Chrome 或 Edge）</summary>
         <p><a href="/assets/local-article-reader.zip" download>下载阅读器</a>并解压，在浏览器扩展管理页开启开发者模式，选择“加载已解压的扩展程序”。返回已登录的工作台，点击一次阅读器图标绑定当前账号。</p>

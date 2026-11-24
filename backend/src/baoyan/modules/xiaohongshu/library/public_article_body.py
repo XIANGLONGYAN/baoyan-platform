@@ -1,7 +1,6 @@
 """Extract a complete public article from static or browser-rendered HTML."""
-import json
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 from baoyan.modules.message_sources.wechat import article_url
 from baoyan.modules.message_sources.wechat_search import article_key
@@ -9,9 +8,7 @@ from baoyan.modules.official_notices import reader
 from baoyan.web_sources import WebError
 
 
-DOMAINS = {'wechat': ('mp.weixin.qq.com',), 'zhihu': ('www.zhihu.com', 'zhihu.com', 'zhuanlan.zhihu.com')}
-ANSWER = re.compile(r'/question/(\d+)/answer/(\d+)/?$')
-COLUMN = re.compile(r'/p/(\d+)/?$')
+DOMAINS = {'wechat': ('mp.weixin.qq.com',)}
 GATED = re.compile(r'环境异常|安全验证|访问异常|扫码验证|登录后(?:继续|查看|阅读)|登录知乎|开通会员.*(?:完整|全文)|剩余内容.*会员')
 
 
@@ -19,36 +16,7 @@ def _target(kind, url):
     parsed = urlsplit(url)
     if parsed.scheme != 'https' or parsed.netloc not in DOMAINS.get(kind, ()):
         return None
-    if kind == 'wechat':
-        return ('wechat', article_key(article_url(url)))
-    match = (COLUMN if parsed.netloc == 'zhuanlan.zhihu.com' else ANSWER).fullmatch(parsed.path)
-    return (('column' if len(match.groups()) == 1 else 'answer'), *match.groups()) if match else None
-
-
-def _answer(soup, question_id, answer_id):
-    for card in soup.select('.AnswerItem, [itemtype$="/Answer"]'):
-        ids = set()
-        if card.get('data-answer-id'):
-            ids.add(card['data-answer-id'])
-        try:
-            info = json.loads(card.get('data-zop', '{}'))
-            if isinstance(info, dict) and info.get('itemId'):
-                ids.add(str(info['itemId']))
-        except (ValueError, TypeError):
-            pass
-        for meta in card.select('meta[itemprop="url"], link[itemprop="url"]'):
-            url = meta.get('content') or meta.get('href') or ''
-            if url:
-                target = f'https://www.zhihu.com/question/{question_id}/answer/{answer_id}'
-                try:
-                    marker = _target('zhihu', urljoin(target, url))
-                except ValueError:
-                    marker = None
-                ids.add(answer_id if marker == ('answer', question_id, answer_id) else None)
-        if ids == {answer_id}:
-            for nested in card.select('.AnswerItem, [itemtype$="/Answer"]'):
-                nested.decompose()
-            return card
+    return ('wechat', article_key(article_url(url)))
 
 
 def parse_public_article(kind, requested_url, final_url, html, content_type='text/html'):
@@ -79,21 +47,9 @@ def parse_public_article(kind, requested_url, final_url, html, content_type='tex
         return None
     if soup.title and GATED.search(soup.title.get_text(strip=True)):
         return None
-    if kind == 'wechat':
-        heading, body = soup.select_one('#activity-name'), soup.select_one('#js_content')
-        if body is None or heading is None:
-            return None
-    else:
-        if wanted[0] == 'answer':
-            card = _answer(soup, *wanted[1:])
-            heading = soup.select_one('.QuestionHeader-title, h1')
-            body = card.select_one('.RichContent-inner .RichText, .RichContent-inner') if card else None
-        else:
-            card = soup.select_one('article, .Post-Main, .Post-content') or soup
-            body = card.select_one('.Post-RichText')
-            heading = card.select_one('h1') or soup.select_one('h1.Post-Title')
-        if body is None or card.select_one('.RichContent.is-collapsed, .ContentItem-expandButton, .RichText--preview, .PaidContent, .KfeCollection-AnswerTopCard'):
-            return None
+    heading, body = soup.select_one('#activity-name'), soup.select_one('#js_content')
+    if body is None or heading is None:
+        return None
     if any(tag.has_attr('hidden') or tag.get('aria-hidden') == 'true'
            for tag in (body, *body.parents)):
         return None
@@ -111,8 +67,7 @@ def download_public_article(kind, url):
     wanted = _target(kind, url)
     if not wanted:
         raise WebError('PUBLIC_ARTICLE_INVALID')
-    options = {'max_bytes': 6 * 1024 * 1024} if kind == 'wechat' else {}
-    final_url, mime, content = reader.download(url, DOMAINS[kind], **options)
+    final_url, mime, content = reader.download(url, DOMAINS[kind], max_bytes=6 * 1024 * 1024)
     if _target(kind, final_url) != wanted or 'html' not in mime.lower():
         raise WebError('PUBLIC_ARTICLE_INVALID')
     return final_url, mime, content

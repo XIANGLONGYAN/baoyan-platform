@@ -34,20 +34,55 @@ def test_late_fetch_preserves_archive(web, monkeypatch):
 def test_browser_import_requires_same_active_article_and_owner(web, monkeypatch):
     client, _, _, _, accounts, _ = web
     monkeypatch.setattr(organization, "read_public_link", lambda snapshot: snapshot)
-    url = "https://www.zhihu.com/question/15/answer/27"
+    url = "https://mp.weixin.qq.com/s/Verified27"
     entry = client.post(BASE + "/links", json={"url": url}, headers=HEADERS).json()
     path = BASE + "/items/" + entry["id"] + "/body"
     def complete(source):
         return client.patch(path, headers=HEADERS, json={
             "expected_revision": 1, "text": "browser text", "browser_source": source,
         })
-    assert complete(url.replace("/27", "/28")).status_code == 409
+    assert complete(url.replace("27", "28")).status_code == 409
     updated = complete(url + "?utm_source=shared").json()
     assert updated["snapshot"]["warnings"] == ["个人浏览器读取的正文"]
     assert complete(url).status_code == 409
     client.post("/web-api/auth/logout", headers=HEADERS)
     signup(client, accounts, "other-owner@example.com")
     assert complete(url).status_code == 404
+
+
+def test_zhihu_bookmark_retains_link_manual_completion_and_old_body(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.library import public_article_body
+
+    client = web[0]
+    def unexpected(*_args):
+        raise AssertionError("Zhihu bookmarks must not fetch a public body")
+    monkeypatch.setattr(public_article_body, "download_public_article", unexpected)
+
+    url = "https://www.zhihu.com/question/15/answer/27"
+    saved = client.post(BASE + "/links", json={"url": url}, headers=HEADERS)
+    assert saved.status_code == 200 and not saved.json()["snapshot"]["text"]
+    entry = saved.json()
+    path = BASE + "/items/" + entry["id"]
+    assert client.patch(path + "/body", headers=HEADERS, json={
+        "expected_revision": 1, "text": "old extension body", "browser_source": url,
+    }).status_code == 409
+    assert client.get(path, headers=HEADERS).json() == entry
+
+    completed = client.patch(path + "/body", headers=HEADERS, json={
+        "expected_revision": 1, "text": "owner supplied body",
+    })
+    assert completed.status_code == 200
+    assert completed.json()["snapshot"]["warnings"] == ["用户补充的正文"]
+    assert client.post(BASE + "/links", json={"url": url}, headers=HEADERS).json() == completed.json()
+
+    older_url = "https://zhuanlan.zhihu.com/p/28"
+    store = client.app.state.information_library
+    older = organization.with_public_body(organization.link_data(organization.LinkInput(url=older_url)),
+                                          "Previously verified title", "A previously saved public body")
+    historical = store.capture(web[-1]["id"], older)
+    old_response = client.post(BASE + "/links", json={"url": older_url}, headers=HEADERS).json()
+    assert old_response["id"] == str(historical.id)
+    assert old_response["snapshot"]["text"] == "A previously saved public body"
 
 
 def test_xhs_saved_detail_is_owner_scoped_and_skips_network(web, monkeypatch):
