@@ -38,7 +38,6 @@ export default function InterviewPage() {
   const [params, setParams] = useSearchParams();
   const selected = params.get('session') || '';
   const [track, setTrack] = useState<api.Track>('comprehensive');
-  const [revision, setRevision] = useState(0);
   const [material, setMaterial] = useState('');
   const [materialRevision, setMaterialRevision] = useState(0);
   const [mode, setMode] = useState<'quick' | 'structured'>('quick');
@@ -69,7 +68,7 @@ export default function InterviewPage() {
   }, retry: false, onSuccess: item => { actionPending.current = null; setConfirmCancel(false); saved(item); } });
   useEffect(() => { if (current.data && !api.active(current.data)) void cache.invalidateQueries({ queryKey: ['interview-sessions'] }); }, [current.data?.status, current.data?.id, cache]);
   const begin = () => {
-    const body = { profile_revision: revision || profiles.data?.latest?.profile_revision || 0, track, max_questions: maxQuestions, target: target.trim(), material_id: material || null,
+    const body = { profile_revision: profiles.data?.latest?.profile_revision || 0, track, max_questions: maxQuestions, target: target.trim(), material_id: material || null,
       material_revision: material ? materialRevision || null : null, mode,
       question_id: seedId || null, question_revision: seedId ? Number(params.get('practice_revision')) : null,
       previous_session_id: parentId || null, previous_question_number: parentId && params.has('round') ? Number(params.get('round')) : null,
@@ -82,21 +81,21 @@ export default function InterviewPage() {
   const last = record?.rounds[record.rounds.length - 1];
   const answered = record?.rounds.filter(r => r.answer !== null).length || 0;
   useEffect(() => { if (seed.data) { setTrack(seed.data.track || 'comprehensive'); setMaxQuestions(2); setMode('quick'); } }, [seed.data?.id]);
-  useEffect(() => { if (parent.data) { setRevision(parent.data.request.profile_revision); setTrack(parent.data.request.track || 'comprehensive'); setMaterial(parent.data.material?.id || ''); setMaterialRevision(parent.data.material?.revision || 0); setMaxQuestions(2); setMode('quick');
+  useEffect(() => { if (parent.data) { setTrack(parent.data.request.track || 'comprehensive'); setMaterial(parent.data.material?.id || ''); setMaterialRevision(parent.data.material?.revision || 0); setMaxQuestions(2); setMode('quick');
     const step = Number(params.get('step')); setTarget(params.has('step') ? parent.data.report?.next_steps[step] || '' : '围绕原题再次练习，说明本人依据、方法与局限。'); } }, [parent.data?.id, params.get('step'), params.get('round')]);
   const practice = (round: api.Round) => { setParams({ from: record!.id, round: String(round.number) }); window.scrollTo({ top: 0, behavior: 'instant' }); };
   const clearSelection = () => { setParams(selected ? { session: selected } : {}); };
   if (params.get('view') === 'preparation') return <div className="interview-page"><QuestionBank tabs={<InterviewTabs preparation />} /></div>;
-  return <div className="interview-page">{!selected ? <div className="page-narrow"><InterviewTabs /><div className="page-head"><div><h1>模拟面试<span className="sub">按你的画像出题，逐题追问，结束后给复盘。</span></h1></div></div><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
+  return <div className="interview-page">{!selected ? <div className="page-narrow"><InterviewTabs /><div className="page-head"><div><h1>模拟面试<span className="sub">按你的个人资料出题，逐题追问，结束后给复盘。</span></h1></div></div><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
     {(seedId || parentId) && <div className="interview-selection"><strong>{seedId ? '选题练习' : '关联重练'}</strong>{seed.isPending && seedId || parent.isPending && parentId ? <p role="status">正在读取练习依据…</p> : null}{seed.isError || parent.isError ? <p role="alert">练习依据读取失败，请取消选择后重试。</p> : null}{seed.data && <p>{seed.data.prompt}</p>}{parent.data && <p>原练习：{formatDate(parent.data.created_at)}{params.has('round') ? ` · 第${params.get('round')}题` : ' · 复盘项'}</p>}<button className="text-link" type="button" onClick={clearSelection}>取消选择</button></div>}
     <div className="interview-fields">
     <label>练习模式<select value={mode} disabled={!!seedId || params.has('round')} onChange={e => { const next = e.target.value as 'quick' | 'structured'; setMode(next); setMaxQuestions(next === 'structured' ? 6 : 5); }}><option value="quick">快速专项练习</option><option value="structured">完整环节面试</option></select></label>
     <label>练习方向<select name="track" value={track} onChange={e => setTrack(e.target.value as api.Track)}>{Object.entries(api.tracks).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
-    {profiles.isPending ? <p role="status">正在读取研究画像…</p> : profiles.isError ? <p role="alert">画像读取失败。<button className="text-link" type="button" onClick={() => profiles.refetch()}>重试</button></p> : !profiles.data.latest ? <p>先完成<Link to="/application-profile">研究画像</Link>再开始练习。</p> : <label>研究画像<select name="profile-version" value={revision || profiles.data.latest.profile_revision} onChange={e => setRevision(Number(e.target.value))}>{profiles.data.revisions.map(item => <option value={item.profile_revision} key={item.profile_revision}>画像 v{item.profile_revision}</option>)}</select></label>}
+    {profiles.isPending ? <p role="status">正在读取个人资料…</p> : profiles.isError ? <p role="alert">个人资料读取失败。<button className="text-link" type="button" onClick={() => profiles.refetch()}>重试</button></p> : !profiles.data.latest && <p>先完善<Link to="/profile">个人资料</Link>。</p>}
     <label>预计题数<select name="question-count" value={maxQuestions} onChange={e => setMaxQuestions(Number(e.target.value))}>{(mode === 'structured' ? [6, 8, 10] : [2, 3, 5, 8, 10]).map(n => <option key={n} value={n}>{n} 题</option>)}</select></label>
-    <label>结合已有材料（可选）<select name="material" value={material} onChange={e => { setMaterial(e.target.value); setMaterialRevision(0); }}><option value="">仅使用确认画像</option>{documents.data?.map(item => <option key={item.id} value={item.id}>{item.title} · v{item.revision}</option>)}</select></label>
+    <label>结合已有材料（可选）<select name="material" value={material} onChange={e => { setMaterial(e.target.value); setMaterialRevision(0); }}><option value="">仅使用个人资料</option>{documents.data?.map(item => <option key={item.id} value={item.id}>{item.title} · v{item.revision}</option>)}</select></label>
     {material && <label>材料版本<select value={materialRevision} disabled={materialHistory.isPending || materialHistory.isError} onChange={e => setMaterialRevision(Number(e.target.value))}><option value={0}>开始时的最新版</option>{materialHistory.data?.map(item => <option key={item.revision} value={item.revision}>v{item.revision} · {formatDate(item.updated_at)}</option>)}</select>{materialHistory.isError && <span role="alert">版本读取失败。<button type="button" onClick={() => materialHistory.refetch()}>重试</button></span>}</label>}
-    </div>{documents.isError && <p className="interview-muted">材料列表暂时无法读取。仍可仅按画像练习。<button type="button" className="text-link" onClick={() => documents.refetch()}>重试</button></p>}
+    </div>{documents.isError && <p className="interview-muted">材料列表暂时无法读取。仍可仅按个人资料练习。<button type="button" className="text-link" onClick={() => documents.refetch()}>重试</button></p>}
     <label htmlFor="interview-target">这次想重点练什么<textarea id="interview-target" name="interview-target" autoComplete="off" rows={4} value={target} maxLength={2000} onChange={e => setTarget(e.target.value)} placeholder="例如：说明自己的研究贡献，应对方法选择与局限的追问…" /></label>
     <div className="interview-start-row"><button type="submit" className="button button--primary" disabled={start.isPending || !profiles.data?.latest || !capabilities.data?.ready || (!!seedId && !seed.data) || (!!parentId && !parent.data) || (!!material && (materialHistory.isPending || materialHistory.isError))}><Play size={16} aria-hidden="true" />{start.isPending ? '正在创建练习…' : '开始练习'}</button></div>
     {capabilities.isError && <p role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => capabilities.refetch()}>重试</button></p>}{capabilities.data?.ready === false && <p className="interview-muted">陪练模型尚未配置，请联系管理员。</p>}{start.isError && <p role="alert" className="interview-error">{api.bankMessage(start.error)}</p>}
