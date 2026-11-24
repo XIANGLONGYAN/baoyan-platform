@@ -4,8 +4,13 @@ The templates were designed in CSS. ReportLab's Paragraph collapses U+3000, lets
 line and puts the first baseline at the font size, so text is laid out here instead: atoms (one wide
 character, one Latin word, a space or a fixed gap) are packed greedily, then punctuation rules move
 characters to the next line the way a browser does. Platypus still does the page flow.
+
+Glyph advances snap to whole CSS pixels (0.75 pt), as in the Chromium that drew the approved mockups;
+the text is then set slightly tighter or looser than the raw font metrics, and line breaks match.
 """
 from dataclasses import dataclass, replace
+from functools import lru_cache
+import math
 from pathlib import Path
 import unicodedata
 
@@ -29,6 +34,11 @@ CLOSE = set('）》」』】〕〉］｝〗〙”’、。，．：；！？')
 MIDDLE = set('·・')
 PULL_BACK = set('【')  # a line-start 【 sheds its built-in left space (mockup `.ex { margin-left: -.5em }`)
 FUZZ = 0.01
+PX = 0.75  # one CSS pixel in pt
+
+
+def snap(value):
+    return math.floor(value / PX + 0.5) * PX
 
 
 def ensure_fonts():
@@ -59,12 +69,26 @@ class Atom:
 
 
 def baseline(leading, size):
-    """Distance from a CSS line-box top to its baseline (half-leading model)."""
-    return leading / 2 + (ASCENT - DESCENT) / 2 * size
+    """Distance from a CSS line-box top to its baseline (half-leading model).
+
+    Like Chromium, ascent and descent are rounded to whole CSS pixels (0.75 pt) before the
+    half-leading is split, so lines land where the browser-made mockups put them.
+    """
+    ascent, descent = round(ASCENT * size / 0.75) * 0.75, round(DESCENT * size / 0.75) * 0.75
+    return (leading - ascent - descent) / 2 + ascent
+
+
+@lru_cache(maxsize=65536)
+def natural(ch, font, size):
+    return pdfmetrics.stringWidth(ch, font, size)
+
+
+def advance(ch, style):
+    return snap(natural(ch, style.font, style.size)) + style.space
 
 
 def measure(text, style):
-    return pdfmetrics.stringWidth(text, style.font, style.size) + style.space * len(text)
+    return sum(advance(ch, style) for ch in text)
 
 
 def _wide(ch, style):
@@ -97,9 +121,9 @@ def atoms(runs):
         if first.kind != 'char' or second.kind != 'char':
             continue
         if first.text in CLOSE and second.text in CLOSE | MIDDLE and not first.trim:
-            result[index] = replace(first, width=first.width - first.style.size / 2, trim='right')
+            result[index] = replace(first, width=first.width - snap(first.style.size / 2), trim='right')
         elif second.text in OPEN and first.text in OPEN | CLOSE | MIDDLE:
-            result[index + 1] = replace(second, width=second.width - second.style.size / 2, trim='left')
+            result[index + 1] = replace(second, width=second.width - snap(second.style.size / 2), trim='left')
     return result
 
 
@@ -154,27 +178,34 @@ def line_width(line):
 
 
 def draw_line(canvas, line, x, y):
+    """Draw atoms at their snapped positions; runs with one uniform step become one text show."""
     if line and line[0].text[:1] in PULL_BACK:
-        x -= line[0].style.size / 2
-    text, start, style = '', x, None
-
-    def flush():
-        if text:
-            canvas.setFont(style.font, style.size)
-            canvas.setFillColor(HexColor(style.color))
-            canvas.drawString(start, y, text, charSpace=style.space)
+        x -= snap(line[0].style.size / 2)
+    glyphs = []  # (x, character, style)
     for atom in line:
-        if atom.kind == 'gap' or atom.style != style or atom.trim == 'left':
-            flush()
-            text, style = '', atom.style
-            start = x - (atom.style.size / 2 if atom.trim == 'left' else 0)
         if atom.kind != 'gap':
-            text += atom.text
+            position = x - (snap(atom.style.size / 2) if atom.trim == 'left' else 0)
+            for ch in atom.text:
+                glyphs.append((position, ch, atom.style))
+                position += advance(ch, atom.style)
         x += atom.width
-        if atom.trim == 'right' or atom.kind == 'gap':
-            flush()
-            text, start = '', x
-    flush()
+    runs = []  # [start x, text, style, extra step per glyph or None]
+    for position, ch, style in glyphs:
+        if runs and runs[-1][2] == style:
+            run = runs[-1]
+            previous = run[0] + sum(natural(c, style.font, style.size) + style.space for c in run[1])
+            step = position - previous - (run[3] or 0) * (len(run[1]) - 1)
+            if run[3] is None and len(run[1]) == 1:
+                run[3], run[1] = step, run[1] + ch
+                continue
+            if run[3] is not None and abs(step - run[3]) < 1e-6:
+                run[1] += ch
+                continue
+        runs.append([position, ch, style, None])
+    for start, text, style, step in runs:
+        canvas.setFont(style.font, style.size)
+        canvas.setFillColor(HexColor(style.color))
+        canvas.drawString(start, y, text, charSpace=style.space + (step or 0))
 
 
 @dataclass(frozen=True)
