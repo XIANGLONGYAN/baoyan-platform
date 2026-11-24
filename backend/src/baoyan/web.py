@@ -427,6 +427,7 @@ def create_web_app(
     app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
+                                     commit_guard=accounts.session_commit_guard,
                                      max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
 

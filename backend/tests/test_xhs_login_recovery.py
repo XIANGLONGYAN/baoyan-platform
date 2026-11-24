@@ -153,8 +153,9 @@ def test_restart_and_enqueue_failure_allow_one_successful_retry(tmp_path):
     assert len(reopened.queued_ids()) == 1 and reopened.queued_ids() == [task.id]
 
 
-def test_concurrent_tabs_do_not_replace_resumed_task_with_stale_failure(web, monkeypatch):
-    client, store, queued, _, _, owner = web
+@pytest.mark.parametrize("revoke", ["none", "logout", "disable", "reset"])
+def test_recheck_session_after_slow_probe_and_limit_tabs(web, monkeypatch, revoke):
+    client, store, queued, _, directory, owner = web
     earlier_started, release_earlier = Event(), Event()
     guard = Lock()
     probe_count = 0
@@ -174,8 +175,8 @@ def test_concurrent_tabs_do_not_replace_resumed_task_with_stale_failure(web, mon
             if first:
                 earlier_started.set()
                 assert await asyncio.to_thread(release_earlier.wait, 5)
-                return {"status": "not_logged_in"}
-            return {"status": "logged_in"}
+                return {"status": "logged_in"}
+            raise AssertionError("duplicate external probe")
 
     monkeypatch.setattr(XiaohongshuClient, "from_env", Probe)
     task, _ = store.create(ResearchRequest(mode="collect", keywords=["sample"]), owner["id"])
@@ -186,9 +187,130 @@ def test_concurrent_tabs_do_not_replace_resumed_task_with_stale_failure(web, mon
         assert earlier_started.wait(5)
         try:
             later = client.post(path, headers=HEADERS)
-            assert later.status_code == 202 and later.json()["status"] == "queued"
+            assert later.status_code == 429 and later.json()["detail"]["code"] == "LOGIN_PROBE_BUSY"
+            if revoke == "logout":
+                assert client.post("/web-api/auth/logout", headers=HEADERS).status_code == 204
+            elif revoke == "disable":
+                import sqlite3
+                with sqlite3.connect(directory / "accounts.sqlite3") as db:
+                    db.execute("UPDATE user SET is_active=0 WHERE id=?", (owner["id"],))
+            elif revoke == "reset":
+                from test_accounts import mail_token
+                assert client.post("/web-api/auth/forgot-password", headers=HEADERS,
+                                   json={"email": owner["email"]}).status_code == 202
+                token = mail_token(client.app.state.accounts, owner["email"], "reset-password")
+                assert client.post("/web-api/auth/reset-password", headers=HEADERS, json={
+                    "token": token, "password": "Replacement password for recovery test"
+                }).status_code == 200
         finally:
             release_earlier.set()
         replay = earlier.result(timeout=5)
-    assert replay.status_code == 202 and replay.json() == later.json()
-    assert replay.json()["id"] == task.id and queued == [task.id]
+    assert probe_count == 1
+    if revoke == "none":
+        assert replay.status_code == 202 and replay.json()["id"] == task.id and queued == [task.id]
+    else:
+        assert replay.status_code == 401 and not queued
+        assert store.login_retry_state(task.id, owner["id"])[1:] == (True, False)
+
+def test_warning_only_engine_interruption_recovers_once(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.worker import execute_task
+    from test_xhs_client import FakeSession, detail, feed, json_result, text_result
+
+    client, store, queued, _, _, owner = web
+    search = json_result({"feeds": [feed("A"), feed("B")]})
+    fake = FakeSession(text_result("✅ 已登录"), search, json_result(detail("A")),
+                       text_result("重定向到登录页", error=True))
+    async def enter(self):
+        self._session = fake
+        return self
+    monkeypatch.setattr(XiaohongshuClient, "__aenter__", enter)
+    monkeypatch.setenv("XHS_MCP_URL", "http://127.0.0.1:18069/mcp")
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_MCP_URL", "http://127.0.0.1:18069/mcp")
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", owner["id"])
+    task = client.post("/web-api/xhs/tasks", headers=HEADERS, json={"mode":"collect", "keywords":["面经"]}).json()
+    execute_task(queued.pop(), store)
+    path = "/web-api/xhs/tasks/" + task["id"]
+    response = client.get(path, headers=HEADERS).json()
+    assert response["status"] == "partial" and response["error"] is None
+    assert response["login_retry_available"] and response["login_demo_qr_available"]
+    assert response["result"]["sources"][0]["detail_read"]
+    async def qr(self):
+        return b"\x89PNG\r\n\x1a\n" + b"mock"
+    monkeypatch.setattr(XiaohongshuClient, "login_qr_image", qr)
+    assert client.post(path + "/demo-login-qr", headers=HEADERS).json()["image"]
+    fake = FakeSession(text_result("✅ 已登录"))
+    assert client.post(path + "/retry-login", headers=HEADERS).status_code == 202
+    assert client.post(path + "/retry-login", headers=HEADERS).status_code == 202
+    assert queued == [task["id"]]
+    # Queue handoff failure must exactly restore the legacy null error.
+    store.rollback_login_retry(task["id"])
+    restored = client.get(path, headers=HEADERS).json()
+    assert restored["result"] == response["result"] and restored["error"] is None
+    assert restored["login_retry_available"]
+
+
+def test_parallel_probes_share_capacity_while_worker_runs(web, monkeypatch):
+    from contextlib import ExitStack, asynccontextmanager
+    from baoyan.modules.xiaohongshu.schemas import ExecutionOutcome
+    from baoyan.modules.xiaohongshu.worker import execute_task
+
+    client, store, queued, _, directory, first = web
+    peak = 0
+    active = set()
+    lock = Lock()
+    release = Event()
+    two_probing = Event()
+    worker_running = Event()
+
+    @asynccontextmanager
+    async def connector(owner):
+        class Probe:
+            async def check_login(self):
+                nonlocal peak
+                with lock:
+                    assert owner not in active
+                    active.add(owner)
+                    peak = max(peak, len(active))
+                    if len(active) == 2:
+                        two_probing.set()
+                try:
+                    assert await asyncio.to_thread(release.wait, 10)
+                    return {"status": "not_logged_in"}
+                finally:
+                    with lock:
+                        active.remove(owner)
+        yield Probe()
+
+    async def worker_engine(request, *, on_progress):
+        worker_running.set()
+        assert await asyncio.to_thread(release.wait, 10)
+        return ExecutionOutcome(status="succeeded", result=ResearchResult())
+
+    monkeypatch.setattr(api, "owner_client", connector)
+    req = ResearchRequest(mode="collect", keywords=["sample"])
+    with ExitStack() as stack, ThreadPoolExecutor(4) as pool:
+        browsers = [(client, first["id"])]
+        for index in (2, 3):
+            browser = stack.enter_context(TestClient(client.app, base_url=ORIGIN,
+                                          client=("127.0.0.1", 12340 + index)))
+            account = signup(browser, directory, f"probe{index}@example.com")
+            browsers.append((browser, account["id"]))
+        urls = []
+        for _, owner in browsers:
+            task, _ = store.create(req, owner)
+            store.finish(task.id, "failed", ResearchResult(), Issue(code="LOGIN_REQUIRED", message="login"))
+            urls.append(f"/web-api/xhs/tasks/{task.id}/retry-login")
+        normal, _ = store.create(req, browsers[2][1])
+        worker = pool.submit(execute_task, normal.id, TaskStore(store.path), engine=worker_engine)
+        assert worker_running.wait(5)
+        probes = [pool.submit(b.post, u, headers=HEADERS) for (b, _), u in zip(browsers[:2], urls)]
+        try:
+            assert two_probing.wait(5)
+            assert client.post(urls[0], headers=HEADERS).status_code == 429
+            assert browsers[2][0].post(urls[2], headers=HEADERS).status_code == 429
+        finally:
+            release.set()
+        assert [p.result().status_code for p in probes] == [409, 409]
+        worker.result()
+        assert browsers[2][0].post(urls[2], headers=HEADERS).status_code == 409
+    assert peak == 2 and not queued and store.get(normal.id).status == "succeeded"

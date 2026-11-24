@@ -373,3 +373,11 @@ Linux 部署的 Web 与 worker 使用同一私有 Unix socket。采集器供应�
 常规 `deploy.py backup` 收存主业务 SQLite 和 workbench.env。个人 Cookie 目录和独立启用文件 `/etc/yanluai/xhs-personal.env` 需由管理员另行处理。需要保留登录时，选择维护窗口，暂停新采集并等待在途任务结束，停止供应服务后将个人状态目录、启用文件与对应工作台账号数据库做同批加密备份，仅向受权运维开放。恢复时核对工作台账号 ID 与原库一致，私有目录恢复为 yanluai 服务用户所有、0700，Cookie 文件 0600；随后执行启用命令复验。缺少个人状态备份时，用户下次用官方码重新授权。
 
 首次启用中途失败会移除本次新增的启用文件并重启两端，保留个人状态目录。已启用站点需要退回旧发布时，先暂停采集（在 workbench.env 设置 XHS_COLLECTION_ENABLED=0 并重启两端），停止并禁用 yanluai-xhs-sessions，将 xhs-personal.env 移出启用路径，恢复原发布及相应 unit，执行 daemon-reload 并重启 Web 与 worker。确认两端配置和运维选择的采集模式后再开放采集。保留个人 Cookie 的私有目录可用于后续重新启用。
+
+#### 复核本地 systemd 试点
+
+[脱敏试点记录](../../../../../docs/xhs-personal-session-pilot.json) 保存了与实际安装副本逐字节比对的源码及 unit 的 SHA-256、服务身份与沙箱属性、真实任务 ID、重排次数、公开笔记 URL、正文长度及哈希。正文为 UTF-8 编码计算 SHA-256。三次查询命中同一笔记。记录来自独立 Ubuntu WSL，使用项目锁定的 v2.7.3 二进制；仅增加 Chromium 本机依赖库的加载路径。
+
+复现时在隔离安装的 worker unit 临时设置 `UnsetEnvironment=XHS_SESSION_SOCKET`，daemon-reload 后运行启用命令，观察首次启用失败、专属启用文件撤销、Web 和 worker 恢复运行。移除该临时设置并 daemon-reload，再次启用。使用已验证的工作台测试账号提交限读一篇的“保研 夏令营 面经”查询，在任务页扫码，核对原任务 ID、正文与重排记录；同账号再执行一次，重启 yanluai-xhs-sessions 后第三次执行。用 `systemctl show` 核对服务属性，用个人任务 API 或私有任务库回读来源。试点用真实 Web、持久 Huey 队列及独立 worker，人工扫码一次。
+
+恢复提交在账号数据库写锁内复核会话、账号有效性及归属，并提交重排、入队。过期、退出、重置密码和停用可撤回尚未提交的恢复。任务库对状态探测采用短期租约，同一 owner 只允许一个在途恢复探测，全局最多两个；超额返回 429，原任务继续可用。对于已有正文且中途因登录或验证停止的历史记录，恢复入口也识别保存在 warnings 中的原因。

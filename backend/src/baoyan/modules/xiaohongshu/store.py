@@ -44,6 +44,14 @@ EVIDENCE_QUEUE_LIFETIME = timedelta(minutes=3)
 LOGIN_ISSUES = frozenset({"LOGIN_REQUIRED", "VERIFICATION_REQUIRED"})
 
 
+def login_issue(task):
+    if task.error:
+        return task.error.code if task.error.code in LOGIN_ISSUES else None
+    if task.status == "partial":
+        return next((w.code for w in reversed(task.result.warnings) if w.code in LOGIN_ISSUES), None)
+    return None
+
+
 class TaskCapacityExceeded(ValueError):
     """A browser user's or the shared worker's bounded queue is full."""
 
@@ -100,6 +108,9 @@ class TaskStore:
                     UNIQUE (owner_id, idempotency_key)
                 );
                 CREATE TABLE IF NOT EXISTS research_evidence_tasks (task_id TEXT PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS login_probes (
+                    owner TEXT PRIMARY KEY, lease TEXT NOT NULL, expires INTEGER NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS research_login_retries (
                     task_id TEXT PRIMARY KEY, previous_status TEXT NOT NULL, previous_error TEXT NOT NULL,
                     previous_started_at TEXT, previous_finished_at TEXT
@@ -358,12 +369,26 @@ class TaskStore:
             )
             return self._get(conn, task_id)
 
+    def begin_probe(self, owner):
+        with self._connection(write=True) as db:
+            db.execute("DELETE FROM login_probes WHERE expires <= unixepoch()")
+            if db.execute("SELECT count(*) FROM login_probes").fetchone()[0] >= 2:
+                return None
+            lease = uuid4().hex
+            inserted = db.execute("INSERT OR IGNORE INTO login_probes VALUES (?, ?, unixepoch()+60)",
+                                  (owner, lease)).rowcount
+            return lease if inserted else None
+
+    def end_probe(self, lease):
+        with self._connection(write=True) as db:
+            db.execute("DELETE FROM login_probes WHERE lease=?", (lease,))
+
     @staticmethod
     def _waiting_for_login(task, retry_used):
         return (
             task.status in {"failed", "partial"}
             and not task.cancel_requested
-            and task.error is not None and task.error.code in LOGIN_ISSUES
+            and login_issue(task) is not None
             and not retry_used
         )
 
@@ -390,7 +415,7 @@ class TaskStore:
             self._check_capacity(conn, owner_id, max_active_per_owner, max_active_total)
             conn.execute(
                 "INSERT INTO research_login_retries VALUES (?,?,?,?,?)",
-                (task_id, task.status, task.error.model_dump_json(), task.started_at, task.finished_at),
+                (task_id, task.status, task.error.model_dump_json() if task.error else "null", task.started_at, task.finished_at),
             )
             conn.execute(
                 """UPDATE research_tasks SET status='queued', stage='queued', error_json=NULL,
@@ -408,7 +433,7 @@ class TaskStore:
             changed = conn.execute(
                 """UPDATE research_tasks SET status=?, stage=?, error_json=?, started_at=?, finished_at=?, updated_at=?
                    WHERE id=? AND status='queued' AND cancel_requested=0""",
-                (retry["previous_status"], retry["previous_status"], retry["previous_error"],
+                (retry["previous_status"], retry["previous_status"], None if retry["previous_error"] == "null" else retry["previous_error"],
                  retry["previous_started_at"], retry["previous_finished_at"], _now(), task_id),
             ).rowcount
             if changed:

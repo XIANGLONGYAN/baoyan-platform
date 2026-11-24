@@ -138,6 +138,11 @@ async def main():
     pool = Pool(root, os.environ["XHS_SESSION_BINARY"], limit)
     path.unlink(missing_ok=True)  # systemd owns this private runtime directory.
     server = await asyncio.start_unix_server(pool.handle, path, limit=2048)
+    notify = os.environ.get("NOTIFY_SOCKET")
+    if notify:
+        address = "\0" + notify[1:] if notify.startswith("@") else notify
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as notifier:
+            notifier.sendto(b"READY=1", address)
     loop = asyncio.get_running_loop()
     task = asyncio.current_task()
     loop.add_signal_handler(signal.SIGTERM, task.cancel)

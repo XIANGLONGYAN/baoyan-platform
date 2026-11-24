@@ -1,6 +1,7 @@
 """Product-facing API; does not expose the MCP endpoint or account credentials."""
 
 import asyncio
+from contextlib import nullcontext
 import base64
 from collections.abc import Callable
 import hmac
@@ -20,7 +21,7 @@ from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, 
 from .schemas import LoginDemoQr, ResearchRequest, TaskRecord, WorkspaceCapabilities
 from .sessions import owner_client, personal_sessions, session_request
 from .settings import Settings
-from .store import LOGIN_ISSUES, MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
+from .store import login_issue, MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
 
 
 def _qr_allowed(owner: str, request: Request) -> bool:
@@ -93,6 +94,7 @@ def create_router(
     prefix: str,
     max_active_per_owner: int | None = None,
     max_active_total: int | None = None,
+    commit_guard=None,
     collection_enabled: bool = True,
 ) -> APIRouter:
     """Share business routes while each application supplies its own identity boundary."""
@@ -167,8 +169,8 @@ def create_router(
         can_retry = collection_enabled and eligible
         return record.model_copy(update={
             "login_retry_available": can_retry,
-            "login_retry_exhausted": bool(used and record.error and record.error.code in LOGIN_ISSUES),
-            "login_demo_qr_available": bool(can_retry and record.error and record.error.code == "LOGIN_REQUIRED"
+            "login_retry_exhausted": bool(used and login_issue(record)),
+            "login_demo_qr_available": bool(can_retry and login_issue(record) == "LOGIN_REQUIRED"
                 and _qr_allowed(owner, request)),
         })
 
@@ -180,7 +182,7 @@ def create_router(
         if not collection_enabled or not _qr_allowed(owner, request):
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
-        if not eligible or not record.error or record.error.code != "LOGIN_REQUIRED":
+        if not eligible or login_issue(record) != "LOGIN_REQUIRED":
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         if personal_sessions():
             try:
@@ -191,7 +193,7 @@ def create_router(
                     "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
         async with qr_lock:
             record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
-            if not eligible or not record.error or record.error.code != "LOGIN_REQUIRED":
+            if not eligible or login_issue(record) != "LOGIN_REQUIRED":
                 raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
             key = (owner, os.environ.get("XHS_RECOVERY_DEMO_MCP_URL"))
             if recent_qr and recent_qr[0] == key and recent_qr[1].expires_at > time.time():
@@ -210,7 +212,7 @@ def create_router(
             return qr
 
     @router.post("/tasks/{task_id}/retry-login", response_model=TaskRecord, status_code=202, tags=["tasks"])
-    async def retry_login(task_id: str, owner: Annotated[str, Depends(operator)]):
+    async def retry_login(task_id: str, request: Request, owner: Annotated[str, Depends(operator)]):
         nonlocal recent_qr
         record, eligible, used = await run_in_threadpool(store.login_retry_state, task_id, owner)
         if record is None:
@@ -220,6 +222,10 @@ def create_router(
         if not collection_enabled or not eligible:
             raise HTTPException(409, detail={"code": "LOGIN_RETRY_NOT_AVAILABLE",
                 "message": "此任务当前无法在登录恢复后重试。"})
+        lease = await run_in_threadpool(store.begin_probe, owner)
+        if not lease:
+            raise HTTPException(429, detail={"code": "LOGIN_PROBE_BUSY", "message": "已有登录检查正在进行，请稍后重试。"},
+                                headers={"Retry-After": "8"})
         try:
             async with asyncio.timeout(12):
                 async with owner_client(owner) as client:
@@ -227,6 +233,8 @@ def create_router(
         except (ConnectorError, TimeoutError, OSError, ValueError):
             raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
                 "message": "暂时无法检查采集账号的登录状态。"}) from None
+        finally:
+            await run_in_threadpool(store.end_probe, lease)
         if login["status"] != "logged_in":
             current, _, used = await run_in_threadpool(store.login_retry_state, task_id, owner)
             if used:
@@ -244,24 +252,28 @@ def create_router(
             except ConnectorError:
                 raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
                     "message": "个人采集器暂时不可用，请稍后再确认。"}) from None
-        try:
-            updated, started = await run_in_threadpool(
-                store.retry_after_login, task_id, owner,
-                max_active_per_owner=max_active_per_owner, max_active_total=max_active_total,
-            )
-        except TaskCapacityExceeded:
-            raise HTTPException(429, detail={"code": "TASK_LIMIT_REACHED",
-                "message": "等待中的任务较多，请等已有任务完成后重试。"}, headers={"Retry-After": "30"}) from None
-        if updated is None:
-            raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
-        if started:
-            try:
-                await run_in_threadpool(enqueue, updated.id)
-            except Exception:
-                await run_in_threadpool(store.rollback_login_retry, updated.id)
-                raise HTTPException(503, detail={"code": "QUEUE_UNAVAILABLE",
-                    "message": "任务未能加入执行队列，请稍后重试。"}) from None
-        return await run_in_threadpool(store.get, task_id, owner)
+        def commit():
+            with commit_guard(request, owner) if commit_guard else nullcontext():
+                try:
+                    updated, started = store.retry_after_login(
+                        task_id, owner,
+                        max_active_per_owner=max_active_per_owner, max_active_total=max_active_total,
+                    )
+                except TaskCapacityExceeded:
+                    raise HTTPException(429, detail={"code": "TASK_LIMIT_REACHED",
+                        "message": "等待中的任务较多，请等已有任务完成后重试。"}, headers={"Retry-After": "30"}) from None
+                if updated is None:
+                    raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
+                if started:
+                    try:
+                        enqueue(updated.id)
+                    except Exception:
+                        store.rollback_login_retry(updated.id)
+                        raise HTTPException(503, detail={"code": "QUEUE_UNAVAILABLE",
+                            "message": "任务未能加入执行队列，请稍后重试。"}) from None
+                return store.get(task_id, owner)
+
+        return await run_in_threadpool(commit)
 
     @router.post("/tasks/{task_id}/cancel", response_model=TaskRecord, tags=["tasks"])
     def cancel(task_id: str, owner: Annotated[str, Depends(operator)]):

@@ -5,7 +5,7 @@ StartLimitIntervalSec=60
 StartLimitBurst=3
 
 [Service]
-Type=simple
+Type=exec
 User=yanluai
 Group=yanluai
 WorkingDirectory=/srv/yanluai/current

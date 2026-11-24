@@ -254,7 +254,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
         if (!stopped) onRecovered(task);
       } catch (error) {
         if (stopped) return;
-        if (error instanceof ApiError && ['LOGIN_NOT_READY', 'LOGIN_CHECK_UNAVAILABLE'].includes(error.code)) {
+        if (error instanceof ApiError && ['LOGIN_NOT_READY', 'LOGIN_CHECK_UNAVAILABLE', 'LOGIN_PROBE_BUSY'].includes(error.code)) {
           if (Date.now() < expiresAt * 1000) probeTimer = window.setTimeout(probe, 8000);
         } else {
           setPollError(errorMessage(error));
@@ -335,7 +335,7 @@ function TaskDetail({ id }: { id: string }) {
     </div>
     {taskQuery.isError && <RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} />}
     {cancel.isError && <div className="inline-notice xhs-error" role="alert">未能确认停止请求。<button className="xhs-text-button" type="button" onClick={() => cancel.mutate()}>重试停止</button></div>}
-    {task.error && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : issueText(task.error.code)}</div>}
+    {(task.error || task.login_retry_exhausted || task.login_demo_qr_available) && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : task.error && issueText(task.error.code)}</div>}
     {task.login_retry_available && <div className="inline-notice">
       <p>采集账号处理完成后，可以用原来的调研设置再执行一次。</p>
       {task.login_demo_qr_available && <DemoLogin id={id} disabled={cancel.isPending || recovery.isPending} onRecovered={updateTask} />}

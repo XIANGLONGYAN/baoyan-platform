@@ -365,6 +365,7 @@ def enable_personal_sessions():
             if not configured:
                 PERSONAL_ENV.unlink(missing_ok=True)
                 run(['systemctl', 'stop', 'yanluai-xhs-sessions'])
+                run(['systemctl', 'reset-failed', 'yanluai-web', 'yanluai-worker'])
                 run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
             raise
 
