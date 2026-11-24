@@ -5,9 +5,11 @@ answers into bullets, and a bullet with a number or a method claim the answers d
 replaced by the plain answer. File: the model splits the file's text into sections; the result is
 returned for the user to confirm and is never saved as fact on its own.
 """
+from decimal import Decimal
 import hashlib
 import math
 import re
+import unicodedata
 
 from baoyan.model_api import ModelConfig, ModelError, json_completion
 
@@ -36,9 +38,35 @@ def number(value):
     return f'{value:g}' if isinstance(value, float) else str(value)
 
 
+# A year with month (and day): 2023.09, 2023-9, 2023/09/01, 2023年9月, 2023年9月1日.
+NUMERIC_DATE = re.compile(r'(?<![\d.])((?:19|20)\d\d)(?:\s*年\s*(\d{1,2})\s*月(?:\s*(\d{1,2})\s*[日号])?'
+                          r'|([./-])(\d{1,2})(?:\4(\d{1,2}))?(?![\d]))')
+NUMBER = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?')
+
+
 def numbers(value):
-    """Whole-number values in a text; 2023.09 and 2023年9月 give the same {2023, 9}."""
-    return {int(n) for n in re.findall(r'\d+', value)}
+    """Numeric facts in a text, for "every number must come from the source" checks.
+
+    Decimals stay whole (6.5 never matches 6.6 or 6); 1,200 = 1200; 09 = 9. A year with a month is one
+    date whatever its format, so 2023年9月 = 2023.09 = 2023-09; it also allows that bare year.
+    """
+    value, found = unicodedata.normalize('NFKC', str(value)), set()
+
+    def date(match):
+        year, month, day = match[1], match[2] or match[5], match[3] or match[6]
+        if not 1 <= int(month) <= 12 or (day and not 1 <= int(day) <= 31):
+            return match[0]
+        found.update({('number', year), ('date', year, int(month))})
+        if day:
+            found.add(('date', year, int(month), int(day)))
+        return ' '
+    rest = NUMERIC_DATE.sub(date, value)
+    found.update(('number', format(Decimal(n.replace(',', '')).normalize(), 'f')) for n in NUMBER.findall(rest))
+    return found
+
+
+def numbers_in(values):
+    return set().union(*(numbers(v) for v in values))
 
 
 def period(value):
@@ -202,7 +230,7 @@ async def model_extract(config, source):
 
 def checked(bullets, facts, evidence):
     """Keep model bullets only when every number and method claim is backed by the answers."""
-    allowed = numbers(' '.join(facts.values()))
+    allowed = numbers_in(facts.values())
     kept = [clean_line(b)[:500] for b in bullets if clean_line(b)]
     if not kept or any(not numbers(b) <= allowed or preference_conflicts(b, evidence) for b in kept):
         return None
@@ -265,7 +293,7 @@ async def extract(source):
         sections=[dict(id=new_id(), kind=s.kind, title=s.title or SECTION_TITLES[s.kind],
                        entries=[dict(id=new_id(), **e.model_dump()) for e in s.entries]) for s in result.sections]))
     # Copying is the whole job: any number the file does not contain was made up.
-    if not numbers(' '.join(strings(content))) <= numbers(source):
+    if not numbers_in(strings(content)) <= numbers(source):
         raise ModelError('MODEL_INVALID_RESULT')
     return content, [clean_line(m)[:300] for m in result.missing_information if clean_line(m)], model, usage
 

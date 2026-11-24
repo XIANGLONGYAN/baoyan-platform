@@ -501,3 +501,34 @@ def test_extract_from_uploaded_file_returns_unsaved_content(web, monkeypatch):
 
 async def _result(value):
     return value, {'model_requests': 1}, 'synthetic-model'
+
+
+def test_number_check_keeps_decimals_whole_and_dates_in_any_format():
+    numbers, checked = resume_service.numbers, resume_service.checked
+    assert not numbers('雅思 6.6') <= numbers('雅思 6.5') and not numbers('雅思 6') <= numbers('雅思 6.5')
+    assert numbers('IELTS 6.50') <= numbers('雅思 6.5')
+    for written in ('2023.09', '2023-09', '2023/9', '2023年9月', '2023'):
+        assert numbers(written) <= numbers('2023年9月入学'), written
+    assert not numbers('2023.10') <= numbers('2023年9月') and not numbers('完成2份') <= numbers('完成20份')
+    assert numbers('1200 次') <= numbers('阅读 1,200 次') and numbers('GPA 3.85 / 4') <= numbers('GPA 3.85/4.0')
+    facts = {'本人贡献': '雅思 6.5，完成20份访谈'}
+    assert checked(['雅思 6.5，完成20份访谈'], facts, []) == ['雅思 6.5，完成20份访谈']
+    assert checked(['雅思 6.6，完成20份访谈'], facts, []) is None
+
+
+def test_extract_rejects_a_changed_decimal_score(web, monkeypatch):
+    client, *_ = web
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic')
+    source = '合成候选人\n合成大学 2023年9月入学\n外语：雅思 6.5'
+    file = client.post(BASE + '/files', files={'file': ('cv.txt', source.encode())}, headers=HEADERS).json()
+
+    def result(score):
+        return Extracted.model_validate({'basics': {'name': '合成候选人'}, 'sections': [
+            {'kind': 'education', 'entries': [{'title': '合成大学', 'start': '2023.09'}]},
+            {'kind': 'skills', 'entries': [{'pairs': [{'label': '外语', 'value': f'IELTS {score}'}]}]}]})
+    for score, status in (('6.6', 503), ('6', 503), ('6.5', 200)):
+        monkeypatch.setattr(resume_service, 'model_extract', lambda config, text, score=score: _result(result(score)))
+        response = client.post(BASE + '/resume/extract', json={'request_id': str(uuid4()), 'file_id': file['id']}, headers=HEADERS)
+        assert response.status_code == status, (score, response.text)
+        if status == 503:
+            assert response.json()['detail']['code'] == 'MODEL_INVALID_RESULT'
