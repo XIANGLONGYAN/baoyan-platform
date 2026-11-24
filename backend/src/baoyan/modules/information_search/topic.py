@@ -1,6 +1,6 @@
 """Owner-scoped cache of previously verified public pages and observed search timings."""
 from contextlib import closing, contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import re
 import sqlite3
@@ -10,7 +10,7 @@ from urllib.parse import urldefrag, urlsplit
 from pydantic import BaseModel
 from baoyan.modules.message_sources.wechat_search import article_key
 
-from .api import EVIDENCE_TOPICS, Platform, Source, source_url
+from .api import Platform, Source, YEAR, active_query, compact, source_url
 from baoyan.modules.xiaohongshu.library.service import SourceError, capture_source, source_search
 
 
@@ -64,37 +64,51 @@ def record(path, owner, query, platform, response, elapsed):
             (SELECT rowid FROM pages WHERE owner=? ORDER BY fetched DESC,rowid DESC LIMIT 300)""",(owner,owner))
 
 
-def route(question, platforms, explicit):
-    if explicit:
-        return platforms
-    admissions = re.search(r'招生|夏令营|推免|简章|报名|截止|名额|开营', question)
-    experience = re.search(r'评价|面经|面试经验|复盘|背景|bg|口碑', question, re.I)
-    wanted = set()
-    if admissions:
-        wanted.update(('official','wechat','qq'))
-    if experience:
-        wanted.add('xiaohongshu')
-    return tuple(p for p in platforms if not wanted or p in wanted)
+FRESHNESS_TERMS = r'强制联网|重新核验|重新查询|重新查|查最新|查最近|最新|近期|最近|实时|今天|刚刚|联网'
+ADMISSIONS = re.compile(r'招生|夏令营|推免|简章|报名|截止|名额|开营')
+QUESTION_WORDS = re.compile(
+    r'我想了解|我想知道|我想找|帮我查找|帮我找|想了解|想知道|请问|请帮我|查一下|给我找|'
+    r'有哪些|是什么|有没有|什么时候|以及|还有|同时|分别|相关的|的相关|的通知'
+)
+
+
+def lookup_terms(query):
+    query = re.sub(FRESHNESS_TERMS, ' ', active_query(query))
+    query = QUESTION_WORDS.sub(' ', query)
+    query = re.sub(r'(?:的)?(夏令营|预推免|招生)(?:的)?(?:通知|信息)?',r' \1 ', query)
+    query = re.sub(r'(20[0-9]{2})年?的?', r' \1 ', query)
+    return tuple(dict.fromkeys(re.findall(r'[㐀-鿿0-9a-z]+', query.casefold())))[:12]
 
 
 def covers_question(query, hits):
-    if not hits:
+    terms = lookup_terms(query)
+    if not terms:
         return False
-    text = ' '.join(hit.title + ' ' + hit.excerpt for hit in hits).casefold()
-    requested = [terms for terms in EVIDENCE_TOPICS.values() if any(term in query.casefold() for term in terms)]
-    specific = ['截止', '报名时间', '申请条件', '面试形式', '材料清单']
-    # Unknown modifiers are requirements too. Conservatively recheck when a phrase is absent.
-    phrases = [word for word in re.split(r'[\s，、,。；;？?]+|以及|同时|还有',query.casefold()) if word]
-    return (all(word in text for word in phrases)
-            and all(any(term in text for term in terms) for terms in requested)
-            and all(term in text for term in specific if term in query))
+    years = set(YEAR.findall(query))
+    if not years and ADMISSIONS.search(query):
+        years.add(str(datetime.now(timezone(timedelta(hours=8))).year))
+    for hit in hits:
+        if hit.read_status != 'readable' or not hit.excerpt.strip():
+            continue
+        if hit.platform == 'wechat' and hit.bucket not in ('university', 'selected'):
+            continue
+        excerpt = compact(hit.excerpt)
+        if not years.issubset(YEAR.findall(excerpt)):
+            continue
+        if all(compact(term) in excerpt for term in terms):
+            return True
+    return False
 
 
 def saved_pages(library, owner, terms, platforms):
     # Search fixed source fields only. User tags, private notes and group snapshots stay outside this path.
-    mapping={'notice':'official','official':'official','xhs':'xiaohongshu','wechat':'wechat','zhihu':'zhihu'}
-    conditions=['owner=?','active=1',"kind IN ('notice','official','xhs','wechat','zhihu')"]
-    params=[owner]
+    mapping = {'notice':'official', 'official':'official', 'xhs':'xiaohongshu', 'wechat':'wechat', 'zhihu':'zhihu'}
+    kinds = tuple(kind for kind, platform in mapping.items() if platform in platforms)
+    if not kinds:
+        return
+    placeholders = ','.join('?' for _ in kinds)
+    conditions = ['owner=?', 'active=1', f'kind IN ({placeholders})']
+    params = [owner, *kinds]
     for term in terms.split()[:12]:
         conditions.append("""instr(lower(json_extract(snapshot,'$.title') || ' ' || json_extract(snapshot,'$.text')
             || ' ' || coalesce(json_extract(snapshot,'$.preview'),'')),?)>0""")
@@ -118,39 +132,36 @@ def saved_pages(library, owner, terms, platforms):
 
 
 def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False):
-    found,covered = {},set()
-    lookup = re.sub(r'强制联网|重新核验|重新查询|查最新|查最近|最新|近期|最近|实时|联网', '', query).strip(' ，,。') or query
+    found = {}
+    terms = lookup_terms(query)
+    lookup = ' '.join(terms)
     now=int(time.time())
+    def covers(item):
+        return not fresh and 0 <= now - item.fetched_at <= 86400 and covers_question(query, [item.source])
+
     with database(path) as db:
         estimates={p: max(1,round(ms/1000)) for p,ms in db.execute(
             'SELECT platform,avg(ms) FROM timings WHERE owner=? GROUP BY platform',(owner,)) if p in platforms}
-        if not scoped:
-            recent={}
+        if not scoped and terms:
             rows=db.execute('SELECT platform,query,url,body,fetched FROM pages WHERE owner=? ORDER BY fetched DESC',(owner,))
             for p,term,url,body,fetched in rows:
                 if p not in platforms or not source_url(p,url):
                     continue
                 hit=Source.model_validate_json(body)
-                if query!=term and not all(word.casefold() in (hit.title+' '+hit.excerpt).casefold() for word in lookup.split()):
+                if query != term and not all(word in compact(hit.title + ' ' + hit.excerpt) for word in terms):
                     continue
                 found.setdefault(identity(p,hit.url),CachedSource(source=hit,fetched_at=fetched))
-                if term==query and now-fetched<=86400 and not fresh:
-                    recent.setdefault(p,[]).append(hit)
-            covered.update(p for p,hits in recent.items() if covers_question(query,hits))
-    if not scoped and stores:
+    if not scoped and terms and stores:
         tasks,notices,library=stores
-        saved_recent={}
         for item in saved_pages(library,owner,lookup,platforms):
             key = identity(item.source.platform,item.source.url)
             # Expose the actual saved snapshot with its ID, not a newer web excerpt
             # incorrectly attributed to an older notice revision.
-            if key not in found or found[key].saved_item_id is None:
+            previous = found.get(key)
+            if previous is None or (previous.saved_item_id is None and (covers(item) or not covers(previous))):
                 found[key] = item
-            if not fresh and item.source.read_status=='readable' and 0 <= now-item.fetched_at <= 86400:
-                saved_recent.setdefault(item.source.platform,[]).append(item.source)
-        covered.update(p for p,hits in saved_recent.items() if covers_question(query,hits))
         for p,kind in [('official','notice'),('xiaohongshu','xhs')]:
-            if p not in platforms:
+            if p not in platforms or (notices if kind == 'notice' else tasks) is None:
                 continue
             hits=source_search(owner,tasks,notices,library,query=lookup,kind=kind,limit=6).items
             for hit in hits:
@@ -165,14 +176,16 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
                     fetched=int(datetime.fromisoformat(snap.fetched_at.replace('Z','+00:00')).timestamp())
                 except (ValueError, OverflowError, OSError):
                     continue
-                if not fresh and 0 <= now-fetched <= 86400 and query.casefold() in (snap.title+' '+snap.text[:400]).casefold():
-                    covered.add(p)
-                found.setdefault(url,CachedSource(source=Source(platform=p,title=snap.title,url=snap.url,
-                    excerpt=hit.excerpt[:260],read_status='readable'),fetched_at=fetched))
-    # For an ordinary admissions query an adequate official source covers the announcement;
-    # an explicitly requested second outlet still runs, as does the owner's live QQ inbox.
-    online=[p for p in platforms if p not in covered]
-    if not explicit and 'official' in covered and 'wechat' in online:
-        online.remove('wechat')
-    return TopicPlan(cached=list(found.values())[:30],online=online,
+                source = Source(platform=p, title=snap.title, url=snap.url,
+                                excerpt=hit.excerpt[:260], read_status='readable')
+                item = CachedSource(source=source, fetched_at=fetched)
+                if url not in found or (covers(item) and not covers(found[url])):
+                    found[url] = item
+    cached = sorted(found.values(), key=lambda item: not covers(item))[:30]
+    covered = {item.source.platform for item in cached if covers(item)}
+    if explicit or scoped:
+        online = [p for p in platforms if p not in covered]
+    else:
+        online = [] if covered else list(platforms)
+    return TopicPlan(cached=cached,online=online,
                      covered=[p for p in platforms if p in covered],estimates=estimates)
