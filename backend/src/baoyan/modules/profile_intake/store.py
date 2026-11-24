@@ -22,9 +22,18 @@ def canonical(value) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+MISSING_SECTION = "未填写"
+
+
+def is_complete(record: ProfileRead) -> bool:
+    """Section-by-section saves may leave whole sections unanswered; only those gaps make a profile incomplete.
+    Other gaps (no rank, no research goal yet) are valid answers in a complete profile."""
+    return not any(gap.endswith(MISSING_SECTION) for gap in record.gaps)
+
+
 def record_profile(p: StudentProfile, submission_id: str, revision: int, missing: list[str] = ()) -> ProfileRead:
     data = p.model_dump(mode="json")
-    gaps = [f"{SECTIONS.get(field, field)}未填写" for field in dict.fromkeys(missing)]
+    gaps = [f"{SECTIONS.get(field, field)}{MISSING_SECTION}" for field in dict.fromkeys(missing)]
     if p.background.rank is None:
         gaps.append("排名信息未提供")
     if p.background.grade_value is None:

@@ -104,3 +104,22 @@ def test_schema_two_database_migrates_without_losing_profiles(tmp_path):
     reopened.record_visit("someone-else")
     reopened.record_visit("someone-else")
     assert reopened.status("someone-else").questionnaire_started is True
+
+
+def test_mentor_matching_sees_whether_sections_are_missing(web, monkeypatch):
+    from baoyan.modules.mentor_matching.api import Gateway
+    client, *_ = web
+    sent = []
+    def call(self, action, body):
+        sent.append(body["profile"]["completion"])
+        return {"id": "00000000-0000-4000-8000-000000000001", "token": "t", "duplicate": False}
+    monkeypatch.setattr(Gateway, "call", call)
+    partial = {"background": {"school": "合成测试大学", "major": "新闻传播学"}}
+    assert client.post(BASE + "/confirm", json=submission(profile=partial, allow_incomplete=True), headers=HEADERS).status_code == 200
+    assert client.post("/web-api/mentor-matching/start", headers=HEADERS, json={"profile_revision": 1}).status_code == 200
+    assert sent[-1] == {"is_complete": False, "portrait_confirmed": True}
+    # A complete profile stays complete even with answer-level gaps such as no rank yet.
+    full = client.post(BASE + "/confirm", json=submission(1), headers=HEADERS)
+    assert full.status_code == 200, full.text
+    assert client.post("/web-api/mentor-matching/start", headers=HEADERS, json={"profile_revision": 2}).status_code == 200
+    assert sent[-1] == {"is_complete": True, "portrait_confirmed": True}
