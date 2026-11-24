@@ -92,13 +92,17 @@ def verify(browser, width, origin, primary, other, gate, store):
         use_account(context, primary)
         page = context.new_page()
         page.goto(origin + "/research/unified")
+        expect(page).to_have_url(origin + "/research")
+        tabs = page.locator("nav.section-tabs")
+        expect(tabs.get_by_role("link", name="经验搜集", exact=True)).to_have_count(1)
+        expect(page.locator('nav a[href="/research/unified"]')).to_have_count(0)
         confirms = []
         page.on("request", lambda r: confirms.append(r.url) if r.url.endswith("/confirm") else None)
 
         def search(term, channel):
             page.locator("textarea").first.fill(term)
-            page.locator("select").first.select_option(channel)
-            submit = page.get_by_role("button", name="开始跨来源检索")
+            page.get_by_label("检索来源").select_option(channel)
+            submit = page.get_by_role("button", name="开始搜索")
             with page.expect_response(lambda r: r.url.endswith("/topic-plan")) as planned:
                 submit.click()
             assert planned.value.status == 200
@@ -119,7 +123,8 @@ def verify(browser, width, origin, primary, other, gate, store):
         use_account(context, other)
         with page.expect_response(lambda r: r.url.endswith("/confirm")) as refused:
             button("确认关注该来源").click()
-        assert refused.value.status == 404
+        # The page still names the first account, so the server refuses before reaching the follow.
+        assert refused.value.status == 409 and refused.value.json()["detail"]["code"] == "SESSION_CHANGED"
         assert subscriptions(other) == subscriptions(primary) == ([], [])
         use_account(context, primary)
         page.reload()
