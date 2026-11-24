@@ -2,7 +2,7 @@ import bumiluImage from '../../assets/bumilu.png';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Navigate, useLocation } from 'react-router';
-import { ApiError, cancelPrivateRequests, sessionExpiredEvent } from '../../shared/http';
+import { ApiError, cancelPrivateRequests, sessionChangedEvent, sessionExpiredEvent, setExpectedUser } from '../../shared/http';
 import { Spinner } from '../../shared/Spinner';
 import { currentUser, logout, type User } from './api';
 import './session.css';
@@ -41,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const discard = useCallback(() => {
     cancelPrivateRequests();
+    setExpectedUser(null);
     const privateQuery = (query: { queryKey: readonly unknown[] }) => !(query.queryKey[0] === 'auth' && query.queryKey[1] === 'config');
     void queryClient.cancelQueries({ predicate: privateQuery });
     queryClient.removeQueries({ predicate: privateQuery });
@@ -66,6 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!previous) { try { previous = sessionStorage.getItem(ownerKey); } catch { /* Optional storage. */ } }
       if (previous !== next.id) discard();
       identity.current = next.id;
+      setExpectedUser(next.id);
       try { sessionStorage.setItem(ownerKey, next.id); } catch { /* Optional storage. */ }
       setUser(next);
       setStatus('authenticated');
@@ -88,15 +90,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       notifyOtherTabs();
     };
     const focus = () => { if (document.visibilityState === 'visible') void refresh(); };
-    // Another tab signed in or out, so the identity may have changed: hide the workbench until confirmed.
-    const storage = (event: StorageEvent) => { if (event.key === changeKey) { discard(); identity.current = null; void refresh(); } };
+    // Another tab signed in or out, or the server says the session now belongs to someone else:
+    // hide the workbench until the server confirms who is signed in.
+    const reconfirm = () => { discard(); identity.current = null; void refresh(); };
+    const storage = (event: StorageEvent) => { if (event.key === changeKey) reconfirm(); };
     window.addEventListener(sessionExpiredEvent, expired);
+    window.addEventListener(sessionChangedEvent, reconfirm);
     window.addEventListener('focus', focus);
     document.addEventListener('visibilitychange', focus);
     window.addEventListener('storage', storage);
     return () => {
       ++sequence.current; check.current?.abort();
       window.removeEventListener(sessionExpiredEvent, expired);
+      window.removeEventListener(sessionChangedEvent, reconfirm);
       window.removeEventListener('focus', focus);
       document.removeEventListener('visibilitychange', focus);
       window.removeEventListener('storage', storage);
