@@ -245,8 +245,10 @@ async def check_filters(browser):
         await context.close()
 
 
-async def check_search_bookmarks(browser):
-    context = await browser.new_context(viewport={"width": 375, "height": 850})
+async def check_search_bookmarks(browser, width):
+    context = await browser.new_context(viewport={"width": width, "height": 850})
+    phases = []
+    sources = ["official", "wechat", "xiaohongshu", "zhihu"]
     search_path = "/web-api/information-search"
     search_page = "/research/unified"
     timestamp = "2026-11-23T10:00:00Z"
@@ -291,14 +293,33 @@ async def check_search_bookmarks(browser):
         elif path == "/web-api/mentor-discovery/jobs/report-1":
             value = {"status": "succeeded", "result": {"candidates": [
                 {"name": "示例导师", "school": "目标学校", "department": "目标学院"},
+                {"name": "另一导师", "school": "目标学校", "department": "目标学院"},
             ]}}
         elif path == search_path + "/topic-plan":
-            scoped = route.request.post_data_json.get("discovery_id") == "report-1"
-            value = dict(cached=[] if scoped else cached, covered=[],
-                         online=["zhihu" if scoped else "official"], estimates={})
+            payload = route.request.post_data_json
+            scoped = payload.get("discovery_id") == "report-1"
+            selected = payload.get("sources")
+            phases.append(("plan", selected))
+            if payload["query"] == "测试单来源限制":
+                return await route.fulfill(json=dict(cached=cached, covered=["official"], online=sources+["qq"], estimates={}))
+            value = dict(cached=[] if scoped or selected == sources else cached, covered=[],
+                         online=selected or ["zhihu" if scoped else "official"], estimates={})
         elif path == search_path + "/topic-source":
             payload = route.request.post_data_json
             scoped = payload.get("discovery_id") == "report-1"
+            selected = payload["sources"]
+            phases.append(("source", selected))
+            if payload["query"] == "测试单来源限制":
+                return await route.fulfill(json={"blocks": [{"status": "source_blocked", "sources": [],
+                    "points": [], "blocked_sources": ["official", "wechat", "xiaohongshu", "zhihu", "qq"]}]})
+            if payload["query"] == "测试公开来源协作":
+                block = {"status": "no_evidence", "sources": [], "points": [], "blocked_sources": []}
+                if selected == ["xiaohongshu"]:
+                    block.update(status="source_blocked", blocked_sources=["xiaohongshu"],
+                        unavailable_reasons={"xiaohongshu": "login_required"})
+                elif selected == ["official"]:
+                    block.update(status="evidence", sources=[saved_official])
+                return await route.fulfill(json={"blocks": [block]})
             assert payload["sources"] == ["zhihu" if scoped else "official"]
             value = {"blocks": [{
                 "status": "no_evidence" if scoped else "evidence",
@@ -326,7 +347,7 @@ async def check_search_bookmarks(browser):
             )
         elif path.startswith("/web-api/"):
             value = {}
-        elif path in (search_page, "/research/library"):
+        elif path in (search_page, "/research", "/research/library"):
             return await route.fulfill(path=DIST / "index.html")
         elif path.startswith("/assets/"):
             return await route.fulfill(path=DIST / "assets" / Path(path).name)
@@ -338,8 +359,10 @@ async def check_search_bookmarks(browser):
         await context.route("**/*", route_request)
         page = await context.new_page()
         await page.goto(ORIGIN + search_page)
-        await page.get_by_label("想了解什么？").fill("目标学校招生材料")
-        await page.get_by_role("button", name="开始跨来源检索").click()
+        await expect(page.get_by_role("heading", name="经验搜集", exact=True)).to_be_visible()
+        await expect(page.get_by_role("heading", name="调研记录", exact=True)).to_be_visible()
+        await page.get_by_label("你想了解什么？").fill("目标学校招生材料")
+        await page.get_by_role("button", name="开始搜索").click()
         results = page.get_by_role("region", name="检索结果", exact=True)
         saved_card = results.locator(".wechat-result").filter(has_text=saved_official["title"])
         unsaved_card = results.locator(".wechat-result").filter(has_text=unsaved_official["title"])
@@ -372,10 +395,44 @@ async def check_search_bookmarks(browser):
 
         await page.goto(ORIGIN + search_page + "?discovery=report-1&candidate=0")
         await page.get_by_label("检索来源").select_option("zhihu")
-        await page.get_by_role("button", name="开始跨来源检索").click()
+        await page.get_by_role("button", name="开始搜索").click()
         leads = page.get_by_role("region", name="待核对知乎线索", exact=True)
         await expect(leads.get_by_role("button", name="收藏", exact=True)).to_be_visible()
         await expect(leads.get_by_role("link", name="查看已收藏资料")).to_have_count(0)
+        panel = page.get_by_role("region", name="来源与授权")
+        await expect(panel.get_by_text("知乎 · 工作台已通过官方接口取得线索", exact=False)).to_be_visible()
+        await expect(panel.get_by_text("学校 / 学院官网", exact=False)).to_have_count(0)
+
+        await page.goto(ORIGIN + search_page + "?q=测试公开来源协作&source=public")
+        await expect(page.get_by_label("你想了解什么？")).to_have_value("测试公开来源协作")
+        chooser = page.get_by_label("检索来源")
+        await expect(chooser).to_have_value("public")
+        assert await chooser.locator("option").all_text_contents() == [
+            "按问题选择来源", "跨来源搜索", "学校 / 学院官网", "微信公众号", "我的 QQ 群通知", "小红书", "知乎",
+        ]
+        await page.get_by_role("button", name="开始搜索").click()
+        await expect(panel.get_by_text("需要登录授权", exact=False)).to_be_visible()
+        await expect(panel.get_by_role("button", name="授权小红书")).to_have_count(0)
+        await expect(panel.get_by_text("学校 / 学院官网", exact=False)).to_be_visible()
+        await expect(chooser).to_have_value("public")
+        assert ("plan", sources) in phases
+        assert all(("source", [name]) in phases for name in sources)
+        assert ("source", ["qq"]) not in phases
+        assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        platform_names = dict(official="学校 / 学院官网", wechat="微信公众号",
+            qq="我的 QQ 群通知", xiaohongshu="小红书", zhihu="知乎")
+        for selected, label in platform_names.items():
+            start = len(phases)
+            await chooser.select_option(selected)
+            assert parse_qs(urlsplit(page.url).query)["source"] == [selected]
+            await page.reload()
+            await expect(chooser).to_have_value(selected)
+            await page.get_by_label("你想了解什么？").fill("测试单来源限制")
+            await page.get_by_role("button", name="开始搜索").click()
+            await expect(panel.get_by_text(label, exact=True)).to_be_visible()
+            assert phases[start:] == [("plan", [selected]), ("source", [selected])]
+            for omitted in set(platform_names.values()) - {label}:
+                await expect(panel.get_by_text(omitted, exact=True)).to_have_count(0)
     finally:
         await context.close()
         resources.close()
@@ -585,12 +642,11 @@ async def main():
             print("Library summary reaches success and saves a visible folder note at 1440px.")
             await check(browser, "failed", 375)
             print("Library summary outside the recent list reaches failure at 375px.")
-            for width in (1440, 375):
-                await check_library_actions(browser, width)
-                print(f"Discovery, private preferences, feedback, folder search and saved deep links passed at {width}px.")
             await check_filters(browser)
             print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
-            await check_search_bookmarks(browser)
+            for width in (1440, 375):
+                await check_library_actions(browser, width)
+                await check_search_bookmarks(browser, width)
             print("Saved results open their fixed text; long-title result saves through the library API and survives reopen.")
         finally:
             await browser.close()
