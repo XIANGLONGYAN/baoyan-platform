@@ -50,7 +50,7 @@
 .home-stepper .is-current strong { font-weight: 650; color: var(--ink); }
 .home-stepper .is-current > span:last-child { color: var(--ink); }
 .home-stepper .is-near > span:last-child { color: var(--fawn-700); font-weight: 500; }
-.home-stepper-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+.home-stepper-foot { display: flex; justify-content: flex-end; margin: 20px 0 0; }
 
 /* rows */
 .home-row-icon { color: var(--subtle); }
@@ -76,8 +76,10 @@
 .todo-subtitle { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 8px; font-size: 15px; font-weight: 600; }
 .todo-subtitle span { font-size: 14px; font-weight: 400; color: var(--subtle); font-variant-numeric: tabular-nums; }
 
-/* the daily check-in card sits in a section without its own box */
+/* the daily check-in card sits in a section without its own box, and keeps only its title, result and streak */
 .home-checkin .daily-checkin { padding: 0; border: 0; border-radius: 0; }
+.home-checkin :is(.checkin-tag, .checkin-date, .checkin-empty p, .checkin-empty small, .daily-checkin > footer) { display: none; }
+.home-checkin .daily-checkin header { margin-bottom: 18px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {

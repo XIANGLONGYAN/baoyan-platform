@@ -13,7 +13,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import * as applications from "../modules/applications/api";
-import { materials, kinds } from "../modules/materials/api";
+import { materials } from "../modules/materials/api";
 import { statusLabels, taskTitle, useTasks } from "../modules/xiaohongshu/api";
 import { useAuth } from "../modules/accounts/AuthProvider";
 import { formatDate } from "../shared/format";
@@ -22,7 +22,6 @@ import {
   daysUntil,
   journeyStages,
   milestones,
-  nextEvent,
   stageIndex,
 } from "./journey";
 import "./home.css";
@@ -97,7 +96,6 @@ export default function HomePage() {
     rows.find((row) => stageIndex(row.data) >= 0) ||
     rows[0];
   const index = current ? stageIndex(current.data) : -1;
-  const event = current && nextEvent(current, now);
   const dates = current ? milestones(current.data) : [];
   const mark = useMutation({
     mutationFn: (item: applications.Reminder) =>
@@ -149,14 +147,6 @@ export default function HomePage() {
     <div className="home">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
-          <time className="eyebrow">
-            {new Intl.DateTimeFormat("zh-CN", {
-              month: "long",
-              day: "numeric",
-              weekday: "long",
-              timeZone: "Asia/Shanghai",
-            }).format(now)}
-          </time>
           <h1 id="home-title">
             {greeting(now)}
             {name && `，${name}`}
@@ -268,19 +258,13 @@ export default function HomePage() {
                           ? "进行中"
                           : dates[step]
                             ? countdown(dates[step]!, now)
-                            : "待安排"}
+                            : ""}
                     </span>
                   </li>
                 );
               })}
             </ol>
             <p className="home-stepper-foot">
-              <span>
-                {index < 0
-                  ? applications.stages[current.data.stage || "planning"]
-                  : `当前在${journeyStages[index]}`}
-                {event && ` · 下一项：${event.title} ${formatDate(event.at)}`}
-              </span>
               <Link className="text-link" to={`/applications?project=${current.id}`}>
                 更新进度 <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -288,7 +272,7 @@ export default function HomePage() {
           </>
         ) : (
           <div className="home-empty home-empty-row">
-            <p>添加第一个申请目标，截止时间和材料清单会出现在这里。</p>
+            <p>还没有申请。</p>
             <Link className="button button--secondary" to="/applications?project=new">
               添加申请
             </Link>
@@ -332,7 +316,7 @@ export default function HomePage() {
                       </Link>
                       <span data-near={!item.dismissed && daysUntil(item.due_at, now) <= 7 || undefined}>
                         {applications.reminderKinds[item.kind]} ·{" "}
-                        {item.dismissed ? "已完成" : countdown(item.due_at, now)} · {formatDate(item.due_at)}
+                        {item.dismissed ? "已完成" : countdown(item.due_at, now)}
                       </span>
                     </div>
                   </li>
@@ -371,7 +355,7 @@ export default function HomePage() {
             !reminders.length &&
             !current?.data.checklist?.length && (
               <p className="home-empty">
-                暂无待办。在申请管理中填写时间和材料清单后，会出现在这里。
+                暂无待办。
               </p>
             )}
         </section>
@@ -399,7 +383,6 @@ export default function HomePage() {
                   <Link to={`/research/${task.id}`}>
                     <span className="home-row-text">
                       <strong>{taskTitle(task)}</strong>
-                      <small>{formatDate(task.created_at)}</small>
                     </span>
                     <span className="status-badge" data-status={task.status}>
                       {statusLabels[task.status]}
@@ -409,7 +392,7 @@ export default function HomePage() {
               ))}
             </ul>
           ) : (
-            <p className="home-empty">在上方搜索后，调研记录会保存在这里。</p>
+            <p className="home-empty">还没有调研记录。</p>
           )}
         </section>
 
@@ -435,9 +418,6 @@ export default function HomePage() {
                       <FileText className="home-row-icon" size={18} aria-hidden="true" />
                       <span className="home-row-text">
                         <strong>{doc.title}</strong>
-                        <small>
-                          {kinds[doc.kind]} · 第 {doc.revision} 版
-                        </small>
                       </span>
                       <time>{formatDate(doc.updated_at)}</time>
                     </Link>
