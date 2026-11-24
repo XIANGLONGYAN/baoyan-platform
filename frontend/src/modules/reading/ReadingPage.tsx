@@ -18,6 +18,15 @@ function Preview({unit}:{unit:api.Unit}){
  return url?<figure><img src={url} loading="lazy" alt={`${unit.label}的来源预览，用于核对识别文字`} width={unit.width||900} height={unit.height||1200}/></figure>:<p role="status">正在读取预览…</p>;
 }
 
+// A summary quotes either the collected note text (T0) or a page's model transcription / manual revision,
+// never the original image, so each quote names which text it came from and whether that page was checked.
+function citationSource(job:api.Job,unitId:string){
+ if(unitId==='T0')return '采集正文';
+ const unit=job.units.find(u=>u.id===unitId);
+ if(!unit)return '所选文字';
+ return `${unit.label} · ${unit.corrected_text!==null?'修订稿':'识别稿'}${unit.reviewed?'':'（未核对）'}`;
+}
+
 function UnitView({unit,job,onSaved}:{unit:api.Unit;job:api.Job;onSaved:()=>void}){
  const auth=useAuth();const key=`baoyan.reading-review.${auth.user?.id}.${unit.id}`;
  const initial=useRef<{text:string;reviewed:boolean;revision:number}|null>(null);
@@ -77,7 +86,7 @@ export default function ReadingPage(){
   <section className="reading-organize page-section"><h2>整理与导出</h2><label>希望整理什么<textarea name="question" autoComplete="off" rows={3} maxLength={2000} value={question} disabled={api.active(data)} onChange={e=>setQuestion(e.target.value)}/></label>
    <div className="reading-actions"><button className="button button--primary" type="button" disabled={api.active(data)||summary.isPending} onClick={()=>summary.mutate()}>{summary.isPending?'正在提交…':'整理已读文字'}</button><button className="button button--secondary" type="button" disabled={api.active(data)||exportFile.isPending} onClick={()=>exportFile.mutate()}>{exportFile.isPending?'正在保存…':'存入材料库'}</button></div>
    {summary.isError&&<p role="alert" className="reading-error">{api.message(summary.error)}</p>}{exportFile.isError&&<p role="alert" className="reading-error">{api.message(exportFile.error)}</p>}{exportFile.data&&<p className="reading-success" role="status">已生成：{exportFile.data.filename}。<Link to="/materials">前往材料库</Link></p>}
-   {data.summary&&<div className="reading-summary"><h3>整理结果</h3><Markdown skipHtml components={{img:()=>null,a:({children,href})=><a href={href} target="_blank" rel="noopener noreferrer">{children}</a>}}>{data.summary.body}</Markdown><h3>引用原文</h3><ul>{data.summary.citations.map((citation,i)=><li key={i}><strong>{citation.unit_id==='T0'?'采集正文':data.units.find(u=>u.id===citation.unit_id)?.label||'所选文字'}</strong>：{citation.quote}</li>)}</ul>{data.summary.caveats.length>0&&<ul>{data.summary.caveats.map((v,i)=><li key={i}>{v}</li>)}</ul>}</div>}
+   {data.summary&&<div className="reading-summary"><h3>整理结果</h3><Markdown skipHtml components={{img:()=>null,a:({children,href})=><a href={href} target="_blank" rel="noopener noreferrer">{children}</a>}}>{data.summary.body}</Markdown><h3>引用的文字线索</h3><ul className="reading-citations">{data.summary.citations.map((citation,i)=><li key={i}><strong>{citationSource(data,citation.unit_id)}</strong>：{citation.quote}</li>)}</ul>{data.summary.caveats.length>0&&<ul>{data.summary.caveats.map((v,i)=><li key={i}>{v}</li>)}</ul>}</div>}
   </section>
   <div className="reading-delete"><button className="text-link" type="button" disabled={api.active(data)} onClick={()=>setConfirmDelete(true)}>删除这份识别记录</button></div></>}</section></div>}
   <Dialog open={confirmDelete} onClose={()=>setConfirmDelete(false)} title="删除这份识别记录？"><p>本记录的转写、修订和图片缓存会永久删除。原始材料与已导出到材料库的文本各自保留。</p><div className="reading-actions"><button type="button" className="button button--secondary" onClick={()=>setConfirmDelete(false)}>保留记录</button><button type="button" className="button button--primary" disabled={remove.isPending} onClick={()=>remove.mutate()}>确认删除记录</button></div>{remove.isError&&<p role="alert">{api.message(remove.error)}</p>}</Dialog></div>;
