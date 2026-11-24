@@ -66,6 +66,8 @@ export default function ProfilePage() {
   const [uploadProblem, setUploadProblem] = useState('');
   const busy = useRef(false);
   const attempt = useRef({ signature: '', id: '' });
+  // Revision the open form or fill dialog was based on; a save made elsewhere since then is a conflict.
+  const opened = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const uploadFor = useRef<FillSection | null>(null);
   const blocker = useBlocker(dirty);
@@ -81,6 +83,7 @@ export default function ProfilePage() {
   const name = account.data?.display_name || auth.user?.display_name || auth.user?.email || '我';
   const needsConsent = !latest;
 
+  const revisionNow = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
   /** Applies one section's change to the latest stored profile and saves it as a new confirmed revision. */
   async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean) {
     if (busy.current) return false;
@@ -93,7 +96,8 @@ export default function ProfilePage() {
     busy.current = true; setSaving(true); setError('');
     try {
       if (changed) {
-        const expected = current?.profile_revision ?? 0;
+        const expected = opened.current;
+        if ((current?.profile_revision ?? 0) !== expected) throw new ApiError('PROFILE_REVISION_CONFLICT', 409);
         // A retry of the same content reuses its request id, so a lost response cannot save twice.
         const signature = JSON.stringify([next, expected]);
         if (attempt.current.signature !== signature) attempt.current = { signature, id: crypto.randomUUID() };
@@ -101,6 +105,7 @@ export default function ProfilePage() {
           confirmed: true, data_processing_consent: true, allow_incomplete: true });
         cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], ...old, latest: record, questionnaire_started: true }));
         void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
+        opened.current = record.profile_revision;
       }
       if (displayName !== undefined && displayName !== name) {
         const updated = await saveProfile({ display_name: displayName });
@@ -112,7 +117,7 @@ export default function ProfilePage() {
       if (problem instanceof ApiError && problem.status === 409) {
         // The open form holds the whole section, so it must not re-save values read before the other save.
         await cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
-        setGeneration(value => value + 1); setDirty(false);
+        opened.current = revisionNow(); setGeneration(value => value + 1); setDirty(false);
         setError('这份资料刚在别处更新过，已换成最新内容，请重新修改后保存。');
       } else setError(saveError(problem));
       return false;
@@ -122,8 +127,9 @@ export default function ProfilePage() {
   function open(key: SectionKey) {
     if (editing === key) return;
     if (dirty && !window.confirm('当前修改尚未保存，确定放弃吗？')) return;
-    setEditing(key); setSaved(null); setError(''); setDirty(false);
+    opened.current = revisionNow(); setEditing(key); setSaved(null); setError(''); setDirty(false);
   }
+  function startFill(section: FillSection) { opened.current = revisionNow(); setError(''); setFill(section); }
   const ctx: Editing = {
     save: (apply, displayName) => { const section = editing; void persist(apply, displayName, consent).then(ok => { if (ok) { setDirty(false); setEditing(null); setSaved(section); } }); },
     fail: setError,
@@ -145,7 +151,7 @@ export default function ProfilePage() {
         cache.setQueryData(resumeKey(owner), record);
         void cache.invalidateQueries({ queryKey: ['materials', owner] });
       }
-      if (target) { setError(''); setFill(target); }
+      if (target) startFill(target);
     } catch (problem) { setUploadProblem(uploadError(problem)); }
     finally { setUploading(false); }
   }
@@ -190,7 +196,7 @@ export default function ProfilePage() {
             <div className="pb-empty-actions">
               <Link className="button button--secondary" to="/application-profile"><ClipboardList size={16} aria-hidden="true" />用入门问卷填写</Link>
               {tile.resume && (resume.data
-                ? <button className="button button--secondary" type="button" onClick={() => { setError(''); setFill(tile.resume!); }}><FileText size={16} aria-hidden="true" />从简历补全</button>
+                ? <button className="button button--secondary" type="button" onClick={() => startFill(tile.resume!)}><FileText size={16} aria-hidden="true" />从简历补全</button>
                 : <button className="button button--secondary" type="button" disabled={uploading || resume.isPending} onClick={() => chooseFile(tile.resume!)}><Upload size={16} aria-hidden="true" />上传简历</button>)}
             </div>
           </div> : views[tile.key]()}
