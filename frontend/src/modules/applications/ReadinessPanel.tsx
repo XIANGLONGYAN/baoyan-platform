@@ -23,7 +23,6 @@ export default function ReadinessPanel({ record }: { record: api.Project }) {
   };
   return <section className="application-readiness">
     <h2>提交前检查</h2>
-    <p className="application-muted">检查已保存的指定版本。未保存的编辑请先保存；检查不会改变项目或提交状态。</p>
     <form className="application-inline" onSubmit={e => { e.preventDefault(); select(); }}>
       <label>项目版本（最新为v{record.revision}）<input name="check-revision" type="number" min={1} max={record.revision} step={1} required value={input} onChange={e => setInput(e.target.value)} /></label>
       <button type="submit" className="button button--secondary">查看这版</button>
@@ -37,8 +36,7 @@ export default function ReadinessPanel({ record }: { record: api.Project }) {
       {!data.items.length ? <p>这版尚未列出材料。</p> : <ul className="application-check-items">{data.items.map(item => <li key={item.item_id}>
         <strong>{item.title}</strong><span>{item.done ? '本人已标记准备完成' : '本人尚未标记完成'}</span>
         <p>{item.material_title || '未关联材料标题'}{item.material_revision ? ` · v${item.material_revision}` : ''}</p>
-        {item.material_id && <small>材料编号：{item.material_id}</small>}
-        {item.notes.length ? <ul>{item.notes.map(note => <li key={note}>{note}</li>)}</ul> : <p className="application-muted">固定版本可读取，内容仍需本人核对。</p>}
+        {item.notes.length ? <ul>{item.notes.map(note => <li key={note}>{note}</li>)}</ul> : null}
       </li>)}</ul>}
       <h3>时间待核对</h3><ul className="application-check-items">{data.times.map(item => <li key={item.kind}><strong>{item.label} · {api.date(item.at)}</strong><p>{item.note}</p></li>)}</ul>
       <Link className="text-link" to={`?project=${record.id}`}>返回项目编辑</Link>

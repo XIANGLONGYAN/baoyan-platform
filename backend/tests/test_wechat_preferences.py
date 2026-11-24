@@ -110,3 +110,48 @@ def test_inflight_model_cannot_replace_newer_feedback(tmp_path, monkeypatch):
         assert (await prefs.refresh(store, 'alice')).prefer == ['helpful']
         assert calls == ['less', 'helpful']
     asyncio.run(scenario())
+
+
+def test_suppressed_articles_remain_seen_when_preferences_change(tmp_path, monkeypatch):
+    from baoyan.modules.information_search import follow_runner
+    from baoyan.modules.information_search.follows import INTERVAL_SECONDS
+
+    store = Store(tmp_path / 'follow.db')
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 1)
+    publisher = 'fixture01'
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["fixture01"]')
+    store.add('alice', 'wechat', 'biz:' + publisher, '示例', {
+        'name': '示例', 'publisher_id': publisher, 'selected_only': True}, enabled=True)
+    profile = prefs.Profile(reduce=['回顾'])
+    async def refresh(*args):
+        return profile
+    queries = []
+    batch = []
+    async def search(query, *, publisher_id):
+        assert publisher_id == publisher
+        queries.append(query)
+        return WeChatResults(items=batch.copy())
+    def article(key, title, identity=publisher):
+        return WeChatHit(title=title, url='https://mp.weixin.qq.com/s/' + key,
+                         follow_account='biz:' + identity, read_status='readable', bucket='selected')
+    monkeypatch.setattr(follow_runner.preferences, 'refresh', refresh)
+    monkeypatch.setattr(follow_runner, 'search_wechat', search)
+    def tick(day):
+        follow_runner.run_due(store, task_store=None, xhs_enabled=False, clock=lambda:1 + day * INTERVAL_SECONDS,
+                              owner_active=lambda _:True)
+    batch.append(article('old','历史回顾'))
+    tick(0)
+    batch.append(article('muted','新回顾'))
+    tick(1)
+    assert not store.inbox('alice', False)
+    profile = prefs.Profile(prefer=['回顾'])
+    batch.append(article('new','今天的回顾'))
+    tick(2)
+    tick(3)
+    assert queries[-1].endswith('回顾')
+    assert [r['title'] for r in store.inbox('alice', False)] == ['今天的回顾']
+    profile = prefs.Profile(reduce=['回顾'])
+    batch.append(article('wrong','错来源的回顾','another01'))
+    tick(4)
+    assert store.list('alice')[0]['error'] == 'FOLLOW_TARGET_INVALID'
+    assert len(store.inbox('alice', False)) == 1

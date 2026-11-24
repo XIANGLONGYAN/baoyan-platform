@@ -267,21 +267,29 @@ def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp
         article['publisher_id'] = 'unknown01'
         assert client.post('/wechat-article-follows',json=body).status_code == 422
 
-@pytest.mark.parametrize('old_rows', [True, False])
-def test_old_follow_first_post_upgrade_delivery(tmp_path,monkeypatch,old_rows):
+@pytest.mark.parametrize('legacy_error', [None, 'FOLLOW_TEMPORARILY_UNAVAILABLE'])
+def test_old_follow_first_post_upgrade_delivery(tmp_path,monkeypatch,legacy_error):
     store=Store(tmp_path/'old.db')
     monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:1)
     store.add('alice','wechat','tju_yz','TJU',{'account':'tju_yz'},enabled=True)
     old=('old','原有','https://mp.weixin.qq.com/s/old','夏令营')
     added=('new','新增','https://mp.weixin.qq.com/s/new','推免')
-    store.finish(store.claim(now=1),[old] if old_rows else [],None,now=1)
+    store.finish(store.claim(now=1),[old],legacy_error,now=1)
+    if legacy_error:
+        store.toggle('alice', store.list('alice')[0]['id'], False)
+        store.toggle('alice', store.list('alice')[0]['id'], True)
     with sqlite3.connect(store.path) as db:
         db.execute('DROP TABLE wechat_baselines')
         db.execute('DROP TABLE wechat_inbox')
     reopened=Store(store.path)
     now=1+INTERVAL_SECONDS
-    reopened.finish(reopened.claim(now=now),([old] if old_rows else [])+[added],None,now=now)
-    assert [row['title'] for row in reopened.inbox('alice',False)]==['新增']
+    assert [e['title'] for e in reopened.list('alice')[0]['evidence']] == ['原有']
+    reopened.finish(reopened.claim(now=now), [old, added], None, now=now)
+    assert not reopened.inbox('alice', False)
+    later = ('later', '后续新增', 'https://mp.weixin.qq.com/s/later', '招生')
+    now += INTERVAL_SECONDS
+    reopened.finish(reopened.claim(now=now), [old, added, later], None, now=now)
+    assert [row['title'] for row in reopened.inbox('alice', False)] == ['后续新增']
 
 @pytest.mark.parametrize('criteria', [
     {'topic': '天津大学'},

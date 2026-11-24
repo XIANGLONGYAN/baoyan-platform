@@ -41,20 +41,14 @@ class Store:
                 source_key TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
+            db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox(
                 id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
                 label TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,excerpt TEXT NOT NULL,
                 found INTEGER NOT NULL,is_read INTEGER NOT NULL DEFAULT 0,UNIQUE(owner,source_key))""")
-            migrate_baselines = not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wechat_baselines'").fetchone()
-            if migrate_baselines:
-                db.execute('BEGIN IMMEDIATE')
-                if not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_baselines'").fetchone():
-                    db.execute("""CREATE TABLE wechat_baselines(
-                        follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
-                    db.execute("""INSERT OR IGNORE INTO wechat_baselines SELECT f.id FROM follows f
-                    WHERE platform='wechat' AND ((last_checked IS NOT NULL AND error IS NULL)
-                    OR EXISTS (SELECT 1 FROM follow_evidence e WHERE e.follow_id=f.id))""")
-                db.commit()
+            # Earlier stores tracked evidence but never recorded an explicit delivery baseline.
+            db.execute("""CREATE TABLE IF NOT EXISTS wechat_baselines(
+                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
             preferences.init(db)
             yield db
 
@@ -74,7 +68,7 @@ class Store:
             follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error
                 FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, evidence=[dict(item) for item in db.execute(
+                dict(row, updates_available=True, evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
@@ -165,7 +159,10 @@ class Store:
             if not error:
                 db.execute('INSERT INTO wechat_baselines VALUES (?)', (follow['id'],))
             return
+        suppressed = follow.get('suppressed_keys', ())
         for key, title, url, excerpt in evidence:
+            if key in suppressed:
+                continue
             db.execute("""INSERT OR IGNORE INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
                 SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS(
                     SELECT 1 FROM follow_evidence WHERE follow_id=? AND source_key=?)""",

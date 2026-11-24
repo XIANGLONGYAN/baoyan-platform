@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
+import FollowPanel from '../information-search/FollowPanel';
 import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
 import QQConnections from './QQConnections';
@@ -223,6 +224,7 @@ export default function MessagesPage() {
         </article>
       )}
       <WechatSearch />
+      <section id="source-follows"><FollowPanel discovery="" candidates={[]} initialOpen={window.location.hash === "#source-follows"}/></section>
       <QQConnections />
       <details className="information-import">
         <summary>微信转入与QQ订阅设置</summary>

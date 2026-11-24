@@ -1,3 +1,4 @@
+import { followStatus } from '../information-search/followStatus';
 import { LinkBookmark } from './Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -88,6 +89,15 @@ export default function WechatSearch() {
   });
   const items = search.data?.items ?? [];
   const visible = items.filter(item => item.bucket === bucket);
+  function followControls(f: FollowList['follows'][number]) {
+    return <>
+        {f.enabled ? '每24小时检查公开文章' : followStatus(f).label} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}
+        {f.error && <span> · 最近检查受阻（{f.error}）</span>}
+        <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!f.enabled})}>{followStatus(f).action}</button>
+        <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
+        {selectedId===f.id && <span role="status">已定位此关注</span>}
+    </>;
+  }
   return (
     <section className="wechat-search" aria-labelledby="wechat-search-title">
       <h2 id="wechat-search-title">我关注的公众号</h2>
@@ -95,6 +105,7 @@ export default function WechatSearch() {
       {feeds.data?.length === 0 && <p>还没有关注公众号。</p>}
       {feeds.data?.map(feed => <section key={feed.id} id={'wechat-follow-'+feed.id} tabIndex={-1}>
         <h3>{feed.label} · {feed.unread} 篇未读</h3>
+        {follows.data?.follows.filter(f=>f.id===feed.id).map(f=><div key={f.id}>{followControls(f)}</div>)}
         {feed.articles.map(article => <article className="wechat-result" key={article.id}>
           <a href={article.url} target="_blank" rel="noreferrer" onClick={() => {
             if (!article.is_read) articleAction.mutate({url:'/wechat-inbox/'+article.id+'/read', method:'POST'});
@@ -143,12 +154,8 @@ export default function WechatSearch() {
         <label>院校或保研主题<input maxLength={60} required value={topic} onChange={e=>setTopic(e.target.value)}/></label>
         <button disabled={update.isPending || !topic.trim()}>开启公开发现</button></form></details>
       <p>首次成功检查建立基线，后续新发现的文章进入个人收件箱。</p>
-      <details><summary>管理关注与公开发现</summary><ul>{follows.data?.follows.filter(f=>f.platform==='wechat').map(f=><li key={f.id} id={'wechat-setting-'+f.id} tabIndex={-1}>
-        <strong>{f.label}</strong> · {f.enabled ? '每24小时检查公开文章' : '已暂停'} · {f.last_checked ? '上次检查：'+new Date(f.last_checked*1000).toLocaleString() : '等待首次检查'}
-        {f.error && <span> · 最近检查受阻（{f.error}）</span>}
-        <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!f.enabled})}>{f.enabled?'暂停':'恢复'}</button>
-        <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
-        {selectedId===f.id && <span role="status">已定位此关注</span>}</li>)}</ul></details>
+      <details><summary>管理公开发现</summary><ul>{follows.data?.follows.filter(f=>f.platform==='wechat' && !feeds.data?.some(feed=>feed.id===f.id)).map(f=><li key={f.id} id={'wechat-setting-'+f.id} tabIndex={-1}>
+        <strong>{f.label}</strong> · {followControls(f)}</li>)}</ul></details>
       {follows.isError && <p role="alert">公众号列表读取失败。</p>}
       {update.isError && <p role="alert">{update.error instanceof ApiError && update.error.code==='FOLLOW_LIMIT_REACHED'?'已达到定时关注数量上限，可解除旧关注后再添加。':errorMessage(update.error)}</p>}
       <form className="information-filters" onSubmit={event => {

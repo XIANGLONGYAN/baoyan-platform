@@ -47,6 +47,7 @@ class Evidence(BaseModel):
 
 
 class Follow(BaseModel):
+    updates_available: bool
     id: str
     platform: Platform
     label: str
