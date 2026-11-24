@@ -277,7 +277,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
   function show() {
     dialog.current?.showModal();
     setOpen(true);
-    if (!qr.data?.expires_at || Date.now() >= qr.data.expires_at * 1000) qr.mutate(undefined);
+    if (!qr.isPending) qr.mutate(undefined);
   }
 
   return <>
@@ -288,12 +288,12 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     <button className="button button--secondary" type="button"
       disabled={disabled || qr.isPending}
       onClick={() => qr.mutate(lastQrId.current)}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
-    {qr.data?.image && remaining > 0 && <>
+    {qr.isSuccess && qr.data?.image && remaining > 0 && <>
       <img width={224} height={224} style={{ display: 'block', maxWidth: '100%', objectFit: 'contain' }}
         src={`data:image/png;base64,${qr.data.image}`} alt="使用小红书 App 扫描的登录二维码" />
       <p>如果小红书提示二维码已过期，可立即获取新二维码。</p>
     </>}
-    {qr.data?.image && remaining === 0 && <p>二维码已过期，可获取新二维码。</p>}
+    {qr.isSuccess && qr.data?.image && remaining === 0 && <p>二维码已过期，可获取新二维码。</p>}
     {qr.isError && <p role="alert">{errorMessage(qr.error)}</p>}
     {pollError && <p role="alert">{pollError}</p>}
     <form method="dialog"><button className="button button--secondary">关闭</button></form>

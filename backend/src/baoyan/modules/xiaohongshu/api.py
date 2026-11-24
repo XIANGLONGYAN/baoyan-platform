@@ -200,6 +200,7 @@ def create_router(
             if (recent_qr and recent_qr[0] == key and recent_qr[1].expires_at > time.time()
                     and recent_qr[1].qr_id != replace_qr):
                 return recent_qr[1]
+            recent_qr = None
             try:
                 async with asyncio.timeout(25):
                     async with owner_client(owner) as client:
@@ -208,7 +209,6 @@ def create_router(
                 raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
                     "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
             if image is None:
-                recent_qr = None
                 return LoginDemoQr()
             qr = LoginDemoQr(qr_id=secrets.token_hex(16), image=base64.b64encode(image).decode("ascii"), expires_at=int(time.time()) + 230)
             recent_qr = (key, qr)

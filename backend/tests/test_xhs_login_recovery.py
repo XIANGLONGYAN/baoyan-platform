@@ -83,6 +83,7 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
     client, store, _, _, directory, owner = web
     png = b"\x89PNG\r\n\x1a\nimage"
     calls = []
+    fail_issuance = False
     now = 10
     monkeypatch.setattr(api, "time", SimpleNamespace(time=lambda: now))
 
@@ -96,6 +97,8 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
         async def login_qr_image(self):
             calls.append(True)
             await asyncio.sleep(0.05)
+            if fail_issuance:
+                raise TimeoutError
             return png + bytes([len(calls)])
 
     monkeypatch.setattr(XiaohongshuClient, "from_env", Probe)
@@ -130,10 +133,15 @@ def test_login_qr_requires_isolated_endpoint_owner_and_login_failure(web, monkey
     assert replacement["image"] != response.json()["image"]
     assert client.post(second_path, headers=HEADERS, params=replace).json() == replacement
     assert calls == [True, True]
+    fail_issuance = True
+    assert client.post(path, headers=HEADERS, params={"replace_qr": replacement["qr_id"]}).status_code == 503
+    fail_issuance = False
+    reopened = client.post(path, headers=HEADERS).json()
+    assert reopened["image"] != replacement["image"] and len(calls) == 4
     now = 241
     refreshed = client.post(second_path, headers=HEADERS).json()
     assert refreshed != response.json() and refreshed["expires_at"] > now
-    assert client.post(path, headers=HEADERS).json() == refreshed and calls == [True, True, True]
+    assert client.post(path, headers=HEADERS).json() == refreshed and len(calls) == 5
 
 
 def test_restart_and_enqueue_failure_allow_one_successful_retry(tmp_path):

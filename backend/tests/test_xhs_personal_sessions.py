@@ -46,6 +46,8 @@ def get_feed_detail() -> str:
 def get_login_qrcode() -> CallToolResult:
     with open("qr-count", "a") as f:
         f.write("Q")
+    if Path("lose-qr-response").exists():
+        raise RuntimeError("synthetic lost QR response")
     data = base64.b64encode(b"\\x89PNG\\r\\n\\x1a\\n" + os.urandom(8)).decode()
     return CallToolResult(content=[ImageContent(type="image", mime_type="image/png", data=data)])
 app = server.streamable_http_app(stateless_http=True, json_response=True)
@@ -107,6 +109,13 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         assert updates[0] == updates[1] == client.post(url, headers=HEADERS).json()
         assert updates[0]["image"] != responses[0].json()["image"]
         assert (first / "qr-count").read_text() == "QQ"
+        lost_reply = first / "lose-qr-response"
+        lost_reply.touch()
+        assert client.post(url, headers=HEADERS, params={"replace_qr": updates[0]["qr_id"]}).status_code == 503
+        lost_reply.unlink()
+        reopened = client.post(url, headers=HEADERS).json()
+        assert reopened["image"] != updates[0]["image"]
+        assert (first / "qr-count").read_text() == "QQQQ"
         with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12345)) as other:
             other_id = signup(other, directory, "personal-second@example.com")["id"]
             assert other.post(url, headers=HEADERS).status_code == 404
@@ -157,7 +166,7 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         sock.unlink(missing_ok=True)
         service = start()
         assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
-        assert (first / "qr-count").read_text() == "QQ"
+        assert (first / "qr-count").read_text() == "QQQQ"
         assert not (state(other_id) / "cookies.json").exists()
         (first / "cookies.json").unlink()
         failure = first / "search-error"

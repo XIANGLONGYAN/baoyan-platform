@@ -31,6 +31,8 @@ class Instance:
         async with self.qr_lock:
             if self.qr.get("expires_at", 0) > time.time() and self.qr["qr_id"] != replace_qr:
                 return self.qr
+            # Issuing a replacement can invalidate the previous challenge even if the reply is lost.
+            self.qr = {}
             async with asyncio.timeout(25):
                 async with XiaohongshuClient(f"http://127.0.0.1:{self.port}/mcp", token=self.token) as client:
                     image = await client.login_qr_image()
