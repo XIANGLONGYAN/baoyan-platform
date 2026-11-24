@@ -1,5 +1,6 @@
 """Exercise source invitations in the production UI with two authenticated accounts."""
 import asyncio
+import gc
 import json
 import os
 import socket
@@ -212,6 +213,9 @@ def main():
             finally:
                 server.should_exit=True
                 worker.join(timeout=10)
+                assert not worker.is_alive()
+                # Release reference cycles holding SQLite handles before Windows removes the fixture.
+                gc.collect()
 
 
 if __name__ == "__main__":
