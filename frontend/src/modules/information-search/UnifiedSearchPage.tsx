@@ -69,7 +69,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
   const validScope = !scoped || (discovery && params.getAll('discovery').length === 1 &&
     selected.length > 0 && selected.length <= 3 && new Set(selected).size === selected.length &&
     indices.every(value => /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value))));
-  const [query, setQuery] = useState(scoped ? '查找近期招生信息和学生亲历评价' : (params.get('q') || '').slice(0, 1000));
+  const [query, setQuery] = useState(scoped ? '查找近期招生信息和学生亲历评价' : '');
   const [source, setSource] = useState<keyof typeof platform | ''>('');
   const report = useQuery({ queryKey: ['unified-search-scope', discovery], queryFn: () => getReport(discovery),
     enabled: Boolean(scoped && validScope), retry: false });
@@ -131,8 +131,8 @@ function SearchForm({ params }: { params: URLSearchParams }) {
     (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
   return <section className="information-page">
     <header className="information-header"><div>
-      <h1>资料搜索</h1><p>查找学校和学院官网、公众号文章、小红书经验和你已收到的 QQ 群通知。需要知乎线索时，可指定知乎。</p>
-    </div><nav className="information-actions" aria-label="专项工具"><Link to="/research">小红书调研</Link><Link to="/notices">官方公告</Link><Link to="/reading">图文读取</Link></nav></header>
+      <h1>跨来源检索</h1><p>查找学校和学院官网、公众号文章、小红书经验和你已收到的 QQ 群通知。需要知乎线索时，可指定知乎。</p>
+    </div></header>
     {scoped && <section className="information-summary" aria-label="导师检索范围">
       <h2>本次检索的导师</h2>
       {ready ? <ul>{candidates.map((c, i) => c && <li key={selected[i]}>{c.name} · {c.school} · {c.department}</li>)}</ul>
@@ -156,7 +156,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
           {(Object.keys(platform) as (keyof typeof platform)[]).map(key => <option key={key} value={key}>{platform[key]}</option>)}
         </select>
       </label>
-      <button className="button button--primary" disabled={!ready || !query.trim() || search.isPending}>搜索资料</button>
+      <button className="button button--primary" disabled={!ready || !query.trim() || search.isPending}>开始跨来源检索</button>
     </form>
     {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
     {!!progress.length && <div aria-live="polite"><p>已结束 {progress.filter(row=>row.status!=='搜索中').length}/{progress.length} 个来源</p>

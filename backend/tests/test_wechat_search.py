@@ -136,34 +136,6 @@ var alias = "{alias}";</script></head>'''
     assert wechat.article_identity(BeautifulSoup(head + profile + body, 'html.parser'), url.replace('issuer000', 'issuer001')) == ('', '', '')
 
 
-def test_wrong_publishers_do_not_exhaust_budget_or_pause_follow(monkeypatch):
-    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
-    prefix = 'https://mp.weixin.qq.com/s?__biz='
-    wrong = [dict(url=f'{prefix}wrong000&mid={mid}&idx=1', title='other') for mid in range(6)]
-    target = dict(url=f'{prefix}target001&mid=99&idx=1', title='target')
-    rows = wrong.copy()
-
-    async def search(self, query):
-        return rows
-
-    async def read(hit):
-        assert hit.url == target['url']
-        hit.read_status = 'verification_required'
-        return '', ''
-
-    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
-    monkeypatch.setattr(wechat_search, 'read_hit', read)
-    with pytest.raises(WebError) as error:
-        asyncio.run(wechat_search.search_wechat('test', publisher_id='target001'))
-    assert error.value.code == 'FOLLOW_TEMPORARILY_UNAVAILABLE'
-    rows.append(target)
-    result = asyncio.run(wechat_search.search_wechat('test', publisher_id='target001'))
-    assert [(hit.url, hit.bucket, hit.read_status) for hit in result.items] == [
-        (target['url'], 'unverified', 'verification_required')]
-    rows.clear()
-    assert asyncio.run(wechat_search.search_wechat('test', publisher_id='target001')).items == []
-
-
 def test_native_body_metadata_and_large_valid_response():
     markup = b'''<html><head></head><body>
     <h1 id="activity-name">Title</h1><a id="js_name">Publisher</a>
@@ -180,3 +152,21 @@ def test_native_body_metadata_and_large_valid_response():
     assert result['article_key'] == ('REAL_BIZ_01', '123', '2')
     with pytest.raises(ValueError, match='TOO_LARGE'):
         wechat.parse_article(b' ' * (6 * 1024 * 1024 + 1), url)
+
+
+def test_public_search_deduplicates_two_links_after_reading_same_article(monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    short = 'https://mp.weixin.qq.com/s/shortAlias'
+    full = 'https://mp.weixin.qq.com/s?__biz=REAL_BIZ_01&mid=123&idx=2'
+
+    async def search(self, query):
+        return [dict(url=short, title='search'), dict(url=full, title='other result')]
+
+    async def read(hit):
+        hit._article_key = ('REAL_BIZ_01', '123', '2')
+        hit.read_status = 'readable'
+        return 'REAL_BIZ_01', ''
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat_search, 'read_hit', read)
+    assert [hit.url for hit in asyncio.run(wechat_search.search_wechat('test')).items] == [short]

@@ -9,7 +9,6 @@ import {
 import {
   navigationGroups,
   navigationPath,
-  sectionFor,
   currentFeature,
 } from "../src/app/navigation.ts";
 import type { Data, Project } from "../src/modules/applications/api.ts";
@@ -82,13 +81,13 @@ test("eight sidebar entries retain access to merged sections and video title", (
     ["/application-profile", "/profile"],
     ["/resume-review", "/materials"],
     ["/mentor-matching", "/mentor-discovery"],
-    ["/notices", "/research/unified"],
-    ["/reading", "/research/unified"],
-    ["/research/example", "/research/unified"],
+    ["/notices", "/research"],
+    ["/reading", "/research"],
+    ["/research/example", "/research"],
     ["/calendar", "/applications"],
     ["/mentor-intents", "/mentor-discovery"],
-    ["/research/library", "/research/unified"],
-    ["/research/messages", "/research/unified"],
+    ["/research/library", "/research"],
+    ["/research/messages", "/research"],
   ]) {
     assert.equal(navigationPath(child), parent);
   }
@@ -97,11 +96,8 @@ test("eight sidebar entries retain access to merged sections and video title", (
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
-  assert.deepEqual(sectionFor("/research/unified")?.map(({ path }) => path), [
-    "/research/unified", "/research/library", "/research/messages", "/research", "/notices", "/reading",
-  ]);
   assert.equal(currentFeature("/research/library")?.title, "收藏与笔记");
-  assert.equal(currentFeature("/research/messages")?.title, "关注动态");
+  assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
   assert.equal(currentFeature("/research/example")?.title, "信息搜集");
 });

@@ -25,8 +25,6 @@ import {
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
 
-const SourceAccounts = lazy(() => import('../modules/source-accounts/SourceAccounts'));
-const SourceReturn = lazy(() => import('../modules/source-accounts/SourceReturn'));
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
 const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
@@ -171,7 +169,6 @@ function Workbench() {
             <span>{pageTitle}</span>
           </div>
           <div className="topbar-actions">
-            <Link to="/research/accounts" className="text-link">账号连接</Link>
             {!!followingNews.data?.unread && <Link to="/notices" className="text-link" aria-label={`关注通知，${followingNews.data.unread}条未读`}>新通知 {followingNews.data.unread}</Link>}
             <button
               className="pet-toggle"
@@ -240,7 +237,6 @@ function Workbench() {
               />
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
-              <Route path="/research/accounts" element={<SourceAccounts />} />
               <Route path="/research/messages" element={<MessagesPage />} />
               <Route path="/research/unified" element={<UnifiedSearchPage />} />
               <Route path="/research/library" element={<LibraryPage />} />
@@ -319,7 +315,6 @@ export default function App() {
       }
     >
       <Routes>
-        <Route path="/connect-source/:provider" element={<SourceReturn />} />
         {[
           "login",
           "register",

@@ -4,7 +4,6 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import qq_subscriptions as subs
 from .bindings import active_group_ids, initialize
 
 
@@ -54,14 +53,12 @@ def subscribe(owner, source, keywords, *, path=None, pause_new=False):
                              (owner, source, json.dumps(words))).rowcount
         if created and pause_new and source.startswith("qq:"):
             db.execute("INSERT OR IGNORE INTO paused_subscriptions VALUES (?, ?)", (owner, source))
-        if source.startswith('qq:'):
-            db.execute('DELETE FROM qq_rules WHERE owner=? AND group_id=?', (owner, source[3:]))
         if not created:
             db.execute("UPDATE subscriptions SET keywords=? WHERE owner=? AND source=?",
                        (json.dumps(words), owner, source))
 
 
-def deliver(source, event, content, owner=None, *, path=None, ordinary=False):
+def deliver(source, event, content, owner=None, *, path=None):
     if source == "wechat" and not owner:
         raise ValueError("微信导入需要绑定用户")
     delivered = 0
@@ -71,20 +68,9 @@ def deliver(source, event, content, owner=None, *, path=None, ordinary=False):
             LEFT JOIN paused_subscriptions p ON p.owner=s.owner AND p.source=s.source
             WHERE s.source=? AND (? IS NULL OR s.owner=?) AND p.owner IS NULL""", (source, owner, owner))
         for row in rows:
-            if source not in allowed(row["owner"], db=db):
-                continue
-            rule = subs.rule_for(db, row['owner'], source[3:]) if source.startswith('qq:') else None
-            if rule:
-                matched = subs.matches(rule, content)
-            else:
-                matched = all(word in content.casefold() for word in json.loads(row['keywords']))
-            if matched:
-                inserted = db.execute("""INSERT OR IGNORE INTO alerts(owner, source, event, content)
-                    VALUES (?, ?, ?, ?)""", (row["owner"], source, event, content))
-                delivered += inserted.rowcount
-                if inserted.rowcount and ordinary and source.startswith('qq:') and subs.full_enabled(source[3:]):
-                    db.execute('INSERT OR REPLACE INTO qq_full_receipts VALUES(?,?,unixepoch())', (row['owner'], source[3:]))
-                if rule and inserted.rowcount:
-                    targets = [word for word in rule['targets'] if word.casefold() in content.casefold()]
-                    db.execute('INSERT INTO qq_alert_matches VALUES (?,?)', (inserted.lastrowid, '、'.join(targets)))
+            if source in allowed(row["owner"], db=db) and all(
+                word in content.casefold() for word in json.loads(row["keywords"])
+            ):
+                delivered += db.execute("""INSERT OR IGNORE INTO alerts(owner, source, event, content)
+                    VALUES (?, ?, ?, ?)""", (row["owner"], source, event, content)).rowcount
     return delivered

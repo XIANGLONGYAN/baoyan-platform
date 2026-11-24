@@ -104,23 +104,18 @@ async def read_hit(hit):
     return data['publisher_id'], data['publisher_alias']
 
 
-async def search_wechat(query, *, campus_alias=None, publisher_id=None):
+async def search_wechat(query, *, campus_alias=None):
     selected = selected_ids()
     campus_accounts = university_accounts()
     settings = NativeSettings.from_env()
     search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
     rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
-    rejected_identity = False
-    targeted = campus_alias is not None or publisher_id is not None
     for row in rows:
         url = candidate_url(row['url'])
         if not url:
             continue
         key = article_key(url)
-        if publisher_id and isinstance(key, tuple) and key[0] != publisher_id:
-            rejected_identity = True
-            continue
         hits.setdefault(key, WeChatHit(title=row['title'], url=url))
         if len(hits) == 6:
             break
@@ -141,15 +136,13 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None):
                 hit.bucket = 'selected'
             if publisher and hit.bucket != 'unverified' and not hit.follow_account:
                 hit.follow_account = 'biz:' + publisher
-        if targeted and hit.read_status == 'readable' and (
-            (campus_alias is not None and alias != campus_alias)
-            or (publisher_id is not None and publisher != publisher_id)
-            or hit.bucket == 'unverified'
-        ):
-            rejected_identity = True
+        if campus_alias is not None and hit.read_status == 'readable' and alias != campus_alias:
             continue
         checked.append(hit)
-    if not checked and rejected_identity:
-        # An explicitly targeted follow retries when every candidate fails identity checks.
-        raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
-    return WeChatResults(items=checked)
+    unique = {}
+    for hit in checked:
+        key = hit.source_key()
+        previous = unique.get(key)
+        if previous is None or (previous.read_status != 'readable' and hit.read_status == 'readable'):
+            unique[key] = hit
+    return WeChatResults(items=list(unique.values()))

@@ -55,15 +55,4 @@
 
 上线验收使用获准群，分别观察腾讯挑战、真实管理员绑定、本人测试时间、群 @ 通知入箱、匿名或其他账号隔离和退群撤销。合成回调专项与真实腾讯沙箱验收分别记录。 [群 @ 回调](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html) · [加群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_add_robot.html) · [离群事件](https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_del_robot.html) · [成员详情权限](https://bot.q.qq.com/wiki/develop/api-v2/autogen/api/v2_groups_group_openid_members_member_openid.get.html)
 
-### 工作台账号连接
-
-从顶栏「账号连接」打开私人身份绑定页。QQ 互联网站应用使用 BAOYAN_QQ_CONNECT_APP_ID 和 BAOYAN_QQ_CONNECT_APP_SECRET；微信开放平台网站应用使用 BAOYAN_WECHAT_OPEN_APP_ID 和 BAOYAN_WECHAT_OPEN_APP_SECRET。管理员需为各自网站应用登记 HTTPS 的 ACCOUNT_PUBLIC_ORIGIN，并核准对应回调路径 /connect-source/qq 或 /connect-source/wechat。机器人资料卡与网站应用分别配置。
-
-用户在平台官方窗口确认后，工作台用一次性 state 核对发起人、平台和应用，通过服务端交换验证平台身份。数据库保留应用范围内的身份摘要和工作台账号关联。未配置网站凭据时展示待配置。新添群需要相应群授权；个人微信网站授权仅验证身份，公众号文章来自已接入的公开来源。[QQ 互联授权码说明](https://wiki.connect.qq.com/使用authorization_code获取access_token/) · [微信网站应用登录指南](https://developers.weixin.qq.com/doc/oplatform/Website_App/WeChat_Login/Wechat_Login.html)
-## 按群号申请与个人规则
-
-在消息页选择「＋ 添加群聊」。输入的普通群号先保存为本人申请。运营方核实普通群号、群名和应用的群 OpenID 后，将映射写入私有配置 BAOYAN_QQ_VERIFIED_GROUP_NUMBERS（普通群号到 OpenID 的 JSON 对象），OpenID 也须已在 BAOYAN_QQ_PILOT_GROUPS 的名单内。对应群主或管理员在该群 @ 机器人，发送工作台生成的 10 分钟一次性指令完成授权。普通群号、机器人资料卡扫码、测试指令、群名都不能单独授予收件权限。回调缺少管理员角色时，界面提示核查平台权限。
-
-解绑按已授权的群 OpenID 生效。即使群号映射配置损坏，用户仍可解绑，停止收件并撤销历史消息访问；解绑前签发的指令不能重新授权该群。机器人退群也会使此前签发的接入指令对该群失效，即使当时群号映射无法读取。重新入群后用新指令接入，其他群的指令继续有效。升级前签发且尚未使用的接入指令需要重新生成，已建立的授权继续有效。
-
-新申请确认后启用默认规则；已有关键词订阅保留原词与暂停状态。可按群自定义任一关注词、排除词和优先院校。对命中优先院校的未读提醒优先展示；提问及未匹配消息不进入个人收件箱。添加第二群不改变首群的设置。普通消息接收范围需要运营方在平台和该群配置权限；每个工作台账号实际收到匹配规则的经签名、无 @ 的群通知后才显示验证完成。离群、解绑会清除相应验证。真实联调需平台与获准群提供测试消息。[腾讯 QQ 机器人文档](https://bot.q.qq.com/wiki/develop/api-v2/)
+一次性检索以公开原文的发布者元数据核对来源。使用平台正文外的账号、消息编号、篇序核对同一原文，有完整一致身份时合并不同的原文链接。验证受阻的候选保留已发现的原链和待核状态。一次检索不会建立公众号关注或写入推送收件箱。
