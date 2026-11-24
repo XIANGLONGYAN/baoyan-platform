@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [diagnostics, restart-services]
+        options: [diagnostics, restart-services, repair-runtime-permissions]
 
 permissions:
   contents: read
@@ -71,8 +71,12 @@ jobs:
         run: |
           test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'id -un; findmnt -T /srv/yanluai; findmnt -T /var/lib/yanluai; readlink -f /srv/yanluai/current; systemctl show yanluai-web yanluai-worker yanluai-mentor caddy --property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus; journalctl -u yanluai-web -u yanluai-worker -u yanluai-mentor --since "2026-11-24 09:45:00 UTC" --no-pager -n 100 | grep -E "Traceback|Error|error|failed|Failed|File |ModuleNotFound|Permission|Start request|status=|Exception|No such|Cannot|cannot|unable" | sed -E "s/((key|token|secret|password)[=:])[[:graph:]]+/\1[redacted]/Ig"'
+      - name: Repair readability of the current application runtime
+        if: inputs.operation == 'repair-runtime-permissions'
+        run: |
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'set -eu; current=$(readlink -f /srv/yanluai/current); case "$current" in /srv/yanluai/releases/*) ;; *) exit 1;; esac; findmnt -T "$current"; namei -l "$current/backend/.venv/lib/python3.12/site-packages/fastapi/__init__.py"; stat -c "%a %U %i %h %n" "$current/backend/.venv/lib/python3.12/site-packages/fastapi/__init__.py" "$current/backend/.venv/lib/python3.12/site-packages/pydantic/__init__.py"; chmod -R a+rX "$current/backend/.venv"; runuser -u yanluai -- "$current/backend/.venv/bin/python" -B -c "import fastapi, pydantic, baoyan.web; print(\"service-user imports passed\")"'
       - name: Reset failed services and restart the current release
-        if: inputs.operation == 'restart-services'
+        if: inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'systemctl reset-failed yanluai-web yanluai-worker yanluai-mentor && systemctl restart yanluai-mentor yanluai-web yanluai-worker && systemctl is-active yanluai-web yanluai-worker yanluai-mentor caddy && curl -fsS -H "Host: yanluai.cn" http://127.0.0.1:18080/health'
       - name: Check public health
