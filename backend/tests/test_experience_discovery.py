@@ -75,7 +75,7 @@ def test_discovery_preferences_feedback_mixed_and_folder_scope(tmp_path, monkeyp
         assert find()[0]["id"] == background_id
         assert any(entry[0] == "xiaohongshu" and "申请背景" in entry[-1] for entry in calls)
 
-        library.capture("first", link_data(LinkInput(url=BACKGROUND + "?utm_source=stored", title="申请背景")), folder=folder)
+        library.capture("first", link_data(LinkInput(url=BACKGROUND.replace("www.xiaohongshu.com/explore/", "www.xiaohongshu.com/discovery/item/") + "?utm_source=stored", title="申请背景")), folder=folder)
         assert [item["url"] for item in find(folder_id=folder)] == [INTERVIEW]
         assert send("POST", "/experience-recommendations", "other", json={"folder_id": folder}).status_code == 404
         assert find("other", query="示例大学夏令营面经")

@@ -248,7 +248,8 @@ async def run_source(call):
 
 
 async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
-                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False) -> SearchBlock:
+                      platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False,
+                      include_source=None, result_limit=MAX_SOURCES) -> SearchBlock:
     from .qq import search_qq
 
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
@@ -294,7 +295,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             unavailable_reasons[platform] = reason
         for record in records[:MAX_SOURCES]:
             url = record['url']
-            if not source_url(platform, url):
+            if not source_url(platform, url) or (include_source is not None and not include_source(platform, url)):
                 continue
             title = str(record['title'] or '')[:500]
             excerpt = str(record.get('excerpt') or '')[:260]
@@ -347,7 +348,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
         for groups in (evidence_by_platform, candidates_by_platform)
         for row in zip_longest(*groups)
         for source in row if source is not None
-    ][:MAX_SOURCES]
+    ][:result_limit]
     points = []
     for topic, terms in requested_topics.items():
         for source in sources:
