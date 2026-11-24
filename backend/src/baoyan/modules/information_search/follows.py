@@ -41,32 +41,28 @@ class Store:
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
-            db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox(
-                id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
-                label TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,excerpt TEXT NOT NULL,
-                found INTEGER NOT NULL,is_read INTEGER NOT NULL DEFAULT 0,UNIQUE(owner,source_key))""")
             # Earlier stores tracked evidence but never recorded an explicit delivery baseline.
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_baselines(
-                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
+                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, verified_key TEXT NOT NULL)""")
+            if 'verified_key' not in {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}:
+                db.execute('BEGIN IMMEDIATE')
+                if 'verified_key' not in {r['name'] for r in db.execute('PRAGMA table_info(wechat_baselines)')}:
+                    # A legacy marker could come from an empty search; historical seed evidence cannot disambiguate it.
+                    db.execute("""UPDATE follows SET due=COALESCE(due,?),lease_token=NULL,lease_until=NULL
+                        WHERE enabled AND id IN (SELECT follow_id FROM wechat_baselines)""", (int(time.time()),))
+                    db.execute('DELETE FROM wechat_baselines')
+                    db.execute("ALTER TABLE wechat_baselines ADD COLUMN verified_key TEXT")
+                db.commit()
             yield db
-
-    def inbox(self, owner, unread):
-        with self.database() as db:
-            return [dict(row) for row in db.execute("""SELECT id,label,title,url,excerpt,found,is_read
-                FROM wechat_inbox WHERE owner=? AND (?=0 OR is_read=0) ORDER BY found DESC,id DESC LIMIT 50""",
-                (owner, unread))]
-
-    def read(self, owner, identifier):
-        with self.database() as db:
-            return bool(db.execute('UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND id=?',
-                                   (owner, identifier)).rowcount)
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute("""SELECT id,platform,label,enabled,due,last_checked,error
-                FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
+            follows = db.execute("""SELECT id,platform,label,enabled,
+                CASE WHEN b.follow_id IS NULL THEN due END AS due,last_checked,error,
+                b.follow_id IS NOT NULL AS baseline_ready
+                FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, updates_available=True, evidence=[dict(item) for item in db.execute(
+                dict(row, updates_available=not row['baseline_ready'], evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
@@ -94,13 +90,14 @@ class Store:
     def toggle(self, owner, identifier, enabled):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            found = db.execute('SELECT enabled FROM follows WHERE owner=? AND id=?', (owner, identifier)).fetchone()
+            found = db.execute('''SELECT enabled, EXISTS(SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) AS ready
+                                  FROM follows WHERE owner=? AND id=?''', (owner, identifier)).fetchone()
             if not found:
                 return False
             if bool(found['enabled']) != enabled:
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                     error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
-                           (enabled, int(time.time()) if enabled else None, enabled, owner, identifier))
+                           (enabled, int(time.time()) if enabled and not found['ready'] else None, enabled, owner, identifier))
             return True
 
     def remove(self, owner, identifier):
@@ -111,6 +108,7 @@ class Store:
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute("""SELECT * FROM follows WHERE enabled=1 AND due<=?
+                AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
             if row is None:
                 return None
@@ -132,9 +130,14 @@ class Store:
     def finish(self, follow, evidence, error, *, now, pause=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
+            is_wechat = follow['platform'] == 'wechat'
+            if is_wechat and not error and not evidence:
+                error = 'FOLLOW_NO_VERIFIED_ARTICLES'
+            completed = is_wechat and bool(evidence) and not error
             changed = db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
-                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?""",
-                                 (not pause, None if pause else now + INTERVAL_SECONDS, now,
+                last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=?
+                AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)""",
+                                 (not pause, None if pause or completed else now + INTERVAL_SECONDS, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return
@@ -144,31 +147,15 @@ class Store:
                     if key.startswith('[') and path.startswith('/s/'):
                         # Older runners used only the share path, even with a query string.
                         old = json.dumps(path)
-                        for table, scope, value in (
-                            ('follow_evidence', 'follow_id', follow['id']),
-                            ('wechat_inbox', 'owner', follow['owner']),
-                        ):
-                            db.execute(f'UPDATE OR IGNORE {table} SET source_key=? WHERE {scope}=? AND source_key=?',
-                                       (key, value, old))
-                            # A previous run may already have stored both keys.
-                            db.execute(f'DELETE FROM {table} WHERE {scope}=? AND source_key=?', (value, old))
-                self._deliver_wechat(db, follow, evidence, error, now)
+                        db.execute('UPDATE OR IGNORE follow_evidence SET source_key=? WHERE follow_id=? AND source_key=?',
+                                   (key, follow['id'], old))
+                        db.execute('DELETE FROM follow_evidence WHERE follow_id=? AND source_key=?', (follow['id'], old))
+                if completed:
+                    db.execute('INSERT INTO wechat_baselines(follow_id,verified_key) VALUES (?,?)',
+                               (follow['id'], evidence[0][0]))
             db.executemany("""INSERT OR IGNORE INTO follow_evidence
                 (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",
                 [(follow['id'], key, title, url, excerpt, now) for key, title, url, excerpt in evidence])
-
-    def _deliver_wechat(self, db, follow, evidence, error, now):
-        ready = db.execute('SELECT 1 FROM wechat_baselines WHERE follow_id=?',
-                           (follow['id'],)).fetchone()
-        if not ready:
-            if not error:
-                db.execute('INSERT INTO wechat_baselines VALUES (?)', (follow['id'],))
-            return
-        for key, title, url, excerpt in evidence:
-            db.execute("""INSERT OR IGNORE INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
-                SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS(
-                    SELECT 1 FROM follow_evidence WHERE follow_id=? AND source_key=?)""",
-                (follow['owner'], key, follow['label'], title, url, excerpt, now, follow['id'], key))
 
     def defer_busy(self, follow, *, now):
         with self.database() as db:

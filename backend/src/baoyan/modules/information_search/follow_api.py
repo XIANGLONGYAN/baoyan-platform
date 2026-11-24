@@ -45,6 +45,7 @@ class Evidence(BaseModel):
 
 
 class Follow(BaseModel):
+    baseline_ready: bool
     updates_available: bool
     id: str
     platform: Platform
@@ -54,12 +55,6 @@ class Follow(BaseModel):
     last_checked: int | None
     error: str | None
     evidence: list[Evidence]
-
-
-class WechatInboxItem(Evidence):
-    id: int
-    label: str
-    is_read: bool
 
 
 class ArticleInput(BaseModel):
@@ -94,15 +89,6 @@ def create_router(store, discoveries, owner_dependency):
                          if alias in UNIVERSITY_WECHAT_IDS],
             'follows': store.list(owner),
         }
-
-    @router.get('/wechat-inbox', response_model=list[WechatInboxItem])
-    def inbox(unread: bool = False, owner: str = Depends(owner_dependency)):
-        return store.inbox(owner, unread)
-
-    @router.post('/wechat-inbox/{identifier}/read', status_code=204)
-    def read(identifier: int, owner: str = Depends(owner_dependency)):
-        if not store.read(owner, identifier):
-            raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
 
     @router.post('/wechat-article-follows', response_model=Created)
     def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):

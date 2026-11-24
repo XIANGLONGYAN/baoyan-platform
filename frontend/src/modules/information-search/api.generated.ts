@@ -173,40 +173,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/web-api/information-search/wechat-inbox": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Inbox */
-        get: operations["inbox_web_api_information_search_wechat_inbox_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/web-api/information-search/wechat-inbox/{identifier}/read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Read */
-        post: operations["read_web_api_information_search_wechat_inbox__identifier__read_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/web-api/information-search/wechat-source-invitations/{identifier}/confirm": {
         parameters: {
             query?: never;
@@ -356,6 +322,8 @@ export interface components {
         };
         /** Follow */
         Follow: {
+            /** Baseline Ready */
+            baseline_ready: boolean;
             /** Due */
             due: number | null;
             /** Enabled */
@@ -526,23 +494,6 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
-        };
-        /** WechatInboxItem */
-        WechatInboxItem: {
-            /** Excerpt */
-            excerpt: string;
-            /** Found */
-            found: number;
-            /** Id */
-            id: number;
-            /** Is Read */
-            is_read: boolean;
-            /** Label */
-            label: string;
-            /** Title */
-            title: string;
-            /** Url */
-            url: string;
         };
         /** WechatInvitation */
         WechatInvitation: {
@@ -964,66 +915,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Created"];
                 };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    inbox_web_api_information_search_wechat_inbox_get: {
-        parameters: {
-            query?: {
-                unread?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WechatInboxItem"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    read_web_api_information_search_wechat_inbox__identifier__read_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                identifier: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
             /** @description Validation Error */
             422: {

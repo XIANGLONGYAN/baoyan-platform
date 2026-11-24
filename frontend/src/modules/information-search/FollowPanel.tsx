@@ -13,6 +13,7 @@ type Candidate = { name: string; school: string; department: string; index: numb
 const path = '/information-search/follows';
 const key = ['unified-search-follows'];
 const reasons: Record<string, string> = {
+  FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
   VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
   LOGIN_REQUIRED: '小红书采集账号需要登录。',
   UPSTREAM_RATE_LIMITED: '平台限制访问频率。',
@@ -55,7 +56,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
   const error = add.error || toggle.error || remove.error;
   return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
     <summary>定时关注与近期来源</summary>
-    <p>支持持续更新的来源可手动启用，启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    <p>启用公众号关注后，系统核验首次可读文章。导师来源启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
@@ -86,7 +87,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
       {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
       {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : followStatus(follow).label}</p>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {followStatus(follow).label}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
         {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}

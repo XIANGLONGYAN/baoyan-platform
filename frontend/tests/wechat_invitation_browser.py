@@ -173,8 +173,15 @@ def verify(browser, width, origin, primary, other, gate, store):
         store.finish(claim, [], None, now=due)
         follow.get_by_role("button", name="暂停", exact=True).click()
         expect(row).to_contain_text("已暂停")
-        expect(row.get_by_role("button", name="恢复", exact=True)).to_be_visible()
-        expect(follow.get_by_role("button", name="恢复", exact=True)).to_be_visible()
+        follow.get_by_role("button", name="恢复", exact=True).click()
+        resumed, = subscriptions(primary)[1]
+        claim = store.claim(now=resumed["due"])
+        store.finish(claim, [('fixture-key', TITLE, 'https://mp.weixin.qq.com/s/invitefixture', '夏令营')], None, now=resumed["due"])
+        page.reload()
+        expect(row).to_contain_text("首次核验已完成")
+        expect(follow).to_contain_text("首次核验已完成")
+        expect(follow.get_by_role("button", name="恢复", exact=True)).to_have_count(0)
+        assert store.claim(now=2**32) is None
         page.once("dialog", lambda dialog: dialog.accept())
         follow.get_by_role("button", name="移除").click()
         expect(follow.get_by_role("heading", name=PUBLISHER)).to_have_count(0)

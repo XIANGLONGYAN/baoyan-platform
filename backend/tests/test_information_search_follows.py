@@ -71,15 +71,16 @@ def test_due_watch_recovers_and_stale_claim_cannot_publish(tmp_path, monkeypatch
     assert store.list('alice')[0]['evidence'] == []
     restarted.finish(recovered, evidence, None, now=502)
     assert restarted.claim(now=503) is None
-    due = 502 + INTERVAL_SECONDS
-    assert restarted.list('alice')[0]['due'] == due
-    latest = restarted.claim(now=due)
-    restarted.finish(latest, evidence, None, now=due)
-    assert len(store.list('alice')[0]['evidence']) == 1
-    latest = restarted.claim(now=due + INTERVAL_SECONDS)
-    store.toggle('alice', identifier, False)
-    store.finish(latest, [('other', *evidence[0][1:])], None, now=due + INTERVAL_SECONDS)
-    assert len(store.list('alice')[0]['evidence']) == 1
+    assert restarted.list('alice')[0]['due'] is None
+    assert restarted.list('alice')[0]['baseline_ready']
+    restarted.toggle('alice', identifier, False)
+    restarted.toggle('alice', identifier, True)
+    # A stale worker cannot publish even if an old lease was manually left in storage.
+    with restarted.database() as db:
+        db.execute("UPDATE follows SET due=1,lease_token=?,lease_until=1 WHERE id=?", (original['lease_token'], identifier))
+    restarted.finish(original, [('other', *evidence[0][1:])], None, now=100000)
+    assert restarted.claim(now=100000) is None
+    assert [e['title'] for e in restarted.list('alice')[0]['evidence']] == ['示例']
 
 
 def test_busy_follow_defers_without_claiming_a_completed_check(tmp_path, monkeypatch):
@@ -225,29 +226,6 @@ def test_follow_shares_capacity_with_already_queued_user_searches(tmp_path, monk
     assert follow['due'] == 100 + BUSY_RETRY_SECONDS
     assert follow['last_checked'] is None and follow['evidence'] == []
 
-def test_wechat_discovery_inbox_baseline_dedup_isolation_and_paused_lease(tmp_path, monkeypatch):
-    store = Store(tmp_path/'follows.db')
-    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 50)
-    def item(key):
-        return (key, key, 'https://mp.weixin.qq.com/s/'+key, '推免报名')
-    targets = [store.add('alice','wechat',target,target,{'topic':target},enabled=True)
-               for target in ('同济大学','化学学院')]
-    assert store.add('alice','wechat','同济大学','同济大学',{},enabled=True) == targets[0]
-    for i in range(2):
-        store.finish(store.claim(now=50), [item('old')], None, now=50)
-    assert store.inbox('alice',False) == []
-    now = 50 + INTERVAL_SECONDS
-    for i in range(2):
-        store.finish(store.claim(now=now), [item('old'),item('new')], None, now=now)
-    saved, = store.inbox('alice',True)
-    assert saved['title'] == 'new' and not store.inbox('bob',False)
-    assert not store.read('bob',saved['id']) and store.read('alice',saved['id'])
-    assert not store.inbox('alice',True)
-    claim = store.claim(now=now+INTERVAL_SECONDS)
-    store.toggle('alice',claim['id'],False)
-    store.finish(claim, [item('stale')], None, now=now+INTERVAL_SECONDS)
-    assert [row['title'] for row in store.inbox('alice',False)] == ['new']
-
 def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp_path, monkeypatch):
     app = FastAPI()
     app.include_router(create_router(Store(tmp_path/'f.db'), None, lambda: 'owner'))
@@ -267,29 +245,26 @@ def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp
         article['publisher_id'] = 'unknown01'
         assert client.post('/wechat-article-follows',json=body).status_code == 422
 
-@pytest.mark.parametrize('legacy_error', [None, 'FOLLOW_TEMPORARILY_UNAVAILABLE'])
-def test_old_follow_first_post_upgrade_delivery(tmp_path,monkeypatch,legacy_error):
-    store=Store(tmp_path/'old.db')
-    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:1)
-    store.add('alice','wechat','tju_yz','TJU',{'account':'tju_yz'},enabled=True)
-    old=('old','原有','https://mp.weixin.qq.com/s/old','夏令营')
-    added=('new','新增','https://mp.weixin.qq.com/s/new','推免')
-    store.finish(store.claim(now=1),[old],legacy_error,now=1)
-    if legacy_error:
-        store.toggle('alice', store.list('alice')[0]['id'], False)
-        store.toggle('alice', store.list('alice')[0]['id'], True)
-    with sqlite3.connect(store.path) as db:
+def test_legacy_empty_marker_with_seed_does_not_prove_first_verified_baseline(tmp_path, monkeypatch):
+    store = Store(tmp_path/'old.db')
+    old = ('seed', '原有种子', 'https://mp.weixin.qq.com/s/seed', '')
+    added = ('verified', '实际召回', 'https://mp.weixin.qq.com/s/verified', '')
+    ident = store.add('alice','wechat','acct','目标',{},enabled=True,seed=old)
+    with store.database() as db:
         db.execute('DROP TABLE wechat_baselines')
-        db.execute('DROP TABLE wechat_inbox')
-    reopened=Store(store.path)
-    now=1+INTERVAL_SECONDS
-    assert [e['title'] for e in reopened.list('alice')[0]['evidence']] == ['原有']
-    reopened.finish(reopened.claim(now=now), [old, added], None, now=now)
-    assert not reopened.inbox('alice', False)
-    later = ('later', '后续新增', 'https://mp.weixin.qq.com/s/later', '招生')
-    now += INTERVAL_SECONDS
-    reopened.finish(reopened.claim(now=now), [old, added, later], None, now=now)
-    assert [row['title'] for row in reopened.inbox('alice', False)] == ['后续新增']
+        db.execute('CREATE TABLE wechat_baselines(follow_id TEXT PRIMARY KEY)')
+        db.execute('INSERT INTO wechat_baselines VALUES (?)', (ident,))
+        db.execute('UPDATE follows SET due=NULL')
+    reopened = Store(store.path)
+    kept, = reopened.list('alice')
+    assert not kept['baseline_ready'] and kept['evidence'][0]['title'] == '原有种子'
+    claim = reopened.claim(now=kept['due'])
+    reopened.finish(claim, [added], None, now=kept['due'])
+    assert reopened.claim(now=2**32) is None
+    with reopened.database() as db:
+        assert db.execute('SELECT verified_key FROM wechat_baselines').fetchone()[0] == 'verified'
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox'").fetchone()
+
 
 @pytest.mark.parametrize('criteria', [
     {'topic': '天津大学'},
@@ -324,7 +299,7 @@ def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, m
     monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
     monkeypatch.setattr(wechat_search.wechat, 'read_article', read)
 
-    def tick(day, batch, *, error, baseline, inbox):
+    def tick(day, batch, *, error, baseline):
         candidates.clear()
         candidates.update(batch)
         run_due(Store(store.path), task_store=None, xhs_enabled=False, clock=lambda: 100 + day * INTERVAL_SECONDS,
@@ -333,17 +308,16 @@ def test_wechat_first_failed_reads_retry_before_delivering_new_items(tmp_path, m
         assert row['enabled'] and row['error'] == error
         with store.database() as db:
             assert bool(db.execute('SELECT 1 FROM wechat_baselines').fetchone()) == baseline
-        assert {item['title'] for item in store.inbox('alice', False)} == set(inbox)
+        assert row['baseline_ready'] == baseline
 
     temporary = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
-    tick(0, {'old': 'timeout', 'old2': '500'}, error=temporary, baseline=False, inbox=[])
-    tick(1, {'old': 'ok', 'old2': '500'}, error=temporary, baseline=False, inbox=[])
-    tick(2, {'old': 'ok', 'old2': 'ok'}, error=None, baseline=True, inbox=[])
-    tick(3, {'new': 'ok', 'new2': 'timeout'}, error=temporary, baseline=True, inbox=['new'])
-    tick(4, {'new': 'ok', 'new2': 'ok'}, error=None, baseline=True, inbox=['new', 'new2'])
+    tick(0, {'old': 'timeout', 'old2': '500'}, error=temporary, baseline=False)
+    tick(1, {'old': 'ok', 'old2': '500'}, error=temporary, baseline=False)
+    tick(2, {'old': 'ok', 'old2': 'ok'}, error=None, baseline=True)
+    assert store.claim(now=2**32) is None
 
 
-def test_no_wechat_candidates_establishes_empty_baseline(tmp_path, monkeypatch):
+def test_no_wechat_candidates_remain_pending(tmp_path, monkeypatch):
     store = Store(tmp_path / 'follow.db')
     monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
     store.add('alice', 'wechat', 'topic', '夏令营', {'topic':'夏令营'}, enabled=True)
@@ -354,8 +328,8 @@ def test_no_wechat_candidates_establishes_empty_baseline(tmp_path, monkeypatch):
     monkeypatch.setattr('baoyan.modules.information_search.follow_runner.search_wechat', no_candidates)
     run_due(store, task_store=None, xhs_enabled=False, clock=lambda: 100, owner_active=lambda owner: True)
     with store.database() as db:
-        assert db.execute('SELECT COUNT(*) FROM wechat_baselines').fetchone()[0] == 1
-    assert store.list('alice')[0]['error'] is None and store.inbox('alice', False) == []
+        assert db.execute('SELECT COUNT(*) FROM wechat_baselines').fetchone()[0] == 0
+    assert store.list('alice')[0]['error'] == 'FOLLOW_NO_VERIFIED_ARTICLES'
 
 
 def test_short_link_keys_upgrade_in_place_before_delivery(tmp_path, monkeypatch):
@@ -372,14 +346,12 @@ def test_short_link_keys_upgrade_in_place_before_delivery(tmp_path, monkeypatch)
     canonical = json.dumps(['verified-account', '22', '1'])
     updated = (canonical, 'existing', old_url + '?scene=1', '')
     new = (json.dumps(['verified-account', '23', '1']), 'new', 'https://mp.weixin.qq.com/s/new', '')
-    for tick, rows in enumerate(([updated], [updated, new], [updated, new]), 1):
-        store = Store(store.path)
-        now = 1 + tick * INTERVAL_SECONDS
-        store.finish(store.claim(now=now), rows, None, now=now)
-        assert [r['title'] for r in store.inbox('alice', False)] == ([] if tick == 1 else ['new'])
-    with sqlite3.connect(store.path) as db:
-        assert dict(db.execute('SELECT source_key,title FROM follow_evidence WHERE follow_id=?', (ident,))) == {
-            canonical: 'existing', new[0]: 'new'}
+    store.toggle('alice',ident,False)
+    store.toggle('alice',ident,True)
+    store.finish(store.claim(now=1+INTERVAL_SECONDS), [updated,new], None, now=1+INTERVAL_SECONDS)
+    with store.database() as db:
+        assert {r[0] for r in db.execute('SELECT source_key FROM follow_evidence')} == {canonical,new[0]}
+    assert store.claim(now=2**32) is None
 
 
 @pytest.mark.parametrize("target_type", ["publisher", "campus"])
@@ -430,10 +402,10 @@ def test_targeted_wechat_follow_checks_identity_before_baseline(tmp_path, monkey
         assert row["enabled"] and row["error"] == error
         with reopened.database() as db:
             assert bool(db.execute("SELECT 1 FROM wechat_baselines").fetchone()) == baselined
-        assert [item["title"] for item in reopened.inbox("alice", False)] == expected
+        assert row["baseline_ready"] == baselined
 
     if first_result == "empty":
-        tick(0, [], error=None, baselined=True, expected=[])
+        tick(0, [], error="FOLLOW_NO_VERIFIED_ARTICLES", baselined=False, expected=[])
         assert not read_urls
         return
     candidate = conflicting if first_result == "conflict" else wrong
@@ -441,5 +413,4 @@ def test_targeted_wechat_follow_checks_identity_before_baseline(tmp_path, monkey
     assert read_urls == ([] if first_result == "long" and not campus else [candidate])
     historical = [wrong, site + "/seed", site + "/old-article"]
     tick(1, historical, error=None, baselined=True, expected=[])
-    for day in (2, 3):
-        tick(day, historical + [site + "/new-article"], error=None, baselined=True, expected=["new-article"])
+    assert store.claim(now=2**32) is None
