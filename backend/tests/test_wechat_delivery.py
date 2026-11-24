@@ -1,0 +1,157 @@
+"""Exercise personal delivery through the registered periodic task and authenticated API."""
+from datetime import datetime
+import json
+
+from baoyan.jobs import build_queue
+from baoyan.modules.information_search import follow_runner
+from baoyan.modules.information_search.follows import Store
+from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults, UNIVERSITY_WECHAT_IDS
+from baoyan.modules.xiaohongshu.settings import Settings
+from test_web import HEADERS, web, signup
+
+
+def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
+    client, task_store, _, _, account_dir, alice = web
+    monkeypatch.setenv('ACCOUNT_DATA_DIR', str(account_dir))
+    api = '/web-api/information-search'
+    settings = Settings(data_dir=task_store.path.parent, api_key='x' * 32)
+    store = Store(settings.data_dir/'information-follows.sqlite3')
+    huey, _ = build_queue(settings)
+    task, = [t for t in huey.read_periodic(datetime(2026,11,22,10,7)) if t.name=='baoyan.information_search.follows']
+    store_id = client.post(api+'/follows', headers=HEADERS,json={'platform':'wechat','account':'tju_yz'}).json()['id']
+    assert client.patch(api+'/follows/'+store_id,headers=HEADERS,json={'enabled':True}).status_code==204
+    batch = []
+    calls = []
+    async def search(query, *, campus_alias):
+        assert campus_alias == 'tju_yz'
+        calls.append(query)
+        return WeChatResults(items=batch)
+    monkeypatch.setattr(follow_runner,'search_wechat',search)
+    def article(slug, mid):
+        item = WeChatHit(title=slug,url='https://mp.weixin.qq.com/s/'+slug,read_status='readable',
+                         bucket='university',follow_account='tju_yz',evidence_url=UNIVERSITY_WECHAT_IDS['tju_yz'])
+        item._article_key = ('sample',mid,'1')
+        return item
+    def tick(items):
+        batch[:]=items
+        with store.database() as db:
+            db.execute('UPDATE follows SET due=0 WHERE id=? AND enabled=1',(store_id,))
+        task.execute()
+        return client.get(api+'/wechat-inbox', headers=HEADERS).json()
+    old, news = article('old','01'), article('new','02')
+    news.title = '2022 年已发布的历史招生简章'
+    assert not tick([]) and not tick([old])
+    assert not tick([old])
+    row, = tick([old,news])
+    assert row['url']==news.url and not row['is_read']
+    assert row['title'] == news.title and row['found'] > 1700000000 and 'published' not in row
+    with store.database() as db:
+        assert db.execute('SELECT source_key FROM wechat_inbox').fetchone()[0]==json.dumps(news.source_key())
+    assert client.post(api+'/wechat-inbox/'+str(row['id'])+'/read',headers=HEADERS).status_code==204
+    assert tick([news])[0]['is_read'] and client.get(api+'/wechat-inbox?unread=true',headers=HEADERS).json()==[]
+    client.patch(api+'/follows/'+store_id,headers=HEADERS,json={'enabled':False})
+    tick([article('skipped','03')])
+    client.delete(api+'/follows/'+store_id,headers=HEADERS)
+    tick([article('removed','04')])
+    assert len(calls)==5
+    signup(client,account_dir,'second@example.com')
+    assert client.get(api+'/wechat-inbox',headers=HEADERS).json()==[]
+    assert client.post(api+'/wechat-inbox/'+str(row['id'])+'/read',headers=HEADERS).status_code==404
+
+
+def test_previous_verified_publisher_baseline_can_supply_delivery_cursor(tmp_path, monkeypatch):
+    store = Store(tmp_path/'upgrade.sqlite3')
+    owner='alice'
+    old=('verified','旧文章','https://mp.weixin.qq.com/s/old','摘要')
+    news=('new','新文章','https://mp.weixin.qq.com/s/new','摘要')
+    identifier=store.add(owner,'wechat','biz:selected01','公众号',{'publisher_id':'selected01'})
+    with store.database() as db:
+        db.execute('CREATE TABLE wechat_baselines(follow_id TEXT PRIMARY KEY,verified_key TEXT)')
+        db.execute('INSERT INTO wechat_baselines VALUES(?,?)',(identifier,old[0]))
+        db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,*old,1))
+        db.execute('UPDATE follows SET enabled=1,due=NULL,last_checked=1 WHERE id=?',(identifier,))
+    claim = store.claim(now=86401)
+    assert claim and claim['id'] == identifier
+    store.finish(claim,[old,news],None,now=5)
+    store.finish(claim,[old,news],None,now=6)
+    with store.database() as db:
+        assert [r[0] for r in db.execute('SELECT title FROM wechat_inbox')]==['新文章']
+
+
+def test_saved_publisher_requires_original_identity_and_live_permission(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    import httpx2
+    from baoyan.modules.message_sources import wechat_search
+
+    store = Store(tmp_path/'publisher.sqlite3')
+    target = 'fixture01'
+    identifier = store.add('alice', 'wechat', 'biz:'+target, '同名号',
+                           {'name':'同名号','publisher_id':target,'selected_only':True})
+    assert store.claim(now=2**32) is None
+    monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["fixture01","other0001"]')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS','{}')
+    assert not store.toggle('bob',identifier,True)
+    assert store.toggle('alice',identifier,True)
+    slugs = []
+    requests = []
+    revoke = False
+    async def search(_web, query):
+        assert '同名号' in query
+        return [{'title':'同名号发布','url':'https://mp.weixin.qq.com/s/'+slug} for slug in slugs]
+    @contextmanager
+    def stream(method,url,**kwargs):
+        slug=url.rsplit('/',1)[-1]
+        requests.append(slug)
+        real_id = 'other0001' if slug=='wrong' else 'fixture01'
+        if revoke:
+            monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["other0001"]')
+        html = f'<head><script>var biz = "{real_id}";</script></head><h1 id="activity-name">{slug}</h1><a id="js_name">同名号</a><div id="js_content">夏令营 <script>var biz = "fixture01";</script></div>'
+        yield httpx2.Response(200,request=httpx2.Request(method,url),content=html.encode())
+    monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
+    monkeypatch.setattr(wechat_search.wechat.httpx2,'stream',stream)
+    def tick(*items):
+        slugs[:]=items
+        with store.database() as db:
+            db.execute('UPDATE follows SET due=0 WHERE id=? AND enabled=1',(identifier,))
+        follow_runner.run_due(store,task_store=None,xhs_enabled=False,owner_active=lambda _:True)
+    tick('wrong')
+    with store.database() as db:
+        assert not db.execute('SELECT 1 FROM wechat_delivery_cursors').fetchone()
+    tick('wrong','baseline')
+    tick('wrong','new')
+    tick('new')
+    revoke=True
+    tick('revoked')
+    with store.database() as db:
+        assert [tuple(row) for row in db.execute('SELECT owner,title FROM wechat_inbox')]==[('alice','new')]
+        assert {row[0] for row in db.execute('SELECT title FROM follow_evidence')}=={'baseline','new'}
+    assert not store.list('alice')[0]['enabled'] and store.list('alice')[0]['error']=='FOLLOW_TARGET_INVALID'
+    count=len(requests)
+    tick('inactive')
+    assert len(requests)==count
+
+
+def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp_path):
+    store = Store(tmp_path/'old.sqlite3')
+    old_key = json.dumps('/s/short')
+    new_key = json.dumps(['fixture01','1','1'])
+    url = 'https://mp.weixin.qq.com/s/short'
+    identifier = store.add('alice','wechat','tju_yz','高校',{'account':'tju_yz'})
+    with store.database() as db:
+        db.execute("""CREATE TABLE wechat_ratings(article INTEGER PRIMARY KEY REFERENCES wechat_inbox(id)
+                      ON DELETE CASCADE,rating TEXT NOT NULL,revision INTEGER NOT NULL)""")
+        for owner in ('alice','bob'):
+            for key,score,rev,read in ((new_key,'neutral',1,0),(old_key,'helpful',2,1)):
+                article=db.execute("""INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found,is_read)
+                    VALUES(?,?,?,?,?,?,?,?) RETURNING id""",(owner,key,'学校','通知',url,'招生',1,read)).fetchone()[0]
+                db.execute('INSERT INTO wechat_ratings VALUES(?,?,?)',(article,score,rev))
+    store.toggle('alice',identifier,True)
+    batch=store.claim(now=2**32)
+    store.finish(batch,[(new_key,'通知',url,'招生')],None,now=2**32)
+    with store.database() as db:
+        def ratings(owner):
+            return [tuple(r) for r in db.execute("""SELECT source_key,is_read,rating,revision
+                    FROM wechat_inbox i JOIN wechat_ratings r ON r.article=i.id WHERE owner=? ORDER BY revision""",(owner,))]
+        assert ratings('alice')==[(new_key,1,'helpful',2)]
+        assert ratings('bob')==[(new_key,0,'neutral',1),(old_key,1,'helpful',2)]

@@ -65,7 +65,9 @@ class Created(BaseModel):
 
 
 def create_router(store, discoveries, owner_dependency):
+    from . import wechat_delivery
     router = APIRouter()
+    router.include_router(wechat_delivery.create_router(store, owner_dependency))
 
     @router.get('/follows', response_model=FollowList)
     def follows(owner: str = Depends(owner_dependency)):

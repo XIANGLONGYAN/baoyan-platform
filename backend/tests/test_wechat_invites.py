@@ -38,14 +38,16 @@ async def test_selected_invitation_saved_without_scheduling(tmp_path, monkeypatc
     for _ in range(2):
         assert client.post(url, headers={'user': 'one'}).status_code == 204
     target, = store.list('one')
-    assert not target['enabled'] and not target['updates_available'] and not store.list('two')
+    assert not target['enabled'] and target['updates_available'] and not store.list('two')
     toggle_url = '/follows/' + target['id']
     assert client.patch(toggle_url, headers={'user': 'two'}, json={'enabled': True}).status_code == 404
-    assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': True}).status_code == 409
     assert store.claim(now=2**32) is None
-    # Previously persisted publisher follows can have a due time set by a targeted collector.
-    with store.database() as db:
-        db.execute('UPDATE follows SET enabled=1, due=1 WHERE id=?', (target['id'],))
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
+    assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': True}).status_code == 409
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["fixture01"]')
+    assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': True}).status_code == 204
+    assert store.claim(now=2**32)['id'] == target['id']
+    assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': False}).status_code == 204
     assert store.claim(now=2**32) is None
     assert client.delete(toggle_url, headers={'user': 'one'}).status_code == 204
     invites.prepare('one', [first])

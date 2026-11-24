@@ -8,6 +8,8 @@ import sqlite3
 import time
 from uuid import uuid4
 
+from . import wechat_delivery
+
 
 INTERVAL_SECONDS = 24 * 60 * 60
 BUSY_RETRY_SECONDS = 5 * 60
@@ -17,10 +19,6 @@ MAX_FOLLOWS = 5
 
 class UpdatesUnavailable(Exception):
     pass
-
-
-# This baseline supports campus aliases; stable publisher IDs require the targeted collector.
-SCHEDULABLE = "NOT (platform='wechat' AND target LIKE 'biz:%')"
 
 
 class Store:
@@ -48,14 +46,15 @@ class Store:
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
+            wechat_delivery.init(db, INTERVAL_SECONDS)
             yield db
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute(f"""SELECT id,platform,label,enabled,due,last_checked,error, {SCHEDULABLE} AS updates_available
+            follows = db.execute("""SELECT id,platform,target,criteria,label,enabled,due,last_checked,error
                 FROM follows WHERE owner=? ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, evidence=[dict(item) for item in db.execute(
+                dict(row, updates_available=wechat_delivery.can_enable(row), evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
@@ -80,10 +79,10 @@ class Store:
     def toggle(self, owner, identifier, enabled):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            found = db.execute(f'SELECT enabled, {SCHEDULABLE} AS updates_available FROM follows WHERE owner=? AND id=?', (owner, identifier)).fetchone()
+            found = db.execute('SELECT enabled,platform,target,criteria FROM follows WHERE owner=? AND id=?', (owner, identifier)).fetchone()
             if not found:
                 return False
-            if enabled and not found['updates_available']:
+            if enabled and not wechat_delivery.can_enable(found):
                 raise UpdatesUnavailable
             if bool(found['enabled']) != enabled:
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
@@ -98,7 +97,7 @@ class Store:
     def claim(self, *, now):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute(f"""SELECT * FROM follows WHERE enabled=1 AND {SCHEDULABLE} AND due<=?
+            row = db.execute("""SELECT * FROM follows WHERE enabled=1 AND due<=?
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
             if row is None:
                 return None
@@ -115,6 +114,8 @@ class Store:
                                  (not pause, None if pause else now + INTERVAL_SECONDS, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
             if changed:
+                if follow['platform'] == 'wechat':
+                    wechat_delivery.record(db, follow, evidence, error, now)
                 db.executemany("""INSERT OR IGNORE INTO follow_evidence
                     (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",
                                [(follow['id'], key, title, url, excerpt, now) for key, title, url, excerpt in evidence])
