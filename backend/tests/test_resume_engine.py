@@ -532,3 +532,45 @@ def test_extract_rejects_a_changed_decimal_score(web, monkeypatch):
         assert response.status_code == status, (score, response.text)
         if status == 503:
             assert response.json()['detail']['code'] == 'MODEL_INVALID_RESULT'
+
+
+@pytest.mark.parametrize('written, expected', [
+    ('2024-07 至 2024-09', {'start': '2024-07', 'end': '2024-09'}),  # ISO months around 至: never split inside a date
+    ('2024-07-2024-09', {'start': '2024-07', 'end': '2024-09'}),
+    ('2024.07 - 2024.09', {'start': '2024.07', 'end': '2024.09'}),
+    ('2024/7/1–2024/9/30', {'start': '2024/7/1', 'end': '2024/9/30'}),
+    ('2024-07', {'start': '2024-07', 'end': ''}),  # a single date stays one date
+    ('2024-07-09', {'start': '2024-07-09', 'end': ''}),
+    ('2024', {'start': '2024', 'end': ''}),
+    ('2023-2024', {'start': '2023', 'end': '2024'}),
+    ('2023年9月至2024年1月', {'start': '2023年9月', 'end': '2024年1月'}),
+    ('2023年9月-至今', {'start': '2023年9月', 'end': '至今'}),
+    ('2025.03-至今', {'start': '2025.03', 'end': '至今'}),
+    ('2023.09至今', {'start': '2023.09', 'end': '至今'}),
+    ('2023.09 至今', {'start': '2023.09', 'end': '至今'}),
+    ('2023.09—现在', {'start': '2023.09', 'end': '现在'}),
+    # Unsure: the student's text stays whole in one field, never guessed apart.
+    ('2024.07-09', {'start': '2024.07-09', 'end': ''}),
+    ('2024年7月至9月', {'start': '2024年7月至9月'}),
+    ('2023.09起', {'start': '2023.09起'}),
+    ('2023.13-2024.01', {'start': '2023.13-2024.01'}),
+    ('大三上学期', {'start': '大三上学期'}),
+    ('大一下学期至大二上学期的寒暑假期间（约半年）', {'meta': '大一下学期至大二上学期的寒暑假期间（约半年）'}),
+])
+def test_period_splits_only_whole_dates_at_range_separators(written, expected):
+    assert resume_service.period(written) == expected
+
+
+def test_resume_from_profile_keeps_profile_periods_intact(web):
+    client, *_ = web
+    profile = experience_profile()
+    projects = profile['experience']['projects']
+    projects[0]['period'], projects[1]['period'] = '2024-07 至 2024-09', '2024-07'
+    projects.append(dict(projects[1], name='合成长时段实践', period='大一下学期至大二上学期的寒暑假期间（约半年）'))
+    assert client.post('/web-api/profile-intake/confirm', json=submission(profile=profile), headers=HEADERS).status_code == 200
+    record = client.post(BASE + '/resume/from-profile', json={'request_id': str(uuid4())}, headers=HEADERS).json()
+    entries = {e['title']: e for s in record['content']['sections'] for e in s['entries']}
+    assert (entries['合成议题传播研究']['start'], entries['合成议题传播研究']['end']) == ('2024-07', '2024-09')
+    assert (entries['合成融媒体中心']['start'], entries['合成融媒体中心']['end']) == ('2024-07', '')
+    long = entries['合成长时段实践']
+    assert (long['start'], long['end'], long['meta']) == ('', '', '大一下学期至大二上学期的寒暑假期间（约半年）')

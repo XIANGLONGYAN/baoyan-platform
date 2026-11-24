@@ -69,12 +69,25 @@ def numbers_in(values):
     return set().union(*(numbers(v) for v in values))
 
 
+# One whole date as people write it: 2024, 2024年, 2024-07, 2024.7, 2024/07/01, 2024年7月, 2024年7月1日.
+WHOLE_DATE = (r'(?:19|20)\d\d(?:\s*年(?:\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号])?)?'
+              r'|[./-](?:0?[1-9]|1[0-2])(?:[./-](?:0?[1-9]|[12]\d|3[01]))?)?(?!\d)')
+RANGE_SEPARATOR = r'\s*(?:至|到|~|～|–|—|－|−|-)\s*'
+PERIOD = re.compile(rf'(?P<start>{WHOLE_DATE})(?:{RANGE_SEPARATOR}(?P<end>{WHOLE_DATE})'
+                    rf'|(?:{RANGE_SEPARATOR}|\s*)(?P<open>至今|现在|目前|[Pp]resent|[Nn]ow))?')
+
+
 def period(value):
-    """'2025.03-至今' -> ('2025.03', '至今'); one split at the first separator, 至今 kept whole."""
-    value = text(value, 60).replace('至今', '\0')
-    match = re.match(r'^(.+?)\s*(?:–|—|-|~|～|至|到)\s*(.+)$', value)
-    start, end = (match[1], match[2]) if match else (value[:-1], value[-1]) if len(value) > 1 and value.endswith('\0') else (value, '')
-    return start.replace('\0', '至今').strip()[:20], end.replace('\0', '至今').strip()[:20]
+    """Start/end from a free-text period, only when it is clearly whole dates around a range separator.
+
+    '2024-07 至 2024-09' -> 2024-07 / 2024-09; '2024-07' -> start only; '2025.03-至今' -> 2025.03 / 至今.
+    Anything else keeps the student's text unsplit: in `start`, or in `meta` when longer than a date field.
+    """
+    value = text(value, 60).strip()
+    match = PERIOD.fullmatch(value)
+    if match:
+        return {'start': match['start'].strip(), 'end': (match['end'] or match['open'] or '').strip()}
+    return {'start': value} if len(value) <= 20 else {'meta': value}
 
 
 def entry(title='', subtitle='', meta='', start='', end='', bullets=(), pairs=()):
@@ -94,13 +107,12 @@ def experiences(student):
             continue
         types = set(project.get('types') or [])
         kind = 'research' if types & RESEARCH_TYPES or not types else 'projects'
-        start, end = period(project.get('period'))
         role = known(project.get('role'))
         facts = {'研究或工作内容': text(project.get('topic'), 1500), '承担的工作': '、'.join(text(t, 60) for t in project.get('tasks') or [] if text(t)),
                  '本人贡献': text(project.get('contribution'), 1500)}
         result.append((kind, dict(title=known(project.get('name')),
                                   subtitle='　'.join(v for v in (known(project.get('organization')), role) if v),
-                                  start=start, end=end), {k: v for k, v in facts.items() if v}))
+                                  **period(project.get('period'))), {k: v for k, v in facts.items() if v}))
     story = text(experience.get('manual_story'), 3000)
     if story and not result:
         result.append(('research', {}, {'本人经历自述': story}))
