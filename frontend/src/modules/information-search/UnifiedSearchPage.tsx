@@ -10,6 +10,7 @@ import '../information-library/library.css';
 
 type Result = components['schemas']['SearchResponse'];
 type Query = components['schemas']['InformationQuery'];
+const experienceSources: NonNullable<Query['sources']> = ['xiaohongshu', 'zhihu', 'wechat', 'official'];
 type Source = components['schemas']['Source'];
 const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
 const publisherGroup = { university: '高校 / 学院官方', selected: '精选保研号', unverified: '发布账号待核' };
@@ -84,7 +85,9 @@ export default function UnifiedSearchPage() {
   return <SearchForm key={params.toString()} params={params} />;
 }
 
-function SearchForm({ params }: { params: URLSearchParams }) {
+export function SearchForm({ params, experience = false, initialQuery = '' }: {
+  params: URLSearchParams; experience?: boolean; initialQuery?: string;
+}) {
   const scoped = params.has('discovery') || params.has('candidate');
   const discovery = params.get('discovery') || '';
   const indices = params.getAll('candidate');
@@ -92,7 +95,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
   const validScope = !scoped || (discovery && params.getAll('discovery').length === 1 &&
     selected.length > 0 && selected.length <= 3 && new Set(selected).size === selected.length &&
     indices.every(value => /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value))));
-  const [query, setQuery] = useState(scoped ? '查找近期招生信息和学生亲历评价' : '');
+  const [query, setQuery] = useState(scoped ? '查找近期招生信息和学生亲历评价' : initialQuery);
   const [source, setSource] = useState<keyof typeof platform | ''>('');
   const report = useQuery({ queryKey: ['unified-search-scope', discovery], queryFn: () => getReport(discovery),
     enabled: Boolean(scoped && validScope), retry: false });
@@ -153,9 +156,9 @@ function SearchForm({ params }: { params: URLSearchParams }) {
   const unattributed = [...new Map(partial.blocks.flatMap(block =>
     (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
   return <section className="information-page">
-    <header className="information-header"><div>
+    {!experience && <header className="information-header"><div>
       <h1>跨来源检索</h1><p>查找学校和学院官网、公众号文章、小红书经验和你已收到的 QQ 群通知。需要知乎线索时，可指定知乎。</p>
-    </div></header>
+    </div></header>}
     {scoped && <section className="information-summary" aria-label="导师检索范围">
       <h2>本次检索的导师</h2>
       {ready ? <ul>{candidates.map((c, i) => c && <li key={selected[i]}>{c.name} · {c.school} · {c.department}</li>)}</ul>
@@ -166,20 +169,20 @@ function SearchForm({ params }: { params: URLSearchParams }) {
     <form className="information-filters" onSubmit={event => {
       event.preventDefault();
       if (!ready || !query.trim() || search.isPending) return;
-      search.mutate({ query: query.trim(), ...(source ? { sources: [source] } : {}),
+      search.mutate({ query: query.trim(), ...(experience ? {exclude_saved: true} : {}), ...(source ? { sources: [source] } : experience ? { sources: experienceSources } : {}),
         ...(scoped ? { discovery_id: discovery, candidate_indices: selected } : {}) });
     }}>
-      <label>想了解什么？
+      <label>{experience ? '想找哪方面的经验？' : '想了解什么？'}
         <textarea rows={3} value={query} maxLength={1000} onChange={e => setQuery(e.target.value)}
-          placeholder={source === 'official' ? '输入学校、学院和问题，或粘贴官网文章链接' : source === 'zhihu' ? '例如：天津大学软件学院夏令营面经' : '例如：天津大学软件学院今年的夏令营有哪些通知和面试经验？'} />
+          placeholder={experience ? '例如：厦门大学化工夏令营面试经验' : source === 'official' ? '输入学校、学院和问题，或粘贴官网文章链接' : source === 'zhihu' ? '例如：天津大学软件学院夏令营面经' : '例如：天津大学软件学院今年的夏令营有哪些通知和面试经验？'} />
       </label>
       <label>检索来源
         <select value={source} onChange={e => setSource(e.target.value as keyof typeof platform | '')}>
-          <option value="">按问题选择来源</option>
+          <option value="">{experience ? '跨公开来源搜索' : '按问题选择来源'}</option>
           {(Object.keys(platform) as (keyof typeof platform)[]).map(key => <option key={key} value={key}>{platform[key]}</option>)}
         </select>
       </label>
-      <button className="button button--primary" disabled={!ready || !query.trim() || search.isPending}>开始跨来源检索</button>
+      <button className="button button--primary" disabled={!ready || !query.trim() || search.isPending}>{experience ? '搜索新经验' : '开始跨来源检索'}</button>
     </form>
     {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
     {!!progress.length && <div aria-live="polite"><p>已结束 {progress.filter(row=>row.status!=='搜索中').length}/{progress.length} 个来源</p>
@@ -191,7 +194,7 @@ function SearchForm({ params }: { params: URLSearchParams }) {
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
       ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
-    <FollowPanel discovery={discovery} candidates={followCandidates} />
+    {!experience && <FollowPanel discovery={discovery} candidates={followCandidates} />}
     {partial.blocks.length > 0 && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
       {partial.blocks.map((block, index) => <article className="information-summary" key={index}>
