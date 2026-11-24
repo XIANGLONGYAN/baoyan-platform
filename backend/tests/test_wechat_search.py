@@ -134,3 +134,39 @@ var alias = "{alias}";</script></head>'''
     conflicting_profile = profile_field('微信号', 'different_id')
     assert wechat.article_identity(BeautifulSoup(head + conflicting_profile + body, 'html.parser'), url) == ('', '', '')
     assert wechat.article_identity(BeautifulSoup(head + profile + body, 'html.parser'), url.replace('issuer000', 'issuer001')) == ('', '', '')
+
+
+def test_native_body_metadata_and_large_valid_response():
+    markup = b'''<html><head></head><body>
+    <h1 id="activity-name">Title</h1><a id="js_name">Publisher</a>
+    <div id="js_content">Body<script nonce="a" reportloaderror>
+    var biz = "WRONG_ID_01";</script></div>
+    <script nonce="a" reportloaderror>
+    var biz = "REAL_BIZ_01";
+    var mid = "123";
+    var idx = "2";
+    </script></body></html>'''
+    url = 'https://mp.weixin.qq.com/s/shortLink'
+    result = wechat.parse_article(markup + b' ' * 4_100_000, url, include_publisher=True)
+    assert (result['title'], result['text'], result['publisher']) == ('Title', 'Body', 'Publisher')
+    assert result['article_key'] == ('REAL_BIZ_01', '123', '2')
+    with pytest.raises(ValueError, match='TOO_LARGE'):
+        wechat.parse_article(b' ' * (6 * 1024 * 1024 + 1), url)
+
+
+def test_public_search_deduplicates_two_links_after_reading_same_article(monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    short = 'https://mp.weixin.qq.com/s/shortAlias'
+    full = 'https://mp.weixin.qq.com/s?__biz=REAL_BIZ_01&mid=123&idx=2'
+
+    async def search(self, query):
+        return [dict(url=short, title='search'), dict(url=full, title='other result')]
+
+    async def read(hit):
+        hit._article_key = ('REAL_BIZ_01', '123', '2')
+        hit.read_status = 'readable'
+        return 'REAL_BIZ_01', ''
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat_search, 'read_hit', read)
+    assert [hit.url for hit in asyncio.run(wechat_search.search_wechat('test')).items] == [short]
