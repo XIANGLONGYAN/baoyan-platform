@@ -293,6 +293,7 @@ async def check_search_bookmarks(browser, width):
         elif path == "/web-api/mentor-discovery/jobs/report-1":
             value = {"status": "succeeded", "result": {"candidates": [
                 {"name": "示例导师", "school": "目标学校", "department": "目标学院"},
+                {"name": "另一导师", "school": "目标学校", "department": "目标学院"},
             ]}}
         elif path == search_path + "/topic-plan":
             payload = route.request.post_data_json
@@ -311,6 +312,13 @@ async def check_search_bookmarks(browser, width):
             if payload["query"] == "测试单来源限制":
                 return await route.fulfill(json={"blocks": [{"status": "source_blocked", "sources": [],
                     "points": [], "blocked_sources": ["official", "wechat", "xiaohongshu", "zhihu", "qq"]}]})
+            if payload["query"] == "测试导师授权":
+                blocked = {"status": "source_blocked", "blocked_sources": ["xiaohongshu"],
+                           "sources": [], "points": [], "unavailable_reasons": {"xiaohongshu": "login_required"}}
+                return await route.fulfill(json={"blocks": [
+                    dict(blocked, mentor={"name": "示例导师"}, xhs_recovery_task_id=recovery_id),
+                    dict(blocked, mentor={"name": "另一导师"}, xhs_recovery_task_id="other-task"),
+                ]})
             if payload["query"] == "测试公开来源协作":
                 block = {"status": "no_evidence", "sources": [], "points": [], "blocked_sources": []}
                 if selected == ["xiaohongshu"]:
@@ -334,12 +342,16 @@ async def check_search_bookmarks(browser, width):
         elif path == "/web-api/xhs/tasks/" + recovery_id + "/retry-login":
             value = {"status": "succeeded"}
         elif path == search_path + "/topic-recover":
-            assert route.request.post_data_json == {"query": "测试公开来源协作",
-                "recovery_task_id": recovery_id, "sources": ["xiaohongshu"]}
+            payload = route.request.post_data_json
+            assert payload["recovery_task_id"] == recovery_id and payload["sources"] == ["xiaohongshu"]
+            assert payload["query"] in ("测试公开来源协作", "测试导师授权")
             value = {"blocks": [{"status": "evidence", "sources": [{
                 "platform": "xiaohongshu", "title": "授权后回读的笔记",
                 "url": "https://www.xiaohongshu.com/explore/123456789012345678901234",
                 "read_status": "readable"}], "points": [], "blocked_sources": []}]}
+            if payload["query"] == "测试导师授权":
+                assert payload["discovery_id"] == "report-1" and payload["candidate_indices"] == [0, 1]
+                value["blocks"].append({"status": "no_evidence", "sources": [], "points": [], "blocked_sources": []})
         elif path == search_path + "/follows":
             value = {"follows": []}
         elif path in (BASE + "/folders", BASE + "/summaries", "/web-api/xhs/tasks"):
@@ -454,6 +466,15 @@ async def check_search_bookmarks(browser, width):
             assert phases[start:] == [("plan", [selected]), ("source", [selected])]
             for omitted in set(platform_names.values()) - {label}:
                 await expect(panel.get_by_text(omitted, exact=True)).to_have_count(0)
+        await page.goto(ORIGIN + search_page + "?q=测试导师授权&source=xiaohongshu&discovery=report-1&candidate=0&candidate=1")
+        await page.get_by_role("button", name="开始搜索").click()
+        await panel.get_by_role("button", name="检查授权并继续").click()
+        await expect(page.get_by_role("link", name="授权后回读的笔记")).to_be_visible()
+        other = page.get_by_role("region", name="检索结果").locator("article").filter(
+            has=page.get_by_role("heading", name="另一导师", exact=True)
+        )
+        await expect(other.get_by_text("来源暂不可用", exact=False)).to_be_visible()
+        await expect(page.get_by_text("小红书 · 需处理", exact=True)).to_be_visible()
     finally:
         await context.close()
         resources.close()
