@@ -2,7 +2,7 @@ import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import { job as getReport } from '../mentor-discovery/api';
 import type { components } from './api.generated';
@@ -14,6 +14,64 @@ type Query = components['schemas']['InformationQuery'];
 const experienceSources: NonNullable<Query['sources']> = ['xiaohongshu', 'zhihu', 'wechat', 'official'];
 type Source = components['schemas']['Source'];
 const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
+type Platform = keyof typeof platform;
+export type SourceChoice = Platform | '' | 'public';
+const publicSources: Platform[] = ['official', 'wechat', 'xiaohongshu', 'zhihu'];
+
+export function sourceChoice(value: string | null): SourceChoice {
+  return value === 'public' || (value && Object.hasOwn(platform, value)) ? value as SourceChoice : '';
+}
+
+export function requestedSources(choice: SourceChoice): Platform[] | undefined {
+  return choice === 'public' ? publicSources : choice ? [choice] : undefined;
+}
+const accessMessages: Partial<Record<string, string>> = {
+  login_required: '需要登录授权，暂时无法读取该来源。',
+  verification_required: '原网站要求验证，相关原文待核。',
+  not_configured: '工作台尚未配置该来源，请联系管理员。',
+  quota_unavailable: '服务授权或额度暂不可用。',
+  rate_limited: '该来源请求较频繁，请稍后重试。',
+};
+
+function SourceAccessPanel({ blocks, requested }: {
+  blocks: Result['blocks'];
+  requested?: Platform[];
+}) {
+  const unavailable = new Map<Platform, Set<string>>();
+  const allowed = (channel: Platform) => !requested || requested.includes(channel);
+  for (const block of blocks) {
+    for (const channel of block.blocked_sources) {
+      if (!allowed(channel)) continue;
+      const messages = unavailable.get(channel) ?? new Set<string>();
+      const reason: string | undefined = block.unavailable_reasons?.[channel];
+      messages.add((reason && accessMessages[reason]) || '该来源暂不可用。');
+      unavailable.set(channel, messages);
+    }
+  }
+  const sources = blocks.flatMap(block => [...block.sources, ...(block.unattributed_sources ?? [])]);
+  for (const source of sources) {
+    if (!allowed(source.platform) || source.read_status !== 'verification_required') continue;
+    const messages = unavailable.get(source.platform) ?? new Set<string>();
+    messages.add('原网站要求验证，相关原文待核。');
+    unavailable.set(source.platform, messages);
+  }
+  const official = allowed('official') && sources.some(source => source.platform === 'official');
+  const zhihu = allowed('zhihu') && sources.some(source => source.platform === 'zhihu');
+  if (!unavailable.size && !official && !zhihu) return null;
+  return <section className="information-summary" aria-labelledby="source-access-heading">
+    <h2 id="source-access-heading">来源与授权</h2>
+    <ul>
+      {official && <li>学校 / 学院官网 · 公开网页，可直接查看。</li>}
+      {zhihu && <li>知乎 · 工作台已通过官方接口取得线索，原文访问以知乎页面为准。</li>}
+      {[...unavailable].map(([channel, messages]) => <li key={channel}>
+        <strong>{platform[channel]}</strong>
+        <ul>{[...messages].map(message =>
+          <li key={message}>{message}</li>)}</ul>
+      </li>)}
+    </ul>
+  </section>;
+}
+
 const publisherGroup = { university: '高校 / 学院官方', selected: '精选保研号', unverified: '发布账号待核' };
 const readStatus = { readable: '已读材料', verification_required: '原文需验证', unavailable: '原文暂不可读', excerpt_only: '索引摘要 · 原文未读取' };
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
@@ -96,14 +154,7 @@ function SourceCard({ source, savedId, userSuppliedText }: {
   </div>;
 }
 
-export default function UnifiedSearchPage() {
-  const [params] = useSearchParams();
-  return <SearchForm key={params.toString()} params={params} />;
-}
-
-export function SearchForm({ params, experience = false, initialQuery = '' }: {
-  params: URLSearchParams; experience?: boolean; initialQuery?: string;
-}) {
+export function useFederatedSearch(params: URLSearchParams, query: string, source: SourceChoice, experience = false) {
   const scoped = params.has('discovery') || params.has('candidate');
   const discovery = params.get('discovery') || '';
   const indices = params.getAll('candidate');
@@ -111,14 +162,11 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
   const validScope = !scoped || (discovery && params.getAll('discovery').length === 1 &&
     selected.length > 0 && selected.length <= 3 && new Set(selected).size === selected.length &&
     indices.every(value => /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value))));
-  const [query, setQuery] = useState(scoped ? '查找近期招生信息和学生亲历评价' : initialQuery);
-  const [source, setSource] = useState<keyof typeof platform | ''>('');
   const report = useQuery({ queryKey: ['unified-search-scope', discovery], queryFn: () => getReport(discovery),
     enabled: Boolean(scoped && validScope), retry: false });
   const candidates = selected.map(index => report.data?.result?.candidates?.[index]);
   const ready = !scoped || (validScope && ['succeeded', 'partial'].includes(report.data?.status ?? '') && candidates.every(Boolean));
   const followCandidates = ready ? candidates.flatMap((item, i) => item?.department ? [{ ...item, index: selected[i] }] : []) : [];
-  type Platform = keyof typeof platform;
   type Progress = {platform:Platform; status:'搜索中'|'已完成'|'需处理'|'失败'; seconds?:number};
   const [progress,setProgress] = useState<Progress[]>([]);
   const [cached,setCached] = useState<components['schemas']['CachedSource'][]>([]);
@@ -132,17 +180,20 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
       const plan = await request<components['schemas']['TopicPlan']>('/information-search/topic-plan',{
         method:'POST',body:JSON.stringify(body),
       });
+      const allowed = (channel: Platform) => !body.sources || body.sources.includes(channel);
+      const online = plan.online.filter(allowed);
       const unique = new Map<string,components['schemas']['CachedSource']>();
       for (const item of plan.cached) {
+        if (!allowed(item.source.platform)) continue;
         if (item.source.platform === 'xiaohongshu' && item.source.read_status !== 'readable' && !item.user_supplied_text) continue;
         const key=sourceKey(item.source);
         const previous=unique.get(key);
         if (!previous || (!previous.saved_item_id && item.saved_item_id)) unique.set(key,item);
       }
       setCached([...unique.values()]);
-      setCovered(plan.covered);
-      setProgress(plan.online.map(p=>({platform:p,status:'搜索中',seconds:plan.estimates[p]})));
-      const settled = await Promise.allSettled(plan.online.map(async p=>{
+      setCovered(plan.covered.filter(allowed));
+      setProgress(online.map(p=>({platform:p,status:'搜索中',seconds:plan.estimates[p]})));
+      const settled = await Promise.allSettled(online.map(async p=>{
         let status:Progress['status']='已完成';
         try {
           const result = await request<Result>('/information-search/topic-source',{
@@ -173,10 +224,12 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
   });
   const unattributed = [...new Map(partial.blocks.flatMap(block =>
     (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
-  return <section className="information-page">
-    {!experience && <header className="information-header"><div>
-      <h1>跨来源检索</h1><p>查找学校和学院官网、公众号文章、小红书经验和你已收到的 QQ 群通知。需要知乎线索时，可指定知乎。</p>
-    </div></header>}
+  const displayProgress = progress.map(row =>
+    row.platform === 'xiaohongshu' && row.status === '已完成' &&
+    partial.blocks.some(block => block.blocked_sources.includes('xiaohongshu'))
+      ? { ...row, status: '需处理' } : row
+  );
+  const output = <>
     {scoped && <section className="information-summary" aria-label="导师检索范围">
       <h2>本次检索的导师</h2>
       {ready ? <ul>{candidates.map((c, i) => c && <li key={selected[i]}>{c.name} · {c.school} · {c.department}</li>)}</ul>
@@ -184,27 +237,9 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
         : <p role="alert">无法核对这份推荐名单，请回到导师报告重新选择。</p>}
       <Link to="/mentor-discovery">返回导师发现</Link>
     </section>}
-    <form className="information-filters" onSubmit={event => {
-      event.preventDefault();
-      if (!ready || !query.trim() || search.isPending) return;
-      search.mutate({ query: query.trim(), ...(experience ? {exclude_saved: true} : {}), ...(source ? { sources: [source] } : experience ? { sources: experienceSources } : {}),
-        ...(scoped ? { discovery_id: discovery, candidate_indices: selected } : {}) });
-    }}>
-      <label>{experience ? '想找哪方面的经验？' : '想了解什么？'}
-        <textarea rows={3} value={query} maxLength={1000} onChange={e => setQuery(e.target.value)}
-          placeholder={experience ? '例如：厦门大学化工夏令营面试经验' : source === 'official' ? '输入学校、学院和问题，或粘贴官网文章链接' : source === 'zhihu' ? '例如：天津大学软件学院夏令营面经' : '例如：天津大学软件学院今年的夏令营有哪些通知和面试经验？'} />
-      </label>
-      <label>检索来源
-        <select value={source} onChange={e => setSource(e.target.value as keyof typeof platform | '')}>
-          <option value="">{experience ? '跨公开来源搜索' : '按问题选择来源'}</option>
-          {(Object.keys(platform) as (keyof typeof platform)[]).map(key => <option key={key} value={key}>{platform[key]}</option>)}
-        </select>
-      </label>
-      <button className="button button--primary" disabled={!ready || !query.trim() || search.isPending}>{experience ? '搜索新经验' : '开始跨来源检索'}</button>
-    </form>
     {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
-    {!!progress.length && <div aria-live="polite"><p>已结束 {progress.filter(row=>row.status!=='搜索中').length}/{progress.length} 个来源</p>
-      {progress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
+    {!!progress.length && <div aria-live="polite"><p>已结束 {displayProgress.filter(row=>row.status!=='搜索中').length}/{displayProgress.length} 个来源</p>
+      {displayProgress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
     {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>c.user_supplied_text || !partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
       <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span>
@@ -214,6 +249,7 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
       ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
+    <SourceAccessPanel blocks={partial.blocks} requested={search.variables?.sources ?? undefined} />
     {!experience && <FollowPanel discovery={discovery} candidates={followCandidates} />}
     {partial.blocks.length > 0 && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
@@ -224,9 +260,6 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
           <a href={point.source_url} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
         {!!block.busy_sources?.length && <p>采集队列繁忙，请稍后重试：{block.busy_sources.map(name => platform[name]).join('、')}</p>}
-        {block.unavailable_reasons?.zhihu === 'not_configured' && <p role="status">知乎搜索尚未配置，请联系工作台管理员。</p>}
-        {block.unavailable_reasons?.zhihu === 'quota_unavailable' && <p role="status">知乎免费额度不足或暂时无法确认，本次未执行知乎搜索。</p>}
-        {block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).length > 0 && <p>来源暂不可用：{block.blocked_sources.filter(name => !block.unavailable_reasons?.[name]).map(name => platform[name]).join('、')}</p>}
         {!block.sources.length && <p>{block.status === 'source_blocked' && !block.busy_sources?.length ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
         {block.sources.filter(source => source.read_status === 'readable' || !privateSavedSourceKeys.has(sourceKey(source)))
           .map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
@@ -236,5 +269,31 @@ export function SearchForm({ params, experience = false, initialQuery = '' }: {
         {unattributed.map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
       </section>}
     </section>}
-  </section>;
+  </>;
+  function submit() {
+    if (!ready || !query.trim() || search.isPending) return;
+    const sources = requestedSources(source) ?? (experience ? experienceSources : undefined);
+    search.mutate({ query: query.trim(), ...(experience ? { exclude_saved: true } : {}), ...(sources ? { sources } : {}),
+      ...(scoped ? { discovery_id: discovery, candidate_indices: selected } : {}) });
+  }
+  return { ready: Boolean(ready), pending: search.isPending, submit, output };
+}
+
+export function SearchForm({ params, initialQuery = '', experience = false }: {
+  params: URLSearchParams; initialQuery?: string; experience?: boolean;
+}) {
+  const [query, setQuery] = useState(initialQuery);
+  const [source, setSource] = useState<SourceChoice>('');
+  const search = useFederatedSearch(params, query, source, experience);
+  return <section className="information-page"><form className="information-filters" onSubmit={event => {
+    event.preventDefault();
+    search.submit();
+  }}>
+    <label>想找哪方面的经验？<textarea rows={3} maxLength={1000} value={query} onChange={e => setQuery(e.target.value)} /></label>
+    <label>检索来源<select value={source} onChange={e => setSource(sourceChoice(e.target.value))}>
+      <option value="">跨公开来源搜索</option>
+      {(Object.keys(platform) as Platform[]).map(key => <option key={key} value={key}>{platform[key]}</option>)}
+    </select></label>
+    <button className="button button--primary" disabled={!search.ready || !query.trim() || search.pending}>搜索新经验</button>
+  </form>{search.output}</section>;
 }

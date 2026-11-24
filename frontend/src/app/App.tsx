@@ -1,7 +1,7 @@
 import { useArticleReader } from '../modules/information-library/articleReader';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, Route, Routes, useLocation } from "react-router";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { CircleHelp } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
 import { checkFollowing, followingFeed } from "../modules/notices/api";
@@ -13,10 +13,14 @@ import { currentFeature } from "./navigation";
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
 
+function LegacySearchRoute() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: '/research', search, hash }} />;
+}
+
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
 const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
-const UnifiedSearchPage = lazy(() => import('../modules/information-search/UnifiedSearchPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
@@ -126,7 +130,7 @@ function Workbench() {
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />
-              <Route path="/research/unified" element={<UnifiedSearchPage />} />
+              <Route path="/research/unified" element={<LegacySearchRoute />} />
               <Route path="/research/library" element={<LibraryPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/research/:taskId" element={<ResearchPage />} />

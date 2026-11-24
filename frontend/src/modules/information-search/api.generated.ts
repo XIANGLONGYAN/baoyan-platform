@@ -370,7 +370,7 @@ export interface components {
             unattributed_sources?: components["schemas"]["Source"][];
             /** Unavailable Reasons */
             unavailable_reasons?: {
-                [key: string]: "not_configured" | "quota_unavailable";
+                [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited";
             };
         };
         /** SearchResponse */
