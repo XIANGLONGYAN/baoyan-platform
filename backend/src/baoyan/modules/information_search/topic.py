@@ -10,7 +10,7 @@ from urllib.parse import unquote_plus, urldefrag, urlsplit
 from pydantic import BaseModel
 from baoyan.modules.message_sources.wechat_search import article_key
 
-from .api import Platform, Source, YEAR, active_query, compact, source_url
+from .api import Platform, Source, YEAR, active_query, compact, question_without_platform_terms, source_url
 from baoyan.modules.xiaohongshu.library.service import SourceError, capture_source, source_search
 
 
@@ -78,16 +78,20 @@ QUESTION_WORDS = re.compile(
 )
 
 
-def lookup_terms(query):
-    query = re.sub(FRESHNESS_TERMS, ' ', active_query(query))
+def question_terms(query):
+    query = re.sub(FRESHNESS_TERMS, ' ', query)
     query = QUESTION_WORDS.sub(' ', query)
     query = re.sub(r'(?:的)?(夏令营|预推免|招生)(?:的)?(?:通知|信息)?',r' \1 ', query)
     query = re.sub(r'(20[0-9]{2})年?的?', r' \1 ', query)
-    return tuple(dict.fromkeys(re.findall(r'[㐀-鿿0-9a-z]+', query.casefold())))[:12]
+    return tuple(dict.fromkeys(re.findall(r'[㐀-鿿0-9a-z]+', query.casefold())))
+
+
+def lookup_terms(query):
+    return question_terms(active_query(query))[:12]
 
 
 def covers_question(query, hits):
-    terms = lookup_terms(query)
+    terms = question_terms(question_without_platform_terms(query))
     if not terms:
         return False
     years = set(YEAR.findall(query))

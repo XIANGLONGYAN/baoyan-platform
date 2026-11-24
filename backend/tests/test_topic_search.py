@@ -169,3 +169,25 @@ def test_default_refresh_requires_same_recent_body_to_cover_full_question(tmp_pa
     assert prepare().online == [] and prepare().covered == ['official']
     assert prepare(fresh=True).online == list(channels)
     assert not prepare('bob').cached
+
+
+def test_topic_plan_requires_tail_conditions_even_when_recall_is_bounded(tmp_path):
+    from time import time
+    from baoyan.modules.information_search import topic
+
+    first_twelve = '厦门大学 2026 夏令营 报名 时间 条件 材料 清单 英语 笔试 面试 复试'
+    long_prefix = '厦门大学 2026 夏令营 ' + '报名材料 ' * 22
+    for prefix in (first_twelve, long_prefix.strip()):
+        query = prefix + ' 奖学金'
+        assert '奖学金' not in topic.lookup_terms(query)
+        for complete in (False, True):
+            hit = api.Source(platform='official', url='https://xmu.edu.cn/info/123.htm',
+                             title=query, excerpt=query if complete else prefix, read_status='readable')
+            with topic.database(tmp_path/'cache') as db:
+                db.execute('INSERT OR REPLACE INTO pages VALUES(?,?,?,?,?,?)',
+                           ('owner', 'official', query, hit.url, hit.model_dump_json(), int(time())))
+            for channels, explicit in [(api.PUBLIC_PLATFORMS, False), (['official'], True)]:
+                plan = topic.plan(tmp_path/'cache', 'owner', query, channels, False, False, None, explicit=explicit)
+                assert [entry.source.url for entry in plan.cached] == [hit.url]
+                assert plan.online == ([] if complete else list(channels))
+                assert plan.covered == (['official'] if complete else [])

@@ -164,11 +164,15 @@ def has_official_link(question: str) -> bool:
     return any(official_url(value, DEFAULT_DOMAINS) for value in URL_PATTERN.findall(question))
 
 
-def active_query(question: str) -> str:
+def question_without_platform_terms(question: str) -> str:
     for aliases in PLATFORM_TERMS.values():
         question = re.sub(aliases, ' ', question, flags=re.I)
     question = re.sub(r'^\s*(?:只查|只搜|只看|仅查|仅搜|仅看|优先查|查一下|搜一下|查|搜|在|从)+(?:[ 的里:：]*)', '', question)
-    question = ' '.join(question.split())
+    return ' '.join(question.split())
+
+
+def active_query(question: str) -> str:
+    question = question_without_platform_terms(question)
     if len(question) <= 96:
         return question
     carried_years = [year for year in dict.fromkeys(YEAR.findall(question)) if year not in question[:80]][:3]
