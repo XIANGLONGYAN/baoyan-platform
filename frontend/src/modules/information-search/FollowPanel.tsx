@@ -22,7 +22,10 @@ const reasons: Record<string, string> = {
   XHS_COLLECTION_DISABLED: '小红书采集未启用。',
   FOLLOW_OWNER_INACTIVE: '账号已停用、未验证或不存在，关注已暂停。',
   FOLLOW_ACCOUNT_STATUS_UNAVAILABLE: '暂时无法核对账号状态，本周期未发布关注结果。',
-  FOLLOW_SOURCE_BUSY: '小红书采集正在处理其他任务，本次检查已顺延。',
+  FOLLOW_SOURCE_BUSY: '来源正在处理其他任务，本次检查已顺延。',
+  ZHIHU_NOT_CONFIGURED: '知乎搜索尚未配置，关注已暂停。',
+  ZHIHU_AUTH_REQUIRED: '知乎搜索凭据需要更新，关注已暂停。',
+  ZHIHU_FREE_QUOTA_UNAVAILABLE: '本次知乎免费额度不可用，将在下一周期重试。',
   FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查暂时失败，将在下一个周期重试。',
 };
 
@@ -36,6 +39,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
   const [candidate, setCandidate] = useState('');
+  const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
   const data = useQuery({ queryKey: sourceFollowsKey, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
   const changed = () => cache.invalidateQueries({ queryKey: sourceFollowsKey });
@@ -83,12 +87,23 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
           添加导师关注
         </button>
       </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>)}
+      {!wechatOnly && <>
+        <div className="information-filters">
+          <label>知乎关注关键词
+            <input value={zhihuQuery} maxLength={96} placeholder="例如：天津大学 夏令营 面经"
+              onChange={event => setZhihuQuery(event.target.value)} />
+          </label>
+          <button type="button" className="button button--secondary" disabled={zhihuQuery.trim().length < 2 || add.isPending}
+            onClick={() => add.mutate({ platform: 'zhihu', query: zhihuQuery.trim() })}>添加知乎关注</button>
+        </div>
+        <p>可输最多六个以空格隔开的词。相关知乎线索会进入<Link to="/research/messages">关注与消息</Link>，可打开原链接核对。</p>
+      </>}
       {error && <p role="alert">{errorMessage(error)}</p>}
       {add.isSuccess && <p role="status">关注已保存，可在列表启用。</p>}
       {follows.length === 0 && <p>{wechatOnly ? '还没有关注的公众号。' : '还没有关注的对象。'}</p>}
       {follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {!follow.updates_available ? '已保存，持续更新尚未开放' : follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
         {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
@@ -101,7 +116,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         {follow.evidence.length > 0 && <ul>{follow.evidence.map(item => <li key={item.url}>
           <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
           <LinkBookmark url={item.url} title={item.title} excerpt={item.excerpt ?? undefined}/>
-          <p>{item.excerpt}</p><small>发现于 {showDate(item.found)}</small>
+          <p>{item.excerpt}</p><small>{follow.platform === 'zhihu' && '索引摘要 · '}发现于 {showDate(item.found)}</small>
         </li>)}</ul>}
       </article>)}
     </>}

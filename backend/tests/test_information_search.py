@@ -78,7 +78,7 @@ async def unexpected_source(*args):
 ])
 def test_zhihu_explicit_selection_or_intent_returns_only_marked_excerpts(monkeypatch, payload):
     source = ZhihuStub()
-    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda *, quota_lock: source)
     monkeypatch.setattr(api, 'wechat_sources', unexpected_source)
     block = workbench(unexpected_source).post(URL, json=payload).json()['blocks'][0]
     assert source.calls == ['某大学招生面经']
@@ -93,7 +93,7 @@ def test_zhihu_explicit_selection_or_intent_returns_only_marked_excerpts(monkeyp
 
 def test_default_search_does_not_use_zhihu(monkeypatch):
     source = ZhihuStub()
-    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda *, quota_lock: source)
     response = workbench(unexpected_source).post(
         URL, json={'query': '某大学招生面经', 'sources': ['official']})
     assert response.status_code == 200 and source.calls == []
@@ -124,7 +124,7 @@ def test_zhihu_excerpt_does_not_enter_mentor_sources_even_with_exact_identity(mo
         ]
 
     monkeypatch.setattr(source, 'search', with_other_mentor)
-    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda *, quota_lock: source)
     response = workbench(unexpected_source, discoveries).post(URL, json={
         'query': '招生面经', 'discovery_id': str(identifier), 'candidate_indices': [0], 'sources': ['zhihu'],
     })
@@ -141,10 +141,17 @@ def test_zhihu_excerpt_does_not_enter_mentor_sources_even_with_exact_identity(mo
     (ZhihuStub('ZHIHU_FREE_QUOTA_UNAVAILABLE'), 'quota_unavailable'),
 ])
 def test_disabled_zhihu_explains_blocked_source(monkeypatch, source, reason):
-    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', lambda: source)
+    lock_paths = []
+
+    def configured_source(*, quota_lock):
+        lock_paths.append(quota_lock)
+        return source
+
+    monkeypatch.setattr(api.ZhihuSearch, 'from_environment', configured_source)
     block = workbench(unexpected_source).post(URL, json={
         'query': '某大学招生面经', 'sources': ['zhihu'],
     }).json()['blocks'][0]
+    assert [path.name for path in lock_paths] == ['zhihu-quota.sqlite3']
     assert block['status'] == 'source_blocked'
     assert block['blocked_sources'] == ['zhihu']
     assert block['unavailable_reasons'] == {'zhihu': reason}

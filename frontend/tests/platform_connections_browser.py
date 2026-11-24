@@ -110,6 +110,7 @@ def verify(browser, width):
         expect(dialog.get_by_text('已绑定并启用的群 0 个')).to_be_visible()
         dialog.get_by_role('button',name='管理公众号关注').click()
         expect(dialog.get_by_label('高校或院系公众号')).to_be_visible()
+        expect(dialog.get_by_label('知乎关注关键词')).to_have_count(0)
         expect(dialog.get_by_text('保留的小红书导师关注')).to_have_count(0)
         expect(dialog.get_by_role('link',name='从导师发现报告选择已确认院系的导师')).to_have_count(0)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
