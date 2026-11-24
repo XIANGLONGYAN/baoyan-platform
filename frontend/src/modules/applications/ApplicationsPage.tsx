@@ -178,7 +178,7 @@ export default function ApplicationsPage() {
     page.items.filter(item => item.data.offer).length >= 2 || !!query || scope === 'archived');
   const listOnly = !selected && !compareMode && params.get('view') !== 'tasks';
   if (selected === 'new') return <div className="applications-page create-page"><Editor record={null} onSaved={item => saved(item, 'new')}/></div>;
-  return <div className="applications-page">
+  return <div className={`applications-page${listOnly ? '' : ' is-detail'}`}>
     {listOnly ? <div className="page-head"><div><h1>我的申请</h1></div><div className="page-actions">
       <Link className="button button--secondary" to="?view=tasks">全部待办</Link><button type="button" className="button button--primary" onClick={() => choose('new')}><Plus size={16}/>添加申请</button>
     </div></div> : <Link className="back-link" to={`/applications${ids.length ? `?offers=${ids.join(',')}` : ''}`}>← 我的申请</Link>}

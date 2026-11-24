@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { CalendarPlus } from 'lucide-react';
-import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import type { components } from './api.generated';
 
@@ -11,10 +9,10 @@ const endpoint = '/applications/calendar/subscription';
 const queryKey = ['application-calendar-subscription'];
 
 export default function CalendarSubscription() {
-  const [open, setOpen] = useState(false);
-  return <><button className="button button--primary" onClick={() => setOpen(true)}>
-    <CalendarPlus size={17} aria-hidden="true"/>订阅到苹果日历
-  </button>{open && <Dialog open title="订阅到苹果日历" onClose={() => setOpen(false)}><Settings /></Dialog>}</>;
+  return <section className="page-section calendar-subscription" aria-labelledby="calendar-subscription-title">
+    <div className="page-section-head"><h2 id="calendar-subscription-title">订阅到苹果日历</h2></div>
+    <Settings />
+  </section>;
 }
 
 function Settings() {
@@ -32,18 +30,16 @@ function Settings() {
     onSuccess: (result) => { cache.setQueryData(queryKey, result || null); setEdited(null); setCopyStatus(''); },
   });
   if (current.isPending) return <p role="status">正在读取订阅设置…</p>;
-  if (current.isError) return <p role="alert">读取失败。<button onClick={() => current.refetch()}>重试</button></p>;
+  if (current.isError) return <p role="alert">读取失败。<button className="text-link" onClick={() => current.refetch()}>重试</button></p>;
   const url = current.data && new URL(current.data.path, window.location.origin).href;
   return <div className="calendar-sub-settings">
-    <p>订阅所有未归档申请的截止、面试、跟进和 Offer 确认时间。改期后，苹果日历下次刷新时会更新。</p>
     <fieldset disabled={change.isPending}><legend>同时订阅</legend>
       <label><input type="checkbox" checked={!!options.include_tasks} onChange={e => setEdited({...options, include_tasks:e.target.checked})}/>有日期的待办</label>
       <label><input type="checkbox" checked={!!options.include_marks} onChange={e => setEdited({...options, include_marks:e.target.checked})}/>个人日历标记</label>
     </fieldset>
-    <small>持有链接的人可以读取所选日程的标题和时间。你可以随时停用链接。</small>
-    {(!url || edited) && <button className="button button--primary" disabled={change.isPending} onClick={() => change.mutate('save')}>{url ? '保存订阅范围' : '生成私人订阅链接'}</button>}
-    {url && !edited && <><a className="button button--primary" href={url.replace(/^https?:/, 'webcal:')}>在苹果日历中打开</a>
-      <label>私人订阅链接<input readOnly value={url} onFocus={e => e.target.select()}/></label>
+    {(!url || edited) && <button className="button button--secondary" disabled={change.isPending} onClick={() => change.mutate('save')}>{url ? '保存订阅范围' : '生成私人订阅链接'}</button>}
+    {url && !edited && <><a className="button button--secondary" href={url.replace(/^https?:/, 'webcal:')}>在苹果日历中打开</a>
+      <label>私人订阅链接<input readOnly value={url} onFocus={e => e.target.select()}/></label><p className="muted calendar-link-note">拿到链接的人能看到这些日程，不用时请停用。</p>
       <div className="calendar-row-actions"><button className="text-link" onClick={async () => {
         try { await navigator.clipboard.writeText(url); setCopyStatus('已复制订阅链接'); }
         catch { setCopyStatus('请选择上方链接并复制'); }
