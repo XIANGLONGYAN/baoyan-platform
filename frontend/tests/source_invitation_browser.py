@@ -108,7 +108,7 @@ def verify(browser, width, origin, primary, other, gate):
         use_account(context, other)
         with page.expect_response(lambda r: r.url.endswith("/confirm")) as refused:
             button("确认加入公告跟踪").click()
-        assert refused.value.status == 404
+        assert refused.value.status == 409 and refused.value.json()["detail"]["code"] == "SESSION_CHANGED"
         assert subscriptions(other) == subscriptions(primary) == ([], [])
         use_account(context, primary)
         page.reload()
