@@ -19,3 +19,7 @@
 3. 使用工作台已有的官网检索配置和真实队列，执行到期的 `baoyan.notices.dispatch` 及其入队的 `baoyan.notices.execute`。按任务编号读取采集条目，分别核对公开来源、目标最后成功时间及 `GET /web-api/notices/following/feed` 的结果。历史任务编号属于当时的临时数据库，复跑将生成新的编号，外部网页内容也可能更新。
 
 拆分前的完整现场记录保存在[历史提交](https://github.com/XIANGLONGYAN/baoyan-platform/tree/cfd268fbe9768626a0e5a627d337cbb95efd3987/docs/reports/source-invitation-field)。
+
+## 官网拆分后复验
+
+[拆分后的真实采集与账号回读](official-split.json) 使用独立业务提交 `60efc0d704243264a2707e25ab5c7f2a13220dae`。首个院系目标确认后开启日检，持同一邀请的第二个账号收到 404，回读零个目标。本次调用注册的到期任务并执行实际入队的 worker，按本人任务记录读出三条公告；院系目标部分失败，个人公告流为零。此前记录使用另一份临时数据库。
