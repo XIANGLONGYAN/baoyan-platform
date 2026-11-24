@@ -5,6 +5,8 @@ import json
 from fastapi import APIRouter, Depends, HTTPException
 from baoyan.modules.official_notices import following
 from baoyan.modules.official_notices.store import Conflict
+
+
 class Invitations:
     def __init__(self, follows, notices):
         self.follows = follows
