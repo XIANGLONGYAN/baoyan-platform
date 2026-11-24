@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import pytest
 from pydantic import ValidationError
+from docx.shared import RGBColor
 from pypdf import PdfReader
 
 from test_web import HEADERS, signup, web
@@ -201,6 +202,38 @@ def test_create_save_versions_and_templated_exports(web):
     assert client.delete(f'{BASE}/documents/{identifier}', headers=HEADERS).status_code == 204
     with client.app.state.materials.connection() as db:
         assert db.execute('SELECT COUNT(*) FROM resume_contents WHERE document_id=?', (identifier,)).fetchone()[0] == 0
+
+
+def test_docx_export_follows_each_template(web):
+    from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    client, *_ = web
+    record = create(client)
+    texts = {}
+    for revision, template in ((1, 'classic'), (2, 'modern')):
+        if revision == 2:
+            save = {'expected_revision': 1, 'title': '合成结构化简历', 'template': 'modern', 'content': sample('modern').model_dump(mode='json')}
+            assert client.put(f"{BASE}/resume/{record['id']}", json=save, headers=HEADERS).status_code == 200
+        response = client.get(f"{BASE}/documents/{record['id']}/export/docx?revision={revision}", headers=HEADERS)
+        assert response.status_code == 200
+        document = Document(BytesIO(response.content))
+        section = document.sections[0]
+        assert (round(section.page_width.mm), round(section.page_height.mm)) == (210, 297)
+        cells = [p.text for t in document.tables for c in t.rows[0].cells for p in c.paragraphs]
+        texts[template] = '\n'.join(cells + [p.text for p in document.paragraphs])
+        for expected in ('林知远', '教育背景', '科研经历', '负责访谈提纲设计', '研究方法\tNVivo 质性编码', '2025.03 – 至今'):
+            assert expected in texts[template], (template, expected)
+        if template == 'classic':
+            assert not document.tables and document.paragraphs[0].text == '林知远'
+            assert document.paragraphs[0].alignment == WD_ALIGN_PARAGRAPH.CENTER
+            assert '138-0000-0000  |  lin.zhiyuan@example.com' in document.paragraphs[1].text
+        else:
+            assert len(document.tables) == 1 and cells[0] == '林知远' and '新闻传播学　本科　2023 级' in cells
+            assert document.paragraphs[0].runs[0].font.color.rgb == RGBColor.from_string('1B6A4F')
+    # Text documents keep the plain single-column DOCX.
+    text = client.post(BASE + '/documents', json={'kind': 'resume', 'title': '文字简历', 'body': '## 教育\n合成大学'}, headers=HEADERS).json()
+    plain = Document(BytesIO(client.get(f"{BASE}/documents/{text['id']}/export/docx", headers=HEADERS).content))
+    assert plain.paragraphs[0].text == '文字简历'
 
 
 def test_structured_resumes_are_isolated_between_owners(web):
