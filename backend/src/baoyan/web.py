@@ -64,6 +64,7 @@ LIBRARY_MOVE_BODY_BYTES = 96 * 1024
 LIBRARY_TEXT_BODY_BYTES = 576 * 1024
 LIBRARY_ITEM_BODY_PATH = compile_path("/web-api/information-library/items/{identifier:uuid}/body")[0]
 PROFILE_BODY_BYTES = 650_000
+PROFILE_PATHS = {"/web-api/profile-intake/confirm", "/web-api/profile-intake/draft", "/web-api/profile-intake/validate"}
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
 
@@ -183,12 +184,14 @@ class BrowserBoundary:
         cors = {}
         body = b""
         if api:
+            # Every route that carries a whole student profile takes what the questionnaire may save, so a
+            # 个人资料 section save after a long questionnaire is not refused.
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
-            )) else MAX_BODY_BYTES
+            )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
-            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/applications/projects')):
+            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
                 body_limit = 256 * 1024
             elif scope['path'] == '/web-api/information-messages/imports/text' and request.method == 'POST':
                 # PR40 accepts 50k Unicode characters; allow their UTF-8 bytes
@@ -410,7 +413,8 @@ def create_web_app(
     ))
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
-    app.include_router(create_message_router(message_path, owner))
+    follow_path = settings.data_dir / 'information-follows.sqlite3'
+    app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
 
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)
@@ -418,7 +422,7 @@ def create_web_app(
     app.include_router(create_information_search_router(
         message_path, discoveries, owner, xhs_search=queued_xhs,
         collection_enabled=settings.collection_enabled,
-        follow_path=settings.data_dir / 'information-follows.sqlite3', source_stores=(store, notices, library),
+        follow_path=follow_path, source_stores=(store, notices, library),
     ))
     app.include_router(create_checkin_router(CheckinStore(settings.data_dir / 'daily-checkin.sqlite3'), owner))
     app.include_router(create_profile_router(profiles, owner))

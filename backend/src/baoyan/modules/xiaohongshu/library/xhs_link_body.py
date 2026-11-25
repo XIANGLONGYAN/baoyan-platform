@@ -13,28 +13,21 @@ NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "redn
 DEADLINE_SECONDS = 15
 
 
-async def _detail(note_id, token, *, refresh_expired=False):
+async def _detail(note_id, token):
     candidate_title = ""
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
             async with XiaohongshuClient.from_env() as client:
-                detail = None
                 if token:
-                    try:
-                        detail = await client.read_shared_note(note_id, token)
-                    except ConnectorError as error:
-                        if error.code != "NOTE_SHARE_EXPIRED" or not refresh_expired:
-                            raise
-                        if (await client.check_login())["status"] != "logged_in":
-                            return None
-                if detail is None:
+                    detail = await client.read_shared_note(note_id, token)
+                else:
                     results = await client.search(SearchInput(keyword=note_id, limit=8))
                     card = next((row for row in results["notes"] if row["note_id"] == note_id), None)
                     if not card:
                         return None
                     candidate_title = card["title"].strip()
                     ref = card.get("note_ref")
-                    if not ref or (token and not client.is_fresh_note_reference(ref, note_id, token)):
+                    if not ref:
                         return (candidate_title, "") if candidate_title else None
                     detail = await client.read_note(ReadNoteInput(note_ref=ref))
                 if detail["note_id"] != note_id:
@@ -62,8 +55,7 @@ async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str
         tokens = parse_qs(parsed.query, keep_blank_values=True).get("xsec_token", [])
         if len(tokens) > 1:
             return None
-        return await _detail(note_id, tokens[0] if tokens else None,
-                             refresh_expired=bound_owner is not None)
+        return await _detail(note_id, tokens[0] if tokens else None)
     except (ConnectorError, TimeoutError, OSError, ValueError):
         return None
 

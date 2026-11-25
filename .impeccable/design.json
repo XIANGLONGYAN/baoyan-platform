@@ -1,324 +1,662 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-10",
+  "generatedAt": "2026-11-24",
   "title": "Design System: 研路 AI",
   "extensions": {
     "colorMeta": {
-      "accent": {
-        "role": "primary",
-        "displayName": "accent",
-        "canonical": "#2e634a",
-        "tonalRamp": [
-          "oklch(15% 0.0177 161.22)",
-          "oklch(27% 0.0424 161.22)",
-          "oklch(39% 0.0601 161.22)",
-          "oklch(51% 0.0707 161.22)",
-          "oklch(63% 0.0707 161.22)",
-          "oklch(75% 0.0566 161.22)",
-          "oklch(87% 0.0354 161.22)",
-          "oklch(95% 0.0141 161.22)"
-        ]
-      },
-      "accent-hover": {
-        "role": "primary",
-        "displayName": "accent-hover",
-        "canonical": "#234d39",
-        "tonalRamp": [
-          "oklch(15% 0.0147 161.10)",
-          "oklch(27% 0.0353 161.10)",
-          "oklch(39% 0.0500 161.10)",
-          "oklch(51% 0.0588 161.10)",
-          "oklch(63% 0.0588 161.10)",
-          "oklch(75% 0.0471 161.10)",
-          "oklch(87% 0.0294 161.10)",
-          "oklch(95% 0.0118 161.10)"
-        ]
-      },
-      "hero-forest": {
-        "role": "primary",
-        "displayName": "hero-forest",
-        "canonical": "#315b43",
-        "tonalRamp": [
-          "oklch(15% 0.0156 157.42)",
-          "oklch(27% 0.0373 157.42)",
-          "oklch(39% 0.0529 157.42)",
-          "oklch(51% 0.0622 157.42)",
-          "oklch(63% 0.0622 157.42)",
-          "oklch(75% 0.0498 157.42)",
-          "oklch(87% 0.0311 157.42)",
-          "oklch(95% 0.0124 157.42)"
-        ]
-      },
-      "sage-sidebar": {
-        "role": "primary",
-        "displayName": "sage-sidebar",
-        "canonical": "#edf1e6",
-        "tonalRamp": [
-          "oklch(15% 0.0038 123.04)",
-          "oklch(27% 0.0091 123.04)",
-          "oklch(39% 0.0129 123.04)",
-          "oklch(51% 0.0152 123.04)",
-          "oklch(63% 0.0152 123.04)",
-          "oklch(75% 0.0121 123.04)",
-          "oklch(87% 0.0076 123.04)",
-          "oklch(95% 0.0030 123.04)"
-        ]
-      },
-      "sage-hover": {
-        "role": "primary",
-        "displayName": "sage-hover",
-        "canonical": "#e3e9da",
-        "tonalRamp": [
-          "oklch(15% 0.0052 124.67)",
-          "oklch(27% 0.0126 124.67)",
-          "oklch(39% 0.0178 124.67)",
-          "oklch(51% 0.0210 124.67)",
-          "oklch(63% 0.0210 124.67)",
-          "oklch(75% 0.0168 124.67)",
-          "oklch(87% 0.0105 124.67)",
-          "oklch(95% 0.0042 124.67)"
-        ]
-      },
       "bg": {
         "role": "neutral",
-        "displayName": "bg",
-        "canonical": "#f5f6f0",
+        "displayName": "页面底色",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0020 114.22)",
-          "oklch(27% 0.0048 114.22)",
-          "oklch(39% 0.0068 114.22)",
-          "oklch(51% 0.0080 114.22)",
-          "oklch(63% 0.0080 114.22)",
-          "oklch(75% 0.0064 114.22)",
-          "oklch(87% 0.0040 114.22)",
-          "oklch(95% 0.0016 114.22)"
+          "oklch(15% 0.0000 0.00)",
+          "oklch(27% 0.0000 0.00)",
+          "oklch(39% 0.0000 0.00)",
+          "oklch(51% 0.0000 0.00)",
+          "oklch(63% 0.0000 0.00)",
+          "oklch(75% 0.0000 0.00)",
+          "oklch(87% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "surface",
-        "canonical": "#fffefa",
+        "displayName": "内容面",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0013 95.10)",
-          "oklch(27% 0.0032 95.10)",
-          "oklch(39% 0.0046 95.10)",
-          "oklch(51% 0.0054 95.10)",
-          "oklch(63% 0.0054 95.10)",
-          "oklch(75% 0.0043 95.10)",
-          "oklch(87% 0.0027 95.10)",
-          "oklch(95% 0.0011 95.10)"
+          "oklch(15% 0.0000 0.00)",
+          "oklch(27% 0.0000 0.00)",
+          "oklch(39% 0.0000 0.00)",
+          "oklch(51% 0.0000 0.00)",
+          "oklch(63% 0.0000 0.00)",
+          "oklch(75% 0.0000 0.00)",
+          "oklch(87% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "surface-sunken": {
+        "role": "neutral",
+        "displayName": "浅灰提示条",
+        "canonical": "#f5f7f6",
+        "tonalRamp": [
+          "oklch(15% 0.0006 165.08)",
+          "oklch(27% 0.0015 165.08)",
+          "oklch(39% 0.0021 165.08)",
+          "oklch(51% 0.0025 165.08)",
+          "oklch(63% 0.0025 165.08)",
+          "oklch(75% 0.0020 165.08)",
+          "oklch(87% 0.0012 165.08)",
+          "oklch(95% 0.0005 165.08)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "ink",
-        "canonical": "#263b30",
+        "displayName": "正文与主按钮",
+        "canonical": "#151b18",
         "tonalRamp": [
-          "oklch(15% 0.0083 161.02)",
-          "oklch(27% 0.0199 161.02)",
-          "oklch(39% 0.0282 161.02)",
-          "oklch(51% 0.0332 161.02)",
-          "oklch(63% 0.0332 161.02)",
-          "oklch(75% 0.0265 161.02)",
-          "oklch(87% 0.0166 161.02)",
-          "oklch(95% 0.0066 161.02)"
+          "oklch(15% 0.0027 163.76)",
+          "oklch(27% 0.0064 163.76)",
+          "oklch(39% 0.0091 163.76)",
+          "oklch(51% 0.0107 163.76)",
+          "oklch(63% 0.0107 163.76)",
+          "oklch(75% 0.0086 163.76)",
+          "oklch(87% 0.0054 163.76)",
+          "oklch(95% 0.0021 163.76)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "次级正文",
+        "canonical": "#414a46",
+        "tonalRamp": [
+          "oklch(15% 0.0034 167.15)",
+          "oklch(27% 0.0081 167.15)",
+          "oklch(39% 0.0114 167.15)",
+          "oklch(51% 0.0134 167.15)",
+          "oklch(63% 0.0134 167.15)",
+          "oklch(75% 0.0107 167.15)",
+          "oklch(87% 0.0067 167.15)",
+          "oklch(95% 0.0027 167.15)"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "muted",
-        "canonical": "#627064",
+        "displayName": "元信息",
+        "canonical": "#5b6561",
         "tonalRamp": [
-          "oklch(15% 0.0063 149.38)",
-          "oklch(27% 0.0150 149.38)",
-          "oklch(39% 0.0213 149.38)",
-          "oklch(51% 0.0251 149.38)",
-          "oklch(63% 0.0251 149.38)",
-          "oklch(75% 0.0200 149.38)",
-          "oklch(87% 0.0125 149.38)",
-          "oklch(95% 0.0050 149.38)"
+          "oklch(15% 0.0035 169.81)",
+          "oklch(27% 0.0083 169.81)",
+          "oklch(39% 0.0118 169.81)",
+          "oklch(51% 0.0138 169.81)",
+          "oklch(63% 0.0138 169.81)",
+          "oklch(75% 0.0111 169.81)",
+          "oklch(87% 0.0069 169.81)",
+          "oklch(95% 0.0028 169.81)"
         ]
       },
-      "border": {
+      "subtle": {
         "role": "neutral",
-        "displayName": "border",
-        "canonical": "#dce2d7",
+        "displayName": "日期与计数",
+        "canonical": "#7b8580",
         "tonalRamp": [
-          "oklch(15% 0.0040 130.43)",
-          "oklch(27% 0.0097 130.43)",
-          "oklch(39% 0.0137 130.43)",
-          "oklch(51% 0.0161 130.43)",
-          "oklch(63% 0.0161 130.43)",
-          "oklch(75% 0.0129 130.43)",
-          "oklch(87% 0.0080 130.43)",
-          "oklch(95% 0.0032 130.43)"
+          "oklch(15% 0.0035 164.53)",
+          "oklch(27% 0.0084 164.53)",
+          "oklch(39% 0.0118 164.53)",
+          "oklch(51% 0.0139 164.53)",
+          "oklch(63% 0.0139 164.53)",
+          "oklch(75% 0.0111 164.53)",
+          "oklch(87% 0.0070 164.53)",
+          "oklch(95% 0.0028 164.53)"
         ]
       },
-      "light-action": {
+      "line": {
         "role": "neutral",
-        "displayName": "light-action",
-        "canonical": "#f5ecd4",
+        "displayName": "细线",
+        "canonical": "#e5e9e7",
         "tonalRamp": [
-          "oklch(15% 0.0083 89.85)",
-          "oklch(27% 0.0199 89.85)",
-          "oklch(39% 0.0281 89.85)",
-          "oklch(51% 0.0331 89.85)",
-          "oklch(63% 0.0331 89.85)",
-          "oklch(75% 0.0265 89.85)",
-          "oklch(87% 0.0165 89.85)",
-          "oklch(95% 0.0066 89.85)"
+          "oklch(15% 0.0013 165.00)",
+          "oklch(27% 0.0030 165.00)",
+          "oklch(39% 0.0043 165.00)",
+          "oklch(51% 0.0050 165.00)",
+          "oklch(63% 0.0050 165.00)",
+          "oklch(75% 0.0040 165.00)",
+          "oklch(87% 0.0025 165.00)",
+          "oklch(95% 0.0010 165.00)"
         ]
       },
-      "light-action-hover": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "light-action-hover",
-        "canonical": "#fff4dc",
+        "displayName": "较深细线",
+        "canonical": "#dce1de",
         "tonalRamp": [
-          "oklch(15% 0.0084 86.31)",
-          "oklch(27% 0.0202 86.31)",
-          "oklch(39% 0.0286 86.31)",
-          "oklch(51% 0.0336 86.31)",
-          "oklch(63% 0.0336 86.31)",
-          "oklch(75% 0.0269 86.31)",
-          "oklch(87% 0.0168 86.31)",
-          "oklch(95% 0.0067 86.31)"
+          "oklch(15% 0.0017 160.06)",
+          "oklch(27% 0.0040 160.06)",
+          "oklch(39% 0.0057 160.06)",
+          "oklch(51% 0.0067 160.06)",
+          "oklch(63% 0.0067 160.06)",
+          "oklch(75% 0.0054 160.06)",
+          "oklch(87% 0.0034 160.06)",
+          "oklch(95% 0.0013 160.06)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "链接与选中",
+        "canonical": "#1b6a4f",
+        "tonalRamp": [
+          "oklch(15% 0.0218 165.62)",
+          "oklch(27% 0.0523 165.62)",
+          "oklch(39% 0.0741 165.62)",
+          "oklch(51% 0.0871 165.62)",
+          "oklch(63% 0.0871 165.62)",
+          "oklch(75% 0.0697 165.62)",
+          "oklch(87% 0.0436 165.62)",
+          "oklch(95% 0.0174 165.62)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "链接悬停",
+        "canonical": "#145640",
+        "tonalRamp": [
+          "oklch(15% 0.0187 166.15)",
+          "oklch(27% 0.0450 166.15)",
+          "oklch(39% 0.0637 166.15)",
+          "oklch(51% 0.0749 166.15)",
+          "oklch(63% 0.0749 166.15)",
+          "oklch(75% 0.0599 166.15)",
+          "oklch(87% 0.0375 166.15)",
+          "oklch(95% 0.0150 166.15)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "选中行底色",
+        "canonical": "#eef6f2",
+        "tonalRamp": [
+          "oklch(15% 0.0025 164.87)",
+          "oklch(27% 0.0060 164.87)",
+          "oklch(39% 0.0085 164.87)",
+          "oklch(51% 0.0100 164.87)",
+          "oklch(63% 0.0100 164.87)",
+          "oklch(75% 0.0080 164.87)",
+          "oklch(87% 0.0050 164.87)",
+          "oklch(95% 0.0020 164.87)"
         ]
       },
       "focus": {
-        "role": "neutral",
-        "displayName": "focus",
-        "canonical": "#75a487",
+        "role": "primary",
+        "displayName": "焦点光圈",
+        "canonical": "#24805f61",
         "tonalRamp": [
-          "oklch(15% 0.0166 157.03)",
-          "oklch(27% 0.0398 157.03)",
-          "oklch(39% 0.0564 157.03)",
-          "oklch(51% 0.0664 157.03)",
-          "oklch(63% 0.0664 157.03)",
-          "oklch(75% 0.0531 157.03)",
-          "oklch(87% 0.0332 157.03)",
-          "oklch(95% 0.0133 157.03)"
+          "oklch(15% 0.0250 164.71)",
+          "oklch(27% 0.0600 164.71)",
+          "oklch(39% 0.0850 164.71)",
+          "oklch(51% 0.1000 164.71)",
+          "oklch(63% 0.1000 164.71)",
+          "oklch(75% 0.0800 164.71)",
+          "oklch(87% 0.0500 164.71)",
+          "oklch(95% 0.0200 164.71)"
         ]
       },
-      "status-running": {
-        "role": "neutral",
-        "displayName": "status-running",
-        "canonical": "#e6eddd",
+      "brand-50": {
+        "role": "primary",
+        "displayName": "brand-50",
+        "canonical": "#eef6f2",
         "tonalRamp": [
-          "oklch(15% 0.0056 126.23)",
-          "oklch(27% 0.0135 126.23)",
-          "oklch(39% 0.0191 126.23)",
-          "oklch(51% 0.0225 126.23)",
-          "oklch(63% 0.0225 126.23)",
-          "oklch(75% 0.0180 126.23)",
-          "oklch(87% 0.0113 126.23)",
-          "oklch(95% 0.0045 126.23)"
+          "oklch(15% 0.0025 164.87)",
+          "oklch(27% 0.0060 164.87)",
+          "oklch(39% 0.0085 164.87)",
+          "oklch(51% 0.0100 164.87)",
+          "oklch(63% 0.0100 164.87)",
+          "oklch(75% 0.0080 164.87)",
+          "oklch(87% 0.0050 164.87)",
+          "oklch(95% 0.0020 164.87)"
         ]
       },
-      "status-success": {
-        "role": "neutral",
-        "displayName": "status-success",
-        "canonical": "#edf4e6",
+      "brand-100": {
+        "role": "primary",
+        "displayName": "brand-100",
+        "canonical": "#d8ebe2",
         "tonalRamp": [
-          "oklch(15% 0.0050 128.69)",
-          "oklch(27% 0.0120 128.69)",
-          "oklch(39% 0.0169 128.69)",
-          "oklch(51% 0.0199 128.69)",
-          "oklch(63% 0.0199 128.69)",
-          "oklch(75% 0.0159 128.69)",
-          "oklch(87% 0.0100 128.69)",
-          "oklch(95% 0.0040 128.69)"
+          "oklch(15% 0.0059 165.83)",
+          "oklch(27% 0.0141 165.83)",
+          "oklch(39% 0.0199 165.83)",
+          "oklch(51% 0.0235 165.83)",
+          "oklch(63% 0.0235 165.83)",
+          "oklch(75% 0.0188 165.83)",
+          "oklch(87% 0.0117 165.83)",
+          "oklch(95% 0.0047 165.83)"
         ]
       },
-      "status-warning": {
-        "role": "neutral",
-        "displayName": "status-warning",
-        "canonical": "#faf1e3",
+      "brand-200": {
+        "role": "primary",
+        "displayName": "brand-200",
+        "canonical": "#b0d6c4",
         "tonalRamp": [
-          "oklch(15% 0.0052 79.10)",
-          "oklch(27% 0.0126 79.10)",
-          "oklch(39% 0.0178 79.10)",
-          "oklch(51% 0.0209 79.10)",
-          "oklch(63% 0.0209 79.10)",
-          "oklch(75% 0.0167 79.10)",
-          "oklch(87% 0.0105 79.10)",
-          "oklch(95% 0.0042 79.10)"
+          "oklch(15% 0.0118 164.92)",
+          "oklch(27% 0.0284 164.92)",
+          "oklch(39% 0.0402 164.92)",
+          "oklch(51% 0.0473 164.92)",
+          "oklch(63% 0.0473 164.92)",
+          "oklch(75% 0.0378 164.92)",
+          "oklch(87% 0.0236 164.92)",
+          "oklch(95% 0.0095 164.92)"
         ]
       },
-      "amber": {
-        "role": "neutral",
-        "displayName": "根变量中的暖栗色",
-        "canonical": "#8b5c23",
+      "brand-500": {
+        "role": "primary",
+        "displayName": "brand-500",
+        "canonical": "#24805f",
         "tonalRamp": [
-          "oklch(15% 0.0252 71.02)",
-          "oklch(27% 0.0605 71.02)",
-          "oklch(39% 0.0857 71.02)",
-          "oklch(51% 0.1008 71.02)",
-          "oklch(63% 0.1008 71.02)",
-          "oklch(75% 0.0806 71.02)",
-          "oklch(87% 0.0504 71.02)",
-          "oklch(95% 0.0202 71.02)"
+          "oklch(15% 0.0250 164.71)",
+          "oklch(27% 0.0600 164.71)",
+          "oklch(39% 0.0850 164.71)",
+          "oklch(51% 0.1000 164.71)",
+          "oklch(63% 0.1000 164.71)",
+          "oklch(75% 0.0800 164.71)",
+          "oklch(87% 0.0500 164.71)",
+          "oklch(95% 0.0200 164.71)"
+        ]
+      },
+      "brand-600": {
+        "role": "primary",
+        "displayName": "brand-600",
+        "canonical": "#1b6a4f",
+        "tonalRamp": [
+          "oklch(15% 0.0218 165.62)",
+          "oklch(27% 0.0523 165.62)",
+          "oklch(39% 0.0741 165.62)",
+          "oklch(51% 0.0871 165.62)",
+          "oklch(63% 0.0871 165.62)",
+          "oklch(75% 0.0697 165.62)",
+          "oklch(87% 0.0436 165.62)",
+          "oklch(95% 0.0174 165.62)"
+        ]
+      },
+      "brand-700": {
+        "role": "primary",
+        "displayName": "brand-700",
+        "canonical": "#145640",
+        "tonalRamp": [
+          "oklch(15% 0.0187 166.15)",
+          "oklch(27% 0.0450 166.15)",
+          "oklch(39% 0.0637 166.15)",
+          "oklch(51% 0.0749 166.15)",
+          "oklch(63% 0.0749 166.15)",
+          "oklch(75% 0.0599 166.15)",
+          "oklch(87% 0.0375 166.15)",
+          "oklch(95% 0.0150 166.15)"
+        ]
+      },
+      "brand-800": {
+        "role": "primary",
+        "displayName": "brand-800",
+        "canonical": "#0f4433",
+        "tonalRamp": [
+          "oklch(15% 0.0156 167.24)",
+          "oklch(27% 0.0375 167.24)",
+          "oklch(39% 0.0531 167.24)",
+          "oklch(51% 0.0625 167.24)",
+          "oklch(63% 0.0625 167.24)",
+          "oklch(75% 0.0500 167.24)",
+          "oklch(87% 0.0312 167.24)",
+          "oklch(95% 0.0125 167.24)"
+        ]
+      },
+      "fawn-50": {
+        "role": "secondary",
+        "displayName": "fawn-50",
+        "canonical": "#fbf3ea",
+        "tonalRamp": [
+          "oklch(15% 0.0037 70.89)",
+          "oklch(27% 0.0088 70.89)",
+          "oklch(39% 0.0125 70.89)",
+          "oklch(51% 0.0147 70.89)",
+          "oklch(63% 0.0147 70.89)",
+          "oklch(75% 0.0118 70.89)",
+          "oklch(87% 0.0074 70.89)",
+          "oklch(95% 0.0029 70.89)"
+        ]
+      },
+      "fawn-100": {
+        "role": "secondary",
+        "displayName": "fawn-100",
+        "canonical": "#f3e1cb",
+        "tonalRamp": [
+          "oklch(15% 0.0088 72.88)",
+          "oklch(27% 0.0212 72.88)",
+          "oklch(39% 0.0300 72.88)",
+          "oklch(51% 0.0353 72.88)",
+          "oklch(63% 0.0353 72.88)",
+          "oklch(75% 0.0283 72.88)",
+          "oklch(87% 0.0177 72.88)",
+          "oklch(95% 0.0071 72.88)"
+        ]
+      },
+      "fawn-600": {
+        "role": "secondary",
+        "displayName": "fawn-600",
+        "canonical": "#a65f28",
+        "tonalRamp": [
+          "oklch(15% 0.0287 54.98)",
+          "oklch(27% 0.0689 54.98)",
+          "oklch(39% 0.0976 54.98)",
+          "oklch(51% 0.1148 54.98)",
+          "oklch(63% 0.1148 54.98)",
+          "oklch(75% 0.0919 54.98)",
+          "oklch(87% 0.0574 54.98)",
+          "oklch(95% 0.0230 54.98)"
+        ]
+      },
+      "fawn-700": {
+        "role": "secondary",
+        "displayName": "fawn-700",
+        "canonical": "#874c1f",
+        "tonalRamp": [
+          "oklch(15% 0.0247 54.63)",
+          "oklch(27% 0.0592 54.63)",
+          "oklch(39% 0.0839 54.63)",
+          "oklch(51% 0.0987 54.63)",
+          "oklch(63% 0.0987 54.63)",
+          "oklch(75% 0.0790 54.63)",
+          "oklch(87% 0.0494 54.63)",
+          "oklch(95% 0.0197 54.63)"
+        ]
+      },
+      "danger-50": {
+        "role": "error",
+        "displayName": "danger-50",
+        "canonical": "#fdf1ef",
+        "tonalRamp": [
+          "oklch(15% 0.0033 28.87)",
+          "oklch(27% 0.0080 28.87)",
+          "oklch(39% 0.0113 28.87)",
+          "oklch(51% 0.0133 28.87)",
+          "oklch(63% 0.0133 28.87)",
+          "oklch(75% 0.0106 28.87)",
+          "oklch(87% 0.0066 28.87)",
+          "oklch(95% 0.0027 28.87)"
+        ]
+      },
+      "danger-600": {
+        "role": "error",
+        "displayName": "danger-600",
+        "canonical": "#b3372a",
+        "tonalRamp": [
+          "oklch(15% 0.0406 29.61)",
+          "oklch(27% 0.0975 29.61)",
+          "oklch(39% 0.1381 29.61)",
+          "oklch(51% 0.1625 29.61)",
+          "oklch(63% 0.1625 29.61)",
+          "oklch(75% 0.1300 29.61)",
+          "oklch(87% 0.0812 29.61)",
+          "oklch(95% 0.0325 29.61)"
+        ]
+      },
+      "gray-0": {
+        "role": "neutral",
+        "displayName": "gray-0",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(27% 0.0000 0.00)",
+          "oklch(39% 0.0000 0.00)",
+          "oklch(51% 0.0000 0.00)",
+          "oklch(63% 0.0000 0.00)",
+          "oklch(75% 0.0000 0.00)",
+          "oklch(87% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "gray-25": {
+        "role": "neutral",
+        "displayName": "gray-25",
+        "canonical": "#fbfbfa",
+        "tonalRamp": [
+          "oklch(15% 0.0003 106.42)",
+          "oklch(27% 0.0008 106.42)",
+          "oklch(39% 0.0011 106.42)",
+          "oklch(51% 0.0013 106.42)",
+          "oklch(63% 0.0013 106.42)",
+          "oklch(75% 0.0011 106.42)",
+          "oklch(87% 0.0007 106.42)",
+          "oklch(95% 0.0003 106.42)"
+        ]
+      },
+      "gray-50": {
+        "role": "neutral",
+        "displayName": "gray-50",
+        "canonical": "#f5f7f6",
+        "tonalRamp": [
+          "oklch(15% 0.0006 165.08)",
+          "oklch(27% 0.0015 165.08)",
+          "oklch(39% 0.0021 165.08)",
+          "oklch(51% 0.0025 165.08)",
+          "oklch(63% 0.0025 165.08)",
+          "oklch(75% 0.0020 165.08)",
+          "oklch(87% 0.0012 165.08)",
+          "oklch(95% 0.0005 165.08)"
+        ]
+      },
+      "gray-100": {
+        "role": "neutral",
+        "displayName": "gray-100",
+        "canonical": "#eef1ef",
+        "tonalRamp": [
+          "oklch(15% 0.0010 157.18)",
+          "oklch(27% 0.0025 157.18)",
+          "oklch(39% 0.0035 157.18)",
+          "oklch(51% 0.0041 157.18)",
+          "oklch(63% 0.0041 157.18)",
+          "oklch(75% 0.0033 157.18)",
+          "oklch(87% 0.0021 157.18)",
+          "oklch(95% 0.0008 157.18)"
+        ]
+      },
+      "gray-150": {
+        "role": "neutral",
+        "displayName": "gray-150",
+        "canonical": "#e5e9e7",
+        "tonalRamp": [
+          "oklch(15% 0.0013 165.00)",
+          "oklch(27% 0.0030 165.00)",
+          "oklch(39% 0.0043 165.00)",
+          "oklch(51% 0.0050 165.00)",
+          "oklch(63% 0.0050 165.00)",
+          "oklch(75% 0.0040 165.00)",
+          "oklch(87% 0.0025 165.00)",
+          "oklch(95% 0.0010 165.00)"
+        ]
+      },
+      "gray-200": {
+        "role": "neutral",
+        "displayName": "gray-200",
+        "canonical": "#dce1de",
+        "tonalRamp": [
+          "oklch(15% 0.0017 160.06)",
+          "oklch(27% 0.0040 160.06)",
+          "oklch(39% 0.0057 160.06)",
+          "oklch(51% 0.0067 160.06)",
+          "oklch(63% 0.0067 160.06)",
+          "oklch(75% 0.0054 160.06)",
+          "oklch(87% 0.0034 160.06)",
+          "oklch(95% 0.0013 160.06)"
+        ]
+      },
+      "gray-300": {
+        "role": "neutral",
+        "displayName": "gray-300",
+        "canonical": "#c7cec9",
+        "tonalRamp": [
+          "oklch(15% 0.0026 155.06)",
+          "oklch(27% 0.0061 155.06)",
+          "oklch(39% 0.0087 155.06)",
+          "oklch(51% 0.0102 155.06)",
+          "oklch(63% 0.0102 155.06)",
+          "oklch(75% 0.0082 155.06)",
+          "oklch(87% 0.0051 155.06)",
+          "oklch(95% 0.0020 155.06)"
+        ]
+      },
+      "gray-400": {
+        "role": "neutral",
+        "displayName": "gray-400",
+        "canonical": "#a2aba6",
+        "tonalRamp": [
+          "oklch(15% 0.0031 161.93)",
+          "oklch(27% 0.0074 161.93)",
+          "oklch(39% 0.0105 161.93)",
+          "oklch(51% 0.0124 161.93)",
+          "oklch(63% 0.0124 161.93)",
+          "oklch(75% 0.0099 161.93)",
+          "oklch(87% 0.0062 161.93)",
+          "oklch(95% 0.0025 161.93)"
+        ]
+      },
+      "gray-500": {
+        "role": "neutral",
+        "displayName": "gray-500",
+        "canonical": "#7b8580",
+        "tonalRamp": [
+          "oklch(15% 0.0035 164.53)",
+          "oklch(27% 0.0084 164.53)",
+          "oklch(39% 0.0118 164.53)",
+          "oklch(51% 0.0139 164.53)",
+          "oklch(63% 0.0139 164.53)",
+          "oklch(75% 0.0111 164.53)",
+          "oklch(87% 0.0070 164.53)",
+          "oklch(95% 0.0028 164.53)"
+        ]
+      },
+      "gray-600": {
+        "role": "neutral",
+        "displayName": "gray-600",
+        "canonical": "#5b6561",
+        "tonalRamp": [
+          "oklch(15% 0.0035 169.81)",
+          "oklch(27% 0.0083 169.81)",
+          "oklch(39% 0.0118 169.81)",
+          "oklch(51% 0.0138 169.81)",
+          "oklch(63% 0.0138 169.81)",
+          "oklch(75% 0.0111 169.81)",
+          "oklch(87% 0.0069 169.81)",
+          "oklch(95% 0.0028 169.81)"
+        ]
+      },
+      "gray-700": {
+        "role": "neutral",
+        "displayName": "gray-700",
+        "canonical": "#414a46",
+        "tonalRamp": [
+          "oklch(15% 0.0034 167.15)",
+          "oklch(27% 0.0081 167.15)",
+          "oklch(39% 0.0114 167.15)",
+          "oklch(51% 0.0134 167.15)",
+          "oklch(63% 0.0134 167.15)",
+          "oklch(75% 0.0107 167.15)",
+          "oklch(87% 0.0067 167.15)",
+          "oklch(95% 0.0027 167.15)"
+        ]
+      },
+      "gray-800": {
+        "role": "neutral",
+        "displayName": "gray-800",
+        "canonical": "#29312d",
+        "tonalRamp": [
+          "oklch(15% 0.0033 163.96)",
+          "oklch(27% 0.0079 163.96)",
+          "oklch(39% 0.0112 163.96)",
+          "oklch(51% 0.0131 163.96)",
+          "oklch(63% 0.0131 163.96)",
+          "oklch(75% 0.0105 163.96)",
+          "oklch(87% 0.0066 163.96)",
+          "oklch(95% 0.0026 163.96)"
+        ]
+      },
+      "gray-900": {
+        "role": "neutral",
+        "displayName": "gray-900",
+        "canonical": "#151b18",
+        "tonalRamp": [
+          "oklch(15% 0.0027 163.76)",
+          "oklch(27% 0.0064 163.76)",
+          "oklch(39% 0.0091 163.76)",
+          "oklch(51% 0.0107 163.76)",
+          "oklch(63% 0.0107 163.76)",
+          "oklch(75% 0.0086 163.76)",
+          "oklch(87% 0.0054 163.76)",
+          "oklch(95% 0.0021 163.76)"
         ]
       }
     },
     "typographyMeta": {
       "headline": {
-        "displayName": "页头",
-        "purpose": "工作台与页面标题。"
+        "displayName": "页面标题",
+        "purpose": "每页 .page-head 的 h1；.sub 同字号浅灰。手机 26px。"
       },
       "display": {
-        "displayName": "材料入口标题",
-        "purpose": "首页深绿材料入口；手机端另有实际覆盖。"
+        "displayName": "首页大标题",
+        "purpose": "首页问候与下一个截止。手机 28px。"
+      },
+      "title": {
+        "displayName": "区块标题",
+        "purpose": ".page-section 的 h2。"
       },
       "body": {
         "displayName": "正文",
-        "purpose": "主要说明15–16px，辅助信息最低14px。"
+        "purpose": "正文、输入框、按钮、导航均为 15px。"
+      },
+      "label": {
+        "displayName": "操作文字",
+        "purpose": "按钮、主导航、分区标签。"
+      },
+      "small": {
+        "displayName": "元信息",
+        "purpose": "日期、计数、字段标签、徽标；全站最小字号 14px。"
       }
     },
     "shadows": [
       {
-        "name": "pet-panel",
-        "value": "0 12px 48px #29452d24",
-        "purpose": "不迷鹿帮助面板与反馈气泡。"
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgb(21 27 24 / .05)",
+        "purpose": "输入框与 .segmented 当前项。"
       },
       {
-        "name": "pet-image",
-        "value": "drop-shadow(0 6px 6px #42532f20)",
-        "purpose": "二维角色原画轻微落影。"
+        "name": "shadow",
+        "value": "0 6px 20px rgb(21 27 24 / .07)",
+        "purpose": "不迷鹿按钮、跳转链接。"
       },
       {
-        "name": "auth-panel",
-        "value": "0 16px 50px #2e4a3310",
-        "purpose": "登录面板柔和深度。"
+        "name": "shadow-lg",
+        "value": "0 18px 50px rgb(21 27 24 / .16)",
+        "purpose": "对话框与不迷鹿面板。页面内容不用阴影。"
       }
     ],
     "motion": [
       {
         "name": "control-transition",
-        "value": "background-color .16s ease, color .16s ease, border-color .16s ease",
-        "purpose": "按钮与链接的状态变化。"
+        "value": "background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease",
+        "purpose": "按钮、链接和输入框的状态变化。"
       },
       {
-        "name": "pet-breathe",
-        "value": "5s ease-in-out infinite; translateY(0→-3px→0), rotate(-1deg→1deg→-1deg)",
-        "purpose": "轻微呼吸摆动；hover暂停，reduced motion关闭。"
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce → 动画与过渡缩短为 .01ms",
+        "purpose": "尊重减少动态效果偏好；不做循环动画。"
       }
     ],
     "breakpoints": [
       {
-        "name": "workbench-compact",
-        "value": "1100px"
-      },
-      {
-        "name": "home-single-column",
-        "value": "900px"
+        "name": "header-compact",
+        "value": "1080px"
       },
       {
         "name": "navigation-drawer",
-        "value": "780px"
+        "value": "900px"
       },
       {
         "name": "phone",
-        "value": "520px"
+        "value": "560px"
       }
     ]
   },
@@ -327,100 +665,145 @@
       "name": "主按钮",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "材料等操作使用的森林绿主按钮。",
-      "html": "<button class=\"ds-primary\">保存材料</button>",
-      "css": ".ds-primary{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease;color:#fff;background:var(--accent,#2e634a);border-color:var(--accent,#2e634a)}.ds-primary:hover:not(:disabled){background:#234d39;border-color:#234d39}.ds-primary:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}.ds-primary:disabled{opacity:.55;cursor:not-allowed}"
+      "description": "每屏最多一个的主操作，黑底白字。",
+      "html": "<button class=\"ds-primary\">添加申请</button>",
+      "css": ".ds-primary{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;border:1px solid transparent;border-radius:8px;font-size:15px;font-weight:500;line-height:1.4;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;background:var(--ink,#151b18);border-color:var(--ink,#151b18);color:#fff}.ds-primary:hover:not(:disabled){background:var(--gray-700,#414a46);border-color:var(--gray-700,#414a46)}.ds-primary:focus-visible{outline:2px solid var(--brand-500,#24805f);outline-offset:2px}.ds-primary:disabled{opacity:.5;cursor:not-allowed}"
     },
     {
       "name": "次按钮",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "柔白底与浅绿边框的次要操作。",
-      "html": "<button class=\"ds-secondary\">取消</button>",
-      "css": ".ds-secondary{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease;background:var(--surface,#fffefa);color:#45604a;border-color:#cbd7c5}.ds-secondary:hover:not(:disabled){background:#edf2e8;border-color:#98b9c8;color:#174f69}.ds-secondary:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}"
+      "description": "白底灰边的其他操作。",
+      "html": "<button class=\"ds-secondary\">全部待办</button>",
+      "css": ".ds-secondary{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;border:1px solid transparent;border-radius:8px;font-size:15px;font-weight:500;line-height:1.4;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;background:var(--surface,#fff);border-color:var(--gray-300,#c7cec9);color:var(--ink,#151b18)}.ds-secondary:hover:not(:disabled){background:var(--gray-50,#f5f7f6);border-color:var(--gray-400,#a2aba6)}.ds-secondary:focus-visible{outline:2px solid var(--brand-500,#24805f);outline-offset:2px}.ds-secondary:disabled{opacity:.5;cursor:not-allowed}"
     },
     {
-      "name": "材料入口浅按钮",
-      "kind": "button",
-      "refersTo": "button-light",
-      "description": "深绿材料入口上的反色操作。",
-      "html": "<div class=\"ds-forest\"><a href=\"#resume-review\" class=\"ds-light\">开始修改简历<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a></div>",
-      "css": ".ds-forest{background:#315b43;padding:24px;border-radius:16px}.ds-light{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease;background:#f5ecd4;color:#2c5039;font-weight:600}.ds-light:hover{background:#fff4dc}.ds-light:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}"
+      "name": "文字链接",
+      "kind": "link",
+      "refersTo": "text-link",
+      "description": "行内动作与“查看全部”，绿色。",
+      "html": "<a class=\"ds-text-link\" href=\"#\">查看全部</a>",
+      "css": ".ds-text-link{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:500;color:var(--accent,#1b6a4f);text-decoration:none}.ds-text-link:hover{color:var(--accent-hover,#145640);text-decoration:underline}"
     },
     {
-      "name": "活动导航",
+      "name": "顶部导航",
       "kind": "nav",
       "refersTo": "navigation-active",
-      "description": "桌面与移动导航使用同样的图标和活动态。",
-      "html": "<nav class=\"ds-nav\" aria-label=\"主要导航\"><a class=\"ds-nav-active\" href=\"#home\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z\"/></svg>工作台</a><a href=\"#materials\">材料工作台</a></nav>",
-      "css": ".ds-nav{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;width:200px;padding:12px;background:#edf1e6}.ds-nav a{display:flex;align-items:center;gap:10px;min-height:39px;padding:9px 14px;margin:2px 0;border-radius:8px;font-size:14px;text-decoration:none;color:#52664f;transition:background-color .16s ease,color .16s ease}.ds-nav a:hover{background:#e3e9da;color:#264c36}.ds-nav a.ds-nav-active{background:var(--accent,#2e634a);color:var(--surface,#fffefa);font-weight:550}.ds-nav a:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}"
+      "description": "主导航当前区域为浅灰底黑字。",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">首页</a><a href=\"#\" aria-current=\"true\">申请</a><a href=\"#\">面试</a></nav>",
+      "css": ".ds-nav{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:flex;gap:2px}.ds-nav a{display:inline-flex;align-items:center;height:36px;padding:0 13px;border-radius:8px;font-size:15px;color:var(--muted,#5b6561);text-decoration:none}.ds-nav a:hover{color:var(--ink,#151b18);background:var(--gray-100,#eef1ef)}.ds-nav a[aria-current]{color:var(--ink,#151b18);background:var(--gray-100,#eef1ef);font-weight:600}"
     },
     {
-      "name": "材料文本输入",
+      "name": "分段切换",
+      "kind": "nav",
+      "refersTo": "segmented-active",
+      "description": "同一页面内切换视图或表单分段。",
+      "html": "<div class=\"ds-segmented\" role=\"group\"><button aria-pressed=\"true\">基本信息</button><button aria-pressed=\"false\">材料清单</button></div>",
+      "css": ".ds-segmented{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:8px;background:var(--gray-100,#eef1ef)}.ds-segmented button{padding:6px 14px;border:0;border-radius:6px;background:transparent;color:var(--muted,#5b6561);font:inherit;font-size:14px;cursor:pointer}.ds-segmented button[aria-pressed=true]{background:var(--surface,#fff);color:var(--ink,#151b18);font-weight:600;box-shadow:0 1px 2px rgb(21 27 24 / .05)}"
+    },
+    {
+      "name": "输入框",
       "kind": "input",
-      "refersTo": "material-field",
-      "description": "材料表单的真实字段样式。",
-      "html": "<label class=\"ds-field-label\">材料标题<input class=\"ds-field\" placeholder=\"填写材料标题\" /></label>",
-      "css": ".ds-field-label{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:grid;gap:8px;font-size:14px;color:var(--ink,#263b30)}.ds-field{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;width:100%;border:1px solid #c9d5c8;border-radius:6px;padding:10px 12px;color:var(--ink,#263b30);background:#fff;font-size:14px;line-height:1.7}.ds-field:focus-visible{outline:3px solid #93b69e;outline-offset:3px}"
+      "refersTo": "field",
+      "description": "全局统一的输入框，模块不重写。",
+      "html": "<input class=\"ds-field\" placeholder=\"学校或专业\">",
+      "css": ".ds-field{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);min-height:38px;padding:7px 11px;border:1px solid var(--gray-300,#c7cec9);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#151b18);font-size:15px;line-height:1.5;box-shadow:0 1px 2px rgb(21 27 24 / .05)}.ds-field:focus{outline:none;border-color:var(--brand-500,#24805f);box-shadow:0 0 0 3px rgb(36 128 95 / .38)}.ds-field::placeholder{color:var(--gray-400,#a2aba6)}"
     },
     {
-      "name": "调研状态",
+      "name": "任务状态",
       "kind": "chip",
-      "refersTo": "task-running",
-      "description": "对应真实调研任务的运行状态。",
-      "html": "<span class=\"ds-status\">正在运行</span>",
-      "css": ".ds-status{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:inline-block;font-size:14px;padding:4px 8px;border-radius:5px;background:#e6eddd;color:#3b6443;white-space:nowrap}"
+      "refersTo": "status-running",
+      "description": "进行中/完成为绿，部分完成/失败/中断为浅栗。",
+      "html": "<span class=\"ds-badge\" data-status=\"running\">进行中</span> <span class=\"ds-badge\" data-status=\"failed\">失败</span>",
+      "css": ".ds-badge{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:14px;line-height:1.6;background:var(--gray-100,#eef1ef);color:var(--muted,#5b6561)}.ds-badge::before{content:\"\";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}.ds-badge[data-status=running]{background:var(--brand-50,#eef6f2);color:var(--brand-700,#145640)}.ds-badge[data-status=failed]{background:var(--fawn-50,#fbf3ea);color:var(--fawn-700,#874c1f)}"
     },
     {
-      "name": "材料容器",
-      "kind": "card",
-      "refersTo": "material-editor",
-      "description": "柔白色面和细边框，常态无阴影。",
-      "html": "<section class=\"ds-editor\"><h2>材料工作台</h2><p>在这里继续整理你的材料。</p></section>",
-      "css": ".ds-editor{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;background:var(--surface,#fffefa);color:var(--ink,#263b30);border:1px solid var(--border,#dce2d7);border-radius:10px;padding:22px}.ds-editor h2{font-size:16px;font-weight:600;margin:0 0 12px}.ds-editor p{font-size:14px;line-height:1.8;color:var(--muted,#627064);margin:0}"
+      "name": "截止提醒",
+      "kind": "chip",
+      "refersTo": "deadline-notice",
+      "description": "临近截止与新通知，唯一使用浅栗色的场合。",
+      "html": "<a class=\"ds-deadline\" href=\"#\">新通知 2</a>",
+      "css": ".ds-deadline{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;background:var(--fawn-50,#fbf3ea);color:var(--fawn-700,#874c1f);font-size:14px;font-weight:500;text-decoration:none}.ds-deadline:hover{background:var(--fawn-100,#f3e1cb)}"
     },
     {
-      "name": "不迷鹿帮助面板",
+      "name": "页头",
       "kind": "custom",
-      "refersTo": "bumilu-panel",
-      "description": "宠物展开后的静态帮助面板；实际交互和角色原画由应用提供。",
-      "html": "<section class=\"ds-pet\" role=\"dialog\" aria-label=\"不迷鹿的帮助\"><header><div><strong>不迷鹿</strong></div><button aria-label=\"收起不迷鹿的帮助\">−</button></header><div class=\"ds-pet-tabs\"><button aria-pressed=\"true\">这页怎么用</button><button aria-pressed=\"false\">调研进度</button></div><h2>工作台</h2><p>从左侧选择当前要做的事。</p><footer><button>隐藏</button></footer></section>",
-      "css": ".ds-pet{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;width:270px;padding:20px;background:var(--surface,#fffefa);border-radius:16px;box-shadow:0 12px 48px #29452d24;color:#304834}.ds-pet header{display:flex;justify-content:space-between;align-items:center;gap:10px}.ds-pet strong{display:block;font-size:16px}.ds-pet header span{display:block;font-size:14px;color:#66765e;margin-top:5px}.ds-pet button{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;border:0;background:transparent;color:#5d7056;cursor:pointer;padding:8px;border-radius:7px}.ds-pet button:hover{background:#e5ecdf}.ds-pet button:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}.ds-pet-tabs{display:flex;gap:6px;margin-top:20px;padding-bottom:12px;border-bottom:1px solid #e0e6d8}.ds-pet-tabs button{flex:1;font-size:14px}.ds-pet-tabs button[aria-pressed=true]{background:#e7eee0;color:#315b43;font-weight:600}.ds-pet h2{font-size:14px;margin:18px 0 9px}.ds-pet p{font-size:14px;line-height:1.9;color:#5a6c53;margin:0 0 13px}.ds-pet footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e0e6d8;padding-top:13px;margin-top:15px;font-size:14px;color:#68765e}.ds-pet footer button{font-size:14px;padding:5px}"
+      "refersTo": "page-head",
+      "description": "h1 功能名加一句浅灰副标题，右侧主操作。",
+      "html": "<div class=\"ds-page-head\"><h1>我的申请<span>管理目标院校、材料清单和截止时间。</span></h1><button class=\"ds-primary\">添加申请</button></div>",
+      "css": ".ds-page-head{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}.ds-page-head h1{margin:0;font-size:32px;line-height:1.3;font-weight:650;letter-spacing:-.02em;color:var(--ink,#151b18)}.ds-page-head h1 span{display:block;margin-top:2px;color:var(--gray-400,#a2aba6);font-weight:500}.ds-page-head .ds-primary{font-family:var(--font,-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;border:1px solid transparent;border-radius:8px;font-size:15px;font-weight:500;line-height:1.4;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;background:var(--ink,#151b18);border-color:var(--ink,#151b18);color:#fff}"
     }
   ],
   "narrative": {
-    "northStar": "森林里的准备书桌",
-    "overview": "以“森林里的准备书桌”概括已经实现的视觉方向：温暖浅色工作面、森林绿操作、浅鼠尾草侧栏与栗色小鹿，共同形成安静、有陪伴感的申请工作台。它服务长时间阅读和具体操作，主要功能由分组导航进入。\n\n中文系统无衬线和清楚的字重承载信息；白面、细分隔与适度留白维持密度。二维角色“不迷鹿”提供可关闭的陪伴与页面帮助，任务与保存反馈跟随真实状态，不用装饰性进度替代工作结果。",
+    "northStar": "一张干净的白纸",
+    "overview": "研路 AI 是学生长时间使用的保研准备工作台。界面黑字白底，顶部导航进入功能，每个页面只做一件事；区块靠标题和细线分开，不套卡片。气质是“大气、简明”：大标题、充足留白、短文案。温度来自不迷鹿的小鹿形象和少量暖色，不来自底色、插画铺陈或说明文字。\n\n内容列 1280px 居中，单个表单 760px 居中。所有令牌与共享类在 frontend/src/app/styles.css。",
     "keyCharacteristics": [
-      "森林绿操作与柔白工作面",
-      "中文系统无衬线，紧凑且可读",
-      "按功能点击导航",
-      "可拖动、可收起和可隐藏的不迷鹿",
-      "真实状态反馈，尊重减少动态效果偏好"
+      "黑字白底，黑色主按钮",
+      "顶部导航加分区标签，由 navigation.ts 推出",
+      "一屏一事，区块用标题和细线分隔",
+      "绿色只表示链接与选中，浅栗色只表示时间紧迫",
+      "不写说明小字，正文 15px、最小 14px"
     ],
     "rules": [
       {
-        "name": "The Clear Route Rule",
-        "body": "主要操作通过清晰的功能导航进入；宠物提供帮助与状态，不承担唯一入口。",
+        "name": "White Page Rule",
+        "body": "白底，不套卡片。区块用 .page-section 和 .page-section-head 分隔，列表用 .row-list。",
+        "section": "elevation"
+      },
+      {
+        "name": "One Job Rule",
+        "body": "一屏一事。列表与详情分为两个视图；长表单用 .segmented 一次显示一段，字段保持挂载。",
+        "section": "layout"
+      },
+      {
+        "name": "Equal Columns Rule",
+        "body": "两栏只用于等重内容，且等宽 repeat(2, minmax(0,1fr))；否则上下排列。",
+        "section": "layout"
+      },
+      {
+        "name": "Color Roles Rule",
+        "body": "主按钮黑色；绿色只用于链接与选中；浅栗色只用于临近截止；红色只用于错误。",
         "section": "colors"
       },
       {
-        "name": "The Quiet Depth Rule",
-        "body": "工作内容默认以色面和分隔线组织，浮动帮助与登录面板才使用明显阴影。",
-        "section": "elevation"
+        "name": "Page Head Rule",
+        "body": "每页一个 .page-head：h1 功能名，.sub 一句说明，右侧 .page-actions。",
+        "section": "components"
+      },
+      {
+        "name": "No Fine Print Rule",
+        "body": "不写说明段落、存储说明、版本号、内部 ID、模型名、免责声明；空状态只写几个字。",
+        "section": "typography"
+      },
+      {
+        "name": "Centered Width Rule",
+        "body": "内容 1280px 居中；单个表单与分步流程用 .page-narrow（760px 居中）；长段落不超过约 800px。",
+        "section": "layout"
+      },
+      {
+        "name": "Phone Rule",
+        "body": "390px 下无横向滚动，网格单列，.segmented 可换行。",
+        "section": "layout"
+      },
+      {
+        "name": "Plain Copy Rule",
+        "body": "中文短句，写功能名和动作。正文 15px，最小 14px。",
+        "section": "typography"
       }
     ],
     "dos": [
-      "Do 沿用现有森林绿主操作、柔白内容面和鼠尾草导航底色。",
-      "Do 保持中文系统无衬线、正文可读和键盘焦点可见。",
-      "Do 在手机上将内容改为单列，并保留可打开的功能导航。",
-      "Do 让不迷鹿的帮助、任务与保存提示对应真实页面和事件，保留关闭入口。"
+      "Do 每页一个 .page-head，一句 .sub，主操作放右上。",
+      "Do 用标题和细线分隔区块，用 .row-list 排列表。",
+      "Do 列表与详情分为两个视图，长表单用 .segmented 分段。",
+      "Do 只用 styles.css 中的令牌和共享类；内容居中，宽页 1280px，窄页 760px。",
+      "Do 在 390px 下检查：单列、无横向滚动、字不小于 14px。"
     ],
     "donts": [
-      "Don't 用大幅营销标题挤压操作型工作台的任务内容。",
-      "Don't 将所有区块改成带重阴影的浮卡。",
-      "Don't 将小鹿改成无法关闭的遮挡层，或用复杂动画替代现有轻微呼吸摆动。",
-      "Don't 将文档中的组件静态示例视作已经接入的业务交互。"
+      "Don't 使用旧的森林绿、鼠尾草、柔白和暖雾色（#2e634a、#315b43、#edf1e6、#edf2e8、#fffefa、#f5f6f0 等）。",
+      "Don't 给区块套灰底或带边框的卡片。",
+      "Don't 做左窄右宽布局：窄栏放长表单或列表，旁边放大面板。",
+      "Don't 在界面上显示版本号、内部 ID、模型名或免责声明等说明小字。",
+      "Don't 放大尺寸悬浮小鹿，或在首页、登录页以外使用完整插画。"
     ]
   }
 }

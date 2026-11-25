@@ -232,61 +232,15 @@ def test_automatic_title_does_not_discard_an_inflight_complete_body(tmp_path, mo
         assert reopened["snapshot"]["text"] == "complete platform body"
 
 
-@pytest.mark.parametrize("case, calls, expected", [
-    ("success", ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"], ("detail title", "full body")),
-    ("second_blocked", ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"], ("search title", "")),
-    ("unchanged", ["get_feed_detail", "check_login_status", "search_feeds"], ("search title", "")),
-    ("wrong_result", ["get_feed_detail", "check_login_status", "search_feeds"], None),
-    ("wrong_owner", [], None),
-    ("wrong_owner_no_token", [], None),
-    ("shared", ["get_feed_detail"], None),
-    ("logout", ["get_feed_detail", "check_login_status"], None),
-    ("deleted", ["get_feed_detail"], None),
-    ("verification", ["get_feed_detail"], None),
-    ("ambiguous", ["get_feed_detail"], None),
-])
-def test_expired_share_can_only_refresh_once_in_current_owners_isolated_session(monkeypatch, case, calls, expected):
+@pytest.mark.parametrize("case", ["authorized_expired", "other_owner_expired", "other_owner_canonical"])
+def test_isolated_share_access_and_expired_fallback(monkeypatch, upstream, case):
     endpoint = "http://127.0.0.1:18189/mcp"
     monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", "alice")
     monkeypatch.setenv("XHS_RECOVERY_DEMO_MCP_URL", endpoint)
-    monkeypatch.setenv("XHS_MCP_URL", "http://127.0.0.1:18060/mcp" if case == "shared" else endpoint)
-    seen = []
-    instances = []
-
-    async def enter(client):
-        instances.append(client)
-        return client
-
-    async def request(client, name, args):
-        assert instances == [client]
-        seen.append(name)
-        if name == "check_login_status":
-            text = "❌ 未登录" if case == "logout" else "✅ 已登录"
-            return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)])
-        if name == "search_feeds":
-            assert args["keyword"] == NOTE
-            return SimpleNamespace(structured_content={"feeds": [
-                {"id": OTHER if case == "wrong_result" else NOTE,
-                 "noteCard": {"displayTitle": "search title"},
-                 "xsecToken": "old" if case == "unchanged" else "updated"},
-            ]})
-        assert args["feed_id"] == NOTE
-        if args["xsec_token"] == "old":
-            signals = {"deleted": "NOTE_NOT_FOUND", "verification": "VERIFICATION_REQUIRED",
-                       "ambiguous": "NOTE_UNAVAILABLE"}
-            raise ConnectorError(signals.get(case, "NOTE_SHARE_EXPIRED"), "upstream")
-        assert args["xsec_token"] == "updated"
-        if case == "second_blocked":
-            raise ConnectorError("VERIFICATION_REQUIRED", "upstream")
-        return SimpleNamespace(structured_content={"data": {
-            "note": {"noteId": NOTE, "title": "detail title", "desc": "full body"},
-        }})
-
-    monkeypatch.setattr(XiaohongshuClient, "__aenter__", enter)
-    monkeypatch.setattr(XiaohongshuClient, "_request", request)
-    link = URL if case == "wrong_owner_no_token" else URL + "?xsec_token=old"
-    result = asyncio.run(reader.read_xhs_link(link, owner="bob" if case.startswith("wrong_owner") else "alice"))
-    if case.startswith("wrong_owner"):
-        assert not instances
-    assert result == expected
-    assert seen == calls
+    monkeypatch.setenv("XHS_MCP_URL", endpoint)
+    calls, responses = upstream
+    responses["get_feed_detail"] = ConnectorError("NOTE_SHARE_EXPIRED", "upstream")
+    owner = "alice" if case == "authorized_expired" else "bob"
+    url = URL if case == "other_owner_canonical" else URL + "?xsec_token=old"
+    assert asyncio.run(reader.read_xhs_link(url, owner=owner)) is None
+    assert [name for name, _ in calls] == (["get_feed_detail"] if owner == "alice" else [])

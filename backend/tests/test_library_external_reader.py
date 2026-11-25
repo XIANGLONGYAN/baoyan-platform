@@ -50,6 +50,41 @@ def test_browser_import_requires_same_active_article_and_owner(web, monkeypatch)
     assert complete(url).status_code == 404
 
 
+def test_public_zhihu_link_reads_exact_document_and_preserves_restricted_link(web, monkeypatch):
+    from baoyan.modules.xiaohongshu.library import public_article_body
+    from baoyan.web_sources import WebError
+
+    client = web[0]
+    article = "https://zhuanlan.zhihu.com/p/27"
+    answer = "https://www.zhihu.com/question/15/answer/27"
+    restricted = "https://zhuanlan.zhihu.com/p/28"
+    calls = []
+
+    def download(kind, url):
+        assert kind == "zhihu"
+        calls.append(url)
+        if url == restricted:
+            raise WebError("OFFICIAL_ACCESS_RESTRICTED")
+        if url == article:
+            return url, "text/html", '<article><h1>公开专栏</h1><div class="Post-RichText">专栏正文</div></article>'
+        return url, "text/html", (
+            '<h1>公开回答</h1><div class="AnswerItem" data-answer-id="26">'
+            '<div class="RichContent-inner">另一条回答</div></div>'
+            '<div class="AnswerItem" data-answer-id="27"><div class="RichContent-inner">目标准确正文</div></div>'
+        )
+
+    monkeypatch.setattr(public_article_body, "download_public_article", download)
+    for url, text in [(article, "专栏正文"), (answer, "目标准确正文"), (restricted, "")]:
+        saved = client.post(BASE + "/links", json={"url": url}, headers=HEADERS)
+        assert saved.status_code == 200
+        item = saved.json()
+        assert item["snapshot"]["url"] == url and item["snapshot"]["text"] == text
+        assert client.get(BASE + "/items/" + item["id"], headers=HEADERS).json() == item
+        if text:
+            assert client.post(BASE + "/links", json={"url": url}, headers=HEADERS).json() == item
+    assert calls == [article, answer, restricted]
+
+
 def test_xhs_saved_detail_is_owner_scoped_and_skips_network(web, monkeypatch):
     from baoyan.modules.information_search import xhs_queue
     client = web[0]

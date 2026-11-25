@@ -18,13 +18,16 @@
 
 | 接口 | 行为 |
 |---|---|
-| GET `/original/state` | 本人完整状态、草稿与确认版本、最新档案、AI配置状态 |
+| POST `/original/visit` | 记录本人打开过入门问卷；幂等，204 |
+| GET `/original/state` | 本人完整状态、草稿与确认版本、最新档案、AI配置状态；答卷取自最近一份带问卷答案的确认版本或更新的草稿 |
 | POST `/original/draft` | `state,expected_revision`；独立账号草稿 |
 | POST `/original/confirm` | `profile,state,expected_revision,request_id,confirmed=true,data_processing_consent=true`；服务端校验后追加版本 |
 | GET `/original/revisions/{revision}` | 本人规范画像、原payload与原答卷 |
 | POST `/assist/{operation}` | `payload,consent=true,request_id`；parse-resume／suggest-fields／clarify-direction／analyze-profile／polish-resume |
 
 初版规范接口 `/profile-intake`、`/draft`、`/validate`、`/confirm`、`/revisions/{revision}` 保留兼容。前端类型由实际Pydantic路由生成。
+
+2026-11-24（个人资料页）：`GET /profile-intake` 增加 `questionnaire_started`（有访问记录、问卷或结构化草稿、或任一确认版本即为true），顶栏“我的资料”据此进入问卷或个人资料。`/confirm` 增加 `allow_incomplete`（默认false，严格校验不变）：个人资料页逐块保存时置true，格式校验照常，缺失必填部分写入 `gaps`（“某某未填写”）。为false时请求指纹与旧版一致，部署前后重试仍可去重。个人资料页保存不带 `original_profile/questionnaire_state`，导师匹配因此读取已编辑的 `student_profile`。
 
 `profile-intake.v1` 结果含 `submission_id/profile_revision/profile_hash/student_profile/evidence/gaps`，新增 `original_profile/questionnaire_state` 保存快照。hash标识规范字段内容，不证明身份或事实真实性；章节级依据由后续推荐进一步定位叶子原文。数据封装自身model_requests=0，上游AI用量在原payload另存，不把这个0解释为全流程免费。
 
@@ -36,7 +39,7 @@
 
 密钥仅进入GitHub加密Secret `YANLUAI_DEEPSEEK_API_KEY/YANLUAI_DEEPSEEK_MODEL` 和服务器私有 `/etc/yanluai/workbench.env`，不进入Git、前端、PR和日志。发布上传至root专用目录，部署脚本白名单写入0600配置并删除临时文件，保留账号设置及小红书开关。
 
-`Settings.data_dir/profile-intake.sqlite3`复用既有XHS_APP_DATA_DIR持久根（云端 `/var/lib/yanluai/xhs-app`）。SQLite WAL与短事务，连接显式关闭；schema显式1→2迁移新增原答卷草稿与AI请求记录，未知版本拒绝覆盖，账号schema不变。原payload含私有资料，不进入Git；现有递归SQLite备份包含新库。
+`Settings.data_dir/profile-intake.sqlite3`复用既有XHS_APP_DATA_DIR持久根（云端 `/var/lib/yanluai/xhs-app`）。SQLite WAL与短事务，连接显式关闭；schema显式1→2迁移新增原答卷草稿与AI请求记录，2→3新增 `questionnaire_visits`，未知版本拒绝覆盖，账号schema不变。原payload含私有资料，不进入Git；现有递归SQLite备份包含新库。
 
 普通接口保留65,536字节上限，仅original／assist路由允许650,000字节，用于最多三份提取文本及完整快照。二进制材料不上传这些API。
 

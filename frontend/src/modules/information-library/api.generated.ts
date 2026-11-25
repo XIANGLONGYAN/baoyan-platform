@@ -390,6 +390,11 @@ export interface components {
             bytes: number;
             /** Created At */
             created_at: string;
+            /**
+             * Current Resume
+             * @default false
+             */
+            current_resume: boolean;
             /** Filename */
             filename: string;
             /**

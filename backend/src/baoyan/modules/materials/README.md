@@ -6,6 +6,7 @@
 
 - 材料列表可组合按名称、类型与本人核对状态筛选，筛选保留在当前网址，刷新可恢复，不改变材料或正在编辑的正文。起草默认仍采用最新确认档案，也可明确选择历史确认版；页面显示该版院校与专业，生成请求与结果固定所选版本。无效的指定版本会阻止生成，不静默改用最新版本。
 
+- 当前简历：`POST /files` 可带表单字段 `current_resume=true`；`PUT /current-resume`（`{"file_id"}`，仅限本人文件）改标记，`GET /current-resume` 返回 `FileRead` 或 null。每人至多一份，存于 `current_resumes` 表，`FileRead.current_resume` 读取时计算、不写入文件记录；删除该文件即清除标记，旧文件保留。
 - 原文件上传、下载、删除与文字提取：PDF、DOCX（含表格）、PPTX文本框、UTF-8 TXT/MD。每份5MB，每账号100份；PDF最多80页，PPTX最多100页，Office展开总量40MB。扫描件不伪造识别结果，保留原文件并提示尚未OCR。提取文字最多45000字，有截断提示。
 - 七类起草：学术简历、个人陈述、自我介绍、研究计划、套磁邮件、推荐人事实提纲、介绍/答辩提纲。读取指定的已确认画像版本，最多附加3份当前用户文件；附件明确为未确认信息，不自动更新画像。
 - 模型返回正文、实际采用的资料编号和待补项。后端验证输出格式与编号存在性，不能据此保证每句话真实；生成内容保持待核对，用户可编辑与标记本人核对。
@@ -30,7 +31,7 @@
 
 `uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_materials.py`验证真实Cookie权限、原文件字节、解析、版本冲突、历史、五类真实文件内容、固定画像与模型请求去重/失败处理；模型测试使用明确标记的合成适配，不花费真实额度。前端执行api:generate/api:check、typecheck和build；真实模型、浏览器和线上验收另记，不与离线结果混用。
 
-字体来自固定版本google/fonts中的Noto Sans SC，静态400字重实例保留全部原字形并重命名为Yanlu Material Sans。许可、来源提交与摘要见fonts/OFL.txt和fonts/source.json；原始变量字体及生成过程存于本机忽略的var/material-font，运行端不需要FontTools。
+字体来自固定版本google/fonts中的Noto Sans SC，静态400与700字重实例保留全部原字形并重命名为Yanlu Material Sans（Regular/Bold）。许可、来源提交与摘要见fonts/OFL.txt和fonts/source.json；`scripts/build_material_fonts.py`（fonttools 4.68.0）可由固定源文件逐字节重建两个字重，运行端不需要FontTools。
 
 部署后scripts/check_materials.py默认使用可清理合成账号通过实际HTTPS验证5MiB原文件边界、版本、五种导出及用户隔离；--model额外对七类材料和英文介绍作8次真实模型请求并核对重放复用。脚本读配置后降权为应用用户，避免创建root所有的SQLite旁文件。
 
@@ -68,3 +69,11 @@
 `material_packages`是`materials.sqlite3`增量新表，原表及版本JSON不重写。ZIP作为BLOB与元数据/请求回执同事务保存；并发同请求返回同一结果，改内容复用请求号返回409。失败不留下半包。每包未压缩总内容及ZIP均限20MiB，每人最多20份/100MiB ZIP；删除释放逻辑配额，SQLite磁盘文件大小不保证立即缩小，沿用现有私有备份策略。材料副本复用`material_commits`及旧的删除结果不重建保护。附件清单暂存在本标签页按owner隔离的sessionStorage；每次改动重新确认，退出/切换身份沿用账号层清理。
 
 申请模块仍按`material_id + material_revision`读取材料，此批没有把包塞进申请状态模型；目标是本人填写的描述，不代表已核实申请ID。面试/导师模块仅更新由`DocumentRead`新增可选元数据自动生成的类型，旧请求和业务行为不改。完整材料包导入恢复、自动长短/翻译改写、精细模板、事实回写、合并PDF申请册仍未实现。
+
+## 结构化简历（2026-11-24，等待PR审核）
+
+`resume/`子目录。学术简历可另存结构化内容`ResumeContent`（基本信息+分节条目，长度与数量有上限，条目id稳定），`body`同步保存由内容派生的Markdown，套件、生成依据、旧导出和AI功能继续按文字使用。结构化内容按“材料ID+版本号”存于新表`resume_contents`，不写入文档JSON；启动时幂等建表，旧库和不含本功能的代码照常读取（结构化版本对其只是文字稿）。文字编辑改动正文后，新版本回到文字稿；只改标题/核对状态时保留结构。
+
+- 模板：经典学术、现代简约，ReportLab自排版复刻已批准设计稿（CSS行框、像素取整字宽、避头尾标点）；超过一页顺延到下一页，不缩小。DOCX用python-docx近似两种版式，md/txt/pptx用派生正文。
+- 接口（前缀`/web-api/materials`）：`GET /templates`、`GET /templates/{id}/preview`（示例样张PNG）、`POST /resume/render`（未保存内容即时渲染，按用户限速）、`POST /resume`（内容或空白骨架）、`PUT /resume/{id}`（结构化保存，乐观版本）、`POST /resume/from-profile`（最新确认的个人资料，字段确定性映射，模型只把经历改写为要点，未被原回答支持的数字或方法能力改用原回答）、`POST /resume/extract`（模型把本人原文件文字整理为结构，仅返回供确认，不保存，出现原文没有的数字即拒绝）。`request_id`持久去重，同一请求不重复调用模型。
+- 本科起止时间不由`entry_year`推出（它是拟申请研究生入学年份），缺失项进入`missing_information`。
