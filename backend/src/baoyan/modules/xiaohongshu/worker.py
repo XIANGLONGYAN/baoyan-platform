@@ -84,7 +84,7 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
         if url := store.evidence_link(task_id):
             from ..information_search.xhs_queue import run_link_task
 
-            engine = partial(run_link_task, url, owner=record.owner_id)
+            engine = partial(run_link_task, url, owner=record.owner_id, store=store)
         else:
             bound_owner = isolated_demo_owner()
             if bound_owner is not None and (not bound_owner or record.owner_id != bound_owner):

@@ -108,3 +108,20 @@ def owned_note_snapshot(tasks, owner, source_key):
     if row:
         return capture_source(owner, Capture(kind='xhs', task_id=row[0], note_id=note_id), tasks, None)
     return None
+
+
+def owned_note_search_hint(tasks, owner, note_id):
+    """Reuse an own prior collection keyword only for the same exact note."""
+    with sqlite3.connect(f'{tasks.path.as_uri()}?mode=ro', uri=True) as db:
+        row = db.execute("""
+            SELECT json_extract(t.request_json,'$.keywords[0]')
+            FROM research_tasks t, json_each(t.result_json,'$.sources') s
+            WHERE t.owner_id=? AND json_extract(s.value,'$.note_id')=?
+                AND json_extract(t.request_json,'$.mode')='collect'
+                AND json_array_length(t.request_json,'$.keywords')=1
+                AND NOT EXISTS (SELECT 1 FROM research_evidence_tasks e WHERE e.task_id=t.id)
+            ORDER BY t.created_at DESC,t.id DESC LIMIT 1
+        """, (owner, note_id)).fetchone()
+    if row and isinstance(row[0], str):
+        return ' '.join(row[0].split())[:96]
+    return ''

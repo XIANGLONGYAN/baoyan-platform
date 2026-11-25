@@ -235,7 +235,7 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
         finally:
             active -= 1
 
-    async def collect_link(url, *, owner=None):
+    async def collect_link(url, *, owner=None, recovery_hint=None):
         await adapter("worker", url)
         return "收藏原文", "收藏正文"
 
@@ -342,7 +342,7 @@ async def test_link_disconnect_cancels_running_collector_and_hides_task(monkeypa
     started, disconnected, stopped = asyncio.Event(), asyncio.Event(), asyncio.Event()
     workers = []
 
-    async def collect_link(url, *, owner=None):
+    async def collect_link(url, *, owner=None, recovery_hint=None):
         assert owner == "alice"
         started.set()
         try:

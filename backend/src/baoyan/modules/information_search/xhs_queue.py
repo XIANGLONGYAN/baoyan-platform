@@ -110,10 +110,12 @@ async def search_queued_xhs(store, enqueue, owner, query):
     return _evidence(await _wait_for_worker(store, enqueue, owner, _submit(store, owner, query)))
 
 
-async def run_link_task(url, _request, *, owner, on_progress):
+async def run_link_task(url, _request, *, owner, store, on_progress):
+    from functools import partial
+    from ..xiaohongshu.library.service import owned_note_search_hint
     from ..xiaohongshu.library.xhs_link_body import collect_link
 
-    article = await collect_link(url, owner=owner)
+    article = await collect_link(url, owner=owner, recovery_hint=partial(owned_note_search_hint, store, owner))
     result = ResearchResult()
     if article:
         title, body = article
