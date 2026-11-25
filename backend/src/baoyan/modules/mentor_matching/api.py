@@ -15,6 +15,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from baoyan.modules.profile_intake.store import ProfileStore
+from baoyan.modules.profile_intake.store import is_complete
 
 
 class MentorStart(BaseModel):
@@ -65,7 +66,8 @@ class Gateway:
         if record is None:
             raise HTTPException(404,detail={"code":"PROFILE_NOT_FOUND","message":"请先保存并确认研究画像。"})
         profile=deepcopy(record.original_profile) if record.original_profile else {"schema_version":"baoyan_student_profile.v1.0","student_profile":record.student_profile.model_dump(mode="json")}
-        profile["completion"]={"is_complete":True,"portrait_confirmed":True}
+        # A profile saved section by section may still miss whole sections; the mentor flow then asks for them.
+        profile["completion"]={"is_complete":is_complete(record),"portrait_confirmed":True}
         profile["schema_version"]="baoyan_student_profile.v1.0"
         return {"profile":profile,"submission_id":str(record.submission_id),"profile_revision":record.profile_revision,"profile_created_at":record.created_at}
 

@@ -10,16 +10,16 @@ async function generatePortrait(){
  }catch(e){portraitError=e.message;}finally{portraitBusy=false;if(page===18)render();}
 }
 review=function(root){
- const panel=box(root,'你的申请画像');note(panel,'生成后可以修改，也可以返回调整相关回答。');
+ const panel=box(root,'申请建议');note(panel,'生成后可以修改，也可以返回调整相关回答。');
  const a=currentAnalysis(),ready=apiReady===true;
  if(a){
  renderModelUsage(panel,a.model_usage);note(panel,'申请范围仅供参考，需核实当年招生要求。');
  for(const[key,title,keys]of analysisSections){const b=box(panel,title),section=a.sections[key];const f=field(b,section,'analysis','内容（可修改）','textarea');f.rows=6;f.addEventListener('input',()=>{a.edited_sections=[...new Set([...a.edited_sections,key])];state.review=undefined;save();});extra(b,'查看判断依据',z=>section.evidence.forEach(x=>note(z,x)));extra(b,'修改相关回答',z=>keys.forEach(k=>btn(z,questions.find(x=>x[0]===k)[1],()=>{page=questions.findIndex(x=>x[0]===k);render();},'link')));}
  const regen=btn(panel,portraitBusy?'正在重新分析…':'重新生成分析',generatePortrait);regen.disabled=portraitBusy;
  }else{
- note(panel,portraitBusy?'正在整合你的背景、方向目标与申请范围…':state.analysis?'回答已变化，旧分析已失效，需要重新分析。':'填写完成，生成画像后可查看申请建议。');if(portraitError)el('p',panel,portraitError,'service-status');
+ note(panel,portraitBusy?'正在整合你的背景、方向目标与申请范围…':state.analysis?'回答已变化，旧分析已失效，需要重新分析。':'填写完成后可生成申请建议。');if(portraitError)el('p',panel,portraitError,'service-status');
  if(!ready){note(panel,'智能服务暂不可用，可以先下载答案或稍后重试。');btn(panel,'重试连接',async()=>{try{const res=await fetch('/api/status');const result=await res.json();apiReady=res.ok&&result.ready===true;}catch{apiReady=false;}render();});}
- else{const retry=btn(panel,portraitBusy?'正在分析…':'生成智能画像',generatePortrait,'primary');retry.disabled=portraitBusy;if(!portraitBusy&&portraitAttempt!==profileSignature()&&payload().completion.is_complete)queueMicrotask(()=>{if(page===18)generatePortrait();});}
+ else{const retry=btn(panel,portraitBusy?'正在分析…':'生成申请建议',generatePortrait,'primary');retry.disabled=portraitBusy;if(!portraitBusy&&portraitAttempt!==profileSignature()&&payload().completion.is_complete)queueMicrotask(()=>{if(page===18)generatePortrait();});}
  }
  if(a){for(const v of ['分析准确，已充分了解我','我已修订，可以继续','仍有理解偏差，稍后完善'])btn(panel,v,()=>{state.review={decision:v,signature:profileSignature(),at:new Date().toISOString()};save();render();},v==='分析准确，已充分了解我'?'primary':'');if(state.review)note(panel,'当前确认：'+state.review.decision);}
  baseReview(root);
@@ -35,4 +35,4 @@ intelligent_portrait是模型分析而非独立核验，只采用status=current�
 const previousPromptReport=promptReport;
 promptReport=function(){return previousPromptReport()+'\n申请可达性与推荐策略：\n'+feasibilityInstructions;};
 const rawAnswerReport=textReport;
-textReport=function(){const a=currentAnalysis();return(a?'保研智能画像 v0.9.1\n'+analysisSections.map(([k,t])=>t+'\n'+a.sections[k].analysis+'\n依据：'+a.sections[k].evidence.join('；')).join('\n\n')+'\n\n申请范围未核实当年招生数据；下附原始答案。\n\n':'尚未生成有效智能分析；以下为原始答案草稿。\n\n')+rawAnswerReport();};
+textReport=function(){const a=currentAnalysis();return(a?'研路 AI 申请建议\n'+analysisSections.map(([k,t])=>t+'\n'+a.sections[k].analysis+'\n依据：'+a.sections[k].evidence.join('；')).join('\n\n')+'\n\n申请范围未核实当年招生数据；下附原始答案。\n\n':'尚未生成有效智能分析；以下为原始答案草稿。\n\n')+rawAnswerReport();};
