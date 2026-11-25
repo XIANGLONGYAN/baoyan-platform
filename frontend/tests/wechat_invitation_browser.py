@@ -10,7 +10,7 @@ import threading
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import httpx
 import uvicorn
@@ -19,6 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 from baoyan.accounts import AccountSettings
 from baoyan.modules.information_search.follows import Store
 from baoyan.modules.information_search import api
+from baoyan.modules.information_search import wechat_preferences as preferences
 from baoyan.modules.message_sources import api as message_api
 from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.settings import Settings
@@ -169,7 +170,7 @@ def verify(browser, width, origin, primary, other, gate, store):
         row = page.locator("#wechat-follow-" + follows[0]["id"])
         expect(row).to_contain_text("未启用")
         expect(row.get_by_role("button", name="启用", exact=True)).to_be_visible()
-        follow.get_by_role("button", name="启用", exact=True).click()
+        row.get_by_role("button", name="启用", exact=True).click()
         expect(follow.get_by_role("button", name="暂停", exact=True)).to_be_visible()
         enabled, = subscriptions(primary)[1]
         assert enabled["id"] == follows[0]["id"] and enabled["enabled"] and enabled["due"]
@@ -301,11 +302,12 @@ def main():
                              account_settings=AccountSettings(data_dir=root/"accounts", public_origin=origin),
                              frontend_dir=ROOT/"frontend/dist", enqueue=lambda _: None, notice_enqueue=lambda _: None)
         gate = ConfirmationGate(app)
-        server = uvicorn.Server(uvicorn.Config(gate,log_level="warning",access_log=False))
+        server = uvicorn.Server(uvicorn.Config(gate,log_level="warning",access_log=False,timeout_graceful_shutdown=3))
         worker = threading.Thread(target=server.run,kwargs={"sockets":[listener]},daemon=True)
         with (patch.object(api, "search_wechat", wechat_search),
               patch.object(message_api, "search_wechat", wechat_search),
-              patch.dict(os.environ, {"BAOYAN_WECHAT_SELECTED_IDS":'["fixture01"]'}),
+              patch.object(preferences, "json_completion", AsyncMock(return_value=(preferences.Profile(), {}, None))),
+              patch.dict(os.environ, {"BAOYAN_WECHAT_SELECTED_IDS":'["fixture01"]', "MODEL_API_KEY":"fixture"}),
               patch.object(test_web, "HEADERS", {"Origin":origin,"X-Workspace-Client":"web"})):
             worker.start()
             try:
