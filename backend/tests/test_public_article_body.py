@@ -23,6 +23,9 @@ def test_answer_bound_to_own_card_and_conflicting_metadata_rejected():
     target='<div class="AnswerItem" data-zop=\'{"itemId":202}\'><meta itemprop="url" content="'+ZH+'"><div class="RichContent-inner"><span class="RichText">目标回答</span></div></div>'
     markup='<h1>面经</h1>'+unrelated+target
     assert parse_public_article('zhihu',ZH,ZH,markup)==('面经','目标回答')
+    parent = '<head><link rel="canonical" href="/question/101"></head>'
+    assert parse_public_article('zhihu', ZH, ZH, parent + markup) == ('面经', '目标回答')
+    assert parse_public_article('zhihu', ZH, ZH, parent.replace('/101', '/109') + markup) is None
     assert parse_public_article('zhihu',ZH,ZH,markup.replace('itemId":202','itemId":999')) is None
     assert parse_public_article('zhihu',ZH,ZH.replace('/202','/111'),markup) is None
 

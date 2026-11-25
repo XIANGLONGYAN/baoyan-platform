@@ -94,7 +94,12 @@ def parse_public_article(kind, requested_url, final_url, html, content_type='tex
             url = marker.get('content') or marker.get('href')
             if url:
                 try:
-                    if _target(kind, urljoin(final_url, url)) != wanted:
+                    resolved = urljoin(final_url, url)
+                    advertised = urlsplit(resolved)
+                    same_parent = (wanted[0] == 'answer' and advertised.scheme == 'https' and
+                                   advertised.netloc in ('www.zhihu.com', 'zhihu.com') and
+                                   advertised.path.rstrip('/') == '/question/' + wanted[1])
+                    if _target(kind, resolved) != wanted and not same_parent:
                         return None
                 except ValueError:
                     return None

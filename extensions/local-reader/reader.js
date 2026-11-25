@@ -90,7 +90,7 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
         const expectedPath = "/question/" + id +
           (type === "answer" ? "/answer/" + answer : "");
         return ["www.zhihu.com", "zhihu.com"].includes(url.hostname) &&
-          path === expectedPath;
+          (path === expectedPath || (type === "answer" && path === "/question/" + id));
       } catch {
         return false;
       }
