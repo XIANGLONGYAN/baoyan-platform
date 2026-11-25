@@ -153,9 +153,24 @@ def zhihu_answer_ids(url):
 
 def zhihu_body(soup, requested, final):
     wanted = zhihu_answer_ids(requested)
+    source, target = urlsplit(requested), urlsplit(final)
+    for marker in soup.select('head link[rel="canonical"], head meta[property="og:url"]'):
+        href = marker.get("content") or marker.get("href")
+        if not href:
+            continue
+        advertised = urlsplit(urljoin(final, href))
+        if advertised.scheme != "https":
+            return None
+        path = advertised.path.rstrip("/")
+        if wanted:
+            if advertised.netloc not in {"www.zhihu.com", "zhihu.com"} or path not in {
+                source.path.rstrip("/"), f"/question/{wanted[0]}",
+            }:
+                return None
+        elif advertised.netloc != source.netloc or path != source.path.rstrip("/"):
+            return None
     if not wanted:
         # Column articles have their own body. A question page alone identifies no answer.
-        source, target = urlsplit(requested), urlsplit(final)
         if (source.netloc == target.netloc == "zhuanlan.zhihu.com"
                 and re.fullmatch(r"/p/[0-9]+/?", source.path)
                 and source.path.rstrip("/") == target.path.rstrip("/")):
@@ -174,6 +189,11 @@ def zhihu_body(soup, requested, final):
         except (TypeError, ValueError):
             pass
         for marker in card.select('meta[itemprop="url"], link[itemprop="url"]'):
+            parent = marker.find_parent(
+                lambda tag: "AnswerItem" in tag.get("class", ()) or tag.get("itemtype", "").endswith("/Answer")
+            )
+            if parent is not card:
+                continue
             url = marker.get("content") or marker.get("href")
             if url:
                 ids.add(wanted[1] if zhihu_answer_ids(urljoin(final, url)) == wanted else None)
