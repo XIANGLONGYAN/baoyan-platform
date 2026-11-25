@@ -53,6 +53,11 @@ function exchange(userId: string, item: api.Item, signal: AbortSignal) {
     }, 6000);
     ports.port1.onmessage = ({ data }) => {
       if (data?.requestId !== requestId) return;
+      if (item.kind === 'zhihu' && data.status === 'login_required') {
+        ports.port1.postMessage({ action: 'cancel' });
+        finish({ requestId, status: 'verification_required' });
+        return;
+      }
       if (data.status === 'reading' || data.status === 'login_required') {
         clearTimeout(timer);
         timer = window.setTimeout(cancel, 10 * 60 * 1000);
