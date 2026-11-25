@@ -40,9 +40,15 @@ export default function WechatSearch() {
   const action = useMutation({
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
       request(base+url,{method,body:body && JSON.stringify(body)}),
-    onSuccess: (_, {url}) => cache.invalidateQueries({
-      queryKey: url === '/wechat-suggestions/confirm' ? ['information-follows'] : key,
-    })
+    onSuccess: async (_, {url}) => {
+      const updates = [cache.invalidateQueries({
+        queryKey: url === '/wechat-suggestions/confirm' ? ['information-follows'] : key,
+      })];
+      if (url.endsWith('/read')) {
+        updates.push(cache.invalidateQueries({queryKey: ['information-messages', 'wechat-inbox']}));
+      }
+      await Promise.all(updates);
+    }
   });
   const lookup = useMutation({
     mutationFn: (term:string) => request('/information-messages/wechat/search', {method:'POST',body:JSON.stringify({query:term})}),

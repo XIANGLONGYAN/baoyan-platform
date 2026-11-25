@@ -141,8 +141,11 @@ export default function MessagesPage() {
       else if (row.kind === 'following') await notices.markRead(row.id);
       else await notices.readBulletin(row.id);
     },
-    onSuccess: () => {
+    onSuccess: (_, row) => {
       changed();
+      if (row.kind === 'wechat-follow') {
+        void cache.invalidateQueries({ queryKey: ['information-follows', 'personal-wechat', 'articles'] });
+      }
       void cache.invalidateQueries({ queryKey: ['following-feed'] });
       void cache.invalidateQueries({ queryKey: ['notice-records'] });
       void cache.invalidateQueries({ queryKey: ['platform-bulletins'] });

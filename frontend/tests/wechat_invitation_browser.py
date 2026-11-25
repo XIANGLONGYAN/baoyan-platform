@@ -18,6 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from baoyan.accounts import AccountSettings
 from baoyan.modules.information_search import api
+from baoyan.modules.information_search.follows import Store
 from baoyan.modules.message_sources import api as message_api
 from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.settings import Settings
@@ -271,6 +272,50 @@ def verify_feedback(browser, width, origin, primary, other):
         expect(less).to_have_attribute("aria-pressed", "true")
 
 
+def verify_shared_read(browser, width, origin, primary, other, store):
+    titles = ["双入口甲", "双入口乙"]
+    for client in (primary, other):
+        response = client.post("/web-api/information-search/follows", headers=test_web.HEADERS,
+                               json={"platform": "wechat", "account": "tju_yz"})
+        response.raise_for_status()
+        follow_id = response.json()["id"]
+        with store.database() as db:
+            owner, label = db.execute("SELECT owner,label FROM follows WHERE id=?", (follow_id,)).fetchone()
+            for index, title in enumerate(titles):
+                path = f"/s/readfixture{index}"
+                key, url = json.dumps(path), "https://mp.weixin.qq.com" + path
+                db.execute("INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)",
+                           (follow_id, key, title, url, "摘要", 1))
+                db.execute("""INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
+                              VALUES(?,?,?,?,?,?,?)""", (owner, key, label, title, url, "摘要", 1))
+
+    with browser.new_context(viewport={"width": width, "height": 940}) as context:
+        use_account(context, primary)
+        context.route("https://mp.weixin.qq.com/**", lambda route: route.fulfill(body="fixture"))
+        page = context.new_page()
+        page.goto(origin + "/research/messages")
+        personal = page.get_by_role("region", name="我关注的公众号")
+        def heading(count):
+            return personal.get_by_role("heading", name=f"{label} · {count} 篇未读")
+        def inbox_row(title):
+            return page.locator("li").filter(has=page.get_by_role("heading", name=title, exact=True))
+
+        expect(heading(2)).to_be_visible()
+        inbox_row(titles[0]).get_by_role("button", name="标记已读").click()
+        expect(heading(1)).to_be_visible(timeout=3000)
+        with page.expect_popup() as opened:
+            personal.get_by_role("link", name=titles[1], exact=True).click()
+        expect(inbox_row(titles[1]).get_by_role("button", name="已读", exact=True)).to_be_disabled(timeout=3000)
+        expect(heading(0)).to_be_visible()
+        opened.value.close()
+        use_account(context, other)
+        with page.expect_response(lambda r: r.url.endswith('/auth/me')):
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        expect(heading(2)).to_be_visible()
+        for title in titles:
+            expect(inbox_row(title).get_by_role("button", name="标记已读")).to_be_enabled()
+
+
 def main():
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -301,7 +346,10 @@ def main():
                                 test_web.signup(client,root/"accounts",f"{label}-{width}@example.org")
                             journey = verify(browser,width,origin,primary,other,gate)
                             verify_feedback(browser,width,origin,primary,other)
-                            report["viewports"].append(dict(journey, feedback_and_follow_sync=True))
+                            verify_shared_read(browser, width, origin, primary, other,
+                                               Store(root/"data"/"information-follows.sqlite3"))
+                            report["viewports"].append(dict(journey, feedback_and_follow_sync=True,
+                                                           shared_read_both_directions=True, peer_still_unread=True))
                     browser.close()
             finally:
                 server.should_exit=True
