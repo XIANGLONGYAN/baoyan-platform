@@ -11,7 +11,7 @@ type FollowInput = components['schemas']['FollowInput'];
 type FollowList = components['schemas']['FollowList'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
-const key = ['unified-search-follows'];
+const key = ['information-follows', 'management'];
 const reasons: Record<string, string> = {
   OFFICIAL_ACCESS_RESTRICTED: '微信限制了原文访问，已暂停检查。',
   FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
@@ -43,7 +43,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
   const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
   const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
-  const changed = () => cache.invalidateQueries({ queryKey: key });
+  const changed = () => cache.invalidateQueries({ queryKey: ['information-follows'] });
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
     onSuccess: changed,
