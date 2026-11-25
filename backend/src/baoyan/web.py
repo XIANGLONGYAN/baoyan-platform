@@ -64,6 +64,7 @@ LIBRARY_MOVE_BODY_BYTES = 96 * 1024
 LIBRARY_TEXT_BODY_BYTES = 576 * 1024
 LIBRARY_ITEM_BODY_PATH = compile_path("/web-api/information-library/items/{identifier:uuid}/body")[0]
 PROFILE_BODY_BYTES = 650_000
+PROFILE_PATHS = {"/web-api/profile-intake/confirm", "/web-api/profile-intake/draft", "/web-api/profile-intake/validate"}
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
 
@@ -183,9 +184,11 @@ class BrowserBoundary:
         cors = {}
         body = b""
         if api:
+            # Every route that carries a whole student profile takes what the questionnaire may save, so a
+            # 个人资料 section save after a long questionnaire is not refused.
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
-            )) else MAX_BODY_BYTES
+            )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
             elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):

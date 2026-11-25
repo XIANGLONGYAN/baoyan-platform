@@ -1,9 +1,66 @@
 import PlatformConnections from '../modules/information-search/PlatformConnections';
 import bumiluImage from "../assets/bumilu.png";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { Bell, CircleHelp, Menu, PawPrint, WifiOff } from "lucide-react";
-import { areas, locate } from "./areas";
+import { useQuery } from "@tanstack/react-query";
+import { Bell, CircleHelp, LogOut, Menu, PawPrint, WifiOff } from "lucide-react";
+import { useAuth } from "../modules/accounts/AuthProvider";
+import { profileStatusQuery } from "../modules/profile-intake/api";
+import { areas, locate, type Area } from "./areas";
+
+/** 我的资料 opens the questionnaire until the user has entered it once (recorded server-side). */
+function useAreaPath() {
+  const status = useQuery({ ...profileStatusQuery, staleTime: 60_000, refetchOnWindowFocus: false });
+  return (area: Area) =>
+    area.tabs.some((tab) => tab.path === "/profile")
+      ? status.data?.questionnaire_started === false ? "/application-profile" : "/profile"
+      : area.path;
+}
+
+function AccountMenu({ accountName }: { accountName: string }) {
+  const auth = useAuth();
+  const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
+    const key = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); } };
+    const focus = (event: FocusEvent) => { if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", key);
+    document.addEventListener("focusin", focus);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("focusin", focus);
+    };
+  }, [open]);
+  async function signOut() {
+    setPending(true); setFailed(false);
+    try { await auth.signOut(); } catch { setFailed(true); setPending(false); }
+  }
+  return (
+    <div className="account-menu" ref={root}>
+      <button ref={trigger} className="account-chip" type="button" aria-expanded={open} aria-controls={panelId}
+        aria-label={`账号：${accountName}`} onClick={() => { setOpen((value) => !value); setFailed(false); }}>
+        <span className="avatar" aria-hidden="true">{Array.from(accountName.trim())[0]?.toUpperCase() || "我"}</span>
+        <span className="account-name">{accountName}</span>
+      </button>
+      <div className="account-menu-panel" id={panelId} hidden={!open}>
+        <p className="account-menu-name">{accountName}</p>
+        {auth.user?.email && <p className="account-menu-email">{auth.user.email}</p>}
+        <button className="account-menu-logout" type="button" disabled={pending} onClick={() => void signOut()}>
+          <LogOut size={16} aria-hidden="true" />{pending ? "正在退出…" : "退出登录"}
+        </button>
+        {failed && <p className="account-menu-error" role="alert">退出失败，请重试。</p>}
+      </div>
+    </div>
+  );
+}
 
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -59,6 +116,7 @@ export default function AppHeader({
 }) {
   const { pathname } = useLocation();
   const located = locate(pathname);
+  const areaPath = useAreaPath();
   const tabs = located && located.area.tabs.length > 1 ? located.area.tabs : null;
   const tabRow = useRef<HTMLDivElement>(null);
   // On narrow screens the tab row scrolls; keep the current tab in view.
@@ -78,7 +136,7 @@ export default function AppHeader({
         <nav aria-label="主要导航" className="primary-nav">
           <NavLink to="/" end>首页</NavLink>
           {areas.map((area) => (
-            <Link key={area.title} to={area.path} aria-current={located?.area === area ? "true" : undefined}>
+            <Link key={area.title} to={areaPath(area)} aria-current={located?.area === area ? "true" : undefined}>
               {area.title}
             </Link>
           ))}
@@ -106,10 +164,7 @@ export default function AppHeader({
           <button className="icon-button help-trigger" type="button" aria-label="使用说明" title="使用说明" onClick={onOpenHelp}>
             <CircleHelp size={18} aria-hidden="true" />
           </button>
-          <Link to="/profile" className="account-chip" aria-label={`个人资料：${accountName}`}>
-            <span className="avatar" aria-hidden="true">{Array.from(accountName.trim())[0]?.toUpperCase() || "我"}</span>
-            <span className="account-name">{accountName}</span>
-          </Link>
+          <AccountMenu accountName={accountName} />
         </div>
       </div>
       {tabs && (

@@ -48,6 +48,7 @@ class MaterialStore:
               CREATE TABLE IF NOT EXISTS generations(owner TEXT NOT NULL, request_id TEXT NOT NULL, fingerprint TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL, document_id TEXT, error TEXT, PRIMARY KEY(owner,request_id));
               CREATE INDEX IF NOT EXISTS materials_owner ON documents(owner);
               CREATE INDEX IF NOT EXISTS material_files_owner ON files(owner);
+              CREATE TABLE IF NOT EXISTS current_resumes(owner TEXT PRIMARY KEY, file_id TEXT NOT NULL, marked_at TEXT NOT NULL);
             ''')
             from .packages import init_packages
             init_packages(db)
@@ -63,7 +64,7 @@ class MaterialStore:
         finally:
             db.close()
 
-    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None):
+    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False):
         from uuid import UUID
         identifier = str(UUID(str(identifier))) if identifier is not None else str(uuid4())
         record = FileRead(id=identifier, filename=filename, media_type=media_type, bytes=len(data),
@@ -77,7 +78,8 @@ class MaterialStore:
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
                     if old['owner']!=owner or previous.sha256!=record.sha256:raise Conflict()
-                    return previous
+                    if current_resume:self._mark_resume(db,owner,identifier)
+                    return self._flag(db,owner,previous)
                 if path.is_symlink():raise ValueError('Invalid material path')
                 if path.exists():
                     if hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
@@ -89,21 +91,49 @@ class MaterialStore:
                 created = True
                 with os.fdopen(fd, 'wb') as stream:
                     stream.write(data)
-                db.execute('INSERT INTO files VALUES(?,?,?)', (identifier, owner, record.model_dump_json()))
+                db.execute('INSERT INTO files VALUES(?,?,?)', (identifier, owner, record.model_dump_json(exclude={'current_resume'})))
+                if current_resume:
+                    self._mark_resume(db, owner, identifier)
+                    record.current_resume = True
         except Exception:
             if created:
                 path.unlink(missing_ok=True)
             raise
         return record
 
+    @staticmethod
+    def _mark_resume(db, owner, identifier):
+        db.execute('INSERT INTO current_resumes VALUES(?,?,?) ON CONFLICT(owner) DO UPDATE SET file_id=excluded.file_id, marked_at=excluded.marked_at',
+                   (owner, str(identifier), now()))
+
+    @staticmethod
+    def _flag(db, owner, record):
+        row = db.execute('SELECT file_id FROM current_resumes WHERE owner=?', (owner,)).fetchone()
+        record.current_resume = bool(row) and row[0] == str(record.id)
+        return record
+
     def files(self, owner):
         with self.connection() as db:
-            return [FileRead.model_validate_json(r[0]) for r in db.execute('SELECT body FROM files WHERE owner=? ORDER BY rowid DESC', (owner,))]
+            return [self._flag(db, owner, FileRead.model_validate_json(r[0])) for r in db.execute('SELECT body FROM files WHERE owner=? ORDER BY rowid DESC', (owner,)).fetchall()]
 
     def file(self, owner, identifier):
         with self.connection() as db:
             row = db.execute('SELECT body FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
-        return FileRead.model_validate_json(row[0]) if row else None
+            return self._flag(db, owner, FileRead.model_validate_json(row[0])) if row else None
+
+    def current_resume(self, owner):
+        with self.connection() as db:
+            row = db.execute('SELECT f.body FROM current_resumes c JOIN files f ON f.id=c.file_id AND f.owner=c.owner WHERE c.owner=?', (owner,)).fetchone()
+        return FileRead.model_validate_json(row[0]).model_copy(update={'current_resume': True}) if row else None
+
+    def set_current_resume(self, owner, identifier):
+        with self.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT body FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
+            if not row:
+                return None
+            self._mark_resume(db, owner, identifier)
+        return FileRead.model_validate_json(row[0]).model_copy(update={'current_resume': True})
 
     def delete_file(self, owner, identifier):
         with self.connection() as db:
@@ -112,6 +142,7 @@ class MaterialStore:
                 return False
             (self.root / 'files' / str(identifier)).unlink(missing_ok=True)
             db.execute('DELETE FROM files WHERE owner=? AND id=?', (owner, str(identifier)))
+            db.execute('DELETE FROM current_resumes WHERE owner=? AND file_id=?', (owner, str(identifier)))
         return True
 
     def create(self, owner, payload: DocumentWrite, **metadata):
