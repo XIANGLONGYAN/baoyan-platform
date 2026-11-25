@@ -185,8 +185,6 @@ def zhihu_body(soup, requested, final):
 
 
 def read_public_link(snapshot):
-    import asyncio
-import json
     from baoyan.modules.official_notices.reader import direct_read, download
     from baoyan.web_sources import WebError
     from .public_article_body import download_public_article, parse_public_article
