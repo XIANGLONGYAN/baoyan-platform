@@ -78,6 +78,29 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
   // The URL can change as an SPA mounts; the caller also verifies the returned URL after extraction.
   if (!sameArticle) return { status: "unavailable" };
   const [platform, type, id, answer] = expected.split(":");
+  if (platform === "zhihu") {
+    const matchesPage = (raw) => {
+      try {
+        const url = new URL(raw, here);
+        const path = url.pathname.replace(/\/$/, "");
+        if (url.protocol !== "https:" || url.port || url.username || url.password)
+          return false;
+        if (type === "article")
+          return url.hostname === "zhuanlan.zhihu.com" && path === "/p/" + id;
+        const expectedPath = "/question/" + id +
+          (type === "answer" ? "/answer/" + answer : "");
+        return ["www.zhihu.com", "zhihu.com"].includes(url.hostname) &&
+          path === expectedPath;
+      } catch {
+        return false;
+      }
+    };
+    const metadata = document.querySelectorAll('head link[rel="canonical"], head meta[property="og:url"]');
+    for (const marker of metadata) {
+      const raw = marker.getAttribute("content") || marker.getAttribute("href");
+      if (raw && !matchesPage(raw)) return { status: "unavailable" };
+    }
+  }
   let roots = [];
   if (platform === "wechat") roots = elements(document, "#js_content");
   if (platform === "xhs") {
@@ -107,7 +130,11 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
     roots = elements(document, ".QuestionHeader-detail .RichText");
   if (type === "answer") {
     // Pages may render many AnswerItems. Match the row's own ID or its permanent URL.
+    let conflictingIdentity = false;
     const owners = elements(document, ".AnswerItem").filter((el) => {
+      const ids = new Set();
+      const attributeId = el.getAttribute("data-answer-id");
+      if (attributeId) ids.add(attributeId);
       const answerId = el.getAttribute("data-zop") || "";
       try {
         const value = JSON.parse(answerId);
@@ -115,26 +142,31 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
           typeof value.itemId === "string" ||
           Number.isSafeInteger(value.itemId)
         )
-          return String(value.itemId) === answer;
+          ids.add(String(value.itemId));
       } catch {
         /* Older layouts expose only itemprop=url. */
       }
-      return [...el.querySelectorAll('[itemprop="url"]')].some((link) => {
-        if (link.closest(".AnswerItem") !== el) return false;
+      for (const link of el.querySelectorAll('[itemprop="url"]')) {
+        if (link.closest(".AnswerItem") !== el) continue;
+        const href = link.getAttribute("content") || link.getAttribute("href");
+        if (!href) continue;
         try {
-          const target = new URL(
-            link.getAttribute("content") || link.getAttribute("href"),
-            location.href,
-          );
-          return (
+          const target = new URL(href, location.href);
+          ids.add(
             target.origin === location.origin &&
-            target.pathname === "/question/" + id + "/answer/" + answer
+            target.pathname.replace(/\/$/, "") === "/question/" + id + "/answer/" + answer
+              ? answer : null,
           );
         } catch {
-          return false;
+          ids.add(null);
         }
-      });
+      }
+      if (!ids.has(answer)) return false;
+      if (ids.size === 1) return true;
+      conflictingIdentity = true;
+      return false;
     });
+    if (conflictingIdentity) return { status: "unavailable" };
     if (owners.length === 1)
       roots = elements(owners[0], ".RichContent-inner > .RichText").filter(
         (e) => e.closest(".AnswerItem") === owners[0],
