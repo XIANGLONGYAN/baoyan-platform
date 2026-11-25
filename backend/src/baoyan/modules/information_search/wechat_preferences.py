@@ -105,12 +105,38 @@ def delivery_inbox_exists(db):
     return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wechat_inbox'").fetchone() is not None
 
 
+def sync_legacy_reads(db, owner, key=None):
+    # A legacy inbox key identifies only a path. Bind it to the owner's sole
+    # tracked publisher and the identical original before sharing the read bit.
+    rows = db.execute("""SELECT a.id AS article,i.id AS message,a.target,a.url,a.source_key,a.is_read
+        FROM personal_wechat_articles a JOIN wechat_inbox i
+        ON i.owner=a.owner AND i.source_key=a.source_key AND i.url=a.url
+        WHERE a.owner=? AND a.is_read<>i.is_read AND substr(a.source_key,1,1)='"'
+        AND (? IS NULL OR a.source_key=?)""", (owner,key,key)).fetchall()
+    for row in rows:
+        url = row['url']
+        path = urlsplit(url).path if candidate_url(url) else ''
+        if (not path.startswith('/s/') or url != 'https://mp.weixin.qq.com' + path
+                or json.dumps(path) != row['source_key'] or row['target'].startswith('discovery:')):
+            continue
+        sources = db.execute("""SELECT DISTINCT f.target,e.url FROM follow_evidence e JOIN follows f
+            ON f.id=e.follow_id WHERE f.owner=? AND f.platform='wechat' AND e.source_key=?""",
+                             (owner,row['source_key'])).fetchall()
+        if [tuple(source) for source in sources] != [(row['target'],url)]:
+            continue
+        if row['is_read']:
+            db.execute('UPDATE wechat_inbox SET is_read=1 WHERE id=? AND owner=?', (row['message'],owner))
+        else:
+            db.execute('UPDATE personal_wechat_articles SET is_read=1 WHERE id=? AND owner=?', (row['article'],owner))
+
+
 def import_read_state(db, owner):
     if delivery_inbox_exists(db):
         db.execute("""UPDATE personal_wechat_articles AS a SET is_read=1
             WHERE a.owner=? AND a.is_read=0 AND substr(a.source_key,1,1)='[' AND EXISTS (
                 SELECT 1 FROM wechat_inbox i WHERE i.owner=a.owner AND i.source_key=a.source_key AND i.is_read=1
             )""", (owner,))
+        sync_legacy_reads(db, owner)
 
 
 def mark_read(db, owner, identifier):
@@ -118,8 +144,11 @@ def mark_read(db, owner, identifier):
         WHERE owner=? AND id=? RETURNING source_key""", (owner,identifier)).fetchone()
     if row is None:
         return False
-    if row[0].startswith('[') and delivery_inbox_exists(db):
-        db.execute("UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0", (owner,row[0]))
+    if delivery_inbox_exists(db):
+        if row[0].startswith('['):
+            db.execute("UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0", (owner,row[0]))
+        else:
+            sync_legacy_reads(db, owner, row[0])
     return True
 
 

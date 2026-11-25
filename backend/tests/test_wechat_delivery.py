@@ -10,6 +10,36 @@ from baoyan.modules.xiaohongshu.settings import Settings
 from test_web import HEADERS, web, signup
 
 
+def test_legacy_shared_reads_require_unambiguous_owner_publisher_and_original(tmp_path):
+    from baoyan.modules.information_search import wechat_preferences as prefs
+    store = prefs.PersonalStore(tmp_path/'reads.db')
+    key, url = json.dumps('/s/legacy'), 'https://mp.weixin.qq.com/s/legacy'
+    target = 'tju_yz'
+    source = store.add('alice','wechat',target,'campus',{})
+    clone = store.add('alice','wechat','other','other',{})
+    with store.database() as db:
+        article = db.execute("""INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+            VALUES('alice',?,?, 'campus','article',?,'',1) RETURNING id""",(key,target,url)).fetchone()[0]
+        db.execute("""INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
+                      VALUES('alice',?,'campus','article',?,'',1)""",(key,url))
+        assert prefs.mark_read(db,'alice',article)
+        def inbox_read():
+            return db.execute("SELECT is_read FROM wechat_inbox WHERE owner='alice'").fetchone()[0]
+
+        assert not inbox_read()
+        for follow in (clone,source):
+            db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)', (follow,key,'article',url,'',1))
+            prefs.sync_legacy_reads(db,'alice')
+            assert not inbox_read()
+        db.execute('DELETE FROM follow_evidence WHERE follow_id=?', (clone,))
+        db.execute("UPDATE follow_evidence SET url=url||'?__biz=wrong'")
+        prefs.sync_legacy_reads(db,'alice')
+        assert not inbox_read()
+        db.execute('UPDATE follow_evidence SET url=?', (url,))
+        prefs.sync_legacy_reads(db,'alice')
+        assert inbox_read()
+
+
 def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
     client, task_store, _, _, account_dir, alice = web
     monkeypatch.setenv('ACCOUNT_DATA_DIR', str(account_dir))

@@ -165,6 +165,10 @@ class Store:
                 db.executemany("""INSERT OR IGNORE INTO follow_evidence
                     (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",
                                [(follow['id'], key, title, url, excerpt, now) for key, title, url, excerpt in evidence])
+                if (follow['platform'] == 'wechat' and any(key.startswith('"') for key, *_ in evidence)
+                        and wechat_delivery.personal_articles_exist(db)):
+                    from .wechat_preferences import sync_legacy_reads
+                    sync_legacy_reads(db, follow['owner'])
 
     def defer_busy(self, follow, *, now):
         with self.database() as db:

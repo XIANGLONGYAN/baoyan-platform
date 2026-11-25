@@ -173,7 +173,7 @@ def record(db, follow, evidence, error, now):
                 SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (
                     SELECT 1 FROM follow_evidence WHERE follow_id=? AND source_key=?)""",
                        (follow['owner'],key,follow['label'],title,url,excerpt,now,identifier,key))
-            if personal_articles_exist(db):
+            if personal_articles_exist(db) and key.startswith('['):
                 db.execute("""UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=? AND is_read=0
                     AND EXISTS(SELECT 1 FROM personal_wechat_articles WHERE owner=? AND source_key=? AND is_read=1)""",
                            (follow['owner'],key,follow['owner'],key))
@@ -204,6 +204,10 @@ def create_router(store, owner_dependency):
             if not db.execute('UPDATE wechat_inbox SET is_read=1 WHERE id=? AND owner=?', (identifier,owner)).rowcount:
                 raise HTTPException(404, detail={'code':'FOLLOW_NOT_FOUND'})
             if personal_articles_exist(db):
-                db.execute("""UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND source_key=(
-                    SELECT source_key FROM wechat_inbox WHERE id=? AND owner=?)""",(owner,identifier,owner))
+                key = db.execute("SELECT source_key FROM wechat_inbox WHERE id=? AND owner=?", (identifier,owner)).fetchone()[0]
+                if key.startswith('['):
+                    db.execute("UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND source_key=?", (owner,key))
+                else:
+                    from .wechat_preferences import sync_legacy_reads
+                    sync_legacy_reads(db, owner, key)
     return router
