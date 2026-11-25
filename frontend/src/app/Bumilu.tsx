@@ -270,8 +270,8 @@ export default function Bumilu({
             <div className="bumilu-copy">
               <h2>{feature.title}</h2>
               <p>{feature.help}</p>
-              <Link to="/application-profile" onClick={close}>
-                整理我的研究画像
+              <Link to="/profile" onClick={close}>
+                整理我的个人资料
                 <ArrowRight size={14} />
               </Link>
             </div>

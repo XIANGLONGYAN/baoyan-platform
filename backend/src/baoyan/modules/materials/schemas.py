@@ -3,6 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
+from .resume.model import ResumeContent, TemplateId
 
 Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
@@ -24,6 +25,12 @@ class FileRead(Input):
     created_at: str
     text: str
     parse_warning: str | None = None
+    # Derived from current_resumes on every read; never stored in the file body.
+    current_resume: bool = False
+
+
+class CurrentResumeWrite(Input):
+    file_id: UUID
 
 
 class DocumentWrite(Input):
@@ -122,6 +129,10 @@ class DocumentRead(Input):
     copy_context: CopyContext | None = None
     generation_version: str = 'materials.v1'
     usage: dict[str, int] = Field(default_factory=dict)
+    # Structured resume of this revision (kind `resume` only); `body` is then its derived text.
+    # Stored in resume_contents, never in the document JSON. None means a text document.
+    content: ResumeContent | None = None
+    template: TemplateId | None = None
 
 
 class DocumentSummary(Input):
@@ -132,6 +143,8 @@ class DocumentSummary(Input):
     updated_at: str
     reviewed: bool
     profile_revision: int | None = None
+    # Template of a structured resume revision; None for text documents.
+    template: TemplateId | None = None
 
 
 class Capabilities(Input):
