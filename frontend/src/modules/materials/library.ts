@@ -9,14 +9,6 @@ export function filterMaterials(records: MaterialSummary[], name: string, kind: 
     && (review === 'reviewed' ? record.reviewed : review === 'pending' ? !record.reviewed : true));
 }
 
-/** An invalid/stale explicit selection must not silently generate from another profile. */
-export function profileSelection(value: string | null, revisions: number[], latest: number | undefined) {
-  if (!value) return latest;
-  if (!/^[1-9]\d*$/.test(value)) return undefined;
-  const revision = Number(value);
-  return revisions.includes(revision) ? revision : undefined;
-}
-
 /** Local objective signals only. Never changes text or grades factual quality. */
 export function diagnoseText(text: string) {
   const characters = Array.from(text.replace(/\s/gu, '')).length;

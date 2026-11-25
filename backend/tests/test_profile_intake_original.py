@@ -98,10 +98,11 @@ def test_schema_one_migration_keeps_existing_profiles(tmp_path):
     with sqlite3.connect(path) as c:
         c.execute("DROP TABLE questionnaire_drafts")
         c.execute("DROP TABLE assist_calls")
+        c.execute("DROP TABLE questionnaire_visits")
         c.execute("PRAGMA user_version=1")
     store.init()
     with sqlite3.connect(path) as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert c.execute("PRAGMA user_version").fetchone()[0] == 3
         assert c.execute("SELECT count(*) FROM profiles").fetchone()[0] == 0
 
 

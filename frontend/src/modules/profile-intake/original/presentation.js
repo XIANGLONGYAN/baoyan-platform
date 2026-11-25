@@ -39,11 +39,11 @@ const displayLabels={
 '领域优先，可以学习新方法':'领域优先，愿意学习新方法','方法优先，领域仍按上述目标排序':'方法优先，兼顾目标领域',
 '希望延续已有方向，尽快发挥积累':'延续已有方向','接受相近方向，愿意补充必要基础':'接受相近方向','愿意跨到新领域，但希望保留已有技能优势':'愿意跨领域，发挥已有技能','只要方向合适，愿意系统学习新基础':'方向合适就愿意重新学习','暂不确定，需要看具体课题':'看具体课题再决定',
 '以挑战性目标为主':'以冲刺为主','挑战与较匹配目标兼顾':'冲刺与匹配目标兼顾','以较匹配、机会相对稳妥的目标为主':'以匹配、较稳妥的目标为主','暂不确定，希望系统建议':'还不确定，需要建议',
-'分析准确，已充分了解我':'准确，确认画像','我已修订，可以继续':'已修改，确认画像','仍有理解偏差，稍后完善':'还需要修改',
+'分析准确，已充分了解我':'准确，确认资料','我已修订，可以继续':'已修改，确认资料','仍有理解偏差，稍后完善':'还需要修改',
 '可编辑的方向摘要':'方向摘要','领域 / 研究问题':'研究领域','方法与研究活动':'研究方法','已有优势（依据经历）':'已有优势','可接受范围 / 不接受内容':'接受范围','仍需了解的内容':'待了解内容',
 '具体研究问题或其他方向（选填）':'具体方向（选填）','未来优先想研究的领域':'感兴趣的领域','推荐时，优先依据什么？':'推荐时，优先考虑什么？','这些领域是否有先后顺序？':'需要排序吗？','在目标领域内，研究方法是否可以调整？（选填）':'研究方法可以调整吗？（选填）',
 '按本科专业浏览（选填）':'浏览本专业方向','更细的学科与方向（选填）':'查看细分方向','补充说明（完全选填）':'补充说明（选填）','逐项核对工作标签和论文状态（选填）':'补充经历细节（选填）',
-'结束对话并整理摘要':'结束并整理','重新开始（清空此段对话）':'重新开始','开始 AI 对话':'开始对话','生成智能画像':'生成申请画像','重新生成分析':'重新生成','确认这段摘要':'确认摘要','保存填写进度':'保存填写进度'
+'结束对话并整理摘要':'结束并整理','重新开始（清空此段对话）':'重新开始','开始 AI 对话':'开始对话','生成智能画像':'生成申请建议','重新生成分析':'重新生成','确认这段摘要':'确认摘要','保存填写进度':'保存填写进度'
 };
 const labelElement=el;
 el=function(tag,parent,text,cls){return labelElement(tag,parent,typeof text==='string'?(displayLabels[text]||text):text,cls);};
@@ -52,12 +52,12 @@ field=function(parent,o,key,label,type='text',options=[],rerender=false){const c
 const originalRenderQuestion=renderQuestion;
 renderQuestion=function(root,key){if(key==='background'){const o=d(key),school=el('div',root,undefined,'inline');field(school,o,'school','本科院校');field(school,o,'major','本科专业');const grades=el('div',root,undefined,'inline');field(grades,o,'grade_value','均分 / 绩点');field(grades,o,'grade_scale','计分制').placeholder='例如 100 分制、4.0 分制';const ranks=el('div',root,undefined,'inline');field(ranks,o,'rank','本人排名','number');field(ranks,o,'cohort','排名总人数','number');o.discipline??={};extra(root,'学科评估（选填）',b=>{field(b,o.discipline,'name','评估学科');field(b,o.discipline,'grade','评估等级').placeholder='例如 A、A-、B+';});return;}originalRenderQuestion(root,key);};
 const detailedRender=render;
-render=function(){detailedRender();document.body.dataset.step=String(page);for(const hint of document.querySelectorAll('.hint'))if(!hint.textContent.trim())hint.remove();for(const skip of document.querySelectorAll('.skip'))skip.remove();for(const badge of document.querySelectorAll('#question>.badge'))badge.remove();$('#position').textContent=page===-1?'开始':page===18?'完成':`${page+1} / 18`;$('#percent').textContent=page<0?'':`${Math.round((page+1)/19*100)}%`;if(page===-1)$('#next').textContent='开始问卷';if(page===17)$('#next').textContent='查看画像';if(page===18)$('#next').textContent='返回检查';
+render=function(){detailedRender();document.body.dataset.step=String(page);for(const hint of document.querySelectorAll('.hint'))if(!hint.textContent.trim())hint.remove();for(const skip of document.querySelectorAll('.skip'))skip.remove();for(const badge of document.querySelectorAll('#question>.badge'))badge.remove();$('#position').textContent=page===-1?'开始':page===18?'完成':`${page+1} / 18`;$('#percent').textContent=page<0?'':`${Math.round((page+1)/19*100)}%`;if(page===-1)$('#next').textContent='开始问卷';if(page===17)$('#next').textContent='核对资料';if(page===18)$('#next').textContent='返回检查';
 if(page===9){const examples=[...document.querySelectorAll('#question .detail')].find(x=>x.querySelector('h3')?.textContent==='这些研究活动可能包含');if(examples){const help=el('details',examples);el('summary',help,'查看方法说明');for(const p of [...examples.children].filter(x=>x.tagName==='P'))help.append(p);examples.querySelector('h3')?.remove();}}
 };
 render();
 const stepNext=$('#next').onclick;
 $('#next').onclick=()=>{if(page===18){page=0;render();save();window.scrollTo({top:0,behavior:'smooth'});return;}stepNext();};
 const compactRender=render;
-render=function(){compactRender();for(const b of $('#stages').children)b.textContent=b.textContent.replace(/^\d{2}\s+/,'').replace('简历辅助填写','开始').replace('画像分析与导出','申请画像');if(page===18)$('#next').textContent='返回问卷';};
+render=function(){compactRender();for(const b of $('#stages').children)b.textContent=b.textContent.replace(/^\d{2}\s+/,'').replace('简历辅助填写','开始');if(page===18)$('#next').textContent='返回问卷';};
 render();
