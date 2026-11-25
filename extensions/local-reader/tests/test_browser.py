@@ -101,7 +101,7 @@ def run():
             if state["login"]:
                 html = '<div class="SignFlowModal">请登录</div>'
             elif url == URL:
-                html = "".join(
+                html = '<head><link rel="canonical" href="/question/12"></head>' + "".join(
                     f'<div class="AnswerItem" data-zop=\'{{"itemId":"{i}"}}\'><div class="RichContent-inner"><span class="RichText">{t}</span></div></div>'
                     for i, t in [("35", "other answer"), ("34", "target answer")]
                 )
