@@ -51,12 +51,17 @@ def test_browser_import_requires_same_active_article_and_owner(web, monkeypatch)
 
 
 def test_zhihu_bookmark_retains_link_manual_completion_and_old_body(web, monkeypatch):
+    from baoyan.modules.official_notices import reader
     from baoyan.modules.xiaohongshu.library import public_article_body
+    from baoyan.web_sources import WebError
 
     client = web[0]
     def unexpected(*_args):
-        raise AssertionError("Zhihu bookmarks must not fetch a public body")
+        raise AssertionError("Zhihu bookmarks must not enter the new rendered reader")
+    def restricted(*_args):
+        raise WebError("OFFICIAL_ACCESS_RESTRICTED")
     monkeypatch.setattr(public_article_body, "download_public_article", unexpected)
+    monkeypatch.setattr(reader, "download", restricted)
 
     url = "https://www.zhihu.com/question/15/answer/27"
     saved = client.post(BASE + "/links", json={"url": url}, headers=HEADERS)

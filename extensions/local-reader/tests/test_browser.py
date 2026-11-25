@@ -23,6 +23,7 @@ from fastapi.testclient import TestClient
 from baoyan.modules.xiaohongshu.library.api import create_router
 from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data
 from baoyan.modules.xiaohongshu.library.store import LibraryStore
+from baoyan.web_sources import WebError
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT.parents[1] / "frontend/dist"
@@ -307,8 +308,11 @@ def run():
             assert workbench.locator(".information-source").text_content() == expected
             workbench.close()
             print(f"{variant}: extension -> built workbench -> library PATCH -> SQLite reopened.")
-        with patch("baoyan.modules.xiaohongshu.library.public_article_body.download_public_article",
-                   side_effect=AssertionError("Zhihu link must not fetch a body")):
+        with (
+            patch("baoyan.modules.xiaohongshu.library.public_article_body.download_public_article",
+                  side_effect=AssertionError("Zhihu link must not use the newly isolated reader")),
+            patch("baoyan.modules.official_notices.reader.download", side_effect=WebError("OFFICIAL_ACCESS_RESTRICTED")),
+        ):
             saved = api.post("/web-api/information-library/links", json={"url": COLUMN})
         assert saved.status_code == 200
         entry = library.get("first", saved.json()["id"])

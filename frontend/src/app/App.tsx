@@ -20,7 +20,7 @@ function LegacySearchRoute() {
 }
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
-const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
+const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
 const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));

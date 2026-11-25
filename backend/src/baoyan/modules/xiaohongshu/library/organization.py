@@ -1,11 +1,12 @@
 """Personal folders and explicitly saved public links."""
 
 import asyncio
+import json
 import re
 from concurrent.futures import Future
 from threading import Lock
 from hashlib import sha256
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from uuid import UUID, uuid4
 
 from fastapi import Depends, HTTPException, Query, Request
@@ -139,9 +140,54 @@ def with_xhs_read(snapshot, article):
     })
 
 
+ANSWER_PATH = re.compile(r"/question/([0-9]+)/answer/([0-9]+)/?")
+
+
+def zhihu_answer_ids(url):
+    parsed = urlsplit(url)
+    match = ANSWER_PATH.fullmatch(parsed.path)
+    if parsed.netloc in {"www.zhihu.com", "zhihu.com"} and match:
+        return match.groups()
+    return None
+
+
+def zhihu_body(soup, requested, final):
+    wanted = zhihu_answer_ids(requested)
+    if not wanted:
+        # Column articles have their own body. A question page alone identifies no answer.
+        source, target = urlsplit(requested), urlsplit(final)
+        if (source.netloc == target.netloc == "zhuanlan.zhihu.com"
+                and re.fullmatch(r"/p/[0-9]+/?", source.path)
+                and source.path.rstrip("/") == target.path.rstrip("/")):
+            return soup.select_one(".Post-RichText")
+        return None
+    if zhihu_answer_ids(final) != wanted:
+        return None
+    for card in soup.select('.AnswerItem, [itemtype$="/Answer"]'):
+        ids = set()
+        if answer_id := card.get("data-answer-id"):
+            ids.add(answer_id)
+        try:
+            details = json.loads(card.get("data-zop", "{}"))
+            if isinstance(details, dict) and details.get("itemId"):
+                ids.add(str(details["itemId"]))
+        except (TypeError, ValueError):
+            pass
+        for marker in card.select('meta[itemprop="url"], link[itemprop="url"]'):
+            url = marker.get("content") or marker.get("href")
+            if url:
+                ids.add(wanted[1] if zhihu_answer_ids(urljoin(final, url)) == wanted else None)
+        if ids == {wanted[1]}:
+            for nested in card.select('.AnswerItem, [itemtype$="/Answer"]'):
+                nested.decompose()
+            return card.select_one(".RichContent-inner .RichText") or card.select_one(".RichContent-inner")
+    return None
+
+
 def read_public_link(snapshot):
     import asyncio
-    from baoyan.modules.official_notices.reader import direct_read
+import json
+    from baoyan.modules.official_notices.reader import direct_read, download
     from baoyan.web_sources import WebError
     from .public_article_body import download_public_article, parse_public_article
 
@@ -149,6 +195,19 @@ def read_public_link(snapshot):
         if snapshot.kind == "official":
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
             return with_public_body(snapshot, page["title"], page["text"], upstream_truncated=page["text_truncated"])
+        if snapshot.kind == "zhihu":
+            final_url, mime, content = download(snapshot.url, PLATFORMS["zhihu"])
+            if "html" not in mime:
+                return snapshot
+            from bs4 import BeautifulSoup
+
+            soup = BeautifulSoup(content, "html.parser")
+            body = zhihu_body(soup, snapshot.url, final_url)
+            if body is None:
+                return snapshot
+            heading = soup.select_one("h1")
+            return with_public_body(snapshot, heading.get_text(" ", strip=True) if heading else "",
+                                    body.get_text(" ", strip=True))
         if snapshot.kind != "wechat":
             return snapshot
         domains = PLATFORMS[snapshot.kind]

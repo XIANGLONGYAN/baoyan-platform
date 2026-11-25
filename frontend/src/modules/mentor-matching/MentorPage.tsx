@@ -14,7 +14,7 @@ type RunReport = { report?: { candidates?: ResearchCandidate[] } };
 function identityText(value: unknown) {
   return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, 150) : '';
 }
-function message(error: unknown) { if (error instanceof ApiError) { if (error.status === 401) return '登录已过期，请重新登录。'; if (error.code === 'PROFILE_NOT_FOUND') return '请先确认并保存研究画像。'; if (error.status === 409) return '画像仍有待澄清内容，请返回画像核对。'; } return '导师服务暂时无法完成请求，请稍后重试；不要重复点击发送咨询。'; }
+function message(error: unknown) { if (error instanceof ApiError) { if (error.status === 401) return '登录已过期，请重新登录。'; if (error.code === 'PROFILE_NOT_FOUND') return '请先完善个人资料。'; if (error.status === 409) return '个人资料仍有待澄清内容，请返回个人资料核对。'; } return '导师服务暂时无法完成请求，请稍后重试；不要重复点击发送咨询。'; }
 
 function MentorWorkspace({ reference, profile }: { reference: RunReference; profile: ProfileRecord }) {
   const frame = useRef<HTMLIFrameElement>(null), channel = useRef(crypto.randomUUID()).current;
@@ -28,7 +28,7 @@ function MentorWorkspace({ reference, profile }: { reference: RunReference; prof
       if (event.source !== frame.current?.contentWindow || event.origin !== window.location.origin || event.data?.channel !== channel) return;
       const item = event.data;
       if (item.type === 'yanlu-mentor-resize') { if (Number.isFinite(item.height)) setHeight(Math.max(900, Math.min(50000, item.height))); return; }
-      if (item.type === 'yanlu-mentor-profile') { navigate('/application-profile'); return; }
+      if (item.type === 'yanlu-mentor-profile') { navigate('/profile'); return; }
       if (item.type === 'yanlu-mentor-research') {
         if (typeof item.candidateId !== 'string') return;
         const candidate = candidates.find(entry => entry.id === item.candidateId);
@@ -70,12 +70,11 @@ export default function MentorPage() {
   const auth = useAuth();
   const profiles = useQuery({ queryKey: ['profile-intake'], queryFn: ({ signal }) => getIntake(signal) });
   const [reference, setReference] = useState<RunReference | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const storageKey = `baoyan.mentor-run.${auth.user?.id || ''}`;
   useEffect(() => { try { const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); if (saved?.id && Number.isInteger(saved.profile_revision)) setReference(saved); } catch { /* Server ownership still verifies every run. */ } }, [storageKey]);
   async function start() {
-    const revision = selected || profiles.data?.latest?.profile_revision;
+    const revision = profiles.data?.latest?.profile_revision;
     if (!revision || busy) return;
     setBusy(true); setError('');
     try { const result = await request<RunReference>('/mentor-matching/start', { method: 'POST', body: JSON.stringify({ profile_revision: revision }) }); setReference({ id: result.id, profile_revision: revision }); try { sessionStorage.setItem(storageKey, JSON.stringify({ id: result.id, profile_revision: revision })); } catch { /* Optional persistence. */ } }
@@ -83,8 +82,8 @@ export default function MentorPage() {
     finally { setBusy(false); }
   }
   const latest = profiles.data?.latest;
-  return <div className="mentor-page"><div className="page-head"><div><h1>导师匹配<span className="sub">用确认画像生成导师推荐，逐项比较契合依据。</span></h1></div>
-    {latest && <div className="page-actions"><Link className="text-link" to="/mentor-discovery">联网找导师</Link><select aria-label="选择推荐画像版本" value={selected || latest.profile_revision} onChange={event => setSelected(Number(event.target.value))}>{profiles.data?.revisions.map(item => <option key={item.profile_revision} value={item.profile_revision}>画像 v{item.profile_revision}{item.profile_revision === latest.profile_revision ? ' · 最新' : ''}</option>)}</select><button className="button button--primary" type="button" disabled={busy} onClick={() => void start()}>{busy ? '正在启动…' : reference ? '读取此版本推荐' : '生成导师推荐'}</button></div>}</div>
-    {profiles.isPending ? <p role="status">正在读取你的确认画像…</p> : profiles.isError ? <p className="mentor-error" role="alert">{message(profiles.error)}</p> : !latest ? <div className="mentor-start"><p>先确认你的研究画像。</p><Link className="button button--primary" to="/application-profile">建立研究画像</Link></div> : <>{error && <p className="mentor-error" role="alert">{error}</p>}{reference && <MentorWorkspace key={reference.id} reference={reference} profile={latest} />}</>}
+  return <div className="mentor-page"><div className="page-head"><div><h1>导师匹配<span className="sub">用个人资料生成导师推荐，逐项比较契合依据。</span></h1></div>
+    {latest && <div className="page-actions"><Link className="text-link" to="/mentor-discovery">联网找导师</Link><button className="button button--primary" type="button" disabled={busy} onClick={() => void start()}>{busy ? '正在启动…' : reference?.profile_revision === latest.profile_revision ? '读取推荐' : '生成导师推荐'}</button></div>}</div>
+    {profiles.isPending ? <p role="status">正在读取个人资料…</p> : profiles.isError ? <p className="mentor-error" role="alert">{message(profiles.error)}</p> : !latest ? <div className="mentor-start"><p>先完善<Link to="/profile">个人资料</Link>。</p></div> : <>{error && <p className="mentor-error" role="alert">{error}</p>}{reference && <MentorWorkspace key={reference.id} reference={reference} profile={latest} />}</>}
   </div>;
 }
