@@ -80,7 +80,7 @@
         item.id === job.itemId &&
         item.active &&
         item.url === job.url &&
-        ["xhs", "wechat"].includes(item.kind) &&
+        ["zhihu", "xhs", "wechat"].includes(item.kind) &&
         markedUser() === job.userId
       );
     }

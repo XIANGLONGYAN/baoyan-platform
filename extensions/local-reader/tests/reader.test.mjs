@@ -3,7 +3,23 @@ import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { identify } from "../reader.js";
 
-test("article identity includes exact WeChat and Xiaohongshu item", () => {
+test("article identity includes exact platform, article and for answers its question", () => {
+  assert.equal(
+    identify("https://www.zhihu.com/question/12/answer/123?utm=1"),
+    "zhihu:answer:12:123",
+  );
+  assert.notEqual(
+    identify("https://www.zhihu.com/question/12/answer/123"),
+    identify("https://www.zhihu.com/question/13/answer/123"),
+  );
+  assert.equal(
+    identify("https://www.zhihu.com/question/12"),
+    "zhihu:question:12",
+  );
+  assert.equal(
+    identify("https://zhuanlan.zhihu.com/p/123"),
+    "zhihu:article:123",
+  );
   assert.equal(
     identify("https://mp.weixin.qq.com/s/Ab_123"),
     "wechat:slug:Ab_123",
@@ -22,8 +38,6 @@ test("unsupported and ambiguous links cannot open tabs", () => {
     "https://mp.weixin.qq.com/",
     "https://mp.weixin.qq.com/s?__biz=x&mid=1&idx=1&idx=2",
     "https://xhslink.com/a/short",
-    "https://www.zhihu.com/question/12/answer/123",
-    "https://zhuanlan.zhihu.com/p/123",
     "https://www.zhihu.com:9443/question/12",
     "https://www.zhihu.com.evil.test/question/12",
     "https://user@www.zhihu.com/question/12",
@@ -45,6 +59,5 @@ test("manifest limits scripting to exact platform hosts and never asks for cooki
           ["http://localhost/*", "http://127.0.0.1/*"].includes(host)),
     ),
   );
-  assert.ok(manifest.host_permissions.every((host) => !host.includes("zhihu.com")));
   assert.equal(manifest.externally_connectable, undefined);
 });
