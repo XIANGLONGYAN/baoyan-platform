@@ -150,7 +150,7 @@ navigationItems.push({
 });
 navigationItems.push(
   { path: "/research/library", title: "收藏夹", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
-    help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
+    help: "管理收藏和笔记，选择资料生成整理。" },
   { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
