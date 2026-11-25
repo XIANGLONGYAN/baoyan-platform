@@ -13,6 +13,10 @@ DOMAINS = {'wechat': ('mp.weixin.qq.com',), 'zhihu': ('www.zhihu.com', 'zhihu.co
 ANSWER = re.compile(r'/question/(\d+)/answer/(\d+)/?$')
 COLUMN = re.compile(r'/p/(\d+)/?$')
 GATED = re.compile(r'环境异常|安全验证|访问异常|扫码验证|登录后(?:继续|查看|阅读)|登录知乎|开通会员.*(?:完整|全文)|剩余内容.*会员')
+HIDDEN_STYLE = re.compile(
+    r'(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\s*(?:!important\s*)?(?:;|$)',
+    re.I,
+)
 
 
 def _target(kind, url):
@@ -23,6 +27,10 @@ def _target(kind, url):
         return ('wechat', article_key(article_url(url)))
     match = (COLUMN if parsed.netloc == 'zhuanlan.zhihu.com' else ANSWER).fullmatch(parsed.path)
     return (('column' if len(match.groups()) == 1 else 'answer'), *match.groups()) if match else None
+
+
+def _is_answer_card(tag):
+    return 'AnswerItem' in tag.get('class', ()) or tag.get('itemtype', '').endswith('/Answer')
 
 
 def _answer(soup, question_id, answer_id):
@@ -37,6 +45,8 @@ def _answer(soup, question_id, answer_id):
         except (ValueError, TypeError):
             pass
         for meta in card.select('meta[itemprop="url"], link[itemprop="url"]'):
+            if meta.find_parent(_is_answer_card) is not card:
+                continue
             url = meta.get('content') or meta.get('href') or ''
             if url:
                 target = f'https://www.zhihu.com/question/{question_id}/answer/{answer_id}'
@@ -79,6 +89,15 @@ def parse_public_article(kind, requested_url, final_url, html, content_type='tex
         return None
     if soup.title and GATED.search(soup.title.get_text(strip=True)):
         return None
+    if kind == 'zhihu':
+        for marker in soup.select('head link[rel="canonical"], head meta[property="og:url"]'):
+            url = marker.get('content') or marker.get('href')
+            if url:
+                try:
+                    if _target(kind, urljoin(final_url, url)) != wanted:
+                        return None
+                except ValueError:
+                    return None
     if kind == 'wechat':
         heading, body = soup.select_one('#activity-name'), soup.select_one('#js_content')
         if body is None or heading is None:
@@ -87,18 +106,24 @@ def parse_public_article(kind, requested_url, final_url, html, content_type='tex
         if wanted[0] == 'answer':
             card = _answer(soup, *wanted[1:])
             heading = soup.select_one('.QuestionHeader-title, h1')
-            body = card.select_one('.RichContent-inner .RichText, .RichContent-inner') if card else None
+            body = (card.select_one('.RichContent-inner .RichText') or
+                    card.select_one('.RichContent-inner')) if card else None
         else:
             card = soup.select_one('article, .Post-Main, .Post-content') or soup
             body = card.select_one('.Post-RichText')
             heading = card.select_one('h1') or soup.select_one('h1.Post-Title')
         if body is None or card.select_one('.RichContent.is-collapsed, .ContentItem-expandButton, .RichText--preview, .PaidContent, .KfeCollection-AnswerTopCard'):
             return None
-    if any(tag.has_attr('hidden') or tag.get('aria-hidden') == 'true'
+    if any(tag.has_attr('hidden') or tag.get('aria-hidden') == 'true' or
+           (kind == 'zhihu' and HIDDEN_STYLE.search(tag.get('style', '')))
            for tag in (body, *body.parents)):
         return None
     for tag in body.select('script, style, template, noscript, [hidden], [aria-hidden="true"]'):
         tag.decompose()
+    if kind == 'zhihu':
+        for tag in body.select('button, [style]'):
+            if tag.attrs is not None and (tag.name == 'button' or HIDDEN_STYLE.search(tag.get('style', ''))):
+                tag.decompose()
     title = heading.get_text(' ', strip=True) if heading else ''
     text = body.get_text('\n', strip=True)
     if not title or not text or GATED.search(text[-150:]) or re.search(r'(?:展开阅读全文|展开剩余内容|登录后查看全文)\s*$', text):

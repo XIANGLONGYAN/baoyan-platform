@@ -125,7 +125,15 @@ def run():
                     )
             else:
                 html = "<main>no article</main>"
-            if state["variant"] == "collapsed":
+            if state["variant"] == "conflicting-answer":
+                html = html.replace(
+                    'data-zop=\'{"itemId":"34"}\'>',
+                    'data-zop=\'{"itemId":"34"}\' data-answer-id="35">'
+                    '<meta itemprop="url" content="/question/12/answer/35">',
+                )
+            elif state["variant"] == "different-column":
+                html = '<head><link rel="canonical" href="/p/63"></head>' + html
+            elif state["variant"] == "collapsed":
                 html = html.replace(
                     'class="AnswerItem"', 'class="AnswerItem is-collapsed"'
                 )
@@ -279,7 +287,10 @@ def run():
                 and not data["truncated"]
             )
         print("Production ZIP bound and read the verified article on each of three synthetic sites.")
-        for url, variant in [(NOTE, "different-note"), (URL, "collapsed")]:
+        for url, variant in [
+            (NOTE, "different-note"), (URL, "collapsed"), (URL, "conflicting-answer"),
+            (COLUMN, "different-column"),
+        ]:
             state.update(url=url, variant=variant)
             start()
             assert "text" not in result("unavailable")

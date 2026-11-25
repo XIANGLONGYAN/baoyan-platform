@@ -27,6 +27,30 @@ def test_answer_bound_to_own_card_and_conflicting_metadata_rejected():
     assert parse_public_article('zhihu',ZH,ZH.replace('/202','/111'),markup) is None
 
 
+def test_zhihu_answer_prefers_rich_text_and_ignores_controls():
+    markup = ('<h1>面试</h1><div class="AnswerItem" data-answer-id="202">'
+              '<div class="RichContent-inner"><span class="RichText">{}</span>'
+              '<button>作者置顶回复</button></div></div>')
+    assert parse_public_article('zhihu', ZH, ZH, markup.format('正文')) == ('面试', '正文')
+    assert parse_public_article('zhihu', ZH, ZH, markup.format('')) is None
+    hidden = markup.format('不可见正文').replace('class="RichText"', 'class="RichText" style="display: none !important"')
+    assert parse_public_article('zhihu', ZH, ZH, hidden) is None
+
+
+def test_zhihu_column_rejects_conflicting_document_identity():
+    markup = '<head><link rel="canonical" href="/p/304"></head><article><h1>其他专栏</h1><div class="Post-RichText">错文</div></article>'
+    assert parse_public_article('zhihu', COLUMN, COLUMN, markup) is None
+    assert parse_public_article('zhihu', COLUMN, COLUMN, markup.replace('/p/304', '/p/303')) == ('其他专栏', '错文')
+
+
+def test_zhihu_nested_answer_metadata_does_not_identify_the_outer_card():
+    markup = ('<h1>问答</h1><div class="AnswerItem">'
+              '<div class="RichContent-inner">其他回答</div>'
+              '<div class="AnswerItem"><link itemprop="url" href="/question/101/answer/202">'
+              '<div class="RichContent-inner"><div class="RichText">目标正文</div></div></div></div>')
+    assert parse_public_article('zhihu', ZH, ZH, markup) == ('问答', '目标正文')
+
+
 def test_transport_encoding_and_foreign_redirect(monkeypatch):
     markup='<h1 id="activity-name">招生公告</h1><div id="js_content">请提交材料</div>'
     monkeypatch.setattr('baoyan.modules.official_notices.reader.download',
