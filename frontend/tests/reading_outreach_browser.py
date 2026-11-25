@@ -93,6 +93,8 @@ def verify_reading(browser, width, scan_png):
     posts = []
 
     def routes(method, path, query, body):
+        if path == '/profile-intake':  # the header reads it to choose where 我的资料 leads
+            return {'draft': None, 'latest': None, 'revisions': [], 'questionnaire_started': True}
         if path == '/reading/capabilities':
             return {'ready': True, 'note': '', 'max_units': 8, 'max_source_pixels': 40_000_000}
         if path == '/materials/files':
@@ -316,7 +318,8 @@ def verify_outreach(browser, width):
     page.goto(f'{SITE}/mentor-outreach?discovery={DISCOVERY}&candidate=1')
     expect(page.locator('select[name=source-discovery]')).to_have_value(DISCOVERY)
     expect(page.locator('select[name=target-candidate]')).to_have_value('1')
-    expect(page.locator('select[name=outreach-profile]')).to_have_value('2')
+    # No profile-version picker: the request below carries the latest confirmed profile (2).
+    expect(page.locator('select[name=outreach-profile]')).to_have_count(0)
     shot(page, width, 'outreach-setup')
     page.get_by_role('button', name='查找论文并准备依据').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach?job={OUT_JOB}')

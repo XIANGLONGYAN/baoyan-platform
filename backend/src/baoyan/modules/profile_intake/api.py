@@ -40,12 +40,16 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
     @router.post("/confirm", response_model=ProfileRead)
     def confirm(payload: ProfileWrite, owner: str = Depends(owner_dependency)):
         issues = profile_issues(payload.student_profile)
-        if issues:
+        if issues and not payload.allow_incomplete:
             raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "issues": [i.model_dump() for i in issues]})
         try:
-            return store.confirm(owner, payload)
+            return store.confirm(owner, payload, [i.field for i in issues])
         except RevisionConflict:
             raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"}) from None
+
+    @router.post("/original/visit", status_code=204)
+    def original_visit(owner: str = Depends(owner_dependency)):
+        store.record_visit(owner)
 
     @router.get("/original/state", response_model=OriginalStateRead)
     def original_state(owner: str = Depends(owner_dependency)):
@@ -63,11 +67,11 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
     def original_confirm(payload: OriginalConfirmWrite, owner: str = Depends(owner_dependency)):
         raw = payload.profile.get("student_profile")
         if not isinstance(raw, dict):
-            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "缺少可核对的学生画像。"})
+            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "缺少可核对的个人资料。"})
         try:
             student = confirmed_student(raw)
         except (ValueError, TypeError, ValidationError):
-            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "画像字段格式不正确，请核对成绩、年份和选项。"}) from None
+            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "个人资料格式不正确，请核对成绩、年份和选项。"}) from None
         issues = original_issues(student)
         if issues:
             raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": issues[0].message, "issues": [i.model_dump() for i in issues]})
@@ -78,13 +82,13 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
                                   request_id=payload.request_id, confirmed=True, data_processing_consent=True,
                                   original_profile=original_profile, questionnaire_state=private_state(payload.state)))
         except RevisionConflict:
-            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "画像版本已更新，请先读取最新版本。"}) from None
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "个人资料已更新，请先读取最新内容。"}) from None
 
     @router.get("/original/revisions/{revision}", response_model=OriginalRevisionRead)
     def original_revision(revision: int = Path(ge=1), owner: str = Depends(owner_dependency)):
         record = store.read(owner, revision)
         if record is None:
-            raise HTTPException(404, detail={"code": "PROFILE_NOT_FOUND", "message": "没有找到此画像版本。"})
+            raise HTTPException(404, detail={"code": "PROFILE_NOT_FOUND", "message": "没有找到这份个人资料。"})
         return OriginalRevisionRead(record=record, state=record.questionnaire_state, profile=record.original_profile)
 
     @router.post("/assist/{operation}", response_model=dict)
