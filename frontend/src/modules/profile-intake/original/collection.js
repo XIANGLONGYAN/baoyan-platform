@@ -37,7 +37,7 @@ async function submitCollection(){
   if(state.collection?.return_to==='mentor'&&state.collection_consent)state.collection_confirmation=collectionSignature();
   const p=payload();
   if(!p.completion.is_complete){state.collection_error='还有必填问题待补充，请查看上方待补充列表。';render();return;}
-  if(!p.completion.portrait_confirmed||!state.collection_consent){state.collection_error='请先核对当前画像，并同意资料处理方式。';render();return;}
+  if(!p.completion.portrait_confirmed||!state.collection_consent){state.collection_error='请先核对当前资料，并同意资料处理方式。';render();return;}
   const {exported_at,...submissionProfile}=p;
   const credentials=collectionCredentials(),signature=JSON.stringify([submissionProfile,collectionPlatform.email_ready?state.notification:null]);
   if(credentials.request_signature!==signature){credentials.request_id=crypto.randomUUID();credentials.request_signature=signature;}
@@ -51,7 +51,7 @@ async function submitCollection(){
   finally{collectionBusy=false;render();}
 }
 render=function(){collectionBaseRender();
-  const privacy=document.querySelector('.privacy p');if(privacy)privacy.textContent='草稿仅在你选择保存时保存在当前浏览器。提交后将保存问卷和你确认的画像；使用智能功能时，相关内容交由 DeepSeek 处理。你可以不上传材料，也可以保留未知信息。';
+  const privacy=document.querySelector('.privacy p');if(privacy)privacy.textContent='草稿仅在你选择保存时保存在当前浏览器。提交后将保存问卷和你确认的个人资料；使用智能功能时，相关内容交由 DeepSeek 处理。你可以不上传材料，也可以保留未知信息。';
 };
 Object.assign(labels,{entry_year:'申请入学年份',qualification:'推免资格状态',rank_basis:'排名口径'});
 fetch('/api/platform-status').then(r=>r.json()).then(data=>{collectionPlatform=data;render();}).catch(()=>{});

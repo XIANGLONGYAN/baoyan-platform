@@ -5,14 +5,15 @@ from typing import Literal
 from uuid import UUID
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 
 from . import service, packages
 from .documents import MAX_UPLOAD, MIME, export_document, filename, read_document
-from .schemas import (Capabilities, KINDS, DocumentRead, DocumentSummary, DocumentWrite, EditWrite,
+from .schemas import (Capabilities, KINDS, CurrentResumeWrite, DocumentRead, DocumentSummary, DocumentWrite, EditWrite,
                       FileRead, GenerateWrite, CopyWrite, PackageWrite, PackageRead, PdfPreview)
 from .store import Conflict, GenerationState, MaterialStore
+from .resume.api import add_routes as add_resume_routes
 
 
 def create_router(store: MaterialStore, profiles, owner_dependency):
@@ -51,14 +52,14 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
         return store.files(owner)
 
     @router.post('/files', response_model=FileRead, status_code=201)
-    async def upload(file: UploadFile = File(), owner: str = Depends(owner_dependency)):
+    async def upload(file: UploadFile = File(), current_resume: bool = Form(False), owner: str = Depends(owner_dependency)):
         try:
             data = await file.read(MAX_UPLOAD + 1)
             name = filename(file.filename)
             if len(data) > MAX_UPLOAD:
                 raise HTTPException(413, detail={'code': 'FILE_TOO_LARGE'})
             media_type, text, warning = await asyncio.to_thread(read_document, name, data)
-            return store.add_file(owner, name, media_type, data, text, warning)
+            return store.add_file(owner, name, media_type, data, text, warning, current_resume=current_resume)
         except HTTPException:
             raise
         except GenerationState as error:
@@ -67,6 +68,17 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
             raise HTTPException(422, detail={'code': 'FILE_PARSE_FAILED'}) from None
         finally:
             await file.close()
+
+    @router.get('/current-resume', response_model=FileRead | None)
+    def current_resume(owner: str = Depends(owner_dependency)):
+        return store.current_resume(owner)
+
+    @router.put('/current-resume', response_model=FileRead)
+    def mark_current_resume(payload: CurrentResumeWrite, owner: str = Depends(owner_dependency)):
+        record = store.set_current_resume(owner, payload.file_id)
+        if record is None:
+            raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+        return record
 
     @router.get('/files/{identifier}/download')
     def download_file(identifier: UUID, owner: str = Depends(owner_dependency)):
@@ -204,11 +216,12 @@ def create_router(store: MaterialStore, profiles, owner_dependency):
         try:
             content, media_type = export_document(record, format)
         except ValueError as error:
-            if str(error) == 'PDF_GLYPH_UNSUPPORTED':
-                raise HTTPException(422, detail={'code': 'PDF_GLYPH_UNSUPPORTED'}) from None
+            if str(error) == 'PDF_GLYPH_UNSUPPORTED' or str(error).startswith('RESUME_'):
+                raise HTTPException(422, detail={'code': str(error)}) from None
             raise
         output_name = filename(record.title) + f'-v{record.revision}.' + format
         return Response(content, media_type=media_type, headers={
             'Content-Disposition': "attachment; filename*=UTF-8''" + quote(output_name, safe=''), 'Cache-Control': 'no-store'})
 
+    add_resume_routes(router, store, profiles, owner_dependency)
     return router

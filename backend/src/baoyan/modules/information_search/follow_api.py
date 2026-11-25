@@ -4,7 +4,8 @@ import unicodedata
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Path
+from . import wechat_preferences as preferences
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
@@ -61,6 +62,41 @@ class Follow(BaseModel):
     evidence: list[Evidence]
 
 
+class PersonalArticle(Evidence):
+    id: int
+    label: str
+    is_read: bool
+
+
+class RatingInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    rating: preferences.Rating
+
+
+class Article(PersonalArticle):
+    target: str
+    rating: preferences.Rating | None
+
+
+class Suggestion(BaseModel):
+    target: str
+    label: str
+    title: str
+    url: str
+    reason: str
+
+
+class FollowedAccount(BaseModel):
+    id: str
+    label: str
+    target: str
+
+
+class AccountSelection(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    target: str = Field(max_length=200)
+
+
 class Account(BaseModel):
     id: str
     label: str
@@ -87,6 +123,81 @@ def create_router(store, discoveries, owner_dependency):
                          if alias in UNIVERSITY_WECHAT_IDS],
             'follows': store.list(owner),
         }
+
+    personal = preferences.PersonalStore(store.path)
+
+    @router.get('/wechat-accounts',response_model=list[FollowedAccount])
+    def accounts(owner: str = Depends(owner_dependency)):
+        with personal.database() as db:
+            return [dict(row) for row in db.execute("""SELECT id,label,target FROM follows
+                WHERE owner=? AND platform='wechat' AND target NOT LIKE 'discovery:%' ORDER BY label,id""",(owner,))]
+
+    @router.get('/wechat-articles', response_model=list[Article])
+    def articles(owner: str = Depends(owner_dependency)):
+        with personal.database() as db:
+            db.execute("""INSERT OR IGNORE INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+                SELECT f.owner,e.source_key,f.target,f.label,e.title,e.url,e.excerpt,e.found
+                FROM follows f JOIN follow_evidence e ON e.follow_id=f.id WHERE f.owner=? AND f.platform='wechat'
+                AND f.target NOT LIKE 'discovery:%' AND NOT EXISTS (SELECT 1 FROM personal_wechat_articles a
+                WHERE a.owner=f.owner AND a.target=f.target AND substr(a.url,1,instr(a.url||'?','?')-1)=substr(e.url,1,instr(e.url||'?','?')-1)
+                AND e.url LIKE 'https://mp.weixin.qq.com/s/%')""",(owner,))
+            preferences.import_read_state(db, owner)
+            return [dict(r) for r in db.execute("""SELECT a.*,r.rating FROM personal_wechat_articles a
+                LEFT JOIN personal_wechat_ratings r ON r.article=a.id WHERE owner=? ORDER BY found DESC,a.id DESC""",(owner,))]
+
+    @router.post('/wechat-articles/{identifier}/read', status_code=204)
+    def read(identifier: int, owner: str = Depends(owner_dependency)):
+        with personal.database() as db:
+            if not preferences.mark_read(db, owner, identifier):
+                raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
+
+    @router.post('/wechat-suggestions/confirm', response_model=Created)
+    def confirm_account(payload: AccountSelection, owner: str = Depends(owner_dependency)):
+        from baoyan.modules.message_sources.wechat_search import selected_ids, university_accounts
+        target = payload.target
+        with personal.database() as db:
+            row = db.execute('SELECT label FROM wechat_suggestions WHERE owner=? AND target=?',(owner,target)).fetchone()
+        if not row:
+            raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
+        if target in CAMPUS_NAMES:
+            criteria = {'account':target}
+        else:
+            publisher = target.removeprefix('biz:')
+            selected, official = selected_ids(), university_accounts()
+            if not target.startswith('biz:') or (publisher in selected) == (publisher in official):
+                raise HTTPException(409,detail={'code':'FOLLOW_TARGET_INVALID'})
+            criteria = {'publisher_id':publisher,'name':row['label'],'selected_only':publisher in selected}
+        identifier = store.add(owner,'wechat',target,row['label'],criteria)
+        if not identifier:
+            raise HTTPException(409,detail={'code':'FOLLOW_LIMIT_REACHED'})
+        return {'id':identifier}
+
+    @router.put('/wechat-articles/{identifier}/rating', status_code=204)
+    def rate(identifier: int, payload: RatingInput, tasks: BackgroundTasks, owner: str = Depends(owner_dependency)):
+        if not preferences.rate(personal, owner, identifier, payload.rating):
+            raise HTTPException(404, detail={'code':'FOLLOW_NOT_FOUND'})
+
+        tasks.add_task(preferences.refresh, personal, owner)
+
+    @router.get('/wechat-suggestions', response_model=list[Suggestion])
+    def recommend(owner: str = Depends(owner_dependency)):
+        return preferences.suggestions(personal, owner)
+
+    @router.get('/wechat-account-search', response_model=list[Suggestion])
+    def search_accounts(q: str, owner: str = Depends(owner_dependency)):
+        term = q.strip()
+        if not term:
+            return []
+        with personal.database() as db:
+            return [dict(row) for row in db.execute(
+                "SELECT target,label,url,title,reason FROM wechat_suggestions WHERE owner=? "
+                "AND (instr(lower(label),lower(?)) OR instr(lower(target),lower(?))) ORDER BY label,target LIMIT 15",
+                (owner,term,term))]
+
+    @router.delete('/wechat-suggestions', status_code=204)
+    def dismiss(target: str, owner: str = Depends(owner_dependency)):
+        with personal.database() as db:
+            db.execute('UPDATE wechat_suggestions SET dismissed=1 WHERE owner=? AND target=?', (owner,target))
 
     @router.post('/follows', response_model=Created)
     def create(payload: FollowInput, owner: str = Depends(owner_dependency)):

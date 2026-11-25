@@ -22,14 +22,17 @@ export function cancelPrivateRequests() {
   privateRequests = new AbortController();
 }
 
-export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob' } = {}): Promise<T> {
-  const { responseType, ...fetchOptions } = options;
+/** `expectedUser`: the account an operation started under. A request sent after an await names that account
+ * instead of whichever one this tab confirms now, so a session that changed meanwhile is refused, not written to. */
+export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob'; expectedUser?: string } = {}): Promise<T> {
+  const { responseType, expectedUser: pinnedUser, ...fetchOptions } = options;
   const isPrivate = !path.startsWith('/auth/');
   const sessionSignal = privateRequests.signal;
   const headers = new Headers(options.headers);
   headers.set('Accept', 'application/json');
   headers.set('X-Workspace-Client', 'web');
-  if (isPrivate && expectedUser) headers.set('X-Workspace-User', expectedUser);
+  const account = pinnedUser ?? expectedUser;
+  if (isPrivate && account) headers.set('X-Workspace-User', account);
   if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', options.body instanceof URLSearchParams ? 'application/x-www-form-urlencoded' : 'application/json');
   }

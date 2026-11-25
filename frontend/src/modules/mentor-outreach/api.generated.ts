@@ -181,6 +181,31 @@ export interface components {
             /** Source Id */
             source_id: string;
         };
+        /** Basics */
+        Basics: {
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /** Extra Lines */
+            extra_lines?: string[];
+            /**
+             * Intent
+             * @default
+             */
+            intent: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Phone
+             * @default
+             */
+            phone: string;
+        };
         /** CandidateRead */
         CandidateRead: {
             /**
@@ -289,6 +314,7 @@ export interface components {
         DocumentRead: {
             /** Body */
             body: string;
+            content?: components["schemas"]["ResumeContent"] | null;
             copy_context?: components["schemas"]["CopyContext"] | null;
             /** Created At */
             created_at: string;
@@ -336,6 +362,8 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Template */
+            template?: ("classic" | "modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -363,10 +391,46 @@ export interface components {
             reviewed: boolean;
             /** Revision */
             revision: number;
+            /** Template */
+            template?: ("classic" | "modern") | null;
             /** Title */
             title: string;
             /** Updated At */
             updated_at: string;
+        };
+        /** Entry */
+        Entry: {
+            /** Bullets */
+            bullets?: string[];
+            /**
+             * End
+             * @default
+             */
+            end: string;
+            /** Id */
+            id: string;
+            /**
+             * Meta
+             * @default
+             */
+            meta: string;
+            /** Pairs */
+            pairs?: components["schemas"]["Pair"][];
+            /**
+             * Start
+             * @default
+             */
+            start: string;
+            /**
+             * Subtitle
+             * @default
+             */
+            subtitle: string;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
         };
         /** Evidence */
         Evidence: {
@@ -589,6 +653,19 @@ export interface components {
              */
             notes: string;
         };
+        /** Pair */
+        Pair: {
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
         /** Paper */
         Paper: {
             author_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
@@ -686,6 +763,12 @@ export interface components {
             /** Updated At */
             updated_at: string;
         };
+        /** ResumeContent */
+        ResumeContent: {
+            basics?: components["schemas"]["Basics"];
+            /** Sections */
+            sections?: components["schemas"]["Section"][];
+        };
         /** RevisionContext */
         RevisionContext: {
             /** Accepted Ids */
@@ -711,6 +794,23 @@ export interface components {
             source_document_id: string;
             /** Source Revision */
             source_revision: number;
+        };
+        /** Section */
+        Section: {
+            /** Entries */
+            entries?: components["schemas"]["Entry"][];
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
         };
         /** Source */
         Source: {
