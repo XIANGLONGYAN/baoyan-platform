@@ -607,6 +607,23 @@ def test_zhihu_question_redirected_answer_and_column_have_distinct_read_rules(we
         item = response.json()
         assert item['url'] == requested and item['snapshot']['text'] == expected
 
+
+def test_zhihu_original_reader_rejects_cross_document_and_nested_card_metadata(web, monkeypatch):
+    from baoyan.modules.official_notices import reader
+
+    answer = 'https://www.zhihu.com/question/12/answer/34'
+    nested = ('<head><link rel="canonical" href="/question/12"></head><h1>问答</h1>'
+              '<div class="AnswerItem"><div class="RichContent-inner">外层错文</div>'
+              '<div class="AnswerItem"><link itemprop="url" href="/question/12/answer/34">'
+              '<div class="RichContent-inner"><span class="RichText">同一回答正文</span></div></div></div>')
+    column = 'https://zhuanlan.zhihu.com/p/62'
+    wrong_column = ('<head><link rel="canonical" href="/p/63"></head>'
+                    '<article><h1>另一篇</h1><div class="Post-RichText">错文</div></article>')
+    for url, markup, expected in [(answer, nested, '同一回答正文'), (column, wrong_column, '')]:
+        monkeypatch.setattr(reader, 'download', lambda *_: (url, 'text/html', markup.encode()))
+        result = web[0].post(BASE+'/links', headers=HEADERS, json={'url':url})
+        assert result.status_code == 200 and result.json()['snapshot']['text'] == expected
+
 def test_official_reader_truncation_survives_capture_reopen_and_summary(web, monkeypatch):
     from io import BytesIO
     from reportlab.pdfgen.canvas import Canvas
