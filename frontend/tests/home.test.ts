@@ -113,7 +113,7 @@ test("我的资料 has three tabs and resume review stays routable without a tab
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
-  assert.equal(currentFeature("/research/library")?.title, "收藏与笔记");
+  assert.equal(currentFeature("/research/library")?.title, "收藏夹");
   assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
   assert.equal(currentFeature("/research/example")?.title, "经验搜集");

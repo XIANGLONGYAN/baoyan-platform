@@ -176,9 +176,9 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
 export default function LibraryPage() {
   const [params] = useSearchParams();
   const oldSearch = !params.has('item') && !params.has('summary') &&
-    (params.has('q') || params.get('scope') === 'history' || params.has('topic') || params.has('experienceFolder'));
+    (params.get('scope') === 'history' || params.has('topic') || params.has('experienceFolder'));
   if (oldSearch) {
-    const target = new URLSearchParams({ q: params.get('q') || params.get('topic') || '', scope: 'private' });
+    const target = new URLSearchParams({ q: params.get('q') || params.get('topic') || '' });
     const folder = params.get('folder') || params.get('experienceFolder');
     if (folder && folder !== 'unfiled') target.set('folder', folder);
     return <Navigate replace to={'/research?' + target} />;

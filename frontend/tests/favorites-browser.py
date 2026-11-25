@@ -81,8 +81,8 @@ async def check(browser,width):
     await page.get_by_role('button',name='恢复收藏并保存笔记').click()
     await expect(page.get_by_role('button',name='取消收藏并保存笔记')).to_be_visible()
     assert await page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
-    await page.goto('http://localhost/research/library?q=面试&folder=f1')
-    await page.wait_for_url('**/research?q=*&scope=private&folder=f1')
+    await page.goto('http://localhost/research/library?topic=面试&folder=f1')
+    await page.wait_for_url('**/research?q=*&folder=f1')
     print(f'PASS {width}: folders, note persistence, move, create, deep link, search redirect, overflow')
     await context.close()
 async def main():
@@ -91,4 +91,3 @@ async def main():
         for width in [1440,375]: await check(browser,width)
         await browser.close()
 asyncio.run(main())
-
