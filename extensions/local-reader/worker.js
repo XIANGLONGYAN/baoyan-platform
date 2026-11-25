@@ -120,8 +120,6 @@ chrome.runtime.onConnect.addListener((port) => {
             args: [target, job.url, tab.url, identify(tab.url) === target],
           });
           if (closed) break;
-          if (result?.status === "login_required" && target.startsWith("zhihu:"))
-            return post({ status: "verification_required" });
           if (result?.status === "login_required" && !signalled) {
             signalled = true;
             deadline = Date.now() + 8 * 60 * 1000;
