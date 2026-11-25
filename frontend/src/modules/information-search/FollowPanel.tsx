@@ -119,7 +119,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
         <div className="information-actions">
           {(follow.updates_available || follow.enabled) && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
-            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.enabled ? '暂停持续更新' : '启用持续更新'}</button>}
+            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.enabled ? '暂停' : '启用'}{follow.platform === 'wechat' && '持续更新'}</button>}
           <button type="button" className="button button--secondary" disabled={remove.isPending || toggle.isPending}
             onClick={() => { if (window.confirm('移除此关注和已发现的历史链接？')) remove.mutate(follow.id); }}>移除</button>
         </div>
