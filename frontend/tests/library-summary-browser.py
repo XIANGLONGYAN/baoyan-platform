@@ -141,7 +141,7 @@ async def check(browser, status, width):
             await article.get_by_role("button", name="保存为文件夹笔记").click()
             await expect(article.get_by_text("已保存", exact=True)).to_be_visible()
             assert len(saves) == 1
-            await viewer.get_by_label("浏览文件夹").select_option("f1")
+            await viewer.get_by_role("navigation", name="收藏文件夹").get_by_role("button", name="目标学校").click()
             await expect(viewer.get_by_role("link", name="文件夹笔记 · 跨页整理")).to_be_visible()
         else:
             await expect(article.get_by_role("status")).to_contain_text(
@@ -212,35 +212,20 @@ async def check_filters(browser):
         page = await context.new_page()
         for kind in ("wechat", "zhihu", "official", "message", "xhs", "notice"):
             await page.goto(PAGE + "?scope=library")
-            await page.get_by_text("筛选来源与标签", exact=True).click()
             source = page.get_by_label("来源", exact=True)
             async with page.expect_response(lambda r: BASE + "/items" in r.url and "kind=" + kind in r.url):
                 await source.select_option(kind)
             assert parse_qs(urlsplit(page.url).query).get("kind") == [kind]
-            async with page.expect_response(lambda r: BASE + "/sources" in r.url) as response:
-                await page.get_by_role("button", name="搜索已存资料").click()
-            assert (await response.value).status == 200
-            expected = kind if kind in ("xhs", "notice") else ""
-            assert parse_qs(urlsplit(page.url).query).get("kind", [""]) == [expected]
-            await expect(source).to_have_value(expected)
-            await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
-        await page.goto(PAGE + "?scope=history&kind=wechat")
-        await expect(page.get_by_text("没有找到已存正文")).to_be_visible()
-        await expect(page).to_have_url(re.compile(r"\?scope=history$"))
-        assert all(kind in (None, "xhs", "notice") for path, kind in requests if path.endswith("/sources"))
-
+            await expect(source).to_have_value(kind)
+        assert not any(path.endswith("/sources") for path, _ in requests)
         restoring = True
-        await page.goto(PAGE + "?scope=history")
-        await expect(page.get_by_label("收藏至")).to_have_value("")
-        async with page.expect_response(lambda r: r.url.endswith(BASE + "/items") and r.request.method == "POST"):
-            await page.get_by_role("button", name="收藏到信息库").click()
         await page.goto(PAGE + "?scope=library")
         await page.locator(".library-tools").get_by_role("button", name="粘贴链接").click()
         await page.get_by_label("原文链接", exact=True).fill("https://mp.weixin.qq.com/s/synthetic")
         await expect(page.get_by_label("收藏至")).to_have_value("")
         async with page.expect_response(lambda r: r.url.endswith(BASE + "/links") and r.request.method == "POST"):
             await page.get_by_role("button", name="保存链接").click()
-        assert restored == [BASE + "/items", BASE + "/links"]
+        assert restored == [BASE + "/links"]
     finally:
         await context.close()
 
@@ -498,30 +483,6 @@ async def check_library_actions(browser, width):
             await context.route("**/*", route_request)
             page = await context.new_page()
             await page.goto(PAGE)
-            await expect(page.get_by_text("选择院校、专业或感兴趣的话题后，即可获取推荐。")).to_be_visible()
-            await page.get_by_label("目标院校").fill("厦门大学")
-            await page.get_by_role("button", name="保存偏好").click()
-            await expect(page.get_by_role("button", name="调整推荐偏好")).to_be_visible()
-            await expect(page.get_by_role("link", name="往届面试经验")).to_be_visible()
-            prefix = "/web-api/information-search/experience-"
-            assert api.get(prefix + "preferences").json()["schools"] == ["厦门大学"]
-            other = {"x-test-owner":"u2"}
-            assert api.get(prefix + "preferences", headers=other).json()["schools"] == []
-            item_id = api.post(prefix + "recommendations", json={}).json()["items"][0]["id"]
-            assert api.put(prefix + "feedback/" + item_id, headers=other, json={"preference":"less"}).status_code == 404
-            if directory := os.environ.get("BAOYAN_LIBRARY_SCREENSHOTS"):
-                await page.evaluate("window.scrollTo(0,0)")
-                await page.screenshot(path=Path(directory) / f"{width}-discover.png", full_page=True)
-            await page.get_by_role("button", name="减少这类").click()
-            await expect(page.get_by_text("暂无匹配的经验", exact=False)).to_be_visible()
-            assert api.post(prefix + "recommendations", json={}).json()["items"] == []
-            await page.get_by_role("button", name="清除本条反馈").click()
-            await expect(page.get_by_role("link", name="往届面试经验")).to_be_visible()
-            await page.get_by_label("想找哪方面的经验").fill("厦大面试经验")
-            await page.get_by_role("button", name="搜索新经验").click()
-            await expect(page.get_by_role("link", name="新找到的申请经验")).to_be_visible()
-            assert plans == ["厦大面试经验"]
-            await page.get_by_role("link", name="我的收藏", exact=True).click()
             dialog = page.get_by_role("dialog")
             create = page.get_by_role("button", name="新建文件夹")
             empty = page.locator(".information-empty").get_by_role("button", name="粘贴链接")
@@ -542,24 +503,11 @@ async def check_library_actions(browser, width):
             await screenshot("folder")
             await name.press("Enter")
             await expect(dialog).to_have_count(0)
-            await expect(page.get_by_label("浏览文件夹").locator("option:checked")).to_have_text("厦大夏令营")
+            await expect(page.get_by_role("navigation", name="收藏文件夹").get_by_role("button", name="厦大夏令营")).to_have_attribute("aria-current", "page")
             folder_url = page.url
             folder_id = parse_qs(urlsplit(folder_url).query)["folder"][0]
-            assert api.post(prefix + "recommendations", headers=other, json={"folder_id":folder_id}).status_code == 404
+            assert api.get(BASE + "/folders/" + folder_id + "/notes", headers={"x-test-owner":"u2"}).status_code == 404
 
-            async def open_folder_feed():
-                requests.clear()
-                await page.get_by_role("link", name="找更多相关经验").click()
-                panel = page.get_by_role("region", name="与文件夹相关的新经验")
-                await expect(panel).to_be_visible()
-                await expect(panel.get_by_text("正在获取推荐…")).to_have_count(0)
-                assert requests == [("experience-recommendations", {"folder_id":folder_id})]
-                return panel
-
-            panel = await open_folder_feed()
-            await expect(panel.get_by_role("link", name="往届面试经验")).to_be_visible()
-            await page.goto(folder_url)
-            await expect(page.get_by_label("浏览文件夹").locator("option:checked")).to_have_text("厦大夏令营")
             await page.route("**" + BASE + "/folders", lambda route: route.fulfill(
                 status=503, json={"detail": "temporary failure"}), times=1)
             await create.click()
@@ -580,9 +528,9 @@ async def check_library_actions(browser, width):
             await dialog.get_by_label("标题（可选）").fill("夏令营报名资料")
             await dialog.get_by_label("可取得的原文").fill("请准备个人简历和成绩单。")
             release.set()
-            folders = page.locator(".library-tools select")
-            await expect(folders.locator("option", has_text="稍后返回")).to_have_count(1)
-            await expect(folders.locator("option:checked")).to_have_text("厦大夏令营")
+            folders = page.get_by_role("navigation", name="收藏文件夹")
+            await expect(folders.get_by_role("button", name="稍后返回")).to_have_count(1)
+            await expect(folders.get_by_role("button", name="厦大夏令营")).to_have_attribute("aria-current", "page")
             await expect(address).to_have_value("https://mp.weixin.qq.com/s/library-dialog-example")
             await expect(dialog.get_by_label("标题（可选）")).to_have_value("夏令营报名资料")
             await expect(dialog.get_by_label("可取得的原文")).to_have_value("请准备个人简历和成绩单。")
@@ -592,40 +540,8 @@ async def check_library_actions(browser, width):
             await dialog.get_by_role("link", name="查看已收藏资料").click()
             await page.reload()
             await expect(page.get_by_text("请准备个人简历和成绩单。", exact=True).last).to_be_visible()
-            await page.get_by_label("浏览文件夹").select_option(label="厦大夏令营")
+            await page.get_by_role("navigation", name="收藏文件夹").get_by_role("button", name="厦大夏令营").click()
             await expect(page.get_by_role("link", name="夏令营报名资料", exact=True)).to_be_visible()
-            another = api.post(BASE + "/folders", json={"name":"另一个学院"}).json()["id"]
-            saved_url = "https://mp.weixin.qq.com/s/library-dialog-example"
-            other_url = "https://www.zhihu.com/question/3/answer/4"
-            assert api.post(BASE + "/links", json={"url":other_url, "text":"其他收藏正文", "folder_id":another}).is_success
-            duplicates = [source.model_copy(update={"platform":"wechat","title":"本文件夹面经","url":saved_url}),
-                          source.model_copy(update={"title":"另一文件夹面经","url":other_url})]
-            candidates.return_value = block([*duplicates, source])
-            panel = await open_folder_feed()
-            await expect(panel.locator("article")).to_have_count(1)
-            await expect(panel.get_by_role("link", name="往届面试经验")).to_be_visible()
-            bookmark = panel.get_by_role("button", name="收藏", exact=True)
-            await page.route("**" + BASE + "/links", lambda route: route.fulfill(
-                status=503, json={"detail": "temporary failure"}), times=1)
-            await bookmark.click()
-            await expect(panel.get_by_role("alert")).to_be_visible()
-            await expect(bookmark).to_be_enabled()
-            assert api.get(BASE + "/saved-link", params={"url":source.url}).json() is None
-            with patch("baoyan.modules.official_notices.reader.download", side_effect=WebError("FIXTURE_UNAVAILABLE")):
-                await bookmark.click()
-                await expect(panel.locator("article")).to_have_count(0)
-            assert api.get(BASE + "/saved-link", params={"url":source.url}).json()["active"]
-            assert requests == [("experience-recommendations", {"folder_id":folder_id})]
-            await page.goto(folder_url)
-            candidates.return_value = block(duplicates)
-            panel = await open_folder_feed()
-            await expect(panel.get_by_text("暂无匹配的经验", exact=False)).to_be_visible()
-            await expect(panel.locator("article")).to_have_count(0)
-            assert requests == [("experience-recommendations", {"folder_id":folder_id})]
-            await page.get_by_label("想找哪方面的经验").fill("新的面试经验问题")
-            await page.get_by_role("button", name="搜索新经验").click()
-            await expect(page.get_by_role("link", name="新找到的申请经验")).to_be_visible()
-            assert plans == ["厦大面试经验", "新的面试经验问题"]
     await context.close()
 
 
@@ -643,7 +559,7 @@ async def main():
             await check(browser, "failed", 375)
             print("Library summary outside the recent list reaches failure at 375px.")
             await check_filters(browser)
-            print("Library/history filters and both unfiled capture controls send compatible requests at 375px.")
+            print("Private library source filters and unfiled link capture send compatible requests at 375px.")
             for width in (1440, 375):
                 await check_library_actions(browser, width)
                 await check_search_bookmarks(browser, width)
