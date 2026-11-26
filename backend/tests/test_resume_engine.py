@@ -605,3 +605,25 @@ def test_cross_origin_resume_save_preflight_allows_put_only_on_this_route(web):
         assert client.options(other, headers=preflight).status_code == 403, other
     patch = client.options(f"{BASE}/documents/{record['id']}", headers={**preflight, 'Access-Control-Request-Method': 'PATCH'})
     assert patch.status_code == 204 and patch.headers['access-control-allow-methods'] == 'GET, POST, PATCH'
+
+
+def test_resume_from_profile_keeps_contact_after_a_section_save(web, monkeypatch):
+    client, *_ = web
+    body = submission(profile=experience_profile(), original_profile={'contact': {'name': '合成学生', 'phone': '', 'email': 'synthetic@example.com'}})
+    assert client.post('/web-api/profile-intake/confirm', json=body, headers=HEADERS).status_code == 200
+    page = dict(body, request_id=str(uuid4()), expected_revision=1, original_profile=None, allow_incomplete=True,
+                contact={'name': '合成学生', 'phone': '+86 138 0000', 'email': 'synthetic@example.com'})
+    assert client.post('/web-api/profile-intake/confirm', json=page, headers=HEADERS).status_code == 200
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-model-key')
+    monkeypatch.setenv('MODEL_API_BASE', 'https://api.deepseek.com/v1')
+
+    async def bullets(config, items, evidence):
+        assert not any('138' in e.text or '@' in e.text for e in evidence)
+        return BulletResult(items=[BulletItem(index=i, bullets=['完成20份深度访谈的转录与编码']) for i in range(len(items))], missing_information=[]), \
+            {'model_requests': 1, 'total_tokens': 10}, 'synthetic-model'
+
+    monkeypatch.setattr(resume_service, 'model_bullets', bullets)
+    response = client.post(BASE + '/resume/from-profile', json={'request_id': str(uuid4())}, headers=HEADERS)
+    assert response.status_code == 201, response.text
+    basics = response.json()['content']['basics']
+    assert (basics['name'], basics['phone'], basics['email']) == ('合成学生', '+86 138 0000', 'synthetic@example.com')
