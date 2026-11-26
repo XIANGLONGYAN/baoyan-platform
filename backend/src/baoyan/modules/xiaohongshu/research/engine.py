@@ -16,6 +16,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from pydantic import ValidationError
 
 from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.note_url import canonical_note_url
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings, create_model_client, run_model
 from baoyan.modules.xiaohongshu.connector.schemas import TOOLS, tool_definitions
 
@@ -171,9 +172,11 @@ class EvidenceConnector:
                 continue
             source = self.by_id.get(note_id)
             if source is None:
+                supplied = item.get("source_url")
+                opened = canonical_note_url(note_id, supplied if isinstance(supplied, str) else None)
                 source = SourceRecord(
                     note_id=note_id, title=_text(item.get("title"), 500),
-                    source_url="https://www.xiaohongshu.com/explore/" + note_id,
+                    source_url=opened or "https://www.xiaohongshu.com/explore/" + note_id,
                     fetched_at=_now(),
                 )
                 self.by_id[note_id] = source
@@ -210,6 +213,10 @@ class EvidenceConnector:
             await self.progress("reading")
             return self.reject("INVALID_TOOL_RESPONSE", "笔记详情身份或正文格式异常。")
         source.title = _text(data.get("title"), 500) or source.title
+        supplied = data.get("source_url")
+        opened = canonical_note_url(source.note_id, supplied if isinstance(supplied, str) else None)
+        if opened and "xsec_token=" in opened:
+            source.source_url = opened
         source.text = data["text"][:16_000]
         source.text_truncated = data.get("text_truncated") is True or len(data["text"]) > 16_000
         source.image_urls = []

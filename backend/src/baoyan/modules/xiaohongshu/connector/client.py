@@ -23,6 +23,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from pydantic import ValidationError
 
+from baoyan.modules.xiaohongshu.note_url import note_page_url, usable_token
 from .schemas import TOOLS, ReadNoteInput, SearchInput, tool_definitions
 from baoyan.paths import PROJECT_ROOT
 
@@ -246,7 +247,7 @@ class XiaohongshuClient:
                 self._access[ref] = NoteAccess(note_id, token)
             notes.append({"note_ref": ref, "note_id": note_id,
                           "title": self._safe_text(card.get("displayTitle", ""), 500),
-                          "source_url": "https://www.xiaohongshu.com/explore/" + note_id,
+                          "source_url": note_page_url(note_id, token if isinstance(token, str) else None),
                           "can_read_detail": ref is not None})
             if len(notes) >= args.limit:
                 break
@@ -290,10 +291,13 @@ class XiaohongshuClient:
                 url = self._media_url(entry.get("urlDefault") or entry.get("urlPre"))
                 if url:
                     images.append(url)
-        text = self._safe_text(note["desc"], 16000)
+        fresh = note.get("xsecToken")
+        page_token = usable_token(fresh, access.token)
+        secrets_in_text = tuple(item for item in (fresh, access.token) if isinstance(item, str) and item)
+        text = self._safe_text(note["desc"], 16000, extra=secrets_in_text)
         result = {"note_ref": args.note_ref, "note_id": access.note_id,
-                  "source_url": "https://www.xiaohongshu.com/explore/" + access.note_id,
-                  "title": self._safe_text(note.get("title", ""), 500), "text": text,
+                  "source_url": note_page_url(access.note_id, page_token),
+                  "title": self._safe_text(note.get("title", ""), 500, extra=secrets_in_text), "text": text,
                   "text_truncated": len(note["desc"]) > 16000,
                   "image_urls": images[:20], "images_read": False,
                   "upstream_time": note.get("time"), "comments_requested": args.include_comments}
@@ -360,10 +364,13 @@ class XiaohongshuClient:
             result["comments_scope"] = "初始响应顺序的有限评论，每帖最多10条，楼中楼计入上限；未滚动加载。"
         return result
 
-    def _safe_text(self, value: Any, limit: int) -> str:
+    def _safe_text(self, value: Any, limit: int, extra: tuple[str, ...] = ()) -> str:
         text = value if isinstance(value, str) else ""
         for access in self._access.values():
             text = text.replace(access.token, "[redacted]")
+        for secret in extra:
+            if secret:
+                text = text.replace(secret, "[redacted]")
         if self._token:
             text = text.replace(self._token, "[redacted]")
         return text[:limit]

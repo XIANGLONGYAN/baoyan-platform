@@ -4,6 +4,7 @@ import asyncio
 import re
 
 from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.note_url import canonical_note_url
 from baoyan.web_sources import WebError
 
 MAX_CANDIDATES = 8
@@ -98,8 +99,8 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
                     text = detail.get('text')
                     url = detail.get('source_url')
                     note_id = note['note_id']
-                    expected_url = 'https://www.xiaohongshu.com/explore/' + note_id
-                    if detail.get('note_id') != note_id or url != expected_url:
+                    opened = canonical_note_url(note_id, url if isinstance(url, str) else None)
+                    if detail.get('note_id') != note_id or opened is None:
                         last_error = XhsSearchUnavailable('NOTE_ID_MISMATCH', records)
                         continue
                     if not isinstance(text, str) or not text.strip():
@@ -113,7 +114,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
                         continue
                     records.append({
                         'platform': 'xiaohongshu', 'title': detail.get('title') or note.get('title') or '小红书笔记',
-                        'url': url, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
+                        'url': opened, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
                         'match_text': text[:12_000], 'read_status': 'readable',
                     })
                 if last_error and not records:

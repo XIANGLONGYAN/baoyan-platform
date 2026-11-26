@@ -86,6 +86,27 @@ async def test_xhs_verification_preserves_prior_evidence_and_stops_reads():
 
 
 @pytest.mark.asyncio
+async def test_xhs_keeps_the_note_access_query_needed_to_open_the_page():
+    token = "ABn7gPN5J4oeAIlgTdlZx3IIhXzM2qsoX_JqbPYCoYYjg="
+    url = f"https://www.xiaohongshu.com/explore/a?utm_source=copy&xsec_token={token}&xsec_source=pc_search"
+    connector = Connector([card("a", "样例大学 评价")], {
+        "opaque-a": detail("a", "样例大学组会评价。", url),
+    })
+    records = await xhs.search_xhs("owner", "样例大学 评价", connector_factory=lambda: connector)
+    assert records[0]["url"] == (
+        f"https://www.xiaohongshu.com/explore/a?xsec_token={token}&xsec_source=pc_search"
+    )
+    assert "utm_source" not in records[0]["url"]
+
+    other = "https://www.xiaohongshu.com/explore/bbbbbbbbbbbbbbbbbbbbbbbb?xsec_token=" + token
+    mismatched = Connector([card("a", "导师招生")], {"opaque-a": detail("a", "招收推免生", other)})
+    with pytest.raises(xhs.XhsSearchUnavailable) as stopped:
+        await xhs.search_xhs("owner", "导师招生", connector_factory=lambda: mismatched)
+    assert stopped.value.code == "NOTE_ID_MISMATCH"
+    assert stopped.value.records == []
+
+
+@pytest.mark.asyncio
 async def test_xhs_has_no_usable_citation_when_connector_identity_changes():
     connector = Connector([card('a', '导师招生')], {
         'opaque-a': detail('a', '招收推免生', 'https://example.org/other'),

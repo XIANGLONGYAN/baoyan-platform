@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText
 import ReactMarkdown from 'react-markdown';
 import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type TaskRequest } from './api';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { sourceChoice, useFederatedSearch, type SourceChoice } from '../information-search/UnifiedSearchPage';
 import { errorMessage } from '../../shared/http';
 import './research.css';
@@ -248,7 +249,7 @@ function ResearchForm() {
 }
 
 function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
-  const href = safeExternalUrl(source.source_url);
+  const href = xhsNoteHref(source.source_url) ?? safeExternalUrl(source.source_url);
   return <li className="xhs-source" id={`source-${index + 1}`}>
     <div className="xhs-source-heading"><span className="xhs-source-index">{index + 1}</span><div>
       <h4>{source.title || '未命名笔记'}</h4><p>{source.detail_read ? '已读取正文' : '正文未读取'}<span aria-hidden="true"> / </span>{formatDate(source.fetched_at)} 采集</p>

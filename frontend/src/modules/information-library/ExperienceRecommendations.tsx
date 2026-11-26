@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import { safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import type { components } from '../information-search/api.generated';
 import { LinkBookmark } from './Organization';
 
@@ -74,7 +75,8 @@ export default function ExperienceRecommendations({ folderId }: { folderId: stri
     {feed.data?.items.length === 0 && !feed.data.needs_preferences &&
       !feed.data.blocked_sources?.length && !feed.data.busy_sources?.length && <p>暂无匹配的经验，可以调整偏好或搜索新经验。</p>}
     {feed.data?.items.map(item => {
-      const url = safeExternalUrl(item.url);
+      const external = safeExternalUrl(item.url);
+      const url = external ? xhsNoteHref(external) ?? external : undefined;
       if (!url) return null;
       return <article className="information-summary" key={item.id}>
         <h3><a href={url} target="_blank" rel="noreferrer">{item.title}</a></h3>
