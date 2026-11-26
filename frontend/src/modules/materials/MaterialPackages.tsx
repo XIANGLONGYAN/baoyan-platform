@@ -71,7 +71,7 @@ export function MaterialPackages() {
       </div>
       <div className="material-package-picker">
         <label>加入已保存材料<select value={candidate} onChange={event => { setCandidate(event.target.value); setRevision(''); }}><option value="">请选择材料</option>{documents.data?.map(row => <option value={row.id} key={row.id}>{row.title}</option>)}</select></label>
-        <label>加入的材料版本<select value={revision} onChange={event => setRevision(event.target.value)} disabled={!candidate || history.isPending || history.isError}><option value="">最新保存版{versions[0] ? ` v${versions[0].revision}` : ''}</option>{versions.map(row => <option key={row.revision} value={row.revision}>v{row.revision} · {row.reviewed ? '本人已核对' : '待本人核对'}</option>)}</select></label>
+        <label>加入的材料版本<select value={revision} onChange={event => setRevision(event.target.value)} disabled={!candidate || history.isPending || history.isError}><option value="">最新保存版</option>{versions.map(row => <option key={row.revision} value={row.revision}>{formatDate(row.updated_at)} · {row.reviewed ? '已核对' : '待核对'}</option>)}</select></label>
         <label>包内格式<select value={format} onChange={event => setFormat(event.target.value as typeof format)}>{['pdf', 'docx', 'pptx', 'md', 'txt'].map(value => <option key={value} value={value}>{value.toUpperCase()}</option>)}</select></label>
         <button type="button" className="button button--secondary" disabled={!chosenVersion || history.isError || draft.picked.length >= 30 || draft.picked.some(row => itemKey(row.item) === itemKey({ source: 'document', id: candidate, revision: chosenVersion?.revision, format }))} onClick={() => { if (chosenVersion) add({ item: { source: 'document', id: candidate, revision: chosenVersion.revision, format }, title: chosenVersion.title, reviewed: chosenVersion.reviewed }); }}>加入材料清单</button>
       </div>
@@ -86,7 +86,7 @@ export function MaterialPackages() {
       {files.isPending && <p role="status">正在读取原文件…</p>}
       {files.isError && <p role="alert">原文件读取失败。<button type="button" className="text-button" onClick={() => files.refetch()}>重试</button></p>}
       {!draft.picked.length ? <p className="material-empty">清单为空。</p> : <ol className="material-package-items">{draft.picked.map((row, index) => <li key={itemKey(row.item)}><div className="material-package-item">
-        <div><strong>{row.title}</strong><p>{row.item.source === 'document' ? `v${row.item.revision} · ${row.item.format?.toUpperCase()} · ${row.reviewed ? '本人已核对' : '待本人核对'}` : '原文件'}</p>
+        <div><strong>{row.title}</strong><p>{row.item.source === 'document' ? `${row.item.format?.toUpperCase()} · ${row.reviewed ? '已核对' : '待核对'}` : '原文件'}</p>
           {row.item.source === 'file' && files.data && !files.data.some(file => file.id === row.item.id) && <p className="material-error">原文件已不在库中，请移除此项或重新选择。</p>}
           {row.item.source === 'document' && documents.data && !documents.data.some(doc => doc.id === row.item.id) && <p className="material-error">源材料已不在库中，请移除此项或重新选择。</p>}
         </div>
