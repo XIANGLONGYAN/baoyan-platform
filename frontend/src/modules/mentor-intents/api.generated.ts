@@ -243,8 +243,12 @@ export interface components {
         Create: {
             /** Candidate Index */
             candidate_index?: number | null;
+            /** Dataset Version */
+            dataset_version?: string | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Library Id */
+            library_id?: string | null;
             manual?: components["schemas"]["ManualTarget"] | null;
             preferences?: components["schemas"]["Preferences"];
             /**
@@ -305,6 +309,8 @@ export interface components {
             candidate_index?: number | null;
             /** Created At */
             created_at: string;
+            /** Dataset Version */
+            dataset_version?: string | null;
             /** Discovery Id */
             discovery_id?: string | null;
             /**
@@ -317,11 +323,13 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Library Id */
+            library_id?: string | null;
             /**
              * Origin
              * @enum {string}
              */
-            origin: "discovery" | "manual";
+            origin: "discovery" | "manual" | "library";
             preferences: components["schemas"]["Preferences"];
             /** Profile Facts */
             profile_facts?: components["schemas"]["Evidence"][];

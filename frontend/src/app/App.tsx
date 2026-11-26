@@ -24,14 +24,10 @@ const MessagesPage = lazy(() => import('../modules/information-library/MessagesP
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
-const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
+const OutreachPage = lazy(() => import("../modules/mentor-outreach/OutreachPage"));
+const IntentsPage = lazy(() => import("../modules/mentor-intents/FavoritesPage"));
 const MentorLibraryPage = lazy(() => import("../modules/mentor-library/LibraryPage"));
-const MentorLibraryMatching = lazy(() => import("../modules/mentor-library/MatchingPage"));
-const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
 const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
-const OutreachPage = lazy(
-  () => import("../modules/mentor-outreach/OutreachPage"),
-);
 const ReadingPage = lazy(() => import("../modules/reading/ReadingPage"));
 const NoticesPage = lazy(() => import("../modules/notices/NoticesPage"));
 const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
@@ -104,8 +100,8 @@ function Workbench() {
               <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-library" element={<MentorLibraryPage />} />
               <Route path="/mentor-library/mentors/:mentorId" element={<MentorLibraryPage />} />
-              <Route path="/mentor-library/matching" element={<MentorLibraryMatching />} />
-              <Route path="/mentor-matching" element={<MentorPage />} />
+              <Route path="/mentor-library/matching" element={<DiscoveryPage />} />
+              <Route path="/mentor-matching" element={<DiscoveryPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
               <Route path="/reading" element={<ReadingPage />} />

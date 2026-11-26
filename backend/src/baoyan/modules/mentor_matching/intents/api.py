@@ -13,7 +13,7 @@ from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, E
 from .store import Conflict
 
 
-def create_router(store, discoveries, outreach, materials, applications, owner_dependency, enqueue):
+def create_router(store, discoveries, outreach, materials, applications, owner_dependency, enqueue, library=None):
     router = APIRouter(prefix='/web-api/mentor-intents', tags=['mentor-intents'])
 
     def require(owner, identifier):
@@ -58,7 +58,20 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
             old = store.replay(owner, 'create', payload)
             if old:
                 return store.public(old)
-            if payload.discovery_id:
+            if payload.library_id:
+                from ..library.repository import LibraryError
+                if library is None:
+                    raise HTTPException(503, detail={'code': 'LIBRARY_NOT_READY'})
+                try:
+                    detail = library.detail(payload.library_id, payload.dataset_version)
+                except LibraryError as error:
+                    raise HTTPException(error.status, detail={'code': error.code}) from None
+                target = CandidateRead(name=detail['name'], school=detail['institution'], department=detail['department'],
+                    identity_evidence=[], research_evidence=[], fit_reason=detail['directions'],
+                    preparation='请核对原始资料。', profile_fact_ids=[], unknowns=detail['warnings']).model_dump(mode='json')
+                snapshot = dict(origin='library', library_id=payload.library_id, dataset_version=detail['dataset_version'],
+                    target=target, homepage='', sources=[], profile_facts=[])
+            elif payload.discovery_id:
                 job = discoveries.get(payload.discovery_id, owner)
                 if not job:
                     raise HTTPException(404, detail={'code': 'DISCOVERY_NOT_FOUND'})

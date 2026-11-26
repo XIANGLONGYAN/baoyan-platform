@@ -50,14 +50,19 @@ class Create(Input):
     request_id: UUID
     discovery_id: UUID | None = None
     candidate_index: int | None = Field(default=None, ge=0, le=5)
+    library_id: str | None = Field(default=None, min_length=1, max_length=150)
+    dataset_version: str | None = Field(default=None, min_length=1, max_length=80)
     manual: ManualTarget | None = None
     preferences: Preferences = Field(default_factory=Preferences)
 
     @model_validator(mode='after')
     def target(self):
         discovered = self.discovery_id is not None and self.candidate_index is not None
-        if (self.discovery_id is None) != (self.candidate_index is None) or discovered == (self.manual is not None):
-            raise ValueError('请选择一个查找候选或手工目标')
+        incomplete_discovery = (self.discovery_id is None) != (self.candidate_index is None)
+        incomplete_library = (self.library_id is None) != (self.dataset_version is None)
+        origins = sum([discovered, self.manual is not None, self.library_id is not None])
+        if incomplete_discovery or incomplete_library or origins != 1:
+            raise ValueError('请选择一个联网候选、库内导师或手工目标；库内导师须指定数据版本')
         return self
 
 
@@ -72,7 +77,9 @@ class Intent(Input):
     revision: int
     created_at: str
     updated_at: str
-    origin: Literal['discovery', 'manual']
+    origin: Literal['discovery', 'manual', 'library']
+    library_id: str | None = None
+    dataset_version: str | None = None
     discovery_id: UUID | None = None
     candidate_index: int | None = None
     profile_revision: int | None = None

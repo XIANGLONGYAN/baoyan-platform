@@ -8,7 +8,6 @@ import {
   Files,
   GraduationCap,
   Image,
-  Mail,
   MessagesSquare,
   Radar,
   Search,
@@ -53,41 +52,10 @@ const featureGroups = [
   {
     title: "导师推荐",
     items: [
-      {
-        path: "/mentor-library",
-        title: "导师发现与匹配",
-        description: "按姓名查阅已入库导师与来源。",
-        icon: Search,
-        help: "只在版本化知识库内查找导师。同名需核对学校与院系，缺失信息不自动补全。",
-      },
-      {
-        path: "/mentor-library/matching",
-        title: "知识库匹配比较",
-        description: "根据确认画像检索并比较导师。",
-        icon: Compass,
-        help: "使用确认画像在知识库内匹配；限制未知的候选单独列出，推荐不代表招生或录取概率。",
-      },
-      {
-        path: "/mentor-discovery",
-        title: "联网查找导师（旧工具）",
-        description: "从公开官网检索，需要联网模型配置。",
-        icon: Search,
-        help: "选择确认过的研究画像，设置学校和研究方向，再查看有官网依据的导师候选。",
-      },
-      {
-        path: "/mentor-matching",
-        title: "两样本匹配（旧工具）",
-        description: "仅覆盖南京大学两位导师的历史样本。",
-        icon: Compass,
-        help: "用已确认的画像查看契合点与准备差距。每条建议都需要结合原始依据核对。",
-      },
-      {
-        path: "/mentor-outreach",
-        title: "导师联系准备",
-        description: "读论文依据，准备有针对性的邮件。",
-        icon: Mail,
-        help: "从导师候选进入，核对公开论文和本人经历，再生成并编辑联系草稿。联系状态由你记录。",
-      },
+      {path: "/mentor-library", title: "发现导师", description: "在数据库内查找导师及来源。", icon: Search, help: "输入姓名、学校或院系，核对同名导师身份。"},
+      {path: "/mentor-library/matching", title: "匹配比较", description: "按用户画像联网推荐导师。", icon: Compass, help: "选择已确认画像，由大模型搜索并读取官网，输出推荐名单与契合依据。"},
+      {path: "/mentor-intents", title: "意向导师", description: "查看收藏，随时取消收藏。", icon: Compass, help: "收藏来自数据库和联网推荐的导师。"},
+      {path: "/mentor-outreach", title: "联系准备", description: "核对论文，准备联系草稿。", icon: MessagesSquare, help: "从推荐导师进入，结合官网论文和本人经历准备联系内容。"},
     ],
   },
   {
@@ -158,10 +126,7 @@ const videoFeature = {
 };
 navigationItems.push(videoFeature);
 // Route metadata only; the shared sidebar and home remain owned by the coordinator.
-navigationItems.push({
-  path: "/mentor-intents", title: "意向导师", description: "保存私人选择与研究依据。", icon: Compass,
-  help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
-});
+
 navigationItems.push(
   { path: "/research/library", title: "收藏与笔记", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
     help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
@@ -169,7 +134,7 @@ navigationItems.push(
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
 export const featureSections = [
-  [{ path: "/mentor-library", title: "发现导师" }, { path: "/mentor-library/matching", title: "画像匹配比较" }, { path: "/mentor-intents", title: "意向导师" }, { path: "/mentor-discovery", title: "联网查找（旧工具）" }, { path: "/mentor-matching", title: "两样本匹配（旧工具）" }],
+  [{ path: "/mentor-library", title: "发现导师" }, { path: "/mentor-library/matching", title: "匹配比较" }, { path: "/mentor-intents", title: "意向导师" }, { path: "/mentor-outreach", title: "联系准备" }],
   [
     { path: "/profile", title: "基本资料" },
     { path: "/application-profile", title: "经历与研究兴趣" },
@@ -201,6 +166,8 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/mentor-matching",
           "/mentor-discovery",
           "/mentor-library/matching",
+          "/mentor-intents",
+          "/mentor-outreach",
           "/notices",
           "/reading",
           "/calendar",
@@ -216,6 +183,7 @@ export function sectionFor(pathname: string) {
   );
 }
 export function navigationPath(pathname: string) {
+  if (pathname === '/mentor-matching' || pathname === '/mentor-discovery') return '/mentor-library';
   return sectionFor(pathname)?.[0].path || pathname;
 }
 export const currentFeature = (pathname: string) =>

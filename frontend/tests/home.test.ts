@@ -76,7 +76,7 @@ test("nearest future event is selected, with overdue fallback", () => {
   );
 });
 test("sidebar entries retain merged sections and include the database library", () => {
-  assert.equal(navigationGroups.flatMap((group) => group.items).length, 8);
+  assert.equal(navigationGroups.flatMap((group) => group.items).length, 7);
   for (const [child, parent] of [
     ["/application-profile", "/profile"],
     ["/resume-review", "/materials"],
@@ -93,11 +93,13 @@ test("sidebar entries retain merged sections and include the database library", 
   }
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
-  assert.equal(currentFeature("/mentor-library/matching")?.title, "知识库匹配比较");
+  assert.equal(currentFeature("/mentor-library/matching")?.title, "匹配比较");
   assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
   const mentorEntry = navigationGroups.find(group => group.title === "导师推荐")!.items[0];
   assert.equal(mentorEntry.path, "/mentor-library");
-  assert.equal(currentFeature("/mentor-discovery")?.title, "联网查找导师（旧工具）");
+  assert.equal(currentFeature("/mentor-discovery"), undefined);
+  assert.equal(currentFeature("/mentor-outreach")?.title, "联系准备");
+  assert.equal(navigationPath("/mentor-outreach"), "/mentor-library");
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {

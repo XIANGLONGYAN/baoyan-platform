@@ -435,7 +435,7 @@ def create_web_app(
     app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
     app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
-    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
+    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue, library=MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
     app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))

@@ -90,6 +90,8 @@ class IntentStore:
     def create(self, owner, payload, snapshot):
         fingerprint = self.fingerprint('create', payload)
         source_key = f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}"
+        if payload.library_id:
+            source_key = f'library:{payload.library_id}'
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             old = self._replay(db, owner, payload.request_id, fingerprint)
