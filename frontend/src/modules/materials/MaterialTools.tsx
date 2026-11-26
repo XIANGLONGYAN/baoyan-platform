@@ -4,6 +4,10 @@ import { Link } from 'react-router';
 import { useAuth } from '../accounts/AuthProvider';
 import * as api from './api';
 import { diagnoseText } from './library';
+import { formatDate } from '../../shared/format';
+
+// Saved versions are named by when they were saved, never by a number.
+const savedLabel = (row: api.MaterialSummary | api.Material, index: number) => `${index === 0 ? '最新 · ' : ''}${formatDate(row.updated_at)} · ${row.title}`;
 
 export const copyPurposes: Record<api.CopyInput['purpose'] & string, string> = {
   target: '定向材料', short: '短版', long: '长版', translation: '翻译版', general: '通用副本',
@@ -33,7 +37,7 @@ export function CopyMaterial({ record, versions, canLeave, onCopied }: {
   }, retry: false, onSuccess: result => { pending.current = null; onCopied(result); } });
   return <div className="material-copy">
     <div className="material-fields">
-      <label>副本来源版本<select value={revision} disabled={copy.isPending} onChange={event => setRevision(Number(event.target.value))}>{(versions.length ? versions : [record]).map(row => <option key={row.revision} value={row.revision}>v{row.revision} · {row.title}</option>)}</select></label>
+      <label>副本来源<select value={revision} disabled={copy.isPending} onChange={event => setRevision(Number(event.target.value))}>{(versions.length ? versions : [record]).map((row, index) => <option key={row.revision} value={row.revision}>{savedLabel(row, index)}</option>)}</select></label>
       <label>副本用途<select value={purpose} disabled={copy.isPending} onChange={event => setPurpose(event.target.value as api.CopyInput['purpose'])}>{Object.entries(copyPurposes).map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label>
     </div>
     <label>副本标题<input value={title} maxLength={200} disabled={copy.isPending} onChange={event => setTitle(event.target.value)} /></label>
@@ -56,8 +60,8 @@ export function SavedPdfPreview({ record, versions }: { record: api.Material; ve
   const preview = useQuery({ queryKey: ['materials', user?.id, 'pdf-preview', record.id, revision, page],
     queryFn: () => api.pdfPreview(record.id, revision, page), enabled: active, retry: false });
   return <details className="material-details" onToggle={event => setActive(event.currentTarget.open)}><summary>PDF 版式预览</summary>
-    <label>PDF预览版本<select value={revision} onChange={event => { setRevision(Number(event.target.value)); setPage(1); }}>{(versions.length ? versions : [record]).map(row => <option value={row.revision} key={row.revision}>v{row.revision} · {row.title}</option>)}</select></label>
+    <label>预览的版本<select value={revision} onChange={event => { setRevision(Number(event.target.value)); setPage(1); }}>{(versions.length ? versions : [record]).map((row, index) => <option value={row.revision} key={row.revision}>{savedLabel(row, index)}</option>)}</select></label>
     <div className="material-actions"><button type="button" className="button button--secondary" disabled={page <= 1 || preview.isFetching} onClick={() => setPage(value => value - 1)}>上一页</button><span role="status">第{page}页{preview.data ? ` / 共${preview.data.page_count}页` : ''}</span><button type="button" className="button button--secondary" disabled={!preview.data || page >= preview.data.page_count || preview.isFetching} onClick={() => setPage(value => value + 1)}>下一页</button></div>
-    {preview.isPending ? <p role="status">正在生成PDF页图…</p> : preview.isError ? <p className="material-error" role="alert">{api.materialError(preview.error)}<button type="button" className="text-button" onClick={() => preview.refetch()}>重新预览</button></p> : preview.data && <img className="material-pdf-page" src={preview.data.image} alt={`${record.title} v${revision} 的PDF第${page}页`} />}
+    {preview.isPending ? <p role="status">正在生成PDF页图…</p> : preview.isError ? <p className="material-error" role="alert">{api.materialError(preview.error)}<button type="button" className="text-button" onClick={() => preview.refetch()}>重新预览</button></p> : preview.data && <img className="material-pdf-page" src={preview.data.image} alt={`${record.title} 的PDF第${page}页`} />}
   </details>;
 }
