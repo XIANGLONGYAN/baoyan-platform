@@ -16,6 +16,15 @@ class LibraryError(ValueError):
         super().__init__(code)
 
 
+def visible_review(data):
+    """Body access is opt-in per record; metadata remains available."""
+    result = dict(data)
+    if data.get('display_permission') != 'authenticated_display':
+        for field in ('text', 'body', 'content', 'review_text'):
+            result.pop(field, None)
+    return result
+
+
 class Library:
     def __init__(self, root: Path):
         self.root = Path(root)
@@ -116,7 +125,8 @@ class Library:
     def records(self, mentor_id, version, kind):
         self.row(mentor_id, version)
         rows = self.query(version, 'SELECT * FROM records WHERE mentor_id=:id AND kind=:kind ORDER BY id', {'id': mentor_id, 'kind': kind})
-        return [{'id': r['id'], 'kind': r['kind'], 'mentor_id': r['mentor_id'], 'data': json.loads(r['body'])} for r in rows]
+        return [{'id': r['id'], 'kind': r['kind'], 'mentor_id': r['mentor_id'],
+                 'data': visible_review(json.loads(r['body'])) if kind == 'reviews' else json.loads(r['body'])} for r in rows]
 
     def detail(self, mentor_id, version=None):
         version = self.version(version)

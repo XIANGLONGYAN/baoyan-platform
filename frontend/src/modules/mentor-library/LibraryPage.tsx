@@ -25,9 +25,9 @@ function Detail({ id, version }: { id: string; version: string }) {
     {item.warnings.map(w => <p className="ml-notice" key={w}>{w}</p>)}
     <section className="ml-card"><h2>导师档案</h2><dl className="ml-fields">{Object.entries(labels).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{key === 'admissions_status' && item.profile[key] === 'not_checked' ? '尚未核验' : <Value value={item.profile[key]} />}</dd></div>)}</dl>
       <details><summary>查看完整入库字段</summary><Value value={item.profile} /></details></section>
-    <section className="ml-card"><h2>评价与出处</h2><p>{item.review_count ? `有 ${item.review_count} 条评价索引。索引不等于评价正文，匿名评价不是已核实事实。` : '未找到对应导师评价信息。当前页面不自动联网补查。'}</p>
+    <section className="ml-card"><h2>评价与出处</h2><p>{item.review_count ? `有 ${item.review_count} 条评价记录；部分仅有索引。匿名评价是来源陈述，不是已核实事实。` : '未找到对应导师评价信息。当前页面不自动联网补查。'}</p>
       {!!item.review_count && <button type="button" className="button button--secondary" onClick={() => setShowReviews(!showReviews)}>{showReviews ? '收起评价出处' : '查看评价出处'}</button>}
-      {showReviews && (review.isPending ? <p role="status">正在读取…</p> : review.isError ? <p role="alert">{api.message(review.error)}</p> : review.data?.pages.flatMap(page => page.items).map(r => <article key={r.id}><h3>评价索引 {r.id}</h3><Value value={r.data} /></article>))}
+      {showReviews && (review.isPending ? <p role="status">正在读取…</p> : review.isError ? <p role="alert">{api.message(review.error)}</p> : review.data?.pages.flatMap(page => page.items).map(r => <article key={r.id}><h3>评价记录</h3>{typeof r.data.text === 'string' && <><p className="ml-muted">匿名来源陈述 · {typeof r.data.review_date === 'string' ? r.data.review_date : '时间未知'}</p>{typeof r.data.privacy_notice === 'string' && <p className="ml-notice">{r.data.privacy_notice}</p>}<p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{r.data.text}</p></>}<details><summary>查看出处与索引</summary><Value value={Object.fromEntries(Object.entries(r.data).filter(([key]) => key !== 'text'))} /></details></article>))}
       {showReviews && review.hasNextPage && <button disabled={review.isFetchingNextPage} onClick={() => void review.fetchNextPage()}>加载更多评价出处</button>}
       {item.sources.map(source => <details key={source.id}><summary>来源记录 {source.id}</summary><Value value={source.data} /></details>)}</section></>;
 }

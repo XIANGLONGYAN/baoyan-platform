@@ -114,10 +114,11 @@ def create_router(library: Library, owner_dependency, user_dependency, profiles=
                 page_size: int = Query(20, ge=1, le=100), owner=Depends(owner_dependency)):
         version = run(library.version, dataset_version)
         rows = run(library.records, mentor_id, version, 'reviews')
-        # Delivery contains index metadata rather than review prose. Do not expose sentiment as a rating.
+        # Repository filters body permission before pagination. Derived sentiment is never a rating.
         allowed = {'source', 'source_url', 'source_school', 'source_department', 'source_review_id',
                    'source_teacher_id', 'source_status', 'identity_match_method', 'source_locator',
-                   'source_locations', 'available_review_fields'}
+                   'source_locations', 'available_review_fields', 'text', 'review_date', 'statement_type',
+                   'privacy_flags', 'privacy_notice', 'same_text_other_identities'}
         def sanitize(value):
             if isinstance(value, dict):
                 return {k: sanitize(v) for k, v in value.items() if not k.startswith('derived_sentiment')}
