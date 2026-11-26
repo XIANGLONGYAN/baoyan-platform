@@ -3,7 +3,6 @@ import {
   ClipboardList,
   CalendarDays,
   Compass,
-  FileCheck2,
   FileSearch,
   Files,
   GraduationCap,
@@ -40,13 +39,6 @@ const featureGroups = [
         description: "保存文件，起草、编辑和导出材料。",
         icon: Files,
         help: "上传原文件或新建材料。智能起草会使用你的个人资料，核对后再保存和导出。",
-      },
-      {
-        path: "/resume-review",
-        title: "简历修改",
-        description: "逐条看建议，自主选择每一处修改。",
-        icon: FileCheck2,
-        help: "导入简历并写明目标，再逐条选用、拒绝或手动修改建议。保存前可以检查差异。",
       },
     ],
   },
@@ -194,7 +186,6 @@ export const navigationGroups = featureGroups.map((group) => ({
       (item) =>
         ![
           "/application-profile",
-          "/resume-review",
           "/mentor-matching",
           "/mentor-discovery",
           "/mentor-library/matching",

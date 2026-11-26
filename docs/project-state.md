@@ -3,6 +3,7 @@
 ## 2026-11-26 评价扩展提交与PR基线
 
 - PR #63同步main后，本分支继续同步0db93bbbe，保留双方状态记录并消除文档冲突。55项评价/导师/主页测试及前端API/类型/14项测试/构建再次通过；目标仍为feat/mentor-library，CI已获目标分支触发配置，完整Linux回归待运行结果。
+- main处理期间继续合入#117，PR #63再次同步至81095c50b；本分支随后合并该基线，保留新的申请材料能力、简历变更测试和评价导入增量。GitHub已确认#63 mergeable=true，最终head的CI仍在运行。
 
 - 已推送feat/mentor-review-import并创建[PR #116](https://github.com/XIANGLONGYAN/baoyan-platform/pull/116)，目标feat/mentor-library；功能修复提交62483a7e5，相对目标分支完整30文件差异已复查且无真实SQLite/附件/凭据。Windows补充全库测试中断后，单独复现账号POSIX0600断言和symlink WinError1314平台限制；PR说明如实披露，不标完整后端通过。未合并或部署。
 
@@ -93,6 +94,8 @@
 - 首批100条待审正文候选涉及41个稳定导师ID；正式关联、新档案、追加正文均0，线上和原交付包不变。最终解析结果及重放核验以本工作树私有`var/review-import-stage-final`和专项报告为准；不把暂存重放冒充数据库入库幂等验收。
 - 4项合成行为测试通过：重放一致、物理行/HTML纯文本/多出处、审核门禁及篡改拒绝、跨身份冲突、同校同名及公式隔离、原文Unicode分行符读回。没有修改运行接口或前端，不声称生产展示和权限已验收。操作与后续边界见[暂存说明](mentor-review-workbook-staging.md)及[批次报告](reports/mentor-review-staging-2026-11-24.md)。
 ## 2026-11-26 PR #63 同步最新main
+
+- 首次同步后main在处理期间合入#117至95eece5b5，故再次合并，新增package.json冲突将auth-return和resume-changes两组测试并存；主线材料编辑器、API生成入口与旧简历页处理均保留。第二次合并后108项导师/资料契约/简历引擎专项通过，前端API/类型/19项测试/构建、Node3项、导师桌面/375px四场景与主线材料编辑器1440/390px两场景通过。完整LinuxCI需按最终head重新运行，不沿用首次同步的CI结果。
 
 - 拉取远端后，以PR #63 head94769098f与main5db9b51c8在干净集成工作树合并。解决deploy.yml、project-state.md、home.test.ts三处冲突，保留导师库分页检查、主线知乎/资料页浏览器检查、个人资料三页签和导师库导航。相对main完整47文件差异复核，原导师工作树未跟踪验收文件保留。
 - 主线资料契约测试在Windows默认编码下出现两项假失败；mentor_contract.py对子进程显式UTF-8，两个中文跨学科/硬条件校验测试复验通过。相关后端初轮103通过，另1项因Windows缺symlink权限WinError1314失败；不报完整后端通过。前端API/类型/14项测试/构建通过；导师Chrome1440/375px四场景通过；主线资料措辞Chrome1440/390px两账号新旧资料场景通过，后者将断言超时从5秒调整为20秒运行以等待本机懒加载，不修改应用行为。

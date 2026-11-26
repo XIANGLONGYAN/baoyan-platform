@@ -93,7 +93,7 @@ test("sidebar entries retain merged sections and include the database library", 
     assert.equal(navigationPath(child), parent);
   }
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
-  assert.equal(currentFeature("/resume-review")?.title, "简历修改");
+  assert.equal(currentFeature("/resume-review"), undefined);
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
   assert.equal(currentFeature("/mentor-library/matching")?.title, "知识库匹配比较");
   assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
@@ -102,7 +102,7 @@ test("sidebar entries retain merged sections and include the database library", 
   assert.equal(currentFeature("/mentor-discovery")?.title, "联网查找导师（旧工具）");
 });
 
-test("我的资料 has three tabs and resume review stays routable without a tab", () => {
+test("我的资料 has three tabs and the old resume review has no tab", () => {
   const mine = areas.find((area) => area.title === "我的资料");
   assert.deepEqual(mine?.tabs, [
     { path: "/application-profile", title: "入门问卷" },
