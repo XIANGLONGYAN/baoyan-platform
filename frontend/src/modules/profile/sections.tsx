@@ -3,8 +3,16 @@ import { Checks, Choice, Chips, Line, Lines, Repeat, Tags, Text } from './contro
 import { disciplineGroups, disciplines } from './disciplines';
 import { figures, list, num, obj, options, primaryOf, put, rows, scaleMaximum, sec, str, timeline, type Profile, type Section } from './model';
 
+/** Questionnaire contact box, kept next to the profile; never part of the model-facing profile. */
+export type Contact = { name: string; phone: string; email: string };
+export const contactOf = (record: { original_profile?: { [key: string]: unknown } | null } | null | undefined): Contact => {
+  const c = obj(record?.original_profile?.contact);
+  return { name: str(c.name), phone: str(c.phone), email: str(c.email) };
+};
+const phoneShape = /^[0-9+\- ]*$/, emailShape = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
 export type Editing = {
-  save: (apply: (profile: Profile) => void, displayName?: string) => void;
+  save: (apply: (profile: Profile) => void, displayName?: string, contact?: Contact) => void;
   fail: (message: string) => void;
   cancel: () => void;
   /** Marks the open form as changed, so leaving the page asks first. */
@@ -42,11 +50,14 @@ const toNumber = (value: string) => value.trim() === '' ? null : Number(value);
 
 /* ---------- 基本情况 ---------- */
 
-export function BasicView({ profile, name }: { profile: Profile; name: string }) {
+export function BasicView({ profile, name, contact }: { profile: Profile; name: string; contact: Contact }) {
   const b = sec(profile, 'background'), a = sec(profile, 'application'), s = sec(profile, 'supplement');
   const mentors = rows(a.mentors);
   return <dl className="pb-kv">
     <div><dt>称呼</dt><dd>{name}</dd></div>
+    {contact.name && <div><dt>姓名</dt><dd>{contact.name}</dd></div>}
+    {contact.phone && <div><dt>手机</dt><dd>{contact.phone}</dd></div>}
+    {contact.email && <div><dt>邮箱</dt><dd>{contact.email}</dd></div>}
     {str(b.qualification) && <div><dt>推免资格</dt><dd>{str(b.qualification)}</dd></div>}
     {(str(b.school) || str(b.major)) && <div className="wide"><dt>本科</dt><dd>{join([str(b.school), str(b.major)], ' · ')}</dd></div>}
     {str(b.minor) && <div><dt>辅修</dt><dd>{str(b.minor)}</dd></div>}
@@ -59,26 +70,31 @@ export function BasicView({ profile, name }: { profile: Profile; name: string })
   </dl>;
 }
 
-export function BasicEditor({ profile, name, fallback, ctx }: { profile: Profile; name: string; fallback: { school: string; major: string }; ctx: Editing }) {
+export function BasicEditor({ profile, name, contact, fallback, ctx }: { profile: Profile; name: string; contact: Contact; fallback: { school: string; major: string }; ctx: Editing }) {
   const b = sec(profile, 'background'), a = sec(profile, 'application'), s = sec(profile, 'supplement');
   const supplementKey = str(s.text) ? 'text' : 'notes';
   const [draft, setDraft] = useState({
-    name, school: str(b.school) || fallback.school, major: str(b.major) || fallback.major, entryYear: numberText(b.entry_year),
+    name, fullName: contact.name, phone: contact.phone, email: contact.email, school: str(b.school) || fallback.school, major: str(b.major) || fallback.major, entryYear: numberText(b.entry_year),
     qualification: str(b.qualification), minor: str(b.minor), progress: list(a.progress), notes: str(a.notes), supplement: str(s[supplementKey]),
   });
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
   const submit = () => {
     if (!draft.name.trim()) return ctx.fail('请填写称呼。');
+    if (!phoneShape.test(draft.phone.trim())) return ctx.fail('手机只能包含数字、+、- 和空格。');
+    if (draft.email.trim() && !emailShape.test(draft.email.trim())) return ctx.fail('邮箱格式不正确。');
     ctx.save(p => {
       const bg = { ...sec(p, 'background') }, ap = { ...sec(p, 'application') }, su = { ...sec(p, 'supplement') };
       put(bg, 'school', draft.school.trim()); put(bg, 'major', draft.major.trim()); put(bg, 'entry_year', toNumber(draft.entryYear));
       put(bg, 'qualification', draft.qualification); put(bg, 'minor', draft.minor.trim());
       put(ap, 'progress', draft.progress); put(ap, 'notes', draft.notes.trim()); put(su, supplementKey, draft.supplement.trim());
       Object.assign(p, { background: bg, application: ap, supplement: su });
-    }, draft.name.trim());
+    }, draft.name.trim(), { name: draft.fullName.trim(), phone: draft.phone.trim(), email: draft.email.trim() });
   };
   return <EditForm ctx={ctx} onSubmit={submit}>
     <Text label="称呼" value={draft.name} onChange={set('name')} maxLength={80} required />
+    <Text label="姓名（可选）" value={draft.fullName} onChange={set('fullName')} maxLength={40} />
+    <Text label="手机（可选）" inputMode="tel" value={draft.phone} onChange={set('phone')} maxLength={40} />
+    <Text label="邮箱（可选）" inputMode="email" value={draft.email} onChange={set('email')} maxLength={120} />
     <Choice label="推免资格" value={draft.qualification} options={options.qualification} onChange={set('qualification')} />
     <Text label="本科院校" value={draft.school} onChange={set('school')} />
     <Text label="本科专业" value={draft.major} onChange={set('major')} />

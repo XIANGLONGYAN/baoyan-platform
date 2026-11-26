@@ -10,7 +10,10 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
+from pydantic import ValidationError
+
 from .context import SECTIONS
+from .original import confirmed_student, original_issues
 from .schemas import DraftRead, DraftWrite, Evidence, ProfileRead, ProfileStatus, ProfileWrite, RevisionSummary, StudentProfile
 
 
@@ -46,6 +49,44 @@ def record_profile(p: StudentProfile, submission_id: str, revision: int, missing
                        profile_hash=hashlib.sha256(canonical(data).encode()).hexdigest(),
                        created_at=datetime.now(timezone.utc).isoformat(), student_profile=p,
                        evidence=[Evidence(path=f"student_profile.{key}") for key in data], gaps=gaps)
+
+
+CONTACT_FIELDS = ("name", "phone", "email")
+MARKER = "questionnaire_contact"
+
+
+def questionnaire_base(records: list[ProfileRead]) -> tuple[dict, dict]:
+    """What the questionnaire itself produced at its latest save: the raw student_profile and contact of the
+    newest revision that carries questionnaire_state. Later profile-page saves and merged saves never change it."""
+    source = next((r for r in records if r.questionnaire_state is not None), None)
+    original = source.original_profile if source and isinstance(source.original_profile, dict) else {}
+    raw = original.get("student_profile")
+    try:
+        base = confirmed_student(raw).model_dump(mode="json") if isinstance(raw, dict) else {}
+    except (ValueError, TypeError, ValidationError):
+        base = {}
+    contact = original.get(MARKER, original.get("contact"))
+    return base, contact if isinstance(contact, dict) else {}
+
+
+def merge_questionnaire_save(records: list[ProfileRead], mine: StudentProfile, original: dict | None) -> tuple[StudentProfile, dict | None]:
+    """Three-way merge per top-level key: a key the questionnaire left as it was at its last save keeps the
+    latest revision's value; any other key takes the questionnaire's answer."""
+    base, base_contact = questionnaire_base(records)
+    latest = records[0]
+    empty = StudentProfile().model_dump(mode="json")
+    mine_data, theirs = mine.model_dump(mode="json"), latest.student_profile.model_dump(mode="json")
+    merged = {key: theirs[key] if mine_data[key] == base.get(key, empty[key]) else mine_data[key] for key in mine_data}
+    original = dict(original or {})
+    mine_contact = original.get("contact") if isinstance(original.get("contact"), dict) else {}
+    theirs_contact = (latest.original_profile or {}).get("contact")
+    theirs_contact = theirs_contact if isinstance(theirs_contact, dict) else {}
+    contact = {k: theirs_contact.get(k, "") if mine_contact.get(k, "") == base_contact.get(k, "") else mine_contact.get(k, "")
+               for k in CONTACT_FIELDS}
+    if mine_contact or theirs_contact or base_contact:
+        original[MARKER] = {k: mine_contact.get(k, "") for k in CONTACT_FIELDS}
+        original["contact"] = contact
+    return StudentProfile.model_validate(merged), original
 
 
 class ProfileStore:
@@ -141,9 +182,10 @@ class ProfileStore:
                       (owner, result.revision, result.updated_at, canonical(payload.student_profile.model_dump(mode="json"))))
         return result
 
-    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = ()) -> ProfileRead:
-        # Keep fingerprints of requests stored before allow_incomplete existed unchanged.
-        body = payload.model_dump(mode="json", exclude=None if payload.allow_incomplete else {"allow_incomplete"})
+    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False) -> ProfileRead:
+        # Keep fingerprints of requests stored before allow_incomplete and contact existed unchanged.
+        body = payload.model_dump(mode="json", exclude={k for k, keep in (("allow_incomplete", payload.allow_incomplete),
+                                                                         ("contact", payload.contact is not None)) if not keep})
         fingerprint = hashlib.sha256(canonical(body).encode()).hexdigest()
         with self.connection() as c:
             c.execute("BEGIN IMMEDIATE")
@@ -152,12 +194,23 @@ class ProfileStore:
                 if previous["request_hash"] != fingerprint:
                     raise RevisionConflict()
                 return ProfileRead.model_validate_json(previous["body"])
-            last = c.execute("SELECT revision, submission_id FROM profiles WHERE owner=? ORDER BY revision DESC LIMIT 1", (owner,)).fetchone()
+            rows = c.execute("SELECT revision, submission_id, body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
+            last = rows[0] if rows else None
             revision = last["revision"] if last else 0
             if revision != payload.expected_revision:
                 raise RevisionConflict()
-            result = record_profile(payload.student_profile, last["submission_id"] if last else str(uuid4()), revision + 1, missing)
-            result.original_profile = payload.original_profile
+            student, original = payload.student_profile, payload.original_profile
+            if merge_questionnaire and last:
+                records = [ProfileRead.model_validate_json(r["body"]) for r in rows]
+                student, original = merge_questionnaire_save(records, student, original)
+                missing = [i.field for i in original_issues(student)]
+            elif original is None and last:
+                # A profile-page save keeps what it does not edit; the questionnaire answers stay with their own revision.
+                original = ProfileRead.model_validate_json(last["body"]).original_profile
+            if payload.contact is not None:
+                original = {**(original or {}), "contact": payload.contact.model_dump()}
+            result = record_profile(student, last["submission_id"] if last else str(uuid4()), revision + 1, missing)
+            result.original_profile = original
             result.questionnaire_state = payload.questionnaire_state
             c.execute("INSERT INTO profiles VALUES(?,?,?,?,?,?)", (owner, result.profile_revision, str(result.submission_id),
                        str(payload.request_id), fingerprint, result.model_dump_json()))
