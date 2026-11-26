@@ -501,3 +501,129 @@ def test_extract_from_uploaded_file_returns_unsaved_content(web, monkeypatch):
 
 async def _result(value):
     return value, {'model_requests': 1}, 'synthetic-model'
+
+
+def test_number_check_keeps_decimals_whole_and_dates_in_any_format():
+    numbers, checked = resume_service.numbers, resume_service.checked
+    assert not numbers('雅思 6.6') <= numbers('雅思 6.5') and not numbers('雅思 6') <= numbers('雅思 6.5')
+    assert numbers('IELTS 6.50') <= numbers('雅思 6.5')
+    for written in ('2023.09', '2023-09', '2023/9', '2023年9月', '2023'):
+        assert numbers(written) <= numbers('2023年9月入学'), written
+    assert not numbers('2023.10') <= numbers('2023年9月') and not numbers('完成2份') <= numbers('完成20份')
+    assert numbers('1200 次') <= numbers('阅读 1,200 次') and numbers('GPA 3.85 / 4') <= numbers('GPA 3.85/4.0')
+    facts = {'本人贡献': '雅思 6.5，完成20份访谈'}
+    assert checked(['雅思 6.5，完成20份访谈'], facts, []) == ['雅思 6.5，完成20份访谈']
+    assert checked(['雅思 6.6，完成20份访谈'], facts, []) is None
+
+
+def test_extract_rejects_a_changed_decimal_score(web, monkeypatch):
+    client, *_ = web
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic')
+    source = '合成候选人\n合成大学 2023年9月入学\n外语：雅思 6.5'
+    file = client.post(BASE + '/files', files={'file': ('cv.txt', source.encode())}, headers=HEADERS).json()
+
+    def result(score):
+        return Extracted.model_validate({'basics': {'name': '合成候选人'}, 'sections': [
+            {'kind': 'education', 'entries': [{'title': '合成大学', 'start': '2023.09'}]},
+            {'kind': 'skills', 'entries': [{'pairs': [{'label': '外语', 'value': f'IELTS {score}'}]}]}]})
+    for score, status in (('6.6', 503), ('6', 503), ('6.5', 200)):
+        monkeypatch.setattr(resume_service, 'model_extract', lambda config, text, score=score: _result(result(score)))
+        response = client.post(BASE + '/resume/extract', json={'request_id': str(uuid4()), 'file_id': file['id']}, headers=HEADERS)
+        assert response.status_code == status, (score, response.text)
+        if status == 503:
+            assert response.json()['detail']['code'] == 'MODEL_INVALID_RESULT'
+
+
+@pytest.mark.parametrize('written, expected', [
+    ('2024-07 至 2024-09', {'start': '2024-07', 'end': '2024-09'}),  # ISO months around 至: never split inside a date
+    ('2024-07-2024-09', {'start': '2024-07', 'end': '2024-09'}),
+    ('2024.07 - 2024.09', {'start': '2024.07', 'end': '2024.09'}),
+    ('2024/7/1–2024/9/30', {'start': '2024/7/1', 'end': '2024/9/30'}),
+    ('2024-07', {'start': '2024-07', 'end': ''}),  # a single date stays one date
+    ('2024-07-09', {'start': '2024-07-09', 'end': ''}),
+    ('2024', {'start': '2024', 'end': ''}),
+    ('2023-2024', {'start': '2023', 'end': '2024'}),
+    ('2023年9月至2024年1月', {'start': '2023年9月', 'end': '2024年1月'}),
+    ('2023年9月-至今', {'start': '2023年9月', 'end': '至今'}),
+    ('2025.03-至今', {'start': '2025.03', 'end': '至今'}),
+    ('2023.09至今', {'start': '2023.09', 'end': '至今'}),
+    ('2023.09 至今', {'start': '2023.09', 'end': '至今'}),
+    ('2023.09—现在', {'start': '2023.09', 'end': '现在'}),
+    ('2024      年  7    月 至 2024 年 9 月', {'start': '2024 年 7 月', 'end': '2024 年 9 月'}),
+    # Unsure: the student's text stays whole in one field, never guessed apart.
+    ('2024.07-09', {'start': '2024.07-09', 'end': ''}),
+    ('2024年7月至9月', {'start': '2024年7月至9月'}),
+    ('2023.09起', {'start': '2023.09起'}),
+    ('2023.13-2024.01', {'start': '2023.13-2024.01'}),
+    ('大三上学期', {'start': '大三上学期'}),
+    ('大一下学期至大二上学期的寒暑假期间（约半年）', {'meta': '大一下学期至大二上学期的寒暑假期间（约半年）'}),
+])
+def test_period_splits_only_whole_dates_at_range_separators(written, expected):
+    assert resume_service.period(written) == expected
+
+
+def test_resume_from_profile_keeps_profile_periods_intact(web):
+    client, *_ = web
+    profile = experience_profile()
+    projects = profile['experience']['projects']
+    projects[0]['period'], projects[1]['period'] = '2024-07 至 2024-09', '2024-07'
+    projects.append(dict(projects[1], name='合成长时段实践', period='大一下学期至大二上学期的寒暑假期间（约半年）'))
+    assert client.post('/web-api/profile-intake/confirm', json=submission(profile=profile), headers=HEADERS).status_code == 200
+    record = client.post(BASE + '/resume/from-profile', json={'request_id': str(uuid4())}, headers=HEADERS).json()
+    entries = {e['title']: e for s in record['content']['sections'] for e in s['entries']}
+    assert (entries['合成议题传播研究']['start'], entries['合成议题传播研究']['end']) == ('2024-07', '2024-09')
+    assert (entries['合成融媒体中心']['start'], entries['合成融媒体中心']['end']) == ('2024-07', '')
+    long = entries['合成长时段实践']
+    assert (long['start'], long['end'], long['meta']) == ('', '', '大一下学期至大二上学期的寒暑假期间（约半年）')
+
+
+def test_cross_origin_resume_save_preflight_allows_put_only_on_this_route(web):
+    """The dev origin's browser sends OPTIONS before PUT; only the resume save route accepts PUT."""
+    client, *_ = web
+    record = create(client)
+    dev, path = 'http://127.0.0.1:5173', f"{BASE}/resume/{record['id']}"
+    preflight = {'Origin': dev, 'Access-Control-Request-Method': 'PUT',
+                 'Access-Control-Request-Headers': 'content-type, x-workspace-client'}
+    accepted = client.options(path, headers=preflight)
+    assert accepted.status_code == 204 and '*' not in str(accepted.headers)
+    assert accepted.headers['access-control-allow-origin'] == dev and accepted.headers['access-control-allow-credentials'] == 'true'
+    assert accepted.headers['access-control-allow-methods'] == 'GET, POST, PATCH, PUT'
+    save = {'expected_revision': 1, 'title': '跨源保存', 'template': 'modern', 'content': sample('modern').model_dump(mode='json')}
+    saved = client.put(path, json=save, headers={**HEADERS, 'Origin': dev})
+    assert saved.status_code == 200 and saved.json()['revision'] == 2 and saved.json()['template'] == 'modern'
+    assert saved.headers['access-control-allow-origin'] == dev
+    # A foreign origin is refused for both the preflight and the request itself; nothing is saved.
+    attacker = 'https://attacker.example'
+    assert client.options(path, headers={**preflight, 'Origin': attacker}).status_code == 403
+    assert client.put(path, json={**save, 'expected_revision': 2}, headers={**HEADERS, 'Origin': attacker}).status_code == 403
+    assert client.get(f"{BASE}/documents/{record['id']}", headers=HEADERS).json()['revision'] == 2
+    # Nothing else is loosened: other headers, other methods, and PUT on any other path stay refused.
+    assert client.options(path, headers={**preflight, 'Access-Control-Request-Headers': 'authorization'}).status_code == 403
+    assert client.options(path, headers={**preflight, 'Access-Control-Request-Method': 'DELETE'}).status_code == 403
+    for other in (f"{BASE}/documents/{record['id']}", f'{BASE}/resume/render', f'{BASE}/resume/not-a-uuid',
+                  f"{BASE}/resume/{record['id']}/extra", f'/web-api/applications/projects/{uuid4()}/preferences'):
+        assert client.options(other, headers=preflight).status_code == 403, other
+    patch = client.options(f"{BASE}/documents/{record['id']}", headers={**preflight, 'Access-Control-Request-Method': 'PATCH'})
+    assert patch.status_code == 204 and patch.headers['access-control-allow-methods'] == 'GET, POST, PATCH'
+
+
+def test_resume_from_profile_keeps_contact_after_a_section_save(web, monkeypatch):
+    client, *_ = web
+    body = submission(profile=experience_profile(), original_profile={'contact': {'name': '合成学生', 'phone': '', 'email': 'synthetic@example.com'}})
+    assert client.post('/web-api/profile-intake/confirm', json=body, headers=HEADERS).status_code == 200
+    page = dict(body, request_id=str(uuid4()), expected_revision=1, original_profile=None, allow_incomplete=True,
+                contact={'name': '合成学生', 'phone': '+86 138 0000', 'email': 'synthetic@example.com'})
+    assert client.post('/web-api/profile-intake/confirm', json=page, headers=HEADERS).status_code == 200
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-model-key')
+    monkeypatch.setenv('MODEL_API_BASE', 'https://api.deepseek.com/v1')
+
+    async def bullets(config, items, evidence):
+        assert not any('138' in e.text or '@' in e.text for e in evidence)
+        return BulletResult(items=[BulletItem(index=i, bullets=['完成20份深度访谈的转录与编码']) for i in range(len(items))], missing_information=[]), \
+            {'model_requests': 1, 'total_tokens': 10}, 'synthetic-model'
+
+    monkeypatch.setattr(resume_service, 'model_bullets', bullets)
+    response = client.post(BASE + '/resume/from-profile', json={'request_id': str(uuid4())}, headers=HEADERS)
+    assert response.status_code == 201, response.text
+    basics = response.json()['content']['basics']
+    assert (basics['name'], basics['phone'], basics['email']) == ('合成学生', '+86 138 0000', 'synthetic@example.com')

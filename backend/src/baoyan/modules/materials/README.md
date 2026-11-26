@@ -41,7 +41,7 @@
 
 图片和扫描件可转到[reading模块](../reading/README.md)，识别稿作为新的TXT原文件保存，原件不改写；具体上线范围以project-state为准。
 
-简历可从指定材料版本进入[逐条修改](revision/README.md)，先查看建议/事实依据，逐条选用、手改或撤回，再另存目标版或原文新版本；实际上线状态见project-state。
+原“简历逐条修改”页面已并入结构化简历编辑器的AI 审阅（见下文）；`/resume-review`网页跳转到`/materials`，其后端接口与历史记录保留（[revision](revision/README.md)）。
 
 ## 材料扩展（2026-11-18，等待PR审核）
 
@@ -77,3 +77,11 @@
 - 模板：经典学术、现代简约，ReportLab自排版复刻已批准设计稿（CSS行框、像素取整字宽、避头尾标点）；超过一页顺延到下一页，不缩小。DOCX用python-docx近似两种版式，md/txt/pptx用派生正文。
 - 接口（前缀`/web-api/materials`）：`GET /templates`、`GET /templates/{id}/preview`（示例样张PNG）、`POST /resume/render`（未保存内容即时渲染，按用户限速）、`POST /resume`（内容或空白骨架）、`PUT /resume/{id}`（结构化保存，乐观版本）、`POST /resume/from-profile`（最新确认的个人资料，字段确定性映射，模型只把经历改写为要点，未被原回答支持的数字或方法能力改用原回答）、`POST /resume/extract`（模型把本人原文件文字整理为结构，仅返回供确认，不保存，出现原文没有的数字即拒绝）。`request_id`持久去重，同一请求不重复调用模型。
 - 本科起止时间不由`entry_year`推出（它是拟申请研究生入学年份），缺失项进入`missing_information`。
+
+## 简历编辑器与AI 修改 / AI 审阅（2026-11-24，等待PR审核）
+
+网页`/materials`：模板库（两种版式的示例样张）→新建简历（从个人资料生成、基于当前简历读取后确认、空白；已有当前简历时不再要求上传，可替换）→编辑器（左侧分节内容与AI，右侧未保存内容的即时页图，超过一页显示翻页与“超出一页”；显式保存、Ctrl/Cmd+S、离开提示、409冲突读取最新）。从申请进度进入（`?view=new&application=&item=`）时按清单项预选材料类型，新建后关联到该清单项。
+
+- 接口`resume/assist.py`：`POST /resume/revise`（用户要求，可限定一节）与`POST /resume/review`（可选申请项目作目标，仅作背景，不作事实来源）。模型返回整份修改稿；服务端按稳定id拆成修改项（基本信息、分节顺序、分节、条目、条目顺序），逐项检查新增文字：数字、书名号/引号名称、院校机构、奖项级别、拉丁字母词、成果与职责断言、方法意向升格，凡在当前简历、最新个人资料和用户要求中找不到的，该项退回原文并列入`dropped`。不保存任何内容；用户逐项或整体采用/撤销，采用的内容随保存写入新版本。前端`resume/changes.ts`与服务端`compose`规则一致，两侧均有测试。
+- `request_id`持久去重（`resume_assists`表，启动时幂等建表）；每人同时1个、全站20个进行中，每人每日100次；模型错误沿用`MODEL_*`代码。检查只覆盖上述明确特征，同一份资料中已有的数字被挪到别处、同义改写的语义偏差仍需本人核对。
+- 测试：`backend/tests/test_resume_assist.py`（离线桩模型）、`frontend/tests/resume-changes.test.ts`、`frontend/tests/materials_editor_browser.py`（构建产物+模拟接口，1440/390）。未做真实模型验收。
