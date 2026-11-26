@@ -4,7 +4,7 @@ import { exclusive } from './model';
 
 export function Text({ label, value, onChange, wide, multiline, type = 'text', ...rest }: {
   label: string; value: string; onChange: (value: string) => void; wide?: boolean; multiline?: boolean; type?: string;
-  placeholder?: string; min?: number; max?: number; step?: number | 'any'; inputMode?: 'numeric' | 'decimal'; maxLength?: number; required?: boolean;
+  placeholder?: string; min?: number; max?: number; step?: number | 'any'; inputMode?: 'numeric' | 'decimal' | 'tel' | 'email'; maxLength?: number; required?: boolean;
 }) {
   const id = useId();
   return <div className={`pb-field${wide ? ' wide' : ''}`}>
