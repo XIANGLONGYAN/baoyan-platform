@@ -117,7 +117,9 @@ def with_profile(browser, origin, client, latest, project, width):
         def start(name, button):
             expect(button).to_be_enabled()
             settled(page, name, width)
-            with page.expect_request(lambda r: r.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
+            # A request event can arrive before its route handler records the payload. Wait until
+            # the controlled response completes before inspecting the request and its side effects.
+            with page.expect_response(lambda r: r.request.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
                 button.click()
             assert sent[name]["profile_revision"] == latest, (name, width, sent[name])
             result[name] = sent[name]["profile_revision"]
