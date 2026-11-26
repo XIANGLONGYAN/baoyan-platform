@@ -2,6 +2,8 @@
 
 ## 2026-11-26 评价扩展提交与PR基线
 
+- 已推送feat/mentor-review-import并创建[PR #116](https://github.com/XIANGLONGYAN/baoyan-platform/pull/116)，目标feat/mentor-library；功能修复提交62483a7e5，相对目标分支完整30文件差异已复查且无真实SQLite/附件/凭据。Windows补充全库测试中断后，单独复现账号POSIX0600断言和symlink WinError1314平台限制；PR说明如实披露，不标完整后端通过。未合并或部署。
+
 - 用户授权提交、推送、提PR；feat/mentor-review-import同步PR #63最新94769098f，状态文档冲突保留双方有日期记录。PR目标feat/mentor-library，依赖#63而不将整套导师库重复送审main；未合并、部署或上传真实数据。
 - 完整任务差异复查补强：异常原始行清除残留关联、正文哈希重验、英文姓名使用主库规范化；归档增列后重跑兼容；已有正文后续授权放行及增量多出处合并；同批不同身份共用官网拒绝、缺核验日期拒绝；评价已知日期保留。旧v8交付包未重写，包内代码指纹为打包当时状态，不是本次提交SHA。
 - 同步后55项导师/导入/主页专项测试通过，前端api:check/typecheck/build和14项测试通过，Chrome1440/375px的取消/恢复及21条评价/历史分页四场景通过，包含HTML正文不执行、隐私、时间未知、跨身份同文提示。Windows完整后端因Linux专用fcntl收集失败，不能报告全量通过；Linux完整回归由PR CI执行。
