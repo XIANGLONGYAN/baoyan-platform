@@ -53,6 +53,8 @@ class MaterialStore:
             from .packages import init_packages
             init_packages(db)
             resume_store.init_resume(db)
+            from .resume.assist import init_assist
+            init_assist(db)
 
     @contextmanager
     def connection(self):

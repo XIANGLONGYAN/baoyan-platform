@@ -113,6 +113,15 @@ jobs:
           name: profile-${{ github.sha }}
           path: var/profile-proof
           if-no-files-found: error
+      - name: Verify the 申请材料 resume editor, AI 修改 and AI 审阅 in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/materials_editor_browser.py
+      - name: Preserve 申请材料 editor browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: materials-editor-${{ github.sha }}
+          path: var/materials-editor-proof
+          if-no-files-found: error
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
       - name: Preserve reading and mentor outreach browser evidence
