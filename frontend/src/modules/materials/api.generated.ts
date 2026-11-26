@@ -364,6 +364,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/resume/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_web_api_materials_resume_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise */
+        post: operations["revise_web_api_materials_resume_revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/templates": {
         parameters: {
             query?: never;
@@ -402,6 +436,21 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AssistRead */
+        AssistRead: {
+            /** Changes */
+            changes: components["schemas"]["Change"][];
+            content: components["schemas"]["ResumeContent"];
+            /** Dropped */
+            dropped?: components["schemas"]["Dropped"][];
+            /** Issues */
+            issues?: components["schemas"]["Issue"][];
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+        };
         /** Basics */
         Basics: {
             /**
@@ -452,6 +501,32 @@ export interface components {
             /** Upload Limit Bytes */
             upload_limit_bytes: number;
         };
+        /**
+         * Change
+         * @description One unit the user adopts or rejects. `id`: basics | order | section:<id> | entry:<id> | order:<section id>.
+         */
+        Change: {
+            /** Entry Id */
+            entry_id?: string | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Lines */
+            lines: components["schemas"]["DiffLine"][];
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "update" | "add" | "remove" | "order";
+            /** Section Id */
+            section_id?: string | null;
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "basics" | "section" | "entry";
+        };
         /** CopyContext */
         CopyContext: {
             /**
@@ -501,6 +576,16 @@ export interface components {
              * Format: uuid
              */
             file_id: string;
+        };
+        /** DiffLine */
+        DiffLine: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "removed" | "added";
+            /** Text */
+            text: string;
         };
         /** DocumentRead */
         DocumentRead: {
@@ -604,6 +689,13 @@ export interface components {
             kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
             /** Title */
             title: string;
+        };
+        /** Dropped */
+        Dropped: {
+            /** Label */
+            label: string;
+            /** Reason */
+            reason: string;
         };
         /** EditWrite */
         EditWrite: {
@@ -779,6 +871,23 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Issue */
+        Issue: {
+            /** Bullet */
+            bullet?: number | null;
+            /** Change Id */
+            change_id?: string | null;
+            /** Entry Id */
+            entry_id?: string | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Problem */
+            problem: string;
+            /** Section Id */
+            section_id?: string | null;
         };
         /** MentorContext */
         MentorContext: {
@@ -1054,6 +1163,40 @@ export interface components {
             template: "classic" | "modern";
             /** Title */
             title: string;
+        };
+        /** ReviewWrite */
+        ReviewWrite: {
+            /** Application Id */
+            application_id?: string | null;
+            content: components["schemas"]["ResumeContent"];
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ReviseWrite */
+        ReviseWrite: {
+            content: components["schemas"]["ResumeContent"];
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Instruction */
+            instruction: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Section Id */
+            section_id?: string | null;
         };
         /** RevisionContext */
         RevisionContext: {
@@ -1967,6 +2110,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RenderRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_web_api_materials_resume_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_web_api_materials_resume_revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviseWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistRead"];
                 };
             };
             /** @description Validation Error */

@@ -1,7 +1,7 @@
 """Pages built on the student's profile use its latest confirmed revision, offer no revision picker and call it 个人资料.
 
 The built frontend runs against the real web app (accounts, profile intake, applications and materials in SQLite).
-Start requests for interview, materials, resume review, outreach and mentor matching are answered by the test, and
+Start requests for interview, materials, outreach and mentor matching are answered by the test, and
 the mentor program's own service calls, the mentor search history and capability flags are fixtures: no model,
 queue, mentor service or network is used.
 """
@@ -51,14 +51,13 @@ PROFILE = {
     "career": {"routes": ["尚不确定"]}, "priorities": {"selected": ["研究契合"]},
     "location": {"mode": "地区不限"}, "strategy": {"strategy": "尚不确定"}, "constraints": {"mode": "暂无限制"},
 }
-RESUME = "## 研究经历\n- 【示例】参与校级课题，负责访谈提纲设计与 20 份访谈的整理编码。\n- 【示例】课程论文《地方媒体融合转型中的编辑角色》。"
 DISCOVERY = "6f1c2b8e-0000-4000-8000-00000000d001"
 MENTOR_RUN = "6f1c2b8e-0000-4000-8000-00000000b001"
 # A finished mentor search made with the older profile revision; outreach must still send the latest one.
 DISCOVERY_JOB = {"id": DISCOVERY, "status": "succeeded", "stage": "complete", "created_at": "2026-11-20T08:00:00Z",
                  "updated_at": "2026-11-20T08:05:00Z", "request": {"question": "【示例】平台传播方向导师", "profile_revision": 1},
                  "result": {"candidates": [{"name": "【示例】王老师", "school": "【示例】某大学", "department": "新闻学院"}]}}
-ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/generate", "review": "/resume-review/jobs",
+ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/generate",
              "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-matching/start"}
 MENTOR_CONFIG = {"steps": [["profile", "读取资料"], ["match", "比较导师"]], "live_available": False}
 MENTOR_PREVIEW = {"target": "【示例】平台传播与公共议题", "experience": "【示例】参与校级课题，负责访谈整理与编码。",
@@ -88,7 +87,7 @@ def settled(page, name, width):
     page.screenshot(path=PROOF / f"{width}-{name}.png", full_page=True)
 
 
-def with_profile(browser, origin, client, latest, project, resume, width):
+def with_profile(browser, origin, client, latest, project, width):
     sent = {}
     def hold(name, reply=None):
         def handle(route):
@@ -107,7 +106,6 @@ def with_profile(browser, origin, client, latest, project, resume, width):
         page.route("**/web-api/mentor-outreach/capabilities", ready("ready"))
         page.route("**/web-api/interview/prepared-sessions", hold("interview"))
         page.route("**/web-api/materials/generate", hold("materials"))
-        page.route("**/web-api/resume-review/jobs", hold("review"))
         page.route("**/web-api/mentor-outreach/jobs", hold("outreach"))
         page.route("**/web-api/mentor-matching/start", hold("mentor", {"id": MENTOR_RUN, "profile_revision": latest, "duplicate": False}))
         page.route("**/web-api/mentor-discovery/jobs", lambda route: route.fulfill(json=[DISCOVERY_JOB]))
@@ -119,7 +117,9 @@ def with_profile(browser, origin, client, latest, project, resume, width):
         def start(name, button):
             expect(button).to_be_enabled()
             settled(page, name, width)
-            with page.expect_request(lambda r: r.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
+            # A request event can arrive before its route handler records the payload. Wait until
+            # the controlled response completes before inspecting the request and its side effects.
+            with page.expect_response(lambda r: r.request.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
                 button.click()
             assert sent[name]["profile_revision"] == latest, (name, width, sent[name])
             result[name] = sent[name]["profile_revision"]
@@ -129,13 +129,13 @@ def with_profile(browser, origin, client, latest, project, resume, width):
         expect(page.get_by_role("alert").filter(has_text="后台暂时无法开始")).to_be_visible()
         settled(page, "interview", width)
 
-        page.goto(origin + "/materials?view=new")
+        page.goto(origin + "/materials?view=new&kind=statement")
         expect(page.locator("#main-content").get_by_role("link", name="查看个人资料")).to_have_attribute("href", "/profile")
         start("materials", page.get_by_role("button", name="生成草稿"))
 
+        # 简历修改 is now AI 审阅 inside the resume editor; its old address opens 申请材料.
         page.goto(origin + "/resume-review")
-        page.locator('select[name="review-document"]').select_option(resume)
-        start("review", page.get_by_role("button", name="生成逐条建议"))
+        expect(page).to_have_url(origin + "/materials")
 
         page.goto(origin + "/mentor-outreach")
         page.locator('select[name="source-discovery"]').select_option(DISCOVERY)
@@ -173,8 +173,8 @@ def with_profile(browser, origin, client, latest, project, resume, width):
 
 
 def without_profile(browser, origin, client, width):
-    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new", "生成草稿"),
-             ("review", "/resume-review", "生成逐条建议"), ("outreach", "/mentor-outreach", "查找论文并准备依据"),
+    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "生成草稿"),
+             ("resume", "/materials?view=new", None), ("outreach", "/mentor-outreach", "查找论文并准备依据"),
              ("mentor", "/mentor-matching", None)]
     with browser_context(browser, client, width) as context:
         page = context.new_page()
@@ -185,6 +185,8 @@ def without_profile(browser, origin, client, width):
             expect(prompt.get_by_role("link", name="个人资料", exact=True)).to_have_attribute("href", "/profile")
             if button:
                 expect(page.get_by_role("button", name=button)).to_be_disabled()
+            elif name == "resume":
+                expect(page.get_by_role("radio", name="从个人资料生成")).to_be_disabled()
             else:
                 expect(page.get_by_role("button", name="生成导师推荐")).to_have_count(0)
             settled(page, f"no-profile-{name}", width)
@@ -207,10 +209,7 @@ def seed(client):
         "profile_revision": 1, "deadline": None, "interview_at": None, "follow_up_at": None, "source_url": None, "notes": "",
         "checklist": [], "contacts": [], "offer": None, "archived": False}})
     assert project.status_code < 300 and project.json()["data"]["profile_revision"] == 1, project.text
-    resume = client.post("/web-api/materials/documents", headers=test_web.HEADERS,
-                         json={"kind": "resume", "title": "【示例】夏令营学术简历", "body": RESUME})
-    assert resume.status_code < 300, resume.text
-    return status["latest"]["profile_revision"], project.json()["id"], resume.json()["id"]
+    return status["latest"]["profile_revision"], project.json()["id"]
 
 
 def main():
@@ -234,11 +233,11 @@ def main():
                       sync_playwright() as pw):
                     test_web.signup(student, root/"accounts", "profile-twice@example.org")
                     test_web.signup(newcomer, root/"accounts", "no-profile@example.org")
-                    latest, project, resume = seed(student)
+                    latest, project = seed(student)
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
                     for width in WIDTHS:
-                        report["checks"].append(with_profile(browser, origin, student, latest, project, resume, width))
+                        report["checks"].append(with_profile(browser, origin, student, latest, project, width))
                         report["checks"].append(without_profile(browser, origin, newcomer, width))
                     browser.close()
             finally:

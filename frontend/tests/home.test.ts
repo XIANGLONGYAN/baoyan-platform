@@ -93,11 +93,11 @@ test("eight sidebar entries retain access to merged sections and video title", (
     assert.equal(navigationPath(child), parent);
   }
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
-  assert.equal(currentFeature("/resume-review")?.title, "简历修改");
+  assert.equal(currentFeature("/resume-review"), undefined);
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
 });
 
-test("我的资料 has three tabs and resume review stays routable without a tab", () => {
+test("我的资料 has three tabs and the old resume review has no tab", () => {
   const mine = areas.find((area) => area.title === "我的资料");
   assert.deepEqual(mine?.tabs, [
     { path: "/application-profile", title: "入门问卷" },
