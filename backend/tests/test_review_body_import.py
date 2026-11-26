@@ -44,6 +44,8 @@ def test_full_archive_includes_isolated_rows_and_replay(tmp_path):
     (tmp_path / 'staged.jsonl').write_text(json.dumps(row)+'\n', encoding='utf-8')
     assert module.archive_rows(db, tmp_path) == 1
     assert module.archive_rows(db, tmp_path) == 0
+    module.annotate_archive_privacy(db)
+    assert module.archive_rows(db, tmp_path) == 0
     saved = db.execute('select text,mentor_id,association_status,physical_row from review_workbook_rows').fetchone()
     assert saved == ('完整正文', None, 'isolated', 5)
     db.close()
@@ -56,6 +58,19 @@ def test_authorized_release_keeps_plain_body_and_permission():
     assert row['display_permission'] == 'authenticated_display'
     assert row['text'] == '正文' and row['statement_type'] == 'anonymous_source_statement'
     assert module.apply(db, [item()], 'full', release=True) == {'already_present': 1}
+    db.close()
+
+
+def test_release_existing_withheld_body_and_merge_incremental_sources():
+    db=sample_db()
+    module.apply(db,[item()],'private',release=False)
+    assert module.apply(db,[item()],'release',release=True)=={'updated_existing_bodies':1}
+    extra={**item(),'source_record_ids':['row2'],'source_locations':[{'file':'b.xlsx','sheet':'s','row':8}]}
+    assert module.apply(db,[extra],'source-update',release=True)=={'updated_existing_bodies':1}
+    row=json.loads(db.execute("select body from records where kind='reviews'").fetchone()[0])
+    assert row['source_record_ids']==['row1','row2'] and len(row['source_locations'])==2
+    assert row['display_permission']=='authenticated_display'
+    assert module.apply(db,[extra],'replay',release=True)=={'already_present':1}
     db.close()
 
 

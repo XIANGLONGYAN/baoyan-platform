@@ -31,6 +31,8 @@ def build(source,research,destination,version):
         for e in evidence:
             u=e['official_profile'].split('#')[0].rstrip('/')
             if owners.get(u,set())-{e['mentor_id']}:raise ValueError('Homepage already belongs to another identity')
+            owners.setdefault(u,set()).add(e['mentor_id'])
+            if not e.get('checked_on'):raise ValueError('Missing homepage verification date')
     target=destination/'versions'/version;target.mkdir(parents=True,exist_ok=False)
     try:
         shutil.copytree(source/'attachments',target/'attachments')

@@ -34,6 +34,33 @@ def checksum(root):
         hashlib.sha256((root / name).read_bytes()).hexdigest() + '  ' + name for name in FILES.values()), encoding='utf-8')
 
 
+def test_review_api_filters_permissions_before_paginated_plain_text_output(installed):
+    import sqlite3
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from baoyan.modules.mentor_matching.library.api import create_router
+    text = '<script>window.executed=true</script>匿名陈述'
+    with sqlite3.connect(installed.root / 'versions/v1/mentors.sqlite3') as db:
+        for i in range(21):
+            value = {'text': text, 'display_permission': 'authenticated_display' if i else 'withheld',
+                     'privacy_notice': '含隐私信息', 'review_date': None, 'same_text_other_identities': True,
+                     'source_locations': [{'file': 'synthetic.xlsx', 'sheet': 's', 'row': i+2}],
+                     'derived_sentiment_score': 0.9}
+            db.execute('insert into records values(?,?,?,?)', (f'R{i:02}', 'reviews', 'M1', canonical(value)))
+    app = FastAPI()
+    app.include_router(create_router(installed, lambda: 'synthetic-owner', lambda: None))
+    with TestClient(app) as client:
+        base = '/web-api/mentor-library/mentors/M1/reviews'
+        first = client.get(base).json()
+        assert first['total'] == 21 and len(first['items']) == 20
+        assert 'text' not in first['items'][0]['data']
+        assert first['items'][1]['data']['text'] == text
+        assert first['items'][1]['data']['same_text_other_identities'] is True
+        assert 'derived_sentiment_score' not in first['items'][1]['data']
+        second = client.get(base, params={'page': 2, 'dataset_version': 'v1'}).json()
+        assert second['items'][0]['id'] == 'R20'
+
+
 @pytest.fixture
 def installed(delivery, tmp_path):
     target = tmp_path / 'library'

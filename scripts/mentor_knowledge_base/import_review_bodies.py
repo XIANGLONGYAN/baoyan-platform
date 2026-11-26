@@ -131,22 +131,29 @@ def apply(db, selected, batch_id, release=False):
             if row.get('text'):
                 if body_hash(row['text']) != item['body_hash']:
                     counts['existing_body_conflicts'] += 1
-                else:
+                    continue
+                old_sources=set(row.get('source_record_ids',[]))
+                old_locs={canonical(l) for l in locations(row)}
+                needs_sources=not set(item['source_record_ids']).issubset(old_sources) or not all(canonical(l) in old_locs for l in item['source_locations'])
+                if (not release or row.get('display_permission')=='authenticated_display') and not needs_sources:
                     counts['already_present'] += 1
-                continue
-            counts['filled_existing_indexes'] += 1
+                    continue
+                counts['updated_existing_bodies'] += 1
+            else:
+                counts['filled_existing_indexes'] += 1
         else:
             rid, row = item['review_id'], {'mentor_id': item['mentor_id'], 'source': 'private_workbook_batch',
                                          'source_review_id': item['review_id']}
             counts['new_review_records'] += 1
         old_locations = locations(row) if matches else []
         merged = {canonical(l): l for l in old_locations + item['source_locations'] if l}
-        row.update(text=item['text'], content_status='body_available' if release else 'body_available_local_only',
+        display=release or row.get('display_permission')=='authenticated_display'
+        row.update(text=item['text'], content_status='body_available' if display else 'body_available_local_only',
                    privacy_flags=item.get('privacy_flags', privacy_flags(item['text'])),
                    privacy_notice='含隐私信息，请勿传播或用于联系个人' if item.get('privacy_flags', privacy_flags(item['text'])) else None,
-                   statement_type='anonymous_source_statement', review_date=None,
-                   display_permission='authenticated_display' if release else 'withheld', import_batch=batch_id,
-                   source_locations=list(merged.values()), source_record_ids=item['source_record_ids'])
+                   statement_type='anonymous_source_statement', review_date=row.get('review_date'),
+                   display_permission='authenticated_display' if display else 'withheld', import_batch=batch_id,
+                   source_locations=list(merged.values()), source_record_ids=sorted(set(row.get('source_record_ids',[]))|set(item['source_record_ids'])))
         if matches:
             db.execute('update records set body=? where id=?', (canonical(row), rid))
         else:

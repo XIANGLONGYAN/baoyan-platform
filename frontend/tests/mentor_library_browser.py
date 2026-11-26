@@ -39,7 +39,7 @@ def verify(browser, width, operation):
         elif path.endswith('/reviews'):
             assert query.get('dataset_version')==['v1']
             number=int(query.get('page',['1'])[0]); reviews.append(number)
-            data={'dataset_version':'v1','total':21,'items':[{'id':f'R{i}','data':{'source':f'出处{i}'}} for i in range((number-1)*20+1,min(number*20,21)+1)]}
+            data={'dataset_version':'v1','total':21,'items':[{'id':f'R{i}','data':{'source':f'出处{i}','text':'<script>window.reviewExecuted=true</script>匿名评价\n第二行','review_date':None,'privacy_notice':'含隐私信息，请勿传播或用于联系个人','same_text_other_identities':True}} for i in range((number-1)*20+1,min(number*20,21)+1)]}
         elif '/mentors/M1' in path:
             data=dict(id='M1', name='合成导师', institution='合成大学', department='',dataset_version='v1',profile={},warnings=[],sources=[],review_count=21)
         else: data=[]
@@ -74,9 +74,14 @@ def verify(browser, width, operation):
     expect(page.locator('details a')).to_have_attribute('href','/mentor-library/matching?job=OTHER')
     page.goto(SITE+'/mentor-library/mentors/M1?dataset_version=v1')
     page.get_by_role('button',name='查看评价出处',exact=True).click()
-    expect(page.get_by_role('heading',name='评价索引 R20',exact=True)).to_be_visible()
+    expect(page.get_by_role('heading',name='评价记录 R20',exact=True)).to_be_visible()
+    expect(page.locator('article').first).to_contain_text('<script>window.reviewExecuted=true</script>')
+    expect(page.locator('article').first).to_contain_text('时间未知')
+    expect(page.locator('article').first).to_contain_text('含隐私信息')
+    expect(page.locator('article').first).to_contain_text('其他身份下也出现相同正文')
+    assert page.evaluate('window.reviewExecuted') is None
     page.get_by_role('button',name='加载更多评价出处',exact=True).click()
-    expect(page.get_by_role('heading',name='评价索引 R21',exact=True)).to_be_visible()
+    expect(page.get_by_role('heading',name='评价记录 R21',exact=True)).to_be_visible()
     expect(page.locator('article')).to_have_count(21)
     assert reviews==[1,2]
     expect(page.get_by_role('button',name='加载更多评价出处',exact=True)).to_have_count(0)

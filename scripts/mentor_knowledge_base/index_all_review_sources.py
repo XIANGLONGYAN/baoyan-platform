@@ -71,7 +71,7 @@ def index_reviews(db):
             location={k:s[k] for k in ('file','sheet','row')};location['url']='attachments/'+s['file'];locs[canonical(location)]=location
         flags=privacy_flags(sources[0]['text']);is_cross=len(hash_owners[h])>1
         cross+=is_cross
-        value.update(text=sources[0]['text'],content_status='body_available',display_permission='authenticated_display',statement_type='anonymous_source_statement',review_date=None,
+        value.update(text=sources[0]['text'],content_status='body_available',display_permission='authenticated_display',statement_type='anonymous_source_statement',review_date=value.get('review_date'),
             privacy_flags=flags,privacy_notice='含隐私信息，请勿传播或用于联系个人' if flags else None,
             source_locations=list(locs.values()),source_record_ids=sorted({s['record_id'] for s in sources}|set(value.get('source_record_ids',[]))),
             same_text_other_identities=is_cross,identity_match_method='user_authorized_exact_school_name_department')

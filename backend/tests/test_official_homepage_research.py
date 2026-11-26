@@ -10,6 +10,7 @@ def test_personal_page_needs_domain_name_title_and_department():
     assert not accepted_page(mentor,'https://example.edu.cn.evil.test/a','张三','张三 化工学院',{'example.edu.cn'})
     assert not accepted_page(mentor,'https://example.edu.cn/list','师资目录','张三 化工学院',{'example.edu.cn'})
     assert not accepted_page(mentor,'https://example.edu.cn/a','张三','张三 材料学院',{'example.edu.cn'})
+    assert not accepted_page(mentor,'ftp://example.edu.cn/a','张三','张三 化工学院',{'example.edu.cn'})
     assert not public_url('http://127.0.0.1/a')
     assert not public_url('https://user:pass@example.edu.cn/a')
 
@@ -101,3 +102,11 @@ def test_fill_only_new_version_preserves_sources(tmp_path):
     with pytest.raises(ValueError,match='already belongs'):
         build(source,research,tmp_path/'out','conflict')
     assert not (tmp_path/'out/versions/conflict').exists()
+    with sqlite3.connect(source/'mentors.sqlite3') as db:
+        db.execute('delete from mentors where id=?',('M2',))
+        another={**mentor,'id':'M2','name':'李四'}
+        db.execute('insert into mentors values(?,?,?,?,?,?,?,?,?)',('M2','李四','李四','甲大学','化工学院','unknown',None,json.dumps(another),'{}'))
+    (research/'report.json').write_text(json.dumps({'source_database_sha256':hashlib.sha256((source/'mentors.sqlite3').read_bytes()).hexdigest()}),encoding='utf-8')
+    (research/'verified-homepages.jsonl').write_text(json.dumps(evidence)+'\n'+json.dumps({**evidence,'mentor_id':'M2','name':'李四'})+'\n',encoding='utf-8')
+    with pytest.raises(ValueError,match='already belongs'):
+        build(source,research,tmp_path/'out','same-batch-conflict')

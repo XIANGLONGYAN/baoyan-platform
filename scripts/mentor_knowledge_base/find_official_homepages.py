@@ -67,7 +67,7 @@ def accepted_page(mentor, url, title, body, domains):
     host=(urlsplit(url).hostname or '').lower()
     trusted=any(host==d or host.endswith('.'+d) for d in domains)
     cbody=compact(body);name=compact(mentor['name']);department=compact(mentor.get('department'))
-    return (trusted and bool(name) and name in compact(title) and name in cbody
+    return (public_url(url) and trusted and bool(name) and name in compact(title) and name in cbody
             and bool(department) and department in cbody
             and not any(x in compact(title) for x in ['搜索结果','searchresults','facultylist']))
 
