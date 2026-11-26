@@ -501,3 +501,25 @@ def test_extract_from_uploaded_file_returns_unsaved_content(web, monkeypatch):
 
 async def _result(value):
     return value, {'model_requests': 1}, 'synthetic-model'
+
+
+def test_resume_from_profile_keeps_contact_after_a_section_save(web, monkeypatch):
+    client, *_ = web
+    body = submission(profile=experience_profile(), original_profile={'contact': {'name': '合成学生', 'phone': '', 'email': 'synthetic@example.com'}})
+    assert client.post('/web-api/profile-intake/confirm', json=body, headers=HEADERS).status_code == 200
+    page = dict(body, request_id=str(uuid4()), expected_revision=1, original_profile=None, allow_incomplete=True,
+                contact={'name': '合成学生', 'phone': '+86 138 0000', 'email': 'synthetic@example.com'})
+    assert client.post('/web-api/profile-intake/confirm', json=page, headers=HEADERS).status_code == 200
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-model-key')
+    monkeypatch.setenv('MODEL_API_BASE', 'https://api.deepseek.com/v1')
+
+    async def bullets(config, items, evidence):
+        assert not any('138' in e.text or '@' in e.text for e in evidence)
+        return BulletResult(items=[BulletItem(index=i, bullets=['完成20份深度访谈的转录与编码']) for i in range(len(items))], missing_information=[]), \
+            {'model_requests': 1, 'total_tokens': 10}, 'synthetic-model'
+
+    monkeypatch.setattr(resume_service, 'model_bullets', bullets)
+    response = client.post(BASE + '/resume/from-profile', json={'request_id': str(uuid4())}, headers=HEADERS)
+    assert response.status_code == 201, response.text
+    basics = response.json()['content']['basics']
+    assert (basics['name'], basics['phone'], basics['email']) == ('合成学生', '+86 138 0000', 'synthetic@example.com')

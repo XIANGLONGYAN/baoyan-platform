@@ -71,7 +71,7 @@ def test_profile_page_save_keeps_questionnaire_answers(web):
     edited["background"]["major"] = "页面修改后的专业"
     page = client.post(BASE + "/confirm", json=submission(1, profile=edited, allow_incomplete=True), headers=HEADERS)
     assert page.status_code == 200, page.text
-    assert page.json()["questionnaire_state"] is None and page.json()["original_profile"] is None
+    assert page.json()["questionnaire_state"] is None and page.json()["original_profile"] == questionnaire["original_profile"]
     state = client.get(BASE + "/original/state", headers=HEADERS).json()
     assert state["profile_revision"] == 2 and state["latest"]["profile_revision"] == 2
     assert state["state"]["data"] == questionnaire["questionnaire_state"]["data"]
@@ -170,7 +170,7 @@ def test_stored_fingerprint_ignores_default_flag(tmp_path):
     store.init()
     payload = ProfileWrite.model_validate(submission())
     store.confirm("synthetic-owner", payload)
-    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete"})
+    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete", "contact"})
     with sqlite3.connect(store.path) as c:
         stored = c.execute("SELECT request_hash FROM profiles").fetchone()[0]
     assert stored == hashlib.sha256(canonical(legacy).encode()).hexdigest()
