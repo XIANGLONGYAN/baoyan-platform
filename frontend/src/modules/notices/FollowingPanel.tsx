@@ -28,13 +28,14 @@ export default function FollowingPanel() {
   const cache = useQueryClient();
   const state = useQuery({ queryKey: ['notice-following'], queryFn: api.following, refetchInterval: 5000 });
   const [enabled, setEnabled] = useState(false);
+  const [periodic, setPeriodic] = useState(false);
   const [year, setYear] = useState(new Date().getFullYear() + 1);
   const [targets, setTargets] = useState<api.FollowTarget[]>([blank(), blank(), blank()]);
   const revision = state.data?.revision;
   useEffect(() => {
     const data = state.data;
     if (data) {
-      setEnabled(data.enabled); setYear(data.entry_year);
+      setEnabled(data.enabled); setPeriodic(data.periodic ?? false); setYear(data.entry_year);
       const rows = data.targets ?? [];
       setTargets((rows.length ? rows : [blank(), blank(), blank()]).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' })));
     }
@@ -46,21 +47,23 @@ export default function FollowingPanel() {
   }, [progress, cache]);
   const check = useMutation({ mutationFn: api.checkFollowing, onSuccess: result => cache.setQueryData(['notice-following'], result) });
   const save = useMutation({
-    mutationFn: () => api.saveFollowing({ expected_revision: state.data?.revision ?? 0, enabled, entry_year: year, targets }),
+    mutationFn: () => api.saveFollowing({ expected_revision: state.data?.revision ?? 0, enabled, periodic: enabled && periodic, entry_year: year, targets }),
     onSuccess: result => { cache.setQueryData(['notice-following'], result); if (result.enabled) check.mutate(); },
   });
+  const minimum = state.data?.targets?.length && state.data.targets.length < 3 ? 1 : 3;
   const complete = targets.filter(t => t.school.trim() && t.department.trim()).length;
   const busy = state.isPending || save.isPending || check.isPending || !!state.data?.running;
-  const dirty = state.data && (enabled !== state.data.enabled || year !== state.data.entry_year || JSON.stringify(targets) !== JSON.stringify((state.data.targets ?? []).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' }))));
+  const dirty = state.data && (enabled !== state.data.enabled || (enabled && periodic) !== !!state.data.periodic || year !== state.data.entry_year || JSON.stringify(targets) !== JSON.stringify((state.data.targets ?? []).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' }))));
   const update = (index: number, key: keyof api.FollowTarget, value: string) => setTargets(rows => rows.map((row, i) => i === index ? { ...row, [key]: value } : row));
   return <section className="notice-following notice-search" aria-labelledby="following-title">
-    <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">选择3—7个学校和学院；登录或回到网站时检查更新，同一账号10分钟内不重复启动。首次检查建立基线，之后的新通知和内容更新会进入站内通知与顶部新闻栏。</p></div><span className="notice-following-count">{complete}/7</span></div>
+    <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">选择{minimum}—7个学校和学院；登录或回到网站时检查更新，同一账号10分钟内不重复启动。首次检查建立基线，之后的新通知和内容更新会进入站内通知与顶部新闻栏。</p></div><span className="notice-following-count">{complete}/7</span></div>
     {state.isError ? <p role="alert">暂时无法读取关注设置。<button className="text-link" onClick={() => state.refetch()}>重试</button></p> : <>
       <fieldset disabled={busy}>
         <legend className="sr-only">设置关注院校</legend>
         <div className="notice-following-settings">
           <label>关注通知的研究生入学年份<input type="number" min={2000} max={2100} value={year} onChange={e => setYear(Number(e.target.value))}/></label>
           <label className="notice-check"><input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)}/>启用登录时自动检查</label>
+          <label className="notice-check"><input type="checkbox" disabled={!enabled} checked={enabled && periodic} onChange={e => setPeriodic(e.target.checked)}/>启用后台每日检查</label>
           <button className="button button--secondary" disabled={!!dirty || !state.data?.enabled} onClick={() => check.mutate()}>立即检查关注院校</button>
         </div>
         <div className="notice-following-targets">{targets.map((target, index) => <div className="notice-following-row" key={index}>
@@ -68,9 +71,9 @@ export default function FollowingPanel() {
           <label>高校<input value={target.school} maxLength={80} placeholder="例如：华东理工大学" onChange={e => update(index, 'school', e.target.value)}/></label>
           <label>学院<input value={target.department} maxLength={80} placeholder="例如：化工学院" onChange={e => update(index, 'department', e.target.value)}/></label>
           <label>官网通知栏目（可选）<input type="url" value={target.source_url || ''} placeholder="https://…" onChange={e => update(index, 'source_url', e.target.value)}/></label>
-          {targets.length > 3 && <button type="button" className="text-link notice-following-remove" onClick={() => setTargets(rows => rows.filter((_, i) => i !== index))}>移除</button>}
+          {targets.length > minimum && <button type="button" className="text-link notice-following-remove" onClick={() => setTargets(rows => rows.filter((_, i) => i !== index))}>移除</button>}
         </div>)}</div>
-        <div className="notice-following-actions"><button type="button" className="text-link" disabled={targets.length >= 7} onClick={() => setTargets(rows => [...rows, blank()])}>+ 添加关注学校学院</button><button className="button button--primary" disabled={complete < 3 || complete !== targets.length || !year} onClick={() => save.mutate()}>保存关注设置</button>{!!dirty && <span className="notice-muted">修改后请先保存。</span>}</div>
+        <div className="notice-following-actions"><button type="button" className="text-link" disabled={targets.length >= 7} onClick={() => setTargets(rows => [...rows, blank()])}>+ 添加关注学校学院</button><button className="button button--primary" disabled={complete < minimum || complete !== targets.length || !year} onClick={() => save.mutate()}>保存关注设置</button>{!!dirty && <span className="notice-muted">修改后请先保存。</span>}</div>
       </fieldset>
       {save.isSuccess && <p className="notice-success" role="status">关注设置已保存。</p>}
       <p className="notice-muted">请使用学院全称。填写官网通知栏目可减少搜索偏差；首次检查完成后开始推送增量。每个学院的读取范围有限，官网限制访问时可从下方检查历史查看原因。</p>

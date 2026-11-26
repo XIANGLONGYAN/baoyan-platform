@@ -1,34 +1,26 @@
-import bumiluImage from "../assets/bumilu.png";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, NavLink, Route, Routes, useLocation } from "react-router";
-import {
-  BookOpen,
-  CircleHelp,
-  Home,
-  Menu,
-  PawPrint,
-  UserRound,
-  WifiOff,
-} from "lucide-react";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router";
+import { CircleHelp } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
 import { checkFollowing, followingFeed } from "../modules/notices/api";
 import { Dialog } from "../shared/Dialog";
+import { Spinner } from "../shared/Spinner";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
-import {
-  navigationGroups,
-  currentFeature,
-  sectionFor,
-  navigationPath,
-} from "./navigation";
+import AppHeader, { DrawerNavigation } from "./AppHeader";
+import { currentFeature } from "./navigation";
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
+
+function LegacySearchRoute() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: '/research', search, hash }} />;
+}
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
 const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
-const UnifiedSearchPage = lazy(() => import('../modules/information-search/UnifiedSearchPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
@@ -51,52 +43,6 @@ const DiscoveryPage = lazy(
   () => import("../modules/mentor-discovery/DiscoveryPage"),
 );
 const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
-
-function Brand() {
-  return (
-    <Link className="brand" to="/" aria-label="研路 AI首页">
-      <span className="brand-mark">
-        <img src={bumiluImage} alt="" />
-      </span>
-      <span>研路 AI</span>
-    </Link>
-  );
-}
-
-function Navigation({ onNavigate }: { onNavigate?: () => void }) {
-  const location = useLocation();
-  return (
-    <nav aria-label="主要导航" className="navigation">
-      <NavLink to="/" end onClick={onNavigate}>
-        <Home size={18} aria-hidden="true" />
-        <span>工作台</span>
-      </NavLink>
-      {navigationGroups.map((group) => (
-        <div className="nav-group" key={group.title}>
-          <p className="nav-label">{group.title}</p>
-          {group.items.map((item) => (
-            <Link
-              key={item.path}
-              aria-current={
-                navigationPath(location.pathname) === item.path
-                  ? "page"
-                  : undefined
-              }
-              to={item.path}
-              onClick={onNavigate}
-              className={
-                navigationPath(location.pathname) === item.path ? "active" : ""
-              }
-            >
-              <item.icon size={17} strokeWidth={1.7} aria-hidden="true" />
-              <span>{item.title}</span>
-            </Link>
-          ))}
-        </div>
-      ))}
-    </nav>
-  );
-}
 
 function Workbench() {
   const auth = useAuth();
@@ -121,7 +67,7 @@ function Workbench() {
   }, [auth.status, auth.user?.id, cache]);
   const pageTitle =
     currentFeature(location.pathname)?.title ||
-    (location.pathname === "/" ? "工作台" : "页面未找到");
+    (location.pathname === "/" ? "首页" : "页面未找到");
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
@@ -139,79 +85,18 @@ function Workbench() {
       <a className="skip-link" href="#main-content">
         跳到主要内容
       </a>
-      <aside className="sidebar">
-        <Brand />
-        <Navigation />
-        <div className="sidebar-bottom">
-          <Link to="/profile" className="sidebar-account">
-            <UserRound size={17} aria-hidden="true" />
-            <span>{auth.user?.display_name || auth.user?.email}</span>
-          </Link>
-          <button
-            className="help-button"
-            type="button"
-            onClick={() => setHelpOpen(true)}
-          >
-            <CircleHelp size={17} aria-hidden="true" />
-            使用说明
-          </button>
-        </div>
-      </aside>
-      <div className="app-body">
-        <header className="topbar">
-          <button
-            className="icon-button mobile-menu-trigger"
-            type="button"
-            aria-label="打开导航"
-            onClick={() => setMenuOpen(true)}
-          >
-            <Menu size={21} aria-hidden="true" />
-          </button>
-          <div className="breadcrumb">
-            <span>{pageTitle}</span>
-          </div>
-          <div className="topbar-actions">
-            {!!followingNews.data?.unread && <Link to="/notices" className="text-link" aria-label={`关注通知，${followingNews.data.unread}条未读`}>新通知 {followingNews.data.unread}</Link>}
-            <button
-              className="pet-toggle"
-              type="button"
-              aria-pressed={!petHidden}
-              aria-label={petHidden ? "唤回不迷鹿" : "隐藏不迷鹿"}
-              onClick={() => setPetHidden((value) => !value)}
-            >
-              <PawPrint size={16} aria-hidden="true" />
-              <span>{petHidden ? "唤回不迷鹿" : "不迷鹿"}</span>
-            </button>
-            {connection.isError && (
-              <div className="connection" role="status">
-                <WifiOff size={16} aria-hidden="true" />
-                <span>连接失败</span>
-                <button onClick={() => connection.refetch()} type="button">
-                  重试
-                </button>
-              </div>
-            )}
-          </div>
-        </header>
-        <main className="main-content" id="main-content" tabIndex={-1}>
-          {sectionFor(location.pathname) && (
-            <nav className="module-sections" aria-label="模块内功能">
-              {sectionFor(location.pathname)!.map((item) => (
-                <Link key={item.path} to={item.path}
-                  aria-current={currentFeature(location.pathname)?.path === item.path ? "page" : undefined}
-                  className={currentFeature(location.pathname)?.path === item.path ? "active" : ""}>
-                  {item.title}
-                </Link>
-              ))}
-            </nav>
-          )}
-          <Suspense
-            fallback={
-              <div className="page-loading" role="status">
-                正在打开页面…
-              </div>
-            }
-          >
+      <AppHeader
+        accountName={auth.user?.display_name || auth.user?.email || "我"}
+        unread={followingNews.data?.unread || 0}
+        connectionFailed={connection.isError}
+        onRetry={() => void connection.refetch()}
+        petHidden={petHidden}
+        onTogglePet={() => setPetHidden((value) => !value)}
+        onOpenMenu={() => setMenuOpen(true)}
+        onOpenHelp={() => setHelpOpen(true)}
+      />
+      <main className="main-content" id="main-content" tabIndex={-1}>
+          <Suspense fallback={<Spinner delay={350} />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
@@ -243,7 +128,7 @@ function Workbench() {
               <Route path="/resume-review" element={<ReviewPage />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />
-              <Route path="/research/unified" element={<UnifiedSearchPage />} />
+              <Route path="/research/unified" element={<LegacySearchRoute />} />
               <Route path="/research/library" element={<LibraryPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/research/:taskId" element={<ResearchPage />} />
@@ -261,8 +146,7 @@ function Workbench() {
               />
             </Routes>
           </Suspense>
-        </main>
-      </div>
+      </main>
       <Bumilu hidden={petHidden} onHide={() => setPetHidden(true)} />
       <Dialog
         open={menuOpen}
@@ -270,7 +154,7 @@ function Workbench() {
         title="研路 AI"
         className="navigation-dialog"
       >
-        <Navigation onNavigate={() => setMenuOpen(false)} />
+        <DrawerNavigation onNavigate={() => setMenuOpen(false)} />
         <button
           className="help-button"
           type="button"
@@ -290,11 +174,11 @@ function Workbench() {
       >
         <div className="help-copy">
           <p>
-            从导航选择我的资料、导师推荐、信息搜集、面试准备或申请与进度，再进入具体功能。
+            从顶部选择我的资料、导师、信息、面试或申请，再从下方的标签进入具体功能。
           </p>
           <h3>不迷鹿</h3>
           <p>
-            点击角落的小鹿查看当前页面帮助和调研进度。可以拖动、收起或隐藏，也可以从顶部唤回。
+            点击右下角的小鹿查看当前页面帮助和调研进度。可以拖动或隐藏，隐藏后点顶部的爪印按钮唤回。
           </p>
           <h3>查看资料来源</h3>
           <p>
@@ -312,13 +196,7 @@ function Workbench() {
 
 export default function App() {
   return (
-    <Suspense
-      fallback={
-        <div className="page-loading" role="status">
-          正在打开页面…
-        </div>
-      }
-    >
+    <Suspense fallback={<Spinner delay={350} />}>
       <Routes>
         {[
           "login",

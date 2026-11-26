@@ -420,6 +420,8 @@ export interface components {
             evidence_url?: string | null;
             /** Excerpt */
             excerpt?: string | null;
+            /** Follow Account */
+            follow_account?: string | null;
             /**
              * Publisher
              * @default

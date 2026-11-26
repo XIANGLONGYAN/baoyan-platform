@@ -138,6 +138,23 @@ def check_page(browser, width, origin, client, user, database_path, result):
             detail_screenshot=screenshot(notice, "reopened"),
         )
         print(f"{width}px saved and reopened {notice_id} from {source['url']}", flush=True)
+        follows = page.get_by_role("region", name="关注高校与学院")
+        periodic = follows.get_by_role("checkbox", name="启用后台每日检查")
+        expect(periodic).to_be_disabled()
+        expect(periodic).not_to_be_checked()
+        follows.get_by_role("checkbox", name="启用登录时自动检查").check()
+        periodic.check()
+        for index in range(3):
+            follows.get_by_label("高校", exact=True).nth(index).fill("合成大学")
+            follows.get_by_label("学院", exact=True).nth(index).fill(f"合成院系{index}")
+        with page.expect_response(lambda r: r.url.endswith("/notices/following") and r.request.method == "PUT") as pending_follow:
+            follows.get_by_role("button", name="保存关注设置").click()
+        follow_response = pending_follow.value
+        assert follow_response.status == 200 and follow_response.json()["periodic"] is True
+        assert follow_response.request.post_data_json["periodic"] is True
+        expect(periodic).to_be_checked()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        result["periodic_enabled"] = True
 
 
 def run(report):

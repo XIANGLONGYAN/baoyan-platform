@@ -1,6 +1,7 @@
-"""Login-triggered college follows, durable progress and private update feed."""
+"""College follows, scheduled refresh, durable progress and private update feed."""
 from datetime import datetime, timedelta, timezone
 import json
+import sqlite3
 from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, StringConstraints, field_validator, model_validator
@@ -10,6 +11,7 @@ from .store import now, dump, Conflict, public_notice
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 ACTIVE = ('queued', 'running')
+DAILY = timedelta(hours=24)
 
 
 class FollowTarget(Input):
@@ -31,8 +33,9 @@ class FollowTarget(Input):
 class FollowWrite(Input):
     expected_revision: int = Field(ge=0)
     enabled: bool = True
+    periodic: bool = False
     entry_year: int = Field(ge=2000, le=2100)
-    targets: list[FollowTarget] = Field(min_length=3, max_length=7)
+    targets: list[FollowTarget] = Field(min_length=1, max_length=7)
 
     @model_validator(mode='after')
     def unique(self):
@@ -51,6 +54,7 @@ class FollowTargetRead(FollowTarget):
 class FollowState(Input):
     revision: int = 0
     enabled: bool = False
+    periodic: bool = False
     entry_year: int
     targets: list[FollowTargetRead] = Field(default_factory=list)
     running: bool = False
@@ -84,7 +88,7 @@ def init(db):
 
 def empty():
     return dict(revision=0, enabled=False, entry_year=datetime.now(timezone.utc).year+1, targets=[],
-                running=False, last_attempt_at=None, last_error=None, checked=0)
+                running=False, periodic=False, last_attempt_at=None, last_error=None, checked=0)
 
 
 def read(store, owner):
@@ -103,19 +107,37 @@ def save(store, owner, payload):
         row = db.execute('SELECT body FROM notice_follows WHERE owner=?', (owner,)).fetchone()
         state = json.loads(row[0]) if row else empty()
         if state['revision'] != payload.expected_revision: raise Conflict('FOLLOW_REVISION_CONFLICT')
+        if len(payload.targets)<3 and not (0<len(state['targets'])<3): raise Conflict('FOLLOW_MINIMUM_TARGETS')
         if state['running']: raise Conflict('FOLLOW_CHECK_ACTIVE')
         targets = []
         for target in payload.targets:
             match = next((t for t in state['targets'] if all(t[k] == v for k,v in target.model_dump().items())), None) if state['entry_year'] == payload.entry_year else None
             targets.append(match or dict(target.model_dump(),id=str(uuid4()),last_success_at=None,last_error=None,last_job_id=None))
-        state.update(revision=state['revision']+1,enabled=payload.enabled,entry_year=payload.entry_year,targets=targets,
+        periodic = payload.periodic if 'periodic' in payload.model_fields_set else state.get('periodic', False)
+        state.update(revision=state['revision']+1,enabled=payload.enabled,periodic=payload.enabled and periodic,entry_year=payload.entry_year,targets=targets,
                      last_attempt_at=None,last_error=None,checked=0)
         state.pop('_remaining', None)
         save_db(db,owner,state)
     return state
 
 
-def next_job(store, db, owner, state):
+def add_verified(store, owner, target):
+    with store.db() as db:
+        db.execute('BEGIN IMMEDIATE')
+        row = db.execute('SELECT body FROM notice_follows WHERE owner=?', (owner,)).fetchone()
+        state = json.loads(row[0]) if row else empty()
+        if any(t['school']==target.school and t['department']==target.department for t in state['targets']):
+            return
+        if state['running']: raise Conflict('FOLLOW_CHECK_ACTIVE')
+        if len(state['targets']) >= 7: raise Conflict('FOLLOW_LIMIT_REACHED')
+        if not row:
+            state.update(enabled=True, periodic=True)
+        state['targets'].append(dict(target.model_dump(),id=str(uuid4()),last_success_at=None,last_error=None,last_job_id=None))
+        state['revision'] += 1
+        save_db(db,owner,state)
+
+
+def next_job(store, db, owner, state, *, background=False):
     while state.get('_remaining'):
         target_id = state['_remaining'][0]
         target = next(t for t in state['targets'] if t['id']==target_id)
@@ -126,7 +148,7 @@ def next_job(store, db, owner, state):
         except Conflict:
             state.update(running=False,last_error='NOTICE_LIMIT_REACHED');return None
         job['_follow'] = {'target_id':target_id,'since':target['last_success_at'], 'department':target['department'],
-                          'school':target['school'],'cutoff':job['created_at']}
+                          'school':target['school'],'cutoff':job['created_at'],'background':background}
         db.execute('UPDATE notice_jobs SET body=? WHERE id=?',(dump(job),job['id']))
         target['last_job_id']=job['id'];state['running']=True
         return job['id']
@@ -134,27 +156,60 @@ def next_job(store, db, owner, state):
     return None
 
 
-def start(store,owner,*,instant=None):
+def start(store,owner,*,instant=None,background=False):
     instant = instant or datetime.now(timezone.utc)
     with store.db() as db:
         db.execute('BEGIN IMMEDIATE')
         row=db.execute('SELECT body FROM notice_follows WHERE owner=?',(owner,)).fetchone()
         if not row:return empty(),None
         state=json.loads(row[0])
-        if not state['enabled']:return state,None
+        if not state['enabled'] or (background and not state.get('periodic')):return state,None
         if state['running']:
             target_id = (state.get('_remaining') or [None])[0]
             target = next((t for t in state['targets'] if t['id']==target_id),None)
             job = db.execute('SELECT status FROM notice_jobs WHERE owner=? AND id=?',(owner,target['last_job_id'])).fetchone() if target else None
             if job and job[0] in ACTIVE:return state,None
             state['running']=False
-        if state['last_attempt_at'] and instant-datetime.fromisoformat(state['last_attempt_at'])<timedelta(minutes=10):
+        minimum_interval = DAILY if background else timedelta(minutes=10)
+        if state['last_attempt_at'] and instant-datetime.fromisoformat(state['last_attempt_at'])<minimum_interval:
             save_db(db,owner,state);return state,None
-        # Repeat failed targets on the next visit; successful watermarks are per target.
+        # One failed college cannot advance the watermark of another.
+        previous_attempt = state['last_attempt_at']
         state.update(last_attempt_at=instant.isoformat(),last_error=None,checked=0,_remaining=[t['id'] for t in state['targets']])
-        identifier=next_job(store,db,owner,state)
+        identifier=next_job(store,db,owner,state,background=background)
+        if background and not identifier:
+            state['last_attempt_at'] = previous_attempt
         save_db(db,owner,state)
     return state,identifier
+
+
+def dispatch_due(store, enqueue, *, instant=None, owner_active=None):
+    from baoyan.accounts import can_run_background_job
+    from baoyan.web_sources import NativeSettings, WebError
+    instant = instant or datetime.now(timezone.utc)
+    owner_active = owner_active or can_run_background_job
+    try:
+        NativeSettings.from_env()
+    except WebError:
+        return
+    with store.db() as db:
+        rows = db.execute("""SELECT owner FROM notice_follows
+            WHERE json_extract(body, '$.enabled') AND json_extract(body, '$.periodic')
+            AND COALESCE(json_extract(body, '$.last_attempt_at'), '') <= ?
+            ORDER BY json_extract(body, '$.last_attempt_at'), owner""",
+            ((instant - DAILY).isoformat(),)).fetchall()
+    for row in rows:
+        owner = row['owner']
+        try:
+            if not owner_active(owner):
+                continue
+        except sqlite3.Error:
+            return
+        _, identifier = start(store, owner, instant=instant, background=True)
+        if identifier:
+            enqueue_check(store, identifier, enqueue)
+            return identifier
+    return None
 
 
 def finish(store,job):
@@ -168,11 +223,20 @@ def finish(store,job):
         if not row:return None
         state=json.loads(row[0]);target=next((t for t in state['targets'] if t['id']==context['target_id']),None)
         if not target or target['last_job_id']!=job['id'] or not state.get('_remaining') or state['_remaining'][0]!=target['id']:return None
-        # Partial or failed reads must never advance the last-success watermark.
-        incomplete = job.get('error') or next((w for w in job['warnings'] if w not in ('ENTRY_YEAR_UNVERIFIED','PUBLICATION_DATE_UNVERIFIED','DEADLINE_QUOTE_UNVERIFIED','DEADLINE_DATE_REQUIRES_REVIEW','DEADLINE_TIME_UNVERIFIED')),None)
+        # A bounded check may set a watermark after reaching verified evidence.
+        non_blocking = {'ENTRY_YEAR_UNVERIFIED','PUBLICATION_DATE_UNVERIFIED','DEADLINE_QUOTE_UNVERIFIED',
+                        'DEADLINE_DATE_REQUIRES_REVIEW','DEADLINE_TIME_UNVERIFIED'}
+        if job['notice_ids'] or job['_state'].get('sections'):
+            non_blocking.add('PAGE_BUDGET_LIMITED_COVERAGE')
+        incomplete = job.get('error') or next((w for w in job['warnings'] if w not in non_blocking), None)
         if job['status'] in ACTIVE:return None
         if job['status'] not in ('succeeded','partial'): incomplete=incomplete or 'FOLLOW_CHECK_INCOMPLETE'
         if not job['_state'].get('sources'): incomplete=incomplete or 'FOLLOW_NO_SOURCES'
+        if job.get('error') in ('FOLLOW_OWNER_INACTIVE', 'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'):
+            state.update(running=False,last_error=job['error'],_remaining=[])
+            target['last_error']=job['error']
+            save_db(db,owner,state)
+            return None
         target['last_error']=incomplete
         if not incomplete:target['last_success_at']=context['cutoff']
         if incomplete:state['last_error']='FOLLOW_SOME_FAILED'
@@ -190,7 +254,7 @@ def finish(store,job):
         state['_remaining'].pop(0);state['checked']+=1
         if job.get('error') in ('MODEL_QUOTA_OR_AUTH','MODEL_QUOTA','MODEL_NOT_CONFIGURED'):
             state.update(running=False,enabled=False,revision=state['revision']+1,last_error=job['error']);state['_remaining']=[];identifier=None
-        else:identifier=next_job(store,db,owner,state)
+        else:identifier=next_job(store,db,owner,state,background=context.get('background',False))
         save_db(db,owner,state)
     return identifier
 
@@ -234,7 +298,7 @@ def create_router(store,owner_dependency,enqueue):
     @router.put('',response_model=FollowState)
     def put(payload:FollowWrite,owner:str=Depends(owner_dependency)):
         try:state=save(store,owner,payload)
-        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
+        except Conflict as error:raise HTTPException(422 if str(error)=='FOLLOW_MINIMUM_TARGETS' else 409,detail={'code':str(error)}) from None
         return FollowState(**{k:v for k,v in state.items() if not k.startswith('_')})
 
     @router.post('/check',response_model=FollowState)
