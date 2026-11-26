@@ -1,10 +1,11 @@
 """Canonical profile fields and confirmation rules; never infer missing answers."""
 from __future__ import annotations
 
+import re
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 Text = Annotated[str, StringConstraints(max_length=6000)]
 Short = Annotated[str, StringConstraints(max_length=300)]
@@ -192,6 +193,32 @@ def profile_issues(p: StudentProfile) -> list[Issue]:
     return issues
 
 
+class Contact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(default="", max_length=40)
+    phone: str = Field(default="", max_length=40)
+    email: str = Field(default="", max_length=120)
+
+    @field_validator("name", "phone", "email", mode="before")
+    @classmethod
+    def trimmed(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("phone")
+    @classmethod
+    def phone_shape(cls, value):
+        if value and not re.fullmatch(r"[0-9+\- ]+", value):
+            raise ValueError("手机只能包含数字、+、- 和空格。")
+        return value
+
+    @field_validator("email")
+    @classmethod
+    def email_shape(cls, value):
+        if value and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+            raise ValueError("邮箱格式不正确。")
+        return value
+
+
 class ProfileWrite(BaseModel):
     model_config = ConfigDict(extra="forbid")
     student_profile: StudentProfile
@@ -203,6 +230,8 @@ class ProfileWrite(BaseModel):
     questionnaire_state: dict | None = None
     # The profile page saves one section at a time; missing answers are recorded as gaps.
     allow_incomplete: bool = Field(default=False, strict=True)
+    # Contact edited on the profile page; replaces original_profile.contact while the rest is carried forward.
+    contact: Contact | None = None
 
 
 class DraftWrite(BaseModel):
