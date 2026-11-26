@@ -80,7 +80,8 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
         try:
             return store.confirm(owner, ProfileWrite(student_profile=student, expected_revision=payload.expected_revision,
                                   request_id=payload.request_id, confirmed=True, data_processing_consent=True,
-                                  original_profile=original_profile, questionnaire_state=private_state(payload.state)))
+                                  original_profile=original_profile, questionnaire_state=private_state(payload.state)),
+                                 merge_questionnaire=True)
         except RevisionConflict:
             raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "个人资料已更新，请先读取最新内容。"}) from None
 

@@ -10,7 +10,7 @@ import { ApiError, request } from '../../shared/http';
 import { num, sec, sectionEmpty, str, type Profile, type ProfileStatus, type SectionKey } from './model';
 import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError, type FillSection } from './resume';
 import { ResumeFill } from './ResumeFill';
-import { BasicEditor, BasicView, ExperienceEditor, ExperienceView, GoalsEditor, GoalsView, InterestsEditor, InterestsView, ScoresEditor, ScoresView, type Editing } from './sections';
+import { BasicEditor, BasicView, ExperienceEditor, ExperienceView, GoalsEditor, GoalsView, InterestsEditor, InterestsView, ScoresEditor, ScoresView, contactOf, type Contact, type Editing } from './sections';
 import './profile.css';
 
 const tiles: { key: SectionKey; title: string; className: string; resume?: FillSection }[] = [
@@ -93,14 +93,15 @@ export default function ProfilePage() {
 
   const revisionNow = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
   /** Applies one section's change to the latest stored profile and saves it as a new confirmed revision. */
-  async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean) {
+  async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean, contact?: Contact) {
     const user = owner;
     if (busy.current || !user) return false;
     const current = cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest ?? null;
     const base = (current?.student_profile ?? {}) as unknown as Profile;
     const next = structuredClone(base);
     apply(next);
-    const changed = JSON.stringify(next) !== JSON.stringify(base);
+    const contactChanged = !!contact && JSON.stringify(contact) !== JSON.stringify(contactOf(current));
+    const changed = contactChanged || JSON.stringify(next) !== JSON.stringify(base);
     if (changed && !current && !consented) { setError('请先勾选同意保存。'); return false; }
     busy.current = true; setSaving(true); setError('');
     try {
@@ -108,10 +109,10 @@ export default function ProfilePage() {
         const expected = opened.current;
         if ((current?.profile_revision ?? 0) !== expected) throw new ApiError('PROFILE_REVISION_CONFLICT', 409);
         // A retry of the same content reuses its request id, so a lost response cannot save twice.
-        const signature = JSON.stringify([next, expected]);
+        const signature = JSON.stringify([next, expected, contactChanged ? contact : null]);
         if (attempt.current.signature !== signature) attempt.current = { signature, id: crypto.randomUUID() };
         const record = await confirmProfile({ student_profile: next as unknown as StudentProfile, expected_revision: expected, request_id: attempt.current.id,
-          confirmed: true, data_processing_consent: true, allow_incomplete: true }, user);
+          confirmed: true, data_processing_consent: true, allow_incomplete: true, ...(contactChanged ? { contact } : {}) }, user);
         cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], ...old, latest: record, questionnaire_started: true }));
         void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
         opened.current = record.profile_revision;
@@ -144,9 +145,9 @@ export default function ProfilePage() {
     session.current++; opened.current = revisionNow(); setError(''); setFill(section);
   }
   const ctx: Editing = {
-    save: (apply, displayName) => {
+    save: (apply, displayName, contact) => {
       const section = editing, mine = session.current;
-      void persist(apply, displayName, consent).then(ok => { if (ok && session.current === mine) { setDirty(false); setEditing(null); setSaved(section); } });
+      void persist(apply, displayName, consent, contact).then(ok => { if (ok && session.current === mine) { setDirty(false); setEditing(null); setSaved(section); } });
     },
     fail: setError,
     cancel: () => { session.current++; setEditing(null); setError(''); setDirty(false); },
@@ -181,11 +182,11 @@ export default function ProfilePage() {
   const identity = [str(b.school), str(b.major), num(b.entry_year) !== null ? `申请 ${b.entry_year} 年入学` : ''].filter(Boolean);
   const fallback = { school: account.data?.university.trim() ?? '', major: account.data?.major.trim() ?? '' };
   const views: Record<SectionKey, () => ReactNode> = {
-    basic: () => <BasicView profile={profile} name={name} />, scores: () => <ScoresView profile={profile} />, experience: () => <ExperienceView profile={profile} />,
+    basic: () => <BasicView profile={profile} name={name} contact={contactOf(latest)} />, scores: () => <ScoresView profile={profile} />, experience: () => <ExperienceView profile={profile} />,
     interests: () => <InterestsView profile={profile} />, goals: () => <GoalsView profile={profile} />,
   };
   const forms: Record<SectionKey, () => ReactNode> = {
-    basic: () => <BasicEditor profile={profile} name={name} fallback={fallback} ctx={ctx} />, scores: () => <ScoresEditor profile={profile} ctx={ctx} />,
+    basic: () => <BasicEditor profile={profile} name={name} contact={contactOf(latest)} fallback={fallback} ctx={ctx} />, scores: () => <ScoresEditor profile={profile} ctx={ctx} />,
     experience: () => <ExperienceEditor profile={profile} ctx={ctx} />, interests: () => <InterestsEditor profile={profile} ctx={ctx} />, goals: () => <GoalsEditor profile={profile} ctx={ctx} />,
   };
 

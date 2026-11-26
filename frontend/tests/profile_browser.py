@@ -77,6 +77,7 @@ FACTS = {"name": "", "phone": "", "email": "", "school": "【示例】华东某�
 # test calls it with a complete synthetic profile instead of answering all 18 questions.
 SAVE = """(s) => { window.__probe = null; window.__workspaceCall('confirm', { profile: { schema_version: 'baoyan_student_profile.v1.0', student_profile: s },
   state: window.__workspaceGetSnapshot() }).then(() => { window.__probe = 'saved'; }, e => { window.__probe = e.message; }); }"""
+SAVE_WITH_CONTACT = SAVE.replace("student_profile: s }", "student_profile: s.student, contact: s.contact }")
 model_calls = []
 MODEL_GATE = threading.Event()  # cleared to hold the synthetic model, as a slow extraction
 MODEL_GATE.set()
@@ -504,6 +505,67 @@ def browse_edit_conflict_replace(browser, origin, width, client):
                     mentor_contract="accepted", nav=fits)
 
 
+def contact_survives_and_questionnaire_merges(browser, origin, width, client):
+    """Contact on 个人资料, kept across section saves; a later questionnaire save keeps the newer page edits."""
+    context, page = open_page(browser, client, width)
+    with context:
+        page.goto(origin + "/application-profile")
+        frame = questionnaire(page)
+        frame.evaluate(SAVE_WITH_CONTACT, dict(student=STUDENT, contact=dict(name="", phone="", email="")))
+        expect(page).to_have_url(origin + "/profile")
+        basic = tile(page, "基本情况")
+        basic.get_by_role("button", name="编辑基本情况").click()
+        basic.get_by_label("本科专业", exact=True).fill("软件工程")
+        basic.get_by_label("姓名（可选）", exact=True).fill("【示例】林同学")
+        basic.get_by_label("手机（可选）", exact=True).fill("+86 138-0000 0000")
+        basic.get_by_label("邮箱（可选）", exact=True).fill("lin@example.org")
+        no_overflow(page)
+        shot(page, "contact-edit", width)
+        basic.get_by_role("button", name="保存", exact=True).click()
+        expect(basic.get_by_role("status")).to_have_text("已保存。")
+        for text in ("【示例】林同学", "+86 138-0000 0000", "lin@example.org", "软件工程"):
+            expect(basic).to_contain_text(text)
+        no_overflow(page)
+        shot(page, "contact", width)
+        contact = status(client)["latest"]["original_profile"]["contact"]
+        assert contact == dict(name="【示例】林同学", phone="+86 138-0000 0000", email="lin@example.org"), contact
+        # A later section save keeps the contact.
+        goals = tile(page, "目标与偏好")
+        goals.get_by_role("button", name="编辑目标与偏好").click()
+        goals.get_by_label("申请策略", exact=True).select_option("以挑战性目标为主")
+        goals.get_by_role("button", name="保存", exact=True).click()
+        expect(goals.get_by_role("status")).to_have_text("已保存。")
+        assert status(client)["latest"]["original_profile"]["contact"] == contact
+        # Bad values are refused before anything is sent.
+        basic.get_by_role("button", name="编辑基本情况").click()
+        basic.get_by_label("邮箱（可选）", exact=True).fill("not-an-email")
+        basic.get_by_role("button", name="保存", exact=True).click()
+        expect(basic.get_by_role("alert")).to_have_text("邮箱格式不正确。")
+        basic.get_by_role("button", name="取消", exact=True).click()
+
+        # The questionnaire reopens with its older answers; changing a different answer keeps the page edits.
+        revision = status(client)["latest"]["profile_revision"]
+        page.goto(origin + "/application-profile")
+        frame = questionnaire(page)
+        answers = deepcopy(STUDENT)
+        answers["priorities"] = dict(answers["priorities"], selected=["地区与城市"])
+        frame.evaluate(SAVE_WITH_CONTACT, dict(student=answers, contact=dict(name="", phone="", email="")))
+        page.locator("dialog[open]").get_by_role("button", name="更新", exact=True).click()
+        expect(page).to_have_url(origin + "/profile")
+        latest = status(client)["latest"]
+        assert latest["profile_revision"] == revision + 1 and latest["questionnaire_state"] is not None
+        assert latest["student_profile"]["background"]["major"] == "软件工程"
+        assert latest["student_profile"]["strategy"]["strategy"] == "以挑战性目标为主"
+        assert latest["student_profile"]["priorities"]["selected"] == ["地区与城市"]
+        basic = tile(page, "基本情况")
+        for text in ("【示例】林同学", "+86 138-0000 0000", "lin@example.org", "软件工程"):
+            expect(basic).to_contain_text(text)
+        expect(tile(page, "目标与偏好")).to_contain_text("以挑战性目标为主")
+        no_overflow(page)
+        shot(page, "contact-merged", width)
+        return dict(revision=latest["profile_revision"])
+
+
 def empty_sections_and_resume_fill(browser, origin, width, client):
     """No profile yet: every tile empty with its entries; 从简历补全 proposes values the user ticks; consent asked once."""
     call(client, "PATCH", "/account/profile", json={"university": "【示例】旧填写大学", "major": "【示例】旧填写专业"})
@@ -629,13 +691,14 @@ def main():
                     for width in (1440, 390):
                         result = dict(width=width)
                         with httpx.Client(base_url=origin, trust_env=False) as fresh, httpx.Client(base_url=origin, trust_env=False) as seeded, \
-                                httpx.Client(base_url=origin, trust_env=False) as newcomer:
-                            emails = {name: f"{name}-{width}@example.org" for name in ("fresh", "seeded", "newcomer")}
-                            for name, client in (("fresh", fresh), ("seeded", seeded), ("newcomer", newcomer)):
+                                httpx.Client(base_url=origin, trust_env=False) as newcomer, httpx.Client(base_url=origin, trust_env=False) as merger:
+                            emails = {name: f"{name}-{width}@example.org" for name in ("fresh", "seeded", "newcomer", "merger")}
+                            for name, client in (("fresh", fresh), ("seeded", seeded), ("newcomer", newcomer), ("merger", merger)):
                                 test_web.signup(client, root / "accounts", emails[name])
                             result["questionnaire"] = new_user_and_questionnaire(browser, origin, width, fresh, emails["fresh"])
                             result["profile"] = browse_edit_conflict_replace(browser, origin, width, seeded)
                             result["empty"] = empty_sections_and_resume_fill(browser, origin, width, newcomer)
+                            result["merge"] = contact_survives_and_questionnaire_merges(browser, origin, width, merger)
                         report["viewports"].append(result)
                     browser.close()
             finally:
