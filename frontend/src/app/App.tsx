@@ -26,7 +26,6 @@ const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
 const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
 const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
-const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
 const OutreachPage = lazy(
   () => import("../modules/mentor-outreach/OutreachPage"),
 );
@@ -120,7 +119,8 @@ function Workbench() {
                   </section>
                 }
               />
-              <Route path="/resume-review" element={<ReviewPage />} />
+              {/* 简历修改 became AI 审阅 in the resume editor; old links land on 申请材料. */}
+              <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />
               <Route path="/research/unified" element={<LegacySearchRoute />} />
