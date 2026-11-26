@@ -11,6 +11,7 @@ import {
   navigationPath,
   currentFeature,
 } from "../src/app/navigation.ts";
+import { areas, locate } from "../src/app/areas.ts";
 import type { Data, Project } from "../src/modules/applications/api.ts";
 const now = Date.parse("2026-11-16T15:30:00Z");
 const record = (data: Partial<Data>) => ({ data }) as Project;
@@ -78,8 +79,8 @@ test("nearest future event is selected, with overdue fallback", () => {
 test("sidebar entries retain merged sections and include the database library", () => {
   assert.equal(navigationGroups.flatMap((group) => group.items).length, 8);
   for (const [child, parent] of [
-    ["/application-profile", "/profile"],
-    ["/resume-review", "/materials"],
+    ["/profile", "/application-profile"],
+    ["/materials", "/application-profile"],
     ["/mentor-matching", "/mentor-library"],
     ["/notices", "/research"],
     ["/reading", "/research"],
@@ -92,12 +93,28 @@ test("sidebar entries retain merged sections and include the database library", 
     assert.equal(navigationPath(child), parent);
   }
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
+  assert.equal(currentFeature("/resume-review")?.title, "简历修改");
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
   assert.equal(currentFeature("/mentor-library/matching")?.title, "知识库匹配比较");
   assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
   const mentorEntry = navigationGroups.find(group => group.title === "导师推荐")!.items[0];
   assert.equal(mentorEntry.path, "/mentor-library");
   assert.equal(currentFeature("/mentor-discovery")?.title, "联网查找导师（旧工具）");
+});
+
+test("我的资料 has three tabs and resume review stays routable without a tab", () => {
+  const mine = areas.find((area) => area.title === "我的资料");
+  assert.deepEqual(mine?.tabs, [
+    { path: "/application-profile", title: "入门问卷" },
+    { path: "/profile", title: "个人资料" },
+    { path: "/materials", title: "申请材料" },
+  ]);
+  assert.equal(locate("/profile")?.tab.title, "个人资料");
+  assert.deepEqual(areas.map((area) => area.title), ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]);
+  assert.equal(locate("/resume-review"), undefined);
+  assert.ok(!areas.some((area) => area.tabs.some((tab) => tab.path === "/resume-review")));
+  for (const item of navigationGroups.flatMap((group) => group.items))
+    assert.doesNotMatch(item.help + item.description + item.title, /画像/);
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
