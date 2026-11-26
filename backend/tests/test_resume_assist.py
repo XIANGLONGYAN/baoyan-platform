@@ -125,6 +125,14 @@ def test_facts_accept_rephrasing_of_the_inputs(text):
     assert Facts(content(), []).problem(text) is None
 
 
+def test_engine_numeric_tokens_work_with_chinese_quantities():
+    facts = Facts(ResumeContent(), [])
+    assert '数字' in facts.problem('完成20份访谈，整理三篇论文')
+    facts = Facts(ResumeContent(), [], '带领12人团队，雅思6.5')
+    assert facts.problem('带领十二人团队，雅思6.5') is None
+    assert '6.6' in facts.problem('雅思6.6')
+
+
 def fact(text, role='self_report', path='student_profile.experience.manual_story'):
     return Evidence(id='P1', source='合成', text=text, confirmed=True, field_path=path, role=role)
 
@@ -200,7 +208,7 @@ def test_revise_returns_checked_changes_and_saves_nothing(web, monkeypatch):
     assert [c['id'] for c in result['changes']] == ['order', 'entry:pro-2', 'entry:res-1']
     assert result['summary'] == '写明本人负责的环节'
     assert {d['label']: d['reason'] for d in result['dropped']} == {
-        '科研经历 · 县级融媒体中心的用户参与机制': '资料中没有的数字：999', '获奖 · 国家奖学金': '资料中没有的名称：国家奖学金'}
+        '科研经历 · 县级融媒体中心的用户参与机制': '资料中没有的数字：999', '获奖 · 国家奖学金': '资料中没有的数字：2025-10'}
     proposal = result['content']
     assert entry(proposal, 'res-1')['bullets'][1] == '设计并发放问卷，回收有效问卷 412 份，用 Python 完成数据清洗'
     assert entry(proposal, 'res-2') == entry(data(), 'res-2') and len(section(proposal, 'awards')['entries']) == 3

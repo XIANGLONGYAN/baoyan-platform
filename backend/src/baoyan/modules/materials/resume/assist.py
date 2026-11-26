@@ -316,7 +316,9 @@ def cn_value(text):
 
 
 def all_numbers(text):
-    return numbers(text) | {cn_value(m) for m in CN_NUMBER.findall(text)}
+    # The engine represents decimal numbers and dates as tagged tuples. Chinese quantities use
+    # the same representation, so 十二 still matches 12 and mixed new quantities can be sorted.
+    return numbers(text) | {('number', str(cn_value(m))) for m in CN_NUMBER.findall(text)}
 
 
 def stated(text, marker):
@@ -362,8 +364,8 @@ class Facts:
         profile and instruction, so a figure or level from another entry cannot be moved in.
         """
         scope = self.text if local is None else local + '\n' + self.shared
-        if extra := sorted(all_numbers(text) - (self.numbers if local is None else all_numbers(scope))):
-            return '资料中没有的数字：' + '、'.join(map(str, extra[:3]))
+        if extra := sorted(all_numbers(text) - (self.numbers if local is None else all_numbers(scope)), key=str):
+            return '资料中没有的数字：' + '、'.join('-'.join(map(str, item[1:])) for item in extra[:3])
         for match in TITLES.finditer(text):
             title = next(g for g in match.groups() if g)
             if title not in self.text:
