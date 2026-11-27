@@ -417,12 +417,19 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
-    app.include_router(create_library_router(library, store, notices, owner, materials, message_path))
+    from baoyan.modules.information_search.xhs_queue import read_queued_xhs_link, search_queued_xhs
+
+    async def queued_xhs_link(identity, url, *, disconnected):
+        return await read_queued_xhs_link(store, enqueue, identity, url, disconnected=disconnected)
+
+    app.include_router(create_library_router(
+        library, store, notices, owner, materials, message_path,
+        xhs_link_reader=queued_xhs_link if settings.collection_enabled else None,
+    ))
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
-    from baoyan.modules.information_search.xhs_queue import search_queued_xhs
 
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)
@@ -448,6 +455,7 @@ def create_web_app(
     mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
     app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
+                                     commit_guard=accounts.session_commit_guard,
                                      max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
 

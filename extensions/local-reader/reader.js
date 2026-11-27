@@ -1,0 +1,137 @@
+// These functions are also serialized by chrome.scripting; keep their inputs explicit.
+export function identify(raw) {
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" || u.port || u.username || u.password)
+    return null;
+  const p = u.pathname.replace(/\/$/, "");
+  const host = u.hostname;
+  let m;
+  if (host === "mp.weixin.qq.com") {
+    if ((m = p.match(/^\/s\/([A-Za-z0-9_-]+)$/))) return "wechat:slug:" + m[1];
+    if (p === "/s") {
+      const parts = ["__biz", "mid", "idx"].map((k) =>
+        u.searchParams.getAll(k),
+      );
+      if (parts.every((a) => a.length === 1 && /^[\w=-]+$/.test(a[0])))
+        return "wechat:msg:" + parts.map((a) => a[0]).join(":");
+    }
+  }
+  if (
+    [
+      "www.xiaohongshu.com",
+      "xiaohongshu.com",
+      "www.rednote.com",
+      "rednote.com",
+    ].includes(host) &&
+    (m = p.match(/^\/(?:explore|discovery\/item)\/([a-fA-F0-9]{24})$/))
+  )
+    return "xhs:note:" + m[1].toLowerCase();
+  return null;
+}
+
+export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
+  const here = location.href;
+  const wanted = new URL(wantedUrl);
+  if (here !== observedUrl) return { status: "pending" };
+  if (
+    location.hostname !== wanted.hostname &&
+    !(
+      expected.startsWith("xhs:note:") &&
+      /^(www\.)?(xiaohongshu|rednote)\.com$/.test(location.hostname)
+    )
+  )
+    return { status: "unavailable" };
+  const visible = (el) =>
+    !!el &&
+    el.getClientRects().length > 0 &&
+    (typeof el.checkVisibility !== "function" ||
+      el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  const elements = (scope, selector) =>
+    [...scope.querySelectorAll(selector)].filter(visible);
+  const loginSelector =
+    "#js_verify,.SignFlow,.SignFlowModal,.LoginModal,.login-container,.login-modal,#captcha,.captcha-container,.verify-dialog";
+  if (
+    elements(document, loginSelector).length ||
+    (location.hostname === "mp.weixin.qq.com" &&
+      location.pathname === "/mp/wappoc_appmsgcaptcha")
+  )
+    return { status: "login_required" };
+  // The URL can change as an SPA mounts; the caller also verifies the returned URL after extraction.
+  if (!sameArticle) return { status: "unavailable" };
+  const [platform, , id] = expected.split(":");
+  let roots = [];
+  if (platform === "wechat") roots = elements(document, "#js_content");
+  if (platform === "xhs") {
+    roots = elements(
+      document,
+      "#noteContainer #detail-desc, .note-detail-mask #detail-desc, #noteContainer .note-content .desc",
+    );
+    const meta = document.querySelector(
+      'meta[property="og:url"],link[rel="canonical"]',
+    );
+    const href = meta?.getAttribute("content") || meta?.getAttribute("href");
+    const linkedId = href?.match(
+      /\/(?:explore|discovery\/item)\/([a-fA-F0-9]{24})(?:[/?#]|$)/,
+    )?.[1];
+    const domId = roots[0]
+      ?.closest("[data-note-id]")
+      ?.getAttribute("data-note-id");
+    if ([linkedId, domId].some((value) => value && value.toLowerCase() !== id))
+      return { status: "unavailable" };
+  }
+  // An empty or collapsed root is not a complete article. Never expand controls on behalf of the user.
+  roots = roots.filter(
+    (e) => !roots.some((other) => other !== e && e.contains(other)),
+  );
+  if (roots.length !== 1) return { status: "pending" };
+  const root = roots[0];
+  if (
+    root.closest(
+      '.is-collapsed,.RichContent--collapsed,[aria-expanded="false"]',
+    ) ||
+    elements(
+      root.parentElement,
+      ".ContentItem-expandButton,.RichContent-expandButton",
+    ).length
+  )
+    return { status: "unavailable" };
+  for (let el = root; el && el !== document.body; el = el.parentElement) {
+    const css = getComputedStyle(el);
+    if (
+      (["hidden", "clip"].includes(css.overflowY) &&
+        el.scrollHeight > el.clientHeight + 2) ||
+      (parseInt(css.webkitLineClamp) > 0 &&
+        el.scrollHeight > el.clientHeight + 2)
+    )
+      return { status: "unavailable" };
+  }
+  // innerText already excludes display:none; opacity, inert and aria-hidden can still contain gated text.
+  if (
+    [...root.querySelectorAll("*")].some(
+      (el) =>
+        el.getClientRects().length &&
+        el.textContent.trim() &&
+        (!visible(el) || el.closest('[inert],[aria-hidden="true"]')),
+    )
+  )
+    return { status: "unavailable" };
+  const text = root.innerText.trim();
+  if (!text) return { status: "unavailable" };
+  let end = 0;
+  let points = 0;
+  for (const point of text) {
+    if (++points > 40000) break;
+    end += point.length;
+  }
+  return {
+    status: "ok",
+    text: text.slice(0, end),
+    url: here,
+    truncated: end < text.length,
+  };
+}

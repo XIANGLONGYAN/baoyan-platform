@@ -97,6 +97,36 @@ async def test_xhs_has_no_usable_citation_when_connector_identity_changes():
 
 
 @pytest.mark.asyncio
+async def test_exact_search_clues_survive_unreadable_body_and_stop_on_verification():
+    ids = [digit * 24 for digit in 'abcd']
+    links = ['https://www.xiaohongshu.com/explore/' + note_id for note_id in ids]
+    notes = [dict(card(ids[0], '推免面试经验'), source_url=links[0]),
+             dict(card(ids[1], ''), source_url=links[1]),
+             dict(card(ids[2], '面试经验待验证'), source_url=links[2]),
+             dict(card(ids[3], '面试经验'), source_url='https://example.org/incorrect')]
+    connector = Connector(notes, {
+        'opaque-' + ids[0]: detail(ids[0], ' '),
+        'opaque-' + ids[1]: detail(ids[1], None),
+        'opaque-' + ids[2]: failed('VERIFICATION_REQUIRED'),
+    })
+    notes[1]['note_ref'] = None
+    connector.notes = [notes[0], notes[1], notes[2]]
+    with pytest.raises(xhs.XhsSearchUnavailable, match='VERIFICATION_REQUIRED') as stopped:
+        await xhs.search_xhs('owner', '面试', connector_factory=lambda: connector)
+    assert [(row['title'], row['url'], row['read_status']) for row in stopped.value.records] == [
+        ('推免面试经验', links[0], 'excerpt_only'),
+        ('面试经验待验证', links[2], 'excerpt_only'),
+    ]
+    missing = Connector([notes[1], notes[3]], {
+        'opaque-' + ids[3]: detail(ids[3], ''),
+    })
+    assert await xhs.search_xhs('owner', '面试', connector_factory=lambda: missing) == [
+        {'platform': 'xiaohongshu', 'title': '', 'url': links[1],
+         'excerpt': '', 'read_status': 'excerpt_only'},
+    ]
+
+
+@pytest.mark.asyncio
 async def test_xhs_distinguishes_empty_results_from_login_and_timeout(monkeypatch):
     no_results = Connector([], {})
     assert await xhs.search_xhs('owner', '最新导师招生', connector_factory=lambda: no_results) == []
