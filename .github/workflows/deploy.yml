@@ -106,6 +106,15 @@ jobs:
           if-no-files-found: error
       - name: Verify 个人资料, 入门问卷 and 我的资料 navigation in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_browser.py
+      - name: Verify questionnaire viewport, partial saves and resume reuse
+        run: backend/.venv/bin/python frontend/tests/questionnaire_browser.py
+      - name: Preserve questionnaire browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: questionnaire-${{ github.sha }}
+          path: var/questionnaire-proof
+          if-no-files-found: error
       - name: Preserve 个人资料 browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

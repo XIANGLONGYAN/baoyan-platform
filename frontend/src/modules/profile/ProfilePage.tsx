@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
-import { Link, useBlocker } from 'react-router';
+import { Link, useBlocker, useSearchParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, FileText, Pencil, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
@@ -47,6 +47,7 @@ function Tile({ tile, empty, editing, saved, locked, onEdit, children }: {
 }
 
 export default function ProfilePage() {
+  const [searchParams] = useSearchParams();
   const auth = useAuth();
   const cache = useQueryClient();
   const owner = auth.user?.id;
@@ -191,6 +192,7 @@ export default function ProfilePage() {
   };
 
   return <div className="pb">
+    {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人资料。 <Link to="/materials">去申请材料</Link></p>}
     <header className="pb-head">
       <div className="pb-id">
         <span className="pb-avatar" aria-hidden="true">{Array.from(name.trim())[0]?.toUpperCase() || '我'}</span>

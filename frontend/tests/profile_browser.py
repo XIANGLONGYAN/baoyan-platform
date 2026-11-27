@@ -187,6 +187,11 @@ def tile(page, title):
 
 
 def questionnaire(page):
+    # Returning users see the saved questionnaire status before resuming its answers.
+    resume = page.get_by_role("button", name="继续填写", exact=True)
+    expect(page.locator("iframe.original-questionnaire-frame").or_(resume)).to_be_visible()
+    if resume.is_visible():
+        resume.click()
     frame = page.locator("iframe.original-questionnaire-frame").element_handle().content_frame()
     frame.wait_for_function("() => typeof window.__workspaceCall === 'function' && typeof window.__workspaceGetSnapshot === 'function'")
     return frame
@@ -253,8 +258,11 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         shot(page, "intake-final", width)
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/original/confirm")) as saved:
             frame.evaluate(SAVE, LONG_STUDENT)
+            consent = page.get_by_role("dialog", name="保存到个人资料", exact=True)
+            consent.get_by_role("checkbox").check()
+            consent.get_by_role("button", name="保存到个人资料").click()
         assert saved.value.status == 200
-        expect(page).to_have_url(origin + "/profile")
+        expect(page).to_have_url(re.compile(re.escape(origin) + r"/profile(?:\?from=questionnaire)?$"))
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 1 and latest["questionnaire_state"] is not None
         expect(tile(page, "基本情况")).to_contain_text("【示例】华东某大学")
@@ -286,7 +294,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         assert status(client)["latest"]["profile_revision"] == 2
         frame.evaluate(SAVE, STUDENT)
         page.locator("dialog[open]").get_by_role("button", name="更新", exact=True).click()
-        expect(page).to_have_url(origin + "/profile")
+        expect(page).to_have_url(re.compile(re.escape(origin) + r"/profile(?:\?from=questionnaire)?$"))
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 3 and latest["questionnaire_state"] is not None
 
@@ -512,7 +520,10 @@ def contact_survives_and_questionnaire_merges(browser, origin, width, client):
         page.goto(origin + "/application-profile")
         frame = questionnaire(page)
         frame.evaluate(SAVE_WITH_CONTACT, dict(student=STUDENT, contact=dict(name="", phone="", email="")))
-        expect(page).to_have_url(origin + "/profile")
+        consent = page.get_by_role("dialog", name="保存到个人资料", exact=True)
+        consent.get_by_role("checkbox").check()
+        consent.get_by_role("button", name="保存到个人资料").click()
+        expect(page).to_have_url(re.compile(re.escape(origin) + r"/profile(?:\?from=questionnaire)?$"))
         basic = tile(page, "基本情况")
         basic.get_by_role("button", name="编辑基本情况").click()
         basic.get_by_label("本科专业", exact=True).fill("软件工程")
@@ -551,7 +562,7 @@ def contact_survives_and_questionnaire_merges(browser, origin, width, client):
         answers["priorities"] = dict(answers["priorities"], selected=["地区与城市"])
         frame.evaluate(SAVE_WITH_CONTACT, dict(student=answers, contact=dict(name="", phone="", email="")))
         page.locator("dialog[open]").get_by_role("button", name="更新", exact=True).click()
-        expect(page).to_have_url(origin + "/profile")
+        expect(page).to_have_url(re.compile(re.escape(origin) + r"/profile(?:\?from=questionnaire)?$"))
         latest = status(client)["latest"]
         assert latest["profile_revision"] == revision + 1 and latest["questionnaire_state"] is not None
         assert latest["student_profile"]["background"]["major"] == "软件工程"

@@ -1,6 +1,16 @@
 .intake-page { max-width: 1080px; margin-inline: auto; }
 .intake-original-page { max-width: none; }
-.original-questionnaire-frame { display: block; width: 100%; min-height: 600px; border: 0; background: transparent; }
+.original-questionnaire-frame { display: block; width: 100%; height: 50dvh; min-height: 0; border: 0; background: white; }
+body.questionnaire-active .main-content { padding-bottom: 0; }
+body.questionnaire-active .intake-original-page { max-width: var(--content); }
+.questionnaire-consent { display: flex; align-items: center; gap: 10px; }
+.questionnaire-status { padding-block: 32px; }
+@media (max-width: 560px) {
+  body.questionnaire-active .main-content { padding-top: 16px; }
+  .intake-original-page .page-head { margin-bottom: 16px; gap: 12px; }
+  .intake-original-page .page-head .sub { font-size: 20px; }
+  .intake-original-page .page-actions { gap: 8px; }
+}
 .intake-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; }
 .intake-notice, .intake-error { margin: 0 0 20px; padding: 12px 16px; border-radius: var(--radius); font-size: 15px; line-height: 1.7; }
 .intake-notice { background: var(--gray-50); color: var(--ink); }

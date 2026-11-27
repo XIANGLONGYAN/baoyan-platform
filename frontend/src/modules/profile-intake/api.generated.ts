@@ -479,6 +479,11 @@ export interface components {
         /** OriginalConfirmWrite */
         OriginalConfirmWrite: {
             /**
+             * Allow Incomplete
+             * @default false
+             */
+            allow_incomplete: boolean;
+            /**
              * Confirmed
              * @constant
              */
@@ -541,9 +546,16 @@ export interface components {
             ai: components["schemas"]["AssistStatus"];
             /** Draft Revision */
             draft_revision: number;
+            /** Last Saved At */
+            last_saved_at?: string | null;
             latest: components["schemas"]["ProfileRead"] | null;
             /** Profile Revision */
             profile_revision: number;
+            /**
+             * Questionnaire Complete
+             * @default false
+             */
+            questionnaire_complete: boolean;
             /** State */
             state: {
                 [key: string]: unknown;

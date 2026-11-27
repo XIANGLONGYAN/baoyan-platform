@@ -6,7 +6,9 @@
 
 前端 `modules/profile-intake/original/` 保留原HTML/CSS/JS、学科目录、JSZip、PDF.js及许可证。React通过独立文档隔离样式和全局状态，消息桥核对frame来源、同源和会话channel，仅允许问卷保存、恢复及五项辅助操作。它不是运行不可信代码的安全沙箱。
 
-保留材料辅助、18题全部分支、学科树与跨专业、未来目标及排序、逐考试量表、逐项目贡献与成果、导师联系记录、方法与职业意向、导师偏好、地区与硬条件、六段画像分析、用户修订和重新分析、可读及结构化下载。PDF／DOCX／TXT先在浏览器转文字，最多3份、每份8MB；提取结果确认后才预填。扫描PDF没有OCR时不冒充已识别。
+2026-11-27 第二轮（本地实现，未发布）：保留18题全部分支、学科树与跨专业、未来目标及排序、考试记录、经历与成果、导师联系记录、方法与职业意向、导师偏好、地区与硬条件。问卷固定为一屏，题目区域滚动，翻页自动保存账号草稿；回访先显示保存日期与继续入口。最终页只保留待补充项、原始回答和保存，填写一部分也能存入个人资料；历史分析仍在快照中保留，不再从最终页生成或导出。
+
+当前简历复用材料库原文件，新上传为单份PDF／DOCX／TXT、不超过5MB；提取结果勾选后才预填。问卷右上角下载填写进度JSON。扫描PDF没有OCR时不冒充已识别。处理清单与小字逐项对照见[第二轮交接](../../../../../docs/questionnaire-round2.md)。
 
 完整原答卷、材料确认、分析和修改状态随账号保存，支持刷新、草稿、历史快照和恢复后再次确认。旧JSON包含raw_answers时恢复原字段；只有student_profile时转换为待核对提示，不能凭空重建未保存的操作。导入不带入旧凭证或授权。旧简化表单已替换，不维护两套问卷逻辑。
 
@@ -19,9 +21,9 @@
 | 接口 | 行为 |
 |---|---|
 | POST `/original/visit` | 记录本人打开过入门问卷；幂等，204 |
-| GET `/original/state` | 本人完整状态、草稿与确认版本、最新档案、AI配置状态；答卷取自最近一份带问卷答案的确认版本或更新的草稿 |
+| GET `/original/state` | 本人完整状态、草稿与确认版本、最新档案、AI配置状态；答卷取自最近一份带问卷答案的确认版本或更新的草稿；`last_saved_at`、`questionnaire_complete` 供回访状态页使用 |
 | POST `/original/draft` | `state,expected_revision`；独立账号草稿 |
-| POST `/original/confirm` | `profile,state,expected_revision,request_id,confirmed=true,data_processing_consent=true`；服务端校验后追加版本 |
+| POST `/original/confirm` | `profile,state,expected_revision,request_id,confirmed=true,data_processing_consent=true,allow_incomplete=false`；问卷网页置true，缺项记入gaps，格式校验与三方合并保持 |
 | GET `/original/revisions/{revision}` | 本人规范画像、原payload与原答卷 |
 | POST `/assist/{operation}` | `payload,consent=true,request_id`；parse-resume／suggest-fields／clarify-direction／analyze-profile／polish-resume |
 
@@ -36,6 +38,8 @@
 ## 模型与存储
 
 后端使用 `DEEPSEEK_API_KEY/DEEPSEEK_MODEL`；仅在明确DeepSeek HTTPS主机时兼容MODEL配置。`PROFILE_AI_ENABLED=0`可禁用。配置ready不代表网络与余额，需真实联调。原提示、目录、严格JSON结构和形状示例在 `original-prompts.json`，用户确认步骤保留。
+
+2026-11-27：模型调用前移除结构化联系方式，并遮盖原文电话、邮箱与身份证号；资料原件保持不变。提取结果中的电话与邮箱强制留空。问卷内同一操作和内容复用请求编号，响应丢失后的重试复用服务端结果。
 
 密钥仅进入GitHub加密Secret `YANLUAI_DEEPSEEK_API_KEY/YANLUAI_DEEPSEEK_MODEL` 和服务器私有 `/etc/yanluai/workbench.env`，不进入Git、前端、PR和日志。发布上传至root专用目录，部署脚本白名单写入0600配置并删除临时文件，保留账号设置及小红书开关。
 
