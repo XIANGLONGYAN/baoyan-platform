@@ -417,12 +417,19 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
-    app.include_router(create_library_router(library, store, notices, owner, materials, message_path))
+    from baoyan.modules.information_search.xhs_queue import read_queued_xhs_link, search_queued_xhs
+
+    async def queued_xhs_link(identity, url, *, disconnected):
+        return await read_queued_xhs_link(store, enqueue, identity, url, disconnected=disconnected)
+
+    app.include_router(create_library_router(
+        library, store, notices, owner, materials, message_path,
+        xhs_link_reader=queued_xhs_link if settings.collection_enabled else None,
+    ))
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
-    from baoyan.modules.information_search.xhs_queue import search_queued_xhs
 
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)

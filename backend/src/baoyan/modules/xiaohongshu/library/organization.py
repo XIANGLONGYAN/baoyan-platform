@@ -1,12 +1,15 @@
 """Personal folders and explicitly saved public links."""
 
+import asyncio
 import json
 import re
+from concurrent.futures import Future
+from threading import Lock
 from hashlib import sha256
 from urllib.parse import quote, urljoin, urlsplit
 from uuid import UUID, uuid4
 
-from fastapi import Depends, HTTPException, Query
+from fastapi import Depends, HTTPException, Query, Request
 from pydantic import Field
 
 from baoyan.web_sources import DEFAULT_DOMAINS
@@ -41,6 +44,8 @@ class LinkInput(Input):
 class Body(Input):
     text: str = Field(min_length=1, max_length=40000)
     expected_revision: int = Field(ge=1)
+    browser_source: str | None = Field(default=None, min_length=1, max_length=2048)
+    truncated: bool = False
 
 
 def link_data(link):
@@ -108,6 +113,33 @@ def link_data(link):
     )
 
 
+def with_public_body(snapshot, title, text, *, upstream_truncated=False):
+    return freeze({
+        **snapshot.model_dump(exclude={"sha256"}),
+        "title": title or snapshot.title,
+        "text": text[:40000],
+        "text_truncated": upstream_truncated or len(text) > 40000,
+        "warnings": [],
+    })
+
+
+def with_xhs_read(snapshot, article):
+    if article is None:
+        return snapshot
+    title, text = article
+    if text:
+        return with_public_body(snapshot, title, text)
+    if not title:
+        return snapshot
+    from .store import XHS_TITLE_ONLY
+
+    return freeze({
+        **snapshot.model_dump(exclude={"sha256"}),
+        "title": title,
+        "warnings": [*snapshot.warnings, XHS_TITLE_ONLY],
+    })
+
+
 ANSWER_PATH = re.compile(r"/question/([0-9]+)/answer/([0-9]+)/?")
 
 
@@ -121,9 +153,24 @@ def zhihu_answer_ids(url):
 
 def zhihu_body(soup, requested, final):
     wanted = zhihu_answer_ids(requested)
+    source, target = urlsplit(requested), urlsplit(final)
+    for marker in soup.select('head link[rel="canonical"], head meta[property="og:url"]'):
+        href = marker.get("content") or marker.get("href")
+        if not href:
+            continue
+        advertised = urlsplit(urljoin(final, href))
+        if advertised.scheme != "https":
+            return None
+        path = advertised.path.rstrip("/")
+        if wanted:
+            if advertised.netloc not in {"www.zhihu.com", "zhihu.com"} or path not in {
+                source.path.rstrip("/"), f"/question/{wanted[0]}",
+            }:
+                return None
+        elif advertised.netloc != source.netloc or path != source.path.rstrip("/"):
+            return None
     if not wanted:
         # Column articles have their own body. A question page alone identifies no answer.
-        source, target = urlsplit(requested), urlsplit(final)
         if (source.netloc == target.netloc == "zhuanlan.zhihu.com"
                 and re.fullmatch(r"/p/[0-9]+/?", source.path)
                 and source.path.rstrip("/") == target.path.rstrip("/")):
@@ -142,6 +189,11 @@ def zhihu_body(soup, requested, final):
         except (TypeError, ValueError):
             pass
         for marker in card.select('meta[itemprop="url"], link[itemprop="url"]'):
+            parent = marker.find_parent(
+                lambda tag: "AnswerItem" in tag.get("class", ()) or tag.get("itemtype", "").endswith("/Answer")
+            )
+            if parent is not card:
+                continue
             url = marker.get("content") or marker.get("href")
             if url:
                 ids.add(wanted[1] if zhihu_answer_ids(urljoin(final, url)) == wanted else None)
@@ -155,45 +207,48 @@ def zhihu_body(soup, requested, final):
 def read_public_link(snapshot):
     from baoyan.modules.official_notices.reader import direct_read, download
     from baoyan.web_sources import WebError
+    from .public_article_body import download_public_article, parse_public_article
 
-    upstream_truncated = False
     try:
         if snapshot.kind == "official":
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
-            title, text = page["title"], page["text"]
-            upstream_truncated = page["text_truncated"]
-        else:
-            final_url, mime, content = download(snapshot.url, PLATFORMS[snapshot.kind])
+            return with_public_body(snapshot, page["title"], page["text"], upstream_truncated=page["text_truncated"])
+        if snapshot.kind == "zhihu":
+            final_url, mime, content = download(snapshot.url, PLATFORMS["zhihu"])
             if "html" not in mime:
                 return snapshot
-            try:
-                from bs4 import BeautifulSoup
-            except ImportError:
-                return snapshot
+            from bs4 import BeautifulSoup
+
             soup = BeautifulSoup(content, "html.parser")
-            title_selector, body_selector = {
-                "wechat": ("#activity-name", "#js_content"),
-                "zhihu": ("h1", None),
-                "xhs": ("#detail-title", "#detail-desc"),
-            }[snapshot.kind]
-            body = zhihu_body(soup, snapshot.url, final_url) if snapshot.kind == "zhihu" else soup.select_one(body_selector)
+            body = zhihu_body(soup, snapshot.url, final_url)
             if body is None:
                 return snapshot
-            text = body.get_text(" ", strip=True)
-            heading = soup.select_one(title_selector)
-            title = heading.get_text(" ", strip=True) if heading else ""
-        if not text.strip():
+            heading = soup.select_one("h1")
+            return with_public_body(snapshot, heading.get_text(" ", strip=True) if heading else "",
+                                    body.get_text(" ", strip=True))
+        if snapshot.kind != "wechat":
             return snapshot
-        data = snapshot.model_dump(exclude={"sha256"})
-        data.update(
-            title=title or snapshot.title,
-            text=text[:40000],
-            text_truncated=upstream_truncated or len(text) > 40000,
-            warnings=[],
-        )
-        return freeze(data)
+        domains = PLATFORMS[snapshot.kind]
+        document = download_public_article(snapshot.kind, snapshot.url)
+        final_url, mime, html = document
+        if "html" not in mime.lower():
+            return snapshot
+        article = parse_public_article(snapshot.kind, snapshot.url, final_url, html, mime)
+        if not article:
+            from baoyan.modules.information_search.browser import render_public_article
+            rendered = asyncio.run(render_public_article(snapshot.url, domains, document))
+            article = parse_public_article(snapshot.kind, snapshot.url, final_url, rendered)
+        return with_public_body(snapshot, *article) if article else snapshot
     except (WebError, ValueError):
         return snapshot
+
+
+def same_browser_article(snapshot, reported_url):
+    reported = link_data(LinkInput(url=reported_url))
+    if snapshot.kind != reported.kind:
+        return False
+    original = link_data(LinkInput(url=snapshot.url))
+    return original.key.startswith(snapshot.kind + ":") and original.key == reported.key
 
 
 def check_folder(db, owner, folder):
@@ -220,7 +275,7 @@ def check_message(message_path, owner, identifier):
             raise HTTPException(404, detail={"code": "MESSAGE_NOT_FOUND"})
 
 
-def add_routes(router, store, owner_dependency, message_path):
+def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_reader):
     @router.post("/message-bookmarks/{identifier}", response_model=Item)
     def bookmark_message(identifier: int, owner: str = Depends(owner_dependency)):
         check_message(message_path, owner, identifier)
@@ -300,14 +355,63 @@ def add_routes(router, store, owner_dependency, message_path):
         item = store.by_key(owner, link_data(LinkInput(url=url)).key)
         return Entry(**item.model_dump(exclude={"snapshot"})) if item else None
 
+    reads = {}
+    reads_lock = Lock()
+
+    def fetch_body(owner, source):
+        if source.kind != "xhs":
+            return read_public_link(source)
+        from .service import owned_note_snapshot
+        saved = owned_note_snapshot(tasks, owner, source.key)
+        if saved:
+            return saved
+        from .xhs_link_body import read_public_xhs
+        body = read_public_xhs(source.url)
+        return with_xhs_read(source, body)
+
+    def shared_fetch(owner, source):
+        key = (owner, source.url)
+        with reads_lock:
+            pending = reads.get(key)
+            if pending is None:
+                reads[key] = future = Future()
+        if pending is not None:
+            return pending.result()
+        try:
+            fetched = fetch_body(owner, source)
+            future.set_result(fetched)
+            return fetched
+        except BaseException as error:
+            future.set_exception(error)
+            raise
+        finally:
+            with reads_lock:
+                del reads[key]
+
     @router.post("/links", response_model=Item)
-    def save_link(payload: LinkInput, owner: str = Depends(owner_dependency)):
+    async def save_link(payload: LinkInput, request: Request, owner: str = Depends(owner_dependency)):
         try:
             source = link_data(payload)
-            if not payload.text and not store.by_key(owner, source.key):
-                source = read_public_link(source)
+            existing = store.by_key(owner, source.key)
+            expected_revision = None
+            if not payload.text and not (existing and existing.snapshot.text):
+                expected_revision = existing.revision if existing else 0
+                from .xhs_link_body import can_collect_link
+
+                if source.kind == "xhs" and xhs_link_reader is not None and can_collect_link(source.url):
+                    from .service import owned_note_snapshot
+
+                    saved = await asyncio.to_thread(owned_note_snapshot, tasks, owner, source.key)
+                    if saved:
+                        source = saved
+                    else:
+                        body = await xhs_link_reader(owner, source.url, disconnected=request.is_disconnected)
+                        source = with_xhs_read(source, body)
+                else:
+                    source = await asyncio.to_thread(shared_fetch, owner, source)
             destination = payload.folder_id if 'folder_id' in payload.model_fields_set else UNSPECIFIED_FOLDER
-            return store.capture(owner, source, folder=destination)
+            return store.capture(owner, source, folder=destination, fill_missing=not payload.text,
+                                 expected_revision=expected_revision)
         except Conflict as error:
             raise HTTPException(409, detail={"code": str(error)}) from None
 
@@ -318,7 +422,7 @@ def add_routes(router, store, owner_dependency, message_path):
         with store.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute(
-                "SELECT snapshot,revision FROM information_items WHERE owner=? AND id=?",
+                "SELECT snapshot,revision,active FROM information_items WHERE owner=? AND id=?",
                 (owner, str(identifier)),
             ).fetchone()
             if not row:
@@ -329,7 +433,14 @@ def add_routes(router, store, owner_dependency, message_path):
             if snapshot.text or row["revision"] != payload.expected_revision:
                 raise HTTPException(409, detail={"code": "LIBRARY_REVISION_CONFLICT"})
             data = snapshot.model_dump(exclude={"sha256"})
-            data.update(text=payload.text, warnings=["用户补充的正文"])
+            if payload.browser_source is not None:
+                # A browser import is private evidence. Keep it distinct from a server-verified public page.
+                if not row["active"] or snapshot.kind not in {"wechat", "xhs"}:
+                    raise HTTPException(409, detail={"code": "LIBRARY_REVISION_CONFLICT"})
+                if not same_browser_article(snapshot, payload.browser_source):
+                    raise HTTPException(409, detail={"code": "LIBRARY_SOURCE_MISMATCH"})
+            data.update(text=payload.text, text_truncated=payload.truncated,
+                        warnings=["个人浏览器读取的正文"] if payload.browser_source else ["用户补充的正文"])
             db.execute(
                 "UPDATE information_items SET snapshot=?,search_text=search_text||char(10)||?,"
                 "revision=revision+1,updated_at=? WHERE owner=? AND id=?",

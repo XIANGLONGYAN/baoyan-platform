@@ -7,6 +7,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
   push:
@@ -14,6 +15,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -70,6 +72,8 @@ jobs:
           var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
       - name: Verify mentor model response handling
         run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
+      - name: Verify local reader source identity
+        run: node --test extensions/local-reader/tests/reader.test.mjs
       - name: Verify and build frontend
         working-directory: frontend
         run: |
@@ -78,6 +82,20 @@ jobs:
           npm run typecheck
           npm run test:home
           npm run build
+      - name: Verify the bundled local reader with Chromium and library API
+        id: local_reader
+        shell: bash
+        run: |
+          mkdir -p var/local-reader-proof
+          git log -1 --format='%H %P' > var/local-reader-proof/checkout.txt
+          backend/.venv/bin/python extensions/local-reader/tests/test_browser.py 2>&1 | tee var/local-reader-proof/run.log
+      - name: Preserve local reader integration evidence
+        if: ${{ !cancelled() && (steps.local_reader.outcome == 'success' || steps.local_reader.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: local-reader-${{ github.sha }}
+          path: var/local-reader-proof
+          if-no-files-found: error
       - name: Verify ResearchForm in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/research_form_browser.py
       - name: Preserve ResearchForm browser evidence

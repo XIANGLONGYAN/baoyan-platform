@@ -132,11 +132,13 @@ def saved_pages(library, owner, terms, platforms):
         p=mapping[row['kind']]
         if p not in platforms or not source_url(p,row['url']):
             continue
+        if p == 'xiaohongshu' and not row['text']:
+            continue
         try:
             fetched=int(datetime.fromisoformat(row['fetched'].replace('Z','+00:00')).timestamp())
         except (ValueError, OSError, OverflowError):
             continue
-        user_supplied = any(warning in ('用户提供的正文','用户补充的正文') for warning in json.loads(row['warnings'] or '[]'))
+        user_supplied = any(warning in ('用户提供的正文','用户补充的正文','个人浏览器读取的正文') for warning in json.loads(row['warnings'] or '[]'))
         yield CachedSource(saved_item_id=row['id'],user_supplied_text=user_supplied,source=Source(platform=p,title=row['title'],url=row['url'],
             excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
 

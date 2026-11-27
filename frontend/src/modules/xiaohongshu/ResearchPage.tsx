@@ -8,6 +8,7 @@ import { formatDate, safeExternalUrl } from '../../shared/format';
 import { sourceChoice, useFederatedSearch, type SourceChoice } from '../information-search/UnifiedSearchPage';
 import { ApiError, errorMessage } from '../../shared/http';
 import './research.css';
+import CandidateClue, { xhsCandidateTitle } from './CandidateClue';
 import CaptureButton from '../information-library/CaptureButton';
 import '../information-library/library.css';
 
@@ -33,6 +34,7 @@ const issueMessages: Record<string, string> = {
 
   TASK_LIMIT_REACHED: '个人采集器已达到服务并发上限，请稍后重试。',
   LOGIN_REQUIRED: '小红书采集账号需要登录。',
+  XHS_PERSONAL_SESSION_REQUIRED: '当前小红书采集会话仅供已绑定账号使用。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
   MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
   NO_RESULTS: '这次搜索没有找到资料，可以缩短关键词或换一个说法。',
@@ -250,14 +252,17 @@ function ResearchForm() {
 
 function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
   const href = safeExternalUrl(source.source_url);
+  const body = source.detail_read && source.text?.trim() ? source.text : '';
+  const title = xhsCandidateTitle(source.title);
   return <li className="xhs-source" id={`source-${index + 1}`}>
     <div className="xhs-source-heading"><span className="xhs-source-index">{index + 1}</span><div>
-      <h4>{source.title || '未命名笔记'}</h4><p>{source.detail_read ? '已读取正文' : '正文未读取'}<span aria-hidden="true"> / </span>{formatDate(source.fetched_at)} 采集</p>
-    </div>{href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-source-link" aria-label={`打开小红书原文：${source.title || '未命名笔记'}（新窗口）`}><ArrowUpRight size={19} aria-hidden="true" /><span>原文</span></a>}</div>
+      <h4>{title || '小红书候选链接'}</h4><p>{body && <>已读取正文<span aria-hidden="true"> / </span></>}{formatDate(source.fetched_at)} 采集</p>
+    </div>{href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-source-link" aria-label={`打开小红书原文：${title || '小红书候选链接'}（新窗口）`}><ArrowUpRight size={19} aria-hidden="true" /><span>原文</span></a>}</div>
+    {!body && <CandidateClue title={title} />}
     <details className="xhs-source-detail"><summary><FileText size={15} aria-hidden="true" />查看采集内容<ChevronDown size={15} aria-hidden="true" /></summary>
       <div className="xhs-source-body">
-        {source.text ? <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{source.text}</div> : <p className="muted">{source.detail_read ? '这篇笔记没有取得可显示的正文。' : '目前只有搜索结果，未取得这篇笔记的正文。'}</p>}
-        {source.detail_read && source.text?.trim() && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
+        {body && <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{body}</div>}
+        {body && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
         {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
@@ -371,9 +376,13 @@ function TaskDetail({ id }: { id: string }) {
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
-  const filteredSources = sources.filter(source => (!readOnly || source.detail_read) && (source.title + '\n' + (source.text || '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
+  const filteredSources = sources.filter(source => (!readOnly || (source.detail_read && source.text?.trim())) && (source.title + '\n' + (source.detail_read ? source.text || '' : '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
   const status = task.cancel_requested && active ? '正在停止' : statusLabels[task.status];
+  const hasSearchClues = sources.some(source => !source.detail_read && safeExternalUrl(source.source_url));
+  const sourceAccessBlocked = task.error?.code === 'LOGIN_REQUIRED' || task.error?.code === 'VERIFICATION_REQUIRED';
+  const taskNotice = task.error && (hasSearchClues && sourceAccessBlocked
+    ? '已保留本次搜索的候选线索与原链接，正文暂未读取。' : issueText(task.error.code));
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));
   return <article className="xhs-task" aria-labelledby="task-title">
     <div className="xhs-task-topline"><span className="status-badge" data-status={task.status}>{active ? <LoaderCircle size={13} className="xhs-spin" aria-hidden="true" /> : task.status === 'succeeded' ? <Check size={13} aria-hidden="true" /> : null}{status}</span><span>{formatDate(task.created_at)} 创建</span></div>
@@ -385,7 +394,7 @@ function TaskDetail({ id }: { id: string }) {
     </div>
     {taskQuery.isError && <RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} />}
     {cancel.isError && <div className="inline-notice xhs-error" role="alert">未能确认停止请求。<button className="xhs-text-button" type="button" onClick={() => cancel.mutate()}>重试停止</button></div>}
-    {(task.error || task.login_retry_exhausted || task.login_demo_qr_available) && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : task.error && issueText(task.error.code)}</div>}
+    {(task.error || task.login_retry_exhausted || task.login_demo_qr_available) && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : taskNotice}</div>}
     {task.login_retry_available && <div className="inline-notice">
       <p>采集账号处理完成后，可以用原来的调研设置再执行一次。</p>
       {task.login_demo_qr_available && <DemoLogin id={id} disabled={cancel.isPending || recovery.isPending} onRecovered={updateTask} />}
