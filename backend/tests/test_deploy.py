@@ -303,3 +303,71 @@ def test_xhs_sessions_unit_is_not_stopped_with_the_web_service():
     assert 'PartOf=yanluai-web.service' not in unit
     assert 'BindsTo=yanluai-web.service' not in unit
     assert 'After=network.target' in unit
+
+
+@pytest.fixture
+def zhihu_env(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    config = tmp_path / 'workbench.env'
+    config.write_text('ACCOUNT_REGISTRATION_MODE=closed\nDEEPSEEK_MODEL=existing\nZHIHU_ACCESS_SECRET=old\n')
+    incoming = tmp_path / 'zhihu.json'
+    return config, incoming
+
+
+def test_zhihu_private_install_preserves_settings_and_hides_secret(zhihu_env, capsys):
+    config, incoming = zhihu_env
+    synthetic = 'synthetic-zhihu-secret-12345678'
+    incoming.write_text(json.dumps({'ZHIHU_ACCESS_SECRET': synthetic}))
+    deploy.configure_zhihu_search(incoming, config)
+    assert config.read_text() == f'ACCOUNT_REGISTRATION_MODE=closed\nDEEPSEEK_MODEL=existing\nZHIHU_ACCESS_SECRET={synthetic}\n'
+    assert stat.S_IMODE(config.stat().st_mode) == 0o600
+    assert not incoming.exists()
+    assert synthetic not in capsys.readouterr().out
+    assert not list(config.parent.glob('.zhihu-search-*'))
+
+
+@pytest.mark.parametrize('payload', [
+    {'ACCOUNT_REGISTRATION_MODE': 'open'},
+    {'ZHIHU_ACCESS_SECRET': 'short'},
+    {'ZHIHU_ACCESS_SECRET': 'valid-looking-secret-123456\nACCOUNT_REGISTRATION_MODE=open'},
+    {'ZHIHU_ACCESS_SECRET': 12345678901234567890},
+    ['not-a-configuration'],
+])
+def test_zhihu_private_install_rejects_invalid_upload_without_changing_env(zhihu_env, payload):
+    config, incoming = zhihu_env
+    before = config.read_bytes()
+    incoming.write_text(json.dumps(payload))
+    with pytest.raises(ValueError):
+        deploy.configure_zhihu_search(incoming, config)
+    assert config.read_bytes() == before and not incoming.exists()
+
+
+def test_zhihu_private_install_failed_replace_preserves_live_env(zhihu_env, monkeypatch):
+    config, incoming = zhihu_env
+    before = config.read_bytes()
+    incoming.write_text(json.dumps({'ZHIHU_ACCESS_SECRET': 'synthetic-zhihu-secret-12345678'}))
+    def fail_replace(*args):
+        raise OSError('synthetic replace failure')
+    monkeypatch.setattr(Path, 'replace', fail_replace)
+    with pytest.raises(OSError):
+        deploy.configure_zhihu_search(incoming, config)
+    assert config.read_bytes() == before
+    assert not incoming.exists() and not list(config.parent.glob('.zhihu-search-*'))
+
+
+def test_zhihu_private_install_cannot_consume_the_live_env(zhihu_env):
+    config, _ = zhihu_env
+    before = config.read_bytes()
+    with pytest.raises(ValueError):
+        deploy.configure_zhihu_search(config, config)
+    assert config.read_bytes() == before
+
+
+def test_zhihu_private_install_cli_dispatch(monkeypatch, tmp_path):
+    calls = []
+    source = tmp_path / 'zhihu.json'
+    monkeypatch.setattr('sys.argv', ['deploy.py', 'configure-zhihu-search', '--file', str(source)])
+    monkeypatch.setattr(deploy, 'configure_zhihu_search', calls.append)
+    deploy.main()
+    assert calls == [source]
