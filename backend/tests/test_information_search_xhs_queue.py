@@ -211,7 +211,7 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
     active = peak = 0
     evidence_calls = []
 
-    async def ordinary(request, *, on_progress):
+    async def ordinary(request, *, on_progress, connector_factory):
         nonlocal active, peak
         active += 1
         peak = max(peak, active)

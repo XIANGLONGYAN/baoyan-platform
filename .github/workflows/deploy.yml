@@ -148,6 +148,8 @@ jobs:
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
       - name: Verify mentor pagination and delayed actions in Chromium
         run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
+      - name: Check Xiaohongshu personal login in Chromium
+        run: uv run --project backend --extra api --frozen python frontend/tests/xhs-personal-login-browser.py
       - name: Verify Zhihu follows in desktop and narrow Chromium
         id: zhihu_follow
         run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py

@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText, LoaderCircle, Plus, RefreshCw, Search, Square } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type TaskRequest } from './api';
+import { cancelTask, createTask, getLoginDemoQr, isActive, keys, retryTaskAfterLogin, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type Task, type TaskRequest } from './api';
 import { formatDate, safeExternalUrl } from '../../shared/format';
 import { sourceChoice, useFederatedSearch, type SourceChoice } from '../information-search/UnifiedSearchPage';
-import { errorMessage } from '../../shared/http';
+import { ApiError, errorMessage } from '../../shared/http';
 import './research.css';
 import CaptureButton from '../information-library/CaptureButton';
 import '../information-library/library.css';
@@ -27,11 +27,12 @@ const stages: Record<string, string> = {
   reading: '读取笔记正文', summarizing: '整理资料与出处', researching: '分析与补充资料', finalizing: '保存结果',
 };
 const issueMessages: Record<string, string> = {
-  VERIFICATION_REQUIRED: '小红书要求后台采集账号本人完成安全验证，本次采集已停止。请联系管理员处理后重试；重新登录研路账号不能替代这项验证。',
+  VERIFICATION_REQUIRED: '小红书要求账号本人完成安全验证。请在小红书处理后，回到这里确认恢复。',
   UPSTREAM_TIMEOUT: '小红书页面等待超时，本次查询未完成，不能视为没有相关笔记。请稍后再试；反复出现时联系管理员检查采集端。',
   UPSTREAM_RATE_LIMITED: '小红书提示访问频率限制，本次采集已停止。请稍后再试，暂勿继续批量提交。',
 
-  LOGIN_REQUIRED: '小红书登录已失效，请联系工作台管理员完成扫码登录，再新建调研。',
+  TASK_LIMIT_REACHED: '个人采集器已达到服务并发上限，请稍后重试。',
+  LOGIN_REQUIRED: '小红书采集账号需要登录。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
   MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
   NO_RESULTS: '这次搜索没有找到资料，可以缩短关键词或换一个说法。',
@@ -68,7 +69,7 @@ function readDraft(): Draft {
 function issueText(code: string) {
   if (issueMessages[code]) return issueMessages[code];
   if (['CONNECTION_FAILED', 'NOT_CONNECTED', 'CONNECTOR_FAILURE', 'UPSTREAM_ERROR', 'UPSTREAM_FAILURE'].includes(code)) {
-    return '小红书采集暂时不可用，请联系工作台管理员检查采集服务与登录状态。';
+    return '小红书采集暂时不可用，请稍后重试。';
   }
   return '部分内容未能完成。已取得的资料仍可查看，可以稍后新建调研重试。';
 }
@@ -267,13 +268,99 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
   </li>;
 }
 
+function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolean, onRecovered: (task: Task) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [remaining, setRemaining] = useState(0);
+  const [pollError, setPollError] = useState('');
+  const lastQrId = useRef<string | undefined>(undefined);
+  const qr = useMutation({
+    mutationFn: (replaceQr: string | undefined) => getLoginDemoQr(id, replaceQr),
+    onMutate: () => setPollError(''),
+    onSuccess: data => { lastQrId.current = data.qr_id ?? undefined; },
+  });
+  const expiresAt = qr.data?.expires_at ?? 0;
+  const openedInitially = useRef(false);
+  const loadQr = qr.mutate;
+
+  useEffect(() => {
+    if (openedInitially.current || disabled) return;
+    openedInitially.current = true;
+    dialog.current?.showModal();
+    setOpen(true);
+    loadQr(undefined);
+  }, [disabled, loadQr]);
+
+  useEffect(() => {
+    if (!open || !qr.isSuccess || disabled) return;
+    let stopped = false;
+    let probeTimer: number;
+    const updateClock = () => setRemaining(Math.max(0, expiresAt - Math.floor(Date.now() / 1000)));
+    updateClock();
+    const clock = window.setInterval(updateClock, 1000);
+    async function probe() {
+      try {
+        const task = await retryTaskAfterLogin(id);
+        if (!stopped) onRecovered(task);
+      } catch (error) {
+        if (stopped) return;
+        if (error instanceof ApiError && ['LOGIN_NOT_READY', 'LOGIN_CHECK_UNAVAILABLE', 'LOGIN_PROBE_BUSY'].includes(error.code)) {
+          if (Date.now() < expiresAt * 1000) probeTimer = window.setTimeout(probe, 8000);
+        } else {
+          setPollError(errorMessage(error));
+        }
+      }
+    }
+    probeTimer = window.setTimeout(probe, qr.data?.image ? 3000 : 0);
+    return () => {
+      stopped = true;
+      window.clearTimeout(probeTimer);
+      window.clearInterval(clock);
+    };
+  }, [id, qr.isSuccess, qr.data?.image, disabled, expiresAt, onRecovered, open]);
+
+  function show() {
+    dialog.current?.showModal();
+    setOpen(true);
+    if (!qr.isPending) qr.mutate(undefined);
+  }
+
+  return <>
+    <button className="button button--primary" type="button" disabled={disabled} onClick={show}>在工作台扫码登录</button>
+    <dialog className="xhs-login-dialog" ref={dialog} aria-label="小红书登录" onClose={() => setOpen(false)}>
+    <h3>扫码登录小红书</h3>
+    <p>请用你的小红书 App 扫码。登录成功后，这项任务会自动继续。</p>
+    <button className="button button--secondary" type="button"
+      disabled={disabled || qr.isPending}
+      onClick={() => qr.mutate(lastQrId.current)}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
+    {qr.isSuccess && qr.data?.image && remaining > 0 && <>
+      <img width={224} height={224} style={{ display: 'block', maxWidth: '100%', objectFit: 'contain' }}
+        src={`data:image/png;base64,${qr.data.image}`} alt="使用小红书 App 扫描的登录二维码" />
+      <p>如果小红书提示二维码已过期，可立即获取新二维码。</p>
+    </>}
+    {qr.isSuccess && qr.data?.image && remaining === 0 && <p>二维码已过期，可获取新二维码。</p>}
+    {qr.isError && <p role="alert">{errorMessage(qr.error)}</p>}
+    {pollError && <p role="alert">{pollError}</p>}
+    <form method="dialog"><button className="button button--secondary">关闭</button></form>
+    </dialog>
+  </>;
+}
+
 function TaskDetail({ id }: { id: string }) {
   const taskQuery = useTask(id);
   const queryClient = useQueryClient();
   const task = taskQuery.data;
   const [sourceQuery, setSourceQuery] = useState('');
   const [readOnly, setReadOnly] = useState(false);
+  const updateTask = useCallback((updated: Task) => {
+    queryClient.setQueryData<Task>(keys.task(id), current =>
+      current && Date.parse(current.updated_at) > Date.parse(updated.updated_at) ? current : updated);
+    void queryClient.invalidateQueries({ queryKey: keys.tasks });
+  }, [queryClient, id]);
   const cancel = useMutation({ mutationFn: () => cancelTask(id), onSuccess: updated => {
+    queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
+  } });
+  const recovery = useMutation({ mutationFn: () => retryTaskAfterLogin(id), onSuccess: updated => {
     queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
   } });
   useEffect(() => {
@@ -298,7 +385,18 @@ function TaskDetail({ id }: { id: string }) {
     </div>
     {taskQuery.isError && <RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} />}
     {cancel.isError && <div className="inline-notice xhs-error" role="alert">未能确认停止请求。<button className="xhs-text-button" type="button" onClick={() => cancel.mutate()}>重试停止</button></div>}
-    {task.error && <div className="inline-notice xhs-task-notice" role="alert">{issueText(task.error.code)}</div>}
+    {(task.error || task.login_retry_exhausted || task.login_demo_qr_available) && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : task.error && issueText(task.error.code)}</div>}
+    {task.login_retry_available && <div className="inline-notice">
+      <p>采集账号处理完成后，可以用原来的调研设置再执行一次。</p>
+      {task.login_demo_qr_available && <DemoLogin id={id} disabled={cancel.isPending || recovery.isPending} onRecovered={updateTask} />}
+      <div className="information-actions">
+        {!task.login_demo_qr_available && <button className="button button--primary" type="button" disabled={recovery.isPending || cancel.isPending}
+          onClick={() => recovery.mutate()}>{recovery.isPending ? '正在检查登录…' : '确认恢复并重试'}</button>}
+        <button className="button button--secondary" type="button" disabled={recovery.isPending || cancel.isPending}
+          onClick={() => cancel.mutate()}>取消本次恢复</button>
+      </div>
+      {recovery.isError && <p role="alert">{errorMessage(recovery.error)}</p>}
+    </div>}
     {warnings.length > 0 && <details className="xhs-warnings"><summary aria-live="polite">本次资料说明（{warnings.length} 项）</summary><ul>{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></details>}
     {result.answer && <section className="xhs-answer" aria-labelledby="answer-heading"><h3 id="answer-heading">调研整理</h3><div className="xhs-markdown"><ReactMarkdown skipHtml components={{
       img: () => null,

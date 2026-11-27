@@ -136,7 +136,7 @@ def test_xhs_requires_all_mentor_identity_fields_and_honors_quota(tmp_path, monk
     store.toggle('alice', identifier, True)
 
     async def search_xhs(owner, query):
-        assert owner == 'worker' and '最新' in query
+        assert owner == 'alice' and '最新' in query
         return [
             {'url': 'https://www.xiaohongshu.com/explore/same', 'title': '同名', 'match_text': '张三 某大学。'},
             {'url': 'https://www.xiaohongshu.com/explore/match', 'title': '有效',
