@@ -33,3 +33,5 @@ submission_requests 持久 owner+request_id 回执，操作/内容不符409；�
 错误沿用 MODEL_*、MATERIAL_REQUEST_CONFLICT；新增 SMART_UNSUPPORTED_FACT、SUBMISSION_INVALID_PLAN、SUBMISSION_SIZE_LIMIT、SUBMISSION_EMPTY、SUBMISSION_FILE_REQUIRES_ZIP、SUBMISSION_IN_PROGRESS、SUBMISSION_PLAN_NOT_FOUND、SUBMISSION_EXPORT_NOT_FOUND、CHECKLIST_ITEM_NOT_FOUND 等。服务端不会把电话/邮箱/身份证值发送给模型。
 
 英文校验：英文常用正文不按逐词名称检查；数字、机构、奖项等级及成果/职责断言仍检查。未提供英文原名的专有名称保留原名，不猜译。三份自动参考附件各最多取9000字供写作，原文件本体不截断。
+
+F 合并时：选中文档 kind=application_form → `<FormWorkspace record={record} onOpened={open} />`；新建 kind=application_form → `<FormWorkspace onOpened={open} />`。回调使用 open，不使用简历的 created；识别草稿由 F 在保存并生成之后关联清单，不能提前打勾。
