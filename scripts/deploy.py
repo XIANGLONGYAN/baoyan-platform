@@ -617,6 +617,8 @@ def install(archive, revision):
         uv = ROOT / 'tools/uv'
         env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python'), 'UV_LINK_MODE': 'copy'}
         venv = release / 'backend/.venv'
+        env['UV_PROJECT_ENVIRONMENT'] = str(venv)
+        env.pop('VIRTUAL_ENV', None)
         os.umask(0o022)
         run([uv, 'venv', '--python', '3.12', venv], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--require-hashes', '-r', release / 'artifacts/requirements.txt'], env=env)

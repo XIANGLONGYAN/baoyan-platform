@@ -22,6 +22,35 @@ ci_spec.loader.exec_module(ci)
 REVISION = 'a' * 40
 
 
+def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, monkeypatch):
+    previous = tmp_path / 'releases' / ('b' * 40)
+    previous.mkdir(parents=True)
+    (tmp_path / 'current').symlink_to(previous)
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    def extract(archive, target, revision):
+        (target / 'backend').mkdir()
+        return {'wheel': 'artifacts/synthetic.whl'}
+    monkeypatch.setattr(deploy, 'extract_verified', extract)
+    calls = []
+    def command(args, *, env=None):
+        calls.append(args)
+        if str(args[0]).endswith('/uv'):
+            assert env['UV_LINK_MODE'] == 'copy'
+            assert env['UV_PROJECT_ENVIRONMENT'] == str(tmp_path / 'releases' / REVISION / 'backend/.venv')
+            assert 'VIRTUAL_ENV' not in env
+        if args[0] == 'runuser':
+            assert args[1:4] == ['-u', 'yanluai', '--']
+            raise RuntimeError('synthetic service import failure')
+    monkeypatch.setattr(deploy, 'run', command)
+    with pytest.raises(RuntimeError, match='service import failure'):
+        deploy.install(tmp_path / 'release.tar.gz', REVISION)
+    assert (tmp_path / 'current').resolve() == previous
+    assert not (tmp_path / '.next').exists()
+    assert not any(args[0] == 'systemctl' for args in calls)
+
+
 @pytest.fixture
 def browser_install_root(tmp_path, monkeypatch):
     monkeypatch.setattr(deploy, 'ROOT', tmp_path)
