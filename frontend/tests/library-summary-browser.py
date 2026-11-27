@@ -637,7 +637,7 @@ async def check_account_switch(browser):
         await context.route("**/*", route_request)
         page = await context.new_page()
         await page.goto(PAGE + "?scope=library")
-        await expect(page.locator(".account-chip")).to_have_attribute("aria-label", "账号：甲同学")
+        await expect(page.locator(".account-chip")).to_have_attribute("aria-label", "账号：a")
         rows = page.locator(".information-list li")
         await expect(rows).to_have_count(2)
         await rows.nth(0).get_by_role("checkbox", name="选择资料").check()
@@ -665,7 +665,7 @@ async def check_account_switch(browser):
         async with page.expect_response(lambda response: urlsplit(response.url).path == "/web-api/auth/me") as switched:
             await page.evaluate("() => window.dispatchEvent(new Event('focus'))")
         assert (await (await switched.value).json())["id"] == users["b"]["id"]
-        await expect(page.locator(".account-chip")).to_have_attribute("aria-label", "账号：乙同学")
+        await expect(page.locator(".account-chip")).to_have_attribute("aria-label", "账号：b")
         await expect(page.get_by_role("link", name="乙同学的资料", exact=True)).to_be_visible()
         for title in a_titles:
             await expect(page.get_by_text(title)).to_have_count(0)
