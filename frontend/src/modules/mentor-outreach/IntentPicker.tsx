@@ -3,7 +3,7 @@ import type {Intent} from '../mentor-intents/api';
 
 export function IntentPicker({items,value,onChange,loading}:{items:Intent[];value:string;onChange:(id:string)=>void;loading:boolean}){
  const id=useId(),[open,setOpen]=useState(false),[query,setQuery]=useState(''),[active,setActive]=useState(-1);
- const label=(item:Intent)=>[item.target.name,item.target.school,item.target.department].filter(Boolean).join(' · ');
+ const label=(item:Intent)=>['name','school','department'].map(key=>item.preferences.personal_info?.[key as 'name'|'school'|'department']||item.target[key as 'name'|'school'|'department']).filter(Boolean).join(' · ');
  const selected=items.find(item=>item.id===value);
  const matches=items.filter(item=>label(item).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
  const choose=(item:Intent)=>{onChange(item.id);setQuery('');setOpen(false);setActive(-1);};
