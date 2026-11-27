@@ -68,6 +68,9 @@ def plain(line):
 
 
 def export_document(record, kind):
+    if record.kind == 'application_form':
+        # A form must export its original filled binary through forms.service.export, never be re-typeset.
+        raise ValueError('FORM_EXPORT_REQUIRES_FILE')
     if getattr(record, 'content', None) is not None and kind in ('pdf', 'docx'):
         # Structured resumes export in their template; text formats keep using the derived body.
         if kind == 'docx':

@@ -323,6 +323,7 @@ export interface components {
             /** Evidence Ids */
             evidence_ids?: string[];
             file_origin?: components["schemas"]["FileOrigin"] | null;
+            form?: components["schemas"]["FormContent"] | null;
             /**
              * Generation Version
              * @default materials.v1
@@ -337,7 +338,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "application_form";
             /**
              * Language
              * @default zh
@@ -384,7 +385,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "application_form";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -464,6 +465,87 @@ export interface components {
             sha256: string;
             /** Warning */
             warning?: string | null;
+        };
+        /** FormContent */
+        FormContent: {
+            /** Application Id */
+            application_id?: string | null;
+            /** Fields */
+            fields: components["schemas"]["FormField"][];
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "docx" | "pdf";
+            /** Item Id */
+            item_id?: string | null;
+            /** Output File Id */
+            output_file_id?: string | null;
+            /** Photo File Id */
+            photo_file_id?: string | null;
+            /** Tables */
+            tables?: components["schemas"]["PreviewTable"][];
+            /**
+             * Template File Id
+             * Format: uuid
+             */
+            template_file_id: string;
+        };
+        /** FormField */
+        FormField: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default short
+             * @enum {string}
+             */
+            kind: "short" | "long" | "photo";
+            /** Label */
+            label: string;
+            /**
+             * Limit Unit
+             * @default characters
+             * @enum {string}
+             */
+            limit_unit: "characters" | "words";
+            /**
+             * Manual
+             * @default false
+             */
+            manual: boolean;
+            /**
+             * Max Length
+             * @default 6000
+             */
+            max_length: number;
+            /**
+             * Min Length
+             * @default 0
+             */
+            min_length: number;
+            /** Options */
+            options?: string[];
+            /** Pdf States */
+            pdf_states?: {
+                [key: string]: string;
+            };
+            /** Placeholder */
+            placeholder?: string | null;
+            position: components["schemas"]["Position"];
+            /** Profile Field */
+            profile_field?: string | null;
+            /**
+             * Source
+             * @default missing
+             * @enum {string}
+             */
+            source: "profile" | "ai" | "missing";
+            /**
+             * Value
+             * @default
+             */
+            value: string;
         };
         /** Generate */
         Generate: {
@@ -690,6 +772,51 @@ export interface components {
             title_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"];
             /** Unknowns */
             unknowns: string[];
+        };
+        /** Position */
+        Position: {
+            /** Column */
+            column?: number | null;
+            /** Page */
+            page?: number | null;
+            /** Paragraph */
+            paragraph?: number | null;
+            /** Pdf Field */
+            pdf_field?: string | null;
+            /** Row */
+            row?: number | null;
+            /** Table */
+            table?: number | null;
+        };
+        /** PreviewCell */
+        PreviewCell: {
+            /**
+             * Colspan
+             * @default 1
+             */
+            colspan: number;
+            /** Column */
+            column: number;
+            /** Field Id */
+            field_id?: string | null;
+            /** Row */
+            row: number;
+            /**
+             * Rowspan
+             * @default 1
+             */
+            rowspan: number;
+            /** Text */
+            text: string;
+        };
+        /** PreviewTable */
+        PreviewTable: {
+            /** Cells */
+            cells: components["schemas"]["PreviewCell"][];
+            /** Columns */
+            columns: number;
+            /** Rows */
+            rows: number;
         };
         /** ProjectData */
         ProjectData: {

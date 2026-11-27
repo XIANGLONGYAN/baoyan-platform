@@ -254,6 +254,9 @@ class Basic(Contact):
     ethnicity: str = Field('', max_length=80)
     political_status: str = Field('', max_length=80)
     id_number: str = Field('', max_length=40)
+    # School-specific short fields are kept locally for the next application form, never model facts.
+    form_fields: dict[Annotated[str, StringConstraints(min_length=1, max_length=500)],
+                      Annotated[str, StringConstraints(max_length=6000)]] = Field(default_factory=dict, max_length=100)
 
     @field_validator('undergraduate_start', 'undergraduate_end')
     @classmethod

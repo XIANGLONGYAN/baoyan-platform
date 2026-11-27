@@ -295,6 +295,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/forms/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Form */
+        put: operations["save_form_web_api_materials_forms__identifier__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/forms/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze Form */
+        post: operations["analyze_form_web_api_materials_forms_analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/forms/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Application Templates */
+        get: operations["application_templates_web_api_materials_forms_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/forms/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Form */
+        post: operations["upload_form_web_api_materials_forms_upload_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/generate": {
         parameters: {
             query?: never;
@@ -522,6 +590,23 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnalyzeWrite */
+        AnalyzeWrite: {
+            /** Application Id */
+            application_id?: string | null;
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+            /** Item Id */
+            item_id?: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
         /** Application */
         Application: {
             /**
@@ -644,6 +729,10 @@ export interface components {
              * @default
              */
             ethnicity: string;
+            /** Form Fields */
+            form_fields?: {
+                [key: string]: string;
+            };
             /**
              * Gender
              * @default
@@ -709,6 +798,16 @@ export interface components {
              * @default
              */
             phone: string;
+        };
+        /** Body_upload_form_web_api_materials_forms_upload_post */
+        Body_upload_form_web_api_materials_forms_upload_post: {
+            /** File */
+            file: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** Body_upload_web_api_materials_files_post */
         Body_upload_web_api_materials_files_post: {
@@ -889,6 +988,7 @@ export interface components {
             /** Evidence Ids */
             evidence_ids?: string[];
             file_origin?: components["schemas"]["FileOrigin"] | null;
+            form?: components["schemas"]["FormContent"] | null;
             /**
              * Generation Version
              * @default materials.v1
@@ -903,7 +1003,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "application_form";
             /**
              * Language
              * @default zh
@@ -950,7 +1050,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "application_form";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -975,7 +1075,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "application_form";
             /** Title */
             title: string;
         };
@@ -1103,6 +1203,13 @@ export interface components {
              */
             request_id: string;
         };
+        /** FieldValue */
+        FieldValue: {
+            /** Id */
+            id: string;
+            /** Value */
+            value: string;
+        };
         /** FileEdit */
         FileEdit: {
             /**
@@ -1164,6 +1271,105 @@ export interface components {
             /** Width */
             width?: number | null;
         };
+        /** FormContent */
+        FormContent: {
+            /** Application Id */
+            application_id?: string | null;
+            /** Fields */
+            fields: components["schemas"]["FormField"][];
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "docx" | "pdf";
+            /** Item Id */
+            item_id?: string | null;
+            /** Output File Id */
+            output_file_id?: string | null;
+            /** Photo File Id */
+            photo_file_id?: string | null;
+            /** Tables */
+            tables?: components["schemas"]["PreviewTable"][];
+            /**
+             * Template File Id
+             * Format: uuid
+             */
+            template_file_id: string;
+        };
+        /** FormField */
+        FormField: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default short
+             * @enum {string}
+             */
+            kind: "short" | "long" | "photo";
+            /** Label */
+            label: string;
+            /**
+             * Limit Unit
+             * @default characters
+             * @enum {string}
+             */
+            limit_unit: "characters" | "words";
+            /**
+             * Manual
+             * @default false
+             */
+            manual: boolean;
+            /**
+             * Max Length
+             * @default 6000
+             */
+            max_length: number;
+            /**
+             * Min Length
+             * @default 0
+             */
+            min_length: number;
+            /** Options */
+            options?: string[];
+            /** Pdf States */
+            pdf_states?: {
+                [key: string]: string;
+            };
+            /** Placeholder */
+            placeholder?: string | null;
+            position: components["schemas"]["Position"];
+            /** Profile Field */
+            profile_field?: string | null;
+            /**
+             * Source
+             * @default missing
+             * @enum {string}
+             */
+            source: "profile" | "ai" | "missing";
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
+        /** FormSave */
+        FormSave: {
+            /** Expected Profile Revision */
+            expected_profile_revision: number;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Photo File Id */
+            photo_file_id?: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Title */
+            title: string;
+            /** Values */
+            values: components["schemas"]["FieldValue"][];
+        };
         /** GenerateWrite */
         GenerateWrite: {
             /** Attachment Ids */
@@ -1172,7 +1378,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "application_form";
             /**
              * Language
              * @default zh
@@ -1467,6 +1673,51 @@ export interface components {
             page_count: number;
             /** Revision */
             revision: number;
+        };
+        /** Position */
+        Position: {
+            /** Column */
+            column?: number | null;
+            /** Page */
+            page?: number | null;
+            /** Paragraph */
+            paragraph?: number | null;
+            /** Pdf Field */
+            pdf_field?: string | null;
+            /** Row */
+            row?: number | null;
+            /** Table */
+            table?: number | null;
+        };
+        /** PreviewCell */
+        PreviewCell: {
+            /**
+             * Colspan
+             * @default 1
+             */
+            colspan: number;
+            /** Column */
+            column: number;
+            /** Field Id */
+            field_id?: string | null;
+            /** Row */
+            row: number;
+            /**
+             * Rowspan
+             * @default 1
+             */
+            rowspan: number;
+            /** Text */
+            text: string;
+        };
+        /** PreviewTable */
+        PreviewTable: {
+            /** Cells */
+            cells: components["schemas"]["PreviewCell"][];
+            /** Columns */
+            columns: number;
+            /** Rows */
+            rows: number;
         };
         /** Priorities */
         Priorities: {
@@ -2642,6 +2893,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_form_web_api_materials_forms__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyze_form_web_api_materials_forms_analyze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    application_templates_web_api_materials_forms_templates_get: {
+        parameters: {
+            query?: {
+                application_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_form_web_api_materials_forms_upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_form_web_api_materials_forms_upload_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"];
                 };
             };
             /** @description Validation Error */

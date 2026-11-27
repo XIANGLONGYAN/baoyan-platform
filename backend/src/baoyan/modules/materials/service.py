@@ -68,6 +68,8 @@ async def call_model(config, payload, evidence):
 
 
 async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite, *, extra_evidence=None, mentor_context=None):
+    if payload.kind == 'application_form':
+        raise MaterialError('FORM_TEMPLATE_REQUIRED', 422)
     profile = profiles.read(owner, payload.profile_revision)
     if profile is None:
         raise MaterialError('PROFILE_NOT_FOUND', 404)

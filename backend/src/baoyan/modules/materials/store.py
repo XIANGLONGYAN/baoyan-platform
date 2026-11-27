@@ -161,6 +161,12 @@ class MaterialStore:
             db.execute('BEGIN IMMEDIATE')
             if not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
                 return False
+            # Check references under the same write lock as deletion; a concurrent form commit cannot
+            # attach a template/photo/output between the check and byte removal.
+            if db.execute("SELECT 1 FROM versions WHERE owner=? AND (json_extract(body,'$.form.template_file_id')=? "
+                          "OR json_extract(body,'$.form.photo_file_id')=? OR json_extract(body,'$.form.output_file_id')=?) LIMIT 1",
+                          (owner, str(identifier), str(identifier), str(identifier))).fetchone():
+                raise GenerationState('FILE_IN_USE')
             (self.root / 'files' / str(identifier)).unlink(missing_ok=True)
             db.execute('DELETE FROM files WHERE owner=? AND id=?', (owner, str(identifier)))
             db.execute('DELETE FROM current_resumes WHERE owner=? AND file_id=?', (owner, str(identifier)))
@@ -183,6 +189,10 @@ class MaterialStore:
         self._version(db, owner, record)
 
     def _version(self, db, owner, record):
+        if record.form:
+            for identifier in (record.form.template_file_id, record.form.photo_file_id, record.form.output_file_id):
+                if identifier and not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
+                    raise GenerationState('FILE_NOT_FOUND')
         db.execute('INSERT INTO versions VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
         resume_store.write_version(db, owner, record)
 

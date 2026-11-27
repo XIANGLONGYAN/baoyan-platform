@@ -4,10 +4,11 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
 from .resume.model import ResumeContent, TemplateId
+from .forms.schemas import FormContent
 
-Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
+Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation', 'application_form']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
-         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲'}
+         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲', 'application_form': '申请表'}
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Body = Annotated[str, StringConstraints(max_length=40000)]
 
@@ -136,6 +137,7 @@ class DocumentRead(Input):
     # Stored in resume_contents, never in the document JSON. None means a text document.
     content: ResumeContent | None = None
     template: TemplateId | None = None
+    form: FormContent | None = None
 
 
 class DocumentSummary(Input):

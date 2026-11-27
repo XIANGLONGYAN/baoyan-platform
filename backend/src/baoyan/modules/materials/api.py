@@ -29,6 +29,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         return record
 
     def expansion_error(error):
+        if isinstance(error, service.MaterialError):
+            return HTTPException(error.status, detail={'code': error.code})
         if isinstance(error, Conflict):
             return HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'})
         if isinstance(error, GenerationState):
@@ -133,8 +135,11 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
             latest = ProfileRead.model_validate_json(row['body']) if row else None
             if latest and any(identifier in r.file_ids for r in latest.resume_records or []):
                 raise HTTPException(409, detail={'code': 'FILE_IN_USE'})
-            if not store.delete_file(owner, identifier):
-                raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+            try:
+                if not store.delete_file(owner, identifier):
+                    raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+            except GenerationState as error:
+                raise HTTPException(409, detail={'code': error.code}) from None
 
     @router.get('/documents', response_model=list[DocumentSummary])
     def documents(owner: str = Depends(owner_dependency)):
@@ -142,6 +147,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.post('/documents', response_model=DocumentRead, status_code=201)
     def create(payload: DocumentWrite, owner: str = Depends(owner_dependency)):
+        if payload.kind == 'application_form':
+            raise HTTPException(422, detail={'code': 'FORM_TEMPLATE_REQUIRED'})
         return store.create(owner, payload)
 
     @router.post('/generate', response_model=DocumentRead)
@@ -174,7 +181,7 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
     def package_create(payload: PackageWrite, owner: str = Depends(owner_dependency)):
         try:
             return packages.build_package(store, owner, payload)
-        except (Conflict, GenerationState, ValueError, OSError) as error:
+        except (Conflict, GenerationState, ValueError, OSError, service.MaterialError) as error:
             raise expansion_error(error) from None
 
     @router.get('/packages/{identifier}', response_model=PackageRead)
@@ -203,6 +210,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.patch('/documents/{identifier}', response_model=DocumentRead)
     def edit(identifier: UUID, payload: EditWrite, owner: str = Depends(owner_dependency)):
+        if require_document(owner, identifier).kind == 'application_form':
+            raise HTTPException(422, detail={'code': 'FORM_EDITOR_REQUIRED'})
         try:
             result = store.edit(owner, identifier, payload)
         except Conflict:
@@ -232,7 +241,11 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         from pypdf import PdfReader
         from ..reading.images import pdf_page, encode
         try:
-            content, _ = export_document(record, 'pdf')
+            if record.kind == 'application_form':
+                from .forms.service import export as export_form
+                content, _ = export_form(store, owner, record, 'pdf')
+            else:
+                content, _ = export_document(record, 'pdf')
             page_count = len(PdfReader(BytesIO(content)).pages)
             if page_count > 80:
                 raise HTTPException(422, detail={'code': 'PREVIEW_TOO_MANY_PAGES'})
@@ -243,6 +256,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
                 encoded = base64.b64encode(encode(image, 85)).decode('ascii')
             finally:
                 image.close()
+        except service.MaterialError as error:
+            raise HTTPException(error.status, detail={'code': error.code}) from None
         except ValueError as error:
             if str(error) == 'PDF_GLYPH_UNSUPPORTED':
                 raise HTTPException(422, detail={'code': 'PDF_GLYPH_UNSUPPORTED'}) from None
@@ -254,6 +269,15 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
     def export(identifier: UUID, format: Literal['md', 'txt', 'docx', 'pdf', 'pptx'],
                revision: int | None = Query(None, ge=1), owner: str = Depends(owner_dependency)):
         record = require_document(owner, identifier, revision)
+        if record.kind == 'application_form':
+            from .forms.service import export as export_form
+            try:
+                content, media_type = export_form(store, owner, record, format)
+            except service.MaterialError as error:
+                raise HTTPException(error.status, detail={'code': error.code}) from None
+            return Response(content, media_type=media_type, headers={
+                'Content-Disposition': "attachment; filename*=UTF-8''" + quote(filename(record.title) + '.' + format, safe=''),
+                'Cache-Control': 'no-store'})
         try:
             content, media_type = export_document(record, format)
         except ValueError as error:
@@ -265,6 +289,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
             'Content-Disposition': "attachment; filename*=UTF-8''" + quote(output_name, safe=''), 'Cache-Control': 'no-store'})
 
     from .certificates import add_routes as add_certificate_routes
+    from .forms.api import add_routes as add_form_routes
+    add_form_routes(router, store, profiles, applications, owner_dependency)
     add_certificate_routes(router, store, profiles, owner_dependency)
     add_resume_routes(router, store, profiles, owner_dependency)
     add_assist_routes(router, store, profiles, applications, owner_dependency)
