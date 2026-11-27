@@ -37,6 +37,8 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
         rows = []
         for r in all_rows:
             p, target = r['preferences'], r['target']
+            personal = p.get('personal_info') or {}
+            target = target | {key: personal.get(key) or target[key] for key in ('name', 'school', 'department')}
             text = ' '.join([target['name'], target['school'], target['department'], target['fit_reason'], p['note'], *p['tags']]).casefold()
             if state != 'all' and p['archived'] != (state == 'archived'):
                 continue

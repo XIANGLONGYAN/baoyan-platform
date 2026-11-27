@@ -265,7 +265,7 @@ def verify_outreach(browser, width):
         if path == '/mentor-outreach/capabilities':
             return {'ready': True, 'note': ''}
         if path == '/mentor-intents':
-            return {'items': [{'id': INTENT, 'target': CANDIDATES[1], 'preferences': {'archived': False}}], 'total': 1, 'active': 1, 'archived': 0}
+            return {'items': [{'id': INTENT, 'target': CANDIDATES[1], 'preferences': {'archived': False, 'personal_info': {'name': '私有姓名', 'school': '私有学校', 'department': '私有院系'}}}], 'total': 1, 'active': 1, 'archived': 0}
         if path == '/profile-intake':
             return {'draft': None, 'latest': {'profile_revision': 2}, 'revisions': [{'profile_revision': 1}, {'profile_revision': 2}]}
         if path == '/mentor-outreach/jobs' and method == 'GET':
@@ -316,9 +316,11 @@ def verify_outreach(browser, width):
     # Saved-favorite hand-off selects the target without sending a student profile.
     page.goto(f'{SITE}/mentor-outreach?intent={INTENT}')
     picker = page.get_by_role('combobox', name='意向导师', exact=True)
-    expect(picker).to_have_value('【示例】李老师 · 【示例】复旦大学 · 新闻学院')
-    picker.fill('李老师')
-    page.get_by_role('option', name='【示例】李老师 · 【示例】复旦大学 · 新闻学院', exact=True).click()
+    expect(picker).to_have_value('私有姓名 · 私有学校 · 私有院系')
+    for query in ('私有姓名', '私有学校', '私有院系'):
+        picker.fill(query)
+        page.get_by_role('option', name='私有姓名 · 私有学校 · 私有院系', exact=True).click()
+        expect(picker).to_have_value('私有姓名 · 私有学校 · 私有院系')
     expect(page.locator('select[name=outreach-profile]')).to_have_count(0)
     shot(page, width, 'outreach-setup')
     page.get_by_role('button', name='查找论文并准备依据').click()

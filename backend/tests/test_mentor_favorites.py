@@ -21,10 +21,18 @@ def test_library_favorites_private_edit_restore_and_version(tmp_path, installed)
         assert row['target']['name'] == installed.detail('M1')['name']
         assert star().json()['id'] == row['id']
         prefs = row['preferences'] | {'note': 'private note', 'priority': 5, 'position': 3,
-            'personal_info': {'name': 'My name', 'email': 'test@example.com', 'custom_fields': {'meeting': 'Friday'}}}
+            'personal_info': {'name': 'My name', 'school': 'Private university', 'department': 'Private department', 'email': 'test@example.com', 'custom_fields': {'meeting': 'Friday'}}}
         def edit(previous, preferences):
             return c.patch(base + '/' + row['id'], json={'request_id': str(uuid4()), 'expected_revision': previous['revision'], 'preferences': preferences})
         changed = edit(row, prefs).json()
+        for query in ('My name', 'Private university', 'Private department'):
+            found = c.get(base, params={'query': query}).json()
+            assert [item['id'] for item in found['items']] == [row['id']]
+        assert c.get(base, params={'school': 'Private university'}).json()['total'] == 1
+        assert c.get(base, params={'school': row['target']['school']}).json()['total'] == 0
+        fallback = edit(changed, prefs | {'personal_info': {'name': 'My name'}}).json()
+        assert c.get(base, params={'school': row['target']['school'], 'query': row['target']['department']}).json()['total'] == 1
+        changed = edit(fallback, prefs).json()
         assert edit(row, prefs).status_code == 409
         assert installed.detail('M1')['name'] == row['target']['name']
         owner[0] = 'B'
