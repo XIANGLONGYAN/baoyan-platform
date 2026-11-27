@@ -37,7 +37,7 @@
 .smart-content { display: grid; gap: 20px; min-width: 0; }
 .smart-content > label textarea { line-height: 1.9; min-height: 450px; }
 .smart-preview { min-width: 0; position: sticky; top: 120px; max-height: calc(100dvh - 145px); overflow-y: auto; }
-.smart-paper { min-height: 800px; padding: 44px 36px; border: 1px solid var(--line); background: white; font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.smart-paper { aspect-ratio: 210 / 297; min-height: 0; padding: 44px 36px; border: 1px solid var(--line); background: white; font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
 .smart-paper > h2:first-child { text-align: center; font-size: 24px; margin-bottom: 28px; }
 .smart-paper h2, .smart-paper h3 { margin-block: 24px 12px; }
 .smart-paper table { display: block; max-width: 100%; overflow-x: auto; }
@@ -57,7 +57,7 @@
   .smart-mobile-tabs { display: flex; margin-bottom: 20px; }
   .smart-editor[data-tab=content] .smart-preview, .smart-editor[data-tab=preview] .smart-content { display: none; }
   .smart-preview { position: static; max-height: none; }
-  .smart-paper { padding: 30px 24px; min-height: 500px; }
+  .smart-paper { padding: 30px 24px; }
 }
 @media(max-width: 560px) {
   .hub-application .page-section-head { flex-wrap: wrap; gap: 14px; }

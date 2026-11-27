@@ -138,7 +138,7 @@ def add_routes(router, store, profiles, applications, owner_dependency):
             else:
                 if latest is None:
                     raise ModelError('PROFILE_NOT_FOUND', 404)
-                attachments = [f.model_copy(update={'text':f.text[:9000]}) for f in store.files(owner) if f.text.strip()][:3]
+                attachments = [f.model_copy(update={'text':sanitize(f.text, private_values(latest))[:9000]}) for f in store.files(owner) if f.text.strip()][:3]
                 evidence = facts_for(latest, attachments)
                 context = sanitize({'task': payload.prompt, 'requirements': requirements,
                     'language': payload.language, 'evidence': [e.model_dump() for e in evidence]}, private_values(latest))

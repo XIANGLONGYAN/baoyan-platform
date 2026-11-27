@@ -183,6 +183,8 @@ def verify(browser,origin,client,width):
         suggestions.get_by_role('button',name='采用第 1 处').click()
         if width<900:main.get_by_role('group',name='编辑视图').get_by_role('button',name='预览',exact=True).click()
         expect(main.get_by_role('region',name='A4 预览')).to_contain_text('本人梳理文献')
+        paper=main.locator('.smart-paper').bounding_box()
+        assert paper and abs(paper['width']/paper['height']-210/297)<.02, paper
         settled(page,'smart-editor',width)
         for label,extension in (('导出 PDF','pdf'),('导出 Word','docx')):
             with page.expect_download() as downloaded:main.get_by_role('button',name=label,exact=True).click()

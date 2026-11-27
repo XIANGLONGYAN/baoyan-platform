@@ -199,10 +199,14 @@ def test_smart_blank_custom_application_link_generate_grounding_and_replay(web,m
         from baoyan.modules.materials.schemas import Generated
         return Generated(title='合成陈述',body='我希望继续开展学习。',evidence_ids=[context['evidence'][0]['id']],missing_information=[]),{},'stub'
     monkeypatch.setenv('MODEL_API_KEY','synthetic');monkeypatch.setenv('MODEL_NAME','stub');monkeypatch.setattr(smart,'json_completion',completion)
+    uploaded=client.post(BASE+'/files',headers=HEADERS,files={'file':('参考.txt',('文'*8996+'13912345678').encode(),'text/plain')})
+    assert uploaded.status_code==201,uploaded.text
     body={'request_id':str(uuid4()),'kind':'statement','prompt':'个人陈述','profile_revision':confirmed['profile_revision']}
     generated=post(client,'/smart',body);assert generated.status_code==200,generated.text
     assert post(client,'/smart',body).json()==generated.json() and len(calls)==1
     assert 'phone' not in str(calls) and '@example.com' not in str(calls)
+    attachment_text=''.join(e['text'] for e in calls[0]['evidence'] if e['role']=='attachment')
+    assert '1391' not in attachment_text  # Redact before truncating, including a phone at the boundary.
     from baoyan.modules.materials.schemas import Generated
     stub(monkeypatch,Generated(title='虚构',body='获得国家级一等奖99项。',evidence_ids=[calls[0]['evidence'][0]['id']],missing_information=[]))
     assert post(client,'/smart',{'kind':'custom','prompt':'写材料'}).status_code==422
