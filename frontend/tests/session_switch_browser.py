@@ -186,6 +186,9 @@ def verify_resume(context, origin, first, second, path):
     else:
         frame = page.locator("iframe.original-questionnaire-frame").element_handle().content_frame()
         frame.wait_for_function("() => typeof window.__workspaceCall === 'function'")
+        # The account's existing resume is reused by default; explicitly replace it for this delayed upload.
+        expect(frame.locator('input[type="file"]')).to_have_count(0)
+        frame.get_by_role("button", name="替换", exact=True).click()
         frame.locator('input[type="file"][aria-label="上传个人材料"]').set_input_files(private)
     page.wait_for_function("window.__hashHeld > 0")
 

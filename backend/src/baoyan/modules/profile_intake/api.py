@@ -58,12 +58,13 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
         with store.connection() as connection:
             draft = connection.execute("SELECT updated_at FROM questionnaire_drafts WHERE owner=?", (owner,)).fetchone()
             source = connection.execute("SELECT body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
-        questionnaire = next((ProfileRead.model_validate_json(row["body"]) for row in source
-                              if ProfileRead.model_validate_json(row["body"]).questionnaire_state is not None), None)
+        records = (ProfileRead.model_validate_json(row["body"]) for row in source)
+        questionnaire = next((record for record in records if record.questionnaire_state is not None), None)
         dates = [date for date in (draft[0] if draft else None, questionnaire.created_at if questionnaire else None) if date]
         completion = (state or {}).get("completion", {})
+        newer_draft = bool(draft and (not questionnaire or draft[0] > questionnaire.created_at))
         complete = completion.get("is_complete") is True if isinstance(completion, dict) and "is_complete" in completion else bool(
-            questionnaire and not original_issues(questionnaire.student_profile))
+            questionnaire and not newer_draft and not original_issues(questionnaire.student_profile))
         return OriginalStateRead(state=state, profile_revision=revision, draft_revision=draft_revision, latest=latest,
                                  ai=assist.status(), last_saved_at=max(dates) if dates else None, questionnaire_complete=complete)
 

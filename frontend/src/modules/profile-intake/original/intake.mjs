@@ -3,7 +3,7 @@ import { profileIssues, sections } from './profile-contract.mjs';
 // Product layer. Questionnaire values remain the same across older drafts.
 const accessibleField=field;
 field=function(parent,o,key,label,type='text',options=[],rerender=false){const input=accessibleField(parent,o,key,label,type,options,rerender);input.setAttribute('aria-label',displayLabels[label]||label);return input;};
-function aiConsent(parent){return collectionCheck(parent,'使用智能辅助（可选）：同意由 DeepSeek 处理相关回答，完成后自动生成申请建议',state.ai_consent===true,value=>{state.ai_consent=value;save();render();});}
+function aiConsent(parent){return collectionCheck(parent,'同意使用智能辅助整理相关回答',state.ai_consent===true,value=>{state.ai_consent=value;save();render();});}
 const intakeRequest=requestAPI;
 requestAPI=async function(url,body){if(!state.ai_consent)throw Error('使用智能辅助前，请先同意相关资料由 DeepSeek 处理。你也可以直接手动填写。');return intakeRequest(url,body);};
 Object.assign(labels,{languages:'外语能力',self_assessed_abilities:'能力自评',cross_scope:'跨专业意向',target_discipline:'目标学科',selection_source:'学科选择依据',group:'学科门类',future_goal:'未来目标',custom_topic:'具体方向',accepted_topics:'可接受方向',direction_strength:'方向接受范围',preferred_regions:'优先地区',excluded_regions:'希望避开的地区',other_regions:'其他地区态度',confirmed_fields:'已确认材料信息',additional_activities:'其他探索活动'});
@@ -130,5 +130,5 @@ function restoreConfirmedProfile(result,token,returnToMentor=false){
 }
 const intakePayload=payload;
 payload=function(){const p=intakePayload();p.raw_answers=structuredClone(state.data);p.processing_preferences={ai_assistance:state.ai_consent===true};return p;};
-$('#remember').onchange=event=>{remember=event.target.checked;if(!remember){pendingDraft=null;try{localStorage.removeItem(STORAGE);}catch{$('#error').textContent='无法清除本机草稿，请在浏览器设置中清除本站数据。';}}else save();render();};
+
 render();

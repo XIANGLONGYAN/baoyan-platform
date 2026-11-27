@@ -119,6 +119,11 @@ def test_questionnaire_status_uses_latest_draft_and_clear_preserves_profile(web)
     assert status["last_saved_at"] == draft.json()["updated_at"]
     assert status["questionnaire_complete"] is False and status["state"]["questionnaire"]["data"] == {}
     assert status["latest"] == saved
+    # Old snapshots did not report completion; newer unconfirmed work must still offer Continue.
+    legacy = client.post(BASE + "/original/draft", headers=HEADERS, json={
+        "state": {"v": 6, "data": {"background": {"school": "旧草稿"}}}, "expected_revision": 1})
+    assert legacy.status_code == 200
+    assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is False
 
 
 def test_original_exams_constraints_and_canonical_owner_are_checked(web):
@@ -209,6 +214,24 @@ def test_parse_resume_returns_confirmable_facts_and_reuses_same_paid_request(web
     assert len(calls) == 1
     assert post_assist(client, "parse-resume", {"text": "不同内容"}, request_id).status_code == 409
     assert client.get(BASE + "/original/state", headers=HEADERS).json()["latest"] is None
+
+
+def test_resume_contact_and_identity_values_never_reach_model(web, model):
+    client, *_ = web
+    calls, results = model
+    facts = {key: "" for key in ("name", "phone", "email", "school", "major", "rank", "cohort", "rank_basis", "grade_value", "grade_scale")}
+    facts.update(school="合成大学", english=[], experiences=[])
+    results["parse-resume"] = facts
+    private = ["lin@example.org", "+86 138-1234-5678", "11010120000101123X", "+852 2123 4567", "010-12345678"]
+    facts.update(phone="模型编造的电话", email="invented@example.org")
+    response = post_assist(client, "parse-resume", {"files": [{"filename": "lin@example.org.txt", "text": "合成大学\n" + "\n".join(private)}]})
+    assert response.status_code == 200, response.text
+    assert response.json()["facts"]["phone"] == response.json()["facts"]["email"] == ""
+    # Synthetic model sees the exact server-bound content, without any of these values.
+    content = calls[-1][1]
+    assert "合成大学" in content and not any(value in content for value in private)
+    structured = assist.model_content(json.dumps({"phone": "私密值", "contact": {"email": "邮箱值", "id_number": "证件值"}, "school": "合成大学"}))
+    assert "合成大学" in structured and not any(value in structured for value in ("私密值", "邮箱值", "证件值"))
 
 
 def test_suggest_and_direction_finish_obey_catalog_and_round_boundaries(web, model):

@@ -185,6 +185,8 @@ def _output(operation: str, result: dict, context: dict) -> dict:
     if list(Draft202012Validator(SCHEMAS[operation]).iter_errors(result)):
         raise AssistanceError("MODEL_INVALID_OUTPUT", "模型返回字段不符合要求，请重试或减少材料。")
     if operation == "parse-resume":
+        # These values were removed from model input and cannot be recovered by inference.
+        result["phone"] = result["email"] = ""
         for experience in result["experiences"]:
             experience["types"] = [t for t in experience["types"] if t in PROMPTS["experience_types"]]
             experience["tasks"] = [t for t in experience["tasks"] if t in PROMPTS["tasks"]]
@@ -222,6 +224,31 @@ def _output(operation: str, result: dict, context: dict) -> dict:
     return {"profile": profile, "text": "\n\n".join(v for v in lines if v.strip()), "requires_user_review": True}
 
 
+def model_content(content: str) -> str:
+    """Keep contact and identity values out of both structured context and resume text."""
+    private_keys = {"phone", "mobile", "telephone", "email", "id_number", "id_card", "identity_number", "身份证号", "电话", "邮箱"}
+    def clear(value):
+        if isinstance(value, dict):
+            return {key: clear(child) for key, child in value.items() if key.lower() not in private_keys}
+        if isinstance(value, list):
+            return [clear(child) for child in value]
+        return value
+    try:
+        content = canonical(clear(json.loads(content)))
+    except (ValueError, TypeError):
+        pass
+    for pattern in (
+        r"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}",
+        r"(?<!\d)\d{17}[0-9Xx](?!\d)",
+        r"(?<!\d)\d{15}(?!\d)",
+        r"(?<!\d)(?:\+?86[ -]*)?1[3-9](?:[ -]*\d){9}(?!\d)",
+        r"(?<!\d)0\d{2,3}[ -]?\d{7,8}(?!\d)",
+        r"\+\d[\d ()-]{6,}\d",
+    ):
+        content = re.sub(pattern, "[已移除联系方式或证件号]", content)
+    return content
+
+
 async def execute(store: ProfileStore, owner: str, operation: str, request: AssistWrite) -> dict:
     settings = DeepSeekSettings.from_env()
     content, context = _input(operation, request.payload)
@@ -245,7 +272,7 @@ async def execute(store: ProfileStore, owner: str, operation: str, request: Assi
     if state == "budget_exhausted":
         raise AssistanceError("MODEL_DAILY_LIMIT", "今日智能分析额度已达到上限，请稍后再试。", 429)
     try:
-        result, usage = await call_model(settings, operation, content)
+        result, usage = await call_model(settings, operation, model_content(content))
         output = {**_output(operation, result, context), "model_usage": usage}
     except AssistanceError as error:
         store.finish_assist(owner, str(request.request_id), succeeded=False, result={"code": error.code, "message": error.message, "status": error.status})
