@@ -381,6 +381,12 @@ export interface components {
         FileRead: {
             /** Bytes */
             bytes: number;
+            /**
+             * Category
+             * @default other
+             * @enum {string}
+             */
+            category: "award_certificate" | "transcript" | "language_score" | "resume" | "other";
             /** Created At */
             created_at: string;
             /**
@@ -390,6 +396,8 @@ export interface components {
             current_resume: boolean;
             /** Filename */
             filename: string;
+            /** Height */
+            height?: number | null;
             /**
              * Id
              * Format: uuid
@@ -403,6 +411,8 @@ export interface components {
             sha256: string;
             /** Text */
             text: string;
+            /** Width */
+            width?: number | null;
         };
         /** FolderName */
         FolderName: {

@@ -6,7 +6,10 @@ PRIVATE_KEYS = {'phone', 'email', 'id_number', 'birth_date', 'birthday', 'identi
 
 def redact_text(value, private_values=()):
     for private in sorted((str(x) for x in private_values if x), key=len, reverse=True):
-        value = value.replace(private, '【已隐藏】')
+        if len(private) < 5:
+            value = re.sub(r'(?<![\w])' + re.escape(private) + r'(?![\w])', '【已隐藏】', value)
+        else:
+            value = value.replace(private, '【已隐藏】')
     value = re.sub(r'[^\s@<>"\x27,:]+@[^\s@<>"\x27,:]+\.[A-Za-z]{2,}', '【已隐藏】', value)
     value = re.sub(r'(?<!\d)(?:\+?86[ -]?)?1[3-9](?:[ -]?\d){9}(?!\d)', '【已隐藏】', value)
     value = re.sub(r'(?<!\d)\d{17}[\dXx](?!\d)', '【已隐藏】', value)

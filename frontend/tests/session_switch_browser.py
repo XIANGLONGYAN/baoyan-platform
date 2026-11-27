@@ -136,7 +136,8 @@ def verify(context, origin, gate, first, second, recheck):
         expect(page.locator("#main-content")).to_be_visible()
         expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
         expect(major).to_have_value(DRAFT)
-        page.screenshot(path=PROOF / f"{recheck}-before-save.png")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=PROOF / f"{page.viewport_size['width']}-{recheck}-before-save.png")
         with page.expect_response(lambda r: r.url.endswith("/web-api/profile-intake/confirm") and r.request.method == "POST") as saved:
             basic.get_by_role("button", name="保存", exact=True).click()
         assert saved.value.request.headers.get("x-workspace-user") == first["id"]
@@ -153,10 +154,11 @@ def verify(context, origin, gate, first, second, recheck):
         # A form opened now starts from the second account's stored values, not the old draft.
         basic.get_by_role("button", name="编辑基本情况").click()
         expect(basic.get_by_label("本科专业", exact=True)).to_have_value(second["major"])
-        expect(basic.get_by_label("称呼", exact=True)).to_have_value(second["name"])
+        expect(basic.get_by_label("姓名", exact=True)).to_have_value(second["name"])
         assert not any(text in shown(page) for text in leaked)
         assert page.evaluate("window.__authChanges") == 0
-        page.screenshot(path=PROOF / f"{recheck}-after-save.png")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=PROOF / f"{page.viewport_size['width']}-{recheck}-after-save.png")
         basic.get_by_role("button", name="取消", exact=True).click()
     finally:
         gate.release.set()
@@ -204,7 +206,7 @@ def verify_resume(context, origin, first, second, path):
     if path == "profile":
         expect(page.locator(".pb-resume")).to_contain_text(second["resume"])
     assert not any(text in shown(page) for text in (private["name"], first["name"], first["resume"], first["email"]))
-    page.screenshot(path=PROOF / f"resume-{path}-after-switch.png")
+    page.screenshot(path=PROOF / f"{page.viewport_size['width']}-resume-{path}-after-switch.png")
     other.close()
     return dict(resume_path=path, writes_after_switch=len(writes), both_accounts_unchanged=True)
 
@@ -241,20 +243,21 @@ def main():
                         assert client.post("/web-api/profile-intake/confirm", headers=test_web.HEADERS, json=dict(
                             student_profile={"background": {"school": account["school"], "major": account["major"]}},
                             expected_revision=0, request_id=str(uuid4()), confirmed=True, data_processing_consent=True,
-                            allow_incomplete=True)).status_code == 200
+                            allow_incomplete=True, contact={"name": name, "phone": "", "email": ""})).status_code == 200
                         account["resume"] = f"{prefix}的已保存简历.txt"
                         assert client.post("/web-api/materials/files", headers=test_web.HEADERS, data={"current_resume": "true"},
                                            files={"file": (account["resume"], f"{prefix}的简历内容".encode(), "text/plain")}).status_code == 201
                         accounts.append(account)
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
-                    with browser.new_context(viewport={"width": 1440, "height": 940}) as context:
-                        context.add_init_script(BLOCK_NOTIFICATION)
-                        context.add_init_script(HOLD_HASH)
-                        for recheck in ("pending", "failed"):
-                            report["checks"].append(verify(context, origin, gate, *accounts, recheck))
-                        for path in ("profile", "questionnaire"):
-                            report["checks"].append(verify_resume(context, origin, *accounts, path))
+                    for width in (1440, 390):
+                        with browser.new_context(viewport={"width": width, "height": 940}) as context:
+                            context.add_init_script(BLOCK_NOTIFICATION)
+                            context.add_init_script(HOLD_HASH)
+                            for recheck in ("pending", "failed"):
+                                report["checks"].append(verify(context, origin, gate, *accounts, recheck))
+                            for path in ("profile", "questionnaire"):
+                                report["checks"].append(verify_resume(context, origin, *accounts, path))
                     browser.close()
             finally:
                 server.should_exit = True

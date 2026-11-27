@@ -2,22 +2,18 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from datetime import date
 import re
-from typing import Literal
-from uuid import UUID, NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, uuid5
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-
-from .schemas import Background, Contact, StudentProfile
-
-from .schemas import Basic, ResumeRecord, CATEGORIES
+from .schemas import StudentProfile, Basic, ResumeRecord, CATEGORIES
 
 FACT_SECTIONS = ('background', 'english', 'experience', 'skills')
 
 
 def category_for(value):
     text = str(value)
+    if '课程论文' in text:
+        return 'research'
     for words, category in [(('奖学金', '荣誉'), 'honor'), (('竞赛', '获奖'), 'competition'), (('论文', '专利', '成果'), 'publication'),
                             (('实习',), 'internship'), (('学生工作', '社团'), 'student_work'), (('科研', '研究'), 'research')]:
         if any(word in text for word in words):
@@ -38,7 +34,7 @@ def from_student(student, original, previous_basic=None, previous_records=(), ch
     if isinstance(contact, dict):
         for k in ('name', 'phone', 'email'):
             if k in contact:
-                setattr(basic, k, contact[k] or '')
+                setattr(basic, k, str(contact[k]) if contact[k] is not None else '')
     basic.entry_year = student.background.entry_year
     basic.qualification = student.background.qualification
     basic.application_progress = student.application.progress
@@ -82,6 +78,16 @@ def from_student(student, original, previous_basic=None, previous_records=(), ch
                     end_month=period[-1] if period and (len(period) > 1 or prefix == 'outcome') else '')
     if 'skills' in changed and data['skills'] != StudentProfile().model_dump()['skills']:
         add('skills', 'section', 'skill', '技能', data['skills'], description=[data['skills']['notes']] if data['skills'].get('notes') else [])
+    if not previous_records:
+        def strength(record):
+            level = record.level
+            scope = next((score for word, score in [('国际', 500), ('国家', 400), ('全国', 400), ('省', 300), ('市', 200), ('校', 100)] if word in level), 0)
+            prize = next((score for word, score in [('特等', 40), ('一等', 30), ('二等', 20), ('三等', 10)] if word in level), 0)
+            return scope + prize if record.category in ('competition', 'honor') else (350 if any(w in record.role for w in ('负责', '主持', '第一')) else 150)
+        candidates = sorted((r for r in records if r.category in ('research', 'competition', 'honor')), key=strength, reverse=True)[:4]
+        for record in records:
+            record.featured = record in candidates
+            record.featured_order = candidates.index(record) if record in candidates else 0
     return Basic.model_validate(basic.model_dump()), records
 
 
@@ -100,9 +106,8 @@ def project(student, basic, records):
         raw = deepcopy(r.details)
         if r.source_key == 'section':
             if section == 'background':
-                raw['school'] = r.organization or r.name
-                if r.description:
-                    raw['major'] = r.description[0]
+                raw['school'] = r.organization
+                raw['major'] = r.description[0] if r.description else ''
             elif section == 'experience':
                 raw['manual_story'] = '\n'.join(r.description)
             elif section in ('skills', 'english'):
@@ -110,10 +115,11 @@ def project(student, basic, records):
             data[section].update(raw)
         elif section == 'background':
             data[section].update(raw)
-            data[section]['school'] = r.organization or r.name
-            if r.description:
-                data[section]['major'] = r.description[0]
+            data[section]['school'] = r.organization
+            data[section]['major'] = r.description[0] if r.description else ''
         elif section == 'english':
+            if not r.source_section:
+                raw.setdefault('status', '已出成绩' if r.level else '成绩待出')
             if r.level or 'score' in raw:
                 raw['score'] = r.level
             data[section].setdefault('exams', {})[r.name] = raw
@@ -123,22 +129,32 @@ def project(student, basic, records):
             data[section]['notes'] = '\n'.join(filter(None, [data[section]['notes'], r.name, *r.description]))
         else:
             raw['name'] = r.name
-            for key, value in [('role', r.role), ('organization', r.organization)]:
+            if not r.source_section:
+                if r.category in ('competition', 'honor', 'publication'):
+                    raw.setdefault('type', {'competition': '竞赛获奖', 'honor': '奖学金与荣誉', 'publication': '论文与成果'}[r.category])
+                else:
+                    raw.setdefault('types', [{'research': '科研与学术研究', 'project': '项目与实践', 'internship': '专业实践与实习', 'student_work': '学生工作'}.get(r.category, '项目与实践')])
+            for key, value in [('authorship' if 'authorship' in raw else 'role', r.role), ('venue' if 'venue' in raw else 'organization', r.organization)]:
                 if value or key in raw:
                     raw[key] = value
             old_months = months(raw.get('period', raw.get('date', '')))
             original_months = ([old_months[0], old_months[-1] if len(old_months) > 1 else ''] if not r.source_key.startswith('outcome:') else ['', old_months[-1]]) if old_months else ['', '']
             if [r.start_month, r.end_month] != original_months:
-                raw['period'] = ' – '.join([r.start_month, r.end_month])
-            if r.description:
-                # Preserve the original structured contribution/tasks unless a user edited the points.
-                original = [str(r.details[k]) for k in ('topic', 'contribution') if r.details.get(k)] + [str(x) for x in r.details.get('tasks', [])]
-                if r.description != original:
-                    raw['contribution'] = '\n'.join(r.description)
-                    raw.pop('topic', None); raw.pop('tasks', None)
-            if r.level:
-                raw['award'] = r.level
-            key = 'independent_outcomes' if r.source_key.startswith('outcome:') or r.category in ('publication', 'competition', 'honor') else 'projects'
+                raw['period'] = ' – '.join(filter(None, [r.start_month, r.end_month]))
+                if r.category in ('competition', 'honor', 'publication'):
+                    raw['date'] = r.end_month or r.start_month
+            # Empty points/level also represent an intentional edit: do not resurrect old details.
+            original = [str(r.details[k]) for k in ('topic', 'contribution') if r.details.get(k)] + [str(x) for x in r.details.get('tasks', [])]
+            if r.description != original:
+                raw['contribution'] = '\n'.join(r.description)
+                raw.pop('topic', None); raw.pop('tasks', None)
+            original_level = str(r.details.get('award', r.details.get('level', '')))
+            if r.level != original_level or not r.source_section and r.level:
+                if 'level' in raw and 'award' not in raw:
+                    raw['level'] = r.level
+                else:
+                    raw['award'] = r.level
+            key = 'independent_outcomes' if r.source_key.startswith('outcome:') or not r.source_section and r.category in ('publication', 'competition', 'honor') else 'projects'
             data[section][key].append(raw)
             data[section]['status'] = '有相关经历或成果'
     data['background'].update(entry_year=basic.entry_year, qualification=basic.qualification)

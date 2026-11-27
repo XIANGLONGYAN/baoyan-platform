@@ -38,7 +38,6 @@ AREAS = ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请
 TABS = ["入门问卷", "个人资料", "申请材料"]
 TILES = ["基本情况", "成绩与语言", "经历与成果", "研究兴趣", "目标与偏好"]
 RESUME_TILES = {"基本情况", "成绩与语言", "经历与成果"}
-NAME = "合成测试用户"  # display name test_web.signup gives every account
 STUDENT = {
     "application": {"progress": ["正在准备材料", "已联系导师"]},
     "path": {"accepted_paths": ["学术型硕士", "直接攻读博士"], "primary": "学术型硕士", "after_master": "倾向继续读博"},
@@ -299,7 +298,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         expect(trigger).to_have_attribute("aria-expanded", "false")
         trigger.click()
         expect(panel).to_be_visible()
-        expect(panel).to_contain_text(NAME)
+        expect(panel).to_contain_text(email.split("@")[0])
         expect(panel).to_contain_text(email)
         box = panel.bounding_box()
         assert box["x"] >= 0 and box["x"] + box["width"] <= width, box
@@ -330,7 +329,7 @@ def browse_edit_conflict_replace(browser, origin, width, client):
     page.on("request", lambda r: confirms.append(r.url) if r.url.endswith("/profile-intake/confirm") else None)
     with context:
         page.goto(origin + "/profile")
-        expect(page.get_by_role("heading", level=1)).to_contain_text(NAME)
+        expect(page.get_by_role("heading", level=1)).to_contain_text(call(client, "GET", "/auth/me")["email"].split("@")[0])
         expect(page.locator(".pb-id .sub")).to_contain_text("【示例】华东某大学")
         expect(page.locator(".tile h2")).to_have_text(TILES)
         scores = tile(page, "成绩与语言")
@@ -516,7 +515,7 @@ def contact_survives_and_questionnaire_merges(browser, origin, width, client):
         basic = tile(page, "基本情况")
         basic.get_by_role("button", name="编辑基本情况").click()
         basic.get_by_label("本科专业", exact=True).fill("软件工程")
-        basic.get_by_label("姓名（可选）", exact=True).fill("【示例】林同学")
+        basic.get_by_label("姓名", exact=True).fill("【示例】林同学")
         basic.get_by_label("手机（可选）", exact=True).fill("+86 138-0000 0000")
         basic.get_by_label("邮箱（可选）", exact=True).fill("lin@example.org")
         no_overflow(page)

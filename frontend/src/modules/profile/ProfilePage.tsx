@@ -3,10 +3,10 @@ import { Link, useBlocker } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, FileText, Pencil, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
-import { getProfile, type Profile as AccountProfile } from '../accounts/api';
+import { getProfile } from '../accounts/api';
 import { confirmProfile, profileStatusQuery, type StudentProfile } from '../profile-intake/api';
 import { Dialog } from '../../shared/Dialog';
-import { ApiError, request } from '../../shared/http';
+import { ApiError } from '../../shared/http';
 import { num, sec, sectionEmpty, str, type Profile, type ProfileStatus, type SectionKey } from './model';
 import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError, type FillSection } from './resume';
 import { ResumeFill } from './ResumeFill';
@@ -88,12 +88,12 @@ export default function ProfilePage() {
 
   const latest = status.data?.latest ?? null;
   const profile = (latest?.student_profile ?? {}) as unknown as Profile;
-  const name = account.data?.display_name || auth.user?.display_name || auth.user?.email || '我';
+  const name = contactOf(latest).name || auth.user?.email?.split('@')[0] || '我';
   const needsConsent = !latest;
 
   const revisionNow = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
   /** Applies one section's change to the latest stored profile and saves it as a new confirmed revision. */
-  async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean, contact?: Contact) {
+  async function persist(apply: (profile: Profile) => void, _displayName: string | undefined, consented: boolean, contact?: Contact) {
     const user = owner;
     if (busy.current || !user) return false;
     const current = cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest ?? null;
@@ -116,11 +116,6 @@ export default function ProfilePage() {
         cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], ...old, latest: record, questionnaire_started: true }));
         void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
         opened.current = record.profile_revision;
-      }
-      if (displayName !== undefined && displayName !== name) {
-        const updated = await request<AccountProfile>('/account/profile', { method: 'PATCH', body: JSON.stringify({ display_name: displayName }), expectedUser: user });
-        cache.setQueryData(['account', 'profile'], updated);
-        void auth.refresh();
       }
       return true;
     } catch (problem) {

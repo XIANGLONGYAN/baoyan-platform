@@ -163,12 +163,16 @@ def run(report):
         origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
         root = Path(directory)
 
+        workers = []
+
         def enqueue(identifier):
             def engine(job, store):
                 return service.run(job, store, web=fixture.Web(), model=fixture.model)
 
-            threading.Thread(target=service.execute, args=(identifier, app.state.notices),
-                             kwargs={"engine": engine}, daemon=True).start()
+            worker = threading.Thread(target=service.execute, args=(identifier, app.state.notices),
+                                      kwargs={"engine": engine}, daemon=True)
+            workers.append(worker)
+            worker.start()
 
         app = create_web_app(
             Settings(root / "data", "test-server-key", collection_enabled=False),
@@ -201,6 +205,10 @@ def run(report):
             finally:
                 server.should_exit = True
                 thread.join(timeout=10)
+                assert not thread.is_alive()
+                for worker in workers:
+                    worker.join(timeout=15)
+                    assert not worker.is_alive()
 
 
 if __name__ == "__main__":

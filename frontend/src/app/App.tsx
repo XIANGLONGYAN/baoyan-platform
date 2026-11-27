@@ -83,7 +83,6 @@ function Workbench() {
         跳到主要内容
       </a>
       <AppHeader
-        accountName={auth.user?.display_name || auth.user?.email || "我"}
         unread={followingNews.data?.unread || 0}
         connectionFailed={connection.isError}
         onRetry={() => void connection.refetch()}

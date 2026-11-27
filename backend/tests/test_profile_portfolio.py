@@ -95,7 +95,7 @@ def test_old_database_migration_appends_once_without_rewriting_history(tmp_path)
     p = sample()
     p['background'].update(rank=2, cohort=40, grade_value=3.8, grade_scale='4分制', minor='统计')
     p['english'] = {'languages': ['英语'], 'exams': {'六级': {'status': '已出成绩', 'score': '610'}}}
-    p['experience']['projects'] = [{'name': '旧科研', 'types': ['科研与学术研究'], 'contribution': '负责分析', 'outcomes': [{'name': '论文成果', 'status': '已完成'}]}]
+    p['experience']['projects'] = [{'name': '课程论文', 'types': ['课程论文与专题学习']}, {'name': '旧科研', 'types': ['科研与学术研究'], 'contribution': '负责分析', 'outcomes': [{'name': '论文成果', 'status': '已完成'}]}]
     p['experience']['independent_outcomes'] = [{'name': '旧比赛', 'type': '竞赛获奖', 'award': '国家级二等奖'}]
     record = store.confirm('owner', ProfileWrite.model_validate(submission(profile=p, original_profile={'contact': {'name': '旧姓名', 'phone': '13800000000', 'email': 'old@example.org'}})))
     body = record.model_dump(mode='json'); body.pop('basic'); body.pop('resume_records')
@@ -109,8 +109,9 @@ def test_old_database_migration_appends_once_without_rewriting_history(tmp_path)
         assert db.execute('SELECT body FROM profiles WHERE revision=1').fetchone()[0] == legacy
     assert latest.basic.name == '旧姓名'
     assert {r.category for r in latest.resume_records} >= {'education', 'language', 'research', 'competition'}
-    assert latest.student_profile.experience.projects[0]['outcomes'][0]['name'] == '论文成果'
+    assert latest.student_profile.experience.projects[1]['outcomes'][0]['name'] == '论文成果'
     assert latest.student_profile.background.rank == 2
+    assert len(latest.student_profile.experience.projects) == 2
     assert len(store.status('owner').revisions) == 2
     assert store.status('other').latest is None
 
@@ -207,6 +208,9 @@ def test_certificate_suggestions_explicit_confirmation_replay_and_errors(web, mo
     assert saved.status_code == 200, saved.text
     assert saved.json()['resume_records'][0]['file_ids'] == [f['id']]
     assert client.post(path + '/confirm-recognition', headers=HEADERS, json=confirm).json() == saved.json()
+    listed = client.get(path + '/recognitions', headers=HEADERS).json()
+    assert listed[0]['items'][0]['confirmed'] and not listed[0]['requires_confirmation']
+    assert listed[0]['items'][0]['record_id'] == saved.json()['resume_records'][0]['id']
     assert len(client.post(path + '/confirm-recognition', headers=HEADERS, json={**confirm, **version(2)}).json()['resume_records']) == 1
     async def failure(*args, **kwargs):
         raise ModelError('MODEL_QUOTA', 429)
@@ -215,3 +219,96 @@ def test_certificate_suggestions_explicit_confirmation_replay_and_errors(web, mo
     for _ in range(2):
         response = client.post(path + '/recognize', headers=HEADERS, json=failed)
         assert response.status_code == 429 and response.json()['detail']['code'] == 'MODEL_QUOTA'
+
+
+def test_canonical_facts_keep_multiple_education_and_redact_private_text(tmp_path):
+    store = ProfileStore(tmp_path / 'p.sqlite3'); store.init()
+    first = store.edit_portfolio('owner', BasicWrite(expected_revision=0, request_id=uuid4(), basic={'name': '林', 'phone': '13800000000', 'email': 'lin@example.org', 'birth_date': '2004-01-02'}), 'basic')
+    for school in ('第一大学', '第二大学'):
+        entry = ResumeRecord(id=uuid4(), category='education', name=school, organization=school, description=['专业'], details={'grade_value': 90, 'grade_scale': '100分制'})
+        first = store.edit_portfolio('owner', RecordWrite(expected_revision=first.profile_revision, request_id=uuid4(), record=entry), 'record', entry.id)
+    entry = ResumeRecord(id=uuid4(), category='honor', name='荣誉', description=['本人电话13800000000，邮箱lin@example.org，生日2004-01-02'])
+    first = store.edit_portfolio('owner', RecordWrite(expected_revision=first.profile_revision, request_id=uuid4(), record=entry), 'record', entry.id)
+    facts = json.dumps([x.model_dump() for x in profile_facts(first)], ensure_ascii=False)
+    assert '第一大学' in facts and '第二大学' in facts
+    assert all(x not in facts for x in ('13800000000', 'lin@example.org', '2004-01-02'))
+    payload = Gateway(store, lambda: '').profile('owner', first.profile_revision)
+    assert all(x not in json.dumps(payload) for x in ('13800000000', 'lin@example.org', '2004-01-02'))
+
+
+@pytest.mark.asyncio
+async def test_from_canonical_resume_uses_undergraduate_dates_and_awards(tmp_path, monkeypatch):
+    from baoyan.modules.materials.resume.service import from_profile
+    monkeypatch.delenv('MODEL_API_KEY', raising=False); monkeypatch.delenv('DEEPSEEK_API_KEY', raising=False)
+    store = ProfileStore(tmp_path / 'p.sqlite3'); store.init()
+    record = store.confirm('owner', ProfileWrite.model_validate(submission()))
+    basic = record.basic.model_copy(update={'undergraduate_start': '2023-09', 'undergraduate_end': '2027-06'})
+    record = store.edit_portfolio('owner', BasicWrite(expected_revision=1, request_id=uuid4(), basic=basic), 'basic')
+    award = ResumeRecord(id=uuid4(), category='competition', name='合成竞赛', level='国家级二等奖')
+    record = store.edit_portfolio('owner', RecordWrite(expected_revision=2, request_id=uuid4(), record=award), 'record', award.id)
+    content, _, _, _ = await from_profile(record, 'classic')
+    education = next(s for s in content.sections if s.kind == 'education').entries[0]
+    assert (education.start, education.end) == ('2023-09', '2027-06')
+    assert next(s for s in content.sections if s.kind == 'awards').entries[0].title == '合成竞赛'
+
+
+def test_large_phone_photo_is_resized_before_five_mb_limit(web):
+    import random
+    client, *_ = web
+    with Image.frombytes('RGB', (2200, 2200), random.Random(23).randbytes(2200 * 2200 * 3)) as im:
+        output = BytesIO(); im.save(output, 'PNG'); raw = output.getvalue()
+    assert len(raw) > 5 * 1024 * 1024
+    response = client.post('/web-api/materials/files', headers=HEADERS, files={'file': ('手机照片.png', raw, 'image/png')})
+    assert response.status_code == 201, response.text
+    file = response.json()
+    assert file['bytes'] < 5 * 1024 * 1024 and file['width'] == 2000 and file['height'] == 2000
+    assert file['media_type'] == 'image/jpeg'
+
+
+def test_initial_featured_records_choose_highest_award_and_leading_research(tmp_path):
+    store = ProfileStore(tmp_path / 'p.sqlite3'); store.init()
+    p = sample()
+    p['experience']['projects'] = [{'name': '主要科研', 'types': ['科研与学术研究'], 'role': '负责人'}]
+    p['experience']['independent_outcomes'] = [{'name': str(i), 'type': '竞赛获奖', 'award': level} for i, level in enumerate(('校级三等奖', '省级一等奖', '全国一等奖', '国际二等奖', '校级二等奖'))]
+    result = store.confirm('owner', ProfileWrite.model_validate(submission(profile=p)))
+    featured = [r for r in result.resume_records if r.featured]
+    assert len(featured) == 4 and '主要科研' in {r.name for r in featured}
+    assert {r.level for r in featured} >= {'全国一等奖', '国际二等奖', '省级一等奖'}
+
+
+def test_legacy_record_edits_can_clear_contribution_level_and_update_authorship(tmp_path):
+    store = ProfileStore(tmp_path / 'p.sqlite3'); store.init()
+    p = sample()
+    p['experience']['projects'] = [{'name': '项目', 'contribution': '旧贡献', 'topic': '旧主题', 'tasks': ['旧工作']}]
+    p['experience']['independent_outcomes'] = [{'name': '论文', 'type': '论文', 'authorship': '第一作者', 'venue': '旧期刊', 'level': '原等级'}]
+    result = store.confirm('owner', ProfileWrite.model_validate(submission(profile=p)))
+    record = next(r for r in result.resume_records if r.source_key == 'project:0').model_copy(update={'description': []})
+    result = store.edit_portfolio('owner', RecordWrite(expected_revision=1, request_id=uuid4(), record=record), 'record', record.id)
+    assert not result.student_profile.experience.projects[0].get('contribution')
+    assert 'topic' not in result.student_profile.experience.projects[0] and 'tasks' not in result.student_profile.experience.projects[0]
+    record = next(r for r in result.resume_records if r.source_key == 'outcome:0').model_copy(update={'level': '', 'role': '第二作者', 'organization': '新期刊'})
+    result = store.edit_portfolio('owner', RecordWrite(expected_revision=2, request_id=uuid4(), record=record), 'record', record.id)
+    outcome = result.student_profile.experience.independent_outcomes[0]
+    assert outcome['authorship'] == '第二作者' and outcome['venue'] == '新期刊' and outcome['level'] == ''
+
+
+def test_migration_preserves_old_unvalidated_contact_values(tmp_path):
+    store = ProfileStore(tmp_path / 'old.sqlite3'); store.init()
+    record = store.confirm('owner', ProfileWrite.model_validate(submission()))
+    data = record.model_dump(mode='json'); data.pop('basic'); data.pop('resume_records')
+    data['original_profile'] = {'contact': {'name': '旧姓名' * 30, 'phone': '电话待补', 'email': '以前未填完整的邮箱'}}
+    with store.connection() as db:
+        db.execute('UPDATE profiles SET body=?', (json.dumps(data),)); db.execute('PRAGMA user_version=3')
+    store.init(); store.init()
+    latest = store.status('owner').latest
+    assert latest.profile_revision == 2
+    assert latest.basic.phone == '电话待补' and latest.basic.email == '以前未填完整的邮箱'
+    assert latest.basic.name == data['original_profile']['contact']['name']
+    assert latest.original_profile == data['original_profile']
+
+
+def test_scores_only_education_never_invents_school_or_major(tmp_path):
+    store = ProfileStore(tmp_path / 'p.sqlite3'); store.init()
+    result = store.confirm('owner', ProfileWrite.model_validate(submission(profile={'background': {'grade_value': 90, 'grade_scale': '100分制'}}, allow_incomplete=True)))
+    assert result.student_profile.background.school == '' and result.student_profile.background.major == ''
+    assert result.resume_records[0].name == '本科教育'  # A UI record title, never a school fact.

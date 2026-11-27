@@ -54,8 +54,7 @@ export function BasicView({ profile, name, contact }: { profile: Profile; name: 
   const b = sec(profile, 'background'), a = sec(profile, 'application'), s = sec(profile, 'supplement');
   const mentors = rows(a.mentors);
   return <dl className="pb-kv">
-    <div><dt>称呼</dt><dd>{name}</dd></div>
-    {contact.name && <div><dt>姓名</dt><dd>{contact.name}</dd></div>}
+    <div><dt>姓名</dt><dd>{contact.name || name}</dd></div>
     {contact.phone && <div><dt>手机</dt><dd>{contact.phone}</dd></div>}
     {contact.email && <div><dt>邮箱</dt><dd>{contact.email}</dd></div>}
     {str(b.qualification) && <div><dt>推免资格</dt><dd>{str(b.qualification)}</dd></div>}
@@ -70,16 +69,15 @@ export function BasicView({ profile, name, contact }: { profile: Profile; name: 
   </dl>;
 }
 
-export function BasicEditor({ profile, name, contact, fallback, ctx }: { profile: Profile; name: string; contact: Contact; fallback: { school: string; major: string }; ctx: Editing }) {
+export function BasicEditor({ profile, contact, fallback, ctx }: { profile: Profile; name: string; contact: Contact; fallback: { school: string; major: string }; ctx: Editing }) {
   const b = sec(profile, 'background'), a = sec(profile, 'application'), s = sec(profile, 'supplement');
   const supplementKey = str(s.text) ? 'text' : 'notes';
   const [draft, setDraft] = useState({
-    name, fullName: contact.name, phone: contact.phone, email: contact.email, school: str(b.school) || fallback.school, major: str(b.major) || fallback.major, entryYear: numberText(b.entry_year),
+    fullName: contact.name, phone: contact.phone, email: contact.email, school: str(b.school) || fallback.school, major: str(b.major) || fallback.major, entryYear: numberText(b.entry_year),
     qualification: str(b.qualification), minor: str(b.minor), progress: list(a.progress), notes: str(a.notes), supplement: str(s[supplementKey]),
   });
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
   const submit = () => {
-    if (!draft.name.trim()) return ctx.fail('请填写称呼。');
     if (!phoneShape.test(draft.phone.trim())) return ctx.fail('手机只能包含数字、+、- 和空格。');
     if (draft.email.trim() && !emailShape.test(draft.email.trim())) return ctx.fail('邮箱格式不正确。');
     ctx.save(p => {
@@ -88,17 +86,16 @@ export function BasicEditor({ profile, name, contact, fallback, ctx }: { profile
       put(bg, 'qualification', draft.qualification); put(bg, 'minor', draft.minor.trim());
       put(ap, 'progress', draft.progress); put(ap, 'notes', draft.notes.trim()); put(su, supplementKey, draft.supplement.trim());
       Object.assign(p, { background: bg, application: ap, supplement: su });
-    }, draft.name.trim(), { name: draft.fullName.trim(), phone: draft.phone.trim(), email: draft.email.trim() });
+    }, undefined, { name: draft.fullName.trim(), phone: draft.phone.trim(), email: draft.email.trim() });
   };
   return <EditForm ctx={ctx} onSubmit={submit}>
-    <Text label="称呼" value={draft.name} onChange={set('name')} maxLength={80} required />
-    <Text label="姓名（可选）" value={draft.fullName} onChange={set('fullName')} maxLength={40} />
+    <Text label="姓名" value={draft.fullName} onChange={set('fullName')} maxLength={40} />
     <Text label="手机（可选）" inputMode="tel" value={draft.phone} onChange={set('phone')} maxLength={40} />
     <Text label="邮箱（可选）" inputMode="email" value={draft.email} onChange={set('email')} maxLength={120} />
     <Choice label="推免资格" value={draft.qualification} options={options.qualification} onChange={set('qualification')} />
     <Text label="本科院校" value={draft.school} onChange={set('school')} />
     <Text label="本科专业" value={draft.major} onChange={set('major')} />
-    <Text label="申请入学年份" type="number" inputMode="numeric" min={2000} max={2100} step={1} placeholder="例如：2027" value={draft.entryYear} onChange={set('entryYear')} />
+    <Text label="读研入学年份" type="number" inputMode="numeric" min={2000} max={2100} step={1} placeholder="例如：2027" value={draft.entryYear} onChange={set('entryYear')} />
     <Text label="辅修（可选）" value={draft.minor} onChange={set('minor')} />
     <Checks label="申请进展" value={draft.progress} options={options.progress} onChange={set('progress')} />
     <Text label="进展备注（可选）" multiline wide value={draft.notes} onChange={set('notes')} />

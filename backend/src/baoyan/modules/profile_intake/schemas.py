@@ -228,6 +228,22 @@ CATEGORIES = {'education': '教育与成绩', 'language': '语言考试', 'resea
 
 
 class Basic(Contact):
+    # Old questionnaire contact fields were unvalidated. Keep them readable during migration;
+    # new basic writes still validate against Contact below.
+    name: str = ''
+    phone: str = ''
+    email: str = ''
+
+    @field_validator('phone')
+    @classmethod
+    def phone_shape(cls, value):
+        return value
+
+    @field_validator('email')
+    @classmethod
+    def email_shape(cls, value):
+        return value
+
     undergraduate_start: str = ''
     undergraduate_end: str = ''
     entry_year: int | None = Field(None, ge=2000, le=2100, strict=True)
@@ -302,6 +318,11 @@ class VersionWrite(BaseModel):
 class BasicWrite(VersionWrite):
     basic: Basic
 
+    @model_validator(mode='after')
+    def validate_contact(self):
+        Contact.model_validate({k: getattr(self.basic, k) for k in ('name', 'phone', 'email')})
+        return self
+
 
 class RecordWrite(VersionWrite):
     record: ResumeRecord
@@ -314,8 +335,6 @@ class ProfileWrite(BaseModel):
     request_id: UUID
     confirmed: Literal[True]
     data_processing_consent: Literal[True]
-    basic: Basic | None = None
-    resume_records: list[ResumeRecord] | None = None
     original_profile: dict | None = None
     questionnaire_state: dict | None = None
     # The profile page saves one section at a time; missing answers are recorded as gaps.

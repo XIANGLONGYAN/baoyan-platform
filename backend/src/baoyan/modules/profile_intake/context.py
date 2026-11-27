@@ -67,4 +67,14 @@ def profile_facts(profile):
     if isinstance(profile.original_profile, dict) and isinstance(profile.original_profile.get('contact'), dict):
         # Phone and email never reach a model; the name is the only contact fact.
         walk(sanitize({'name': profile.original_profile['contact'].get('name')}, values), 'contact')
+    if profile.basic:
+        walk({'undergraduate_start': profile.basic.undergraduate_start, 'undergraduate_end': profile.basic.undergraduate_end}, 'basic')
+    for record in profile.resume_records or []:
+        # One compact fact per canonical record also preserves facts that cannot fit the legacy schema
+        # (e.g. a second education record), without exposing upload IDs or source bookkeeping.
+        import json
+        snapshot = record.model_dump(mode='json', exclude={'id', 'file_ids', 'featured', 'featured_order', 'source_section', 'source_key'})
+        text = json.dumps(sanitize(snapshot, values), ensure_ascii=False)
+        facts.append(Evidence(id='R' + record.id.hex, source='履历 / ' + sanitize(record.name, values), text=text, confirmed=True,
+                              field_path='resume_records.' + str(record.id), role='self_report'))
     return facts

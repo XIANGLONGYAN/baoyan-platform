@@ -34,6 +34,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/profile-intake/basic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Basic */
+        put: operations["basic_web_api_profile_intake_basic_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/profile-intake/confirm": {
         parameters: {
             query?: never;
@@ -148,6 +165,24 @@ export interface paths {
         /** Original Visit */
         post: operations["original_visit_web_api_profile_intake_original_visit_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/profile-intake/records/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Record */
+        put: operations["record_web_api_profile_intake_records__identifier__put"];
+        post?: never;
+        /** Delete Record */
+        delete: operations["delete_record_web_api_profile_intake_records__identifier__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -276,6 +311,79 @@ export interface components {
             school: string;
         } & {
             [key: string]: unknown;
+        };
+        /** Basic */
+        Basic: {
+            /** Application Progress */
+            application_progress?: string[];
+            /**
+             * Birth Date
+             * @default
+             */
+            birth_date: string;
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /** Entry Year */
+            entry_year?: number | null;
+            /**
+             * Ethnicity
+             * @default
+             */
+            ethnicity: string;
+            /**
+             * Gender
+             * @default
+             */
+            gender: string;
+            /**
+             * Id Number
+             * @default
+             */
+            id_number: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Phone
+             * @default
+             */
+            phone: string;
+            /**
+             * Political Status
+             * @default
+             */
+            political_status: string;
+            /**
+             * Qualification
+             * @default
+             */
+            qualification: string;
+            /**
+             * Undergraduate End
+             * @default
+             */
+            undergraduate_end: string;
+            /**
+             * Undergraduate Start
+             * @default
+             */
+            undergraduate_start: string;
+        };
+        /** BasicWrite */
+        BasicWrite: {
+            basic: components["schemas"]["Basic"];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** Career */
         Career: {
@@ -587,6 +695,7 @@ export interface components {
              * @constant
              */
             agent_version: "1.0.0";
+            basic?: components["schemas"]["Basic"] | null;
             /**
              * Contract Version
              * @default profile-intake.v1
@@ -617,6 +726,8 @@ export interface components {
             questionnaire_state?: {
                 [key: string]: unknown;
             } | null;
+            /** Resume Records */
+            resume_records?: components["schemas"]["ResumeRecord"][] | null;
             /**
              * Schema Version
              * @default baoyan_student_profile.v1.0
@@ -688,6 +799,82 @@ export interface components {
              */
             request_id: string;
             student_profile: components["schemas"]["StudentProfile"];
+        };
+        /** RecordWrite */
+        RecordWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            record: components["schemas"]["ResumeRecord"];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ResumeRecord */
+        ResumeRecord: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "education" | "language" | "research" | "project" | "publication" | "competition" | "honor" | "skill" | "internship" | "student_work";
+            /** Description */
+            description?: string[];
+            /** Details */
+            details?: {
+                [key: string]: unknown;
+            };
+            /**
+             * End Month
+             * @default
+             */
+            end_month: string;
+            /**
+             * Featured
+             * @default false
+             */
+            featured: boolean;
+            /**
+             * Featured Order
+             * @default 0
+             */
+            featured_order: number;
+            /** File Ids */
+            file_ids?: string[];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Level
+             * @default
+             */
+            level: string;
+            /** Name */
+            name: string;
+            /**
+             * Organization
+             * @default
+             */
+            organization: string;
+            /**
+             * Role
+             * @default
+             */
+            role: string;
+            /**
+             * Source Key
+             * @default
+             */
+            source_key: string;
+            /** Source Section */
+            source_section?: ("background" | "english" | "experience" | "skills") | null;
+            /**
+             * Start Month
+             * @default
+             */
+            start_month: string;
         };
         /** RevisionSummary */
         RevisionSummary: {
@@ -773,6 +960,16 @@ export interface components {
             /** Issues */
             issues: components["schemas"]["Issue"][];
         };
+        /** VersionWrite */
+        VersionWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -826,6 +1023,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    basic_web_api_profile_intake_basic_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasicWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileRead"];
                 };
             };
             /** @description Validation Error */
@@ -1037,6 +1267,76 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    record_web_api_profile_intake_records__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_record_web_api_profile_intake_records__identifier__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };

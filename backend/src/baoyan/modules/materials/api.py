@@ -125,11 +125,16 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.delete('/files/{identifier}', status_code=204)
     def delete_file(identifier: UUID, owner: str = Depends(owner_dependency)):
-        latest = profiles.status(owner).latest
-        if latest and any(identifier in r.file_ids for r in latest.resume_records or []):
-            raise HTTPException(409, detail={'code': 'FILE_IN_USE'})
-        if not store.delete_file(owner, identifier):
-            raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+        # Serialize deletion with profile writes. A link cannot appear between the check and deletion.
+        from ..profile_intake.schemas import ProfileRead
+        with profiles.connection() as guard:
+            guard.execute('BEGIN IMMEDIATE')
+            row = guard.execute('SELECT body FROM profiles WHERE owner=? ORDER BY revision DESC LIMIT 1', (owner,)).fetchone()
+            latest = ProfileRead.model_validate_json(row['body']) if row else None
+            if latest and any(identifier in r.file_ids for r in latest.resume_records or []):
+                raise HTTPException(409, detail={'code': 'FILE_IN_USE'})
+            if not store.delete_file(owner, identifier):
+                raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
 
     @router.get('/documents', response_model=list[DocumentSummary])
     def documents(owner: str = Depends(owner_dependency)):

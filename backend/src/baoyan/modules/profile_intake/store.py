@@ -209,7 +209,7 @@ class ProfileStore:
     def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False, edit: dict | None = None) -> ProfileRead:
         # Keep fingerprints of requests stored before allow_incomplete and contact existed unchanged.
         body = payload.model_dump(mode="json", exclude={k for k, keep in (("allow_incomplete", payload.allow_incomplete),
-                                                                         ("contact", payload.contact is not None), ("basic", payload.basic is not None), ("resume_records", payload.resume_records is not None)) if not keep})
+                                                                         ("contact", payload.contact is not None)) if not keep})
         if edit is not None:
             body = edit
         fingerprint = hashlib.sha256(canonical(body).encode()).hexdigest()
@@ -258,10 +258,6 @@ class ProfileStore:
             else:
                 changed = [k for k in portfolio.FACT_SECTIONS if not previous_record or getattr(student, k) != getattr(previous_record.student_profile, k)]
                 basic, records = portfolio.from_student(student, original, previous_basic, previous_records, changed)
-                if payload.basic is not None:
-                    basic = payload.basic
-                if payload.resume_records is not None:
-                    records = payload.resume_records
                 student = portfolio.project(student, basic, records)
             if self.file_lookup:
                 for r in records:

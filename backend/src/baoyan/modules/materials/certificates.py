@@ -34,6 +34,8 @@ class Extraction(Input):
 
 
 class Suggestion(CertificateItem):
+    record_id: UUID
+    confirmed: bool = False
     recipient_mismatch: bool
     suggested_filename: str
 
@@ -95,12 +97,12 @@ async def recognize(store, profiles, owner, identifier, payload):
         name = latest.basic.name if latest and latest.basic else ''
         values = private_values(latest) if latest else ()
         items = []
-        for item in result.items:
+        for index, item in enumerate(result.items):
             clean = CertificateItem.model_validate(sanitize(item.model_dump(), values))
             name_parts = [re.sub(r'[\\/:*?"<>|]', '_', x.strip()) for x in (clean.time, clean.name, clean.level) if x.strip()]
             suggested = filename('_'.join(name_parts)[:150] + '.jpg')
             mismatch = bool(name.strip() and clean.recipient.strip() and re.sub(r'\s', '', name) != re.sub(r'\s', '', clean.recipient))
-            items.append(Suggestion(**clean.model_dump(), recipient_mismatch=mismatch, suggested_filename=suggested))
+            items.append(Suggestion(**clean.model_dump(), record_id=uuid5(NAMESPACE_URL, f'certificate:{identifier}:{payload.request_id}:{index}'), recipient_mismatch=mismatch, suggested_filename=suggested))
         output = RecognitionRead(request_id=payload.request_id, file_id=identifier, sha256=file.sha256, items=items)
         profiles.finish_assist(owner, str(payload.request_id), succeeded=True, result=output.model_dump(mode='json'))
         return output
@@ -122,7 +124,7 @@ def confirm(store, profiles, owner, identifier, payload):
     if payload.item_index >= len(result.items):
         raise ModelError('RECOGNITION_ITEM_NOT_FOUND', 404)
     item = result.items[payload.item_index]
-    identifier_record = uuid5(NAMESPACE_URL, f'certificate:{identifier}:{payload.recognition_id}:{payload.item_index}')
+    identifier_record = item.record_id
     record = payload.record or ResumeRecord(id=identifier_record, category='competition', name=item.name,
         organization=item.organization, level=item.level,
         end_month=item.time if re.fullmatch(r'20\d{2}-(0[1-9]|1[0-2])', item.time) else '',
@@ -147,6 +149,31 @@ def add_routes(router, store, profiles, owner_dependency):
             return HTTPException(exc.status, detail={'code': exc.code})
         return HTTPException(422, detail={'code': 'PROFILE_INVALID_RECORD'})
 
+    def with_confirmation(owner, result):
+        latest = profiles.status(owner).latest
+        ids = {r.id for r in latest.resume_records or []} if latest else set()
+        for item in result.items:
+            item.confirmed = item.record_id in ids
+        result.requires_confirmation = any(not item.confirmed for item in result.items)
+        return result
+
+    @router.get('/files/{identifier}/recognitions', response_model=list[RecognitionRead])
+    def recognitions(identifier: UUID, owner: str = Depends(owner_dependency)):
+        if store.file(owner, identifier) is None:
+            raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+        import json
+        with profiles.connection() as db:
+            rows = db.execute("SELECT result FROM assist_calls WHERE owner=? AND status='succeeded' ORDER BY rowid DESC", (owner,)).fetchall()
+        results = []
+        for row in rows:
+            try:
+                value = RecognitionRead.model_validate(json.loads(row['result']))
+            except (ValueError, TypeError):
+                continue
+            if value.file_id == identifier:
+                results.append(with_confirmation(owner, value))
+        return results
+
     @router.post('/files/{identifier}/recognize', response_model=RecognitionRead)
     async def extract_certificate(identifier: UUID, payload: RecognitionWrite, owner: str = Depends(owner_dependency)):
         try:
@@ -160,7 +187,7 @@ def add_routes(router, store, profiles, owner_dependency):
             result = get_result(profiles, owner, request_id)
             if result.file_id != identifier or store.file(owner, identifier) is None:
                 raise ModelError('RECOGNITION_NOT_FOUND', 404)
-            return result
+            return with_confirmation(owner, result)
         except ModelError as exc:
             raise error(exc) from None
 

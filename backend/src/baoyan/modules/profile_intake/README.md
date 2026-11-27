@@ -56,3 +56,11 @@ Linux／WSL执行 `uv run --project backend --extra api --extra model --frozen p
 ## 协作事项
 
 公共个人资料与画像有重叠字段，目前仅显式预填，后续约定编辑入口和同步提示，不能静默覆盖快照。持久根名仍偏小红书，未来抽取共享配置需连同迁移、备份处理。导师推荐另分支接入，不以两位样本声称跨校覆盖。
+
+## 2026-11-27 第二轮资料事实（分支待审）
+
+`ProfileRead.basic/resume_records` 保存基本情况与10类履历；`PUT /basic`、`PUT/DELETE /records/{UUID}` 使用 request_id + expected_revision，成功后追加不可变资料版本。旧 StudentProfile 四事实块由履历投影，其他偏好块保留。问卷先三方合并再仅转换变化块，稳定来源槽位避免重复，保留原始细分字段和项目内成果。
+
+schema 3→4 幂等迁移会为已有账号追加一次 canonical 资料版本，历史不重写。基本联系人与 `original_profile.contact` 双向同步；出生日期/身份证等选填值放 basic，不进入事实或模型上下文。profile_facts 另保留每条 canonical 履历，支持多段教育。模型边界与导师 Gateway 同步脱敏。证明文件复用材料库，仅允许本人文件链接；删除已关联文件需先解除链接。
+
+完整接口与跨执行方规则见负责人共享目录 `var/design-refs/r2/CONTRACT-B.md`（不随仓库发布）；本仓库测试及限制见 `docs/reports/r2-profile-data.md`。此记录表示实现范围，不代表真实模型验收或上线。

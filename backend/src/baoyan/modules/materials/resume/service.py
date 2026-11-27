@@ -137,7 +137,7 @@ def outcome_rows(student):
         if not isinstance(item, dict) or not known(item.get('name')):
             continue
         name, kind = known(item.get('name')), known(item.get('type'))
-        if kind == '竞赛获奖':
+        if kind in ('竞赛获奖', '奖学金与荣誉'):
             awards.append(entry(name, known(item.get('level')) + known(item.get('award'))))
         elif kind == '论文':
             authorship = {'独立或第一作者': '第一作者'}.get(item.get('authorship'), known(item.get('authorship')))
