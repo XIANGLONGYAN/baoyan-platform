@@ -28,6 +28,7 @@ class OriginalConfirmWrite(OriginalDraftWrite):
     request_id: UUID
     confirmed: Literal[True]
     data_processing_consent: Literal[True]
+    allow_incomplete: bool = Field(default=False, strict=True)
 
 
 class AssistStatus(BaseModel):
@@ -43,6 +44,8 @@ class OriginalStateRead(BaseModel):
     draft_revision: int
     latest: ProfileRead | None
     ai: AssistStatus
+    last_saved_at: str | None = None
+    questionnaire_complete: bool = False
 
 
 class OriginalRevisionRead(BaseModel):

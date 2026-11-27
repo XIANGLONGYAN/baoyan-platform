@@ -77,6 +77,50 @@ def test_original_draft_is_account_scoped_and_not_confirmation(web):
     assert client.get(BASE + "/original/revisions/1", headers=HEADERS).status_code == 404
 
 
+def test_partial_questionnaire_save_records_gaps_and_keeps_three_way_merge(web):
+    client, *_ = web
+    body = confirmation()
+    body.update(allow_incomplete=True)
+    body["profile"] = {"student_profile": {"background": {"school": "部分填写的学校"}}}
+    first = client.post(BASE + "/original/confirm", headers=HEADERS, json=body)
+    assert first.status_code == 200, first.text
+    first = first.json()
+    assert first["student_profile"]["background"]["school"] == "部分填写的学校"
+    assert any(gap.endswith("未填写") for gap in first["gaps"])
+    assert client.post(BASE + "/original/confirm", headers=HEADERS, json=body).json() == first
+    edited = deepcopy(first["student_profile"])
+    edited["background"]["major"] = "个人资料里新填的专业"
+    edited["career"]["routes"] = ["读博"]
+    page_save = section_save(client, 1, edited)
+    assert page_save.status_code == 200, page_save.text
+    second = deepcopy(body)
+    second.update(expected_revision=2, request_id=str(uuid4()))
+    second["profile"]["student_profile"]["supplement"] = {"text": "问卷补充"}
+    saved = client.post(BASE + "/original/confirm", headers=HEADERS, json=second)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["student_profile"]["background"]["major"] == "个人资料里新填的专业"
+    assert saved.json()["student_profile"]["career"]["routes"] == ["读博"]
+    assert saved.json()["student_profile"]["supplement"]["text"] == "问卷补充"
+    assert saved.json()["gaps"]
+    status = client.get(BASE + "/original/state", headers=HEADERS).json()
+    assert status["last_saved_at"] == saved.json()["created_at"]
+    assert status["questionnaire_complete"] is False
+
+
+def test_questionnaire_status_uses_latest_draft_and_clear_preserves_profile(web):
+    client, *_ = web
+    saved = client.post(BASE + "/original/confirm", headers=HEADERS, json=confirmation()).json()
+    assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is True
+    cleared = {"questionnaire": {"v": 6, "data": {}, "resume": {}}, "page": -1,
+               "completion": {"is_complete": False}}
+    draft = client.post(BASE + "/original/draft", headers=HEADERS, json={"state": cleared, "expected_revision": 0})
+    assert draft.status_code == 200
+    status = client.get(BASE + "/original/state", headers=HEADERS).json()
+    assert status["last_saved_at"] == draft.json()["updated_at"]
+    assert status["questionnaire_complete"] is False and status["state"]["questionnaire"]["data"] == {}
+    assert status["latest"] == saved
+
+
 def test_original_exams_constraints_and_canonical_owner_are_checked(web):
     client, *_ = web
     body = confirmation()

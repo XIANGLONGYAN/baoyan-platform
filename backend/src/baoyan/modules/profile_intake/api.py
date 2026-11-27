@@ -54,7 +54,18 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
     @router.get("/original/state", response_model=OriginalStateRead)
     def original_state(owner: str = Depends(owner_dependency)):
         state, revision, draft_revision, latest = store.original_state(owner)
-        return OriginalStateRead(state=state, profile_revision=revision, draft_revision=draft_revision, latest=latest, ai=assist.status())
+        # Reuse existing timestamps; no schema migration or change to the shared store.
+        with store.connection() as connection:
+            draft = connection.execute("SELECT updated_at FROM questionnaire_drafts WHERE owner=?", (owner,)).fetchone()
+            source = connection.execute("SELECT body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
+        questionnaire = next((ProfileRead.model_validate_json(row["body"]) for row in source
+                              if ProfileRead.model_validate_json(row["body"]).questionnaire_state is not None), None)
+        dates = [date for date in (draft[0] if draft else None, questionnaire.created_at if questionnaire else None) if date]
+        completion = (state or {}).get("completion", {})
+        complete = completion.get("is_complete") is True if isinstance(completion, dict) and "is_complete" in completion else bool(
+            questionnaire and not original_issues(questionnaire.student_profile))
+        return OriginalStateRead(state=state, profile_revision=revision, draft_revision=draft_revision, latest=latest,
+                                 ai=assist.status(), last_saved_at=max(dates) if dates else None, questionnaire_complete=complete)
 
     @router.post("/original/draft", response_model=OriginalDraftRead)
     def original_draft(payload: OriginalDraftWrite, owner: str = Depends(owner_dependency)):
@@ -73,14 +84,16 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
         except (ValueError, TypeError, ValidationError):
             raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "个人资料格式不正确，请核对成绩、年份和选项。"}) from None
         issues = original_issues(student)
-        if issues:
+        if issues and not payload.allow_incomplete:
             raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": issues[0].message, "issues": [i.model_dump() for i in issues]})
         # Preserve source snapshots separately from normalized downstream fields.
         original_profile = {k: v for k, v in payload.profile.items() if k not in {"token", "key", "collection", "credentials"}}
         try:
             return store.confirm(owner, ProfileWrite(student_profile=student, expected_revision=payload.expected_revision,
                                   request_id=payload.request_id, confirmed=True, data_processing_consent=True,
+                                  allow_incomplete=payload.allow_incomplete,
                                   original_profile=original_profile, questionnaire_state=private_state(payload.state)),
+                                 [i.field for i in issues],
                                  merge_questionnaire=True)
         except RevisionConflict:
             raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "个人资料已更新，请先读取最新内容。"}) from None
