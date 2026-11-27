@@ -182,7 +182,10 @@ class MaterialStore:
     @staticmethod
     def _json(record):
         # Structured content is stored per revision in resume_contents, not in the document JSON.
-        return record.model_dump_json(exclude=resume_store.EXCLUDED)
+        excluded = set(resume_store.EXCLUDED)
+        if record.form is None:
+            excluded.add('form')  # Keep ordinary documents readable by the existing strict old schema.
+        return record.model_dump_json(exclude=excluded)
 
     def _insert(self, db, owner, record):
         db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))

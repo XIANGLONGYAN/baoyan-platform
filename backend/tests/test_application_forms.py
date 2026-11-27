@@ -288,7 +288,7 @@ def test_old_material_database_and_basic_json_are_backward_compatible(tmp_path):
     store = MaterialStore(tmp_path/'materials'); store.init()
     doc = store.create('owner', service.DocumentWrite(kind='statement',title='【示例】旧材料',body='旧内容'))
     with store.connection() as db:
-        raw = json.loads(db.execute('SELECT body FROM documents').fetchone()[0]); raw.pop('form')
+        raw = json.loads(db.execute('SELECT body FROM documents').fetchone()[0]); assert 'form' not in raw
         old = json.dumps(raw,ensure_ascii=False)
         db.execute('UPDATE documents SET body=?',(old,)); db.execute('UPDATE versions SET body=?',(old,))
     store.init(); store.init()
