@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from .schemas import DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead
 from .resume import store as resume_store
+from .ppt import store as ppt_store
 
 
 def now():
@@ -53,6 +54,7 @@ class MaterialStore:
             from .packages import init_packages
             init_packages(db)
             resume_store.init_resume(db)
+            ppt_store.init_ppt(db)
             from .resume.assist import init_assist
             init_assist(db)
 
@@ -157,7 +159,7 @@ class MaterialStore:
     @staticmethod
     def _json(record):
         # Structured content is stored per revision in resume_contents, not in the document JSON.
-        return record.model_dump_json(exclude=resume_store.EXCLUDED)
+        return record.model_dump_json(exclude=resume_store.EXCLUDED | {'ppt_content'})
 
     def _insert(self, db, owner, record):
         db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
@@ -166,6 +168,7 @@ class MaterialStore:
     def _version(self, db, owner, record):
         db.execute('INSERT INTO versions VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
         resume_store.write_version(db, owner, record)
+        ppt_store.write_version(db, owner, record)
 
     def _update(self, db, owner, record):
         db.execute('UPDATE documents SET revision=?,body=? WHERE id=? AND owner=?', (record.revision, self._json(record), str(record.id), owner))
@@ -173,14 +176,18 @@ class MaterialStore:
 
     def _current(self, db, owner, identifier):
         row = db.execute('SELECT body FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
-        return resume_store.attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+        return self._attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+
+    @staticmethod
+    def _attach(db, owner, record):
+        return ppt_store.attach(db, owner, resume_store.attach(db, owner, record))
 
     def read(self, owner, identifier, revision=None):
         with self.connection() as db:
             if revision is None:
                 return self._current(db, owner, identifier)
             row = db.execute('SELECT body FROM versions WHERE id=? AND owner=? AND revision=?', (str(identifier), owner, revision)).fetchone()
-            return resume_store.attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+            return self._attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
 
     @staticmethod
     def _summaries(rows):
@@ -190,21 +197,25 @@ class MaterialStore:
 
     def list(self, owner):
         with self.connection() as db:
-            rows = db.execute('SELECT d.body, r.template FROM documents d LEFT JOIN resume_contents r ON r.document_id=d.id '
-                              'AND r.revision=d.revision AND r.owner=d.owner WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
+            rows = db.execute('SELECT d.body, COALESCE(r.template,p.template) AS template FROM documents d '
+                              'LEFT JOIN resume_contents r ON r.document_id=d.id AND r.revision=d.revision AND r.owner=d.owner '
+                              'LEFT JOIN ppt_contents p ON p.document_id=d.id AND p.revision=d.revision AND p.owner=d.owner '
+                              'WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
         return self._summaries(rows)
 
     def versions(self, owner, identifier):
         with self.connection() as db:
-            rows = db.execute('SELECT v.body, r.template FROM versions v LEFT JOIN resume_contents r ON r.document_id=v.id '
-                              'AND r.revision=v.revision AND r.owner=v.owner WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',
+            rows = db.execute('SELECT v.body, COALESCE(r.template,p.template) AS template FROM versions v '
+                              'LEFT JOIN resume_contents r ON r.document_id=v.id AND r.revision=v.revision AND r.owner=v.owner '
+                              'LEFT JOIN ppt_contents p ON p.document_id=v.id AND p.revision=v.revision AND p.owner=v.owner '
+                              'WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',
                               (str(identifier), owner)).fetchall()
         return self._summaries(rows)
 
     @staticmethod
     def _keep_structure(previous, body):
         # A text edit keeps the structured resume only while the text is still its derived body.
-        return {} if body == previous.body else {'content': None, 'template': None}
+        return {} if body == previous.body else {'content': None, 'ppt_content': None, 'template': None}
 
     def edit(self, owner, identifier, payload: EditWrite):
         with self.connection() as db:
@@ -242,6 +253,7 @@ class MaterialStore:
                 return False
             db.execute('DELETE FROM versions WHERE id=? AND owner=?', (str(identifier), owner))
             resume_store.remove(db, owner, identifier)
+            ppt_store.remove(db, owner, identifier)
             db.execute('UPDATE material_commits SET document_id=NULL WHERE document_id=? AND owner=?',(str(identifier),owner))
             db.execute('UPDATE generations SET document_id=NULL WHERE document_id=? AND owner=?', (str(identifier), owner))
         return True
@@ -284,7 +296,7 @@ class MaterialStore:
         if not row['document_id']:raise GenerationState('REVISION_COMMIT_REMOVED')
         record=db.execute('SELECT body FROM versions WHERE owner=? AND id=? AND revision=?',(owner,row['document_id'],row['revision'])).fetchone()
         if not record:raise GenerationState('REVISION_COMMIT_REMOVED')
-        return resume_store.attach(db,owner,DocumentRead.model_validate_json(record[0]))
+        return self._attach(db,owner,DocumentRead.model_validate_json(record[0]))
 
     def commit(self,owner,request_id,fingerprint,payload,*,identifier=None,expected_revision=None,metadata=None):
         from uuid import uuid5,NAMESPACE_URL

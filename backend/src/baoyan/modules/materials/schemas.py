@@ -4,6 +4,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
 from .resume.model import ResumeContent, TemplateId
+from .ppt.model import PptContent, TemplateId as PptTemplateId
 
 Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
@@ -132,7 +133,8 @@ class DocumentRead(Input):
     # Structured resume of this revision (kind `resume` only); `body` is then its derived text.
     # Stored in resume_contents, never in the document JSON. None means a text document.
     content: ResumeContent | None = None
-    template: TemplateId | None = None
+    template: TemplateId | PptTemplateId | None = None
+    ppt_content: PptContent | None = None
 
 
 class DocumentSummary(Input):
@@ -144,7 +146,7 @@ class DocumentSummary(Input):
     reviewed: bool
     profile_revision: int | None = None
     # Template of a structured resume revision; None for text documents.
-    template: TemplateId | None = None
+    template: TemplateId | PptTemplateId | None = None
 
 
 class Capabilities(Input):
