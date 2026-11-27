@@ -219,6 +219,7 @@ def verify_ppt(context, origin, gate, first, second):
                                    json={"request_id": str(uuid4()), "title": "甲同学的私人演示稿"})
     assert created.status_code == 201, created.text
     document = created.json()
+    page.bring_to_front()
     page.goto(origin + "/materials?document=" + document["id"])
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
     page.get_by_label("标题", exact=True).fill("甲同学未保存的私人幻灯片")
@@ -255,6 +256,7 @@ def verify_smart(context, origin, gate, first, second):
         json={"kind":"custom", "title":"甲同学的私人文字材料", "body":"甲同学的已保存正文"})
     assert created.status_code == 201
     document = created.json()
+    page.bring_to_front()
     page.goto(origin + "/materials?document=" + document["id"])
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
     page.get_by_label("正文", exact=True).fill("甲同学未保存的私人正文")

@@ -98,11 +98,12 @@ def test_material_link_sets_done_pins_revision_and_copy_keeps_structure(web):
     assert client.get('/web-api/applications/projects/'+p['id'],headers=HEADERS).json()['data']['checklist'][0]['done'] is False
     from baoyan.modules.materials.ppt.render import sample
     ppt=post(client,'/ppt',{'content':sample().model_dump(mode='json')}).json()
-    target=project(client,school='第二个合成申请')
+    target=project(client,school='第二个合成申请',material_requirements='学校要求。'*600)
     body={'request_id':str(uuid4()),'application_id':target['id'],'source_revision':1,'title':'复制的PPT'}
     copied=post(client,f"/submission/documents/{ppt['id']}/copies",body)
     assert copied.status_code==200,copied.text
     assert copied.json()['ppt_content']==ppt['ppt_content'] and copied.json()['application_id']==target['id']
+    assert copied.json()['requirements']==target['data']['material_requirements']
     assert post(client,f"/submission/documents/{ppt['id']}/copies",body).json()==copied.json()
 
 

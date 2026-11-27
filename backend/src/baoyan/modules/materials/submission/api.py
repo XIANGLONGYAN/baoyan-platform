@@ -99,14 +99,17 @@ def add_routes(router, store, profiles, applications, owner_dependency):
         async def build():
             project = service.require_project(applications, owner, payload.application_id)
             record = copy_document(store, owner, identifier, CopyWrite(request_id=payload.request_id,
-                source_revision=payload.source_revision, title=payload.title, target=project.data.material_requirements))
+                source_revision=payload.source_revision, title=payload.title, target=' '.join(filter(None,[project.data.school,project.data.department,project.data.program]))))
             form = getattr(record, 'form', None)
             if form is not None:
                 # F stores the layout/output references in document JSON; copy them without reflow.
                 form.application_id, form.item_id = project.id, None
-                with store.connection() as db:
-                    db.execute('UPDATE documents SET body=? WHERE owner=? AND id=?', (store._json(record),owner,str(record.id)))
-                    db.execute('UPDATE versions SET body=? WHERE owner=? AND id=? AND revision=?', (store._json(record),owner,str(record.id),record.revision))
+            # CopyContext.target is a short application label. Keep the complete school notice
+            # in requirements rather than forcing it through the legacy copy endpoint's 2000 limit.
+            record.requirements = project.data.material_requirements
+            with store.connection() as db:
+                db.execute('UPDATE documents SET body=? WHERE owner=? AND id=?', (store._json(record),owner,str(record.id)))
+                db.execute('UPDATE versions SET body=? WHERE owner=? AND id=? AND revision=?', (store._json(record),owner,str(record.id),record.revision))
             associate(store, owner, record.id, project.id)
             return store.read(owner, record.id)
         return await run(store, owner, payload, 'copy', build, DocumentRead, ai=False, extra=identifier)
