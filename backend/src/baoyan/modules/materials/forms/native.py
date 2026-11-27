@@ -222,7 +222,7 @@ def write_docx(raw, content, photo):
 
 def write_pdf(raw, content, photo):
     from pypdf import PdfReader, PdfWriter, Transformation
-    from pypdf.generic import NameObject, TextStringObject
+    from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, FloatObject, NameObject, TextStringObject
     writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
     values = {f.position.pdf_field: f.pdf_states.get(f.value, f.value) for f in content.fields if not f.manual and f.kind != 'photo'}
     buttons = {f.position.pdf_field for f in content.fields if f.pdf_states}
@@ -267,6 +267,11 @@ def write_pdf(raw, content, photo):
                 y = y1 + (y2 - y1 - float(picture.mediabox.height) * scale) / 2
                 page.merge_transformed_page(picture, Transformation().scale(scale).translate(x, y))
                 obj[NameObject('/V')] = TextStringObject('')
+                # An old opaque text-field appearance must not cover the newly inserted photograph.
+                empty = DecodedStreamObject(); empty.set_data(b'')
+                empty.update({NameObject('/Type'): NameObject('/XObject'), NameObject('/Subtype'): NameObject('/Form'),
+                    NameObject('/BBox'): ArrayObject([FloatObject(v) for v in (0, 0, x2 - x1, y2 - y1)])})
+                obj[NameObject('/AP')] = DictionaryObject({NameObject('/N'): writer._add_object(empty)})
     output = BytesIO(); writer.write(output)
     return output.getvalue()
 

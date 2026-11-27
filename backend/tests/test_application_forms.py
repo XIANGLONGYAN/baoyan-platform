@@ -113,12 +113,21 @@ def test_parse_all_docx_destinations_and_preserve_structure(layout, count):
 
 def test_pdf_acroform_layout_values_and_photo():
     raw = sample_pdf()
+    # Real school widgets may have an opaque empty appearance; the photograph must remain visible.
+    from pypdf.generic import DecodedStreamObject
+    writer = PdfWriter(clone_from=PdfReader(BytesIO(raw)))
+    opaque = DecodedStreamObject(); opaque.set_data(b'1 1 1 rg 0 0 300 50 re f')
+    opaque.update({NameObject('/Type'):NameObject('/XObject'),NameObject('/Subtype'):NameObject('/Form'),
+        NameObject('/BBox'):ArrayObject([NumberObject(x) for x in (0,0,300,50)])})
+    writer.pages[0]['/Annots'][3].get_object()[NameObject('/AP')] = DictionaryObject({NameObject('/N'):writer._add_object(opaque)})
+    stored = BytesIO(); writer.write(stored); raw = stored.getvalue()
     content = parse('【示例】报名表.pdf', raw, uuid4())
     assert len(content.fields) == 5
     for f in content.fields: f.value = 'fictional sample'
     out = BytesIO()
-    with Image.new('RGB', (100, 150), 'white') as im: im.save(out, format='JPEG')
-    result = PdfReader(BytesIO(fill(raw, content, out.getvalue())))
+    with Image.new('RGB', (100, 150), (20,100,200)) as im: im.save(out, format='JPEG')
+    output = fill(raw, content, out.getvalue())
+    result = PdfReader(BytesIO(output))
     original = PdfReader(BytesIO(raw))
     assert len(result.pages) == len(original.pages)
     assert result.get_fields()['name']['/V'] == 'fictional sample'
@@ -126,6 +135,12 @@ def test_pdf_acroform_layout_values_and_photo():
     assert list(result.pages[0].mediabox) == list(original.pages[0].mediabox)
     assert len(result.pages[0]['/Annots']) == len(original.pages[0]['/Annots'])
     assert '/XObject' in result.pages[0]['/Resources']
+    import pypdfium2 as pdfium
+    with pdfium.PdfDocument(output) as rendered:
+        rendered.init_forms(); page = rendered.get_page(0); bitmap = page.render(scale=1,may_draw_forms=True)
+        r,g,b = bitmap.to_pil().convert('RGB').getpixel((200,285))
+        assert b > r + 80 and b > g + 40
+        bitmap.close(); page.close()
 
 
 @pytest.mark.parametrize('name,raw,code', [('报名.doc', b'old word', 'FORM_DOC_UNSUPPORTED'),
@@ -401,3 +416,21 @@ def test_legacy_profile_database_accepts_versioned_custom_basic_without_rewritin
     assert profiles.edit_portfolio('owner',write,'basic') == saved
     with profiles.connection() as db:
         assert db.execute('SELECT body FROM profiles WHERE revision=1').fetchone()[0] == legacy_json
+
+
+def test_user_completed_missing_long_text_is_remembered_but_ai_draft_is_not(web,monkeypatch):
+    client,*_ = web; model_stub(monkeypatch)
+    file = upload(client)
+    doc,_ = analyze(client,file)
+    field = next(f for f in doc['form']['fields'] if f['kind']=='long')
+    assert field['source'] == 'missing'
+    saved = client.put(BASE+'/forms/'+doc['id'],headers=HEADERS,json=save_payload(client,doc,**{field['label']:'【示例】本人补写的课程经历'}))
+    assert saved.status_code == 200,saved.text
+    profile = client.get('/web-api/profile-intake',headers=HEADERS).json()['latest']
+    assert profile['basic']['form_fields'][service.label_key(field['label'])] == '【示例】本人补写的课程经历'
+    from baoyan.modules.profile_intake.context import profile_facts
+    actual = client.app.state.profiles.status(client.get('/web-api/auth/me',headers=HEADERS).json()['id']).latest
+    assert '本人补写' not in json.dumps([f.model_dump() for f in profile_facts(actual)],ensure_ascii=False)
+    again,_ = analyze(client,file)
+    reused = next(f for f in again['form']['fields'] if f['kind']=='long')
+    assert reused['source'] == 'profile' and reused['value'] == '【示例】本人补写的课程经历'

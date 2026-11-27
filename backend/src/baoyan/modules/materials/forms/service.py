@@ -101,7 +101,7 @@ async def correspond(content, profile):
                 f.kind = 'short'
             if not item.profile_field and item.long_text:
                 f.kind = 'long'
-        value = values.get(f.profile_field, '') if f.profile_field else saved.get(label_key(f.label), '')
+        value = (values.get(f.profile_field, '') if f.profile_field else '') or saved.get(label_key(f.label), '')
         if value and len(value) <= f.max_length and (not f.options or value in f.options):
             f.value, f.source = value, 'profile'
     long_fields = [f for f in content.fields if f.kind == 'long' and not f.profile_field and not f.manual and not f.value]
@@ -192,22 +192,29 @@ def write_basic(profiles, owner, payload, content, original):
         raise ModelError('PROFILE_NOT_FOUND', 404)
     basic = (profile.basic if profile and profile.basic else Basic()).model_copy(deep=True)
     changed, assigned = False, {}
-    previous = {f.id: f.value for f in original.fields}
+    previous = {f.id: f for f in original.fields}
     for f in content.fields:
-        if f.manual or f.kind != 'short' or not f.value.strip():
+        if f.manual or f.kind == 'photo' or not f.value.strip():
             continue
+        before = previous[f.id]
+        if f.kind == 'long' and before.source == 'ai':
+            continue  # Adopting model prose never turns it into a new profile fact.
         if f.profile_field and f.profile_field not in Basic.model_fields:
-            continue  # School, grades and rank remain canonical education facts; never stored as basic.
-        key = f.profile_field or 'form:' + label_key(f.label)
+            # Missing education fields can be remembered for this label without mutating the canonical
+            # resume. A subsequently completed education record takes precedence on the next form.
+            if local_values(profile).get(f.profile_field):
+                continue
+        basic_key = f.profile_field if f.profile_field in Basic.model_fields else None
+        key = basic_key or 'form:' + label_key(f.label)
         if key in assigned and assigned[key] != f.value:
             raise ModelError('FORM_DUPLICATE_FIELD_CONFLICT', 422)
         assigned[key] = f.value
-        if previous.get(f.id) == f.value:
+        if before.value == f.value:
             continue  # An untouched value in an old form must not roll back a newer profile edit.
-        if f.profile_field:
-            value = int(f.value) if f.profile_field == 'entry_year' else f.value
-            if getattr(basic, f.profile_field) != value:
-                setattr(basic, f.profile_field, value); changed = True
+        if basic_key:
+            value = int(f.value) if basic_key == 'entry_year' else f.value
+            if getattr(basic, basic_key) != value:
+                setattr(basic, basic_key, value); changed = True
         elif basic.form_fields.get(label_key(f.label)) != f.value:
             basic.form_fields[label_key(f.label)] = f.value; changed = True
     if not changed:
