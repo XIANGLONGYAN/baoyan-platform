@@ -35,3 +35,11 @@
 选择独立模板接口和带 `ppt-` 前缀的模板 ID，避免改变简历模板协议；新增独立 `ppt_content`，避免把简历 content 改成容易误判的联合类型。仅关联申请时用共享 application_id 字段持久化，后续 D 可直接筛选。编辑器等宽两栏，手机分视图；添加草稿恢复、导航保护与并发修订冲突提示。版面过密时报错，不丢内容。AI 修改返回整页建议，用户可采用并撤销；不新增 AI 审阅，因为 PPT 方案只要求修改。
 
 两套模板 PNG：`var/ppt-proof/ppt-classic.png`、`var/ppt-proof/ppt-modern.png`。未进行真实模型生成、线上账号或真实 Office / PowerPoint 客户端视觉验收；文件结构和讲稿由离线测试验证。
+
+## 本地验证结果（2026-11-27）
+
+- `npm run api:check`、`npm run typecheck`、`npm run build` 全部通过；`npm run test:home` 17项通过。
+- `frontend/tests/` 全部11个 Python 浏览器脚本通过。PPT 在1440/390px覆盖新建、从资料桩生成、预览更新、AI采用/撤销、等待期间手动编辑不被覆盖、模板切换保留内容、排序/增删、导出、导航保护、草稿恢复和无横向溢出。真实Cookie账号切换的PPT保存返回409 SESSION_CHANGED，双方数据不变，旧草稿清除；既有账号隔离检查全部保留。
+- 完整后端905项：899通过，6项失败均为已知本机 `test_information_search_browser.py` Chromium环境问题。PPT与简历专项55项通过；完整回归期间出现的申请UUID序列化警告随后通过类型恢复修复，最终定向2项无警告通过。原文档JSON保持旧字段集合，申请关联存在独立PPT修订行。
+- 验证日志位于挂载卷 `/volume/pt-dev/users/yxiang03/tmp/r2-E/`（`backend-verified-full.log`、`ppt-and-resume-final.log`、`ppt-compat-final.log`、`browser-results.tsv`、`ppt-final-browser.log`）。本机浏览器通过未提交的 no_sandbox 包装器运行；新增CI脚本保留Linux沙箱，流水线与截图上传步骤已加入，尚未推送触发CI。
+- 所有模型响应为桩；无真实模型、线上账号或PowerPoint客户端视觉验收。两套模板样例、截图及PDF/PPTX导出保存在忽略的 `var/ppt-proof/`。
