@@ -20,16 +20,24 @@ function Detail({ id, version }: { id: string; version: string }) {
   if (data.isPending) return <p role="status">正在读取导师档案…</p>;
   if (data.isError) return <p role="alert">{api.message(data.error)}</p>;
   const item = data.data;
+  const visibleReviews = review.data?.pages.flatMap(page => page.items).flatMap(({ id, data }) =>
+    data.display_permission === 'authenticated_display' && typeof data.text === 'string' && data.text.trim()
+      ? [{ id, text: data.text }] : []) ?? [];
   const labels: Record<string, string> = { title: '职称', domain: '学科', directions: '研究方向', education: '教育经历', career: '任职经历', honors: '荣誉', limitations: '资料局限', official_profile: '个人主页', additional_sources: '其他来源', admissions_status: '招生核验状态' };
   return <><Link to="/mentor-library">← 返回导师查询</Link><header><h1>{item.name}</h1><p>{item.institution} · {item.department || '院系暂无记录'}</p><p className="ml-muted">数据版本：{item.dataset_version}</p></header>
     {item.warnings.map(w => <p className="ml-notice" key={w}>{w}</p>)}
     <section className="ml-card"><h2>导师档案</h2><dl className="ml-fields">{Object.entries(labels).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{key === 'admissions_status' && item.profile[key] === 'not_checked' ? '尚未核验' : <Value value={item.profile[key]} />}</dd></div>)}</dl>
       <details><summary>查看完整入库字段</summary><Value value={item.profile} /></details></section>
-    <section className="ml-card"><h2>评价与出处</h2><p>{item.review_count ? `有 ${item.review_count} 条评价索引。索引不等于评价正文，匿名评价不是已核实事实。` : '未找到对应导师评价信息。当前页面不自动联网补查。'}</p>
-      {!!item.review_count && <button type="button" className="button button--secondary" onClick={() => setShowReviews(!showReviews)}>{showReviews ? '收起评价出处' : '查看评价出处'}</button>}
-      {showReviews && (review.isPending ? <p role="status">正在读取…</p> : review.isError ? <p role="alert">{api.message(review.error)}</p> : review.data?.pages.flatMap(page => page.items).map(r => <article key={r.id}><h3>评价索引 {r.id}</h3><Value value={r.data} /></article>))}
-      {showReviews && review.hasNextPage && <button disabled={review.isFetchingNextPage} onClick={() => void review.fetchNextPage()}>加载更多评价出处</button>}
-      {item.sources.map(source => <details key={source.id}><summary>来源记录 {source.id}</summary><Value value={source.data} /></details>)}</section></>;
+      {item.sources.filter(source => source.kind !== 'review_sources').map(source => <details key={source.id}><summary>来源记录 {source.id}</summary><Value value={source.data} /></details>)}
+    <section className="ml-card"><h2>评价</h2>
+      {!item.review_count && <p>暂无可展示的评价内容。</p>}
+      {!!item.review_count && <button type="button" className="button button--secondary" onClick={() => setShowReviews(!showReviews)}>{showReviews ? '收起评价' : '查看评价'}</button>}
+      {showReviews && (review.isPending ? <p role="status">正在读取评价…</p> : review.isError ? <p role="alert">{api.message(review.error)}</p> : <>
+        {visibleReviews.map(r => <article key={r.id}><p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{r.text}</p></article>)}
+        {!visibleReviews.length && !review.hasNextPage && <p>暂无可展示的评价内容。</p>}
+      </>)}
+      {showReviews && review.hasNextPage && <button disabled={review.isFetchingNextPage} onClick={() => void review.fetchNextPage()}>加载更多评价</button>}
+    </section></>;
 }
 
 export default function LibraryPage() {

@@ -61,7 +61,7 @@ const featureGroups = [
       },
       {
         path: "/mentor-discovery",
-        title: "联网查找导师（旧工具）",
+        title: "匹配比较",
         description: "从公开官网检索，需要联网模型配置。",
         icon: Search,
         help: "按你的个人资料设置学校和研究方向，再查看有官网依据的导师候选。",
@@ -75,7 +75,7 @@ const featureGroups = [
       },
       {
         path: "/mentor-outreach",
-        title: "导师联系准备",
+        title: "联系准备",
         description: "读论文依据，准备有针对性的邮件。",
         icon: Mail,
         help: "从导师候选进入，核对公开论文和本人经历，再生成并编辑联系草稿。联系状态由你记录。",
@@ -161,7 +161,12 @@ navigationItems.push(
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
 export const featureSections = [
-  [{ path: "/mentor-library", title: "发现导师" }, { path: "/mentor-library/matching", title: "画像匹配比较" }, { path: "/mentor-intents", title: "意向导师" }, { path: "/mentor-discovery", title: "联网查找（旧工具）" }, { path: "/mentor-matching", title: "两样本匹配（旧工具）" }],
+  [
+    { path: "/mentor-library", title: "发现导师" },
+    { path: "/mentor-discovery", title: "匹配比较" },
+    { path: "/mentor-intents", title: "意向导师" },
+    { path: "/mentor-outreach", title: "联系准备" },
+  ],
   [
     { path: "/application-profile", title: "入门问卷" },
     { path: "/profile", title: "个人资料" },
@@ -204,6 +209,7 @@ export function sectionFor(pathname: string) {
   );
 }
 export function navigationPath(pathname: string) {
+  if (pathname === "/mentor-matching" || pathname.startsWith("/mentor-matching/")) return "/mentor-library";
   return sectionFor(pathname)?.[0].path || pathname;
 }
 export const currentFeature = (pathname: string) =>
