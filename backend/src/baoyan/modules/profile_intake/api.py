@@ -2,6 +2,8 @@
 from collections.abc import Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Path
+from uuid import UUID
+from .schemas import BasicWrite, RecordWrite, VersionWrite
 from pydantic import ValidationError
 
 from .schemas import DraftRead, DraftWrite, ProfileRead, ProfileStatus, ProfileWrite, StudentProfile, ValidationRead, profile_issues
@@ -24,6 +26,30 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
         if result is None:
             raise HTTPException(404, detail={"code": "PROFILE_NOT_FOUND"})
         return result
+
+    def edit(owner, payload, operation, identifier=None):
+        if operation == 'record' and payload.record.id != identifier:
+            raise HTTPException(422, detail={'code': 'RECORD_ID_MISMATCH'})
+        try:
+            return store.edit_portfolio(owner, payload, operation, identifier)
+        except RevisionConflict:
+            raise HTTPException(409, detail={'code': 'PROFILE_REVISION_CONFLICT'}) from None
+        except KeyError as error:
+            raise HTTPException(404, detail={'code': error.args[0]}) from None
+        except ValueError:
+            raise HTTPException(422, detail={'code': 'PROFILE_INVALID_RECORD'}) from None
+
+    @router.put('/basic', response_model=ProfileRead)
+    def basic(payload: BasicWrite, owner: str = Depends(owner_dependency)):
+        return edit(owner, payload, 'basic')
+
+    @router.put('/records/{identifier}', response_model=ProfileRead)
+    def record(identifier: UUID, payload: RecordWrite, owner: str = Depends(owner_dependency)):
+        return edit(owner, payload, 'record', identifier)
+
+    @router.delete('/records/{identifier}', response_model=ProfileRead)
+    def delete_record(identifier: UUID, payload: VersionWrite, owner: str = Depends(owner_dependency)):
+        return edit(owner, payload, 'delete', identifier)
 
     @router.post("/validate", response_model=ValidationRead)
     def validate(payload: StudentProfile, owner: str = Depends(owner_dependency)):

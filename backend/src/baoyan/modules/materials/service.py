@@ -25,11 +25,13 @@ GUIDES = {
 
 
 def facts_for(profile, attachments):
+    from ..profile_intake.privacy import redact_text, private_values
+    private = private_values(profile)
     facts = profile_facts(profile)
     for attachment in attachments:
         for index, start in enumerate(range(0, len(attachment.text), 1800)):
             facts.append(Evidence(id=f'F{attachment.id.hex[:8]}_{index}', source=attachment.filename,
-                                  text=attachment.text[start:start + 1800], confirmed=False, role='attachment'))
+                                  text=redact_text(attachment.text[start:start + 1800], private), confirmed=False, role='attachment'))
     return facts
 
 

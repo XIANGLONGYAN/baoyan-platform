@@ -79,6 +79,7 @@ def browser_context(browser, client, width):
 
 
 def settled(page, name, width):
+    expect(page.get_by_label("称呼", exact=True)).to_have_count(0)
     """No student-profile wording or revision picker, no horizontal scroll; keep a screenshot."""
     expect(page.locator(OLD_PICKERS)).to_have_count(0)
     words = STUDENT_PROFILE_WORDS.findall(page.evaluate(VISIBLE_TEXT))

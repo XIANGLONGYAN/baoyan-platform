@@ -252,6 +252,9 @@ def model_content(content: str) -> str:
 async def execute(store: ProfileStore, owner: str, operation: str, request: AssistWrite) -> dict:
     settings = DeepSeekSettings.from_env()
     content, context = _input(operation, request.payload)
+    from .privacy import redact_text, private_values
+    latest = store.status(owner).latest
+    content = redact_text(content, private_values(latest) if latest else ())
     if len(content) > 380000:
         raise AssistanceError("INVALID_ASSIST_INPUT", "本次分析内容过多，请减少材料。", 413)
     try:

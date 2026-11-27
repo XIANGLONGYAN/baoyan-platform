@@ -55,6 +55,7 @@ from baoyan.modules.mentor_matching.discovery_api import create_router as create
 from baoyan.modules.mentor_matching.outreach.store import OutreachStore
 from baoyan.modules.mentor_matching.outreach.api import create_router as create_outreach_router
 from baoyan.modules.materials.documents import MAX_UPLOAD
+from baoyan.modules.materials.file_library import MAX_IMAGE_INPUT
 
 MAX_BODY_BYTES = 65_536
 # JSON may encode one non-BMP character as a 12-byte surrogate pair.
@@ -69,7 +70,8 @@ DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
 PREFLIGHT_METHODS = ("GET", "POST", "PATCH")
 # Cross-origin PUT is allowed only on these routes (the structured resume save).
-PREFLIGHT_PUT_PATHS = (compile_path("/web-api/materials/resume/{identifier:uuid}")[0],)
+PREFLIGHT_PUT_PATHS = (compile_path("/web-api/materials/resume/{identifier:uuid}")[0],
+    compile_path("/web-api/profile-intake/basic")[0], compile_path("/web-api/profile-intake/records/{identifier:uuid}")[0])
 
 
 def _loopback(host: str) -> bool:
@@ -190,10 +192,10 @@ class BrowserBoundary:
             # Every route that carries a whole student profile takes what the questionnaire may save, so a
             # 个人资料 section save after a long questionnaire is not refused.
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
-                "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
+                "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/profile-intake/records/", "/web-api/mentor-matching/"
             )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
-                body_limit = MAX_UPLOAD + 65536
+                body_limit = MAX_IMAGE_INPUT + 65536
             elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
                 body_limit = 256 * 1024
             elif scope['path'] == '/web-api/information-messages/imports/text' and request.method == 'POST':
@@ -387,6 +389,7 @@ def create_web_app(
     app = FastAPI(title="保研工作台 API", version="0.2.0", lifespan=lifespan)
     app.state.store = store
     app.state.accounts = accounts
+    profiles.file_lookup = materials.file
     app.state.profiles = profiles
     app.state.materials = materials
     app.state.discoveries = discoveries

@@ -25,6 +25,9 @@ class FileRead(Input):
     created_at: str
     text: str
     parse_warning: str | None = None
+    category: Literal['award_certificate', 'transcript', 'language_score', 'resume', 'other'] = 'other'
+    width: int | None = None
+    height: int | None = None
     # Derived from current_resumes on every read; never stored in the file body.
     current_resume: bool = False
 

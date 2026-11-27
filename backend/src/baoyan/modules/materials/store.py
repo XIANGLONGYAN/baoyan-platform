@@ -50,6 +50,14 @@ class MaterialStore:
               CREATE INDEX IF NOT EXISTS material_files_owner ON files(owner);
               CREATE TABLE IF NOT EXISTS current_resumes(owner TEXT PRIMARY KEY, file_id TEXT NOT NULL, marked_at TEXT NOT NULL);
             ''')
+            # Existing JSON rows gain category/dimensions in-place; file bytes and IDs stay intact.
+            from .file_library import auto_category
+            for row in db.execute('SELECT id,body FROM files').fetchall():
+                value = json.loads(row['body'])
+                if 'category' not in value:
+                    current = db.execute('SELECT 1 FROM current_resumes WHERE file_id=?', (row['id'],)).fetchone()
+                    value['category'] = auto_category(value['filename'], bool(current))
+                    db.execute('UPDATE files SET body=? WHERE id=?', (json.dumps(value, ensure_ascii=False), row['id']))
             from .packages import init_packages
             init_packages(db)
             resume_store.init_resume(db)
@@ -66,11 +74,12 @@ class MaterialStore:
         finally:
             db.close()
 
-    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False):
+    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False, category=None, width=None, height=None):
         from uuid import UUID
+        from .file_library import auto_category
         identifier = str(UUID(str(identifier))) if identifier is not None else str(uuid4())
         record = FileRead(id=identifier, filename=filename, media_type=media_type, bytes=len(data),
-                          sha256=hashlib.sha256(data).hexdigest(), created_at=now(), text=text, parse_warning=warning)
+                          sha256=hashlib.sha256(data).hexdigest(), created_at=now(), text=text, parse_warning=warning, category=category or auto_category(filename, current_resume), width=width, height=height)
         path = self.root / 'files' / identifier
         created = False
         try:
@@ -79,16 +88,13 @@ class MaterialStore:
                 old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
-                    if old['owner']!=owner or previous.sha256!=record.sha256:raise Conflict()
+                    if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category:raise Conflict()
                     if current_resume:self._mark_resume(db,owner,identifier)
                     return self._flag(db,owner,previous)
                 if path.is_symlink():raise ValueError('Invalid material path')
                 if path.exists():
                     if hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
                     path.unlink()  # Matching orphan left by an interrupted deterministic file creation.
-                count = db.execute('SELECT COUNT(*) FROM files WHERE owner=?', (owner,)).fetchone()[0]
-                if count >= 100:
-                    raise GenerationState('FILE_LIMIT_REACHED')
                 fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
                 created = True
                 with os.fdopen(fd, 'wb') as stream:
@@ -136,6 +142,19 @@ class MaterialStore:
                 return None
             self._mark_resume(db, owner, identifier)
         return FileRead.model_validate_json(row[0]).model_copy(update={'current_resume': True})
+
+    def edit_file(self, owner, identifier, category, filename=None):
+        with self.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT body FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
+            if row is None:
+                return None
+            record = FileRead.model_validate_json(row[0])
+            record.category = category
+            if filename is not None:
+                record.filename = filename
+            db.execute('UPDATE files SET body=? WHERE owner=? AND id=?', (record.model_dump_json(exclude={'current_resume'}), owner, str(identifier)))
+            return self._flag(db, owner, record)
 
     def delete_file(self, owner, identifier):
         with self.connection() as db:

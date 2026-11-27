@@ -30,6 +30,8 @@ class ModelConfig:
 
 async def json_completion(config, instructions, payload, schema, *, max_tokens=6500, images=None):
     import json
+    from baoyan.modules.profile_intake.privacy import sanitize
+    payload = sanitize(payload)
     from openai import AsyncOpenAI, APIError, APIConnectionError, APITimeoutError
     try:
         async with AsyncOpenAI(api_key=config.key, base_url=config.base, timeout=75, max_retries=0) as client:

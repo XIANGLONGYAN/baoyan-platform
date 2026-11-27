@@ -137,7 +137,7 @@ def outcome_rows(student):
         if not isinstance(item, dict) or not known(item.get('name')):
             continue
         name, kind = known(item.get('name')), known(item.get('type'))
-        if kind == '竞赛获奖':
+        if kind in ('竞赛获奖', '奖学金与荣誉'):
             awards.append(entry(name, known(item.get('level')) + known(item.get('award'))))
         elif kind == '论文':
             authorship = {'独立或第一作者': '第一作者'}.get(item.get('authorship'), known(item.get('authorship')))
@@ -252,7 +252,8 @@ def checked(bullets, facts, evidence):
 
 async def from_profile(profile, template):
     """(ResumeContent, missing_information, model, usage). Calls the model at most once."""
-    student = profile.student_profile.model_dump(mode='json')
+    from ...profile_intake.privacy import sanitize, private_values
+    student = sanitize(profile.student_profile.model_dump(mode='json'), private_values(profile))
     rows = experiences(student)
     missing, model, usage = [], None, {}
     bullets = [fallback_bullets(facts) for _, _, facts in rows]
@@ -274,6 +275,9 @@ async def from_profile(profile, template):
                     bullets[item.index] = kept
     sections = [dict(id=new_id(), kind='education', title=SECTION_TITLES['education'],
                      entries=[e for e in [education(student)] if e])]
+    if profile.basic:
+        for row in sections[0]['entries']:
+            row['start'], row['end'] = profile.basic.undergraduate_start, profile.basic.undergraduate_end
     for kind in ('research', 'projects'):
         entries = [entry(**fields, bullets=bullets[i]) for i, (k, fields, _) in enumerate(rows) if k == kind]
         if entries:
