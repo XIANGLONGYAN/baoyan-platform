@@ -48,11 +48,17 @@ class EditWrite(Input):
 
 class GenerateWrite(Input):
     kind: Kind
-    profile_revision: int = Field(ge=1)
+    profile_revision: int | None = Field(default=None, ge=1)
     request_id: UUID
     attachment_ids: list[UUID] = Field(default_factory=list, max_length=3)
     requirements: str = Field(default='', max_length=6000)
     language: Literal['zh', 'en'] = 'zh'
+
+    @model_validator(mode='after')
+    def require_profile_for_materials(self):
+        if self.profile_revision is None and self.kind != 'outreach':
+            raise ValueError('此类材料需要已确认的个人资料')
+        return self
 
 
 class Generated(Input):
@@ -64,8 +70,9 @@ class Generated(Input):
 
 class MentorContext(Input):
     preparation_id:UUID
-    discovery_id:UUID
-    candidate_index:int
+    discovery_id:UUID|None=None
+    candidate_index:int|None=None
+    intent_id:UUID|None=None
     mentor_name:str
     school:str
     paper_ids:list[str]
