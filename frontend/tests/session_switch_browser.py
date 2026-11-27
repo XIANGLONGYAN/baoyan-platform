@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "backend/tests"))
 import test_web
 
 PROOF = ROOT / "var/session-switch-proof"
-DRAFT = "甲同学尚未保存的专业草稿"
+DRAFT = "甲同学尚未保存的姓名草稿"
 # The other tab's sign-in cannot reach this tab (e.g. storage is blocked or full).
 BLOCK_NOTIFICATION = """(() => {
   const setItem = Storage.prototype.setItem;
@@ -111,13 +111,13 @@ def verify(context, origin, gate, first, second, recheck):
     page.goto(origin + "/profile")
     chip = page.locator(".account-chip")
     expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
-    basic = page.get_by_role("region", name="基本情况", exact=True)
-    expect(basic).to_contain_text(first["school"])
-    basic.get_by_role("button", name="编辑基本情况").click()
-    major = basic.get_by_label("本科专业", exact=True)
-    expect(major).to_have_value(first["major"])
-    major.fill(DRAFT)
-    expect(major).to_have_value(DRAFT)
+    expect(page.locator(".pb-head")).to_contain_text(first["school"])
+    page.get_by_role("button", name="编辑基本情况").click()
+    basic = page.get_by_role("dialog", name="基本情况", exact=True)
+    name_field = basic.get_by_label("姓名", exact=True)
+    expect(name_field).to_have_value(first["name"])
+    name_field.fill(DRAFT)
+    expect(name_field).to_have_value(DRAFT)
 
     # Another tab signs in as the second account; its notification to this tab fails.
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
@@ -135,10 +135,10 @@ def verify(context, origin, gate, first, second, recheck):
         # The old account's 基本情况 form is still on screen and can be submitted.
         expect(page.locator("#main-content")).to_be_visible()
         expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
-        expect(major).to_have_value(DRAFT)
+        expect(name_field).to_have_value(DRAFT)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.screenshot(path=PROOF / f"{page.viewport_size['width']}-{recheck}-before-save.png")
-        with page.expect_response(lambda r: r.url.endswith("/web-api/profile-intake/confirm") and r.request.method == "POST") as saved:
+        with page.expect_response(lambda r: r.url.endswith("/web-api/profile-intake/basic") and r.request.method == "PUT") as saved:
             basic.get_by_role("button", name="保存", exact=True).click()
         assert saved.value.request.headers.get("x-workspace-user") == first["id"]
         assert saved.value.status == 409 and saved.value.json()["detail"]["code"] == "SESSION_CHANGED"
@@ -147,13 +147,12 @@ def verify(context, origin, gate, first, second, recheck):
         # The page drops the old account and remounts under the one the server confirms.
         expect(chip).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
         expect(page.get_by_role("heading", level=1)).to_contain_text(second["name"])
-        expect(basic).to_contain_text(second["school"])
-        expect(basic).to_contain_text(second["major"])
+        expect(page.locator(".pb-head")).to_contain_text(second["school"])
+        expect(page.locator(".pb-head")).to_contain_text(second["major"])
         leaked = (DRAFT, first["name"], first["school"], first["major"], first["email"])
         assert not any(text in shown(page) for text in leaked)
         # A form opened now starts from the second account's stored values, not the old draft.
-        basic.get_by_role("button", name="编辑基本情况").click()
-        expect(basic.get_by_label("本科专业", exact=True)).to_have_value(second["major"])
+        page.get_by_role("button", name="编辑基本情况").click()
         expect(basic.get_by_label("姓名", exact=True)).to_have_value(second["name"])
         assert not any(text in shown(page) for text in leaked)
         assert page.evaluate("window.__authChanges") == 0
@@ -180,6 +179,7 @@ def verify_resume(context, origin, first, second, path):
     private = {"name": f"{first['name']}的私人简历.txt", "mimeType": "text/plain", "buffer": f"{first['name']}的私人简历内容".encode()}
     page.evaluate("window.__holdHash = true; window.__hashHeld = 0")
     if path == "profile":
+        page.get_by_role("tab", name="证明材料", exact=True).click()
         resume = page.locator(".pb-resume")
         expect(resume).to_contain_text(first["resume"])
         with page.expect_file_chooser() as chooser:
@@ -204,6 +204,7 @@ def verify_resume(context, origin, first, second, path):
     assert not writes, writes
     assert (materials(second), materials(first)) == before
     if path == "profile":
+        page.get_by_role("tab", name="证明材料", exact=True).click()
         expect(page.locator(".pb-resume")).to_contain_text(second["resume"])
     assert not any(text in shown(page) for text in (private["name"], first["name"], first["resume"], first["email"]))
     page.screenshot(path=PROOF / f"{page.viewport_size['width']}-resume-{path}-after-switch.png")

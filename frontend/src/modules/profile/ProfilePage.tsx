@@ -7,11 +7,11 @@ import { useAuth } from '../accounts/AuthProvider';
 import { confirmProfile, profileStatusQuery, type StudentProfile } from '../profile-intake/api';
 import { Dialog } from './ProfileDialog';
 import { ApiError } from '../../shared/http';
-import { figures, list, obj, sec, str, type Profile, type ProfileRecord, type ProfileStatus } from './model';
+import { figures, list, obj, rows, sec, str, type Profile, type ProfileRecord, type ProfileStatus } from './model';
 import { GoalsEditor, GoalsView, InterestsEditor, InterestsView, type Editing } from './sections';
 import { BasicDetailsEditor, RecordEditor } from './PortfolioEditors';
 import { EvidenceLibrary, FileThumbnail, downloadEvidence, portfolioError } from './EvidenceLibrary';
-import { categories, deleteRecord, emptyBasic, filesKey, getFiles, newRecord, period, saveBasic, saveRecord, type FileRecord, type ResumeRecord } from './portfolio';
+import { categories, deleteRecord, emptyBasic, filesKey, getFiles, newRecord, period, recordPoints, saveBasic, saveRecord, type FileRecord, type ResumeRecord } from './portfolio';
 import './profile.css';
 
 function Count({ value }: { value: string }) {
@@ -57,7 +57,7 @@ function RecordCard({ record, featured, files, owner, onOpen, onEdit }: {
         {record.level && <strong className="pb-record-level">{record.level}</strong>}
         <button className="pb-record-open" onClick={() => { if (ref.current) ref.current.style.viewTransitionName = `record-${record.id}`; onOpen(); }}><h3>{record.name}</h3><ArrowUpRight size={18} aria-hidden="true" /></button>
         <p className="pb-record-meta">{[record.organization, record.role, period(record)].filter(Boolean).join(' · ')}</p>
-        <p className="pb-record-description">{record.description?.filter(Boolean).slice(0, 2).join('；')}</p>
+        <p className="pb-record-description">{recordPoints(record).slice(0, 3).join('；')}</p>
         {award && <button className="text-button pb-flip" onClick={() => setFlipped(true)}>翻面看奖状</button>}
       </div>
       <div className="pb-card-back" inert={!flipped}>
@@ -149,7 +149,7 @@ export default function ProfilePage() {
     onOpen={() => transitionDetail(record)} onEdit={() => open({ kind: 'record', record, existing: true })} />;
   return <div className="pb">
     <header className="page-head pb-head">
-      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h1>{name}</h1><p className="sub">{identity.join(' · ') || '个人资料'}</p>{directions && <p className="pb-direction">{directions}</p>}</div></div>
+      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h1>{name}</h1><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人资料'}</p>{directions && <p className="pb-direction">{directions}</p>}</div></div>
       <section aria-label="基本情况" className="pb-basic-entry"><button className="tile-edit" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>
     </header>
     <dl className="pb-key-numbers">{stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd aria-label={`${stat.label}：${stat.value || '未填写'}${stat.unit || ''}`}><Count value={stat.value} />{stat.unit && <span className="pb-number-unit">{stat.unit}</span>}</dd></div>)}</dl>
@@ -160,8 +160,9 @@ export default function ProfilePage() {
       {tab === '履历' && (detail ? <section className="pb-detail page-narrow" style={{ viewTransitionName: `record-${detail.id}` }}>
         <button className="text-button" onClick={() => transitionDetail(null)}>← 履历</button><div className="page-section-head"><h2>{detail.name}</h2><button className="tile-edit" onClick={() => { open({ kind: 'record', record: detail, existing: true }); setDetail(null); }}>编辑</button></div>
         <p>{[categories[detail.category], detail.level, detail.organization, detail.role, period(detail)].filter(Boolean).join(' · ')}</p>
-        {(detail.description ?? []).map((line, index) => <p className="pb-prose" key={index}>{line}</p>)}
+        {recordPoints(detail).map((line, index) => <p className="pb-prose" key={index}>{line}</p>)}
         <dl className="pb-lines">{Object.entries({ grade_value: '成绩', grade_scale: '计分制', rank: '排名', cohort: '总人数', rank_basis: '排名口径', status: '状态', scale: '计分制', venue: '刊物', authorship: '署名', period: '时间', date: '时间' }).map(([key, label]) => str(obj(detail.details)[key]) && <div key={key}><dt>{label}</dt><dd>{str(obj(detail.details)[key])}</dd></div>)}</dl>
+        {rows(obj(detail.details).outcomes).map((outcome, index) => <div className="page-section" key={index}><h3>{str(outcome.name) || str(outcome.type) || '成果'}</h3><p>{[str(outcome.type), str(outcome.award), str(outcome.status), str(outcome.date)].filter(Boolean).join(' · ')}</p>{str(outcome.contribution) && <p className="pb-prose">{str(outcome.contribution)}</p>}</div>)}
         <h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}>{file.filename}</button>)}{!detail.file_ids?.length && <p className="muted">未上传</p>}
       </section> : <>
         {!records.length && <div className="pb-empty-profile"><h2>开始记录你的履历</h2><div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><button className="button button--secondary" onClick={() => setTab('证明材料')}>上传证书</button></div></div>}

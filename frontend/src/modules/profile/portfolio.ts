@@ -1,6 +1,7 @@
 import type { components } from '../profile-intake/api.generated';
 import type { components as Materials } from '../materials/api.generated';
 import { request } from '../../shared/http';
+import { list, obj, str } from './model';
 
 export type Basic = components['schemas']['Basic'];
 export type ResumeRecord = components['schemas']['ResumeRecord'];
@@ -28,4 +29,10 @@ export const saveRecord = (record: ResumeRecord, revision: number, id: string, o
 export const deleteRecord = (record: ResumeRecord, revision: number, id: string, owner: string) => request<components['schemas']['ProfileRead']>(`/profile-intake/records/${record.id}`, {
   method: 'DELETE', body: JSON.stringify({ expected_revision: revision, request_id: id }), expectedUser: owner,
 });
-export const period = (record: ResumeRecord) => [record.start_month, record.end_month].filter(Boolean).join(' — ');
+export const period = (record: ResumeRecord) => {
+  const raw = str(obj(record.details).period) || str(obj(record.details).date);
+  return [record.start_month, record.end_month || (record.start_month && /至今|现在|进行中/.test(raw) ? '至今' : '')].filter(Boolean).join(' — ') || raw;
+};
+export const recordPoints = (record: ResumeRecord) => [...new Set([
+  ...(record.description ?? []), ...list(obj(record.details).additional_skills), ...list(obj(record.details).languages),
+].filter(Boolean))];

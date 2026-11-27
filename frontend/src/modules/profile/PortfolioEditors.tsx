@@ -55,10 +55,12 @@ export function RecordEditor({ record, files, ctx, onSave, onDelete }: {
         <Choice label="排名口径" value={str(details.rank_basis)} options={options.rankBasis} onChange={v => detail('rank_basis', v)} />
       </>}
       {language && <>
+        {draft.source_key === 'section' && <Checks label="外语" value={Array.isArray(details.languages) ? details.languages as string[] : []} options={options.languages} onChange={v => detail('languages', v)} />}
         <Choice label="成绩状态" value={str(details.status) || (draft.level ? '已出成绩' : '成绩待出')} options={['已出成绩', '成绩待出', '计划参加']} onChange={v => detail('status', v)} />
         <Text label="计分制（其他考试必填）" value={str(details.scale)} onChange={v => detail('scale', v)} />
         {/GRE/i.test(draft.name) && <>{['verbal', 'quantitative', 'writing'].map((key, i) => <Text key={key} label={['GRE 语文', 'GRE 数学', 'GRE 写作'][i]} type="number" step="any" value={str(details[key])} onChange={v => detail(key, v)} />)}</>}
       </>}
+      {draft.category === 'skill' && draft.source_key === 'section' && <Checks label="技能" value={Array.isArray(details.additional_skills) ? details.additional_skills as string[] : []} options={options.skills} onChange={v => detail('additional_skills', v)} />}
       <Text label="描述" multiline wide value={(draft.description ?? []).join('\n')} onChange={v => set('description')(v.split('\n'))} maxLength={60000} />
       <label className="pb-field wide pb-feature-check"><input type="checkbox" checked={draft.featured} onChange={e => set('featured')(e.target.checked)} />置顶到精选</label>
       {draft.featured && <Text label="精选顺序" type="number" min={0} value={String(draft.featured_order)} onChange={v => set('featured_order')(Number(v))} />}
