@@ -330,6 +330,22 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_role('region', name='技能与证书', exact=True)).to_contain_text('访谈与田野调查')
         expect(page.get_by_role('region', name='语言考试', exact=True)).to_contain_text('英语')
         shot(page, 'portfolio', width)
+        # Imported skills/languages remain editable, and nested project outcomes remain visible.
+        skills = page.get_by_role('region', name='技能与证书', exact=True)
+        skills.get_by_role('button', name='编辑', exact=True).click()
+        editor(page).get_by_role('checkbox', name='编程与计算建模', exact=True).check()
+        save_editor(page)
+        expect(skills).to_contain_text('编程与计算建模')
+        language_info = page.get_by_role('region', name='语言考试', exact=True).get_by_role('article', name='语言信息', exact=True)
+        language_info.get_by_role('button', name='编辑', exact=True).click()
+        editor(page).get_by_role('checkbox', name='日语', exact=True).check()
+        save_editor(page)
+        expect(language_info).to_contain_text('日语')
+        course_project = page.get_by_role('region', name='科研经历', exact=True).get_by_role('article', name='【示例】地方媒体融合转型中的编辑角色', exact=True)
+        course_project.get_by_role('button', name='【示例】地方媒体融合转型中的编辑角色', exact=True).click()
+        expect(page.locator('.pb-detail')).to_contain_text('获优秀论文')
+        page.get_by_role('button', name='← 履历').click()
+
 
         # Create, pin, edit and delete a record; all writes use the confirmed account identity.
         research = page.get_by_role('region', name='科研经历', exact=True)
@@ -455,6 +471,7 @@ def portfolio_journey(browser, origin, width, client):
         assert len(inserted) == 1 and inserted[0]['name'] == '【示例】已核对奖项' and len(inserted[0]['file_ids']) == 1
         assert not any(record['name'] == '【示例】未选奖项' for record in latest['resume_records'])
         recognized_file = next(file for file in call(client, 'GET', '/materials/files') if file['id'] == inserted[0]['file_ids'][0])
+        assert recognized_file['filename'] == '2025-06_【示例】已核对奖项_一等奖.jpg'
         proof = page.get_by_role('article', name=recognized_file['filename'], exact=True)
         expect(proof.get_by_role('img')).to_be_visible()
         # Recover still-unconfirmed suggestions after reload; viewing them never calls the model.
@@ -486,6 +503,19 @@ def portfolio_journey(browser, origin, width, client):
         transfer = page.evaluate_handle("() => { const transfer = new DataTransfer(); transfer.items.add(new File(['【示例】补充材料'], '【示例】拖拽材料.txt', {type:'text/plain'})); return transfer; }")
         page.get_by_label('拖拽上传文件', exact=True).dispatch_event('drop', {'dataTransfer': transfer})
         expect(page.get_by_role('article', name='【示例】拖拽材料.txt', exact=True)).to_be_visible()
+        dropped = page.get_by_role('article', name='【示例】拖拽材料.txt', exact=True)
+        dropped.get_by_role('button', name='重命名', exact=True).click()
+        rename = page.get_by_role('dialog', name='文件重命名', exact=True)
+        rename.get_by_label('文件名', exact=True).fill('【示例】已改名材料.txt')
+        rename.get_by_role('button', name='保存', exact=True).click()
+        expect(rename).to_be_hidden()
+        dropped = page.get_by_role('article', name='【示例】已改名材料.txt', exact=True)
+        expect(dropped).to_be_visible()
+        with page.expect_download() as download:
+            dropped.get_by_role('button', name='下载【示例】已改名材料.txt', exact=True).click()
+        assert download.value.suggested_filename == '【示例】已改名材料.txt'
+        dropped.get_by_role('button', name='删除', exact=True).click()
+        expect(dropped).to_have_count(0)
         no_overflow(page)
         return dict(crud=True, featured_flip=True, goals=True, conflict_keeps_draft=True, files=True,
                     recognition_selected_only=True, recovered_without_model=True, resume_deduplicated=True, drag_upload=True)
@@ -557,6 +587,11 @@ def empty_and_reduced(browser, origin, width, client):
         expect(page.get_by_role('heading', level=1)).to_have_text('【示例】新同学')
         page.get_by_role('region', name='论文与成果', exact=True).get_by_role('button', name='填写', exact=True).click()
         editor(page).get_by_label('名称', exact=True).fill('【示例】新论文')
+        save_editor(page)
+        expect(page.get_by_label('论文数：1', exact=True)).to_have_text('1')
+        page.get_by_role('region', name='论文与成果', exact=True).get_by_role('button', name='新增论文与成果').click()
+        editor(page).get_by_label('名称', exact=True).fill('【示例】专利')
+        editor(page).get_by_label('成果类型', exact=True).select_option('专利')
         save_editor(page)
         expect(page.get_by_label('论文数：1', exact=True)).to_have_text('1')
         page.get_by_role('article', name='【示例】新论文', exact=True).get_by_role('button', name='【示例】新论文').click()

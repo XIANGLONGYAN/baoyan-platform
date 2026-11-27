@@ -46,6 +46,7 @@ export function RecordEditor({ record, files, ctx, onSave, onDelete }: {
       <Text label="开始年月" value={draft.start_month} onChange={set('start_month')} type="month" />
       <Text label="结束年月" value={draft.end_month} onChange={set('end_month')} type="month" />
       <Text label="等级或成绩" value={draft.level} onChange={set('level')} />
+      {draft.category === 'publication' && <Choice label="成果类型" value={str(details.type)} options={['论文', '专利', '软件著作权', '作品或展演', '其他成果']} onChange={v => detail('type', v)} />}
       {education && <>
         <Text label="本科专业" value={str(details.major) || draft.description?.[0] || ''} onChange={v => setDraft(old => ({ ...old, description: [v, ...(old.description ?? []).slice(1)], details: { ...obj(old.details), major: v } }))} />
         <Text label="成绩" type="number" step="any" min={0} value={str(details.grade_value)} onChange={v => detail('grade_value', v ? Number(v) : null)} />

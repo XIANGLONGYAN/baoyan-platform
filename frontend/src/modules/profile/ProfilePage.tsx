@@ -139,7 +139,7 @@ export default function ProfilePage() {
   const stats = [{ label: grade?.unit === '/100' ? '均分' : 'GPA', value: grade?.value ?? '', unit: grade?.unit },
     { label: '排名', value: rank?.value ?? '', unit: rank?.unit }, { label: '语言成绩', value: language?.value ?? '', unit: language?.label },
     { label: '获奖数', value: String(records.filter(record => ['competition', 'honor'].includes(record.category)).length) },
-    { label: '论文数', value: String(records.filter(record => record.category === 'publication').length) }];
+    { label: '论文数', value: String(records.filter(record => record.category === 'publication' && str(obj(record.details).type) === '论文').length) }];
   const featured = records.filter(record => record.featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, 4);
   const target = [list(sec(profile, 'path').accepted_paths).join('、'), str(sec(profile, 'path').after_master), list(interests.accepted_topics).join('、'),
     (list(sec(profile, 'location').preferred_regions).length ? list(sec(profile, 'location').preferred_regions) : list(sec(profile, 'location').preferred)).join('、')].filter(Boolean).join(' · ');

@@ -17,7 +17,7 @@ export const folders: Record<FileRecord['category'], string> = {
 export const emptyBasic: Basic = { name: '', phone: '', email: '', undergraduate_start: '', undergraduate_end: '', entry_year: null,
   qualification: '', application_progress: [], gender: '', birth_date: '', ethnicity: '', political_status: '', id_number: '' };
 export const newRecord = (category: ResumeRecord['category']): ResumeRecord => ({ id: crypto.randomUUID(), category, name: '', role: '', organization: '',
-  start_month: '', end_month: '', description: [], level: '', featured: false, featured_order: 0, file_ids: [], source_key: '', details: {} });
+  start_month: '', end_month: '', description: [], level: '', featured: false, featured_order: 0, file_ids: [], source_key: '', details: category === 'publication' ? { type: '论文' } : {} });
 export const filesKey = (owner: string | undefined) => ['materials', owner, 'profile-files'] as const;
 export const getFiles = (signal: AbortSignal, owner: string) => request<FileRecord[]>('/materials/files', { signal, expectedUser: owner });
 export const saveBasic = (basic: Basic, revision: number, id: string, owner: string) => request<components['schemas']['ProfileRead']>('/profile-intake/basic', {
