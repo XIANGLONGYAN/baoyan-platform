@@ -46,22 +46,36 @@ const featureGroups = [
     title: "导师推荐",
     items: [
       {
-        path: "/mentor-discovery",
+        path: "/mentor-library",
         title: "导师发现与匹配",
-        description: "按方向检索，了解导师的研究。",
+        description: "按姓名查阅已入库导师与来源。",
+        icon: Search,
+        help: "只在版本化知识库内查找导师。同名需核对学校与院系，缺失信息不自动补全。",
+      },
+      {
+        path: "/mentor-library/matching",
+        title: "知识库匹配比较",
+        description: "根据确认画像检索并比较导师。",
+        icon: Compass,
+        help: "使用确认画像在知识库内匹配；限制未知的候选单独列出，推荐不代表招生或录取概率。",
+      },
+      {
+        path: "/mentor-discovery",
+        title: "匹配比较",
+        description: "从公开官网检索，需要联网模型配置。",
         icon: Search,
         help: "按你的个人资料设置学校和研究方向，再查看有官网依据的导师候选。",
       },
       {
         path: "/mentor-matching",
-        title: "匹配比较",
-        description: "对照研究兴趣、经历与准备差距。",
+        title: "两样本匹配（旧工具）",
+        description: "仅覆盖南京大学两位导师的历史样本。",
         icon: Compass,
         help: "用你的个人资料查看契合点与准备差距。每条建议都需要结合原始依据核对。",
       },
       {
         path: "/mentor-outreach",
-        title: "导师联系准备",
+        title: "联系准备",
         description: "读论文依据，准备有针对性的邮件。",
         icon: Mail,
         help: "从导师候选进入，核对公开论文和本人经历，再生成并编辑联系草稿。联系状态由你记录。",
@@ -148,14 +162,15 @@ navigationItems.push(
 );
 export const featureSections = [
   [
+    { path: "/mentor-library", title: "发现导师" },
+    { path: "/mentor-discovery", title: "匹配比较" },
+    { path: "/mentor-intents", title: "意向导师" },
+    { path: "/mentor-outreach", title: "联系准备" },
+  ],
+  [
     { path: "/application-profile", title: "入门问卷" },
     { path: "/profile", title: "个人资料" },
     { path: "/materials", title: "申请材料" },
-  ],
-  [
-    { path: "/mentor-discovery", title: "发现导师" },
-    { path: "/mentor-matching", title: "匹配比较" },
-    { path: "/mentor-intents", title: "意向导师" },
   ],
   [
     { path: "/research", title: "经验搜集" },
@@ -177,6 +192,8 @@ export const navigationGroups = featureGroups.map((group) => ({
         ![
           "/application-profile",
           "/mentor-matching",
+          "/mentor-discovery",
+          "/mentor-library/matching",
           "/notices",
           "/reading",
           "/calendar",
@@ -192,6 +209,7 @@ export function sectionFor(pathname: string) {
   );
 }
 export function navigationPath(pathname: string) {
+  if (pathname === "/mentor-matching" || pathname.startsWith("/mentor-matching/")) return "/mentor-library";
   return sectionFor(pathname)?.[0].path || pathname;
 }
 export const currentFeature = (pathname: string) =>

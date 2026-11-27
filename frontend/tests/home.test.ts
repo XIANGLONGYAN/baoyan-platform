@@ -76,17 +76,17 @@ test("nearest future event is selected, with overdue fallback", () => {
     "申请截止",
   );
 });
-test("eight sidebar entries retain access to merged sections and video title", () => {
+test("sidebar entries retain merged sections and include the database library", () => {
   assert.equal(navigationGroups.flatMap((group) => group.items).length, 8);
   for (const [child, parent] of [
     ["/profile", "/application-profile"],
     ["/materials", "/application-profile"],
-    ["/mentor-matching", "/mentor-discovery"],
+    ["/mentor-matching", "/mentor-library"],
     ["/notices", "/research"],
     ["/reading", "/research"],
     ["/research/example", "/research"],
     ["/calendar", "/applications"],
-    ["/mentor-intents", "/mentor-discovery"],
+    ["/mentor-intents", "/mentor-library"],
     ["/research/library", "/research"],
     ["/research/messages", "/research"],
   ]) {
@@ -95,6 +95,13 @@ test("eight sidebar entries retain access to merged sections and video title", (
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
   assert.equal(currentFeature("/resume-review"), undefined);
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
+  assert.equal(currentFeature("/mentor-library/matching")?.title, "知识库匹配比较");
+  assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
+  const mentorEntry = navigationGroups.find(group => group.title === "导师推荐")!.items[0];
+  assert.equal(mentorEntry.path, "/mentor-library");
+  assert.equal(currentFeature("/mentor-discovery")?.title, "匹配比较");
+  assert.deepEqual(areas.find(area => area.title === "导师推荐")!.tabs.map(tab => tab.title),
+    ["发现导师", "匹配比较", "意向导师", "联系准备"]);
 });
 
 test("我的资料 has three tabs and the old resume review has no tab", () => {

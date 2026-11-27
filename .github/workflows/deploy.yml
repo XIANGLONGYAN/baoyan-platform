@@ -2,7 +2,7 @@ name: Check and publish
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/mentor-library]
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'backend/**'
@@ -59,7 +59,7 @@ jobs:
           DEBUG: pw:browser
         run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q backend/tests/test_information_search_browser.py
       - name: Verify backend
-        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q
+        run: uv run --project backend --extra api --extra model --extra message-sources --extra mentor-import --frozen pytest -q
       - name: Prepare private mentor runtime
         run: |
           mkdir -p var/mentor-runtime
@@ -146,6 +146,8 @@ jobs:
           if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
+      - name: Verify mentor pagination and delayed actions in Chromium
+        run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
       - name: Verify Zhihu follows in desktop and narrow Chromium
         id: zhihu_follow
         run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py

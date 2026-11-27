@@ -35,6 +35,9 @@ from baoyan.modules.daily_checkin.store import CheckinStore
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
+from baoyan.modules.mentor_matching.library.api import create_router as create_mentor_library_router
+from baoyan.modules.mentor_matching.library.repository import Library as MentorLibrary
+from baoyan.modules.mentor_matching.library.recommendations import Recommendations as MentorRecommendations
 from baoyan.modules.materials.api import create_router as create_materials_router
 from baoyan.modules.materials.store import MaterialStore
 from baoyan.modules.materials.revision.store import RevisionStore
@@ -302,6 +305,7 @@ def create_web_app(
     reading_enqueue: Callable[[str], object] | None = None,
     outreach_enqueue: Callable[[str], object] | None = None,
     revision_enqueue: Callable[[str], object] | None = None,
+    mentor_library_enqueue: Callable[[str], object] | None = None,
     frontend_dir: Path | None = None,
     dev_origin: str | None = None,
 ) -> FastAPI:
@@ -350,6 +354,12 @@ def create_web_app(
             from baoyan.jobs import build_queue
             queue, _ = build_queue(settings)
             queue.revision_enqueue(identifier)
+    if mentor_library_enqueue is None:
+        def mentor_library_enqueue(identifier):
+            from baoyan.jobs import build_queue
+            queue, _ = build_queue(settings)
+            queue.mentor_library_enqueue(identifier)
+    mentor_recommendations = MentorRecommendations(settings.data_dir / 'mentor-recommendations.sqlite3')
     revisions = RevisionStore(settings.data_dir / 'material-revisions.sqlite3')
     outreach = OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3')
     intents = IntentStore(settings.data_dir / 'mentor-intents.sqlite3')
@@ -368,6 +378,7 @@ def create_web_app(
     async def lifespan(app):
         await accounts.init()
         try:
+            mentor_recommendations.init()
             profiles.init()
             materials.init()
             discoveries.init()
@@ -434,6 +445,8 @@ def create_web_app(
     app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
     app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
+    mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
+    app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
@@ -469,6 +482,9 @@ def create_web_app(
     @app.get("/research/unified", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
+    @app.get("/mentor-library", include_in_schema=False)
+    @app.get("/mentor-library/matching", include_in_schema=False)
+    @app.get("/mentor-library/mentors/{mentor_id}", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/materials", include_in_schema=False)
     @app.get("/applications", include_in_schema=False)
