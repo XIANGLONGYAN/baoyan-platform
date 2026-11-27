@@ -181,6 +181,31 @@ export interface components {
             /** Source Id */
             source_id: string;
         };
+        /** Basics */
+        Basics: {
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /** Extra Lines */
+            extra_lines?: string[];
+            /**
+             * Intent
+             * @default
+             */
+            intent: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Phone
+             * @default
+             */
+            phone: string;
+        };
         /** CandidateRead */
         CandidateRead: {
             /**
@@ -289,6 +314,7 @@ export interface components {
         DocumentRead: {
             /** Body */
             body: string;
+            content?: components["schemas"]["ResumeContent"] | null;
             copy_context?: components["schemas"]["CopyContext"] | null;
             /** Created At */
             created_at: string;
@@ -336,6 +362,8 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Template */
+            template?: ("classic" | "modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -363,10 +391,46 @@ export interface components {
             reviewed: boolean;
             /** Revision */
             revision: number;
+            /** Template */
+            template?: ("classic" | "modern") | null;
             /** Title */
             title: string;
             /** Updated At */
             updated_at: string;
+        };
+        /** Entry */
+        Entry: {
+            /** Bullets */
+            bullets?: string[];
+            /**
+             * End
+             * @default
+             */
+            end: string;
+            /** Id */
+            id: string;
+            /**
+             * Meta
+             * @default
+             */
+            meta: string;
+            /** Pairs */
+            pairs?: components["schemas"]["Pair"][];
+            /**
+             * Start
+             * @default
+             */
+            start: string;
+            /**
+             * Subtitle
+             * @default
+             */
+            subtitle: string;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
         };
         /** Evidence */
         Evidence: {
@@ -418,6 +482,8 @@ export interface components {
             paper_author_confirmed: true;
             /** Paper Ids */
             paper_ids: string[];
+            /** Profile Revision */
+            profile_revision?: number | null;
             /**
              * Request Id
              * Format: uuid
@@ -433,6 +499,11 @@ export interface components {
              * @constant
              */
             target_confirmed: true;
+            /**
+             * Use Profile
+             * @default true
+             */
+            use_profile: boolean;
         };
         /** History */
         History: {
@@ -444,7 +515,7 @@ export interface components {
              */
             id: string;
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /** School */
             school: string;
             /** Status */
@@ -522,12 +593,11 @@ export interface components {
         /** MentorContext */
         MentorContext: {
             /** Candidate Index */
-            candidate_index: number;
-            /**
-             * Discovery Id
-             * Format: uuid
-             */
-            discovery_id: string;
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Intent Id */
+            intent_id?: string | null;
             /** Mentor Name */
             mentor_name: string;
             /** Paper Ids */
@@ -588,6 +658,19 @@ export interface components {
              * @default
              */
             notes: string;
+        };
+        /** Pair */
+        Pair: {
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /**
+             * Value
+             * @default
+             */
+            value: string;
         };
         /** Paper */
         Paper: {
@@ -686,6 +769,12 @@ export interface components {
             /** Updated At */
             updated_at: string;
         };
+        /** ResumeContent */
+        ResumeContent: {
+            basics?: components["schemas"]["Basics"];
+            /** Sections */
+            sections?: components["schemas"]["Section"][];
+        };
         /** RevisionContext */
         RevisionContext: {
             /** Accepted Ids */
@@ -711,6 +800,23 @@ export interface components {
             source_document_id: string;
             /** Source Revision */
             source_revision: number;
+        };
+        /** Section */
+        Section: {
+            /** Entries */
+            entries?: components["schemas"]["Entry"][];
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
         };
         /** Source */
         Source: {
@@ -753,12 +859,11 @@ export interface components {
         /** Start */
         Start: {
             /** Candidate Index */
-            candidate_index: number;
-            /**
-             * Discovery Id
-             * Format: uuid
-             */
-            discovery_id: string;
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Intent Id */
+            intent_id?: string | null;
             /**
              * Max Pages
              * @default 4
@@ -772,7 +877,7 @@ export interface components {
             /** Paper Urls */
             paper_urls?: string[];
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /**
              * Request Id
              * Format: uuid

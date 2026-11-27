@@ -109,11 +109,6 @@ def original_issues(p: StudentProfile) -> list[Issue]:
     conversation = getattr(p.interests, "direction_conversation", {})
     if isinstance(conversation, dict) and any(isinstance(m, dict) and m.get("role") == "user" and str(m.get("text", "")).strip() for m in conversation.get("messages", [])):
         issues = [i for i in issues if not (i.field == "interests" and "写下" in i.message)]
-    if p.transition.cross_scope == "想跨到其他学科" and not p.transition.target_discipline.get("id"):
-        issues.append(Issue(field="transition", message="请确认想转向的学科。"))
-    for name, item in p.constraints.hard_constraints.items():
-        if not isinstance(item, dict) or not (item.get("allowed") or item.get("preferred_regions") or str(item.get("description", "")).strip()):
-            issues.append(Issue(field="constraints", message=f"请写清“{name}”的具体条件。"))
     exams = getattr(p.english, "exams", {})
     if not isinstance(exams, dict):
         return issues + [Issue(field="english", message="考试记录格式不正确。")]

@@ -3,11 +3,11 @@ import {
   ClipboardList,
   CalendarDays,
   Compass,
-  FileCheck2,
   FileSearch,
   Files,
   GraduationCap,
   Image,
+  Mail,
   MessagesSquare,
   Radar,
   Search,
@@ -20,42 +20,52 @@ const featureGroups = [
     title: "我的资料",
     items: [
       {
-        path: "/profile",
-        title: "个人资料",
-        description: "维护账号下的基础资料。",
-        icon: UserRound,
-        help: "修改个人基础资料，保存后可刷新检查。研究经历与目标可在“经历与研究兴趣”中整理。",
+        path: "/application-profile",
+        title: "入门问卷",
+        description: "回答问题，整理经历、研究兴趣与目标。",
+        icon: GraduationCap,
+        help: "按题填写经历和目标，也可以先上传简历自动填写。填完后保存到个人资料。",
       },
       {
-        path: "/application-profile",
-        title: "经历与研究兴趣",
-        description: "整理经历、研究兴趣与未来目标。",
-        icon: GraduationCap,
-        help: "填写真实经历和目标。AI辅助整理后，请逐项核对并确认，后续功能可使用指定画像版本。",
+        path: "/profile",
+        title: "个人资料",
+        description: "查看和修改自己的背景、经历与目标。",
+        icon: UserRound,
+        help: "每一块都可以单独编辑。空着的部分可以用入门问卷或简历补全。",
       },
       {
         path: "/materials",
-        title: "材料工作台",
+        title: "申请材料",
         description: "保存文件，起草、编辑和导出材料。",
         icon: Files,
-        help: "上传原文件或新建材料。智能起草会使用你选择的画像版本，核对后再保存和导出。",
-      },
-      {
-        path: "/resume-review",
-        title: "简历修改",
-        description: "逐条看建议，自主选择每一处修改。",
-        icon: FileCheck2,
-        help: "导入简历，固定画像与目标，再逐条选用、拒绝或手动修改建议。保存前可以检查差异。",
+        help: "上传原文件或新建材料。智能起草会使用你的个人资料，核对后再保存和导出。",
       },
     ],
   },
   {
     title: "导师推荐",
     items: [
-      {path: "/mentor-library", title: "发现导师", description: "在数据库内查找导师及来源。", icon: Search, help: "输入姓名、学校或院系，核对同名导师身份。"},
-      {path: "/mentor-library/matching", title: "匹配比较", description: "按用户画像联网推荐导师。", icon: Compass, help: "选择已确认画像，由大模型搜索并读取官网，输出推荐名单与契合依据。"},
-      {path: "/mentor-intents", title: "意向导师", description: "查看收藏，随时取消收藏。", icon: Compass, help: "收藏来自数据库和联网推荐的导师。"},
-      {path: "/mentor-outreach", title: "联系准备", description: "核对论文，准备联系草稿。", icon: MessagesSquare, help: "从推荐导师进入，结合官网论文和本人经历准备联系内容。"},
+      {
+        path: "/mentor-library",
+        title: "发现导师",
+        description: "按姓名查阅已入库导师与来源。",
+        icon: Search,
+        help: "只在版本化知识库内查找导师。同名需核对学校与院系，缺失信息不自动补全。",
+      },
+      {
+        path: "/mentor-library/matching",
+        title: "匹配比较",
+        description: "根据确认画像检索并比较导师。",
+        icon: Compass,
+        help: "使用确认画像在知识库内匹配；限制未知的候选单独列出，推荐不代表招生或录取概率。",
+      },
+      {
+        path: "/mentor-outreach",
+        title: "联系准备",
+        description: "读论文依据，准备有针对性的邮件。",
+        icon: Mail,
+        help: "从导师候选进入，核对公开论文和本人经历，再生成并编辑联系草稿。联系状态由你记录。",
+      },
     ],
   },
   {
@@ -92,7 +102,7 @@ const featureGroups = [
         title: "文字面试",
         description: "练习回答、应对追问，回看逐题反馈。",
         icon: MessagesSquare,
-        help: "选定画像、材料和练习方向，逐题回答。可以暂停或结束，结束后查看反馈与复盘。",
+        help: "选定材料和练习方向，逐题回答。可以暂停或结束，结束后查看反馈与复盘。",
       },
     ],
   },
@@ -126,26 +136,31 @@ const videoFeature = {
 };
 navigationItems.push(videoFeature);
 // Route metadata only; the shared sidebar and home remain owned by the coordinator.
-
+navigationItems.push({
+  path: "/mentor-intents", title: "意向导师", description: "保存私人选择与研究依据。", icon: Compass,
+  help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
+});
 navigationItems.push(
-  { path: "/research/library", title: "收藏与笔记", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
-    help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
+  { path: "/research/library", title: "收藏夹", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
+    help: "管理收藏和笔记，选择资料生成整理。" },
   { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
 export const featureSections = [
-  [{ path: "/mentor-library", title: "发现导师" }, { path: "/mentor-library/matching", title: "匹配比较" }, { path: "/mentor-intents", title: "意向导师" }, { path: "/mentor-outreach", title: "联系准备" }],
   [
-    { path: "/profile", title: "基本资料" },
-    { path: "/application-profile", title: "经历与研究兴趣" },
+    { path: "/mentor-library", title: "发现导师" },
+    { path: "/mentor-library/matching", title: "匹配比较" },
+    { path: "/mentor-intents", title: "意向导师" },
+    { path: "/mentor-outreach", title: "联系准备" },
   ],
   [
-    { path: "/materials", title: "材料库与制作" },
-    { path: "/resume-review", title: "简历修改" },
+    { path: "/application-profile", title: "入门问卷" },
+    { path: "/profile", title: "个人资料" },
+    { path: "/materials", title: "申请材料" },
   ],
   [
     { path: "/research", title: "经验搜集" },
-    { path: "/research/library", title: "收藏与笔记" },
+    { path: "/research/library", title: "收藏夹" },
     { path: "/research/messages", title: "关注与消息" },
     { path: "/notices", title: "官方公告" },
     { path: "/reading", title: "图文读取" },
@@ -162,12 +177,9 @@ export const navigationGroups = featureGroups.map((group) => ({
       (item) =>
         ![
           "/application-profile",
-          "/resume-review",
           "/mentor-matching",
           "/mentor-discovery",
           "/mentor-library/matching",
-          "/mentor-intents",
-          "/mentor-outreach",
           "/notices",
           "/reading",
           "/calendar",
@@ -183,7 +195,7 @@ export function sectionFor(pathname: string) {
   );
 }
 export function navigationPath(pathname: string) {
-  if (pathname === '/mentor-matching' || pathname === '/mentor-discovery') return '/mentor-library';
+  if (pathname === "/mentor-matching" || pathname.startsWith("/mentor-matching/")) return "/mentor-library";
   return sectionFor(pathname)?.[0].path || pathname;
 }
 export const currentFeature = (pathname: string) =>

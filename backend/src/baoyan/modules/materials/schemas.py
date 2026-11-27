@@ -3,6 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
+from .resume.model import ResumeContent, TemplateId
 
 Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
@@ -24,6 +25,12 @@ class FileRead(Input):
     created_at: str
     text: str
     parse_warning: str | None = None
+    # Derived from current_resumes on every read; never stored in the file body.
+    current_resume: bool = False
+
+
+class CurrentResumeWrite(Input):
+    file_id: UUID
 
 
 class DocumentWrite(Input):
@@ -41,11 +48,17 @@ class EditWrite(Input):
 
 class GenerateWrite(Input):
     kind: Kind
-    profile_revision: int = Field(ge=1)
+    profile_revision: int | None = Field(default=None, ge=1)
     request_id: UUID
     attachment_ids: list[UUID] = Field(default_factory=list, max_length=3)
     requirements: str = Field(default='', max_length=6000)
     language: Literal['zh', 'en'] = 'zh'
+
+    @model_validator(mode='after')
+    def require_profile_for_materials(self):
+        if self.profile_revision is None and self.kind != 'outreach':
+            raise ValueError('此类材料需要已确认的个人资料')
+        return self
 
 
 class Generated(Input):
@@ -57,8 +70,9 @@ class Generated(Input):
 
 class MentorContext(Input):
     preparation_id:UUID
-    discovery_id:UUID
-    candidate_index:int
+    discovery_id:UUID|None=None
+    candidate_index:int|None=None
+    intent_id:UUID|None=None
     mentor_name:str
     school:str
     paper_ids:list[str]
@@ -122,6 +136,10 @@ class DocumentRead(Input):
     copy_context: CopyContext | None = None
     generation_version: str = 'materials.v1'
     usage: dict[str, int] = Field(default_factory=dict)
+    # Structured resume of this revision (kind `resume` only); `body` is then its derived text.
+    # Stored in resume_contents, never in the document JSON. None means a text document.
+    content: ResumeContent | None = None
+    template: TemplateId | None = None
 
 
 class DocumentSummary(Input):
@@ -132,6 +150,8 @@ class DocumentSummary(Input):
     updated_at: str
     reviewed: bool
     profile_revision: int | None = None
+    # Template of a structured resume revision; None for text documents.
+    template: TemplateId | None = None
 
 
 class Capabilities(Input):

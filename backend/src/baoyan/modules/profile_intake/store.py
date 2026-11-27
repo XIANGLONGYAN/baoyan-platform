@@ -10,6 +10,10 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
+from pydantic import ValidationError
+
+from .context import SECTIONS
+from .original import confirmed_student, original_issues
 from .schemas import DraftRead, DraftWrite, Evidence, ProfileRead, ProfileStatus, ProfileWrite, RevisionSummary, StudentProfile
 
 
@@ -21,9 +25,18 @@ def canonical(value) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def record_profile(p: StudentProfile, submission_id: str, revision: int) -> ProfileRead:
+MISSING_SECTION = "未填写"
+
+
+def is_complete(record: ProfileRead) -> bool:
+    """Section-by-section saves may leave whole sections unanswered; only those gaps make a profile incomplete.
+    Other gaps (no rank, no research goal yet) are valid answers in a complete profile."""
+    return not any(gap.endswith(MISSING_SECTION) for gap in record.gaps)
+
+
+def record_profile(p: StudentProfile, submission_id: str, revision: int, missing: list[str] = ()) -> ProfileRead:
     data = p.model_dump(mode="json")
-    gaps = []
+    gaps = [f"{SECTIONS.get(field, field)}{MISSING_SECTION}" for field in dict.fromkeys(missing)]
     if p.background.rank is None:
         gaps.append("排名信息未提供")
     if p.background.grade_value is None:
@@ -36,6 +49,44 @@ def record_profile(p: StudentProfile, submission_id: str, revision: int) -> Prof
                        profile_hash=hashlib.sha256(canonical(data).encode()).hexdigest(),
                        created_at=datetime.now(timezone.utc).isoformat(), student_profile=p,
                        evidence=[Evidence(path=f"student_profile.{key}") for key in data], gaps=gaps)
+
+
+CONTACT_FIELDS = ("name", "phone", "email")
+MARKER = "questionnaire_contact"
+
+
+def questionnaire_base(records: list[ProfileRead]) -> tuple[dict, dict]:
+    """What the questionnaire itself produced at its latest save: the raw student_profile and contact of the
+    newest revision that carries questionnaire_state. Later profile-page saves and merged saves never change it."""
+    source = next((r for r in records if r.questionnaire_state is not None), None)
+    original = source.original_profile if source and isinstance(source.original_profile, dict) else {}
+    raw = original.get("student_profile")
+    try:
+        base = confirmed_student(raw).model_dump(mode="json") if isinstance(raw, dict) else {}
+    except (ValueError, TypeError, ValidationError):
+        base = {}
+    contact = original.get(MARKER, original.get("contact"))
+    return base, contact if isinstance(contact, dict) else {}
+
+
+def merge_questionnaire_save(records: list[ProfileRead], mine: StudentProfile, original: dict | None) -> tuple[StudentProfile, dict | None]:
+    """Three-way merge per top-level key: a key the questionnaire left as it was at its last save keeps the
+    latest revision's value; any other key takes the questionnaire's answer."""
+    base, base_contact = questionnaire_base(records)
+    latest = records[0]
+    empty = StudentProfile().model_dump(mode="json")
+    mine_data, theirs = mine.model_dump(mode="json"), latest.student_profile.model_dump(mode="json")
+    merged = {key: theirs[key] if mine_data[key] == base.get(key, empty[key]) else mine_data[key] for key in mine_data}
+    original = dict(original or {})
+    mine_contact = original.get("contact") if isinstance(original.get("contact"), dict) else {}
+    theirs_contact = (latest.original_profile or {}).get("contact")
+    theirs_contact = theirs_contact if isinstance(theirs_contact, dict) else {}
+    contact = {k: theirs_contact.get(k, "") if mine_contact.get(k, "") == base_contact.get(k, "") else mine_contact.get(k, "")
+               for k in CONTACT_FIELDS}
+    if mine_contact or theirs_contact or base_contact:
+        original[MARKER] = {k: mine_contact.get(k, "") for k in CONTACT_FIELDS}
+        original["contact"] = contact
+    return StudentProfile.model_validate(merged), original
 
 
 class ProfileStore:
@@ -52,7 +103,7 @@ class ProfileStore:
         with self.connection() as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in {0, 1, 2}:
+            if version not in {0, 1, 2, 3}:
                 raise RuntimeError("画像数据库版本不兼容，需先迁移。")
             if version == 0:
                 if c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone():
@@ -77,6 +128,13 @@ class ProfileStore:
                     PRAGMA user_version=2;
                     COMMIT;
                 """)
+            if version < 3:
+                c.executescript("""
+                    BEGIN IMMEDIATE;
+                    CREATE TABLE IF NOT EXISTS questionnaire_visits(owner TEXT PRIMARY KEY, visited_at TEXT NOT NULL);
+                    PRAGMA user_version=3;
+                    COMMIT;
+                """)
 
     @contextmanager
     def connection(self):
@@ -92,11 +150,19 @@ class ProfileStore:
         with self.connection() as c:
             rows = c.execute("SELECT body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
             draft = c.execute("SELECT * FROM drafts WHERE owner=?", (owner,)).fetchone()
+            started = bool(rows) or draft is not None or any(
+                c.execute(f"SELECT 1 FROM {table} WHERE owner=?", (owner,)).fetchone()
+                for table in ("questionnaire_visits", "questionnaire_drafts"))
         records = [ProfileRead.model_validate_json(r["body"]) for r in rows]
         return ProfileStatus(latest=records[0] if records else None,
                              draft=DraftRead(student_profile=StudentProfile.model_validate_json(draft["body"]),
                                              revision=draft["revision"], updated_at=draft["updated_at"]) if draft else None,
-                             revisions=[RevisionSummary(**r.model_dump()) for r in records])
+                             revisions=[RevisionSummary(**r.model_dump()) for r in records],
+                             questionnaire_started=started)
+
+    def record_visit(self, owner: str):
+        with self.connection() as c:
+            c.execute("INSERT OR IGNORE INTO questionnaire_visits VALUES(?,?)", (owner, datetime.now(timezone.utc).isoformat()))
 
     def read(self, owner: str, revision: int) -> ProfileRead | None:
         with self.connection() as c:
@@ -116,8 +182,11 @@ class ProfileStore:
                       (owner, result.revision, result.updated_at, canonical(payload.student_profile.model_dump(mode="json"))))
         return result
 
-    def confirm(self, owner: str, payload: ProfileWrite) -> ProfileRead:
-        fingerprint = hashlib.sha256(canonical(payload.model_dump(mode="json")).encode()).hexdigest()
+    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False) -> ProfileRead:
+        # Keep fingerprints of requests stored before allow_incomplete and contact existed unchanged.
+        body = payload.model_dump(mode="json", exclude={k for k, keep in (("allow_incomplete", payload.allow_incomplete),
+                                                                         ("contact", payload.contact is not None)) if not keep})
+        fingerprint = hashlib.sha256(canonical(body).encode()).hexdigest()
         with self.connection() as c:
             c.execute("BEGIN IMMEDIATE")
             previous = c.execute("SELECT request_hash, body FROM profiles WHERE owner=? AND request_id=?", (owner, str(payload.request_id))).fetchone()
@@ -125,12 +194,23 @@ class ProfileStore:
                 if previous["request_hash"] != fingerprint:
                     raise RevisionConflict()
                 return ProfileRead.model_validate_json(previous["body"])
-            last = c.execute("SELECT revision, submission_id FROM profiles WHERE owner=? ORDER BY revision DESC LIMIT 1", (owner,)).fetchone()
+            rows = c.execute("SELECT revision, submission_id, body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
+            last = rows[0] if rows else None
             revision = last["revision"] if last else 0
             if revision != payload.expected_revision:
                 raise RevisionConflict()
-            result = record_profile(payload.student_profile, last["submission_id"] if last else str(uuid4()), revision + 1)
-            result.original_profile = payload.original_profile
+            student, original = payload.student_profile, payload.original_profile
+            if merge_questionnaire and last:
+                records = [ProfileRead.model_validate_json(r["body"]) for r in rows]
+                student, original = merge_questionnaire_save(records, student, original)
+                missing = [i.field for i in original_issues(student)]
+            elif original is None and last:
+                # A profile-page save keeps what it does not edit; the questionnaire answers stay with their own revision.
+                original = ProfileRead.model_validate_json(last["body"]).original_profile
+            if payload.contact is not None:
+                original = {**(original or {}), "contact": payload.contact.model_dump()}
+            result = record_profile(student, last["submission_id"] if last else str(uuid4()), revision + 1, missing)
+            result.original_profile = original
             result.questionnaire_state = payload.questionnaire_state
             c.execute("INSERT INTO profiles VALUES(?,?,?,?,?,?)", (owner, result.profile_revision, str(result.submission_id),
                        str(payload.request_id), fingerprint, result.model_dump_json()))
@@ -154,9 +234,13 @@ class ProfileStore:
     def original_state(self, owner: str):
         with self.connection() as c:
             row = c.execute("SELECT revision,updated_at,body FROM questionnaire_drafts WHERE owner=?", (owner,)).fetchone()
-        latest = self.status(owner).latest
-        state = latest.questionnaire_state if latest else None
-        if row and (latest is None or row["updated_at"] > latest.created_at):
+            bodies = c.execute("SELECT body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
+        records = [ProfileRead.model_validate_json(r["body"]) for r in bodies]
+        latest = records[0] if records else None
+        # Saves from the profile page carry no answers; resume from the questionnaire's own last save.
+        source = next((r for r in records if r.questionnaire_state is not None), None)
+        state = source.questionnaire_state if source else None
+        if row and (source is None or row["updated_at"] > source.created_at):
             state = json.loads(row["body"])
         return state, latest.profile_revision if latest else 0, row["revision"] if row else 0, latest
 

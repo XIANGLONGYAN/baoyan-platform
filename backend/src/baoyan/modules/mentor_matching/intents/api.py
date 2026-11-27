@@ -6,10 +6,11 @@ import json
 from uuid import UUID, NAMESPACE_URL, uuid5
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
+from baoyan.web_sources import official_url
 from ..discovery import CandidateRead, SourceSnapshot
 from ..outreach.schemas import Start, Job
 from ..outreach.store import Conflict as OutreachConflict
-from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, Export, Coverage, CoverageSchool
+from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, Export, Coverage, CoverageSchool, Reorder
 from .store import Conflict
 
 
@@ -45,8 +46,8 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
         keys = {
             'priority': lambda r: (-r['preferences']['priority'], r['preferences']['position'], r['id']),
             'position': lambda r: (r['preferences']['position'], -r['preferences']['priority'], r['id']),
-            'name': lambda r: (r['target']['name'], r['target']['school'], r['id']),
-            'school': lambda r: (r['target']['school'], r['target']['name'], r['id']),
+            'name': lambda r: ((r['preferences'].get('personal_info') or {}).get('name') or r['target']['name'], r['id']),
+            'school': lambda r: ((r['preferences'].get('personal_info') or {}).get('school') or r['target']['school'], r['id']),
             'recent': lambda r: (r['updated_at'], r['id']),
         }
         rows.sort(key=keys[sort], reverse=sort == 'recent')
@@ -61,16 +62,17 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
             if payload.library_id:
                 from ..library.repository import LibraryError
                 if library is None:
-                    raise HTTPException(503, detail={'code': 'LIBRARY_NOT_READY'})
+                    raise HTTPException(503, detail={'code': 'LIBRARY_UNAVAILABLE'})
                 try:
-                    detail = library.detail(payload.library_id, payload.dataset_version)
+                    mentor = library.detail(payload.library_id, payload.dataset_version)
                 except LibraryError as error:
                     raise HTTPException(error.status, detail={'code': error.code}) from None
-                target = CandidateRead(name=detail['name'], school=detail['institution'], department=detail['department'],
-                    identity_evidence=[], research_evidence=[], fit_reason=detail['directions'],
-                    preparation='请核对原始资料。', profile_fact_ids=[], unknowns=detail['warnings']).model_dump(mode='json')
-                snapshot = dict(origin='library', library_id=payload.library_id, dataset_version=detail['dataset_version'],
-                    target=target, homepage='', sources=[], profile_facts=[])
+                profile = mentor['profile']
+                target = CandidateRead(name=mentor['name'], school=mentor['institution'], department=mentor.get('department') or '',
+                    identity_evidence=[], research_evidence=[], fit_reason=str(profile.get('directions') or ''),
+                    preparation='', profile_fact_ids=[], unknowns=mentor.get('warnings', [])).model_dump(mode='json')
+                snapshot = dict(origin='library', library_id=payload.library_id, dataset_version=mentor['dataset_version'],
+                    target=target, homepage=official_url(str(profile.get('official_profile') or '')) or '', sources=[], profile_facts=[])
             elif payload.discovery_id:
                 job = discoveries.get(payload.discovery_id, owner)
                 if not job:
@@ -144,6 +146,13 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 writer.writerow([safe(v) for v in [r['id'], t['name'], t['school'], t['department'], p['priority'], '、'.join(p['tags']), p['note'], p['archived'], r['homepage'], r['profile_revision'] or '', '仅保留已有资料，招生待核实']])
             content, media = '\ufeff' + buffer.getvalue(), 'text/csv'
         return Response(content, media_type=media, headers={'Content-Disposition': f'attachment; filename="mentor-intents.{format}"', 'Cache-Control': 'no-store'})
+
+    @router.post('/reorder', response_model=list[Intent])
+    def reorder(payload: Reorder, owner: str = Depends(owner_dependency)):
+        try:
+            return [store.public(row) for row in store.reorder(owner, payload)]
+        except Conflict as error:
+            raise conflict(error) from None
 
     @router.get('/{identifier}', response_model=Intent)
     def read(identifier: UUID, owner: str = Depends(owner_dependency)):

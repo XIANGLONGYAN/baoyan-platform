@@ -1,49 +1,77 @@
 from uuid import uuid4
-
-import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from test_mentor_library import installed, delivery
 from baoyan.modules.mentor_matching.intents.api import create_router
 from baoyan.modules.mentor_matching.intents.store import IntentStore
-from baoyan.modules.mentor_matching.intents.schemas import Create
 
 
-def test_library_favorite_identity_restore_and_owner_isolation(tmp_path):
+def test_library_favorites_private_edit_restore_and_version(tmp_path, installed):
     store = IntentStore(tmp_path / 'intents.sqlite3')
     store.init()
-    class Library:
-        def detail(self, identifier, version):
-            assert identifier == 'stable-id' and version == 'v1'
-            return dict(id=identifier, name='同名导师', institution='甲大学', department='化学系',
-                        directions='吸附', dataset_version=version, warnings=['招生未核验'])
-    owner = ['alice']
+    owner = ['A']
     app = FastAPI()
-    app.include_router(create_router(store, None, None, None, None, lambda: owner[0], None, library=Library()))
-    with TestClient(app) as client:
-        def save():
-            response = client.post('/web-api/mentor-intents', json=dict(request_id=str(uuid4()), library_id='stable-id', dataset_version='v1'))
-            assert response.status_code == 201, response.text
-            return response.json()
-        first = save()
-        assert save()['id'] == first['id']
-        def archive(row, value):
-            response = client.patch('/web-api/mentor-intents/' + row['id'], json=dict(request_id=str(uuid4()), expected_revision=row['revision'], preferences={**row['preferences'], 'archived': value}))
-            assert response.status_code == 200, response.text
-            return response.json()
-        archived = archive(first, True)
-        assert client.get('/web-api/mentor-intents').json()['total'] == 0
-        restored = archive(archived, False)
-        assert restored['id'] == first['id']
-        assert client.get('/web-api/mentor-intents').json()['total'] == 1
-        owner[0] = 'bob'
-        assert client.get('/web-api/mentor-intents').json()['total'] == 0
-        assert client.get('/web-api/mentor-intents/' + first['id']).status_code == 404
-        assert save()['id'] != first['id']
-    assert IntentStore(store.path).get('alice', first['id'])['library_id'] == 'stable-id'
+    app.include_router(create_router(store, None, None, None, None, lambda: owner[0], None, library=installed))
+    with TestClient(app) as c:
+        base = '/web-api/mentor-intents'
+        def star(version='v1'):
+            return c.post(base, json={'request_id': str(uuid4()), 'library_id': 'M1', 'dataset_version': version})
+        row = star().json()
+        assert row['origin'] == 'library' and row['dataset_version'] == 'v1'
+        assert row['target']['name'] == installed.detail('M1')['name']
+        assert star().json()['id'] == row['id']
+        prefs = row['preferences'] | {'note': 'private note', 'priority': 5, 'position': 3,
+            'personal_info': {'name': 'My name', 'email': 'test@example.com', 'custom_fields': {'meeting': 'Friday'}}}
+        def edit(previous, preferences):
+            return c.patch(base + '/' + row['id'], json={'request_id': str(uuid4()), 'expected_revision': previous['revision'], 'preferences': preferences})
+        changed = edit(row, prefs).json()
+        assert edit(row, prefs).status_code == 409
+        assert installed.detail('M1')['name'] == row['target']['name']
+        owner[0] = 'B'
+        assert c.get(base).json()['total'] == 0
+        assert c.get(base + '/' + row['id']).status_code == 404
+        assert edit(changed, prefs).status_code == 404
+        owner[0] = 'A'
+        archived = edit(changed, prefs | {'archived': True}).json()
+        assert c.get(base).json()['total'] == 0
+        restored = star().json()
+        assert restored['id'] == row['id'] and restored['revision'] == archived['revision'] + 1
+        assert not restored['preferences']['archived']
+        assert restored['preferences']['personal_info']['custom_fields']['meeting'] == 'Friday'
+        assert restored['preferences']['note'] == 'private note'
+        assert star('missing-version').status_code == 409
+        exported = c.post(base + '/export', json={'ids': [row['id']], 'format': 'json'}).json()
+        assert exported['items'][0]['preferences']['personal_info']['email'] == 'test@example.com'
+        bad = prefs | {'personal_info': {'custom_fields': {'a': 'x' * 4001}}}
+        assert edit(restored, bad).status_code == 422
 
 
-def test_library_target_requires_version_and_single_origin():
-    with pytest.raises(ValueError):
-        Create(request_id=uuid4(), library_id='stable-id')
-    with pytest.raises(ValueError):
-        Create(request_id=uuid4(), library_id='stable-id', dataset_version='v1', discovery_id=uuid4(), candidate_index=0)
+def test_atomic_reorder_and_mentor_relationships(tmp_path, installed):
+    store = IntentStore(tmp_path / 'order.sqlite3')
+    store.init()
+    owner = ['A']
+    app = FastAPI()
+    app.include_router(create_router(store, None, None, None, None, lambda: owner[0], None, library=installed))
+    with TestClient(app) as c:
+        base = '/web-api/mentor-intents'
+        rows = [c.post(base, json={'request_id': str(uuid4()), 'library_id': m, 'dataset_version': 'v1'}).json() for m in ['M1', 'M2', 'M3']]
+        old = {'ids': [r['id'] for r in rows[::-1]], 'revisions': {r['id']: r['revision'] for r in rows}}
+        result = c.post(base+'/reorder', json=old)
+        assert result.status_code == 200, result.text
+        ordered = result.json()
+        assert [r['preferences']['position'] for r in ordered] == [0, 1, 2]
+        assert [r['id'] for r in c.get(base+'?sort=position').json()['items']] == old['ids']
+        assert c.post(base+'/reorder', json=old).status_code == 409
+        owner[0] = 'B'
+        assert c.post(base+'/reorder', json=old).status_code == 409
+        owner[0] = 'A'
+        r = ordered[0]
+        preferences = r['preferences'] | {'personal_info': {'mentor_role': '小导', 'related_senior_names': ['张老师'], 'related_junior_names': ['李老师', '王老师']}}
+        edited = c.patch(base+'/'+r['id'], json={'request_id': str(uuid4()), 'expected_revision': r['revision'], 'preferences': preferences})
+        assert edited.status_code == 200, edited.text
+        assert c.get(base+'/'+r['id']).json()['preferences']['personal_info']['related_junior_names'] == ['李老师', '王老师']
+        request = {'ids': old['ids'], 'revisions': {r['id']: r['revision'] for r in ordered}}
+        assert c.post(base+'/reorder', json=request).status_code == 409
+        assert [r['preferences']['position'] for r in c.get(base+'?sort=position').json()['items']] == [0, 1, 2]
+        request['ids'] = request['ids'][:-1]
+        assert c.post(base+'/reorder', json=request).status_code == 409

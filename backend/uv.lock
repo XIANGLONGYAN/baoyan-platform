@@ -123,6 +123,7 @@ dependencies = [
 [package.optional-dependencies]
 api = [
     { name = "aiosqlite" },
+    { name = "beautifulsoup4" },
     { name = "fastapi" },
     { name = "fastapi-users", extra = ["sqlalchemy"] },
     { name = "huey" },
@@ -163,6 +164,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiosqlite", marker = "extra == 'api'", specifier = ">=0.21,<1" },
+    { name = "beautifulsoup4", marker = "extra == 'api'", specifier = ">=4.15.0" },
     { name = "beautifulsoup4", marker = "extra == 'message-sources'", specifier = ">=4.15.0" },
     { name = "cryptography", marker = "extra == 'message-sources'", specifier = ">=50.0.2" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115,<1" },

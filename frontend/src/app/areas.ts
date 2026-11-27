@@ -1,14 +1,9 @@
-import { featureSections, navigationGroups } from "./navigation";
+import { featureSections, navigationGroups } from "./navigation.ts";
 
 // Top navigation is derived from the existing route metadata, so a page added to a
 // group or a section in navigation.ts appears here without a second list to maintain.
-const areaTitles: Record<string, string> = {
-  导师推荐: "导师",
-  信息搜集: "信息",
-  面试准备: "面试",
-  申请与进度: "申请",
-};
-const tabTitles: Record<string, string> = { "/mentor-outreach": "联系准备" };
+// Every area name is four characters, matching 我的资料.
+const areaTitles: Record<string, string> = { 申请与进度: "申请进度" };
 
 export type AreaTab = { path: string; title: string };
 export type Area = { title: string; path: string; tabs: AreaTab[] };
@@ -16,7 +11,7 @@ export type Area = { title: string; path: string; tabs: AreaTab[] };
 export const areas: Area[] = navigationGroups.map((group) => {
   const tabs: AreaTab[] = [];
   const add = ({ path, title }: AreaTab) => {
-    if (!tabs.some((tab) => tab.path === path)) tabs.push({ path, title: tabTitles[path] || title });
+    if (!tabs.some((tab) => tab.path === path)) tabs.push({ path, title });
   };
   for (const item of group.items) {
     const section = featureSections.find((entries) => entries.some((entry) => entry.path === item.path));

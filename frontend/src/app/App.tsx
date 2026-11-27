@@ -1,3 +1,4 @@
+import { useArticleReader } from '../modules/information-library/articleReader';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
@@ -19,15 +20,17 @@ function LegacySearchRoute() {
 }
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
-const ProfilePage = lazy(() => import("../modules/accounts/ProfilePage"));
+const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
 const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
-const OutreachPage = lazy(() => import("../modules/mentor-outreach/OutreachPage"));
-const IntentsPage = lazy(() => import("../modules/mentor-intents/FavoritesPage"));
+const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
 const MentorLibraryPage = lazy(() => import("../modules/mentor-library/LibraryPage"));
-const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
+const MentorLibraryMatching = lazy(() => import("../modules/mentor-library/MatchingPage"));
+const OutreachPage = lazy(
+  () => import("../modules/mentor-outreach/OutreachPage"),
+);
 const ReadingPage = lazy(() => import("../modules/reading/ReadingPage"));
 const NoticesPage = lazy(() => import("../modules/notices/NoticesPage"));
 const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
@@ -35,13 +38,11 @@ const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
 );
 const InterviewPage = lazy(() => import("../modules/interview/InterviewPage"));
-const DiscoveryPage = lazy(
-  () => import("../modules/mentor-discovery/DiscoveryPage"),
-);
 const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
 
 function Workbench() {
   const auth = useAuth();
+  useArticleReader(auth.user?.id);
   const location = useLocation();
   const initialPath = useRef(location.pathname);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -100,10 +101,10 @@ function Workbench() {
               <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-library" element={<MentorLibraryPage />} />
               <Route path="/mentor-library/mentors/:mentorId" element={<MentorLibraryPage />} />
-              <Route path="/mentor-library/matching" element={<DiscoveryPage />} />
-              <Route path="/mentor-matching" element={<DiscoveryPage />} />
+              <Route path="/mentor-library/matching" element={<MentorLibraryMatching />} />
+              <Route path="/mentor-matching" element={<Navigate replace to="/mentor-library/matching" />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
-              <Route path="/mentor-discovery" element={<DiscoveryPage />} />
+              <Route path="/mentor-discovery" element={<Navigate replace to="/mentor-library" />} />
               <Route path="/reading" element={<ReadingPage />} />
               <Route path="/notices" element={<NoticesPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />
@@ -121,7 +122,8 @@ function Workbench() {
                   </section>
                 }
               />
-              <Route path="/resume-review" element={<ReviewPage />} />
+              {/* 简历修改 became AI 审阅 in the resume editor; old links land on 申请材料. */}
+              <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />
               <Route path="/research/unified" element={<LegacySearchRoute />} />
