@@ -68,6 +68,9 @@ def plain(line):
 
 
 def export_document(record, kind):
+    if record.kind == 'application_form':
+        # A form must export its original filled binary through forms.service.export, never be re-typeset.
+        raise ValueError('FORM_EXPORT_REQUIRES_FILE')
     if getattr(record, 'ppt_content', None) is not None and kind in ('pdf', 'pptx'):
         from .ppt.render import render_pdf, render_pptx
         data = (render_pdf(record.ppt_content, record.template, title=record.title, strict=True)[0]

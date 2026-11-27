@@ -333,6 +333,10 @@ export interface components {
              * @default
              */
             ethnicity: string;
+            /** Form Fields */
+            form_fields?: {
+                [key: string]: string;
+            };
             /**
              * Gender
              * @default

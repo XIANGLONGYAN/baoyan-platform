@@ -196,6 +196,10 @@ class BrowserBoundary:
             )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_IMAGE_INPUT + 65536
+            elif scope['path'] == '/web-api/materials/forms/upload' and request.method == 'POST':
+                body_limit = 5 * 1024 * 1024 + 65536
+            elif scope['path'].startswith('/web-api/materials/forms/'):
+                body_limit = 256 * 1024
             elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
                 body_limit = 256 * 1024
             elif scope['path'] == '/web-api/information-messages/imports/text' and request.method == 'POST':
@@ -244,7 +248,7 @@ class BrowserBoundary:
             body = bytes(chunks)
             content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
             allowed_types = {"application/x-www-form-urlencoded"} if scope["path"] == "/web-api/auth/login" else {"application/json"}
-            if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
+            if scope['path'] in ('/web-api/materials/files', '/web-api/materials/forms/upload') and request.method == 'POST':
                 allowed_types = {'multipart/form-data'}
             if body and content_type not in allowed_types:
                 return await _error(415, "INVALID_CONTENT_TYPE", "请求格式不受支持。")(scope, receive, send)

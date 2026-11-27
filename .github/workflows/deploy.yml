@@ -159,6 +159,14 @@ jobs:
         with:
           name: ppt-${{ github.sha }}
           path: var/ppt-proof
+      - name: Verify application forms in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/forms_browser.py
+      - name: Preserve application form browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: application-forms-${{ github.sha }}
+          path: var/forms-proof
           if-no-files-found: error
       - name: Preserve reading and mentor outreach browser evidence
         if: always()

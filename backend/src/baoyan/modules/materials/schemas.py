@@ -4,6 +4,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
 from .resume.model import ResumeContent, TemplateId
+from .forms.schemas import FormContent
 from .ppt.model import PptContent, TemplateId as PptTemplateId
 
 Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation', 'custom', 'application_form']
@@ -139,6 +140,7 @@ class DocumentRead(Input):
     content: ResumeContent | None = None
     template: TemplateId | PptTemplateId | None = None
     ppt_content: PptContent | None = None
+    form: FormContent | None = None
 
 
 class DocumentSummary(Input):

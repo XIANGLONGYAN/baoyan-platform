@@ -13,6 +13,7 @@ import { isTemplate } from './resume/model';
 import { PptWorkspace } from './ppt/PptWorkspace';
 import { isTemplate as isPptTemplate } from './ppt/api';
 import { serviceForItem } from './library';
+import { FormWorkspace } from './forms/FormWorkspace';
 import './materials.css';
 import './resume/resume.css';
 import './hub.css';
@@ -67,15 +68,14 @@ function Workspace() {
     if (current.isError || !current.data) return <div className="materials-page"><Link className="back-link" to={listHref}>← 全部材料</Link><p role="alert">{api.materialError(current.error)}</p><button className="button button--secondary" onClick={() => current.refetch()}>重新读取</button></div>;
     const record = current.data;
     if (record.kind === 'presentation' && record.ppt_content) return <PptWorkspace record={record} listHref={listHref} />;
-    // Agent F adds the application_form editor branch here.
+    if (record.kind === 'application_form') return <FormWorkspace key={`${user?.id}:${record.id}`} record={record} onOpened={open} />;
     if (record.kind === 'resume' && record.content) return <ResumeEditor record={record} listHref={listHref} banner={banner}
       applicationId={record.application_id || applicationId || null} notify={setNotice} fail={fail} clear={() => { setError(''); setNotice(''); }} onDeleted={() => setParams({})} />;
     return <SmartEditor record={record} listHref={listHref} onConverted={open} />;
   }
   if (!composing) return <MaterialsHub />;
   if (kind === 'presentation') return <PptWorkspace listHref={listHref} />;
-  // Agent F adds the application_form creation branch here.
-  if (kind === 'application_form') return <div className="materials-page page-narrow"><Link className="back-link" to={listHref}>← 全部材料</Link><div className="page-head"><h1>申请表</h1></div><p role="alert">申请表服务暂不可用。</p></div>;
+  if (kind === 'application_form') return <FormWorkspace key={`${user?.id}:new`} onOpened={open} />;
   if (applicationId && project.isPending) return <p role="status">正在读取申请…</p>;
   if (applicationId && project.isError) return <p role="alert">{applications.message(project.error)}</p>;
   if (kind !== 'resume') return <SmartNew initialKind={kind} applicationId={applicationId} itemId={itemId} project={project.data} onCreated={open} />;
