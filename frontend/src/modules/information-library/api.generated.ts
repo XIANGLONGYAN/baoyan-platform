@@ -282,10 +282,17 @@ export interface components {
     schemas: {
         /** Body */
         Body: {
+            /** Browser Source */
+            browser_source?: string | null;
             /** Expected Revision */
             expected_revision: number;
             /** Text */
             text: string;
+            /**
+             * Truncated
+             * @default false
+             */
+            truncated: boolean;
         };
         /** Capture */
         Capture: {
@@ -383,6 +390,11 @@ export interface components {
             bytes: number;
             /** Created At */
             created_at: string;
+            /**
+             * Current Resume
+             * @default false
+             */
+            current_resume: boolean;
             /** Filename */
             filename: string;
             /**

@@ -27,6 +27,9 @@ class Conflict(ValueError):
 UNSPECIFIED_FOLDER = object()
 
 
+XHS_TITLE_ONLY = "小红书平台标题，正文未读取"
+
+
 def freeze(data):
     snapshot = Snapshot(**data, sha256='')
     canonical = snapshot.model_dump(exclude={'sha256'})
@@ -131,7 +134,7 @@ class LibraryStore:
             return public(db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
                                      (owner, key)).fetchone())
 
-    def capture(self, owner, snapshot, *, folder=UNSPECIFIED_FOLDER):
+    def capture(self, owner, snapshot, *, folder=UNSPECIFIED_FOLDER, fill_missing=False, expected_revision=None):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM information_items WHERE owner=? AND source_key=?',
@@ -141,14 +144,39 @@ class LibraryStore:
             ).fetchone():
                 raise Conflict('LIBRARY_FOLDER_NOT_FOUND')
             if row:
+                previous = Snapshot.model_validate_json(row['snapshot'])
+                fill_title = (fill_missing and not previous.text and previous.kind == 'xhs'
+                              and XHS_TITLE_ONLY in snapshot.warnings and XHS_TITLE_ONLY not in previous.warnings)
+                if expected_revision is not None and row['revision'] != expected_revision:
+                    # An in-flight first read can fill an untouched empty bookmark
+                    # left by a simultaneous save. Later edits and archives win.
+                    if not row['active']:
+                        raise Conflict('LIBRARY_REVISION_CONFLICT')
+                    if previous.text:
+                        return public(row)
+                    if expected_revision != 0 or row['revision'] != 1:
+                        raise Conflict('LIBRARY_REVISION_CONFLICT')
+                    if not snapshot.text and not fill_title:
+                        return public(row)
+                    if not fill_missing:
+                        raise Conflict('LIBRARY_REVISION_CONFLICT')
                 # Preserve the first frozen source unless a native result can complete
                 # an existing link that lacks the source body.
-                previous = Snapshot.model_validate_json(row['snapshot'])
-                if not previous.text and snapshot.text and previous.kind == 'xhs' and snapshot.origin_path:
+                if not previous.text and snapshot.text and (fill_missing or (previous.kind == 'xhs' and snapshot.origin_path)):
                     db.execute('UPDATE information_items SET snapshot=?, search_text=?,'
                                'revision=revision+1, updated_at=? WHERE id=?',
                                (snapshot.model_dump_json(),
                                 searchable_text(snapshot, row['note'], json.loads(row['tags'])), now(), row['id']))
+                elif fill_title:
+                    metadata = freeze({
+                        **previous.model_dump(exclude={'sha256'}),
+                        'title': snapshot.title,
+                        'warnings': [*previous.warnings, XHS_TITLE_ONLY],
+                    })
+                    # Automatic title metadata does not change the user-edit revision.
+                    db.execute('UPDATE information_items SET snapshot=?, search_text=?, updated_at=? WHERE id=?',
+                               (metadata.model_dump_json(),
+                                searchable_text(metadata, row['note'], json.loads(row['tags'])), now(), row['id']))
                 if not row['active']:
                     db.execute('UPDATE information_items SET active=1,revision=revision+1,updated_at=? WHERE id=?',
                                (now(), row['id']))

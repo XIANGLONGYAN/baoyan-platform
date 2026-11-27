@@ -50,19 +50,17 @@ def test_wechat_forward(monkeypatch):
 
 
 def test_wechat_article(monkeypatch):
-    from contextlib import contextmanager
-    from httpx2 import Request, Response
+    from baoyan.modules.message_sources import wechat
 
-    @contextmanager
-    def article(method, url, **options):
-        assert options["follow_redirects"] is False
-        yield Response(200, request=Request(method, url), content=(
-            '<h1 id="activity-name">夏令营</h1><div id="js_content">报名截止 6 月 8 日。</div>'.encode()
-        ))
+    def article(url, domains, *, max_bytes, check_redirect):
+        assert url == "https://mp.weixin.qq.com/s/example"
+        assert domains == ("mp.weixin.qq.com",) and max_bytes == wechat.MAX_ARTICLE_BYTES
+        return url, 'text/html', '<h1 id="activity-name">夏令营</h1><div id="js_content">报名截止 6 月 8 日。</div>'.encode()
 
-    monkeypatch.setattr(server.httpx2, "stream", article)
+    monkeypatch.setattr(wechat, "download", article)
     server.set_subscription("wechat", ["夏令营", "报名"])
     result = server.import_wechat_article("https://mp.weixin.qq.com/s/example")
+    assert result["title"] == "夏令营" and result["text"] == "报名截止 6 月 8 日。"
     assert result["deadline_excerpts"] == ["报名截止 6 月 8 日"]
     assert server.list_alerts()[0]["event"] == result["url"]
 

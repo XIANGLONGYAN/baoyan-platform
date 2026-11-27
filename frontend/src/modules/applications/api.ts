@@ -43,7 +43,7 @@ export function message(error: unknown) {
     if (error.code === 'PROGRESS_REQUEST_CONFLICT') return '这次保存的请求与先前内容不一致，请核对后重试。';
     if (error.code === 'PROGRESS_LIMIT_REACHED') return '已达到本类记录上限，当前输入保留。';
     if (error.code === 'CONTACT_REFERENCE_INVALID') return '关联联系条目已变化，请选择当前项目中的记录或解除关联后重试。';
-    const messages: Record<string, string> = { APPLICATION_REVISION_CONFLICT: '项目已在其他页面更新。当前编辑仍保留，请先备份，再读取最新版本。', APPLICATION_REQUEST_CONFLICT: '请求编号已用于其他内容，请重新发起保存。', APPLICATION_LIMIT_REACHED: '已达到1000份项目记录上限，请联系管理员。', DOCUMENT_NOT_FOUND: '关联材料不存在或不属于当前账号，请解除该关联或重新选择。', PROFILE_NOT_FOUND: '所选画像版本不存在，请重新选择。', OFFER_REQUIRED: '请先为每个对比项目填写Offer记录。', COMPARE_DISTINCT_PROJECTS_REQUIRED: '请选择2至6个不同的Offer进行对比。' };
+    const messages: Record<string, string> = { APPLICATION_REVISION_CONFLICT: '项目已在其他页面更新。当前编辑仍保留，请先备份，再读取最新版本。', APPLICATION_REQUEST_CONFLICT: '请求编号已用于其他内容，请重新发起保存。', APPLICATION_LIMIT_REACHED: '已达到1000份项目记录上限，请联系管理员。', DOCUMENT_NOT_FOUND: '关联材料不存在或不属于当前账号，请解除该关联或重新选择。', PROFILE_NOT_FOUND: '关联的个人资料不存在。', OFFER_REQUIRED: '请先为每个对比项目填写Offer记录。', COMPARE_DISTINCT_PROJECTS_REQUIRED: '请选择2至6个不同的Offer进行对比。' };
     if (messages[error.code]) return messages[error.code];
     if (error.status === 401) return '登录已过期，请重新登录。';
     if (error.status === 404) return '记录不存在或不属于当前账号，请刷新列表。';

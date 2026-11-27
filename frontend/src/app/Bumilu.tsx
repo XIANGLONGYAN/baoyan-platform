@@ -19,8 +19,8 @@ import "./bumilu.css";
 
 const positionKey = "yanlu.bumilu.position";
 const preferenceKey = "yanlu.bumilu.hidden";
-const width = 94;
-const height = 122;
+const width = 60;
+const height = 60;
 type Position = { x: number; y: number };
 function clamp(position: Position): Position {
   return {
@@ -270,8 +270,8 @@ export default function Bumilu({
             <div className="bumilu-copy">
               <h2>{feature.title}</h2>
               <p>{feature.help}</p>
-              <Link to="/application-profile" onClick={close}>
-                整理我的研究画像
+              <Link to="/profile" onClick={close}>
+                整理我的个人资料
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -332,7 +332,6 @@ export default function Bumilu({
         }}
       >
         <img src={bumiluImage} alt="" draggable={false} />
-        <span>不迷鹿</span>
       </button>
     </div>
   );

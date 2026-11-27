@@ -10,13 +10,8 @@ import './accounts.css';
 
 type Page = 'login' | 'register' | 'verify-email' | 'forgot-password' | 'reset-password';
 const headings: Record<Page, string> = {
-  login: '登录研路 AI', register: '建立你的研路 AI', 'verify-email': '确认你的邮箱',
-  'forgot-password': '找回你的密码', 'reset-password': '设置新密码',
-};
-const descriptions: Record<Page, string> = {
-  login: '', register: '从一次资料调研开始，逐步积累自己的准备。',
-  'verify-email': '验证后，就可以登录并保存你的准备记录。', 'forgot-password': '输入注册邮箱，获取重置密码的链接。',
-  'reset-password': '选择一个新的密码，之后用它登录工作台。',
+  login: '登录', register: '创建账号', 'verify-email': '验证邮箱',
+  'forgot-password': '找回密码', 'reset-password': '设置新密码',
 };
 
 function LocalMailNotice({ config }: { config?: AuthConfig }) {
@@ -101,10 +96,10 @@ export default function AuthPage() {
     <div className="auth-layout">
       <aside className="auth-introduction" aria-label="不迷鹿"><img className="auth-mascot" src={bumiluImage} alt="不迷鹿" /></aside>
       <main className="auth-panel" id="auth-content" tabIndex={-1}>
-        <h1>{headings[page]}</h1>{descriptions[page] && <p className="account-description">{descriptions[page]}</p>}
+        <h1>{headings[page]}</h1>
         {Boolean(error) && <div className="account-error" role="alert" ref={errorRef} tabIndex={-1}>{accountError(error)}</div>}
         {auth.status === 'error' && page === 'login' && <div className="account-error" role="alert">暂时无法确认登录状态。<button className="account-text-button" type="button" onClick={() => void auth.refresh()}>重新检查</button></div>}
-        {canLogin ? <div className="account-complete"><span className="account-check"><Check size={26} aria-hidden="true" /></span><h2>{page === 'reset-password' ? '密码已更新' : '邮箱已验证'}</h2><p>{page === 'reset-password' ? '请使用新密码重新登录。' : '准备好后，就从第一份资料开始。'}</p><Link className="button button--primary" to="/login">前往登录</Link></div>
+        {canLogin ? <div className="account-complete"><span className="account-check"><Check size={26} aria-hidden="true" /></span><h2>{page === 'reset-password' ? '密码已更新' : '邮箱已验证'}</h2>{page === 'reset-password' && <p>请使用新密码重新登录。</p>}<Link className="button button--primary" to="/login">前往登录</Link></div>
           : success ? <div className="account-complete"><span className="account-check"><Mail size={25} aria-hidden="true" /></span><h2>{page === 'register' ? '账号已创建，请验证邮箱' : config.data?.email_delivery === 'local' ? '请获取测试重置链接' : '重置邮件已请求'}</h2><p>{page === 'register' ? <>请获取 <strong>{email}</strong> 的验证邮件，打开其中的链接完成验证后登录。</> : <>如果 <strong>{email}</strong> 已注册，{config.data?.email_delivery === 'local' ? '测试重置邮件会保存在运行工作台的电脑上。' : '系统会尝试发送重置密码邮件。请同时检查垃圾邮件。'}</>}</p><LocalMailNotice config={config.data} />{page === 'register' && <button className="button button--secondary" type="button" disabled={busy} onClick={resend}>{busy ? '正在发送…' : '重新发送验证邮件'}</button>}{resent && <p className="account-success" role="status">验证邮件已重新请求。请按当前邮件方式获取链接。</p>}<Link className="account-return" to="/login"><ArrowLeft size={15} aria-hidden="true" />返回登录</Link></div>
           : <>
             {pageUnavailable ? <div className="account-missing-token"><p>当前为团队内测，账号由管理员开通。需要设置或重置密码时，请联系管理员获取一次性链接。</p><Link className="button button--primary" to="/login">返回登录</Link></div>
@@ -115,9 +110,8 @@ export default function AuthPage() {
               <fieldset disabled={busy}>
                 {page === 'register' && <div className="account-field"><label htmlFor="display-name">称呼</label><input id="display-name" name="display_name" autoComplete="nickname" maxLength={80} required placeholder="例如：小林…" /></div>}
                 {['login', 'register', 'forgot-password'].includes(page) && <div className="account-field"><label htmlFor="account-email">邮箱</label><input id="account-email" name="email" type="email" autoComplete="email" spellCheck={false} required maxLength={320} value={email} onChange={event => setEmail(event.target.value)} placeholder="name@example.com…" /></div>}
-                {['login', 'register', 'reset-password'].includes(page) && <div className="account-field"><div className="account-label-row"><label htmlFor="account-password">{page === 'reset-password' ? '新密码' : '密码'}</label>{page === 'login' && config.data && !mailDisabled && <Link to="/forgot-password">忘记密码？</Link>}</div><input id="account-password" name="password" type="password" autoComplete={page === 'login' ? 'current-password' : 'new-password'} required minLength={10} maxLength={128} aria-describedby={page !== 'login' ? 'password-hint' : undefined} />{page !== 'login' && <p className="account-hint" id="password-hint">10 至 128 个字符，建议使用独立的长密码。</p>}</div>}
-                {page === 'register' && config.data?.registration_mode === 'invite' && <div className="account-field"><label htmlFor="invite-code">邀请码</label><input id="invite-code" name="invite_code" autoComplete="off" spellCheck={false} required maxLength={200} aria-describedby="invite-hint" /><p className="account-hint" id="invite-hint">目前开放邀请试用，请向邀请你的人获取。</p></div>}
-                {page === 'verify-email' && <p className="account-verify-copy">点击下方按钮，确认这是你用于注册的邮箱。</p>}
+                {['login', 'register', 'reset-password'].includes(page) && <div className="account-field"><div className="account-label-row"><label htmlFor="account-password">{page === 'reset-password' ? '新密码' : '密码'}</label>{page === 'login' && config.data && !mailDisabled && <Link to="/forgot-password">忘记密码？</Link>}</div><input id="account-password" name="password" type="password" autoComplete={page === 'login' ? 'current-password' : 'new-password'} required minLength={10} maxLength={128} aria-describedby={page !== 'login' ? 'password-hint' : undefined} placeholder={page !== 'login' ? '至少 10 个字符' : undefined} />{page !== 'login' && <p className="sr-only" id="password-hint">10 至 128 个字符，建议使用独立的长密码。</p>}</div>}
+                {page === 'register' && config.data?.registration_mode === 'invite' && <div className="account-field"><label htmlFor="invite-code">邀请码</label><input id="invite-code" name="invite_code" autoComplete="off" spellCheck={false} required maxLength={200} aria-describedby="invite-hint" /><p className="sr-only" id="invite-hint">目前开放邀请试用，请向邀请你的人获取。</p></div>}
                 <SubmitButton busy={busy}>{({ login: '登录工作台', register: '创建账号', 'forgot-password': '发送重置邮件', 'reset-password': '保存新密码', 'verify-email': '确认验证邮箱' })[page]}</SubmitButton>
               </fieldset>
             </form>}

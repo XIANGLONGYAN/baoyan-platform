@@ -1,3 +1,4 @@
+import { followStatus } from './followStatus';
 import { LinkBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -10,8 +11,10 @@ type FollowInput = components['schemas']['FollowInput'];
 type FollowList = components['schemas']['FollowList'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
-const key = ['unified-search-follows'];
+const key = ['information-follows', 'management'];
 const reasons: Record<string, string> = {
+  OFFICIAL_ACCESS_RESTRICTED: '微信限制了原文访问，已暂停检查。',
+  FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
   VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
   LOGIN_REQUIRED: '小红书采集账号需要登录。',
   UPSTREAM_RATE_LIMITED: '平台限制访问频率。',
@@ -22,7 +25,10 @@ const reasons: Record<string, string> = {
   XHS_COLLECTION_DISABLED: '小红书采集未启用。',
   FOLLOW_OWNER_INACTIVE: '账号已停用、未验证或不存在，关注已暂停。',
   FOLLOW_ACCOUNT_STATUS_UNAVAILABLE: '暂时无法核对账号状态，本周期未发布关注结果。',
-  FOLLOW_SOURCE_BUSY: '小红书采集正在处理其他任务，本次检查已顺延。',
+  FOLLOW_SOURCE_BUSY: '来源正在处理其他任务，本次检查已顺延。',
+  ZHIHU_NOT_CONFIGURED: '知乎搜索尚未配置，关注已暂停。',
+  ZHIHU_AUTH_REQUIRED: '知乎搜索凭据需要更新，关注已暂停。',
+  ZHIHU_FREE_QUOTA_UNAVAILABLE: '本次知乎免费额度不可用，将在下一周期重试。',
   FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查暂时失败，将在下一个周期重试。',
 };
 
@@ -30,13 +36,14 @@ function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
 
-export default function FollowPanel({ discovery, candidates }: { discovery: string; candidates: Candidate[] }) {
-  const [opened, setOpened] = useState(false);
+export default function FollowPanel({ discovery, candidates, initialOpen=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean }) {
+  const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
   const [candidate, setCandidate] = useState('');
+  const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
   const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
-  const changed = () => cache.invalidateQueries({ queryKey: key });
+  const changed = () => cache.invalidateQueries({ queryKey: ['information-follows'] });
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
     onSuccess: changed,
@@ -52,9 +59,9 @@ export default function FollowPanel({ discovery, candidates }: { discovery: stri
     onSuccess: changed,
   });
   const error = add.error || toggle.error || remove.error;
-  return <details className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
+  return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
     <summary>定时关注与近期来源</summary>
-    <p>创建后手动启用，首次检查后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    <p>按发布者 ID 添加的公众号首次核验成功后停止检查。校园名单和导师来源启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
@@ -80,25 +87,34 @@ export default function FollowPanel({ discovery, candidates }: { discovery: stri
           添加导师关注
         </button>
       </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>}
+      <div className="information-filters">
+        <label>知乎关注关键词
+          <input value={zhihuQuery} maxLength={96} placeholder="例如：天津大学 夏令营 面经"
+            onChange={event => setZhihuQuery(event.target.value)} />
+        </label>
+        <button type="button" className="button button--secondary" disabled={zhihuQuery.trim().length < 2 || add.isPending}
+          onClick={() => add.mutate({ platform: 'zhihu', query: zhihuQuery.trim() })}>添加知乎关注</button>
+      </div>
+      <p>可输最多六个以空格隔开的词。相关知乎线索会进入<Link to="/research/messages">关注与消息</Link>，可打开原链接核对。</p>
       {error && <p role="alert">{errorMessage(error)}</p>}
       {add.isSuccess && <p role="status">关注已保存，可在列表启用。</p>}
       {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
       {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : '小红书公开证据'} · {follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
-        {follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
+        <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {followStatus(follow).label}</p>
+        {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
         {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
         <div className="information-actions">
-          <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
-            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.enabled ? '暂停' : '启用'}</button>
+          {follow.updates_available && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
+            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{followStatus(follow).action}</button>}
           <button type="button" className="button button--secondary" disabled={remove.isPending || toggle.isPending}
             onClick={() => { if (window.confirm('移除此关注和已发现的历史链接？')) remove.mutate(follow.id); }}>移除</button>
         </div>
         {follow.evidence.length > 0 && <ul>{follow.evidence.map(item => <li key={item.url}>
           <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
           <LinkBookmark url={item.url} title={item.title} excerpt={item.excerpt ?? undefined}/>
-          <p>{item.excerpt}</p><small>发现于 {showDate(item.found)}</small>
+          <p>{item.excerpt}</p><small>{follow.platform === 'zhihu' && '索引摘要 · '}发现于 {showDate(item.found)}</small>
         </li>)}</ul>}
       </article>)}
     </>}

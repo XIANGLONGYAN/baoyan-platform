@@ -1,10 +1,13 @@
 """Public search through Zhihu's official API, with a free-quota precheck."""
 
 import asyncio
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 import json
 import os
+from pathlib import Path
 import re
+import sqlite3
 import time
 from typing import Literal
 from urllib.parse import urlsplit
@@ -21,6 +24,23 @@ _SOURCE_PATHS = {
     "answer": ("www.zhihu.com", re.compile(r"/question/[0-9]+/answer/[0-9]+/?")),
     "article": ("zhuanlan.zhihu.com", re.compile(r"/p/[0-9]+/?")),
 }
+
+
+def canonical_content_url(url: str) -> str | None:
+    """Stable public URL for a supported question, individual answer or column article."""
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return None
+    if parsed.scheme not in {"https", "http"}:
+        return None
+    host = parsed.netloc.lower()
+    if host == "zhihu.com":
+        host = "www.zhihu.com"
+    for expected, pattern in _SOURCE_PATHS.values():
+        if host == expected and pattern.fullmatch(parsed.path):
+            return f"https://{host}{parsed.path.rstrip('/')}"
+    return None
 
 
 class ZhihuSearchError(RuntimeError):
@@ -44,17 +64,49 @@ class ZhihuEvidence:
 class ZhihuSearch:
     """Reuse one instance per worker to serialize quota checks and searches."""
 
-    def __init__(self, access_secret: str, *, transport: httpx2.AsyncBaseTransport | None = None):
+    def __init__(self, access_secret: str, *, transport: httpx2.AsyncBaseTransport | None = None,
+                 quota_lock: Path | None = None):
         self._access_secret = access_secret.strip()
         if not self._access_secret or any(char.isspace() for char in self._access_secret):
             raise ValueError("invalid Zhihu configuration")
         self._transport = transport
         self._lock = asyncio.Lock()
+        self._quota_lock = quota_lock
 
     @classmethod
-    def from_environment(cls) -> "ZhihuSearch | None":
+    def from_environment(cls, *, quota_lock: Path | None = None) -> "ZhihuSearch | None":
         secret = os.getenv("ZHIHU_ACCESS_SECRET", "").strip()
-        return cls(secret) if secret else None
+        return cls(secret, quota_lock=quota_lock) if secret else None
+
+    @asynccontextmanager
+    async def _reserve_quota_check(self):
+        # A private SQLite write transaction coordinates cooperating web/worker processes.
+        # The lock database is independent of follows and does not contain a credential.
+        if self._quota_lock is None:
+            yield
+            return
+        try:
+            descriptor = os.open(self._quota_lock, os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
+            os.close(descriptor)
+            connection = sqlite3.connect(self._quota_lock, timeout=0, isolation_level=None)
+        except (OSError, sqlite3.Error) as error:
+            raise ZhihuSearchError("ZHIHU_QUOTA_LOCK_UNAVAILABLE") from error
+        try:
+            async with asyncio.timeout(5):
+                while True:
+                    try:
+                        connection.execute("BEGIN IMMEDIATE")
+                    except sqlite3.OperationalError as error:
+                        if error.sqlite_errorcode not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                            raise ZhihuSearchError("ZHIHU_QUOTA_LOCK_UNAVAILABLE") from error
+                        await asyncio.sleep(.10)
+                    else:
+                        break
+            yield
+        except TimeoutError as error:
+            raise ZhihuSearchError("ZHIHU_QUOTA_BUSY") from error
+        finally:
+            connection.close()
 
     async def search(self, query: str, *, count: int = 3) -> list[ZhihuEvidence]:
         query = query.strip()
@@ -63,7 +115,7 @@ class ZhihuSearch:
         if type(count) is not int or not 1 <= count <= 10:
             raise ValueError("Zhihu search count must be an integer from 1 to 10")
 
-        async with self._lock, httpx2.AsyncClient(
+        async with self._lock, self._reserve_quota_check(), httpx2.AsyncClient(
             timeout=10, trust_env=False, follow_redirects=False, transport=self._transport,
         ) as client:
             quotas = await self._get(client, _QUOTA_API, {"APIIDs": "zhihu_search"})

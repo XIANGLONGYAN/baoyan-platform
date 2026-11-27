@@ -303,3 +303,83 @@
     grid-template-columns: 1fr;
   }
 }
+
+.library-tools {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.library-tools label { width: min(100%, 320px); }
+.library-tools .button { gap: 8px; }
+.library-link-action { margin-inline-start: auto; }
+.library-action-dialog { width: min(440px, calc(100% - 32px)); }
+.library-action-dialog .dialog-content { padding: 24px; }
+.library-action-dialog form,
+.library-action-dialog .dialog-content > div:last-child > div {
+  display: grid;
+  gap: 16px;
+}
+.library-action-dialog .button { justify-self: end; }
+@media (max-width: 600px) {
+  .library-tools label { width: 100%; }
+  .library-link-action { margin-inline-start: 0; }
+}
+
+.library-view-tabs a {
+  padding: 8px 14px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.library-view-tabs a[aria-current="page"] {
+  border-color: var(--accent, #42654b);
+  font-weight: 650;
+}
+.experience-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  align-items: end;
+  gap: 12px;
+  margin-block: 16px;
+}
+
+.experience-feedback { display: flex; gap: 12px; margin-top: 12px; }
+.experience-feedback .text-link { background: transparent; border: 0; color: var(--ink); padding: 6px 0; cursor: pointer; }
+/* Folder browsing and saved material management. */
+.favorites-page { max-width: 1440px; margin-inline: auto; }
+.favorites-page .information-header h1 { display: flex; align-items: center; gap: 12px; }
+.favorites-content { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 24px 32px; align-items: start; }
+.favorites-content > section:first-child { grid-column: 1; grid-row: 1 / 5; background: #f6f8f5; border: 1px solid #e0e7df; padding: 16px; border-radius: 16px; }
+.favorites-page .library-tools { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.favorites-folders { display: grid; gap: 6px; margin-bottom: 12px; }
+.favorites-folders button { display: flex; gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 44px; border: 0; border-radius: 8px; padding: 10px 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.favorites-folders button span { overflow-wrap: anywhere; min-width: 0; }
+.favorites-folders svg { flex-shrink: 0; }
+.favorites-folders button:hover { background: #eaf0e8; }
+.favorites-folders button[aria-current='page'] { background: #deeadc; color: #2d573d; font-weight: 600; }
+.favorites-filters { grid-column: 2; display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid #e0e7df; }
+.favorites-filters label { flex: 1 1 130px; }
+.favorites-summary { grid-column: 2; border: 1px solid #e0e7df; border-radius: 12px; padding: 16px 20px; }
+.favorites-summary > summary { cursor: pointer; font-weight: 600; }
+.favorites-summary > section { margin-top: 20px; }
+.favorites-content > .information-layout { grid-column: 2; min-width: 0; }
+.favorites-content > [role='alert'] { grid-column: 2; }
+.favorites-page .information-list li { padding: 24px; border: 1px solid #e0e7df; border-radius: 14px; margin-bottom: 14px; background: #fff; }
+.favorites-page .information-list li.is-selected { border-color: #6d9275; background: #f5f9f3; }
+.favorites-page .information-list h2 { font-size: 19px; line-height: 1.6; margin: 12px 0; overflow-wrap: anywhere; }
+.favorites-page .information-detail { border-radius: 16px; }
+.favorites-close { margin-bottom: 16px; }
+.favorites-page .information-empty { border: 1px dashed #c9d7c8; border-radius: 16px; padding: 40px 24px; }
+@media (max-width: 760px) {
+  .favorites-content { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .favorites-content > section:first-child, .favorites-filters, .favorites-summary, .favorites-content > .information-layout, .favorites-content > [role='alert'] { grid-column: 1; grid-row: auto; }
+  .favorites-folders { display: flex; flex-wrap: wrap; }
+  .favorites-folders button { width: auto; max-width: 100%; }
+  .favorites-page .library-tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .favorites-folders { grid-column: 1 / -1; }
+  .favorites-page .library-tools > button { padding-inline: 10px; justify-content: center; }
+  .favorites-page .information-list li { padding: 20px 16px; }
+  .favorites-page .information-header { flex-wrap: wrap; gap: 12px; }
+}

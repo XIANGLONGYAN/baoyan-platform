@@ -67,8 +67,12 @@ LIBRARY_MOVE_BODY_BYTES = 96 * 1024
 LIBRARY_TEXT_BODY_BYTES = 576 * 1024
 LIBRARY_ITEM_BODY_PATH = compile_path("/web-api/information-library/items/{identifier:uuid}/body")[0]
 PROFILE_BODY_BYTES = 650_000
+PROFILE_PATHS = {"/web-api/profile-intake/confirm", "/web-api/profile-intake/draft", "/web-api/profile-intake/validate"}
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
-SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client"}
+SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
+PREFLIGHT_METHODS = ("GET", "POST", "PATCH")
+# Cross-origin PUT is allowed only on these routes (the structured resume save).
+PREFLIGHT_PUT_PATHS = (compile_path("/web-api/materials/resume/{identifier:uuid}")[0],)
 
 
 def _loopback(host: str) -> bool:
@@ -186,12 +190,14 @@ class BrowserBoundary:
         cors = {}
         body = b""
         if api:
+            # Every route that carries a whole student profile takes what the questionnaire may save, so a
+            # 个人资料 section save after a long questionnaire is not refused.
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
-            )) else MAX_BODY_BYTES
+            )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
-            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/applications/projects')):
+            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
                 body_limit = 256 * 1024
             elif scope['path'] == '/web-api/information-messages/imports/text' and request.method == 'POST':
                 # PR40 accepts 50k Unicode characters; allow their UTF-8 bytes
@@ -210,11 +216,12 @@ class BrowserBoundary:
                 cors = {"Access-Control-Allow-Origin": origins[0], "Access-Control-Allow-Credentials": "true", "Vary": "Origin"}
             if request.method == "OPTIONS":
                 requested_headers = {v.strip().lower() for v in request.headers.get("access-control-request-headers", "").split(",") if v.strip()}
-                if (not origin or request.headers.get("access-control-request-method") not in {"GET", "POST", "PATCH"}
+                methods = PREFLIGHT_METHODS + (("PUT",) if any(path.fullmatch(scope["path"]) for path in PREFLIGHT_PUT_PATHS) else ())
+                if (not origin or request.headers.get("access-control-request-method") not in methods
                     or "x-workspace-client" not in requested_headers or not requested_headers <= SAFE_HEADERS):
                     return await _error(403, "PREFLIGHT_REJECTED", "页面请求不受支持。")(scope, receive, send)
                 return await Response(status_code=204, headers={**cors, "Cache-Control": "no-store",
-                    "Access-Control-Allow-Methods": "GET, POST, PATCH",
+                    "Access-Control-Allow-Methods": ", ".join(methods),
                     "Access-Control-Allow-Headers": ", ".join(sorted(SAFE_HEADERS))})(scope, receive, send)
             if request.headers.getlist("x-workspace-client") != ["web"]:
                 return await _error(403, "BROWSER_HEADER_REQUIRED", "请使用工作台页面访问。")(scope, receive, send)
@@ -410,11 +417,19 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
-    app.include_router(create_library_router(library, store, notices, owner, materials, message_path))
+    from baoyan.modules.information_search.xhs_queue import read_queued_xhs_link, search_queued_xhs
+
+    async def queued_xhs_link(identity, url, *, disconnected):
+        return await read_queued_xhs_link(store, enqueue, identity, url, disconnected=disconnected)
+
+    app.include_router(create_library_router(
+        library, store, notices, owner, materials, message_path,
+        xhs_link_reader=queued_xhs_link if settings.collection_enabled else None,
+    ))
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
-    app.include_router(create_message_router(message_path, owner))
-    from baoyan.modules.information_search.xhs_queue import search_queued_xhs
+    follow_path = settings.data_dir / 'information-follows.sqlite3'
+    app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
 
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)
@@ -422,11 +437,11 @@ def create_web_app(
     app.include_router(create_information_search_router(
         message_path, discoveries, owner, xhs_search=queued_xhs,
         collection_enabled=settings.collection_enabled,
-        follow_path=settings.data_dir / 'information-follows.sqlite3', source_stores=(store, notices, library),
+        follow_path=follow_path, source_stores=(store, notices, library),
     ))
     app.include_router(create_checkin_router(CheckinStore(settings.data_dir / 'daily-checkin.sqlite3'), owner))
     app.include_router(create_profile_router(profiles, owner))
-    app.include_router(create_materials_router(materials, profiles, owner))
+    app.include_router(create_materials_router(materials, profiles, owner, applications))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
     app.include_router(create_reading_router(reading, materials, store, owner, reading_enqueue))
     app.include_router(create_notice_router(notices, profiles, applications, owner, notice_enqueue, accounts.current_user))
@@ -440,6 +455,7 @@ def create_web_app(
     mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
     app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
+                                     commit_guard=accounts.session_commit_guard,
                                      max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
 
