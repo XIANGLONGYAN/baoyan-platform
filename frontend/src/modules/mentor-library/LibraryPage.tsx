@@ -1,3 +1,4 @@
+import { SearchHistory } from '../../shared/SearchHistory';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -51,8 +52,8 @@ export default function LibraryPage() {
   return <div className="ml-page">{mentorId ? <Detail key={mentorId} id={mentorId} version={params.get('dataset_version') || ''} /> : <>
     <header><p className="ml-eyebrow">导师知识库</p><h1>从一个名字开始了解</h1><p>默认检索全部入库机构，不按国内／境外筛选。遇到同名，请结合学校和院系确认身份。</p></header>
     <form className="ml-card ml-form" onSubmit={event => { event.preventDefault(); setParams({ name: name.trim(), institution: institution.trim(), scope, page: '1' }); }}>
-      <label>导师姓名<input required minLength={2} maxLength={150} value={name} onChange={e => setName(e.target.value)} placeholder="请输入导师姓名" /></label>
-      <label>学校（选填，完整名称）<input maxLength={500} value={institution} onChange={e => setInstitution(e.target.value)} /></label>
+      <label>导师姓名<SearchHistory field="mentor-library.name" value={name} select={setName}><input required minLength={2} maxLength={150} value={name} onChange={e => setName(e.target.value)} placeholder="请输入导师姓名" /></SearchHistory></label>
+      <label>学校（选填，完整名称）<SearchHistory field="mentor-library.institution" value={institution} select={setInstitution}><input maxLength={500} value={institution} onChange={e => setInstitution(e.target.value)} /></SearchHistory></label>
       <label>检索范围<select value={scope} onChange={e => setScope(e.target.value)}><option value="domestic">已登记国内机构</option><option value="all">全部入库记录</option><option value="unknown">地域待核对</option><option value="foreign">已登记境外机构</option></select></label>
       <button className="button button--primary" type="submit">查找导师</button></form>
     {results.isFetching && <p role="status">正在查询…</p>}{results.isError && <p role="alert">{api.message(results.error)}</p>}

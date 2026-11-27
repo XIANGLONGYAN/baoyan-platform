@@ -1,3 +1,4 @@
+import { SearchHistory } from '../../shared/SearchHistory';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -106,7 +107,7 @@ export default function DiscoveryPage() {
   return <div className="discovery-page"><div className="welcome-heading"><div><h1>匹配比较</h1><p>模型根据确认画像联网检索导师，优先展示身份已与导师库匹配的候选。</p></div><Link className="button button--secondary" to="/mentor-intents">意向导师</Link></div>
     <div className="discovery-layout"><aside className="discovery-controls"><form className="discovery-form" onSubmit={event => { event.preventDefault(); start(); }}><h2>这次想找谁</h2>
       {profiles.isPending ? <p role="status">正在读取研究画像…</p> : profiles.isError ? <p role="alert">画像读取失败。<button type="button" className="text-link" onClick={() => profiles.refetch()}>重新读取</button></p> : !profiles.data.latest ? <p>先确认一版<Link to="/application-profile">研究画像</Link>，查找时会使用这版资料。</p> : <label>研究画像<select name="profile-revision" value={revision || profiles.data.latest.profile_revision} onChange={event => setRevision(Number(event.target.value))}>{profiles.data.revisions.map(item => <option value={item.profile_revision} key={item.profile_revision}>画像 v{item.profile_revision}</option>)}</select></label>}
-      <label>目标院校、学科或研究问题<textarea name="research-goal" autoComplete="off" rows={5} value={question} maxLength={2000} onChange={event => setQuestion(event.target.value)} placeholder="例如：寻找长三角高校研究数字劳动、平台治理的社会学导师…" /></label>
+      <label>目标院校、学科或研究问题<SearchHistory field="mentor-discovery.question" value={question} select={setQuestion}><textarea name="research-goal" autoComplete="off" rows={5} value={question} maxLength={2000} onChange={event => setQuestion(event.target.value)} placeholder="例如：寻找长三角高校研究数字劳动、平台治理的社会学导师…" /></SearchHistory></label>
       <p className="discovery-muted">可以留空，先按画像探索。这里只填写公开研究目标。</p>
       <details className="discovery-limits"><summary>单次查找范围</summary><label>最多搜索次数<select name="max-searches" value={maxSearches} onChange={e => setMaxSearches(Number(e.target.value))}>{[1, 2, 3, 4, 5, 6].map(n => <option key={n}>{n}</option>)}</select></label><label>最多读取网页<select name="max-pages" value={maxPages} onChange={e => setMaxPages(Number(e.target.value))}>{[2, 4, 6, 8, 10].map(n => <option key={n}>{n}</option>)}</select></label><p className="discovery-muted">范围越大通常耗时越长；一次查找不代表覆盖全部院校。</p></details>
       <button className="button button--primary" disabled={create.isPending || !profiles.data?.latest || !capabilities.data?.ready} type="submit"><Search size={16} aria-hidden="true" />{create.isPending ? '正在提交…' : '开始查找导师'}</button>
