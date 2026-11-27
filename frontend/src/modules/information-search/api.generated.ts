@@ -190,6 +190,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-article-follows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Follow Article */
+        post: operations["follow_article_web_api_information_search_wechat_article_follows_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-articles": {
         parameters: {
             query?: never;
@@ -364,6 +381,11 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ArticleInput */
+        ArticleInput: {
+            /** Url */
+            url: string;
+        };
         /** CachedSource */
         CachedSource: {
             /** Fetched At */
@@ -475,6 +497,10 @@ export interface components {
         };
         /** Follow */
         Follow: {
+            /** Baseline Only */
+            baseline_only: boolean;
+            /** Baseline Ready */
+            baseline_ready: boolean;
             /** Due */
             due: number | null;
             /** Enabled */
@@ -514,6 +540,8 @@ export interface components {
             candidate_index?: number | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Enable On Create */
+            enable_on_create?: boolean | null;
             /**
              * Platform
              * @enum {string}
@@ -1174,6 +1202,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FollowedAccount"][];
+                };
+            };
+        };
+    };
+    follow_article_web_api_information_search_wechat_article_follows_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArticleInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

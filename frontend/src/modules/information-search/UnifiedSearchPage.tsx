@@ -135,7 +135,7 @@ function WechatSourceInvitation({ source }: { source: Source }) {
   if (stage === 'skip') return null;
   return <div className="information-actions">
     <span>{invite.label}</span>
-    {!campus && <span>保存到我的来源，持续更新尚未开放</span>}
+    {!campus && <span>保存后可在来源关注中启用首次文章核验</span>}
     {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
       {campus ? '跟踪该院系公告' : '关注该来源'}</button> :
       <button type="button" className="button button--primary" disabled={mutation.isPending}
