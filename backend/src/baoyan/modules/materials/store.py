@@ -159,7 +159,7 @@ class MaterialStore:
     @staticmethod
     def _json(record):
         # Resume/PPT content is stored in separate per-revision tables, not in document JSON.
-        return record.model_dump_json(exclude=resume_store.EXCLUDED | {'ppt_content'})
+        return record.model_dump_json(exclude=resume_store.EXCLUDED | {'ppt_content', 'application_id'})
 
     def _insert(self, db, owner, record):
         db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
@@ -191,13 +191,13 @@ class MaterialStore:
 
     @staticmethod
     def _summaries(rows):
-        fields = set(DocumentSummary.model_fields) - {'template'}
-        return [DocumentSummary(**DocumentRead.model_validate_json(r['body']).model_dump(include=fields), template=r['template'])
+        fields = set(DocumentSummary.model_fields) - {'template', 'application_id'}
+        return [DocumentSummary(**DocumentRead.model_validate_json(r['body']).model_dump(include=fields), template=r['template'], application_id=r['application_id'])
                 for r in rows]
 
     def list(self, owner):
         with self.connection() as db:
-            rows = db.execute('SELECT d.body, COALESCE(r.template,p.template) AS template FROM documents d '
+            rows = db.execute('SELECT d.body, COALESCE(r.template,p.template) AS template, p.application_id FROM documents d '
                               'LEFT JOIN resume_contents r ON r.document_id=d.id AND r.revision=d.revision AND r.owner=d.owner '
                               'LEFT JOIN ppt_contents p ON p.document_id=d.id AND p.revision=d.revision AND p.owner=d.owner '
                               'WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
@@ -205,7 +205,7 @@ class MaterialStore:
 
     def versions(self, owner, identifier):
         with self.connection() as db:
-            rows = db.execute('SELECT v.body, COALESCE(r.template,p.template) AS template FROM versions v '
+            rows = db.execute('SELECT v.body, COALESCE(r.template,p.template) AS template, p.application_id FROM versions v '
                               'LEFT JOIN resume_contents r ON r.document_id=v.id AND r.revision=v.revision AND r.owner=v.owner '
                               'LEFT JOIN ppt_contents p ON p.document_id=v.id AND p.revision=v.revision AND p.owner=v.owner '
                               'WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',

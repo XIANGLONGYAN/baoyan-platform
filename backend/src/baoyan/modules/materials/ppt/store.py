@@ -1,7 +1,7 @@
 """Idempotent startup schema, revision snapshots and durable AI reservations."""
 from datetime import datetime, timedelta, timezone
 import json
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from .model import PptContent, to_text
 
@@ -19,21 +19,25 @@ def init_ppt(db):
         PRIMARY KEY(owner, request_id));
       CREATE INDEX IF NOT EXISTS ppt_requests_recent ON ppt_requests(owner, created_at);
     ''')
+    if 'application_id' not in {row[1] for row in db.execute('PRAGMA table_info(ppt_contents)')}:
+        db.execute('ALTER TABLE ppt_contents ADD COLUMN application_id TEXT')
 
 
 def attach(db, owner, record):
     if record.kind == 'presentation':
-        row = db.execute('SELECT template, content FROM ppt_contents WHERE owner=? AND document_id=? AND revision=?',
+        row = db.execute('SELECT template, content, application_id FROM ppt_contents WHERE owner=? AND document_id=? AND revision=?',
                          (owner, str(record.id), record.revision)).fetchone()
         record.ppt_content = PptContent.model_validate_json(row['content']) if row else None
         record.template = row['template'] if row else None
+        record.application_id = UUID(row['application_id']) if row and row['application_id'] else None
     return record
 
 
 def write_version(db, owner, record):
     if record.ppt_content is not None:
-        db.execute('INSERT INTO ppt_contents VALUES(?,?,?,?,?)',
-                   (str(record.id), owner, record.revision, record.template, record.ppt_content.model_dump_json()))
+        db.execute('INSERT INTO ppt_contents(document_id,owner,revision,template,content,application_id) VALUES(?,?,?,?,?,?)',
+                   (str(record.id), owner, record.revision, record.template, record.ppt_content.model_dump_json(),
+                    str(record.application_id) if record.application_id else None))
 
 
 def remove(db, owner, identifier):

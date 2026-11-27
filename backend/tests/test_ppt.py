@@ -74,7 +74,7 @@ def test_old_database_migration_and_revision_templates(tmp_path):
     assert store.read('alice', record.id).ppt_content == sample()
     with store.connection() as db:
         raw = json.loads(db.execute('SELECT body FROM documents WHERE id=?', (str(record.id),)).fetchone()[0])
-        assert 'ppt_content' not in raw and 'template' not in raw
+        assert 'ppt_content' not in raw and 'template' not in raw and 'application_id' not in raw
     assert store.read('bob', record.id) is None
     assert store.read('bob', record.id, 1) is None
 

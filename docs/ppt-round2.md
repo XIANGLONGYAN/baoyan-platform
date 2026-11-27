@@ -26,7 +26,7 @@
 
 `PptContent = {slides:[{id,layout,title,bullets,notes}]}`。1～24页，id唯一；layout 为 cover / bullets / section；title≤100字，每页≤8要点，每点≤240字，notes≤3000字，总内容≤36000字。容量不等于版面容量，排不下时返回错误，须精简或拆页。
 
-新增表 `ppt_contents(document_id, owner, revision, template, content)`、`ppt_requests(owner, request_id, fingerprint, operation, state, created_at, result, error)`；均在启动时幂等创建，旧库测试验证数据保留。既有文档列表、历史、读取、删除和导出接口继续通用。
+新增表 `ppt_contents(document_id, owner, revision, template, content, application_id)`、`ppt_requests(owner, request_id, fingerprint, operation, state, created_at, result, error)`；均在启动时幂等创建，旧库测试验证数据保留。既有文档列表、历史、读取、删除和导出接口继续通用。
 
 常见错误：PPT_UNSUPPORTED_FACT（422）、PPT_LAYOUT_OVERFLOW（422）、PPT_AI_IN_PROGRESS（409）、PPT_AI_BUSY（409）、PPT_AI_LIMIT_REACHED（429）、PPT_KIND_REQUIRED（422）、DOCUMENT_REVISION_CONFLICT（409），其他沿用模型 / 材料 / 认证错误。
 

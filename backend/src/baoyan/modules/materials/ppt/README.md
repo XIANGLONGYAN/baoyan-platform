@@ -2,7 +2,7 @@
 
 第二轮「我的资料」PPT 基础版，未发布。新建、生成、编辑、预览、保存和导出复用 `/materials` 页面；旧的文字版 presentation 不自动转换。
 
-- 数据：`PptContent.slides` 每页包含稳定 id、layout（cover / bullets / section）、title、bullets 和 notes。每个材料修订独立存 `ppt_contents`，包括模板；材料正文仍保存派生全文。`application_id` 是可选关联申请，保存在材料修订 JSON 和摘要中。
+- 数据：`PptContent.slides` 每页包含稳定 id、layout（cover / bullets / section）、title、bullets 和 notes。每个材料修订独立存 `ppt_contents`，包括模板；材料正文仍保存派生全文。`application_id` 是可选关联申请，保存在独立 PPT 修订表并由摘要返回。
 - 兼容：`MaterialStore.init()` 幂等建表；读取旧库不会改写旧材料。文档删除会清理所有结构化修订；文字编辑正文发生变化时，该新修订转为文字材料，历史结构化修订保留。
 - 模板：`ppt-classic` 经典学术、`ppt-modern` 现代简约，均为 960×540 pt。`scene()` 是两个导出的布局来源，PDF 使用 ReportLab，PNG 从同一 PDF 用 pypdfium2 渲染；PPTX 使用相同换行和坐标创建可编辑文本框，讲稿写入备注。客户端未安装字体时，Office 的字体替换可能改变显示；已验证文件结构、文字与备注，未进行真实 Office 视觉验收。
 - 生成：调用现有 `baoyan.model_api`，只用 `profile_facts` 作为学生事实来源；申请是写作场景，不是事实。复用简历 Facts 的数字、名称、获奖等级、方法意向和成果主张检查，正文与讲稿同时检查；不通过则不保存。AI 修改只能修改当前页，指令不作为补造事实的依据，结果须在前端采用后保存。
