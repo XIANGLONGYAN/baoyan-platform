@@ -92,7 +92,7 @@ test("sidebar entries retain merged sections and include the database library", 
   ]) {
     assert.equal(navigationPath(child), parent);
   }
-  assert.equal(currentFeature("/interview/video")?.title, "视频面试");
+  assert.equal(currentFeature("/interview/video")?.title, "模拟面试");
   assert.equal(currentFeature("/resume-review"), undefined);
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
   assert.equal(currentFeature("/mentor-library/matching")?.title, "匹配比较");

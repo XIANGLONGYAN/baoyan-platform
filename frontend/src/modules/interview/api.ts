@@ -40,3 +40,6 @@ export const startPrepared = (body: PreparedInput) => request<Session>('/intervi
 export const practiceLinks = (id: string) => request<Summary[]>(`/interview/sessions/${encodeURIComponent(id)}/practice-links`);
 
 export const bankVersion = (id: string, revision: number) => request<BankQuestion>(`/interview/questions/${encodeURIComponent(id)}/versions/${revision}`);
+
+export const videoFollowUp = (body: components['schemas']['FollowUpRequest'], signal: AbortSignal) => request<components['schemas']['VideoReceipt']>('/interview/video/follow-up', {method:'POST', body:JSON.stringify(body), signal});
+export const videoReceipt = (id:string, signal:AbortSignal) => request<components['schemas']['VideoReceipt']>('/interview/video/follow-up/'+encodeURIComponent(id), {signal});

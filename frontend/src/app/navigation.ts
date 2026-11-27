@@ -84,10 +84,17 @@ const featureGroups = [
     items: [
       {
         path: "/interview",
-        title: "文字面试",
-        description: "练习回答、应对追问，回看逐题反馈。",
+        title: "模拟面试",
+        description: "选择文字或视频，直接开始第一题。",
         icon: MessagesSquare,
-        help: "选定材料和练习方向，逐题回答。可以暂停或结束，结束后查看反馈与复盘。",
+        help: "选择面试内容、题数、老师和简历，再进入第一题。",
+      },
+      {
+        path: "/interview?view=preparation",
+        title: "题库与专项练习",
+        description: "整理题目，回看和专项练习。",
+        icon: BookOpen,
+        help: "管理个人题库，选择题目进入专项练习。",
       },
     ],
   },
@@ -112,14 +119,6 @@ const featureGroups = [
   },
 ];
 export const navigationItems = featureGroups.flatMap((group) => group.items);
-const videoFeature = {
-  path: "/interview/video",
-  title: "视频面试",
-  description: "视频模拟面试",
-  icon: Video,
-  help: "视频面试正在准备中，可以先进行文字面试。",
-};
-navigationItems.push(videoFeature);
 // Route metadata only; the shared sidebar and home remain owned by the coordinator.
 navigationItems.push({
   path: "/mentor-intents", title: "意向导师", description: "保存私人选择与研究依据。", icon: Compass,
@@ -152,6 +151,10 @@ export const featureSections = [
     { path: "/applications", title: "申请管理" },
     { path: "/calendar", title: "申请日历" },
   ],
+  [
+    { path: "/interview", title: "模拟面试" },
+    { path: "/interview", title: "题库与专项练习" },
+  ],
 ];
 export const navigationGroups = featureGroups.map((group) => ({
   ...group,
@@ -166,7 +169,6 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/calendar",
         ].includes(item.path),
     )
-    .concat(group.title === "面试准备" ? [videoFeature] : []),
 }));
 export function sectionFor(pathname: string) {
   return featureSections.find((section) =>
