@@ -25,7 +25,8 @@ async def check(browser,width):
         elif path.endswith('/saved-link'): value=None
         elif path.endswith('/links'):
             payload=r.request.post_data_json
-            value={**item,'id':'s2','title':payload['title'],'url':payload['url']}
+            value={**item,'id':'s2','title':payload['title'],'url':payload['url'],
+                   'snapshot':dict(text='完整的合成验收正文',warnings=[],text_truncated=False)}
         elif path.endswith('/move'): placement=r.request.post_data_json['folder_id']; value={}
         elif '/folder' in path and path.endswith('/notes'): value=[]
         elif path.endswith('/summaries'): value=[]

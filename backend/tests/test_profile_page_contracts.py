@@ -248,4 +248,12 @@ def test_mentor_payload_for_a_profile_page_only_user_with_contact_is_valid(web):
     payload = for_mentor(client, 2)
     assert payload["profile"]["student_profile"]["background"]["major"] == "计算机"
     assert mentor_intake(payload)["accepted"]
-    assert "138" not in json.dumps(payload) and "a@b.co" not in json.dumps(payload)
+    assert "contact" not in payload["profile"] and "questionnaire_contact" not in payload["profile"]
+    def leaves(value):
+        if isinstance(value, dict):
+            return [leaf for item in value.values() for leaf in leaves(item)]
+        if isinstance(value, list):
+            return [leaf for item in value for leaf in leaves(item)]
+        return [value]
+    # Compare complete values: a random submission UUID or timestamp may contain "138".
+    assert "138" not in leaves(payload) and "a@b.co" not in leaves(payload)

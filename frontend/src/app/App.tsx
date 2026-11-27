@@ -1,3 +1,4 @@
+import { useArticleReader } from '../modules/information-library/articleReader';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
@@ -45,6 +46,7 @@ const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
 
 function Workbench() {
   const auth = useAuth();
+  useArticleReader(auth.user?.id);
   const location = useLocation();
   const initialPath = useRef(location.pathname);
   const [menuOpen, setMenuOpen] = useState(false);

@@ -1,0 +1,106 @@
+{
+  "review_base": "1894b113ff44c048b1b1c8ed025473f1269f4d15",
+  "environment": "Local isolated Ubuntu WSL systemd; packaged v2.7.3, actual workbench and Huey worker; one loader-path override for local Chromium libraries.",
+  "collector_sha256": "8be6657a00c1b279fdc28dca8c3c12e7d4edb9ab1490fbe82e5ac6dbef5bf159",
+  "services": {
+    "yanluai-web": {
+      "MainPID": "959820",
+      "User": "yanluai",
+      "Group": "yanluai",
+      "PrivateTmp": "yes",
+      "ProtectHome": "yes",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "ActiveState": "active"
+    },
+    "yanluai-worker": {
+      "MainPID": "959823",
+      "User": "yanluai",
+      "Group": "yanluai",
+      "PrivateTmp": "yes",
+      "ProtectHome": "yes",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "ActiveState": "active"
+    },
+    "yanluai-xhs-sessions": {
+      "MainPID": "979450",
+      "User": "yanluai",
+      "Group": "yanluai",
+      "PrivateTmp": "yes",
+      "ProtectHome": "yes",
+      "ProtectSystem": "strict",
+      "NoNewPrivileges": "yes",
+      "ActiveState": "active"
+    }
+  },
+  "tested_file_sha256": {
+    "scripts/systemd/yanluai-web.service": "6d5ccfbf554ece351ec401df85ff4bed3d74f7fcf2582860d42591091d1f67b4",
+    "scripts/systemd/yanluai-worker.service": "04daa25e0973c19dd63174c3ecedb7da0104dd933088d10b969cdcbf563cd637",
+    "scripts/systemd/yanluai-xhs-sessions.service": "2436c56b84ce73b6f42751eba981d938cb9eda62733a6017c3195ffd6cbc8e38",
+    "scripts/deploy.py": "3736f99dd63b1d3a20ad37875ed829bdc1929732e10b82c963cfa788d7698c0e",
+    "backend/src/baoyan/web.py": "e7f4f2680eb149f8bea32e63908349573c2740a505054e735c8ab2bea1f4c7bc",
+    "backend/src/baoyan/accounts/__init__.py": "a32ed6abc4b05a086107fed79fa7f9dfee57b2504012ad84e0e8e24cf2b18e72",
+    "backend/src/baoyan/modules/xiaohongshu/store.py": "dfe2628baaa203611cf58be96e5ff9e5b21a78455f23f0e4c0ca300e7ecec38b",
+    "backend/src/baoyan/modules/xiaohongshu/api.py": "05e338a1a3417daad58174641f99ff3f70b5fc9a4b24cdf5180c2ddd2100b823",
+    "backend/src/baoyan/modules/xiaohongshu/session_service.py": "8c92521631688ab9a8ccf4ad2ecc0f0d3d1762f7f09a27c189089513bdcfe67f",
+    "backend/src/baoyan/modules/xiaohongshu/sessions.py": "35e62e1989b62c07debfda10ed4a984851a6b11ec96abb0b0263dac47d240aa2",
+    "backend/src/baoyan/modules/xiaohongshu/worker.py": "437e53769742527223bc7c0d3eb5c0ebfefa6fac615f476d7969659b838ede92"
+  },
+  "rollback_error": "RuntimeError: yanluai-worker has not loaded personal session routing",
+  "rollback_assertions": [
+    "optional routing file absent",
+    "web and worker active after failed first activation"
+  ],
+  "collector_service_restart": "Service PID before=959722 after=979450",
+  "tasks": [
+    {
+      "phase": "resumed",
+      "task": "c87d116ee0fb4ae8b98d783d5ecff1d7",
+      "status": "succeeded",
+      "error": null,
+      "sources": [
+        {
+          "note_id": "6b047bd7000000002303ff0c",
+          "body_chars": 184,
+          "body_sha256": "0335670fc8d3df190816090da2c99241b77d7d18d7f5dc1ebe195aad83cf4941",
+          "url": "https://www.xiaohongshu.com/explore/6b047bd7000000002303ff0c"
+        }
+      ],
+      "utc": "2026-11-24T06:02:00.265743+00:00",
+      "retry_count": 1
+    },
+    {
+      "phase": "second",
+      "task": "5dff7eeae7604272a4f5a20aef903395",
+      "status": "succeeded",
+      "error": null,
+      "sources": [
+        {
+          "note_id": "6b047bd7000000002303ff0c",
+          "body_chars": 184,
+          "body_sha256": "0335670fc8d3df190816090da2c99241b77d7d18d7f5dc1ebe195aad83cf4941",
+          "url": "https://www.xiaohongshu.com/explore/6b047bd7000000002303ff0c"
+        }
+      ],
+      "utc": "2026-11-24T06:02:22.482233+00:00",
+      "retry_count": 0
+    },
+    {
+      "phase": "after_restart",
+      "task": "9c969d65334149d6a13ecbc83911aa93",
+      "status": "succeeded",
+      "error": null,
+      "sources": [
+        {
+          "note_id": "6b047bd7000000002303ff0c",
+          "body_chars": 184,
+          "body_sha256": "0335670fc8d3df190816090da2c99241b77d7d18d7f5dc1ebe195aad83cf4941",
+          "url": "https://www.xiaohongshu.com/explore/6b047bd7000000002303ff0c"
+        }
+      ],
+      "utc": "2026-11-24T06:02:44.756347+00:00",
+      "retry_count": 0
+    }
+  ]
+}
