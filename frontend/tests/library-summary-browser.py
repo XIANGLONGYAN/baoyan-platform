@@ -1,6 +1,7 @@
 """After npm run build, run with the project's Python Playwright + Chromium."""
 
 import asyncio
+import json
 import os
 import re
 import sys
@@ -545,6 +546,167 @@ async def check_library_actions(browser, width):
     await context.close()
 
 
+async def check_account_switch(browser):
+    """User A selects favorites, then this tab learns the session is user B.
+
+    B must not see A's titles or selection counts, and an organize request
+    started by B must not carry A's ids. Drafts stay on baoyan.information-picks.<userId>.
+    """
+    context = await browser.new_context(viewport={"width": 1440, "height": 850})
+    users = {
+        "a": dict(id="account-a", email="a@example.test", display_name="甲同学", is_verified=True),
+        "b": dict(id="account-b", email="b@example.test", display_name="乙同学", is_verified=True),
+    }
+    current = {"who": "a"}
+    a_items = [
+        dict(id="11111111-1111-4111-8111-111111111111", title="甲同学未公开的收藏",
+             snapshot_sha256="a" * 64, active=True, tags=[], kind="official",
+             fetched_at="2026-11-23T10:00:00Z", excerpt="甲的摘录"),
+        dict(id="22222222-2222-4222-8222-222222222222", title="甲同学的第二份资料",
+             snapshot_sha256="b" * 64, active=True, tags=[], kind="wechat",
+             fetched_at="2026-11-23T10:00:00Z", excerpt="甲的另一摘录"),
+    ]
+    b_item = dict(id="33333333-3333-4333-8333-333333333333", title="乙同学的资料",
+                  snapshot_sha256="c" * 64, active=True, tags=[], kind="zhihu",
+                  fetched_at="2026-11-23T11:00:00Z", excerpt="乙的摘录")
+    a_ids = {row["id"] for row in a_items}
+    a_titles = [row["title"] for row in a_items]
+    organize = []
+
+    def catalog(owner):
+        rows = a_items if owner == users["a"]["id"] else [b_item]
+        return {"items": rows, "total": len(rows), "tags": []}
+
+    async def route_request(route):
+        path = urlsplit(route.request.url).path
+        method = route.request.method
+        if path == "/web-api/auth/me":
+            value = users[current["who"]]
+        elif path == BASE + "/items":
+            owner = route.request.headers.get("x-workspace-user") or users[current["who"]]["id"]
+            value = catalog(owner)
+        elif path == BASE + "/summaries" and method == "POST":
+            body = route.request.post_data_json
+            organize.append({
+                "user": route.request.headers.get("x-workspace-user"),
+                "body": body,
+            })
+            chosen = body["items"][0]["id"] if body.get("items") else b_item["id"]
+            source = b_item if chosen == b_item["id"] else a_items[0]
+            value = dict(
+                id="44444444-4444-4444-8444-444444444444",
+                status="succeeded",
+                title=body.get("title") or "资料整理",
+                question=body.get("question") or "",
+                model_requests=1,
+                total_tokens=0,
+                created_at="2026-11-23T12:00:00Z",
+                source_ids=[source["id"]],
+                sources=[dict(title=source["title"], text="固定正文", url="https://example.edu.cn/a",
+                              fetched_at=source["fetched_at"])],
+                result={"paragraphs": []},
+            )
+        elif path in (BASE + "/summaries", BASE + "/folders", "/web-api/xhs/tasks"):
+            value = []
+        elif path == BASE + "/capabilities":
+            value = {"model_configured": True}
+        elif path.startswith("/web-api/"):
+            value = {}
+        elif path == "/research/library":
+            return await route.fulfill(path=DIST / "index.html")
+        elif path.startswith("/assets/"):
+            return await route.fulfill(path=DIST / "assets" / Path(path).name)
+        else:
+            return await route.fulfill(status=404)
+        await route.fulfill(json=value)
+
+    async def stored_picks(page):
+        return await page.evaluate("""() => {
+          const rows = {};
+          for (let index = 0; index < sessionStorage.length; index++) {
+            const key = sessionStorage.key(index);
+            if (key && key.startsWith('baoyan.information-picks')) rows[key] = sessionStorage.getItem(key);
+          }
+          return rows;
+        }""")
+
+    def leaked(blob):
+        return [secret for secret in (*a_ids, *a_titles) if secret in blob]
+
+    try:
+        await context.route("**/*", route_request)
+        page = await context.new_page()
+        await page.goto(PAGE + "?scope=library")
+        await expect(page.locator(".account-chip")).to_have_attribute("aria-label", "账号：甲同学")
+        rows = page.locator(".information-list li")
+        await expect(rows).to_have_count(2)
+        await rows.nth(0).get_by_role("checkbox", name="选择资料").check()
+        await rows.nth(1).get_by_role("checkbox", name="选择资料").check()
+        summary = page.locator("details.favorites-summary > summary")
+        await expect(summary).to_contain_text("已选 2 条")
+        await expect(page.locator(".information-summary").get_by_role("status").first).to_contain_text(
+            "已选2份：甲同学未公开的收藏、甲同学的第二份资料"
+        )
+        await expect(page.get_by_role("button", name="移动 2 条")).to_be_visible()
+        await page.wait_for_function(
+            """(id) => {
+              const raw = sessionStorage.getItem('baoyan.information-picks.account-a') || '';
+              return raw.includes(id) && sessionStorage.getItem('baoyan.information-picks') === null;
+            }""",
+            arg=a_items[1]["id"],
+        )
+        drafts = await stored_picks(page)
+        assert set(drafts) == {"baoyan.information-picks.account-a"}
+        saved = json.loads(drafts["baoyan.information-picks.account-a"])
+        assert [row["id"] for row in saved] == [row["id"] for row in a_items]
+        assert b_item["id"] not in drafts["baoyan.information-picks.account-a"]
+
+        current["who"] = "b"
+        async with page.expect_response(lambda response: urlsplit(response.url).path == "/web-api/auth/me") as switched:
+            await page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        assert (await (await switched.value).json())["id"] == users["b"]["id"]
+        await expect(page.locator(".account-chip")).to_have_attribute("aria-label", "账号：乙同学")
+        await expect(page.get_by_role("link", name="乙同学的资料", exact=True)).to_be_visible()
+        for title in a_titles:
+            await expect(page.get_by_text(title)).to_have_count(0)
+        await expect(summary).to_have_text("整理与笔记")
+        await expect(page.get_by_role("button", name=re.compile(r"移动 \d+ 条"))).to_have_count(0)
+        panel = await page.locator("details.favorites-summary").text_content()
+        assert panel is not None and "已选0份" in panel
+        assert "已选 2 条" not in panel and "已选2份" not in panel
+        assert leaked(panel) == []
+        drafts = await stored_picks(page)
+        assert leaked(json.dumps(drafts, ensure_ascii=False)) == []
+        assert "baoyan.information-picks" not in drafts
+        assert organize == []
+
+        await page.locator(".information-list li").get_by_role("checkbox", name="选择资料").check()
+        await expect(summary).to_contain_text("已选 1 条")
+        await expect(page.locator(".information-summary").get_by_role("status").first).to_contain_text(
+            "已选1份：乙同学的资料"
+        )
+        for title in a_titles:
+            await expect(page.get_by_text(title)).to_have_count(0)
+        async with page.expect_request(
+            lambda request: request.method == "POST" and urlsplit(request.url).path == BASE + "/summaries"
+        ) as captured:
+            await page.get_by_role("button", name="确认所选正文并生成整理").click()
+        request = await captured.value
+        body = request.post_data_json
+        assert request.headers.get("x-workspace-user") == users["b"]["id"]
+        assert [item["id"] for item in body["items"]] == [b_item["id"]]
+        assert leaked(json.dumps(body, ensure_ascii=False)) == []
+        assert len(organize) == 1
+        assert organize[0]["body"]["items"] == body["items"]
+        drafts = await stored_picks(page)
+        assert set(drafts) == {"baoyan.information-picks.account-b"}
+        own = json.loads(drafts["baoyan.information-picks.account-b"])
+        assert [row["id"] for row in own] == [b_item["id"]]
+        assert leaked(json.dumps(drafts, ensure_ascii=False)) == []
+    finally:
+        await context.close()
+
+
 async def main():
     async with async_playwright() as pw:
         executable = os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE")
@@ -560,6 +722,8 @@ async def main():
             print("Library summary outside the recent list reaches failure at 375px.")
             await check_filters(browser)
             print("Private library source filters and unfiled link capture send compatible requests at 375px.")
+            await check_account_switch(browser)
+            print("Switching accounts hides the previous selection and keeps its ids out of the next organize request.")
             for width in (1440, 375):
                 await check_library_actions(browser, width)
                 await check_search_bookmarks(browser, width)
