@@ -615,12 +615,17 @@ def install(archive, revision):
                 shutil.rmtree(stage)
         # Venv shebangs contain absolute paths: build only after the final rename.
         uv = ROOT / 'tools/uv'
-        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python')}
+        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python'), 'UV_LINK_MODE': 'copy'}
         venv = release / 'backend/.venv'
         os.umask(0o022)
         run([uv, 'venv', '--python', '3.12', venv], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--require-hashes', '-r', release / 'artifacts/requirements.txt'], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--no-deps', release / manifest['wheel']], env=env)
+        # A cache entry can carry restrictive modes from a previous operator install. Keep each
+        # release independent and verify it as the actual service user before changing current.
+        run(['chmod', '-R', 'u=rwX,go=rX', venv])
+        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
+             'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
