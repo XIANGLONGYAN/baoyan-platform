@@ -249,9 +249,18 @@ def model_content(content: str) -> str:
     return content
 
 
+def local_contact(text: str) -> dict:
+    """Phone and email read from the uploaded resume itself; the model never sees them."""
+    text = re.sub(r"(?m)^材料名称：.*$", "", text)  # file names are not contact details
+    email = re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text)
+    phone = re.search(r"(?<!\d)(?:\+?86[ -]*)?1[3-9](?:[ -]*\d){9}(?!\d)", text)
+    return {"phone": phone.group(0).strip()[:40] if phone else "", "email": email.group(0)[:120] if email else ""}
+
+
 async def execute(store: ProfileStore, owner: str, operation: str, request: AssistWrite) -> dict:
     settings = DeepSeekSettings.from_env()
     content, context = _input(operation, request.payload)
+    source = content
     from .privacy import redact_text, private_values
     latest = store.status(owner).latest
     content = redact_text(content, private_values(latest) if latest else ())
@@ -277,6 +286,8 @@ async def execute(store: ProfileStore, owner: str, operation: str, request: Assi
     try:
         result, usage = await call_model(settings, operation, model_content(content))
         output = {**_output(operation, result, context), "model_usage": usage}
+        if operation == "parse-resume":
+            output["facts"].update(local_contact(source))
     except AssistanceError as error:
         store.finish_assist(owner, str(request.request_id), succeeded=False, result={"code": error.code, "message": error.message, "status": error.status})
         raise

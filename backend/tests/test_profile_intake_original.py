@@ -231,7 +231,9 @@ def test_resume_contact_and_identity_values_never_reach_model(web, model):
     facts.update(phone="模型编造的电话", email="invented@example.org")
     response = post_assist(client, "parse-resume", {"files": [{"filename": "lin@example.org.txt", "text": "合成大学\n" + "\n".join(private)}]})
     assert response.status_code == 200, response.text
-    assert response.json()["facts"]["phone"] == response.json()["facts"]["email"] == ""
+    # Invented model values are discarded; phone and email are read locally from the resume text.
+    assert response.json()["facts"]["phone"] == "+86 138-1234-5678"
+    assert response.json()["facts"]["email"] == "lin@example.org"
     # Synthetic model sees the exact server-bound content, without any of these values.
     content = calls[-1][1]
     assert "合成大学" in content and not any(value in content for value in private)
