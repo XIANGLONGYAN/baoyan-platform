@@ -47,6 +47,8 @@ class Store:
                 source_key TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL,
                 excerpt TEXT NOT NULL, found INTEGER NOT NULL,
                 PRIMARY KEY(follow_id, source_key))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS source_invitations(owner TEXT NOT NULL,id TEXT NOT NULL,
+                body TEXT NOT NULL,PRIMARY KEY(owner,id))""")
             db.execute("""CREATE TABLE IF NOT EXISTS zhihu_inbox_reads (
                 owner TEXT NOT NULL, source_key TEXT NOT NULL, PRIMARY KEY(owner, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")

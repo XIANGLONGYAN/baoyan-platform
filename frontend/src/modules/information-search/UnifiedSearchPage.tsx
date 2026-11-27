@@ -100,6 +100,28 @@ function QQSourceBookmark({ url }: { url: string }) {
   return match ? <MessageBookmark id={match[1]} /> : null;
 }
 
+function SourceInvitation({ source }: { source: Source }) {
+  const invite = source.invitation;
+  const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
+  const mutation = useMutation({
+    mutationFn: () => request('/information-search/source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
+    onSuccess: () => setStage('done'),
+  });
+  if (!invite?.id) return source.platform === 'official' ? <p>跟踪来源待核</p> : null;
+  if (stage === 'done' || invite.subscribed) return <Link to="/notices#following-title">已关注 · 查看公告跟踪</Link>;
+  if (stage === 'skip') return null;
+  return <div className="information-actions">
+    <span>{invite.label}</span>
+    {invite.source_url ? <a href={invite.source_url} target="_blank" rel="noreferrer">跟踪此官网栏目</a> : <span>按该单位官网检索公告</span>}
+    {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
+      跟踪该院系公告</button> :
+      <button type="button" className="button button--primary" disabled={mutation.isPending}
+        onClick={()=>mutation.mutate()}>确认加入公告跟踪</button>}
+    <button type="button" className="text-link" disabled={mutation.isPending} onClick={()=>setStage('skip')}>跳过</button>
+    {mutation.isError && <p role="alert">{errorMessage(mutation.error)}</p>}
+  </div>;
+}
+
 function WechatSourceInvitation({ source }: { source: Source }) {
   const invite = source.wechat_invitation;
   const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
@@ -135,7 +157,8 @@ function SourceCard({ source, savedId }: { source: Source; savedId?: string | nu
       : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
-    <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />
+    {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
+    {source.platform === 'official' && <SourceInvitation key={source.invitation?.id ?? source.url} source={source} />}
   </div>;
 }
 

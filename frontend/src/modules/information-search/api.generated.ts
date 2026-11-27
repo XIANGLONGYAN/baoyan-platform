@@ -105,6 +105,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/source-invitations/{identifier}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_source_invitations__identifier__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/topic-plan": {
         parameters: {
             query?: never;
@@ -547,6 +564,41 @@ export interface components {
             /** Sources */
             sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
         };
+        /** Invitation */
+        Invitation: {
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "notice";
+            /** Label */
+            label: string;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+            /**
+             * Subscribed
+             * @default false
+             */
+            subscribed: boolean;
+        };
         /** Mentor */
         Mentor: {
             /** Department */
@@ -607,6 +659,7 @@ export interface components {
              * @default
              */
             excerpt: string;
+            invitation?: components["schemas"]["Invitation"] | null;
             /**
              * Platform
              * @enum {string}
@@ -967,6 +1020,35 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SearchResponse"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_web_api_information_search_source_invitations__identifier__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

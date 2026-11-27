@@ -77,7 +77,18 @@ class WechatInvitation(BaseModel):
     subscribed: bool = False
 
 
+class Invitation(BaseModel):
+    kind: Literal['notice']
+    label: str
+    school: str = ''
+    department: str = ''
+    id: str = ''
+    subscribed: bool = False
+    source_url: str = ''
+
+
 class Source(BaseModel):
+    invitation: Invitation | None = None
     wechat_invitation: WechatInvitation | None = None
     platform: Platform
     title: str
@@ -387,7 +398,8 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
             source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable else '',
                             read_status=record['read_status'], publisher=record.get('publisher') or '',
                             bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
-                            retrieval_method=record.get('retrieval_method'), wechat_invitation=record.get('wechat_invitation') if readable else None)
+                            retrieval_method=record.get('retrieval_method'), invitation=record.get('invitation') if readable else None,
+                            wechat_invitation=record.get('wechat_invitation') if readable else None)
             (evidence if readable else candidates).append(source)
         evidence_by_platform.append(evidence)
         candidates_by_platform.append(candidates)
@@ -419,6 +431,9 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
     router.include_router(create_follow_router(follow_store, discoveries, owner_dependency))
 
+    from .invites import Invitations as OfficialInvitations
+    official_invitations = OfficialInvitations(follow_store, source_stores[1] if source_stores else None)
+    router.include_router(official_invitations.router(owner_dependency))
     from .wechat_invites import Invitations
     invitations = Invitations(follow_store, source_stores[1] if source_stores else None)
     router.include_router(invitations.router(owner_dependency))
@@ -491,6 +506,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
             official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
+        official_invitations.prepare(owner, [s for block in blocks for s in block.sources])
         invitations.prepare(owner, [s for block in blocks for s in block.sources])
         return SearchResponse(blocks=blocks)
 
@@ -511,6 +527,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I) or has_official_link(question))
         plan = topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit,
                           include_source=discovery_filter(owner) if payload.exclude_saved else None)
+        official_invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
         invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
         return plan
 
