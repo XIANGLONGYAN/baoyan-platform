@@ -239,7 +239,8 @@ async def model_bullets(config, items, evidence):
 
 async def model_extract(config, source):
     from ...profile_intake.privacy import redact_text
-    return await json_completion(config, EXTRACT_GUIDE, {'resume_text': redact_text(source)}, Extracted, max_tokens=6500)
+    from ..ppt.service import sanitize
+    return await json_completion(config, EXTRACT_GUIDE, {'resume_text': sanitize(redact_text(source))}, Extracted, max_tokens=6500)
 
 
 def checked(bullets, facts, evidence):
@@ -296,6 +297,9 @@ async def from_profile(profile, template):
     records = profile.resume_records or []
     education_records = [r for r in records if r.category == 'education']
     primary = next((r for r in education_records if r.source_section == 'background'), next(iter(education_records),None))
+    if primary and sections[0]['entries']:
+        sections[0]['entries'][0]['start'] = (profile.basic.undergraduate_start if profile.basic else '') or primary.start_month
+        sections[0]['entries'][0]['end'] = (profile.basic.undergraduate_end if profile.basic else '') or primary.end_month
     for record in education_records:
         if primary and record.id == primary.id:
             continue
@@ -305,7 +309,7 @@ async def from_profile(profile, template):
         sections[0]['entries'].append(row)
     for section in sections:
         for row in section['entries']:
-            match = next((r for r in records if r.category in ('competition','honor','publication') and r.name in row['title']),None)
+            match = next((r for r in records if r.category in ('competition','honor','publication') and (r.name == row['title'] or row['title'].startswith('《' + r.name + '》') or row['title'].startswith(r.name + '（'))),None)
             if match:
                 row['start'],row['end'] = match.start_month,match.end_month
     try:
@@ -324,8 +328,9 @@ async def extract(source):
     config = ModelConfig.from_env()
     result, usage, model = await model_extract(config, source)
     # Contact values are recovered locally; the model receives only redacted source text.
-    from ..ppt.service import PRIVATE
-    for match in PRIVATE.finditer(source):
+    from ..ppt.service import PRIVATE, PHONE_RUN
+    result.basics.phone = result.basics.email = ''
+    for match in [*PRIVATE.finditer(source), *(m for m in PHONE_RUN.finditer(source) if m[0].startswith('+'))]:
         value = match[0]
         if '@' in value:
             result.basics.email = value[:120]
@@ -335,6 +340,9 @@ async def extract(source):
         basics=result.basics.model_dump(),
         sections=[dict(id=new_id(), kind=s.kind, title=s.title or SECTION_TITLES[s.kind],
                        entries=[dict(id=new_id(), **e.model_dump()) for e in s.entries]) for s in result.sections]))
+    # A plain name must also occur in the local source; contact values are never model guesses.
+    if content.basics.name and content.basics.name not in clean_line(source):
+        raise ModelError('MODEL_INVALID_RESULT')
     # Copying is the whole job: any number the file does not contain was made up.
     if not numbers_in(strings(content)) <= numbers(source):
         raise ModelError('MODEL_INVALID_RESULT')

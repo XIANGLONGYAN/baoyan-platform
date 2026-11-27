@@ -130,6 +130,12 @@ class Api:
         self.calls.append((path, body))
         if path == '/notices/following/check':
             return 200, []
+        if path == '/materials/submission/links':
+            assert body['application_id'] == APPLICATION
+            self.project['data']['checklist'] = [{**i,'done':True,'material_id':body['document_id'],'material_revision':body['revision']} if i['id']==body['item_id'] else i for i in self.project['data']['checklist']]
+            self.project['material_refs'] = [{'item_id':body['item_id'],'material_id':body['document_id'],'revision':body['revision'],'title':'简历'}]
+            self.project['revision'] += 1
+            return 200,self.project
         if path == '/materials/resume/render':
             pages = 2 if sum(len(s['entries']) for s in body['content']['sections']) > ENTRIES else 1
             page = min(body['page'], pages)
@@ -240,7 +246,7 @@ def verify(browser, width):
     # The old 简历修改 address lands on 申请材料, which opens with the template library.
     page.goto(SITE + '/resume-review')
     expect(page).to_have_url(SITE + '/materials')
-    expect(main.get_by_role('heading', name='简历模板')).to_be_visible()
+    expect(main.get_by_role('heading', name='模板库')).to_be_visible()
     cards = main.locator('a.resume-template')
     expect(cards).to_have_count(2)
     for name in ('经典学术', '现代简约'):
@@ -428,12 +434,12 @@ def verify(browser, width):
     page.goto(SITE + f'/materials?view=new&application={APPLICATION}&item={ITEM_STATEMENT}')
     sub = main.locator('h1 .sub')
     expect(sub).to_have_text('用于 【示例】复旦大学 新闻学院 夏令营 · 个人陈述')
-    expect(main.get_by_label('材料类型')).to_have_value('statement')
+    expect(main.get_by_label('想写什么？')).to_have_value('个人陈述')
     expect(main.get_by_role('button', name='生成草稿')).to_be_enabled()
     settled(page, 'application-statement', width)
     page.goto(SITE + f'/materials?view=new&application={APPLICATION}&item={ITEM_RESUME}')
     expect(sub).to_have_text('用于 【示例】复旦大学 新闻学院 夏令营 · 个人简历')
-    expect(main.get_by_label('材料类型')).to_have_value('resume')
+    expect(main.get_by_role('radio',name='从履历生成')).to_be_checked()
     expect(main.get_by_role('heading', name='新建简历')).to_be_visible()
     settled(page, 'application-resume', width)
     main.get_by_role('radio', name='从空白开始').check()

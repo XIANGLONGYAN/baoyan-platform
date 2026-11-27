@@ -12,7 +12,7 @@
 - Kind 新增 custom、application_form（F 可直接复用）。DocumentRead / DocumentSummary 的 application_id 通过 document_applications 关联表补充；不向旧 documents/versions JSON 加新字段。
 - ProjectData 新增 material_requirements:string（默认空，≤12000字），保存学校要求原文。旧 JSON 无字段仍可读。
 - POST /submission/links：{request_id,application_id,document_id,item_id?:UUID|null,revision:int}→ProjectRead。校验所有 owner；若有 item，则固定文档 revision 并 done=true，写回 ApplicationStore，两个页面共享同一 ChecklistItem。
-- POST /submission/documents/{id}/copies：{request_id,application_id,source_revision,title}→DocumentRead。复制正文/简历/PPT结构，关联目标申请。F 如有独立表单内容表，需将表单结构复制逻辑接到此服务（现有 packages.copy_document），并将原格式导出接入下述 source_bytes。
+- POST /submission/documents/{id}/copies：{request_id,application_id,source_revision,title}→DocumentRead。复制正文/简历/PPT结构，关联目标申请。已按 F 合约预留 form 元数据复制和 forms.service.export 原格式适配；F 尚未合入此树，前端 FormWorkspace 两处分发需由负责人合并时保留，原格式填表联调不在 D 的独立验收中。
 
 ## 提交文件
 - POST /submission/applications/{id}/requirements：{request_id,expected_revision,text}→ProjectRead。模型只提取原文明示的名称，保留原清单与关联；同名不重复，新增项目用稳定 UUID；原文保存 material_requirements。
@@ -29,5 +29,7 @@
 - POST /smart/{resume_document_id}/structure：{request_id,expected_revision}→DocumentRead。复用 extract 后保存结构化简历；旧历史保留。
 
 ## 请求与错误
-submission_requests 持久 owner+request_id 回执，操作/内容不符409；完成重放，失败不重复付费调用。AI 每账号同时1个/全局20个有效pending/每日100次；失败也计数。所有测试用桩，不调用真实模型。
+submission_requests 持久 owner+request_id 回执，操作/内容不符409；完成重放，失败不重复付费调用。AI 每账号同时1个/全局20个有效pending/每日100次；失败也计数，手动创建、关联、复制和程序导出不占模型额度；旧回执启动补 is_ai 列并保留历史。所有测试用桩，不调用真实模型。
 错误沿用 MODEL_*、MATERIAL_REQUEST_CONFLICT；新增 SMART_UNSUPPORTED_FACT、SUBMISSION_INVALID_PLAN、SUBMISSION_SIZE_LIMIT、SUBMISSION_EMPTY、SUBMISSION_FILE_REQUIRES_ZIP、SUBMISSION_IN_PROGRESS、SUBMISSION_PLAN_NOT_FOUND、SUBMISSION_EXPORT_NOT_FOUND、CHECKLIST_ITEM_NOT_FOUND 等。服务端不会把电话/邮箱/身份证值发送给模型。
+
+英文校验：英文常用正文不按逐词名称检查；数字、机构、奖项等级及成果/职责断言仍检查。未提供英文原名的专有名称保留原名，不猜译。三份自动参考附件各最多取9000字供写作，原文件本体不截断。

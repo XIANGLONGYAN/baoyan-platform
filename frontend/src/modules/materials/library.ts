@@ -36,3 +36,21 @@ export function diagnoseText(text: string) {
   });
   return { characters, englishWords, paragraphs, issues };
 }
+
+/** The four services, shared by the hub's 制作 links and direct application links. */
+export function serviceForItem(title: string): 'resume' | 'presentation' | 'application_form' | 'smart' {
+  if (/简历|\bCV\b|résumé|resume/i.test(title)) return 'resume';
+  if (/PPT|答辩|演示|presentation/i.test(title)) return 'presentation';
+  if (/报名表|申请表|application\s*form/i.test(title)) return 'application_form';
+  return 'smart';
+}
+
+
+/** Python edit ranges count Unicode code points, so emoji must occupy one position here too. */
+export function composeTextEdits(base: string, changes: { id: string; start: number; end: number; after: string }[], decisions: Record<string, boolean>) {
+  let value = Array.from(base);
+  for (const change of [...changes].sort((a,b) => b.start-a.start)) {
+    if (decisions[change.id]) value.splice(change.start, change.end-change.start, ...Array.from(change.after));
+  }
+  return value.join('');
+}

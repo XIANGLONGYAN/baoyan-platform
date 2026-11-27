@@ -6,7 +6,7 @@ export type MaterialSummary = components['schemas']['DocumentSummary'];
 export type SourceFile = components['schemas']['FileRead'];
 export type Kind = components['schemas']['DocumentWrite']['kind'];
 export type GenerateInput = components['schemas']['GenerateWrite'];
-export const kinds: Record<Kind, string> = { resume: '学术简历', statement: '个人陈述', introduction: '自我介绍', research_plan: '研究计划', outreach: '套磁邮件', recommender_brief: '推荐人事实提纲', presentation: '介绍与答辩提纲' };
+export const kinds: Record<Kind, string> = { resume: '学术简历', statement: '个人陈述', introduction: '自我介绍', research_plan: '研究计划', outreach: '套磁邮件', recommender_brief: '推荐人事实提纲', presentation: '介绍与答辩提纲', custom: '智能材料', application_form: '申请表' };
 export const capabilities = () => request<components['schemas']['Capabilities']>('/materials/capabilities');
 export const files = () => request<SourceFile[]>('/materials/files');
 export const materials = () => request<MaterialSummary[]>('/materials/documents');
@@ -44,6 +44,14 @@ export async function download(path: string, name: string) {
 export function materialError(error: unknown) {
   if (error instanceof ApiError) {
     const messages: Record<string, string> = {
+      SMART_UNSUPPORTED_FACT: '生成内容含资料里没有的事实，请补充履历或手动编辑。',
+      SUBMISSION_SIZE_LIMIT: '压缩后仍超过学校的大小限制，请调整选取内容后重新生成。',
+      SUBMISSION_FILE_REQUIRES_ZIP: '所选文件无法合并为 PDF，请使用 ZIP 导出。',
+      SUBMISSION_INVALID_PLAN: '提交计划含不可用的材料，没有制作文件，请重新生成。',
+      SUBMISSION_IN_PROGRESS: '本次处理仍在进行，请稍后重试。',
+      SUBMISSION_EMPTY: '还没有可导出的材料。',
+      SUBMISSION_BUILD_FAILED: '提交文件制作失败，请调整选取内容后重试。',
+      APPLICATION_REVISION_CONFLICT: '申请已在其他页面更新，请刷新后重试。',
       MODEL_NOT_CONFIGURED: '智能生成尚未配置。你可以先上传文件或手动新建材料。',
       MODEL_UNAVAILABLE: '模型暂时无法完成生成，可以先手动编辑或稍后重试。',
       MODEL_QUOTA: '模型额度或请求频率受限，请联系管理员检查。',

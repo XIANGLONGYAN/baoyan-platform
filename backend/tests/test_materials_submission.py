@@ -270,6 +270,7 @@ def test_resume_from_records_keeps_second_education_dates_and_award(web):
     assert response.status_code==200,response.text
     profile=response.json()
     for record in [dict(id=str(uuid4()),category='education',name='第二段教育',organization='合成第二大学',start_month='2024-09',end_month='2025-06',description=['传播学']),
+                   dict(id=str(uuid4()),category='honor',name='合成奖',level='三等奖',start_month='2024-10'),
                    dict(id=str(uuid4()),category='honor',name='合成奖学金',level='二等奖',start_month='2025-10')]:
         response=client.put('/web-api/profile-intake/records/'+record['id'],headers=HEADERS,json={'request_id':str(uuid4()),'expected_revision':profile['profile_revision'],'record':record})
         assert response.status_code==200,response.text;profile=response.json()
@@ -280,3 +281,59 @@ def test_resume_from_records_keeps_second_education_dates_and_award(web):
     assert (education[1]['start'],education[1]['end'])==('2024-09','2025-06')
     awards=next(s for s in response.json()['content']['sections'] if s['kind']=='awards')['entries']
     assert any(e['title']=='合成奖学金' and e['start']=='2025-10' for e in awards)
+
+
+def test_text_extraction_sends_no_contact_values_and_recovers_them_locally(web,monkeypatch):
+    client,*_=web
+    from baoyan.modules.materials.resume import service as resume
+    from baoyan.modules.materials.resume.schemas import Extracted
+    calls=[]
+    async def completion(config,instructions,context,model,**kwargs):
+        calls.append(context)
+        return Extracted(basics={'name':'合成同学','phone':'13999999999','email':'made-up@example.net'}),{},'fixture'
+    monkeypatch.setenv('MODEL_API_KEY','synthetic');monkeypatch.setattr(resume,'json_completion',completion)
+    doc=document(client,kind='resume',body='合成同学\n13800000000\nme@example.com')
+    response=post(client,'/smart/'+doc['id']+'/structure',{'expected_revision':1})
+    assert response.status_code==200,response.text
+    assert '13800000000' not in str(calls) and 'me@example.com' not in str(calls)
+    assert response.json()['content']['basics']['phone']=='13800000000'
+    assert response.json()['content']['basics']['email']=='me@example.com'
+
+
+def test_english_smart_prose_accepts_grammar_but_rejects_new_names_figures_and_awards(web,monkeypatch):
+    client,*_=web
+    confirmed=client.post('/web-api/profile-intake/confirm',headers=HEADERS,json=submission()).json()
+    calls=[]
+    async def completion(config,instructions,context,model,**kwargs):
+        calls.append(context)
+        from baoyan.modules.materials.schemas import Generated
+        return Generated(title='Personal Statement',body='I hope to continue my research and study communication.',evidence_ids=[context['evidence'][0]['id']],missing_information=[]),{},'fixture'
+    monkeypatch.setenv('MODEL_API_KEY','synthetic');monkeypatch.setattr(smart,'json_completion',completion)
+    response=post(client,'/smart',{'kind':'statement','prompt':'Personal statement','language':'en'})
+    assert response.status_code==200,response.text
+    assert response.json()['language']=='en'
+    from baoyan.modules.profile_intake.context import Evidence
+    facts=[Evidence(id='local',source='履历',text='本人整理文献。',confirmed=True,role='self_report')]
+    for unsupported in ['I studied at Harvard University.','I studied at harvard university.','I completed 99 projects.',
+                        'I won a national scholarship.','I published a paper.','I led a team.','I mastered Python.']:
+        assert smart.grounded_problem(unsupported,facts,language='en'),unsupported
+    assert smart.grounded_problem('I hope to continue my research.',facts,language='en') is None
+
+
+def test_local_receipts_do_not_spend_model_budget_and_old_receipts_migrate(tmp_path):
+    import hashlib
+    from baoyan.modules.materials.submission import store as receipts
+    from baoyan.modules.profile_intake.store import canonical
+    root=tmp_path/'old-receipts';root.mkdir();store=MaterialStore(root)
+    key=str(uuid4());payload={'notice':'旧通知'}
+    digest=hashlib.sha256(canonical(['requirements',payload]).encode()).hexdigest()
+    with sqlite3.connect(store.path) as db:
+        db.execute('CREATE TABLE submission_requests(owner TEXT,request_id TEXT,operation TEXT,fingerprint TEXT,state TEXT,created_at TEXT,result TEXT,error TEXT,PRIMARY KEY(owner,request_id))')
+        db.execute('INSERT INTO submission_requests VALUES(?,?,?,?,?,?,?,?)',('old',key,'requirements',digest,'completed','2026-01-01','{"items":["旧清单"]}',None))
+    store.init();store.init()
+    assert receipts.reserve(store,'old',key,'requirements',payload)=={'items':['旧清单']}
+    for _ in range(100):
+        request_id=uuid4()
+        assert receipts.reserve(store,'owner',request_id,'link',{},ai=False) is None
+        receipts.finish(store,'owner',request_id,RequirementsResult(items=['手动操作']))
+    assert receipts.reserve(store,'owner',uuid4(),'plan',{},ai=True) is None
