@@ -217,6 +217,7 @@ def verify_reading(browser, width, scan_png):
 
 
 DISCOVERY, OUT_JOB, OUT_OLD, DRAFT, PROJECT = 'disc-1', 'e0000000-0000-4000-8000-000000000002', 'e0000000-0000-4000-8000-000000000001', 'doc-1', 'proj-1'
+INTENT = 'a0000000-0000-4000-8000-000000000001'
 SCHOOL = '【示例】复旦大学'
 CANDIDATES = [{'name': '【示例】王老师', 'school': SCHOOL, 'department': '新闻学院', 'email': None},
               {'name': '【示例】李老师', 'school': SCHOOL, 'department': '新闻学院', 'email': 'li@example.edu.cn'}]
@@ -242,7 +243,7 @@ def outreach_job(jid, candidate, created, **over):
             'papers': [], 'profile_facts': [{'id': 'F1', 'source': '研究画像', 'text': '【示例】负责校级舆情分析项目的数据清洗', 'confirmed': True}],
             'sources': [], 'gaps': [], 'warnings': [], 'usage': {}, 'error': None, 'cancel_requested': False, 'can_resume': False,
             'created_at': created, 'updated_at': created, 'profile_hash': 'h',
-            'request': {'discovery_id': DISCOVERY, 'candidate_index': candidate, 'profile_revision': 2, 'paper_urls': [],
+            'request': {'intent_id': INTENT, 'discovery_id': None, 'candidate_index': None, 'profile_revision': None, 'paper_urls': [],
                         'max_searches': 2, 'max_pages': 4, 'request_id': 'd0000000-0000-4000-8000-000000000000'}, **over}
 
 
@@ -263,18 +264,16 @@ def verify_outreach(browser, width):
     def routes(method, path, query, body):
         if path == '/mentor-outreach/capabilities':
             return {'ready': True, 'note': ''}
-        if path == '/mentor-discovery/jobs':
-            return [{'id': DISCOVERY, 'status': 'succeeded', 'created_at': EARLIER, 'request': {'question': '【示例】计算传播方向', 'profile_revision': 2},
-                     'result': {'candidates': CANDIDATES}}]
-        if path == f'/mentor-discovery/jobs/{DISCOVERY}':
-            return routes('GET', '/mentor-discovery/jobs', {}, None)[0]
+        if path == '/mentor-intents':
+            return {'items': [{'id': INTENT, 'target': CANDIDATES[1], 'preferences': {'archived': False}}], 'total': 1, 'active': 1, 'archived': 0}
         if path == '/profile-intake':
             return {'draft': None, 'latest': {'profile_revision': 2}, 'revisions': [{'profile_revision': 1}, {'profile_revision': 2}]}
         if path == '/mentor-outreach/jobs' and method == 'GET':
             return [history(j) for j in sorted(jobs.values(), key=lambda j: j['created_at'], reverse=True)]
         if path == '/mentor-outreach/jobs' and method == 'POST':
             posts.append(('create', body))
-            jobs[OUT_JOB] = outreach_job(OUT_JOB, body['candidate_index'], NOW)
+            assert body['intent_id'] == INTENT
+            jobs[OUT_JOB] = outreach_job(OUT_JOB, 1, NOW)
             return jobs[OUT_JOB]
         if path == '/materials/files':
             return []
@@ -314,18 +313,19 @@ def verify_outreach(browser, width):
     expect(page).to_have_url(f'{SITE}/mentor-outreach')
     expect(page.locator('.outreach-history .row-list li')).to_have_count(1)
 
-    # Mentor discovery hand-off pre-fills the setup form.
-    page.goto(f'{SITE}/mentor-outreach?discovery={DISCOVERY}&candidate=1')
-    expect(page.locator('select[name=source-discovery]')).to_have_value(DISCOVERY)
-    expect(page.locator('select[name=target-candidate]')).to_have_value('1')
-    # No profile-version picker: the request below carries the latest confirmed profile (2).
+    # Saved-favorite hand-off selects the target without sending a student profile.
+    page.goto(f'{SITE}/mentor-outreach?intent={INTENT}')
+    picker = page.get_by_role('combobox', name='意向导师', exact=True)
+    expect(picker).to_have_value('【示例】李老师 · 【示例】复旦大学 · 新闻学院')
+    picker.fill('李老师')
+    page.get_by_role('option', name='【示例】李老师 · 【示例】复旦大学 · 新闻学院', exact=True).click()
     expect(page.locator('select[name=outreach-profile]')).to_have_count(0)
     shot(page, width, 'outreach-setup')
     page.get_by_role('button', name='查找论文并准备依据').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach?job={OUT_JOB}')
     (kind, body), = posts
     assert kind == 'create' and {k: v for k, v in body.items() if k != 'request_id'} == {
-        'discovery_id': DISCOVERY, 'candidate_index': 1, 'profile_revision': 2, 'paper_urls': [], 'max_searches': 2, 'max_pages': 4}, body
+        'intent_id': INTENT, 'paper_urls': [], 'max_searches': 2, 'max_pages': 4}, body
     expect(page.get_by_role('heading', name='【示例】李老师')).to_be_visible()
     expect(status).to_contain_text('排队中')
 
@@ -358,6 +358,7 @@ def verify_outreach(browser, width):
 
     # Draft generation needs a paper with author evidence and both confirmations, including the content level.
     generate = page.get_by_role('button', name='生成联系草稿')
+    expect(page.get_by_label('使用个人资料生成草稿', exact=True)).not_to_be_checked()
     page.get_by_label('【示例】社交媒体中的健康谣言传播').check()
     page.get_by_label('已核对导师姓名、院校和公开身份').check()
     expect(generate).to_be_disabled()
@@ -369,9 +370,17 @@ def verify_outreach(browser, width):
     kind, body = posts[-1]
     assert kind == 'draft' and {k: v for k, v in body.items() if k != 'request_id'} == {
         'paper_ids': ['P1'], 'requirements': '【示例】重点介绍舆情分析项目中本人负责的数据清洗。', 'language': 'zh', 'attachment_ids': [],
-        'target_confirmed': True, 'paper_author_confirmed': True}, body
+        'target_confirmed': True, 'paper_author_confirmed': True, 'use_profile': False}, body
     expect(page.locator('select[name=saved-outreach]')).to_have_value(DRAFT)
     expect(page.get_by_role('link', name='在材料库编辑')).to_have_attribute('href', f'/materials?document={DRAFT}')
+    # Opting into personal facts is explicit and uses the latest confirmed revision.
+    page.get_by_label('使用个人资料生成草稿', exact=True).check()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(f'/mentor-outreach/jobs/{OUT_JOB}/drafts')):
+        generate.click()
+    kind, with_profile = posts[-1]
+    assert kind == 'draft' and with_profile['use_profile'] is True and with_profile['profile_revision'] == 2
+    assert {k: v for k, v in with_profile.items() if k not in ('request_id', 'use_profile', 'profile_revision')} == {
+        k: v for k, v in body.items() if k not in ('request_id', 'use_profile', 'profile_revision')}
 
     # 记入申请项目 against an existing project of the same school.
     page.locator('select[name=outreach-project]').select_option(PROJECT)
