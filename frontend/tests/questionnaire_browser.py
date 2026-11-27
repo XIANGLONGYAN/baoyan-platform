@@ -95,11 +95,16 @@ def journey(browser, client, origin, width):
         assert answers['questionnaire']['data']['background']['major'] == '计算机科学'
         frame.locator('#question').evaluate('(node) => node.scrollTop = node.scrollHeight')
         fit(page, frame, width)
+        frame.evaluate("() => { d('interests').ai = {messages: [{role: 'user', text: '【示例】希望研究平台治理'}], model_usage: {requested_model: 'internal-model-hide'}, source: sourceSignature()}; }")
         section(frame, '核对与保存', width)
         expect(frame.get_by_role('heading', name='待补充项')).to_be_visible()
         expect(frame.locator('#question').locator(':scope > *')).to_have_count(3)
         for text in ('下载填写结果', '复制结果', '生成个人简历', '润色简历', '简历联系信息', '其他导出格式', 'JSON', '提示词', '使用反馈', '模型详情', '能力准备', '生成申请建议', '下载与备份'):
             expect(frame.get_by_text(text, exact=False)).to_have_count(0)
+        expect(frame.locator('#question')).not_to_contain_text('internal-model-hide')
+        frame.get_by_text('查看或修改原始回答', exact=True).click()
+        expect(frame.get_by_text('【示例】希望研究平台治理', exact=False)).to_be_visible()
+        frame.get_by_text('查看或修改原始回答', exact=True).click()
         fit(page, frame, width, actions=False)
         page.screenshot(path=PROOF / f'final-{width}.png')
         frame.get_by_role('button', name='保存到个人资料', exact=True).click()

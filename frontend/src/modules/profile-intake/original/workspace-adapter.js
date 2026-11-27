@@ -105,13 +105,20 @@ submitCollection=async function(){
   catch(error){state.collection_error=error.message||'保存失败，请重试。';}
   finally{collectionBusy=false;render();}
 };
+Object.assign(labels,{direction_conversation:'方向对话',messages:'对话',role:'发言者',pending_user_answer:'待发送回答',pending_ai_summary:'待确认摘要',confirmed_direction_summary:'已确认方向摘要'});
+function workspaceAnswer(value){
+  const metadata=new Set(['model_usage','semantics','source','source_signature','framework_version','generated_at','model_requests','search_requests','endpoint','requested_model','returned_model','checked_at','token_usage','context_changed','summary_status']);
+  if(Array.isArray(value))return value.map(workspaceAnswer);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([key])=>!metadata.has(key)).map(([key,child])=>[key,key==='role'&&child==='user'?'我':key==='role'&&child==='assistant'?'智能助手':workspaceAnswer(child)]));
+  return value;
+}
 review=function(root){
   const p=payload(),gaps=el('section',root,undefined,'questionnaire-gaps');
   el('h2',gaps,'待补充项');
   if(!p.completion.needs_review.length)el('p',gaps,'暂无');
   for(const item of p.completion.needs_review)btn(gaps,item.question,()=>{page=questions.findIndex(([key])=>key===item.field);render();},'link');
   extra(root,'查看或修改原始回答',answers=>p.answers.forEach((answer,index)=>{
-    const row=el('div',answers,undefined,'summary');el('strong',row,answer.question);el('pre',row,readable(answer.answer));
+    const row=el('div',answers,undefined,'summary');el('strong',row,answer.question);el('pre',row,readable(workspaceAnswer(answer.answer)));
     btn(row,'修改',()=>{page=index;render();},'link');
   }));
   btn(root,collectionBusy?'正在保存…':'保存到个人资料',()=>submitCollection(),'primary').disabled=collectionBusy;
