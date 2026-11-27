@@ -116,6 +116,7 @@ class DocumentRead(Input):
     created_at: str
     updated_at: str
     reviewed: bool
+    application_id: UUID | None = None
     profile_revision: int | None = None
     profile_hash: str | None = None
     requirements: str = ''
@@ -144,6 +145,7 @@ class DocumentSummary(Input):
     revision: int
     updated_at: str
     reviewed: bool
+    application_id: UUID | None = None
     profile_revision: int | None = None
     # Template of a structured resume revision; None for text documents.
     template: TemplateId | PptTemplateId | None = None

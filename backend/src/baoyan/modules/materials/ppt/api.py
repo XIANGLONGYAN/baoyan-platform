@@ -93,7 +93,7 @@ def add_routes(router, store, profiles, applications, owner_dependency):
             validate_layout(content, payload.template)
             return store.commit(owner, payload.request_id, fingerprint('ppt-create', payload),
                                 DocumentWrite(kind='presentation', title=payload.title, body=to_text(content)),
-                                metadata={'ppt_content': content, 'template': payload.template})
+                                metadata={'ppt_content': content, 'template': payload.template, 'application_id': payload.application_id})
         except (ValueError, GenerationState) as error:
             raise api_error(error) from None
 

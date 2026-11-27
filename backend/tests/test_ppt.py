@@ -37,6 +37,10 @@ def save_body(record, **fields):
 
 def test_validation_and_overflow(web):
     client, *_ = web
+    normalized = Slide(title='研究\n实践', bullets=['文献\t梳理\n与讨论'], notes='第一段\n第二段')
+    assert normalized.title == '研究 实践' and normalized.bullets == ['文献 梳理 与讨论']
+    assert normalized.notes == '第一段\n第二段'
+    assert service.sanitize('2023-2027；+1 (212) 555-0199；123456789012345678；me@example.com') == '2023-2027；[已隐去]；[已隐去]；[已隐去]'
     content = sample().model_dump()
     for bad in ({'slides': []}, {'slides': content['slides'] * 2},
                 {'slides': [{**content['slides'][0], 'title': '字' * 101}]},
@@ -228,3 +232,26 @@ def test_rate_limits_are_durable_and_owner_scoped(tmp_path, monkeypatch):
     with pytest.raises(GenerationState) as error:
         ppt_store.reserve(store, 'charlie', uuid4(), 'generate', 'c')
     assert error.value.code == 'PPT_AI_BUSY'
+
+
+def test_optional_application_is_saved_and_owned(web, monkeypatch):
+    client, _, _, _, account_dir, _ = web
+    response = client.post('/web-api/applications/projects', headers=HEADERS, json=dict(request_id=str(uuid4()),
+                           data=dict(school='合成目标大学', department='', program='面试', checklist=[])))
+    assert response.status_code == 201, response.text
+    application = response.json()['id']
+    record = create(client, application_id=application)
+    assert record['application_id'] == application
+    assert client.get(BASE + '/documents', headers=HEADERS).json()[0]['application_id'] == application
+    saved = client.put(BASE + f"/ppt/{record['id']}", headers=HEADERS, json=save_body(record)).json()
+    assert saved['application_id'] == application
+    profile(client)
+    model_stub(monkeypatch)
+    generated = client.post(BASE + '/ppt/from-profile', headers=HEADERS, json=dict(request_id=str(uuid4()),
+                            application_id=application, purpose='其他', duration=5))
+    assert generated.status_code == 201 and generated.json()['application_id'] == application, generated.text
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, account_dir, 'ppt-application-other@example.com')
+    for route in ('/ppt', '/ppt/from-profile'):
+        response = client.post(BASE + route, headers=HEADERS, json=dict(request_id=str(uuid4()), application_id=application))
+        assert response.status_code == 404, response.text

@@ -85,3 +85,5 @@
 - 接口`resume/assist.py`：`POST /resume/revise`（用户要求，可限定一节）与`POST /resume/review`（可选申请项目作目标，仅作背景，不作事实来源）。模型返回整份修改稿；服务端按稳定id拆成修改项（基本信息、分节顺序、分节、条目、条目顺序），逐项检查新增文字：数字、书名号/引号名称、院校机构、奖项级别、拉丁字母词、成果与职责断言、方法意向升格，凡在当前简历、最新个人资料和用户要求中找不到的，该项退回原文并列入`dropped`。不保存任何内容；用户逐项或整体采用/撤销，采用的内容随保存写入新版本。前端`resume/changes.ts`与服务端`compose`规则一致，两侧均有测试。
 - `request_id`持久去重（`resume_assists`表，启动时幂等建表）；每人同时1个、全站20个进行中，每人每日100次；模型错误沿用`MODEL_*`代码。检查只覆盖上述明确特征，同一份资料中已有的数字被挪到别处、同义改写的语义偏差仍需本人核对。
 - 测试：`backend/tests/test_resume_assist.py`（离线桩模型）、`frontend/tests/resume-changes.test.ts`、`frontend/tests/materials_editor_browser.py`（构建产物+模拟接口，1440/390）。未做真实模型验收。
+
+2026-11-27 第二轮增加[结构化 PPT 基础服务](ppt/README.md)，包含两套 16:9 模板、按修订保存、从个人资料生成、逐页编辑和 AI 修改、PDF/PNG 预览与带讲稿备注的 PPTX 导出；[接入合约](../../../../../docs/ppt-round2.md)供材料页面后续整合。当前为本地实现与离线验证，未发布。

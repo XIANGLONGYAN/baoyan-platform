@@ -101,6 +101,7 @@ def generated(store, owner, payload, content, profile, evidence, model, usage):
     record = DocumentRead(id=uuid4(), kind='presentation', title=payload.title, body=to_text(content),
                           revision=1, created_at=now(), updated_at=now(), reviewed=False,
                           template=payload.template, ppt_content=content,
+                          application_id=payload.application_id,
                           profile_revision=profile.profile_revision, profile_hash=profile.profile_hash,
                           evidence=evidence, model=model, usage=usage, generation_version='ppt.profile.v1')
     with store.connection() as db:

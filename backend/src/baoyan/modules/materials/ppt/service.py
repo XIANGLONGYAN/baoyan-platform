@@ -16,6 +16,7 @@ PRIVATE = re.compile(r'[A-Za-z0-9.!#$%&\'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z
                      r'|(?<!\d)(?:0\d{2,3}[- ]?)\d{7,8}(?!\d)')
 SENSITIVE_KEY = re.compile(r'phone|email|mobile|identity|id_?number|id_?card|身份证|电话|手机|邮箱', re.I)
 PLACEHOLDER = '[已隐去]'
+PHONE_RUN = re.compile(r'(?<![\w])\+?\d[\d() -]{7,28}\d(?![\w])')
 
 
 def private_values(profile):
@@ -39,7 +40,8 @@ def sanitize(value, secrets=()):
     if isinstance(value, str):
         for secret in sorted(secrets, key=len, reverse=True):
             value = value.replace(secret, PLACEHOLDER)
-        return PRIVATE.sub(PLACEHOLDER, value)
+        value = PRIVATE.sub(PLACEHOLDER, value)
+        return PHONE_RUN.sub(lambda match: PLACEHOLDER if len(re.sub(r'\D', '', match[0])) >= 10 else match[0], value)
     if isinstance(value, dict):
         return {key: sanitize(child, secrets) for key, child in value.items() if not SENSITIVE_KEY.search(key)}
     if isinstance(value, list):
@@ -59,7 +61,7 @@ def context_limit(payload):
 
 def check(slide, facts):
     text = '\n'.join([slide.title, *slide.bullets, slide.notes])
-    if PLACEHOLDER in text or PRIVATE.search(text) or facts.problem(text):
+    if PLACEHOLDER in text or sanitize(text) != text or facts.problem(text):
         raise ModelError('PPT_UNSUPPORTED_FACT', 422)
 
 

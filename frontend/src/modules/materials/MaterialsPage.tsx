@@ -16,6 +16,8 @@ import { NewResume } from './resume/NewResume';
 import { ResumeEditor } from './resume/ResumeEditor';
 import { isTemplate, templateNames } from './resume/model';
 import { TemplateCards } from './resume/TemplateCards';
+import { PptWorkspace } from './ppt/PptWorkspace';
+import { isTemplate as isPptTemplate, names as pptTemplateNames } from './ppt/api';
 import './materials.css';
 import './resume/resume.css';
 
@@ -216,6 +218,9 @@ export default function MaterialsPage() {
   </>;
   const upload = <label className="button button--secondary material-upload"><Upload size={16} aria-hidden="true" />{uploader.isPending ? '上传中…' : '上传文件'}<input type="file" aria-label="上传原文件" accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp,.gif" disabled={uploader.isPending} onChange={event => { const file = event.target.files?.[0]; if (file) { if (file.size > 5 * 1024 * 1024) setError('文件超过5MB，请压缩后上传。'); else uploader.mutate(file); } event.currentTarget.value = ''; }} /></label>;
 
+  if ((selected && current.data?.kind === 'presentation' && current.data.ppt_content) || (!selected && composing && (kind === 'presentation' || kindParam === 'presentation' || isPptTemplate(templateParam))))
+    return <PptWorkspace record={selected ? current.data : undefined} listHref={listHref} />;
+
   if (selected && current.data?.content) return <ResumeEditor key={current.data.id} record={current.data} listHref={listHref} banner={messages}
     applicationId={applicationId} notify={message => { setError(''); setNotice(message); }} fail={fail} clear={clearMessages} onDeleted={() => setSelected(null)} />;
 
@@ -311,7 +316,7 @@ export default function MaterialsPage() {
         <label><span className="sr-only">本人核对状态</span><select value={reviewFilter} onChange={event => updateParam('review', event.target.value)}><option value="all">全部状态</option><option value="reviewed">本人已核对</option><option value="pending">待本人核对</option></select></label>
         {filtering && <>{documents.data && <span className="material-hint" role="status">{filteredDocuments.length} / {documents.data.length} 份</span>}<button className="text-button" type="button" onClick={() => setParams(before => { const next = new URLSearchParams(before); ['name', 'kind', 'review'].forEach(key => next.delete(key)); return next; }, { replace: true })}>清除筛选</button></>}
       </div>
-      {documents.isPending ? <p role="status">读取材料中…</p> : documents.isError ? <p role="alert">材料列表暂不可用。<button type="button" className="text-button" onClick={() => documents.refetch()}>重试</button></p> : !documents.data?.length ? <p className="material-empty">还没有材料。</p> : !filteredDocuments.length ? <p className="material-empty">没有符合条件的材料。</p> : <ul className="row-list material-documents">{filteredDocuments.map(record => <li key={record.id}><Link to={href({ document: record.id, view: null })} onClick={clearMessages}><FileText className="material-row-icon" size={18} aria-hidden="true" /><span className="material-row-text"><strong>{record.title}</strong><small>{api.kinds[record.kind]}{record.template ? ` · ${templateNames[record.template]}` : ''}</small></span><span className="status-badge" data-status={record.reviewed ? 'succeeded' : undefined}>{record.reviewed ? '已核对' : '待核对'}</span><time>{formatDate(record.updated_at)}</time></Link></li>)}</ul>}
+      {documents.isPending ? <p role="status">读取材料中…</p> : documents.isError ? <p role="alert">材料列表暂不可用。<button type="button" className="text-button" onClick={() => documents.refetch()}>重试</button></p> : !documents.data?.length ? <p className="material-empty">还没有材料。</p> : !filteredDocuments.length ? <p className="material-empty">没有符合条件的材料。</p> : <ul className="row-list material-documents">{filteredDocuments.map(record => <li key={record.id}><Link to={href({ document: record.id, view: null })} onClick={clearMessages}><FileText className="material-row-icon" size={18} aria-hidden="true" /><span className="material-row-text"><strong>{record.title}</strong><small>{api.kinds[record.kind]}{record.template ? ` · ${(isPptTemplate(record.template) ? pptTemplateNames[record.template] : templateNames[record.template])}` : ''}</small></span><span className="status-badge" data-status={record.reviewed ? 'succeeded' : undefined}>{record.reviewed ? '已核对' : '待核对'}</span><time>{formatDate(record.updated_at)}</time></Link></li>)}</ul>}
     </section>
     <section className="page-section" aria-labelledby="files-title">
       <div className="page-section-head"><h2 id="files-title">原文件</h2></div>
