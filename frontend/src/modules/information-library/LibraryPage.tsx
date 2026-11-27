@@ -4,9 +4,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpRight, Bookmark } from 'lucide-react';
 import { request } from '../../shared/http';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { useAuth } from '../accounts/AuthProvider';
 import { FolderTools, CompleteBody, sourceNames } from './Organization';
 import SummaryPanel from './SummaryPanel';
-import { afterBodyCompletion, type Picked } from './selection';
+import {
+  afterBodyCompletion,
+  loadAccountPicks,
+  picksForAccount,
+  saveAccountPicks,
+  type Picked,
+} from './selection';
 import * as api from './api';
 import './library.css';
 
@@ -198,38 +205,41 @@ export default function LibraryPage() {
   </section>;
 }
 
+function readStoredPicks(userId: string | null): Picked[] {
+  try {
+    return loadAccountPicks(sessionStorage, userId);
+  } catch {
+    return [];
+  }
+}
+
 function SavedLibrary() {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
   const [action, setAction] = useState<"folder" | "link" | null>(null);
   const [params, setParams] = useSearchParams();
-  const [picked, setPicked] = useState<Picked[]>(() => {
+  const [accountId, setAccountId] = useState<string | null>(userId);
+  const [picked, setPicked] = useState<Picked[]>(() => readStoredPicks(userId));
+  // Replace the selection before paint when the account changes, so the previous
+  // account's titles are not shown and its ids are not written into the new key.
+  let active = picked;
+  if (accountId !== userId) {
     try {
-      const rows = JSON.parse(
-        sessionStorage.getItem('baoyan.information-picks') || '[]',
-      );
-      return Array.isArray(rows)
-        ? rows
-            .filter(
-              (p) =>
-                typeof p.id === 'string' &&
-                typeof p.snapshot_sha256 === 'string' &&
-                typeof p.title === 'string',
-            )
-            .slice(0, 2000)
-        : [];
+      active = picksForAccount(accountId, userId, picked, sessionStorage);
     } catch {
-      return [];
+      active = [];
     }
-  });
+    setAccountId(userId);
+    setPicked(active);
+  }
   useEffect(() => {
+    if (!userId || accountId !== userId) return;
     try {
-      sessionStorage.setItem(
-        'baoyan.information-picks',
-        JSON.stringify(picked),
-      );
+      saveAccountPicks(sessionStorage, userId, active);
     } catch {
       /* Optional storage. */
     }
-  }, [picked]);
+  }, [accountId, active, userId]);
   const folder=params.get('folder') || '';
   const query = (params.get('q') || '').slice(0, 200);
   const rawKind = params.get('kind');
@@ -283,7 +293,7 @@ function SavedLibrary() {
       <FolderTools
         action={action} setAction={setAction} folder={folder}
         choose={folder => update({ folder, item: '', summary: '' })}
-        ids={picked.map(p => p.id)} clear={() => setPicked([])}
+        ids={active.map(p => p.id)} clear={() => setPicked([])}
       />
       <div className="favorites-filters">
         <label>
@@ -324,9 +334,9 @@ function SavedLibrary() {
           </select>
         </label>
       </div>
-      <details className="favorites-summary" open={!!params.get('summary') || picked.length > 0}>
-        <summary>整理与笔记{picked.length > 0 ? ' · 已选 ' + picked.length + ' 条' : ''}</summary>
-        <SummaryPanel selected={picked} clear={() => setPicked([])} />
+      <details className="favorites-summary" open={!!params.get('summary') || active.length > 0}>
+        <summary>整理与笔记{active.length > 0 ? ' · 已选 ' + active.length + ' 条' : ''}</summary>
+        <SummaryPanel selected={active} clear={() => setPicked([])} />
       </details>
       {list.isError && (
         <p role="alert">
@@ -374,7 +384,7 @@ function SavedLibrary() {
                     <label className="information-pick">
                       <input
                         type="checkbox"
-                        checked={picked.some((p) => p.id === row.id)}
+                        checked={active.some((p) => p.id === row.id)}
                         onChange={(e) =>
                           setPicked((current) =>
                             e.target.checked
