@@ -104,6 +104,7 @@ def journey(browser, client, origin, width):
         expect(frame.locator('#question')).not_to_contain_text('internal-model-hide')
         frame.get_by_text('查看或修改原始回答', exact=True).click()
         expect(frame.get_by_text('【示例】希望研究平台治理', exact=False)).to_be_visible()
+        assert frame.locator('.summary strong').first.evaluate('(node) => parseFloat(getComputedStyle(node).fontSize) >= 14')
         frame.get_by_text('查看或修改原始回答', exact=True).click()
         fit(page, frame, width, actions=False)
         page.screenshot(path=PROOF / f'final-{width}.png')
