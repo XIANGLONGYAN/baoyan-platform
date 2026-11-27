@@ -199,6 +199,29 @@ def test_unknown_hard_conditions_not_silently_passed(installed, tmp_path):
     assert not job['candidates'] and len(job['pending_candidates']) == 2
 
 
+def test_review_body_requires_explicit_display_permission(installed, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from baoyan.modules.mentor_matching.library.api import create_router
+
+    rows = [
+        {'id': 'visible', 'data': {'text': 'approved body', 'display_permission': 'authenticated_display'}},
+        {'id': 'withheld', 'data': {'text': 'private body', 'display_permission': 'withheld'}},
+        {'id': 'unspecified', 'data': {'text': 'unreviewed body'}},
+        {'id': 'empty', 'data': {'text': '  ', 'display_permission': 'authenticated_display'}},
+    ]
+    rows = [row | {'kind': 'reviews'} for row in rows]
+    monkeypatch.setattr(installed, 'records', lambda *args: rows)
+    app = FastAPI()
+    app.include_router(create_router(installed, lambda: 'owner', lambda: None))
+    response = TestClient(app).get('/web-api/mentor-library/mentors/M1/reviews')
+    assert response.status_code == 200
+    items = response.json()['items']
+    assert items[0]['data']['text'] == 'approved body'
+    assert all('text' not in item['data'] for item in items[1:])
+    assert 'private body' not in response.text and 'unreviewed body' not in response.text
+
+
 def test_authenticated_api_no_internal_profile_leak_and_compare(installed, tmp_path):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient

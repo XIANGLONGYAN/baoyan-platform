@@ -63,7 +63,7 @@ def test_full_api_queue_engine_result_roundtrip(tmp_path, monkeypatch, mode):
     queue, enqueue = build_queue(settings)
     site, model = SyntheticSite(), SyntheticModel()
     actual_engine = engine_module.run_research
-    async def injected(request, *, on_progress):
+    async def injected(request, *, on_progress, connector_factory):
         return await actual_engine(request, on_progress=on_progress, connector_factory=lambda: site,
             model_client=model if mode == "research" else None,
             model_settings=ModelSettings("https://synthetic.invalid/v1", "fake-key", "fake-model") if mode == "research" else None)

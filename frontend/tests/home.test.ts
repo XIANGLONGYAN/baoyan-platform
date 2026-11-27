@@ -99,7 +99,9 @@ test("sidebar entries retain merged sections and include the database library", 
   assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
   const mentorEntry = navigationGroups.find(group => group.title === "导师推荐")!.items[0];
   assert.equal(mentorEntry.path, "/mentor-library");
-  assert.equal(currentFeature("/mentor-discovery")?.title, "联网查找导师（旧工具）");
+  assert.equal(currentFeature("/mentor-discovery")?.title, "匹配比较");
+  assert.deepEqual(areas.find(area => area.title === "导师推荐")!.tabs.map(tab => tab.title),
+    ["发现导师", "匹配比较", "意向导师", "联系准备"]);
 });
 
 test("我的资料 has three tabs and the old resume review has no tab", () => {
@@ -118,7 +120,7 @@ test("我的资料 has three tabs and the old resume review has no tab", () => {
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
-  assert.equal(currentFeature("/research/library")?.title, "收藏与笔记");
+  assert.equal(currentFeature("/research/library")?.title, "收藏夹");
   assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
   assert.equal(currentFeature("/research/example")?.title, "经验搜集");

@@ -387,3 +387,8 @@ def test_notice_only_route_preserves_topic_and_separates_no_match_from_unavailab
         assert response.status_code == 200
         assert response.json()['blocks'][0]['status'] == expected
     assert client.post(URL, json={'query': '奖学金', 'sources': ['wechat'], 'official_notices_only': True}).status_code == 422
+
+@pytest.mark.parametrize('code', ['ZHIHU_API_20001', 'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403'])
+def test_zhihu_service_credentials_do_not_require_student_login(code):
+    assert api.unavailable_reason(code) == 'not_configured'
+    assert api.unavailable_reason('LOGIN_REQUIRED') == 'login_required'

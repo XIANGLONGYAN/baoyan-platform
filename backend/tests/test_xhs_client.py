@@ -493,6 +493,22 @@ async def test_upstream_actionable_failures_are_classified_without_forwarding_te
     assert result['ok'] is False and result['error']['code']==code
     assert AUTH_TOKEN not in json.dumps(result) and SOURCE_TOKEN not in json.dumps(result)
 
+@pytest.mark.parametrize("text,code", [
+    ("获取Feed详情失败: 笔记不可访问: 当前笔记暂时无法浏览", "NOTE_UNAVAILABLE"),
+    ("获取Feed详情失败: 笔记不可访问: 已失效", "NOTE_UNAVAILABLE"),
+    ("获取Feed详情失败: xsec_token 已过期", "NOTE_SHARE_EXPIRED"),
+    ("获取Feed详情失败: 笔记不可访问: 笔记不存在", "NOTE_NOT_FOUND"),
+    ("获取Feed详情失败: 笔记不可访问: 仅作者可见", "NOTE_NOT_VISIBLE"),
+    ("小红书要求安全验证 xsec_token 已过期", "VERIFICATION_REQUIRED"),
+])
+async def test_link_detail_failure_classification_does_not_treat_ambiguous_error_as_token_expiry(text, code):
+    client = connected(text_result(text + " " + SOURCE_TOKEN, error=True))
+    with pytest.raises(ConnectorError) as failure:
+        await client.read_shared_note("a" * 24, SOURCE_TOKEN)
+    assert failure.value.code == code
+    assert SOURCE_TOKEN not in failure.value.message
+
+
 async def test_comment_limit_clamps_legacy_twenty_and_counts_replies():
     payload = detail()
     payload["data"]["comments"]["list"] = [
