@@ -16,6 +16,7 @@ import { NewResume } from './resume/NewResume';
 import { ResumeEditor } from './resume/ResumeEditor';
 import { isTemplate, templateNames } from './resume/model';
 import { TemplateCards } from './resume/TemplateCards';
+import { FormWorkspace } from './forms/FormWorkspace';
 import './materials.css';
 import './resume/resume.css';
 
@@ -215,6 +216,8 @@ export default function MaterialsPage() {
     {error && <p className="material-error" role="alert">{error}</p>}
   </>;
   const upload = <label className="button button--secondary material-upload"><Upload size={16} aria-hidden="true" />{uploader.isPending ? '上传中…' : '上传文件'}<input type="file" aria-label="上传原文件" accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp,.gif" disabled={uploader.isPending} onChange={event => { const file = event.target.files?.[0]; if (file) { if (file.size > 5 * 1024 * 1024) setError('文件超过5MB，请压缩后上传。'); else uploader.mutate(file); } event.currentTarget.value = ''; }} /></label>;
+
+  if ((composing && (kind === 'application_form' || kindParam === 'application_form')) || (selected && current.data?.kind === 'application_form')) return <FormWorkspace key={`${user?.id}:${selected || 'new'}`} record={selected ? current.data : undefined} onOpened={open} />;
 
   if (selected && current.data?.content) return <ResumeEditor key={current.data.id} record={current.data} listHref={listHref} banner={messages}
     applicationId={applicationId} notify={message => { setError(''); setNotice(message); }} fail={fail} clear={clearMessages} onDeleted={() => setSelected(null)} />;

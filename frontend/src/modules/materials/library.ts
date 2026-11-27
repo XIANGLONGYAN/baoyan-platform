@@ -11,6 +11,7 @@ export function filterMaterials(records: MaterialSummary[], name: string, kind: 
 
 // Checklist item titles from 申请进度 → the material kind to start with. First match wins.
 const itemKinds: [RegExp, Kind][] = [
+  [/申请表|报名表|application\s*form/i, 'application_form'],
   [/推荐(?!免)/, 'recommender_brief'], [/简历|CV|résumé|resume/i, 'resume'], [/个人陈述|自述|陈述|statement|PS\b/i, 'statement'],
   [/研究计划|科研计划|研究设想|研究方案|research\s*plan|proposal/i, 'research_plan'], [/自我介绍|自我简介|introduction/i, 'introduction'],
   [/套磁|导师.*(邮件|联系)|联系导师|邮件|email/i, 'outreach'], [/答辩|演示|PPT|presentation/i, 'presentation'],
