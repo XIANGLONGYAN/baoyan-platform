@@ -34,7 +34,7 @@ export function EditForm({ ctx, onSubmit, children, className = '' }: { ctx: Edi
     <fieldset className="pb-lock" disabled={ctx.saving}>
       <div className="pb-form-grid">{children}</div>
       {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
-        <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
+        <span>同意保存我的个人资料并用于智能功能。</span></label>}
     </fieldset>
     {ctx.error && <p className="pb-error" role="alert">{ctx.error}</p>}
     <div className="form-actions">
@@ -364,7 +364,7 @@ const WRITTEN_CONDITION = '其他条件稍后补充';
 const guidanceKeys = [['style', '指导方式'], ['topic_choice', '选题'], ['pace', '节奏'], ['support', '支持'], ['boundaries', '边界']] as const;
 const flat = (value: unknown) => Array.isArray(value) ? join(list(value)) : str(value);
 
-export function GoalsView({ profile }: { profile: Profile }) {
+export function GoalsView({ profile, group = "all" }: { profile: Profile; group?: "all" | "study" | "preferences" }) {
   const path = sec(profile, 'path'), goal = sec(profile, 'goal'), career = sec(profile, 'career'), pr = sec(profile, 'priorities'), g = sec(profile, 'guidance');
   const loc = sec(profile, 'location'), strategy = sec(profile, 'strategy'), c = sec(profile, 'constraints');
   const paths = list(path.accepted_paths), factors = list(pr.selected).length ? list(pr.selected) : list(pr.important_factors);
@@ -374,18 +374,18 @@ export function GoalsView({ profile }: { profile: Profile }) {
   const hard = Object.entries(obj(c.hard_constraints)).map(([name, value]) =>
     name === WRITTEN_CONDITION ? str(obj(value).description) : str(obj(value).description) ? `${name}：${str(obj(value).description)}` : name);
   return <dl className="pb-lines">
-    <Line label="升学路径" show={paths.length > 0}><Chips items={paths} primary={primaryOf(path, 'preferred_path')} />{str(path.after_master) && <span className="pb-block muted">{str(path.after_master)}</span>}</Line>
-    <Line label="想了解" show={list(goal.goals).length > 0}>{join(list(goal.goals))}</Line>
-    <Line label="长期发展" show={list(career.routes).length > 0 || !!str(career.notes)}>{join([join(list(career.routes)), flat(career.job_types), str(career.public_path), str(career.notes)], '；')}</Line>
-    <Line label="看重" show={factors.length > 0}><Chips items={factors} primary={primaryOf(pr, 'top_factor')} /></Line>
-    <Line label="指导期望" show={guidance.length > 0}>{guidance.map(item => <span className="pb-block" key={item}>{item}</span>)}</Line>
-    <Line label="地区" show={!!str(loc.mode) || regions.length > 0}>{regions.length ? join(regions, ' · ') : str(loc.mode)}{avoid.length > 0 && <span className="pb-block muted">避开：{join(avoid)}</span>}{str(loc.notes) && <span className="pb-block">{str(loc.notes)}</span>}</Line>
-    <Line label="申请策略" show={!!str(strategy.strategy)}>{str(strategy.strategy)}</Line>
-    <Line label="硬性条件" show={!!str(c.mode)}>{str(c.mode) === '有必须满足的条件' ? join([join(hard), str(c.description)], '；') || str(c.mode) : str(c.mode)}</Line>
+    <Line label="升学路径" show={group !== "preferences" && (paths.length > 0)}><Chips items={paths} primary={primaryOf(path, 'preferred_path')} />{str(path.after_master) && <span className="pb-block muted">{str(path.after_master)}</span>}</Line>
+    <Line label="想了解" show={group !== "preferences" && (list(goal.goals).length > 0)}>{join(list(goal.goals))}</Line>
+    <Line label="长期发展" show={group !== "preferences" && (list(career.routes).length > 0 || !!str(career.notes))}>{join([join(list(career.routes)), flat(career.job_types), str(career.public_path), str(career.notes)], '；')}</Line>
+    <Line label="看重" show={group !== "study" && (factors.length > 0)}><Chips items={factors} primary={primaryOf(pr, 'top_factor')} /></Line>
+    <Line label="指导期望" show={group !== "study" && (guidance.length > 0)}>{guidance.map(item => <span className="pb-block" key={item}>{item}</span>)}</Line>
+    <Line label="地区" show={group !== "study" && (!!str(loc.mode) || regions.length > 0)}>{regions.length ? join(regions, ' · ') : str(loc.mode)}{avoid.length > 0 && <span className="pb-block muted">避开：{join(avoid)}</span>}{str(loc.notes) && <span className="pb-block">{str(loc.notes)}</span>}</Line>
+    <Line label="申请策略" show={group !== "study" && (!!str(strategy.strategy))}>{str(strategy.strategy)}</Line>
+    <Line label="硬性条件" show={group !== "study" && (!!str(c.mode))}>{str(c.mode) === '有必须满足的条件' ? join([join(hard), str(c.description)], '；') || str(c.mode) : str(c.mode)}</Line>
   </dl>;
 }
 
-export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }) {
+export function GoalsEditor({ profile, ctx, group = "all" }: { profile: Profile; ctx: Editing; group?: "all" | "study" | "preferences" }) {
   const path = sec(profile, 'path'), goal = sec(profile, 'goal'), career = sec(profile, 'career'), pr = sec(profile, 'priorities'), g = sec(profile, 'guidance');
   const loc = sec(profile, 'location'), strategy = sec(profile, 'strategy'), c = sec(profile, 'constraints');
   const [draft, setDraft] = useState({
@@ -398,7 +398,7 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
   const set = <K extends keyof typeof draft>(key: K) => (value: (typeof draft)[K]) => setDraft(current => ({ ...current, [key]: value }));
   const submit = () => {
     const others = Object.keys(obj(c.hard_constraints)).filter(name => name !== WRITTEN_CONDITION);
-    if (draft.constraint === '有必须满足的条件' && !draft.constraintText.trim() && !others.length) return ctx.fail('请写明必须满足的条件。');
+    if (group !== 'study' && draft.constraint === '有必须满足的条件' && !draft.constraintText.trim() && !others.length) return ctx.fail('请写明必须满足的条件。');
     ctx.save(p => {
       const pa = { ...sec(p, 'path') }, go = { ...sec(p, 'goal') }, ca = { ...sec(p, 'career') }, pi = { ...sec(p, 'priorities') }, gu = { ...sec(p, 'guidance') };
       const lo = { ...sec(p, 'location') }, st = { ...sec(p, 'strategy') }, co = { ...sec(p, 'constraints') };
@@ -423,16 +423,17 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
       // Conditions the user just removed must not keep acting as hard limits downstream.
       put(co, 'hard_constraints', draft.constraint === '有必须满足的条件' ? hard : {});
       put(co, 'description', '');
-      Object.assign(p, { path: pa, goal: go, career: ca, priorities: pi, guidance: gu, location: lo, strategy: st, constraints: co });
+      if (group !== 'preferences') Object.assign(p, { path: pa, goal: go, career: ca });
+      if (group !== 'study') Object.assign(p, { priorities: pi, guidance: gu, location: lo, strategy: st, constraints: co });
     });
   };
   return <EditForm ctx={ctx} onSubmit={submit}>
-    <Checks label="升学路径" value={draft.paths} options={options.paths} onChange={set('paths')} />
+    {group !== "preferences" && <><Checks label="升学路径" value={draft.paths} options={options.paths} onChange={set('paths')} />
     <Choice label="最倾向" value={draft.pathPrimary} options={draft.paths} onChange={set('pathPrimary')} />
     <Checks label="想了解" value={draft.goals} options={options.goals} onChange={set('goals')} />
     <Checks label="长期发展" value={draft.career} options={options.career} onChange={set('career')} />
     <Text label="发展备注（可选）" wide value={draft.careerNotes} onChange={set('careerNotes')} />
-    <Checks label="看重" value={draft.factors} options={options.priorities} onChange={set('factors')} />
+    </>}{group !== "study" && <><Checks label="看重" value={draft.factors} options={options.priorities} onChange={set('factors')} />
     <Choice label="最看重" value={draft.factorPrimary} options={draft.factors} onChange={set('factorPrimary')} />
     <Text label="指导期望（可选）" multiline wide value={draft.guidance} onChange={set('guidance')} />
     <Choice label="地区" value={draft.mode} options={options.locationMode} onChange={set('mode')} />
@@ -441,6 +442,6 @@ export function GoalsEditor({ profile, ctx }: { profile: Profile; ctx: Editing }
     <Choice label="申请策略" value={draft.strategy} options={options.strategy} onChange={set('strategy')} wide />
     <Choice label="硬性条件" value={draft.constraint} options={options.constraintsMode} onChange={set('constraint')} />
     {draft.constraint === '有必须满足的条件' && <Text label="必须满足的条件" multiline wide value={draft.constraintText} onChange={set('constraintText')} />}
-  </EditForm>;
+  </>}</EditForm>;
 }
 

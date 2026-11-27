@@ -104,7 +104,7 @@ jobs:
           name: session-switch-${{ github.sha }}
           path: var/session-switch-proof
           if-no-files-found: error
-      - name: Verify 个人资料, 入门问卷 and 我的资料 navigation in desktop and narrow Chromium
+      - name: Verify profile portfolio, folders, certificate confirmation and reduced motion in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_browser.py
       - name: Verify questionnaire viewport, partial saves and resume reuse
         run: backend/.venv/bin/python frontend/tests/questionnaire_browser.py
