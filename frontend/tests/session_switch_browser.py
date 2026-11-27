@@ -211,6 +211,42 @@ def verify_resume(context, origin, first, second, path):
     return dict(resume_path=path, writes_after_switch=len(writes), both_accounts_unchanged=True)
 
 
+def verify_ppt(context, origin, gate, first, second):
+    """PPT saves sent by a stale tab use its original identity and cannot edit either account."""
+    page, other = context.pages[0], context.new_page()
+    assert other.goto(origin + "/login").ok and other.evaluate(LOGIN, [first["email"], test_web.PASSWORD]) == 204
+    created = first["client"].post("/web-api/materials/ppt", headers=test_web.HEADERS,
+                                   json={"request_id": str(uuid4()), "title": "甲同学的私人演示稿"})
+    assert created.status_code == 201, created.text
+    document = created.json()
+    page.goto(origin + "/materials?document=" + document["id"])
+    expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
+    page.get_by_label("标题", exact=True).fill("甲同学未保存的私人幻灯片")
+    expect(page.get_by_role("button", name="保存", exact=True)).to_be_enabled()
+    assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
+    assert other.evaluate(NOTIFY) == "failed"
+    before = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
+    gate.arm("hold")
+    try:
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+        assert gate.arrived.wait(10)
+        with page.expect_response(lambda response: response.url.endswith("/web-api/materials/ppt/" + document["id"]) and response.request.method == "PUT") as saved:
+            page.get_by_role("button", name="保存", exact=True).click()
+        assert saved.value.status == 409 and saved.value.json()["detail"]["code"] == "SESSION_CHANGED"
+        assert saved.value.request.headers["x-workspace-user"] == first["id"]
+        expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
+        assert not any(text in shown(page) for text in ("甲同学的私人演示稿", "甲同学未保存的私人幻灯片"))
+        assert page.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('baoyan.ppt-draft.')).length") == 0
+        after = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
+        assert before == after
+        assert first["client"].get("/web-api/materials/documents/" + document["id"], headers=test_web.HEADERS).json() == document
+        page.screenshot(path=PROOF / "ppt-after-switch.png")
+    finally:
+        gate.release.set()
+        other.close()
+    return dict(ppt_save_status=saved.value.status, both_accounts_unchanged=True, old_draft_cleared=True)
+
+
 def main():
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -258,6 +294,8 @@ def main():
                                 report["checks"].append(verify(context, origin, gate, *accounts, recheck))
                             for path in ("profile", "questionnaire"):
                                 report["checks"].append(verify_resume(context, origin, *accounts, path))
+                            report["checks"].append(verify_ppt(context, origin, gate, *accounts))
+
                     browser.close()
             finally:
                 server.should_exit = True

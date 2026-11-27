@@ -133,6 +133,15 @@ jobs:
           if-no-files-found: error
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
+      - name: Verify structured PPT in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/ppt_browser.py
+      - name: Preserve PPT browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ppt-${{ github.sha }}
+          path: var/ppt-proof
+          if-no-files-found: error
       - name: Preserve reading and mentor outreach browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

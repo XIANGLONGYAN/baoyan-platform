@@ -312,6 +312,8 @@ export interface components {
         };
         /** DocumentRead */
         DocumentRead: {
+            /** Application Id */
+            application_id?: string | null;
             /** Body */
             body: string;
             content?: components["schemas"]["ResumeContent"] | null;
@@ -348,6 +350,7 @@ export interface components {
             missing_information?: string[];
             /** Model */
             model?: string | null;
+            ppt_content?: components["schemas"]["PptContent"] | null;
             /** Profile Hash */
             profile_hash?: string | null;
             /** Profile Revision */
@@ -363,7 +366,7 @@ export interface components {
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -375,6 +378,8 @@ export interface components {
         };
         /** DocumentSummary */
         DocumentSummary: {
+            /** Application Id */
+            application_id?: string | null;
             /**
              * Id
              * Format: uuid
@@ -392,7 +397,7 @@ export interface components {
             /** Revision */
             revision: number;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -691,6 +696,11 @@ export interface components {
             /** Unknowns */
             unknowns: string[];
         };
+        /** PptContent */
+        PptContent: {
+            /** Slides */
+            slides: components["schemas"]["Slide"][];
+        };
         /** ProjectData */
         ProjectData: {
             /**
@@ -806,6 +816,29 @@ export interface components {
              * @enum {string}
              */
             kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
+        /** Slide */
+        Slide: {
+            /** Bullets */
+            bullets?: string[];
+            /** Id */
+            id?: string;
+            /**
+             * Layout
+             * @default bullets
+             * @enum {string}
+             */
+            layout: "cover" | "bullets" | "section";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
             /**
              * Title
              * @default

@@ -365,6 +365,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/ppt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create */
+        post: operations["create_web_api_materials_ppt_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/ppt/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save */
+        put: operations["save_web_api_materials_ppt__identifier__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/ppt/from-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** From Profile */
+        post: operations["from_profile_web_api_materials_ppt_from_profile_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/ppt/render": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Render */
+        post: operations["render_web_api_materials_ppt_render_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/ppt/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise */
+        post: operations["revise_web_api_materials_ppt_revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/ppt/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Templates */
+        get: operations["templates_web_api_materials_ppt_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/ppt/templates/{template}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview */
+        get: operations["preview_web_api_materials_ppt_templates__template__preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/resume": {
         parameters: {
             query?: never;
@@ -878,6 +997,8 @@ export interface components {
         };
         /** DocumentRead */
         DocumentRead: {
+            /** Application Id */
+            application_id?: string | null;
             /** Body */
             body: string;
             content?: components["schemas"]["ResumeContent"] | null;
@@ -914,6 +1035,7 @@ export interface components {
             missing_information?: string[];
             /** Model */
             model?: string | null;
+            ppt_content?: components["schemas"]["PptContent"] | null;
             /** Profile Hash */
             profile_hash?: string | null;
             /** Profile Revision */
@@ -929,7 +1051,7 @@ export interface components {
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -941,6 +1063,8 @@ export interface components {
         };
         /** DocumentSummary */
         DocumentSummary: {
+            /** Application Id */
+            application_id?: string | null;
             /**
              * Id
              * Format: uuid
@@ -958,7 +1082,7 @@ export interface components {
             /** Revision */
             revision: number;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -1468,6 +1592,164 @@ export interface components {
             /** Revision */
             revision: number;
         };
+        /** PptAssisted */
+        PptAssisted: {
+            slide: components["schemas"]["Slide"];
+        };
+        /** PptContent */
+        PptContent: {
+            /** Slides */
+            slides: components["schemas"]["Slide"][];
+        };
+        /** PptCreate */
+        PptCreate: {
+            /** Application Id */
+            application_id?: string | null;
+            content?: components["schemas"]["PptContent"] | null;
+            /** Item Id */
+            item_id?: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Template
+             * @default ppt-classic
+             * @enum {string}
+             */
+            template: "ppt-classic" | "ppt-modern";
+            /**
+             * Title
+             * @default PPT
+             */
+            title: string;
+        };
+        /** PptGenerate */
+        PptGenerate: {
+            /** Application Id */
+            application_id?: string | null;
+            content?: components["schemas"]["PptContent"] | null;
+            /**
+             * Duration
+             * @default 5
+             * @enum {integer}
+             */
+            duration: 3 | 5 | 8;
+            /** Item Id */
+            item_id?: string | null;
+            /**
+             * Purpose
+             * @default 面试自我介绍
+             * @enum {string}
+             */
+            purpose: "面试自我介绍" | "科研汇报" | "其他";
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Template
+             * @default ppt-classic
+             * @enum {string}
+             */
+            template: "ppt-classic" | "ppt-modern";
+            /**
+             * Title
+             * @default PPT
+             */
+            title: string;
+        };
+        /** PptRender */
+        PptRender: {
+            content: components["schemas"]["PptContent"];
+            /**
+             * Page
+             * @default 1
+             */
+            page: number;
+            /**
+             * Template
+             * @default ppt-classic
+             * @enum {string}
+             */
+            template: "ppt-classic" | "ppt-modern";
+            /**
+             * Width
+             * @default 1280
+             */
+            width: number;
+        };
+        /** PptRendered */
+        PptRendered: {
+            /** Height */
+            height: number;
+            /** Image */
+            image: string;
+            /** Missing Glyphs */
+            missing_glyphs: string[];
+            /** Page */
+            page: number;
+            /** Page Count */
+            page_count: number;
+            /**
+             * Template
+             * @enum {string}
+             */
+            template: "ppt-classic" | "ppt-modern";
+            /** Width */
+            width: number;
+        };
+        /** PptRevise */
+        PptRevise: {
+            content: components["schemas"]["PptContent"];
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Instruction */
+            instruction: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Slide Id */
+            slide_id: string;
+        };
+        /** PptSave */
+        PptSave: {
+            content: components["schemas"]["PptContent"];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Template
+             * @enum {string}
+             */
+            template: "ppt-classic" | "ppt-modern";
+            /** Title */
+            title: string;
+        };
+        /** PptTemplate */
+        PptTemplate: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "ppt-classic" | "ppt-modern";
+            /**
+             * Kind
+             * @default presentation
+             * @constant
+             */
+            kind: "presentation";
+            /** Name */
+            name: string;
+            /** Preview Url */
+            preview_url: string;
+        };
         /** Priorities */
         Priorities: {
             /**
@@ -1823,6 +2105,29 @@ export interface components {
              * @enum {string}
              */
             kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
+        /** Slide */
+        Slide: {
+            /** Bullets */
+            bullets?: string[];
+            /** Id */
+            id?: string;
+            /**
+             * Layout
+             * @default bullets
+             * @enum {string}
+             */
+            layout: "cover" | "bullets" | "section";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
             /**
              * Title
              * @default
@@ -2820,6 +3125,222 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_web_api_materials_ppt_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PptCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_web_api_materials_ppt__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PptSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    from_profile_web_api_materials_ppt_from_profile_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PptGenerate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    render_web_api_materials_ppt_render_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PptRender"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PptRendered"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_web_api_materials_ppt_revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PptRevise"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PptAssisted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    templates_web_api_materials_ppt_templates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PptTemplate"][];
+                };
+            };
+        };
+    };
+    preview_web_api_materials_ppt_templates__template__preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                template: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
