@@ -89,7 +89,7 @@ class IntentStore:
 
     def create(self, owner, payload, snapshot):
         fingerprint = self.fingerprint('create', payload)
-        source_key = f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}"
+        source_key = f"library:{payload.library_id}" if payload.library_id else (f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}")
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             old = self._replay(db, owner, payload.request_id, fingerprint)
@@ -99,6 +99,11 @@ class IntentStore:
             if existing:
                 # Joining the same candidate never resets notes, restores archives or replaces evidence.
                 row = json.loads(existing[0])
+                if payload.library_id and row['preferences']['archived']:
+                    row['preferences']['archived'] = False
+                    row.update(revision=row['revision'] + 1, updated_at=now())
+                    db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?', (dump(row), owner, row['id']))
+                    self._version(db, owner, row)
             else:
                 count = db.execute('SELECT count(*) FROM mentor_intents WHERE owner=?', (owner,)).fetchone()[0]
                 if count >= 1000:
@@ -127,6 +132,24 @@ class IntentStore:
             self._version(db, owner, row)
             self._receipt(db, owner, payload, fingerprint, row)
             return row
+
+    def reorder(self, owner, payload):
+        ids = [str(i) for i in payload.ids]
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            rows = {r['id']: json.loads(r['body']) for r in db.execute('SELECT id,body FROM mentor_intents WHERE owner=?', (owner,))}
+            active = {i for i, r in rows.items() if not r['preferences']['archived']}
+            if len(set(ids)) != len(ids) or set(ids) != active or set(payload.revisions) != active:
+                raise Conflict('INTENT_ORDER_CONFLICT')
+            if any(rows[i]['revision'] != payload.revisions[i] for i in ids):
+                raise Conflict('INTENT_REVISION_CONFLICT')
+            for position, identifier in enumerate(ids):
+                row = rows[identifier]
+                row['preferences']['position'] = position
+                row.update(revision=row['revision'] + 1, updated_at=now())
+                db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?', (dump(row), owner, identifier))
+                self._version(db, owner, row)
+            return [rows[i] for i in ids]
 
     @staticmethod
     def public(row):
