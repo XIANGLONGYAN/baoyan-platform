@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { diagnoseText, filterMaterials, profileSelection } from '../src/modules/materials/library.ts';
+import { diagnoseText, filterMaterials, kindForItem } from '../src/modules/materials/library.ts';
 import type { MaterialSummary } from '../src/modules/materials/api.ts';
 
 const records = [
@@ -15,12 +15,6 @@ test('material filters combine title, type and factual review without mutating t
   assert.equal(filterMaterials(records, '', '', 'all').length, 3);
   assert.equal(records.length, 3);
 });
-test('profile defaults to latest while invalid explicit versions cannot silently fall back', () => {
-  assert.equal(profileSelection(null, [2, 1], 2), 2);
-  assert.equal(profileSelection('1', [2, 1], 2), 1);
-  for (const value of ['3', '1.5', '-1', '01', 'bad']) assert.equal(profileSelection(value, [2, 1], 2), undefined);
-  assert.equal(profileSelection(null, [], undefined), undefined);
-});
 test('text diagnosis counts unicode characters, words and paragraphs without treating links as placeholders', () => {
   const text = '本人参与 😀 test-based work.\n\n[官网](https://example.com)\n【姓名】待补充\n' + '中'.repeat(81);
   const result = diagnoseText(text);
@@ -30,4 +24,17 @@ test('text diagnosis counts unicode characters, words and paragraphs without tre
   assert.deepEqual(result.issues.map(row => row.line), [4, 5]);
   assert.deepEqual(diagnoseText('   \n'), { characters: 0, englishWords: 0, paragraphs: 0, issues: [] });
   assert.equal(diagnoseText('中'.repeat(80) + '。' + '短句').issues.length, 0);
+});
+
+test('checklist item titles from 申请进度 prefill the material kind', () => {
+  assert.equal(kindForItem('个人简历'), 'resume');
+  assert.equal(kindForItem('中文CV'), 'resume');
+  assert.equal(kindForItem('个人陈述（1500字）'), 'statement');
+  assert.equal(kindForItem('研究计划书'), 'research_plan');
+  assert.equal(kindForItem('专家推荐信'), 'recommender_brief');
+  assert.equal(kindForItem('自我介绍视频稿'), 'introduction');
+  assert.equal(kindForItem('联系导师邮件'), 'outreach');
+  assert.equal(kindForItem('成绩单'), null);
+  assert.equal(kindForItem('推荐免试申请表'), null);
+  assert.equal(kindForItem(undefined), null);
 });

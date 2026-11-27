@@ -102,6 +102,17 @@ class Library:
                               params | {'limit': page_size, 'offset': (page-1)*page_size})
             return {'dataset_version': version, 'total': total, 'page': page,
                     'items': [self.summary(r, method) for r in rows], 'warnings': []}
+        if len(rows) > 1:
+            candidate_ids = {f'candidate_{index}': row['id'] for index, row in enumerate(rows)}
+            placeholders = ', '.join(f':{key}' for key in candidate_ids)
+            counts = self.query(version, f"""
+                SELECT mentor_id, count(*) AS review_count
+                FROM records
+                WHERE kind='reviews' AND mentor_id IN ({placeholders})
+                GROUP BY mentor_id
+            """, candidate_ids)
+            review_counts = {row['mentor_id']: row['review_count'] for row in counts}
+            rows.sort(key=lambda row: -review_counts.get(row['id'], 0))
         total = len(rows)
         return {'dataset_version': version, 'total': total, 'page': page,
                 'items': [self.summary(r, method) for r in rows[(page-1)*page_size:page*page_size]],

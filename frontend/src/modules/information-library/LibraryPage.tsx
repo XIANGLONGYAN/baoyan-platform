@@ -1,18 +1,25 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router';
+import CandidateClue, { verifiedXhsTitleWarning } from '../xiaohongshu/CandidateClue';
+import { completedEvent } from './articleReader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowUpRight, Bookmark, Search } from 'lucide-react';
+import { ArrowUpRight, Bookmark } from 'lucide-react';
 import { request } from '../../shared/http';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { useAuth } from '../accounts/AuthProvider';
 import { FolderTools, CompleteBody, sourceNames } from './Organization';
-import CaptureButton from './CaptureButton';
 import SummaryPanel from './SummaryPanel';
-import { afterBodyCompletion, type Picked } from './selection';
+import {
+  afterBodyCompletion,
+  loadAccountPicks,
+  picksForAccount,
+  saveAccountPicks,
+  type Picked,
+} from './selection';
 import * as api from './api';
 import './library.css';
 
-const historyKinds = ['xhs', 'notice'] as const;
-const libraryKinds = [...historyKinds, 'wechat', 'zhihu', 'official', 'message'] as const;
+const libraryKinds = ['xhs', 'notice', 'wechat', 'zhihu', 'official', 'message'] as const;
 
 function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(updated:api.Item)=>void }) {
   const cache = useQueryClient();
@@ -64,6 +71,8 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
     },
   });
   const url = safeExternalUrl(entry.url);
+  const platformTitle = entry.snapshot.warnings?.includes(verifiedXhsTitleWarning) ? entry.snapshot.title : undefined;
+  const warnings = (entry.snapshot.warnings ?? []).filter(warning => warning !== verifiedXhsTitleWarning);
   return (
     <article className="information-detail">
       <div className="information-detail-heading">
@@ -75,7 +84,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       <h2>{entry.title}</h2>
       <p className="information-muted">
         来源读取于 {formatDate(entry.fetched_at)}
-        。这份收藏保留首次加入的正文快照。
+        。{entry.snapshot.text ? '这份收藏保留首次加入的正文快照。' : '这份收藏已保留来源链接。'}
       </p>
       <div className="information-actions">
         {entry.origin_path && <Link to={entry.origin_path}>回到来源记录</Link>}
@@ -160,15 +169,20 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       </form>
       <details open>
         <summary>收藏时的原文</summary>
-        {entry.snapshot.text ? <pre className="information-source">{entry.snapshot.text}</pre> : entry.kind==='message' ? <p>打开来源记录查看当前可访问的消息。</p> : <><p>{entry.snapshot.preview && '检索摘录：'+entry.snapshot.preview}</p><CompleteBody entry={entry} onComplete={onComplete}/></>}
+        {entry.snapshot.text ? <pre className="information-source">{entry.snapshot.text}</pre>
+          : entry.kind === 'message' ? <p>打开来源记录查看当前可访问的消息。</p> : <>
+            {entry.kind === 'xhs' ? <CandidateClue title={platformTitle} />
+              : entry.snapshot.preview && <p>检索摘录：{entry.snapshot.preview}</p>}
+            <CompleteBody entry={entry} onComplete={onComplete} />
+          </>}
       </details>
       {(entry.snapshot.text_truncated ||
-        (entry.snapshot.warnings || []).length > 0) && (
+        warnings.length > 0) && (
         <p className="information-muted">
           {entry.snapshot.text_truncated
             ? '正文保存范围有限，已标记截断。'
             : ''}{' '}
-          {(entry.snapshot.warnings || []).join('；')}
+          {warnings.join('；')}
         </p>
       )}
     </article>
@@ -176,47 +190,75 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
 }
 
 export default function LibraryPage() {
+  const [params] = useSearchParams();
+  const oldSearch = !params.has('item') && !params.has('summary') &&
+    (params.get('scope') === 'history' || params.has('topic') || params.has('experienceFolder'));
+  if (oldSearch) {
+    const target = new URLSearchParams({ q: params.get('q') || params.get('topic') || '' });
+    const folder = params.get('folder') || params.get('experienceFolder');
+    if (folder && folder !== 'unfiled') target.set('folder', folder);
+    return <Navigate replace to={'/research?' + target} />;
+  }
+  return <section className="information-page favorites-page">
+      <header className="information-header">
+        <div>
+          <h1><Bookmark size={26} aria-hidden="true" /> 收藏夹</h1>
+        </div>
+        <div className="information-actions">
+          <Link className="button button--secondary" to="/research">
+            去经验搜集
+          </Link>
+        </div>
+      </header>
+    <SavedLibrary />
+  </section>;
+}
+
+function readStoredPicks(userId: string | null): Picked[] {
+  try {
+    return loadAccountPicks(sessionStorage, userId);
+  } catch {
+    return [];
+  }
+}
+
+function SavedLibrary() {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
   const [action, setAction] = useState<"folder" | "link" | null>(null);
   const [params, setParams] = useSearchParams();
-  const [picked, setPicked] = useState<Picked[]>(() => {
+  const [accountId, setAccountId] = useState<string | null>(userId);
+  const [picked, setPicked] = useState<Picked[]>(() => readStoredPicks(userId));
+  // Replace the selection before paint when the account changes, so the previous
+  // account's titles are not shown and its ids are not written into the new key.
+  let active = picked;
+  if (accountId !== userId) {
     try {
-      const rows = JSON.parse(
-        sessionStorage.getItem('baoyan.information-picks') || '[]',
-      );
-      return Array.isArray(rows)
-        ? rows
-            .filter(
-              (p) =>
-                typeof p.id === 'string' &&
-                typeof p.snapshot_sha256 === 'string' &&
-                typeof p.title === 'string',
-            )
-            .slice(0, 2000)
-        : [];
+      active = picksForAccount(accountId, userId, picked, sessionStorage);
     } catch {
-      return [];
+      active = [];
     }
-  });
+    setAccountId(userId);
+    setPicked(active);
+  }
   useEffect(() => {
+    if (!userId || accountId !== userId) return;
     try {
-      sessionStorage.setItem(
-        'baoyan.information-picks',
-        JSON.stringify(picked),
-      );
+      saveAccountPicks(sessionStorage, userId, active);
     } catch {
       /* Optional storage. */
     }
-  }, [picked]);
+  }, [accountId, active, userId]);
   const folder=params.get('folder') || '';
-  const scope = params.get('scope') === 'history' ? 'history' : 'library';
   const query = (params.get('q') || '').slice(0, 200);
   const rawKind = params.get('kind');
-  const availableKinds = scope === 'history' ? historyKinds : libraryKinds;
+  const availableKinds = libraryKinds;
   const kind = availableKinds.find(value => value === rawKind) ?? '';
   useEffect(() => {
     if (rawKind === null || kind) return;
     const next = new URLSearchParams(params);
     next.delete('kind');
+    if (!next.size) next.set('scope', 'library');
     setParams(next, { replace: true });
   }, [kind, params, rawKind, setParams]);
   const tag = (params.get('tag') || '').slice(0, 40);
@@ -225,25 +267,26 @@ export default function LibraryPage() {
     100000,
     Math.max(0, Number(params.get('offset')) || 0),
   );
+  useEffect(() => {
+    const complete = (event: Event) => setPicked(rows => afterBodyCompletion(rows, (event as CustomEvent<api.Item>).detail));
+    window.addEventListener(completedEvent, complete);
+    return () => window.removeEventListener(completedEvent, complete);
+  }, []);
   const selected = params.get('item') || '';
-  const [search, setSearch] = useState(query);
-  useEffect(() => setSearch(query), [query]);
   const options = new URLSearchParams({
     query,
     offset: String(offset),
     limit: '20',
   });
   if (kind) options.set('kind', kind);
-  if (scope === 'library') {
-    if(folder) options.set('folder',folder);
-    options.set('active', String(!archived));
-    if (tag) options.set('tag', tag);
-  }
-  const endpoint = `/information-library/${scope === 'library' ? 'items' : 'sources'}?${options}`;
+  if (folder) options.set('folder', folder);
+  options.set('active', String(!archived));
+  if (tag) options.set('tag', tag);
+  const endpoint = `/information-library/items?${options}`;
   const list = useQuery({
     queryKey: [...api.key, 'list', endpoint],
     queryFn: ({ signal }) =>
-      request<api.Page | api.SourcePage>(endpoint, { signal }),
+      request<api.Page>(endpoint, { signal }),
   });
   const detail = useQuery({
     queryKey: [...api.key, 'item', selected],
@@ -256,62 +299,18 @@ export default function LibraryPage() {
     next.delete('offset');
     for (const [k, v] of Object.entries(change))
       v ? next.set(k, v) : next.delete(k);
+    if (!next.size) next.set('scope', 'library');
     setParams(next);
   };
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    update({ q: search.trim() });
-  };
   return (
-    <section className="information-page">
-      <header className="information-header">
-        <div>
-          <h1>收藏与笔记</h1>
-          <p>收藏正文、标签与笔记仅当前账号可见。搜索旧调研无需再次采集。</p>
-        </div>
-        <div className="information-actions">
-          <Link to="/research/messages">关注与消息</Link>
-          <Link className="button button--secondary" to="/research">
-            返回信息搜集
-          </Link>
-        </div>
-      </header>
-      <div className="information-tabs" role="group" aria-label="资料范围">
-        <button
-          type="button"
-          aria-pressed={scope === 'library'}
-          onClick={() => update({ scope: '', item: '' })}
-        >
-          <Bookmark size={16} aria-hidden="true" />
-          我的收藏
-        </button>
-        <button
-          type="button"
-          aria-pressed={scope === 'history'}
-          onClick={() =>
-            update({
-              scope: 'history', item: '', tag: '', archived: '',
-              kind: historyKinds.find(value => value === kind) ?? '',
-            })
-          }
-        >
-          <Search size={16} aria-hidden="true" />
-          搜索已存资料
-        </button>
-      </div>
-      {scope==='library'&&<FolderTools action={action} setAction={setAction} folder={folder} choose={folder=>update({folder,item:'',summary:''})} ids={picked.map(p=>p.id)} clear={()=>setPicked([])}/>}
-      <form className="information-filters"  onSubmit={submit}>
+    <section className="favorites-content">
+      <FolderTools
+        action={action} setAction={setAction} folder={folder}
+        choose={folder => update({ folder, item: '', summary: '' })}
+        ids={active.map(p => p.id)} clear={() => setPicked([])}
+      />
+      <div className="favorites-filters">
         <label>
-          检索正文、标题{scope === 'library' ? '或笔记' : ''}
-          <input
-            type="search"
-            maxLength={200}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="多个关键词用空格分开"
-          />
-        </label>
-        <details><summary>筛选来源与标签</summary><label>
           来源
           <select
             aria-label="来源"
@@ -322,39 +321,37 @@ export default function LibraryPage() {
             {availableKinds.map(value => <option key={value} value={value}>{sourceNames[value]}</option>)}
           </select>
         </label>
-        {scope === 'library' && (
-          <>
-            <label>
-              标签
-              <select
-                aria-label="标签"
-                value={tag}
-                onChange={(e) => update({ tag: e.target.value })}
-              >
-                <option value="">全部标签</option>
-                {(list.data && 'tags' in list.data ? list.data.tags : []).map(
-                  (t) => (
-                    <option key={t}>{t}</option>
-                  ),
-                )}
-              </select>
-            </label>
-            <label>
-              收藏状态
-              <select
-                aria-label="收藏状态"
-                value={String(archived)}
-                onChange={(e) => update({ archived: e.target.value })}
-              >
-                <option value="false">已收藏</option>
-                <option value="true">已取消</option>
-              </select>
-            </label>
-          </>
-        )}
-        </details><button className="button button--primary">搜索</button>
-      </form>
-      <SummaryPanel selected={picked} clear={() => setPicked([])} />
+        <label>
+          标签
+          <select
+            aria-label="标签"
+            value={tag}
+            onChange={(e) => update({ tag: e.target.value })}
+          >
+            <option value="">全部标签</option>
+            {(list.data && 'tags' in list.data ? list.data.tags : []).map(
+              (t) => (
+                <option key={t}>{t}</option>
+              ),
+            )}
+          </select>
+        </label>
+        <label>
+          收藏状态
+          <select
+            aria-label="收藏状态"
+            value={String(archived)}
+            onChange={(e) => update({ archived: e.target.value })}
+          >
+            <option value="false">已收藏</option>
+            <option value="true">已取消</option>
+          </select>
+        </label>
+      </div>
+      <details className="favorites-summary" open={!!params.get('summary') || active.length > 0}>
+        <summary>整理与笔记{active.length > 0 ? ' · 已选 ' + active.length + ' 条' : ''}</summary>
+        <SummaryPanel selected={active} clear={() => setPicked([])} />
+      </details>
       {list.isError && (
         <p role="alert">
           {api.message(list.error)}{' '}
@@ -372,23 +369,14 @@ export default function LibraryPage() {
           <p role="status">
             {list.isPending
               ? '正在读取资料…'
-              : `共${list.data?.total ?? 0}条${scope === 'library' ? '收藏记录' : '已存来源'}`}
+              : `共${list.data?.total ?? 0}条收藏记录`}
           </p>
           {list.data?.total === 0 && (
             <div className="information-empty">
-              {scope==='library' && <div><Link to="/research">去信息搜集</Link> · <button type="button" className="text-link" onClick={() => setAction('link')}>粘贴链接</button></div>}
-              <h2>
-                {scope === 'library'
-                  ? '当前没有符合条件的收藏'
-                  : '没有找到已存正文'}
-              </h2>
-              <p>
-                {query || tag || kind
-                  ? '可以换一组关键词或清除筛选条件。'
-                  : scope === 'library'
-                    ? '在调研结果或官方通知中点“收藏到信息库”，也可以先搜索已有资料。'
-                    : '完成一次调研后，可以在这里跨任务搜索已读取的正文。'}
-              </p>
+              <Bookmark size={32} aria-hidden="true" />
+              <h2>这里还没有收藏</h2>
+              <p>{tag || kind || archived ? '试试其他筛选条件。' : '按主题收藏资料，随时记录自己的想法。'}</p>
+              <div className="information-actions"><Link to="/research">去经验搜集</Link><button type="button" className="text-link" onClick={()=>setAction('link')}>粘贴链接</button></div>
               <button
                 className="text-link"
                 onClick={() =>
@@ -401,7 +389,7 @@ export default function LibraryPage() {
           )}
           <ul>
             {list.data?.items.map((row) =>
-              'snapshot_sha256' in row ? (
+              (
                 <li
                   key={row.id}
                   className={row.id === selected ? 'is-selected' : ''}
@@ -410,7 +398,7 @@ export default function LibraryPage() {
                     <label className="information-pick">
                       <input
                         type="checkbox"
-                        checked={picked.some((p) => p.id === row.id)}
+                        checked={active.some((p) => p.id === row.id)}
                         onChange={(e) =>
                           setPicked((current) =>
                             e.target.checked
@@ -448,21 +436,6 @@ export default function LibraryPage() {
                     <p className="information-excerpt">笔记：{row.note}</p>
                   )}
                 </li>
-              ) : (
-                <li
-                  key={`${row.capture.kind}:${row.capture.task_id || row.capture.notice_id}:${row.capture.note_id || row.capture.source_revision}`}
-                >
-                  <span className="information-muted">
-                    {row.capture.kind === 'xhs' ? '小红书' : '官方通知'} ·{' '}
-                    {formatDate(row.fetched_at)}
-                  </span>
-                  <h2>{row.title}</h2>
-                  <p className="information-excerpt">{row.excerpt}</p>
-                  <div className="information-actions">
-                    <Link to={row.origin_path}>回到来源记录</Link>
-                    <CaptureButton source={row.capture} />
-                  </div>
-                </li>
               ),
             )}
           </ul>
@@ -489,7 +462,7 @@ export default function LibraryPage() {
           )}
         </div>
         {selected && (
-          <div>
+          <div><button type="button" className="text-link favorites-close" onClick={()=>update({item:''})}>返回收藏列表</button>
             {detail.isPending ? (
               <p role="status">正在读取收藏…</p>
             ) : detail.isError ? (

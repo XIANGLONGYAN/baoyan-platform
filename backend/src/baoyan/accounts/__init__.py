@@ -5,7 +5,7 @@ limits. Call ``init``/``close`` in the app lifespan. No files are written merely
 by constructing this object, so schema generation needs no live account database.
 """
 from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager, closing
+from contextlib import asynccontextmanager, closing, contextmanager
 from datetime import datetime, timedelta, timezone
 import os
 import secrets
@@ -100,6 +100,21 @@ class UserDatabase(SQLAlchemyUserDatabase[User, uuid.UUID]):
 
 
 class Accounts:
+    @contextmanager
+    def session_commit_guard(self, request, owner):
+        # Serialize the short task commit/enqueue with logout, reset and disable.
+        with closing(sqlite3.connect(self.settings.database, timeout=10)) as db:
+            db.execute("BEGIN IMMEDIATE")
+            cutoff = datetime.now(timezone.utc) - timedelta(seconds=self.settings.session_lifetime_seconds)
+            row = db.execute(
+                'SELECT 1 FROM accesstoken t JOIN "user" u ON u.id=t.user_id '
+                'WHERE t.token=? AND u.id=? AND u.is_active=1 AND u.is_verified=1 AND t.created_at>=?',
+                (request.cookies.get("baoyan_session"), owner, cutoff.replace(tzinfo=None).isoformat(" ")),
+            ).fetchone()
+            if row is None:
+                raise HTTPException(401, detail={"code": "SESSION_REVOKED", "message": "请重新登录工作台。"})
+            yield
+
     def __init__(self, settings: AccountSettings):
         self.settings = settings
         self.secret = settings.secret
@@ -195,7 +210,18 @@ class Accounts:
         )
         backend = AuthenticationBackend(name="cookie", transport=transport, get_strategy=get_strategy)
         self.users = FastAPIUsers[User, uuid.UUID](get_manager, [backend])
-        self.current_user = self.users.current_user(active=True, verified=True)
+        # Whoever the cookie belongs to; only /auth/me uses it, so a tab can always learn its real identity.
+        self.session_user = self.users.current_user(active=True, verified=True)
+
+        async def current_user(request: Request, user: User = Depends(self.session_user)) -> User:
+            # A page sends the account it last confirmed. If another tab has since signed in as someone
+            # else, the shared cookie must not act on the new account with the old page's data.
+            expected = request.headers.getlist("x-workspace-user")
+            if expected and expected != [str(user.id)]:
+                raise HTTPException(409, {"code": "SESSION_CHANGED", "message": "登录账号已变化，请重新确认后继续。"})
+            return user
+
+        self.current_user = current_user
         self.router = APIRouter(prefix="/web-api")
         self.router.include_router(self.users.get_register_router(UserRead, UserCreate), prefix="/auth", tags=["accounts"])
         self.router.include_router(self.users.get_auth_router(backend, requires_verification=True), prefix="/auth", tags=["accounts"])
@@ -207,7 +233,7 @@ class Accounts:
             return AuthConfig(registration_mode=settings.registration_mode, email_delivery=settings.mail_backend)
 
         @self.router.get("/auth/me", response_model=UserRead, tags=["accounts"])
-        async def me(user=Depends(self.current_user)):
+        async def me(user=Depends(self.session_user)):
             return user
 
         @self.router.get("/account/profile", response_model=ProfileRead, tags=["accounts"])

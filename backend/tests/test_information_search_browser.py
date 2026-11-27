@@ -54,6 +54,26 @@ async def test_browser_renders_dynamic_official_text(tmp_path, monkeypatch, dela
     assert requests == [url, 'https://college.example.edu.cn/data.js',
                         url, url, 'https://college.example.edu.cn/data.js']
 
+
+@pytest.mark.asyncio
+async def test_saved_article_renders_the_downloaded_document_without_refetching(monkeypatch):
+    if not browser.browser_executable():
+        pytest.skip('System Chromium is not available')
+    from baoyan.modules.xiaohongshu.library.public_article_body import parse_public_article
+    url = 'https://mp.weixin.qq.com/s/sample-post'
+    html = b'<h1 id="activity-name">Title</h1><article id="js_content"></article><script src="/body.js"></script>'
+    loaded = []
+    def fetch(target, domains):
+        loaded.append(target)
+        assert target == 'https://mp.weixin.qq.com/body.js'
+        return target, 'application/javascript', b'document.querySelector("article").textContent="Rendered source";'
+    monkeypatch.setattr(browser, 'download', fetch)
+    document = (url, 'text/html;charset=utf-8', html)
+    rendered = await browser.render_public_article(url, ('mp.weixin.qq.com',), document)
+    assert parse_public_article('wechat', url, url, rendered) == ('Title', 'Rendered source')
+    assert loaded == ['https://mp.weixin.qq.com/body.js']
+
+
 def test_notice_api_uses_article_heading_before_site_h1_and_falls_back_to_document_title(monkeypatch):
     from test_information_search import URL, workbench
     from baoyan.modules.information_search import official

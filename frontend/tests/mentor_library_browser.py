@@ -39,12 +39,17 @@ def verify(browser, width, operation):
         elif path.endswith('/reviews'):
             assert query.get('dataset_version')==['v1']
             number=int(query.get('page',['1'])[0]); reviews.append(number)
-            data={'dataset_version':'v1','total':21,'items':[{'id':f'R{i}','data':{'source':f'出处{i}'}} for i in range((number-1)*20+1,min(number*20,21)+1)]}
+            data={'dataset_version':'v1','total':21,'items':[{'id':f'R{i}','data':{'source':f'出处{i}', 'text':f'评价正文{i}', 'display_permission':'withheld' if i == 1 else 'authenticated_display'}} for i in range((number-1)*20+1,min(number*20,21)+1)]}
         elif '/mentors/M1' in path:
             data=dict(id='M1', name='合成导师', institution='合成大学', department='',dataset_version='v1',profile={},warnings=[],sources=[],review_count=21)
         else: data=[]
         route.fulfill(json=data)
     page.route('**/*',serve)
+    page.goto(SITE+'/mentor-discovery')
+    expect(page.locator('.app-header a[href^="/mentor-"]').filter(has_text='匹配比较')).to_have_count(1)
+    for title in ('发现导师', '意向导师', '联系准备'):
+        expect(page.locator('.app-header').get_by_role('link', name=title, exact=True)).to_have_count(1)
+    expect(page.locator('.app-header a[href="/mentor-library/matching"], .app-header a[href="/mentor-matching"]')).to_have_count(0)
     page.goto(SITE+'/mentor-library/matching?job=A')
     page.get_by_text('历史推荐',exact=True).click()
     page.get_by_role('button',name='加载更多历史',exact=True).click()
@@ -73,16 +78,18 @@ def verify(browser, width, operation):
     expect(page.locator('details a')).to_have_count(1)
     expect(page.locator('details a')).to_have_attribute('href','/mentor-library/matching?job=OTHER')
     page.goto(SITE+'/mentor-library/mentors/M1?dataset_version=v1')
-    page.get_by_role('button',name='查看评价出处',exact=True).click()
-    expect(page.get_by_role('heading',name='评价索引 R20',exact=True)).to_be_visible()
-    page.get_by_role('button',name='加载更多评价出处',exact=True).click()
-    expect(page.get_by_role('heading',name='评价索引 R21',exact=True)).to_be_visible()
-    expect(page.locator('article')).to_have_count(21)
+    page.get_by_role('button',name='查看评价',exact=True).click()
+    expect(page.get_by_text('评价正文20',exact=True)).to_be_visible()
+    expect(page.get_by_text('出处20',exact=True)).to_have_count(0)
+    expect(page.get_by_text('评价正文1',exact=True)).to_have_count(0)
+    page.get_by_role('button',name='加载更多评价',exact=True).click()
+    expect(page.get_by_text('评价正文21',exact=True)).to_be_visible()
+    expect(page.locator('article')).to_have_count(20)
     assert reviews==[1,2]
-    expect(page.get_by_role('button',name='加载更多评价出处',exact=True)).to_have_count(0)
+    expect(page.get_by_role('button',name='加载更多评价',exact=True)).to_have_count(0)
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
     context.close()
-    print(f'{width}px {operation}: delayed cache, 21 histories, 21 reviews, account isolation PASS',flush=True)
+    print(f'{width}px {operation}: delayed cache, 21 histories, 20 visible reviews, account isolation PASS',flush=True)
 
 if __name__=='__main__':
     with sync_playwright() as pw:

@@ -114,7 +114,6 @@ def create_router(library: Library, owner_dependency, user_dependency, profiles=
                 page_size: int = Query(20, ge=1, le=100), owner=Depends(owner_dependency)):
         version = run(library.version, dataset_version)
         rows = run(library.records, mentor_id, version, 'reviews')
-        # Delivery contains index metadata rather than review prose. Do not expose sentiment as a rating.
         allowed = {'source', 'source_url', 'source_school', 'source_department', 'source_review_id',
                    'source_teacher_id', 'source_status', 'identity_match_method', 'source_locator',
                    'source_locations', 'available_review_fields'}
@@ -124,9 +123,15 @@ def create_router(library: Library, owner_dependency, user_dependency, profiles=
             if isinstance(value, list):
                 return [sanitize(v) for v in value]
             return value
-        return {'dataset_version': version, 'total': len(rows),
-                'items': [row | {'data': sanitize({k: v for k, v in row['data'].items() if k in allowed})}
-                          for row in rows[(page-1)*page_size:page*page_size]]}
+        items = []
+        for row in rows[(page-1)*page_size:page*page_size]:
+            review = row['data']
+            data = sanitize({k: v for k, v in review.items() if k in allowed})
+            body = review.get('text')
+            if review.get('display_permission') == 'authenticated_display' and isinstance(body, str) and body.strip():
+                data.update(text=body, display_permission='authenticated_display')
+            items.append(row | {'data': data})
+        return {'dataset_version': version, 'total': len(rows), 'items': items}
 
     @router.get('/sources/{source_id}', response_model=SourceRead)
     def source(source_id: str, dataset_version: str | None = None, owner=Depends(owner_dependency)):

@@ -1,5 +1,57 @@
 // Generated from the actual Python API. Run npm run api:generate; do not edit.
 export interface paths {
+    "/web-api/information-search/experience-feedback/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Feedback */
+        put: operations["feedback_web_api_information_search_experience_feedback__identifier__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preferences */
+        get: operations["preferences_web_api_information_search_experience_preferences_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Preferences */
+        patch: operations["update_preferences_web_api_information_search_experience_preferences_patch"];
+        trace?: never;
+    };
+    "/web-api/information-search/experience-recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recommendations */
+        post: operations["recommendations_web_api_information_search_experience_recommendations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/follows": {
         parameters: {
             query?: never;
@@ -53,6 +105,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/source-invitations/{identifier}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_source_invitations__identifier__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/topic-plan": {
         parameters: {
             query?: never;
@@ -87,6 +156,194 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-account-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Accounts */
+        get: operations["search_accounts_web_api_information_search_wechat_account_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Accounts */
+        get: operations["accounts_web_api_information_search_wechat_accounts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-article-follows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Follow Article */
+        post: operations["follow_article_web_api_information_search_wechat_article_follows_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Articles */
+        get: operations["articles_web_api_information_search_wechat_articles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-articles/{identifier}/rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rate */
+        put: operations["rate_web_api_information_search_wechat_articles__identifier__rating_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-articles/{identifier}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read */
+        post: operations["read_web_api_information_search_wechat_articles__identifier__read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-source-invitations/{identifier}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_wechat_source_invitations__identifier__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recommend */
+        get: operations["recommend_web_api_information_search_wechat_suggestions_get"];
+        put?: never;
+        post?: never;
+        /** Dismiss */
+        delete: operations["dismiss_web_api_information_search_wechat_suggestions_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-suggestions/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Account */
+        post: operations["confirm_account_web_api_information_search_wechat_suggestions_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/zhihu-inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Zhihu Inbox */
+        get: operations["zhihu_inbox_web_api_information_search_zhihu_inbox_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/zhihu-inbox/{identifier}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read Zhihu */
+        post: operations["read_zhihu_web_api_information_search_zhihu_inbox__identifier__read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -97,6 +354,37 @@ export interface components {
             id: string;
             /** Label */
             label: string;
+        };
+        /** AccountSelection */
+        AccountSelection: {
+            /** Target */
+            target: string;
+        };
+        /** Article */
+        Article: {
+            /** Excerpt */
+            excerpt: string;
+            /** Found */
+            found: number;
+            /** Id */
+            id: number;
+            /** Is Read */
+            is_read: boolean;
+            /** Label */
+            label: string;
+            /** Rating */
+            rating: ("helpful" | "neutral" | "less") | null;
+            /** Target */
+            target: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** ArticleInput */
+        ArticleInput: {
+            /** Url */
+            url: string;
         };
         /** CachedSource */
         CachedSource: {
@@ -133,8 +421,86 @@ export interface components {
             /** Topic */
             topic: string;
         };
+        /** ExperienceFeedback */
+        ExperienceFeedback: {
+            /**
+             * Preference
+             * @enum {string}
+             */
+            preference: "more" | "less" | "neutral";
+        };
+        /** ExperienceItem */
+        ExperienceItem: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "experience" | "official_notice";
+            /**
+             * Evidence Level
+             * @enum {string}
+             */
+            evidence_level: "full_text" | "search_excerpt";
+            /** Excerpt */
+            excerpt: string;
+            /** Id */
+            id: string;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** ExperiencePreferences */
+        ExperiencePreferences: {
+            /** Interests */
+            interests?: string[];
+            /** Majors */
+            majors?: string[];
+            /** Schools */
+            schools?: string[];
+            /** Stages */
+            stages?: string[];
+        };
+        /** ExperienceRecommendationQuery */
+        ExperienceRecommendationQuery: {
+            /** Folder Id */
+            folder_id?: string | null;
+            /**
+             * Limit
+             * @default 12
+             */
+            limit: number;
+            /**
+             * Query
+             * @default
+             */
+            query: string;
+        };
+        /** ExperienceRecommendations */
+        ExperienceRecommendations: {
+            /** Blocked Sources */
+            blocked_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            /** Busy Sources */
+            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            /** Items */
+            items: components["schemas"]["ExperienceItem"][];
+            /**
+             * Needs Preferences
+             * @default false
+             */
+            needs_preferences: boolean;
+        };
         /** Follow */
         Follow: {
+            /** Baseline Only */
+            baseline_only: boolean;
+            /** Baseline Ready */
+            baseline_ready: boolean;
             /** Due */
             due: number | null;
             /** Enabled */
@@ -153,7 +519,18 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "wechat" | "xiaohongshu";
+            platform: "wechat" | "xiaohongshu" | "zhihu";
+            /** Updates Available */
+            updates_available: boolean;
+        };
+        /** FollowedAccount */
+        FollowedAccount: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Target */
+            target: string;
         };
         /** FollowInput */
         FollowInput: {
@@ -163,11 +540,15 @@ export interface components {
             candidate_index?: number | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Enable On Create */
+            enable_on_create?: boolean | null;
             /**
              * Platform
              * @enum {string}
              */
-            platform: "wechat" | "xiaohongshu";
+            platform: "wechat" | "xiaohongshu" | "zhihu";
+            /** Query */
+            query?: string | null;
         };
         /** FollowList */
         FollowList: {
@@ -181,18 +562,70 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** InboxItem */
+        InboxItem: {
+            /** Excerpt */
+            excerpt: string;
+            /** Found */
+            found: number;
+            /** Id */
+            id: string;
+            /** Read */
+            read: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** InformationQuery */
         InformationQuery: {
             /** Candidate Indices */
             candidate_indices?: number[] | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Exclude Saved */
+            exclude_saved?: boolean | null;
             /** Official Notices Only */
             official_notices_only?: boolean | null;
             /** Query */
             query: string;
             /** Sources */
             sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
+        };
+        /** Invitation */
+        Invitation: {
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "notice";
+            /** Label */
+            label: string;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+            /**
+             * Subscribed
+             * @default false
+             */
+            subscribed: boolean;
         };
         /** Mentor */
         Mentor: {
@@ -202,6 +635,14 @@ export interface components {
             name: string;
             /** School */
             school: string;
+        };
+        /** RatingInput */
+        RatingInput: {
+            /**
+             * Rating
+             * @enum {string}
+             */
+            rating: "helpful" | "neutral" | "less";
         };
         /** SearchBlock */
         SearchBlock: {
@@ -223,7 +664,7 @@ export interface components {
             unattributed_sources?: components["schemas"]["Source"][];
             /** Unavailable Reasons */
             unavailable_reasons?: {
-                [key: string]: "not_configured" | "quota_unavailable";
+                [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited";
             };
         };
         /** SearchResponse */
@@ -246,6 +687,7 @@ export interface components {
              * @default
              */
             excerpt: string;
+            invitation?: components["schemas"]["Invitation"] | null;
             /**
              * Platform
              * @enum {string}
@@ -263,6 +705,20 @@ export interface components {
             read_status: "readable" | "verification_required" | "unavailable" | "excerpt_only";
             /** Retrieval Method */
             retrieval_method?: ("browser" | "official_reader") | null;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            wechat_invitation?: components["schemas"]["WechatInvitation"] | null;
+        };
+        /** Suggestion */
+        Suggestion: {
+            /** Label */
+            label: string;
+            /** Reason */
+            reason: string;
+            /** Target */
+            target: string;
             /** Title */
             title: string;
             /** Url */
@@ -299,6 +755,33 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** WechatInvitation */
+        WechatInvitation: {
+            /** Account */
+            account: string;
+            /**
+             * Destination
+             * @enum {string}
+             */
+            destination: "notices" | "messages";
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Subscribed
+             * @default false
+             */
+            subscribed: boolean;
+        };
+        /** ZhihuInbox */
+        ZhihuInbox: {
+            /** Items */
+            items: components["schemas"]["InboxItem"][];
+        };
     };
     responses: never;
     parameters: never;
@@ -308,6 +791,127 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    feedback_web_api_information_search_experience_feedback__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExperienceFeedback"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceFeedback"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preferences_web_api_information_search_experience_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperiencePreferences"];
+                };
+            };
+        };
+    };
+    update_preferences_web_api_information_search_experience_preferences_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExperiencePreferences"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperiencePreferences"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recommendations_web_api_information_search_experience_recommendations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExperienceRecommendationQuery"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceRecommendations"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     follows_web_api_information_search_follows_get: {
         parameters: {
             query?: never;
@@ -456,6 +1060,35 @@ export interface operations {
             };
         };
     };
+    confirm_web_api_information_search_source_invitations__identifier__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     topic_plan_web_api_information_search_topic_plan_post: {
         parameters: {
             query?: never;
@@ -510,6 +1143,343 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SearchResponse"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_accounts_web_api_information_search_wechat_account_search_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestion"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accounts_web_api_information_search_wechat_accounts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowedAccount"][];
+                };
+            };
+        };
+    };
+    follow_article_web_api_information_search_wechat_article_follows_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArticleInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    articles_web_api_information_search_wechat_articles_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Article"][];
+                };
+            };
+        };
+    };
+    rate_web_api_information_search_wechat_articles__identifier__rating_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatingInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_information_search_wechat_articles__identifier__read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_web_api_information_search_wechat_source_invitations__identifier__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recommend_web_api_information_search_wechat_suggestions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestion"][];
+                };
+            };
+        };
+    };
+    dismiss_web_api_information_search_wechat_suggestions_delete: {
+        parameters: {
+            query: {
+                target: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_account_web_api_information_search_wechat_suggestions_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountSelection"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    zhihu_inbox_web_api_information_search_zhihu_inbox_get: {
+        parameters: {
+            query?: {
+                unread_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ZhihuInbox"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_zhihu_web_api_information_search_zhihu_inbox__identifier__read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

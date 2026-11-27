@@ -17,6 +17,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/current-resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current Resume */
+        get: operations["current_resume_web_api_materials_current_resume_get"];
+        /** Mark Current Resume */
+        put: operations["mark_current_resume_web_api_materials_current_resume_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/documents": {
         parameters: {
             query?: never;
@@ -261,12 +279,210 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create */
+        post: operations["create_web_api_materials_resume_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save */
+        put: operations["save_web_api_materials_resume__identifier__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/extract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Extract */
+        post: operations["extract_web_api_materials_resume_extract_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/from-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** From Profile */
+        post: operations["from_profile_web_api_materials_resume_from_profile_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/render": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Render */
+        post: operations["render_web_api_materials_resume_render_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_web_api_materials_resume_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/resume/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise */
+        post: operations["revise_web_api_materials_resume_revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Templates */
+        get: operations["templates_web_api_materials_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/templates/{template}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview Template */
+        get: operations["preview_template_web_api_materials_templates__template__preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AssistRead */
+        AssistRead: {
+            /** Changes */
+            changes: components["schemas"]["Change"][];
+            content: components["schemas"]["ResumeContent"];
+            /** Dropped */
+            dropped?: components["schemas"]["Dropped"][];
+            /** Issues */
+            issues?: components["schemas"]["Issue"][];
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+        };
+        /** Basics */
+        Basics: {
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /** Extra Lines */
+            extra_lines?: string[];
+            /**
+             * Intent
+             * @default
+             */
+            intent: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Phone
+             * @default
+             */
+            phone: string;
+        };
         /** Body_upload_web_api_materials_files_post */
         Body_upload_web_api_materials_files_post: {
+            /**
+             * Current Resume
+             * @default false
+             */
+            current_resume: boolean;
             /** File */
             file: string;
         };
@@ -284,6 +500,32 @@ export interface components {
             };
             /** Upload Limit Bytes */
             upload_limit_bytes: number;
+        };
+        /**
+         * Change
+         * @description One unit the user adopts or rejects. `id`: basics | order | section:<id> | entry:<id> | order:<section id>.
+         */
+        Change: {
+            /** Entry Id */
+            entry_id?: string | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Lines */
+            lines: components["schemas"]["DiffLine"][];
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "update" | "add" | "remove" | "order";
+            /** Section Id */
+            section_id?: string | null;
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "basics" | "section" | "entry";
         };
         /** CopyContext */
         CopyContext: {
@@ -327,10 +569,29 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** CurrentResumeWrite */
+        CurrentResumeWrite: {
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+        };
+        /** DiffLine */
+        DiffLine: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "removed" | "added";
+            /** Text */
+            text: string;
+        };
         /** DocumentRead */
         DocumentRead: {
             /** Body */
             body: string;
+            content?: components["schemas"]["ResumeContent"] | null;
             copy_context?: components["schemas"]["CopyContext"] | null;
             /** Created At */
             created_at: string;
@@ -378,6 +639,8 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Template */
+            template?: ("classic" | "modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -405,6 +668,8 @@ export interface components {
             reviewed: boolean;
             /** Revision */
             revision: number;
+            /** Template */
+            template?: ("classic" | "modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -425,6 +690,13 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** Dropped */
+        Dropped: {
+            /** Label */
+            label: string;
+            /** Reason */
+            reason: string;
+        };
         /** EditWrite */
         EditWrite: {
             /** Body */
@@ -437,6 +709,40 @@ export interface components {
              */
             reviewed: boolean;
             /** Title */
+            title: string;
+        };
+        /** Entry */
+        Entry: {
+            /** Bullets */
+            bullets?: string[];
+            /**
+             * End
+             * @default
+             */
+            end: string;
+            /** Id */
+            id: string;
+            /**
+             * Meta
+             * @default
+             */
+            meta: string;
+            /** Pairs */
+            pairs?: components["schemas"]["Pair"][];
+            /**
+             * Start
+             * @default
+             */
+            start: string;
+            /**
+             * Subtitle
+             * @default
+             */
+            subtitle: string;
+            /**
+             * Title
+             * @default
+             */
             title: string;
         };
         /** Evidence */
@@ -458,6 +764,40 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** ExtractRead */
+        ExtractRead: {
+            content: components["schemas"]["ResumeContent"];
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+            /** Filename */
+            filename: string;
+            /** Missing Information */
+            missing_information: string[];
+            /** Model */
+            model: string;
+            /** Sha256 */
+            sha256: string;
+            /** Usage */
+            usage?: {
+                [key: string]: number;
+            };
+        };
+        /** ExtractWrite */
+        ExtractWrite: {
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
         /** FileOrigin */
         FileOrigin: {
             /**
@@ -478,6 +818,11 @@ export interface components {
             bytes: number;
             /** Created At */
             created_at: string;
+            /**
+             * Current Resume
+             * @default false
+             */
+            current_resume: boolean;
             /** Filename */
             filename: string;
             /**
@@ -526,6 +871,23 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Issue */
+        Issue: {
+            /** Bullet */
+            bullet?: number | null;
+            /** Change Id */
+            change_id?: string | null;
+            /** Entry Id */
+            entry_id?: string | null;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Problem */
+            problem: string;
+            /** Section Id */
+            section_id?: string | null;
         };
         /** MentorContext */
         MentorContext: {
@@ -668,6 +1030,19 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** Pair */
+        Pair: {
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
         /** PdfPreview */
         PdfPreview: {
             /**
@@ -683,6 +1058,145 @@ export interface components {
             page_count: number;
             /** Revision */
             revision: number;
+        };
+        /** ProfileDraftWrite */
+        ProfileDraftWrite: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Template
+             * @default classic
+             * @enum {string}
+             */
+            template: "classic" | "modern";
+            /** Title */
+            title?: string | null;
+        };
+        /** RenderRead */
+        RenderRead: {
+            /** Height */
+            height: number;
+            /** Image */
+            image: string;
+            /** Missing Glyphs */
+            missing_glyphs: string[];
+            /** Page */
+            page: number;
+            /** Page Count */
+            page_count: number;
+            /**
+             * Template
+             * @enum {string}
+             */
+            template: "classic" | "modern";
+            /** Width */
+            width: number;
+        };
+        /**
+         * RenderWrite
+         * @description Unsaved content, rendered as the editor types.
+         */
+        RenderWrite: {
+            content: components["schemas"]["ResumeContent"];
+            /**
+             * Page
+             * @default 1
+             */
+            page: number;
+            /**
+             * Template
+             * @default classic
+             * @enum {string}
+             */
+            template: "classic" | "modern";
+            /**
+             * Width
+             * @default 1240
+             */
+            width: number;
+        };
+        /** ResumeContent */
+        ResumeContent: {
+            basics?: components["schemas"]["Basics"];
+            /** Sections */
+            sections?: components["schemas"]["Section"][];
+        };
+        /** ResumeCreate */
+        ResumeCreate: {
+            content?: components["schemas"]["ResumeContent"] | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Source File Id */
+            source_file_id?: string | null;
+            /**
+             * Template
+             * @default classic
+             * @enum {string}
+             */
+            template: "classic" | "modern";
+            /**
+             * Title
+             * @default 简历
+             */
+            title: string;
+        };
+        /** ResumeSave */
+        ResumeSave: {
+            content: components["schemas"]["ResumeContent"];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Reviewed
+             * @default false
+             */
+            reviewed: boolean;
+            /**
+             * Template
+             * @enum {string}
+             */
+            template: "classic" | "modern";
+            /** Title */
+            title: string;
+        };
+        /** ReviewWrite */
+        ReviewWrite: {
+            /** Application Id */
+            application_id?: string | null;
+            content: components["schemas"]["ResumeContent"];
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ReviseWrite */
+        ReviseWrite: {
+            content: components["schemas"]["ResumeContent"];
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Instruction */
+            instruction: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Section Id */
+            section_id?: string | null;
         };
         /** RevisionContext */
         RevisionContext: {
@@ -709,6 +1223,39 @@ export interface components {
             source_document_id: string;
             /** Source Revision */
             source_revision: number;
+        };
+        /** Section */
+        Section: {
+            /** Entries */
+            entries?: components["schemas"]["Entry"][];
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
+        /** TemplateRead */
+        TemplateRead: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "classic" | "modern";
+            /**
+             * Kind
+             * @default resume
+             * @constant
+             */
+            kind: "resume";
+            /** Name */
+            name: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -748,6 +1295,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Capabilities"];
+                };
+            };
+        };
+    };
+    current_resume_web_api_materials_current_resume_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"] | null;
+                };
+            };
+        };
+    };
+    mark_current_resume_web_api_materials_current_resume_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CurrentResumeWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -1343,6 +1943,290 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_web_api_materials_resume_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResumeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_web_api_materials_resume__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResumeSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    extract_web_api_materials_resume_extract_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtractWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExtractRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    from_profile_web_api_materials_resume_from_profile_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileDraftWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    render_web_api_materials_resume_render_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenderWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenderRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_web_api_materials_resume_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_web_api_materials_resume_revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviseWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    templates_web_api_materials_templates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateRead"][];
+                };
+            };
+        };
+    };
+    preview_template_web_api_materials_templates__template__preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                template: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Page 1 of the fictional sample */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": unknown;
                 };
             };
             /** @description Validation Error */

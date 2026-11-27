@@ -1,10 +1,11 @@
-import { FolderPlus, Link2 } from 'lucide-react';
+import { FolderPlus, Folder, Bookmark, Inbox, Link2 } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import { request } from '../../shared/http';
 import * as api from './api';
+import { queueArticle, useReaderStatus } from './articleReader';
 
 type Folder = { id: string; name: string };
 export const sourceNames = {
@@ -32,12 +33,14 @@ export function LinkBookmark({
   excerpt = '',
   folder = '',
   onOpenSaved,
+  onSaved,
 }: {
   url?: string;
   title?: string;
   excerpt?: string;
   folder?: string;
   onOpenSaved?: () => void;
+  onSaved?: () => void;
 }) {
   const [value, setValue] = useState(''),
     [caption, setCaption] = useState(''),
@@ -65,15 +68,19 @@ export function LinkBookmark({
         folder_id: destination === 'unfiled' ? null : destination || (folders.data?.length ? null : undefined),
       }),
     onSuccess: (entry) => {
+      queueArticle(entry);
       cache.setQueryData([...api.key, 'link', address], entry);
+      onSaved?.();
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });
   const current = saved.data?.active ? saved.data : !url ? capture.data : null;
+  const reading = useReaderStatus(current?.id || '');
   if (current)
     return (
       <span>
         <Link onClick={onOpenSaved} to={'/research/library?item=' + current.id}>查看已收藏资料</Link>
+        {reading && <span role="status">{reading}</span>}
         {!url && (
           <button
             type="button"
@@ -157,6 +164,8 @@ export function CompleteBody({
   onComplete: (updated: api.Item) => void;
 }) {
   const [text, setText] = useState('');
+  const reading = useReaderStatus(entry.id);
+  useEffect(() => { queueArticle(entry); }, [entry.id, entry.revision]);
   const cache = useQueryClient();
   const save = useMutation({
     mutationFn: () =>
@@ -172,6 +181,13 @@ export function CompleteBody({
   });
   return (
     <div>
+      {reading && <p role="status">{reading}</p>}
+      {entry.kind === 'zhihu' && <p>知乎原链接已保存。可打开原文，或手动补充正文。</p>}
+      {reading.includes('连接本机阅读器') && <details>
+        <summary>连接本机阅读器（桌面 Chrome 或 Edge）</summary>
+        <p><a href="/assets/local-article-reader.zip" download>下载阅读器</a>并解压，在浏览器扩展管理页开启开发者模式，选择“加载已解压的扩展程序”。返回已登录的工作台，点击一次阅读器图标绑定当前账号。</p>
+        <p>阅读器在后台读取当前浏览器可访问的文章。需要平台验证时，收藏会保留原链接，可在下方补充正文。</p>
+      </details>}
       <label>
         补充来源正文
         <textarea
@@ -255,18 +271,11 @@ export function FolderTools({
   return (
     <section>
       <div className="library-tools">
-        <label>
-          浏览文件夹
-          <select value={folder} onChange={(e) => choose(e.target.value)}>
-            <option value="">全部收藏</option>
-            <option value="unfiled">未归档</option>
-            {folders.data?.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <nav className="favorites-folders" aria-label="收藏文件夹">
+          <button type="button" aria-current={!folder ? 'page' : undefined} onClick={()=>choose('')}><Bookmark size={18} aria-hidden="true" />全部收藏</button>
+          <button type="button" aria-current={folder === 'unfiled' ? 'page' : undefined} onClick={()=>choose('unfiled')}><Inbox size={18} aria-hidden="true" />未归档</button>
+          {folders.data?.map(f=><button key={f.id} type="button" aria-current={folder === f.id ? 'page' : undefined} onClick={()=>choose(f.id)}><Folder size={18} aria-hidden="true" /><span>{f.name}</span></button>)}
+        </nav>
         <button type="button" className="button" onClick={() => setAction('folder')}>
           <FolderPlus size={18} aria-hidden="true" />新建文件夹
         </button>

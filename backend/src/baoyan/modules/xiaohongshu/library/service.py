@@ -89,3 +89,22 @@ def source_search(owner, tasks, notices, library, *, query='', kind=None, offset
         if saved and saved.active:
             hit.saved_id = saved.id
     return SourcePage(items=hits, total=total, offset=offset, limit=limit)
+
+
+def owned_note_snapshot(tasks, owner, source_key):
+    """Reuse a detail only when it is visible in this user's normal task history."""
+    if not source_key.startswith('xhs:'):
+        return None
+    note_id = source_key.removeprefix('xhs:')
+    with sqlite3.connect(f'{tasks.path.as_uri()}?mode=ro', uri=True) as db:
+        row = db.execute("""
+            SELECT t.id FROM research_tasks t, json_each(t.result_json,'$.sources') s
+            WHERE t.owner_id=? AND NOT EXISTS (
+                SELECT 1 FROM research_evidence_tasks e WHERE e.task_id=t.id)
+                AND json_extract(s.value,'$.note_id')=? AND json_extract(s.value,'$.detail_read')=1
+                AND length(trim(json_extract(s.value,'$.text')))>0
+            ORDER BY t.created_at DESC,t.id DESC LIMIT 1
+        """, (owner, note_id)).fetchone()
+    if row:
+        return capture_source(owner, Capture(kind='xhs', task_id=row[0], note_id=note_id), tasks, None)
+    return None
