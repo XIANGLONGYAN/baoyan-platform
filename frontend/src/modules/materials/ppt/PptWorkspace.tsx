@@ -41,7 +41,7 @@ function NewPpt({ listHref }: { listHref: string }) {
     if (!user || busy) return;
     const owner = user.id;
     setBusy(true); setError('');
-    const item = application === params.get('application') ? params.get('item') : null;
+    const item = application && application === params.get('application') ? params.get('item') || null : null;
     const body = { title: title.trim() || purpose, template, application_id: application || null, item_id: item,
       ...(generate ? { purpose, duration } : {}) };
     const fingerprint = JSON.stringify([generate, body]);

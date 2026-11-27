@@ -158,7 +158,7 @@ class MaterialStore:
 
     @staticmethod
     def _json(record):
-        # Structured content is stored per revision in resume_contents, not in the document JSON.
+        # Resume/PPT content is stored in separate per-revision tables, not in document JSON.
         return record.model_dump_json(exclude=resume_store.EXCLUDED | {'ppt_content'})
 
     def _insert(self, db, owner, record):
@@ -214,7 +214,7 @@ class MaterialStore:
 
     @staticmethod
     def _keep_structure(previous, body):
-        # A text edit keeps the structured resume only while the text is still its derived body.
+        # A text edit keeps structure only while the text is still its derived body.
         return {} if body == previous.body else {'content': None, 'ppt_content': None, 'template': None}
 
     def edit(self, owner, identifier, payload: EditWrite):

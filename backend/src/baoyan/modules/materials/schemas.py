@@ -147,7 +147,7 @@ class DocumentSummary(Input):
     reviewed: bool
     application_id: UUID | None = None
     profile_revision: int | None = None
-    # Template of a structured resume revision; None for text documents.
+    # Template of a structured resume or PPT revision; None for text documents.
     template: TemplateId | PptTemplateId | None = None
 
 

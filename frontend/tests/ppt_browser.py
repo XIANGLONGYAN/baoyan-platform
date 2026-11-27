@@ -127,7 +127,7 @@ def verify(browser, width):
     assert api.sent('/materials/ppt')[0]['application_id'] == APPLICATION
     proof('blank')
 
-    page.goto(SITE + '/materials?view=new&kind=presentation&template=ppt-modern')
+    page.goto(SITE + '/materials?view=new&kind=presentation&application=&item=&template=ppt-modern')
     main.get_by_label('名称', exact=True).fill('【示例】面试自我介绍')
     main.get_by_label('用途', exact=True).select_option('科研汇报')
     main.get_by_label('时长').select_option('8')
@@ -135,6 +135,8 @@ def verify(browser, width):
     expect(main.locator('.ppt-editor')).to_be_visible()
     made = list(api.documents)[-1]
     assert api.sent('/materials/ppt/from-profile')[-1]['duration'] == 8
+    assert api.sent('/materials/ppt/from-profile')[-1]['application_id'] is None
+    assert api.sent('/materials/ppt/from-profile')[-1]['item_id'] is None
     assert api.documents[made]['template'] == 'ppt-modern'
     expect(main.locator('.ppt-slide-list li')).to_have_count(2)
     settled()
@@ -240,7 +242,8 @@ if __name__ == '__main__':
     for template in ('ppt-classic', 'ppt-modern'):
         (PROOF / f'{template}.png').write_bytes(template_preview(template))
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE') or pw.chromium.executable_path)
+        browser = pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE') or pw.chromium.executable_path,
+                                     chromium_sandbox=sys.platform.startswith('linux'))
         for width in (1440, 390):
             verify(browser, width)
         browser.close()
