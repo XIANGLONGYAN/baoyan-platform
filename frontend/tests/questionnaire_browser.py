@@ -3,6 +3,7 @@
 Only resume extraction is synthetic. Runs in sandboxed Chromium in CI.
 """
 import json
+from copy import deepcopy
 import os
 import socket
 import sys
@@ -25,6 +26,39 @@ from test_profile_intake_original import confirmation
 
 ROOT = Path(__file__).resolve().parents[2]
 PROOF = ROOT / 'var/questionnaire-proof'
+
+# Synthetic resume extraction, kept here so this test does not depend on profile_browser internals.
+FACTS = {'name': '', 'phone': '', 'email': '', 'school': '【示例】华东某大学', 'major': '新闻传播学', 'rank': '5', 'cohort': '90',
+         'rank_basis': '专业成绩排名', 'grade_value': '88.5', 'grade_scale': '100分制',
+         'english': [{'type': 'CET-6', 'language': '英语', 'score': '600', 'scale': ''}],
+         'experiences': [{'name': '【示例】校园媒体调研', 'organization': '', 'role': '主要参与者', 'period': '2025.03 – 2025.06', 'topic': '',
+                          'tasks': [], 'types': ['调研、访谈与分析'], 'contribution': '负责问卷设计', 'outcomes': []}]}
+
+
+DROP_PARSE = """(() => {
+  const original = window.fetch;
+  window.fetch = async (...args) => {
+    const response = await original(...args);
+    if (window.__dropNextParse && String(args[0]?.url ?? args[0]).includes('/assist/parse-resume')) {
+      window.__dropNextParse = false;
+      await response.text();
+      throw new TypeError('Failed to fetch');
+    }
+    return response;
+  };
+})();"""
+
+
+def open_page(browser, client, width):
+    context, page = profile.open_page(browser, client, width)
+    context.add_init_script(DROP_PARSE)  # lets a test lose one parse response, as a dropped connection
+    return context, page
+
+
+async def synthetic_model(_settings, operation, content):
+    profile.model_calls.append(operation)
+    assert operation == 'parse-resume' and '【示例】' in content
+    return deepcopy(FACTS), {'provider': 'synthetic'}
 
 
 def fit(page, frame, width, actions=True):
@@ -61,7 +95,7 @@ def consent(page):
 
 
 def journey(browser, client, origin, width):
-    context, page = profile.open_page(browser, client, width)
+    context, page = open_page(browser, client, width)
     with context:
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -139,7 +173,7 @@ def resume_and_complete(browser, client, origin, width):
                            data={'current_resume': 'true'}, files={'file': ('【示例】当前简历.txt', profile.RESUME_TEXT.encode(), 'text/plain')})
     assert uploaded.status_code == 201, uploaded.text
     before = len(profile.model_calls)
-    context, page = profile.open_page(browser, client, width)
+    context, page = open_page(browser, client, width)
     with context:
         page.goto(origin + '/application-profile')
         frame = frame_of(page)
@@ -180,7 +214,7 @@ def resume_and_complete(browser, client, origin, width):
 
 
 def save_from_top(browser, client, origin, width):
-    context, page = profile.open_page(browser, client, width)
+    context, page = open_page(browser, client, width)
     with context:
         page.goto(origin + '/application-profile')
         frame = frame_of(page)
@@ -207,7 +241,7 @@ def main():
                              frontend_dir=ROOT / 'frontend/dist', enqueue=lambda _: None, notice_enqueue=lambda _: None)
         server = uvicorn.Server(uvicorn.Config(app, log_level='warning', access_log=False))
         worker = threading.Thread(target=server.run, kwargs={'sockets': [listener]}, daemon=True)
-        with patch.object(assist, 'call_model', profile.synthetic_model), patch.dict(os.environ, {'DEEPSEEK_API_KEY': 'synthetic-never-sent', 'DEEPSEEK_MODEL': 'deepseek-flash'}), patch.object(profile.test_web, 'HEADERS', {'Origin': origin, 'X-Workspace-Client': 'web'}):
+        with patch.object(assist, 'call_model', synthetic_model), patch.dict(os.environ, {'DEEPSEEK_API_KEY': 'synthetic-never-sent', 'DEEPSEEK_MODEL': 'deepseek-flash'}), patch.object(profile.test_web, 'HEADERS', {'Origin': origin, 'X-Workspace-Client': 'web'}):
             worker.start()
             try:
                 for _ in range(200):

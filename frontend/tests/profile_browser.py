@@ -226,7 +226,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/confirm")) as long_save:
             goals.get_by_role("button", name="保存", exact=True).click()
         assert long_save.value.status == 200 and len(long_save.value.request.post_data_buffer) > 65_536
-        expect(page.get_by_role("status")).to_have_text("已保存。")
+        expect(page.locator("p.pb-saved[role=status]")).to_have_text("已保存。")
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 2 and latest["questionnaire_state"] is None
         assert latest["student_profile"]["experience"]["manual_story"] == LONG
@@ -293,7 +293,7 @@ def editor(page):
 def save_editor(page):
     editor(page).get_by_role('button', name='保存', exact=True).click()
     expect(editor(page)).to_have_count(0)
-    expect(page.get_by_role('status')).to_have_text('已保存。')
+    expect(page.locator('p.pb-saved[role=status]')).to_have_text('已保存。')
 
 
 def image_bytes():
