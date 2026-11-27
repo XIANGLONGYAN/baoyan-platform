@@ -434,3 +434,21 @@ def test_user_completed_missing_long_text_is_remembered_but_ai_draft_is_not(web,
     again,_ = analyze(client,file)
     reused = next(f for f in again['form']['fields'] if f['kind']=='long')
     assert reused['source'] == 'profile' and reused['value'] == '【示例】本人补写的课程经历'
+
+
+def test_copied_form_keeps_native_output_without_relinking_original_application(web,monkeypatch):
+    client,*_ = web; model_stub(monkeypatch)
+    item_id=str(uuid4())
+    application=client.post('/web-api/applications/projects',headers=HEADERS,json=dict(request_id=str(uuid4()),data=dict(
+        school='【示例】某校',checklist=[dict(id=item_id,title='申请表')]))).json()
+    doc,_=analyze(client,upload(client),application_id=application['id'],item_id=item_id)
+    saved=client.put(BASE+'/forms/'+doc['id'],headers=HEADERS,json=save_payload(client,doc)).json()
+    copied=client.post(BASE+'/documents/'+doc['id']+'/copies',headers=HEADERS,json=dict(
+        request_id=str(uuid4()),source_revision=saved['revision'],title='【示例】通用副本')).json()
+    assert copied['form']['application_id'] is None and copied['form']['item_id'] is None
+    exported=client.get(BASE+'/documents/'+copied['id']+'/export/docx',headers=HEADERS)
+    assert exported.status_code==200 and exported.content.startswith(b'PK')
+    changed=client.put(BASE+'/forms/'+copied['id'],headers=HEADERS,json=save_payload(client,copied,姓名='【示例】新副本姓名'))
+    assert changed.status_code==200,changed.text
+    original=client.get('/web-api/applications/projects/'+application['id'],headers=HEADERS).json()
+    assert original['data']['checklist'][0]['material_id']==doc['id']

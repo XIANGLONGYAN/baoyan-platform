@@ -32,6 +32,9 @@ def copy_document(store, owner, identifier, payload):
     # Copies are editable drafts, not new model results or approvals for another target.
     metadata = {key: getattr(source, key) for key in ('profile_revision', 'profile_hash', 'language',
                 'evidence', 'evidence_ids', 'missing_information', 'file_origin', 'content', 'template', 'form')}
+    if source.form:
+        # A copy must not silently replace the source application's checklist material on its next save.
+        metadata['form'] = source.form.model_copy(update={'application_id': None, 'item_id': None})
     metadata.update(copy_context=CopyContext(source_document_id=source.id, source_revision=source.revision,
         source_title=source.title, target=payload.target, purpose=payload.purpose),
         requirements=payload.target or source.requirements, generation_version='materials.copy.v1')
