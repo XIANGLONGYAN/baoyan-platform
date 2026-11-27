@@ -124,6 +124,11 @@ def test_questionnaire_status_uses_latest_draft_and_clear_preserves_profile(web)
         "state": {"v": 6, "data": {"background": {"school": "旧草稿"}}}, "expected_revision": 1})
     assert legacy.status_code == 200
     assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is False
+    # Even a fully answered draft must be resumed until the user confirms saving it to the profile.
+    ready = client.post(BASE + "/original/draft", headers=HEADERS, json={
+        "state": {**cleared, "completion": {"is_complete": True}}, "expected_revision": 2})
+    assert ready.status_code == 200
+    assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is False
 
 
 def test_original_exams_constraints_and_canonical_owner_are_checked(web):

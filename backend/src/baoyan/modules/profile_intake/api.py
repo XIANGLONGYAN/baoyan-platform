@@ -63,8 +63,10 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
         dates = [date for date in (draft[0] if draft else None, questionnaire.created_at if questionnaire else None) if date]
         completion = (state or {}).get("completion", {})
         newer_draft = bool(draft and (not questionnaire or draft[0] > questionnaire.created_at))
-        complete = completion.get("is_complete") is True if isinstance(completion, dict) and "is_complete" in completion else bool(
-            questionnaire and not newer_draft and not original_issues(questionnaire.student_profile))
+        # A complete but unconfirmed draft still needs Continue so its answers can be saved.
+        complete = bool(questionnaire and not newer_draft and (
+            completion.get("is_complete") is True if isinstance(completion, dict) and "is_complete" in completion
+            else not original_issues(questionnaire.student_profile)))
         return OriginalStateRead(state=state, profile_revision=revision, draft_revision=draft_revision, latest=latest,
                                  ai=assist.status(), last_saved_at=max(dates) if dates else None, questionnaire_complete=complete)
 
