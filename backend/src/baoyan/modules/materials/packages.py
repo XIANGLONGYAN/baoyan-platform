@@ -31,7 +31,9 @@ def copy_document(store, owner, identifier, payload):
         raise GenerationState('DOCUMENT_NOT_FOUND')
     # Copies are editable drafts, not new model results or approvals for another target.
     metadata = {key: getattr(source, key) for key in ('profile_revision', 'profile_hash', 'language',
-                'evidence', 'evidence_ids', 'missing_information', 'file_origin', 'content', 'template')}
+                'evidence', 'evidence_ids', 'missing_information', 'file_origin', 'content', 'template', 'ppt_content')}
+    if getattr(source, 'form', None) is not None:
+        metadata['form'] = source.form.model_copy(deep=True)
     metadata.update(copy_context=CopyContext(source_document_id=source.id, source_revision=source.revision,
         source_title=source.title, target=payload.target, purpose=payload.purpose),
         requirements=payload.target or source.requirements, generation_version='materials.copy.v1')

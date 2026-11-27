@@ -13,6 +13,8 @@ from baoyan.model_api import ModelConfig, ModelError as MaterialError, json_comp
 
 
 GUIDES = {
+    'custom': '按写作任务起草申请材料，不添加资料中没有的事实。',
+    'application_form': '按真实资料填写申请表，不编造未知字段。',
     'resume': '生成国内保研学术简历，按教育、研究兴趣、科研/竞赛/项目、技能与外语组织；精炼单列版式，突出本人贡献。',
     'statement': '生成国内保研个人陈述，围绕研究兴趣、真实经历、目标匹配与未来准备，避免空泛赞美或编造录取优势。',
     'introduction': '生成可口述的保研自我介绍，按用户时长要求组织；未指定则约2分钟，内容自然，科研贡献清楚。',

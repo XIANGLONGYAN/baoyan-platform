@@ -104,6 +104,10 @@ export function NewResume({ initialTemplate, onCreated, onError, busy, onBusy }:
       onChange={event => { const file = event.target.files?.[0]; if (file) upload.mutate(file); event.currentTarget.value = ''; }} />
   </label>;
 
+  // Decide the default only once the two sources have loaded. Otherwise a visible blank
+  // choice can turn into profile generation between checking its radio and clicking create.
+  if (profile.isPending || current.isPending) return <p role="status">正在读取简历起点…</p>;
+
   if (extracted) return <section className="resume-confirm" aria-labelledby="extract-title">
     <div className="page-section-head"><h2 id="extract-title">确认简历内容</h2><span className="resume-confirm-file"><FileText size={16} aria-hidden="true" />{extracted.file.filename}</span></div>
     <ResumeOutline content={extracted.content} />
@@ -121,7 +125,7 @@ export function NewResume({ initialTemplate, onCreated, onError, busy, onBusy }:
     <fieldset className="resume-setup-group"><legend>从哪里开始</legend>
       <ul className="resume-starts">
         <li>
-          <label><input type="radio" name="resume-start" value="profile" checked={start === 'profile'} disabled={working || !hasProfile} onChange={() => setChosen('profile')} />从个人资料生成</label>
+          <label><input type="radio" name="resume-start" value="profile" checked={start === 'profile'} disabled={working || !hasProfile} onChange={() => setChosen('profile')} />从履历生成</label>
           {profile.isPending ? <p className="resume-start-note" role="status">正在读取个人资料…</p> : profile.isError ? <p className="resume-start-note" role="alert">个人资料读取失败。<button type="button" className="text-button" onClick={() => profile.refetch()}>重试</button></p> : !hasProfile && <p className="resume-start-note">先完善<Link to="/profile">个人资料</Link>。</p>}
         </li>
         <li>

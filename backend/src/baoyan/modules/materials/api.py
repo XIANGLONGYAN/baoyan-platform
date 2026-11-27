@@ -17,6 +17,7 @@ from .schemas import (Capabilities, KINDS, CurrentResumeWrite, DocumentRead, Doc
 from .store import Conflict, GenerationState, MaterialStore
 from .resume.api import add_routes as add_resume_routes
 from .resume.assist import add_routes as add_assist_routes
+from .ppt.api import add_routes as add_ppt_routes
 
 
 def create_router(store: MaterialStore, profiles, owner_dependency, applications=None):
@@ -268,4 +269,9 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
     add_certificate_routes(router, store, profiles, owner_dependency)
     add_resume_routes(router, store, profiles, owner_dependency)
     add_assist_routes(router, store, profiles, applications, owner_dependency)
+    add_ppt_routes(router, store, profiles, applications, owner_dependency)
+    from .submission.api import add_routes as add_submission_routes
+    from .smart import add_routes as add_smart_routes
+    add_submission_routes(router, store, profiles, applications, owner_dependency)
+    add_smart_routes(router, store, profiles, applications, owner_dependency)
     return router

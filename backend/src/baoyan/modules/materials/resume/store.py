@@ -33,7 +33,7 @@ def attach(db, owner, record):
 def write_version(db, owner, record):
     """Structured content of a new revision; a revision without content clears any stale row."""
     db.execute('DELETE FROM resume_contents WHERE document_id=? AND revision=?', (str(record.id), record.revision))
-    if record.content is not None:
+    if record.kind == 'resume' and record.content is not None:
         db.execute('INSERT INTO resume_contents VALUES(?,?,?,?,?)', (str(record.id), owner, record.revision,
                    record.template or 'classic', record.content.model_dump_json()))
 

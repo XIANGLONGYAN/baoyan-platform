@@ -57,7 +57,7 @@ MENTOR_RUN = "6f1c2b8e-0000-4000-8000-00000000b001"
 DISCOVERY_JOB = {"id": DISCOVERY, "status": "succeeded", "stage": "complete", "created_at": "2026-11-20T08:00:00Z",
                  "updated_at": "2026-11-20T08:05:00Z", "request": {"question": "【示例】平台传播方向导师", "profile_revision": 1},
                  "result": {"candidates": [{"name": "【示例】王老师", "school": "【示例】某大学", "department": "新闻学院"}]}}
-ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/generate",
+ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/smart",
              "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-matching/start"}
 MENTOR_CONFIG = {"steps": [["profile", "读取资料"], ["match", "比较导师"]], "live_available": False}
 MENTOR_PREVIEW = {"target": "【示例】平台传播与公共议题", "experience": "【示例】参与校级课题，负责访谈整理与编码。",
@@ -106,7 +106,7 @@ def with_profile(browser, origin, client, latest, project, width):
         page.route("**/web-api/materials/capabilities", ready("generation_ready"))
         page.route("**/web-api/mentor-outreach/capabilities", ready("ready"))
         page.route("**/web-api/interview/prepared-sessions", hold("interview"))
-        page.route("**/web-api/materials/generate", hold("materials"))
+        page.route("**/web-api/materials/smart", hold("materials"))
         page.route("**/web-api/mentor-outreach/jobs", hold("outreach"))
         page.route("**/web-api/mentor-matching/start", hold("mentor", {"id": MENTOR_RUN, "profile_revision": latest, "duplicate": False}))
         page.route("**/web-api/mentor-discovery/jobs", lambda route: route.fulfill(json=[DISCOVERY_JOB]))
@@ -187,7 +187,7 @@ def without_profile(browser, origin, client, width):
             if button:
                 expect(page.get_by_role("button", name=button)).to_be_disabled()
             elif name == "resume":
-                expect(page.get_by_role("radio", name="从个人资料生成")).to_be_disabled()
+                expect(page.get_by_role("radio", name="从履历生成")).to_be_disabled()
             else:
                 expect(page.get_by_role("button", name="生成导师推荐")).to_have_count(0)
             settled(page, f"no-profile-{name}", width)
