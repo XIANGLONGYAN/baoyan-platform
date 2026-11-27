@@ -270,4 +270,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
     add_resume_routes(router, store, profiles, owner_dependency)
     add_assist_routes(router, store, profiles, applications, owner_dependency)
     add_ppt_routes(router, store, profiles, applications, owner_dependency)
+    from .submission.api import add_routes as add_submission_routes
+    from .smart import add_routes as add_smart_routes
+    add_submission_routes(router, store, profiles, applications, owner_dependency)
+    add_smart_routes(router, store, profiles, applications, owner_dependency)
     return router

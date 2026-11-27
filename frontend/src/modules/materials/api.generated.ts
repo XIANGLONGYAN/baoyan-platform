@@ -603,6 +603,193 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/smart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create */
+        post: operations["create_web_api_materials_smart_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/smart/{identifier}/structure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Structure */
+        post: operations["structure_web_api_materials_smart__identifier__structure_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/smart/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_web_api_materials_smart_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/smart/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise */
+        post: operations["revise_web_api_materials_smart_revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/applications/{identifier}/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exports */
+        get: operations["exports_web_api_materials_submission_applications__identifier__exports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/applications/{identifier}/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Plan */
+        post: operations["plan_web_api_materials_submission_applications__identifier__plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/applications/{identifier}/requirements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Requirements */
+        post: operations["requirements_web_api_materials_submission_applications__identifier__requirements_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/documents/{identifier}/copies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy */
+        post: operations["copy_web_api_materials_submission_documents__identifier__copies_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Export */
+        post: operations["export_web_api_materials_submission_exports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/exports/{identifier}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download */
+        get: operations["download_web_api_materials_submission_exports__identifier__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Link Material */
+        post: operations["link_material_web_api_materials_submission_links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/templates": {
         parameters: {
             query?: never;
@@ -916,6 +1103,25 @@ export interface components {
              */
             target: "basics" | "section" | "entry";
         };
+        /** ChecklistItem */
+        ChecklistItem: {
+            /**
+             * Done
+             * @default false
+             */
+            done: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Material Id */
+            material_id?: string | null;
+            /** Material Revision */
+            material_revision?: number | null;
+            /** Title */
+            title: string;
+        };
         /** Constraints */
         Constraints: {
             /**
@@ -934,6 +1140,29 @@ export interface components {
             mode: string;
         } & {
             [key: string]: unknown;
+        };
+        /** Contact */
+        Contact: {
+            /** Happened At */
+            happened_at?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @default note
+             * @enum {string}
+             */
+            kind: "draft" | "sent" | "reply" | "note";
+            /** Note */
+            note: string;
+            /**
+             * Person
+             * @default
+             */
+            person: string;
         };
         /** CopyContext */
         CopyContext: {
@@ -1024,7 +1253,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
             /**
              * Language
              * @default zh
@@ -1074,7 +1303,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -1099,7 +1328,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
             /** Title */
             title: string;
         };
@@ -1296,7 +1525,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
             /**
              * Language
              * @default zh
@@ -1388,6 +1617,45 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** MaterialLinkWrite */
+        MaterialLinkWrite: {
+            /**
+             * Application Id
+             * Format: uuid
+             */
+            application_id: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Item Id */
+            item_id?: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Revision */
+            revision: number;
+        };
+        /** MaterialReference */
+        MaterialReference: {
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /**
+             * Material Id
+             * Format: uuid
+             */
+            material_id: string;
+            /** Revision */
+            revision: number;
+            /** Title */
+            title: string;
+        };
         /** MentorContext */
         MentorContext: {
             /** Candidate Index */
@@ -1438,6 +1706,47 @@ export interface components {
             notes: string;
         } & {
             [key: string]: unknown;
+        };
+        /** Offer */
+        Offer: {
+            /**
+             * Conditions
+             * @default
+             */
+            conditions: string;
+            /** Confirm By */
+            confirm_by?: string | null;
+            /**
+             * Decision
+             * @default pending
+             * @enum {string}
+             */
+            decision: "pending" | "accepted" | "declined";
+            /**
+             * Degree
+             * @default
+             */
+            degree: string;
+            /**
+             * Funding
+             * @default
+             */
+            funding: string;
+            /**
+             * Location
+             * @default
+             */
+            location: string;
+            /**
+             * Mentor
+             * @default
+             */
+            mentor: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
         };
         /** PackageEntry */
         PackageEntry: {
@@ -1850,6 +2159,83 @@ export interface components {
              */
             submission_id: string;
         };
+        /** ProjectData */
+        ProjectData: {
+            /**
+             * Archived
+             * @default false
+             */
+            archived: boolean;
+            /** Checklist */
+            checklist?: components["schemas"]["ChecklistItem"][];
+            /** Contacts */
+            contacts?: components["schemas"]["Contact"][];
+            /**
+             * Cycle
+             * @default 预推免
+             */
+            cycle: string;
+            /** Deadline */
+            deadline?: string | null;
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /** Follow Up At */
+            follow_up_at?: string | null;
+            /** Interview At */
+            interview_at?: string | null;
+            /**
+             * Material Requirements
+             * @default
+             */
+            material_requirements: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            offer?: components["schemas"]["Offer"] | null;
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /**
+             * Program
+             * @default
+             */
+            program: string;
+            /** School */
+            school: string;
+            /** Source Url */
+            source_url?: string | null;
+            /**
+             * Stage
+             * @default planning
+             * @enum {string}
+             */
+            stage: "planning" | "preparing" | "submitted" | "interview" | "waitlist" | "offer" | "rejected" | "withdrawn";
+        };
+        /** ProjectRead */
+        ProjectRead: {
+            /** Change */
+            change: string;
+            /** Created At */
+            created_at: string;
+            data: components["schemas"]["ProjectData"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Material Refs */
+            material_refs: components["schemas"]["MaterialReference"][];
+            /** Profile Hash */
+            profile_hash: string | null;
+            /** Revision */
+            revision: number;
+            /** Updated At */
+            updated_at: string;
+        };
         /** RecognitionRead */
         RecognitionRead: {
             /**
@@ -1922,6 +2308,18 @@ export interface components {
              * @default 1240
              */
             width: number;
+        };
+        /** RequirementsWrite */
+        RequirementsWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Text */
+            text: string;
         };
         /** ResumeContent */
         ResumeContent: {
@@ -2134,6 +2532,85 @@ export interface components {
              */
             title: string;
         };
+        /** SmartAssistRead */
+        SmartAssistRead: {
+            /** Changes */
+            changes: components["schemas"]["SmartChange"][];
+            /** Dropped */
+            dropped: string[];
+            /** Issues */
+            issues: string[];
+            /** Summary */
+            summary: string;
+        };
+        /** SmartAssistWrite */
+        SmartAssistWrite: {
+            /** Application Id */
+            application_id?: string | null;
+            /** Body */
+            body: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /**
+             * Instruction
+             * @default
+             */
+            instruction: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** SmartChange */
+        SmartChange: {
+            /** After */
+            after: string;
+            /** Before */
+            before: string;
+            /** End */
+            end: number;
+            /** Id */
+            id: string;
+            /** Start */
+            start: number;
+        };
+        /** SmartCreateWrite */
+        SmartCreateWrite: {
+            /** Application Id */
+            application_id?: string | null;
+            /**
+             * Blank
+             * @default false
+             */
+            blank: boolean;
+            /** Item Id */
+            item_id?: string | null;
+            /**
+             * Kind
+             * @default custom
+             * @enum {string}
+             */
+            kind: "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "custom";
+            /**
+             * Language
+             * @default zh
+             * @enum {string}
+             */
+            language: "zh" | "en";
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
         /** Strategy */
         Strategy: {
             /**
@@ -2164,6 +2641,148 @@ export interface components {
             strategy?: components["schemas"]["Strategy"];
             supplement?: components["schemas"]["Notes"];
             transition?: components["schemas"]["Transition"];
+        };
+        /** SubmissionCopyWrite */
+        SubmissionCopyWrite: {
+            /**
+             * Application Id
+             * Format: uuid
+             */
+            application_id: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Source Revision */
+            source_revision: number;
+            /** Title */
+            title: string;
+        };
+        /** SubmissionExportRead */
+        SubmissionExportRead: {
+            /**
+             * Application Id
+             * Format: uuid
+             */
+            application_id: string;
+            /** Bytes */
+            bytes: number;
+            /** Created At */
+            created_at: string;
+            /** Filename */
+            filename: string;
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "pdf" | "zip";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Included */
+            included: string[];
+            /** Missing */
+            missing: string[];
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            /** Sha256 */
+            sha256: string;
+        };
+        /** SubmissionExportWrite */
+        SubmissionExportWrite: {
+            /** Format */
+            format?: ("pdf" | "zip") | null;
+            /** Max Bytes */
+            max_bytes?: number | null;
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** SubmissionPlanRead */
+        SubmissionPlanRead: {
+            /**
+             * Application Id
+             * Format: uuid
+             */
+            application_id: string;
+            /** Application Revision */
+            application_revision: number;
+            /** Created At */
+            created_at: string;
+            /** Entries */
+            entries: components["schemas"]["SubmissionSelection"][];
+            /** File Hashes */
+            file_hashes?: {
+                [key: string]: string;
+            };
+            /**
+             * Format
+             * @default zip
+             * @enum {string}
+             */
+            format: "pdf" | "zip";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Max Bytes
+             * @default 20971520
+             */
+            max_bytes: number;
+            /** Missing */
+            missing?: string[];
+            /** Profile Revision */
+            profile_revision?: number | null;
+            /** Requirements */
+            requirements: string;
+        };
+        /** SubmissionPlanWrite */
+        SubmissionPlanWrite: {
+            /**
+             * Instruction
+             * @default
+             */
+            instruction: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** SubmissionSelection */
+        SubmissionSelection: {
+            /**
+             * Format
+             * @default pdf
+             * @enum {string}
+             */
+            format: "pdf" | "docx" | "pptx" | "original";
+            /** Id */
+            id?: string | null;
+            /** Name */
+            name: string;
+            /** Revision */
+            revision?: number | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "document" | "file" | "awards_summary";
         };
         /** Suggestion */
         Suggestion: {
@@ -2219,6 +2838,16 @@ export interface components {
             kind: "resume";
             /** Name */
             name: string;
+        };
+        /** TextConvertWrite */
+        TextConvertWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** Transition */
         Transition: {
@@ -3573,6 +4202,373 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AssistRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_web_api_materials_smart_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmartCreateWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    structure_web_api_materials_smart__identifier__structure_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextConvertWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_web_api_materials_smart_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmartAssistWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SmartAssistRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_web_api_materials_smart_revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmartAssistWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SmartAssistRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    exports_web_api_materials_submission_applications__identifier__exports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionExportRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    plan_web_api_materials_submission_applications__identifier__plans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionPlanWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionPlanRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    requirements_web_api_materials_submission_applications__identifier__requirements_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequirementsWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    copy_web_api_materials_submission_documents__identifier__copies_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionCopyWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_web_api_materials_submission_exports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionExportWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionExportRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_web_api_materials_submission_exports__identifier__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    link_material_web_api_materials_submission_links_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialLinkWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectRead"];
                 };
             };
             /** @description Validation Error */

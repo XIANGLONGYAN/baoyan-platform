@@ -339,7 +339,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
             /**
              * Language
              * @default zh
@@ -389,7 +389,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -728,6 +728,11 @@ export interface components {
             follow_up_at?: string | null;
             /** Interview At */
             interview_at?: string | null;
+            /**
+             * Material Requirements
+             * @default
+             */
+            material_requirements: string;
             /**
              * Notes
              * @default

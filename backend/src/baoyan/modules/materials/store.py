@@ -63,6 +63,8 @@ class MaterialStore:
             init_packages(db)
             resume_store.init_resume(db)
             ppt_store.init_ppt(db)
+            from .submission.store import init as init_submission
+            init_submission(db)
             from .resume.assist import init_assist
             init_assist(db)
 
@@ -199,7 +201,12 @@ class MaterialStore:
 
     @staticmethod
     def _attach(db, owner, record):
-        return ppt_store.attach(db, owner, resume_store.attach(db, owner, record))
+        record = ppt_store.attach(db, owner, resume_store.attach(db, owner, record))
+        linked = db.execute('SELECT application_id FROM document_applications WHERE owner=? AND document_id=?', (owner, str(record.id))).fetchone()
+        if linked:
+            from uuid import UUID
+            record.application_id = UUID(linked[0])
+        return record
 
     def read(self, owner, identifier, revision=None):
         with self.connection() as db:
@@ -216,17 +223,19 @@ class MaterialStore:
 
     def list(self, owner):
         with self.connection() as db:
-            rows = db.execute('SELECT d.body, COALESCE(r.template,p.template) AS template, p.application_id FROM documents d '
+            rows = db.execute('SELECT d.body, COALESCE(r.template,p.template) AS template, COALESCE(a.application_id,p.application_id) AS application_id FROM documents d '
                               'LEFT JOIN resume_contents r ON r.document_id=d.id AND r.revision=d.revision AND r.owner=d.owner '
                               'LEFT JOIN ppt_contents p ON p.document_id=d.id AND p.revision=d.revision AND p.owner=d.owner '
+                              'LEFT JOIN document_applications a ON a.document_id=d.id AND a.owner=d.owner '
                               'WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
         return self._summaries(rows)
 
     def versions(self, owner, identifier):
         with self.connection() as db:
-            rows = db.execute('SELECT v.body, COALESCE(r.template,p.template) AS template, p.application_id FROM versions v '
+            rows = db.execute('SELECT v.body, COALESCE(r.template,p.template) AS template, COALESCE(a.application_id,p.application_id) AS application_id FROM versions v '
                               'LEFT JOIN resume_contents r ON r.document_id=v.id AND r.revision=v.revision AND r.owner=v.owner '
                               'LEFT JOIN ppt_contents p ON p.document_id=v.id AND p.revision=v.revision AND p.owner=v.owner '
+                              'LEFT JOIN document_applications a ON a.document_id=v.id AND a.owner=v.owner '
                               'WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',
                               (str(identifier), owner)).fetchall()
         return self._summaries(rows)
@@ -273,6 +282,7 @@ class MaterialStore:
             db.execute('DELETE FROM versions WHERE id=? AND owner=?', (str(identifier), owner))
             resume_store.remove(db, owner, identifier)
             ppt_store.remove(db, owner, identifier)
+            db.execute('DELETE FROM document_applications WHERE owner=? AND document_id=?', (owner,str(identifier)))
             db.execute('UPDATE material_commits SET document_id=NULL WHERE document_id=? AND owner=?',(str(identifier),owner))
             db.execute('UPDATE generations SET document_id=NULL WHERE document_id=? AND owner=?', (str(identifier), owner))
         return True

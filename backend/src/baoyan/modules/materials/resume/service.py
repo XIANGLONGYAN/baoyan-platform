@@ -238,7 +238,8 @@ async def model_bullets(config, items, evidence):
 
 
 async def model_extract(config, source):
-    return await json_completion(config, EXTRACT_GUIDE, {'resume_text': source}, Extracted, max_tokens=6500)
+    from ...profile_intake.privacy import redact_text
+    return await json_completion(config, EXTRACT_GUIDE, {'resume_text': redact_text(source)}, Extracted, max_tokens=6500)
 
 
 def checked(bullets, facts, evidence):
@@ -290,6 +291,23 @@ async def from_profile(profile, template):
                          entries=[e for e in [skills(student)] if e]))
     if topics := interests(student):
         sections.append(dict(id=new_id(), kind='custom', title='研究兴趣', entries=[topics]))
+    # StudentProfile is B's canonical projection of the current resume records. Include the
+    # secondary education and explicit award dates that the older questionnaire cannot express.
+    records = profile.resume_records or []
+    education_records = [r for r in records if r.category == 'education']
+    primary = next((r for r in education_records if r.source_section == 'background'), next(iter(education_records),None))
+    for record in education_records:
+        if primary and record.id == primary.id:
+            continue
+        row = education({'background':{**record.details,'school':record.organization,
+            'major':record.details.get('major') or next(iter(record.description),'')}}) or entry(record.name,record.organization)
+        row['start'],row['end'] = record.start_month,record.end_month
+        sections[0]['entries'].append(row)
+    for section in sections:
+        for row in section['entries']:
+            match = next((r for r in records if r.category in ('competition','honor','publication') and r.name in row['title']),None)
+            if match:
+                row['start'],row['end'] = match.start_month,match.end_month
     try:
         content = ResumeContent.model_validate(dict(basics=basics(profile, student, template), sections=sections))
     except ValueError:
@@ -305,6 +323,14 @@ async def extract(source):
     """(ResumeContent, missing_information, model, usage) from a file's extracted text."""
     config = ModelConfig.from_env()
     result, usage, model = await model_extract(config, source)
+    # Contact values are recovered locally; the model receives only redacted source text.
+    from ..ppt.service import PRIVATE
+    for match in PRIVATE.finditer(source):
+        value = match[0]
+        if '@' in value:
+            result.basics.email = value[:120]
+        elif len(re.sub(r'\D','',value)) <= 14:
+            result.basics.phone = value[:40]
     content = ResumeContent.model_validate(dict(
         basics=result.basics.model_dump(),
         sections=[dict(id=new_id(), kind=s.kind, title=s.title or SECTION_TITLES[s.kind],

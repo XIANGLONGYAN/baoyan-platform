@@ -55,6 +55,7 @@ class ProjectData(Input):
     follow_up_at: AwareDatetime | None = None
     source_url: HttpUrl | None = None
     notes: str = Field(default='', max_length=6000)
+    material_requirements: str = Field(default='', max_length=12000)
     checklist: list[ChecklistItem] = Field(default_factory=list, max_length=40)
     contacts: list[Contact] = Field(default_factory=list, max_length=80)
     offer: Offer | None = None

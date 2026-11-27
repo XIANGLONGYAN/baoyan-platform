@@ -91,6 +91,7 @@ def export_document(record, kind):
         from docx.oxml.ns import qn
         document = Document()
         section = document.sections[0]
+        section.page_width, section.page_height = Cm(21), Cm(29.7)
         section.top_margin = section.bottom_margin = Cm(1.8)
         style = document.styles['Normal']
         style.font.name, style.font.size = 'Calibri', Pt(11)
