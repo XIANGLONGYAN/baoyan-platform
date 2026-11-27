@@ -1,0 +1,93 @@
+"""Local browser regression using explicitly synthetic, stateful API fixtures."""
+import asyncio, json
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+from playwright.async_api import async_playwright, expect
+ROOT=Path(__file__).resolve().parents[2]
+DIST=ROOT/'frontend/dist'
+OUT=ROOT/'var/acceptance'
+OUT.mkdir(parents=True,exist_ok=True)
+async def check(browser,width):
+    folders=[dict(id='f1',name='面试经验'),dict(id='f2',name='院校资料')]
+    item=dict(id='s1',revision=1,active=True,tags=['面试'],note='整理前的想法',kind='zhihu',source_key='link:test',title='计算机夏令营面试经验与准备记录',url='https://www.zhihu.com/question/1/answer/2',origin_path='',fetched_at='2026-11-25T02:00:00Z',created_at='2026-11-25T02:00:00Z',updated_at='2026-11-25T02:00:00Z',snapshot_sha256='test',excerpt='复习基础知识，结合项目经历准备面试。')
+    placement='f1'
+    context=await browser.new_context(viewport=dict(width=width,height=950))
+    async def route(r):
+        nonlocal placement
+        path=urlsplit(r.request.url).path
+        params=parse_qs(urlsplit(r.request.url).query)
+        method=r.request.method
+        value={}
+        if path=='/web-api/auth/me': value=dict(id='u1',email='fixture@example.test',display_name='本地验收',is_verified=True)
+        elif path.endswith('/folders'):
+            if method=='POST': folders.append(dict(id='f3',name=r.request.post_data_json['name'])); value=folders[-1]
+            else: value=folders
+        elif path.endswith('/saved-link'): value=None
+        elif path.endswith('/links'):
+            payload=r.request.post_data_json
+            value={**item,'id':'s2','title':payload['title'],'url':payload['url']}
+        elif path.endswith('/move'): placement=r.request.post_data_json['folder_id']; value={}
+        elif '/folder' in path and path.endswith('/notes'): value=[]
+        elif path.endswith('/summaries'): value=[]
+        elif path.endswith('/capabilities'): value={}
+        elif path.endswith('/items/s1'):
+            if method=='PATCH': item.update(r.request.post_data_json); item['revision']+=1
+            value={**item,'snapshot':dict(text='完整的合成验收正文',warnings=[],text_truncated=False)}
+        elif path.endswith('/items'):
+            visible=item['active']==(params.get('active',['true'])[0]=='true') and (not params.get('folder') or params['folder'][0]==placement)
+            value=dict(items=[item] if visible else [],total=int(visible),tags=['面试'])
+        elif path.startswith('/web-api/'): value=[]
+        elif path.startswith('/assets/'): return await r.fulfill(path=DIST/'assets'/Path(path).name)
+        else: return await r.fulfill(path=DIST/'index.html')
+        await r.fulfill(json=value)
+    await context.route('**/*',route)
+    page=await context.new_page()
+    await page.goto('http://localhost/research/library')
+    await expect(page.get_by_role('heading',name='收藏夹',exact=True)).to_be_visible()
+    assert await page.get_by_role('searchbox').count()==0
+    await page.get_by_role('button',name='面试经验',exact=True).click()
+    await expect(page.get_by_role('link',name=item['title'])).to_be_visible()
+    await page.screenshot(path=OUT/f'favorites-{width}.png',full_page=True)
+    await page.get_by_role('link',name=item['title']).click()
+    await page.get_by_label('私人笔记').fill('已保存的本地验收笔记')
+    await page.get_by_role('button',name='保存标签与笔记',exact=True).click()
+    await expect(page.get_by_text('已保存',exact=True)).to_be_visible()
+    await page.reload()
+    await expect(page.get_by_label('私人笔记')).to_have_value('已保存的本地验收笔记')
+    await page.screenshot(path=OUT/f'favorites-note-{width}.png',full_page=True)
+    await page.get_by_role('button',name='返回收藏列表').click()
+    await page.get_by_role('checkbox',name='选择资料').check()
+    await page.get_by_label('将所选资料移至').select_option('f2')
+    await page.get_by_role('button',name='移动 1 条').click()
+    await expect(page.get_by_role('link',name=item['title'])).to_have_count(0)
+    await page.get_by_role('button',name='院校资料',exact=True).click()
+    await expect(page.get_by_role('link',name=item['title'])).to_be_visible()
+    await page.get_by_role('button',name='新建文件夹',exact=True).click()
+    await page.get_by_label('文件夹名称').fill('我的申请笔记')
+    await page.get_by_role('dialog').get_by_role('button',name='创建文件夹').click()
+    await expect(page.get_by_role('button',name='我的申请笔记',exact=True)).to_be_visible()
+    await page.reload()
+    await expect(page.get_by_role('button',name='我的申请笔记',exact=True)).to_have_attribute('aria-current','page')
+    await page.locator('.library-tools').get_by_role('button',name='粘贴链接',exact=True).click()
+    await page.get_by_label('原文链接',exact=True).fill('https://www.zhihu.com/question/2/answer/3')
+    await page.get_by_label('标题（可选）',exact=True).fill('新增验收链接')
+    await page.get_by_role('button',name='保存链接',exact=True).click()
+    await expect(page.get_by_role('link',name='查看已收藏资料',exact=True)).to_be_visible()
+    await page.keyboard.press('Escape')
+    await page.goto('http://localhost/research/library?item=s1')
+    await expect(page.get_by_label('私人笔记')).to_have_value('已保存的本地验收笔记')
+    await page.get_by_role('button',name='取消收藏并保存笔记').click()
+    await expect(page.get_by_role('button',name='恢复收藏并保存笔记')).to_be_visible()
+    await page.get_by_role('button',name='恢复收藏并保存笔记').click()
+    await expect(page.get_by_role('button',name='取消收藏并保存笔记')).to_be_visible()
+    assert await page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    await page.goto('http://localhost/research/library?topic=面试&folder=f1')
+    await page.wait_for_url('**/research?q=*&folder=f1')
+    print(f'PASS {width}: folders, note persistence, move, create, deep link, search redirect, overflow')
+    await context.close()
+async def main():
+    async with async_playwright() as p:
+        browser=await p.chromium.launch(channel='chromium')
+        for width in [1440,375]: await check(browser,width)
+        await browser.close()
+asyncio.run(main())
