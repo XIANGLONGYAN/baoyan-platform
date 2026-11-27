@@ -218,7 +218,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       {ready ? <ul>{candidates.map((c, i) => c && <li key={selected[i]}>{c.name} · {c.school} · {c.department}</li>)}</ul>
         : scoped && validScope && report.isPending ? <p role="status">正在核对推荐名单…</p>
         : <p role="alert">无法核对这份推荐名单，请回到导师报告重新选择。</p>}
-      <Link to="/mentor-discovery">返回导师发现</Link>
+      <Link to="/mentor-library">返回导师发现</Link>
     </section>}
     {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
     {!!progress.length && <div aria-live="polite"><p>已结束 {displayProgress.filter(row=>row.status!=='搜索中').length}/{displayProgress.length} 个来源</p>
