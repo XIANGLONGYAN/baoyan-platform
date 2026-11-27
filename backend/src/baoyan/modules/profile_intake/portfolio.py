@@ -101,9 +101,15 @@ def project(student, basic, records):
     empty = StudentProfile().model_dump(mode='json')
     for section in FACT_SECTIONS:
         data[section] = deepcopy(empty[section])
+    education = [r for r in records if (r.source_section or section_for(r)) == 'background']
+    primary = next((r for r in education if r.source_section == 'background'), education[0] if education else None)
     for r in records:
         section = r.source_section or section_for(r)
         raw = deepcopy(r.details)
+        if section == 'background' and primary and r.id != primary.id:
+            raw.update(school=r.organization, major=r.description[0] if r.description else '')
+            r.details = raw
+            continue
         if r.source_key == 'section':
             if section == 'background':
                 raw['school'] = r.organization
@@ -157,6 +163,7 @@ def project(student, basic, records):
             key = 'independent_outcomes' if r.source_key.startswith('outcome:') or not r.source_section and r.category in ('publication', 'competition', 'honor') else 'projects'
             data[section][key].append(raw)
             data[section]['status'] = '有相关经历或成果'
+        r.details = deepcopy(raw)
     data['background'].update(entry_year=basic.entry_year, qualification=basic.qualification)
     data['application']['progress'] = basic.application_progress
     return StudentProfile.model_validate(data)

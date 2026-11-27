@@ -249,10 +249,13 @@ class ProfileStore:
                     existing = next((r for r in records if str(r.id) == identifier), None)
                     if edit['operation'] == 'delete' and existing is None:
                         raise KeyError('RECORD_NOT_FOUND')
-                    records = [r for r in records if str(r.id) != identifier]
-                    if edit['operation'] == 'record':
+                    if edit['operation'] == 'delete':
+                        records = [r for r in records if str(r.id) != identifier]
+                    elif edit['operation'] == 'record':
                         record = ResumeRecord.model_validate(edit['record'])
-                        records.append(record)
+                        records = [record if str(r.id) == identifier else r for r in records]
+                        if existing is None:
+                            records.append(record)
                 student = portfolio.project(previous_record.student_profile if previous_record else student, basic, records)
                 missing = [i.field for i in original_issues(student)]
             else:

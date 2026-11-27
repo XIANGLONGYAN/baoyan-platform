@@ -74,7 +74,7 @@ def profile_facts(profile):
         # (e.g. a second education record), without exposing upload IDs or source bookkeeping.
         import json
         snapshot = record.model_dump(mode='json', exclude={'id', 'file_ids', 'featured', 'featured_order', 'source_section', 'source_key'})
-        text = json.dumps(sanitize(snapshot, values), ensure_ascii=False)
+        text = json.dumps(sanitize(snapshot, values), ensure_ascii=False, sort_keys=True, separators=(',', ':'))
         facts.append(Evidence(id='R' + record.id.hex, source='履历 / ' + sanitize(record.name, values), text=text, confirmed=True,
                               field_path='resume_records.' + str(record.id), role='self_report'))
     return facts

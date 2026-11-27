@@ -285,6 +285,8 @@ def test_legacy_record_edits_can_clear_contribution_level_and_update_authorship(
     record = next(r for r in result.resume_records if r.source_key == 'project:0').model_copy(update={'description': []})
     result = store.edit_portfolio('owner', RecordWrite(expected_revision=1, request_id=uuid4(), record=record), 'record', record.id)
     assert not result.student_profile.experience.projects[0].get('contribution')
+    assert '旧贡献' not in json.dumps([f.model_dump() for f in profile_facts(result)], ensure_ascii=False)
+    assert '旧主题' not in json.dumps([f.model_dump() for f in profile_facts(result)], ensure_ascii=False)
     assert 'topic' not in result.student_profile.experience.projects[0] and 'tasks' not in result.student_profile.experience.projects[0]
     record = next(r for r in result.resume_records if r.source_key == 'outcome:0').model_copy(update={'level': '', 'role': '第二作者', 'organization': '新期刊'})
     result = store.edit_portfolio('owner', RecordWrite(expected_revision=2, request_id=uuid4(), record=record), 'record', record.id)
@@ -312,3 +314,43 @@ def test_scores_only_education_never_invents_school_or_major(tmp_path):
     result = store.confirm('owner', ProfileWrite.model_validate(submission(profile={'background': {'grade_value': 90, 'grade_scale': '100分制'}}, allow_incomplete=True)))
     assert result.student_profile.background.school == '' and result.student_profile.background.major == ''
     assert result.resume_records[0].name == '本科教育'  # A UI record title, never a school fact.
+
+
+def test_secondary_education_does_not_replace_undergraduate_profile(tmp_path):
+    store = ProfileStore(tmp_path / 'p.sqlite3'); store.init()
+    first = store.confirm('owner', ProfileWrite.model_validate(submission()))
+    extra = ResumeRecord(id=uuid4(), category='education', name='交流学习', organization='交流学校', description=['交流专业'])
+    second = store.edit_portfolio('owner', RecordWrite(expected_revision=1, request_id=uuid4(), record=extra), 'record', extra.id)
+    assert second.student_profile.background.school == first.student_profile.background.school
+    assert '交流学校' in json.dumps([f.model_dump() for f in profile_facts(second)], ensure_ascii=False)
+    primary = next(r for r in second.resume_records if r.source_section == 'background')
+    primary.organization = '更新的本科学校'
+    third = store.edit_portfolio('owner', RecordWrite(expected_revision=2, request_id=uuid4(), record=primary), 'record', primary.id)
+    assert third.student_profile.background.school == '更新的本科学校'
+    assert [r.id for r in third.resume_records] == [r.id for r in second.resume_records]
+
+
+@pytest.mark.asyncio
+async def test_model_transport_strips_private_fields_and_values(monkeypatch):
+    from types import SimpleNamespace
+    import openai
+    from baoyan.model_api import json_completion, ModelConfig
+    messages = []
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.chat = SimpleNamespace(completions=self)
+
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): return False
+
+        async def create(self, **kwargs):
+            messages.extend(kwargs['messages'])
+            return SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop', message=SimpleNamespace(content='{"items":[]}'))], usage=None)
+
+    monkeypatch.setattr(openai, 'AsyncOpenAI', Client)
+    payload = {'phone': '13800000000', 'email': 'private@example.org', 'id_number': '123456200401020019', 'birth_date': '2004-01-02',
+               'description': '联系13800000000和private@example.org，身份证123456200401020019，出生日期：2004-01-02'}
+    await json_completion(ModelConfig('stub', 'https://synthetic.example/v1', 'stub'), '测试提取', payload, certificates.Extraction)
+    sent = json.dumps(messages, ensure_ascii=False)
+    assert all(value not in sent for value in ('13800000000', 'private@example.org', '123456200401020019', '2004-01-02'))
