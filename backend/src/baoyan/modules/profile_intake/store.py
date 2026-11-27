@@ -148,6 +148,8 @@ class ProfileStore:
                 basic, records = portfolio.from_student(old.student_profile, old.original_profile)
                 result = old.model_copy(deep=True)
                 result.basic, result.resume_records = basic, records
+                # Migration is not a questionnaire save: keep its actual date and newer drafts intact.
+                result.questionnaire_state = None
                 result.profile_revision += 1
                 result.created_at = datetime.now(timezone.utc).isoformat()
                 result.profile_hash = self._hash(result)

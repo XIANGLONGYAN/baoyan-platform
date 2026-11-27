@@ -354,3 +354,18 @@ async def test_model_transport_strips_private_fields_and_values(monkeypatch):
     await json_completion(ModelConfig('stub', 'https://synthetic.example/v1', 'stub'), '测试提取', payload, certificates.Extraction)
     sent = json.dumps(messages, ensure_ascii=False)
     assert all(value not in sent for value in ('13800000000', 'private@example.org', '123456200401020019', '2004-01-02'))
+
+
+def test_migration_does_not_masquerade_as_questionnaire_save_or_hide_newer_draft(tmp_path):
+    store = ProfileStore(tmp_path / 'old.sqlite3'); store.init()
+    original = store.confirm('owner', ProfileWrite.model_validate(submission(questionnaire_state={'data': {'saved': True}})))
+    data = original.model_dump(mode='json'); data.pop('basic'); data.pop('resume_records')
+    draft = {'data': {'newer_unsaved_answer': '旧库里尚未确认的进度'}}
+    store.original_draft('owner', draft, 0)
+    expected = store.original_state('owner')[0]
+    with store.connection() as db:
+        db.execute('UPDATE profiles SET body=?', (json.dumps(data),)); db.execute('PRAGMA user_version=3')
+    store.init(); store.init()
+    state, revision, _, latest = store.original_state('owner')
+    assert revision == 2 and latest.questionnaire_state is None
+    assert state == expected and store.read('owner', 1).questionnaire_state == original.questionnaire_state
