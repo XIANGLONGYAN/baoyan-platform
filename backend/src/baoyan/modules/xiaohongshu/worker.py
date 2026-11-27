@@ -125,7 +125,12 @@ def main():
             revisions = RevisionStore(settings.data_dir / 'material-revisions.sqlite3')
             revisions.init()
             recovered_revisions = revisions.recover()
+            from ..mentor_matching.library.recommendations import Recommendations
+            recommendations = Recommendations(settings.data_dir / 'mentor-recommendations.sqlite3')
+            recommendations.recover()
             huey, enqueue = build_queue(settings)
+            for identifier in recommendations.queued_ids():
+                huey.mentor_library_enqueue(identifier)
             for identifier in revisions.queued_ids():
                 huey.revision_enqueue(identifier)
             for identifier in outreach.queued_ids():

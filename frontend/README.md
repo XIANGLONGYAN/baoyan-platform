@@ -165,3 +165,8 @@ app/Bumilu.tsx提供可拖动/键盘移动的悬浮不迷鹿，可隐藏并从�
 ### PR36首轮审核修订（2026-11-12）
 
 工作台首页之外，导航统一为我的资料、导师推荐、信息搜集、面试准备、申请与进度五组。首页完整渲染所有分组，快捷入口通过路由匹配navigationItems并使用条目图标；不依赖分组/条目下标。375px顶部保留当前页面标题。验收与后续任务见[PR36审核记录](../docs/frontend-review/pr36/README.md)。
+# 导师知识库本地开发入口
+
+新增`/mentor-library`（姓名查档）、`/mentor-library/mentors/{mentor_id}`（详情）和`/mentor-library/matching`（画像匹配比较）。API为`/web-api/mentor-library`，沿用Cookie和公共request封装。后端设置`MENTOR_LIBRARY_DIR`并激活数据版本后才能查询；模型解释另需现有worker。当前仅本地开发，未上线，原导师工具保留。数据导入和验证范围见[模块说明](../backend/src/baoyan/modules/mentor_matching/library/README.md)。
+
+共用导航中的“导师发现与匹配”现进入知识库；模块内“画像匹配比较”进入`/mentor-library/matching`，规则匹配不依赖联网搜索或模型配置。`/mentor-discovery`、`/mentor-matching`分别标注为旧联网工具和两样本工具，保留原URL及历史记录，不与新数据库流程混用。桌面、手机和首页复用此配置；线上入口尚未发布更新。

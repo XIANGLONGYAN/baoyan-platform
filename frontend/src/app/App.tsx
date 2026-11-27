@@ -25,6 +25,8 @@ const LibraryPage = lazy(() => import('../modules/information-library/LibraryPag
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
 const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
+const MentorLibraryPage = lazy(() => import("../modules/mentor-library/LibraryPage"));
+const MentorLibraryMatching = lazy(() => import("../modules/mentor-library/MatchingPage"));
 const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
 const OutreachPage = lazy(
   () => import("../modules/mentor-outreach/OutreachPage"),
@@ -98,6 +100,9 @@ function Workbench() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/application-profile" element={<IntakePage />} />
               <Route path="/mentor-intents" element={<IntentsPage />} />
+              <Route path="/mentor-library" element={<MentorLibraryPage />} />
+              <Route path="/mentor-library/mentors/:mentorId" element={<MentorLibraryPage />} />
+              <Route path="/mentor-library/matching" element={<MentorLibraryMatching />} />
               <Route path="/mentor-matching" element={<MentorPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
