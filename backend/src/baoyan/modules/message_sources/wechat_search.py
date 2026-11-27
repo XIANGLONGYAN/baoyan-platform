@@ -4,7 +4,7 @@ import json
 import os
 import re
 from typing import Literal
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, PrivateAttr
 
@@ -60,7 +60,7 @@ def article_key(url):
     parsed = urlsplit(url)
     if parsed.path != '/s':
         return parsed.path
-    query = parse_qs(parsed.query)
+    query = wechat.query_params(parsed.query)
     if all(len(query.get(key, [])) == 1 for key in ('__biz', 'mid', 'idx')):
         return tuple(query[key][0] for key in ('__biz', 'mid', 'idx'))
     return url

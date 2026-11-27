@@ -1,12 +1,27 @@
 """Reader for explicit or search-discovered public WeChat articles."""
 import re
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import unquote, urlsplit
 
 from baoyan.modules.official_notices.reader import download
 from baoyan.web_sources import WebError
 
 MAX_ARTICLE_BYTES = 6 * 1024 * 1024
 VERIFICATION_PATH = "/mp/wappoc_appmsgcaptcha"
+
+
+def query_params(query, *, keep_blank_values=False):
+    """Decode query values with unquote so a literal '+' in __biz is preserved."""
+    values = {}
+    for part in query.split("&"):
+        if not part:
+            continue
+        key, separator, value = part.partition("=")
+        if not separator and not keep_blank_values:
+            continue
+        if separator and value == "" and not keep_blank_values:
+            continue
+        values.setdefault(unquote(key), []).append(unquote(value))
+    return values
 
 
 def article_url(url):
@@ -37,7 +52,7 @@ def article_identity(soup, url):
                 alias = value.get_text(strip=True)
                 if re.fullmatch(r'[A-Za-z0-9_-]{6,32}', alias):
                     aliases.add(alias)
-    url_ids = parse_qs(urlsplit(url).query).get('__biz', [])
+    url_ids = query_params(urlsplit(url).query).get('__biz', [])
     if len(aliases) > 1 or len(identifiers) > 1 or (identifiers and url_ids and set(url_ids) != identifiers):
         return publisher, '', ''
     return publisher, next(iter(identifiers), ''), next(iter(aliases), '')
@@ -47,7 +62,7 @@ def link_key(url):
     parsed = urlsplit(article_url(url))
     if parsed.path != '/s':
         return parsed.path
-    query = parse_qs(parsed.query, keep_blank_values=True)
+    query = query_params(parsed.query, keep_blank_values=True)
     parts = []
     for key, pattern in [('__biz', r'[A-Za-z0-9_+/=-]{1,80}'), ('mid', r'\d{1,20}'), ('idx', r'\d{1,4}')]:
         values = query.get(key, [])

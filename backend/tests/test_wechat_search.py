@@ -384,3 +384,41 @@ var idx = "1";</script></head><h1 id="activity-name">Title</h1><div id="js_conte
         else:
             with pytest.raises(ValueError, match='MESSAGE_ARTICLE_ID_MISMATCH'):
                 wechat.parse_article(markup, url, include_publisher=details)
+
+
+def test_link_key_preserves_literal_and_percent_encoded_plus_in_biz():
+    biz = 'MzA3MzA4+Test/Biz=='
+    literal = f'https://mp.weixin.qq.com/s?__biz={biz}&mid=123&idx=1'
+    encoded = 'https://mp.weixin.qq.com/s?__biz=MzA3MzA4%2BTest/Biz==&mid=123&idx=1'
+    assert wechat.link_key(literal) == wechat.link_key(encoded) == (biz, '123', '1')
+    assert wechat_search.article_key(literal) == wechat_search.article_key(encoded) == (biz, '123', '1')
+    for invalid in (
+        'https://mp.weixin.qq.com/s?__biz=abc%20def&mid=123&idx=1',
+        'https://mp.weixin.qq.com/s?__biz=abc def&mid=123&idx=1',
+        'https://mp.weixin.qq.com/s?__biz=abc$def&mid=123&idx=1',
+    ):
+        with pytest.raises(ValueError, match='MESSAGE_ARTICLE_URL_INVALID'):
+            wechat.link_key(invalid)
+
+
+@pytest.mark.parametrize('requested', [
+    'https://mp.weixin.qq.com/s?__biz=MzA3MzA4+Test/Biz==&mid=77&idx=1',
+    'https://mp.weixin.qq.com/s?__biz=MzA3MzA4%2BTest/Biz==&mid=77&idx=1',
+])
+def test_parse_and_read_article_accept_unencoded_plus_in_og_url(monkeypatch, requested):
+    biz = 'MzA3MzA4+Test/Biz=='
+    markup = f"""<head><meta property="og:url"
+        content="https://mp.weixin.qq.com/s?__biz={biz}&amp;mid=77&amp;idx=1">
+        <link rel="canonical" href="https://mp.weixin.qq.com/s?__biz={biz}&amp;mid=77&amp;idx=1">
+        <script>var biz = "{biz}";
+var mid = "77";
+var idx = "1";</script></head><h1 id="activity-name">Title</h1><div id="js_content">Body</div>""".encode()
+    result = wechat.parse_article(markup, requested, include_publisher=True)
+    assert result['article_key'] == (biz, '77', '1')
+    def fetch(original, domains, *, max_bytes, check_redirect):
+        assert original == wechat.article_url(requested)
+        check_redirect(original)
+        return original, 'text/html', markup
+    monkeypatch.setattr(wechat, 'download', fetch)
+    read = wechat.read_article(requested, include_publisher=True)
+    assert read['article_key'] == (biz, '77', '1') and read['title'] == 'Title'
