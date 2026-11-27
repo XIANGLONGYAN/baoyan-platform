@@ -73,6 +73,8 @@ class Gateway:
         # A profile saved section by section may still miss whole sections; the mentor flow then asks for them.
         profile["completion"]={"is_complete":is_complete(record),"portrait_confirmed":True}
         profile["schema_version"]="baoyan_student_profile.v1.0"
+        from ..profile_intake.privacy import sanitize, private_values
+        profile = sanitize(profile, private_values(record))
         return {"profile":profile,"submission_id":str(record.submission_id),"profile_revision":record.profile_revision,"profile_created_at":record.created_at}
 
     def authorize(self, owner: str, run_id: str):

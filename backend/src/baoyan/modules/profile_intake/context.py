@@ -50,6 +50,8 @@ SEMANTICS = ('字段语义必须保留：target_time是拟申请研究生入学�
 
 
 def profile_facts(profile):
+    from .privacy import sanitize, private_values
+    values = private_values(profile)
     facts = []
     def walk(value, path):
         if isinstance(value, dict):
@@ -61,8 +63,8 @@ def profile_facts(profile):
         elif value is not None and str(value).strip():
             source, role = field_context(path)
             facts.append(Evidence(id='P' + str(len(facts) + 1), source=source, text=str(value), confirmed=True, field_path=path, role=role))
-    walk(profile.student_profile.model_dump(mode='json'), 'student_profile')
+    walk(sanitize(profile.student_profile.model_dump(mode='json'), values), 'student_profile')
     if isinstance(profile.original_profile, dict) and isinstance(profile.original_profile.get('contact'), dict):
         # Phone and email never reach a model; the name is the only contact fact.
-        walk({'name': profile.original_profile['contact'].get('name')}, 'contact')
+        walk(sanitize({'name': profile.original_profile['contact'].get('name')}, values), 'contact')
     return facts

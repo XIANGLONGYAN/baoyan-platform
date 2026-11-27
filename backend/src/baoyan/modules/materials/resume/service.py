@@ -252,7 +252,8 @@ def checked(bullets, facts, evidence):
 
 async def from_profile(profile, template):
     """(ResumeContent, missing_information, model, usage). Calls the model at most once."""
-    student = profile.student_profile.model_dump(mode='json')
+    from ...profile_intake.privacy import sanitize, private_values
+    student = sanitize(profile.student_profile.model_dump(mode='json'), private_values(profile))
     rows = experiences(student)
     missing, model, usage = [], None, {}
     bullets = [fallback_bullets(facts) for _, _, facts in rows]
@@ -274,6 +275,9 @@ async def from_profile(profile, template):
                     bullets[item.index] = kept
     sections = [dict(id=new_id(), kind='education', title=SECTION_TITLES['education'],
                      entries=[e for e in [education(student)] if e])]
+    if profile.basic:
+        for row in sections[0]['entries']:
+            row['start'], row['end'] = profile.basic.undergraduate_start, profile.basic.undergraduate_end
     for kind in ('research', 'projects'):
         entries = [entry(**fields, bullets=bullets[i]) for i, (k, fields, _) in enumerate(rows) if k == kind]
         if entries:

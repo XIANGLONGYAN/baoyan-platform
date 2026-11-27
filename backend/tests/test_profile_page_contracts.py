@@ -170,7 +170,7 @@ def test_stored_fingerprint_ignores_default_flag(tmp_path):
     store.init()
     payload = ProfileWrite.model_validate(submission())
     store.confirm("synthetic-owner", payload)
-    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete", "contact"})
+    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete", "contact", "basic", "resume_records"})
     with sqlite3.connect(store.path) as c:
         stored = c.execute("SELECT request_hash FROM profiles").fetchone()[0]
     assert stored == hashlib.sha256(canonical(legacy).encode()).hexdigest()
@@ -188,7 +188,7 @@ def test_schema_two_database_migrates_without_losing_profiles(tmp_path):
     reopened.init()
     reopened.init()
     with sqlite3.connect(path) as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 3
+        assert c.execute("PRAGMA user_version").fetchone()[0] == 4
     status = reopened.status("synthetic-owner")
     assert status.latest.profile_revision == 1 and status.questionnaire_started is True
     assert reopened.status("someone-else").questionnaire_started is False

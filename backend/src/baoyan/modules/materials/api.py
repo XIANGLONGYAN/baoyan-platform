@@ -2,13 +2,15 @@ import asyncio
 import base64
 from io import BytesIO
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid5, NAMESPACE_URL
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 
 from . import service, packages
+from .file_library import FileCategory, FileEdit, normalize, thumbnail, IMAGE_EXTENSIONS, MAX_IMAGE_INPUT
+from pathlib import PurePosixPath
 from .documents import MAX_UPLOAD, MIME, export_document, filename, read_document
 from .schemas import (Capabilities, KINDS, CurrentResumeWrite, DocumentRead, DocumentSummary, DocumentWrite, EditWrite,
                       FileRead, GenerateWrite, CopyWrite, PackageWrite, PackageRead, PdfPreview)
@@ -46,29 +48,59 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         except service.MaterialError:
             ready = False
         return Capabilities(generation_ready=ready, kinds=KINDS, upload_limit_bytes=MAX_UPLOAD,
-                            file_formats=list(MIME), export_formats=['md', 'txt', 'docx', 'pdf', 'pptx'])
+                            file_formats=list(MIME) + ['heic', 'heif'], export_formats=['md', 'txt', 'docx', 'pdf', 'pptx'])
 
     @router.get('/files', response_model=list[FileRead])
     def files(owner: str = Depends(owner_dependency)):
         return store.files(owner)
 
     @router.post('/files', response_model=FileRead, status_code=201)
-    async def upload(file: UploadFile = File(), current_resume: bool = Form(False), owner: str = Depends(owner_dependency)):
+    async def upload(file: UploadFile = File(), current_resume: bool = Form(False), category: FileCategory | None = Form(None),
+                     request_id: UUID | None = Form(None), owner: str = Depends(owner_dependency)):
         try:
-            data = await file.read(MAX_UPLOAD + 1)
             name = filename(file.filename)
+            is_image = PurePosixPath(name).suffix.lower().lstrip('.') in IMAGE_EXTENSIONS
+            limit = MAX_IMAGE_INPUT if is_image else MAX_UPLOAD
+            data = await file.read(limit + 1)
+            if len(data) > limit:
+                raise HTTPException(413, detail={'code': 'FILE_TOO_LARGE'})
+            name, data, width, height = await asyncio.to_thread(normalize, name, data)
             if len(data) > MAX_UPLOAD:
                 raise HTTPException(413, detail={'code': 'FILE_TOO_LARGE'})
             media_type, text, warning = await asyncio.to_thread(read_document, name, data)
-            return store.add_file(owner, name, media_type, data, text, warning, current_resume=current_resume)
+            return store.add_file(owner, name, media_type, data, text, warning, current_resume=current_resume,
+                                  identifier=uuid5(NAMESPACE_URL, 'source-upload:' + owner + ':' + str(request_id)) if request_id else None,
+                                  category=category, width=width, height=height)
         except HTTPException:
             raise
+        except Conflict:
+            raise HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'}) from None
         except GenerationState as error:
             raise HTTPException(429, detail={'code': error.code}) from None
         except Exception:
             raise HTTPException(422, detail={'code': 'FILE_PARSE_FAILED'}) from None
         finally:
             await file.close()
+
+    @router.patch('/files/{identifier}', response_model=FileRead)
+    def edit_file(identifier: UUID, payload: FileEdit, owner: str = Depends(owner_dependency)):
+        record = store.edit_file(owner, identifier, payload.category, filename(payload.filename) if payload.filename else None)
+        if record is None:
+            raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+        return record
+
+    @router.get('/files/{identifier}/thumbnail')
+    def file_thumbnail(identifier: UUID, owner: str = Depends(owner_dependency)):
+        record = store.file(owner, identifier)
+        if record is None:
+            raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
+        if not record.media_type.startswith('image/'):
+            raise HTTPException(422, detail={'code': 'PREVIEW_UNAVAILABLE'})
+        try:
+            data = thumbnail((store.root / 'files' / str(identifier)).read_bytes())
+        except (OSError, ValueError):
+            raise HTTPException(422, detail={'code': 'PREVIEW_UNAVAILABLE'}) from None
+        return Response(data, media_type='image/jpeg', headers={'Cache-Control': 'no-store'})
 
     @router.get('/current-resume', response_model=FileRead | None)
     def current_resume(owner: str = Depends(owner_dependency)):
@@ -93,6 +125,9 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.delete('/files/{identifier}', status_code=204)
     def delete_file(identifier: UUID, owner: str = Depends(owner_dependency)):
+        latest = profiles.status(owner).latest
+        if latest and any(identifier in r.file_ids for r in latest.resume_records or []):
+            raise HTTPException(409, detail={'code': 'FILE_IN_USE'})
         if not store.delete_file(owner, identifier):
             raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
 
@@ -224,6 +259,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         return Response(content, media_type=media_type, headers={
             'Content-Disposition': "attachment; filename*=UTF-8''" + quote(output_name, safe=''), 'Cache-Control': 'no-store'})
 
+    from .certificates import add_routes as add_certificate_routes
+    add_certificate_routes(router, store, profiles, owner_dependency)
     add_resume_routes(router, store, profiles, owner_dependency)
     add_assist_routes(router, store, profiles, applications, owner_dependency)
     return router

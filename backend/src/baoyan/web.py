@@ -387,6 +387,7 @@ def create_web_app(
     app = FastAPI(title="保研工作台 API", version="0.2.0", lifespan=lifespan)
     app.state.store = store
     app.state.accounts = accounts
+    profiles.file_lookup = materials.file
     app.state.profiles = profiles
     app.state.materials = materials
     app.state.discoveries = discoveries
