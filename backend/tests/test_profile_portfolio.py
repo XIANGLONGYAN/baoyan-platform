@@ -334,7 +334,7 @@ def test_secondary_education_does_not_replace_undergraduate_profile(tmp_path):
 async def test_model_transport_strips_private_fields_and_values(monkeypatch):
     from types import SimpleNamespace
     import openai
-    from baoyan.model_api import json_completion, ModelConfig
+    from baoyan.model_api import json_completion, private_completion, ModelConfig
     messages = []
 
     class Client:
@@ -351,9 +351,15 @@ async def test_model_transport_strips_private_fields_and_values(monkeypatch):
     monkeypatch.setattr(openai, 'AsyncOpenAI', Client)
     payload = {'phone': '13800000000', 'email': 'private@example.org', 'id_number': '123456200401020019', 'birth_date': '2004-01-02',
                'description': '联系13800000000和private@example.org，身份证123456200401020019，出生日期：2004-01-02'}
-    await json_completion(ModelConfig('stub', 'https://synthetic.example/v1', 'stub'), '测试提取', payload, certificates.Extraction)
+    config = ModelConfig('stub', 'https://synthetic.example/v1', 'stub')
+    await private_completion(config, '测试提取', payload, certificates.Extraction)
     sent = json.dumps(messages, ensure_ascii=False)
     assert all(value not in sent for value in ('13800000000', 'private@example.org', '123456200401020019', '2004-01-02'))
+    # Other modules must still read public contact details, e.g. an admissions office in an official notice.
+    messages.clear()
+    await json_completion(config, '测试提取', {'source': '招生办电话010-62750000，邮箱yz@example.edu.cn'}, certificates.Extraction)
+    sent = json.dumps(messages, ensure_ascii=False)
+    assert '010-62750000' in sent and 'yz@example.edu.cn' in sent
 
 
 def test_migration_does_not_masquerade_as_questionnaire_save_or_hide_newer_draft(tmp_path):
@@ -369,3 +375,20 @@ def test_migration_does_not_masquerade_as_questionnaire_save_or_hide_newer_draft
     state, revision, _, latest = store.original_state('owner')
     assert revision == 2 and latest.questionnaire_state is None
     assert state == expected and store.read('owner', 1).questionnaire_state == original.questionnaire_state
+
+
+def test_migration_survives_unusual_questionnaire_answers(tmp_path):
+    """Old questionnaire answers were free text: a reversed period or an overlong role must not stop startup."""
+    profile = sample()
+    profile['experience']['projects'] = [{'name': '【示例】倒序时间的课题', 'types': ['科研与学术研究'], 'period': '2025.03-2024.09',
+                                          'role': '负' * 400, 'organization': '院' * 400, 'topic': '【示例】访谈编码'}]
+    store = ProfileStore(tmp_path / 'old.sqlite3'); store.init()
+    first = store.confirm('owner', ProfileWrite.model_validate(submission(profile=profile)))
+    record = next(r for r in first.resume_records if r.name == '【示例】倒序时间的课题')
+    assert (record.start_month, record.end_month) == ('2025-03', '') and len(record.role) == len(record.organization) == 300
+    data = first.model_dump(mode='json'); data.pop('basic'); data.pop('resume_records')
+    with store.connection() as db:
+        db.execute('UPDATE profiles SET body=?', (json.dumps(data),)); db.execute('PRAGMA user_version=3')
+    store.init(); store.init()
+    latest = store.status('owner').latest
+    assert latest.profile_revision == 2 and any(r.name == '【示例】倒序时间的课题' for r in latest.resume_records)

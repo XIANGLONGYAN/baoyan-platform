@@ -16,7 +16,7 @@ from uuid import UUID
 from fastapi import Depends, HTTPException
 from pydantic import Field, StringConstraints
 
-from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 
 from ...profile_intake.context import SEMANTICS, profile_facts
 from ...profile_intake.store import canonical

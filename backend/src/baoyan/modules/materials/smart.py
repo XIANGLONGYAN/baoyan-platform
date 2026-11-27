@@ -6,7 +6,7 @@ from uuid import UUID
 
 from fastapi import Depends, HTTPException
 from pydantic import Field
-from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 from ..profile_intake.context import Evidence, profile_facts, SEMANTICS
 from ..profile_intake.privacy import sanitize, private_values as profile_private_values
 from .schemas import Input, Short, Kind, DocumentWrite, DocumentRead, Generated

@@ -4,7 +4,7 @@ import hashlib
 import re
 from uuid import NAMESPACE_URL, uuid5
 
-from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 from ...profile_intake.context import profile_facts, SEMANTICS
 from ...profile_intake.privacy import private_values, redact_text
 from ...profile_intake.schemas import Basic, BasicWrite

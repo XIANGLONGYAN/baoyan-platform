@@ -9,7 +9,7 @@ from ..profile_intake.store import canonical
 from ..profile_intake.context import profile_facts, SEMANTICS
 
 
-from baoyan.model_api import ModelConfig, ModelError as MaterialError, json_completion
+from baoyan.model_api import ModelConfig, ModelError as MaterialError, private_completion as json_completion
 
 
 GUIDES = {

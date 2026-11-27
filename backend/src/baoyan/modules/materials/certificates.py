@@ -9,7 +9,7 @@ from uuid import UUID, NAMESPACE_URL, uuid5
 from fastapi import Depends, HTTPException
 from pydantic import Field
 
-from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 from ..profile_intake.schemas import RecordWrite, ResumeRecord, VersionWrite
 from ..profile_intake.store import canonical, RevisionConflict
 from ..profile_intake.privacy import sanitize, private_values

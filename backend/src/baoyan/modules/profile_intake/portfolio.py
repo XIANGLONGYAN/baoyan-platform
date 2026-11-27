@@ -43,6 +43,13 @@ def from_student(student, original, previous_basic=None, previous_records=(), ch
     prior = {(r.source_section, r.source_key): r for r in previous_records}
 
     def add(section, key, category, name, raw, **kwargs):
+        # Free-text questionnaire answers were never length- or order-checked; keep what fits and never fail
+        # a save or the startup migration over one answer (a reversed period keeps only its start).
+        for field in ('role', 'organization', 'level'):
+            if field in kwargs:
+                kwargs[field] = str(kwargs[field] or '')[:300]
+        if kwargs.get('start_month') and kwargs.get('end_month') and kwargs['start_month'] > kwargs['end_month']:
+            kwargs['end_month'] = ''
         old = prior.get((section, key))
         record = ResumeRecord(id=old.id if old else uuid5(NAMESPACE_URL, 'profile-record:' + section + ':' + key),
                               category=category, name=str(name or CATEGORIES[category])[:300], details=deepcopy(raw),

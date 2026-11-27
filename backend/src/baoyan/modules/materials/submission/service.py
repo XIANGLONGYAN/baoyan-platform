@@ -5,7 +5,7 @@ import json
 from uuid import NAMESPACE_URL, uuid5
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 from ...applications.schemas import ChecklistItem, Edit
 from ...applications.service import bind_context
 from ...profile_intake.privacy import private_values as profile_private_values, sanitize

@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import sqlite3
@@ -145,7 +146,12 @@ class ProfileStore:
                 old = ProfileRead.model_validate_json(row['body'])
                 if old.resume_records is not None:
                     continue
-                basic, records = portfolio.from_student(old.student_profile, old.original_profile)
+                try:
+                    basic, records = portfolio.from_student(old.student_profile, old.original_profile)
+                except (ValueError, TypeError, AttributeError, KeyError) as error:
+                    # One unusual stored answer must not stop the service; that account stays on its old revision.
+                    logging.getLogger(__name__).warning('profile portfolio migration skipped for one account: %s', type(error).__name__)
+                    continue
                 result = old.model_copy(deep=True)
                 result.basic, result.resume_records = basic, records
                 # Migration is not a questionnaire save: keep its actual date and newer drafts intact.
