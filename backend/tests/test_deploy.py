@@ -296,3 +296,10 @@ def test_enable_personal_sessions_checks_lease_and_recovers_old_route(tmp_path, 
         assert env.exists()
         assert calls[-1] == ['systemctl', 'enable', 'yanluai-xhs-sessions']
     assert calls.index('first lease') < calls.index('worker lease')
+
+
+def test_xhs_sessions_unit_is_not_stopped_with_the_web_service():
+    unit = (Path(deploy.__file__).parent / 'systemd/yanluai-xhs-sessions.service').read_text()
+    assert 'PartOf=yanluai-web.service' not in unit
+    assert 'BindsTo=yanluai-web.service' not in unit
+    assert 'After=network.target' in unit

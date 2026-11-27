@@ -56,6 +56,10 @@ class TaskCapacityExceeded(ValueError):
     """A browser user's or the shared worker's bounded queue is full."""
 
 
+def _has_acquired_result(result: ResearchResult) -> bool:
+    return bool(result.sources or result.answer)
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -327,12 +331,17 @@ class TaskStore:
         self, task_id: str, stage: str, result: ResearchResult
     ) -> TaskRecord | None:
         with self._connection(write=True) as conn:
+            task = self._get(conn, task_id)
+            if task is None or task.status != "running":
+                return None
+            keep_result = _has_acquired_result(task.result) and not _has_acquired_result(result)
             cursor = conn.execute(
                 """UPDATE research_tasks
                    SET stage = CASE WHEN cancel_requested = 1 THEN 'cancelling' ELSE ? END,
-                       result_json = ?, updated_at = ?
+                       result_json = CASE WHEN ? THEN result_json ELSE ? END,
+                       updated_at = ?
                    WHERE id = ? AND status = 'running'""",
-                (stage, result.model_dump_json(), _now(), task_id),
+                (stage, int(keep_result), result.model_dump_json(), _now(), task_id),
             )
             return self._get(conn, task_id) if cursor.rowcount == 1 else None
 
@@ -352,14 +361,17 @@ class TaskStore:
             if task.cancel_requested:
                 status, error = "cancelled", None
             now = _now()
+            keep_result = _has_acquired_result(task.result) and not _has_acquired_result(result)
             conn.execute(
                 """UPDATE research_tasks
-                   SET status = ?, stage = ?, result_json = ?, error_json = ?,
-                       updated_at = ?, finished_at = ?
+                   SET status = ?, stage = ?,
+                       result_json = CASE WHEN ? THEN result_json ELSE ? END,
+                       error_json = ?, updated_at = ?, finished_at = ?
                    WHERE id = ?""",
                 (
                     status,
                     status,
+                    int(keep_result),
                     result.model_dump_json(),
                     error.model_dump_json() if error else None,
                     now,

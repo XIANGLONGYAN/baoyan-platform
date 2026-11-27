@@ -35,6 +35,12 @@ async def session_request(owner, action, *, replace_qr=None):
 @asynccontextmanager
 async def owner_client(owner, *, recovered=False):
     if not personal_sessions():
+        demo_owner = os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID") or ""
+        if demo_owner and owner != demo_owner:
+            raise ConnectorError(
+                "DEMO_COLLECTOR_FORBIDDEN",
+                "当前演示采集器仅绑定指定操作者，无法为其他账号提供会话。",
+            )
         async with XiaohongshuClient.from_env() as client:
             yield client
         return
