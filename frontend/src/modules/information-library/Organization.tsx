@@ -1,4 +1,4 @@
-import { FolderPlus, Link2 } from 'lucide-react';
+import { FolderPlus, Folder, Bookmark, Inbox, Link2 } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -249,7 +249,6 @@ export function FolderTools({
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });
-  const currentFolder = folders.data?.find(item => item.id === folder);
   const notes = useQuery({
     queryKey: [...api.key, 'folder-notes', folder],
     enabled: !!folder && folder !== 'unfiled',
@@ -259,25 +258,14 @@ export function FolderTools({
   return (
     <section>
       <div className="library-tools">
-        <label>
-          浏览文件夹
-          <select value={folder} onChange={(e) => choose(e.target.value)}>
-            <option value="">全部收藏</option>
-            <option value="unfiled">未归档</option>
-            {folders.data?.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <nav className="favorites-folders" aria-label="收藏文件夹">
+          <button type="button" aria-current={!folder ? 'page' : undefined} onClick={()=>choose('')}><Bookmark size={18} aria-hidden="true" />全部收藏</button>
+          <button type="button" aria-current={folder === 'unfiled' ? 'page' : undefined} onClick={()=>choose('unfiled')}><Inbox size={18} aria-hidden="true" />未归档</button>
+          {folders.data?.map(f=><button key={f.id} type="button" aria-current={folder === f.id ? 'page' : undefined} onClick={()=>choose(f.id)}><Folder size={18} aria-hidden="true" /><span>{f.name}</span></button>)}
+        </nav>
         <button type="button" className="button" onClick={() => setAction('folder')}>
           <FolderPlus size={18} aria-hidden="true" />新建文件夹
         </button>
-        {currentFolder && <Link className="button" to={'?' + new URLSearchParams({
-          topic: currentFolder.name + ' 近期申请经验与面试分享',
-          experienceFolder: currentFolder.id,
-        })}>找更多相关经验</Link>}
         <button type="button" className="button button--primary library-link-action" onClick={() => setAction('link')}>
           <Link2 size={18} aria-hidden="true" />粘贴链接
         </button>

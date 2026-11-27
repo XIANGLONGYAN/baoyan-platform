@@ -141,8 +141,8 @@ navigationItems.push({
   help: "从查找候选明确加入意向，保存备注、标签与本人优先级，比较后继续联系准备。",
 });
 navigationItems.push(
-  { path: "/research/library", title: "收藏与笔记", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
-    help: "搜索本人已保存的来源，收藏并填写标签笔记，勾选固定正文后生成整理。" },
+  { path: "/research/library", title: "收藏夹", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
+    help: "管理收藏和笔记，选择资料生成整理。" },
   { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
@@ -159,7 +159,7 @@ export const featureSections = [
   ],
   [
     { path: "/research", title: "经验搜集" },
-    { path: "/research/library", title: "收藏与笔记" },
+    { path: "/research/library", title: "收藏夹" },
     { path: "/research/messages", title: "关注与消息" },
     { path: "/notices", title: "官方公告" },
     { path: "/reading", title: "图文读取" },
