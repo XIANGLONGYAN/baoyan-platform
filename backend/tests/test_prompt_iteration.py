@@ -186,3 +186,29 @@ async def test_optional_wechat_planning_failure_preserves_other_source_results(t
     assert result['state']=='completed' and result['cards']
     assert any(sources==['official'] for _,_,sources in f.searches)
     assert not any(sources==['wechat'] for _,_,sources in f.searches)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('bad_output',['official_query','official_link'])
+async def test_private_group_cannot_influence_official_links_or_abort_healthy_plans(tmp_path,bad_output):
+    f=Fixture();owner,app,runtime=setup(tmp_path,f)
+    original=f.model
+    async def model(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='queries' and data['personal_wechat_feedback']:
+            assert data['available_platforms']==['wechat'] and data['verified_directory_links']==[]
+            if bad_output=='official_query':result['queries'][0]['platform']='official'
+            else:result['follow_link_candidates']=['https://cs.tju.edu.cn/private-feedback-influenced']
+        return result
+    runtime.runner=model;runtime.feedback_reader=lambda owner:{'version':1,'prefer':['personal term'],'reduce':[]}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        result=(await client.post('/w/workflow/turns',json=body())).json()
+    assert result['state']=='completed' and result['cards']
+    assert any(sources==['official'] for _,_,sources in f.searches)
+    assert not any('private-feedback-influenced' in query for _,query,_ in f.searches)
+
+
+def test_offline_check_rejects_nonofficial_url_and_repeated_keyword_pair():
+    case={'input':{'available_platforms':['wechat'],'goals':[{'goal_id':'g1'}],'verified_directory_links':['https://cs.tju.edu.cn/post']}}
+    assert not iteration.query_checks(case,{'queries':[{'goal_id':'g1','platform':'wechat','query':'topic','source_url':'https://cs.tju.edu.cn/post'}]})['trusted_links']
+    assert not iteration.query_checks(case,{'queries':[{'goal_id':'g1','platform':'wechat','query':'topic'},{'goal_id':'g1','platform':'wechat','query':'same topic'}]})['unique_plans']

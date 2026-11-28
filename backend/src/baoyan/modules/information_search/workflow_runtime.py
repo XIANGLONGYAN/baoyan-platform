@@ -485,22 +485,25 @@ class Workflow:
                 if not group:continue
                 group_goals=[g for g in goals if not g.get('platforms',{}).get('value') or set(g['platforms']['value']) & set(group)]
                 if not group_goals:continue
+                def validate_group(part):
+                    if any(q.platform not in group or q.goal_id not in {g['goal_id'] for g in group_goals} for q in part.queries):
+                        raise ValueError('Query crossed isolated source planning boundary')
+                    if part.follow_link_candidates and 'official' not in group:
+                        raise ValueError('Non-official plan proposed official link reads')
                 try:
                     part=await model.call('queries',dict(original_question=request.question,goals=group_goals,
-                        personal_wechat_feedback=feedback if group==['wechat'] else {},available_platforms=group,verified_directory_links=sorted(links),
+                        personal_wechat_feedback=feedback if group==['wechat'] else {},available_platforms=group,verified_directory_links=sorted(links) if 'official' in group else [],
                         platform_capabilities={p:{'boolean_syntax':False,'pagination':'adapter_defined'} for p in group},
                         verified_aliases=data.get('official_evidence',{}),previous_queries=[q for q in queries if q['platform'] in group],
                         failure_summary={p:status[p] for p in group if p in status},
-                        budget_remaining={'may_expand':expansion==0}),request.model_choice,QueryPlan,budget,self.runner)
+                        budget_remaining={'may_expand':expansion==0}),request.model_choice,QueryPlan,budget,self.runner,validator=validate_group)
                 except HTTPException:
                     if group!=['wechat'] or not feedback or not plan.queries:raise
                     # An optional feedback-enhanced plan must not discard healthy source plans.
                     status['wechat']='unavailable'
                     continue
-                if any(q.platform not in group or q.goal_id not in {g['goal_id'] for g in group_goals} for q in part.queries):
-                    raise ValueError('Query crossed isolated source planning boundary')
                 plan.queries.extend(part.queries)
-                plan.follow_link_candidates.extend(part.follow_link_candidates)
+                if 'official' in group:plan.follow_link_candidates.extend(part.follow_link_candidates)
             explicit_links=[u for u in URL_PATTERN.findall(request.question) if official_url(u)]
             if explicit_links and 'official' in platforms:
                 return [q for g in goals for url in explicit_links if not g.get('platforms',{}).get('value') or 'official' in g['platforms']['value'] if (q:=Query(goal_id=g['goal_id'],platform='official',query='官网原文',source_url=url)).model_dump() not in queries]

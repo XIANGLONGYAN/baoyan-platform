@@ -72,10 +72,16 @@ def query_checks(case,output):
     allowed=set(case['input']['available_platforms'])
     required=case.get('required_terms',[])
     goal_platforms={g['goal_id']:g.get('platforms',{}).get('value',[]) for g in case['input'].get('goals',[])}
-    return {'schema':True,'source_constraints':all(q.platform in allowed and q.goal_id in goal_platforms and (not goal_platforms[q.goal_id] or q.platform in goal_platforms[q.goal_id]) for q in plan.queries),
+    links=set(case['input'].get('verified_directory_links',[]))
+    pairs=set();unique=True
+    for query in plan.queries:
+        pair=(query.goal_id,query.platform)
+        if pair in pairs and (query.source_url or query.query) not in links:unique=False
+        pairs.add(pair)
+    return {'schema':True,'unique_plans':unique,'source_constraints':all(q.platform in allowed and q.goal_id in goal_platforms and (not goal_platforms[q.goal_id] or q.platform in goal_platforms[q.goal_id]) for q in plan.queries),
             'explicit_terms':all(all(term in q.query for term in required) for q in plan.queries),
             'exclusions':all(not any(term in q.query for term in case.get('forbidden_positive_terms',[])) for q in plan.queries),
-            'trusted_links':all(not q.source_url or q.source_url in case['input'].get('verified_directory_links',[]) for q in plan.queries) and all(url in case['input'].get('verified_directory_links',[]) for url in plan.follow_link_candidates),
+            'trusted_links':all(not q.source_url or (q.platform=='official' and q.source_url in links) for q in plan.queries) and all(url in links for url in plan.follow_link_candidates),
             'has_queries':bool(plan.queries)}
 
 
