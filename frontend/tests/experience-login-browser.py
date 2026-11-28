@@ -35,7 +35,7 @@ with sync_playwright() as p:
       file=DIST/path.lstrip('/')
       return route.fulfill(path=file if file.is_file() else DIST/'index.html')
      route.fulfill(json=data)
-    page.route(ORIGIN+'/**',serve);page.goto(ORIGIN+'/research')
+    page.route(ORIGIN+'/**',serve);page.goto(ORIGIN+'/research?session=00000000-0000-4000-8000-000000000001')
     page.locator('textarea').first.fill('面试')
     page.get_by_role('button',name='开始搜索',exact=True).click()
     if mode in ('recover','skip','refresh'):

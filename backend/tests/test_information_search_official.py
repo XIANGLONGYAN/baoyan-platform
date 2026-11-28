@@ -447,3 +447,23 @@ def test_notice_api_returns_completed_pages_when_remaining_time_runs_out(monkeyp
     assert block['status'] == ('evidence' if fast_first else 'source_blocked')
     assert [s['url'] for s in block['sources']] == ([hits[0]['url']] if fast_first else [])
     assert len(attempts) == (3 if fast_first else 2)
+
+
+@pytest.mark.asyncio
+async def test_workflow_reads_fourth_official_candidate_with_legacy_default_unchanged(monkeypatch):
+    visits=[]
+    title='天津大学计算机学院夏令营通知'
+    hits=[dict(title=title,url=ROOT+f'/{i}.html') for i in range(4)]
+    async def browser(url):
+        visits.append(url)
+        if url.endswith('/3.html'):
+            return dict(url=url,title=title,text='天津大学计算机学院夏令营招生申请材料要求，报名须提交成绩单、个人陈述和相关证明，请于截止日前完成。',article_heading='计算机学院')
+        return dict(url=url,title='北京大学计算机学院通知',text='北京大学计算机学院招生，报名须提交成绩单、个人陈述和相关证明，请于截止日前完成。')
+    setup_search(monkeypatch,hits,browser)
+    assert not await official.search_official('owner','天津大学计算机学院夏令营')
+    assert len(visits)==3
+    visits.clear();token=official.WORKFLOW_READ_ALL.set(True)
+    try:
+        found=await official.search_official('owner','天津大学计算机学院夏令营')
+    finally:official.WORKFLOW_READ_ALL.reset(token)
+    assert len(visits)==4 and [row['url'] for row in found]==[ROOT+'/3.html']

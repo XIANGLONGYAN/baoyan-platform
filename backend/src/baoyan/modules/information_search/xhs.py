@@ -11,7 +11,9 @@ from baoyan.modules.xiaohongshu.note_url import canonical_note_url
 from baoyan.web_sources import WebError
 
 MAX_CANDIDATES = 8
-MAX_READS = 3
+# This is the current adapter candidate batch, not a three-article reading quota.
+# All ranked candidates in the batch are eligible within the shared deadline.
+MAX_READS = MAX_CANDIDATES
 DEADLINE_SECONDS = 40
 NOTE_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 YEAR = re.compile(r'(?<![0-9])20[0-9]{2}(?![0-9])')
@@ -112,7 +114,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                     term in (note.get('title') or '').casefold() for term in keywords + topics
                 ), reverse=True)
                 last_error = None
-                for note in ranked[:MAX_READS]:
+                for note in ranked:
                     candidate = _search_candidate(note, schools, topics, years)
                     if candidate:
                         records.append(candidate)

@@ -23,8 +23,8 @@
 .experience-round h3 { font-size:15px; margin:20px 0 10px; }
 .experience-card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .experience-card-grid .wechat-result { display:flex; flex-direction:column; gap:9px; min-width:0; padding:18px; margin:0; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow-wrap:anywhere; }
-.experience-card-grid .wechat-result > :is(p,h4) { margin:0; }
-.experience-card-grid .wechat-result h4 { font-size:17px; }
+.experience-card-grid .wechat-result > :is(p,h3,h4) { margin:0; }
+.experience-card-grid .wechat-result :is(h3,h4) { font-size:17px; }
 .experience-card-grid .wechat-result p { color:var(--muted); font-size:14px; line-height:1.55; }
 .experience-card-grid .text-link { color:var(--accent); }
 @container (max-width:760px) {
@@ -39,7 +39,7 @@
 
 .experience-desk { min-height: calc(100dvh - 180px); }
 .experience-card-grid { align-items: stretch; grid-auto-rows: auto; }
-.experience-card-grid .wechat-result h4 { min-height: 2.8em; line-height: 1.4; }
+.experience-card-grid .wechat-result :is(h3,h4) { min-height: 2.8em; line-height: 1.4; }
 .experience-card-grid .wechat-result > p {
   display: -webkit-box;
   -webkit-line-clamp: 4;
@@ -48,7 +48,7 @@
 }
 @container (max-width:620px) {
   .experience-card-grid { grid-auto-rows: auto; }
-  .experience-card-grid .wechat-result h4 { min-height: 0; }
+  .experience-card-grid .wechat-result :is(h3,h4) { min-height: 0; }
 }
 
 .article-title-link { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; text-align: start; text-decoration: underline; overflow-wrap: anywhere; }
