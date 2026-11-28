@@ -17,7 +17,8 @@ def test_link_failure_saves_original_url_and_reports_code(tmp_path,monkeypatch):
  from baoyan.modules.xiaohongshu.library.store import LibraryStore
  from baoyan.modules.xiaohongshu.store import TaskStore
  from baoyan.modules.information_search.xhs import XhsSearchUnavailable
- async def blocked(*a,**k):raise XhsSearchUnavailable("LOGIN_REQUIRED",[])
+ async def blocked(*a,**k):
+  error=XhsSearchUnavailable("LOGIN_REQUIRED",[]);error.verified_title="verified platform title";raise error
  monkeypatch.setattr(xhs_link_body,"read_public_xhs",lambda url:None)
  store=LibraryStore(tmp_path/"library.sqlite3");tasks=TaskStore(tmp_path/"tasks.sqlite3")
  store.init()
@@ -29,6 +30,8 @@ def test_link_failure_saves_original_url_and_reports_code(tmp_path,monkeypatch):
   assert r.json()["detail"]["code"]=="LOGIN_REQUIRED"
   identifier=r.json()["detail"]["saved_item_id"]
   assert store.get("alice",identifier).url==url
+  assert store.get("alice",identifier).snapshot.title=="verified platform title"
+  assert not store.get("alice",identifier).snapshot.text
 
 def test_existing_complete_body_is_not_cleared_or_reread(tmp_path):
  from fastapi import FastAPI
@@ -48,3 +51,17 @@ def test_existing_complete_body_is_not_cleared_or_reread(tmp_path):
   assert r.status_code==200,r.text
   assert r.json()["id"]==str(previous.id)
   assert r.json()["snapshot"]["text"]=="already saved" and r.json()["url"]==url
+
+@pytest.mark.parametrize('code',['VERIFICATION_REQUIRED','UPSTREAM_TIMEOUT','CONNECTION_FAILED','NOTE_ID_MISMATCH'])
+def test_failed_worker_retains_only_matching_platform_title(monkeypatch,code):
+ import asyncio
+ async def fail(*a,**k):
+  error=ConnectorError(code,'controlled');error.verified_title='same note platform title';raise error
+ monkeypatch.setattr(xhs_link_body,'collect_link',fail)
+ url='https://www.xiaohongshu.com/explore/'+'a'*24+'?xsec_source=pc_share'
+ out=asyncio.run(xhs_queue.run_link_task(url,ResearchRequest(mode='collect',keywords=['saved']),owner='alice',store=None,on_progress=None))
+ assert out.status=='failed' and out.error.code==code
+ if code=='NOTE_ID_MISMATCH':assert not out.result.sources
+ else:
+  assert out.result.sources[0].title=='same note platform title'
+  assert out.result.sources[0].source_url==url and not out.result.sources[0].detail_read

@@ -119,7 +119,12 @@ async def run_link_task(url, _request, *, owner, store, on_progress):
     try:
         article = await collect_link(url, owner=owner, recovery_hint=partial(owned_note_search_hint, store, owner))
     except ConnectorError as error:
-        return ExecutionOutcome(status='failed', result=ResearchResult(),
+        result = ResearchResult()
+        title = getattr(error, 'verified_title', '')
+        if title and error.code != 'NOTE_ID_MISMATCH':
+            result.sources.append(SourceRecord(note_id='saved-link', title=title, source_url=url,
+                detail_read=False, fetched_at=datetime.now(timezone.utc).isoformat()))
+        return ExecutionOutcome(status='failed', result=result,
                                 error=Issue(code=error.code, message=str(error)))
     if article is None:
         return ExecutionOutcome(status='failed', result=ResearchResult(),
@@ -144,7 +149,10 @@ async def read_queued_xhs_link(store, enqueue, owner, url, *, disconnected=None)
     except XhsSearchUnavailable:
         raise
     if latest and latest.error:
-        raise XhsSearchUnavailable(latest.error.code, [])
+        error = XhsSearchUnavailable(latest.error.code, [])
+        if latest.error.code != 'NOTE_ID_MISMATCH' and latest.result.sources:
+            error.verified_title = latest.result.sources[0].title
+        raise error
     if latest and latest.status == 'succeeded' and latest.result.sources:
         source = latest.result.sources[0]
         return source.title, source.text or ''

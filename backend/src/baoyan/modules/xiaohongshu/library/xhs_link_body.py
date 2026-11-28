@@ -39,14 +39,22 @@ async def _detail(note_id, token, owner, *, recovery_hint=None):
                 if detail["text"].strip() and not detail["text_truncated"]:
                     return title, detail["text"]
                 return (title, "") if title else None
-    except ConnectorError:
+    except ConnectorError as error:
+        if candidate_title and error.code != "NOTE_ID_MISMATCH":
+            error.verified_title = candidate_title
         raise
     except TimeoutError:
-        raise ConnectorError("UPSTREAM_TIMEOUT", "小红书原文读取超时，请稍后重试。") from None
+        error = ConnectorError("UPSTREAM_TIMEOUT", "小红书原文读取超时，请稍后重试。")
+        error.verified_title = candidate_title
+        raise error from None
     except OSError:
-        raise ConnectorError("CONNECTION_FAILED", "小红书采集连接暂不可用。") from None
+        error = ConnectorError("CONNECTION_FAILED", "小红书采集连接暂不可用。")
+        error.verified_title = candidate_title
+        raise error from None
     except ValueError:
-        raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "小红书原文响应无法核验。") from None
+        error = ConnectorError("INVALID_UPSTREAM_RESPONSE", "小红书原文响应无法核验。")
+        error.verified_title = candidate_title
+        raise error from None
 
 
 async def read_xhs_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:

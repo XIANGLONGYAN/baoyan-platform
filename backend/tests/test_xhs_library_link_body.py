@@ -154,6 +154,7 @@ def test_exact_search_card_survives_blocked_detail(upstream):
     with pytest.raises(ConnectorError) as error:
         read(URL)
     assert error.value.code == "VERIFICATION_REQUIRED"
+    assert error.value.verified_title == "verified platform card"
     assert [name for name, _ in calls] == ["search_feeds", "get_feed_detail"]
     with pytest.raises(ConnectorError):
         read(URL + "?xsec_token=provided")
@@ -302,3 +303,4 @@ def test_hint_uses_only_same_owner_verified_snapshot(tmp_path):
     assert owned_note_search_hint(tasks,'alice',NOTE)=='verified title'
     assert owned_note_search_hint(tasks,'bob',NOTE)==''
     assert owned_note_search_hint(tasks,'carol',NOTE)==''
+
