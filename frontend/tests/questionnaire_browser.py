@@ -105,7 +105,8 @@ def journey(browser, client, origin, width):
         expect(frame.get_by_role('button', name='上传简历', exact=True)).to_be_visible()
         expect(frame.get_by_role('button', name='粘贴文字介绍', exact=True)).to_be_visible()
         expect(frame.get_by_role('button', name='跳过，开始填写', exact=True)).to_be_visible()
-        expect(frame.locator('input[type=file]')).to_be_visible()
+        expect(frame.get_by_role('button', name='上传简历')).to_have_count(1)
+        expect(frame.get_by_text('选择简历文件')).to_have_count(0)
         expect(frame.locator('input[type=checkbox]')).to_have_count(0)
         page.screenshot(path=PROOF / f'start-{width}.png')
         frame.locator('#next').click()
@@ -186,7 +187,6 @@ def resume_and_complete(browser, client, origin, width):
     with context:
         page.goto(origin + '/application-profile')
         frame = frame_of(page)
-        expect(frame.locator('input[type=file]')).to_have_count(0)
         expect(frame.get_by_role('button', name='用当前简历', exact=True)).to_be_visible()
         page.evaluate('window.__dropNextParse = true')
         frame.get_by_role('button', name='用当前简历').click()
@@ -199,8 +199,8 @@ def resume_and_complete(browser, client, origin, width):
         assert len(profile.call(client, 'GET', '/materials/files')) == 1
         fit(page, frame, width)
         page.screenshot(path=PROOF / f'current-resume-{width}.png')
-        frame.get_by_role('button', name='替换', exact=True).click()
-        expect(frame.locator('input[type=file]')).to_be_visible()
+        with page.expect_file_chooser():
+            frame.get_by_role('button', name='替换', exact=True).click()
         frame.get_by_role('button', name='粘贴文字介绍', exact=True).click()
         frame.get_by_label('文字介绍', exact=True).fill(profile.RESUME_TEXT)
         frame.get_by_role('button', name='识别文字', exact=True).click()

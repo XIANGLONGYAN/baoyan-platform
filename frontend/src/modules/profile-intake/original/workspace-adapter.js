@@ -107,13 +107,29 @@ async function workspaceParseInput(file,text){
   }catch(error){if(state===source)resumeNotice=error.message||'提取失败，请重试。';}
   finally{workspaceParsing=false;render();}
 }
+// One hidden file input serves every upload entry, so the page shows a single 上传简历 button.
+function workspaceFileInput(){
+  let input=document.getElementById('workspace-resume-file');
+  if(!input){
+    input=document.createElement('input');input.id='workspace-resume-file';input.type='file';input.accept='.pdf,.docx,.txt';
+    input.setAttribute('aria-label','上传个人材料');input.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    input.onchange=()=>{const file=input.files?.[0];if(file){workspaceIntroMode='upload';workspaceReplacing=true;void workspaceParseInput(file);}setTimeout(()=>{input.value='';},0);};
+    document.body.append(input);
+  }
+  input.disabled=workspaceParsing;
+  return input;
+}
 intro=function(root){
   el('h2',root,'从哪里开始？');
+  const picker=workspaceFileInput();
   const tabs=el('div',root,undefined,'toolbar intro-options');
-  for(const [mode,label]of [['upload','上传简历'],['text','粘贴文字介绍']]){
-    const button=btn(tabs,label,()=>{workspaceIntroMode=mode;render();});
-    button.setAttribute('aria-pressed',String(workspaceIntroMode===mode));button.disabled=workspaceParsing;
-  }
+  const upload=btn(tabs,workspaceParsing&&workspaceIntroMode==='upload'?'正在提取…':'上传简历',()=>{
+    workspaceIntroMode='upload';
+    if(workspaceCurrentResume&&!workspaceReplacing)render();else picker.click();
+  });
+  upload.setAttribute('aria-pressed',String(workspaceIntroMode==='upload'));upload.disabled=workspaceParsing;
+  const text=btn(tabs,'粘贴文字介绍',()=>{workspaceIntroMode='text';render();});
+  text.setAttribute('aria-pressed',String(workspaceIntroMode==='text'));text.disabled=workspaceParsing;
   btn(tabs,'跳过，开始填写',()=>{page=0;render();}).disabled=workspaceParsing;
   if(workspaceIntroMode==='text'){
     state.resume??={};field(root,state.resume,'manual_text','文字介绍','textarea');
@@ -122,15 +138,7 @@ intro=function(root){
     el('p',root,workspaceCurrentResume.filename);
     const actions=el('div',root,undefined,'toolbar');
     btn(actions,workspaceParsing?'正在提取…':'用当前简历',workspaceParseCurrent,'primary').disabled=workspaceParsing;
-    btn(actions,'替换',()=>{workspaceReplacing=true;render();}).disabled=workspaceParsing;
-  }else{
-    // A styled label replaces the browser's own (often English) file button; the input keeps its accessible name.
-    const pick=el('label',root,undefined,'file-pick');
-    const input=el('input',pick);input.type='file';input.accept='.pdf,.docx,.txt';input.setAttribute('aria-label','上传个人材料');input.disabled=workspaceParsing;
-    el('span',pick,workspaceParsing?'正在提取…':workspaceCurrentResume?'选择新的简历文件':'选择简历文件','file-pick-button');
-    el('span',pick,'支持 PDF、Word、TXT','file-pick-note');
-    input.onchange=()=>{const file=input.files?.[0];if(file){workspaceReplacing=true;void workspaceParseInput(file);}};
-    if(workspaceCurrentResume)btn(root,'取消替换',()=>{workspaceReplacing=false;render();},'link');
+    btn(actions,'替换',()=>picker.click()).disabled=workspaceParsing;
   }
   if(resumeNotice)el('p',root,resumeNotice,'service-status');
   if(resumeCandidate){el('p',root,'勾选的才会填入','note');previewResume(root);}
