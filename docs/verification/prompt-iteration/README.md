@@ -35,4 +35,3 @@ python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sq
 [DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/GEPA/overview.md)采用反馈、反思候选、验证集和预算；[GEPA接受条件](https://github.com/gepa-ai/gepa/blob/main/docs/docs/guides/acceptance-criterion.md)默认批次分数比较不是全站上线证明。[Microsoft PromptWizard](https://github.com/microsoft/PromptWizard/)提供生成/批评/修订循环。
 
 本批借鉴同案例配对和候选隔离，复用已有模型/Schema/个人学习，未引入新优化框架依赖。尚未做生产流量A/B、自动全站策略发布或跨用户原文训练。
-
