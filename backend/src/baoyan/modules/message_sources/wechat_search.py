@@ -143,7 +143,7 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
                 expected_by_url[original] = key
                 url = original
                 key = article_key(original)
-        hits.setdefault(key, WeChatHit(title=row['title'], url=url))
+        hits.setdefault(key, WeChatHit(title=row['title'], url=url, excerpt=row.get('snippet') or None))
         if len(hits) == 6:
             break
 

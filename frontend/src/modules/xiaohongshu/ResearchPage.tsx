@@ -430,16 +430,26 @@ function TaskDetail({ id }: { id: string }) {
 }
 
 function History({ selectedId }: { selectedId?: string }) {
+  const [showAll, setShowAll] = useState(false);
   const history = useTasks(20);
-  return <aside className="xhs-history" aria-labelledby="history-heading"><div className="xhs-section-heading"><h2 id="history-heading">调研记录</h2><Clock3 size={18} strokeWidth={1.5} aria-hidden="true" /></div>
-    <p className="xhs-history-hint">最近 20 次，随时回来继续查看。</p>
-    {history.isPending ? <p className="muted" role="status">正在读取记录…</p> : null}
+  const rows = history.data ?? [];
+  return <details className="xhs-history">
+    <summary><Clock3 size={15} aria-hidden="true" />调研记录</summary>
+    {history.isPending && <p role="status">正在读取记录…</p>}
     {history.isError && <RetryNotice error={history.error} onRetry={() => void history.refetch()} />}
-    {history.data?.length === 0 && <div className="xhs-history-empty"><span className="xhs-history-mark"><FileText size={25} strokeWidth={1.3} aria-hidden="true" /></span><p>第一份资料，从这里积累</p><span>发起调研后，进度和结果会保存在这里。</span></div>}
-    {Boolean(history.data?.length) && <ul>{history.data?.map(task => <li key={task.id}><Link to={`/research/${encodeURIComponent(task.id)}`} aria-current={task.id === selectedId ? 'page' : undefined}>
-      <span className="xhs-history-title">{taskTitle(task)}</span><span className="xhs-history-meta"><span className="xhs-status-dot" data-status={task.status} aria-hidden="true" />{task.cancel_requested && isActive(task) ? '正在停止' : statusLabels[task.status]}<time dateTime={task.created_at}>{formatDate(task.created_at)}</time></span>
-    </Link></li>)}</ul>}
-  </aside>;
+    {history.data?.length === 0 && <p>暂无调研记录。</p>}
+    {rows.length > 0 && <ul>{(showAll ? rows : rows.slice(0, 3)).map(task => <li key={task.id}>
+      <Link to={`/research/${encodeURIComponent(task.id)}`} aria-current={task.id === selectedId ? 'page' : undefined}>
+        <span className="xhs-history-title">{taskTitle(task)}</span>
+        <span className="xhs-history-meta"><span className="xhs-status-dot" data-status={task.status} aria-hidden="true" />
+          {task.cancel_requested && isActive(task) ? '正在停止' : statusLabels[task.status]}
+          <time dateTime={task.created_at}>{formatDate(task.created_at)}</time>
+        </span>
+      </Link>
+    </li>)}</ul>}
+    {rows.length > 3 && <button type="button" className="xhs-text-button" aria-expanded={showAll}
+      onClick={() => setShowAll(!showAll)}>{showAll ? '收起更多记录' : '查看更多记录'}</button>}
+  </details>;
 }
 
 export default function ResearchPage() {

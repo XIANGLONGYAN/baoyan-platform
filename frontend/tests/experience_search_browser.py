@@ -53,6 +53,9 @@ with TestClient(app) as client, sync_playwright() as pw:
                 return route.fulfill(status=response.status_code,json=response.json())
             if path.endswith('/auth/me'): data={'id':'browser-fixture','email':'demo@example.org','is_verified':True,'is_active':True}
             elif path.endswith('/xhs/capabilities'): data={'collection_enabled':True,'model_configured':True,'default_model':'deepseek-flash','model_options':['deepseek-flash','gpt-6.2-sol']}
+            elif path.endswith('/xhs/tasks'):
+                data = [dict(id=f'history-{i}', request={'question': f'历史调研{i}'},
+                             status='succeeded', created_at='2026-11-28T01:00:00Z') for i in range(5)]
             elif path.startswith('/web-api/'): data=[]
             else:
                 file=ROOT/'frontend'/'dist'/(path.lstrip('/') if path.startswith('/assets/') else 'index.html')
@@ -60,6 +63,17 @@ with TestClient(app) as client, sync_playwright() as pw:
             route.fulfill(json=data)
         page.route('**/*',serve)
         page.goto('http://127.0.0.1:5173/research')
+        history = page.locator('.xhs-history')
+        expect(history.locator('summary')).to_have_text('调研记录')
+        assert history.evaluate('(element) => !element.open')
+        assert page.locator('.xhs-workspace').evaluate(
+            '(element) => getComputedStyle(element).gridTemplateColumns.split(" ").length === 1')
+        history.locator('summary').click()
+        expect(history.get_by_role('link')).to_have_count(3)
+        history.get_by_role('button', name='查看更多记录').click()
+        expect(history.get_by_role('link')).to_have_count(5)
+        expect(history.get_by_role('link', name='历史调研4', exact=False)).to_have_attribute('href', '/research/history-4')
+        history.locator('summary').click()
         page.get_by_label('你想了解什么？').fill('厦门大学面试')
         assert page.get_by_label('搜索范围').count()==0
         expect(page.get_by_label('调研模型')).to_be_enabled()
