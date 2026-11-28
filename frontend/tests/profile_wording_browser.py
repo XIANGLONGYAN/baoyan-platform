@@ -125,6 +125,7 @@ def with_profile(browser, origin, client, latest, project, width):
             # the controlled response completes before inspecting the request and its side effects.
             with page.expect_response(lambda r: r.request.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
                 button.click()
+            if name == "materials": assert sent[name]["use_profile"] is True
             assert sent[name]["profile_revision"] == latest, (name, width, sent[name])
             result[name] = sent[name]["profile_revision"]
 
@@ -184,6 +185,13 @@ def without_profile(browser, origin, client, width):
         for name, path, button in pages:
             page.goto(origin + path)
             prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人画像。$"))
+            if name in ('materials', 'resume'):
+                expect(prompt).to_have_count(0)
+                expect(page.get_by_role('checkbox', name='参考我的个人画像')).not_to_be_checked()
+                expect(page.get_by_role('link', name='去完善')).to_have_attribute('href', '/profile')
+                expect(page.get_by_role('button', name=button)).to_be_enabled()
+                settled(page, f"no-profile-{name}", width)
+                continue
             expect(prompt).to_have_count(1)
             expect(prompt.get_by_role("link", name="个人画像", exact=True)).to_have_attribute("href", "/profile")
             if button:

@@ -10,7 +10,7 @@
 .pb-avatar { display:grid; place-items:center; width:96px; height:96px; border-radius:50%; background:var(--ink); color:var(--gray-0); font-size:40px; flex-shrink:0; }
 .tile-edit { display:inline-flex; align-items:center; gap:6px; border:0; padding:6px 8px; border-radius:var(--radius); background:transparent; color:var(--muted); font-size:14px; white-space:nowrap; }
 .tile-edit:hover { background:var(--gray-100); color:var(--ink); }
-.pb-key-numbers { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; margin:32px 0 36px; padding:24px 0; border-block:1px solid var(--line); }
+.pb-key-numbers { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:24px; margin:32px 0 36px; padding:24px 0; border-block:1px solid var(--line); }
 .pb-key-numbers dt { color:var(--muted); font-size:14px; }
 .pb-key-numbers dd { margin:8px 0 0; font-size:38px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.025em; overflow-wrap:anywhere; }
 .pb-number-unit { display:inline-block; color:var(--subtle); font-size:15px; font-weight:400; margin-left:6px; letter-spacing:0; }
@@ -151,8 +151,8 @@
 .pb .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .pb-dialog-actions { justify-content: flex-end; }
 
-/* Profile content is intentionally 3:2 per the third-round profile plan. */
-.pb-columns { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:56px; align-items:start; }
+/* Equal columns keep the history and sticky goals aligned. */
+.pb-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px; align-items:start; }
 .pb-history,.pb-goals { min-width:0; }
 .pb-columns > div > h2 { font-size:18px; margin:0 0 24px; }
 .pb-columns .pb-featured-grid,.pb-columns .pb-record-grid { grid-template-columns:minmax(0,1fr); }
@@ -177,3 +177,7 @@
 
 .pb-detail-proof { display:inline-flex; flex-direction:column; align-items:flex-start; gap:10px; max-width:100%; margin:12px 24px 12px 0; overflow-wrap:anywhere; }
 .pb-detail-proof img { max-width:100%; max-height:320px; object-fit:contain; }
+
+.pb-empty-categories { color:var(--muted); line-height:2; }
+.pb-goals { position:sticky; top:calc(var(--header-h) + 46px + 24px); }
+@media(max-width:900px) { .pb-goals { position:static; } }

@@ -308,7 +308,7 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_role('heading', level=1)).to_have_text('【示例】林同学')
         expect(page.locator('.pb-head')).to_contain_text('2023-09 — 2027-06')
         expect(page.locator('.pb-head')).to_contain_text('平台治理')
-        expect(page.locator('.pb-key-numbers dt')).to_have_text(['均分', '排名', '语言成绩', '获奖数', '论文数'])
+        expect(page.locator('.pb-key-numbers dt')).to_have_text(['均分', '排名', '语言成绩', '语言考试', '科研经历'])
         expect(page.get_by_label('均分：89.6/100', exact=True)).to_be_visible()
         expect(page.get_by_label('排名：3/86', exact=True)).to_be_visible()
         expect(page.get_by_label('语言成绩：612六级', exact=True)).to_be_visible()
@@ -318,7 +318,12 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_text('正在读取证书记录…', exact=True)).to_be_hidden()
         left, right = page.evaluate("() => ['.pb-history', '.pb-goals'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON())")
         if width == 1440:
-            assert abs(left['y'] - right['y']) < 2 and left['x'] + left['width'] < right['x'], (left, right)
+            assert abs(left['y'] - right['y']) < 2 and left['x'] + left['width'] < right['x'] and abs(left['width'] - right['width']) < 2, (left, right)
+            page.evaluate('window.scrollTo(0, 650)')
+            assert page.locator('.pb-goals').evaluate('(el) => getComputedStyle(el).position') == 'sticky'
+            sticky_top = page.locator('.pb-goals').bounding_box()['y']
+            assert 120 <= sticky_top <= 140, sticky_top
+            page.evaluate('window.scrollTo(0, 0)')
         else:
             assert left['y'] + left['height'] <= right['y']
         # The name card stores/replaces the account-bound current resume, with a visible upload date.
@@ -614,9 +619,15 @@ def empty_and_reduced(browser, origin, width, client):
         page.goto(origin + '/profile')
         expect(page.get_by_role('link', name='去入门问卷', exact=True)).to_have_attribute('href', '/application-profile')
         expect(page.get_by_role('link', name='去文件夹', exact=True)).to_have_attribute('href', '/files')
-        expect(page.locator('.pb-category-empty')).to_have_count(10)
-        for item in page.locator('.pb-category-empty').all():
-            expect(item).to_contain_text('未填写'); expect(item.get_by_role('button', name='填写', exact=True)).to_be_visible()
+        expect(page.locator('.pb-key-numbers')).to_have_count(0)
+        expect(page.locator('.pb-category-empty')).to_have_count(0)
+        entries = page.get_by_label('还可以添加', exact=True)
+        expect(entries).to_contain_text('还可以添加：')
+        expect(entries.get_by_role('button')).to_have_count(10)
+        entries.get_by_role('button', name='科研经历', exact=True).click()
+        expect(editor(page)).to_be_visible()
+        editor(page).get_by_role('button', name='取消', exact=True).click()
+        if width == 390: assert page.locator('.pb-goals').evaluate('(el) => getComputedStyle(el).position') == 'static'
         shot(page, 'empty-reduced-motion', width)
         page.get_by_role('button', name='编辑基本情况').click()
         editor(page).get_by_label('姓名', exact=True).fill('【示例】新同学')
@@ -624,15 +635,15 @@ def empty_and_reduced(browser, origin, width, client):
         editor(page).get_by_role('checkbox', name='同意保存我的个人画像并用于智能功能。', exact=True).check()
         save_editor(page)
         expect(page.get_by_role('heading', level=1)).to_have_text('【示例】新同学')
-        page.get_by_role('region', name='论文与成果', exact=True).get_by_role('button', name='填写', exact=True).click()
+        page.get_by_label('还可以添加', exact=True).get_by_role('button', name='论文与成果', exact=True).click()
         editor(page).get_by_label('名称', exact=True).fill('【示例】新论文')
         save_editor(page)
-        expect(page.get_by_label('论文数：1', exact=True)).to_have_text('1')
+        expect(page.get_by_label('论文与成果：1', exact=True)).to_have_text('1')
         page.get_by_role('region', name='论文与成果', exact=True).get_by_role('button', name='新增论文与成果').click()
         editor(page).get_by_label('名称', exact=True).fill('【示例】专利')
         editor(page).get_by_label('成果类型', exact=True).select_option('专利')
         save_editor(page)
-        expect(page.get_by_label('论文数：1', exact=True)).to_have_text('1')
+        expect(page.get_by_label('论文与成果：2', exact=True)).to_have_text('2')
         page.get_by_role('article', name='【示例】新论文', exact=True).get_by_role('button', name='【示例】新论文').click()
         expect(page.locator('.pb-detail h2')).to_have_text('【示例】新论文')
         page.get_by_role('button', name='← 履历').click()

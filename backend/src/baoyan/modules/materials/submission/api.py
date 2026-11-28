@@ -9,6 +9,7 @@ from baoyan.model_api import ModelError
 from ...applications.schemas import Edit, ProjectRead
 from ...applications.service import bind_context
 from ...applications.store import Conflict as ApplicationConflict
+from ..resume.service import request_data
 from ..schemas import CopyWrite, DocumentRead, DocumentWrite
 from ..packages import copy_document, safe_name
 from ..store import Conflict, GenerationState, now
@@ -34,7 +35,7 @@ def failure(error):
 async def run(store, owner, payload, operation, build, result_type, *, ai=True, extra=''):
     try:
         previous = receipts.reserve(store, owner, payload.request_id, operation,
-                                    [str(extra), payload.model_dump(mode='json')], ai=ai)
+                                    [str(extra), request_data(operation, payload)], ai=ai)
         if previous is not None:
             return result_type.model_validate(previous)
     except (Conflict, GenerationState) as error:

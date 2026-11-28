@@ -1,3 +1,11 @@
+.materials-hub, .material-template-library { width:100%; max-width:960px; margin-inline:auto; }
+.materials-hub > .page-head { margin-bottom:16px; }
+.materials-hub .material-start-section { margin-top:20px; padding-top:18px; }
+.material-start-form fieldset { display:grid; gap:12px; min-width:0; }
+.material-start-form legend { margin-bottom:10px; }
+.material-requirement-head, .material-profile-choice { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; }
+.materials-page .material-inline-choice { display:flex; align-items:center; gap:8px; }
+.material-requirement-head + textarea { margin-top:-8px; }
 .material-template-strip { display: flex; align-items: center; gap: 24px; padding-block: 12px; border-block: 1px solid var(--line); }
 .material-template-strip .resume-templates, .material-template-strip .ppt-templates { display: flex; gap: 10px; margin: 0; }
 .material-template-strip .resume-template, .material-template-strip .ppt-template { width: 80px; padding: 0; border: 0; font-size: 14px; }
@@ -7,16 +15,16 @@
 .material-template-strip .ppt-template-image img { width: 100%; height: 100%; object-fit: contain; }
 .material-template-strip .text-link { margin-left: auto; white-space: nowrap; }
 .material-strip-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.material-strip-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.material-strip-label { font-size: 14px; color: var(--muted); white-space: nowrap; }
 .material-template-library > .resume-templates, .material-template-library > .ppt-templates { margin-top: 28px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px; }
 .material-template-library .resume-template-sheet { max-height: 630px; }
 .material-template-library .resume-template, .material-template-library .ppt-template { border: 0; padding: 0; }
-.material-start-form fieldset, .material-fields, .material-chat-form fieldset { display: grid; gap: 24px; min-width: 0; }
-.material-start-form legend { margin-bottom: 16px; font-weight: 600; }
+.material-fields, .material-chat-form fieldset { display: grid; gap: 24px; min-width: 0; }
+.material-start-form legend { font-weight: 600; }
 .material-kind-options { display: flex; flex-wrap: wrap; gap: 10px; }
 .material-kind-options [aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .material-inline-choice { display: flex; align-items: center; gap: 8px; }
-.material-ppt-purpose { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.material-ppt-purpose, .material-form-source { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .material-work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 56px; align-items: start; }
 .material-work-grid > *, .material-edit-side, .material-preview-side { min-width: 0; }
 .material-edit-side > .segmented { margin-bottom: 24px; }
@@ -46,6 +54,6 @@
   .material-template-strip .resume-template, .material-template-strip .ppt-template { width: 64px; }
   .material-template-strip .resume-template:nth-child(2), .material-template-strip .ppt-template:nth-child(2) { display: none; }
   .material-template-library > .resume-templates, .material-template-library > .ppt-templates { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .material-ppt-purpose { grid-template-columns: minmax(0,1fr); }
+  .material-ppt-purpose, .material-form-source { grid-template-columns: minmax(0,1fr); }
   .material-a4-paper { padding: 20px; min-height: 450px; }
 }

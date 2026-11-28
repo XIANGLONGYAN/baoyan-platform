@@ -349,5 +349,13 @@ async def extract(source):
     return content, [clean_line(m)[:300] for m in result.missing_information if clean_line(m)], model, usage
 
 
+def request_data(operation, payload):
+    data = payload.model_dump(mode='json')
+    # Preserve both persisted hashes for requests made before this optional field existed.
+    if operation == 'smart-create' and data.get('use_profile') is True:
+        data.pop('use_profile')
+    return data
+
+
 def fingerprint(operation, payload, *extra):
-    return hashlib.sha256(canonical([operation, payload.model_dump(mode='json'), *extra]).encode()).hexdigest()
+    return hashlib.sha256(canonical([operation, request_data(operation, payload), *extra]).encode()).hexdigest()
