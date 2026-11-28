@@ -180,6 +180,10 @@ with TestClient(app) as client, sync_playwright() as pw:
         hold_library=True
         page.locator('a[href="/research/library"]').first.click()
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
+        for _ in range(100):
+            if pending_assets: break
+            page.wait_for_timeout(50)
+        assert pending_assets, 'The destination module must still be waiting when the old round finishes'
         hold_round=False
         route=pending_round.pop()
         response=client.post('/web-api/information-search/experience-round',json=route.request.post_data_json)
