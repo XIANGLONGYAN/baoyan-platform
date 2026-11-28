@@ -67,6 +67,7 @@ export function LinkBookmark({
         excerpt: excerpt.slice(0, 2000),
         folder_id: destination === 'unfiled' ? null : destination || (folders.data?.length ? null : undefined),
       }),
+    onError: () => { void cache.invalidateQueries({queryKey: api.key}); },
     onSuccess: (entry) => {
       queueArticle(entry);
       cache.setQueryData([...api.key, 'link', address], entry);
@@ -80,6 +81,7 @@ export function LinkBookmark({
     return (
       <span>
         <Link onClick={onOpenSaved} to={'/research/library?item=' + current.id}>查看已收藏资料</Link>
+        {capture.isError && <span role="alert">{api.message(capture.error)}</span>}
         {reading && <span role="status">{reading}</span>}
         {!url && (
           <button

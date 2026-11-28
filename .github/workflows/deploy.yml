@@ -98,6 +98,21 @@ jobs:
           if-no-files-found: error
       - name: Verify ResearchForm in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/research_form_browser.py
+      - name: Verify experience rounds clarification and login recovery
+        run: |
+          node --test frontend/tests/search-clarifications.test.ts
+          backend/.venv/bin/python frontend/tests/search_workflow_browser.py
+          backend/.venv/bin/python frontend/tests/experience_search_browser.py
+          backend/.venv/bin/python frontend/tests/experience-login-browser.py
+      - name: Preserve experience browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: experience-${{ github.sha }}
+          path: |
+            var/experience-proof
+            var/workflow-proof
+          if-no-files-found: warn
       - name: Preserve ResearchForm browser evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

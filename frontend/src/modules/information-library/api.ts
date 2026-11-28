@@ -55,6 +55,22 @@ export function message(error: unknown) {
   if (typeof error === 'string') error = new ApiError(error, 409);
   if (error instanceof ApiError) {
     const messages: Record<string, string> = {
+      TASK_LIMIT_REACHED: '当前采集任务较多，原链接已保存，请稍后重试。',
+      XHS_WORKER_BUSY: '采集器暂时繁忙，原链接已保存，请稍后重试。',
+      LOGIN_REQUIRED: '小红书需要登录授权，原链接已保留。',
+      XHS_PERSONAL_SESSION_REQUIRED: '请先连接本人的小红书账号，原链接已保留。',
+      CONNECTION_FAILED: '暂时无法连接个人采集器，原链接已保留。',
+      VERIFICATION_REQUIRED: '小红书要求本人完成平台验证，原链接已保留。',
+      UPSTREAM_RATE_LIMITED: '小红书访问过于频繁，请稍后重试。',
+      UPSTREAM_TIMEOUT: '小红书读取超时，请稍后重试。',
+      UPSTREAM_FAILURE: '暂时无法完成小红书读取，原链接已保留。',
+      NOTE_UNREADABLE: '这篇笔记暂时没有可核验的正文，原链接已保留。',
+      INVALID_UPSTREAM_RESPONSE: '平台返回的正文格式异常，原链接已保留。',
+      NOTE_UNAVAILABLE: '平台暂时无法展示该笔记，具体原因尚未确认。',
+      NOTE_NOT_FOUND: '平台提示该笔记已删除或不存在。',
+      NOTE_NOT_VISIBLE: '当前账号无法查看这篇笔记。',
+      NOTE_SHARE_EXPIRED: '平台提示分享链接已过期，可以提供新的分享链接。',
+      NOTE_ID_MISMATCH: '返回的笔记与原链接不一致，未采用这份正文。',
       LIBRARY_REVISION_CONFLICT:
         '这条收藏已在其他页面修改。请重新载入最新版本，再保存你的修改。',
       LIBRARY_SOURCE_NOT_FOUND:

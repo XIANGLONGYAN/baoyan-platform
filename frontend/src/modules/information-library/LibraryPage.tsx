@@ -1,3 +1,4 @@
+import { Dialog } from '../../shared/Dialog';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
 import CandidateClue, { verifiedXhsTitleWarning } from '../xiaohongshu/CandidateClue';
@@ -71,6 +72,10 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });
+  const [postOpen, setPostOpen] = useState(false);
+  const [copiedTitle, setCopiedTitle] = useState(false);
+  const [linkCopy, setLinkCopy] = useState('');
+  const snapshot = entry.snapshot;
   const external = safeExternalUrl(entry.url);
   const url = external ? xhsNoteHref(external) ?? external : undefined;
   const platformTitle = entry.snapshot.warnings?.includes(verifiedXhsTitleWarning) ? entry.snapshot.title : undefined;
@@ -86,7 +91,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       <h2>{entry.title}</h2>
       <p className="information-muted">
         来源读取于 {formatDate(entry.fetched_at)}
-        。{entry.snapshot.text ? '这份收藏保留首次加入的正文快照。' : '这份收藏已保留来源链接。'}
+        。{entry.snapshot.text ? '已保存收藏时的正文。' : '已保存来源链接。'}
       </p>
       <div className="information-actions">
         {entry.origin_path && <Link to={entry.origin_path}>回到来源记录</Link>}
@@ -96,6 +101,27 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
           </a>
         )}
       </div>
+      {entry.kind === 'xhs' && <>
+        {url && <button type="button" onClick={async () => {
+          try { await navigator.clipboard.writeText(url); setLinkCopy('链接已复制，可粘贴到浏览器或小红书尝试打开。'); }
+          catch { setLinkCopy('复制失败，请使用打开原文链接。'); }
+        }}>复制链接</button>}
+        {linkCopy && <p role="status">{linkCopy}</p>}
+        <button type="button" onClick={() => setPostOpen(true)}>阅读笔记</button>
+        {postOpen && <Dialog open={postOpen} onClose={() => setPostOpen(false)} title="笔记阅读">
+          <h3>{entry.title}</h3>
+          {snapshot.text
+            ? <pre className="information-source">{snapshot.text}</pre>
+            : <CandidateClue title={platformTitle} />}
+          {snapshot.text_truncated && <p>正文不完整。</p>}
+          {url && <a href={url} target="_blank" rel="noopener noreferrer">打开原始链接</a>}
+          {platformTitle && snapshot.text && <button type="button" onClick={async () => {
+            try { await navigator.clipboard.writeText(platformTitle); setCopiedTitle(true); }
+            catch { setCopiedTitle(false); }
+          }}>复制标题</button>}
+          {copiedTitle && <p role="status">标题已复制</p>}
+        </Dialog>}
+      </>}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -182,7 +208,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
         warnings.length > 0) && (
         <p className="information-muted">
           {entry.snapshot.text_truncated
-            ? '正文保存范围有限，已标记截断。'
+            ? '正文不完整。'
             : ''}{' '}
           {warnings.join('；')}
         </p>

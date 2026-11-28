@@ -161,8 +161,8 @@ export default function SummaryPanel({
               }
             >
               {generate.isPending
-                ? '正在整理，通常需稍候…'
-                : '确认所选正文并生成整理'}
+                ? '正在整理…'
+                : '开始整理'}
             </button>
             <button
               type="button"
@@ -174,11 +174,11 @@ export default function SummaryPanel({
             </button>
           </div>
           {capabilities.data?.model_configured === false && (
-            <p>智能整理尚未启用，收藏与检索可继续使用。</p>
+            <p>智能整理尚未启用。</p>
           )}
           {capabilities.isError && (
             <p role="alert">
-              无法确认模型配置。
+              暂时无法使用智能整理。
               <button type="button" onClick={() => capabilities.refetch()}>
                 重新检查
               </button>
@@ -187,7 +187,7 @@ export default function SummaryPanel({
           {generate.isError && (
             <p role="alert">
               {api.message(generate.error)}{' '}
-              同一需求可直接重试，或先刷新下方整理记录。
+              请重试或查看下方整理记录。
             </p>
           )}
         </form>
@@ -227,9 +227,7 @@ export default function SummaryPanel({
             <h3>{record.title}</h3>
             <p>{record.question}</p>
             <p role="status">
-              {names[record.status]} · {record.sources.length}份固定来源 ·
-              模型尝试{record.model_requests ?? 0}次 · 成功返回Token{' '}
-              {record.total_tokens ?? 0}
+              {names[record.status]} · {record.sources.length}份资料
             </p>
             {record.error && (
               <p role="alert">
@@ -246,7 +244,7 @@ export default function SummaryPanel({
                   generate.reset();
                 }}
               >
-                准备新一次调用（下次生成会重新计费）
+                重新整理（会再次计费）
               </button>
             )}
             {(record.result?.paragraphs || []).map((p, i) => (
@@ -270,10 +268,10 @@ export default function SummaryPanel({
               </ul>
             )}
             <p className="information-muted">
-              引用检查只证明原话存在，整理仍须本人核对。
+              请结合原文核对整理结果。
             </p>
             <details>
-              <summary>查看本次固定来源正文</summary>
+              <summary>查看来源正文</summary>
               {record.sources.map((source, i) => (
                 <section key={i}>
                   <h4>{source.title}</h4>
