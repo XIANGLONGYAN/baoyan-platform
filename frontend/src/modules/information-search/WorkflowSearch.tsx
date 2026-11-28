@@ -92,7 +92,7 @@ function OwnedWorkflow() {
   async function cancel(){
     if(!current)return;
     await request(`${root}/tasks/${current.task_id}/turns/${current.turn_id}`,{method:'DELETE'});
-    setCurrent({...current,state:'cancelled',questions:[]});
+    if(mounted.current&&selected.current===current.task_id+':'+current.turn_id){setCurrent({...current,state:'cancelled',questions:[]});attempt.current=null;}
   }
   const questions=current?.state==='awaiting_user'?<form onSubmit={(e:FormEvent)=>{e.preventDefault();confirm.mutate();}}>
     <h2>先确认搜索范围</h2>
@@ -125,7 +125,7 @@ function OwnedWorkflow() {
       {!display.cards.length&&<p role="status">本次没有找到符合要求的可读资料。</p>}
       <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}><p>{platform[card.platform]}{card.publisher?' · '+card.publisher:''}</p><h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p><div className="information-actions"><button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>{card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}{card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}</article>)}</div>
       {bookmark.isError&&<p role="alert">{errorMessage(bookmark.error)}</p>}
-      {display.has_more&&<button className="button" onClick={async()=>{const next=offset+10;const view=await request<View>(`${root}/tasks/${display.task_id}/turns/${display.turn_id}?offset=${next}`);setDisplay(view);setOffset(next);}}>查看更多结果</button>}
+      {display.has_more&&<button className="button" onClick={async()=>{const next=offset+10;const view=await request<View>(`${root}/tasks/${display.task_id}/turns/${display.turn_id}?offset=${next}`);if(mounted.current&&selected.current===view.task_id+':'+view.turn_id){setDisplay(view);setOffset(next);}}}>查看更多结果</button>}
       {display.can_continue&&<button className="button" disabled={busy} onClick={()=>{setFollowOpen(true);setFollowup('再找一些');void start(true,'再找一些');}}>继续寻找</button>}
     </section>}
     <Dialog open={!!reading} title={reading?.title||'原文'} onClose={()=>setReading(null)}><div style={{whiteSpace:'pre-wrap'}}>{reading?.read_text}</div>{reading&&<a href={reading.url} target="_blank" rel="noreferrer">打开原文</a>}</Dialog>
