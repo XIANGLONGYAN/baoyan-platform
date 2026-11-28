@@ -99,7 +99,10 @@ test("sidebar entries retain merged sections and include the database library", 
   assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
   const mentorEntry = navigationGroups.find(group => group.title === "导师推荐")!.items[0];
   assert.equal(mentorEntry.path, "/mentor-library");
-  assert.equal(currentFeature("/mentor-discovery"), undefined);
+  assert.equal(currentFeature("/mentor-discovery")?.title, "匹配比较");
+  assert.equal(navigationPath("/mentor-discovery"), "/mentor-library");
+  assert.equal(locate("/mentor-discovery")?.area.title, "导师推荐");
+  assert.equal(locate("/mentor-discovery")?.tab.title, "匹配比较");
   assert.deepEqual(areas.find(area => area.title === "导师推荐")!.tabs.map(tab => tab.title),
     ["发现导师", "匹配比较", "意向导师", "联系准备"]);
 });

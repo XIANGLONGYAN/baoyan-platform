@@ -53,11 +53,11 @@ const featureGroups = [
         help: "只在版本化知识库内查找导师。同名需核对学校与院系，缺失信息不自动补全。",
       },
       {
-        path: "/mentor-library/matching",
+        path: "/mentor-discovery",
         title: "匹配比较",
-        description: "根据确认画像检索并比较导师。",
+        description: "使用画像或研究需求联网检索并比较导师。",
         icon: Compass,
-        help: "使用确认画像在知识库内匹配；限制未知的候选单独列出，推荐不代表招生或录取概率。",
+        help: "由模型按画像或直接填写的研究需求联网检索，优先展示身份已核对到导师库的候选。",
       },
       {
         path: "/mentor-outreach",
@@ -149,7 +149,7 @@ navigationItems.push(
 export const featureSections = [
   [
     { path: "/mentor-library", title: "发现导师" },
-    { path: "/mentor-library/matching", title: "匹配比较" },
+    { path: "/mentor-discovery", title: "匹配比较" },
     { path: "/mentor-intents", title: "意向导师" },
     { path: "/mentor-outreach", title: "联系准备" },
   ],
@@ -202,7 +202,7 @@ export const currentFeature = (pathname: string) =>
   [...navigationItems]
     .sort((a, b) => b.path.length - a.path.length)
     .find(
-      (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
+      (item) => (pathname === '/mentor-library/matching' ? '/mentor-discovery' : pathname) === item.path || pathname.startsWith(`${item.path}/`),
     );
 export const homeHelp = {
   title: "工作台",
