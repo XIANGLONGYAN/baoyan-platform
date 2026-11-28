@@ -40,7 +40,7 @@ def node():
 def mentor_intake(body: dict) -> dict:
     """body: the dict Gateway.profile() returns. Result: accepted, plus status or the 400 message."""
     out = subprocess.run([node(), "--input-type=module", "-e", SCRIPT, AGENT.as_uri()], input=json.dumps(body, ensure_ascii=False),
-                         capture_output=True, text=True, timeout=60, check=True)
+                         capture_output=True, text=True, encoding="utf-8", timeout=60, check=True)
     return json.loads(out.stdout.strip().splitlines()[-1])
 
 

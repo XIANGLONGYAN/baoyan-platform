@@ -398,3 +398,9 @@ def test_platform_capabilities_report_configuration_for_authenticated_accounts(m
         assert client.get(path).json() == {'zhihu_search_configured': True, 'xhs_collection_enabled': True}
     with workbench(None, owner=None) as client:
         assert client.get(path).status_code == 401
+
+
+@pytest.mark.parametrize('code', ['ZHIHU_API_20001', 'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403'])
+def test_zhihu_service_credentials_do_not_require_student_login(code):
+    assert api.unavailable_reason(code) == 'not_configured'
+    assert api.unavailable_reason('LOGIN_REQUIRED') == 'login_required'

@@ -4,7 +4,6 @@ import { featureSections, navigationGroups } from "./navigation.ts";
 // group or a section in navigation.ts appears here without a second list to maintain.
 // Every area name is four characters, matching 我的资料.
 const areaTitles: Record<string, string> = { 申请与进度: "申请进度" };
-const tabTitles: Record<string, string> = { "/mentor-outreach": "联系准备" };
 
 export type AreaTab = { path: string; title: string };
 export type Area = { title: string; path: string; tabs: AreaTab[] };
@@ -12,7 +11,7 @@ export type Area = { title: string; path: string; tabs: AreaTab[] };
 export const areas: Area[] = navigationGroups.map((group) => {
   const tabs: AreaTab[] = [];
   const add = ({ path, title }: AreaTab) => {
-    if (!tabs.some((tab) => tab.path === path)) tabs.push({ path, title: tabTitles[path] || title });
+    if (!tabs.some((tab) => tab.path === path)) tabs.push({ path, title });
   };
   for (const item of group.items) {
     const section = featureSections.find((entries) => entries.some((entry) => entry.path === item.path));

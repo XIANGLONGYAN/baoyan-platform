@@ -1,3 +1,4 @@
+import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -27,7 +28,7 @@ export function requestedSources(choice: SourceChoice): Platform[] | undefined {
 const accessMessages: Partial<Record<string, string>> = {
   login_required: '需要登录授权，暂时无法读取该来源。',
   verification_required: '原网站要求验证，相关原文待核。',
-  not_configured: '工作台尚未配置该来源，请联系管理员。',
+  not_configured: '服务配置或授权不可用，需要平台处理。你可以先查看其他来源的结果。',
   quota_unavailable: '服务授权或额度暂不可用。',
   rate_limited: '该来源请求较频繁，请稍后重试。',
 };
@@ -100,6 +101,28 @@ function QQSourceBookmark({ url }: { url: string }) {
   return match ? <MessageBookmark id={match[1]} /> : null;
 }
 
+function SourceInvitation({ source }: { source: Source }) {
+  const invite = source.invitation;
+  const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
+  const mutation = useMutation({
+    mutationFn: () => request('/information-search/source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
+    onSuccess: () => setStage('done'),
+  });
+  if (!invite?.id) return source.platform === 'official' ? <p>跟踪来源待核</p> : null;
+  if (stage === 'done' || invite.subscribed) return <Link to="/notices#following-title">已关注 · 查看公告跟踪</Link>;
+  if (stage === 'skip') return null;
+  return <div className="information-actions">
+    <span>{invite.label}</span>
+    {invite.source_url ? <a href={invite.source_url} target="_blank" rel="noreferrer">跟踪此官网栏目</a> : <span>按该单位官网检索公告</span>}
+    {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
+      跟踪该院系公告</button> :
+      <button type="button" className="button button--primary" disabled={mutation.isPending}
+        onClick={()=>mutation.mutate()}>确认加入公告跟踪</button>}
+    <button type="button" className="text-link" disabled={mutation.isPending} onClick={()=>setStage('skip')}>跳过</button>
+    {mutation.isError && <p role="alert">{errorMessage(mutation.error)}</p>}
+  </div>;
+}
+
 function WechatSourceInvitation({ source }: { source: Source }) {
   const invite = source.wechat_invitation;
   const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
@@ -113,7 +136,7 @@ function WechatSourceInvitation({ source }: { source: Source }) {
   if (stage === 'skip') return null;
   return <div className="information-actions">
     <span>{invite.label}</span>
-    {!campus && <span>保存到我的来源，持续更新尚未开放</span>}
+    {!campus && <span>保存后可在来源关注中启用首次文章核验</span>}
     {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
       {campus ? '跟踪该院系公告' : '关注该来源'}</button> :
       <button type="button" className="button button--primary" disabled={mutation.isPending}
@@ -123,19 +146,34 @@ function WechatSourceInvitation({ source }: { source: Source }) {
   </div>;
 }
 
-function SourceCard({ source, savedId }: { source: Source; savedId?: string | null }) {
+function SourceCard({ source, savedId, userSuppliedText }: {
+  source: Source;
+  savedId?: string | null;
+  userSuppliedText?: boolean;
+}) {
+  if (source.platform === 'xiaohongshu' && source.read_status !== 'readable' && !userSuppliedText) {
+    const title = xhsCandidateTitle(source.title);
+    return <div className="wechat-result">
+      <p>小红书 · 平台搜索候选</p>
+      <h4>{title || '小红书候选链接'}</h4>
+      <a href={source.url} target="_blank" rel="noreferrer">在小红书打开原文</a>
+      <CandidateClue title={title} excerpt={source.excerpt} />
+      {savedId && <Link to={'/research/library?item=' + encodeURIComponent(savedId)}>查看已收藏资料</Link>}
+    </div>;
+  }
   const created = sourceDate(source.created_at);
   const edited = sourceDate(source.edited_at);
   return <div className="wechat-result">
     <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
-      source.bucket && publisherGroup[source.bucket], source.publisher, readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
+      source.bucket && publisherGroup[source.bucket], source.publisher, userSuppliedText ? '个人收藏正文 · 待核对' : readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
     <h4><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></h4>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
     {savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
       : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
-    <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />
+    {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
+    {source.platform === 'official' && <SourceInvitation key={source.invitation?.id ?? source.url} source={source} />}
   </div>;
 }
 
@@ -157,6 +195,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   const [cached,setCached] = useState<components['schemas']['CachedSource'][]>([]);
   const [partial,setPartial] = useState<Result>({blocks:[]});
   const savedBySource = new Map(cached.filter(hit=>hit.saved_item_id).map(hit=>[sourceKey(hit.source),hit.saved_item_id]));
+  const privateSavedSourceKeys = new Set(cached.filter(hit => hit.user_supplied_text).map(hit => sourceKey(hit.source)));
   const [covered,setCovered] = useState<Platform[]>([]);
   const search = useMutation({
     mutationFn: async (body: Query) => {
@@ -169,6 +208,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       const unique = new Map<string,components['schemas']['CachedSource']>();
       for (const item of plan.cached) {
         if (!allowed(item.source.platform)) continue;
+        if (item.source.platform === 'xiaohongshu' && item.source.read_status !== 'readable' && !item.user_supplied_text) continue;
         const key=sourceKey(item.source);
         const previous=unique.get(key);
         if (!previous || (!previous.saved_item_id && item.saved_item_id)) unique.set(key,item);
@@ -224,8 +264,10 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
     {!!progress.length && <div aria-live="polite"><p>已结束 {displayProgress.filter(row=>row.status!=='搜索中').length}/{displayProgress.length} 个来源</p>
       {displayProgress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
     {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
-    {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>!partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
-      <article key={c.source.url}><span>{c.user_supplied_text ? '用户提供正文 · 待核对 · ' : ''}取得于 {sourceDate(c.fetched_at)}</span><SourceCard source={c.source} savedId={c.saved_item_id}/></article>)}</section>}
+    {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>c.user_supplied_text || !partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
+      <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span>
+        <SourceCard source={c.source} savedId={c.saved_item_id} userSuppliedText={c.user_supplied_text ?? false}/>
+      </article>)}</section>}
     {search.isError && <p role="alert">{search.error instanceof ApiError && search.error.code === 'INFORMATION_SEARCH_SOURCE_CONFLICT'
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
@@ -242,7 +284,8 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
         </blockquote>)}
         {!!block.busy_sources?.length && <p>采集队列繁忙，请稍后重试：{block.busy_sources.map(name => platform[name]).join('、')}</p>}
         {!block.sources.length && <p>{block.status === 'source_blocked' && !block.busy_sources?.length ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
-        {block.sources.map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
+        {block.sources.filter(source => source.read_status === 'readable' || !privateSavedSourceKeys.has(sourceKey(source)))
+          .map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
       </article>)}
       {unattributed.length > 0 && <section className="information-summary" aria-label="待核对知乎线索">
         <h3>待核对知乎线索</h3><p>这些索引摘要尚未核实导师身份。</p>

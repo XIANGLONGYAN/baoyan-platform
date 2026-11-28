@@ -122,6 +122,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/source-invitations/{identifier}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_source_invitations__identifier__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/topic-plan": {
         parameters: {
             query?: never;
@@ -184,6 +201,23 @@ export interface paths {
         get: operations["accounts_web_api_information_search_wechat_accounts_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-article-follows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Follow Article */
+        post: operations["follow_article_web_api_information_search_wechat_article_follows_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -364,6 +398,11 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ArticleInput */
+        ArticleInput: {
+            /** Url */
+            url: string;
+        };
         /** CachedSource */
         CachedSource: {
             /** Fetched At */
@@ -475,6 +514,10 @@ export interface components {
         };
         /** Follow */
         Follow: {
+            /** Baseline Only */
+            baseline_only: boolean;
+            /** Baseline Ready */
+            baseline_ready: boolean;
             /** Due */
             due: number | null;
             /** Enabled */
@@ -514,6 +557,8 @@ export interface components {
             candidate_index?: number | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Enable On Create */
+            enable_on_create?: boolean | null;
             /**
              * Platform
              * @enum {string}
@@ -563,6 +608,41 @@ export interface components {
             query: string;
             /** Sources */
             sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
+        };
+        /** Invitation */
+        Invitation: {
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "notice";
+            /** Label */
+            label: string;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
+            /**
+             * Subscribed
+             * @default false
+             */
+            subscribed: boolean;
         };
         /** Mentor */
         Mentor: {
@@ -624,6 +704,7 @@ export interface components {
              * @default
              */
             excerpt: string;
+            invitation?: components["schemas"]["Invitation"] | null;
             /**
              * Platform
              * @enum {string}
@@ -1018,6 +1099,35 @@ export interface operations {
             };
         };
     };
+    confirm_web_api_information_search_source_invitations__identifier__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     topic_plan_web_api_information_search_topic_plan_post: {
         parameters: {
             query?: never;
@@ -1131,6 +1241,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FollowedAccount"][];
+                };
+            };
+        };
+    };
+    follow_article_web_api_information_search_wechat_article_follows_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArticleInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
