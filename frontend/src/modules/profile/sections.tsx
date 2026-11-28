@@ -34,7 +34,7 @@ export function EditForm({ ctx, onSubmit, children, className = '' }: { ctx: Edi
     <fieldset className="pb-lock" disabled={ctx.saving}>
       <div className="pb-form-grid">{children}</div>
       {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
-        <span>同意保存我的个人资料并用于智能功能。</span></label>}
+        <span>同意保存我的个人画像并用于智能功能。</span></label>}
     </fieldset>
     {ctx.error && <p className="pb-error" role="alert">{ctx.error}</p>}
     <div className="form-actions">

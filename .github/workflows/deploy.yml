@@ -106,6 +106,15 @@ jobs:
           if-no-files-found: error
       - name: Verify profile portfolio, folders, certificate confirmation and reduced motion in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_browser.py
+      - name: Verify files grouping, uploads, linked deletion and legacy downloads in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/files_browser.py
+      - name: Preserve files browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: files-${{ github.sha }}
+          path: var/files-proof
+          if-no-files-found: error
       - name: Verify questionnaire viewport, partial saves and resume reuse
         run: backend/.venv/bin/python frontend/tests/questionnaire_browser.py
       - name: Preserve questionnaire browser evidence
@@ -115,7 +124,7 @@ jobs:
           name: questionnaire-${{ github.sha }}
           path: var/questionnaire-proof
           if-no-files-found: error
-      - name: Preserve 个人资料 browser evidence
+      - name: Preserve profile browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

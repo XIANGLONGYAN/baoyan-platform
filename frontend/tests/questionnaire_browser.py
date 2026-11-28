@@ -145,7 +145,7 @@ def journey(browser, client, origin, width):
         frame.get_by_role('button', name='保存到个人资料', exact=True).click()
         consent(page)
         expect(page).to_have_url(origin + '/profile?from=questionnaire')
-        expect(page.get_by_role('link', name='去申请材料', exact=True)).to_have_attribute('href', '/materials')
+        expect(page.get_by_role('link', name='去材料制作', exact=True)).to_have_attribute('href', '/materials')
         latest = profile.status(client)['latest']
         assert latest['student_profile']['background']['school'] == '【示例】部分填写大学'
         assert latest['gaps'] and latest['profile_revision'] == 1

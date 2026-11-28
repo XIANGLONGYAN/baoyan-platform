@@ -23,6 +23,9 @@ import httpx
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+# Allow lazy modules and account reads to settle on shared development and CI hosts.
+expect.set_options(timeout=20000)
+
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app

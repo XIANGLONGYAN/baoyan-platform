@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, Folder, Upload } from 'lucide-react';
-import { useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router';
+import { FileText, Upload } from 'lucide-react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dialog } from './ProfileDialog';
 import { ApiError, request } from '../../shared/http';
 import { Text, Choice } from './controls';
@@ -43,11 +44,10 @@ export async function downloadEvidence(file: FileRecord, owner: string) {
 }
 
 type Suggestion = { recognition: Recognition; index: number; record: ResumeRecord; checked: boolean };
-export function EvidenceLibrary({ owner, files, revision, onConfirmed }: {
-  owner: string; files: FileRecord[]; revision: () => number; onConfirmed: (record: ProfileRecord) => void;
+export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'files' }: {
+  mode?: 'files' | 'suggestions'; owner: string; files: FileRecord[]; revision: () => number; onConfirmed: (record: ProfileRecord) => void;
 }) {
   const cache = useQueryClient();
-  const [folder, setFolder] = useState<FileRecord['category'] | 'all'>('all');
   const [uploadCategory, setUploadCategory] = useState<FileRecord['category'] | ''>('');
   const [pending, setPending] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [drag, setDrag] = useState(false), [suggestions, setSuggestions] = useState<Suggestion[]>([]), [confirming, setConfirming] = useState(false);
@@ -56,9 +56,16 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed }: {
   const alive = useRef(true), busy = useRef(false), known = useRef(new Map<string, string>());
   const requests = useRef(new Map<string, string>());
   const dialogRevision = useRef(0);
+  const savedSuggestions = useQuery({
+    queryKey: ['materials', owner, 'recognitions', files.filter(file => file.media_type.startsWith('image/')).map(file => file.id)],
+    enabled: mode === 'suggestions',
+    queryFn: async ({ signal }) => (await Promise.all(files.filter(file => file.media_type.startsWith('image/')).map(file =>
+      request<Recognition[]>(`/materials/files/${file.id}/recognitions`, { expectedUser: owner, signal })))).flat(),
+  });
+  const unconfirmed = (savedSuggestions.data ?? []).reduce((count, recognition) => count + recognition.items.filter(item => !item.confirmed).length, 0);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const idFor = (key: string) => { if (!requests.current.has(key)) requests.current.set(key, crypto.randomUUID()); return requests.current.get(key)!; };
-  const refresh = () => Promise.all([cache.invalidateQueries({ queryKey: filesKey(owner) }), cache.invalidateQueries({ queryKey: resumeKey(owner) })]);
+  const refresh = () => Promise.all([cache.invalidateQueries({ queryKey: filesKey(owner) }), cache.invalidateQueries({ queryKey: resumeKey(owner) }), cache.invalidateQueries({ queryKey: ['materials', owner, 'recognitions'] })]);
   async function run(work: () => Promise<void>) {
     if (busy.current) return;
     busy.current = true; setPending(true); setError('');
@@ -93,12 +100,12 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed }: {
         if (!alive.current || !stored) return;
         await refresh();
         if (!alive.current) return;
-        if (stored.category === 'award_certificate' && stored.media_type.startsWith('image/')) {
+        if (stored.media_type.startsWith('image/')) {
           try { results.push(await recognize(stored)); } catch (problem) { if (alive.current) setError(portfolioError(problem)); }
         }
       }
       if (!alive.current) return;
-      setNotice('已上传。'); setFolder('all');
+      setNotice('已上传。');
       if (results.length) showSuggestions(results);
     });
   }
@@ -123,17 +130,22 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed }: {
           catch { if (alive.current) setError('履历已保存，文件重命名未成功，可以手动修改。'); }
         }
       }
-      if (alive.current) { setConfirming(false); setNotice('已确认选中的记录。'); await refresh(); }
+      if (alive.current) { setConfirming(false); setNotice('已保存到个人画像。'); await refresh(); }
     });
   }
-  const visible = files.filter(file => folder === 'all' || file.category === folder);
+
+  const feedback = <>
+    {notice && <p role="status" className="pb-library-notice">{mode === 'files' && suggestions.length > 0 ? '识别出 ' + suggestions.length + ' 条新记录，' : notice}{mode === 'files' && suggestions.length > 0 && <Link className="text-link" to="/profile">去个人画像确认</Link>}</p>}
+    {error && <p className="pb-error" role="alert">{error}</p>}
+  </>;
   return <section className="pb-library" aria-label="证明材料">
+    {mode === 'suggestions' ? <>
+    {feedback}
+      {savedSuggestions.isPending && <p role="status">正在读取证书记录…</p>}
+      {savedSuggestions.isError && <p role="alert" className="pb-error">证书记录暂时读不出来。<button className="text-button" onClick={() => void savedSuggestions.refetch()}>重新读取</button></p>}
+      {unconfirmed > 0 && <p className="inline-notice pb-library-notice">有 {unconfirmed} 条来自证书的新记录待确认<button className="text-button" onClick={() => { showSuggestions(savedSuggestions.data ?? []); setConfirming(true); }}>逐条确认</button></p>}
+    </> : <>
     <div className="pb-library-toolbar">
-      <div className="pb-folder-tabs" role="group" aria-label="文件类别">
-        {(['all', ...Object.keys(folders)] as const).map(key => <button key={key} className="text-button" aria-pressed={folder === key} onClick={() => setFolder(key as typeof folder)}>
-          <Folder size={16} aria-hidden="true" />{key === 'all' ? '全部' : folders[key as keyof typeof folders]}<span>{files.filter(f => key === 'all' || f.category === key).length}</span>
-        </button>)}
-      </div>
       <div className="pb-upload-controls">
         <label>上传类别<select aria-label="上传类别" value={uploadCategory} disabled={pending} onChange={e => setUploadCategory(e.target.value as typeof uploadCategory)}><option value="">自动分类</option>{Object.entries(folders).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
         <button className="button button--primary" disabled={pending} onClick={() => input.current?.click()}><Upload size={16} aria-hidden="true" />{pending ? '处理中…' : '上传文件'}</button>
@@ -142,13 +154,14 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed }: {
     </div>
     <input ref={input} type="file" multiple className="sr-only" aria-label="上传证明文件" onChange={e => { if (e.target.files) void upload(e.target.files, false); e.target.value = ''; }} />
     <input ref={resumeInput} type="file" accept=".pdf,.docx,.txt" className="sr-only" aria-label="替换当前简历" onChange={e => { if (e.target.files) void upload(e.target.files, true); e.target.value = ''; }} />
-    {notice && <p role="status" className="pb-library-notice">{notice}{suggestions.length > 0 && <button className="text-button" onClick={() => setConfirming(true)}>去确认</button>}</p>}
-    {error && <p className="pb-error" role="alert">{error}</p>}
+    {feedback}
     <div className={`pb-dropzone${drag ? ' is-dragging' : ''}`} aria-label="拖拽上传文件" onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); if (!busy.current) void upload(e.dataTransfer.files, false); }}>
       <button className="text-button" disabled={pending} onClick={() => input.current?.click()}>拖拽文件到这里，或选择文件</button>
     </div>
-    {!visible.length && <p className="muted">未上传</p>}
-    <div className="pb-evidence-grid">{visible.map(file => <article key={file.id} className={`pb-file${file.current_resume ? ' pb-resume' : ''}`} aria-label={file.filename}>
+    {Object.entries(folders).map(([category, title]) => <section key={category} className="page-section" aria-label={title}>
+    <div className="page-section-head"><h2>{title}</h2></div>
+    {!files.some(file => file.category === category) && <p className="muted">未上传</p>}
+    <div className="pb-evidence-grid">{files.filter(file => file.category === category).map(file => <article key={file.id} className={`pb-file${file.current_resume ? ' pb-resume' : ''}`} aria-label={file.filename}>
       <button className="pb-file-preview" aria-label={`下载${file.filename}`} onClick={() => void run(() => downloadEvidence(file, owner))}><FileThumbnail file={file} owner={owner} /></button>
       <h3>{file.filename}</h3><span className="pb-file-category">{folders[file.category]}</span>{file.current_resume && <span className="pb-current">当前简历</span>}
       <label className="pb-file-classify">类别<select aria-label={`分类${file.filename}`} value={file.category} disabled={pending} onChange={e => void run(async () => { await request(`/materials/files/${file.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ category: e.target.value }) }); await refresh(); })}>{Object.entries(folders).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
@@ -161,7 +174,8 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed }: {
         <button className="text-button" disabled={pending} onClick={() => setRename(file)}>重命名</button>
         <button className="text-button" disabled={pending} onClick={() => { if (window.confirm('删除这份文件？')) void run(async () => { await request(`/materials/files/${file.id}`, { method: 'DELETE', expectedUser: owner }); await refresh(); }); }}>删除</button>
       </div>
-    </article>)}</div>
+    </article>)}</div></section>)}
+    </>}
     <Dialog open={!!rename} onClose={() => setRename(null)} title="文件重命名" className="pb">
       {error && <p className="pb-error" role="alert">{error}</p>}
       {rename && <form onSubmit={e => { e.preventDefault(); const value = rename; void run(async () => { await request(`/materials/files/${value.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ category: value.category, filename: value.filename }) }); if (alive.current) setRename(null); await refresh(); }); }}>

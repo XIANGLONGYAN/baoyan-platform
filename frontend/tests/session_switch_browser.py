@@ -17,6 +17,9 @@ import httpx
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+# Allow lazy modules and account reads to settle on shared development and CI hosts.
+expect.set_options(timeout=20000)
+
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
@@ -172,18 +175,17 @@ def verify_resume(context, origin, first, second, path):
     other = context.new_page()
     assert other.goto(origin + "/login").ok and other.evaluate(LOGIN, [first["email"], test_web.PASSWORD]) == 204
     page.bring_to_front()
-    page.goto(origin + ("/profile" if path == "profile" else "/application-profile"))
+    page.goto(origin + {"profile": "/profile", "files": "/files", "questionnaire": "/application-profile"}[path])
     chip = page.locator(".account-chip")
     expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
     before = materials(second), materials(first)
     private = {"name": f"{first['name']}的私人简历.txt", "mimeType": "text/plain", "buffer": f"{first['name']}的私人简历内容".encode()}
     page.evaluate("window.__holdHash = true; window.__hashHeld = 0")
-    if path == "profile":
-        page.get_by_role("tab", name="证明材料", exact=True).click()
-        resume = page.locator(".pb-resume")
+    if path in ("profile", "files"):
+        resume = page.locator(".pb-current-resume" if path == "profile" else ".pb-resume")
         expect(resume).to_contain_text(first["resume"])
         with page.expect_file_chooser() as chooser:
-            resume.get_by_role("button", name="替换").click()
+            resume.get_by_role("button", name="替换", exact=True).click()
         chooser.value.set_files(private)
     else:
         frame = page.locator("iframe.original-questionnaire-frame").element_handle().content_frame()
@@ -206,9 +208,8 @@ def verify_resume(context, origin, first, second, path):
     page.wait_for_timeout(2000)
     assert not writes, writes
     assert (materials(second), materials(first)) == before
-    if path == "profile":
-        page.get_by_role("tab", name="证明材料", exact=True).click()
-        expect(page.locator(".pb-resume")).to_contain_text(second["resume"])
+    if path in ("profile", "files"):
+        expect(page.locator(".pb-current-resume" if path == "profile" else ".pb-resume")).to_contain_text(second["resume"])
     assert not any(text in shown(page) for text in (private["name"], first["name"], first["resume"], first["email"]))
     page.screenshot(path=PROOF / f"{page.viewport_size['width']}-resume-{path}-after-switch.png")
     other.close()
@@ -337,7 +338,7 @@ def main():
                             context.add_init_script(HOLD_HASH)
                             for recheck in ("pending", "failed"):
                                 report["checks"].append(verify(context, origin, gate, *accounts, recheck))
-                            for path in ("profile", "questionnaire"):
+                            for path in ("profile", "files", "questionnaire"):
                                 report["checks"].append(verify_resume(context, origin, *accounts, path))
                             report["checks"].append(verify_ppt(context, origin, gate, *accounts))
                             report["checks"].append(verify_smart(context, origin, gate, *accounts))

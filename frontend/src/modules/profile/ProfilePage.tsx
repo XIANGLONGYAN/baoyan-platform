@@ -12,6 +12,7 @@ import { GoalsEditor, GoalsView, InterestsEditor, InterestsView, type Editing } 
 import { BasicDetailsEditor, RecordEditor } from './PortfolioEditors';
 import { EvidenceLibrary, FileThumbnail, downloadEvidence, portfolioError } from './EvidenceLibrary';
 import { categories, deleteRecord, emptyBasic, filesKey, getFiles, newRecord, period, recordPoints, saveBasic, saveRecord, type FileRecord, type ResumeRecord } from './portfolio';
+import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError } from './resume';
 import './profile.css';
 
 function Count({ value }: { value: string }) {
@@ -61,7 +62,7 @@ function RecordCard({ record, featured, files, owner, onOpen, onEdit }: {
         {award && <button className="text-button pb-flip" onClick={() => setFlipped(true)}>翻面看奖状</button>}
       </div>
       <div className="pb-card-back" inert={!flipped}>
-        {proof ? <FileThumbnail file={proof} owner={owner} /> : <p className="muted">未上传奖状</p>}
+        {proof ? <FileThumbnail file={proof} owner={owner} /> : <p className="muted">未关联奖状</p>}
         <button className="text-button" onClick={() => setFlipped(false)}>返回正面</button>
       </div>
     </div>
@@ -74,8 +75,24 @@ export default function ProfilePage() {
   const auth = useAuth(), cache = useQueryClient(), owner = auth.user!.id;
   const status = useQuery(profileStatusQuery);
   const files = useQuery({ queryKey: filesKey(owner), queryFn: ({ signal }) => getFiles(signal, owner) });
-  const [tab, setTab] = useState('履历'), [editor, setEditor] = useState<Editor | null>(null), [detail, setDetail] = useState<ResumeRecord | null>(null);
+  const [editor, setEditor] = useState<Editor | null>(null), [detail, setDetail] = useState<ResumeRecord | null>(null);
   const [dirty, setDirty] = useState(false), [saving, setSaving] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
+  const currentResume = useQuery({ queryKey: resumeKey(owner), queryFn: ({ signal }) => getCurrentResume(signal, owner) });
+  const resumeInput = useRef<HTMLInputElement>(null), knownResumes = useRef(new Map<string, string>());
+  const [uploadingResume, setUploadingResume] = useState(false), [resumeError, setResumeError] = useState('');
+  const resumeBusy = useRef(false);
+  async function uploadCurrentResume(file: File) {
+    if (resumeBusy.current) return;
+    resumeBusy.current = true; setUploadingResume(true); setResumeError('');
+    try {
+      const saved = await keepCurrentResume(file, owner, knownResumes.current, () => alive.current);
+      if (!alive.current || !saved) return;
+      cache.setQueryData(resumeKey(owner), saved);
+      await cache.invalidateQueries({ queryKey: filesKey(owner) });
+      if (alive.current) setNotice('已上传。');
+    } catch (problem) { if (alive.current) setResumeError(uploadError(problem)); }
+    finally { resumeBusy.current = false; if (alive.current) setUploadingResume(false); }
+  }
   const [consent, setConsent] = useState(false), [conflict, setConflict] = useState(false);
   const attempt = useRef({ key: '', id: '' }), busy = useRef(false), alive = useRef(true);
   const blocker = useBlocker(dirty);
@@ -110,7 +127,7 @@ export default function ProfilePage() {
     try {
       const saved = await work(attempt.current.id);
       if (!alive.current) return;
-      accept(saved); setEditor(null); setDirty(false); setNotice('已保存。'); attempt.current = { key: '', id: '' };
+      accept(saved); setEditor(null); setDirty(false); setNotice('已保存到个人画像。'); attempt.current = { key: '', id: '' };
     } catch (problem) {
       if (!alive.current) return;
       if (problem instanceof ApiError && problem.status === 409 && problem.code !== 'SESSION_CHANGED') setConflict(true);
@@ -144,38 +161,46 @@ export default function ProfilePage() {
   const featured = records.filter(record => record.featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, 4);
   const target = [list(sec(profile, 'path').accepted_paths).join('、'), str(sec(profile, 'path').after_master), list(interests.accepted_topics).join('、'),
     (list(sec(profile, 'location').preferred_regions).length ? list(sec(profile, 'location').preferred_regions) : list(sec(profile, 'location').preferred)).join('、')].filter(Boolean).join(' · ');
-  if (status.isPending) return <p role="status">正在读取个人资料…</p>;
-  if (status.isError) return <p className="pb-error" role="alert">个人资料暂时读不出来。<button className="text-button" onClick={() => void status.refetch()}>重新读取</button></p>;
+  if (status.isPending) return <p role="status">正在读取个人画像…</p>;
+  if (status.isError) return <p className="pb-error" role="alert">个人画像暂时读不出来。<button className="text-button" onClick={() => void status.refetch()}>重新读取</button></p>;
   const renderCard = (record: ResumeRecord, isFeatured = false) => <RecordCard key={record.id} record={record} featured={isFeatured} files={allFiles} owner={owner}
     onOpen={() => transitionDetail(record)} onEdit={() => open({ kind: 'record', record, existing: true })} />;
   return <div className="pb">
-    {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人资料。 <Link to="/materials">去申请材料</Link></p>}
+    {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人画像。 <Link to="/materials">去材料制作</Link></p>}
+    {files.isError && <p role="alert" className="pb-error">文件暂时读不出来。<button className="text-button" onClick={() => void files.refetch()}>重新读取</button></p>}
+    <EvidenceLibrary mode="suggestions" owner={owner} files={allFiles} revision={revision} onConfirmed={accept} />
     <header className="page-head pb-head">
-      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h1>{name}</h1><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人资料'}</p>{directions && <p className="pb-direction">{directions}</p>}</div></div>
+      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h1>{name}</h1><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人画像'}</p>{directions && <p className="pb-direction">{directions}</p>}
+        <div className="pb-current-resume" aria-label="当前简历">
+          {currentResume.isPending ? <span role="status">正在读取简历…</span> : currentResume.isError ? <span role="alert">简历暂时读不出来。<button className="text-button" onClick={() => void currentResume.refetch()}>重新读取</button></span> : currentResume.data ? <><span>{currentResume.data.filename}</span><time dateTime={currentResume.data.created_at}>{new Date(currentResume.data.created_at).toLocaleDateString('zh-CN')}</time></> : <span>未上传简历</span>}
+          <button className="text-button" disabled={uploadingResume} onClick={() => resumeInput.current?.click()}>{uploadingResume ? '上传中…' : currentResume.data ? '替换' : '上传'}</button>
+          <input ref={resumeInput} disabled={uploadingResume} className="sr-only" type="file" accept={resumeAccept} aria-label="上传或替换当前简历" onChange={event => { const file = event.target.files?.[0]; if (file) void uploadCurrentResume(file); event.target.value = ''; }} />
+        </div>
+      </div></div>
       <section aria-label="基本情况" className="pb-basic-entry"><button className="tile-edit" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>
     </header>
     <dl className="pb-key-numbers">{stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd aria-label={`${stat.label}：${stat.value || '未填写'}${stat.unit || ''}`}><Count value={stat.value} />{stat.unit && <span className="pb-number-unit">{stat.unit}</span>}</dd></div>)}</dl>
     {notice && <p role="status" className="pb-saved">{notice}</p>}
-    <div className="pb-tabs" role="tablist" aria-label="个人资料页签">{['履历', '目标', '证明材料'].map((label, index) => <button key={label} role="tab" id={`profile-tab-${index}`} aria-controls="profile-panel" aria-selected={tab === label} tabIndex={tab === label ? 0 : -1}
-      onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (index + (event.key === 'ArrowRight' ? 1 : 2)) % 3; setTab(['履历', '目标', '证明材料'][next]); document.getElementById(`profile-tab-${next}`)?.focus(); } }} onClick={() => { setTab(label); setDetail(null); setNotice(''); }}>{label}</button>)}</div>
-    <div id="profile-panel" role="tabpanel" aria-labelledby={`profile-tab-${['履历', '目标', '证明材料'].indexOf(tab)}`}>
-      {tab === '履历' && (detail ? <section className="pb-detail page-narrow" style={{ viewTransitionName: `record-${detail.id}` }}>
+    {resumeError && <p className="pb-error" role="alert">{resumeError}</p>}
+    <div className={detail ? '' : 'pb-columns'}>
+      <div className="pb-history" aria-label="履历">{!detail && <h2>履历</h2>}
+      {detail ? <section className="pb-detail page-narrow" style={{ viewTransitionName: `record-${detail.id}` }}>
         <button className="text-button" onClick={() => transitionDetail(null)}>← 履历</button><div className="page-section-head"><h2>{detail.name}</h2><button className="tile-edit" onClick={() => { open({ kind: 'record', record: detail, existing: true }); setDetail(null); }}>编辑</button></div>
         <p>{[categories[detail.category], detail.level, detail.organization, detail.role, period(detail)].filter(Boolean).join(' · ')}</p>
         {recordPoints(detail).map((line, index) => <p className="pb-prose" key={index}>{line}</p>)}
         <dl className="pb-lines">{Object.entries({ grade_value: '成绩', grade_scale: '计分制', rank: '排名', cohort: '总人数', rank_basis: '排名口径', status: '状态', scale: '计分制', venue: '刊物', authorship: '署名', period: '时间', date: '时间' }).map(([key, label]) => str(obj(detail.details)[key]) && <div key={key}><dt>{label}</dt><dd>{str(obj(detail.details)[key])}</dd></div>)}</dl>
         {rows(obj(detail.details).outcomes).map((outcome, index) => <div className="page-section" key={index}><h3>{str(outcome.name) || str(outcome.type) || '成果'}</h3><p>{[str(outcome.type), str(outcome.award), str(outcome.status), str(outcome.date)].filter(Boolean).join(' · ')}</p>{str(outcome.contribution) && <p className="pb-prose">{str(outcome.contribution)}</p>}</div>)}
-        <h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}>{file.filename}</button>)}{!detail.file_ids?.length && <p className="muted">未上传</p>}
+        <h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button pb-detail-proof" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}><FileThumbnail file={file} owner={owner} /><span>{file.filename}</span></button>)}{!detail.file_ids?.length && <p className="muted">未关联</p>}
       </section> : <>
-        {!records.length && <div className="pb-empty-profile"><h2>开始记录你的履历</h2><div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><button className="button button--secondary" onClick={() => setTab('证明材料')}>上传证书</button></div></div>}
+        {!records.length && <div className="pb-empty-profile"><h2>开始记录你的履历</h2><div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><Link className="button button--secondary" to="/files">去文件夹</Link></div></div>}
         {featured.length > 0 && <section className="pb-featured" aria-label="精选"><div className="page-section-head"><h2>精选</h2></div><div className="pb-featured-grid">{featured.map(record => renderCard(record, true))}</div></section>}
         {Object.entries(categories).map(([key, title]) => { const items = records.filter(record => record.category === key); return <section className="page-section pb-category" key={key} aria-label={title}>
           <div className="page-section-head"><h2>{title}</h2>{items.length > 0 && <button className="tile-edit" aria-label={`新增${title}`} onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}><Plus size={18} aria-hidden="true" /></button>}</div>
           {items.length ? <div className="pb-record-grid">{items.map(record => renderCard(record))}</div> : <div className="pb-category-empty"><span>未填写</span><button className="text-button" onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}>填写</button></div>}
         </section>; })}
-      </>)}
-      {tab === '目标' && <div className="pb-goals page-narrow"><div className="pb-target"><h2>{target || '未填写目标'}</h2></div>{(['interests', 'study', 'preferences'] as const).map((kind, index) => <section className="page-section" key={kind} aria-label={['研究兴趣', '升学目标', '择校偏好'][index]}><div className="page-section-head"><h2>{['研究兴趣', '升学目标', '择校偏好'][index]}</h2><button className="tile-edit" onClick={() => open({ kind })}>编辑</button></div>{kind === 'interests' ? <InterestsView profile={profile} /> : <GoalsView profile={profile} group={kind} />}</section>)}</div>}
-      {tab === '证明材料' && (files.isError ? <p role="alert" className="pb-error">文件暂时读不出来。<button className="text-button" onClick={() => void files.refetch()}>重新读取</button></p> : files.isPending ? <p role="status">正在读取文件…</p> : <EvidenceLibrary owner={owner} files={allFiles} revision={revision} onConfirmed={accept} />)}
+      </>}
+      </div>
+      {!detail && <div className="pb-goals" aria-label="目标"><h2>目标</h2><div className="pb-target"><h2>{target || '未填写目标'}</h2></div>{(['interests', 'study', 'preferences'] as const).map((kind, index) => <section className="page-section" key={kind} aria-label={['研究兴趣', '升学目标', '择校偏好'][index]}><div className="page-section-head"><h2>{['研究兴趣', '升学目标', '择校偏好'][index]}</h2><button className="tile-edit" onClick={() => open({ kind })}>编辑</button></div>{kind === 'interests' ? <InterestsView profile={profile} /> : <GoalsView profile={profile} group={kind} />}</section>)}</div>}
     </div>
     <Dialog open={!!editor} onClose={closeEditor} title={editor?.kind === 'record' ? `${editor.existing ? '编辑' : '新增'}履历` : ({ basic: '基本情况', interests: '研究兴趣', study: '升学目标', preferences: '择校偏好' } as const)[editor?.kind ?? 'basic']} className={`pb pb-editor${saving ? ' is-saving' : ''}`}>
       {conflict && <button className="text-button" onClick={() => { if (window.confirm('放弃当前修改并读取最新内容？')) { void status.refetch().then(() => { setEditor(null); setDirty(false); setError(''); setConflict(false); }); } }}>读取最新内容</button>}
