@@ -14,7 +14,7 @@ type RunReport = { report?: { candidates?: ResearchCandidate[] } };
 function identityText(value: unknown) {
   return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, 150) : '';
 }
-function message(error: unknown) { if (error instanceof ApiError) { if (error.status === 401) return '登录已过期，请重新登录。'; if (error.code === 'PROFILE_NOT_FOUND') return '请先完善个人资料。'; if (error.status === 409) return '个人资料仍有待澄清内容，请返回个人资料核对。'; } return '导师服务暂时无法完成请求，请稍后重试；不要重复点击发送咨询。'; }
+function message(error: unknown) { if (error instanceof ApiError) { if (error.status === 401) return '登录已过期，请重新登录。'; if (error.code === 'PROFILE_NOT_FOUND') return '请先完善个人画像。'; if (error.status === 409) return '个人画像仍有待澄清内容，请返回个人画像核对。'; } return '导师服务暂时无法完成请求，请稍后重试；不要重复点击发送咨询。'; }
 
 function MentorWorkspace({ reference, profile }: { reference: RunReference; profile: ProfileRecord }) {
   const frame = useRef<HTMLIFrameElement>(null), channel = useRef(crypto.randomUUID()).current;
@@ -82,8 +82,8 @@ export default function MentorPage() {
     finally { setBusy(false); }
   }
   const latest = profiles.data?.latest;
-  return <div className="mentor-page"><div className="page-head"><div><h1>导师匹配<span className="sub">用个人资料生成导师推荐，逐项比较契合依据。</span></h1></div>
+  return <div className="mentor-page"><div className="page-head"><div><h1>导师匹配<span className="sub">用个人画像生成导师推荐，逐项比较契合依据。</span></h1></div>
     {latest && <div className="page-actions"><Link className="text-link" to="/mentor-discovery">联网找导师</Link><button className="button button--primary" type="button" disabled={busy} onClick={() => void start()}>{busy ? '正在启动…' : reference?.profile_revision === latest.profile_revision ? '读取推荐' : '生成导师推荐'}</button></div>}</div>
-    {profiles.isPending ? <p role="status">正在读取个人资料…</p> : profiles.isError ? <p className="mentor-error" role="alert">{message(profiles.error)}</p> : !latest ? <div className="mentor-start"><p>先完善<Link to="/profile">个人资料</Link>。</p></div> : <>{error && <p className="mentor-error" role="alert">{error}</p>}{reference && <MentorWorkspace key={reference.id} reference={reference} profile={latest} />}</>}
+    {profiles.isPending ? <p role="status">正在读取个人画像…</p> : profiles.isError ? <p className="mentor-error" role="alert">{message(profiles.error)}</p> : !latest ? <div className="mentor-start"><p>先完善<Link to="/profile">个人画像</Link>。</p></div> : <>{error && <p className="mentor-error" role="alert">{error}</p>}{reference && <MentorWorkspace key={reference.id} reference={reference} profile={latest} />}</>}
   </div>;
 }

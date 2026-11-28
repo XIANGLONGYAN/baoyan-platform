@@ -7,3 +7,8 @@ test('mentor library login preserves implemented paths and queries', () => {
 test('login rejects external URLs and unimplemented mentor subpaths', () => {
   for (const path of ['https://evil.test', '//evil.test', '/mentor-library/evil', '/mentor-library/mentors/M1/evil', '/mentor-library/mentors/%2f%2fevil', '/mentor-library#bad']) assert.equal(safeReturnPath(path), '/');
 });
+
+test('files page is a safe login return destination', () => {
+  assert.equal(safeReturnPath('/files'), '/files');
+  for (const path of ['/files/evil', '/files#bad', '/files?next=//evil.test']) assert.equal(safeReturnPath(path), '/');
+});

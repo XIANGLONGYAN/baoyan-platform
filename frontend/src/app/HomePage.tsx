@@ -29,7 +29,7 @@ import DailyCheckinCard from '../modules/daily-checkin/DailyCheckinCard';
 
 const shortcuts = [
   { to: "/mentor-library", title: "发现导师", icon: UsersRound },
-  { to: "/materials", title: "制作材料", icon: Files },
+  { to: "/materials", title: "材料制作", icon: Files },
   { to: "/interview", title: "练习面试", icon: MessagesSquare },
   { to: "/applications?project=new", title: "添加申请", icon: ClipboardPlus },
 ];

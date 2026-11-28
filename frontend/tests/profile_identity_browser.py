@@ -15,6 +15,9 @@ import httpx
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+# Allow lazy modules and account reads to settle on shared development and CI hosts.
+expect.set_options(timeout=20000)
+
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
@@ -67,10 +70,10 @@ def main():
                             expect(basic.get_by_label('称呼', exact=True)).to_have_count(0)
                             expect(basic.get_by_label('读研入学年份', exact=True)).to_be_visible()
                             basic.get_by_label('姓名', exact=True).fill('【示例】林同学')
-                            consent = basic.get_by_role('checkbox', name='同意保存我的个人资料', exact=False)
+                            consent = basic.get_by_role('checkbox', name='同意保存我的个人画像', exact=False)
                             if consent.count(): consent.check()
                             basic.get_by_role('button', name='保存', exact=True).click()
-                            expect(page.get_by_role('status')).to_have_text('已保存。')
+                            expect(page.get_by_role('status')).to_have_text('已保存到个人画像。')
                             expect(chip).to_have_attribute('aria-label', '账号：【示例】林同学')
                             expect(page.get_by_role('heading', level=1)).to_contain_text('【示例】林同学')
                             chip.click()

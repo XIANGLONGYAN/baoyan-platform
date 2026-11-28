@@ -21,6 +21,9 @@ import httpx
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+# Allow lazy modules and account reads to settle on shared development and CI hosts.
+expect.set_options(timeout=20000)
+
 from baoyan.accounts import AccountSettings
 from baoyan.modules.materials import certificates
 from PIL import Image
@@ -34,7 +37,7 @@ import test_web
 
 PROOF = ROOT / "var/profile-proof"
 AREAS = ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]
-TABS = ["入门问卷", "个人资料", "申请材料"]
+TABS = ["入门问卷", "个人画像", "材料制作", "文件夹"]
 STUDENT = {
     "application": {"progress": ["正在准备材料", "已联系导师"]},
     "path": {"accepted_paths": ["学术型硕士", "直接攻读博士"], "primary": "学术型硕士", "after_master": "倾向继续读博"},
@@ -216,7 +219,6 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         expect(page.locator(".pb-head")).to_contain_text("【示例】华东某大学")
 
         # A save on 个人资料 is newer than the questionnaire answers.
-        page.get_by_role("tab", name="目标", exact=True).click()
         tile(page, "择校偏好").get_by_role("button", name="编辑", exact=True).click()
         goals = page.get_by_role("dialog", name="择校偏好", exact=True)
         goals.get_by_label("申请策略", exact=True).select_option("以挑战性目标为主")
@@ -224,7 +226,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/confirm")) as long_save:
             goals.get_by_role("button", name="保存", exact=True).click()
         assert long_save.value.status == 200 and len(long_save.value.request.post_data_buffer) > 65_536
-        expect(page.locator("p.pb-saved[role=status]")).to_have_text("已保存。")
+        expect(page.locator("p.pb-saved[role=status]")).to_have_text("已保存到个人画像。")
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 2 and latest["questionnaire_state"] is None
         assert latest["student_profile"]["experience"]["manual_story"] == LONG
@@ -256,7 +258,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         expect(trigger).to_be_focused()
         trigger.click()
         expect(panel).to_be_visible()
-        page.get_by_role("heading", level=1).click()
+        page.locator(".pb-key-numbers dt").first.click()
         expect(panel).to_be_hidden()
         trigger.focus()
         page.keyboard.press("Enter")
@@ -281,7 +283,7 @@ def editor(page):
 def save_editor(page):
     editor(page).get_by_role('button', name='保存', exact=True).click()
     expect(editor(page)).to_have_count(0)
-    expect(page.locator('p.pb-saved[role=status]')).to_have_text('已保存。')
+    expect(page.locator('p.pb-saved[role=status]')).to_have_text('已保存到个人画像。')
 
 
 def image_bytes():
@@ -310,7 +312,29 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_label('均分：89.6/100', exact=True)).to_be_visible()
         expect(page.get_by_label('排名：3/86', exact=True)).to_be_visible()
         expect(page.get_by_label('语言成绩：612六级', exact=True)).to_be_visible()
-        expect(page.get_by_role('tab')).to_have_text(['履历', '目标', '证明材料'])
+        expect(page.get_by_role('tab')).to_have_count(0)
+        expect(page.locator('.pb-history')).to_be_visible()
+        expect(page.locator('.pb-goals')).to_be_visible()
+        expect(page.get_by_text('正在读取证书记录…', exact=True)).to_be_hidden()
+        left, right = page.evaluate("() => ['.pb-history', '.pb-goals'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON())")
+        if width == 1440:
+            assert abs(left['y'] - right['y']) < 2 and left['x'] + left['width'] < right['x'], (left, right)
+        else:
+            assert left['y'] + left['height'] <= right['y']
+        # The name card stores/replaces the account-bound current resume, with a visible upload date.
+        current = page.locator('.pb-current-resume')
+        expect(current).to_contain_text('未上传简历')
+        page.get_by_label('上传或替换当前简历', exact=True).set_input_files(resume_file('【示例】名片简历.txt'))
+        expect(current).to_contain_text('【示例】名片简历.txt')
+        expect(current.locator('time')).to_be_visible()
+        with page.expect_file_chooser() as chooser:
+            current.get_by_role('button', name='替换', exact=True).click()
+        chooser.value.set_files(resume_file('【示例】名片新版简历.txt', '【示例】新版名片简历'))
+        expect(current).to_contain_text('【示例】名片新版简历.txt')
+        expect(current.get_by_role('button', name='替换', exact=True)).to_be_enabled()
+        page.get_by_label('上传或替换当前简历', exact=True).set_input_files(resume_file('【示例】名片简历.txt'))
+        expect(current).to_contain_text('【示例】名片简历.txt')
+        assert len([f for f in call(client, 'GET', '/materials/files') if f['category'] == 'resume']) == 2
         featured = page.get_by_role('region', name='精选', exact=True)
         award_card = featured.get_by_role('article', name=award['name'], exact=True)
         award_card.get_by_role('button', name='翻面看奖状').click()
@@ -321,11 +345,21 @@ def portfolio_journey(browser, origin, width, client):
         award_card.get_by_role('button', name=award['name']).click()
         expect(page.locator('.pb-detail h2')).to_have_text(award['name'])
         expect(page.locator('.pb-detail')).to_contain_text(certificate['filename'])
+        expect(page.locator('.pb-detail').get_by_role('img')).to_be_visible()
         page.get_by_role('button', name='← 履历').click()
         expect(featured).to_be_visible()
         expect(page.get_by_role('region', name='技能与证书', exact=True)).to_contain_text('访谈与田野调查')
         expect(page.get_by_role('region', name='语言考试', exact=True)).to_contain_text('英语')
         shot(page, 'portfolio', width)
+        award_row = page.get_by_role('region', name='竞赛获奖', exact=True).get_by_role('article', name=award['name'], exact=True)
+        award_row.get_by_role('button', name='编辑', exact=True).click()
+        expect(editor(page).get_by_role('button', name='上传文件', exact=True)).to_have_count(0)
+        editor(page).get_by_role('checkbox', name=certificate['filename'], exact=True).uncheck()
+        save_editor(page)
+        award_row.get_by_role('button', name='编辑', exact=True).click()
+        editor(page).get_by_role('checkbox', name=certificate['filename'], exact=True).check()
+        save_editor(page)
+        assert certificate['id'] in next(r for r in status(client)['latest']['resume_records'] if r['id'] == award['id'])['file_ids']
         # Imported skills/languages remain editable, and nested project outcomes remain visible.
         skills = page.get_by_role('region', name='技能与证书', exact=True)
         skills.get_by_role('button', name='编辑', exact=True).click()
@@ -423,7 +457,6 @@ def portfolio_journey(browser, origin, width, client):
         assert status(client)['latest']['student_profile']['background']['major'] == '【示例】计算传播'
 
         # Three goal groups expose only their own controls and preserve the other groups and facts.
-        page.get_by_role('tab', name='目标', exact=True).click()
         expect(page.locator('.pb-target')).to_contain_text('学术型硕士')
         for title in ('研究兴趣', '升学目标', '择校偏好'):
             expect(page.get_by_role('region', name=title, exact=True)).to_be_visible()
@@ -443,16 +476,18 @@ def portfolio_journey(browser, origin, width, client):
         shot(page, 'goals', width)
 
         # Folder view, upload and thumbnail; certificate extraction uses the server-side stub.
-        page.get_by_role('tab', name='证明材料', exact=True).click()
-        expect(page.get_by_role('group', name='文件类别')).to_contain_text('获奖证书')
+        page.goto(origin + '/files')
+        expect(page.get_by_role('region', name='获奖证书')).to_be_visible()
         page.get_by_label('上传类别', exact=True).select_option('award_certificate')
         before_ids = {record['id'] for record in status(client)['latest']['resume_records']}
         before_calls = len(model_calls)
         page.get_by_label('上传证明文件', exact=True).set_input_files({'name': '【示例】新证书.png', 'mimeType': 'image/png', 'buffer': image_bytes()})
-        expect(page.locator('.pb-library-notice')).to_have_text('识别出 2 条新记录，去确认')
+        expect(page.locator('.pb-library-notice')).to_have_text('识别出 2 条新记录，去个人画像确认')
         assert len(model_calls) == before_calls + 1
         assert {record['id'] for record in status(client)['latest']['resume_records']} == before_ids
-        page.get_by_role('button', name='去确认', exact=True).click()
+        page.get_by_role('link', name='去个人画像确认', exact=True).click()
+        expect(page.locator('.inline-notice')).to_contain_text('有 2 条来自证书的新记录待确认')
+        page.get_by_role('button', name='逐条确认', exact=True).click()
         confirmation = page.get_by_role('dialog', name='确认识别记录')
         expect(confirmation.get_by_role('button', name='确认选中记录')).to_be_disabled()
         expect(confirmation).to_contain_text('获奖人与姓名不一致')
@@ -461,7 +496,9 @@ def portfolio_journey(browser, origin, width, client):
         shot(page, 'recognition-check', width, full=False)
         confirmation.get_by_role('button', name='确认选中记录').click()
         expect(confirmation).to_be_hidden()
-        expect(page.get_by_role('status')).to_contain_text('已确认选中的记录。')
+        expect(page.get_by_role('status')).to_contain_text('已保存到个人画像。')
+        expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
+        page.goto(origin + '/files')
         latest = status(client)['latest']
         inserted = [record for record in latest['resume_records'] if record['id'] not in before_ids]
         assert len(inserted) == 1 and inserted[0]['name'] == '【示例】已核对奖项' and len(inserted[0]['file_ids']) == 1
@@ -471,7 +508,9 @@ def portfolio_journey(browser, origin, width, client):
         proof = page.get_by_role('article', name=recognized_file['filename'], exact=True)
         expect(proof.get_by_role('img')).to_be_visible()
         # Recover still-unconfirmed suggestions after reload; viewing them never calls the model.
-        page.reload(); page.get_by_role('tab', name='证明材料', exact=True).click()
+        page.goto(origin + '/profile')
+        expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
+        page.goto(origin + '/files')
         proof = page.get_by_role('article', name=recognized_file['filename'], exact=True)
         proof.get_by_role('button', name='查看识别记录').click()
         expect(page.get_by_role('status')).to_contain_text('识别出 1 条新记录')
@@ -482,17 +521,16 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_role('alert')).to_contain_text('已关联履历')
 
         # Current resume replacement/deduplication remains available in the unified folder.
-        page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt'))
+        page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
         expect(page.locator('.pb-resume')).to_contain_text('【示例】简历一.txt')
         with page.expect_file_chooser() as chooser:
             page.locator('.pb-resume').get_by_role('button', name='替换').click()
         chooser.value.set_files(resume_file('【示例】简历二.txt', '【示例】另一份简历'))
         expect(page.locator('.pb-resume')).to_contain_text('【示例】简历二.txt')
-        page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt'))
+        page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
         expect(page.locator('.pb-resume')).to_contain_text('【示例】简历一.txt')
-        assert len([file for file in call(client, 'GET', '/materials/files') if file['category'] == 'resume']) == 2
-        page.get_by_role('group', name='文件类别').get_by_role('button', name=re.compile('^简历')).click()
-        expect(page.locator('.pb-file')).to_have_count(2)
+        assert len([file for file in call(client, 'GET', '/materials/files') if file['category'] == 'resume']) == 4
+        expect(page.get_by_role('region', name='简历', exact=True).locator('.pb-file')).to_have_count(4)
         no_overflow(page); shot(page, 'folders', width)
         # Actual drop event through the same upload path, without recognition for non-certificates.
         page.get_by_label('上传类别', exact=True).select_option('other')
@@ -535,7 +573,6 @@ def questionnaire_merge(browser, origin, width, client):
         page.get_by_role('region', name='教育与成绩', exact=True).get_by_role('button', name='编辑', exact=True).click()
         editor(page).get_by_label('本科专业', exact=True).fill('软件工程')
         save_editor(page)
-        page.get_by_role('tab', name='目标', exact=True).click()
         page.get_by_role('region', name='择校偏好', exact=True).get_by_role('button', name='编辑', exact=True).click()
         editor(page).get_by_label('申请策略', exact=True).select_option('以挑战性目标为主')
         save_editor(page)
@@ -572,7 +609,7 @@ def empty_and_reduced(browser, origin, width, client):
         page.emulate_media(reduced_motion='reduce')
         page.goto(origin + '/profile')
         expect(page.get_by_role('link', name='去入门问卷', exact=True)).to_have_attribute('href', '/application-profile')
-        expect(page.get_by_role('button', name='上传证书', exact=True)).to_be_visible()
+        expect(page.get_by_role('link', name='去文件夹', exact=True)).to_have_attribute('href', '/files')
         expect(page.locator('.pb-category-empty')).to_have_count(10)
         for item in page.locator('.pb-category-empty').all():
             expect(item).to_contain_text('未填写'); expect(item.get_by_role('button', name='填写', exact=True)).to_be_visible()
@@ -580,7 +617,7 @@ def empty_and_reduced(browser, origin, width, client):
         page.get_by_role('button', name='编辑基本情况').click()
         editor(page).get_by_label('姓名', exact=True).fill('【示例】新同学')
         expect(editor(page)).not_to_contain_text('DeepSeek')
-        editor(page).get_by_role('checkbox', name='同意保存我的个人资料并用于智能功能。', exact=True).check()
+        editor(page).get_by_role('checkbox', name='同意保存我的个人画像并用于智能功能。', exact=True).check()
         save_editor(page)
         expect(page.get_by_role('heading', level=1)).to_have_text('【示例】新同学')
         page.get_by_role('region', name='论文与成果', exact=True).get_by_role('button', name='填写', exact=True).click()
@@ -595,10 +632,9 @@ def empty_and_reduced(browser, origin, width, client):
         page.get_by_role('article', name='【示例】新论文', exact=True).get_by_role('button', name='【示例】新论文').click()
         expect(page.locator('.pb-detail h2')).to_have_text('【示例】新论文')
         page.get_by_role('button', name='← 履历').click()
-        page.get_by_role('tab', name='目标', exact=True).click()
         expect(page.locator('.pb-target')).to_contain_text('未填写目标')
-        page.get_by_role('tab', name='证明材料', exact=True).click()
-        expect(page.get_by_text('未上传', exact=True)).to_be_visible()
+        page.goto(origin + '/files')
+        expect(page.get_by_text('未上传', exact=True)).to_have_count(5)
         no_overflow(page); shot(page, 'empty-files-reduced-motion', width)
         return dict(empty_categories=10, reduced_motion_usable=True, first_save_consent=True)
 
