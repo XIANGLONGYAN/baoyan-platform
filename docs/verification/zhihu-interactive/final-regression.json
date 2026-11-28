@@ -1,0 +1,25 @@
+{
+  "real_scope": "Final-head real public/authenticated positives remain unverified. Prior 99b7 trial is user-confirmed: one scan, same bookmark persisted 3525 characters; it does not prove automatic login recognition or validate the final explicit-resume protocol. The 3410-character transient experiment is excluded.",
+  "real_public_positive": false,
+  "build": "npm --prefix frontend run build passed",
+  "real_authenticated_resume_positive": false,
+  "head": "2c344da8aca9e7c9d9f808d6504d1e47cd349b24",
+  "command": "PYTHONIOENCODING=utf-8 uv run --project backend --extra api --extra model --frozen python -u extensions/local-reader/tests/test_browser.py",
+  "production_zip_regression": "exit 0; full fixture suite passed",
+  "browser": "Playwright channel=chromium; installed chromium-1255",
+  "validation_utc": "2026-11-28T07:42:45.0846724Z",
+  "sha256": {
+    "frontend/dist/assets/local-article-reader.zip": "2b71f58d4e8d384616d0e0cdc3d723c905472a56769820cb771f9922c8ab0e7e",
+    "extensions/local-reader/bridge.js": "6c8d077781c957291b1d16cf48065201a05ae2043e15c2d0f2b1d91e6ac8e262",
+    "extensions/local-reader/worker.js": "c27e12771c16c53f8b04fc21c22945e6c863fc7efba6e5226182b37081d127b4",
+    "extensions/local-reader/tests/test_browser.py": "b0316155f2ebf948c2ec6f73a58a7523a3f4f94bd4ab21eab48382d2b8e5478e",
+    "extensions/local-reader/reader.js": "be74713bd209aaf6d895b22320c3ab8bd1ec3f3b9dee6208d00a46439d18a1e0"
+  },
+  "prior_user_confirmed_trial": {
+    "body_chars": 3525,
+    "user_confirmed_scan": true,
+    "scan_count": 1,
+    "same_bookmark_reopened": true,
+    "head": "99b7e7a05cabc637a328151d6838db4a91ac86fb"
+  }
+}

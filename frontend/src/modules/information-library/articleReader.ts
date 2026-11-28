@@ -26,7 +26,7 @@ export function useReaderStatus(id: string) {
 }
 
 export function queueArticle(entry: api.Item) {
-  if (entry.active && !entry.snapshot.text && ['wechat', 'xhs'].includes(entry.kind)) {
+  if (entry.active && !entry.snapshot.text && ['wechat', 'xhs', 'zhihu'].includes(entry.kind)) {
     window.dispatchEvent(new CustomEvent(enqueueEvent, { detail: entry.id }));
   }
 }
@@ -53,6 +53,11 @@ function exchange(userId: string, item: api.Item, signal: AbortSignal) {
     }, 6000);
     ports.port1.onmessage = ({ data }) => {
       if (data?.requestId !== requestId) return;
+      if (item.kind === 'zhihu' && data.status === 'login_required') {
+        ports.port1.postMessage({ action: 'cancel' });
+        finish({ requestId, status: 'verification_required' });
+        return;
+      }
       if (data.status === 'reading' || data.status === 'login_required') {
         clearTimeout(timer);
         timer = window.setTimeout(cancel, 10 * 60 * 1000);
@@ -78,6 +83,7 @@ export function useArticleReader(owner?: string) {
     let pending: Set<string>;
     try { pending = new Set(JSON.parse(sessionStorage.getItem(key) || '[]')); }
     catch { pending = new Set(); }
+    const restored = new Set(pending);
     const userId = owner;
     function persist() {
       try { sessionStorage.setItem(key, JSON.stringify([...pending])); } catch { /* Private browsing. */ }
@@ -93,7 +99,7 @@ export function useArticleReader(owner?: string) {
           attempted.add(id);
           try {
             const item = await api.item(id, signal);
-            if (!item.active || item.snapshot.text || !['wechat', 'xhs'].includes(item.kind)) {
+            if (!item.active || item.snapshot.text || (item.kind === 'zhihu' && restored.has(id))) {
               pending.delete(id);
               persist();
               continue;
@@ -112,6 +118,9 @@ export function useArticleReader(owner?: string) {
               window.dispatchEvent(new CustomEvent(completedEvent, { detail: updated }));
               report(id, '已从个人浏览器补齐正文。');
               pending.delete(id);
+            } else if (result.status === 'verification_required') {
+              report(id, '原平台要求验证。原链接已保存，正文待补。');
+              pending.delete(id);
             } else if (result.status === 'unpaired') {
               report(id, '公开页面未取到全文。可连接本机阅读器后自动补读。');
             } else {
@@ -128,7 +137,7 @@ export function useArticleReader(owner?: string) {
     const add = (event: Event) => {
       const id = (event as CustomEvent<string>).detail;
       if (typeof id !== 'string' || signal.aborted) return;
-      if (!pending.has(id)) attempted.delete(id);
+      if (restored.delete(id) || !pending.has(id)) attempted.delete(id);
       pending.add(id);
       persist();
       void run();
