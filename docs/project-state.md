@@ -14,6 +14,13 @@
 
 # 当前项目状态与下一步
 
+## 2026-11-28 香港导师库v8已激活，搜索恢复
+
+- 负责人确认私有交付已上传并要求优先处理。已从香港 `/var/lib/yanluai/private-handoff/mentor-v8` 核对、隔离解包并激活 `all-review-indexed-20261126-v8`，实际读取目录 `/var/lib/yanluai/xhs-app/mentor-library`。本条取代下文同日“当前搜索尚未恢复”的即时状态；历史定位记录保留。
+- 包 SHA-256、数据库哈希、SQLite integrity/foreign_key、4个附件哈希通过；当前服务代码可直接读取schema 1。库内40,974条导师档案、68,573条评价索引，另含1,294条评价来源、18,604条官网目录和1,495条招生证据。数量不等同独立人工内容质量验收。
+- 实际服务身份读取当前版本通过；正式站临时合成账号登录204，知识库状态、姓名搜索、详情、评价接口均200，未登录401。临时账号及会话已删除。未重启web/worker，公网health正常，应用revision仍为 `4815102b6bd1b09b0a07060a3a12ec9ef38bc120`；这次为数据激活，未重新发布应用。
+- [准备校验](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46116204534)、[激活及HTTPS验证](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46116348748) 均SUCCESS；详见[激活记录](reports/mentor-v8-activation-2026-11-28.md)。本次未运行真实模型推荐／解释任务或新增内容质量评测。
+
 ## 2026-11-28 生产导师库未装载定位
 
 - 香港运行版本 `4815102b6bd1b09b0a07060a3a12ec9ef38bc120`；公网 health 正常。05:27 UTC（北京时间13:27）对运行中 web/worker 分别核对：均 active，未配置 `MENTOR_LIBRARY_DIR`，实际读取 `/var/lib/yanluai/xhs-app/mentor-library`。
