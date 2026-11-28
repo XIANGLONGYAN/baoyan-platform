@@ -64,6 +64,7 @@ function Result({ job }: { job: api.Job }) {
       {compared.map(({ candidate, index }) => <article key={index}><h3>{candidate.name} · {candidate.school}</h3><p>{candidate.fit_reason}</p><p>{candidate.preparation}</p></article>)}
     </section>}
     <div className="discovery-candidates">{ranked.map(({ candidate, index, entry, datasetVersion }, rank) => <article key={index} className="discovery-candidate"><header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {rank + 1}</span></header>
+      {reportComplete && <AddIntent discoveryId={job.id} index={index} />}
       {entry && <Link to={`/mentor-library/mentors/${encodeURIComponent(entry.id)}?${new URLSearchParams({ dataset_version: datasetVersion || '' })}`}>已入库 · 查看档案和评价</Link>}
       {reportComplete && result.candidates.length > 1 && <label><input type="checkbox" checked={comparison.includes(index)}
         disabled={!comparison.includes(index) && comparison.length >= 3}
@@ -72,7 +73,7 @@ function Result({ job }: { job: api.Job }) {
       <details open={entry ? true : undefined}><summary>查看官网依据与后续准备</summary>      <h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
       {!api.active(job) && <Link className="button button--secondary" to={`/mentor-outreach?discovery=${job.id}&candidate=${index}`}>核对论文并准备联系草稿</Link>}
       {reportComplete && <Link className="button button--secondary" to={searchCandidates([index])}>查找招生与评价线索</Link>}
-      {!api.active(job) && <AddIntent key={`${job.id}-${index}`} discoveryId={job.id} index={index} />}
+
       <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
       {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}
       <details><summary>本次参考了哪些本人资料</summary><ul>{candidate.profile_fact_ids.map(id => { const fact = result.profile_facts.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong>：{fact.text}</li> : null; })}</ul></details>

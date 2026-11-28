@@ -4,12 +4,13 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { getIntake } from '../profile-intake/api';
 import * as api from './api';
 import './library.css';
+import FavoriteButton from './FavoriteButton';
 
 const statusText: Record<string, string> = { queued: '等待解释', running: '正在分析', succeeded: '已完成', partial: '基础推荐已保存，解释未完成', interrupted: '任务已中断', cancelled: '已取消', failed: '未完成' };
 
 function CandidateCard({ candidate, version, checked, toggle }: { candidate: api.Candidate; version: string; checked: boolean; toggle: () => void }) {
   return <article className="ml-card"><h3><Link to={`/mentor-library/mentors/${encodeURIComponent(candidate.mentor.id)}?${new URLSearchParams({ dataset_version: version })}`}>{candidate.mentor.name}</Link></h3>
-    <p>{candidate.mentor.institution} · {candidate.mentor.department}</p><p>{candidate.mentor.directions}</p>
+    <FavoriteButton id={candidate.mentor.id} version={version} name={candidate.mentor.name} /><p>{candidate.mentor.institution} · {candidate.mentor.department}</p><p>{candidate.mentor.directions}</p>
     <p>研究线索命中：{candidate.matched_terms.join('、')}</p><p>条件：{candidate.condition_status === 'unknown' ? '尚有条件待核实' : '本次可核对条件未发现冲突'}</p>
     {candidate.warnings.map(w => <p className="ml-muted" key={w}>{w}</p>)}
     {candidate.explanation && <p style={{ whiteSpace: 'pre-wrap' }}>{candidate.explanation}</p>}

@@ -9,7 +9,6 @@ import * as notices from '../notices/api';
 import FollowPanel from '../information-search/FollowPanel';
 import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
-import QQConnections from './QQConnections';
 import type { components as SearchComponents } from '../information-search/api.generated';
 import './library.css';
 
@@ -87,7 +86,6 @@ export default function MessagesPage() {
         method: 'PUT',
         body: JSON.stringify({
           source,
-          pause_new: source.startsWith('qq:'),
           keywords: keywords
             .split(/[,，\n]/)
             .map((w) => w.trim())
@@ -103,17 +101,6 @@ export default function MessagesPage() {
         { method: 'DELETE' },
       ),
     onSuccess: changed,
-  });
-  const monitoring = useMutation({
-    mutationFn: (enabled: boolean) =>
-      request<Sources>('/information-messages/qq-monitoring', {
-        method: 'PUT',
-        body: JSON.stringify({ source, enabled }),
-      }),
-    onSuccess: (updated) => {
-      cache.setQueryData([...key, 'sources'], updated);
-      changed();
-    },
   });
   const imported = useMutation({
     mutationFn: (kind: 'text' | 'article') =>
@@ -169,7 +156,7 @@ export default function MessagesPage() {
         : row.created.replace(' ', 'T') + 'Z',
       read: !!row.read_at,
       path: '',
-      label: row.source === 'wechat' ? '微信转入' : 'QQ 获准群消息',
+      label: '微信转入',
     })),
     ...(following.data?.items || []).map((row) => ({
       kind: 'following' as const,
@@ -216,7 +203,7 @@ export default function MessagesPage() {
       <header className="information-header">
         <div>
           <h1>关注与消息</h1>
-          <p>汇总本人院校与知乎关注、平台通知、转入微信内容和获准 QQ 群消息。</p>
+          <p>汇总本人院校与知乎关注、平台通知、转入微信内容。</p>
         </div>
         <div className="information-actions">
           <Link to="/research/library">收藏与笔记</Link>
@@ -238,11 +225,10 @@ export default function MessagesPage() {
       )}
       <WechatSearch />
       <section id="source-follows"><FollowPanel discovery="" candidates={[]} initialOpen={window.location.hash === "#source-follows"}/></section>
-      <QQConnections />
       <details className="information-import">
-        <summary>微信转入与QQ订阅设置</summary>
+        <summary>微信转入与订阅设置</summary>
         <p>
-          微信支持提交公众号文章或转入文本。QQ 接收获准群中 @ 机器人的消息，群内普通消息需要管理员另行启用。所有关键词均命中时，消息才进入个人收件箱。
+          微信支持提交公众号文章或转入文本。所有关键词均命中时，消息才进入个人收件箱。
         </p>
         {sources.isPending && <p role="status">正在读取可用来源…</p>}
         {sources.data && (
@@ -283,17 +269,7 @@ export default function MessagesPage() {
               >
                 保存订阅
               </button>
-              {source.startsWith('qq:') && <label className="qq-monitoring-toggle">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={selectedSubscription?.enabled === true}
-                  disabled={!selectedSubscription || monitoring.isPending || subscribe.isPending}
-                  onChange={(event) => monitoring.mutate(event.target.checked)}
-                />
-                监控此 QQ 群
-              </label>}
-              {!source.startsWith('qq:') && <button
+              <button
                 type="button"
                 className="button button--secondary"
                 disabled={
@@ -303,23 +279,11 @@ export default function MessagesPage() {
                 onClick={() => remove.mutate()}
               >
                 停止此来源提醒
-              </button>}
+              </button>
             </form>
             {subscribe.isSuccess && <p role="status">订阅已保存。</p>}
-            {source.startsWith('qq:') && !selectedSubscription && <p>先保存关键词，再开启群监控。</p>}
-            {monitoring.isError && <p role="alert">群监控设置未能保存，请重试。</p>}
             {remove.isSuccess && (
               <p role="status">已停止未来匹配提醒，已有记录保留。</p>
-            )}
-            {!sources.data.qq_callback_configured && (
-              <p className="information-muted">
-                QQ回调配置未齐。需要管理员配置测试应用、获准群和HTTPS回调；本页不会自动申请或加入群。
-              </p>
-            )}
-            {sources.data.available.length === 1 && (
-              <p className="information-muted">
-                当前账号尚无获准QQ来源；群授权需绑定本工作台账号。
-              </p>
             )}
             <div className="information-import-forms">
               <form
@@ -427,7 +391,7 @@ export default function MessagesPage() {
             <option value="all">全部类型</option>
             <option value="following">院校关注</option>
             <option value="platform">平台通知</option>
-            <option value="message">微信与QQ</option>
+            <option value="message">微信转入</option>
             <option value="zhihu">知乎关注</option>
           </select>
         </label>
@@ -454,7 +418,7 @@ export default function MessagesPage() {
         </button>
       </div>
       <p className="information-muted">
-        院校更新最近50条，平台通知和知乎关注分别显示最近20条，微信QQ按20条分页。更多公告及平台通知可到官方公告页查看。
+        院校更新最近50条，平台通知和知乎关注分别显示最近20条，微信按20条分页。更多公告及平台通知可到官方公告页查看。
       </p>
       {(alerts.isPending || following.isPending || platform.isPending || zhihu.isPending) && (
         <p role="status">正在读取消息…</p>
@@ -516,14 +480,14 @@ export default function MessagesPage() {
               disabled={offset === 0}
               onClick={() => setOffset(Math.max(0, offset - 20))}
             >
-              上一页微信QQ
+              上一页微信
             </button>
-            <span>微信QQ第{Math.floor(offset / 20) + 1}页</span>
+            <span>微信第{Math.floor(offset / 20) + 1}页</span>
             <button
               disabled={offset + 20 >= (alerts.data?.total || 0)}
               onClick={() => setOffset(offset + 20)}
             >
-              下一页微信QQ
+              下一页微信
             </button>
           </div>
         )}

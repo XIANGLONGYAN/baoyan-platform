@@ -114,7 +114,7 @@ def verify(browser, width, origin, primary, other, gate, store):
             return page.get_by_role("button", name=label, exact=True).first
 
         search("夏令营", "wechat")
-        expect(page.get_by_text("跟踪来源待核", exact=True).first).to_be_visible()
+        expect(page.get_by_text("跟踪来源待核", exact=True)).to_have_count(0)
         button("关注该来源").click()
         expect(button("确认关注该来源")).to_be_visible()
         button("跳过").click()

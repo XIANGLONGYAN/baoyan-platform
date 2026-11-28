@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings, SYSTEM_PROMPT
+from baoyan.modules.xiaohongshu.note_url import note_page_url
 from baoyan.modules.xiaohongshu.research.engine import run_research
 from baoyan.modules.xiaohongshu.schemas import ResearchRequest
 from baoyan.modules.xiaohongshu.research.skill import load_research_skill
@@ -46,11 +47,13 @@ class FakeModel:
 
 
 class FakeConnector:
-    def __init__(self, searches=None, failures=(), login="logged_in"):
+    def __init__(self, searches=None, failures=(), login="logged_in", open_token=None, detail_token=None):
         self.searches = searches or {"新闻传播": ["note-a", "note-b"]}
         self.failures = set(failures)
         self.calls = []
         self.login = login
+        self.open_token = open_token
+        self.detail_token = detail_token
         self.entered = False
         self.closed = False
 
@@ -68,18 +71,23 @@ class FakeConnector:
         if name == "xhs_search":
             return {"ok": True, "data": {"notes": [{
                 "note_id": note_id, "note_ref": "ref-" + note_id,
-                "title": "标题" + note_id, "source_url": "https://untrusted.example/ignored",
+                "title": "标题" + note_id,
+                "source_url": note_page_url(note_id, self.open_token) if self.open_token else "https://untrusted.example/ignored",
             } for note_id in self.searches.get(arguments["keyword"], [])]}}
         assert name == "xhs_read_note"
         note_id = arguments["note_ref"].removeprefix("ref-")
         if note_id in self.failures:
             return {"ok": False, "error": {"code": "UPSTREAM_FAILURE", "message": "secret=do-not-echo"}}
-        return {"ok": True, "data": {
+        detail = {
             "note_id": note_id, "title": "详情" + note_id,
             "text": "这是作者记录的 2025 年专业面试经历。", "upstream_time": 1750000000000,
             "image_urls": ["https://images.example/a.png?format=webp&xsec_token=do-not-save"],
             "images_read": True,
-        }}
+        }
+        refreshed = self.detail_token or self.open_token
+        if refreshed:
+            detail["source_url"] = note_page_url(note_id, refreshed)
+        return {"ok": True, "data": detail}
 
 
 def request(**kwargs):
@@ -292,6 +300,26 @@ def test_research_runs_real_loop_with_bundled_skill_and_checked_citations():
     assert outcome.result.counts.model_rounds == 3
     assert outcome.result.counts.tool_calls == len(connector.calls) == 3
     assert json.loads(model.requests[2]["messages"][-1]["content"])["data"]["detail_read"] is True
+
+
+def test_research_citation_uses_the_openable_note_link():
+    token = "CITETOKENCITETOKENCITETOKENCITETOKEN="
+    outcome, _ = execute(
+        ResearchRequest(question="整理新闻传播面经"),
+        FakeConnector(open_token=token),
+        model=research_model(),
+    )
+    assert outcome.status == "succeeded"
+    assert outcome.result.answer == "准备专业面试。[来源：note-a](" + note_page_url("note-a", token) + ")"
+    assert "do-not-save" not in outcome.result.model_dump_json()
+
+
+def test_detail_refreshes_the_stored_note_link():
+    search_token = "SEARCHTOKENSEARCHTOKENSEARCHTOKENSEARCH="
+    detail_token = "DETAILTOKENDETAILTOKENDETAILTOKENDETAIL="
+    outcome, _ = execute(request(), FakeConnector(open_token=search_token, detail_token=detail_token))
+    assert outcome.result.sources[0].source_url == note_page_url("note-a", detail_token)
+    assert search_token not in outcome.result.sources[0].source_url
 
 
 @pytest.mark.parametrize("answer", [
@@ -572,3 +600,33 @@ def test_login_check_timeout_still_allows_one_bounded_successful_search():
     outcome,connector=execute(request(),SlowStatus())
     assert outcome.result.counts.notes_read==2 and outcome.error is None
     assert any(name=='xhs_search' for name,_ in connector.calls)
+
+
+@pytest.mark.parametrize("mode", ["collect", "research"])
+def test_model_sees_bare_urls_in_prompt_and_tool_results(mode):
+    signed = note_page_url("note-a", "fixture_access_token", "pc_feed")
+
+    class LinkedText(FakeConnector):
+        async def call_tool(self, name, arguments):
+            result = await super().call_tool(name, arguments)
+            if name == "xhs_search":
+                result["data"]["notes"][0]["title"] += " " + signed
+            elif name == "xhs_read_note":
+                result["data"]["text"] += " fixture_access_token " + signed
+            return result
+
+    if mode == "collect":
+        req = request(summarize=True)
+        model = FakeModel([response("摘要 " + note_page_url("note-a", None) + " [source:note-a]")])
+    else:
+        req = ResearchRequest(question="研究 " + signed)
+        model = research_model()
+    outcome, _ = execute(req, LinkedText(open_token="fixture_access_token"), model=model)
+    assert outcome.status == "succeeded"
+    payload = json.dumps(model.requests)
+    assert "xsec_token" not in payload
+    assert "fixture_access_token" not in payload
+    assert note_page_url("note-a", None) in payload
+    assert note_page_url("note-a", "fixture_access_token") in outcome.result.answer
+    if mode == "collect":
+        assert outcome.result.answer.count(note_page_url("note-a", "fixture_access_token")) == 2

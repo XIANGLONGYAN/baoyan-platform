@@ -1,12 +1,11 @@
 """Personal folders and explicitly saved public links."""
 
 import asyncio
-import json
 import re
 from concurrent.futures import Future
 from threading import Lock
 from hashlib import sha256
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, urlsplit
 from uuid import UUID, uuid4
 
 from fastapi import Depends, HTTPException, Query, Request
@@ -140,72 +139,9 @@ def with_xhs_read(snapshot, article):
     })
 
 
-ANSWER_PATH = re.compile(r"/question/([0-9]+)/answer/([0-9]+)/?")
-
-
-def zhihu_answer_ids(url):
-    parsed = urlsplit(url)
-    match = ANSWER_PATH.fullmatch(parsed.path)
-    if parsed.netloc in {"www.zhihu.com", "zhihu.com"} and match:
-        return match.groups()
-    return None
-
-
-def zhihu_body(soup, requested, final):
-    wanted = zhihu_answer_ids(requested)
-    source, target = urlsplit(requested), urlsplit(final)
-    for marker in soup.select('head link[rel="canonical"], head meta[property="og:url"]'):
-        href = marker.get("content") or marker.get("href")
-        if not href:
-            continue
-        advertised = urlsplit(urljoin(final, href))
-        if advertised.scheme != "https":
-            return None
-        path = advertised.path.rstrip("/")
-        if wanted:
-            if advertised.netloc not in {"www.zhihu.com", "zhihu.com"} or path not in {
-                source.path.rstrip("/"), f"/question/{wanted[0]}",
-            }:
-                return None
-        elif advertised.netloc != source.netloc or path != source.path.rstrip("/"):
-            return None
-    if not wanted:
-        # Column articles have their own body. A question page alone identifies no answer.
-        if (source.netloc == target.netloc == "zhuanlan.zhihu.com"
-                and re.fullmatch(r"/p/[0-9]+/?", source.path)
-                and source.path.rstrip("/") == target.path.rstrip("/")):
-            return soup.select_one(".Post-RichText")
-        return None
-    if zhihu_answer_ids(final) != wanted:
-        return None
-    for card in soup.select('.AnswerItem, [itemtype$="/Answer"]'):
-        ids = set()
-        if answer_id := card.get("data-answer-id"):
-            ids.add(answer_id)
-        try:
-            details = json.loads(card.get("data-zop", "{}"))
-            if isinstance(details, dict) and details.get("itemId"):
-                ids.add(str(details["itemId"]))
-        except (TypeError, ValueError):
-            pass
-        for marker in card.select('meta[itemprop="url"], link[itemprop="url"]'):
-            parent = marker.find_parent(
-                lambda tag: "AnswerItem" in tag.get("class", ()) or tag.get("itemtype", "").endswith("/Answer")
-            )
-            if parent is not card:
-                continue
-            url = marker.get("content") or marker.get("href")
-            if url:
-                ids.add(wanted[1] if zhihu_answer_ids(urljoin(final, url)) == wanted else None)
-        if ids == {wanted[1]}:
-            for nested in card.select('.AnswerItem, [itemtype$="/Answer"]'):
-                nested.decompose()
-            return card.select_one(".RichContent-inner .RichText") or card.select_one(".RichContent-inner")
-    return None
-
-
 def read_public_link(snapshot):
-    from baoyan.modules.official_notices.reader import direct_read, download
+    import asyncio
+    from baoyan.modules.official_notices.reader import direct_read
     from baoyan.web_sources import WebError
     from .public_article_body import download_public_article, parse_public_article
 
@@ -213,20 +149,7 @@ def read_public_link(snapshot):
         if snapshot.kind == "official":
             page = direct_read(snapshot.url, DEFAULT_DOMAINS, attachments=False)
             return with_public_body(snapshot, page["title"], page["text"], upstream_truncated=page["text_truncated"])
-        if snapshot.kind == "zhihu":
-            final_url, mime, content = download(snapshot.url, PLATFORMS["zhihu"])
-            if "html" not in mime:
-                return snapshot
-            from bs4 import BeautifulSoup
-
-            soup = BeautifulSoup(content, "html.parser")
-            body = zhihu_body(soup, snapshot.url, final_url)
-            if body is None:
-                return snapshot
-            heading = soup.select_one("h1")
-            return with_public_body(snapshot, heading.get_text(" ", strip=True) if heading else "",
-                                    body.get_text(" ", strip=True))
-        if snapshot.kind != "wechat":
+        if snapshot.kind not in {"wechat", "zhihu"}:
             return snapshot
         domains = PLATFORMS[snapshot.kind]
         document = download_public_article(snapshot.kind, snapshot.url)
@@ -248,7 +171,15 @@ def same_browser_article(snapshot, reported_url):
     if snapshot.kind != reported.kind:
         return False
     original = link_data(LinkInput(url=snapshot.url))
-    return original.key.startswith(snapshot.kind + ":") and original.key == reported.key
+    if snapshot.kind in {"xhs", "wechat"}:
+        return original.key.startswith(snapshot.kind + ":") and original.key == reported.key
+    wanted, actual = urlsplit(original.url), urlsplit(reported.url)
+    path = wanted.path.rstrip("/")
+    if wanted.hostname == "zhuanlan.zhihu.com":
+        return actual.hostname == wanted.hostname and bool(re.fullmatch(r"/p/\d+", path)) and path == actual.path.rstrip("/")
+    hosts = {"zhihu.com", "www.zhihu.com"}
+    return (wanted.hostname in hosts and actual.hostname in hosts and
+            bool(re.fullmatch(r"/question/\d+(?:/answer/\d+)?", path)) and path == actual.path.rstrip("/"))
 
 
 def check_folder(db, owner, folder):
@@ -262,7 +193,7 @@ def check_folder(db, owner, folder):
 
 
 def check_message(message_path, owner, identifier):
-    from baoyan.modules.message_sources.inbox import allowed, database
+    from baoyan.modules.message_sources.inbox import database
 
     if not message_path or not 0 < identifier < 2**63:
         raise HTTPException(404, detail={"code": "MESSAGE_NOT_FOUND"})
@@ -271,7 +202,7 @@ def check_message(message_path, owner, identifier):
         row = db.execute(
             "SELECT source FROM alerts WHERE owner=? AND id=?", (owner, identifier)
         ).fetchone()
-        if not row or row["source"] not in allowed(owner, db=db):
+        if not row or row["source"] != "wechat":
             raise HTTPException(404, detail={"code": "MESSAGE_NOT_FOUND"})
 
 
@@ -435,7 +366,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
             data = snapshot.model_dump(exclude={"sha256"})
             if payload.browser_source is not None:
                 # A browser import is private evidence. Keep it distinct from a server-verified public page.
-                if not row["active"] or snapshot.kind not in {"wechat", "xhs"}:
+                if not row["active"] or snapshot.kind not in {"wechat", "zhihu", "xhs"}:
                     raise HTTPException(409, detail={"code": "LIBRARY_REVISION_CONFLICT"})
                 if not same_browser_article(snapshot, payload.browser_source):
                     raise HTTPException(409, detail={"code": "LIBRARY_SOURCE_MISMATCH"})

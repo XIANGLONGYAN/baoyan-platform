@@ -10,7 +10,50 @@ class Input(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
 
 
+class PersonalInfo(Input):
+    mentor_role: Literal['', '大导', '小导'] = ''
+    related_senior_names: list[str] = Field(default_factory=list, max_length=30)
+    related_junior_names: list[str] = Field(default_factory=list, max_length=30)
+
+    @field_validator('related_senior_names', 'related_junior_names')
+    @classmethod
+    def mentor_names(cls, values):
+        values = [v.strip() for v in values]
+        if any(not v or len(v) > 100 for v in values) or len(set(values)) != len(values):
+            raise ValueError('关联导师姓名须为1至100字，且不可重复')
+        return values
+    name: str = Field(default='', max_length=150)
+    school: str = Field(default='', max_length=500)
+    department: str = Field(default='', max_length=500)
+    title: str = Field(default='', max_length=200)
+    email: str = Field(default='', max_length=500)
+    phone: str = Field(default='', max_length=500)
+    homepage: str = Field(default='', max_length=2000)
+    research: str = Field(default='', max_length=10000)
+    match_explanation: str = Field(default='', max_length=10000)
+    contact_status: str = Field(default='', max_length=500)
+    custom_fields: dict[str, str] = Field(default_factory=dict, max_length=30)
+
+    @field_validator('homepage')
+    @classmethod
+    def homepage_link(cls, value):
+        from urllib.parse import urlsplit
+        if value:
+            parsed = urlsplit(value)
+            if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError('请填写有效的http或https主页链接')
+        return value
+
+    @field_validator('custom_fields')
+    @classmethod
+    def bounded_fields(cls, values):
+        if any(not k.strip() or len(k) > 100 or len(v) > 4000 for k, v in values.items()):
+            raise ValueError('自定义信息名称1至100字，内容最多4000字')
+        return values
+
+
 class Preferences(Input):
+    personal_info: PersonalInfo = Field(default_factory=PersonalInfo)
     note: str = Field(default='', max_length=4000)
     tags: list[str] = Field(default_factory=list, max_length=12)
     priority: int = Field(default=0, ge=0, le=5, strict=True)
@@ -51,10 +94,16 @@ class Create(Input):
     discovery_id: UUID | None = None
     candidate_index: int | None = Field(default=None, ge=0, le=5)
     manual: ManualTarget | None = None
+    library_id: str | None = Field(default=None, min_length=1, max_length=200)
+    dataset_version: str | None = Field(default=None, min_length=1, max_length=200)
     preferences: Preferences = Field(default_factory=Preferences)
 
     @model_validator(mode='after')
     def target(self):
+        if self.library_id is not None or self.dataset_version is not None:
+            if not self.library_id or not self.dataset_version or self.discovery_id is not None or self.candidate_index is not None or self.manual is not None:
+                raise ValueError('收藏导师须指定导师编号和数据版本')
+            return self
         discovered = self.discovery_id is not None and self.candidate_index is not None
         if (self.discovery_id is None) != (self.candidate_index is None) or discovered == (self.manual is not None):
             raise ValueError('请选择一个查找候选或手工目标')
@@ -67,12 +116,20 @@ class Edit(Input):
     preferences: Preferences
 
 
+class Reorder(Input):
+    request_id: UUID
+    ids: list[UUID] = Field(min_length=1, max_length=1000)
+    revisions: dict[str, int] = Field(min_length=1, max_length=1000)
+
+
 class Intent(Input):
     id: UUID
     revision: int
     created_at: str
     updated_at: str
-    origin: Literal['discovery', 'manual']
+    origin: Literal['discovery', 'manual', 'library']
+    library_id: str | None = None
+    dataset_version: str | None = None
     discovery_id: UUID | None = None
     candidate_index: int | None = None
     profile_revision: int | None = None

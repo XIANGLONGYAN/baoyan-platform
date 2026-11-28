@@ -37,6 +37,9 @@ class IntentStore:
                 CREATE TABLE IF NOT EXISTS mentor_intent_versions(
                     id TEXT NOT NULL,owner TEXT NOT NULL,revision INTEGER NOT NULL,
                     body TEXT NOT NULL,PRIMARY KEY(owner,id,revision));
+                CREATE TABLE IF NOT EXISTS mentor_intent_reorders(
+                    owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,
+                    result TEXT NOT NULL,PRIMARY KEY(owner,request_id));
                 CREATE TABLE IF NOT EXISTS mentor_intent_requests(
                     owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,
                     id TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(owner,request_id));
@@ -69,6 +72,8 @@ class IntentStore:
         return hashlib.sha256(dump([operation, str(identifier), payload.model_dump(mode='json')]).encode()).hexdigest()
 
     def _replay(self, db, owner, request_id, fingerprint):
+        if db.execute('SELECT 1 FROM mentor_intent_reorders WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone():
+            raise Conflict('INTENT_REQUEST_CONFLICT')
         receipt = db.execute('SELECT * FROM mentor_intent_requests WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
         if not receipt:
             return None
@@ -89,7 +94,7 @@ class IntentStore:
 
     def create(self, owner, payload, snapshot):
         fingerprint = self.fingerprint('create', payload)
-        source_key = f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}"
+        source_key = f"library:{payload.library_id}" if payload.library_id else (f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}")
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             old = self._replay(db, owner, payload.request_id, fingerprint)
@@ -99,11 +104,18 @@ class IntentStore:
             if existing:
                 # Joining the same candidate never resets notes, restores archives or replaces evidence.
                 row = json.loads(existing[0])
+                if payload.library_id and row['preferences']['archived']:
+                    row['preferences']['archived'] = False
+                    row.update(revision=row['revision'] + 1, updated_at=now())
+                    db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?', (dump(row), owner, row['id']))
+                    self._version(db, owner, row)
             else:
                 count = db.execute('SELECT count(*) FROM mentor_intents WHERE owner=?', (owner,)).fetchone()[0]
                 if count >= 1000:
                     raise Conflict('INTENT_LIMIT_REACHED')
                 row = dict(snapshot, id=str(uuid4()), revision=1, created_at=now(), updated_at=now(), preferences=payload.preferences.model_dump(mode='json'))
+                if snapshot.get('origin') == 'discovery':
+                    row['preferences']['personal_info']['match_explanation'] = snapshot['target']['fit_reason']
                 db.execute('INSERT INTO mentor_intents VALUES(?,?,?,?)', (row['id'], owner, source_key, dump(row)))
                 self._version(db, owner, row)
             self._receipt(db, owner, payload, fingerprint, row)
@@ -127,6 +139,34 @@ class IntentStore:
             self._version(db, owner, row)
             self._receipt(db, owner, payload, fingerprint, row)
             return row
+
+    def reorder(self, owner, payload):
+        fingerprint = self.fingerprint('reorder', payload)
+        ids = [str(i) for i in payload.ids]
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            receipt = db.execute('SELECT fingerprint,result FROM mentor_intent_reorders WHERE owner=? AND request_id=?', (owner, str(payload.request_id))).fetchone()
+            if receipt:
+                if receipt['fingerprint'] != fingerprint:
+                    raise Conflict('INTENT_REQUEST_CONFLICT')
+                return json.loads(receipt['result'])
+            if db.execute('SELECT 1 FROM mentor_intent_requests WHERE owner=? AND request_id=?', (owner, str(payload.request_id))).fetchone():
+                raise Conflict('INTENT_REQUEST_CONFLICT')
+            rows = {r['id']: json.loads(r['body']) for r in db.execute('SELECT id,body FROM mentor_intents WHERE owner=?', (owner,))}
+            active = {i for i, r in rows.items() if not r['preferences']['archived']}
+            if len(set(ids)) != len(ids) or set(ids) != active or set(payload.revisions) != active:
+                raise Conflict('INTENT_ORDER_CONFLICT')
+            if any(rows[i]['revision'] != payload.revisions[i] for i in ids):
+                raise Conflict('INTENT_REVISION_CONFLICT')
+            for position, identifier in enumerate(ids):
+                row = rows[identifier]
+                row['preferences']['position'] = position
+                row.update(revision=row['revision'] + 1, updated_at=now())
+                db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?', (dump(row), owner, identifier))
+                self._version(db, owner, row)
+            result = [rows[i] for i in ids]
+            db.execute('INSERT INTO mentor_intent_reorders VALUES(?,?,?,?)', (owner, str(payload.request_id), fingerprint, dump(result)))
+            return result
 
     @staticmethod
     def public(row):
