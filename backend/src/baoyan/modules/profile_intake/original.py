@@ -116,7 +116,7 @@ def confirmed_student(raw: dict, *, allow_incomplete: bool = False) -> StudentPr
         section_model = type(getattr(model, key))
         section = value[key]
         defaults = getattr(model, key).model_dump()
-        while True:
+        for _attempt in range(200):
             if key == "background":
                 # Cross-field validators report a section-level error; clear only the related pair.
                 for name in ("entry_year", "rank", "cohort", "grade_value"):
@@ -154,6 +154,9 @@ def confirmed_student(raw: dict, *, allow_incomplete: bool = False) -> StudentPr
                     target[leaf] = deepcopy(defaults[leaf])
                 else:
                     target.pop(leaf, None)
+        else:
+            # An error the cleanup cannot remove must not loop forever; drop only this section.
+            result[key] = section_model()
     return StudentProfile(**result)
 
 

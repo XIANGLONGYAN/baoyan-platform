@@ -100,6 +100,8 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
     } catch (value) { if (alive.current) setError(ppt.message(value)); } finally { if (alive.current) setBusy(false); }
   };
   const formats = draft.plan ? [['download', '下载']] : draft.form ? [[draft.form.format, '下载']] : draft.ppt_content ? [['pptx', '导出 PPTX'], ['pdf', '导出 PDF']] : [['pdf', '导出 PDF'], ['docx', '导出 Word']];
+  // Undo is a stack: only the newest applied change can be reverted, so an older undo never discards later edits silently.
+  const undoable = [...messages].reverse().find(m => m.applied && !m.undone)?.id;
   const canReview = !!draft.content || (!draft.form && !draft.plan && !draft.ppt_content);
   return <div className="materials-page material-workspace">
     <Link className="back-link" to="/materials">← 材料制作</Link>
@@ -110,7 +112,7 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
       <section aria-label="材料修改" className="material-edit-side">
         <div className="segmented" role="group" aria-label="编辑方式"><button type="button" aria-pressed={tab === 'chat'} onClick={() => setTab('chat')}>对话</button><button type="button" aria-pressed={tab === 'manual'} onClick={() => setTab('manual')}>手动修改</button></div>
         <div hidden={tab !== 'chat'}>
-          <div className="material-chat" aria-label="对话记录" aria-live="polite">{messages.map(m => <article key={m.id} className={`material-chat-${m.role}`}><p>{m.text}</p>{!!m.dropped?.length && <ul aria-label="未应用的修改">{m.dropped.map((v, i) => <li key={i}>{v}</li>)}</ul>}{m.role === 'assistant' && m.before && <div className="material-actions">{m.proposal && <button className="text-button" type="button" disabled={busy || save.conflict} onClick={() => apply(m)}>应用</button>}<button className="text-button" type="button" disabled={busy || save.conflict || m.undone} onClick={() => undo(m)}>{m.undone ? '已撤销' : '撤销'}</button></div>}</article>)}</div>
+          <div className="material-chat" aria-label="对话记录" aria-live="polite">{messages.map(m => <article key={m.id} className={`material-chat-${m.role}`}><p>{m.text}</p>{!!m.dropped?.length && <ul aria-label="未应用的修改">{m.dropped.map((v, i) => <li key={i}>{v}</li>)}</ul>}{m.role === 'assistant' && (m.proposal || m.applied) && <div className="material-actions">{m.proposal && <button className="text-button" type="button" disabled={busy || save.conflict} onClick={() => apply(m)}>应用</button>}{m.applied && <button className="text-button" type="button" disabled={busy || save.conflict || m.undone || m.id !== undoable} onClick={() => undo(m)}>{m.undone ? '已撤销' : '撤销'}</button>}</div>}</article>)}</div>
           <form className="material-chat-form" onSubmit={e => { e.preventDefault(); void ai(); }}><fieldset disabled={busy || save.conflict}>
             {draft.form && <label>要修改的格子<select aria-label="要修改的格子" value={field} onChange={e => setField(e.target.value)}><option value="">请选择</option>{draft.form.fields.filter(f => f.kind === 'long' && !f.manual && !f.profile_field).map(f => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>}
             <label>告诉 AI 怎么改<textarea rows={4} maxLength={1000} placeholder={draft.plan ? '例如：简历放在最前面' : draft.ppt_content ? '例如：精简当前页的要点' : '例如：缩短开头，突出我负责的工作'} value={ask} onChange={e => setAsk(e.target.value)} /></label>
