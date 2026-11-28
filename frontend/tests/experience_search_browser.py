@@ -1,5 +1,5 @@
 """Built UI against real round routes/SQLite; provider results are fixed samples."""
-import json
+import json,hashlib
 from pathlib import Path
 from urllib.parse import urlsplit
 from fastapi import FastAPI, APIRouter, HTTPException
@@ -25,7 +25,7 @@ async def execute(payload,owner,**kwargs):
     source_calls.append(payload.query)
     routed_calls.append(p)
     challenge='验证' in payload.query
-    return SearchResponse(blocks=[SearchBlock(status='evidence',blocked_sources=[],points=[],sources=[Source(platform=p,title=p+' 面试 '+payload.query+str(i),url='https://example.org/'+p+'/'+payload.query+str(i),read_status='verification_required' if challenge else 'readable') for i in range(6 if challenge else 1)])])
+    return SearchResponse(blocks=[SearchBlock(status='evidence',blocked_sources=[],points=[],sources=[Source(platform=p,title=p+' 面试 '+payload.query+str(i),url=('https://www.xiaohongshu.com/explore/'+hashlib.md5((payload.query+str(i)).encode()).hexdigest()[:24]+'?xsec_token=synthetic-reference&xsec_source=pc_search' if p=='xiaohongshu' else 'https://example.org/'+p+'/'+payload.query+str(i)),read_status='verification_required' if challenge else 'readable') for i in range(6 if challenge else 1)])])
 async def no_clarification(question, model): return None
 institution_check.clarify_institution_expression=no_clarification
 async def institution(question, model):
@@ -36,7 +36,7 @@ app=FastAPI(); router=APIRouter(prefix='/web-api/information-search')
 preference_path=PROOF/'preferences.sqlite'
 def read_preferences(owner):
     with database(preference_path) as db: return preferences_for(db,owner).model_dump()
-router.include_router(create_experience_router(preference_path,lambda:owner[0],PROOF/'message.sqlite',None,None,None))
+router.include_router(create_experience_router(preference_path,lambda:owner[0],None,None,None))
 sessions.install(router,PROOF/'rounds.sqlite',lambda:owner[0],execute,preference_reader=read_preferences);app.include_router(router)
 with TestClient(app) as client, sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=__import__('os').environ.get('BAOYAN_CHROMIUM_EXECUTABLE'))
@@ -46,8 +46,13 @@ with TestClient(app) as client, sync_playwright() as pw:
         hold_preparation=False
         hold_round=False
         pending_round=[]
+        hold_library=False
+        pending_assets=[]
         def serve(route):
             path=urlsplit(route.request.url).path
+            if hold_library and path.startswith('/assets/LibraryPage-'):
+                pending_assets.append(route)
+                return
             if hold_round and path.endswith('/experience-round'):
                 pending_round.append(route)
                 return
@@ -68,7 +73,7 @@ with TestClient(app) as client, sync_playwright() as pw:
                 return route.fulfill(path=file)
             route.fulfill(json=data)
         page.route('**/*',serve)
-        page.goto('http://127.0.0.1:5173/research')
+        page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
         history = page.locator('.xhs-history')
         expect(history.locator('summary')).to_have_text('调研记录')
         assert history.evaluate('(element) => !element.open')
@@ -85,6 +90,14 @@ with TestClient(app) as client, sync_playwright() as pw:
         expect(page.get_by_label('调研模型')).to_be_enabled()
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
+        xhs_card=page.locator('.wechat-result').filter(has=page.get_by_text('小红书',exact=True)).first
+        xhs_card.locator('h4 button').click()
+        dialog=page.get_by_role('dialog')
+        external=dialog.get_by_role('link',name='打开小红书原文')
+        href=external.get_attribute('href')
+        assert 'xsec_token=synthetic-reference' in href and 'xsec_source=pc_search' in href
+        page.keyboard.press('Escape')
+
         from urllib.parse import parse_qs
         original_session=parse_qs(urlsplit(page.url).query)['session'][0]
         assert set(parse_qs(urlsplit(page.url).query)) == {'session'}
@@ -158,27 +171,38 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('alert')).to_be_visible()
         assert routed_calls[before:] == ['zhihu']
-        page.goto('http://127.0.0.1:5173/research')
+        page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
         hold_round=True
         page.get_by_label('你想了解什么？').fill('迟到响应隔离')
         page.get_by_role('button',name='开始搜索',exact=True).click()
         page.wait_for_timeout(500)
         assert pending_round
+        hold_library=True
         page.locator('a[href="/research/library"]').first.click()
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
+        for _ in range(100):
+            if pending_assets: break
+            page.wait_for_timeout(50)
+        assert pending_assets, 'The destination module must still be waiting when the old round finishes'
         hold_round=False
         route=pending_round.pop()
         response=client.post('/web-api/information-search/experience-round',json=route.request.post_data_json)
         route.fulfill(status=response.status_code,json=response.json())
         page.wait_for_timeout(500)
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
+        hold_library=False
+        for asset in pending_assets:
+            asset.fulfill(path=ROOT/'frontend'/'dist'/urlsplit(asset.request.url).path.lstrip('/'))
+        pending_assets.clear()
         page.goto('http://127.0.0.1:5173/research?q=厦门大学面试&session='+original_session+'&model=deepseek-flash')
-        page.wait_for_timeout(300)
+        expect(page.get_by_label('你想了解什么？')).to_have_value('厦门大学面试')
         hold_round=True
         page.get_by_label('你想了解什么？').fill('同页迟到响应')
         page.get_by_role('button',name='开始搜索',exact=True).click()
         page.wait_for_timeout(500)
         assert pending_round
+        assert pending_round[0].request.post_data_json['query']=='同页迟到响应'
+        expect(page).to_have_url('http://127.0.0.1:5173/research?session='+pending_round[0].request.post_data_json['session_id'])
         page.locator('nav.section-tabs a[href="/research"]').click()
         expect(page).to_have_url('http://127.0.0.1:5173/research')
         hold_round=False
@@ -186,6 +210,12 @@ with TestClient(app) as client, sync_playwright() as pw:
         response=client.post('/web-api/information-search/experience-round',json=route.request.post_data_json)
         route.fulfill(status=response.status_code,json=response.json())
         page.wait_for_timeout(500)
+        expect(page).to_have_url('http://127.0.0.1:5173/research')
+        expect(page.get_by_label('你想了解什么？')).to_have_value('')
+        page.go_back()
+        expect(page.get_by_label('你想了解什么？')).to_have_value('同页迟到响应')
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
+        page.go_forward()
         expect(page).to_have_url('http://127.0.0.1:5173/research')
         expect(page.get_by_label('你想了解什么？')).to_have_value('')
         owner[0]='other-browser-owner'

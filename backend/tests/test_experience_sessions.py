@@ -118,7 +118,7 @@ async def test_preferences_use_existing_owner_table_and_invalidate_session(tmp_p
     async def execute(*args,**kwargs): return SearchResponse(blocks=[])
     monkeypatch.setattr(sessions,'search_terms',terms)
     app=FastAPI();router=APIRouter()
-    router.include_router(create_experience_router(path,lambda:owner[0],tmp_path/'message.sqlite',None,None,None))
+    router.include_router(create_experience_router(path,lambda:owner[0],None,None,None))
     sessions.install(router,tmp_path/'rounds.sqlite',lambda:owner[0],execute,preference_reader=read);app.include_router(router)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
         assert (await client.patch('/experience-preferences',json={'schools':['厦门大学'],'interests':['面试']})).status_code==200

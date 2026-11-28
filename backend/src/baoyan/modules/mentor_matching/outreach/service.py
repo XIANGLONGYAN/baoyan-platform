@@ -26,7 +26,7 @@ def verified(result,sources,facts,lookback_start):
         paper.content_evidence=[q for q in paper.content_evidence if valid(q)]
         if not paper.content_evidence:paper.content_level='metadata'
         paper.profile_fact_ids=[ref for ref in paper.profile_fact_ids if ref in fact_ids]
-        if not paper.profile_fact_ids:paper.fit_note='与本人经历的关联尚未取得可用事实编号，请自行核对。'
+        if not paper.profile_fact_ids:paper.fit_note='尚未结合个人资料分析；论文内容与作者归属请核对来源。' if not facts else '与本人经历的关联尚未取得可用事实编号，请自行核对。'
         if any('arxiv.org' in by_id[q.source_id]['url'] for q in [paper.title_evidence,paper.author_evidence,paper.date_evidence] if q and valid(q)):
             paper.unknowns.append('arXiv提交/更新日期不等于期刊发表日期，正式发表状态仍须核对。')
         paper.unknowns.append('论文作者与目标导师是否为同一人需要本人对照机构、合作者或学术身份核对。')
@@ -42,7 +42,7 @@ async def extract(config,job,sources,facts):
         '仅抽取已读原文中明确出现的论文，优先选择1至3篇lookback_start之后的近36个月成果；不从研究方向猜造论文题名、作者、日期、DOI。'
         '论文的title必须逐字取自title_evidence摘录，author_evidence和date_evidence分别引用作者列表/日期；不足时填null。'
         '每篇最多两条简短content_evidence，每条逐字引用来源中的局部句子，不复制整段摘要。只有公开元数据则metadata，有摘要则abstract，只有局部正文则excerpt，不声称通读全文。'
-        '允许无论文，gaps说明哪些信息尚未读到。每条fit_note只作准备建议，不说申请人已掌握其研究方法。'
+        '没有profile_facts时只整理论文，不推测申请人的背景或研究契合度，profile_fact_ids留空。允许无论文，gaps说明哪些信息尚未读到。每条fit_note只作准备建议，不说申请人已掌握其研究方法。'
         'profile_fact_ids必须来自给定事实编号，不能把导师论文成果归给申请人；同名作者、机构、资助、招生与资格均须独立核对。'
         '网页若只显示首位作者及其他若干作者，不能据此确认其余作者；优先用官方Atom元数据中的完整Authors原文作author_evidence。'
         'arXiv提交或更新不等于已正式发表，unknowns说明日期含义。不要生成邮件或招生承诺，只输出结构化论文线索。',
@@ -69,7 +69,7 @@ async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
             item['done']=True;persist('searching')
         except WebError as error:
             job['warnings'].append(error.code);persist('searching')
-            if error.code in ('MODEL_QUOTA_OR_AUTH','MODEL_NOT_CONFIGURED'):raise
+            if error.code in ('MODEL_QUOTA_OR_AUTH','MODEL_NOT_CONFIGURED','MODEL_INSUFFICIENT_BALANCE'):raise
     # Explicit links are first; do not let an unavailable first result prevent later pages.
     for url in state['refs']:
         if sum(i['done'] for i in state['fetches'].values())>=job['request']['max_pages']:break
@@ -84,7 +84,7 @@ async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
             job['sources'].append(source);item['done']=True;persist('reading')
         except WebError as error:
             job['warnings'].append(error.code);persist('reading')
-            if error.code in ('MODEL_QUOTA_OR_AUTH','MODEL_NOT_CONFIGURED'):raise
+            if error.code in ('MODEL_QUOTA_OR_AUTH','MODEL_NOT_CONFIGURED','MODEL_INSUFFICIENT_BALANCE'):raise
     metadata_state=state.setdefault('metadata',{})
     known_urls=job['request']['paper_urls']+state['refs']+[source['url'] for source in job['sources']]
     article_urls={arxiv.identifier(url):url for url in known_urls if arxiv.identifier(url)}
@@ -101,7 +101,7 @@ async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
     if not job['sources']:raise WebError('OUTREACH_NO_SOURCE')
     if state['model_attempts']>=2:raise WebError('OUTREACH_MODEL_LIMIT')
     state['model_attempts']+=1;usage['model_requests']+=1;persist('analyzing')
-    facts=profile_facts(ProfileRead.model_validate(job['_profile']))
+    facts=profile_facts(ProfileRead.model_validate(job['_profile'])) if job.get('_profile') else []
     result,tokens,name=await model(ModelConfig.from_env(),job,job['sources'],facts)
     for key,value in tokens.items():
         if key!='model_requests':usage[key]=usage.get(key,0)+int(value)

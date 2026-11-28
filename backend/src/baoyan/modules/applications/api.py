@@ -1,7 +1,10 @@
+import json
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid5, NAMESPACE_URL
 from fastapi import APIRouter, Depends, HTTPException, Query
-from .schemas import Create, Edit, ProjectRead, ProjectPage, Version, MaterialReference, ReminderPage, Compare
+from baoyan.modules.message_sources.wechat import article_url
+from baoyan.modules.message_sources.wechat_search import article_key
+from .schemas import MessageImport, Create, Edit, ProjectRead, ProjectPage, Version, MaterialReference, ReminderPage, Compare
 from .store import Conflict
 from .service import bind_context
 
@@ -38,6 +41,33 @@ def create_router(store, profiles, materials, owner_dependency):
             if replay: return replay
             return store.write(owner, payload, *bind(owner, payload.data))
         except Conflict as error: raise HTTPException(409, detail={'code': str(error)}) from None
+
+    @router.post('/projects/from-message', response_model=ProjectRead)
+    def from_message(payload: MessageImport, owner: str = Depends(owner_dependency)):
+        try:
+            source = article_url(str(payload.data.source_url or ''))
+        except ValueError:
+            raise HTTPException(422, detail={'code': 'SOURCE_REQUIRED'}) from None
+        source_key = json.dumps(article_key(source), ensure_ascii=False)
+        stable = Create(
+            request_id=uuid5(NAMESPACE_URL, 'message-opportunity:' + source_key),
+            data=payload.data,
+        )
+
+        def existing():
+            with store.db() as db:
+                row = db.execute('SELECT id FROM application_requests WHERE owner=? AND request_id=?', (owner, str(stable.request_id))).fetchone()
+            return store.read(owner, row['id']) if row else None
+        record = existing()
+        if record:
+            return record
+        try:
+            return store.write(owner, stable, *bind(owner, stable.data))
+        except Conflict:
+            record = existing()
+            if record:
+                return record
+            raise HTTPException(409, detail={'code': 'APPLICATION_REQUEST_CONFLICT'}) from None
 
     @router.get('/compare', response_model=Compare)
     def compare(ids: Annotated[list[UUID], Query(min_length=2, max_length=6)], owner: str = Depends(owner_dependency)):

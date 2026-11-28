@@ -25,6 +25,7 @@ def verify(browser, width, operation):
         if not path.startswith('/web-api/'):
             return route.fulfill(path=DIST/path.lstrip('/') if path.startswith('/assets/') else DIST/'index.html')
         if path.endswith('/auth/me'): data=dict(id=owner[0], email=owner[0]+'@example.com', is_verified=True, is_active=True)
+        elif path == '/web-api/mentor-intents': data={'items':[], 'total':0, 'active':0, 'archived':0}
         elif path.endswith('/profile-intake'): data={'revisions':[]}
         elif path.endswith('/mentor-library/recommendations'):
             records=history if owner[0]=='first' else [job('OTHER')]
@@ -46,10 +47,14 @@ def verify(browser, width, operation):
         route.fulfill(json=data)
     page.route('**/*',serve)
     page.goto(SITE+'/mentor-discovery')
+    expect(page).to_have_url(SITE+'/mentor-library')
     expect(page.locator('.app-header a[href^="/mentor-"]').filter(has_text='匹配比较')).to_have_count(1)
     for title in ('发现导师', '意向导师', '联系准备'):
         expect(page.locator('.app-header').get_by_role('link', name=title, exact=True)).to_have_count(1)
-    expect(page.locator('.app-header a[href="/mentor-library/matching"], .app-header a[href="/mentor-matching"]')).to_have_count(0)
+    expect(page.locator('.app-header a[href="/mentor-library/matching"]')).to_have_count(1)
+    expect(page.locator('.app-header a[href="/mentor-discovery"], .app-header a[href="/mentor-matching"]')).to_have_count(0)
+    page.goto(SITE+'/mentor-matching')
+    expect(page).to_have_url(SITE+'/mentor-library/matching')
     page.goto(SITE+'/mentor-library/matching?job=A')
     page.get_by_text('历史推荐',exact=True).click()
     page.get_by_role('button',name='加载更多历史',exact=True).click()

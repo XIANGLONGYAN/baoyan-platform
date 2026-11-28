@@ -191,6 +191,23 @@ export interface paths {
         patch: operations["toggle_web_api_information_search_follows__identifier__patch"];
         trace?: never;
     };
+    "/web-api/information-search/platform-capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Capabilities */
+        get: operations["platform_capabilities_web_api_information_search_platform_capabilities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/search": {
         parameters: {
             query?: never;
@@ -430,6 +447,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_web_api_information_search_workflow_tasks__task__turns__turn__get"];
+        put?: never;
+        post?: never;
+        /** Cancel */
+        delete: operations["cancel_web_api_information_search_workflow_tasks__task__turns__turn__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/cards/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Save Card */
+        post: operations["save_card_web_api_information_search_workflow_tasks__task__turns__turn__cards__identifier__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_workflow_tasks__task__turns__turn__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/recover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recover */
+        post: operations["recover_web_api_information_search_workflow_tasks__task__turns__turn__recover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/turns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn */
+        post: operations["turn_web_api_information_search_workflow_turns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/zhihu-inbox": {
         parameters: {
             query?: never;
@@ -480,6 +583,15 @@ export interface components {
             /** Target */
             target: string;
         };
+        /** AnswerBlock */
+        AnswerBlock: {
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /** Goal Id */
+            goal_id: string;
+            /** Text */
+            text: string;
+        };
         /** Article */
         Article: {
             /** Excerpt */
@@ -515,6 +627,86 @@ export interface components {
             source: components["schemas"]["Source"];
             /** User Supplied Text */
             user_supplied_text?: boolean | null;
+        };
+        /** Card */
+        Card: {
+            /** Doc Id */
+            doc_id: string;
+            /** Goal Id */
+            goal_id: string;
+            invitation?: components["schemas"]["Invitation"] | null;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
+            /**
+             * Publisher
+             * @default
+             */
+            publisher: string;
+            /**
+             * Read Text
+             * @default
+             */
+            read_text: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            wechat_invitation?: components["schemas"]["WechatInvitation"] | null;
+        };
+        /** Citation */
+        Citation: {
+            /** Doc Id */
+            doc_id: string;
+            /** Evidence Id */
+            evidence_id: string;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /**
+             * Url
+             * @default
+             */
+            url: string;
+        };
+        /** Confirmation */
+        Confirmation: {
+            /**
+             * Context
+             * @default admission
+             */
+            context: string;
+            /** Field */
+            field: string;
+            /**
+             * Remember Term
+             * @default
+             */
+            remember_term: string;
+            /**
+             * Skipped
+             * @default false
+             */
+            skipped: boolean;
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
+        /** ConfirmRequest */
+        ConfirmRequest: {
+            /** Confirmations */
+            confirmations: components["schemas"]["Confirmation"][];
         };
         /** Created */
         Created: {
@@ -569,7 +761,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
             /** Title */
             title: string;
             /** Url */
@@ -604,9 +796,9 @@ export interface components {
         /** ExperienceRecommendations */
         ExperienceRecommendations: {
             /** Blocked Sources */
-            blocked_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            blocked_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Busy Sources */
-            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            busy_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Items */
             items: components["schemas"]["ExperienceItem"][];
             /**
@@ -770,7 +962,7 @@ export interface components {
             /** Query */
             query: string;
             /** Sources */
-            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
+            sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[] | null;
         };
         /** InstitutionCandidate */
         InstitutionCandidate: {
@@ -822,6 +1014,46 @@ export interface components {
              */
             subscribed: boolean;
         };
+        /** Item */
+        Item: {
+            /** Active */
+            active: boolean;
+            /** Created At */
+            created_at: string;
+            /** Excerpt */
+            excerpt: string;
+            /** Fetched At */
+            fetched_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "xhs" | "notice" | "wechat" | "zhihu" | "official" | "message";
+            /** Note */
+            note: string;
+            /** Origin Path */
+            origin_path: string;
+            /** Revision */
+            revision: number;
+            snapshot: components["schemas"]["Snapshot"];
+            /** Snapshot Sha256 */
+            snapshot_sha256: string;
+            /** Source Key */
+            source_key: string;
+            /** Tags */
+            tags: string[];
+            /** Title */
+            title: string;
+            /** Updated At */
+            updated_at: string;
+            /** Url */
+            url: string;
+        };
         /** Mentor */
         Mentor: {
             /** Department */
@@ -830,6 +1062,25 @@ export interface components {
             name: string;
             /** School */
             school: string;
+        };
+        /** Question */
+        Question: {
+            /**
+             * Can Skip
+             * @default true
+             */
+            can_skip: boolean;
+            /** Field */
+            field: string;
+            /** Options */
+            options?: string[];
+            /** Question */
+            question: string;
+            /**
+             * Source Url
+             * @default
+             */
+            source_url: string;
         };
         /** RatingInput */
         RatingInput: {
@@ -879,9 +1130,9 @@ export interface components {
         /** SearchBlock */
         SearchBlock: {
             /** Blocked Sources */
-            blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            blocked_sources: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Busy Sources */
-            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            busy_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             mentor?: components["schemas"]["Mentor"] | null;
             /** Points */
             points: components["schemas"]["EvidencePoint"][];
@@ -958,6 +1209,49 @@ export interface components {
             /** Blocks */
             blocks: components["schemas"]["SearchBlock"][];
         };
+        /** Snapshot */
+        Snapshot: {
+            /** Fetched At */
+            fetched_at: string;
+            /**
+             * Image Count
+             * @default 0
+             */
+            image_count: number;
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "xhs" | "notice" | "wechat" | "zhihu" | "official" | "message";
+            /** Origin Path */
+            origin_path: string;
+            /**
+             * Preview
+             * @default
+             */
+            preview: string;
+            /** Queries */
+            queries?: string[];
+            /** Sha256 */
+            sha256: string;
+            /** Source Revision */
+            source_revision?: number | null;
+            /** Text */
+            text: string;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Warnings */
+            warnings?: string[];
+        };
         /** Source */
         Source: {
             /** Bucket */
@@ -978,7 +1272,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
             /**
              * Publisher
              * @default
@@ -1025,13 +1319,13 @@ export interface components {
             /** Cached */
             cached: components["schemas"]["CachedSource"][];
             /** Covered */
-            covered: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            covered: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Estimates */
             estimates: {
                 [key: string]: number;
             };
             /** Online */
-            online: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            online: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
         };
         /** TopicRecoveryQuery */
         TopicRecoveryQuery: {
@@ -1048,7 +1342,67 @@ export interface components {
             /** Recovery Task Id */
             recovery_task_id: string;
             /** Sources */
-            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
+            sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[] | null;
+        };
+        /** TurnRequest */
+        TurnRequest: {
+            /** Displayed Doc Ids */
+            displayed_doc_ids?: string[];
+            /** Displayed Turn Id */
+            displayed_turn_id?: string | null;
+            /** Expected Scope Version */
+            expected_scope_version: number;
+            /**
+             * Model Choice
+             * @default configured
+             * @enum {string}
+             */
+            model_choice: "configured" | "deepseek-flash" | "gpt-6.2-sol";
+            /** Question */
+            question: string;
+            /**
+             * Task Id
+             * Format: uuid
+             */
+            task_id: string;
+            /**
+             * Turn Id
+             * Format: uuid
+             */
+            turn_id: string;
+        };
+        /** TurnView */
+        TurnView: {
+            /** Answer Blocks */
+            answer_blocks?: components["schemas"]["AnswerBlock"][];
+            /**
+             * Can Continue
+             * @default false
+             */
+            can_continue: boolean;
+            /** Cards */
+            cards?: components["schemas"]["Card"][];
+            /**
+             * Has More
+             * @default false
+             */
+            has_more: boolean;
+            /** Platform Status */
+            platform_status?: {
+                [key: string]: string;
+            };
+            /** Questions */
+            questions?: components["schemas"]["Question"][];
+            /** Recovery Tasks */
+            recovery_tasks?: string[];
+            /** Scope Version */
+            scope_version: number;
+            /** State */
+            state: string;
+            /** Task Id */
+            task_id: string;
+            /** Turn Id */
+            turn_id: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1084,6 +1438,11 @@ export interface components {
              * @default false
              */
             subscribed: boolean;
+        };
+        /** WorkflowRecovery */
+        WorkflowRecovery: {
+            /** Task Id */
+            task_id: string;
         };
         /** ZhihuInbox */
         ZhihuInbox: {
@@ -1550,6 +1909,28 @@ export interface operations {
             };
         };
     };
+    platform_capabilities_web_api_information_search_platform_capabilities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
     search_web_api_information_search_search_post: {
         parameters: {
             query?: never;
@@ -1975,6 +2356,208 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_information_search_workflow_tasks__task__turns__turn__get: {
+        parameters: {
+            query?: {
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_web_api_information_search_workflow_tasks__task__turns__turn__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_card_web_api_information_search_workflow_tasks__task__turns__turn__cards__identifier__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Item"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_web_api_information_search_workflow_tasks__task__turns__turn__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recover_web_api_information_search_workflow_tasks__task__turns__turn__recover_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkflowRecovery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    turn_web_api_information_search_workflow_turns_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TurnRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
                 };
             };
             /** @description Validation Error */

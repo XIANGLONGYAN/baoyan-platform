@@ -1,0 +1,150 @@
+{
+  "base": "ef4a012980b27ad11f6f2b1c47ba9fb891ab72ae",
+  "tested_code": "8692d72672155bd29536737395a9ff054fdcfb44",
+  "inputs": {
+    "86": "c82993eab0e952813c7e88530c78262e7842b3b4",
+    "91": "25f2c62b6f07c40a15365309e75a419d28fafd4b",
+    "118": "f29200afd86b61a1033130864ac09fbb967b9e3f",
+    "127": "7eb9733261e045611635955dba2742ffe57b038f",
+    "128": "686a6f09df09b0f7bfc815309f420d34066891fa",
+    "129": "96eb7463d3c30594541bc1f79abd339104fe503f",
+    "130": "47e8c92e9d69183252461b24a2dbdbd4579f6f77",
+    "131": "41e63a3559acb2658b3ad8ce9f49d067234190a7"
+  },
+  "all_inputs_are_ancestors": true,
+  "browser_results": [
+    {
+      "script": "frontend/tests/experience_search_browser.py",
+      "exit_code": 0,
+      "seconds": 16.0
+    },
+    {
+      "script": "frontend/tests/platform_connections_browser.py",
+      "exit_code": 0,
+      "seconds": 44.3
+    },
+    {
+      "script": "frontend/tests/experience-login-browser.py",
+      "exit_code": 0,
+      "seconds": 15.4
+    },
+    {
+      "script": "frontend/tests/xhs-personal-login-browser.py",
+      "exit_code": 0,
+      "seconds": 10.9
+    },
+    {
+      "script": "frontend/tests/research_form_browser.py",
+      "exit_code": 0,
+      "seconds": 6.7
+    },
+    {
+      "script": "frontend/tests/library-summary-browser.py",
+      "exit_code": 0,
+      "seconds": 39.0
+    },
+    {
+      "script": "frontend/tests/favorites-browser.py",
+      "exit_code": 0,
+      "seconds": 7.0
+    },
+    {
+      "script": "scripts/check_message_digest_browser.py",
+      "exit_code": 0,
+      "seconds": 46.5
+    },
+    {
+      "script": "scripts/check_message_digest_drafts.py",
+      "exit_code": 0,
+      "seconds": 11.5
+    },
+    {
+      "script": "frontend/tests/notice_page_browser.py",
+      "exit_code": 0,
+      "seconds": 23.3
+    },
+    {
+      "script": "frontend/tests/zhihu_follow_browser.py",
+      "exit_code": 0,
+      "seconds": 15.8
+    },
+    {
+      "script": "frontend/tests/session_switch_browser.py",
+      "exit_code": 0,
+      "seconds": 19.9
+    },
+    {
+      "script": "frontend/tests/profile_wording_browser.py",
+      "exit_code": 0,
+      "seconds": 32.7
+    },
+    {
+      "script": "frontend/tests/reading_outreach_browser.py",
+      "exit_code": 0,
+      "seconds": 32.2
+    },
+    {
+      "script": "frontend/tests/wechat_invitation_browser.py",
+      "exit_code": 0,
+      "seconds": 28.3
+    },
+    {
+      "script": "frontend/tests/materials_editor_browser.py",
+      "exit_code": 0,
+      "seconds": 27.7
+    },
+    {
+      "script": "frontend/tests/mentor_library_browser.py",
+      "exit_code": 0,
+      "seconds": 8.4
+    },
+    {
+      "script": "frontend/tests/profile_browser.py",
+      "exit_code": 0,
+      "seconds": 42.9
+    },
+    {
+      "script": "frontend/tests/source_invitation_browser.py",
+      "exit_code": 0,
+      "seconds": 40.3,
+      "proof": "source-invitation-final.log"
+    }
+  ],
+  "backend_baseline": {
+    "passed": 1133,
+    "skipped": 7,
+    "sha": "37ae2ed092fbe07eb6234345cdc576f21704b41b"
+  },
+  "real_queue_recovery_tests": 15,
+  "frontend_tests": 26,
+  "api_check": "passed",
+  "build": "passed",
+  "snapshot_secret_scan": "no candidate secret patterns; no tracked runtime databases, cookies, var logs or machine-local runner",
+  "scope": "Real built UI and isolated authenticated SQLite/Huey; external collectors and models in browser suites are fixtures. Original PR live evidence remains separately scoped.",
+  "backend_full": {
+    "sha": "591186242a67eb43629671d658a774644e5e4603",
+    "passed": 1146,
+    "skipped": 7
+  },
+  "latest_recovery_regression": {
+    "sha": "923b6aa019bfa11a0c68fc4e3b01ebc9e66adde5",
+    "passed": 69
+  },
+  "clean_archive_install": {
+    "sha": "8692d72672155bd29536737395a9ff054fdcfb44",
+    "npm_ci": "passed; fresh directory, no existing node_modules",
+    "typecheck": "passed",
+    "build": "passed",
+    "browsers": [
+      "experience_search_browser.py",
+      "platform_connections_browser.py",
+      "source_invitation_browser.py",
+      "experience-login-browser.py",
+      "library-summary-browser.py",
+      "favorites-browser.py"
+    ],
+    "external_services": "fixtures; actual rendered UI/authenticated SQLite routes",
+    "full_linux_backend": "running; recorded outside repository when complete"
+  },
+  "finalization": "Only EOF whitespace and this verification metadata changed after tested_code; no semantic code changes."
+}

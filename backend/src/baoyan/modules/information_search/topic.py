@@ -147,7 +147,7 @@ def saved_pages(library, owner, terms, platforms):
         params.append(term.casefold())
     with library.db() as db:
         rows=db.execute("""SELECT id,kind,json_extract(snapshot,'$.url') AS url,json_extract(snapshot,'$.title') AS title,
-            substr(json_extract(snapshot,'$.text'),1,260) AS text,substr(json_extract(snapshot,'$.preview'),1,260) AS preview,
+            substr(json_extract(snapshot,'$.text'),1,260) AS text,substr(json_extract(snapshot,'$.text'),1,12000) AS read_text,substr(json_extract(snapshot,'$.preview'),1,260) AS preview,
             json_extract(snapshot,'$.fetched_at') AS fetched,json_extract(snapshot,'$.warnings') AS warnings FROM information_items WHERE """+' AND '.join(conditions)
             +' ORDER BY updated_at DESC LIMIT 60',params).fetchall()
     for row in rows:
@@ -162,7 +162,7 @@ def saved_pages(library, owner, terms, platforms):
             continue
         user_supplied = any(warning in ('用户提供的正文','用户补充的正文','个人浏览器读取的正文') for warning in json.loads(row['warnings'] or '[]'))
         yield CachedSource(saved_item_id=row['id'],user_supplied_text=user_supplied,source=Source(platform=p,title=row['title'],url=row['url'],
-            excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
+            excerpt=row['text'] or row['preview'] or '',read_text=row['read_text'] if not user_supplied else '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
 
 
 def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False, include_source=None):

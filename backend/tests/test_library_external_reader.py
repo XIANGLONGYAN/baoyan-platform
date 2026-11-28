@@ -34,14 +34,14 @@ def test_late_fetch_preserves_archive(web, monkeypatch):
 def test_browser_import_requires_same_active_article_and_owner(web, monkeypatch):
     client, _, _, _, accounts, _ = web
     monkeypatch.setattr(organization, "read_public_link", lambda snapshot: snapshot)
-    url = "https://mp.weixin.qq.com/s/Verified27"
+    url = "https://www.zhihu.com/question/15/answer/27"
     entry = client.post(BASE + "/links", json={"url": url}, headers=HEADERS).json()
     path = BASE + "/items/" + entry["id"] + "/body"
     def complete(source):
         return client.patch(path, headers=HEADERS, json={
             "expected_revision": 1, "text": "browser text", "browser_source": source,
         })
-    assert complete(url.replace("27", "28")).status_code == 409
+    assert complete(url.replace("/27", "/28")).status_code == 409
     updated = complete(url + "?utm_source=shared").json()
     assert updated["snapshot"]["warnings"] == ["个人浏览器读取的正文"]
     assert complete(url).status_code == 409
@@ -50,44 +50,39 @@ def test_browser_import_requires_same_active_article_and_owner(web, monkeypatch)
     assert complete(url).status_code == 404
 
 
-def test_zhihu_bookmark_retains_link_manual_completion_and_old_body(web, monkeypatch):
-    from baoyan.modules.official_notices import reader
+def test_public_zhihu_link_reads_exact_document_and_preserves_restricted_link(web, monkeypatch):
     from baoyan.modules.xiaohongshu.library import public_article_body
     from baoyan.web_sources import WebError
 
     client = web[0]
-    def unexpected(*_args):
-        raise AssertionError("Zhihu bookmarks must not enter the new rendered reader")
-    def restricted(*_args):
-        raise WebError("OFFICIAL_ACCESS_RESTRICTED")
-    monkeypatch.setattr(public_article_body, "download_public_article", unexpected)
-    monkeypatch.setattr(reader, "download", restricted)
+    article = "https://zhuanlan.zhihu.com/p/27"
+    answer = "https://www.zhihu.com/question/15/answer/27"
+    restricted = "https://zhuanlan.zhihu.com/p/28"
+    calls = []
 
-    url = "https://www.zhihu.com/question/15/answer/27"
-    saved = client.post(BASE + "/links", json={"url": url}, headers=HEADERS)
-    assert saved.status_code == 200 and not saved.json()["snapshot"]["text"]
-    entry = saved.json()
-    path = BASE + "/items/" + entry["id"]
-    assert client.patch(path + "/body", headers=HEADERS, json={
-        "expected_revision": 1, "text": "old extension body", "browser_source": url,
-    }).status_code == 409
-    assert client.get(path, headers=HEADERS).json() == entry
+    def download(kind, url):
+        assert kind == "zhihu"
+        calls.append(url)
+        if url == restricted:
+            raise WebError("OFFICIAL_ACCESS_RESTRICTED")
+        if url == article:
+            return url, "text/html", '<article><h1>公开专栏</h1><div class="Post-RichText">专栏正文</div></article>'
+        return url, "text/html", (
+            '<h1>公开回答</h1><div class="AnswerItem" data-answer-id="26">'
+            '<div class="RichContent-inner">另一条回答</div></div>'
+            '<div class="AnswerItem" data-answer-id="27"><div class="RichContent-inner">目标准确正文</div></div>'
+        )
 
-    completed = client.patch(path + "/body", headers=HEADERS, json={
-        "expected_revision": 1, "text": "owner supplied body",
-    })
-    assert completed.status_code == 200
-    assert completed.json()["snapshot"]["warnings"] == ["用户补充的正文"]
-    assert client.post(BASE + "/links", json={"url": url}, headers=HEADERS).json() == completed.json()
-
-    older_url = "https://zhuanlan.zhihu.com/p/28"
-    store = client.app.state.information_library
-    older = organization.with_public_body(organization.link_data(organization.LinkInput(url=older_url)),
-                                          "Previously verified title", "A previously saved public body")
-    historical = store.capture(web[-1]["id"], older)
-    old_response = client.post(BASE + "/links", json={"url": older_url}, headers=HEADERS).json()
-    assert old_response["id"] == str(historical.id)
-    assert old_response["snapshot"]["text"] == "A previously saved public body"
+    monkeypatch.setattr(public_article_body, "download_public_article", download)
+    for url, text in [(article, "专栏正文"), (answer, "目标准确正文"), (restricted, "")]:
+        saved = client.post(BASE + "/links", json={"url": url}, headers=HEADERS)
+        assert saved.status_code == 200
+        item = saved.json()
+        assert item["snapshot"]["url"] == url and item["snapshot"]["text"] == text
+        assert client.get(BASE + "/items/" + item["id"], headers=HEADERS).json() == item
+        if text:
+            assert client.post(BASE + "/links", json={"url": url}, headers=HEADERS).json() == item
+    assert calls == [article, answer, restricted]
 
 
 def test_xhs_saved_detail_is_owner_scoped_and_skips_network(web, monkeypatch):
