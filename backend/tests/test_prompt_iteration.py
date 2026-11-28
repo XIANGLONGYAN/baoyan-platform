@@ -189,7 +189,7 @@ async def test_optional_wechat_planning_failure_preserves_other_source_results(t
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('bad_output',['official_query','official_link'])
+@pytest.mark.parametrize('bad_output',['official_query','official_link','source_url','duplicate_query'])
 async def test_private_group_cannot_influence_official_links_or_abort_healthy_plans(tmp_path,bad_output):
     f=Fixture();owner,app,runtime=setup(tmp_path,f)
     original=f.model
@@ -198,7 +198,9 @@ async def test_private_group_cannot_influence_official_links_or_abort_healthy_pl
         if stage=='queries' and data['personal_wechat_feedback']:
             assert data['available_platforms']==['wechat'] and data['verified_directory_links']==[]
             if bad_output=='official_query':result['queries'][0]['platform']='official'
-            else:result['follow_link_candidates']=['https://cs.tju.edu.cn/private-feedback-influenced']
+            elif bad_output=='official_link':result['follow_link_candidates']=['https://cs.tju.edu.cn/private-feedback-influenced']
+            elif bad_output=='source_url':result['queries'][0]['source_url']='https://cs.tju.edu.cn/private-feedback-influenced'
+            else:result['queries'].append(dict(result['queries'][0]))
         return result
     runtime.runner=model;runtime.feedback_reader=lambda owner:{'version':1,'prefer':['personal term'],'reduce':[]}
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
