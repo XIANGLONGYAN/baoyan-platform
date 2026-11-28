@@ -148,8 +148,8 @@ export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) =>
   return <div className="materials-page materials-hub">
     <div className="page-head"><h1>材料制作<span className="sub">简历、PPT、申请表和各类其他材料，都能在这里完成。</span></h1></div>
     <section className="material-template-strip" aria-label="模板条">
-      <TemplateCards link={() => templateLibrary} />
-      <div className="material-strip-ppt"><Templates value="ppt-classic" onChoose={() => navigate(templateLibrary + (templateParams.size ? '&' : '?') + 'tab=ppt')} /></div>
+      <div className="material-strip-group"><span className="material-strip-label">简历</span><TemplateCards link={() => templateLibrary} /></div>
+      <div className="material-strip-group material-strip-ppt"><span className="material-strip-label">PPT</span><Templates value="ppt-classic" onChoose={() => navigate(templateLibrary + (templateParams.size ? '&' : '?') + 'tab=ppt')} /></div>
       <Link className="text-link" to={templateLibrary}>全部模板</Link>
     </section>
     <section className="page-section page-narrow"><div className="page-section-head"><h2>开始制作</h2></div>

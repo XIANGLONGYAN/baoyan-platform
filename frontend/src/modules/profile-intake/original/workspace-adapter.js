@@ -124,7 +124,11 @@ intro=function(root){
     btn(actions,workspaceParsing?'正在提取…':'用当前简历',workspaceParseCurrent,'primary').disabled=workspaceParsing;
     btn(actions,'替换',()=>{workspaceReplacing=true;render();}).disabled=workspaceParsing;
   }else{
-    const input=el('input',root);input.type='file';input.accept='.pdf,.docx,.txt';input.setAttribute('aria-label','上传个人材料');input.disabled=workspaceParsing;
+    // A styled label replaces the browser's own (often English) file button; the input keeps its accessible name.
+    const pick=el('label',root,undefined,'file-pick');
+    const input=el('input',pick);input.type='file';input.accept='.pdf,.docx,.txt';input.setAttribute('aria-label','上传个人材料');input.disabled=workspaceParsing;
+    el('span',pick,workspaceParsing?'正在提取…':workspaceCurrentResume?'选择新的简历文件':'选择简历文件','file-pick-button');
+    el('span',pick,'支持 PDF、Word、TXT','file-pick-note');
     input.onchange=()=>{const file=input.files?.[0];if(file){workspaceReplacing=true;void workspaceParseInput(file);}};
     if(workspaceCurrentResume)btn(root,'取消替换',()=>{workspaceReplacing=false;render();},'link');
   }
