@@ -52,10 +52,10 @@ const issueMessages: Record<string, string> = {
   COMMENTS_UNSUPPORTED: '当前仅读取笔记正文，评论尚未纳入。',
 };
 
-function readDraft(): Draft {
+function readDraft(key: string, initial: Draft): Draft {
   try {
-    const raw = sessionStorage.getItem(draftKey);
-    if (!raw || raw.length > 16000) return { ...emptyDraft };
+    const raw = sessionStorage.getItem(key);
+    if (!raw || raw.length > 16000) return initial;
     const value = JSON.parse(raw);
     return {
       keywords: typeof value.keywords === 'string' ? value.keywords.slice(0, 602) : '',
@@ -65,7 +65,7 @@ function readDraft(): Draft {
       submission: typeof value.submission?.signature === 'string' && typeof value.submission?.key === 'string'
         && value.submission.key.length <= 100 ? value.submission : undefined,
     };
-  } catch { return { ...emptyDraft }; }
+  } catch { return initial; }
 }
 
 function issueText(code: string) {
@@ -83,7 +83,7 @@ function RetryNotice({ error, onRetry }: { error: unknown; onRetry: () => void }
   </div>;
 }
 
-function ResearchForm() {
+function ResearchForm({ storageKey }: { storageKey: string }) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scoped = params.has('discovery') || params.has('candidate');
@@ -92,9 +92,8 @@ function ResearchForm() {
   const canUseXhsControls = source === 'xiaohongshu' && !scoped;
   const legacyXhs = canUseXhsControls && (requestedMode === 'collect' || requestedMode === 'research');
   const [draft, setDraft] = useState<Draft>(() => {
-    const saved = readDraft();
     const query = params.get('q') || (scoped ? '查找近期招生信息和学生亲历评价' : '');
-    return query ? { ...saved, keywords: query.slice(0, 200), question: query.slice(0, 4000), submission: undefined } : saved;
+    return readDraft(storageKey, { ...emptyDraft, keywords: query.slice(0, 200), question: query.slice(0, 4000) });
   });
   const [validation, setValidation] = useState('');
   const [preferredModel, setPreferredModel] = useState<ModelChoice | ''>('');
@@ -118,8 +117,8 @@ function ResearchForm() {
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
-    try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch { /* The form still works when storage is blocked. */ }
-  }, [draft]);
+    try { sessionStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* The form still works when storage is blocked. */ }
+  }, [draft, storageKey]);
 
   function update(change: Partial<Draft>) {
     if (submitRef.current) return;
@@ -443,8 +442,11 @@ function History({ selectedId }: { selectedId?: string }) {
 
 export default function ResearchPage() {
   const { taskId } = useParams();
+  const [params] = useSearchParams();
+  const context = ['q', 'discovery', 'candidate'].flatMap(name => params.getAll(name).map(value => [name, value]));
+  const storageKey = context.length ? draftKey + JSON.stringify(context) : draftKey;
   return <section className="xhs-page">
     <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
-    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
+    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm key={storageKey} storageKey={storageKey} />}</div><History selectedId={taskId} /></div>
   </section>;
 }
