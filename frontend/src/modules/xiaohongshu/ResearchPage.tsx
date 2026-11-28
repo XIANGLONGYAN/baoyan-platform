@@ -87,7 +87,8 @@ function ResearchForm() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scoped = params.has('discovery') || params.has('candidate');
-  const source: SourceChoice = sourceChoice(params.get('source')) || (!scoped && params.has('mode') ? 'xiaohongshu' : '');
+  const retiredSource = params.get('source') === 'qq';
+  const source: SourceChoice = sourceChoice(params.get('source')) || (!retiredSource && !scoped && params.has('mode') ? 'xiaohongshu' : '');
   const requestedMode = params.get('mode');
   const canUseXhsControls = source === 'xiaohongshu' && !scoped;
   const legacyXhs = canUseXhsControls && (requestedMode === 'collect' || requestedMode === 'research');
@@ -138,6 +139,10 @@ function ResearchForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitRef.current || federated.pending) return;
+    if (retiredSource) {
+      setValidation('此链接指定的检索来源已下线，请重新选择来源后搜索。');
+      return;
+    }
     if (!legacyXhs) {
       if (!draft.question.trim() || draft.question.trim().length > 1000) {
         setValidation('请填写 1 至 1000 个字符的问题。');
@@ -196,7 +201,7 @@ function ResearchForm() {
         placeholder={mode === 'collect' ? '例如：上海交通大学 新闻传播 保研 面经…' : '例如：帮我整理上海交通大学新闻传播专业的保研面试经验，关注专业问题和英语面试…'}
         onChange={event => update(mode === 'collect' ? { keywords: event.target.value } : { question: event.target.value })} />
       <div className="xhs-options"><div><label className="field-label" htmlFor="research-source">检索来源</label>
-        <select id="research-source" value={source} onChange={event => {
+        <select id="research-source" value={retiredSource ? 'retired' : source} onChange={event => {
           const next = new URLSearchParams(params);
           next.delete('mode');
           if (event.target.value) next.set('source', event.target.value);
@@ -204,11 +209,11 @@ function ResearchForm() {
           setParams(next);
           setValidation('');
         }}>
+          {retiredSource && <option value="retired" disabled>原来源已下线</option>}
           <option value="">按问题选择来源</option>
           <option value="public">跨来源搜索</option>
           <option value="official">学校 / 学院官网</option>
           <option value="wechat">微信公众号</option>
-          <option value="qq">我的 QQ 群通知</option>
           <option value="xiaohongshu">小红书</option>
           <option value="zhihu">知乎</option>
         </select>
@@ -444,7 +449,7 @@ function History({ selectedId }: { selectedId?: string }) {
 export default function ResearchPage() {
   const { taskId } = useParams();
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
+    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
     <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
   </section>;
 }

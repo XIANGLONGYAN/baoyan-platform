@@ -449,7 +449,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
             /** Title */
             title: string;
             /** Url */
@@ -484,9 +484,9 @@ export interface components {
         /** ExperienceRecommendations */
         ExperienceRecommendations: {
             /** Blocked Sources */
-            blocked_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            blocked_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Busy Sources */
-            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            busy_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Items */
             items: components["schemas"]["ExperienceItem"][];
             /**
@@ -590,7 +590,7 @@ export interface components {
             /** Query */
             query: string;
             /** Sources */
-            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
+            sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[] | null;
         };
         /** Invitation */
         Invitation: {
@@ -647,9 +647,9 @@ export interface components {
         /** SearchBlock */
         SearchBlock: {
             /** Blocked Sources */
-            blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            blocked_sources: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Busy Sources */
-            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            busy_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             mentor?: components["schemas"]["Mentor"] | null;
             /** Points */
             points: components["schemas"]["EvidencePoint"][];
@@ -692,7 +692,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
             /**
              * Publisher
              * @default
@@ -734,13 +734,13 @@ export interface components {
             /** Cached */
             cached: components["schemas"]["CachedSource"][];
             /** Covered */
-            covered: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            covered: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Estimates */
             estimates: {
                 [key: string]: number;
             };
             /** Online */
-            online: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            online: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
         };
         /** ValidationError */
         ValidationError: {
