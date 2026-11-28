@@ -1,5 +1,20 @@
 # 当前项目状态与下一步
 
+## 2026-11-28 香港导师库v8已激活，搜索恢复
+
+- 负责人确认私有交付已上传并要求优先处理。已从香港 `/var/lib/yanluai/private-handoff/mentor-v8` 核对、隔离解包并激活 `all-review-indexed-20261126-v8`，实际读取目录 `/var/lib/yanluai/xhs-app/mentor-library`。本条取代下文同日“当前搜索尚未恢复”的即时状态；历史定位记录保留。
+- 包 SHA-256、数据库哈希、SQLite integrity/foreign_key、4个附件哈希通过；当前服务代码可直接读取schema 1。库内40,974条导师档案、68,573条评价索引，另含1,294条评价来源、18,604条官网目录和1,495条招生证据。数量不等同独立人工内容质量验收。
+- 实际服务身份读取当前版本通过；正式站临时合成账号登录204，知识库状态、姓名搜索、详情、评价接口均200，未登录401。临时账号及会话已删除。未重启web/worker，公网health正常，应用revision仍为 `4815102b6bd1b09b0a07060a3a12ec9ef38bc120`；这次为数据激活，未重新发布应用。
+- [准备校验](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46116204534)、[激活及HTTPS验证](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46116348748) 均SUCCESS；详见[激活记录](reports/mentor-v8-activation-2026-11-28.md)。本次未运行真实模型推荐／解释任务或新增内容质量评测。
+
+## 2026-11-28 生产导师库未装载定位
+
+- 香港运行版本 `4815102b6bd1b09b0a07060a3a12ec9ef38bc120`；公网 health 正常。05:27 UTC（北京时间13:27）对运行中 web/worker 分别核对：均 active，未配置 `MENTOR_LIBRARY_DIR`，实际读取 `/var/lib/yanluai/xhs-app/mentor-library`。
+- 该知识库根目录、`current.json` 及 `versions` 均不存在；以两个服务各自的实际账号读取均得到 `LIBRARY_NOT_READY`，对应页面“导师知识库尚未装载”。代码发布成功不代表私有数据已经部署。
+- 对 `/var/lib/yanluai`、`/srv/yanluai/incoming` 的有限只读盘点未找到导师库指针或 `mentors.sqlite3`；未检查其他私人目录，不断言整台主机不存在交付数据。当前维护工作树未取得原 Windows 私有交付包。
+- 后续：取得 `delivery-20261120-v2` 私有交付包或已构建版本的受控位置，部署到实际知识库路径，核验 web/worker 身份可读并激活，再验证搜索。当前搜索尚未恢复，未伪造空库、修改数据指针或重启服务。
+- [只读诊断记录](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46112135300) 成功；工具随 #122 合入，仅运维改动，未触发应用发布。已在 [#63 留下定位与交付接点](https://github.com/XIANGLONGYAN/baoyan-platform/pull/63#issuecomment-7234688120)。
+
 ## 2026-11-26 PR #63 同步最新main
 
 - 首次同步后main在处理期间合入#117至95eece5b5，故再次合并，新增package.json冲突将auth-return和resume-changes两组测试并存；主线材料编辑器、API生成入口与旧简历页处理均保留。第二次合并后108项导师/资料契约/简历引擎专项通过，前端API/类型/19项测试/构建、Node3项、导师桌面/375px四场景与主线材料编辑器1440/390px两场景通过。完整LinuxCI需按最终head重新运行，不沿用首次同步的CI结果。
