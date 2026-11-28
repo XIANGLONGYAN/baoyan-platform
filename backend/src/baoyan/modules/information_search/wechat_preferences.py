@@ -52,6 +52,14 @@ class Profile(BaseModel):
         return sum(term in text for term in self.prefer) - sum(term in text for term in self.reduce)
 
 
+def read_profile(store,owner):
+    """Read the last committed owner profile without another learning/model request."""
+    with store.database() as db:
+        row=db.execute('SELECT profile,version FROM wechat_profiles WHERE owner=?',(owner,)).fetchone()
+    if not row or not row['version']:return {}
+    return dict(version=row['version'],**Profile.model_validate_json(row['profile']).model_dump())
+
+
 def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS personal_wechat_articles(
         id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL, target TEXT NOT NULL,

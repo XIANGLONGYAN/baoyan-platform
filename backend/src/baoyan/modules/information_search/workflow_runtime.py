@@ -129,7 +129,7 @@ def validate_batch(result,documents,goal):
 
 
 class Workflow:
-    def __init__(self,path,execute,*,runner=None,verify=None,tasks=None,cached_plan=None,preference_reader=None,library=None):
+    def __init__(self,path,execute,*,runner=None,verify=None,tasks=None,cached_plan=None,preference_reader=None,feedback_reader=None,library=None):
         self.store=WorkflowStore(path)
         self.execute=execute
         self.runner=runner
@@ -137,6 +137,7 @@ class Workflow:
         self.tasks=tasks
         self.cached_plan=cached_plan
         self.preference_reader=preference_reader
+        self.feedback_reader=feedback_reader
         self.library=library
 
     def view(self,row,offset=0):
@@ -476,7 +477,8 @@ class Workflow:
             user_text=request.question+' '+ ' '.join(r['question'] for r in self.store.recent(data['owner_for_links'],request.task_id))
             links={u for u in URL_PATTERN.findall(user_text) if official_url(u)}
             links|={u for d in data.get('read_documents_for_links',[]) for u in URL_PATTERN.findall(d['body']) if official_url(u)}
-            plan=await model.call('queries',dict(original_question=request.question,goals=goals,available_platforms=platforms,verified_directory_links=sorted(links),
+            feedback=await asyncio.to_thread(self.feedback_reader,data['owner_for_links']) if self.feedback_reader and 'wechat' in platforms else {}
+            plan=await model.call('queries',dict(original_question=request.question,goals=goals,personal_wechat_feedback=feedback,available_platforms=platforms,verified_directory_links=sorted(links),
                 platform_capabilities={p:{'boolean_syntax':False,'pagination':'adapter_defined'} for p in platforms},
                 verified_aliases=data.get('official_evidence',{}),previous_queries=queries,failure_summary=status,
                 budget_remaining={'may_expand':expansion==0}),request.model_choice,QueryPlan,budget,self.runner)
