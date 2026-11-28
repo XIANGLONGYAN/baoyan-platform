@@ -107,6 +107,8 @@ chrome.runtime.onConnect.addListener((port) => {
       post({ status: "reading" });
       let signalled = false;
       let returned = false;
+      let readableCandidate;
+      let readableSince = 0;
       let deadline = Date.now() + 30000;
       while (!closed && Date.now() < deadline) {
         const tab = await chrome.tabs.get(tabId);
@@ -118,6 +120,10 @@ chrome.runtime.onConnect.addListener((port) => {
             args: [target, job.url, tab.url, identify(tab.url) === target],
           });
           if (closed) break;
+          if (result?.status !== 'ok') {
+            readableCandidate = undefined;
+            readableSince = 0;
+          }
           if (result?.status === "login_required" && target.startsWith("zhihu:"))
             return post({ status: "verification_required" });
           if (result?.status === "login_required" && !signalled) {
@@ -129,6 +135,15 @@ chrome.runtime.onConnect.addListener((port) => {
             // article while its document is still loading.
             if (tab.status !== "complete") {
               await wait(signalled ? 1500 : 450);
+              continue;
+            }
+            const candidate = JSON.stringify([result.url, result.text, result.truncated]);
+            if (candidate !== readableCandidate) {
+              readableCandidate = candidate;
+              readableSince = Date.now();
+            }
+            if (Date.now() - readableSince < 1500) {
+              await wait(450);
               continue;
             }
             if (
