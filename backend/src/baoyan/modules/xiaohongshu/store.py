@@ -56,6 +56,10 @@ class TaskCapacityExceeded(ValueError):
     """A browser user's or the shared worker's bounded queue is full."""
 
 
+def _has_acquired_result(result: ResearchResult) -> bool:
+    return bool(result.sources or result.answer)
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -115,12 +119,27 @@ class TaskStore:
                     task_id TEXT PRIMARY KEY, previous_status TEXT NOT NULL, previous_error TEXT NOT NULL,
                     previous_started_at TEXT, previous_finished_at TEXT
                 );
+                CREATE TABLE IF NOT EXISTS research_evidence_links (
+                    task_id TEXT PRIMARY KEY, link_url TEXT NOT NULL
+                );
+                CREATE TRIGGER IF NOT EXISTS research_evidence_link_cleanup
+                    AFTER DELETE ON research_evidence_tasks
+                    BEGIN
+                        DELETE FROM research_evidence_links WHERE task_id = OLD.task_id;
+                    END;
                 CREATE INDEX IF NOT EXISTS research_tasks_owner_created
                     ON research_tasks (owner_id, created_at DESC, id DESC);
                 CREATE INDEX IF NOT EXISTS research_tasks_status_created
                     ON research_tasks (status, created_at, id);
                 """
             )
+        with self._connection(write=True) as conn:
+            # A prerelease briefly added the URL to the evidence marker. Preserve
+            # those URLs while restoring the one-column layout used by older builds.
+            if any(row["name"] == "link_url" for row in conn.execute("PRAGMA table_info(research_evidence_tasks)")):
+                conn.execute("""INSERT OR IGNORE INTO research_evidence_links (task_id, link_url)
+                                SELECT task_id, link_url FROM research_evidence_tasks WHERE link_url IS NOT NULL""")
+                conn.execute("ALTER TABLE research_evidence_tasks DROP COLUMN link_url")
 
     def _prepare_private_file(self) -> None:
         # mkdir(parents=True) does not apply mode to intermediate directories.
@@ -208,6 +227,7 @@ class TaskStore:
         max_active_per_owner: int | None = None,
         max_active_total: int | None = None,
         evidence_only: bool = False,
+        evidence_link: str | None = None,
     ) -> tuple[TaskRecord, bool]:
         """Create once per owner/key, rejecting keys reused for other inputs."""
         request_json = _request_json(request)
@@ -249,8 +269,11 @@ class TaskStore:
                     idempotency_key,
                 ),
             )
-            if evidence_only:
-                conn.execute("INSERT INTO research_evidence_tasks VALUES (?)", (task_id,))
+            if evidence_only or evidence_link:
+                conn.execute("INSERT INTO research_evidence_tasks (task_id) VALUES (?)", (task_id,))
+            if evidence_link:
+                conn.execute("INSERT INTO research_evidence_links (task_id, link_url) VALUES (?, ?)",
+                             (task_id, evidence_link))
             record = self._get(conn, task_id)
             assert record is not None
             return record, True
@@ -260,6 +283,11 @@ class TaskStore:
             return conn.execute(
                 "SELECT 1 FROM research_evidence_tasks WHERE task_id = ?", (task_id,),
             ).fetchone() is not None
+
+    def evidence_link(self, task_id: str) -> str | None:
+        with self._connection() as conn:
+            row = conn.execute("SELECT link_url FROM research_evidence_links WHERE task_id = ?", (task_id,)).fetchone()
+        return row["link_url"] if row else None
 
     @staticmethod
     def _prune_evidence(conn):
@@ -327,12 +355,17 @@ class TaskStore:
         self, task_id: str, stage: str, result: ResearchResult
     ) -> TaskRecord | None:
         with self._connection(write=True) as conn:
+            task = self._get(conn, task_id)
+            if task is None or task.status != "running":
+                return None
+            keep_result = _has_acquired_result(task.result) and not _has_acquired_result(result)
             cursor = conn.execute(
                 """UPDATE research_tasks
                    SET stage = CASE WHEN cancel_requested = 1 THEN 'cancelling' ELSE ? END,
-                       result_json = ?, updated_at = ?
+                       result_json = CASE WHEN ? THEN result_json ELSE ? END,
+                       updated_at = ?
                    WHERE id = ? AND status = 'running'""",
-                (stage, result.model_dump_json(), _now(), task_id),
+                (stage, int(keep_result), result.model_dump_json(), _now(), task_id),
             )
             return self._get(conn, task_id) if cursor.rowcount == 1 else None
 
@@ -352,14 +385,17 @@ class TaskStore:
             if task.cancel_requested:
                 status, error = "cancelled", None
             now = _now()
+            keep_result = _has_acquired_result(task.result) and not _has_acquired_result(result)
             conn.execute(
                 """UPDATE research_tasks
-                   SET status = ?, stage = ?, result_json = ?, error_json = ?,
-                       updated_at = ?, finished_at = ?
+                   SET status = ?, stage = ?,
+                       result_json = CASE WHEN ? THEN result_json ELSE ? END,
+                       error_json = ?, updated_at = ?, finished_at = ?
                    WHERE id = ?""",
                 (
                     status,
                     status,
+                    int(keep_result),
                     result.model_dump_json(),
                     error.model_dump_json() if error else None,
                     now,

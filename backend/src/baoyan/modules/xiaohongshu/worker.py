@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sys
 
+from .connector.client import isolated_demo_owner
 from .schemas import Issue, ResearchResult
 from .settings import Settings
 from .store import TaskStore
@@ -80,13 +81,20 @@ async def execute_task_async(task_id: str, store: TaskStore, *, engine=None):
     if record is None:
         return
     if engine is None:
-        from .sessions import owner_client
-        if store.is_evidence_task(task_id):
+        from .sessions import owner_client, personal_sessions
+        bound_owner = None if personal_sessions() else isolated_demo_owner()
+        if bound_owner is not None and (not bound_owner or record.owner_id != bound_owner):
+            store.finish(record.id, "failed", ResearchResult(),
+                         Issue(code="XHS_PERSONAL_SESSION_REQUIRED", message="当前小红书采集会话仅供已绑定账号使用。"))
+            return
+        if url := store.evidence_link(task_id):
+            from ..information_search.xhs_queue import run_link_task
+            engine = partial(run_link_task, url, owner=record.owner_id)
+        elif store.is_evidence_task(task_id):
             from ..information_search.xhs_queue import run_evidence_task
             engine = partial(run_evidence_task, owner=record.owner_id)
         else:
             from .research.engine import run_research
-            # Only the worker claiming a committed recovery can update personal login state.
             connector = partial(owner_client, record.owner_id, recovered=store.is_login_retry(task_id))
             engine = partial(run_research, connector_factory=connector)
     await _execute(record, store, engine)
@@ -129,7 +137,12 @@ def main():
             revisions = RevisionStore(settings.data_dir / 'material-revisions.sqlite3')
             revisions.init()
             recovered_revisions = revisions.recover()
+            from ..mentor_matching.library.recommendations import Recommendations
+            recommendations = Recommendations(settings.data_dir / 'mentor-recommendations.sqlite3')
+            recommendations.recover()
             huey, enqueue = build_queue(settings)
+            for identifier in recommendations.queued_ids():
+                huey.mentor_library_enqueue(identifier)
             for identifier in revisions.queued_ids():
                 huey.revision_enqueue(identifier)
             for identifier in outreach.queued_ids():

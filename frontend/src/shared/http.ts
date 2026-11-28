@@ -6,7 +6,15 @@ export class ApiError extends Error {
 }
 
 export const sessionExpiredEvent = 'baoyan:session-expired';
+export const sessionChangedEvent = 'baoyan:session-changed';
 let privateRequests = new AbortController();
+let expectedUser: string | null = null;
+
+// Private requests name the account this tab confirmed; the server refuses them if the shared cookie
+// now belongs to someone else, so an old page can never write into another account.
+export function setExpectedUser(id: string | null) {
+  expectedUser = id;
+}
 
 // Cancel requests from the previous identity before its cached data is discarded.
 export function cancelPrivateRequests() {
@@ -14,13 +22,17 @@ export function cancelPrivateRequests() {
   privateRequests = new AbortController();
 }
 
-export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob' } = {}): Promise<T> {
-  const { responseType, ...fetchOptions } = options;
+/** `expectedUser`: the account an operation started under. A request sent after an await names that account
+ * instead of whichever one this tab confirms now, so a session that changed meanwhile is refused, not written to. */
+export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob'; expectedUser?: string } = {}): Promise<T> {
+  const { responseType, expectedUser: pinnedUser, ...fetchOptions } = options;
   const isPrivate = !path.startsWith('/auth/');
   const sessionSignal = privateRequests.signal;
   const headers = new Headers(options.headers);
   headers.set('Accept', 'application/json');
   headers.set('X-Workspace-Client', 'web');
+  const account = pinnedUser ?? expectedUser;
+  if (isPrivate && account) headers.set('X-Workspace-User', account);
   if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', options.body instanceof URLSearchParams ? 'application/x-www-form-urlencoded' : 'application/json');
   }
@@ -37,6 +49,7 @@ export async function request<T>(path: string, options: RequestInit & { response
     if (isPrivate) sessionSignal.throwIfAborted();
     const code = typeof body?.detail === 'string' ? body.detail : body?.detail?.code || body?.code || 'REQUEST_FAILED';
     if (isPrivate && response.status === 401) window.dispatchEvent(new Event(sessionExpiredEvent));
+    if (isPrivate && response.status === 409 && code === 'SESSION_CHANGED') window.dispatchEvent(new Event(sessionChangedEvent));
     throw new ApiError(code, response.status);
   }
   if (response.status === 204 || response.headers.get('Content-Length') === '0') return undefined as T;

@@ -49,6 +49,17 @@ async def read_in_browser(url):
     url = official_url(url)
     if not url:
         raise WebError('OFFICIAL_URL_REQUIRED')
+    return await _render(url, DEFAULT_DOMAINS)
+
+
+async def render_public_article(url, domains, document):
+    """Render already-downloaded HTML with the same bounded public-network policy."""
+    if not official_url(url, domains) or not official_url(document[0], domains):
+        raise WebError('OFFICIAL_REDIRECT_BLOCKED')
+    return await _render(url, domains, document=document)
+
+
+async def _render(url, domains, *, document=None):
     if not SLOTS.acquire(blocking=False):
         raise WebError('OFFICIAL_BROWSER_BUSY')
     try:
@@ -61,7 +72,7 @@ async def read_in_browser(url):
             try:
                 context = await browser.new_context(service_workers='block', accept_downloads=False)
                 page = await context.new_page()
-                final_url, content_type, content = await asyncio.to_thread(download, url, DEFAULT_DOMAINS)
+                final_url, content_type, content = document or await asyncio.to_thread(download, url, domains)
                 if 'html' not in content_type.lower():
                     raise WebError('OFFICIAL_FORMAT_UNSUPPORTED')
                 origin = urlsplit(final_url)
@@ -99,22 +110,31 @@ async def read_in_browser(url):
                 await context.route_web_socket('**/*', lambda socket: socket.close())
                 await page.goto(final_url, wait_until='domcontentloaded', timeout=10000)
                 selector = 'article, .v_news_content, .wp_articlecontent, .TRS_Editor, .snr, #vsb_content'
-                # A quiet network may precede a site's timer-driven render.
-                # Wait for the article itself; navigation text is not article evidence.
-                try:
-                    if not await page.locator(selector).count():
+                if document is not None:
+                    try:
                         await page.wait_for_load_state('networkidle', timeout=2500)
-                    await page.wait_for_function("""selector => {
-                        const articles = [...document.querySelectorAll(selector)];
-                        return articles.length
-                            ? articles.some(node => node.innerText?.trim().length >= 60)
-                            : (document.querySelector('main, [role="main"]') || document.body)?.innerText.trim().length >= 60;
-                    }""", arg=selector, timeout=2500)
-                except BrowserTimeout:
-                    if await page.locator(selector).count():
-                        raise WebError('OFFICIAL_PAGE_UNREADABLE') from None
+                    except BrowserTimeout:
+                        pass
+                else:
+                    # A quiet network may precede a site's timer-driven render.
+                    # Wait for the article itself; navigation text is not article evidence.
+                    try:
+                        if not await page.locator(selector).count():
+                            await page.wait_for_load_state('networkidle', timeout=2500)
+                        await page.wait_for_function("""selector => {
+                            const articles = [...document.querySelectorAll(selector)];
+                            return articles.length
+                                ? articles.some(node => node.innerText?.trim().length >= 60)
+                                : (document.querySelector('main, [role="main"]') || document.body)?.innerText.trim().length >= 60;
+                        }""", arg=selector, timeout=2500)
+                    except BrowserTimeout:
+                        if await page.locator(selector).count():
+                            raise WebError('OFFICIAL_PAGE_UNREADABLE') from None
                 if page.url != final_url or not served_document:
                     raise WebError('OFFICIAL_REDIRECT_BLOCKED')
+                if document is not None:
+                    # Refuse very large rendered documents before transferring them to Python.
+                    return await page.evaluate("() => {const html=document.documentElement.outerHTML; return html.length<=2097152 ? html : ''}")
                 full_body = await page.evaluate("""([selector, maxLength]) => {
                     const nodes = [...document.querySelectorAll(selector)];
                     const article = nodes.map(n => n.innerText?.trim()).find(t => t && t.length >= 60);

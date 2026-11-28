@@ -198,6 +198,36 @@ def configure_profile_ai(source, env_file=Path('/etc/yanluai/workbench.env')):
     print(json.dumps({'profile_ai_configuration': 'installed', 'secrets_logged': False}))
 
 
+def configure_zhihu_search(source, env_file=Path('/etc/yanluai/workbench.env')):
+    """Install one operator-supplied Zhihu secret without changing other settings."""
+    root_only()
+    source, env_file = Path(source), Path(env_file)
+    if (source.is_symlink() or env_file.is_symlink() or not env_file.is_file()
+            or source.resolve() == env_file.resolve()):
+        raise ValueError('Private configuration path is invalid')
+    try:
+        values = json.loads(source.read_text())
+        if (not isinstance(values, dict) or set(values) != {'ZHIHU_ACCESS_SECRET'}
+                or not isinstance(values['ZHIHU_ACCESS_SECRET'], str)
+                or not re.fullmatch(r'[A-Za-z0-9_.-]{20,512}', values['ZHIHU_ACCESS_SECRET'])):
+            raise ValueError('Only a valid Zhihu search credential is accepted')
+        with lock('yanluai-deploy.lock'):
+            lines = [line for line in env_file.read_text().splitlines()
+                     if line.partition('=')[0].strip() != 'ZHIHU_ACCESS_SECRET']
+            text = '\n'.join(lines + [f"ZHIHU_ACCESS_SECRET={values['ZHIHU_ACCESS_SECRET']}"]) + '\n'
+            fd, filename = tempfile.mkstemp(prefix='.zhihu-search-', dir=env_file.parent)
+            try:
+                os.fchmod(fd, 0o600)
+                with os.fdopen(fd, 'w') as handle:
+                    handle.write(text)
+                Path(filename).replace(env_file)
+            finally:
+                Path(filename).unlink(missing_ok=True)
+    finally:
+        source.unlink(missing_ok=True)
+    print(json.dumps({'zhihu_search_configuration': 'installed', 'secrets_logged': False}))
+
+
 def bootstrap():
     root_only()
     for directory in [ROOT, ROOT / 'releases', ROOT / 'tools', ROOT / 'incoming', ROOT / 'python']:
@@ -585,12 +615,19 @@ def install(archive, revision):
                 shutil.rmtree(stage)
         # Venv shebangs contain absolute paths: build only after the final rename.
         uv = ROOT / 'tools/uv'
-        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python')}
+        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python'), 'UV_LINK_MODE': 'copy'}
         venv = release / 'backend/.venv'
+        env['UV_PROJECT_ENVIRONMENT'] = str(venv)
+        env.pop('VIRTUAL_ENV', None)
         os.umask(0o022)
         run([uv, 'venv', '--python', '3.12', venv], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--require-hashes', '-r', release / 'artifacts/requirements.txt'], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--no-deps', release / manifest['wheel']], env=env)
+        # A cache entry can carry restrictive modes from a previous operator install. Keep each
+        # release independent and verify it as the actual service user before changing current.
+        run(['chmod', '-R', 'u=rwX,go=rX', venv])
+        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
+             'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
@@ -665,6 +702,8 @@ def main():
     commands.add_parser('prepare-codex')
     profile_ai = commands.add_parser('configure-profile-ai')
     profile_ai.add_argument('--file', type=Path, required=True)
+    zhihu_search = commands.add_parser('configure-zhihu-search')
+    zhihu_search.add_argument('--file', type=Path, required=True)
     deploy = commands.add_parser('install')
     deploy.add_argument('--archive', type=Path, required=True)
     deploy.add_argument('--revision', required=True)
@@ -685,6 +724,8 @@ def main():
         prepare_codex()
     elif args.command == 'configure-profile-ai':
         configure_profile_ai(args.file)
+    elif args.command == 'configure-zhihu-search':
+        configure_zhihu_search(args.file)
     else:
         install(args.archive, args.revision)
 

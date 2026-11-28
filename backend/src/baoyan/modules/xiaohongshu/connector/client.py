@@ -31,6 +31,30 @@ READ_TOOLS = frozenset({"check_login_status", "search_feeds", "get_feed_detail"}
 NOTE_ID = re.compile(r"^[a-zA-Z0-9_-]{1,128}$")
 
 
+def isolated_demo_owner() -> str | None:
+    """Return the assigned owner, an empty string for invalid binding, or None for shared mode."""
+    declared = os.environ.get("XHS_RECOVERY_DEMO_MCP_URL")
+    if not declared:
+        return None
+    configured = os.environ.get("XHS_MCP_URL") or os.environ.get(
+        "XHS_CONNECTOR_BASE_URL", "http://127.0.0.1:18060",
+    ).rstrip("/") + "/mcp"
+    loopback = {"127.0.0.1", "::1", "localhost"}
+    try:
+        demo, actual = urlsplit(declared), urlsplit(configured)
+        same_listener = (demo.hostname in loopback and actual.hostname in loopback
+                         and demo.port is not None and demo.port == actual.port)
+        if declared != configured and not same_listener:
+            return None
+        if (same_listener and demo.scheme == actual.scheme == "http"
+                and 1024 < demo.port != 18060):
+            return os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID") or ""
+    except ValueError:
+        if declared != configured:
+            return None
+    return ""
+
+
 class ConnectorError(Exception):
     def __init__(self, code: str, message: str):
         self.code = code
@@ -189,6 +213,15 @@ class XiaohongshuClient:
                 raise ConnectorError("UPSTREAM_TIMEOUT", "小红书页面等待超时，不能据此认定没有相关笔记。")
             if re.search(r"HTTP\s*429|访问过于频繁|请求过于频繁|触发频率限制", text):
                 raise ConnectorError("UPSTREAM_RATE_LIMITED", "小红书提示访问频率限制，已停止本次采集，请稍后再试。")
+            if name == "get_feed_detail":
+                if re.search(r"(?:该笔记已被删除|该内容因违规已被删除|内容不存在|笔记不存在)", text):
+                    raise ConnectorError("NOTE_NOT_FOUND", "平台提示该笔记已删除或不存在。")
+                if re.search(r"(?:私密笔记|仅作者可见|因用户设置，你无法查看|因违规无法查看)", text):
+                    raise ConnectorError("NOTE_NOT_VISIBLE", "平台提示当前账号不能查看此笔记。")
+                if re.search(r"(?:xsec[_ -]?token\s*(?:已)?(?:过期|失效)|分享链接已过期)", text, re.I):
+                    raise ConnectorError("NOTE_SHARE_EXPIRED", "平台提示分享访问参数已过期。")
+                if "笔记不可访问" in text:
+                    raise ConnectorError("NOTE_UNAVAILABLE", "平台暂未提供这篇笔记的正文。")
             raise ConnectorError("UPSTREAM_ERROR", "小红书工具返回错误，请在采集端检查登录、访问限制或服务状态。")
         return result
 
@@ -261,6 +294,15 @@ class XiaohongshuClient:
                 "skipped_non_note_items": skipped,
                 "scope": "当前搜索页的有限结果；上游未提供分页，不代表全部匹配内容。",
                 "reference_lifetime": "note_ref仅在当前client会话内有效。"}
+
+    async def read_shared_note(self, note_id: str, token: str) -> dict:
+        """Read a caller-supplied share in this session using normal ID checks and token redaction."""
+        ref = "share_" + secrets.token_hex(12)
+        self._access[ref] = NoteAccess(note_id, token)
+        try:
+            return await self.read_note(ReadNoteInput(note_ref=ref))
+        finally:
+            self._access.pop(ref, None)
 
     async def read_note_to_comment_end(self, note_ref: str) -> dict:
         """Direct Python entry point; requires the patched upstream reader."""

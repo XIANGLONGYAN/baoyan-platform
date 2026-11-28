@@ -63,5 +63,6 @@ def profile_facts(profile):
             facts.append(Evidence(id='P' + str(len(facts) + 1), source=source, text=str(value), confirmed=True, field_path=path, role=role))
     walk(profile.student_profile.model_dump(mode='json'), 'student_profile')
     if isinstance(profile.original_profile, dict) and isinstance(profile.original_profile.get('contact'), dict):
-        walk(profile.original_profile['contact'], 'contact')
+        # Phone and email never reach a model; the name is the only contact fact.
+        walk({'name': profile.original_profile['contact'].get('name')}, 'contact')
     return facts

@@ -10,9 +10,12 @@ from fastapi.testclient import TestClient
 import pytest
 
 from baoyan.modules.xiaohongshu import api
-from baoyan.modules.xiaohongshu.connector.client import XiaohongshuClient
-from baoyan.modules.xiaohongshu.schemas import Issue, ResearchRequest, ResearchResult
+from baoyan.modules.xiaohongshu.connector.client import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.research.engine import run_research
+from baoyan.modules.xiaohongshu.schemas import Issue, ResearchRequest, ResearchResult, SourceRecord
+from baoyan.modules.xiaohongshu.sessions import owner_client
 from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.xiaohongshu.worker import execute_task
 from test_web import HEADERS, ORIGIN, signup, web
 
 
@@ -375,3 +378,76 @@ def test_parallel_probes_share_capacity_while_worker_runs(web, monkeypatch):
         worker.result()
         assert browsers[2][0].post(urls[2], headers=HEADERS).status_code == 409
     assert peak == 2 and not queued and store.get(normal.id).status == "succeeded"
+
+
+def _partial_result():
+    return ResearchResult(
+        sources=[SourceRecord(
+            note_id="synthetic1",
+            title="合成资料",
+            source_url="https://www.xiaohongshu.com/explore/synthetic1",
+            fetched_at="2026-10-06T00:00:00Z",
+            detail_read=True,
+            text="已取得的部分笔记",
+        )],
+        coverage="conserved partial evidence",
+    )
+
+
+def test_failed_login_retry_keeps_partial_result(tmp_path):
+    store = TaskStore(tmp_path / "research.sqlite")
+    task, _ = store.create(ResearchRequest(mode="collect", keywords=["sample"]), "owner")
+    assert store.claim(task.id) is not None
+    prior = _partial_result()
+    store.finish(task.id, "partial", prior, Issue(code="LOGIN_REQUIRED", message="log in again"))
+    updated, scheduled = store.retry_after_login(task.id, "owner")
+    assert scheduled and updated.status == "queued" and updated.result == prior
+
+    class LoggedOut:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def call_tool(self, name, arguments):
+            assert name == "xhs_check_login"
+            return {"ok": True, "data": {"status": "not_logged_in"}}
+
+    execute_task(task.id, store, engine=lambda request, *, on_progress: run_research(
+        request, on_progress=on_progress, connector_factory=LoggedOut,
+    ))
+    recovered = store.get(task.id, "owner")
+    assert recovered.result == prior
+    assert recovered.status == "failed"
+    assert recovered.error is not None and recovered.error.code == "LOGIN_REQUIRED"
+
+
+def test_owner_client_isolates_demo_collector_when_bound(monkeypatch):
+    calls = []
+
+    class Probe:
+        async def __aenter__(self):
+            calls.append("from_env")
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+    monkeypatch.delenv("XHS_SESSION_SOCKET", raising=False)
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", "demo-owner")
+    monkeypatch.setattr(XiaohongshuClient, "from_env", Probe)
+
+    async def use(owner):
+        async with owner_client(owner) as client:
+            return client
+
+    assert asyncio.run(use("demo-owner")) is not None
+    assert calls == ["from_env"]
+    with pytest.raises(ConnectorError) as error:
+        asyncio.run(use("someone-else"))
+    assert error.value.code == "DEMO_COLLECTOR_FORBIDDEN"
+    assert calls == ["from_env"]
+    monkeypatch.delenv("XHS_RECOVERY_DEMO_OWNER_ID", raising=False)
+    assert asyncio.run(use("someone-else")) is not None
+    assert calls == ["from_env", "from_env"]
