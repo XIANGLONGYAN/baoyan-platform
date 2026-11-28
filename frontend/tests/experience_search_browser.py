@@ -43,8 +43,13 @@ with TestClient(app) as client, sync_playwright() as pw:
         page=browser.new_page(viewport={'width':width,'height':1000})
         pending_preparation=[]
         hold_preparation=False
+        hold_round=False
+        pending_round=[]
         def serve(route):
             path=urlsplit(route.request.url).path
+            if hold_round and path.endswith('/experience-round'):
+                pending_round.append(route)
+                return
             if hold_preparation and path.endswith('/experience-prepare'):
                 pending_preparation.append(route)
                 return
@@ -151,6 +156,36 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('alert')).to_be_visible()
         assert routed_calls[before:] == ['zhihu']
+        page.goto('http://127.0.0.1:5173/research')
+        hold_round=True
+        page.get_by_label('你想了解什么？').fill('迟到响应隔离')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        page.wait_for_timeout(500)
+        assert pending_round
+        page.locator('a[href="/research/library"]').first.click()
+        expect(page).to_have_url('http://127.0.0.1:5173/research/library')
+        hold_round=False
+        route=pending_round.pop()
+        response=client.post('/web-api/information-search/experience-round',json=route.request.post_data_json)
+        route.fulfill(status=response.status_code,json=response.json())
+        page.wait_for_timeout(500)
+        expect(page).to_have_url('http://127.0.0.1:5173/research/library')
+        page.goto('http://127.0.0.1:5173/research?q=厦门大学面试&session='+original_session+'&model=deepseek-flash')
+        page.wait_for_timeout(300)
+        hold_round=True
+        page.get_by_label('你想了解什么？').fill('同页迟到响应')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        page.wait_for_timeout(500)
+        assert pending_round
+        page.locator('nav.section-tabs a[href="/research"]').click()
+        expect(page).to_have_url('http://127.0.0.1:5173/research')
+        hold_round=False
+        route=pending_round.pop()
+        response=client.post('/web-api/information-search/experience-round',json=route.request.post_data_json)
+        route.fulfill(status=response.status_code,json=response.json())
+        page.wait_for_timeout(500)
+        expect(page).to_have_url('http://127.0.0.1:5173/research')
+        expect(page.get_by_label('你想了解什么？')).to_have_value('')
         page.close()
         print(width,'PASS')
     browser.close()

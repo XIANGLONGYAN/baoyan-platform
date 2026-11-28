@@ -1,6 +1,6 @@
 import XhsSearchRecovery from './XhsSearchRecovery';
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams, Link } from 'react-router';
+import { useSearchParams, useLocation, Link } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { request, errorMessage } from '../../shared/http';
 import { SourceCard } from './UnifiedSearchPage';
@@ -36,6 +36,21 @@ function SearchProgress({ session, round, hasMoreResults }: { session: string; r
   </div>;
 }
 export default function ExperienceSearch() {
+  const location = useLocation();
+  const previous = useRef(location.key);
+  const instance = useRef(location.key);
+  const ownNavigation = useRef<string | null>(null);
+  if (previous.current !== location.key) {
+    // A completed search updates its own URL. History and external navigation
+    // instead create a new session view and retire its pending responses.
+    if (ownNavigation.current !== location.search) instance.current = location.key;
+    ownNavigation.current = null;
+    previous.current = location.key;
+  }
+  return <ExperienceSession key={instance.current} onOwnNavigation={search => { ownNavigation.current = search; }} />;
+}
+
+function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: string) => void }) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') ?? '');
   const [model, setModel] = useState(params.get('model') ?? '');
@@ -47,6 +62,8 @@ export default function ExperienceSearch() {
   const [clarifyText, setClarifyText] = useState('');
   const [activeRound, setActiveRound] = useState(0);
   const [confirmQuestion,setConfirmQuestion]=useState<string|null>(null);
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const lock = useRef(false);
   const attempt = useRef<{signature:string; id:string} | null>(null);
   const capabilities = useCapabilities();
@@ -58,13 +75,13 @@ export default function ExperienceSearch() {
     queryFn:({signal})=>request<{rounds:Round[]}>('/information-search/experience-sessions/'+params.get('session'),{signal}), retry:false});
   useEffect(()=>{
     const first=restore.data?.rounds[0];
-    if(!rounds.length && first && first.session_id===params.get('session') && first.query===query.trim() && first.model_choice===selectedModel && first.preference_key===preferenceKey && !lock.current) {
+    if(first && first.session_id===params.get('session') && first.query===query.trim() && first.model_choice===selectedModel && first.preference_key===preferenceKey && !lock.current) {
       setRounds(restore.data!.rounds);
       setFollowup(restore.data!.rounds.at(-1)?.followup ?? '');
     }
   },[restore.data,query,selectedModel,preferenceKey]);
   const mutation = useMutation({ mutationFn: async ({more, text='', preparedQuery}:{more:boolean; text?:string; preparedQuery?:string}) => {
-    if (lock.current) return;
+    if (!mounted.current || lock.current) return;
     lock.current = true;
     try {
       const root = more ? rounds[0].query : preparedQuery ?? query.trim();
@@ -76,14 +93,16 @@ export default function ExperienceSearch() {
       const round = more ? rounds.at(-1)!.round + 1 : 0;
       setActiveRound(round);
       if (!more) { setRounds([]); setFollowup(''); setFollowOpen(false); setClarify(null); }
+      if (!mounted.current) return;
       setSession(id);
-      const pendingParams = new URLSearchParams(params); pendingParams.set('q',root); pendingParams.set('session',id); pendingParams.set('model',selectedModel); pendingParams.delete('prefs'); setParams(pendingParams,{replace:true});
+      const pendingParams = new URLSearchParams(params); pendingParams.set('q',root); pendingParams.set('session',id); pendingParams.set('model',selectedModel); pendingParams.delete('prefs'); onOwnNavigation('?' + pendingParams.toString()); setParams(pendingParams,{replace:true});
       const result = await request<Round>('/information-search/experience-round', {method:'POST',body:JSON.stringify({session_id:id, query:root, followup:text, round, model_choice:selectedModel})});
+      if (!mounted.current) return;
       setSession(id);
       setRounds(old => more ? [...old.filter(row=>row.round!==result.round), result] : [result]);
       attempt.current=null;
       if(text) setFollowup(text);
-      const next = new URLSearchParams(params); next.set('q',root); next.set('session',id); next.set('model',selectedModel); next.delete('prefs'); setParams(next,{replace:true});
+      const next = new URLSearchParams(params); next.set('q',root); next.set('session',id); next.set('model',selectedModel); next.delete('prefs'); onOwnNavigation('?' + next.toString()); setParams(next,{replace:true});
     } finally {lock.current = false;}
   }});
   const continueDisabled = mutation.isPending || !rounds.length || rounds.at(-1)!.round>=30 || rounds[0]?.model_choice!==selectedModel || rounds[0]?.preference_key!==preferenceKey || preferences.isPending || preferences.isError;

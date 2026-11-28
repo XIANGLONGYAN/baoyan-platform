@@ -156,6 +156,7 @@ function ArticleTitle({ source }: { source: Source }) {
   const text = source.read_status === 'readable' && source.read_text;
   const isNote = source.platform === 'xiaohongshu';
   const noteTitle = isNote && xhsCandidateTitle(source.title);
+  const displayTitle = isNote ? noteTitle || "小红书链接" : source.title;
   const url = new URL(source.url, window.location.origin);
   const shareLink = url.protocol === 'https:' && (
     (['xhslink.com', 'xhslink.cn', 'www.xhslink.com'].includes(url.hostname) && url.pathname.length > 1)
@@ -163,8 +164,8 @@ function ArticleTitle({ source }: { source: Source }) {
       && /^\/(?:explore|discovery\/item)\/[0-9a-f]{24}\/?$/i.test(url.pathname)
       && url.searchParams.getAll('xsec_token').length <= 1)
   );
-  return <><h4><button className="article-title-link" onClick={() => setOpen(true)}>{source.title}</button></h4>
-    <Dialog open={open} title={source.title} onClose={() => {setOpen(false); setPhone(false); setCopy('');}}>
+  return <><h4><button className="article-title-link" onClick={() => setOpen(true)}>{displayTitle}</button></h4>
+    {open && <Dialog open={open} title={displayTitle} onClose={() => {setOpen(false); setPhone(false); setCopy('');}}>
       {text ? <div style={{whiteSpace:'pre-wrap', overflowWrap:'anywhere'}}>{text}</div>
         : <><p>{source.excerpt ? '来源摘要' : source.read_status === 'verification_required' ? '原文需要平台验证' : '暂无已读取正文'}</p>{source.excerpt && <p>{source.excerpt}</p>}</>}
       <div className="information-actions">
@@ -179,7 +180,7 @@ function ArticleTitle({ source }: { source: Source }) {
       </div>
       {phone && <QRCodeSVG value={source.url} size={176} marginSize={4} title="原文链接"/>}
       {copy && <p role="status">{copy}</p>}
-    </Dialog></>;
+    </Dialog>}</>;
 }
 
 export function SourceCard({ source, savedId, userSuppliedText }: {
@@ -191,7 +192,7 @@ export function SourceCard({ source, savedId, userSuppliedText }: {
     const title = xhsCandidateTitle(source.title);
     return <div className="wechat-result">
       <p>小红书</p>
-      <ArticleTitle source={{...source,title:title || '小红书链接'}}/>
+      <ArticleTitle source={{...source,title:title || ''}}/>
 
       {source.excerpt && <p>{source.excerpt}</p>}
       <div className="result-bookmark">{savedId ? <Link to={'/research/library?item=' + encodeURIComponent(savedId)}>查看已收藏资料</Link>
@@ -202,7 +203,7 @@ export function SourceCard({ source, savedId, userSuppliedText }: {
   const created = sourceDate(source.created_at);
   const edited = sourceDate(source.edited_at);
   return <div className="wechat-result">
-    <p>{platform[source.platform]}</p>
+    <p>{platform[source.platform]}{userSuppliedText && " · 个人收藏正文"}</p>
     <ArticleTitle source={source}/>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
     {source.excerpt && <p>{source.excerpt}</p>}
