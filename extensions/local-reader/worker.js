@@ -110,7 +110,7 @@ chrome.runtime.onConnect.addListener((port) => {
       let deadline = Date.now() + 30000;
       while (!closed && Date.now() < deadline) {
         const tab = await chrome.tabs.get(tabId);
-        if (tab.status === "complete") {
+        if (tab.status === "complete" || (tab.url && identify(tab.url) === target)) {
           if (!tab.url) return post({ status: "unavailable" });
           const [{ result }] = await chrome.scripting.executeScript({
             target: { tabId },
