@@ -13,6 +13,7 @@ from baoyan.modules.information_search.experience import create_experience_route
 ROOT=Path(__file__).resolve().parents[2]
 PROOF=ROOT/'var'/'experience-proof'
 PROOF.mkdir(parents=True,exist_ok=True)
+owner=['browser-fixture']
 model_calls=[]; source_calls=[]; routed_calls=[]
 async def terms(query,choice,previous,preferences=None,followup=""):
     model_calls.append(query)
@@ -35,8 +36,8 @@ app=FastAPI(); router=APIRouter(prefix='/web-api/information-search')
 preference_path=PROOF/'preferences.sqlite'
 def read_preferences(owner):
     with database(preference_path) as db: return preferences_for(db,owner).model_dump()
-router.include_router(create_experience_router(preference_path,lambda:'browser-fixture',PROOF/'message.sqlite',None,None,None))
-sessions.install(router,PROOF/'rounds.sqlite',lambda:'browser-fixture',execute,preference_reader=read_preferences);app.include_router(router)
+router.include_router(create_experience_router(preference_path,lambda:owner[0],PROOF/'message.sqlite',None,None,None))
+sessions.install(router,PROOF/'rounds.sqlite',lambda:owner[0],execute,preference_reader=read_preferences);app.include_router(router)
 with TestClient(app) as client, sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=__import__('os').environ.get('BAOYAN_CHROMIUM_EXECUTABLE'))
     for width in (1440,375):
@@ -56,7 +57,7 @@ with TestClient(app) as client, sync_playwright() as pw:
             if path.startswith('/web-api/information-search/'):
                 response=client.request(route.request.method,path,content=route.request.post_data,headers={'content-type':'application/json'})
                 return route.fulfill(status=response.status_code,json=response.json())
-            if path.endswith('/auth/me'): data={'id':'browser-fixture','email':'demo@example.org','is_verified':True,'is_active':True}
+            if path.endswith('/auth/me'): data={'id':owner[0],'email':'demo@example.org','is_verified':True,'is_active':True}
             elif path.endswith('/xhs/capabilities'): data={'collection_enabled':True,'model_configured':True,'default_model':'deepseek-flash','model_options':['deepseek-flash','gpt-6.2-sol']}
             elif path.endswith('/xhs/tasks'):
                 data = [dict(id=f'history-{i}', request={'question': f'历史调研{i}'},
@@ -86,6 +87,7 @@ with TestClient(app) as client, sync_playwright() as pw:
         expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
         from urllib.parse import parse_qs
         original_session=parse_qs(urlsplit(page.url).query)['session'][0]
+        assert set(parse_qs(urlsplit(page.url).query)) == {'session'}
         page.get_by_role('button',name='我想追问',exact=True).click()
         page.get_by_label('追问内容').fill('再找一些')
         page.get_by_role('button',name='发送追问',exact=True).click()
@@ -186,6 +188,18 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.wait_for_timeout(500)
         expect(page).to_have_url('http://127.0.0.1:5173/research')
         expect(page.get_by_label('你想了解什么？')).to_have_value('')
+        owner[0]='other-browser-owner'
+        page.goto('http://127.0.0.1:5173/research?session='+original_session+'&q=不应显示他人问题&model=deepseek-flash')
+        expect(page.get_by_label('你想了解什么？')).to_have_value('')
+        page.wait_for_timeout(400)
+        assert set(parse_qs(urlsplit(page.url).query)) == {'session'}
+        expect(page.get_by_label('你想了解什么？')).to_have_value('')
+        owner[0]='browser-fixture'
+        page.goto('http://127.0.0.1:5173/research?session='+original_session+'&q=不可信旧参数')
+        expect(page.get_by_label('你想了解什么？')).to_have_value('厦门大学面试')
+        assert set(parse_qs(urlsplit(page.url).query)) == {'session'}
+        page.goto('http://127.0.0.1:5173/research?q=独立示例预填')
+        expect(page.get_by_label('你想了解什么？')).to_have_value('独立示例预填')
         page.close()
         print(width,'PASS')
     browser.close()

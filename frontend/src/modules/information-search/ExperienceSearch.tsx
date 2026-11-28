@@ -52,8 +52,8 @@ export default function ExperienceSearch() {
 
 function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: string) => void }) {
   const [params, setParams] = useSearchParams();
-  const [query, setQuery] = useState(params.get('q') ?? '');
-  const [model, setModel] = useState(params.get('model') ?? '');
+  const [query, setQuery] = useState(params.has('session') ? '' : params.get('q') ?? '');
+  const [model, setModel] = useState(params.has('session') ? '' : params.get('model') ?? '');
   const [rounds, setRounds] = useState<Round[]>([]);
   const [session, setSession] = useState(params.get('session') ?? crypto.randomUUID());
   const [followup, setFollowup] = useState('');
@@ -73,13 +73,22 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
   const selectedModel = model || capabilities.data?.default_model || 'configured';
   const restore = useQuery({queryKey:['experience-session',params.get('session')], enabled:Boolean(params.get('session')),
     queryFn:({signal})=>request<{rounds:Round[]}>('/information-search/experience-sessions/'+params.get('session'),{signal}), retry:false});
+  useEffect(() => {
+    if (params.has('session') && (params.has('q') || params.has('model'))) {
+      const next = new URLSearchParams(params); next.delete('q'); next.delete('model');
+      onOwnNavigation('?' + next.toString()); setParams(next, {replace:true});
+    }
+  }, [params, setParams, onOwnNavigation]);
   useEffect(()=>{
     const first=restore.data?.rounds[0];
-    if(first && first.session_id===params.get('session') && first.query===query.trim() && first.model_choice===selectedModel && first.preference_key===preferenceKey && !lock.current) {
-      setRounds(restore.data!.rounds);
-      setFollowup(restore.data!.rounds.at(-1)?.followup ?? '');
+    if(first && first.session_id===params.get('session') && !lock.current) {
+      setQuery(first.query); setModel(first.model_choice); setSession(first.session_id);
+      if (first.preference_key===preferenceKey) {
+        setRounds(restore.data!.rounds);
+        setFollowup(restore.data!.rounds.at(-1)?.followup ?? '');
+      }
     }
-  },[restore.data,query,selectedModel,preferenceKey]);
+  },[restore.data,preferenceKey]);
   const mutation = useMutation({ mutationFn: async ({more, text='', preparedQuery}:{more:boolean; text?:string; preparedQuery?:string}) => {
     if (!mounted.current || lock.current) return;
     lock.current = true;
@@ -95,14 +104,14 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
       if (!more) { setRounds([]); setFollowup(''); setFollowOpen(false); setClarify(null); }
       if (!mounted.current) return;
       setSession(id);
-      const pendingParams = new URLSearchParams(params); pendingParams.set('q',root); pendingParams.set('session',id); pendingParams.set('model',selectedModel); pendingParams.delete('prefs'); onOwnNavigation('?' + pendingParams.toString()); setParams(pendingParams,{replace:true});
+      const pendingParams = new URLSearchParams({session:id}); onOwnNavigation('?' + pendingParams.toString()); setParams(pendingParams,{replace:true});
       const result = await request<Round>('/information-search/experience-round', {method:'POST',body:JSON.stringify({session_id:id, query:root, followup:text, round, model_choice:selectedModel})});
       if (!mounted.current) return;
       setSession(id);
       setRounds(old => more ? [...old.filter(row=>row.round!==result.round), result] : [result]);
       attempt.current=null;
       if(text) setFollowup(text);
-      const next = new URLSearchParams(params); next.set('q',root); next.set('session',id); next.set('model',selectedModel); next.delete('prefs'); onOwnNavigation('?' + next.toString()); setParams(next,{replace:true});
+      const next = new URLSearchParams({session:id}); onOwnNavigation('?' + next.toString()); setParams(next,{replace:true});
     } finally {lock.current = false;}
   }});
   const continueDisabled = mutation.isPending || !rounds.length || rounds.at(-1)!.round>=30 || rounds[0]?.model_choice!==selectedModel || rounds[0]?.preference_key!==preferenceKey || preferences.isPending || preferences.isError;
