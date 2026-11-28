@@ -131,7 +131,7 @@ def create_router(
                                 headers={"Retry-After": "8"})
         try:
             async with asyncio.timeout(12):
-                async with owner_client(owner) as client:
+                async with owner_client(owner, probe=True) as client:
                     login = await client.check_login()
                     if corroborate_logout and client.corroborate_logout and login["status"] == "not_logged_in":
                         login = {"status": "unknown"}

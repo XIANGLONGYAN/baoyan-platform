@@ -215,3 +215,41 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
     unavailable = client.get(submit(client), headers=HEADERS).json()
     assert unavailable["error"]["code"] == "CONNECTION_FAILED"
     assert not unavailable["login_demo_qr_available"]
+
+
+def test_idle_status_probes_are_reclaimed_before_live_qr(web, tmp_path, monkeypatch):
+    client, store, queued, _, directory, account = web
+    monkeypatch.setenv("XHS_SESSION_LIMIT", "1")
+    sock = tmp_path / "s"
+    binary = tmp_path / "collector"
+    binary.write_text("#!" + sys.executable + "\n" + FAKE)
+    binary.chmod(0o700)
+    root = tmp_path / "owners"
+    monkeypatch.setenv("XHS_SESSION_ROOT", str(root))
+    monkeypatch.setenv("XHS_SESSION_SOCKET", str(sock))
+    monkeypatch.setenv("XHS_SESSION_BINARY", str(binary))
+    service = subprocess.Popen([sys.executable, "-m", "baoyan.modules.xiaohongshu.session_service"])
+    try:
+        for _ in range(150):
+            if sock.exists():
+                break
+            time.sleep(.04)
+        else:
+            pytest.fail("supervisor did not start")
+        status_path = "/web-api/xhs/connection/status"
+        qr_path = "/web-api/xhs/connection/qr"
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "not_logged_in"}
+        with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12347)) as other:
+            signup(other, directory, "probe-reclaim@example.com")
+            qr = other.post(qr_path, headers=HEADERS)
+            assert qr.status_code == 200 and qr.json()["qr_id"] and qr.json()["image"]
+            assert other.post(qr_path, headers=HEADERS).json() == qr.json()
+            with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12348)) as third:
+                signup(third, directory, "probe-busy@example.com")
+                busy = third.post(status_path, headers=HEADERS)
+                assert busy.status_code == 503
+                assert busy.json()["detail"]["code"] == "LOGIN_CHECK_UNAVAILABLE"
+            assert other.post(qr_path, headers=HEADERS).json() == qr.json()
+    finally:
+        service.terminate()
+        service.wait(10)

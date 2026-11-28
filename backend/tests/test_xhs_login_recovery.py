@@ -327,7 +327,7 @@ def test_parallel_probes_share_capacity_while_worker_runs(web, monkeypatch):
     worker_running = Event()
 
     @asynccontextmanager
-    async def connector(owner):
+    async def connector(owner, **_kwargs):
         class Probe:
             async def check_login(self):
                 nonlocal peak
