@@ -14,6 +14,14 @@
 
 # 当前项目状态与下一步
 
+## 2026-11-28 生产导师库未装载定位
+
+- 香港运行版本 `4815102b6bd1b09b0a07060a3a12ec9ef38bc120`；公网 health 正常。05:27 UTC（北京时间13:27）对运行中 web/worker 分别核对：均 active，未配置 `MENTOR_LIBRARY_DIR`，实际读取 `/var/lib/yanluai/xhs-app/mentor-library`。
+- 该知识库根目录、`current.json` 及 `versions` 均不存在；以两个服务各自的实际账号读取均得到 `LIBRARY_NOT_READY`，对应页面“导师知识库尚未装载”。代码发布成功不代表私有数据已经部署。
+- 对 `/var/lib/yanluai`、`/srv/yanluai/incoming` 的有限只读盘点未找到导师库指针或 `mentors.sqlite3`；未检查其他私人目录，不断言整台主机不存在交付数据。当前维护工作树未取得原 Windows 私有交付包。
+- 后续：取得 `delivery-20261120-v2` 私有交付包或已构建版本的受控位置，部署到实际知识库路径，核验 web/worker 身份可读并激活，再验证搜索。当前搜索尚未恢复，未伪造空库、修改数据指针或重启服务。
+- [只读诊断记录](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46112135300) 成功；工具随 #122 合入，仅运维改动，未触发应用发布。已在 [#63 留下定位与交付接点](https://github.com/XIANGLONGYAN/baoyan-platform/pull/63#issuecomment-7234688120)。
+
 ## 2026-11-26 PR #63 同步最新main
 
 - 首次同步后main在处理期间合入#117至95eece5b5，故再次合并，新增package.json冲突将auth-return和resume-changes两组测试并存；主线材料编辑器、API生成入口与旧简历页处理均保留。第二次合并后108项导师/资料契约/简历引擎专项通过，前端API/类型/19项测试/构建、Node3项、导师桌面/375px四场景与主线材料编辑器1440/390px两场景通过。完整LinuxCI需按最终head重新运行，不沿用首次同步的CI结果。
