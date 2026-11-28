@@ -3,7 +3,7 @@ import os
 
 from mcp.server import MCPServer
 
-from .inbox import allowed, database, deliver, subscribe
+from .inbox import database, deliver, subscribe
 
 server = MCPServer("baoyan-message-sources")
 
@@ -18,7 +18,7 @@ def list_sources() -> dict:
     import json
     with database() as db:
         db.execute("BEGIN")
-        sources = allowed(owner(), db=db)
+        sources = {"wechat"}
         rows = db.execute("SELECT source, keywords FROM subscriptions WHERE owner=?", (owner(),))
         return {"available": sorted(sources), "subscriptions": {
             row["source"]: json.loads(row["keywords"]) for row in rows if row["source"] in sources}}
@@ -34,6 +34,8 @@ def set_subscription(source: str, keywords: list[str]) -> str:
 @server.tool()
 def unsubscribe(source: str) -> str:
     """停止接收此来源的新提醒。"""
+    if source != "wechat":
+        raise ValueError("请选择已授权来源")
     with database() as db:
         fields = (owner(), source)
         db.execute("DELETE FROM subscriptions WHERE owner=? AND source=?", fields)
@@ -47,11 +49,9 @@ def list_alerts(after_id: int = 0) -> list[dict]:
     user = owner()
     with database() as db:
         db.execute("BEGIN")
-        sources = sorted(allowed(user, db=db))
-        placeholders = ", ".join("?" for _ in sources)
-        return [dict(row) for row in db.execute(f"""SELECT id, source, event, content, created
-            FROM alerts WHERE owner=? AND id>? AND source IN ({placeholders})
-            ORDER BY id LIMIT 100""", (user, after_id, *sources))]
+        return [dict(row) for row in db.execute("""SELECT id, source, event, content, created
+            FROM alerts WHERE owner=? AND id>? AND source='wechat'
+            ORDER BY id LIMIT 100""", (user, after_id))]
 
 
 @server.tool()

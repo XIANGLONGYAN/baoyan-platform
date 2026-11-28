@@ -92,20 +92,32 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
     def state(owner):
         return root / hashlib.sha256(owner.encode()).hexdigest()
 
+    status_path = "/web-api/xhs/connection/status"
+    qr_path = "/web-api/xhs/connection/qr"
     service = start()
     try:
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "not_logged_in"}
+        standalone = client.post(qr_path, headers=HEADERS).json()
+        assert standalone["qr_id"] and standalone["image"]
+        assert not queued and store.list(account["id"]) == []
+        cookie = state(account["id"]) / "cookies.json"
+        cookie.write_text("synthetic")
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "logged_in"}
+        assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
+        cookie.unlink()
         path = submit(client)
         assert client.get(path, headers=HEADERS).json()["login_demo_qr_available"]
         url = path + "/demo-login-qr"
         with ThreadPoolExecutor(2) as pool:
             responses = list(pool.map(lambda _: client.post(url, headers=HEADERS), range(2)))
+        assert responses[0].json() == standalone
         assert responses[0].status_code == 200
         assert responses[0].json()["image"] == responses[1].json()["image"]
         first = state(account["id"])
         assert (first / "qr-count").read_text() == "Q"
         replace = {"replace_qr": responses[0].json()["qr_id"]}
         with ThreadPoolExecutor(2) as pool:
-            updates = list(pool.map(lambda _: client.post(url, params=replace, headers=HEADERS).json(), range(2)))
+            updates = list(pool.map(lambda endpoint: client.post(endpoint, params=replace, headers=HEADERS).json(), [qr_path, url]))
         assert updates[0] == updates[1] == client.post(url, headers=HEADERS).json()
         assert updates[0]["image"] != responses[0].json()["image"]
         assert (first / "qr-count").read_text() == "QQ"
@@ -120,8 +132,10 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
             other_id = signup(other, directory, "personal-second@example.com")["id"]
             assert other.post(url, headers=HEADERS).status_code == 404
             other_path = submit(other)
+            assert other.post(status_path, headers=HEADERS).json() == {"status": "not_logged_in"}
             other_qr = other.post(other_path + "/demo-login-qr", headers=HEADERS)
             assert other_qr.json()["image"] != responses[0].json()["image"]
+            assert other.post(qr_path, headers=HEADERS).json() == other_qr.json()
             second = state(other_id)
             assert (second / "qr-count").read_text() == "Q"
             # Complete an in-flight probe only after revoking this real Web session.
@@ -154,6 +168,8 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
             assert not full["login_demo_qr_available"]
         # Simulated official scan writes to the collector's own persistent location.
         (first / "cookies.json").write_text("synthetic")
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "logged_in"}
+        assert not queued
         resumed = client.post(path + "/retry-login", headers=HEADERS)
         assert resumed.status_code == 202
         assert path.endswith(queued[0]) and not (first / "confirmed-login").exists()
@@ -166,9 +182,11 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         sock.unlink(missing_ok=True)
         service = start()
         assert client.get(submit(client), headers=HEADERS).json()["status"] == "succeeded"
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "logged_in"}
         assert (first / "qr-count").read_text() == "QQQQ"
         assert not (state(other_id) / "cookies.json").exists()
         (first / "cookies.json").unlink()
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "unknown"}
         failure = first / "search-error"
         for reason, code in [("ERR_TIMED_OUT", "UPSTREAM_TIMEOUT"),
                              ("小红书要求安全验证", "VERIFICATION_REQUIRED"),
@@ -197,3 +215,41 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
     unavailable = client.get(submit(client), headers=HEADERS).json()
     assert unavailable["error"]["code"] == "CONNECTION_FAILED"
     assert not unavailable["login_demo_qr_available"]
+
+
+def test_idle_status_probes_are_reclaimed_before_live_qr(web, tmp_path, monkeypatch):
+    client, store, queued, _, directory, account = web
+    monkeypatch.setenv("XHS_SESSION_LIMIT", "1")
+    sock = tmp_path / "s"
+    binary = tmp_path / "collector"
+    binary.write_text("#!" + sys.executable + "\n" + FAKE)
+    binary.chmod(0o700)
+    root = tmp_path / "owners"
+    monkeypatch.setenv("XHS_SESSION_ROOT", str(root))
+    monkeypatch.setenv("XHS_SESSION_SOCKET", str(sock))
+    monkeypatch.setenv("XHS_SESSION_BINARY", str(binary))
+    service = subprocess.Popen([sys.executable, "-m", "baoyan.modules.xiaohongshu.session_service"])
+    try:
+        for _ in range(150):
+            if sock.exists():
+                break
+            time.sleep(.04)
+        else:
+            pytest.fail("supervisor did not start")
+        status_path = "/web-api/xhs/connection/status"
+        qr_path = "/web-api/xhs/connection/qr"
+        assert client.post(status_path, headers=HEADERS).json() == {"status": "not_logged_in"}
+        with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12347)) as other:
+            signup(other, directory, "probe-reclaim@example.com")
+            qr = other.post(qr_path, headers=HEADERS)
+            assert qr.status_code == 200 and qr.json()["qr_id"] and qr.json()["image"]
+            assert other.post(qr_path, headers=HEADERS).json() == qr.json()
+            with TestClient(client.app, base_url=ORIGIN, client=("127.0.0.1", 12348)) as third:
+                signup(third, directory, "probe-busy@example.com")
+                busy = third.post(status_path, headers=HEADERS)
+                assert busy.status_code == 503
+                assert busy.json()["detail"]["code"] == "LOGIN_CHECK_UNAVAILABLE"
+            assert other.post(qr_path, headers=HEADERS).json() == qr.json()
+    finally:
+        service.terminate()
+        service.wait(10)

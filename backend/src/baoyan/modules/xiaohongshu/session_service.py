@@ -26,6 +26,7 @@ class Instance:
     idle_since: float = 0
     qr_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     qr: dict = field(default_factory=dict)
+    status_only: bool = False
 
     async def get_qr(self, replace_qr=None):
         async with self.qr_lock:
@@ -62,10 +63,23 @@ class Pool:
             pass
         item.process.wait()
 
-    def acquire(self, owner):
+    def reclaim_idle_probe(self):
+        now = time.time()
+        for owner, item in list(self.instances.items()):
+            if item.leases or not item.status_only:
+                continue
+            if item.qr.get("expires_at", 0) > now:
+                continue
+            self.stop(owner)
+            return True
+        return False
+
+    def acquire(self, owner, purpose="lease"):
         self.reap()
         item = self.instances.get(owner)
         if item is None:
+            if len(self.instances) >= self.limit:
+                self.reclaim_idle_probe()
             if len(self.instances) >= self.limit:
                 return None
             state = self.root / hashlib.sha256(owner.encode()).hexdigest()
@@ -80,6 +94,9 @@ class Pool:
                 cwd=state, env=env, start_new_session=True, stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             item = self.instances[owner] = Instance(process, port, token, state)
+            item.status_only = purpose == "probe"
+        elif purpose != "probe":
+            item.status_only = False
         item.leases += 1
         return item
 
@@ -91,9 +108,9 @@ class Pool:
             if not isinstance(owner, str) or not 1 <= len(owner) <= 128:
                 return
             action = request.get("action")
-            if action not in {"lease", "recovered_lease", "qr"}:
+            if action not in {"lease", "recovered_lease", "qr", "probe"}:
                 return
-            item = self.acquire(owner)
+            item = self.acquire(owner, purpose=action)
             if item:
                 async with asyncio.timeout(8):
                     while item.process.poll() is None:

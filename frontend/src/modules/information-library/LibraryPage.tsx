@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpRight, Bookmark } from 'lucide-react';
 import { request } from '../../shared/http';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { useAuth } from '../accounts/AuthProvider';
 import { FolderTools, CompleteBody, sourceNames } from './Organization';
 import SummaryPanel from './SummaryPanel';
@@ -70,7 +71,8 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });
-  const url = safeExternalUrl(entry.url);
+  const external = safeExternalUrl(entry.url);
+  const url = external ? xhsNoteHref(external) ?? external : undefined;
   const platformTitle = entry.snapshot.warnings?.includes(verifiedXhsTitleWarning) ? entry.snapshot.title : undefined;
   const warnings = (entry.snapshot.warnings ?? []).filter(warning => warning !== verifiedXhsTitleWarning);
   return (
