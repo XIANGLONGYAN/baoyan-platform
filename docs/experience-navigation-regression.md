@@ -9,3 +9,7 @@
 行为对照：原版延迟响应先红；修复后1440/375均覆盖跨栏目与同页导航的迟到响应、历史与追问、失败后重试、来源过滤及QQ-only拒绝。完整library-summary-browser两视口通过，既有私人正文、候选标题、摘要、收藏重开与账号隔离保留。build含TypeScript通过。平台/模型受控，不是本轮真人平台取文。
 
 脚本：frontend/tests/experience_search_browser.py、library-summary-browser.py。红测var/same-route-red.log；绿测var/same-route-final2.log和original-library-regression.log。联合组合另保留8个真实PR祖先，未替管理员合入。
+
+2026-11-28 实际队列阻断：旧TaskStore没有expose_login_recovery，不能将此前模拟round恢复算完整队列验收。新增事务方法只把同owner、未取消、failed/partial且明确LOGIN_REQUIRED的evidence任务转为本人可见原任务；verification、限流、超时不暴露。保留warning-only旧partial，finally仅删除未被提升记录。
+
+新增实际TaskStore+SQLite Huey+认证Web API测试：experience-round首次真实入队，受控上游LOGIN_REQUIRED，helper提升持久任务且可回读；第二账号详情与retry均404；本人POST retry-login返回202，同一ID仅第二次执行；完成后experience-recover只回填此原任务、重复调用幂等且无第三次入队。外部采集器与模型为替身，不是本轮真人平台扫码。此前1133全量通过未覆盖这个缺失方法，不能替代本专项。
