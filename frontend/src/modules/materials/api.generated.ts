@@ -2994,6 +2994,11 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+            /**
+             * Use Profile
+             * @default true
+             */
+            use_profile: boolean;
         };
         /** Strategy */
         Strategy: {
