@@ -62,6 +62,7 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
   const [clarifyText, setClarifyText] = useState('');
   const [activeRound, setActiveRound] = useState(0);
   const [confirmQuestion,setConfirmQuestion]=useState<string|null>(null);
+  const requestPath = useRef(window.location.pathname);
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const lock = useRef(false);
@@ -90,7 +91,7 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
     }
   },[restore.data,preferenceKey]);
   const mutation = useMutation({ mutationFn: async ({more, text='', preparedQuery}:{more:boolean; text?:string; preparedQuery?:string}) => {
-    if (!mounted.current || lock.current) return;
+    if (!mounted.current || lock.current || window.location.pathname !== requestPath.current) return;
     lock.current = true;
     try {
       const root = more ? rounds[0].query : preparedQuery ?? query.trim();
@@ -106,7 +107,7 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
       setSession(id);
       const pendingParams = new URLSearchParams({session:id}); onOwnNavigation('?' + pendingParams.toString()); setParams(pendingParams,{replace:true});
       const result = await request<Round>('/information-search/experience-round', {method:'POST',body:JSON.stringify({session_id:id, query:root, followup:text, round, model_choice:selectedModel})});
-      if (!mounted.current) return;
+      if (!mounted.current || window.location.pathname !== requestPath.current || new URLSearchParams(window.location.search).get('session') !== id) return;
       setSession(id);
       setRounds(old => more ? [...old.filter(row=>row.round!==result.round), result] : [result]);
       attempt.current=null;
