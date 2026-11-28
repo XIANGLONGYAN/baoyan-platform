@@ -89,7 +89,7 @@ def public_addresses(host, port):
     return addresses
 
 
-def download(url, domains, *, max_bytes=MAX_BYTES):
+def download(url, domains, *, max_bytes=MAX_BYTES, check_redirect=None):
     for _ in range(4):
         url = official_url(url, domains)
         if not url: raise WebError('OFFICIAL_REDIRECT_BLOCKED')
@@ -105,7 +105,10 @@ def download(url, domains, *, max_bytes=MAX_BYTES):
             if response.status in (301,302,303,307,308):
                 location = response.getheader('Location')
                 if not location: raise WebError('OFFICIAL_REDIRECT_BLOCKED')
-                url = urljoin(url,location); continue
+                url = urljoin(url,location)
+                if check_redirect is not None:
+                    check_redirect(url)
+                continue
             if response.status in (401,403,429): raise WebError('OFFICIAL_ACCESS_RESTRICTED')
             if response.status != 200: raise WebError('OFFICIAL_HTTP_ERROR')
             content = response.read(max_bytes+1)

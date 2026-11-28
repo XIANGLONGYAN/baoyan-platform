@@ -5,7 +5,7 @@ limits. Call ``init``/``close`` in the app lifespan. No files are written merely
 by constructing this object, so schema generation needs no live account database.
 """
 from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager, closing
+from contextlib import asynccontextmanager, closing, contextmanager
 from datetime import datetime, timedelta, timezone
 import os
 import secrets
@@ -100,6 +100,21 @@ class UserDatabase(SQLAlchemyUserDatabase[User, uuid.UUID]):
 
 
 class Accounts:
+    @contextmanager
+    def session_commit_guard(self, request, owner):
+        # Serialize the short task commit/enqueue with logout, reset and disable.
+        with closing(sqlite3.connect(self.settings.database, timeout=10)) as db:
+            db.execute("BEGIN IMMEDIATE")
+            cutoff = datetime.now(timezone.utc) - timedelta(seconds=self.settings.session_lifetime_seconds)
+            row = db.execute(
+                'SELECT 1 FROM accesstoken t JOIN "user" u ON u.id=t.user_id '
+                'WHERE t.token=? AND u.id=? AND u.is_active=1 AND u.is_verified=1 AND t.created_at>=?',
+                (request.cookies.get("baoyan_session"), owner, cutoff.replace(tzinfo=None).isoformat(" ")),
+            ).fetchone()
+            if row is None:
+                raise HTTPException(401, detail={"code": "SESSION_REVOKED", "message": "请重新登录工作台。"})
+            yield
+
     def __init__(self, settings: AccountSettings):
         self.settings = settings
         self.secret = settings.secret

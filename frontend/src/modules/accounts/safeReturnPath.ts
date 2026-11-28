@@ -1,0 +1,4 @@
+export function safeReturnPath(value: string | null) {
+  if (!value || !/^\/(?:$|profile$|application-profile$|resume-review(?:\?[^#]*)?$|reading(?:\?[^#]*)?$|notices(?:\?[^#]*)?$|applications(?:\?[^#]*)?$|calendar(?:\?[^#]*)?$|interview(?:\/video)?(?:\?[^#]*)?$|mentor-matching$|mentor-library(?:\/matching|\/mentors\/[A-Za-z0-9_-]+)?(?:\?[^#]*)?$|mentor-intents(?:\?[^#]*)?$|mentor-outreach(?:\?[^#]*)?$|mentor-discovery(?:\?[^#]*)?$|materials(?:\?[^#]*)?$|research(?:\/[A-Za-z0-9_-]+)?(?:\?[^#]*)?$)/.test(value)) return '/';
+  return value;
+}

@@ -28,7 +28,7 @@ export function requestedSources(choice: SourceChoice): Platform[] | undefined {
 const accessMessages: Partial<Record<string, string>> = {
   login_required: '需要登录授权，暂时无法读取该来源。',
   verification_required: '原网站要求验证，相关原文待核。',
-  not_configured: '工作台尚未配置该来源，请联系管理员。',
+  not_configured: '服务配置或授权不可用，需要平台处理。你可以先查看其他来源的结果。',
   quota_unavailable: '服务授权或额度暂不可用。',
   rate_limited: '该来源请求较频繁，请稍后重试。',
 };
@@ -101,6 +101,28 @@ function QQSourceBookmark({ url }: { url: string }) {
   return match ? <MessageBookmark id={match[1]} /> : null;
 }
 
+function SourceInvitation({ source }: { source: Source }) {
+  const invite = source.invitation;
+  const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
+  const mutation = useMutation({
+    mutationFn: () => request('/information-search/source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
+    onSuccess: () => setStage('done'),
+  });
+  if (!invite?.id) return source.platform === 'official' ? <p>跟踪来源待核</p> : null;
+  if (stage === 'done' || invite.subscribed) return <Link to="/notices#following-title">已关注 · 查看公告跟踪</Link>;
+  if (stage === 'skip') return null;
+  return <div className="information-actions">
+    <span>{invite.label}</span>
+    {invite.source_url ? <a href={invite.source_url} target="_blank" rel="noreferrer">跟踪此官网栏目</a> : <span>按该单位官网检索公告</span>}
+    {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
+      跟踪该院系公告</button> :
+      <button type="button" className="button button--primary" disabled={mutation.isPending}
+        onClick={()=>mutation.mutate()}>确认加入公告跟踪</button>}
+    <button type="button" className="text-link" disabled={mutation.isPending} onClick={()=>setStage('skip')}>跳过</button>
+    {mutation.isError && <p role="alert">{errorMessage(mutation.error)}</p>}
+  </div>;
+}
+
 function WechatSourceInvitation({ source }: { source: Source }) {
   const invite = source.wechat_invitation;
   const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
@@ -114,7 +136,7 @@ function WechatSourceInvitation({ source }: { source: Source }) {
   if (stage === 'skip') return null;
   return <div className="information-actions">
     <span>{invite.label}</span>
-    {!campus && <span>保存到我的来源，持续更新尚未开放</span>}
+    {!campus && <span>保存后可在来源关注中启用首次文章核验</span>}
     {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
       {campus ? '跟踪该院系公告' : '关注该来源'}</button> :
       <button type="button" className="button button--primary" disabled={mutation.isPending}
@@ -150,7 +172,8 @@ function SourceCard({ source, savedId, userSuppliedText }: {
       : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
-    <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />
+    {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
+    {source.platform === 'official' && <SourceInvitation key={source.invitation?.id ?? source.url} source={source} />}
   </div>;
 }
 
