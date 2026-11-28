@@ -7,6 +7,7 @@ from baoyan.modules.xiaohongshu.connector import ConnectorError
 from baoyan.modules.xiaohongshu.sessions import owner_client
 from baoyan.modules.xiaohongshu.connector.client import isolated_demo_owner
 from baoyan.modules.xiaohongshu.sessions import personal_sessions
+from baoyan.modules.xiaohongshu.note_url import canonical_note_url
 from baoyan.web_sources import WebError
 
 MAX_CANDIDATES = 8
@@ -58,8 +59,8 @@ def query_terms(query: str):
 
 def _search_candidate(note, schools, topics, years):
     note_id = note['note_id']
-    url = 'https://www.xiaohongshu.com/explore/' + note_id
-    if not re.fullmatch(r'[0-9a-fA-F]{24}', note_id) or note.get('source_url') != url:
+    url = canonical_note_url(note_id, note.get('source_url'))
+    if not re.fullmatch(r'[0-9a-fA-F]{24}', note_id) or url is None:
         return None
     title = note.get('title')
     title = title.strip() if isinstance(title, str) else ''
@@ -128,12 +129,15 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                     text = detail.get('text')
                     url = detail.get('source_url')
                     note_id = note['note_id']
-                    expected_url = 'https://www.xiaohongshu.com/explore/' + note_id
-                    if detail.get('note_id') != note_id or url != expected_url:
+                    opened = canonical_note_url(note_id, url if isinstance(url, str) else None)
+                    if detail.get('note_id') != note_id or opened is None:
                         if candidate:
                             records.pop()
                         last_error = XhsSearchUnavailable('NOTE_ID_MISMATCH', records)
                         continue
+                    if 'xsec_token=' not in opened:
+                        card_url = canonical_note_url(note_id, note.get('source_url'))
+                        opened = card_url or opened
                     if not isinstance(text, str) or not text.strip():
                         continue
                     if candidate:
@@ -147,7 +151,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                         continue
                     records.append({
                         'platform': 'xiaohongshu', 'title': detail.get('title') or note.get('title') or '小红书笔记',
-                        'url': url, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
+                        'url': opened, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
                         'match_text': text[:12_000], 'read_status': 'readable',
                     })
                 if last_error and not any(row['read_status'] == 'readable' for row in records):

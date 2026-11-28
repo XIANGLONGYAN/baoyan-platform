@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 from ..xiaohongshu.schemas import (
     ExecutionOutcome, Issue, Limits, ResearchRequest, ResearchResult, SourceRecord,
@@ -63,7 +64,7 @@ async def run_evidence_task(request, *, on_progress, owner):
         issue = Issue(code=error.code, message='小红书证据采集暂未完成。')
     now = datetime.now(timezone.utc).isoformat()
     result = ResearchResult(sources=[
-        SourceRecord(note_id=item['url'].rsplit('/', 1)[-1], title=item['title'],
+        SourceRecord(note_id=urlsplit(item['url']).path.rsplit('/', 1)[-1], title=item['title'],
                      source_url=item['url'], text=item.get('match_text'),
                      detail_read=bool(item.get('match_text')), fetched_at=now,
                      queries=[request.keywords[0]])

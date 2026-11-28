@@ -286,8 +286,8 @@ async def check_search_bookmarks(browser, width):
             scoped = payload.get("discovery_id") == "report-1"
             selected = payload.get("sources")
             phases.append(("plan", selected))
-            if payload["query"] == "测试单来源限制":
-                return await route.fulfill(json=dict(cached=cached, covered=["official"], online=sources+["qq"], estimates={}))
+            if payload["query"] in {"测试单来源限制", "留在原渠道的查询"}:
+                return await route.fulfill(json=dict(cached=cached, covered=["official"], online=sources, estimates={}))
             value = dict(cached=[] if scoped or selected == sources else cached, covered=[],
                          online=selected or ["zhihu" if scoped else "official"], estimates={})
         elif path == search_path + "/topic-source":
@@ -295,9 +295,9 @@ async def check_search_bookmarks(browser, width):
             scoped = payload.get("discovery_id") == "report-1"
             selected = payload["sources"]
             phases.append(("source", selected))
-            if payload["query"] == "测试单来源限制":
+            if payload["query"] in {"测试单来源限制", "留在原渠道的查询"}:
                 return await route.fulfill(json={"blocks": [{"status": "source_blocked", "sources": [],
-                    "points": [], "blocked_sources": ["official", "wechat", "xiaohongshu", "zhihu", "qq"]}]})
+                    "points": [], "blocked_sources": ["official", "wechat", "xiaohongshu", "zhihu"]}]})
             if payload["query"] == "测试公开来源协作":
                 block = {"status": "no_evidence", "sources": [], "points": [], "blocked_sources": []}
                 if selected == ["xiaohongshu"]:
@@ -394,7 +394,7 @@ async def check_search_bookmarks(browser, width):
         chooser = page.get_by_label("检索来源")
         await expect(chooser).to_have_value("public")
         assert await chooser.locator("option").all_text_contents() == [
-            "按问题选择来源", "跨来源搜索", "学校 / 学院官网", "微信公众号", "我的 QQ 群通知", "小红书", "知乎",
+            "按问题选择来源", "跨来源搜索", "学校 / 学院官网", "微信公众号", "小红书", "知乎",
         ]
         await page.get_by_role("button", name="开始搜索").click()
         await expect(panel.get_by_text("需要登录授权", exact=False)).to_be_visible()
@@ -406,7 +406,7 @@ async def check_search_bookmarks(browser, width):
         assert ("source", ["qq"]) not in phases
         assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         platform_names = dict(official="学校 / 学院官网", wechat="微信公众号",
-            qq="我的 QQ 群通知", xiaohongshu="小红书", zhihu="知乎")
+            xiaohongshu="小红书", zhihu="知乎")
         for selected, label in platform_names.items():
             start = len(phases)
             await chooser.select_option(selected)
@@ -419,6 +419,19 @@ async def check_search_bookmarks(browser, width):
             assert phases[start:] == [("plan", [selected]), ("source", [selected])]
             for omitted in set(platform_names.values()) - {label}:
                 await expect(panel.get_by_text(omitted, exact=True)).to_have_count(0)
+
+        start = len(phases)
+        await page.goto(ORIGIN + search_page + "?source=qq&mode=research&q=留在原渠道的查询")
+        chooser = page.get_by_label("检索来源")
+        await expect(chooser).to_have_value("retired")
+        await expect(page.get_by_text("微信QQ", exact=False)).to_have_count(0)
+        await page.get_by_role("button", name="开始搜索").click()
+        await expect(page.get_by_text("此链接指定的检索来源已下线，请重新选择来源后搜索。")).to_be_visible()
+        assert len(phases) == start
+        await chooser.select_option("wechat")
+        await page.get_by_role("button", name="开始搜索").click()
+        await expect(panel.get_by_text("微信公众号", exact=True)).to_be_visible()
+        assert phases[start:] == [("plan", ["wechat"]), ("source", ["wechat"])]
     finally:
         await context.close()
         resources.close()
@@ -431,6 +444,8 @@ async def check_xhs_clues(browser, width):
     original = "https://www.xiaohongshu.com/explore/"
     titles = ["平台有摘要", "平台仅标题", "未命名笔记", "平台可读正文", "手工补录收藏", "从个人浏览器保存的收藏"]
     links = [original + str(n) * 24 for n in range(1, 7)]
+    for i in (2, 3):
+        links[i] += "?xsec_token=browser_fixture&xsec_source=pc_feed"
     private_warnings = {4: "用户补充的正文", 5: "个人浏览器读取的正文"}
     warning = "小红书平台标题，正文未读取"
 
@@ -535,6 +550,7 @@ async def check_xhs_clues(browser, width):
         await expect(page.get_by_role("button", name="复制标题")).to_have_count(2)
         await page.get_by_label("只看已读正文").check()
         await expect(page.locator(".xhs-source")).to_have_count(1)
+        await expect(page.locator(".xhs-source-link")).to_have_attribute("href", links[3])
         await page.get_by_text("查看采集内容").click()
         await expect(page.get_by_role("region", name="笔记正文")).to_have_text("采集返回的正文")
         await expect(page.get_by_text("未经证实的旧字段")).to_have_count(0)

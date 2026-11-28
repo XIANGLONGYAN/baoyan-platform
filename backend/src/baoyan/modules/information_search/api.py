@@ -17,17 +17,16 @@ from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
 from .official import URL_PATTERN
 
-DEFAULT_PLATFORMS = ('official', 'wechat', 'qq', 'xiaohongshu')
+DEFAULT_PLATFORMS = ('official', 'wechat', 'xiaohongshu')
 PLATFORMS = (*DEFAULT_PLATFORMS, 'zhihu')
-PUBLIC_PLATFORMS = tuple(platform for platform in PLATFORMS if platform != 'qq')
 PLATFORM_TERMS = {
     'official': r'学校官网|学院官网|院校官网|学院网站|学校网站|招生官网|官网',
     'wechat': r'微信公众号|公众号|微信',
-    'qq': r'QQ\s*群|QQ',
     'xiaohongshu': r'小红书|XHS',
     'zhihu': r'知乎',
 }
-ALL_PLATFORM_TERMS = '|'.join(PLATFORM_TERMS.values())
+QQ_GROUP_TERMS = r'(?<![a-zA-Z0-9.])QQ(?:\s*群)?(?![a-zA-Z0-9.])'
+ALL_PLATFORM_TERMS = '|'.join((*PLATFORM_TERMS.values(), QQ_GROUP_TERMS))
 MAX_TARGETS = 3
 MAX_SOURCES = 6
 YEAR = re.compile(r'(?<![0-9])20[0-9]{2}(?![0-9])')
@@ -39,7 +38,7 @@ EVIDENCE_TOPICS = {
     '面经': ('面经', '面试', '笔试', '复试'),
     '申请背景': ('申请背景', 'bg', '绩点', '排名', '背景'),
 }
-Platform = Literal['official', 'wechat', 'qq', 'xiaohongshu', 'zhihu']
+Platform = Literal['official', 'wechat', 'xiaohongshu', 'zhihu']
 UnavailableReason = Literal[
     'not_configured', 'quota_unavailable', 'login_required', 'verification_required', 'rate_limited',
 ]
@@ -140,7 +139,27 @@ def scoped_query(mentor: Mentor, question: str) -> str:
     return ' '.join((identity, *years, *(cues or ['招生', '评价'])))[:96]
 
 
+def explicit_source_restriction(question):
+    return re.search(
+        r'(?:只|仅)(?:查|搜|看)?\s*(?:在|从)?\s*((?:' + ALL_PLATFORM_TERMS + r')(?:\s*[、和与及]\s*(?:' + ALL_PLATFORM_TERMS + r'))*)',
+        question, re.I,
+    )
+
+
+def retired_qq_only(question, explicit=None):
+    restriction = explicit if explicit is not None else explicit_source_restriction(question)
+    if restriction:
+        return bool(re.fullmatch(QQ_GROUP_TERMS, restriction.group(1), re.I))
+    return bool(re.match(
+        r'(?:请|帮我|请帮我)?\s*(?:查|搜|找|查一下|搜一下)?\s*(?:在|从)\s*' + QQ_GROUP_TERMS,
+        question, re.I,
+    ))
+
+
 def source_plan(question: str, *, selected_sources=None, authoritative=False, defaults=DEFAULT_PLATFORMS):
+    explicit = explicit_source_restriction(question)
+    if retired_qq_only(question, explicit):
+        return ()
     if authoritative and selected_sources is not None:
         return tuple(platform for platform in PLATFORMS if platform in selected_sources)
     if bare_official_url(question):
@@ -149,10 +168,6 @@ def source_plan(question: str, *, selected_sources=None, authoritative=False, de
         question = URL_PATTERN.sub(' ', question)
         if not re.search(ALL_PLATFORM_TERMS, question, re.I):
             return ('official',)
-    explicit = re.search(
-        r'(?:只|仅)(?:查|搜|看)?\s*(?:在|从)?\s*((?:' + ALL_PLATFORM_TERMS + r')(?:\s*[、和与及]\s*(?:' + ALL_PLATFORM_TERMS + r'))*)',
-        question, re.I,
-    )
     if explicit:
         question = explicit.group(1)
     selected = []
@@ -176,8 +191,7 @@ def has_official_link(question: str) -> bool:
 
 
 def question_without_platform_terms(question: str) -> str:
-    for aliases in PLATFORM_TERMS.values():
-        question = re.sub(aliases, ' ', question, flags=re.I)
+    question = re.sub(ALL_PLATFORM_TERMS, ' ', question, flags=re.I)
     question = re.sub(r'^\s*(?:只查|只搜|只看|仅查|仅搜|仅看|优先查|查一下|搜一下|查|搜|在|从)+(?:[ 的里:：]*)', '', question)
     return ' '.join(question.split())
 
@@ -228,8 +242,6 @@ def source_url(platform: Platform, url: str) -> bool:
         parsed = urlsplit(url)
     except ValueError:
         return False
-    if platform == 'qq':
-        return not parsed.scheme and not parsed.netloc and parsed.path == '/research/messages'
     if platform == 'official':
         return official_url(url, DEFAULT_DOMAINS) is not None
     allowed = {
@@ -303,26 +315,21 @@ async def run_source(call):
         return [], 'blocked', None
 
 
-async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
+async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
                       platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False,
                       include_source=None, result_limit=MAX_SOURCES, school_targets=None) -> SearchBlock:
-    from .qq import search_qq
-
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
     platforms = source_plan(query) if platforms is None else platforms
     direct_url = mentor is None and has_official_link(query)
     official_term = query if direct_url else search_term
     if not search_term:
         return SearchBlock(mentor=mentor, status='no_evidence', sources=[], blocked_sources=[], points=[])
-    mentor_fields = (mentor.name, mentor.school, mentor.department) if mentor else None
     from .official import search_official
 
     calls = {
         'official': lambda: (search_official(owner, query, notices_only=True) if official_notices_only
                              else official_sources(owner, official_term)),
         'wechat': lambda: wechat_sources(search_term),
-        'qq': lambda: asyncio.to_thread(search_qq, message_path, owner, search_term if mentor is None else query,
-                                        identity=mentor_fields),
         'xiaohongshu': lambda: xhs_search(owner, search_term),
         'zhihu': lambda: zhihu_sources(zhihu_searcher, search_term),
     }
@@ -391,7 +398,7 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
                 continue
             if readable and requested_years and requested_years.isdisjoint(YEAR.findall(f'{title}\n{excerpt}')):
                 continue
-            key = urlsplit(url)._replace(fragment='').geturl() if platform != 'qq' else url
+            key = urlsplit(url)._replace(fragment='').geturl()
             if key in seen:
                 continue
             seen.add(key)
@@ -450,6 +457,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     except ValueError:
         zhihu_searcher = None
 
+    @router.get('/platform-capabilities', response_model=dict[str, bool])
+    def platform_capabilities(_owner: str = Depends(owner_dependency)):
+        return {'zhihu_search_configured': zhihu_searcher is not None,
+                'xhs_collection_enabled': collection_enabled}
+
     def discovery_filter(owner):
         from .experience import library_context, unsaved_filter
         saved, _, _ = library_context(source_stores[2] if source_stores else None, owner, None, ())
@@ -503,7 +515,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
         include = await asyncio.to_thread(discovery_filter, owner) if payload.exclude_saved else None
         blocks = await asyncio.gather(*(build_block(
-            owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
+            owner, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
             official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
         official_invitations.prepare(owner, [s for block in blocks for s in block.sources])
@@ -519,7 +531,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     def topic_plan(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         question = normalize(payload.query)
         platforms = source_plan(question, selected_sources=payload.sources,
-                                authoritative=True, defaults=PUBLIC_PLATFORMS)
+                                authoritative=True, defaults=PLATFORMS)
         if not platforms:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
         scoped = payload.discovery_id is not None or payload.candidate_indices is not None
@@ -545,8 +557,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     async def topic_source(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         if not payload.sources or len(payload.sources) != 1:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
-        # Private inbox queries must recheck current group membership on each access.
-        if payload.sources == ['qq'] or payload.discovery_id is not None:
+        if payload.discovery_id is not None:
             return await run_topic_source(payload, owner)
         key = asyncio.get_running_loop(), owner, payload.model_dump_json()
         task = in_flight.get(key)
@@ -564,7 +575,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
     router.include_router(create_experience_router(
         Path(message_path).with_name('experience-discovery.sqlite3'), owner_dependency,
-        message_path, source_stores[2] if source_stores else None, xhs_search, zhihu_searcher,
+        source_stores[2] if source_stores else None, xhs_search, zhihu_searcher,
     ))
 
     return router

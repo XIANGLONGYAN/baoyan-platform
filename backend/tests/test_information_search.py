@@ -6,7 +6,7 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from baoyan.modules.information_search import api, qq
+from baoyan.modules.information_search import api
 from baoyan.modules.information_search.xhs import XhsSearchUnavailable
 from baoyan.modules.zhihu.connector import ZhihuEvidence, ZhihuSearchError
 
@@ -97,7 +97,7 @@ def test_default_search_does_not_use_zhihu(monkeypatch):
     response = workbench(unexpected_source).post(
         URL, json={'query': '某大学招生面经', 'sources': ['official']})
     assert response.status_code == 200 and source.calls == []
-    assert api.source_plan('某大学招生面经') == ('official', 'wechat', 'qq', 'xiaohongshu')
+    assert api.source_plan('某大学招生面经') == ('official', 'wechat', 'xiaohongshu')
     assert 'zhihu' not in api.source_plan('某大学招生面经，不查知乎')
     assert 'zhihu' not in api.source_plan('某大学招生面经，不要在知乎找')
 
@@ -158,27 +158,23 @@ def test_disabled_zhihu_explains_blocked_source(monkeypatch, source, reason):
     assert block['sources'] == block['points'] == []
 
 
-def test_explicit_qq_query_does_not_leave_qq(monkeypatch):
-    calls = []
-    year = datetime.now(timezone(timedelta(hours=8))).year
-
+def test_retired_qq_request_never_reaches_another_source(monkeypatch):
     async def unexpected(*args):
-        raise AssertionError('An explicitly private search must stay on QQ.')
-
-    def search_qq(path, owner, query, *, identity=None):
-        calls.append((path, owner, query, identity))
-        return [result('qq', '/research/messages?alert=1#source-message', f'{year}年北大夏令营开始招生')]
+        raise AssertionError('Private query was forwarded outside QQ.')
 
     monkeypatch.setattr(api, 'wechat_sources', unexpected)
-    monkeypatch.setattr(qq, 'search_qq', search_qq)
+    monkeypatch.setattr(api, 'official_sources', unexpected)
     client = workbench(unexpected)
-    searched = client.post(URL, json={'query': '只查QQ群 北大今年夏令营'})
-    assert searched.status_code == 200
-    assert searched.json()['blocks'][0]['points'][0]['topic'] == '招生'
-    assert calls == [('private.sqlite3', 'account', f'北大{year}年夏令营', None)]
-    assert str(year) not in api.normalize('北大最近夏令营')
-    assert api.source_plan('只查QQ群里有没有微信公众号的转发') == ('qq',)
-    assert api.source_plan('仅在微信公众号和QQ群查找') == ('wechat', 'qq')
+    for suffix, sources in [('search', {}), ('topic-plan', {}), ('topic-source', {'sources': ['official']}), ('experience-recommendations', {})]:
+        response = client.post(URL.rsplit('/', 1)[0] + '/' + suffix, json={
+            'query': '只查QQ群里有没有微信公众号的转发', **sources,
+        })
+        assert response.status_code == 422
+        assert response.json()['detail']['code'] == 'INFORMATION_SEARCH_SOURCE_CONFLICT'
+    assert client.post(URL, json={'query': '在QQ群里搜夏令营'}).status_code == 422
+    response = client.post(URL, json={'query': '夏令营', 'sources': ['qq']})
+    assert response.status_code == 422
+    assert api.source_plan('仅在微信公众号和QQ群查找') == ('wechat',)
 
 
 def test_normalized_results_round_robin_keep_sources_and_evidence(monkeypatch):
@@ -189,18 +185,14 @@ def test_normalized_results_round_robin_keep_sources_and_evidence(monkeypatch):
         rows.append(result('wechat', 'https://mp.weixin.qq.com/s/old', '2024年旧公告'))
         return rows
 
-    def search_qq(*args, **kwargs):
-        return [result('qq', '/research/messages?alert=13#source-message', '2026年报名')]*2
-
     async def xhs(*args):
         return [result('xiaohongshu', 'https://www.xiaohongshu.com/explore/source',
                        '2026年学生亲历：指导有耐心')]
 
     monkeypatch.setattr(api, 'wechat_sources', wechat)
-    monkeypatch.setattr(qq, 'search_qq', search_qq)
     block = workbench(xhs).post(URL, json={'query':'2026年招生和学生评价'}).json()['blocks'][0]
     assert block['status'] == 'evidence'
-    assert {source['platform'] for source in block['sources']} == {'wechat', 'qq', 'xiaohongshu'}
+    assert {source['platform'] for source in block['sources']} == {'wechat', 'xiaohongshu'}
     assert len({source['url'] for source in block['sources']}) == len(block['sources']) == 6
     assert [point['topic'] for point in block['points']] == ['招生', '评价']
     assert block['sources'][0]['bucket'] == 'university'
@@ -226,14 +218,10 @@ def test_scoped_search_uses_owned_identity_and_never_returns_ambiguous_mentor_ev
             result('wechat', 'https://mp.weixin.qq.com/s/chemistry', '某大学化学学院林老师 2026 年招生方向 AI'),
         ]
 
-    def no_qq(*args, **kwargs):
-        return []
-
     async def no_xhs(*args):
         return []
 
     monkeypatch.setattr(api, 'wechat_sources', wechat)
-    monkeypatch.setattr(qq, 'search_qq', no_qq)
     query = {'query': '搜某位其他导师和 2026年招生', 'discovery_id': str(identifier), 'candidate_indices': [0, 1]}
     response = workbench(no_xhs, discoveries).post(URL, json=query)
     assert response.status_code == 200
@@ -255,9 +243,6 @@ def test_source_unavailable_preserves_other_evidence_and_collection_switch(monke
         item['read_status'] = 'verification_required'
         return [item]
 
-    def no_qq(*args, **kwargs):
-        return []
-
     calls = []
 
     async def xhs(*args):
@@ -267,7 +252,6 @@ def test_source_unavailable_preserves_other_evidence_and_collection_switch(monke
         ])
 
     monkeypatch.setattr(api, 'wechat_sources', wechat)
-    monkeypatch.setattr(qq, 'search_qq', no_qq)
     enabled = workbench(xhs).post(URL, json={'query':'面经'}).json()['blocks'][0]
     disabled = workbench(xhs, enabled=False).post(URL, json={'query':'面经'}).json()['blocks'][0]
     assert enabled['status'] == 'evidence'
@@ -296,12 +280,8 @@ def test_explicit_official_search_does_not_call_social_channels(monkeypatch):
     async def unexpected(*args):
         raise AssertionError('The query explicitly requested university websites only.')
 
-    def unexpected_qq(*args, **kwargs):
-        raise AssertionError('The query explicitly requested university websites only.')
-
     monkeypatch.setattr(api, 'official_sources', official)
     monkeypatch.setattr(api, 'wechat_sources', unexpected)
-    monkeypatch.setattr(qq, 'search_qq', unexpected_qq)
     response = workbench(unexpected).post(URL, json={'query': '只查学校官网 南京大学2026年夏令营'})
     assert response.status_code == 200
     block = response.json()['blocks'][0]
@@ -319,15 +299,11 @@ def test_official_failure_does_not_hide_wechat(monkeypatch):
     async def wechat(*args):
         return [result('wechat', 'https://mp.weixin.qq.com/s/notice', '招生通知', bucket='university')]
 
-    def no_qq(*args, **kwargs):
-        return []
-
     async def no_xhs(*args):
         return []
 
     monkeypatch.setattr(api, 'official_sources', unavailable)
     monkeypatch.setattr(api, 'wechat_sources', wechat)
-    monkeypatch.setattr(qq, 'search_qq', no_qq)
     block = workbench(no_xhs).post(URL, json={'query': '招生通知'}).json()['blocks'][0]
     assert block['status'] == 'evidence'
     assert block['blocked_sources'] == ['official']
@@ -346,12 +322,8 @@ def test_source_choices_intersect_with_hard_routing_and_keep_bare_url_intact(mon
     async def unexpected(*args):
         raise AssertionError('Only the official adapter should be called.')
 
-    def unexpected_qq(*args, **kwargs):
-        raise AssertionError('Only the official adapter should be called.')
-
     monkeypatch.setattr(api, 'official_sources', official)
     monkeypatch.setattr(api, 'wechat_sources', unexpected)
-    monkeypatch.setattr(qq, 'search_qq', unexpected_qq)
     client = workbench(unexpected)
     assert client.post(URL, json={'query':original}).json()['blocks'][0]['status'] == 'evidence'
     assert calls == [('account', original)]
@@ -387,6 +359,18 @@ def test_notice_only_route_preserves_topic_and_separates_no_match_from_unavailab
         assert response.status_code == 200
         assert response.json()['blocks'][0]['status'] == expected
     assert client.post(URL, json={'query': '奖学金', 'sources': ['wechat'], 'official_notices_only': True}).status_code == 422
+
+def test_platform_capabilities_report_configuration_for_authenticated_accounts(monkeypatch):
+    path = '/web-api/information-search/platform-capabilities'
+    monkeypatch.delenv('ZHIHU_ACCESS_SECRET', raising=False)
+    with workbench(None, enabled=False) as client:
+        assert client.get(path).json() == {'zhihu_search_configured': False, 'xhs_collection_enabled': False}
+    monkeypatch.setenv('ZHIHU_ACCESS_SECRET', 'fixture')
+    with workbench(None) as client:
+        assert client.get(path).json() == {'zhihu_search_configured': True, 'xhs_collection_enabled': True}
+    with workbench(None, owner=None) as client:
+        assert client.get(path).status_code == 401
+
 
 @pytest.mark.parametrize('code', ['ZHIHU_API_20001', 'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403'])
 def test_zhihu_service_credentials_do_not_require_student_login(code):
