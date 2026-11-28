@@ -2,13 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
 import { safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import type { components } from '../information-search/api.generated';
 import { LinkBookmark } from './Organization';
 
 type Settings = components['schemas']['ExperiencePreferences'];
 type Feed = components['schemas']['ExperienceRecommendations'];
 type Feedback = components['schemas']['ExperienceFeedback']['preference'];
-const platforms = {zhihu: '知乎', xiaohongshu: '小红书', wechat: '微信公众号', official: '高校官网', qq: 'QQ'};
+const platforms = {zhihu: '知乎', xiaohongshu: '小红书', wechat: '微信公众号', official: '高校官网'};
 const fields = { schools: '目标院校', majors: '专业', stages: '申请阶段', interests: '感兴趣的话题' } as const;
 const fieldNames = Object.keys(fields) as (keyof typeof fields)[];
 const prefix = '/information-search/experience-';
@@ -74,7 +75,8 @@ export default function ExperienceRecommendations({ folderId }: { folderId: stri
     {feed.data?.items.length === 0 && !feed.data.needs_preferences &&
       !feed.data.blocked_sources?.length && !feed.data.busy_sources?.length && <p>暂无匹配的经验，可以调整偏好或搜索新经验。</p>}
     {feed.data?.items.map(item => {
-      const url = safeExternalUrl(item.url);
+      const external = safeExternalUrl(item.url);
+      const url = external ? xhsNoteHref(external) ?? external : undefined;
       if (!url) return null;
       return <article className="information-summary" key={item.id}>
         <h3><a href={url} target="_blank" rel="noreferrer">{item.title}</a></h3>
