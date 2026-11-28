@@ -394,6 +394,7 @@ async def search_official(owner, query, *, notices_only=False):
                 'read_status': 'readable',
                 'retrieval_method': method,
                 'match_text': text[:12_000],
+                'read_text': text if WORKFLOW_READ_ALL.get() else '',
                 'invitation': notice_invitation(page, site_labels, school, department),
             })
     if blocked and not results:

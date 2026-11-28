@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 from baoyan.modules.message_sources.wechat_search import search_wechat
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
-from .official import URL_PATTERN
+from .official import URL_PATTERN, WORKFLOW_READ_ALL
 
 DEFAULT_PLATFORMS = ('official', 'wechat', 'xiaohongshu')
 PLATFORMS = (*DEFAULT_PLATFORMS, 'zhihu')
@@ -411,8 +411,10 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
             if key in seen:
                 continue
             seen.add(key)
+            body_text=(record.get('read_text') or record.get('match_text') or '') if readable and platform in ('official','wechat','xiaohongshu') else ''
+            if not WORKFLOW_READ_ALL.get():body_text=body_text[:12_000]
             source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable or platform == 'wechat' else '',
-                            read_text=(record.get('read_text') or record.get('match_text') or '')[:12_000] if readable and platform in ('official','wechat','xiaohongshu') else '',
+                            read_text=body_text,
                             read_status=record['read_status'], publisher=record.get('publisher') or '',
                             bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
                             retrieval_method=record.get('retrieval_method'), invitation=record.get('invitation') if readable else None,

@@ -67,28 +67,30 @@ def time_bounds(value, today=None):
 
 
 def paragraphs(text):
-    parts=[part.strip() for part in re.split(r'\n\s*\n|\n',text) if part.strip()]
-    bounded=[part[start:start+4000] for part in parts for start in range(0,len(part),4000)]
-    return [{'paragraph_id':f'p{i+1}','text':part} for i,part in enumerate(bounded)]
+    return [{'paragraph_id':f'p{i+1}','text':p.strip()} for i,p in enumerate(re.split(r'\n\s*\n|\n',text)) if p.strip()]
 
 
 def reading_view(doc, selected=None, requested=()):
-    """Expose bounded slices of the acquired snapshot, never fetch an unapproved URL."""
+    """Use temporary window IDs; never renumber persisted source paragraph IDs."""
+    parts=[]
+    for paragraph in doc['paragraphs']:
+        text=paragraph['text'];original=paragraph['paragraph_id']
+        for start in range(0,len(text),800):
+            identifier=original if len(text)<=800 else f'{original}~{start}'
+            parts.append({'paragraph_id':identifier,'source_paragraph_id':original,'text':text[start:start+800]})
     selected=list(selected or [])
-    selected_ids={p['paragraph_id'] for p in selected}
-    remaining=[p for p in doc['paragraphs'] if p['paragraph_id'] not in selected_ids]
-    priority={value for value in requested}
-    candidates=sorted(remaining,key=lambda p:p['paragraph_id'] not in priority) if priority else remaining
-    used=sum(len(p['text']) for p in selected)
-    added=0
+    selected_ids={part['paragraph_id'] for part in selected}
+    remaining=[part for part in parts if part['paragraph_id'] not in selected_ids]
+    priority=set(requested)
+    candidates=sorted(remaining,key=lambda part:part['paragraph_id'] not in priority) if priority else remaining
+    used=sum(len(part['text']) for part in selected);added=0
     for part in candidates:
         cost=len(part['text'])
         if used+cost>20000 or added+cost>8000:break
         selected.append(part);selected_ids.add(part['paragraph_id']);used+=cost;added+=cost
-    unread=[p for p in doc['paragraphs'] if p['paragraph_id'] not in selected_ids]
-    return {**{k:v for k,v in doc.items() if k!='body'},'paragraphs':selected,
-            'unread_segments':[{'paragraph_id':p['paragraph_id'],'heading':p['text'][:100]} for p in unread[:64]]}
-
+    unread=[part for part in parts if part['paragraph_id'] not in selected_ids]
+    return {**{key:value for key,value in doc.items() if key!='body'},'paragraphs':selected,
+            'unread_segments':[{'paragraph_id':part['paragraph_id'],'heading':part['text'][:60]} for part in unread[:128]]}
 
 
 def visible_text(text):
@@ -282,6 +284,45 @@ class Workflow:
             if isinstance(error,asyncio.CancelledError): raise
             return self.view(self.store.turn(owner,task,turn))
 
+    async def _assess_documents(self,request,goal,documents,budget,save=None):
+        same=list(documents)
+        approved=[]
+        # Each assessment sees a bounded body window; acquired snapshots stay intact.
+        while same:
+            chunk=[];views=[];size=0
+            while same:
+                view=reading_view(same[0])
+                cost=len(json.dumps(view,ensure_ascii=False))
+                if chunk and size+cost>26000:break
+                doc=same.pop(0);chunk.append(doc);views.append(view);size+=cost
+            async def assess(window):
+                if save:save('reading')  # Check the persistent claim on both normal and recovery paths.
+                return await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=window,
+                    body_read_status={d['doc_id']:'partial' if d['unread_segments'] else 'readable' for d in window}),request.model_choice,Assessments,budget,self.runner,
+                    validator=lambda result:validate_batch(result,window,goal))
+            assessed=await assess(views)
+            lookup={d['doc_id']:d for d in chunk}
+            windows={d['doc_id']:d for d in views}
+            for assessment in assessed.items:
+                doc=lookup[assessment.doc_id]
+                view=windows[assessment.doc_id]
+                # Only valuable unfinished material can consume another body window.
+                # Sufficient or unavailable sources never cause an additional read.
+                while (assessment.decision!='discard' and assessment.read_priority=='high' and not assessment.satisfies_goal
+                       and assessment.coverage in ('partial','truncated') and assessment.next_read_segments
+                       and view['unread_segments'] and budget.remaining()>=5):
+                    allowed={part['paragraph_id'] for part in view['unread_segments']}
+                    requested=[pid for pid in assessment.next_read_segments if pid in allowed]
+                    if not requested:break
+                    expanded=reading_view(doc,view['paragraphs'],requested)
+                    if len(expanded['paragraphs'])==len(view['paragraphs']):break
+                    revised=await assess([expanded])
+                    assessment=revised.items[0];view=expanded
+                original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
+                for evidence in assessment.evidence:evidence.paragraph_id=original_ids[evidence.paragraph_id]
+                if validate_assessment(assessment,doc,goal):approved.append((doc,assessment))
+        return approved
+
     async def _search(self,owner,row,request,scope,data,budget,save):
         from .api import InformationQuery
         from .experience_sessions import experience_platforms
@@ -384,38 +425,7 @@ class Workflow:
             save('assessing')
             for goal in goals:
                 same=[d for d in batch if d['goal_id']==goal['goal_id']]
-                # Each assessment sees a bounded body window; acquired snapshots stay intact.
-                while same:
-                    chunk=[];views=[];size=0
-                    while same:
-                        view=reading_view(same[0])
-                        cost=len(json.dumps(view,ensure_ascii=False))
-                        if chunk and size+cost>26000:break
-                        doc=same.pop(0);chunk.append(doc);views.append(view);size+=cost
-                    async def assess(window):
-                        save('reading')  # Recheck the persistent claim before every paid body assessment.
-                        return await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=window,
-                            body_read_status={d['doc_id']:'partial' if d['unread_segments'] else 'readable' for d in window}),request.model_choice,Assessments,budget,self.runner,
-                            validator=lambda result:validate_batch(result,window,goal))
-                    assessed=await assess(views)
-                    lookup={d['doc_id']:d for d in chunk}
-                    windows={d['doc_id']:d for d in views}
-                    for assessment in assessed.items:
-                        doc=lookup[assessment.doc_id]
-                        view=windows[assessment.doc_id]
-                        # Only valuable unfinished material can consume another body window.
-                        # Sufficient or unavailable sources never cause an additional read.
-                        while (assessment.decision!='discard' and assessment.read_priority=='high' and not assessment.satisfies_goal
-                               and assessment.coverage in ('partial','truncated') and assessment.next_read_segments
-                               and view['unread_segments'] and budget.remaining()>=5):
-                            allowed={part['paragraph_id'] for part in view['unread_segments']}
-                            requested=[pid for pid in assessment.next_read_segments if pid in allowed]
-                            if not requested:break
-                            expanded=reading_view(doc,view['paragraphs'],requested)
-                            if len(expanded['paragraphs'])==len(view['paragraphs']):break
-                            revised=await assess([expanded])
-                            assessment=revised.items[0];view=expanded
-                        if validate_assessment(assessment,doc,goal):approved.append((doc,assessment))
+                approved.extend(await self._assess_documents(request,goal,same,budget,save))
             sufficient={doc['goal_id'] for doc,a in approved if a.satisfies_goal}
             failed_channels=bool(planned) and all(status.get(q.platform)=='unavailable' for q in planned)
             if (not batch and failed_channels) or sufficient==ids or budget.remaining()<5:
@@ -476,7 +486,11 @@ class Workflow:
         try:
             async def exact(identity_owner,query):
                 return evidence_records(record) if identity_owner==owner and query==context['query'] else []
-            result=await self.execute(InformationQuery(query=context['query'],sources=['xiaohongshu']),owner,authoritative=True,xhs_handler=exact)
+            from .official import WORKFLOW_READ_ALL
+            token=WORKFLOW_READ_ALL.set(True)
+            try:
+                result=await self.execute(InformationQuery(query=context['query'],sources=['xiaohongshu']),owner,authoritative=True,xhs_handler=exact)
+            finally:WORKFLOW_READ_ALL.reset(token)
             goal=next(g for g in scope['goals'] if g['goal_id']==context['goal_id'])
             docs=[]
             for block in result.blocks:
@@ -486,16 +500,15 @@ class Workflow:
                         docs.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
             accepted=False
             if docs:
-                assessed=await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=[{k:v for k,v in d.items() if k!='body'} for d in docs],body_read_status={d['doc_id']:'readable' for d in docs}),request.model_choice,Assessments,budget,self.runner)
-                lookup={d['doc_id']:d for d in docs}
-                if len(assessed.items)!=len(lookup) or {a.doc_id for a in assessed.items}!=set(lookup): raise ValueError('Invalid recovery assessment IDs')
-                for a in assessed.items:
-                    d=lookup[a.doc_id]
-                    if validate_assessment(a,d,goal):
-                        accepted=True
-                        card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body']).model_dump()
-                        data['cards']=[c for c in data.get('cards',[]) if c['doc_id']!=d['doc_id']]+[card]
-                        data['documents']=[old for old in data.get('documents',[]) if old['doc_id']!=d['doc_id']]+[d]
+                def save_recovery(state):
+                    data['budget']=budget.record()
+                    self.store.write(owner,task,turn,row['claim'],state,data)
+                accepted_docs=await self._assess_documents(request,goal,docs,budget,save_recovery)
+                for d,a in accepted_docs:
+                    accepted=True
+                    card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body']).model_dump()
+                    data['cards']=[c for c in data.get('cards',[]) if c['doc_id']!=d['doc_id']]+[card]
+                    data['documents']=[old for old in data.get('documents',[]) if old['doc_id']!=d['doc_id']]+[d]
             data['recovery_tasks']=[i for i in data['recovery_tasks'] if i!=identifier]
             if accepted and not data['recovery_tasks']:data.get('platform_status',{}).pop('xiaohongshu',None)
             data.setdefault('recovered_tasks',[]).append(identifier)
@@ -503,6 +516,7 @@ class Workflow:
             data['budget']=budget.record()
             self.store.write(owner,task,turn,row['claim'],'completed',data)
         except BaseException:
+            data['budget']=budget.record()
             self.store.write(owner,task,turn,row['claim'],'completed',data)
             raise
         return self.view(self.store.turn(owner,task,turn))

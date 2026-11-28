@@ -77,3 +77,70 @@ async def test_unread_segment_heading_cannot_be_used_as_body_evidence(tmp_path):
         response=await client.post('/w/workflow/turns',json=body())
         assert response.json()['state']=='failed' and response.json()['cards']==[]
         assert len(f.searches)==1 and all('p40' not in window for window in f.windows)
+
+
+@pytest.mark.asyncio
+async def test_legacy_single_long_paragraph_keeps_persisted_evidence_ids(tmp_path):
+    import json
+    from baoyan.modules.information_search.workflow_runtime import reading_view
+    f=ReadingFixture('sufficient');owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        first=body();initial=(await client.post('/w/workflow/turns',json=first)).json()
+        row=runtime.store.turn('alice',first['task_id'],first['turn_id']);data=json.loads(row['data'])
+        doc=data['documents'][0];doc['body']='Background material. '*2000+'\n'+FACT
+        doc['paragraphs']=[{'paragraph_id':'legacy-p7','text':doc['body']}]
+        before=json.loads(json.dumps(doc['paragraphs']))
+        window=reading_view(doc)
+        assert window['paragraphs'] and len(window['paragraphs'][0]['text'])<=800
+        with runtime.store.db() as db:
+            db.execute('UPDATE search_turns SET data=? WHERE owner=? AND task=? AND id=?',(json.dumps(data),'alice',first['task_id'],first['turn_id']))
+        original=f.model
+        async def evidence(stage,payload,choice,schema):
+            answer=await original(stage,payload,choice,schema)
+            if stage=='assess':
+                view=payload['documents_with_paragraph_ids'][0]
+                item=answer['items'][0]
+                fact=next((part for part in view['paragraphs'] if FACT in part['text']),None)
+                item.update(read_priority='high',satisfies_goal=bool(fact),coverage='complete' if fact else 'partial',next_read_segments=[] if fact else [view['unread_segments'][-1]['paragraph_id']])
+                item['evidence'][0].update(paragraph_id=fact['paragraph_id'] if fact else view['paragraphs'][0]['paragraph_id'],quote=FACT if fact else '')
+            return answer
+        f.model=evidence;runtime.runner=evidence
+        follow=body(first['task_id'],1,'第一篇的要求是什么')
+        follow.update(displayed_turn_id=first['turn_id'],displayed_doc_ids=[initial['cards'][0]['doc_id']])
+        response=await client.post('/w/workflow/turns',json=follow)
+        assert response.json()['state']=='completed'
+        saved=json.loads(runtime.store.turn('alice',first['task_id'],follow['turn_id'])['data'])
+        assert saved['documents'][0]['paragraphs']==before
+        assert saved['assessments'][0]['evidence'][0]['paragraph_id']=='legacy-p7'
+        assert saved['assessments'][0]['evidence'][0]['quote']==FACT
+
+
+@pytest.mark.asyncio
+async def test_full_acquired_snapshot_is_scoped_to_workflow_context():
+    from baoyan.modules.information_search.api import build_block
+    from baoyan.modules.information_search.official import WORKFLOW_READ_ALL
+    text='interview '+('verified content. '*1500)+FACT
+    async def acquired(owner,query):
+        return [{'platform':'xiaohongshu','title':'Interview instructions','url':'https://www.xiaohongshu.com/explore/'+'a'*24,'excerpt':'interview instructions','match_text':text,'read_status':'readable'}]
+    before=await build_block('alice',acquired,'interview',None,platforms=['xiaohongshu'])
+    assert len(before.sources[0].read_text)==12000
+    token=WORKFLOW_READ_ALL.set(True)
+    try:
+        full=await build_block('alice',acquired,'interview',None,platforms=['xiaohongshu'])
+        assert full.sources[0].read_text==text
+    finally:WORKFLOW_READ_ALL.reset(token)
+    again=await build_block('alice',acquired,'interview',None,platforms=['xiaohongshu'])
+    assert again.sources[0].read_text==before.sources[0].read_text
+
+
+
+def test_reviewed_design_and_runtime_stage_instructions_match():
+    import json
+    from pathlib import Path
+    from baoyan.modules.information_search.workflow_prompts import PROMPTS
+    design=json.loads((Path(__file__).resolve().parents[2]/'docs/search-prompts/retrieval.json').read_text(encoding='utf-8'))
+    assert set(PROMPTS)=={'interpret','queries','assess','compose'}
+    for stage,instruction in PROMPTS.items():
+        assert design['prompts'][stage]['instruction']==instruction
+        assert design['prompts'][stage]['instruction_characters']==len(instruction)
+    assert '及真实渠道限制' not in PROMPTS['compose']
