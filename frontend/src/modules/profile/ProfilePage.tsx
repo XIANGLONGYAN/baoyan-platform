@@ -149,7 +149,7 @@ export default function ProfilePage() {
   const renderCard = (record: ResumeRecord, isFeatured = false) => <RecordCard key={record.id} record={record} featured={isFeatured} files={allFiles} owner={owner}
     onOpen={() => transitionDetail(record)} onEdit={() => open({ kind: 'record', record, existing: true })} />;
   return <div className="pb">
-    {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人资料。 <Link to="/materials">去申请材料</Link></p>}
+    {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人画像。 <Link to="/materials">去材料制作</Link></p>}
     <header className="page-head pb-head">
       <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h1>{name}</h1><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人资料'}</p>{directions && <p className="pb-direction">{directions}</p>}</div></div>
       <section aria-label="基本情况" className="pb-basic-entry"><button className="tile-edit" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>

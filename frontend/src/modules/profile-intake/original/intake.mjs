@@ -39,7 +39,7 @@ intro=function(root){
   const hero=el('section',root,undefined,'welcome');
   el('p',hero,'RESEARCH PROFILE','eyebrow');
   el('h1',hero,'入门问卷');
-  el('p',hero,'整理你的经历与研究志向，保存为你的个人资料。方向还不明确，也可以从这里开始。','welcome-copy');
+  el('p',hero,'整理你的经历与研究志向，保存为你的个人画像。方向还不明确，也可以从这里开始。','welcome-copy');
   const stats=el('div',hero,undefined,'welcome-stats');
   for(const [n,t] of [['18','个核心问题'],['全学科','支持跨专业探索'],['由你确认','每一项申请偏好']]){const item=el('div',stats);el('strong',item,n);el('span',item,t);}
   if(apiReady===true)aiConsent(hero);
@@ -47,7 +47,7 @@ intro=function(root){
   btn(actions,'开始填写  →',()=>{page=0;save();render();window.scrollTo({top:0,behavior:'smooth'});},'primary');
   btn(actions,'用已有材料辅助填写',()=>{upload.open=true;upload.scrollIntoView({behavior:'smooth',block:'start'});});
   const route=el('div',hero,undefined,'journey');
-  for(const [n,title,copy] of [['01','梳理背景','经历、能力与申请进展'],['02','表达偏好','方向、方法与个人底线'],['03','确认资料','核对后保存到个人资料']]){const item=el('div',route);el('small',item,n);el('h3',item,title);el('p',item,copy);}
+  for(const [n,title,copy] of [['01','梳理背景','经历、能力与申请进展'],['02','表达偏好','方向、方法与个人底线'],['03','确认资料','核对后保存到个人画像']]){const item=el('div',route);el('small',item,n);el('h3',item,title);el('p',item,copy);}
   const upload=el('details',root,undefined,'material-entry');
   upload.open=!!resumeCandidate||!!resumeNotice||!!state.resume?.manual;
   el('summary',upload,'已有简历或作品材料？减少重复填写');
@@ -65,8 +65,8 @@ function join(v,fallback='暂未确定'){return Array.isArray(v)&&v.length?v.joi
 
 review=function(root){
   const p=payload(),s=p.student_profile,b=s.background,i=s.interests;
-  el('p',root,'YOUR APPLICATION PROFILE','eyebrow');el('h2',root,'核对个人资料');
-  note(root,'下面是你亲自填写和确认的信息。核对后保存，后续推荐会以这份个人资料为依据。');
+  el('p',root,'YOUR APPLICATION PROFILE','eyebrow');el('h2',root,'核对个人画像');
+  note(root,'下面是你亲自填写和确认的信息。核对后保存，后续推荐会以这份个人画像为依据。');
   if(!p.completion.is_complete){const gaps=el('section',root,undefined,'attention');el('h3',gaps,'还有 '+p.completion.needs_review.length+' 项需要核对');for(const gap of p.completion.needs_review)btn(gaps,gap.question+' · '+gap.reason,()=>goQuestion(gap.field),'link');}
   const grid=el('div',root,undefined,'portrait-grid');
   reviewCard(grid,'学习与申请背景',[b.school,b.major,b.entry_year?b.entry_year+' 年入学':null,b.qualification,b.rank&&b.cohort?'排名 '+b.rank+' / '+b.cohort:null,b.grade_value?'成绩 '+b.grade_value+'（'+b.grade_scale+'）':null].filter(Boolean).join(' · '),['background','path']);
@@ -80,21 +80,21 @@ review=function(root){
   if(apiReady===true)aiConsent(ai);
   if(a){note(ai,'以下由 AI 根据本次回答整理，可修改。申请范围仍需核实当年招生要求。');for(const[key,title]of analysisSections){const item=el('details',ai);item.open=key==='goals';el('summary',item,title);const input=field(item,a.sections[key],'analysis','分析内容（可修改）','textarea');input.rows=5;input.addEventListener('input',()=>{a.edited_sections=[...new Set([...a.edited_sections,key])];state.collection_confirmation=null;});}const regen=btn(ai,portraitBusy?'正在更新…':'重新分析',generatePortrait);regen.disabled=portraitBusy;}
   else if(apiReady===true){note(ai,portraitBusy?'正在根据你的回答整理申请建议…':'经你同意后，由 DeepSeek 根据本次问卷生成申请建议。原始回答始终保留。');const generate=btn(ai,portraitBusy?'正在分析…':'生成申请建议',generatePortrait);generate.disabled=portraitBusy||!p.completion.is_complete||!state.ai_consent;if(state.ai_consent&&!portraitBusy&&portraitAttempt!==profileSignature()&&p.completion.is_complete)queueMicrotask(()=>{if(page===18&&state.ai_consent)generatePortrait();});}
-  else note(ai,'智能分析暂不可用。你可以核对并保存个人资料，后续继续补充。');
+  else note(ai,'智能分析暂不可用。你可以核对并保存个人画像，后续继续补充。');
   if(portraitError)el('p',ai,portraitError,'service-status');
   if(p.evidence_gaps?.length){const gaps=el('details',root);el('summary',gaps,'保留未知与待核实项 · '+p.evidence_gaps.length);for(const gap of p.evidence_gaps)el('p',gaps,gap,'note');}
   const panel=el('section',root,undefined,'submit-panel');panel.id='collection-panel';el('h3',panel,'确认与保存');
-  if(state.collection?.return_to==='mentor')note(panel,'点击“确认保存并更新推荐”即确认本次修改，沿用已授权的资料处理方式，由 DeepSeek 基于新的个人资料生成推荐并自动返回导师匹配。');
+  if(state.collection?.return_to==='mentor')note(panel,'点击“确认保存并更新推荐”即确认本次修改，沿用已授权的资料处理方式，由 DeepSeek 基于新的个人画像生成推荐并自动返回导师匹配。');
   else {
     collectionCheck(panel,'我已核对当前资料，未知和待核实信息已保留',p.completion.portrait_confirmed,checked=>{state.collection_confirmation=checked?collectionSignature():null;save();render();});
-    collectionCheck(panel,'同意保存本次问卷与个人资料；使用智能功能时由 DeepSeek 处理相关资料',state.collection_consent===true,checked=>{state.collection_consent=checked;save();render();});
+    collectionCheck(panel,'同意保存本次问卷与个人画像；使用智能功能时由 DeepSeek 处理相关资料',state.collection_consent===true,checked=>{state.collection_consent=checked;save();render();});
   }
   note(panel,'草稿由你决定是否保存在浏览器。提交后问卷、确认记录与画像版本将保存在本站；联网检索仅使用研究条件。专属档案链接包含访问凭证，请妥善保存。');
   state.notification??={notify:false,email:''};
   if(collectionPlatform.email_ready){collectionCheck(panel,'报告完成后邮件通知我（选填）',state.notification.notify,checked=>{state.notification.notify=checked;save();render();});if(state.notification.notify)field(panel,state.notification,'email','通知邮箱','email');}
-  const send=btn(panel,collectionBusy?'正在保存…':state.collection?.return_to==='mentor'?'确认保存并更新推荐':state.collection?.job_id?'保存到个人资料':'保存到个人资料',submitCollection,'primary');send.disabled=collectionBusy||portraitBusy||!collectionPlatform.collection_ready;
+  const send=btn(panel,collectionBusy?'正在保存…':state.collection?.return_to==='mentor'?'确认保存并更新推荐':state.collection?.job_id?'保存到个人画像':'保存到个人画像',submitCollection,'primary');send.disabled=collectionBusy||portraitBusy||!collectionPlatform.collection_ready;
   if(!collectionPlatform.collection_ready)note(panel,'保存服务暂不可用，请先下载备份，稍后重试。');
-  if(state.collection?.job_id){const link=el('a',panel,'查看个人资料');link.href='profile.html#'+new URLSearchParams({id:state.collection.id,key:state.collection.token});if(state.collection.submitted_signature!==collectionSignature())note(panel,'当前回答有更新，保存后会更新个人资料。');}
+  if(state.collection?.job_id){const link=el('a',panel,'查看个人画像');link.href='profile.html#'+new URLSearchParams({id:state.collection.id,key:state.collection.token});if(state.collection.submitted_signature!==collectionSignature())note(panel,'当前回答有更新，保存后会更新个人画像。');}
   if(state.collection_error)el('p',panel,state.collection_error,'attention');
   const exports=el('details',root);el('summary',exports,'下载与备份');const tools=el('div',exports,undefined,'toolbar');btn(tools,'下载可读资料',()=>download('txt'));btn(tools,'下载结构化资料',()=>download('json'));
   extra(root,'填写过程中遇到困难？（选填）',panel=>{field(panel,state.feedback,'experience','填写体验','select',['很顺畅','基本顺畅','有些困难','难以完成']);field(panel,state.feedback,'comments','希望我们改进的地方','textarea');});

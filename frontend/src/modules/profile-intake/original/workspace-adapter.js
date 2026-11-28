@@ -2,7 +2,7 @@
 // Workspace presentation and persistence. Question options, cleaning and validation stay upstream.
 let workspaceSnapshotTimer=null,workspaceRenderedStep=null,workspaceRestoring=true;
 let workspaceCurrentResume=window.__workspace.currentResume,workspaceReplacing=false,workspaceParsing=false;
-const workspaceBaseRender=render,workspaceIntro=materialIntro;
+const workspaceBaseRender=render;
 const workspaceRequest=requestAPI;
 requestAPI=async function(url,body){
   const source=state,result=await workspaceRequest(url,body);
@@ -26,7 +26,7 @@ function workspaceRestore(snapshot){
   if(!value||typeof value!=='object'||!value.data)return;
   state={v:6,data:{},feedback:{},resume:{},...structuredClone(value)};
   for(const key of ['collection','notification','collection_confirmation','collection_consent','collection_error'])delete state[key];
-  page=Number.isInteger(snapshot.page)?Math.min(18,Math.max(-1,snapshot.page)):-1;
+  page=Number.isInteger(snapshot.page)?Math.min(17,Math.max(-1,snapshot.page)):-1;
   pendingDraft=null;portraitAttempt=state.analysis?.source===profileSignature()?profileSignature():null;
   render();workspaceEmit();
 }
@@ -53,7 +53,6 @@ const workspaceHints={application:'可多选',path:'可多选',goal:'可多选',
 for(const q of questions)q[2]=workspaceHints[q[0]]||'';
 async function workspaceParseCurrent(){
   if(workspaceParsing)return;
-  if(!$('#resume-consent')?.checked){$('#error').textContent='请先同意提取简历信息。';return;}
   state.ai_consent=true;
   const source=state;
   workspaceParsing=true;render();
@@ -77,26 +76,60 @@ async function workspaceParseCurrent(){
   }catch(error){resumeNotice=error.message||'提取失败，请重试。';}
   finally{workspaceParsing=false;render();}
 }
+let workspaceIntroMode='upload';
+async function workspaceParseInput(file,text){
+  if(workspaceParsing)return;
+  const source=state;workspaceParsing=true;state.ai_consent=true;render();
+  try{
+    let body;
+    if(file){
+      if(file.size>5*1024*1024)throw Error('请选择一份不超过 5 MB 的简历。');
+      const ext=file.name.split('.').pop().toLowerCase();
+      if(ext==='txt')text=await file.text();
+      else if(ext==='pdf')text=await readPDFText(file);
+      else if(ext==='docx'){
+        const zip=await JSZip.loadAsync(file),xml=await zip.file('word/document.xml')?.async('string');
+        if(!xml)throw Error('Word 文件无法读取，请换一份简历。');
+        const doc=new DOMParser().parseFromString(xml,'application/xml');
+        text=[...doc.getElementsByTagName('w:p')].map(x=>x.textContent).join('\n');
+      }else throw Error('请使用 PDF、Word 或 TXT 简历。');
+      body={files:[{filename:file.name,text:text.slice(0,45000)}]};
+    }else{
+      if(!text?.trim())throw Error('请先粘贴文字介绍。');
+      body={text};
+    }
+    if(state!==source)return;
+    const result=await requestAPI('/api/parse-resume',body);
+    if(state!==source)return;
+    resumeCandidate=result.facts;resumePicked=new Set();state.resume??={};
+    Object.assign(state.resume,{uploaded:!!file,parsed:true,pending_files:file?[file.name]:[]});
+    resumeNotice='提取完成，勾选的才会填入。';save();
+  }catch(error){if(state===source)resumeNotice=error.message||'提取失败，请重试。';}
+  finally{workspaceParsing=false;render();}
+}
 intro=function(root){
-  if(workspaceCurrentResume&&!workspaceReplacing){
-    el('h2',root,'从一份简历开始');
-    const actions=el('div',root,undefined,'toolbar');
-    btn(actions,workspaceParsing?'正在提取…':'用当前简历自动填写：'+workspaceCurrentResume.filename,workspaceParseCurrent,'primary').disabled=workspaceParsing;
-    btn(actions,'替换',()=>{workspaceReplacing=true;render();}).disabled=workspaceParsing;
-    const consent=el('label',root,undefined,'save'),check=el('input',consent);check.type='checkbox';check.id='resume-consent';
-    el('span',consent,'同意提取简历信息，请先移除不愿提供的私人信息。');
-    if(resumeNotice)el('p',root,resumeNotice,'service-status');
-    if(resumeCandidate){el('p',root,'勾选的才会填入','note');previewResume(root);}
-    return;
+  el('h2',root,'从哪里开始？');
+  const tabs=el('div',root,undefined,'toolbar intro-options');
+  for(const [mode,label]of [['upload','上传简历'],['text','粘贴文字介绍']]){
+    const button=btn(tabs,label,()=>{workspaceIntroMode=mode;render();});
+    button.setAttribute('aria-pressed',String(workspaceIntroMode===mode));button.disabled=workspaceParsing;
   }
-  workspaceIntro(root);
-  const input=root.querySelector('input[type=file]');
-  if(input){input.multiple=false;input.setAttribute('aria-label','上传个人材料');}
-  for(const details of root.querySelectorAll('details'))if(details.querySelector('summary')?.textContent.includes('简历联系信息'))details.remove();
-  const check=root.querySelector('.save span');if(check)check.textContent='同意提取简历信息，请先移除不愿提供的私人信息。';
-  const consent=root.querySelector('.save input');if(consent)consent.addEventListener('change',()=>{state.ai_consent=consent.checked;save();});
-  if(resumeCandidate)el('p',root,'勾选的才会填入','note');
-  if(workspaceCurrentResume)btn(root,'取消替换',()=>{workspaceReplacing=false;render();},'link');
+  btn(tabs,'跳过，开始填写',()=>{page=0;render();}).disabled=workspaceParsing;
+  if(workspaceIntroMode==='text'){
+    state.resume??={};field(root,state.resume,'manual_text','文字介绍','textarea');
+    btn(root,workspaceParsing?'正在提取…':'识别文字',()=>workspaceParseInput(null,state.resume.manual_text),'primary').disabled=workspaceParsing;
+  }else if(workspaceCurrentResume&&!workspaceReplacing){
+    el('p',root,workspaceCurrentResume.filename);
+    const actions=el('div',root,undefined,'toolbar');
+    btn(actions,workspaceParsing?'正在提取…':'用当前简历',workspaceParseCurrent,'primary').disabled=workspaceParsing;
+    btn(actions,'替换',()=>{workspaceReplacing=true;render();}).disabled=workspaceParsing;
+  }else{
+    const input=el('input',root);input.type='file';input.accept='.pdf,.docx,.txt';input.setAttribute('aria-label','上传个人材料');input.disabled=workspaceParsing;
+    input.onchange=()=>{const file=input.files?.[0];if(file){workspaceReplacing=true;void workspaceParseInput(file);}};
+    if(workspaceCurrentResume)btn(root,'取消替换',()=>{workspaceReplacing=false;render();},'link');
+  }
+  if(resumeNotice)el('p',root,resumeNotice,'service-status');
+  if(resumeCandidate){el('p',root,'勾选的才会填入','note');previewResume(root);}
 };
 submitCollection=async function(){
   if(collectionBusy)return;
@@ -106,32 +139,33 @@ submitCollection=async function(){
   finally{collectionBusy=false;render();}
 };
 Object.assign(labels,{direction_conversation:'方向对话',messages:'对话',role:'发言者',pending_user_answer:'待发送回答',pending_ai_summary:'待确认摘要',confirmed_direction_summary:'已确认方向摘要'});
-function workspaceAnswer(value){
-  const metadata=new Set(['model_usage','semantics','source','source_signature','framework_version','generated_at','model_requests','search_requests','endpoint','requested_model','returned_model','checked_at','token_usage','context_changed','summary_status']);
-  if(Array.isArray(value))return value.map(workspaceAnswer);
-  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([key])=>!metadata.has(key)).map(([key,child])=>[key,key==='role'&&child==='user'?'我':key==='role'&&child==='assistant'?'智能助手':workspaceAnswer(child)]));
-  return value;
-}
-review=function(root){
-  const p=payload(),gaps=el('section',root,undefined,'questionnaire-gaps');
-  el('h2',gaps,'待补充项');
-  if(!p.completion.needs_review.length)el('p',gaps,'暂无');
-  for(const item of p.completion.needs_review)btn(gaps,item.question,()=>{page=questions.findIndex(([key])=>key===item.field);render();},'link');
-  extra(root,'查看或修改原始回答',answers=>p.answers.forEach((answer,index)=>{
-    const row=el('div',answers,undefined,'summary');el('strong',row,answer.question);el('pre',row,readable(workspaceAnswer(answer.answer)));
-    btn(row,'修改',()=>{page=index;render();},'link');
-  }));
-  btn(root,collectionBusy?'正在保存…':'保存到个人资料',()=>submitCollection(),'primary').disabled=collectionBusy;
-};
 render=function(){
   const changed=workspaceRenderedStep!==null&&workspaceRenderedStep!==page;
   workspaceBaseRender();document.body.dataset.step=String(page);
-  const progress=page===-1?'开始':page===18?'核对与保存':`${[...groups].reverse().find(([,start])=>page>=start)?.[0]||'问卷'} · 第 ${page+1}/18 题`;
+  const progress=page===-1?'开始':`${[...groups].reverse().find(([,start])=>page>=start)?.[0]||'问卷'} · 第 ${page+1}/18 题`;
   $('#chapter-toggle').textContent=progress;$('#position').textContent=progress;
   [...$('#stages').children].forEach((button,index)=>{button.dataset.number=String(index).padStart(2,'0');});
   if(changed)$('#question').scrollTop=0;
   if(window.innerWidth>820)$('#chapters').open=true;else if(changed)$('#chapters').open=false;
-  $('#actions').hidden=page===18;
+  $('#stages').lastElementChild.remove();
+  $('#actions').hidden=false;
+  $('#next').textContent=page===-1?'开始填写':page===17?'保存':'下一步';
+  $('#next').onclick=()=>{
+    if(page===17){void submitCollection();return;}
+    if(page>=0){const error=validate(questions[page][0]);if(error){$('#error').textContent=error;return;}}
+    page++;render();
+  };
+  // Secondary questions keep their original fields and branch conditions, collapsed by default.
+  if(page>=0&&!['background','experience'].includes(questions[page][0])){
+    const first=$('#question').querySelector(':scope > .options');
+    if(first?.nextElementSibling){
+      const key=questions[page][0]+':followup',wrapper=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent='进一步填写';wrapper.open=!!view.expanded[key];
+      wrapper.ontoggle=()=>{view.expanded[key]=wrapper.open;};
+      while(first.nextSibling)wrapper.append(first.nextSibling);
+      first.after(wrapper);wrapper.prepend(summary);
+    }
+  }
   if(state.collection_error)$('#error').textContent=state.collection_error;
   for(const small of document.querySelectorAll('.small'))if(small.textContent==='目前只选择了一项，无需再次选择首选。')small.remove();
   workspaceRenderedStep=page;
@@ -149,7 +183,7 @@ addEventListener('message',event=>{
   if(message.action==='save')void submitCollection();
   if(message.action==='clear'){
     state={v:6,data:{},feedback:{},resume:{}};pendingDraft=null;page=-1;resumeCandidate=null;resumePicked=new Set();resumeNotice='';
-    workspaceReplacing=false;render();workspacePost('yanlu-original-autosave');
+    workspaceReplacing=false;workspaceIntroMode='upload';view.expanded={};render();workspacePost('yanlu-original-autosave');
   }
   if(message.action==='current-resume')workspaceCurrentResume=message.resume;
 });
