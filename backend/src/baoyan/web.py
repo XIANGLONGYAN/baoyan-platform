@@ -487,6 +487,7 @@ def create_web_app(
     @app.get("/research", include_in_schema=False)
     @app.get("/research/messages", include_in_schema=False)
     @app.get("/research/unified", include_in_schema=False)
+    @app.get("/files", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-library", include_in_schema=False)

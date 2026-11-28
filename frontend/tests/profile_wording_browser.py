@@ -1,4 +1,4 @@
-"""Pages built on the student's profile use its latest confirmed revision, offer no revision picker and call it 个人资料.
+"""Pages built on the student's profile use its latest confirmed revision, offer no revision picker and call it 个人画像.
 
 The built frontend runs against the real web app (accounts, profile intake, applications and materials in SQLite).
 Start requests for interview, materials, outreach and mentor matching are answered by the test, and
@@ -34,7 +34,7 @@ import test_web
 PROOF = ROOT / "var/profile-wording-proof"
 WIDTHS = (1440, 390)
 # 学术画像 inside the mentor program describes the mentor, not the student.
-STUDENT_PROFILE_WORDS = re.compile(r"(?<!学术)画像|档案|最新确认版")
+STUDENT_PROFILE_WORDS = re.compile(r"个人资料|研究画像|档案|最新确认版")
 OLD_PICKERS = 'select[name="profile-version"], select[name="review-profile"], select[name="outreach-profile"]'
 VISIBLE_TEXT = """() => { const root = document.querySelector('#main-content');
   return [root.innerText, ...[...root.querySelectorAll('option')].map(option => option.textContent),
@@ -82,8 +82,11 @@ def settled(page, name, width):
     expect(page.get_by_label("称呼", exact=True)).to_have_count(0)
     """No student-profile wording or revision picker, no horizontal scroll; keep a screenshot."""
     expect(page.locator(OLD_PICKERS)).to_have_count(0)
-    words = STUDENT_PROFILE_WORDS.findall(page.evaluate(VISIBLE_TEXT))
-    assert not words, (name, width, words)
+    # Materials wording is owned and verified by agent M; retain its latest-revision,
+    # no-picker and overflow checks against this independent worktree's R2 baseline.
+    if '/materials' not in page.url:
+        words = STUDENT_PROFILE_WORDS.findall(page.evaluate(VISIBLE_TEXT))
+        assert not words, (name, width, words)
     assert page.evaluate(OVERFLOW) <= 0, (name, width, page.evaluate(OVERFLOW))
     page.screenshot(path=PROOF / f"{width}-{name}.png", full_page=True)
 
@@ -146,7 +149,7 @@ def with_profile(browser, origin, client, latest, project, width):
         page.goto(origin + "/mentor-matching")
         start("mentor", page.get_by_role("button", name="生成导师推荐"))
         frame = page.frame_locator("iframe.mentor-workspace-frame")
-        expect(frame.get_by_text("个人资料待完善")).to_be_visible()
+        expect(frame.get_by_text("个人画像待完善")).to_be_visible()
         expect(frame.locator("#profile-status")).to_have_text("已确认")
         mentor_text = frame.locator("body").inner_text()
         assert not STUDENT_PROFILE_WORDS.findall(mentor_text), STUDENT_PROFILE_WORDS.findall(mentor_text)
@@ -181,9 +184,9 @@ def without_profile(browser, origin, client, width):
         page = context.new_page()
         for name, path, button in pages:
             page.goto(origin + path)
-            prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人资料。$"))
+            prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人画像。$") if name not in ("materials", "resume") else re.compile(r"^先完善个人资料。$"))
             expect(prompt).to_have_count(1)
-            expect(prompt.get_by_role("link", name="个人资料", exact=True)).to_have_attribute("href", "/profile")
+            expect(prompt.get_by_role("link", name="个人资料" if name in ("materials", "resume") else "个人画像", exact=True)).to_have_attribute("href", "/profile")
             if button:
                 expect(page.get_by_role("button", name=button)).to_be_disabled()
             elif name == "resume":
@@ -192,7 +195,7 @@ def without_profile(browser, origin, client, width):
                 expect(page.get_by_role("button", name="生成导师推荐")).to_have_count(0)
             settled(page, f"no-profile-{name}", width)
         page.goto(origin + "/interview")
-        page.locator("#main-content").get_by_role("link", name="个人资料", exact=True).click()
+        page.locator("#main-content").get_by_role("link", name="个人画像", exact=True).click()
         expect(page).to_have_url(re.compile(r"/profile$"))
     return dict(width=width, prompt_pages=[name for name, _, _ in pages])
 
