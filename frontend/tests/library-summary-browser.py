@@ -118,7 +118,7 @@ async def check(browser, status, width):
         author = await context.new_page()
         await author.goto(PAGE + "?scope=library")
         await author.get_by_role("checkbox", name="选择资料").check()
-        await author.get_by_role("button", name="确认所选正文并生成整理").click()
+        await author.get_by_role("button", name="开始整理").click()
         await asyncio.wait_for(started.wait(), 5)
         viewer = await context.new_page()
         async with viewer.expect_response(
@@ -823,7 +823,7 @@ async def check_account_switch(browser):
         async with page.expect_request(
             lambda request: request.method == "POST" and urlsplit(request.url).path == BASE + "/summaries"
         ) as captured:
-            await page.get_by_role("button", name="确认所选正文并生成整理").click()
+            await page.get_by_role("button", name="开始整理").click()
         request = await captured.value
         body = request.post_data_json
         assert request.headers.get("x-workspace-user") == users["b"]["id"]
