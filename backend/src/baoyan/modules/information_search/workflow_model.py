@@ -36,6 +36,7 @@ async def model_json(stage, data, choice, schema):
         async def call_tool(self, name, arguments): return {'ok':False}
     settings = ModelSettings.for_choice(choice)
     instructions = PROMPTS[stage] + '\nverify_official只用于学校/院系名称归属核验，不用于读取文章或核实材料清单；用户给官网URL的问题直接ready由queries和正文读取处理。证据只选择提供的paragraph_id并赋予evidence_id；quote留空字符串，由服务端回填该段原文，禁止自行抄写或改写quote。贡献通过这些evidence_id引用。每goal/platform最多一个关键词query；已验证链接放follow_link_candidates，禁止编造链接。' + '\nscope_patch只能用goals.g1.school、goals.g1.department、goals.g1.content等路径键，目标编号从g1起，不输出嵌套goals对象。platforms.value为official/wechat/xiaohongshu/zhihu数组。confirmed状态只能引用confirmation_events中的真实确认id；原始问题与追问明确说出的条件均用explicit，source为本次source_turn_ref。字段source引用本次source_turn_ref或输入confirmation事件真实id，不得自行编造turn序号。' + '\n严格输出此JSON Schema，不要Markdown：' + json.dumps(schema.model_json_schema(),ensure_ascii=False)
+    instructions += '\n正文按已取得的快照分层提供。unread_segments只列尚未评估段落的ID和短标题，不是已读证据；如高价值材料尚不足，next_read_segments仅选该清单的paragraph_id。已足够、已discard或没有可用段落时不申请补读。不得将未读段落标题作为事实引用。'
     async with create_model_client(settings,timeout=25) as client:
         result = await run_model(json.dumps(data,ensure_ascii=False),connector=NoTools(),model_client=client,
             model_name=settings.model,max_rounds=1,max_tool_calls=0,skill_instructions=instructions,
