@@ -42,3 +42,14 @@ test('duplicate results keep the link that can open the note', () => {
     'https://mp.weixin.qq.com/s/b',
   );
 });
+
+test('evidence and the access URL survive independently in either arrival order', () => {
+  const bare = 'https://www.xiaohongshu.com/explore/' + note;
+  const url = bare + '?xsec_token=fixture_search&xsec_source=pc_feed';
+  const clue = { platform: 'xiaohongshu', url, read_status: 'excerpt_only', title: 'card', excerpt: 'preview' };
+  const read = { ...clue, url: bare, read_status: 'readable', title: 'detail', excerpt: 'verified body' };
+  assert.deepEqual(keepOpenableXhsSource(clue, read), { ...read, url });
+  assert.deepEqual(keepOpenableXhsSource(read, clue), { ...read, url });
+  const fresh = url.replace('fixture_search', 'updated_access');
+  assert.deepEqual(keepOpenableXhsSource({ ...read, url }, { ...clue, url: fresh }), { ...read, url: fresh });
+});

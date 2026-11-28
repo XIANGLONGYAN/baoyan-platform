@@ -89,6 +89,7 @@ async def read_notice_candidates(urls, topic, deadline):
     pending = list(urls)
     attempted = set()
     pages = []
+    sections = {}
     while pending and len(attempted) < MAX_PAGES:
         url = pending.pop(0)
         if url in attempted:
@@ -115,8 +116,13 @@ async def read_notice_candidates(urls, topic, deadline):
             observed = [href for label, href in sorted(links, key=lambda pair: not bool(topic.search(pair[0])))
                         if href and urlsplit(href).netloc == urlsplit(page['url']).netloc
                         and NOTICE_TITLE.search(label) and not section_heading(label) and not portal(href, label)]
+            if discovery.get('kind') == 'section' or section_heading(page['title']):
+                for href in observed:
+                    sections[href] = page['url']
             pending[:0] = list(dict.fromkeys(observed))
             continue
+        if url in sections and urlsplit(page["url"]).netloc == urlsplit(sections[url]).netloc:
+            page = dict(page, verified_section=sections[url])
         pages.append((page, method))
     return pages
 
@@ -148,6 +154,27 @@ def split_site_labels(title, site_name):
         labels.append(label)
         title = title[:match.start()].strip()
     return title, labels
+
+
+def notice_invitation(page, labels, school, department):
+    # Infer identities only from issuer metadata; article subjects and search terms
+    # can name a different institution. A known domain can supply the school.
+    domain = institution_domain(page['url'])
+    known = next((name for name, host in SCHOOL_DOMAINS.items() if host == domain), '')
+    article_url = urlsplit(page['url'])
+    verified_site = article_url.hostname == 'me.sjtu.edu.cn' and article_url.path.startswith('/YanJS/')
+    unit_label = '上海交通大学机械与动力工程学院' if verified_site else ''
+    for label in [page.get('site_name') or '', *labels, unit_label]:
+        issuer = re.sub(r'\s+', '', label)
+        named = INSTITUTION.match(issuer)
+        university = named.group() if named else known
+        unit = issuer[len(university):] if named else issuer
+        if not university or (known and university != known) or (school and school != university):
+            continue
+        if not DEPARTMENT.fullmatch(unit) or (department and unit != department):
+            continue
+        return dict(kind='notice', school=university, department=unit, label=university+' · '+unit,
+                    source_url=page.get('verified_section',''))
 
 
 def school_owns_page(page, school):
@@ -363,6 +390,7 @@ async def search_official(owner, query, *, notices_only=False):
                 'read_status': 'readable',
                 'retrieval_method': method,
                 'match_text': text[:12_000],
+                'invitation': notice_invitation(page, site_labels, school, department),
             })
     if blocked and not results:
         raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')

@@ -600,3 +600,33 @@ def test_login_check_timeout_still_allows_one_bounded_successful_search():
     outcome,connector=execute(request(),SlowStatus())
     assert outcome.result.counts.notes_read==2 and outcome.error is None
     assert any(name=='xhs_search' for name,_ in connector.calls)
+
+
+@pytest.mark.parametrize("mode", ["collect", "research"])
+def test_model_sees_bare_urls_in_prompt_and_tool_results(mode):
+    signed = note_page_url("note-a", "fixture_access_token", "pc_feed")
+
+    class LinkedText(FakeConnector):
+        async def call_tool(self, name, arguments):
+            result = await super().call_tool(name, arguments)
+            if name == "xhs_search":
+                result["data"]["notes"][0]["title"] += " " + signed
+            elif name == "xhs_read_note":
+                result["data"]["text"] += " fixture_access_token " + signed
+            return result
+
+    if mode == "collect":
+        req = request(summarize=True)
+        model = FakeModel([response("摘要 " + note_page_url("note-a", None) + " [source:note-a]")])
+    else:
+        req = ResearchRequest(question="研究 " + signed)
+        model = research_model()
+    outcome, _ = execute(req, LinkedText(open_token="fixture_access_token"), model=model)
+    assert outcome.status == "succeeded"
+    payload = json.dumps(model.requests)
+    assert "xsec_token" not in payload
+    assert "fixture_access_token" not in payload
+    assert note_page_url("note-a", None) in payload
+    assert note_page_url("note-a", "fixture_access_token") in outcome.result.answer
+    if mode == "collect":
+        assert outcome.result.answer.count(note_page_url("note-a", "fixture_access_token")) == 2

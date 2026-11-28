@@ -36,3 +36,8 @@ def test_canonical_link_preserves_discovery_path_and_rejects_other_notes():
     assert canonical_note_url(NOTE, "https://evil.example/explore/" + NOTE + "?xsec_token=" + TOKEN) is None
     assert canonical_note_url(NOTE, "https://www.xiaohongshu.com/explore/other?xsec_token=" + TOKEN) is None
     assert canonical_note_url(NOTE, "https://user:secret@www.xiaohongshu.com/explore/" + NOTE) is None
+
+
+def test_signed_url_survives_repeated_normalization():
+    url = note_page_url(NOTE, "fixture+value/with_padding=", "pc_feed")
+    assert canonical_note_url(NOTE, canonical_note_url(NOTE, url)) == url

@@ -37,9 +37,21 @@ function opensNote(url: string): boolean {
   return Boolean(xhsNoteHref(url)?.includes('xsec_token='));
 }
 
-/** Keep the copy that still has the parameters required to open the note. */
-export function keepOpenableXhsSource<T extends { platform: string; url: string }>(current: T, incoming: T): T {
-  if (current.platform !== 'xiaohongshu' && incoming.platform !== 'xiaohongshu') return incoming;
-  if (opensNote(current.url) && !opensNote(incoming.url)) return current;
-  return incoming;
+type SearchSource = {
+  platform: string;
+  url: string;
+  read_status?: string;
+  excerpt?: string | null;
+};
+
+function evidenceQuality(source: SearchSource): number {
+  if (source.read_status === 'readable' && source.excerpt?.trim()) return 2;
+  return source.excerpt?.trim() ? 1 : 0;
+}
+
+export function keepOpenableXhsSource<T extends SearchSource>(current: T, incoming: T): T {
+  if (current.platform !== 'xiaohongshu' || incoming.platform !== 'xiaohongshu') return incoming;
+  const evidence = evidenceQuality(current) > evidenceQuality(incoming) ? current : incoming;
+  const url = opensNote(current.url) && !opensNote(incoming.url) ? current.url : incoming.url;
+  return { ...evidence, url };
 }
