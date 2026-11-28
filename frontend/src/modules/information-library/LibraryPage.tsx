@@ -106,7 +106,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
         }}>复制链接</button>}
         {linkCopy && <p role="status">{linkCopy}</p>}
         <button type="button" onClick={() => setPostOpen(true)}>阅读笔记</button>
-        <Dialog open={postOpen} onClose={() => setPostOpen(false)} title="笔记阅读">
+        {postOpen && <Dialog open={postOpen} onClose={() => setPostOpen(false)} title="笔记阅读">
           <h3>{entry.title}</h3>
           {snapshot.text
             ? <pre className="information-source">{snapshot.text}</pre>
@@ -118,7 +118,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
             catch { setCopiedTitle(false); }
           }}>复制标题</button>}
           {copiedTitle && <p role="status">标题已复制</p>}
-        </Dialog>
+        </Dialog>}
       </>}
       <form
         onSubmit={(e) => {
