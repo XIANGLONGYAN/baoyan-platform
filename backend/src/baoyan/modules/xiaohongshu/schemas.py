@@ -129,6 +129,10 @@ class TaskRecord(Model):
     login_demo_qr_available: bool = False
 
 
+class ConnectionStatus(Model):
+    status: Literal["logged_in", "not_logged_in", "unknown"]
+
+
 class LoginDemoQr(Model):
     qr_id: str | None = None
     image: str | None = None
