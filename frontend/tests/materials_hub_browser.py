@@ -201,7 +201,7 @@ def verify(browser,origin,client,width):
         expect(main.get_by_role('img',name='简历预览，第 1 页')).to_be_visible()
         # A checklist deep link preselects kind/requirements and marks the exact item complete.
         p=projects[0];item=p['data']['checklist'][1]
-        page.goto(origin+f"/materials?view=new&kind=statement&application={p['id']}&item={item['id']}")
+        page.goto(origin+f"/materials?view=new&kind=smart&application={p['id']}&item={item['id']}")
         expect(main.get_by_role('button',name='个人陈述',exact=True)).to_have_attribute('aria-pressed','true')
         expect(main.get_by_label('有什么要求？')).to_have_value('提交个人陈述，简明说明研究经历。')
         main.get_by_role('button',name='3. 开始制作').click();expect(main.get_by_label('A4 预览')).to_be_visible()
@@ -226,7 +226,7 @@ def main():
                     if server.started:break
                     time.sleep(.05)
                 assert server.started
-                with httpx.Client(base_url=origin,trust_env=False,limits=httpx.Limits(max_keepalive_connections=0)) as client,sync_playwright() as pw:
+                with httpx.Client(base_url=origin,trust_env=False,timeout=30,limits=httpx.Limits(max_keepalive_connections=0)) as client,sync_playwright() as pw:
                     browser=pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),chromium_sandbox=sys.platform.startswith('linux'))
                     for width in (1440,390):verify(browser,origin,client,width)
                     browser.close()

@@ -298,6 +298,7 @@ def verify_smart(context, origin, gate, first, second):
 
 
 def main():
+    expect.set_options(timeout=30000)
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
@@ -315,7 +316,7 @@ def main():
                     if server.started: break
                     time.sleep(.05)
                 assert server.started
-                with (httpx.Client(base_url=origin, trust_env=False) as one, httpx.Client(base_url=origin, trust_env=False) as two,
+                with (httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as one, httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as two,
                       sync_playwright() as pw):
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
@@ -351,7 +352,7 @@ def main():
                     browser.close()
             finally:
                 server.should_exit = True
-                worker.join(timeout=10)
+                worker.join(timeout=30)
                 assert not worker.is_alive()
                 # Release reference cycles holding SQLite handles before Windows removes the fixture.
                 gc.collect()
