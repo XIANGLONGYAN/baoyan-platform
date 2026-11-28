@@ -106,6 +106,7 @@ class Edit(Input):
 
 
 class Reorder(Input):
+    request_id: UUID
     ids: list[UUID] = Field(min_length=1, max_length=1000)
     revisions: dict[str, int] = Field(min_length=1, max_length=1000)
 
