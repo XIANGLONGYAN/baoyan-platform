@@ -312,3 +312,30 @@ async def test_active_deadline_during_second_document_keeps_first_card(tmp_path,
         response=await client.post('/w/workflow/turns',json=body())
         assert len(entered)==2
         assert response.json()['state']=='completed' and len(response.json()['cards'])==1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('mode',['repair','always_missing','unknown','conflict','no_scope'])
+async def test_missing_required_hard_match_is_corrected_not_silently_dropped(tmp_path,mode):
+    import json
+    f=ReadingFixture('sufficient');original=f.model;assessments=[]
+    async def judgments(stage,data,choice,schema):
+        answer=await original(stage,data,choice,schema)
+        if stage=='interpret' and mode=='no_scope':answer['scope_patch'].pop('goals.g1.content',None)
+        if stage=='assess':
+            assessments.append(True);item=answer['items'][0]
+            if mode=='always_missing' or (mode=='repair' and len(assessments)==1):item['hard_match'].pop('content',None)
+            elif mode in ('unknown','conflict'):item['hard_match']['content']=mode
+            elif mode=='no_scope':item['hard_match']={}
+        return answer
+    f.model=judgments;owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        request=body();response=await client.post('/w/workflow/turns',json=request);result=response.json()
+        if mode=='always_missing':
+            assert result['state']=='failed' and result['cards']==[] and len(assessments)==2
+            data=json.loads(runtime.store.turn('alice',request['task_id'],request['turn_id'])['data'])
+            assert data['error_code']=='SEARCH_MODEL_RESPONSE_INVALID'
+        else:
+            assert result['state']=='completed'
+            assert len(result['cards'])==(0 if mode in ('unknown','conflict') else 1)
+            assert len(assessments)==(2 if mode=='repair' else 1)

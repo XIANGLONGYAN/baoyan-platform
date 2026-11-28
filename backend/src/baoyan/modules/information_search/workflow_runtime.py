@@ -126,8 +126,11 @@ def validate_assessment(item, doc, goal):
         return False
     for dimension in ('school','department','stage','content'):
         field=goal.get(dimension,{})
-        if field.get('value') and field.get('status') not in ('skipped','unrestricted','missing') and item.hard_match.get(dimension) != 'match':
-            return False
+        if field.get('value') and field.get('status') not in ('skipped','unrestricted','missing'):
+            if dimension not in item.hard_match:
+                raise ValueError(f'Missing required hard match: {dimension}')
+            if item.hard_match[dimension] != 'match':
+                return False
     bounds=time_bounds(goal.get('time_range',{}).get('value')) if goal.get('time_range',{}).get('status') not in ('skipped','unrestricted','missing') else None
     if bounds:
         if item.time_basis=='unknown':
