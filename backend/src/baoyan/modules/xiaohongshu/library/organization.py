@@ -414,7 +414,9 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
                                 source = with_xhs_read(source, (title, ''))
                             # Preserve the supplied link before reporting why original reading failed.
                             item = store.capture(owner, source, folder=payload.folder_id if "folder_id" in payload.model_fields_set else UNSPECIFIED_FOLDER, fill_missing=True, expected_revision=expected_revision)
-                            raise HTTPException(409, detail={"code":error.code,"saved_item_id":str(item.id)}) from None
+                            if error.code == "XHS_WORKER_BUSY":
+                                return item
+                            raise HTTPException(409, detail={"code": error.code, "saved_item_id": str(item.id)}) from None
                         source = with_xhs_read(source, body)
                 else:
                     source = await asyncio.to_thread(shared_fetch, owner, source)
