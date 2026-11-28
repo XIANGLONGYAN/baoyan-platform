@@ -217,6 +217,7 @@ def run():
             document.documentElement.dataset.yanluReaderUser='first';
             window.run = (action,url,itemId,userId) => {
               const c=new MessageChannel(), requestId=crypto.randomUUID();
+              window.resumeReader = () => c.port1.postMessage({action:'resume'});
               window.messages=[];
               c.port1.onmessage=e=>window.messages.push(e.data);
               window.postMessage({channel:'yanlu-local-reader-v2',action,url,itemId,userId,requestId},location.origin,[c.port2]);
@@ -303,6 +304,7 @@ def run():
         state.update(login=False, variant='')
         for source_tab in ctx.pages[1:]:
             source_tab.reload()
+        page.evaluate('window.resumeReader()')
         assert result('ok')['text'] == 'target answer'
         print('Interactive login gate detected without publishing a transient article.')
         for url, variant in [
@@ -352,7 +354,7 @@ def run():
         writes_before = state["body_writes"]
         workbench = ctx.new_page()
         workbench.goto(SITE + "/research/library?item=" + str(entry.id))
-        workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
+        workbench.get_by_text("原平台要求验证。请在官方页面完成登录或确认原文可读，再继续补读。", exact=True).wait_for(
             timeout=12000,
         )
         target = next(p for p in ctx.pages if p.url == SIGNIN)
@@ -367,6 +369,11 @@ def run():
         ) as capture:
             state["login"] = False
             target.goto("https://www.zhihu.com/")
+            target.wait_for_url(COLUMN)
+            workbench.wait_for_timeout(2200)
+            assert library.get("first", entry.id) == entry
+            assert state["body_writes"] == writes_before
+            workbench.get_by_role('button', name='已在官方页面确认可读，继续补读').click()
         response = capture.value
         assert response.status == 200, response.text()
         recovered = library.get("first", entry.id)

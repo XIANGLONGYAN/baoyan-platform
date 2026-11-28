@@ -71,6 +71,9 @@ chrome.runtime.onConnect.addListener((port) => {
     return port.disconnect();
   let closed = false;
   let started = false;
+  let signalled = false;
+  let userApproved = false;
+  let activeUser;
   let tabId;
   const post = (value) => {
     if (!closed) port.postMessage(value);
@@ -87,8 +90,13 @@ chrome.runtime.onConnect.addListener((port) => {
     void cleanup();
   });
   port.onMessage.addListener(async (job) => {
+    if (started && job.action === 'resume') {
+      if (signalled && await paired(sender.origin, activeUser)) userApproved = true;
+      return;
+    }
     if (started) return;
     started = true;
+    activeUser = job.userId;
     let key;
     try {
       if (!(await paired(sender.origin, job.userId)))
@@ -107,7 +115,6 @@ chrome.runtime.onConnect.addListener((port) => {
       tabId = (await chrome.tabs.create({ url: job.url, active: false })).id;
       if (closed) return;
       post({ status: "reading" });
-      let signalled = false;
       let returned = false;
       let deadline = Date.now() + 30000;
       while (!closed && Date.now() < deadline) {
@@ -125,6 +132,10 @@ chrome.runtime.onConnect.addListener((port) => {
             deadline = Date.now() + 8 * 60 * 1000;
             post({ status: "login_required" });
           } else if (result?.status === "ok") {
+            if (signalled && target.startsWith('zhihu:') && !userApproved) {
+              await wait(1500);
+              continue;
+            }
             if (tab.status !== "complete") {
               await wait(signalled ? 1500 : 450);
               continue;

@@ -8,6 +8,8 @@ const enqueueEvent = 'yanlu-reader-queue';
 export const completedEvent = 'yanlu-reader-complete';
 const statusEvent = 'yanlu-reader-status';
 const status = new Map<string, string>();
+const resumptions = new Map<string, () => void>();
+export function resumeArticle(id: string) { resumptions.get(id)?.(); }
 
 function report(id: string, message: string) {
   status.set(id, message);
@@ -38,6 +40,7 @@ function exchange(userId: string, item: api.Item, signal: AbortSignal) {
   return new Promise<Reply>((resolve) => {
     const ports = new MessageChannel();
     function finish(result: Reply) {
+      resumptions.delete(item.id);
       clearTimeout(timer);
       signal.removeEventListener('abort', cancel);
       ports.port1.close();
@@ -54,9 +57,12 @@ function exchange(userId: string, item: api.Item, signal: AbortSignal) {
     ports.port1.onmessage = ({ data }) => {
       if (data?.requestId !== requestId) return;
       if (data.status === 'reading' || data.status === 'login_required') {
+        if (data.status === 'login_required' && item.kind === 'zhihu') {
+          resumptions.set(item.id, () => ports.port1.postMessage({action:'resume'}));
+        }
         clearTimeout(timer);
         timer = window.setTimeout(cancel, 10 * 60 * 1000);
-        report(item.id, data.status === 'reading' ? '正在用本机浏览器读取正文…' : '原平台要求验证。原链接已保存，正文待补。');
+        report(item.id, data.status === 'reading' ? '正在用本机浏览器读取正文…' : item.kind === 'zhihu' ? '原平台要求验证。请在官方页面完成登录或确认原文可读，再继续补读。' : '原平台要求验证。原链接已保存，正文待补。');
       } else {
         finish(data);
       }
