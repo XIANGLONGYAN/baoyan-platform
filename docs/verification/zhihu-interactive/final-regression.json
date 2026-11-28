@@ -1,5 +1,5 @@
 {
-  "real_scope": "server requests returned OFFICIAL_ACCESS_RESTRICTED; earlier 3410-char transient and 3525-char unconfirmed gate-disappearance experiments are not accepted positives",
+  "real_scope": "Final-head real public/authenticated positives remain unverified. Prior 99b7 trial is user-confirmed: one scan, same bookmark persisted 3525 characters; it does not prove automatic login recognition or validate the final explicit-resume protocol. The 3410-character transient experiment is excluded.",
   "real_public_positive": false,
   "build": "npm --prefix frontend run build passed",
   "real_authenticated_resume_positive": false,
@@ -14,5 +14,12 @@
     "extensions/local-reader/worker.js": "e1981c0e8c37767c6ab9d8abc35d53e0b4cde95b54bab2447e0deef1894df774",
     "extensions/local-reader/tests/test_browser.py": "d3801d26f0affc91e443ee8f58cc52f1403feda05cab84dc2b2b5bb34a363d4f",
     "extensions/local-reader/reader.js": "be74713bd209aaf6d895b22320c3ab8bd1ec3f3b9dee6208d00a46439d18a1e0"
+  },
+  "prior_user_confirmed_trial": {
+    "body_chars": 3525,
+    "user_confirmed_scan": true,
+    "scan_count": 1,
+    "same_bookmark_reopened": true,
+    "head": "99b7e7a05cabc637a328151d6838db4a91ac86fb"
   }
 }
