@@ -13,14 +13,16 @@ from baoyan.modules.information_search.experience import create_experience_route
 ROOT=Path(__file__).resolve().parents[2]
 PROOF=ROOT/'var'/'experience-proof'
 PROOF.mkdir(parents=True,exist_ok=True)
-model_calls=[]; source_calls=[]
+model_calls=[]; source_calls=[]; routed_calls=[]
 async def terms(query,choice,previous,preferences=None,followup=""):
     model_calls.append(query)
+    if query.startswith('只看知乎'): return '招生经验'
     if query=='失败B': raise HTTPException(503,detail={'code':'MODEL_NOT_CONFIGURED'})
     return query+str(len(previous))
 async def execute(payload,owner,**kwargs):
     p=payload.sources[0]
     source_calls.append(payload.query)
+    routed_calls.append(p)
     challenge='验证' in payload.query
     return SearchResponse(blocks=[SearchBlock(status='evidence',blocked_sources=[],points=[],sources=[Source(platform=p,title=p+' 面试 '+payload.query+str(i),url='https://example.org/'+p+'/'+payload.query+str(i),read_status='verification_required' if challenge else 'readable') for i in range(6 if challenge else 1)])])
 async def no_clarification(question, model): return None
@@ -126,6 +128,15 @@ with TestClient(app) as client, sync_playwright() as pw:
         expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
         assert client.get('/web-api/information-search/experience-search-memory').json()['institutions']
         page.screenshot(path=str(PROOF/f'{width}-clarifications.png'),full_page=True)
+        before = len(routed_calls)
+        page.get_by_label('你想了解什么？').fill('只看知乎 招生经验')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 1 篇')).to_be_visible()
+        assert routed_calls[before:] == ['zhihu']
+        page.get_by_label('你想了解什么？').fill('只查QQ群里的内部消息')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_role('alert')).to_be_visible()
+        assert routed_calls[before:] == ['zhihu']
         page.close()
         print(width,'PASS')
     browser.close()

@@ -35,7 +35,11 @@ async def resolve_institution(question,choice):
         if isinstance(page,BaseException):continue
         content,method=page
         if official_url(content.get('url')):
-            evidence.append({'url':content['url'],'title':content.get('title',''),'text':content.get('text','')[:7000],'method':method})
+            evidence.append({
+                'url': content['url'], 'title': content.get('title', ''), 'text': content.get('text', '')[:7000],
+                'site_name': content.get('site_name',''), 'publisher_text': content.get('publisher_text',''),
+                'article_heading': content.get('article_heading',''), 'method': method,
+            })
     if not evidence:return None
     class NoTools:
         def tool_definitions(self):return []
@@ -52,10 +56,35 @@ async def resolve_institution(question,choice):
         if not 0<=index<len(evidence):return None
         source=evidence[index];school=value['school'];department=value['department']
         if not isinstance(school,str) or not isinstance(department,str) or not 2<=len(school)<=60 or not 2<=len(department)<=60:return None
-        text=source['title']+'\n'+source['text']
-        if school not in text or department not in text:return None
-        return InstitutionCandidate(key=key,school=school,department=department,source_url=source['url'],evidence=school+'；'+department,read_method=source['method'])
+        quote = institution_evidence(source, school, department)
+        if not quote:
+            return None
+        return InstitutionCandidate(key=key, school=school, department=department, source_url=source['url'],
+                                    evidence=quote, read_method=source['method'])
     except (ValueError,KeyError,TypeError):return None
+
+
+def institution_evidence(source, school, department):
+    from .official import REPOST, competing_school, notice_invitation, school_owns_page, split_site_labels
+
+    title, labels = split_site_labels(source['title'], source.get('site_name'))
+    heading = source.get('article_heading') or title
+    text = source['text']
+    first_line = next((line for line in text.splitlines() if line.strip() and line.strip() != title), '')
+    page = dict(source, title=heading, site_labels=labels)
+    if competing_school(title, school) or competing_school(heading, school) or REPOST.search(first_line[:120]):
+        return ''
+    if not school_owns_page(page, school):
+        return ''
+    pair = re.compile(re.escape(school) + r'[ \t·｜、]*(?:的[ \t]*)?' + re.escape(department))
+    for value in (heading, title, source.get('site_name') or '', *labels, text):
+        if match := pair.search(value):
+            return match.group()
+    if notice_invitation(page, labels, school, department):
+        for label in (source.get('site_name') or '', *labels):
+            if department in label:
+                return label
+    return ''
 
 
 async def clarify_institution_expression(question, choice):

@@ -230,3 +230,93 @@ async def test_remaining_candidates_do_not_inherit_login_recovery(tmp_path, monk
         assert rounds[0]['sources'][-1]['url'] == url
         assert rounds[1] == second
         assert len(calls) == 4
+
+@pytest.mark.asyncio
+async def test_rounds_and_preparation_honor_the_users_source_scope(tmp_path, monkeypatch):
+    from uuid import uuid4
+    from baoyan.modules.information_search import search_memory
+
+    calls, model_calls, cached_calls, official_calls = [], [], [], []
+    async def rewrite(*args, **kwargs):
+        model_calls.append(1)
+        return '天津大学夏令营面经'
+
+    async def execute(payload, owner, **kwargs):
+        calls.extend(payload.sources)
+        return SearchResponse(blocks=[])
+
+    def cached(payload, owner):
+        cached_calls.append(payload.sources)
+        return SimpleNamespace(cached=[])
+
+    async def official(*args):
+        official_calls.append(args)
+        raise AssertionError('Explicitly restricted query must not start an official lookup.')
+
+    async def clear(*args):
+        return None
+
+    monkeypatch.setattr(sessions, 'search_terms', rewrite)
+    monkeypatch.setattr(search_memory, 'resolve_institution', official)
+    monkeypatch.setattr(search_memory, 'clarify_institution_expression', clear)
+    app = FastAPI()
+    router = APIRouter()
+    sessions.install(router, tmp_path/'rounds.sqlite', lambda: 'alice', execute, cached_plan=cached)
+    app.include_router(router)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        default = {'session_id': str(uuid4()), 'query': '天津大学夏令营'}
+        assert (await client.post('/experience-round', json=default)).status_code == 200
+        assert calls == ['official', 'wechat', 'xiaohongshu', 'zhihu']
+        assert cached_calls[-1] == calls
+        calls.clear()
+        restricted = {'session_id': str(uuid4()), 'query': '只看知乎天津大学化工学院夏令营'}
+        assert sessions.requested_schools(restricted['query'], []) == ['天津大学']
+        assert sessions.requested_schools('明年天津大学夏令营', []) == ['天津大学']
+        assert (await client.post('/experience-prepare', json={'question': restricted['query']})).status_code == 200
+        assert (await client.post('/experience-round', json=restricted)).status_code == 200
+        assert calls == cached_calls[-1] == ['zhihu']
+        assert not official_calls
+        calls.clear()
+        assert (await client.post('/experience-round', json={**restricted, 'round': 1,
+            'followup': '只看微信公众号 继续找'})).status_code == 200
+        assert calls == ['wechat']
+        calls.clear()
+        assert (await client.post('/experience-round', json={**restricted, 'round': 2,
+            'followup': '更多'})).status_code == 200
+        assert calls == ['wechat']
+        calls.clear()
+        steps = len(model_calls)
+        private = {'session_id': str(uuid4()), 'query': '只查QQ群里的内部消息'}
+        assert (await client.post('/experience-prepare', json={'question': private['query']})).status_code == 422
+        assert (await client.post('/experience-round', json=private)).status_code == 422
+        assert not calls and len(model_calls) == steps
+        assert sessions.experience_platforms('核对 https://mp.weixin.qq.com/s/synthetic') == (
+            'official', 'wechat', 'xiaohongshu', 'zhihu')
+
+def test_parallel_first_requests_migrate_the_legacy_rounds_database_once(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from contextlib import closing
+    import sqlite3
+    from uuid import uuid4
+    from fastapi.testclient import TestClient
+
+    path = tmp_path/'legacy.sqlite'
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("""CREATE TABLE experience_rounds(
+            owner TEXT, session TEXT, round INTEGER, query TEXT, model TEXT, state TEXT, started REAL,
+            result TEXT, PRIMARY KEY(owner,session,round))""")
+
+    app = FastAPI()
+    router = APIRouter()
+    sessions.install(router, path, lambda: 'alice', None)
+    app.include_router(router)
+
+    def progress(_):
+        with TestClient(app) as client:
+            return client.get(f'/experience-progress/{uuid4()}/0').status_code
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        assert list(executor.map(progress, range(16))) == [200] * 16
+    with closing(sqlite3.connect(path)) as db:
+        assert [row[1] for row in db.execute('PRAGMA table_info(experience_rounds)')].count('claim') == 1
+    path.unlink()

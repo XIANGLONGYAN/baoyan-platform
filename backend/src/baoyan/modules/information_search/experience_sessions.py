@@ -4,7 +4,7 @@ import json
 import re
 import sqlite3
 import time
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
 
@@ -52,10 +52,17 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
         rounds: list[ExperienceRound]
     @contextmanager
     def db():
-        with sqlite3.connect(path, timeout=10) as connection, connection:
-            connection.execute('CREATE TABLE IF NOT EXISTS experience_rounds(owner TEXT, session TEXT, round INTEGER, query TEXT, model TEXT, state TEXT, started REAL, result TEXT, PRIMARY KEY(owner,session,round))')
-            if 'claim' not in {row[1] for row in connection.execute('PRAGMA table_info(experience_rounds)')}:
-                connection.execute("ALTER TABLE experience_rounds ADD COLUMN claim TEXT NOT NULL DEFAULT ''")
+        with closing(sqlite3.connect(path, timeout=10)) as connection, connection:
+            connection.execute("""CREATE TABLE IF NOT EXISTS experience_rounds(
+                owner TEXT, session TEXT, round INTEGER, query TEXT, model TEXT, state TEXT, started REAL,
+                result TEXT, claim TEXT NOT NULL DEFAULT '', PRIMARY KEY(owner,session,round))""")
+            def has_claim():
+                return any(row[1] == 'claim' for row in connection.execute('PRAGMA table_info(experience_rounds)'))
+            if not has_claim():
+                connection.execute('BEGIN IMMEDIATE')
+                if not has_claim():
+                    connection.execute("ALTER TABLE experience_rounds ADD COLUMN claim TEXT NOT NULL DEFAULT ''")
+                connection.commit()
             yield connection
 
     @router.get('/experience-sessions/{session_id}', response_model=ExperienceSession)
@@ -129,13 +136,14 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
 
     @router.post('/experience-round', response_model=ExperienceRound)
     async def run(payload: RoundRequest, owner: str = Depends(owner_dependency)):
-        from .api import InformationQuery, PUBLIC_PLATFORMS
+        from .api import InformationQuery
         from .topic import identity
         session = str(payload.session_id)
         query = payload.query.strip()
         followup = payload.followup.strip()
         if not query or (payload.followup and not followup) or (followup and not payload.round):
             raise HTTPException(422, detail={'code':'EXPERIENCE_FOLLOWUP_INVALID'})
+        experience_platforms(query)
         preferences = await asyncio.to_thread(preference_reader, owner) if preference_reader else {}
         preference_key = json.dumps(preferences, ensure_ascii=False, sort_keys=True, separators=(',',':'))
         claim = uuid4().hex
@@ -145,6 +153,8 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
             if rows and any(row[1:3] != (query, payload.model_choice) for row in rows):
                 raise HTTPException(409, detail={'code':'EXPERIENCE_SESSION_CHANGED'})
             current = next((row for row in rows if row[0] == payload.round), None)
+            previous = [json.loads(row[5]) for row in rows if row[3] == 'done' and row[0] < payload.round]
+            platforms = experience_platforms(query, (*(row.get('followup', '') for row in previous), followup))
             if any(row[5] and json.loads(row[5]).get('preference_key','{}') != preference_key for row in rows if row[3]=='done'):
                 raise HTTPException(409, detail={'code':'EXPERIENCE_PREFERENCES_CHANGED'})
             if current and current[3] == 'done':
@@ -162,7 +172,6 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                     (json.dumps(dict(stage=stage, pending=pending, finished=finished)), owner, session, payload.round, claim))
 
         try:
-            previous = [json.loads(row[5]) for row in rows if row[3] == 'done' and row[0] < payload.round]
             last = previous[-1] if previous else {}
             memory = previous[0].get('memory_context', {}) if previous else (await asyncio.to_thread(read_memory,path,owner)).model_dump()
             model_question = apply_memory(query,memory,default_time=True)
@@ -180,13 +189,13 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
             from itertools import zip_longest
             if not previous and cached_plan is not None and not any(preferences.values()) and model_question==query:
                 report("cache")
-                plan = await asyncio.to_thread(cached_plan, InformationQuery(query=query, sources=list(PUBLIC_PLATFORMS)), owner)
+                plan = await asyncio.to_thread(cached_plan, InformationQuery(query=query, sources=list(platforms)), owner)
                 pool = []
                 cached_seen = set()
                 for hit in plan.cached:
                     source = hit.source
                     key = identity(source.platform,source.url)
-                    if not hit.user_supplied_text and source.read_status == 'readable' and key not in cached_seen:
+                    if source.platform in platforms and not hit.user_supplied_text and source.read_status == 'readable' and key not in cached_seen:
                         cached_seen.add(key)
                         pool.append(source.model_dump(mode='json'))
             if not pool and can_expand:
@@ -195,7 +204,7 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                     terms = await search_terms(model_question, payload.model_choice, model_previous, preferences, followup=apply_memory(followup,memory))
                 else:
                     terms = await search_terms(model_question, payload.model_choice, model_previous, preferences)
-                pending = list(PUBLIC_PLATFORMS)
+                pending = list(platforms)
                 finished = []
                 report("search", pending, finished)
 
@@ -210,7 +219,7 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                         finished.append(platform)
                         report("search", pending, finished)
 
-                results = await asyncio.gather(*(search_source(p) for p in PUBLIC_PLATFORMS))
+                results = await asyncio.gather(*(search_source(p) for p in platforms))
                 recovery_tasks = list(dict.fromkeys(b.xhs_recovery_task_id for r in results for b in r.blocks if b.xhs_recovery_task_id))
                 candidates = [block.sources for result in results for block in result.blocks]
                 pool = []
@@ -227,7 +236,7 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                 pool.sort(key=lambda source: source['read_status'] != 'readable')
                 can_expand = any(s['read_status'] == 'readable' for s in pool)
                 blocked = list(dict.fromkeys(p for r in results for b in r.blocks for p in [*b.blocked_sources,*b.busy_sources]))
-            pool = [source for source in pool if matches_school(source, school_scope)]
+            pool = [source for source in pool if source['platform'] in platforms and matches_school(source, school_scope)]
             can_expand = can_expand and any(source['read_status']=='readable' for source in pool)
             added, remaining = pool[:10], pool[10:]
             result = {'session_id':session, 'round':payload.round, 'query':query, 'search_query':terms, 'model_choice':payload.model_choice,
@@ -253,15 +262,34 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
             raise
 
 
+def experience_platforms(query, followups=()):
+    from .api import PLATFORMS, URL_PATTERN, has_official_link, source_plan
+
+    public = tuple(platform for platform in PLATFORMS if platform != 'qq')
+    requested = public
+    for text in (query, *followups):
+        if text:
+            routing_text = text if has_official_link(text) else URL_PATTERN.sub(' ', text)
+            requested = source_plan(routing_text, defaults=requested)
+    available = tuple(platform for platform in requested if platform in public)
+    if not available:
+        raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
+    return available
+
+
 def requested_schools(query, previous, followup=''):
-    from .api import explicit_schools
-    schools = list(explicit_schools(query))
+    from .api import explicit_schools, question_without_platform_terms
+    from .official import LEADING
+
+    def target_names(text):
+        return explicit_schools(LEADING.sub('', question_without_platform_terms(text)).strip())
+    schools = list(target_names(query))
     for text in [*(r.get('followup', '') for r in previous), followup]:
         if '不限学校' in text:
             schools = []
         else:
             target = re.sub(r'^(?:换成|换到|改成|改为|只看|只找|只搜)\s*', '', text)
-            explicit = explicit_schools(target)
+            explicit = target_names(target)
             if explicit:
                 schools = list(explicit)
     return schools

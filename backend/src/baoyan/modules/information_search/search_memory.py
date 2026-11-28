@@ -2,7 +2,7 @@
 import re
 import asyncio
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from typing import Literal
 
@@ -40,7 +40,7 @@ class SearchPreparation(BaseModel):
 
 @contextmanager
 def database(path):
-    with sqlite3.connect(path, timeout=10) as db, db:
+    with closing(sqlite3.connect(path, timeout=10)) as db, db:
         db.execute('''CREATE TABLE IF NOT EXISTS search_confirmations(
             owner TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL,
             value TEXT NOT NULL, confirmed_at TEXT NOT NULL,
@@ -66,10 +66,13 @@ def install(router, path, owner_dependency):
 
     @router.post('/experience-prepare',response_model=SearchPreparation)
     async def prepare(payload: SearchPreparationRequest,owner: str=Depends(owner_dependency)):
+        from .experience_sessions import experience_platforms
+
+        platforms = experience_platforms(payload.question)
         memory=await asyncio.to_thread(read_memory,path,owner)
         key=institution_expression(payload.question)
         if key and key in memory.institutions:return SearchPreparation(memory=memory)
-        if not key:
+        if not key or 'official' not in platforms:
             try:
                 clarification=await asyncio.wait_for(clarify_institution_expression(payload.question,payload.model_choice),timeout=30)
             except Exception:
