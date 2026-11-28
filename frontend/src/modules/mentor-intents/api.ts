@@ -8,7 +8,7 @@ export type Related = components['schemas']['Related'];
 export type Source = components['schemas']['Source'];
 export type SourceSnapshot = components['schemas']['SourceSnapshot'];
 const base = '/mentor-intents';
-export const reorder = (ids: string[], revisions: Record<string, number>) => request<Intent[]>(`${base}/reorder`, { method: 'POST', body: JSON.stringify({ ids, revisions }) });
+export const reorder = (ids: string[], revisions: Record<string, number>, request_id: string) => request<Intent[]>(`${base}/reorder`, { method: 'POST', body: JSON.stringify({ ids, revisions, request_id }) });
 export const list = (params: URLSearchParams) => request<components['schemas']['IntentPage']>(`${base}?${params}`);
 export const coverage = () => request<components['schemas']['Coverage']>(`${base}/coverage`);
 export const get = (id: string) => request<Intent>(`${base}/${id}`);

@@ -63,22 +63,25 @@ def test_atomic_reorder_and_mentor_relationships(tmp_path, installed):
     with TestClient(app) as c:
         base = '/web-api/mentor-intents'
         rows = [c.post(base, json={'request_id': str(uuid4()), 'library_id': m, 'dataset_version': 'v1'}).json() for m in ['M1', 'M2', 'M3']]
-        old = {'ids': [r['id'] for r in rows[::-1]], 'revisions': {r['id']: r['revision'] for r in rows}}
+        old = {'request_id': str(uuid4()), 'ids': [r['id'] for r in rows[::-1]], 'revisions': {r['id']: r['revision'] for r in rows}}
         result = c.post(base+'/reorder', json=old)
         assert result.status_code == 200, result.text
         ordered = result.json()
         assert [r['preferences']['position'] for r in ordered] == [0, 1, 2]
         assert [r['id'] for r in c.get(base+'?sort=position').json()['items']] == old['ids']
-        assert c.post(base+'/reorder', json=old).status_code == 409
+        assert c.post(base+'/reorder', json=old).json() == ordered
+        assert c.post(base+'/reorder', json=old | {'ids': old['ids'][::-1]}).status_code == 409
         owner[0] = 'B'
         assert c.post(base+'/reorder', json=old).status_code == 409
+        assert c.post(base+'/reorder', json=old | {'ids': old['ids'][::-1]}).status_code == 409
         owner[0] = 'A'
         r = ordered[0]
         preferences = r['preferences'] | {'personal_info': {'mentor_role': '小导', 'related_senior_names': ['张老师'], 'related_junior_names': ['李老师', '王老师']}}
         edited = c.patch(base+'/'+r['id'], json={'request_id': str(uuid4()), 'expected_revision': r['revision'], 'preferences': preferences})
         assert edited.status_code == 200, edited.text
         assert c.get(base+'/'+r['id']).json()['preferences']['personal_info']['related_junior_names'] == ['李老师', '王老师']
-        request = {'ids': old['ids'], 'revisions': {r['id']: r['revision'] for r in ordered}}
+        assert c.post(base+'/reorder', json=old).json() == ordered
+        request = {'request_id': str(uuid4()), 'ids': old['ids'], 'revisions': {r['id']: r['revision'] for r in ordered}}
         assert c.post(base+'/reorder', json=request).status_code == 409
         assert [r['preferences']['position'] for r in c.get(base+'?sort=position').json()['items']] == [0, 1, 2]
         request['ids'] = request['ids'][:-1]

@@ -195,6 +195,10 @@ class BrowserBoundary:
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
             )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
+            # Bounded personal fields can exceed 64KiB (including JSON Unicode escapes).
+            # 2MiB covers their combined schema maxima; other endpoints keep existing limits.
+            if request.method in {'POST', 'PATCH'} and (scope['path'] in {'/web-api/mentor-intents', '/web-api/mentor-intents/reorder'} or re.fullmatch(r'/web-api/mentor-intents/[0-9a-fA-F-]{36}', scope['path'])):
+                body_limit = 2 * 1024 * 1024
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
             elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
@@ -245,6 +249,10 @@ class BrowserBoundary:
             body = bytes(chunks)
             content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
             allowed_types = {"application/x-www-form-urlencoded"} if scope["path"] == "/web-api/auth/login" else {"application/json"}
+            # Bounded personal fields can exceed 64KiB (including JSON Unicode escapes).
+            # 2MiB covers their combined schema maxima; other endpoints keep existing limits.
+            if request.method in {'POST', 'PATCH'} and (scope['path'] in {'/web-api/mentor-intents', '/web-api/mentor-intents/reorder'} or re.fullmatch(r'/web-api/mentor-intents/[0-9a-fA-F-]{36}', scope['path'])):
+                body_limit = 2 * 1024 * 1024
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 allowed_types = {'multipart/form-data'}
             if body and content_type not in allowed_types:
