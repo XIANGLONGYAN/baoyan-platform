@@ -156,6 +156,12 @@ def read_public_xhs(url: str) -> tuple[str, str] | None:
     return _public_page(url)[0]
 
 
+def _retain_public_title(error: ConnectorError, public: tuple[str, str] | None) -> None:
+    if (error.code != 'NOTE_ID_MISMATCH' and public and public[0]
+            and not getattr(error, 'verified_title', '')):
+        error.verified_title = public[0]
+
+
 async def collect_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Run inside the sole durable collection worker."""
     original_error = None
@@ -172,7 +178,12 @@ async def collect_link(url: str, *, owner: str | None = None, recovery_hint=None
     if public and public[1]:
         return public
     if original_error is not None:
+        _retain_public_title(original_error, public)
         raise original_error
     if resolved:
-        return await read_xhs_link(resolved, owner=owner, recovery_hint=recovery_hint) or public
+        try:
+            return await read_xhs_link(resolved, owner=owner, recovery_hint=recovery_hint) or public
+        except ConnectorError as error:
+            _retain_public_title(error, public)
+            raise
     return detail or public
