@@ -15,3 +15,17 @@
 新增实际TaskStore+SQLite Huey+认证Web API测试：experience-round首次真实入队，受控上游LOGIN_REQUIRED，helper提升持久任务且可回读；第二账号详情与retry均404；本人POST retry-login返回202，同一ID仅第二次执行；完成后experience-recover只回填此原任务、重复调用幂等且无第三次入队。外部采集器与模型为替身，不是本轮真人平台扫码。此前1133全量通过未覆盖这个缺失方法，不能替代本专项。
 
 旧格式入口追加：_evidence现在使用既有login_issue分类partial/error=null/warnings的明确登录中断，使恢复helper实际有机会执行。等待/清理测试同时覆盖新error字段和旧warning-only格式，verification仍不暴露扫码任务，其它普通partial警告保持原行为。15项实际存储/队列边界专项通过。
+
+## 2026-11-28 #133 CI 冷加载目的页竞态
+
+固定基线 d8b2ce37ad47a244071cf29153fdabe3161415d4；真实失败运行 https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46140732611 ，job 140965894213 第15步，experience_search_browser.py原182行：已经导航到收藏夹，释放旧轮次响应后又回到旧session。
+
+目的页LibraryPage是懒加载模块，URL先改变、旧组件可能仍挂载，单独mounted检查不足。发起检索前确认仍在该实例路径；响应返回时同时核验mounted、实际window路径和URL的session仍等于本次请求ID，再写结果和URL。没有改变检索后端或资料读取语义。
+
+回归通过拦截LibraryPage脚本刻意保留旧组件，且先等待pending_assets非空，再释放旧round，保证不是缓存绕开该条件。旧生产构建在Linux同一对照稳定失败（被旧响应拖回session）；修正版1440/375通过。另在历史session载入后明确等待本人原问题恢复，再编辑；同时断言被hold请求的query/session，避免测试自身300ms恢复竞态。
+
+独立树 D:/ChatGPT/保研agent/outputs/core133-ci-navigation-fix；本地原始日志 var/ci-navigation-proof/linux-old.log、linux-fixed.log、windows-fixed.log。前端生产构建含TypeScript通过。Linux实际运行使用 /srv/yanluai/current/backend/.venv/bin/python，PYTHONPATH=backend/src:/tmp/pr110-deps，BAOYAN_CHROMIUM_EXECUTABLE=/home/guo/.cache/xiaohongshu-mcp/browser/148.0.7778.215/browser/chrome，LD_LIBRARY_PATH=/srv/yanluai/qa-libs/usr/lib/x86_64-linux-gnu；执行 frontend/tests/experience_search_browser.py。前端dist为本树Windows正常npm build产物，未宣称Linux重新安装依赖或全量后端。
+
+#135存在同根因，由另一执行者修LegacyExperienceSearch，提交集成时应保留双方组件及测试的既有差异，不重复重做后端。
+
+最终本树验证：Linux Chromium 1440/375完整脚本通过，Windows Chromium 1440/375通过；api:check通过，npm build（含TypeScript）通过。CI随后多个工件步骤报No files were found，是前面的验证中断导致相应页面步骤未执行，未修改工件规则掩盖首错。
