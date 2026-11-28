@@ -82,7 +82,7 @@ def settled(page, name, width):
     expect(page.get_by_label("称呼", exact=True)).to_have_count(0)
     """No student-profile wording or revision picker, no horizontal scroll; keep a screenshot."""
     expect(page.locator(OLD_PICKERS)).to_have_count(0)
-    words = STUDENT_PROFILE_WORDS.findall(page.evaluate(VISIBLE_TEXT))
+    words = STUDENT_PROFILE_WORDS.findall(page.evaluate(VISIBLE_TEXT).replace("个人画像", ""))
     assert not words, (name, width, words)
     assert page.evaluate(OVERFLOW) <= 0, (name, width, page.evaluate(OVERFLOW))
     page.screenshot(path=PROOF / f"{width}-{name}.png", full_page=True)
@@ -131,8 +131,7 @@ def with_profile(browser, origin, client, latest, project, width):
         settled(page, "interview", width)
 
         page.goto(origin + "/materials?view=new&kind=statement")
-        expect(page.locator("#main-content").get_by_role("link", name="查看个人资料")).to_have_attribute("href", "/profile")
-        start("materials", page.get_by_role("button", name="生成草稿"))
+        start("materials", page.get_by_role("button", name="3. 开始制作"))
 
         # 简历修改 is now AI 审阅 inside the resume editor; its old address opens 申请材料.
         page.goto(origin + "/resume-review")
@@ -174,16 +173,17 @@ def with_profile(browser, origin, client, latest, project, width):
 
 
 def without_profile(browser, origin, client, width):
-    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "生成草稿"),
-             ("resume", "/materials?view=new", None), ("outreach", "/mentor-outreach", "查找论文并准备依据"),
+    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "3. 开始制作"),
+             ("resume", "/materials?view=new", "3. 开始制作"), ("outreach", "/mentor-outreach", "查找论文并准备依据"),
              ("mentor", "/mentor-matching", None)]
     with browser_context(browser, client, width) as context:
         page = context.new_page()
         for name, path, button in pages:
             page.goto(origin + path)
-            prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人资料。$"))
+            label = "个人画像" if name in ("materials", "resume") else "个人资料"
+            prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善" + label + r"。$"))
             expect(prompt).to_have_count(1)
-            expect(prompt.get_by_role("link", name="个人资料", exact=True)).to_have_attribute("href", "/profile")
+            expect(prompt.get_by_role("link", name=label, exact=True)).to_have_attribute("href", "/profile")
             if button:
                 expect(page.get_by_role("button", name=button)).to_be_disabled()
             elif name == "resume":

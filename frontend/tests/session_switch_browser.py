@@ -226,8 +226,8 @@ def verify_ppt(context, origin, gate, first, second):
     page.bring_to_front()
     page.goto(origin + "/materials?document=" + document["id"])
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
-    page.get_by_label("标题", exact=True).fill("甲同学未保存的私人幻灯片")
-    expect(page.get_by_role("button", name="保存", exact=True)).to_be_enabled()
+    page.get_by_role("button", name="手动修改", exact=True).click()
+    page.wait_for_load_state("networkidle")
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
     assert other.evaluate(NOTIFY) == "failed"
     before = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
@@ -236,7 +236,7 @@ def verify_ppt(context, origin, gate, first, second):
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         assert gate.arrived.wait(10)
         with page.expect_response(lambda response: response.url.endswith("/web-api/materials/ppt/" + document["id"]) and response.request.method == "PUT") as saved:
-            page.get_by_role("button", name="保存", exact=True).click()
+            page.get_by_label("标题", exact=True).fill("甲同学未保存的私人幻灯片")
         assert saved.value.status == 409 and saved.value.json()["detail"]["code"] == "SESSION_CHANGED"
         assert saved.value.request.headers["x-workspace-user"] == first["id"]
         expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
@@ -263,10 +263,13 @@ def verify_smart(context, origin, gate, first, second):
     page.bring_to_front()
     page.goto(origin + "/materials?document=" + document["id"])
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
+    page.get_by_role("button",name="手动修改",exact=True).click()
     page.get_by_label("正文", exact=True).fill("甲同学未保存的私人正文")
-    expect(page.get_by_role("button",name="保存",exact=True)).to_be_enabled()
     page.reload()
+    page.get_by_role("button",name="手动修改",exact=True).click()
     expect(page.get_by_label("正文",exact=True)).to_have_value("甲同学未保存的私人正文")
+    expect(page.get_by_label("保存状态")).to_have_text("已保存")
+    document = first["client"].get("/web-api/materials/documents/"+document["id"],headers=test_web.HEADERS).json()
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
     assert other.evaluate(NOTIFY) == "failed"
     before = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first,second))
@@ -275,7 +278,7 @@ def verify_smart(context, origin, gate, first, second):
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         assert gate.arrived.wait(10)
         with page.expect_response(lambda r:r.url.endswith("/web-api/materials/documents/"+document["id"]) and r.request.method=="PATCH") as saved:
-            page.get_by_role("button",name="保存",exact=True).click()
+            page.get_by_label("正文",exact=True).fill("甲同学未保存的私人正文，再次编辑")
         assert saved.value.status==409 and saved.value.json()["detail"]["code"]=="SESSION_CHANGED"
         assert saved.value.request.headers["x-workspace-user"]==first["id"]
         expect(page.locator(".account-chip")).to_have_attribute("aria-label",f"账号：{second['name']}",timeout=10000)

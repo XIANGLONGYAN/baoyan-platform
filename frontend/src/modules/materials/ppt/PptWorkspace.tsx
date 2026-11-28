@@ -48,7 +48,7 @@ function NewPpt({ listHref }: { listHref: string }) {
     if (operation.current?.fingerprint !== fingerprint) operation.current = { fingerprint, id: crypto.randomUUID() };
     try {
       const payload = { ...body, request_id: operation.current.id };
-      const made = generate ? await api.generate({ ...payload, purpose, duration }, owner) : await api.create(payload, owner);
+      const made = generate ? await api.generate({ ...payload, purpose, duration, requirements: '' }, owner) : await api.create(payload, owner);
       if (!alive.current) return;
       if (application && item) {
         try {
@@ -93,7 +93,7 @@ function NewPpt({ listHref }: { listHref: string }) {
             {items.data?.items.map(item => <option value={item.id} key={item.id}>{[item.data.school, item.data.department, item.data.program].filter(Boolean).join(' ')}</option>)}
           </select></label>
           <div><h2>PPT 模板</h2><Templates value={template} onChoose={setTemplate} disabled={busy} /></div>
-          <div className="ppt-actions"><button className="button button--primary" type="submit">{busy ? '处理中…' : '从个人资料生成'}</button>
+          <div className="ppt-actions"><button className="button button--primary" type="submit">{busy ? '处理中…' : '从个人画像生成'}</button>
             <button className="button button--secondary" type="button" onClick={() => void make(false)}>从空白开始</button></div>
         </fieldset>
       </form>}

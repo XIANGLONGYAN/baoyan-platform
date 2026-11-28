@@ -390,3 +390,9 @@ def test_unlinked_plan_document_manual_edit_undo_export_and_owner_isolation(web,
     assert client.get(BASE + '/submission/plans/' + plan['id'], headers=HEADERS).status_code == 404
     assert edit(plan['id'], 3, []).status_code == 404
     assert client.get(BASE + '/submission/exports/' + export.json()['id'] + '/download', headers=HEADERS).status_code == 404
+
+
+def test_submission_package_requires_a_validated_plan(web):
+    client, *_ = web
+    response = client.post(BASE + '/documents', headers=HEADERS, json={'kind':'submission_package','title':'空壳文件包','body':''})
+    assert response.status_code == 422 and response.json()['detail']['code'] == 'SUBMISSION_PLAN_REQUIRED'

@@ -456,9 +456,11 @@ def test_copied_form_keeps_native_output_without_relinking_original_application(
 
 def test_long_field_revise_privacy_grounding_replay_and_no_profile_promotion(web, monkeypatch):
     client, *_ = web
-    seed(client); model_stub(monkeypatch)
+    seed(client); initial_calls = model_stub(monkeypatch)
     file = upload(client)
-    doc, _ = analyze(client, file)
+    doc, _ = analyze(client, file, requirements='写得简洁。联系13800000000 hello@example.com')
+    assert initial_calls[-1]['requirements'].startswith('写得简洁。')
+    assert '13800000000' not in str(initial_calls) and 'hello@example.com' not in str(initial_calls)
     field = next(f for f in doc['form']['fields'] if f['kind'] == 'long')
     calls = []
     async def revised(config, instructions, context, schema, **kwargs):

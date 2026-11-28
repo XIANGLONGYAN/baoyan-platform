@@ -41,9 +41,9 @@ export function SmartNew({initialKind,applicationId,itemId,project,onCreated}:{i
       <ProjectPicker value={application} onChange={setApplication} projects={projects.data??(project?[project]:[])} />
       <div className="segmented" role="group" aria-label="写作语言">{(['zh','en'] as const).map(id=><button type="button" key={id} aria-pressed={language===id} onClick={()=>setLanguage(id)}>{id==='zh'?'中文':'英文'}</button>)}</div>
       {selected?.data.material_requirements&&<details><summary>学校要求</summary><p className="smart-requirements">{selected.data.material_requirements}</p></details>}
-      {profile.data?.latest&&<Link className="text-link" to="/profile">查看个人资料</Link>}
-      {profile.isError&&<p role="alert">个人资料读取失败。</p>}
-      {!profile.isPending&&!profile.data?.latest&&<p>先完善<Link className="text-link" to="/profile">个人资料</Link>。</p>}
+      {profile.data?.latest&&<Link className="text-link" to="/profile">查看个人画像</Link>}
+      {profile.isError&&<p role="alert">个人画像读取失败。</p>}
+      {!profile.isPending&&!profile.data?.latest&&<p>先完善<Link className="text-link" to="/profile">个人画像</Link>。</p>}
       {caps.data?.generation_ready===false&&<p role="status">智能生成暂未配置。</p>}
       <div className="material-actions"><button className="button button--primary" type="submit" disabled={!prompt.trim()||!profile.data?.latest||!caps.data?.generation_ready}>{busy?'正在生成…':'生成草稿'}</button><button className="button button--secondary" type="button" disabled={!prompt.trim()} onClick={()=>void submit(true)}>手动新建</button></div>
     </fieldset></form>

@@ -17,6 +17,7 @@ export function upload(file: File, requestId: string, owner: string) {
 export function formError(error: unknown) {
   if (error instanceof ApiError) {
     const messages: Record<string, string> = {
+      FORM_LONG_FIELD_REQUIRED: '请选择可以修改的长文本格子。',
       FORM_DOC_UNSUPPORTED: '请在 Word 里另存为 .docx 后上传',
       FORM_FORMAT_UNSUPPORTED: '请上传 .docx 或可填写的 PDF。',
       FORM_PDF_NO_FIELDS: '不支持扫描版或没有表单域的 PDF，请上传可填写的 PDF 或 .docx。',
@@ -31,7 +32,7 @@ export function formError(error: unknown) {
       FORM_SAVE_REQUIRED: '请先保存并生成文件。',
       MODEL_DAILY_LIMIT: '今天的 AI 使用次数已用完，请明天再试。',
       MODEL_REQUEST_RUNNING: '表格仍在识别，请稍后再试。',
-      PROFILE_REVISION_CONFLICT: '个人资料同时有更新。当前填写仍保留，请核对后再次保存。',
+      PROFILE_REVISION_CONFLICT: '个人画像同时有更新。当前填写仍保留，请核对后再次保存。',
       APPLICATION_REVISION_CONFLICT: '表格已保存，申请清单同时有更新，请再次保存完成关联。',
     };
     if (messages[error.code]) return messages[error.code];

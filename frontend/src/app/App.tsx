@@ -126,6 +126,7 @@ function Workbench() {
               {/* 简历修改 became AI 审阅 in the resume editor; old links land on 申请材料. */}
               <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
+              <Route path="/materials/templates" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />
               <Route path="/research/unified" element={<LegacySearchRoute />} />
               <Route path="/research/library" element={<LibraryPage />} />

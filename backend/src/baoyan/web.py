@@ -494,6 +494,7 @@ def create_web_app(
     @app.get("/mentor-library/mentors/{mentor_id}", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/materials", include_in_schema=False)
+    @app.get("/materials/templates", include_in_schema=False)
     @app.get("/applications", include_in_schema=False)
     @app.get("/calendar", include_in_schema=False)
     @app.get("/notices", include_in_schema=False)

@@ -13,7 +13,7 @@ type Suggestion = { base: api.Slide; next: api.Slide; adopted: boolean };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const snapshotOf = (record: Material): Snapshot => ({ title: record.title, template: api.isTemplate(record.template) ? record.template : 'ppt-classic', content: { slides: record.ppt_content!.slides.map(s => ({ ...s, id: s.id! })) }, revision: record.revision });
 
-function usePreview(content: api.Content, template: api.TemplateId, page: number, owner: string) {
+export function usePptPreview(content: api.Content, template: api.TemplateId, page: number, owner: string) {
   const [result, setResult] = useState<api.Rendered | null>(null);
   const [pending, setPending] = useState(true);
   const [error, setError] = useState('');
@@ -64,7 +64,7 @@ export function PptEditor({ record, listHref }: { record: Material; listHref: st
   const dirtyRef = useRef(dirty); dirtyRef.current = dirty;
   const slide = form.content.slides[page] ?? form.content.slides[0];
   const currentSlide = useRef(slide.id); currentSlide.current = slide.id;
-  const preview = usePreview(form.content, form.template, page + 1, owner);
+  const preview = usePptPreview(form.content, form.template, page + 1, owner);
   const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !leaving.current &&
     (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search));
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, [owner]);

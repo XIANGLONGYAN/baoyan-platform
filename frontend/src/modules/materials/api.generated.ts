@@ -997,6 +997,11 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+            /**
+             * Requirements
+             * @default
+             */
+            requirements: string;
         };
         /** Application */
         Application: {

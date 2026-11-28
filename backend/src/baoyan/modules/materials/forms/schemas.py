@@ -62,6 +62,7 @@ class FormContent(Model):
 
 
 class AnalyzeWrite(Model):
+    requirements: str = Field(default='', max_length=2000)
     request_id: UUID
     file_id: UUID
     application_id: UUID | None = None
