@@ -48,6 +48,9 @@ def test_unchecked_does_not_read_profile_or_files_and_redacts(web, monkeypatch, 
     identifier = response.json()['id']
     signup(client, account_dir, 'other-without-profile@example.org')
     assert client.get(BASE+'/documents/'+identifier, headers=HEADERS).status_code == 404
+    other = client.post(BASE+'/smart', headers=HEADERS, json=payload)
+    assert other.status_code == 200 and other.json()['id'] != identifier
+    assert len(calls) == 7
 
 
 @pytest.mark.parametrize('body', ['就读北京大学。', '均分99。', '获得国家级一等奖。', '发表论文《虚构论文》。', 'I studied at Harvard University.'])

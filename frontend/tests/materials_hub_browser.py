@@ -50,7 +50,9 @@ async def completion(config, instruction, context, model, **kwargs):
             SubmissionSelection(source='awards_summary',name='获奖情况汇总表')],missing=['推荐信'],format='zip'),{},'fixture'
     if model is Generated:
         english=context.get('language')=='en'
-        return Generated(title='Personal Statement' if english else '【示例】个人陈述',body='I hope to continue my research.' if english else '本人整理文献，关注传播问题。',evidence_ids=[context['evidence'][0]['id']],missing_information=[]),{},'fixture'
+        if not context['evidence']:
+            return Generated(title='个人陈述',body='姓名：【待补充】\n研究方向：【待补充】',evidence_ids=[],missing_information=['姓名']),{},'fixture'
+        return Generated(title='Personal Statement' if english else '【示例】个人陈述',body='I hope to continue my research.' if english else '本人整理文献，关注传播问题。',evidence_ids=[context['evidence'][0]['id']] if context['evidence'] else [],missing_information=[]),{},'fixture'
     if model is smart.SmartModelEdit:
         return smart.SmartModelEdit(body=context['body'].replace('整理','梳理'),issues=['开头可以更精简。'],summary='精简表达'),{},'fixture'
     if model is BulletResult:
@@ -91,15 +93,29 @@ def seed(client,width):
 def verify(browser,origin,client,width):
     projects,old=seed(client,width)
     headers=test_web.HEADERS
-    with browser.new_context(viewport={'width':width,'height':950},locale='zh-CN',accept_downloads=True) as context:
+    with browser.new_context(viewport={'width':width,'height':900},locale='zh-CN',accept_downloads=True) as context:
         context.add_cookies([dict(name=c.name,value=c.value,domain='127.0.0.1',path='/') for c in client.cookies.jar])
         page=context.new_page();page.set_default_timeout(25000);expect.set_options(timeout=25000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         main=page.locator('#main-content')
-        page.goto(origin+'/materials')
+        page.goto(origin+'/materials?template=classic')
         expect(main.get_by_label('模板条',exact=True)).to_be_visible()
         expect(main.get_by_role('heading',name='开始制作',exact=True)).to_be_visible()
         for gone in ('准备制作','已制作','新建申请','贴入学校要求'):
             expect(main.get_by_text(gone,exact=True)).to_have_count(0)
+        expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_be_checked()
+        for size in ([(1440,900),(1366,768)] if width==1440 else [(390,900)]):
+            page.set_viewport_size({'width':size[0],'height':size[1]})
+            for choice in ('简历','PPT','申请表','其他'):
+                main.get_by_role('button',name=choice,exact=True).click()
+                head,strip,form=page.evaluate("() => ['.materials-hub > .page-head','.material-template-strip','.material-start-section'].map(s=>document.querySelector(s).getBoundingClientRect().toJSON())")
+                assert abs(head['x']-strip['x'])<1 and abs(form['x']-strip['x'])<1
+                assert abs(head['width']-strip['width'])<1 and abs(form['width']-strip['width'])<1
+                if size[0]>390: assert form['bottom']<=size[1], (size,choice,form)
+                if choice=='申请表': expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_have_count(0)
+                settled(page,f'layout-{size[0]}-{size[1]}-{choice}',width)
+                CHECKS.append({'viewport':size,'kind':choice,'content_width':strip['width'],'form_bottom':form['bottom']})
+        page.set_viewport_size({'width':width,'height':900})
+        main.get_by_role('button',name='简历',exact=True).click()
         settled(page,'start',width)
         main.get_by_role('link',name='全部模板',exact=True).click()
         expect(page).to_have_url(origin+'/materials/templates')
@@ -126,11 +142,27 @@ def verify(browser,origin,client,width):
             page.goto(origin+'/materials?view=new&kind='+kind)
             expect(main.get_by_role('button',name=label,exact=True)).to_have_attribute('aria-pressed','true')
             if kind=='custom':main.get_by_label('材料名称',exact=True).fill('课程介绍')
-            main.get_by_role('button',name='3. 开始制作').click()
+            with page.expect_response(lambda r:r.url.endswith('/materials/smart') and r.request.method=='POST') as generated:
+                main.get_by_role('button',name='3. 开始制作').click()
+            assert generated.value.request.post_data_json['use_profile'] is True
+            assert generated.value.request.post_data_json['profile_revision'] >= 1
             expect(main.get_by_label('A4 预览',exact=True)).to_contain_text('本人整理文献')
             expect(main.get_by_role('button',name='导出 PDF')).to_be_visible()
             expect(main.get_by_role('button',name='导出 Word')).to_be_visible()
             settled(page,kind+'-workspace',width)
+        page.goto(origin+'/materials?view=new&kind=statement')
+        expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_be_checked()
+        main.get_by_role('checkbox',name='参考我的个人画像').uncheck()
+        with page.expect_response(lambda r:r.url.endswith('/materials/smart') and r.request.method=='POST') as unchecked:
+            main.get_by_role('button',name='3. 开始制作').click()
+        assert unchecked.value.request.post_data_json['use_profile'] is False
+        assert unchecked.value.request.post_data_json.get('profile_revision') is None
+        expect(main.get_by_label('A4 预览')).to_contain_text('【待补充】')
+        # Resume the original editing assertions with a grounded first draft.
+        page.goto(origin+'/materials?view=new&kind=statement')
+        expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_be_checked()
+        main.get_by_role('button',name='3. 开始制作').click()
+        expect(main.get_by_label('A4 预览')).to_contain_text('本人整理文献')
         # AI applies immediately, undo saves again, manual edits debounce into PATCH.
         main.get_by_label('告诉 AI 怎么改').fill('精简表达')
         main.get_by_role('button',name='发送',exact=True).click()
@@ -161,6 +193,21 @@ def verify(browser,origin,client,width):
         expect(main.get_by_role('region',name='成品预览')).to_be_visible()
         main.get_by_role('button',name='重试',exact=True).click()
         expect(main.get_by_label('A4 预览')).to_contain_text('本人整理文献')
+        for failed_kind,endpoint in [('statement','smart'),('resume','resume/from-profile'),('presentation','ppt/from-profile')]:
+            page.goto(origin+'/materials?view=new&kind='+failed_kind)
+            expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_be_checked()
+            page.route('**/web-api/materials/'+endpoint,lambda r:r.fulfill(status=503,json={'detail':{'code':'MODEL_UNAVAILABLE'}}),times=1)
+            main.get_by_role('button',name='3. 开始制作').click()
+            expect(main.get_by_role('alert')).to_be_visible()
+            settled(page,'failed-'+failed_kind,width)
+            path='smart' if failed_kind=='statement' else 'resume' if failed_kind=='resume' else 'ppt'
+            with page.expect_response(lambda r:r.url.endswith('/materials/'+path) and r.request.method=='POST') as blank:
+                main.get_by_role('button',name='空白开始',exact=True).click()
+            assert blank.value.ok,blank.value.text()
+            if failed_kind=='statement': assert blank.value.request.post_data_json['blank'] is True and blank.value.request.post_data_json['use_profile'] is False
+            expect(main.get_by_role('button',name='手动修改',exact=True)).to_be_enabled()
+            expect(page).to_have_url(re.compile(r'document='))
+            settled(page,'blank-fallback-'+failed_kind,width)
         # Upload and fill a real native school form, then reopen it through document=.
         page.goto(origin+'/materials?view=new&kind=application_form')
         main.get_by_label('上传学校表格（Word 或可填写的 PDF）').set_input_files({'name':'【示例】学校表格.docx','mimeType':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','buffer':sample_docx()})
@@ -208,8 +255,78 @@ def verify(browser,origin,client,width):
         linked=client.get('/web-api/applications/projects/'+p['id'],headers=headers).json()['data']['checklist'][1]
         assert linked['done'] and linked['material_id']==page.url.split('document=')[1]
         settled(page,'deep-link',width)
+        # Starting before the default profile query finishes still uses the existing profile.
+        held=[];pending_writes=[]
+        page.route('**/web-api/profile-intake',lambda route:held.append(route))
+        page.on('request',lambda request:pending_writes.append(request.post_data_json) if request.url.endswith('/materials/smart') and request.method=='POST' else None)
+        page.goto(origin+'/materials?view=new&kind=statement')
+        expect(main.get_by_role('button',name='3. 开始制作')).to_be_enabled()
+        main.get_by_role('button',name='3. 开始制作').click()
+        expect(main.get_by_role('status').filter(has_text='正在生成首稿')).to_be_visible()
+        assert held and not pending_writes
+        with page.expect_response(lambda response:response.url.endswith('/materials/smart') and response.request.method=='POST') as pending:
+            for route in held: route.continue_()
+            page.unroute('**/web-api/profile-intake')
+        assert pending.value.request.post_data_json['use_profile'] is True
+        expect(main.get_by_label('A4 预览')).to_contain_text('本人整理文献')
+        settled(page,'start-before-profile-loaded',width)
+        for failed_kind,endpoint in [('application_form','forms/analyze'),('submission_package','submission/plans')]:
+            page.goto(origin+'/materials?view=new&kind='+failed_kind)
+            expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_have_count(0)
+            if failed_kind=='application_form':
+                main.get_by_label('上传学校表格（Word 或可填写的 PDF）').set_input_files({'name':'失败恢复表格.docx','mimeType':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','buffer':sample_docx()})
+            page.route('**/web-api/materials/'+endpoint,lambda r:r.fulfill(status=503,json={'detail':{'code':'MODEL_UNAVAILABLE'}}),times=1)
+            main.get_by_role('button',name='3. 开始制作').click()
+            expect(main.get_by_role('alert')).to_be_visible()
+            expect(main.get_by_role('button',name='空白开始')).to_have_count(0)
+            settled(page,'no-blank-'+failed_kind,width)
         assert not errors,errors
         CHECKS.append({'width':width,'all_kinds':True,'templates':True,'auto_apply_undo':True,'autosave_conflict':True,'native_exports':True,'deep_link':True,'no_overflow':True})
+
+
+def without_profile(browser,origin,client,width):
+    test_web.signup(client, ACCOUNT_DIR, f'no-profile-{width}@example.org')
+    with browser.new_context(viewport={'width':width,'height':900},locale='zh-CN') as context:
+        context.add_cookies([dict(name=c.name,value=c.value,domain='127.0.0.1',path='/') for c in client.cookies.jar])
+        page=context.new_page();page.set_default_timeout(25000)
+        main=page.locator('#main-content')
+        for kind,path in [('resume','resume'),('presentation','ppt'),('statement','smart')]:
+            page.goto(origin+'/materials?view=new&kind='+kind+'&template='+('modern' if kind=='resume' else 'ppt-modern' if kind=='presentation' else ''))
+            checkbox=main.get_by_role('checkbox',name='参考我的个人画像')
+            expect(checkbox).not_to_be_checked()
+            expect(main.get_by_role('link',name='去完善')).to_have_attribute('href','/profile')
+            expect(main).not_to_contain_text('先完善个人画像')
+            expect(main.get_by_role('button',name='3. 开始制作')).to_be_enabled()
+            settled(page,'no-profile-'+kind,width)
+            main.get_by_label('有什么要求？').fill('简明说明申请用途')
+            before=len(MODEL_CALLS)
+            with page.expect_response(lambda r:r.url.endswith('/materials/'+path) and r.request.method=='POST') as created:
+                main.get_by_role('button',name='3. 开始制作').click()
+            assert created.value.ok,created.value.text()
+            body=created.value.request.post_data_json
+            if kind=='statement':
+                assert body['use_profile'] is False and body.get('profile_revision') is None and body['blank'] is False
+                expect(main.get_by_label('A4 预览')).to_contain_text('【待补充】')
+            else:
+                assert len(MODEL_CALLS)==before and body.get('content') is None
+                assert body['template']==('modern' if kind=='resume' else 'ppt-modern')
+                expect(main.get_by_role('img',name='简历预览，第 1 页' if kind=='resume' else '第 1 页预览')).to_be_visible()
+            expect(main.get_by_role('button',name='手动修改',exact=True)).to_be_enabled()
+            settled(page,'no-profile-workspace-'+kind,width)
+            page.reload()
+            expect(main.get_by_role('button',name='手动修改',exact=True)).to_be_enabled()
+        # A checked request still follows the explicit choice, then offers a local blank recovery.
+        page.goto(origin+'/materials?view=new&kind=statement')
+        main.get_by_role('checkbox',name='参考我的个人画像').check()
+        with page.expect_response(lambda r:r.url.endswith('/materials/smart') and r.request.method=='POST') as failed:
+            main.get_by_role('button',name='3. 开始制作').click()
+        assert failed.value.request.post_data_json['use_profile'] is True
+        expect(main.get_by_role('alert')).to_be_visible()
+        main.get_by_role('button',name='空白开始').click()
+        expect(main.get_by_label('A4 预览')).to_be_visible()
+        settled(page,'no-profile-recovery',width)
+        # Existing profile can also be deliberately ignored for a placeholder first draft.
+    CHECKS.append({'width':width,'no_profile_allowed':True,'blank_resume_ppt_no_model':True,'blank_recovery':True})
 
 
 def main():
@@ -228,7 +345,9 @@ def main():
                 assert server.started
                 with httpx.Client(base_url=origin,trust_env=False,timeout=30,limits=httpx.Limits(max_keepalive_connections=0)) as client,sync_playwright() as pw:
                     browser=pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),chromium_sandbox=sys.platform.startswith('linux'))
-                    for width in (1440,390):verify(browser,origin,client,width)
+                    for width in (1440,390):
+                        without_profile(browser,origin,client,width)
+                        verify(browser,origin,client,width)
                     browser.close()
             finally:server.should_exit=True;thread.join(10);assert not thread.is_alive();gc.collect()
     (PROOF/'report.json').write_text(json.dumps(dict(status='passed',checks=CHECKS,model_calls=len(MODEL_CALLS)),ensure_ascii=False,indent=2),encoding='utf8')

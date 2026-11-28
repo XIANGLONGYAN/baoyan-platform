@@ -29,7 +29,7 @@ export function SmartNew({initialKind,applicationId,itemId,project,onCreated}:{i
   const submit=async(blank:boolean)=>{
     if(!user||busy)return;const owner=user.id;setBusy(true);setError('');
     const body={kind,prompt,application_id:application||null,item_id:application===applicationId?itemId:null,language,blank,profile_revision:profile.data?.latest?.profile_revision??null};
-    try{onCreated(await hub.smart({...body,request_id:take(body)},owner));}catch(value){setError(api.materialError(value));}finally{setBusy(false);}
+    try{onCreated(await hub.smart({ use_profile: true,...body,request_id:take(body)},owner));}catch(value){setError(api.materialError(value));}finally{setBusy(false);}
   };
   const selected=projects.data?.find(p=>p.id===application)??project;
   return <div className="materials-page page-narrow smart-new"><Link className="back-link" to="/materials">← 全部材料</Link>

@@ -74,6 +74,9 @@ export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) =>
   useEffect(() => {
     if (initialKind === 'smart' && itemTitle && inferred === 'custom') setCustom(value => value === '其他材料' ? itemTitle : value);
   }, [initialKind, itemTitle, inferred]);
+  const [profileChoice, setProfileChoice] = useState<boolean | null>(null);
+  const useProfile = profileChoice ?? !!profile.data?.latest;
+  const showProfileChoice = !['application_form', 'submission_package'].includes(kind);
   const [basedOnResume, setBasedOnResume] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [selectedForm, setSelectedForm] = useState('');
@@ -91,34 +94,37 @@ export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) =>
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
   const template = params.get('template');
-  const run = async () => {
+  const run = async (blank = false) => {
     if (busy) return;
     setStarted(true); setBusy(true); setError('');
     try {
+      // The button stays available while the default checkbox value is loading.
+      const referenceProfile = showProfileChoice && !blank && (profileChoice ?? (profile.isPending ? !!(await profile.refetch()).data?.latest : !!profile.data?.latest));
       let made = draft.current;
       const post = <T,>(path: string, body: unknown) => request<T>(`/materials/${path}`, { method: 'POST', expectedUser: owner, body: JSON.stringify(body) });
       if (!made) {
         if (kind === 'resume') {
-          if (basedOnResume && currentResume.data) {
+          if (!blank && referenceProfile && basedOnResume && currentResume.data) {
             const extracted = await post<components['schemas']['ExtractRead']>('resume/extract', { file_id: currentResume.data.id, request_id: take('extract') });
-            made = await post<api.Material>('resume', { request_id: take('draft'), template: isTemplate(template) ? template : 'classic', content: extracted.content, source_file_id: currentResume.data.id });
-          } else made = await post<api.Material>('resume/from-profile', { request_id: take('draft'), template: isTemplate(template) ? template : 'classic' });
+            made = await post<api.Material>('resume', { request_id: take(blank ? 'blank-draft' : 'draft'), template: isTemplate(template) ? template : 'classic', content: extracted.content, source_file_id: currentResume.data.id });
+          } else if (blank || !referenceProfile) made = await post<api.Material>('resume', { request_id: take(blank ? 'blank-draft' : 'draft'), template: isTemplate(template) ? template : 'classic' });
+          else made = await post<api.Material>('resume/from-profile', { request_id: take(blank ? 'blank-draft' : 'draft'), template: isTemplate(template) ? template : 'classic' });
         } else if (kind === 'presentation') {
-          made = await ppt.generate({ request_id: take('draft'), title: purpose, template: ppt.isTemplate(template) ? template : 'ppt-classic', purpose, duration, requirements, application_id: application, item_id: item }, owner);
+          made = blank || !referenceProfile ? await ppt.create({ title: purpose, request_id: take(blank ? 'blank-draft' : 'draft'), template: ppt.isTemplate(template) ? template : 'ppt-classic', application_id: application, item_id: item }, owner) : await ppt.generate({ request_id: take(blank ? 'blank-draft' : 'draft'), title: purpose, template: ppt.isTemplate(template) ? template : 'ppt-classic', purpose, duration, requirements, application_id: application, item_id: item }, owner);
         } else if (kind === 'application_form') {
           if (!uploaded.current) uploaded.current = selectedForm || (await forms.upload(file!, take('upload'), owner)).id;
-          made = await forms.analyze({ requirements: requirements.slice(0, 2000), request_id: take('draft'), file_id: uploaded.current, application_id: application, item_id: item }, owner);
+          made = await forms.analyze({ requirements: requirements.slice(0, 2000), request_id: take(blank ? 'blank-draft' : 'draft'), file_id: uploaded.current, application_id: application, item_id: item }, owner);
         } else if (kind === 'submission_package') {
           const plan = await post<hub.Plan>('submission/plans', { request_id: take('plan'), requirements, application_id: application });
-          made = await post<api.Material>('submission/documents', { request_id: take('draft'), plan_id: plan.id });
+          made = await post<api.Material>('submission/documents', { request_id: take(blank ? 'blank-draft' : 'draft'), plan_id: plan.id });
         } else {
-          const latestProfile = await getIntake(undefined, owner);
+          const latestProfile = referenceProfile && !blank ? await getIntake(undefined, owner) : null;
           const selected = choices.find(c => c[0] === kind)?.[1] || '申请材料';
-          made = await hub.smart({ request_id: take('draft'), profile_revision: latestProfile.latest?.profile_revision, blank: false, language: 'zh', kind: kind === 'smart' ? 'custom' : kind as hub.SmartInput['kind'], prompt: `${kind === 'custom' ? custom : selected}。${requirements}`.slice(0, 2000), application_id: application, item_id: item }, owner);
+          made = await hub.smart({ request_id: take(blank ? 'blank-draft' : 'draft'), profile_revision: latestProfile?.latest?.profile_revision, use_profile: referenceProfile && !blank, blank, language: 'zh', kind: kind === 'smart' ? 'custom' : kind as hub.SmartInput['kind'], prompt: `${kind === 'custom' ? custom : selected}。${requirements}`.slice(0, 2000), application_id: application, item_id: item }, owner);
         }
         draft.current = made;
       }
-      if (kind === 'resume' && requirements.trim() && made.content && !requirementsApplied.current) {
+      if (!blank && referenceProfile && kind === 'resume' && requirements.trim() && made.content && !requirementsApplied.current) {
         const result = await post<components['schemas']['AssistRead']>('resume/revise', { request_id: take('requirements'), document_id: made.id, content: made.content, instruction: requirements.slice(0, 1000) });
         made = await request<api.Material>(`/materials/resume/${made.id}`, { method: 'PUT', expectedUser: owner, body: JSON.stringify({ expected_revision: made.revision, title: made.title, template: made.template, content: normalize(result.content), reviewed: false }) });
         draft.current = made; requirementsApplied.current = true;
@@ -131,20 +137,19 @@ export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) =>
       if (application) await hub.link({ request_id: take('link'), application_id: application, item_id: item, document_id: made.id, revision: made.revision }, owner);
       if (alive.current) onOpened(made);
     } catch (value) {
-      if (alive.current) setError(value instanceof ApiError && value.code === 'PROFILE_NOT_FOUND' ? '先完善个人画像。' : forms.formError(value));
+      if (alive.current) setError(forms.formError(value));
       // Keep IDs after uncertain transport failures; terminal failures can be retried explicitly.
       if (value instanceof ApiError && !['REQUEST_FAILED', 'INTERNAL_ERROR', 'SUBMISSION_IN_PROGRESS', 'GENERATION_IN_PROGRESS', 'PPT_AI_IN_PROGRESS', 'MODEL_REQUEST_RUNNING'].includes(value.code)) {
-        for (const key of ['draft', 'plan', 'requirements', 'form-output', 'link']) requestIds.current.delete(key);
+        for (const key of ['draft', 'blank-draft', 'plan', 'requirements', 'form-output', 'link']) requestIds.current.delete(key);
       }
     } finally { if (alive.current) setBusy(false); }
   };
   if (started) return <div className="materials-page material-workspace">
     <Link className="back-link" to="/materials" onClick={e => { e.preventDefault(); if (!busy) { setStarted(false); draft.current = null; requestIds.current.clear(); } }}>← 材料制作</Link>
     <div className="page-head"><h1>{choices.find(c => c[0] === kind)?.[1] || '材料制作'}<span className="sub">对话或手动修改，预览并导出材料。</span></h1></div>
-    {error && <p role="alert" className="material-error">{error === '先完善个人画像。' ? <>先完善<Link to="/profile">个人画像</Link>。</> : error}</p>}
-    <div className="material-work-grid"><section><div className="segmented"><button aria-pressed="true" disabled>对话</button><button disabled>手动修改</button></div>{busy ? <p role="status">正在生成首稿…</p> : <button type="button" className="button button--primary" onClick={() => void run()}>重试</button>}</section><section aria-label="成品预览"><div className={kind === 'presentation' ? 'material-slide-paper' : 'material-a4-paper'}>{busy ? '正在生成预览…' : '等待首稿'}</div></section></div>
+    {error && <p role="alert" className="material-error">{error}</p>}
+    <div className="material-work-grid"><section><div className="segmented"><button aria-pressed="true" disabled>对话</button><button disabled>手动修改</button></div>{busy ? <p role="status">正在生成首稿…</p> : <div className="form-actions"><button type="button" className="button button--primary" onClick={() => void run()}>重试</button>{showProfileChoice && <button type="button" className="button button--secondary" onClick={() => { draft.current = null; void run(true); }}>空白开始</button>}</div>}</section><section aria-label="成品预览"><div className={kind === 'presentation' ? 'material-slide-paper' : 'material-a4-paper'}>{busy ? '正在生成预览…' : '等待首稿'}</div></section></div>
   </div>;
-  const missingProfile = profile.isSuccess && !profile.data?.latest && !['application_form', 'submission_package'].includes(kind) && !(kind === 'resume' && basedOnResume && currentResume.data);
   return <div className="materials-page materials-hub">
     <div className="page-head"><h1>材料制作<span className="sub">简历、PPT、申请表和各类其他材料，都能在这里完成。</span></h1></div>
     <section className="material-template-strip" aria-label="模板条">
@@ -152,20 +157,18 @@ export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) =>
       <div className="material-strip-group material-strip-ppt"><span className="material-strip-label">PPT</span><Templates value="ppt-classic" onChoose={() => navigate(templateLibrary + (templateParams.size ? '&' : '?') + 'tab=ppt')} /></div>
       <Link className="text-link" to={templateLibrary}>全部模板</Link>
     </section>
-    <section className="page-section page-narrow"><div className="page-section-head"><h2>开始制作</h2></div>
+    <section className="page-section material-start-section"><div className="page-section-head"><h2>开始制作</h2>{((kind === 'resume' && isTemplate(template)) || (kind === 'presentation' && ppt.isTemplate(template))) && <span>{ppt.isTemplate(template) ? ppt.names[template] : template === 'modern' ? '现代简历' : '经典简历'} · 已选模板</span>}</div>
       <form className="material-start-form" onSubmit={e => { e.preventDefault(); void run(); }}>
         <fieldset disabled={busy || (!!application && project.isPending)}>
           <legend>1. 要制作什么材料？</legend>
           <div className="material-kind-options">{choices.map(([value, label]) => <button className="button button--secondary" aria-pressed={kind === value} type="button" key={value} onClick={() => setChosen(value)}>{label}</button>)}</div>
           {kind === 'custom' && <label>材料名称<input required maxLength={200} value={custom} onChange={e => setCustom(e.target.value)} /></label>}
-          <label>2. 有什么要求？<textarea aria-label="有什么要求？" rows={4} maxLength={kind === 'submission_package' ? 12000 : 2000} placeholder={kind === 'submission_package' ? '粘贴学校通知' : '填写用途、篇幅或学校要求'} value={requirements} onChange={e => setRequirement(e.target.value)} /></label>
-          {kind === 'resume' && currentResume.data && <label className="material-inline-choice"><input type="checkbox" checked={basedOnResume} onChange={e => setBasedOnResume(e.target.checked)} />基于当前简历</label>}
+          <div className="material-requirement-head"><label htmlFor="material-requirements">2. 有什么要求？</label>{showProfileChoice && <div className="material-profile-choice"><label className="material-inline-choice"><input type="checkbox" checked={useProfile} onChange={e => setProfileChoice(e.target.checked)} />参考我的个人画像</label>{profile.isSuccess && !profile.data?.latest && <Link className="text-link" to="/profile">去完善</Link>}</div>}</div><textarea id="material-requirements" aria-label="有什么要求？" rows={2} maxLength={kind === 'submission_package' ? 12000 : 2000} placeholder={kind === 'submission_package' ? '粘贴学校通知' : '填写用途、篇幅或学校要求'} value={requirements} onChange={e => setRequirement(e.target.value)} />
+          {kind === 'resume' && useProfile && currentResume.data && <label className="material-inline-choice"><input type="checkbox" checked={basedOnResume} onChange={e => setBasedOnResume(e.target.checked)} />基于当前简历</label>}
           {kind === 'presentation' && <div className="material-ppt-purpose"><label>用途<select aria-label="用途" value={purpose} onChange={e => setPurpose(e.target.value as typeof purpose)}>{['面试自我介绍', '科研汇报', '其他'].map(v => <option key={v}>{v}</option>)}</select></label><label>时长<select aria-label="时长" value={duration} onChange={e => setDuration(Number(e.target.value) as typeof duration)}>{[3, 5, 8].map(v => <option value={v} key={v}>{v} 分钟</option>)}</select></label></div>}
-          {kind === 'application_form' && <><label>上传学校表格（Word 或可填写的 PDF）<input type="file" accept=".doc,.docx,.pdf" onChange={e => { setFile(e.target.files?.[0] || null); uploaded.current = null; setSelectedForm(''); }} /></label><label>从文件库选择报名表<select aria-label="从文件库选择报名表" value={selectedForm} onChange={e => { setSelectedForm(e.target.value); setFile(null); uploaded.current = null; }}><option value="">请选择</option>{formTemplates.data?.map(f => <option value={f.id} key={f.id}>{f.filename}</option>)}</select></label></>}
-          {template && <p>{ppt.isTemplate(template) ? ppt.names[template] : template === 'modern' ? '现代简历' : '经典简历'} · 已选模板</p>}
+          {kind === 'application_form' && <div className="material-form-source"><label>上传学校表格（Word 或可填写的 PDF）<input type="file" accept=".doc,.docx,.pdf" onChange={e => { setFile(e.target.files?.[0] || null); uploaded.current = null; setSelectedForm(''); }} /></label><label>从文件库选择报名表<select aria-label="从文件库选择报名表" value={selectedForm} onChange={e => { setSelectedForm(e.target.value); setFile(null); uploaded.current = null; }}><option value="">请选择</option>{formTemplates.data?.map(f => <option value={f.id} key={f.id}>{f.filename}</option>)}</select></label></div>}
           {project.isError && <p role="alert">申请读取失败。<button type="button" className="text-button" onClick={() => void project.refetch()}>重试</button></p>}
-          {missingProfile && <p>先完善<Link to="/profile">个人画像</Link>。</p>}
-          <div><button type="submit" className="button button--primary" disabled={missingProfile || profile.isPending || !!application && (project.isError || project.isPending) || kind === 'application_form' && !file && !selectedForm || kind === 'custom' && !custom.trim()}>3. 开始制作</button></div>
+          <div><button type="submit" className="button button--primary" disabled={!!application && (project.isError || project.isPending) || kind === 'application_form' && !file && !selectedForm || kind === 'custom' && !custom.trim()}>3. 开始制作</button></div>
         </fieldset>
       </form>
     </section>
