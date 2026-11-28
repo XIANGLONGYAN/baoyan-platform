@@ -107,10 +107,12 @@ chrome.runtime.onConnect.addListener((port) => {
       post({ status: "reading" });
       let signalled = false;
       let returned = false;
+      let readableCandidate;
+      let readableSince = 0;
       let deadline = Date.now() + 30000;
       while (!closed && Date.now() < deadline) {
         const tab = await chrome.tabs.get(tabId);
-        if (tab.status === "complete") {
+        if (tab.status === "complete" || (tab.url && identify(tab.url) === target)) {
           if (!tab.url) return post({ status: "unavailable" });
           const [{ result }] = await chrome.scripting.executeScript({
             target: { tabId },
@@ -118,11 +120,32 @@ chrome.runtime.onConnect.addListener((port) => {
             args: [target, job.url, tab.url, identify(tab.url) === target],
           });
           if (closed) break;
+          if (result?.status !== 'ok') {
+            readableCandidate = undefined;
+            readableSince = 0;
+          }
+          if (result?.status === "login_required" && target.startsWith("zhihu:"))
+            return post({ status: "verification_required" });
           if (result?.status === "login_required" && !signalled) {
             signalled = true;
             deadline = Date.now() + 8 * 60 * 1000;
             post({ status: "login_required" });
           } else if (result?.status === "ok") {
+            // Detect a visible login gate early, but do not publish a transient
+            // article while its document is still loading.
+            if (tab.status !== "complete") {
+              await wait(signalled ? 1500 : 450);
+              continue;
+            }
+            const candidate = JSON.stringify([result.url, result.text, result.truncated]);
+            if (candidate !== readableCandidate) {
+              readableCandidate = candidate;
+              readableSince = Date.now();
+            }
+            if (Date.now() - readableSince < 1500) {
+              await wait(450);
+              continue;
+            }
             if (
               identify(result.url) !== target ||
               !(await paired(sender.origin, job.userId))

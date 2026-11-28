@@ -14,7 +14,7 @@ from .schemas import Start,Job,History,Generate,Adopt,Capabilities
 from .store import Conflict,dump
 
 
-def create_router(store,discoveries,profiles,materials,applications,owner_dependency,enqueue):
+def create_router(store,discoveries,profiles,materials,applications,owner_dependency,enqueue,intents=None):
     router=APIRouter(prefix='/web-api/mentor-outreach',tags=['mentor-outreach'])
     def require(owner,identifier):
         job=store.get(identifier,owner)
@@ -35,19 +35,27 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
         try:
             old=store.replay(owner,payload)
             if old:return store.public(old)
-            discovery=discoveries.get(payload.discovery_id,owner)
-            if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
-            candidates=discovery['result'].get('candidates',[])
-            if discovery['status'] in ('queued','running') or payload.candidate_index>=len(candidates):raise HTTPException(409,detail={'code':'OUTREACH_TARGET_UNAVAILABLE'})
-            profile=profiles.read(owner,payload.profile_revision)
-            if not profile:raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
-            target=CandidateRead.model_validate(candidates[payload.candidate_index]).model_dump(mode='json')
-            refs={q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
-            sources=[copy.deepcopy(s) for s in discovery['result'].get('sources',[]) if s['id'] in refs and s.get('text')]
-            if not sources:raise HTTPException(409,detail={'code':'OUTREACH_NO_SOURCE'})
+            profile=profiles.read(owner,payload.profile_revision) if payload.profile_revision else None
+            if payload.profile_revision and not profile:raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
+            if payload.intent_id:
+                row=intents.get(owner,payload.intent_id) if intents else None
+                if not row:raise HTTPException(404,detail={'code':'INTENT_NOT_FOUND'})
+                if row['preferences']['archived']:raise HTTPException(409,detail={'code':'INTENT_ARCHIVED'})
+                target=copy.deepcopy(row['target'])
+                sources=copy.deepcopy(row['sources'])
+                target['unknowns']=list(dict.fromkeys(target['unknowns']+['收藏不等于导师身份、论文归属或招生状态已核验，请本人核对。']))
+            else:
+                discovery=discoveries.get(payload.discovery_id,owner)
+                if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
+                candidates=discovery['result'].get('candidates',[])
+                if discovery['status'] in ('queued','running') or payload.candidate_index>=len(candidates):raise HTTPException(409,detail={'code':'OUTREACH_TARGET_UNAVAILABLE'})
+                target=CandidateRead.model_validate(candidates[payload.candidate_index]).model_dump(mode='json')
+                refs={q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
+                sources=[copy.deepcopy(s) for s in discovery['result'].get('sources',[]) if s['id'] in refs and s.get('text')]
+                if not sources:raise HTTPException(409,detail={'code':'OUTREACH_NO_SOURCE'})
             for source in sources:source['id']='D'+source['id']
             for quote in target['identity_evidence']+target['research_evidence']:quote['source_id']='D'+quote['source_id']
-            job,replay=store.create(owner,payload,profile.model_dump(mode='json'),target,sources)
+            job,replay=store.create(owner,payload,profile.model_dump(mode='json') if profile else None,target,sources)
             return store.public(job) if replay else queued(job)
         except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
     @router.get('/jobs',response_model=list[History])
@@ -83,6 +91,9 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
     async def generate(identifier:UUID,payload:Generate,owner:str=Depends(owner_dependency)):
         job=require(owner,identifier)
         if job['status'] in ('queued','running'):raise HTTPException(409,detail={'code':'OUTREACH_BUSY'})
+        revision=(payload.profile_revision or job['request']['profile_revision']) if payload.use_profile else None
+        if payload.use_profile and not revision:raise HTTPException(409,detail={'code':'OUTREACH_PROFILE_REQUIRED'})
+        if revision and not profiles.read(owner,revision):raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
         by_id={p['id']:p for p in job['papers']}
         if any(i not in by_id for i in payload.paper_ids):raise HTTPException(422,detail={'code':'OUTREACH_PAPER_REQUIRED'})
         papers=[by_id[i] for i in payload.paper_ids]
@@ -100,9 +111,9 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                     source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
             rows.append('这些摘录不等于申请人已阅读论文全文；arXiv提交或更新不等于期刊正式发表，不得自行更改发表状态。')
             evidence.append(Evidence(id='M'+paper['id'],source=paper['title']+'（作者归属由本人核对，未独立验证）',text='\n'.join(rows),confirmed=False,role='mentor_research'))
-        context=MentorContext(preparation_id=identifier,discovery_id=job['request']['discovery_id'],candidate_index=job['request']['candidate_index'],mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
+        context=MentorContext(preparation_id=identifier,discovery_id=job['request']['discovery_id'],candidate_index=job['request']['candidate_index'],intent_id=job['request'].get('intent_id'),mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
         requirements='请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'+payload.requirements
-        request=GenerateWrite(kind='outreach',profile_revision=job['request']['profile_revision'],request_id=payload.request_id,attachment_ids=payload.attachment_ids,requirements=requirements,language=payload.language)
+        request=GenerateWrite(kind='outreach',profile_revision=revision,request_id=payload.request_id,attachment_ids=payload.attachment_ids,requirements=requirements,language=payload.language)
         try:return await material_service.generate(materials,profiles,owner,request,extra_evidence=evidence,mentor_context=context)
         except MaterialConflict:raise HTTPException(409,detail={'code':'MATERIAL_REQUEST_CONFLICT'}) from None
         except GenerationState as error:raise HTTPException(409,detail={'code':error.code}) from None
@@ -124,7 +135,7 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 if payload.project_id and not old:raise HTTPException(404,detail={'code':'APPLICATION_NOT_FOUND'})
                 if old and (old.revision!=payload.expected_revision or old.data.archived):raise HTTPException(409,detail={'code':'APPLICATION_REVISION_CONFLICT'})
                 if old and old.data.school.strip()!=target['school'].strip():raise HTTPException(409,detail={'code':'OUTREACH_SCHOOL_MISMATCH'})
-                data=old.data.model_copy(deep=True) if old else ProjectData(school=target['school'],department=target['department'],program='导师联系准备',cycle='',profile_revision=job['request']['profile_revision'],source_url=job['sources'][0]['url'])
+                data=old.data.model_copy(deep=True) if old else ProjectData(school=target['school'],department=target['department'],program='导师联系准备',cycle='',profile_revision=document.profile_revision,source_url=job['sources'][0]['url'] if job['sources'] else '')
                 seed='outreach-adopt:'+owner+':'+str(payload.request_id)
                 data.contacts.append(Contact(id=uuid5(NAMESPACE_URL,seed+':contact'),kind='draft',person=target['name'],note=f"已准备《{document.title}》v{document.revision}，尚未发送。材料编号：{document.id}；导师准备记录：{identifier}。"))
                 data.checklist.append(ChecklistItem(id=uuid5(NAMESPACE_URL,seed+':material'),title='核对给'+target['name']+'的联系草稿',material_id=document.id,material_revision=document.revision))

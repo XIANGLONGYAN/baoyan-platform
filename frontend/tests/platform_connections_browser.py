@@ -80,7 +80,7 @@ def verify(browser, width):
 
     try:
         page.route(SITE+'/**',serve)
-        page.goto(SITE+'/research/unified')
+        page.goto(SITE+'/research/unified?source=')
         trigger = page.get_by_role('button',name='平台连接',exact=True)
         guide = page.get_by_label('首次检索提示')
         expect(guide).to_be_visible()
@@ -116,7 +116,7 @@ def verify(browser, width):
         dialog.get_by_role('link',name='查看院校官网订阅').click()
         expect(page).to_have_url(SITE+'/notices')
         expect(dialog).to_have_count(0)
-        page.get_by_role('link',name='查看申请工作台').click(trial=True)
+        expect(page.get_by_role('heading',name='消息速递',exact=True)).to_be_visible()
         page.go_back()
         expect(field).to_have_value('本人的原问题')
         expect(chooser).to_have_value('zhihu')

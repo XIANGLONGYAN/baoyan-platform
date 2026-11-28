@@ -1,0 +1,54 @@
+{
+  "scope": "explicit official URL; same task followup",
+  "application_sha": "b12fb6fde80a68c34edb7b9216ab96715c7acf17",
+  "post_smoke_changes": "a1210aa8df separates trusted long URL from keyword length and clears successful XHS recovery status; independently covered offline. Does not relabel this earlier paid run as a new real run.",
+  "model": "Existing authorized DeepSeek Flash, process-only DPAPI; no key persisted",
+  "inputs": [
+    "只看官网，读 https://yzb.tju.edu.cn/xwzx/tkss_xw/202509/t20250904_324363.htm 天津大学推免申请材料要求，不限定学院与发布时间。",
+    "这些材料中，成绩单有什么要求？仍只看官网，不限定发布时间。"
+  ],
+  "stages": [
+    "interpret",
+    "queries",
+    "assess",
+    "interpret",
+    "assess"
+  ],
+  "actual_body_reads": [
+    {
+      "url": "https://yzb.tju.edu.cn/xwzx/tkss_xw/202509/t20250904_324363.htm",
+      "title": "天津大学研究生招生网",
+      "status": "readable",
+      "body_chars": 3144
+    }
+  ],
+  "same_task": true,
+  "followup_zero_external_reads": true,
+  "ui": "Production compiled UI GET persisted result at 1440/375; internal schema fields absent",
+  "results": {
+    "first": {
+      "state": "completed",
+      "cards": [
+        {
+          "title": "天津大学研究生招生网",
+          "url": "https://yzb.tju.edu.cn/xwzx/tkss_xw/202509/t20250904_324363.htm",
+          "body_chars": 3144,
+          "body_sha256": "d17b264db176af8430fff14c5a378e723cfa322ef796f4cf3d5fab065cb695d8",
+          "summary": "天津大学2026级推免（推免硕士生/直博生）章程，属学校层面官方推免政策，覆盖申请基本条件：应届本科毕业生、成绩名列前茅、须列入推免生名单等。 推免硕士申请程序：9月22日教育部推免系统开通前须通过天大推免申请系统填报志愿并提交电子版证明材料，成绩单需加盖学校教务处或院级单位公章（红章原件）。 直博生报名材料清单：登记表（系统生成后手工签名）、研究计划书、加盖教务公章的本科成绩单原件、身份证复印件、学生证复印件、应届本科生证明（本校生免）、专家推荐书2份等，要求（2）-（6）项按顺序合并为一个PDF上传，附件不超过20M，证件证书类验原件留复印件。 材料须用A4纸规格或A4纸复印并按顺序整理，复试录取后交至学院研究生教务老师。 发布信息：天津大学研究生招生办公室，2025年9月。"
+        }
+      ]
+    },
+    "followup": {
+      "state": "completed",
+      "cards": [
+        {
+          "title": "天津大学研究生招生网",
+          "url": "https://yzb.tju.edu.cn/xwzx/tkss_xw/202509/t20250904_324363.htm",
+          "body_chars": 3144,
+          "body_sha256": "d17b264db176af8430fff14c5a378e723cfa322ef796f4cf3d5fab065cb695d8",
+          "summary": "天津大学推免硕士报名时，本科学习成绩单须加盖所在学校教务处或院级单位公章（红章原件），并需在我校推免申请系统提交电子版证明材料。 直博申请材料中，《本科生课程成绩单》要求为原件并加盖校级培养单位教务部门公章；所有材料须A4纸规格（成绩单纸型不限）。 成绩单等材料在报名时应转化为清晰PDF上传，附件总大小不超过20M（针对直博材料（2）-（6）项）。 适用范围为2026级推免生（推免硕士生与直博生）；推免服务系统申请期为2025年9月22日至10月20日。"
+        }
+      ]
+    }
+  }
+}

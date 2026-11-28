@@ -36,16 +36,14 @@ function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
 
-export default function FollowPanel({ discovery, candidates, initialOpen=false, wechatOnly=false }: {
-  discovery: string; candidates: Candidate[]; initialOpen?: boolean; wechatOnly?: boolean;
-}) {
+export default function FollowPanel({ discovery, candidates, initialOpen=false, embedded=false, wechatOnly=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean; embedded?: boolean; wechatOnly?: boolean }) {
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
   const [topic, setTopic] = useState('');
   const [candidate, setCandidate] = useState('');
   const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
-  const data = useQuery({ queryKey: sourceFollowsKey, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
+  const data = useQuery({ queryKey: sourceFollowsKey, queryFn: () => request<FollowList>(path), enabled: opened || embedded, refetchInterval: 60000 });
   const changed = () => cache.invalidateQueries({ queryKey: ['information-follows'] });
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
@@ -69,8 +67,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   });
   const error = discover.error || add.error || toggle.error || remove.error;
   const follows = data.data?.follows.filter(follow => !wechatOnly || follow.platform === 'wechat') ?? [];
-  return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
-    <summary>{wechatOnly ? '公众号关注与近期文章' : '定时关注与近期来源'}</summary>
+  const content = <>
     <p>公众号可先做首次核验。持续更新需单独启用，获准来源每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
@@ -104,7 +101,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
           onClick={() => add.mutate({ platform: 'xiaohongshu', discovery_id: discovery, candidate_index: Number(candidate) })}>
           添加导师关注
         </button>
-      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>)}
+      </div> : <p><Link to="/mentor-library">从导师发现报告选择已确认院系的导师</Link></p>)}
       {!wechatOnly && <>
         <div className="information-filters">
           <label>知乎关注关键词
@@ -142,5 +139,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         </li>)}</ul>}
       </article>)}
     </>}
+  </>;
+  return embedded ? content : <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
+    <summary>{wechatOnly ? '公众号关注与近期文章' : '定时关注与近期来源'}</summary>{content}
   </details>;
 }

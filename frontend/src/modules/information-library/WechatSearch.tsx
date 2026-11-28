@@ -1,6 +1,7 @@
 import { followStatus } from '../information-search/followStatus';
+import OpportunityImport from './OpportunityImport';
 import { LinkBookmark } from './Organization';
-import { useState } from 'react';
+import { useId, useLayoutEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import type { paths } from '../information-messages/api.generated';
@@ -32,14 +33,15 @@ function searchError(error: unknown) {
   return errorMessage(error);
 }
 
-export default function WechatSearch() {
+export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen = false }: { managementOpen?: boolean; onFollowed?: () => void; onDirtyChange?: (dirty: boolean) => void } = {}) {
+  const heading = useId();
   const base = '/information-search';
   const cache = useQueryClient();
   const key = ['information-follows', 'personal-wechat'];
   const [name, setName] = useState('');
   const [finding, setFinding] = useState('');
-  const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles')});
-  const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowedAccount[]>(base+'/wechat-accounts')});
+  const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles'), refetchInterval: 15000});
+  const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowedAccount[]>(base+'/wechat-accounts'), refetchInterval: 15000});
   const suggested = useQuery({queryKey: [...key,'suggestions'], queryFn: () => request<Suggestion[]>(base+'/wechat-suggestions')});
   const matches = useQuery({queryKey: [...key,'matches',finding], enabled: !!finding,
     queryFn: () => request<Suggestion[]>(base+'/wechat-account-search?q='+encodeURIComponent(finding))});
@@ -47,12 +49,12 @@ export default function WechatSearch() {
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
       request(base+url,{method,body:body && JSON.stringify(body)}),
     onSuccess: async (_, {url}) => {
-      const updates = [cache.invalidateQueries({
-        queryKey: url === '/wechat-suggestions/confirm' ? ['information-follows'] : key,
-      })];
+      const confirmed = url === '/wechat-suggestions/confirm';
+      const updates = [cache.invalidateQueries({queryKey: confirmed ? ['information-follows'] : key})];
       if (url.endsWith('/read')) {
         updates.push(cache.invalidateQueries({queryKey: ['information-messages', 'wechat-inbox']}));
       }
+      if (confirmed) onFollowed?.();
       await Promise.all(updates);
     }
   });
@@ -90,13 +92,16 @@ export default function WechatSearch() {
       });
       return result.id;
     },
-    onSuccess: async id => {
+    onSuccess: async (id, action) => {
       setSelectedId(id);
       await cache.invalidateQueries({queryKey:['information-follows']});
-      document.getElementById('wechat-follow-' + id)?.focus();
+      if ('id' in action) return;
+      if (onFollowed) onFollowed();
+      else document.getElementById('wechat-follow-' + id)?.focus();
     },
   });
   const [query, setQuery] = useState('');
+  useLayoutEffect(() => { onDirtyChange?.(!!name.trim() || !!query.trim()); }, [name, query, onDirtyChange]);
   const [bucket, setBucket] = useState<Bucket>('university');
   const search = useMutation({
     mutationFn: (term: string) => request<Results>('/information-messages/wechat/search', {
@@ -112,12 +117,12 @@ export default function WechatSearch() {
   const items = search.data?.items ?? [];
   const visible = items.filter(item => item.bucket === bucket);
   return (
-    <section className="wechat-search" aria-labelledby="wechat-search-title">
-      <h2 id="wechat-search-title">我关注的公众号</h2>
-      {accounts.map(f=>{
+    <section className="wechat-search" aria-labelledby={heading}>
+      <div className="digest-section-heading"><h2 id={heading}>公众号动态</h2><span>{articles.data?.length ?? 0} 篇文章</span></div>
+      {!managementOpen && accounts.map(f=>{
         const rows=articles.data?.filter(a=>a.target===f.target) ?? [];
         const state=tracking.data?.follows.find(row=>row.id===f.id);
-        return <section key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
+        return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
           {state && <div><p>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}
             {state.last_checked ? ' · 上次检查 '+new Date(state.last_checked*1000).toLocaleString() : ''}
             {state.error && ' · 最近检查受阻（'+state.error+'）'}</p>
@@ -125,9 +130,9 @@ export default function WechatSearch() {
             <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
             {selectedId===f.id && <span role="status">已定位此关注</span>}</div>}
           {rows.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
-            <p>{a.excerpt}</p>{ratings(a)}</article>)}</section>;
+            <p>{a.excerpt}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</section>;
       })}
-      {!accounts.length && follows.isSuccess && <p>还没有关注公众号。</p>}
+      {!managementOpen && !accounts.length && follows.isSuccess && <p className="digest-empty">暂无公众号动态。</p>}<details className="digest-tools" open={managementOpen || undefined}><summary>添加公众号与来源推荐</summary>
       <form className="information-filters" onSubmit={e=>{e.preventDefault();if(name.trim()) lookup.mutate(name.trim());}}>
         <label>还想关注哪个公众号？<input type="search" value={name} maxLength={96} onChange={e=>setName(e.target.value)}/></label>
         <button disabled={!name.trim()||lookup.isPending}>查找公众号</button></form>
@@ -142,12 +147,13 @@ export default function WechatSearch() {
         <a href={m.url} target="_blank" rel="noreferrer">{m.title}</a>
         <div className="information-actions"><button disabled={action.isPending} onClick={()=>confirm(m.target)}>关注公众号</button>
         <button disabled={action.isPending} onClick={()=>action.mutate({url:'/wechat-suggestions?target='+encodeURIComponent(m.target),method:'DELETE'})}>暂不关注</button></div></article>)}
+      </details>
       {(action.isError||lookup.isError||articles.isError||follows.isError||suggested.isError||matches.isError) &&
         <p role="alert">{errorMessage(action.error||lookup.error||articles.error||follows.error||suggested.error||matches.error)}</p>}
-      {otherArticles.length>0 && <details><summary>我读到的其他公众号文章</summary>
+      {!managementOpen && otherArticles.length>0 && <details><summary>我读到的其他公众号文章</summary>
         {otherArticles.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
-          <p>{a.label}</p>{ratings(a)}</article>)}</details>}
-      <h3>搜微信公众号文章</h3>
+          <p>{a.label}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</details>}
+      <details className="digest-tools"><summary>查找公众号文章</summary>
       <form className="information-filters" onSubmit={event => {
         event.preventDefault();
         if (query.trim() && !search.isPending) {
@@ -155,15 +161,15 @@ export default function WechatSearch() {
           search.mutate(query.trim());
         }
       }}>
-        <label>学校、学院或检索关键词
+        <label>检索关键词
           <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-            placeholder="例如：天津大学 推免 夏令营" required maxLength={96} />
+            placeholder="学校、学院或主题" required maxLength={96} />
         </label>
         <button className="button button--primary" disabled={search.isPending || !query.trim()}>
           搜索公众号文章
         </button>
       </form>
-      {search.isPending && <p role="status">正在检索文章并核对发布账号…</p>}
+      {search.isPending && <p role="status">正在检索…</p>}
       {search.isError && <p role="alert">{searchError(search.error)}</p>}
       {search.data && <>
         <p role="status">“{search.variables}”共找到 {items.length} 篇候选文章。</p>
@@ -189,6 +195,7 @@ export default function WechatSearch() {
           </article>;})}
         </>}
       </>}
+      </details>
     </section>
   );
 }
