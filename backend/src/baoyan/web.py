@@ -434,8 +434,6 @@ def create_web_app(
         library, store, notices, owner, materials, message_path,
         xhs_link_reader=queued_xhs_link if settings.collection_enabled else None,
     ))
-    from baoyan.modules.message_sources.qq import callback as qq_callback
-    app.add_route("/qq/events", qq_callback, methods=["POST"])
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
 
