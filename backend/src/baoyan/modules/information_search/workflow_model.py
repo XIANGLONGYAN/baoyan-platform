@@ -60,12 +60,13 @@ async def model_json(stage, data, choice, schema):
 
 async def call(stage, data, choice, schema, budget, runner=None, validator=None):
     runner = runner or model_json
+    response_invalid=False
     for attempt in range(2):
         raw=json.dumps(data,ensure_ascii=False)
         stopped='SEARCH_ACTIVE_BUDGET' if budget.remaining()<=0 else 'SEARCH_CONTEXT_BUDGET' if len(raw)>context_limit(stage,budget) else None
         if stopped:
             # A failed response must not become a benign stop merely because its correction cannot fit.
-            if attempt:raise HTTPException(502,detail={'code':'SEARCH_MODEL_RESPONSE_INVALID'})
+            if response_invalid:raise HTTPException(502,detail={'code':'SEARCH_MODEL_RESPONSE_INVALID'})
             raise HTTPException(422,detail={'code':stopped})
         try:
             budget.calls += 1
@@ -75,6 +76,9 @@ async def call(stage, data, choice, schema, budget, runner=None, validator=None)
             if validator:validator(result)
             return result
         except (TimeoutError, ValueError, ValidationError) as error:
+            if not isinstance(error,TimeoutError):response_invalid=True
+            if isinstance(error,TimeoutError) and budget.remaining()<=0 and not response_invalid:
+                raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'}) from None
             data={**data,"previous_response_error":str(error)[:700],"correction":"Return corrected schema and exact verbatim source quotes; never paraphrase quotes."}
             if attempt or budget.retries >= 2 or budget.remaining() <= 0:
                 raise HTTPException(502, detail={'code':'SEARCH_MODEL_RESPONSE_INVALID'}) from None

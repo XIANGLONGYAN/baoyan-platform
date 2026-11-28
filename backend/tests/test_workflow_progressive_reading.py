@@ -248,3 +248,67 @@ async def test_budget_stops_preserve_cards_across_chunks_goals_and_composition(t
             assert result['state']=='completed' and len(result['cards'])==(2 if mode=='compose' else 1)
             assert result['answer_blocks']==[]
             assert not any(stage=='compose' for stage,_ in f.calls)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('first_error',[None,'timeout','invalid'])
+async def test_active_deadline_during_call_is_distinct_from_invalid_response(first_error):
+    import asyncio
+    from fastapi import HTTPException
+    from baoyan.modules.information_search import workflow_model
+    from baoyan.modules.information_search.workflow_models import QueryPlan
+    budget=workflow_model.Budget(active_seconds=.04);calls=[]
+    async def slow(*args):
+        calls.append(True)
+        if len(calls)==1 and first_error:
+            if first_error=='timeout':raise TimeoutError('Provider timeout with activity still available')
+            raise ValueError('Malformed model response')
+        await asyncio.sleep(.2)
+        return {'queries':[]}
+    with pytest.raises(HTTPException) as caught:
+        await workflow_model.call('queries',{},'configured',QueryPlan,budget,slow)
+    assert budget.remaining()==0
+    assert caught.value.detail['code']==('SEARCH_MODEL_RESPONSE_INVALID' if first_error=='invalid' else 'SEARCH_ACTIVE_BUDGET')
+
+
+@pytest.mark.asyncio
+async def test_provider_timeout_with_active_budget_is_not_a_normal_budget_stop():
+    from fastapi import HTTPException
+    from baoyan.modules.information_search import workflow_model
+    from baoyan.modules.information_search.workflow_models import QueryPlan
+    budget=workflow_model.Budget();calls=[]
+    async def provider(*args):
+        calls.append(True);raise TimeoutError('Provider deadline')
+    with pytest.raises(HTTPException) as caught:
+        await workflow_model.call('queries',{},'configured',QueryPlan,budget,provider)
+    assert budget.remaining()>5 and len(calls)==2
+    assert caught.value.detail['code']=='SEARCH_MODEL_RESPONSE_INVALID'
+
+
+@pytest.mark.asyncio
+async def test_active_deadline_during_second_document_keeps_first_card(tmp_path,monkeypatch):
+    import asyncio,time
+    from baoyan.modules.information_search import workflow_model
+    budgets=[];entered=[];initialize=workflow_model.Budget.__init__
+    def track(budget,*args,**kwargs):
+        initialize(budget,*args,**kwargs);budgets.append(budget)
+    monkeypatch.setattr(workflow_model.Budget,'__init__',track)
+    class Deadline(Fixture):
+        async def execute(self,*args,**kwargs):
+            text='\n'.join(['x'*800]*400)
+            return SearchResponse(blocks=[SearchBlock(status='evidence',sources=[Source(platform='official',title='Interview material',url=f'https://example.edu.cn/{i}',read_status='readable',read_text=text) for i in range(2)],blocked_sources=[],points=[])])
+        async def model(self,stage,data,choice,schema):
+            answer=await super().model(stage,data,choice,schema)
+            if stage=='interpret':answer['scope_patch']['goals.g1.platforms']={'value':['official'],'status':'explicit','source':data['source_turn_ref']}
+            if stage=='assess':
+                entered.append(True)
+                for item in answer['items']:
+                    item['evidence'][0]['quote']='';item.update(satisfies_goal=True,read_priority='low')
+                if len(entered)==1:budgets[0].active_seconds=time.monotonic()-budgets[0].started+.2
+                else:await asyncio.sleep(.5)
+            return answer
+    f=Deadline();owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        response=await client.post('/w/workflow/turns',json=body())
+        assert len(entered)==2
+        assert response.json()['state']=='completed' and len(response.json()['cards'])==1
