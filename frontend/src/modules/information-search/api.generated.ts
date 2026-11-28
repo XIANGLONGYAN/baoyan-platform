@@ -35,6 +35,40 @@ export interface paths {
         patch: operations["update_preferences_web_api_information_search_experience_preferences_patch"];
         trace?: never;
     };
+    "/web-api/information-search/experience-prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Prepare */
+        post: operations["prepare_web_api_information_search_experience_prepare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-progress/{session_id}/{round_index}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress */
+        get: operations["progress_web_api_information_search_experience_progress__session_id___round_index__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/experience-recommendations": {
         parameters: {
             query?: never;
@@ -46,6 +80,75 @@ export interface paths {
         put?: never;
         /** Recommendations */
         post: operations["recommendations_web_api_information_search_experience_recommendations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-recover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recover */
+        post: operations["recover_web_api_information_search_experience_recover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-round": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run */
+        post: operations["run_web_api_information_search_experience_round_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-search-memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_web_api_information_search_experience_search_memory_get"];
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_experience_search_memory_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/experience-sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_web_api_information_search_experience_sessions__session_id__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -86,6 +189,23 @@ export interface paths {
         head?: never;
         /** Toggle */
         patch: operations["toggle_web_api_information_search_follows__identifier__patch"];
+        trace?: never;
+    };
+    "/web-api/information-search/platform-capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Platform Capabilities */
+        get: operations["platform_capabilities_web_api_information_search_platform_capabilities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/web-api/information-search/search": {
@@ -133,6 +253,23 @@ export interface paths {
         put?: never;
         /** Topic Plan */
         post: operations["topic_plan_web_api_information_search_topic_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/topic-recover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Topic Recover */
+        post: operations["topic_recover_web_api_information_search_topic_recover_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -449,7 +586,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
             /** Title */
             title: string;
             /** Url */
@@ -484,9 +621,9 @@ export interface components {
         /** ExperienceRecommendations */
         ExperienceRecommendations: {
             /** Blocked Sources */
-            blocked_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            blocked_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Busy Sources */
-            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            busy_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Items */
             items: components["schemas"]["ExperienceItem"][];
             /**
@@ -494,6 +631,66 @@ export interface components {
              * @default false
              */
             needs_preferences: boolean;
+        };
+        /** ExperienceRound */
+        ExperienceRound: {
+            /** Blocked Sources */
+            blocked_sources: string[];
+            /**
+             * Exhausted
+             * @default false
+             */
+            exhausted: boolean;
+            /**
+             * Followup
+             * @default
+             */
+            followup: string;
+            /**
+             * Leads
+             * @default []
+             */
+            leads: components["schemas"]["Source"][];
+            /** Model Choice */
+            model_choice: string;
+            /**
+             * Pending Count
+             * @default 0
+             */
+            pending_count: number;
+            /**
+             * Preference Key
+             * @default
+             */
+            preference_key: string;
+            /** Query */
+            query: string;
+            /**
+             * Recovery Tasks
+             * @default []
+             */
+            recovery_tasks: string[];
+            /** Round */
+            round: number;
+            /**
+             * School Scope
+             * @default []
+             */
+            school_scope: string[];
+            /** Search Query */
+            search_query: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+        };
+        /** ExperienceSession */
+        ExperienceSession: {
+            /** Rounds */
+            rounds: components["schemas"]["ExperienceRound"][];
         };
         /** Follow */
         Follow: {
@@ -590,7 +787,22 @@ export interface components {
             /** Query */
             query: string;
             /** Sources */
-            sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[] | null;
+            sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[] | null;
+        };
+        /** InstitutionCandidate */
+        InstitutionCandidate: {
+            /** Department */
+            department: string;
+            /** Evidence */
+            evidence: string;
+            /** Key */
+            key: string;
+            /** Read Method */
+            read_method: string;
+            /** School */
+            school: string;
+            /** Source Url */
+            source_url: string;
         };
         /** Invitation */
         Invitation: {
@@ -644,12 +856,49 @@ export interface components {
              */
             rating: "helpful" | "neutral" | "less";
         };
+        /** RecoveryRequest */
+        RecoveryRequest: {
+            /** Round */
+            round: number;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /** Task Id */
+            task_id: string;
+        };
+        /** RoundRequest */
+        RoundRequest: {
+            /**
+             * Followup
+             * @default
+             */
+            followup: string;
+            /**
+             * Model Choice
+             * @default configured
+             */
+            model_choice: string;
+            /** Query */
+            query: string;
+            /**
+             * Round
+             * @default 0
+             */
+            round: number;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+        };
         /** SearchBlock */
         SearchBlock: {
             /** Blocked Sources */
-            blocked_sources: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            blocked_sources: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Busy Sources */
-            busy_sources?: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            busy_sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             mentor?: components["schemas"]["Mentor"] | null;
             /** Points */
             points: components["schemas"]["EvidencePoint"][];
@@ -666,6 +915,60 @@ export interface components {
             unavailable_reasons?: {
                 [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited";
             };
+            /** Xhs Recovery Task Id */
+            xhs_recovery_task_id?: string | null;
+        };
+        /** SearchMemory */
+        SearchMemory: {
+            /** Institutions */
+            institutions?: {
+                [key: string]: string;
+            };
+            /** Term Meanings */
+            term_meanings?: {
+                [key: string]: string;
+            };
+            /** Time Ranges */
+            time_ranges?: {
+                [key: string]: string;
+            };
+        };
+        /** SearchMemoryConfirmation */
+        SearchMemoryConfirmation: {
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "term" | "time_range" | "institution";
+            /** Value */
+            value: string;
+        };
+        /** SearchPreparation */
+        SearchPreparation: {
+            /** Clarification */
+            clarification?: string | null;
+            institution?: components["schemas"]["InstitutionCandidate"] | null;
+            /**
+             * Institution Needed
+             * @default false
+             */
+            institution_needed: boolean;
+            /** Lookup Error */
+            lookup_error?: string | null;
+            memory: components["schemas"]["SearchMemory"];
+        };
+        /** SearchPreparationRequest */
+        SearchPreparationRequest: {
+            /**
+             * Model Choice
+             * @default configured
+             * @enum {string}
+             */
+            model_choice: "configured" | "deepseek-flash" | "gpt-6.2-sol";
+            /** Question */
+            question: string;
         };
         /** SearchResponse */
         SearchResponse: {
@@ -692,7 +995,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "official" | "wechat" | "qq" | "xiaohongshu" | "zhihu";
+            platform: "official" | "wechat" | "xiaohongshu" | "zhihu";
             /**
              * Publisher
              * @default
@@ -703,6 +1006,11 @@ export interface components {
              * @enum {string}
              */
             read_status: "readable" | "verification_required" | "unavailable" | "excerpt_only";
+            /**
+             * Read Text
+             * @default
+             */
+            read_text: string;
             /** Retrieval Method */
             retrieval_method?: ("browser" | "official_reader") | null;
             /** Title */
@@ -734,13 +1042,30 @@ export interface components {
             /** Cached */
             cached: components["schemas"]["CachedSource"][];
             /** Covered */
-            covered: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            covered: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
             /** Estimates */
             estimates: {
                 [key: string]: number;
             };
             /** Online */
-            online: ("official" | "wechat" | "qq" | "xiaohongshu" | "zhihu")[];
+            online: ("official" | "wechat" | "xiaohongshu" | "zhihu")[];
+        };
+        /** TopicRecoveryQuery */
+        TopicRecoveryQuery: {
+            /** Candidate Indices */
+            candidate_indices?: number[] | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Exclude Saved */
+            exclude_saved?: boolean | null;
+            /** Official Notices Only */
+            official_notices_only?: boolean | null;
+            /** Query */
+            query: string;
+            /** Recovery Task Id */
+            recovery_task_id: string;
+            /** Sources */
+            sources?: ("official" | "wechat" | "xiaohongshu" | "zhihu")[] | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -879,6 +1204,71 @@ export interface operations {
             };
         };
     };
+    prepare_web_api_information_search_experience_prepare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchPreparationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchPreparation"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    progress_web_api_information_search_experience_progress__session_id___round_index__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                round_index: number;
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     recommendations_web_api_information_search_experience_recommendations_post: {
         parameters: {
             query?: never;
@@ -899,6 +1289,156 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExperienceRecommendations"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recover_web_api_information_search_experience_recover_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoveryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceRound"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_web_api_information_search_experience_round_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoundRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceRound"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_information_search_experience_search_memory_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchMemory"];
+                };
+            };
+        };
+    };
+    confirm_web_api_information_search_experience_search_memory_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchMemoryConfirmation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchMemory"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_information_search_experience_sessions__session_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperienceSession"];
                 };
             };
             /** @description Validation Error */
@@ -1027,6 +1567,28 @@ export interface operations {
             };
         };
     };
+    platform_capabilities_web_api_information_search_platform_capabilities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
     search_web_api_information_search_search_post: {
         parameters: {
             query?: never;
@@ -1109,6 +1671,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TopicPlan"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    topic_recover_web_api_information_search_topic_recover_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TopicRecoveryQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
                 };
             };
             /** @description Validation Error */

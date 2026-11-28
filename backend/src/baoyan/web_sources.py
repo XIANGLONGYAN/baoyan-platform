@@ -60,7 +60,8 @@ class NativeWeb:
             raise WebError('SEARCH_QUERY_INVALID')
         data = await self.post('search', {'query': query, 'count': 6, 'need_content': False})
         if not isinstance(data.get('results'), list): raise WebError('WEB_INVALID_RESPONSE')
-        return [{'url': row['url'], 'title': str(row.get('title') or '')[:500]}
+        return [{'url': row['url'], 'title': str(row.get('title') or '')[:500],
+                 **({'snippet': row['snippet'][:260]} if isinstance(row.get('snippet'), str) and row['snippet'] else {})}
                 for row in data['results'] if isinstance(row, dict) and official_url(row.get('url'), self.domains)]
 
     async def read(self, url):

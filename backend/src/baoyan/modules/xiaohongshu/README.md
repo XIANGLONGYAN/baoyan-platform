@@ -221,6 +221,8 @@ uv run --project backend --extra api --extra model --frozen --env-file .env pyth
 }
 ```
 
+上面的 `source_url` 是不含访问参数的合成示例。真实搜索或读取在上游返回笔记级 `xsecToken` 时，原文链接为 `https://www.xiaohongshu.com/explore/<笔记ID>?xsec_token=<token>&xsec_source=pc_search`。没有这对参数时，小红书网页通常不能直接打开笔记。
+
 ## 来源、Skill 与答案
 
 [SKILL.md](skills/xhs-research/SKILL.md)指导关键词拆解、相关性判断、经验与政策区分、年份缺失处理和来源引用。应用从固定包内路径读取它，通过 `skill_instructions` 真正注入模型请求；每个使用模型的任务记录 `result.skill.name` 和 SHA256。该哈希对应本次加载的 Skill 字节，不是模型或结果的质量评分。纯采集任务不运行 Skill，`skill=null`。
@@ -357,6 +359,15 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 团队共享采集器继续由账号本人通过私有运维流程扫码。锁定的 [v2.7.3 采集器](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/service.go) 会直接保存扫码后取得的 Cookie，无法通过现有接口撤回扫码会话。公开工作台不打开演示二维码。平台要求安全验证时，由账号本人完成平台验证，再回到任务页确认恢复。
 
 ### 工作台个人采集会话
+
+工作台连接窗口在搜索前通过以下接口使用当前账号的个人采集器，账号从工作台登录态取得。取码和确认都无需创建任务。
+
+| 接口 | 用途与返回 |
+| --- | --- |
+| `POST /web-api/xhs/connection/status` | 实时检查，也用于扫码后确认。返回 `status`，取值 `logged_in`、`not_logged_in` 或 `unknown`。同账号已有检查时返回 429 和 `Retry-After`，上游检查失败返回 503。 |
+| `POST /web-api/xhs/connection/qr` | 初次获取或重开时取当前码，主动换码时带 `?replace_qr=<当前 qr_id>`。返回 `qr_id`、base64 PNG `image` 与 Unix 秒 `expires_at`。空图时再次调用状态接口。失败时收起旧图并允许重试。 |
+
+两个请求都沿用工作台 POST 身份和来源校验。工作台未启用个人采集器时返回 503 和 `PERSONAL_SESSIONS_UNAVAILABLE`。任务恢复窗口和连接窗口共享同一账号的码与探测限额。
 
 Linux 部署的 Web 与 worker 使用同一私有 Unix socket。采集器供应进程按工作台认证账号或持久任务的 owner 分配回环实例，每个实例使用独立随机令牌。Cookie 保存在 `/var/lib/yanluai-xhs-sessions/<owner 的 SHA-256>/cookies.json`。该目录只允许服务账号访问。账号首次采集时才启动实例。关闭进程或发布后，下一次按需启动会读取原 Cookie。
 

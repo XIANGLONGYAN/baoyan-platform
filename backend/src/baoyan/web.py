@@ -426,16 +426,17 @@ def create_web_app(
         library, store, notices, owner, materials, message_path,
         xhs_link_reader=queued_xhs_link if settings.collection_enabled else None,
     ))
-    from baoyan.modules.message_sources.qq import callback as qq_callback
-    app.add_route("/qq/events", qq_callback, methods=["POST"])
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
 
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)
 
+    async def recoverable_xhs(identity, query):
+        return await search_queued_xhs(store, enqueue, identity, query, retain_login_recovery=True)
+
     app.include_router(create_information_search_router(
-        message_path, discoveries, owner, xhs_search=queued_xhs,
+        message_path, discoveries, owner, xhs_search=queued_xhs, recoverable_xhs_search=recoverable_xhs,
         collection_enabled=settings.collection_enabled,
         follow_path=follow_path, source_stores=(store, notices, library),
     ))
