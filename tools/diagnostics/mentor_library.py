@@ -4,8 +4,11 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import stat
 import subprocess
+import tarfile
+import zipfile
 
 
 def emit(**values):
@@ -19,6 +22,53 @@ def describe(path):
                 "uid": info.st_uid, "gid": info.st_gid, "symlink": path.is_symlink()}
     except OSError as error:
         return {"path": str(path), "exists": False, "error_type": type(error).__name__}
+
+
+def inspect_handoff():
+    """Inspect only file metadata and approved manifest fields, never data bodies."""
+    handoff = Path('/var/lib/yanluai/private-handoff/mentor-v8')
+    emit(handoff=describe(handoff))
+    if not handoff.is_dir() or handoff.is_symlink():
+        return
+    entries = 0
+    for current, dirs, files in os.walk(handoff, followlinks=False):
+        depth = len(Path(current).relative_to(handoff).parts)
+        dirs[:] = sorted(dirs) if depth < 4 else []
+        for name in sorted(files):
+            path = Path(current) / name
+            if path.is_symlink():
+                continue
+            entries += 1
+            emit(handoff_file=str(path.relative_to(handoff)), bytes=path.stat().st_size)
+            if ('manifest' in name.lower() or name == 'current.json') and path.suffix == '.json' and path.stat().st_size < 2_000_000:
+                try:
+                    body = json.loads(path.read_text(encoding='utf-8-sig'))
+                    if isinstance(body, dict):
+                        safe = {k: v for k, v in body.items() if k in ('ready', 'schema_version') and isinstance(v, (int, bool))}
+                        for key in ('dataset_version', 'database_sha256'):
+                            value = body.get(key)
+                            if isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_-]{1,80}', value):
+                                safe[key] = value
+                        safe['counts'] = {k: v for k, v in body.get('counts', {}).items() if isinstance(v, int)} if isinstance(body.get('counts'), dict) else {}
+                        emit(manifest_file=str(path.relative_to(handoff)), manifest_keys=sorted(body), safe_metadata=safe)
+                except (ValueError, OSError):
+                    emit(manifest_file=str(path.relative_to(handoff)), readable_json=False)
+            if depth == 0 and (name.endswith(('.tar.gz', '.tgz', '.tar', '.zip'))):
+                if name.endswith('.zip'):
+                    with zipfile.ZipFile(path) as archive:
+                        names = archive.namelist()
+                else:
+                    with tarfile.open(path, 'r:*') as archive:
+                        names = []
+                        for index, member in enumerate(archive):
+                            names.append(member.name)
+                            if index >= 1999:
+                                break
+                emit(archive_file=name, member_paths=names[:60], listing_limited=len(names) > 60)
+            if entries >= 100:
+                emit(handoff_listing_limited=True)
+                return
+    emit(handoff_file_count=entries)
 
 
 def main():
@@ -97,6 +147,7 @@ print(json.dumps(result))
             break
     emit(managed_storage_matches=matches[:30], directories_visited=visited,
          inventory_limited=visited >= 1500 or len(matches) >= 30, record_bodies_logged=False)
+    inspect_handoff()
 
 
 if __name__ == '__main__':
