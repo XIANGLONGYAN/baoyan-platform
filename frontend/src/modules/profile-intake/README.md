@@ -38,4 +38,12 @@
 
 原始测量：`var/questionnaire-proof/measure-before.json` 与 `measure-after.json`。截图包括 start、partial、partial-status、current-resume、complete-status、clear-confirm、top-save，以及第 1/7/10/18 题。
 
-验证结果与剩余环境问题见本轮中文交接报告。questionnaire_browser.py 的识别调用使用服务器桩，不调用真实模型；未推送、未建 PR、未部署。
+## 验证结果（2026-11-28，本机）
+
+- `api:generate`、`api:check`、`typecheck`、`test:home`（23 项）、`build` 通过。生成类型无差异。
+- `questionnaire_browser.py` 在 1440/390 宽度通过；另外逐题测量 1440×900、1366×768，并逐个选择普通题首层选项检查 1440×900 无滚动。涵盖半填成绩/排名、未确定年份、直接保存、响应丢失重试、旧 page=18 草稿、当前简历/上传/文字提取、按勾选填入、回访/重填/清空与离开。年份复现用遗留草稿值注入，未给题目新增字段。
+- `profile_browser.py` 两种宽度通过，原长资料、三方合并、文件去重与个人画像 CRUD 验证保留。
+- `session_switch_browser.py` 未改。完整运行通过桌面前四项，随后在既有材料 PPT 的“保存”按钮等待处失败；未改动材料模块或削弱断言。单独运行原有资料/问卷部分，两种宽度共 8 项通过，包括身份核验挂起/失败和上传途中切换账号后的零写入。定向结果见 `var/session-switch-proof/questionnaire-targeted.json`。
+- 后端定向 23 项通过；新增三组半填测试在增加“有效年份保留”断言后再跑通过。完整后端为 **985 passed / 6 failed**，6 项均为 brief 预先注明的 `test_information_search_browser.py` 本机环境失败。
+
+questionnaire_browser.py 的识别调用使用服务器桩，不调用真实模型；未推送、未建 PR、未部署。现有 CI 截图上传规则不变。
