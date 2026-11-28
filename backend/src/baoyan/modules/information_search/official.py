@@ -1,3 +1,4 @@
+from contextvars import ContextVar
 """Read a bounded set of candidate university pages for cross-source search."""
 import asyncio
 import re
@@ -10,6 +11,8 @@ from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebEr
 
 DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
+# Workflow owns a wall-clock budget; legacy endpoints retain their page default.
+WORKFLOW_READ_ALL = ContextVar("workflow_read_all_official", default=False)
 # The source router allows 48s. Leave time for cancellation, filtering and serialization.
 NOTICE_TOTAL_SECONDS = 40
 NOTICE_PAGE_SECONDS = 18
@@ -90,7 +93,7 @@ async def read_notice_candidates(urls, topic, deadline):
     attempted = set()
     pages = []
     sections = {}
-    while pending and len(attempted) < MAX_PAGES:
+    while pending and (WORKFLOW_READ_ALL.get() or len(attempted) < MAX_PAGES):
         url = pending.pop(0)
         if url in attempted:
             continue
@@ -333,7 +336,8 @@ async def search_official(owner, query, *, notices_only=False):
             if PROFILE_TITLE.search(title):
                 continue
         candidates.setdefault(url, score)
-    selected = sorted(candidates, key=candidates.get, reverse=True)[:MAX_PAGES]
+    selected = sorted(candidates, key=candidates.get, reverse=True)
+    if not WORKFLOW_READ_ALL.get(): selected = selected[:MAX_PAGES]
     if explicit_urls and not selected:
         raise WebError('OFFICIAL_URL_REQUIRED')
     if notices_only:

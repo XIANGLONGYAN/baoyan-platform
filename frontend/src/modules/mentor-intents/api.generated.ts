@@ -155,6 +155,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/mentor-intents/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reorder */
+        post: operations["reorder_web_api_mentor_intents_reorder_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -243,8 +260,12 @@ export interface components {
         Create: {
             /** Candidate Index */
             candidate_index?: number | null;
+            /** Dataset Version */
+            dataset_version?: string | null;
             /** Discovery Id */
             discovery_id?: string | null;
+            /** Library Id */
+            library_id?: string | null;
             manual?: components["schemas"]["ManualTarget"] | null;
             preferences?: components["schemas"]["Preferences"];
             /**
@@ -305,6 +326,8 @@ export interface components {
             candidate_index?: number | null;
             /** Created At */
             created_at: string;
+            /** Dataset Version */
+            dataset_version?: string | null;
             /** Discovery Id */
             discovery_id?: string | null;
             /**
@@ -317,11 +340,13 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Library Id */
+            library_id?: string | null;
             /**
              * Origin
              * @enum {string}
              */
-            origin: "discovery" | "manual";
+            origin: "discovery" | "manual" | "library";
             preferences: components["schemas"]["Preferences"];
             /** Profile Facts */
             profile_facts?: components["schemas"]["Evidence"][];
@@ -454,6 +479,68 @@ export interface components {
             /** Unknowns */
             unknowns: string[];
         };
+        /** PersonalInfo */
+        PersonalInfo: {
+            /**
+             * Contact Status
+             * @default
+             */
+            contact_status: string;
+            /** Custom Fields */
+            custom_fields?: {
+                [key: string]: string;
+            };
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /**
+             * Homepage
+             * @default
+             */
+            homepage: string;
+            /**
+             * Mentor Role
+             * @default
+             * @enum {string}
+             */
+            mentor_role: "" | "大导" | "小导";
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Phone
+             * @default
+             */
+            phone: string;
+            /** Related Junior Names */
+            related_junior_names?: string[];
+            /** Related Senior Names */
+            related_senior_names?: string[];
+            /**
+             * Research
+             * @default
+             */
+            research: string;
+            /**
+             * School
+             * @default
+             */
+            school: string;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
         /** Preferences */
         Preferences: {
             /**
@@ -466,6 +553,7 @@ export interface components {
              * @default
              */
             note: string;
+            personal_info?: components["schemas"]["PersonalInfo"];
             /**
              * Position
              * @default 0
@@ -505,6 +593,20 @@ export interface components {
             materials: components["schemas"]["Link"][];
             /** Preparations */
             preparations: components["schemas"]["Link"][];
+        };
+        /** Reorder */
+        Reorder: {
+            /** Ids */
+            ids: string[];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Revisions */
+            revisions: {
+                [key: string]: number;
+            };
         };
         /** Source */
         Source: {
@@ -547,12 +649,11 @@ export interface components {
         /** Start */
         Start: {
             /** Candidate Index */
-            candidate_index: number;
-            /**
-             * Discovery Id
-             * Format: uuid
-             */
-            discovery_id: string;
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Intent Id */
+            intent_id?: string | null;
             /**
              * Max Pages
              * @default 4
@@ -566,7 +667,7 @@ export interface components {
             /** Paper Urls */
             paper_urls?: string[];
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /**
              * Request Id
              * Format: uuid
@@ -931,6 +1032,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reorder_web_api_mentor_intents_reorder_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reorder"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intent"][];
                 };
             };
             /** @description Validation Error */

@@ -422,3 +422,30 @@ var idx = "1";</script></head><h1 id="activity-name">Title</h1><div id="js_conte
     monkeypatch.setattr(wechat, 'download', fetch)
     read = wechat.read_article(requested, include_publisher=True)
     assert read['article_key'] == (biz, '77', '1') and read['title'] == 'Title'
+
+def test_native_snippet_stays_unverified_after_blocked_wechat_read(monkeypatch):
+    from baoyan.web_sources import NativeSettings, NativeWeb
+
+    allowed = 'https://mp.weixin.qq.com/s/readfixture'
+    malformed = 'https://mp.weixin.qq.com/s/malformed'
+
+    async def post(self, endpoint, payload):
+        assert endpoint == 'search'
+        return {'results': [
+            {'title': '平台索引标题', 'url': allowed, 'snippet': '招生信息' * 80},
+            {'title': '错误摘要格式', 'url': malformed, 'snippet': {'text': '未核实'}},
+            {'title': '其他域名', 'url': 'https://example.org/s/other', 'snippet': '忽略'},
+        ]}
+
+    async def blocked(hit):
+        hit.read_status = 'verification_required'
+        return '', ''
+
+    monkeypatch.setattr(NativeWeb, 'post', post)
+    monkeypatch.setattr(NativeSettings, 'from_env', lambda: NativeSettings('fixture', 'fixture'))
+    monkeypatch.setattr(wechat_search, 'read_hit', blocked)
+    hits = asyncio.run(wechat_search.search_wechat('招生')).items
+    assert [(hit.url, hit.read_status, hit.excerpt) for hit in hits] == [
+        (allowed, 'verification_required', ('招生信息' * 80)[:260]),
+        (malformed, 'verification_required', None),
+    ]
