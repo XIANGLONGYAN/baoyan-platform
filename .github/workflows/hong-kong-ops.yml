@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [diagnostics, restart-services, repair-runtime-permissions, diagnose-deepseek]
+        options: [diagnostics, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library]
 
 permissions:
   contents: read
@@ -77,8 +77,18 @@ jobs:
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/deepseek_smoke.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/deepseek_smoke.py
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/deepseek_smoke.py /srv/yanluai/incoming/deepseek_smoke.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/deepseek_smoke.py'
+      - name: Inspect mentor library paths and service-user readability without logging records
+        if: inputs.operation == 'diagnose-mentor-library'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/mentor_library.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/mentor_library.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/mentor_library.py /srv/yanluai/incoming/mentor_library.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/mentor_library.py'
       - name: Read service status and startup errors
-        if: inputs.operation != 'diagnose-deepseek'
+        if: inputs.operation != 'diagnose-deepseek' && inputs.operation != 'diagnose-mentor-library'
         run: |
           test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'id -un; findmnt -T /srv/yanluai; findmnt -T /var/lib/yanluai; readlink -f /srv/yanluai/current; systemctl show yanluai-web yanluai-worker yanluai-mentor caddy --property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus; journalctl -u yanluai-web -u yanluai-worker -u yanluai-mentor --since "2026-11-24 09:45:00 UTC" --no-pager -n 100 | grep -E "Traceback|Error|error|failed|Failed|File |ModuleNotFound|Permission|Start request|status=|Exception|No such|Cannot|cannot|unable" | sed -E "s/((key|token|secret|password)[=:])[[:graph:]]+/\1[redacted]/Ig"'
