@@ -51,6 +51,27 @@ def test_canonical_link_searches_for_exact_id(upstream):
     assert calls[1][1]["feed_id"] == NOTE
 
 
+def test_bookmarked_note_uses_the_authenticated_personal_session(monkeypatch):
+    from contextlib import asynccontextmanager
+
+    owners = []
+    class PersonalClient:
+        async def read_shared_note(self, note_id, token):
+            assert note_id == NOTE and token == "shared-token"
+            return {"note_id": NOTE, "title": "personal note", "text": "owner body", "text_truncated": False}
+
+    @asynccontextmanager
+    async def lease(owner):
+        owners.append(owner)
+        yield PersonalClient()
+
+    monkeypatch.setenv("XHS_SESSION_SOCKET", "/synthetic/sessions.sock")
+    monkeypatch.setattr(reader, "owner_client", lease)
+    monkeypatch.setattr(reader, "isolated_demo_owner", lambda: "different-legacy-owner")
+    assert asyncio.run(reader.read_xhs_link(URL + "?xsec_token=shared-token", owner="alice")) == ("personal note", "owner body")
+    assert owners == ["alice"]
+
+
 def test_no_match_never_reads_similar_note(upstream):
     calls, responses = upstream
     responses["search_feeds"]["feeds"].pop()
@@ -320,3 +341,36 @@ def test_recovery_hint_uses_only_same_owner_exact_note_and_original_collection_k
     assert owned_note_search_hint(store, "alice", NOTE) == "保研 夏令营 面试经验"
     assert owned_note_search_hint(store, "bob", NOTE) == "other account"
     assert owned_note_search_hint(store, "carol", NOTE) == ""
+
+@pytest.mark.parametrize('failure', ['NOTE_SHARE_EXPIRED', 'VERIFICATION_REQUIRED', 'NOTE_NOT_FOUND'])
+def test_expired_recovery_uses_personal_owner_lease(monkeypatch, failure):
+    from contextlib import asynccontextmanager
+    events = []
+    class Personal:
+        async def read_shared_note(self, note, token):
+            events.append(('initial', note))
+            raise ConnectorError(failure, 'controlled')
+        async def check_login(self):
+            events.append(('login',))
+            return {'status':'logged_in'}
+        async def search(self, args):
+            events.append(('search', args.keyword))
+            return {'notes':[{'note_id':NOTE,'title':'same note','note_ref':'new-ref'}]}
+        def is_fresh_note_reference(self, ref, note, old):
+            return ref == 'new-ref' and note == NOTE and old == 'old'
+        async def read_note(self, args):
+            events.append(('read', args.note_ref))
+            return {'note_id':NOTE,'title':'verified title','text':'verified body','text_truncated':False}
+    @asynccontextmanager
+    async def lease(owner):
+        assert owner == 'alice'
+        yield Personal()
+    monkeypatch.setenv('XHS_SESSION_SOCKET','/synthetic/personal.sock')
+    monkeypatch.setattr(reader,'owner_client',lease)
+    result=asyncio.run(reader.read_xhs_link(URL+'?xsec_token=old',owner='alice',recovery_hint=lambda note:'own prior query'))
+    if failure == 'NOTE_SHARE_EXPIRED':
+        assert result == ('verified title','verified body')
+        assert events == [('initial',NOTE),('login',),('search','own prior query'),('read','new-ref')]
+    else:
+        assert result is None
+        assert events == [('initial',NOTE)]

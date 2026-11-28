@@ -41,10 +41,23 @@ MAX_ACTIVE_PER_OWNER = 2
 MAX_ACTIVE_TOTAL = 20
 EVIDENCE_RETENTION = timedelta(minutes=15)
 EVIDENCE_QUEUE_LIFETIME = timedelta(minutes=3)
+LOGIN_ISSUES = frozenset({"LOGIN_REQUIRED", "VERIFICATION_REQUIRED"})
+
+
+def login_issue(task):
+    if task.error:
+        return task.error.code if task.error.code in LOGIN_ISSUES else None
+    if task.status == "partial":
+        return next((w.code for w in reversed(task.result.warnings) if w.code in LOGIN_ISSUES), None)
+    return None
 
 
 class TaskCapacityExceeded(ValueError):
     """A browser user's or the shared worker's bounded queue is full."""
+
+
+def _has_acquired_result(result: ResearchResult) -> bool:
+    return bool(result.sources or result.answer)
 
 
 def _now() -> str:
@@ -99,6 +112,13 @@ class TaskStore:
                     UNIQUE (owner_id, idempotency_key)
                 );
                 CREATE TABLE IF NOT EXISTS research_evidence_tasks (task_id TEXT PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS login_probes (
+                    owner TEXT PRIMARY KEY, lease TEXT NOT NULL, expires INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS research_login_retries (
+                    task_id TEXT PRIMARY KEY, previous_status TEXT NOT NULL, previous_error TEXT NOT NULL,
+                    previous_started_at TEXT, previous_finished_at TEXT
+                );
                 CREATE TABLE IF NOT EXISTS research_evidence_links (
                     task_id TEXT PRIMARY KEY, link_url TEXT NOT NULL
                 );
@@ -185,6 +205,19 @@ class TaskStore:
             conn.execute("SELECT * FROM research_tasks WHERE id = ?", (task_id,)).fetchone()
         )
 
+    @staticmethod
+    def _check_capacity(conn, owner_id, max_active_per_owner, max_active_total):
+        active = "status IN ('queued', 'running')"
+        if max_active_per_owner is not None:
+            count = conn.execute(f"SELECT COUNT(*) FROM research_tasks WHERE {active} AND owner_id = ?",
+                                 (owner_id,)).fetchone()[0]
+            if count >= max_active_per_owner:
+                raise TaskCapacityExceeded()
+        if max_active_total is not None:
+            count = conn.execute(f"SELECT COUNT(*) FROM research_tasks WHERE {active}").fetchone()[0]
+            if count >= max_active_total:
+                raise TaskCapacityExceeded()
+
     def create(
         self,
         request: ResearchRequest,
@@ -218,16 +251,7 @@ class TaskStore:
                     assert record is not None
                     return record, False
             # Check and insert under the same write transaction, including across API processes.
-            active = "status IN ('queued', 'running')"
-            if max_active_per_owner is not None:
-                count = conn.execute(f"SELECT COUNT(*) FROM research_tasks WHERE {active} AND owner_id = ?",
-                                     (owner_id,)).fetchone()[0]
-                if count >= max_active_per_owner:
-                    raise TaskCapacityExceeded()
-            if max_active_total is not None:
-                count = conn.execute(f"SELECT COUNT(*) FROM research_tasks WHERE {active}").fetchone()[0]
-                if count >= max_active_total:
-                    raise TaskCapacityExceeded()
+            self._check_capacity(conn, owner_id, max_active_per_owner, max_active_total)
             task_id, now = uuid4().hex, _now()
             conn.execute(
                 """INSERT INTO research_tasks (
@@ -331,12 +355,17 @@ class TaskStore:
         self, task_id: str, stage: str, result: ResearchResult
     ) -> TaskRecord | None:
         with self._connection(write=True) as conn:
+            task = self._get(conn, task_id)
+            if task is None or task.status != "running":
+                return None
+            keep_result = _has_acquired_result(task.result) and not _has_acquired_result(result)
             cursor = conn.execute(
                 """UPDATE research_tasks
                    SET stage = CASE WHEN cancel_requested = 1 THEN 'cancelling' ELSE ? END,
-                       result_json = ?, updated_at = ?
+                       result_json = CASE WHEN ? THEN result_json ELSE ? END,
+                       updated_at = ?
                    WHERE id = ? AND status = 'running'""",
-                (stage, result.model_dump_json(), _now(), task_id),
+                (stage, int(keep_result), result.model_dump_json(), _now(), task_id),
             )
             return self._get(conn, task_id) if cursor.rowcount == 1 else None
 
@@ -356,14 +385,17 @@ class TaskStore:
             if task.cancel_requested:
                 status, error = "cancelled", None
             now = _now()
+            keep_result = _has_acquired_result(task.result) and not _has_acquired_result(result)
             conn.execute(
                 """UPDATE research_tasks
-                   SET status = ?, stage = ?, result_json = ?, error_json = ?,
-                       updated_at = ?, finished_at = ?
+                   SET status = ?, stage = ?,
+                       result_json = CASE WHEN ? THEN result_json ELSE ? END,
+                       error_json = ?, updated_at = ?, finished_at = ?
                    WHERE id = ?""",
                 (
                     status,
                     status,
+                    int(keep_result),
                     result.model_dump_json(),
                     error.model_dump_json() if error else None,
                     now,
@@ -373,24 +405,105 @@ class TaskStore:
             )
             return self._get(conn, task_id)
 
+    def begin_probe(self, owner):
+        with self._connection(write=True) as db:
+            db.execute("DELETE FROM login_probes WHERE expires <= unixepoch()")
+            if db.execute("SELECT count(*) FROM login_probes").fetchone()[0] >= 2:
+                return None
+            lease = uuid4().hex
+            inserted = db.execute("INSERT OR IGNORE INTO login_probes VALUES (?, ?, unixepoch()+60)",
+                                  (owner, lease)).rowcount
+            return lease if inserted else None
+
+    def end_probe(self, lease):
+        with self._connection(write=True) as db:
+            db.execute("DELETE FROM login_probes WHERE lease=?", (lease,))
+
+    @staticmethod
+    def _waiting_for_login(task, retry_used):
+        return (
+            task.status in {"failed", "partial"}
+            and not task.cancel_requested
+            and login_issue(task) is not None
+            and not retry_used
+        )
+
+    def login_retry_state(self, task_id: str, owner_id: str) -> tuple[TaskRecord | None, bool, bool]:
+        with self._connection() as conn:
+            row = conn.execute(
+                """SELECT t.*, EXISTS(SELECT 1 FROM research_login_retries r WHERE r.task_id=t.id) AS retry_used
+                   FROM research_tasks t WHERE t.id=? AND t.owner_id=?
+                   AND t.id NOT IN (SELECT task_id FROM research_evidence_tasks)""",
+                (task_id, owner_id),
+            ).fetchone()
+            task = self._record(row)
+            used = bool(row and row["retry_used"])
+            return task, bool(task and self._waiting_for_login(task, used)), used
+
+    def is_login_retry(self, task_id):
+        with self._connection() as conn:
+            return conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone() is not None
+
+    def retry_after_login(
+        self, task_id: str, owner_id: str, *, max_active_per_owner=None, max_active_total=None
+    ) -> tuple[TaskRecord | None, bool]:
+        with self._connection(write=True) as conn:
+            task = self._public_task(conn, task_id, owner_id)
+            used = conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone()
+            if task is None or not self._waiting_for_login(task, used):
+                return task, False
+            self._check_capacity(conn, owner_id, max_active_per_owner, max_active_total)
+            conn.execute(
+                "INSERT INTO research_login_retries VALUES (?,?,?,?,?)",
+                (task_id, task.status, task.error.model_dump_json() if task.error else "null", task.started_at, task.finished_at),
+            )
+            conn.execute(
+                """UPDATE research_tasks SET status='queued', stage='queued', error_json=NULL,
+                   updated_at=?, started_at=NULL, finished_at=NULL WHERE id=?""", (_now(), task_id),
+            )
+            return self._get(conn, task_id), True
+
+    def rollback_login_retry(self, task_id: str) -> None:
+        with self._connection(write=True) as conn:
+            retry = conn.execute(
+                "SELECT * FROM research_login_retries WHERE task_id=?", (task_id,),
+            ).fetchone()
+            if retry is None:
+                return
+            changed = conn.execute(
+                """UPDATE research_tasks SET status=?, stage=?, error_json=?, started_at=?, finished_at=?, updated_at=?
+                   WHERE id=? AND status='queued' AND cancel_requested=0""",
+                (retry["previous_status"], retry["previous_status"], None if retry["previous_error"] == "null" else retry["previous_error"],
+                 retry["previous_started_at"], retry["previous_finished_at"], _now(), task_id),
+            ).rowcount
+            if changed:
+                conn.execute("DELETE FROM research_login_retries WHERE task_id=?", (task_id,))
+
+    @classmethod
+    def _public_task(cls, conn, task_id, owner_id, *, include_evidence=False):
+        return cls._record(conn.execute(
+            """SELECT * FROM research_tasks WHERE id=? AND owner_id=?
+               AND (? OR id NOT IN (SELECT task_id FROM research_evidence_tasks))""",
+            (task_id, owner_id, include_evidence),
+        ).fetchone())
+
     def request_cancel(self, task_id: str, owner_id: str, *, include_evidence: bool = False) -> TaskRecord | None:
         with self._connection(write=True) as conn:
-            task = self._record(
-                conn.execute(
-                    """SELECT * FROM research_tasks WHERE id = ? AND owner_id = ?
-                       AND (? OR id NOT IN (SELECT task_id FROM research_evidence_tasks))""",
-                    (task_id, owner_id, include_evidence),
-                ).fetchone()
-            )
-            if task is None or task.status in TERMINAL_STATUSES or task.cancel_requested:
+            task = self._public_task(conn, task_id, owner_id, include_evidence=include_evidence)
+            if task is None or task.cancel_requested:
+                return task
+            used = conn.execute("SELECT 1 FROM research_login_retries WHERE task_id=?", (task_id,)).fetchone()
+            waiting_for_login = not include_evidence and self._waiting_for_login(task, used)
+            if task.status in TERMINAL_STATUSES and not waiting_for_login:
                 return task
             now = _now()
-            status = "cancelled" if task.status == "queued" else "running"
+            status = "cancelled" if task.status == "queued" or waiting_for_login else "running"
             stage = "cancelled" if status == "cancelled" else "cancelling"
             conn.execute(
                 """UPDATE research_tasks SET status = ?, stage = ?, cancel_requested = 1,
+                   error_json = CASE WHEN ? = 'cancelled' THEN NULL ELSE error_json END,
                    updated_at = ?, finished_at = ? WHERE id = ?""",
-                (status, stage, now, now if status == "cancelled" else None, task_id),
+                (status, stage, status, now, now if status == "cancelled" else None, task_id),
             )
             return self._get(conn, task_id)
 

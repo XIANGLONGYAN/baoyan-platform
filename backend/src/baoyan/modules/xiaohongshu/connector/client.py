@@ -73,7 +73,7 @@ class NoteAccess:
 
 class XiaohongshuClient:
     def __init__(self, url: str = "http://127.0.0.1:18060/mcp", *, token: str | None = None,
-                 timeout: float = 180):
+                 timeout: float = 180, corroborate_logout: bool = False):
         parsed = urlsplit(url)
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise ValueError("MCP URL must not contain credentials, query parameters or fragments")
@@ -84,6 +84,7 @@ class XiaohongshuClient:
         if not 1 <= timeout <= 600:
             raise ValueError("Timeout must be between 1 and 600 seconds")
         self.url, self._token, self.timeout = url, token, timeout
+        self.corroborate_logout = corroborate_logout
         self._stack: AsyncExitStack | None = None
         self._session: Any = None
         self._access: dict[str, NoteAccess] = {}
@@ -177,6 +178,10 @@ class XiaohongshuClient:
             args = TOOLS[name][0].model_validate(arguments)
             if name == "xhs_check_login":
                 data = await self.check_login()
+                # v2.7.3 infers logout from a missing navigation element. For an
+                # established session let the requested search confirm a login redirect.
+                if self.corroborate_logout and data["status"] == "not_logged_in":
+                    data = {"status": "unknown"}
             elif name == "xhs_search":
                 data = await self.search(args)
             else:
@@ -425,23 +430,33 @@ class XiaohongshuClient:
                  if k.lower() not in {"xsec_token", "access_token", "auth_token"}]
         return self._safe_text(urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), "")), 3000)
 
-    async def login_qr(self, output: Path) -> dict:
-        """Operator-only helper. Never included in model tool definitions."""
+    async def login_qr_image(self) -> bytes | None:
+        """Return the operator-only PNG, or None when the collector is logged in."""
         result = await self._request("get_login_qrcode", {})
         images = [block for block in result.content if block.type == "image" and block.mime_type == "image/png"]
         if not images:
             if "已处于登录状态" in self._texts(result):
-                return {"status": "logged_in"}
+                return None
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "未取得可用的登录二维码。")
+        if len(images[0].data) > 750_000:
+            raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "登录二维码图片过大。")
         try:
             binary = base64.b64decode(images[0].data, validate=True)
         except ValueError:
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "登录二维码格式无效。") from None
         if not binary.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "登录二维码不是PNG图片。")
+        return binary
+
+    async def login_qr(self, output: Path) -> dict:
+        """Operator-only helper. Never included in model tool definitions."""
+        binary = await self.login_qr_image()
+        if binary is None:
+            return {"status": "logged_in"}
         output.parent.mkdir(parents=True, exist_ok=True)
         descriptor = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o600)
         with os.fdopen(descriptor, "wb") as handle:
-            os.fchmod(handle.fileno(), 0o600)
+            if os.name != "nt":
+                os.fchmod(handle.fileno(), 0o600)
             handle.write(binary)
         return {"status": "awaiting_scan", "qr_path": str(output), "message": "请用小红书App扫描本机二维码；上游会话约4分钟后失效。"}

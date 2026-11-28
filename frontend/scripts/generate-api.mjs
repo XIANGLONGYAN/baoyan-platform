@@ -7,7 +7,18 @@ import openapiTS, { astToString } from 'openapi-typescript';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const python = process.env.BAOYAN_PYTHON || path.join(root, process.platform === 'win32' ? 'backend/.venv/Scripts/python.exe' : 'backend/.venv/bin/python');
-const sources = { 'daily-checkin': `
+const sources = { 'mentor-library': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.mentor_matching.library.api import create_router
+from baoyan.modules.mentor_matching.library.repository import Library
+from baoyan.modules.mentor_matching.library.recommendations import Recommendations
+from baoyan.modules.profile_intake.store import ProfileStore
+app = FastAPI()
+app.include_router(create_router(Library(Path('unused')), lambda: 'schema-only', lambda: None, ProfileStore(Path('unused-profile.sqlite3')), Recommendations(Path('unused-jobs.sqlite3')), lambda _: None))
+print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'daily-checkin': `
 import json
 from pathlib import Path
 from fastapi import FastAPI
@@ -93,17 +104,6 @@ from baoyan.modules.materials.store import MaterialStore
 from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
 app.include_router(create_router(MaterialStore(Path('unused')), ProfileStore(Path('unused.sqlite3')), lambda: 'schema-only'))
-print(json.dumps(app.openapi(), ensure_ascii=False))
-`, 'resume-review': `
-import json
-from pathlib import Path
-from fastapi import FastAPI
-from baoyan.modules.materials.revision.api import create_router
-from baoyan.modules.materials.revision.store import RevisionStore
-from baoyan.modules.materials.store import MaterialStore
-from baoyan.modules.profile_intake.store import ProfileStore
-app = FastAPI()
-app.include_router(create_router(RevisionStore(Path('unused.sqlite3')), MaterialStore(Path('unused')), ProfileStore(Path('unused-profile.sqlite3')), lambda: 'schema-only', lambda _: None))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'mentor-outreach': `
 import json

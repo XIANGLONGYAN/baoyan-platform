@@ -3,8 +3,10 @@
 import asyncio
 import re
 
-from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector import ConnectorError
+from baoyan.modules.xiaohongshu.sessions import owner_client
 from baoyan.modules.xiaohongshu.connector.client import isolated_demo_owner
+from baoyan.modules.xiaohongshu.sessions import personal_sessions
 from baoyan.web_sources import WebError
 
 MAX_CANDIDATES = 8
@@ -71,9 +73,9 @@ def _search_candidate(note, schools, topics, years):
     }
 
 
-async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuClient.from_env) -> list[dict]:
+async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[dict]:
     # The authenticated owner is resolved by the caller; do not send it upstream.
-    bound_owner = isolated_demo_owner()
+    bound_owner = None if personal_sessions() else isolated_demo_owner()
     if bound_owner is not None and (not bound_owner or owner != bound_owner):
         raise XhsSearchUnavailable('XHS_PERSONAL_SESSION_REQUIRED', [])
     query = ' '.join(query.split())
@@ -87,7 +89,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=XiaohongshuCli
     records: list[dict] = []
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
-            async with connector_factory() as connector:
+            async with (connector_factory() if connector_factory else owner_client(owner)) as connector:
                 login = _result_data(await connector.call_tool('xhs_check_login', {}), records)
                 if login.get('status') == 'not_logged_in':
                     raise XhsSearchUnavailable('LOGIN_REQUIRED', records)

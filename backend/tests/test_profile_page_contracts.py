@@ -71,7 +71,7 @@ def test_profile_page_save_keeps_questionnaire_answers(web):
     edited["background"]["major"] = "页面修改后的专业"
     page = client.post(BASE + "/confirm", json=submission(1, profile=edited, allow_incomplete=True), headers=HEADERS)
     assert page.status_code == 200, page.text
-    assert page.json()["questionnaire_state"] is None and page.json()["original_profile"] is None
+    assert page.json()["questionnaire_state"] is None and page.json()["original_profile"] == questionnaire["original_profile"]
     state = client.get(BASE + "/original/state", headers=HEADERS).json()
     assert state["profile_revision"] == 2 and state["latest"]["profile_revision"] == 2
     assert state["state"]["data"] == questionnaire["questionnaire_state"]["data"]
@@ -170,7 +170,7 @@ def test_stored_fingerprint_ignores_default_flag(tmp_path):
     store.init()
     payload = ProfileWrite.model_validate(submission())
     store.confirm("synthetic-owner", payload)
-    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete"})
+    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete", "contact"})
     with sqlite3.connect(store.path) as c:
         stored = c.execute("SELECT request_hash FROM profiles").fetchone()[0]
     assert stored == hashlib.sha256(canonical(legacy).encode()).hexdigest()
@@ -214,3 +214,46 @@ def test_mentor_matching_sees_whether_sections_are_missing(web, monkeypatch):
     assert full.status_code == 200, full.text
     assert client.post("/web-api/mentor-matching/start", headers=HEADERS, json={"profile_revision": 2}).status_code == 200
     assert sent[-1] == {"is_complete": True, "portrait_confirmed": True}
+
+
+def test_mentor_payload_carries_the_confirmed_profile_and_no_contact(web):
+    from test_profile_intake_original import confirmation, section_save, with_contact
+    client, *_ = web
+    request = with_contact(confirmation(), name="林同学", phone="13800000000", email="lin@example.com")
+    first = client.post(BASE + "/original/confirm", headers=HEADERS, json=request).json()
+    student = first["student_profile"]
+    student["background"]["major"] = "软件工程"
+    assert section_save(client, 1, student, {"name": "林同学", "phone": "13900000000", "email": "lin@example.com"}).status_code == 200
+    payload = for_mentor(client, 2)
+    assert payload["profile"]["student_profile"]["background"]["major"] == "软件工程"
+    assert mentor_intake(payload)["accepted"]
+    # A merged questionnaire save sends the merged profile.
+    second = with_contact(confirmation(2), name="林同学", phone="1", email="a@b.co")
+    second["profile"]["student_profile"]["career"]["routes"] = ["读博"]
+    merged = client.post(BASE + "/original/confirm", headers=HEADERS, json=second).json()
+    payload = for_mentor(client, merged["profile_revision"])
+    assert payload["profile"]["student_profile"]["background"]["major"] == "软件工程"
+    assert payload["profile"]["student_profile"]["career"]["routes"] == ["读博"]
+    assert mentor_intake(payload)["accepted"]
+    text = json.dumps(payload, ensure_ascii=False)
+    for leaked in ("13800000000", "13900000000", "lin@example.com", "a@b.co", "questionnaire_contact", '"contact"'):
+        assert leaked not in text, leaked
+
+
+def test_mentor_payload_for_a_profile_page_only_user_with_contact_is_valid(web):
+    client, *_ = web
+    assert save(client, sample()).status_code == 200
+    page = submission(1, profile=sample(), allow_incomplete=True, contact={"name": "林", "phone": "138", "email": "a@b.co"})
+    assert client.post(BASE + "/confirm", headers=HEADERS, json=page).status_code == 200
+    payload = for_mentor(client, 2)
+    assert payload["profile"]["student_profile"]["background"]["major"] == "计算机"
+    assert mentor_intake(payload)["accepted"]
+    assert "contact" not in payload["profile"] and "questionnaire_contact" not in payload["profile"]
+    def leaves(value):
+        if isinstance(value, dict):
+            return [leaf for item in value.values() for leaf in leaves(item)]
+        if isinstance(value, list):
+            return [leaf for item in value for leaf in leaves(item)]
+        return [value]
+    # Compare complete values: a random submission UUID or timestamp may contain "138".
+    assert "138" not in leaves(payload) and "a@b.co" not in leaves(payload)

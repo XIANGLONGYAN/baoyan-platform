@@ -213,7 +213,7 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
     active = peak = 0
     evidence_calls = []
 
-    async def ordinary(request, *, on_progress):
+    async def ordinary(request, *, on_progress, connector_factory):
         nonlocal active, peak
         active += 1
         peak = max(peak, active)
@@ -428,7 +428,8 @@ async def test_dedicated_collector_guard_covers_normal_and_evidence_worker_jobs(
     store = TaskStore(tmp_path / "tasks.sqlite3")
     reached = []
 
-    async def ordinary(request, *, on_progress):
+    async def ordinary(request, *, on_progress, connector_factory):
+        assert connector_factory is not None
         reached.append(("task", request.keywords[0]))
         return ExecutionOutcome(status="succeeded", result=ResearchResult())
 
