@@ -598,6 +598,11 @@ export interface components {
         Reorder: {
             /** Ids */
             ids: string[];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
             /** Revisions */
             revisions: {
                 [key: string]: number;

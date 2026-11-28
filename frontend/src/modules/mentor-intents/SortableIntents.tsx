@@ -12,8 +12,8 @@ export default function SortableIntents({ items, selected, params, ids, toggle }
   const drag = useRef<{ id: string; target: string; startY: number; moved: boolean } | null>(null);
   const [notice, setNotice] = useState('');
   useEffect(() => { setRows(items); }, [items]);
-  const save = useMutation({ mutationFn: (next: api.Intent[]) => api.reorder(next.map(i => i.id), Object.fromEntries(items.map(i => [i.id, i.revision]))),
-    retry: false, onSuccess: async result => {
+  const save = useMutation({ mutationFn: (request: {ids: string[]; revisions: Record<string, number>; request_id: string}) => api.reorder(request.ids, request.revisions, request.request_id),
+    retry: 1, onSuccess: async result => {
       setNotice('顺序已保存');
       for (const item of result) cache.setQueryData(['mentor-intent', item.id], item);
       await cache.invalidateQueries({ queryKey: ['mentor-intents'] });
@@ -24,7 +24,7 @@ export default function SortableIntents({ items, selected, params, ids, toggle }
     const from = next.findIndex(i => i.id === id), to = next.findIndex(i => i.id === destination);
     if (from < 0 || to < 0) return;
     next.splice(to, 0, next.splice(from, 1)[0]);
-    setRows(next); setNotice(''); save.mutate(next);
+    setRows(next); setNotice(''); save.mutate({ids: next.map(i => i.id), revisions: Object.fromEntries(items.map(i => [i.id, i.revision])), request_id: crypto.randomUUID()});
   }
   return <><p className="intent-muted">拖动左侧手柄调整顺序；也可聚焦手柄后按上下方向键。</p>
     {save.isPending && <p role="status">正在保存顺序…</p>}{notice && <p role="status">{notice}</p>}
