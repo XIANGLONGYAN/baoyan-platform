@@ -1,0 +1,18 @@
+{
+  "real_scope": "server requests returned OFFICIAL_ACCESS_RESTRICTED; earlier 3410-char transient and 3525-char unconfirmed gate-disappearance experiments are not accepted positives",
+  "real_public_positive": false,
+  "build": "npm --prefix frontend run build passed",
+  "real_authenticated_resume_positive": false,
+  "head": "24db13a91b161cebbd6125bfb301b662b5f71e4e",
+  "command": "PYTHONIOENCODING=utf-8 uv run --project backend --extra api --extra model --frozen python -u extensions/local-reader/tests/test_browser.py",
+  "production_zip_regression": "exit 0; full fixture suite passed",
+  "browser": "Playwright channel=chromium; installed chromium-1255",
+  "validation_utc": "2026-11-28T07:42:45.1607986Z",
+  "sha256": {
+    "frontend/dist/assets/local-article-reader.zip": "963655d02408091f1999e4ff5a5c5a2f71352e091f0b98423262361ed731f371",
+    "extensions/local-reader/bridge.js": "0e1e4a2ad34a83491b40eedb848ebee59f32344e213eb01f120f3932eb3af177",
+    "extensions/local-reader/worker.js": "e1981c0e8c37767c6ab9d8abc35d53e0b4cde95b54bab2447e0deef1894df774",
+    "extensions/local-reader/tests/test_browser.py": "d3801d26f0affc91e443ee8f58cc52f1403feda05cab84dc2b2b5bb34a363d4f",
+    "extensions/local-reader/reader.js": "be74713bd209aaf6d895b22320c3ab8bd1ec3f3b9dee6208d00a46439d18a1e0"
+  }
+}
