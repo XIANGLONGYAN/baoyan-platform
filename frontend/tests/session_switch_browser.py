@@ -176,6 +176,8 @@ def verify_resume(context, origin, first, second, path):
     assert other.goto(origin + "/login").ok and other.evaluate(LOGIN, [first["email"], test_web.PASSWORD]) == 204
     page.bring_to_front()
     page.goto(origin + {"profile": "/profile", "files": "/files", "questionnaire": "/application-profile"}[path])
+    if path == "files":
+        page.get_by_role("link", name="简历", exact=True).click()
     chip = page.locator(".account-chip")
     expect(chip).to_have_attribute("aria-label", f"账号：{first['name']}")
     before = materials(second), materials(first)

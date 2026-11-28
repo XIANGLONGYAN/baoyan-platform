@@ -477,7 +477,7 @@ def portfolio_journey(browser, origin, width, client):
 
         # Folder view, upload and thumbnail; certificate extraction uses the server-side stub.
         page.goto(origin + '/files')
-        expect(page.get_by_role('region', name='获奖证书')).to_be_visible()
+        expect(page.get_by_role('link', name='获奖证书', exact=True)).to_be_visible()
         page.get_by_label('上传类别', exact=True).select_option('award_certificate')
         before_ids = {record['id'] for record in status(client)['latest']['resume_records']}
         before_calls = len(model_calls)
@@ -498,7 +498,7 @@ def portfolio_journey(browser, origin, width, client):
         expect(confirmation).to_be_hidden()
         expect(page.get_by_role('status')).to_contain_text('已保存到个人画像。')
         expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
-        page.goto(origin + '/files')
+        page.goto(origin + '/files?folder=award_certificate')
         latest = status(client)['latest']
         inserted = [record for record in latest['resume_records'] if record['id'] not in before_ids]
         assert len(inserted) == 1 and inserted[0]['name'] == '【示例】已核对奖项' and len(inserted[0]['file_ids']) == 1
@@ -510,17 +510,20 @@ def portfolio_journey(browser, origin, width, client):
         # Recover still-unconfirmed suggestions after reload; viewing them never calls the model.
         page.goto(origin + '/profile')
         expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
-        page.goto(origin + '/files')
+        page.goto(origin + '/files?folder=award_certificate')
         proof = page.get_by_role('article', name=recognized_file['filename'], exact=True)
         proof.get_by_role('button', name='查看识别记录').click()
         expect(page.get_by_role('status')).to_contain_text('识别出 1 条新记录')
         assert len(model_calls) == before_calls + 1
         proof.get_by_label('分类' + recognized_file['filename'], exact=True).select_option('other')
+        expect(proof).to_have_count(0)
+        page.goto(origin + '/files?folder=other')
         expect(proof.get_by_label('分类' + recognized_file['filename'], exact=True)).to_have_value('other')
         proof.get_by_role('button', name='删除', exact=True).click()
         expect(page.get_by_role('alert')).to_contain_text('已关联履历')
 
-        # Current resume replacement/deduplication remains available in the unified folder.
+        # Current resume replacement/deduplication remains available inside its folder.
+        page.goto(origin + '/files?folder=resume')
         page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
         expect(page.locator('.pb-resume')).to_contain_text('【示例】简历一.txt')
         with page.expect_file_chooser() as chooser:
@@ -533,6 +536,7 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_role('region', name='简历', exact=True).locator('.pb-file')).to_have_count(4)
         no_overflow(page); shot(page, 'folders', width)
         # Actual drop event through the same upload path, without recognition for non-certificates.
+        page.goto(origin + '/files?folder=other')
         page.get_by_label('上传类别', exact=True).select_option('other')
         transfer = page.evaluate_handle("() => { const transfer = new DataTransfer(); transfer.items.add(new File(['【示例】补充材料'], '【示例】拖拽材料.txt', {type:'text/plain'})); return transfer; }")
         page.get_by_label('拖拽上传文件', exact=True).dispatch_event('drop', {'dataTransfer': transfer})
@@ -634,7 +638,7 @@ def empty_and_reduced(browser, origin, width, client):
         page.get_by_role('button', name='← 履历').click()
         expect(page.locator('.pb-target')).to_contain_text('未填写目标')
         page.goto(origin + '/files')
-        expect(page.get_by_text('未上传', exact=True)).to_have_count(5)
+        expect(page.get_by_text('空', exact=True)).to_have_count(6)
         no_overflow(page); shot(page, 'empty-files-reduced-motion', width)
         return dict(empty_categories=10, reduced_motion_usable=True, first_save_consent=True)
 

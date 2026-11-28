@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { FileText, Upload } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -44,7 +44,8 @@ export async function downloadEvidence(file: FileRecord, owner: string) {
 }
 
 type Suggestion = { recognition: Recognition; index: number; record: ResumeRecord; checked: boolean };
-export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'files' }: {
+export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'files', folder = null, renderHeader }: {
+  folder?: FileRecord['category'] | null; renderHeader?: (controls: ReactNode) => ReactNode;
   mode?: 'files' | 'suggestions'; owner: string; files: FileRecord[]; revision: () => number; onConfirmed: (record: ProfileRecord) => void;
 }) {
   const cache = useQueryClient();
@@ -55,7 +56,8 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
   const input = useRef<HTMLInputElement>(null), resumeInput = useRef<HTMLInputElement>(null);
   const alive = useRef(true), busy = useRef(false), known = useRef(new Map<string, string>());
   const requests = useRef(new Map<string, string>());
-  const dialogRevision = useRef(0);
+  const dialogRevision = useRef(0), dragDepth = useRef(0);
+  useEffect(() => { setUploadCategory(folder ?? ''); }, [folder]);
   const savedSuggestions = useQuery({
     queryKey: ['materials', owner, 'recognitions', files.filter(file => file.media_type.startsWith('image/')).map(file => file.id)],
     enabled: mode === 'suggestions',
@@ -82,7 +84,7 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
   async function recognize(file: FileRecord): Promise<Recognition> {
     return request<Recognition>(`/materials/files/${file.id}/recognize`, { method: 'POST', body: JSON.stringify({ request_id: idFor(`recognize:${file.id}`) }), expectedUser: owner });
   }
-  async function upload(selected: FileList | File[], resume: boolean) {
+  async function upload(selected: FileList | File[], resume: boolean, category = uploadCategory) {
     const batch = Array.from(selected);
     if (!batch.length) return;
     await run(async () => {
@@ -93,8 +95,8 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
         else {
           const hash = await fileHash(file);
           if (!alive.current) return;
-          const body = new FormData(); body.append('file', file); if (uploadCategory) body.append('category', uploadCategory);
-          body.append('request_id', idFor(`upload:${hash}:${file.name}:${uploadCategory}`));
+          const body = new FormData(); body.append('file', file); if (category) body.append('category', category);
+          body.append('request_id', idFor(`upload:${hash}:${file.name}:${category}`));
           stored = await request<FileRecord>('/materials/files', { method: 'POST', body, expectedUser: owner });
         }
         if (!alive.current || !stored) return;
@@ -138,29 +140,45 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     {notice && <p role="status" className="pb-library-notice">{mode === 'files' && suggestions.length > 0 ? '识别出 ' + suggestions.length + ' 条新记录，' : notice}{mode === 'files' && suggestions.length > 0 && <Link className="text-link" to="/profile">去个人画像确认</Link>}</p>}
     {error && <p className="pb-error" role="alert">{error}</p>}
   </>;
-  return <section className="pb-library" aria-label="证明材料">
+  // Listen on the whole document, including the navigation and the whitespace below folders.
+  useEffect(() => {
+    if (mode !== 'files') return;
+    const isFile = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files');
+    const enter = (event: DragEvent) => { if (isFile(event)) { event.preventDefault(); dragDepth.current++; setDrag(true); } };
+    const over = (event: DragEvent) => { if (isFile(event)) { event.preventDefault(); if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy'; } };
+    const leave = (event: DragEvent) => { if (isFile(event) && --dragDepth.current <= 0) { dragDepth.current = 0; setDrag(false); } };
+    const drop = (event: DragEvent) => {
+      if (!isFile(event)) return;
+      event.preventDefault(); dragDepth.current = 0; setDrag(false);
+      if (event.dataTransfer && !busy.current) void upload(event.dataTransfer.files, false, folder ?? uploadCategory);
+    };
+    const clear = () => { dragDepth.current = 0; setDrag(false); };
+    document.addEventListener('dragenter', enter); document.addEventListener('dragover', over);
+    document.addEventListener('dragleave', leave); document.addEventListener('drop', drop); window.addEventListener('blur', clear);
+    return () => {
+      document.removeEventListener('dragenter', enter); document.removeEventListener('dragover', over);
+      document.removeEventListener('dragleave', leave); document.removeEventListener('drop', drop); window.removeEventListener('blur', clear);
+    };
+  });
+  const controls = <>
+    <select aria-label="上传类别" value={uploadCategory} disabled={pending} onChange={e => setUploadCategory(e.target.value as typeof uploadCategory)}><option value="">自动分类</option>{Object.entries(folders).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+    <button className="button button--primary" disabled={pending} onClick={() => input.current?.click()}><Upload size={16} aria-hidden="true" />{pending ? '处理中…' : '上传文件'}</button>
+  </>;
+  return <>
+    {mode === 'files' && renderHeader?.(controls)}
+    <section className="pb-library" aria-label="证明材料">
     {mode === 'suggestions' ? <>
-    {feedback}
+      {feedback}
       {savedSuggestions.isPending && <p role="status">正在读取证书记录…</p>}
       {savedSuggestions.isError && <p role="alert" className="pb-error">证书记录暂时读不出来。<button className="text-button" onClick={() => void savedSuggestions.refetch()}>重新读取</button></p>}
       {unconfirmed > 0 && <p className="inline-notice pb-library-notice">有 {unconfirmed} 条来自证书的新记录待确认<button className="text-button" onClick={() => { showSuggestions(savedSuggestions.data ?? []); setConfirming(true); }}>逐条确认</button></p>}
     </> : <>
-    <div className="pb-library-toolbar">
-      <div className="pb-upload-controls">
-        <label>上传类别<select aria-label="上传类别" value={uploadCategory} disabled={pending} onChange={e => setUploadCategory(e.target.value as typeof uploadCategory)}><option value="">自动分类</option>{Object.entries(folders).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
-        <button className="button button--primary" disabled={pending} onClick={() => input.current?.click()}><Upload size={16} aria-hidden="true" />{pending ? '处理中…' : '上传文件'}</button>
-        <button className="button button--secondary" disabled={pending} onClick={() => resumeInput.current?.click()}>上传简历</button>
-      </div>
-    </div>
     <input ref={input} type="file" multiple className="sr-only" aria-label="上传证明文件" onChange={e => { if (e.target.files) void upload(e.target.files, false); e.target.value = ''; }} />
     <input ref={resumeInput} type="file" accept=".pdf,.docx,.txt" className="sr-only" aria-label="替换当前简历" onChange={e => { if (e.target.files) void upload(e.target.files, true); e.target.value = ''; }} />
     {feedback}
-    <div className={`pb-dropzone${drag ? ' is-dragging' : ''}`} aria-label="拖拽上传文件" onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); if (!busy.current) void upload(e.dataTransfer.files, false); }}>
-      <button className="text-button" disabled={pending} onClick={() => input.current?.click()}>拖拽文件到这里，或选择文件</button>
-    </div>
-    {Object.entries(folders).map(([category, title]) => <section key={category} className="page-section" aria-label={title}>
-    <div className="page-section-head"><h2>{title}</h2></div>
-    {!files.some(file => file.category === category) && <p className="muted">未上传</p>}
+    {drag && <div className="files-drop-overlay" role="status"><Upload size={32} aria-hidden="true" /><strong>松开上传到{folder ? folders[folder] : uploadCategory ? folders[uploadCategory] : '文件夹'}</strong></div>}
+    {Object.entries(folders).filter(([category]) => category === folder).map(([category, title]) => <section key={category} className="page-section" aria-label={title}>
+    {!files.some(file => file.category === category) && <p className="muted">空</p>}
     <div className="pb-evidence-grid">{files.filter(file => file.category === category).map(file => <article key={file.id} className={`pb-file${file.current_resume ? ' pb-resume' : ''}`} aria-label={file.filename}>
       <button className="pb-file-preview" aria-label={`下载${file.filename}`} onClick={() => void run(() => downloadEvidence(file, owner))}><FileThumbnail file={file} owner={owner} /></button>
       <h3>{file.filename}</h3><span className="pb-file-category">{folders[file.category]}</span>{file.current_resume && <span className="pb-current">当前简历</span>}
@@ -201,5 +219,5 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
       })}
       <button className="button button--primary" disabled={pending || !suggestions.some(item => item.checked && item.record.name.trim()) || suggestions.some(item => item.checked && !item.record.name.trim())} onClick={() => void confirmSelected()}>{pending ? '正在保存…' : '确认选中记录'}</button>
     </Dialog>
-  </section>;
+  </section></>;
 }
