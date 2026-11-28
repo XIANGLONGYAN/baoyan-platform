@@ -89,3 +89,21 @@ async def test_no_learning_or_feedback_read_if_private_cache_sufficient(tmp_path
     assert result['state']=='completed' and not f.searches
     assert not any(stage=='queries' for stage,_ in f.calls)
 
+
+
+@pytest.mark.asyncio
+async def test_official_only_never_reads_wechat_feedback(tmp_path):
+    f=Fixture();owner,app,runtime=setup(tmp_path,f)
+    original=f.model
+    async def model(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='interpret':
+            result['scope_patch']['goals.g1.platforms']={'value':['official'],'status':'explicit','source':'turn:'+data['turn_id']}
+        return result
+    runtime.runner=model
+    def forbidden(*args):raise AssertionError('Official-only task must not read personal WeChat feedback')
+    runtime.feedback_reader=forbidden
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        assert (await client.post('/w/workflow/turns',json=body(question='只看官网'))).json()['state']=='completed'
+    assert all(sources==['official'] for _,_,sources in f.searches)
+    assert all(not data['personal_wechat_feedback'] for stage,data in f.calls if stage=='queries')

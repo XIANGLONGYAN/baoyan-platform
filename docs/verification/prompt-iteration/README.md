@@ -26,7 +26,7 @@ python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sq
 
 ## 验证及限度
 
-33项：新聚合隐私/只读/枚举约束、同案例配对/基线哈希/禁止真实私有案例、本人Profile改版和另账号空结果、真实FastAPI工作流规划接收与隔离、本人缓存足够零规划零外搜，以及既有工作流17项、微信个人反馈11项。`git diff --check`通过。
+53项（含官网限定不读微信偏好、现有信息检索及真实队列恢复受控回归）：新聚合隐私/只读/枚举约束、同案例配对/基线哈希/禁止真实私有案例、本人Profile改版和另账号空结果、真实FastAPI工作流规划接收与隔离、本人缓存足够零规划零外搜，以及既有工作流17项、微信个人反馈11项。`git diff --check`通过。
 
 本轮模型/适配器均为受控样本，尚未调用真实模型生成或评价通用候选，不声称提高真实检索质量。枚举计数不能解释失败根因，候选只是供团队评估的假设。给定两例离线样本也不能证明全站有效；发布仍需团队选择更充分的案例和真实验收。
 
@@ -35,3 +35,4 @@ python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sq
 [DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/GEPA/overview.md)采用反馈、反思候选、验证集和预算；[GEPA接受条件](https://github.com/gepa-ai/gepa/blob/main/docs/docs/guides/acceptance-criterion.md)默认批次分数比较不是全站上线证明。[Microsoft PromptWizard](https://github.com/microsoft/PromptWizard/)提供生成/批评/修订循环。
 
 本批借鉴同案例配对和候选隔离，复用已有模型/Schema/个人学习，未引入新优化框架依赖。尚未做生产流量A/B、自动全站策略发布或跨用户原文训练。
+
