@@ -431,6 +431,8 @@ async def check_xhs_clues(browser, width):
     original = "https://www.xiaohongshu.com/explore/"
     titles = ["平台有摘要", "平台仅标题", "未命名笔记", "平台可读正文", "手工补录收藏", "从个人浏览器保存的收藏"]
     links = [original + str(n) * 24 for n in range(1, 7)]
+    for i in (2, 3):
+        links[i] += "?xsec_token=browser_fixture&xsec_source=pc_feed"
     private_warnings = {4: "用户补充的正文", 5: "个人浏览器读取的正文"}
     warning = "小红书平台标题，正文未读取"
 
@@ -535,6 +537,7 @@ async def check_xhs_clues(browser, width):
         await expect(page.get_by_role("button", name="复制标题")).to_have_count(2)
         await page.get_by_label("只看已读正文").check()
         await expect(page.locator(".xhs-source")).to_have_count(1)
+        await expect(page.locator(".xhs-source-link")).to_have_attribute("href", links[3])
         await page.get_by_text("查看采集内容").click()
         await expect(page.get_by_role("region", name="笔记正文")).to_have_text("采集返回的正文")
         await expect(page.get_by_text("未经证实的旧字段")).to_have_count(0)

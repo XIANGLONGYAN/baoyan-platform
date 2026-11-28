@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText
 import ReactMarkdown from 'react-markdown';
 import { cancelTask, createTask, getLoginDemoQr, isActive, keys, retryTaskAfterLogin, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type Task, type TaskRequest } from './api';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { sourceChoice, useFederatedSearch, type SourceChoice } from '../information-search/UnifiedSearchPage';
 import { ApiError, errorMessage } from '../../shared/http';
 import './research.css';
@@ -250,7 +251,7 @@ function ResearchForm({ storageKey }: { storageKey: string }) {
 }
 
 function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
-  const href = safeExternalUrl(source.source_url);
+  const href = xhsNoteHref(source.source_url) ?? safeExternalUrl(source.source_url);
   const body = source.detail_read && source.text?.trim() ? source.text : '';
   const title = xhsCandidateTitle(source.title);
   return <li className="xhs-source" id={`source-${index + 1}`}>
