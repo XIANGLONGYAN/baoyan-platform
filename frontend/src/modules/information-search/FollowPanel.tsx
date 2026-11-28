@@ -11,7 +11,7 @@ type FollowInput = components['schemas']['FollowInput'];
 type FollowList = components['schemas']['FollowList'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
-const key = ['information-follows', 'management'];
+export const sourceFollowsKey = ['information-follows', 'management'];
 const reasons: Record<string, string> = {
   OFFICIAL_ACCESS_RESTRICTED: '微信限制了原文访问，已暂停检查。',
   FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
@@ -36,14 +36,16 @@ function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
 
-export default function FollowPanel({ discovery, candidates, initialOpen=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean }) {
+export default function FollowPanel({ discovery, candidates, initialOpen=false, wechatOnly=false }: {
+  discovery: string; candidates: Candidate[]; initialOpen?: boolean; wechatOnly?: boolean;
+}) {
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
   const [topic, setTopic] = useState('');
   const [candidate, setCandidate] = useState('');
   const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
-  const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
+  const data = useQuery({ queryKey: sourceFollowsKey, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
   const changed = () => cache.invalidateQueries({ queryKey: ['information-follows'] });
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
@@ -66,8 +68,9 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
     onSuccess: changed,
   });
   const error = discover.error || add.error || toggle.error || remove.error;
+  const follows = data.data?.follows.filter(follow => !wechatOnly || follow.platform === 'wechat') ?? [];
   return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
-    <summary>定时关注与近期来源</summary>
+    <summary>{wechatOnly ? '公众号关注与近期文章' : '定时关注与近期来源'}</summary>
     <p>公众号可先做首次核验。持续更新需单独启用，获准来源每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
@@ -90,7 +93,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
         <button className="button button--secondary" disabled={!topic.trim() || discover.isPending}>添加主题关注</button>
       </form>
       {discover.isSuccess && <p role="status">主题已保存，可在列表启用。</p>}
-      {candidates.length > 0 ? <div className="information-filters">
+      {!wechatOnly && (candidates.length > 0 ? <div className="information-filters">
         <label>小红书导师证据
           <select value={candidate} onChange={e => setCandidate(e.target.value)}>
             <option value="">选择报告中的导师</option>
@@ -101,20 +104,22 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
           onClick={() => add.mutate({ platform: 'xiaohongshu', discovery_id: discovery, candidate_index: Number(candidate) })}>
           添加导师关注
         </button>
-      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>}
-      <div className="information-filters">
-        <label>知乎关注关键词
-          <input value={zhihuQuery} maxLength={96} placeholder="例如：天津大学 夏令营 面经"
-            onChange={event => setZhihuQuery(event.target.value)} />
-        </label>
-        <button type="button" className="button button--secondary" disabled={zhihuQuery.trim().length < 2 || add.isPending}
-          onClick={() => add.mutate({ platform: 'zhihu', query: zhihuQuery.trim() })}>添加知乎关注</button>
-      </div>
-      <p>可输最多六个以空格隔开的词。相关知乎线索会进入<Link to="/research/messages">关注与消息</Link>，可打开原链接核对。</p>
+      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>)}
+      {!wechatOnly && <>
+        <div className="information-filters">
+          <label>知乎关注关键词
+            <input value={zhihuQuery} maxLength={96} placeholder="例如：天津大学 夏令营 面经"
+              onChange={event => setZhihuQuery(event.target.value)} />
+          </label>
+          <button type="button" className="button button--secondary" disabled={zhihuQuery.trim().length < 2 || add.isPending}
+            onClick={() => add.mutate({ platform: 'zhihu', query: zhihuQuery.trim() })}>添加知乎关注</button>
+        </div>
+        <p>可输最多六个以空格隔开的词。相关知乎线索会进入<Link to="/research/messages">关注与消息</Link>，可打开原链接核对。</p>
+      </>}
       {error && <p role="alert">{errorMessage(error)}</p>}
       {add.isSuccess && <p role="status">关注已保存，可在列表启用。</p>}
-      {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
-      {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
+      {follows.length === 0 && <p>{wechatOnly ? '还没有关注的公众号。' : '还没有关注的对象。'}</p>}
+      {follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
         <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {follow.recurring_enabled ? '持续更新已启用' : followStatus(follow).label}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
