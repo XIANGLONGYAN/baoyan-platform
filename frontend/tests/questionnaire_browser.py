@@ -44,6 +44,11 @@ DROP_PARSE = """(() => {
       await response.text();
       throw new TypeError('Failed to fetch');
     }
+    if (window.__dropNextConfirm && String(args[0]?.url ?? args[0]).includes('/original/confirm')) {
+      window.__dropNextConfirm = false;
+      await response.text();
+      throw new TypeError('Failed to fetch');
+    }
     return response;
   };
 })();"""
@@ -87,13 +92,6 @@ def section(frame, name, width):
     frame.get_by_role('navigation', name='问卷章节').get_by_role('button', name=name, exact=True).click()
 
 
-def consent(page):
-    dialog = page.get_by_role('dialog', name='保存到个人资料', exact=True)
-    expect(dialog.get_by_role('button', name='保存到个人资料')).to_be_disabled()
-    dialog.get_by_role('checkbox', name='同意保存并处理我填写的资料。').check()
-    dialog.get_by_role('button', name='保存到个人资料').click()
-
-
 def journey(browser, client, origin, width):
     context, page = open_page(browser, client, width)
     with context:
@@ -104,7 +102,12 @@ def journey(browser, client, origin, width):
         fit(page, frame, width)
         for text in ('在此设备保存进度', '资料如何使用', '研路寄语'):
             expect(frame.get_by_text(text, exact=False)).to_have_count(0)
+        expect(frame.get_by_role('button', name='上传简历', exact=True)).to_be_visible()
+        expect(frame.get_by_role('button', name='粘贴文字介绍', exact=True)).to_be_visible()
+        expect(frame.get_by_role('button', name='跳过，开始填写', exact=True)).to_be_visible()
         expect(frame.locator('input[type=file]')).to_be_visible()
+        expect(frame.locator('input[type=checkbox]')).to_have_count(0)
+        page.screenshot(path=PROOF / f'start-{width}.png')
         frame.locator('#next').click()
         frame.get_by_role('checkbox', name='正在准备材料', exact=True).check()
         with page.expect_response(lambda r: r.url.endswith('/original/draft') and r.request.method == 'POST'):
@@ -129,26 +132,32 @@ def journey(browser, client, origin, width):
         assert answers['questionnaire']['data']['background']['major'] == '计算机科学'
         frame.locator('#question').evaluate('(node) => node.scrollTop = node.scrollHeight')
         fit(page, frame, width)
-        frame.evaluate("() => { d('interests').ai = {messages: [{role: 'user', text: '【示例】希望研究平台治理'}], model_usage: {requested_model: 'internal-model-hide'}, source: sourceSignature()}; }")
-        section(frame, '核对与保存', width)
-        expect(frame.get_by_role('heading', name='待补充项')).to_be_visible()
-        expect(frame.locator('#question').locator(':scope > *')).to_have_count(3)
-        for text in ('下载填写结果', '复制结果', '生成个人简历', '润色简历', '简历联系信息', '其他导出格式', 'JSON', '提示词', '使用反馈', '模型详情', '能力准备', '生成申请建议', '下载与备份'):
-            expect(frame.get_by_text(text, exact=False)).to_have_count(0)
-        expect(frame.locator('#question')).not_to_contain_text('internal-model-hide')
-        frame.get_by_text('查看或修改原始回答', exact=True).click()
-        expect(frame.get_by_text('【示例】希望研究平台治理', exact=False)).to_be_visible()
-        assert frame.locator('.summary strong').first.evaluate('(node) => parseFloat(getComputedStyle(node).fontSize) >= 14')
-        frame.get_by_text('查看或修改原始回答', exact=True).click()
-        fit(page, frame, width, actions=False)
-        page.screenshot(path=PROOF / f'final-{width}.png')
-        frame.get_by_role('button', name='保存到个人资料', exact=True).click()
-        consent(page)
+        # Reproduce the reported save failure: half grades, rank and an undecided year.
+        frame.get_by_label('均分 / 绩点', exact=True).fill('88')
+        frame.get_by_label('本人排名', exact=True).fill('5')
+        frame.evaluate("() => { d('background').entry_year='尚未确定'; }")
+        expect(frame.get_by_text('核对与保存', exact=True)).to_have_count(0)
+        page.screenshot(path=PROOF / f'partial-{width}.png')
+        dialogs = []
+        page.on('dialog', lambda dialog: (dialogs.append(dialog.message), dialog.dismiss()))
+        page.get_by_role('button', name='保存', exact=True).click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
         expect(page).to_have_url(origin + '/profile?from=questionnaire')
-        expect(page.get_by_role('link', name='去申请材料', exact=True)).to_have_attribute('href', '/materials')
+        expect(page.get_by_role('link', name='去材料制作', exact=True)).to_have_attribute('href', '/materials')
         latest = profile.status(client)['latest']
         assert latest['student_profile']['background']['school'] == '【示例】部分填写大学'
         assert latest['gaps'] and latest['profile_revision'] == 1
+        assert latest['student_profile']['background']['grade_value'] is None
+        assert latest['student_profile']['background']['rank'] is None
+        page.goto(origin + '/application-profile')
+        expect(page.get_by_role('button', name='继续填写', exact=True)).to_be_visible()
+        page.get_by_role('button', name='继续填写', exact=True).click()
+        frame = frame_of(page)
+        # Leaving with new edits must not show an interception dialog.
+        frame.get_by_label('本科专业', exact=True).fill('【示例】待续写专业')
+        page.locator('.section-tabs a[href="/profile"]').click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
+        assert not dialogs
         page.goto(origin + '/application-profile')
         expect(page.get_by_role('button', name='继续填写', exact=True)).to_be_visible()
         page.screenshot(path=PROOF / f'partial-status-{width}.png')
@@ -156,10 +165,10 @@ def journey(browser, client, origin, width):
         frame = frame_of(page)
         page.get_by_role('button', name='清空', exact=True).click()
         dialog = page.get_by_role('dialog', name='清空问卷？')
-        expect(dialog).to_contain_text('清空问卷里的答案？已保存到个人资料的内容不受影响。')
+        expect(dialog).to_contain_text('清空问卷里的答案？已保存到个人画像的内容不受影响。')
         page.screenshot(path=PROOF / f'clear-confirm-{width}.png')
         dialog.get_by_role('button', name='取消', exact=True).click()
-        assert frame.evaluate('window.__workspaceGetSnapshot().page') == 18
+        assert frame.evaluate('window.__workspaceGetSnapshot().page') == 3
         page.get_by_role('button', name='清空', exact=True).click()
         page.get_by_role('dialog').get_by_role('button', name='清空', exact=True).click()
         profile.wait_for(lambda: profile.call(client, 'GET', '/profile-intake/original/state')['state']['page'] == -1, 'clear was not saved')
@@ -178,14 +187,12 @@ def resume_and_complete(browser, client, origin, width):
         page.goto(origin + '/application-profile')
         frame = frame_of(page)
         expect(frame.locator('input[type=file]')).to_have_count(0)
-        expect(frame.get_by_role('button', name='用当前简历自动填写：【示例】当前简历.txt', exact=True)).to_be_visible()
-        frame.get_by_role('checkbox', name='同意提取简历信息，请先移除不愿提供的私人信息。').check()
+        expect(frame.get_by_role('button', name='用当前简历', exact=True)).to_be_visible()
         page.evaluate('window.__dropNextParse = true')
-        frame.get_by_role('button', name='用当前简历自动填写：【示例】当前简历.txt').click()
+        frame.get_by_role('button', name='用当前简历').click()
         expect(frame.get_by_text('连接中断，请重试。', exact=True)).to_be_visible()
         assert len(profile.model_calls) == before + 1
-        frame.get_by_role('checkbox', name='同意提取简历信息，请先移除不愿提供的私人信息。').check()
-        frame.get_by_role('button', name='用当前简历自动填写：【示例】当前简历.txt').click()
+        frame.get_by_role('button', name='用当前简历').click()
         expect(frame.get_by_role('button', name='确认并填入问卷')).to_be_visible()
         expect(frame.get_by_text('勾选的才会填入', exact=True)).to_be_visible()
         assert len(profile.model_calls) == before + 1
@@ -194,13 +201,22 @@ def resume_and_complete(browser, client, origin, width):
         page.screenshot(path=PROOF / f'current-resume-{width}.png')
         frame.get_by_role('button', name='替换', exact=True).click()
         expect(frame.locator('input[type=file]')).to_be_visible()
+        frame.get_by_role('button', name='粘贴文字介绍', exact=True).click()
+        frame.get_by_label('文字介绍', exact=True).fill(profile.RESUME_TEXT)
+        frame.get_by_role('button', name='识别文字', exact=True).click()
+        expect(frame.get_by_role('button', name='确认并填入问卷')).to_be_visible()
+        assert frame.locator('#question input[type=checkbox]:checked').count() == 0
+        frame.get_by_role('checkbox', name='院校：【示例】华东某大学', exact=True).check()
+        frame.get_by_role('button', name='确认并填入问卷').click()
+        assert frame.evaluate("d('background').school") == FACTS['school']
+        assert not frame.evaluate("d('background').major")
         # A completed saved questionnaire opens its status instead of the embedded document.
         body = confirmation()
         body['state'] = {'questionnaire': {'v': 6, 'data': {}, 'resume': {}}, 'page': 18, 'completion': {'is_complete': True}}
         saved = profile.call(client, 'POST', '/profile-intake/original/confirm', json=body)
         assert saved['profile_revision'] == 1
         page.reload()
-        expect(page.get_by_role('link', name='去个人资料修改', exact=True)).to_have_attribute('href', '/profile')
+        expect(page.get_by_role('link', name='去个人画像修改', exact=True)).to_have_attribute('href', '/profile')
         expect(page.get_by_role('button', name='重新填一遍', exact=True)).to_be_visible()
         expect(page.get_by_text('上次保存：', exact=False)).to_be_visible()
         expect(page.locator('iframe')).to_have_count(0)
@@ -208,7 +224,7 @@ def resume_and_complete(browser, client, origin, width):
         page.get_by_role('button', name='重新填一遍', exact=True).click()
         page.get_by_role('dialog').get_by_role('button', name='重新填写').click()
         frame = frame_of(page)
-        expect(frame.get_by_role('button', name='用当前简历自动填写：【示例】当前简历.txt')).to_be_visible()
+        expect(frame.get_by_role('button', name='用当前简历')).to_be_visible()
         profile.wait_for(lambda: profile.call(client, 'GET', '/profile-intake/original/state')['state']['page'] == -1, 'restart was not saved')
         assert profile.status(client)['latest'] == saved
 
@@ -218,15 +234,67 @@ def save_from_top(browser, client, origin, width):
     with context:
         page.goto(origin + '/application-profile')
         frame = frame_of(page)
+        frame.locator('input[type=file]').set_input_files(profile.resume_file('【示例】上传简历.txt'))
+        expect(frame.get_by_role('button', name='确认并填入问卷')).to_be_visible()
+        expect(frame.locator('#question input[type=checkbox]:checked')).to_have_count(0)
         frame.locator('#next').click()
         frame.get_by_role('checkbox', name='正在准备材料', exact=True).check()
+        page.evaluate('window.__dropNextConfirm = true')
         page.get_by_role('button', name='保存', exact=True).click()
-        consent(page)
+        expect(page.get_by_role('alert')).to_have_text('连接中断，请重试。')
+        expect(page.get_by_role('dialog')).to_have_count(0)
+        page.get_by_role('button', name='保存', exact=True).click()
         expect(page).to_have_url(origin + '/profile?from=questionnaire')
         saved = profile.status(client)['latest']
         assert saved['student_profile']['application']['progress'] == ['正在准备材料']
         assert saved['gaps'] and saved['questionnaire_state']['page'] == 0
+        assert saved['profile_revision'] == 1  # lost response retries the original request id
         page.screenshot(path=PROOF / f'top-save-{width}.png')
+
+
+
+def measure_questions(browser, client, origin):
+    rows = []
+    # Legacy drafts may point at the removed review page; resume them at the final real question.
+    profile.call(client, 'POST', '/profile-intake/original/draft', json={
+        'state': {'questionnaire': {'v': 6, 'data': {}, 'resume': {}}, 'page': 18,
+                  'completion': {'is_complete': False}}, 'expected_revision': 0})
+    context, page = open_page(browser, client, 1440)
+    with context:
+        page.goto(origin + '/application-profile')
+        page.get_by_role('button', name='继续填写', exact=True).click()
+        frame = frame_of(page)
+        assert frame.evaluate('window.__workspaceGetSnapshot().page') == 17
+        expect(frame.locator('#next')).to_have_text('保存')
+        for width, height in [(1440, 900), (1366, 768)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            page.wait_for_timeout(150)  # settle the measured iframe height after resize
+            for index in range(18):
+                frame.evaluate('(i) => { page=i;render(); }', index)
+                row = frame.locator('#question').evaluate('(n) => ({key:questions[page][0],question:questions[page][1],width:parent.innerWidth,height:parent.innerHeight,content:n.scrollHeight,viewport:n.clientHeight})')
+                rows.append(row)
+                if width == 1440 and row['key'] not in ('background', 'experience'):
+                    assert row['content'] <= row['viewport'], row
+                # Every initial choice may open a branch. Its follow-up remains available collapsed.
+                if row['key'] not in ('background', 'experience'):
+                    count = frame.locator('#question > .options').first.locator('input').count() if frame.locator('#question > .options').count() else 0
+                    for option in range(count):
+                        frame.evaluate('(i) => { state.data={};view.expanded={};page=i;render(); }', index)
+                        frame.locator('#question > .options').first.locator('input').nth(option).check()
+                        if width == 1440:
+                            assert frame.locator('#question').evaluate('(n) => n.scrollHeight <= n.clientHeight'), (row, option)
+                        assert frame.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    frame.evaluate('(i) => { state.data={};view.expanded={};page=i;render(); }', index)
+                fit(page, frame, width)
+                expect(frame.get_by_text('核对与保存', exact=True)).to_have_count(0)
+                if index in (0, 6, 9, 17):
+                    page.screenshot(path=PROOF / f'question-{index + 1}-{width}.png')
+            expect(frame.locator('#next')).to_have_text('保存')
+            expect(frame.get_by_role('button', name='下一步', exact=True)).to_have_count(0)
+        frame.locator('#next').click()
+        expect(page).to_have_url(origin + '/profile?from=questionnaire')
+        expect(page.get_by_role('dialog')).to_have_count(0)
+    (PROOF / 'measure-after.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2))
 
 
 def main():
@@ -257,6 +325,9 @@ def main():
                                 with httpx.Client(base_url=origin, trust_env=False) as client:
                                     profile.test_web.signup(client, root / 'accounts', f'{name}-{width}@example.org')
                                     run(browser, client, origin, width)
+                        with httpx.Client(base_url=origin, trust_env=False) as client:
+                            profile.test_web.signup(client, root / 'accounts', 'measure@example.org')
+                            measure_questions(browser, client, origin)
                     finally:
                         browser.close()
             finally:

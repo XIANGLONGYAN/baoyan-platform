@@ -148,7 +148,7 @@ def questionnaire(page):
 
 
 def new_user_and_questionnaire(browser, origin, width, client, email):
-    """New user: 我的资料 → 入门问卷, visit flips it to 个人资料; resume hook; 保存到个人资料 and the overwrite confirm; account menu."""
+    """New user: 我的资料 → 入门问卷, visit flips it to 个人资料; resume hook; direct questionnaire saves and three-way merge; account menu."""
     context, page = open_page(browser, client, width)
     with context:
         page.goto(origin + "/")
@@ -201,16 +201,14 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         no_overflow(page)
         shot(page, "intake", width)
 
-        frame.evaluate("() => { page = 18; render(); }")
-        expect(frame.get_by_role("button", name="保存到个人资料")).to_be_visible()
+        frame.evaluate("() => { page = 17; render(); }")
+        expect(frame.locator("#next")).to_have_text("保存")
         expect(frame.locator(".layout")).not_to_contain_text("画像", use_inner_text=True)
         no_overflow(page)
         shot(page, "intake-final", width)
         with page.expect_response(lambda r: r.url.endswith("/profile-intake/original/confirm")) as saved:
             frame.evaluate(SAVE, LONG_STUDENT)
-            consent = page.get_by_role("dialog", name="保存到个人资料", exact=True)
-            consent.get_by_role("checkbox").check()
-            consent.get_by_role("button", name="保存到个人资料").click()
+            expect(page.get_by_role("dialog")).to_have_count(0)
         assert saved.value.status == 200
         expect(page).to_have_url(re.compile(re.escape(origin) + r"/profile(?:\?from=questionnaire)?$"))
         latest = status(client)["latest"]
@@ -234,17 +232,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         page.goto(origin + "/application-profile")
         frame = questionnaire(page)
         frame.evaluate(SAVE, STUDENT)
-        dialog = page.locator("dialog[open]")
-        expect(dialog.get_by_role("heading")).to_have_text("用问卷答案更新个人资料？")
-        no_overflow(page)
-        shot(page, "overwrite", width, full=False)
-        dialog.get_by_role("button", name="取消", exact=True).click()
-        expect(page.locator("dialog[open]")).to_have_count(0)
-        frame.wait_for_function("() => window.__probe != null")
-        assert frame.evaluate("() => window.__probe") == "已取消，个人资料未更新。"
-        assert status(client)["latest"]["profile_revision"] == 2
-        frame.evaluate(SAVE, STUDENT)
-        page.locator("dialog[open]").get_by_role("button", name="更新", exact=True).click()
+        expect(page.get_by_role("dialog")).to_have_count(0)
         expect(page).to_have_url(re.compile(re.escape(origin) + r"/profile(?:\?from=questionnaire)?$"))
         latest = status(client)["latest"]
         assert latest["profile_revision"] == 3 and latest["questionnaire_state"] is not None
@@ -277,7 +265,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
         expect(panel.get_by_role("button", name="退出登录")).to_be_focused()
         page.keyboard.press("Enter")
         expect(page).to_have_url(re.compile(r"/login"))
-        return dict(questionnaire_revisions=[1, 3], page_revision=2, overwrite_cancel_kept_revision=2, resume_uploads=len(files))
+        return dict(questionnaire_revisions=[1, 3], page_revision=2, direct_save_without_dialog=True, resume_uploads=len(files))
 
 
 
@@ -535,9 +523,7 @@ def questionnaire_merge(browser, origin, width, client):
         page.goto(origin + '/application-profile')
         frame = questionnaire(page)
         frame.evaluate(SAVE_WITH_CONTACT, dict(student=STUDENT, contact=dict(name='', phone='', email='')))
-        consent = page.get_by_role('dialog', name='保存到个人资料', exact=True)
-        consent.get_by_role('checkbox').check()
-        consent.get_by_role('button', name='保存到个人资料').click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
         expect(page).to_have_url(re.compile(re.escape(origin) + r'/profile(?:\?from=questionnaire)?$'))
         page.get_by_role('button', name='编辑基本情况').click()
         editor(page).get_by_label('姓名', exact=True).fill('【示例】林同学')
@@ -567,7 +553,7 @@ def questionnaire_merge(browser, origin, width, client):
         answers = deepcopy(STUDENT)
         answers['priorities'] = dict(answers['priorities'], selected=['地区与城市'])
         frame.evaluate(SAVE_WITH_CONTACT, dict(student=answers, contact=dict(name='', phone='', email='')))
-        page.locator('dialog[open]').get_by_role('button', name='更新', exact=True).click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
         expect(page).to_have_url(re.compile(re.escape(origin) + r'/profile(?:\?from=questionnaire)?$'))
         latest = status(client)['latest']
         assert latest['profile_revision'] == before + 1

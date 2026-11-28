@@ -64,7 +64,7 @@ def questionnaire_base(records: list[ProfileRead]) -> tuple[dict, dict]:
     original = source.original_profile if source and isinstance(source.original_profile, dict) else {}
     raw = original.get("student_profile")
     try:
-        base = confirmed_student(raw).model_dump(mode="json") if isinstance(raw, dict) else {}
+        base = confirmed_student(raw, allow_incomplete=True).model_dump(mode="json") if isinstance(raw, dict) else {}
     except (ValueError, TypeError, ValidationError):
         base = {}
     contact = original.get(MARKER, original.get("contact"))
