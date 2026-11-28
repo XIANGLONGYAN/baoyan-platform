@@ -33,6 +33,12 @@ test("article identity includes exact platform, article and for answers its ques
     identify("https://www.rednote.com/discovery/item/abcdef0123456789abcdef01"),
   );
 });
+test("apex and www Zhihu identify the same article without widening hosts", () => {
+  assert.equal(identify("https://zhihu.com/question/12/answer/123"), identify("https://www.zhihu.com/question/12/answer/123"));
+  assert.equal(identify("https://zhihu.com/question/12"), "zhihu:question:12");
+  assert.equal(identify("https://zhihu.com.evil.test/question/12"), null);
+  assert.equal(identify("https://zhihu.com/p/123"), null);
+});
 test("unsupported and ambiguous links cannot open tabs", () => {
   for (const raw of [
     "https://mp.weixin.qq.com/",
@@ -59,5 +65,6 @@ test("manifest limits scripting to exact platform hosts and never asks for cooki
           ["http://localhost/*", "http://127.0.0.1/*"].includes(host)),
     ),
   );
+  assert.ok(manifest.host_permissions.includes("https://zhihu.com/*"));
   assert.equal(manifest.externally_connectable, undefined);
 });
