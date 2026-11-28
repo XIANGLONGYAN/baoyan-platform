@@ -159,7 +159,11 @@ def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False
             for p,term,url,body,fetched in rows:
                 if p not in platforms or not source_url(p,url) or (include_source and not include_source(p,url)):
                     continue
-                hit=Source.model_validate_json(body)
+                record = json.loads(body)
+                if p != 'official':
+                    # Older caches also stored invitation metadata for other sources.
+                    record.pop('invitation', None)
+                hit = Source.model_validate(record)
                 if query != term and not all(word in compact(hit.title + ' ' + hit.excerpt) for word in terms):
                     continue
                 found.setdefault(identity(p,hit.url),CachedSource(source=hit,fetched_at=fetched))

@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 
 from ..connector import ConnectorError, XiaohongshuClient
 from ..connector.client import isolated_demo_owner
+from ..sessions import owner_client, personal_sessions
 from ..connector.schemas import ReadNoteInput, SearchInput
 
 NOTE_PATH = re.compile(r"/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?")
@@ -13,11 +14,11 @@ NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "redn
 DEADLINE_SECONDS = 15
 
 
-async def _detail(note_id, token):
+async def _detail(note_id, token, owner):
     candidate_title = ""
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
-            async with XiaohongshuClient.from_env() as client:
+            async with owner_client(owner) as client:
                 if token:
                     detail = await client.read_shared_note(note_id, token)
                 else:
@@ -44,7 +45,7 @@ async def _detail(note_id, token):
 
 async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str] | None:
     """Read in the collection worker; pass the resolved URL for a short share."""
-    bound_owner = isolated_demo_owner()
+    bound_owner = None if personal_sessions() else isolated_demo_owner()
     if bound_owner is not None and (not bound_owner or owner != bound_owner):
         return None
     try:
@@ -55,7 +56,7 @@ async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str
         tokens = parse_qs(parsed.query, keep_blank_values=True).get("xsec_token", [])
         if len(tokens) > 1:
             return None
-        return await _detail(note_id, tokens[0] if tokens else None)
+        return await _detail(note_id, tokens[0] if tokens else None, owner)
     except (ConnectorError, TimeoutError, OSError, ValueError):
         return None
 

@@ -2,7 +2,7 @@ name: Check and publish
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/mentor-library]
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'backend/**'
@@ -61,7 +61,7 @@ jobs:
           DEBUG: pw:browser
         run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q backend/tests/test_information_search_browser.py
       - name: Verify backend
-        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q
+        run: uv run --project backend --extra api --extra model --extra message-sources --extra mentor-import --frozen pytest -q
       - name: Prepare private mentor runtime
         run: |
           mkdir -p var/mentor-runtime
@@ -104,6 +104,15 @@ jobs:
           name: research-form-${{ github.sha }}
           path: var/research-form-proof
           if-no-files-found: error
+      - name: Verify source invitation consent and destinations in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/source_invitation_browser.py
+      - name: Preserve both source invitation journeys
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-invitations-${{ github.sha }}
+          path: var/source-invite-proof
+          if-no-files-found: error
       - name: Verify WeChat invitation consent and destination in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/wechat_invitation_browser.py
       - name: Preserve WeChat invitation journeys
@@ -131,6 +140,15 @@ jobs:
           name: profile-${{ github.sha }}
           path: var/profile-proof
           if-no-files-found: error
+      - name: Verify the 申请材料 resume editor, AI 修改 and AI 审阅 in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/materials_editor_browser.py
+      - name: Preserve 申请材料 editor browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: materials-editor-${{ github.sha }}
+          path: var/materials-editor-proof
+          if-no-files-found: error
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
       - name: Preserve reading and mentor outreach browser evidence
@@ -155,6 +173,10 @@ jobs:
           if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
+      - name: Verify mentor pagination and delayed actions in Chromium
+        run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
+      - name: Check Xiaohongshu personal login in Chromium
+        run: uv run --project backend --extra api --frozen python frontend/tests/xhs-personal-login-browser.py
       - name: Verify Zhihu follows in desktop and narrow Chromium
         id: zhihu_follow
         run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py

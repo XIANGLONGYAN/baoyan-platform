@@ -51,6 +51,27 @@ def test_canonical_link_searches_for_exact_id(upstream):
     assert calls[1][1]["feed_id"] == NOTE
 
 
+def test_bookmarked_note_uses_the_authenticated_personal_session(monkeypatch):
+    from contextlib import asynccontextmanager
+
+    owners = []
+    class PersonalClient:
+        async def read_shared_note(self, note_id, token):
+            assert note_id == NOTE and token == "shared-token"
+            return {"note_id": NOTE, "title": "personal note", "text": "owner body", "text_truncated": False}
+
+    @asynccontextmanager
+    async def lease(owner):
+        owners.append(owner)
+        yield PersonalClient()
+
+    monkeypatch.setenv("XHS_SESSION_SOCKET", "/synthetic/sessions.sock")
+    monkeypatch.setattr(reader, "owner_client", lease)
+    monkeypatch.setattr(reader, "isolated_demo_owner", lambda: "different-legacy-owner")
+    assert asyncio.run(reader.read_xhs_link(URL + "?xsec_token=shared-token", owner="alice")) == ("personal note", "owner body")
+    assert owners == ["alice"]
+
+
 def test_no_match_never_reads_similar_note(upstream):
     calls, responses = upstream
     responses["search_feeds"]["feeds"].pop()

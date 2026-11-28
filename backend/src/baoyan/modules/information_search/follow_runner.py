@@ -8,20 +8,31 @@ import time
 from urllib.parse import urlsplit
 
 from baoyan.accounts import can_run_background_job
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, article_key, search_wechat
+from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import WebError
 from .api import Mentor, compact, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
+from .wechat_invites import selected_publisher
 from .xhs import XhsSearchUnavailable
 from .xhs_queue import BUSY_CODES, search_xhs_in_worker
 
 
 PAUSE = {
+    'OFFICIAL_ACCESS_RESTRICTED',
     'VERIFICATION_REQUIRED', 'LOGIN_REQUIRED', 'UPSTREAM_RATE_LIMITED', 'MODEL_QUOTA_OR_AUTH',
     'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'FOLLOW_TARGET_INVALID', 'XHS_COLLECTION_DISABLED',
     'FOLLOW_OWNER_INACTIVE', 'ZHIHU_NOT_CONFIGURED', 'ZHIHU_AUTH_REQUIRED',
 }
+
+
+def wechat_check_error(items):
+    statuses = {hit.read_status for hit in items}
+    if 'verification_required' in statuses:
+        return 'VERIFICATION_REQUIRED'
+    if 'unavailable' in statuses:
+        return 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    return None
 
 
 async def collect_zhihu(query, searcher):
@@ -51,12 +62,29 @@ async def collect_zhihu(query, searcher):
 async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
-        account = criteria['account']
+        if 'publisher_id' in criteria:
+            publisher = criteria['publisher_id']
+            selected_only = criteria.get('selected_only')
+            if selected_only and not selected_publisher(publisher):
+                raise WebError('FOLLOW_TARGET_INVALID')
+            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=publisher,
+                                        short_links=follow.get('short_links'))
+            if selected_only and (not selected_publisher(publisher) or any(
+                hit.read_status == 'readable' and (hit.bucket != 'selected' or hit.follow_account != 'biz:' + publisher)
+                for hit in result.items
+            )):
+                raise WebError('FOLLOW_TARGET_INVALID')
+            evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
+                        for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
+                        and source_url('wechat', hit.url)]
+            return evidence, wechat_check_error(result.items)
+        account = criteria.get('account')
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
         result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
-        evidence = [(json.dumps(article_key(hit.url)), hit.title, hit.url, hit.excerpt or '')
+        follow['original_publishers'] = {hit.url: hit._publisher_id for hit in result.items}
+        evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
                     for hit in result.items if hit.read_status == 'readable'
                     and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
         return evidence, ('VERIFICATION_REQUIRED' if any(
@@ -94,6 +122,8 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
         if not owner_active(follow['owner']):
             error = 'FOLLOW_OWNER_INACTIVE'
         else:
+            if follow['platform'] == 'wechat' and 'publisher_id' in follow['criteria']:
+                follow['short_links'] = store.publisher_short_links(follow['owner'], follow['id'])
             evidence, error = asyncio.run(asyncio.wait_for(
                 collect(follow, task_store=task_store, xhs_enabled=xhs_enabled, zhihu_searcher=zhihu_searcher), timeout=50,
             ))

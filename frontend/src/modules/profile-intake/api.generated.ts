@@ -308,6 +308,24 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** Contact */
+        Contact: {
+            /**
+             * Email
+             * @default
+             */
+            email: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Phone
+             * @default
+             */
+            phone: string;
+        };
         /** DraftRead */
         DraftRead: {
             /** Revision */
@@ -648,6 +666,7 @@ export interface components {
              * @constant
              */
             confirmed: true;
+            contact?: components["schemas"]["Contact"] | null;
             /**
              * Data Processing Consent
              * @constant

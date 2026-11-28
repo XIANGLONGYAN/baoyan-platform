@@ -52,7 +52,7 @@ def _evidence(record):
     return sources
 
 
-async def run_evidence_task(request, *, owner, on_progress):
+async def run_evidence_task(request, *, on_progress, owner):
     records = []
     issue = None
     try:
