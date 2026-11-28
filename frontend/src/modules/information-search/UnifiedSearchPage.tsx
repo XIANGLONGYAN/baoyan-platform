@@ -28,10 +28,9 @@ export function sourceChoice(value: string | null): SourceChoice {
 export function requestedSources(choice: SourceChoice): Platform[] | undefined {
   return choice === 'public' ? publicSources : choice ? [choice] : undefined;
 }
-const publisherGroup = { university: '高校 / 学院官方', selected: '精选保研号', unverified: '发布账号待核' };
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
 
-function hasArticleUrl(value: string) {
+export function hasArticleUrl(value: string) {
   try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; }
 }
 
@@ -132,15 +131,14 @@ function ArticleTitle({ source }: { source: Source }) {
   return <><h4><button className="article-title-link" onClick={() => setOpen(true)}>{displayTitle}</button></h4>
     {open && <Dialog open={open} title={displayTitle} onClose={() => {setOpen(false); setPhone(false); setCopy('');}}>
       {text ? <div style={{whiteSpace:'pre-wrap', overflowWrap:'anywhere'}}>{text}</div>
-        : <><p>{source.excerpt ? '来源摘要' : source.read_status === 'verification_required' ? '原文需要平台验证' : '暂无已读取正文'}</p>{source.excerpt && <p>{source.excerpt}</p>}</>}
+        : source.excerpt && <><p>来源摘要</p><p>{source.excerpt}</p></>}
       <div className="information-actions">
-        {(!isNote || shareLink) && <a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{isNote ? '打开小红书原文' : '打开平台原文'}</a>}
+        <a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{isNote ? '打开小红书原文' : '打开平台原文'}</a>
         {(!isNote || shareLink) && <button type="button" className="text-link" onClick={() => setPhone(!phone)}>{phone ? '收起二维码' : '手机打开'}</button>}
         {(!isNote || shareLink) && <button type="button" className="text-link" onClick={async () => {
           try {await navigator.clipboard.writeText(source.url); setCopy('已复制原文链接');}
           catch {setCopy('复制失败，请使用原文链接');}
         }}>复制链接</button>}
-        {isNote && shareLink && /^\/(?:explore|discovery\/item)\//.test(url.pathname) && !url.searchParams.get('xsec_token') && <p>原文打不开时，可复制标题到小红书搜索。</p>}
         {noteTitle && <button type="button" className="text-link" onClick={async () => {try {await navigator.clipboard.writeText(noteTitle); setCopy('已复制标题');} catch {setCopy('请选中标题复制');}}}>复制标题</button>}
       </div>
       {phone && <QRCodeSVG value={source.url} size={176} marginSize={4} title="原文链接"/>}
