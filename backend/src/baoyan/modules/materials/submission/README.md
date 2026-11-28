@@ -9,3 +9,9 @@
 `smart.py` 提供智能材料创建、修改/审阅（只提建议、逐处采用/撤销）、旧文字简历结构化转换。服务端对新事实使用现有 Facts 检查，不能证明全部语义推断正确；需要后续真实账号验收。修改区间按 Unicode 码点计数。未保存编辑不进入导出；网页在导出前保存，并保持账号身份。
 
 离线测试：`backend/tests/test_materials_submission.py`；真实 SQLite/原生格式/浏览器桩模型验收：`frontend/tests/materials_hub_browser.py`。未运行真实模型，未部署。完整接口见 `docs/materials-round2-contract.md`。
+
+## 第三轮材料工作台（2026-11-28）
+
+`POST /submission/plans` 接受 `requirements`、可选 `application_id` 和 `instruction`，从当前账号文件与材料生成计划；`GET /submission/plans/{id}` 仅返回所属账号计划。无申请计划在旧表的非空申请列使用空字符串，响应为 null，无需重写旧行；初始化仍幂等。
+
+`POST /submission/documents`、`PUT /submission/documents/{id}` 将计划保存为 `submission_package` 文档（metadata 为 `submission_plan_id`），因此文件夹可直接沿用 documents 列表。每次保存复制不可变计划快照；手动调整只允许重排、删减和重命名原计划中的来源，所有引用继续固定版本和文件哈希。生成、保存和导出均保留 owner 检查和请求回执。原申请计划及清单关联接口保留。

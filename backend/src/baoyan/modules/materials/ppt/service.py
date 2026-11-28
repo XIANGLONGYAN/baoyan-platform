@@ -67,7 +67,7 @@ def check(slide, facts):
 
 async def generate(payload, profile, target=None):
     facts = evidence(profile)
-    context = sanitize({'purpose': payload.purpose, 'duration_minutes': payload.duration,
+    context = sanitize({'purpose': payload.purpose, 'duration_minutes': payload.duration, 'requirements': payload.requirements,
                         'suggested_slide_count': {3: 4, 5: 6, 8: 9}[payload.duration],
                         'profile_facts': [e.model_dump() for e in facts], 'application': target}, private_values(profile))
     context_limit(context)

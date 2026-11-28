@@ -15,3 +15,5 @@
 验证用纯虚构模板和模型桩：`backend/tests/test_application_forms.py`；端到端浏览器 `frontend/tests/forms_browser.py` 覆盖1440/390，截图与虚构样例输出 `var/forms-proof/`（忽略目录）。CI 执行并始终上传证据。负责人共享合约位于主仓库忽略目录 `var/design-refs/r2/CONTRACT-F.md`。
 
 本轮为本地交付，真实学校模板、真实模型内容与上线后 Word/PDF 查看仍按第二轮方案由负责人验收。非常规嵌套表格、内容控件、复杂混排和 XFA 表单未列为已验收范围；网页版预览是近似结构。
+
+第三轮新增 `POST /forms/revise`：仅修改本账号申请表中无资料字段映射的长文本格子，输入为当前格内容与修改要求。调用统一 `private_completion`，上下文过滤隐私，输出检查事实依据、字数和隐私；拒绝时原文不变并返回 dropped。修改本身不落库，统一编辑器通过原 PUT 保存，并用 `ai_field_ids` 标记 AI 格子，避免模型文字成为个人画像事实。用户补写的缺失长文本仍沿用原记忆行为。

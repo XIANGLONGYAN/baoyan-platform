@@ -329,6 +329,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/forms/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise Form */
+        post: operations["revise_form_web_api_materials_forms_revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/forms/templates": {
         parameters: {
             query?: never;
@@ -790,6 +807,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/submission/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Package */
+        post: operations["create_package_web_api_materials_submission_documents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/documents/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit Package */
+        put: operations["edit_package_web_api_materials_submission_documents__identifier__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/submission/documents/{identifier}/copies": {
         parameters: {
             query?: never;
@@ -852,6 +903,40 @@ export interface paths {
         put?: never;
         /** Link Material */
         post: operations["link_material_web_api_materials_submission_links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** General Plan */
+        post: operations["general_plan_web_api_materials_submission_plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/submission/plans/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Plan */
+        get: operations["read_plan_web_api_materials_submission_plans__identifier__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1353,7 +1438,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /**
              * Language
              * @default zh
@@ -1379,6 +1464,8 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Submission Plan Id */
+            submission_plan_id?: string | null;
             /** Template */
             template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
@@ -1403,7 +1490,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -1428,7 +1515,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /** Title */
             title: string;
         };
@@ -1705,8 +1792,44 @@ export interface components {
              */
             value: string;
         };
+        /** FormRevise */
+        FormRevise: {
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Field Id */
+            field_id: string;
+            /** Instruction */
+            instruction: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
+        /** FormRevised */
+        FormRevised: {
+            /** Dropped */
+            dropped?: string[];
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /** Value */
+            value: string;
+        };
         /** FormSave */
         FormSave: {
+            /** Ai Field Ids */
+            ai_field_ids?: string[];
             /** Expected Profile Revision */
             expected_profile_revision: number;
             /** Expected Revision */
@@ -1731,7 +1854,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /**
              * Language
              * @default zh
@@ -2179,6 +2302,11 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+            /**
+             * Requirements
+             * @default
+             */
+            requirements: string;
             /**
              * Template
              * @default ppt-classic
@@ -2910,13 +3038,34 @@ export interface components {
             /** Title */
             title: string;
         };
-        /** SubmissionExportRead */
-        SubmissionExportRead: {
+        /** SubmissionDocumentWrite */
+        SubmissionDocumentWrite: {
+            /** Entries */
+            entries?: components["schemas"]["SubmissionSelection"][] | null;
+            /** Expected Revision */
+            expected_revision?: number | null;
+            /** Format */
+            format?: ("pdf" | "zip") | null;
             /**
-             * Application Id
+             * Plan Id
              * Format: uuid
              */
-            application_id: string;
+            plan_id: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Title
+             * @default 提交文件包
+             */
+            title: string;
+        };
+        /** SubmissionExportRead */
+        SubmissionExportRead: {
+            /** Application Id */
+            application_id?: string | null;
             /** Bytes */
             bytes: number;
             /** Created At */
@@ -2964,12 +3113,12 @@ export interface components {
         };
         /** SubmissionPlanRead */
         SubmissionPlanRead: {
+            /** Application Id */
+            application_id?: string | null;
             /**
-             * Application Id
-             * Format: uuid
+             * Application Revision
+             * @default 0
              */
-            application_id: string;
-            /** Application Revision */
             application_revision: number;
             /** Created At */
             created_at: string;
@@ -3004,6 +3153,8 @@ export interface components {
         };
         /** SubmissionPlanWrite */
         SubmissionPlanWrite: {
+            /** Application Id */
+            application_id?: string | null;
             /**
              * Instruction
              * @default
@@ -3014,6 +3165,11 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+            /**
+             * Requirements
+             * @default
+             */
+            requirements: string;
         };
         /** SubmissionSelection */
         SubmissionSelection: {
@@ -3895,6 +4051,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_form_web_api_materials_forms_revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormRevise"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormRevised"];
                 };
             };
             /** @description Validation Error */
@@ -4833,6 +5022,74 @@ export interface operations {
             };
         };
     };
+    create_package_web_api_materials_submission_documents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionDocumentWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_package_web_api_materials_submission_documents__identifier__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionDocumentWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     copy_web_api_materials_submission_documents__identifier__copies_post: {
         parameters: {
             query?: never;
@@ -4952,6 +5209,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    general_plan_web_api_materials_submission_plans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionPlanWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionPlanRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_plan_web_api_materials_submission_plans__identifier__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionPlanRead"];
                 };
             };
             /** @description Validation Error */

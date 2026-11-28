@@ -452,3 +452,38 @@ def test_copied_form_keeps_native_output_without_relinking_original_application(
     assert changed.status_code==200,changed.text
     original=client.get('/web-api/applications/projects/'+application['id'],headers=HEADERS).json()
     assert original['data']['checklist'][0]['material_id']==doc['id']
+
+
+def test_long_field_revise_privacy_grounding_replay_and_no_profile_promotion(web, monkeypatch):
+    client, *_ = web
+    seed(client); model_stub(monkeypatch)
+    file = upload(client)
+    doc, _ = analyze(client, file)
+    field = next(f for f in doc['form']['fields'] if f['kind'] == 'long')
+    calls = []
+    async def revised(config, instructions, context, schema, **kwargs):
+        calls.append(context)
+        return Drafts(items=[Draft(id=field['id'], text='本人参与课程项目。', evidence_ids=[context['evidence'][0]['id']])]), {}, 'stub'
+    monkeypatch.setattr(service, 'json_completion', revised)
+    body = {'request_id': str(uuid4()), 'document_id': doc['id'], 'field_id': field['id'], 'value': '13800000000 hello@example.com', 'instruction': '精简，联系13800000000 hello@example.com'}
+    response = client.post(BASE + '/forms/revise', headers=HEADERS, json=body)
+    assert response.status_code == 200, response.text
+    assert response.json()['value'] == '本人参与课程项目。' and not response.json()['dropped']
+    assert client.post(BASE + '/forms/revise', headers=HEADERS, json=body).json() == response.json()
+    assert len(calls) == 1 and '13800000000' not in str(calls) and 'hello@example.com' not in str(calls)
+    payload = save_payload(client, doc, **{field['label']: response.json()['value']})
+    payload['ai_field_ids'] = [field['id']]
+    saved = client.put(BASE + '/forms/' + doc['id'], headers=HEADERS, json=payload)
+    assert saved.status_code == 200, saved.text
+    latest = client.get('/web-api/profile-intake', headers=HEADERS).json()['latest']
+    assert service.label_key(field['label']) not in latest['basic']['form_fields']
+    async def fabricated(config, instructions, context, schema, **kwargs):
+        return Drafts(items=[Draft(id=field['id'], text='获得国家奖学金999次。', evidence_ids=[context['evidence'][0]['id']])]), {}, 'stub'
+    monkeypatch.setattr(service, 'json_completion', fabricated)
+    rejected = client.post(BASE + '/forms/revise', headers=HEADERS, json={**body, 'request_id': str(uuid4())})
+    assert rejected.status_code == 200 and rejected.json()['value'] == body['value'] and rejected.json()['dropped']
+    short = next(f for f in doc['form']['fields'] if f['kind'] == 'short')
+    assert client.post(BASE + '/forms/revise', headers=HEADERS, json={**body, 'request_id': str(uuid4()), 'field_id': short['id']}).status_code == 422
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, web[4], 'form-revise-other@example.org')
+    assert client.post(BASE + '/forms/revise', headers=HEADERS, json={**body, 'request_id': str(uuid4())}).status_code == 404

@@ -11,7 +11,7 @@ from ..resume.api import Limiter
 from ..schemas import DocumentRead, FileRead
 from ..store import Conflict, GenerationState
 from .native import parse
-from .schemas import AnalyzeWrite, FormSave
+from .schemas import AnalyzeWrite, FormSave, FormRevise, FormRevised
 from . import service
 
 
@@ -54,6 +54,13 @@ def add_routes(router, store, profiles, applications, owner_dependency):
             return await service.analyze(store, profiles, applications, owner, payload)
         except (ModelError, Conflict, GenerationState, RevisionConflict) as exc:
             raise error(exc) from None
+
+    @router.post('/forms/revise', response_model=FormRevised)
+    async def revise_form(payload: FormRevise, owner: str = Depends(owner_dependency)):
+        from ..submission.api import run
+        check(owner)
+        return await run(store, owner, payload, 'forms-revise',
+            lambda: service.revise(store, profiles, owner, payload), FormRevised)
 
     @router.put('/forms/{identifier}', response_model=DocumentRead)
     def save_form(identifier: UUID, payload: FormSave, owner: str = Depends(owner_dependency)):

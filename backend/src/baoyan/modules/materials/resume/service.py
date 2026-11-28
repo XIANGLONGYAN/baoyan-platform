@@ -264,7 +264,7 @@ async def from_profile(profile, template):
             config = ModelConfig.from_env()
         except ModelError:
             config = None
-            missing.append('智能整理未启用，经历要点直接取自个人资料原文')
+            missing.append('智能整理未启用，经历要点直接取自个人画像原文')
         if config:
             evidence = profile_facts(profile)
             # The model sees only what bullets may draw on; contact details and preferences elsewhere stay local.
@@ -317,9 +317,9 @@ async def from_profile(profile, template):
     except ValueError:
         raise ModelError('RESUME_CONTENT_TOO_LARGE', 422) from None
     if not content.basics.name:
-        missing.append('姓名与联系方式未在个人资料中填写')
+        missing.append('姓名与联系方式未在个人画像中填写')
     if any(s.kind == 'education' for s in content.sections) and not any(e.start for s in content.sections for e in s.entries if s.kind == 'education'):
-        missing.append('本科起止时间未在个人资料中填写')
+        missing.append('本科起止时间未在个人画像中填写')
     return content, list(dict.fromkeys(missing))[:25], model, usage
 
 
