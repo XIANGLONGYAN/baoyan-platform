@@ -68,6 +68,7 @@ class PptCreate(Model):
 class PptGenerate(PptCreate):
     purpose: Literal['面试自我介绍', '科研汇报', '其他'] = '面试自我介绍'
     duration: Literal[3, 5, 8] = 5
+    requirements: str = Field(default='', max_length=12000)
 
 
 class PptSave(Model):

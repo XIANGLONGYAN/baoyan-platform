@@ -41,6 +41,8 @@ async def model(config, instructions, payload, schema, **kwargs):
         assert '【示例】林同学' not in text
         aliases = {'姓名':'name', '民族':'ethnicity', '身份证号':'id_number', '电子邮箱':'email', '联系电话':'phone'}
         return Mappings(items=[Mapping(id=f['id'], profile_field=next((v for k,v in aliases.items() if k in f['label']),None), long_text='科研经历' in f['label']) for f in payload['labels']]), {}, 'stub'
+    if 'field' in payload:
+        return Drafts(items=[Draft(id=payload['field']['id'], text='本人参与课程项目', evidence_ids=[payload['evidence'][0]['id']])]), {}, 'stub'
     return Drafts(items=[Draft(id=f['id'], text='参与课程项目', evidence_ids=[payload['evidence'][0]['id']]) for f in payload['fields']]), {}, 'stub'
 
 
@@ -97,13 +99,15 @@ def main():
                         with browser.new_context(viewport={'width':width,'height':950},accept_downloads=True) as context:
                             context.add_cookies([dict(name=c.name,value=c.value,domain='127.0.0.1',path='/') for c in client.cookies.jar])
                             page = context.new_page(); page.goto(origin+'/materials?view=new&kind=application_form')
-                            expect(page.get_by_role('heading',name='申请表',exact=False)).to_be_visible()
-                            page.get_by_label('上传报名表',exact=True).set_input_files(upload_path)
-                            page.get_by_role('button',name='识别并填写',exact=True).click()
+                            main = page.locator('#main-content')
+                            expect(main.get_by_role('button',name='申请表',exact=True)).to_have_attribute('aria-pressed','true')
+                            main.get_by_label('上传学校表格（Word 或可填写的 PDF）',exact=True).set_input_files(upload_path)
+                            main.get_by_role('button',name='3. 开始制作',exact=True).click()
                             expect(page).to_have_url(__import__('re').compile(r'[?&]document='))
-                            table = page.locator('.form-review')
+                            main.get_by_role('button',name='手动修改',exact=True).click()
+                            table = main.locator('.form-review')
                             expect(table.get_by_role('columnheader')).to_have_text(['表格项目','填入内容','来源'])
-                            expect(table.get_by_text('个人资料',exact=True).first).to_be_visible()
+                            expect(table.get_by_text('个人画像',exact=True).first).to_be_visible()
                             expect(table.get_by_text('AI 撰写',exact=True)).to_be_visible()
                             expect(table.get_by_text('需要你填',exact=True).first).to_be_visible()
                             rows = table.locator('tbody tr')
@@ -117,46 +121,51 @@ def main():
                             expect(table.get_by_label('身份证号',exact=True)).to_have_value('123456200401020019')
                             expect(table.get_by_text('需手工处理',exact=True).first).to_be_visible()
                             expect(table.get_by_role('img',name='证件照预览')).to_be_visible()
-                            if page.get_by_role('button',name='关闭提示',exact=True).count():
-                                page.get_by_role('button',name='关闭提示',exact=True).click()
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                             page.screenshot(path=PROOF/f'review-{width}.png',full_page=True)
                             table.get_by_label('姓名',exact=True).fill('【示例】核对后姓名')
                             table.get_by_label('民族',exact=True).fill('汉族')
-                            table.get_by_label('籍贯',exact=True).fill('【示例】某地')
-                            page.get_by_role('button',name='近似预览',exact=True).click()
-                            preview = page.get_by_role('region',name='近似预览',exact=True)
+                            with page.expect_response(lambda r: '/materials/forms/' in r.url and r.request.method == 'PUT') as save_response:
+                                table.get_by_label('籍贯',exact=True).fill('【示例】某地')
+                            result = save_response.value
+                            assert result.ok, result.text()
+                            saved_document = result.json()
+                            assert next(f for f in saved_document['form']['fields'] if f['label']=='姓名')['value'] == '【示例】核对后姓名', result.request.post_data
+                            expect(main.get_by_label('保存状态')).to_have_text('已保存')
+                            preview = main.get_by_role('region',name='近似预览',exact=True)
                             expect(preview.get_by_role('table',name='表格 1')).to_be_visible()
                             expect(preview).to_contain_text('【示例】核对后姓名')
                             expect(preview).to_contain_text('参与课程项目')
                             expect(preview.get_by_role('img',name='证件照预览')).to_be_visible()
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                             page.screenshot(path=PROOF/f'preview-{width}.png',full_page=True)
-                            with page.expect_response(lambda r: '/materials/forms/' in r.url and r.request.method == 'PUT') as save_response:
-                                page.get_by_role('button',name='保存并生成',exact=True).click()
-                            result = save_response.value
-                            assert result.ok, result.text()
-                            saved_document = result.json()
-                            assert next(f for f in saved_document['form']['fields'] if f['label']=='姓名')['value'] == '【示例】核对后姓名', result.request.post_data
-                            expect(page.locator('main').get_by_text('已保存。',exact=True)).to_be_visible()
                             profile = client.get('/web-api/profile-intake',headers=headers).json()['latest']
                             assert profile['basic']['name'] == '【示例】核对后姓名', profile['basic']
                             assert profile['basic']['ethnicity'] == '汉族' and profile['basic']['form_fields']['籍贯'] == '【示例】某地'
+                            main.get_by_role('button',name='对话',exact=True).click()
+                            main.get_by_label('告诉 AI 怎么改').fill('精简科研经历')
+                            main.get_by_role('button',name='发送',exact=True).click()
+                            expect(preview).to_contain_text('本人参与课程项目')
+                            expect(main.get_by_label('保存状态')).to_have_text('已保存')
+                            main.get_by_role('button',name='撤销',exact=True).click()
+                            expect(preview).not_to_contain_text('本人参与课程项目')
+                            expect(main.get_by_label('保存状态')).to_have_text('已保存')
                             with page.expect_download() as download:
-                                page.get_by_role('button',name='下载',exact=True).click()
+                                main.get_by_role('button',name='下载',exact=True).click()
                             target = PROOF/f'filled-{width}.docx'; download.value.save_as(target)
                             output = Document(target)
                             assert '【示例】核对后姓名' in output.tables[0].cell(0,1).text
                             assert len(output.inline_shapes) == 1
                             page.reload()
-                            expect(page.get_by_label('姓名',exact=True)).to_have_value('【示例】核对后姓名')
+                            main.get_by_role('button',name='手动修改',exact=True).click()
+                            expect(main.get_by_label('姓名',exact=True)).to_have_value('【示例】核对后姓名')
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                            # Reuse an existing form without uploading its bytes again.
                             page.goto(origin+'/materials?view=new&kind=application_form')
-                            page.get_by_label('从文件库选择报名表',exact=False).select_option(saved_document['form']['template_file_id'])
-                            page.get_by_role('button',name='识别并填写',exact=True).click()
-                            expect(page.get_by_label('姓名',exact=True)).to_have_value('【示例】核对后姓名')
-                            expect(page.get_by_label('籍贯',exact=True)).to_have_value('【示例】某地')
+                            main.get_by_label('从文件库选择报名表',exact=True).select_option(saved_document['form']['template_file_id'])
+                            main.get_by_role('button',name='3. 开始制作',exact=True).click()
+                            main.get_by_role('button',name='手动修改',exact=True).click()
+                            expect(main.get_by_label('姓名',exact=True)).to_have_value('【示例】核对后姓名')
+                            expect(main.get_by_label('籍贯',exact=True)).to_have_value('【示例】某地')
                             checks.append(dict(width=width,upload=True,three_sources=True,missing_first=True,edit=True,writeback=True,download=True,preview=True,no_overflow=True))
                     browser.close()
             finally:

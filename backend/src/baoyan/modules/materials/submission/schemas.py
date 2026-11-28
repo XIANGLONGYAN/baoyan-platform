@@ -27,6 +27,8 @@ class SubmissionCopyWrite(Input):
 class SubmissionPlanWrite(Input):
     request_id: UUID
     instruction: str = Field(default='', max_length=2000)
+    requirements: str = Field(default='', max_length=12000)
+    application_id: UUID | None = None
 
 class SubmissionSelection(Input):
     source: Literal['document', 'file', 'awards_summary']
@@ -56,8 +58,8 @@ class SubmissionModelPlan(Input):
 
 class SubmissionPlanRead(SubmissionModelPlan):
     id: UUID
-    application_id: UUID
-    application_revision: int
+    application_id: UUID | None = None
+    application_revision: int = 0
     profile_revision: int | None = None
     created_at: str
     requirements: str
@@ -71,7 +73,7 @@ class SubmissionExportWrite(Input):
 
 class SubmissionExportRead(Input):
     id: UUID
-    application_id: UUID
+    application_id: UUID | None = None
     plan_id: UUID
     created_at: str
     filename: str
@@ -80,3 +82,12 @@ class SubmissionExportRead(Input):
     sha256: str
     included: list[str]
     missing: list[str]
+
+
+class SubmissionDocumentWrite(Input):
+    request_id: UUID
+    plan_id: UUID
+    title: Short = '提交文件包'
+    expected_revision: int | None = Field(default=None, ge=1)
+    entries: list[SubmissionSelection] | None = Field(default=None, max_length=40)
+    format: Literal['pdf', 'zip'] | None = None

@@ -148,6 +148,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.post('/documents', response_model=DocumentRead, status_code=201)
     def create(payload: DocumentWrite, owner: str = Depends(owner_dependency)):
+        if payload.kind == 'submission_package':
+            raise HTTPException(422, detail={'code': 'SUBMISSION_PLAN_REQUIRED'})
         if payload.kind == 'application_form':
             raise HTTPException(422, detail={'code': 'FORM_TEMPLATE_REQUIRED'})
         return store.create(owner, payload)

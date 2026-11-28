@@ -62,6 +62,7 @@ class FormContent(Model):
 
 
 class AnalyzeWrite(Model):
+    requirements: str = Field(default='', max_length=2000)
     request_id: UUID
     file_id: UUID
     application_id: UUID | None = None
@@ -80,6 +81,7 @@ class FormSave(Model):
     title: str = Field(min_length=1, max_length=200)
     values: list[FieldValue] = Field(max_length=200)
     photo_file_id: UUID | None = None
+    ai_field_ids: list[str] = Field(default_factory=list, max_length=200)
 
 
 class Mapping(Model):
@@ -100,3 +102,17 @@ class Draft(Model):
 
 class Drafts(Model):
     items: list[Draft] = Field(max_length=200)
+
+
+class FormRevise(Model):
+    request_id: UUID
+    document_id: UUID
+    field_id: str = Field(min_length=1, max_length=200)
+    value: str = Field(default='', max_length=6000)
+    instruction: str = Field(min_length=1, max_length=1000)
+
+
+class FormRevised(Model):
+    value: str = Field(max_length=6000)
+    summary: str = ''
+    dropped: list[str] = Field(default_factory=list)

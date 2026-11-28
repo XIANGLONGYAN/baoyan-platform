@@ -7,9 +7,9 @@ from .resume.model import ResumeContent, TemplateId
 from .forms.schemas import FormContent
 from .ppt.model import PptContent, TemplateId as PptTemplateId
 
-Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation', 'custom', 'application_form']
+Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation', 'custom', 'application_form', 'submission_package']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
-         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲', 'custom': '智能材料', 'application_form': '申请表'}
+         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲', 'custom': '智能材料', 'application_form': '申请表', 'submission_package': '提交文件包'}
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Body = Annotated[str, StringConstraints(max_length=40000)]
 
@@ -141,6 +141,7 @@ class DocumentRead(Input):
     template: TemplateId | PptTemplateId | None = None
     ppt_content: PptContent | None = None
     form: FormContent | None = None
+    submission_plan_id: UUID | None = None
 
 
 class DocumentSummary(Input):

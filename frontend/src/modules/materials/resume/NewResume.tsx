@@ -44,7 +44,7 @@ export function NewResume({ initialTemplate, onCreated, onError, busy, onBusy }:
   const hasProfile = !!profile.data?.latest;
   const start: Start = chosen ?? (hasProfile ? 'profile' : current.data ? 'resume' : 'blank');
 
-  // 替换 works like the 个人资料 page: bound to the account it started under, and a file already stored is
+  // 替换 works like the 个人画像 page: bound to the account it started under, and a file already stored is
   // only marked current again instead of being uploaded twice.
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
@@ -126,7 +126,7 @@ export function NewResume({ initialTemplate, onCreated, onError, busy, onBusy }:
       <ul className="resume-starts">
         <li>
           <label><input type="radio" name="resume-start" value="profile" checked={start === 'profile'} disabled={working || !hasProfile} onChange={() => setChosen('profile')} />从履历生成</label>
-          {profile.isPending ? <p className="resume-start-note" role="status">正在读取个人资料…</p> : profile.isError ? <p className="resume-start-note" role="alert">个人资料读取失败。<button type="button" className="text-button" onClick={() => profile.refetch()}>重试</button></p> : !hasProfile && <p className="resume-start-note">先完善<Link to="/profile">个人资料</Link>。</p>}
+          {profile.isPending ? <p className="resume-start-note" role="status">正在读取个人画像…</p> : profile.isError ? <p className="resume-start-note" role="alert">个人画像读取失败。<button type="button" className="text-button" onClick={() => profile.refetch()}>重试</button></p> : !hasProfile && <p className="resume-start-note">先完善<Link to="/profile">个人画像</Link>。</p>}
         </li>
         <li>
           <label><input type="radio" name="resume-start" value="resume" checked={start === 'resume'} disabled={working || !current.data} onChange={() => setChosen('resume')} />基于已有简历修改</label>

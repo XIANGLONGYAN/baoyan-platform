@@ -28,7 +28,7 @@ export function normalize(content: Content): Content {
 export function message(error: unknown): string {
   if (error instanceof ApiError) {
     const messages: Record<string, string> = {
-      PPT_UNSUPPORTED_FACT: '输出包含个人资料中没有的事实，请核对后重试。',
+      PPT_UNSUPPORTED_FACT: '输出包含个人画像中没有的事实，请核对后重试。',
       PPT_LAYOUT_OVERFLOW: '这页内容排不下，请减少要点或拆成两页。',
       PPT_AI_IN_PROGRESS: 'PPT 正在生成或修改，请稍后查看。',
       PPT_AI_LIMIT_REACHED: '今天的 AI 请求次数已用完，请明天再试。',

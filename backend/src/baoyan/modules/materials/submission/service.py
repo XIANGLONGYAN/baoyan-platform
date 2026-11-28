@@ -64,7 +64,7 @@ def validate_plan(store, profiles, owner, plan):
         seen.add(key)
         if item.source == 'document':
             record = store.read(owner, item.id, item.revision)
-            if record is None:
+            if record is None or record.kind == 'submission_package':
                 raise ModelError('SUBMISSION_INVALID_PLAN', 422)
             if record.kind == 'application_form':
                 form = getattr(record, 'form', None)
@@ -81,13 +81,13 @@ def validate_plan(store, profiles, owner, plan):
 
 
 async def plan_submission(store, profiles, applications, owner, identifier, payload):
-    project = require_project(applications, owner, identifier)
+    project = require_project(applications, owner, identifier) if identifier else None
     profile = profiles.status(owner).latest
     docs, files = store.list(owner), store.files(owner)
     awards = bool(profile and any(r.category in ('competition', 'honor') for r in profile.resume_records or []))
-    context = sanitize({'requirements': project.data.material_requirements, 'checklist': [i.title for i in project.data.checklist],
+    context = sanitize({'requirements': payload.requirements or (project.data.material_requirements if project else ''), 'checklist': [i.title for i in project.data.checklist] if project else [],
         'instruction': payload.instruction, 'documents': [dict(id=str(d.id), title=d.title, kind=d.kind, revision=d.revision, formats=
-            [getattr(store.read(owner,d.id,d.revision),'form').format] if d.kind=='application_form' and getattr(store.read(owner,d.id,d.revision),'form',None) else ['pdf','pptx'] if d.kind=='presentation' and d.template else ['pdf','docx']) for d in docs],
+            [getattr(store.read(owner,d.id,d.revision),'form').format] if d.kind=='application_form' and getattr(store.read(owner,d.id,d.revision),'form',None) else ['pdf','pptx'] if d.kind=='presentation' and d.template else ['pdf','docx']) for d in docs if d.kind != 'submission_package'],
         'files': [dict(id=str(f.id), name=f.filename, media_type=f.media_type) for f in files], 'awards_summary_available': awards}, private_values(profile))
     if len(json.dumps(context)) > 160000:
         raise ModelError('MATERIAL_CONTEXT_TOO_LARGE', 422)
@@ -110,12 +110,12 @@ async def plan_submission(store, profiles, applications, owner, identifier, payl
     if any(sanitize(e.name, private_values(profile)) != e.name for e in result.entries):
         raise ModelError('SUBMISSION_INVALID_PLAN', 422)
     plan = SubmissionPlanRead(**result.model_dump(), id=uuid5(NAMESPACE_URL, f'submission-plan:{owner}:{payload.request_id}'),
-        application_id=identifier, application_revision=project.revision, profile_revision=profile.profile_revision if profile else None,
-        created_at=now(), requirements=project.data.material_requirements,
+        application_id=identifier, application_revision=project.revision if project else 0, profile_revision=profile.profile_revision if profile else None,
+        created_at=now(), requirements=payload.requirements or (project.data.material_requirements if project else ''),
         file_hashes={str(f.id): f.sha256 for f in files if any(e.source == 'file' and e.id == f.id for e in result.entries)})
     validate_plan(store, profiles, owner, plan)
     with store.connection() as db:
-        db.execute('INSERT INTO submission_plans VALUES(?,?,?,?)', (str(plan.id), owner, str(identifier), plan.model_dump_json()))
+        db.execute('INSERT INTO submission_plans VALUES(?,?,?,?)', (str(plan.id), owner, str(identifier) if identifier else '', plan.model_dump_json()))
     return plan
 
 

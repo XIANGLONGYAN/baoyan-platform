@@ -9,12 +9,12 @@ import type { Material, SourceFile } from '../api';
 import * as api from './api';
 import './forms.css';
 
-const sourceLabels = { profile: '个人资料', ai: 'AI 撰写', missing: '需要你填' };
+const sourceLabels = { profile: '个人画像', ai: 'AI 撰写', missing: '需要你填' };
 const position = (f: api.FormField) => f.position.table != null
   ? `表格 ${f.position.table + 1} · 行 ${f.position.row! + 1} · 列 ${f.position.column! + 1}`
   : f.position.paragraph != null ? `段落 ${f.position.paragraph + 1}` : `第 ${(f.position.page ?? 0) + 1} 页`;
 
-function Photo({ id, owner }: { id: string | null | undefined; owner: string }) {
+export function FormPhoto({ id, owner }: { id: string | null | undefined; owner: string }) {
   const [url, setUrl] = useState('');
   useEffect(() => {
     let alive = true, objectUrl = '';
@@ -27,10 +27,10 @@ function Photo({ id, owner }: { id: string | null | undefined; owner: string }) 
   return url ? <img className="form-photo" src={url} alt="证件照预览" /> : null;
 }
 
-function Preview({ content, values, photoId, owner }: { content: api.FormContent; values: Record<string, string>; photoId: string | null; owner: string }) {
+export function FormPreview({ content, values, photoId, owner }: { content: api.FormContent; values: Record<string, string>; photoId: string | null; owner: string }) {
   const fields = new Map(content.fields.map(f => [f.id, f]));
   const value = (f: api.FormField) => f.manual ? '需手工处理' : f.kind === 'photo'
-    ? photoId ? <Photo id={photoId} owner={owner} /> : '照片' : values[f.id] || '';
+    ? photoId ? <FormPhoto id={photoId} owner={owner} /> : '照片' : values[f.id] || '';
   return <section className="page-section form-preview" aria-label="近似预览">
     <h2>近似预览</h2>
     {(content.tables || []).map((table, index) => <div className="form-table-scroll" key={index}>
@@ -108,7 +108,7 @@ export function FormWorkspace({ record: initial, onOpened }: { record?: Material
     }
     let result: Material;
     try {
-      result = await api.analyze({ file_id: fileId, request_id: requests.current.analyze, application_id: application || null, item_id: item || null }, owner);
+      result = await api.analyze({ requirements: '', file_id: fileId, request_id: requests.current.analyze, application_id: application || null, item_id: item || null }, owner);
     } catch (e) {
       // A new explicit click may retry a terminal model error; uncertain network results reuse the receipt.
       if (e instanceof ApiError && !['MODEL_REQUEST_RUNNING', 'REQUEST_FAILED', 'INTERNAL_ERROR'].includes(e.code)) requests.current.analyze = crypto.randomUUID();
@@ -119,7 +119,7 @@ export function FormWorkspace({ record: initial, onOpened }: { record?: Material
   });
   const persist = async () => {
     if (!record || !content) throw new Error('Missing form');
-    const snapshot = { expected_revision: record.revision, title, photo_file_id: photoId, values: content.fields.map(f => ({ id: f.id, value: values[f.id] || '' })) };
+    const snapshot = { expected_revision: record.revision, ai_field_ids: content.fields.filter(f => f.source === 'ai').map(f => f.id), title, photo_file_id: photoId, values: content.fields.map(f => ({ id: f.id, value: values[f.id] || '' })) };
     const fingerprint = JSON.stringify(snapshot);
     if (saveRequest.current?.fingerprint !== fingerprint) {
       const profile = await getIntake(undefined, owner);
@@ -161,16 +161,16 @@ export function FormWorkspace({ record: initial, onOpened }: { record?: Material
       <label className="form-title">材料名称<input value={title} maxLength={200} disabled={busy} onChange={e => { setTitle(e.target.value); changed(); }} /></label>
       <div className="segmented" role="group" aria-label="申请表视图"><button type="button" aria-pressed={view === 'review'} onClick={() => setView('review')}>逐项核对</button><button type="button" aria-pressed={view === 'preview'} onClick={() => setView('preview')}>近似预览</button></div>
       <section hidden={view !== 'review'} aria-label="逐项核对" className="page-section">
-        {content.fields.some(f => f.kind === 'photo') && <label className="form-photo-picker">证件照<select disabled={busy} value={photoId || ''} onChange={e => { setPhotoId(e.target.value || null); changed(); }}><option value="">需要你填</option>{photos.map(f => <option key={f.id} value={f.id}>{f.filename}</option>)}</select><Photo id={photoId} owner={owner} /></label>}
+        {content.fields.some(f => f.kind === 'photo') && <label className="form-photo-picker">证件照<select disabled={busy} value={photoId || ''} onChange={e => { setPhotoId(e.target.value || null); changed(); }}><option value="">需要你填</option>{photos.map(f => <option key={f.id} value={f.id}>{f.filename}</option>)}</select><FormPhoto id={photoId} owner={owner} /></label>}
         <div className="form-table-scroll"><table className="form-review"><thead><tr><th scope="col">表格项目</th><th scope="col">填入内容</th><th scope="col">来源</th></tr></thead><tbody>
           {[...content.fields].sort((a, b) => Number(b.source === 'missing' && !b.manual) - Number(a.source === 'missing' && !a.manual)).map(f => <tr key={f.id} data-source={f.source}>
             <th scope="row"><label htmlFor={`value-${f.id}`}>{f.label}</label><span className="form-position">{position(f)}</span></th>
-            <td>{f.manual ? '需手工处理' : f.kind === 'photo' ? <Photo id={photoId} owner={owner} /> : f.options?.length ? <select id={`value-${f.id}`} value={values[f.id] || ''} disabled={busy} onChange={e => { setValues(v => ({ ...v, [f.id]: e.target.value })); changed(); }}><option value="">请选择</option>{f.options.map(v => <option key={v}>{v}</option>)}</select> : <textarea id={`value-${f.id}`} aria-label={f.label} rows={f.kind === 'long' ? 4 : 1} maxLength={f.limit_unit === 'words' ? 6000 : f.max_length} value={values[f.id] || ''} disabled={busy} onChange={e => { setValues(v => ({ ...v, [f.id]: e.target.value })); changed(); }} />}</td>
-            <td>{f.manual ? '需手工处理' : f.kind === 'photo' ? photoId ? '个人资料' : '需要你填' : sourceLabels[f.source]}</td>
+            <td>{f.manual ? '需手工处理' : f.kind === 'photo' ? <FormPhoto id={photoId} owner={owner} /> : f.options?.length ? <select id={`value-${f.id}`} value={values[f.id] || ''} disabled={busy} onChange={e => { setValues(v => ({ ...v, [f.id]: e.target.value })); changed(); }}><option value="">请选择</option>{f.options.map(v => <option key={v}>{v}</option>)}</select> : <textarea id={`value-${f.id}`} aria-label={f.label} rows={f.kind === 'long' ? 4 : 1} maxLength={f.limit_unit === 'words' ? 6000 : f.max_length} value={values[f.id] || ''} disabled={busy} onChange={e => { setValues(v => ({ ...v, [f.id]: e.target.value })); changed(); }} />}</td>
+            <td>{f.manual ? '需手工处理' : f.kind === 'photo' ? photoId ? '个人画像' : '需要你填' : sourceLabels[f.source]}</td>
           </tr>)}
         </tbody></table></div>
       </section>
-      {view === 'preview' && <Preview content={content} values={values} photoId={photoId} owner={owner} />}
+      {view === 'preview' && <FormPreview content={content} values={values} photoId={photoId} owner={owner} />}
     </>}
   </div>;
 }

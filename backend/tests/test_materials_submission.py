@@ -342,3 +342,59 @@ def test_local_receipts_do_not_spend_model_budget_and_old_receipts_migrate(tmp_p
         assert receipts.reserve(store,'owner',request_id,'link',{},ai=False) is None
         receipts.finish(store,'owner',request_id,RequirementsResult(items=['手动操作']))
     assert receipts.reserve(store,'owner',uuid4(),'plan',{},ai=True) is None
+
+
+def test_unlinked_plan_document_manual_edit_undo_export_and_owner_isolation(web, monkeypatch):
+    client, *_ = web
+    owner = client.get('/web-api/auth/me', headers=HEADERS).json()['id']
+    doc = document(client, kind='resume')
+    with client.app.state.materials.connection() as db:
+        assert 'submission_plan_id' not in json.loads(db.execute('SELECT body FROM documents WHERE id=?', (doc['id'],)).fetchone()[0])
+    calls = []
+    stub(monkeypatch, SubmissionModelPlan(entries=[SubmissionSelection(source='document', id=doc['id'], revision=1, name='简历')], missing=['推荐信']), calls)
+    body = {'request_id': str(uuid4()), 'requirements': '简历及推荐信。联系someone@example.com，13800000000'}
+    response = post(client, '/submission/plans', body)
+    assert response.status_code == 200, response.text
+    plan = response.json()
+    assert plan['application_id'] is None and plan['application_revision'] == 0
+    assert post(client, '/submission/plans', body).json() == plan and len(calls) == 1
+    assert 'someone@example.com' not in str(calls) and '13800000000' not in str(calls)
+    create = {'request_id': str(uuid4()), 'plan_id': plan['id'], 'title': '无申请文件包'}
+    saved = post(client, '/submission/documents', create)
+    assert saved.status_code == 201, saved.text
+    saved = saved.json()
+    assert saved['kind'] == 'submission_package' and saved['submission_plan_id']
+    assert post(client, '/submission/documents', create).json() == saved
+    assert any(d['id'] == saved['id'] for d in client.get(BASE + '/documents', headers=HEADERS).json())
+    path = '/submission/documents/' + saved['id']
+    def edit(plan_id, revision, entries):
+        return client.put(BASE + path, headers=HEADERS, json={'request_id': str(uuid4()), 'plan_id': plan_id, 'title': '改名文件包', 'expected_revision': revision, 'entries': entries})
+    bad = edit(plan['id'], 1, [{**plan['entries'][0], 'id': str(uuid4())}])
+    assert bad.status_code == 422
+    removed = edit(plan['id'], 1, []).json()
+    assert removed['revision'] == 2
+    assert edit(plan['id'], 1, []).status_code == 409
+    undone = edit(plan['id'], 2, plan['entries']).json()
+    export = post(client, '/submission/exports', {'plan_id': undone['submission_plan_id']})
+    assert export.status_code == 200, export.text
+    raw = client.get(BASE + '/submission/exports/' + export.json()['id'] + '/download', headers=HEADERS)
+    with ZipFile(BytesIO(raw.content)) as archive:
+        assert len(archive.namelist()) == 1 and archive.read(archive.namelist()[0]).startswith(b'%PDF')
+    # Restart runs the same additive initialization with old NOT NULL application columns intact.
+    store = client.app.state.materials
+    store.init(); store.init()
+    assert str(store.read(owner, saved['id']).submission_plan_id) == undone['submission_plan_id']
+    assert store.read('another-owner', saved['id']) is None
+    from baoyan.model_api import ModelError
+    with pytest.raises(ModelError): service.read_plan(store, 'another-owner', plan['id'])
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, web[4], 'r3-other@example.org')
+    assert client.get(BASE + '/submission/plans/' + plan['id'], headers=HEADERS).status_code == 404
+    assert edit(plan['id'], 3, []).status_code == 404
+    assert client.get(BASE + '/submission/exports/' + export.json()['id'] + '/download', headers=HEADERS).status_code == 404
+
+
+def test_submission_package_requires_a_validated_plan(web):
+    client, *_ = web
+    response = client.post(BASE + '/documents', headers=HEADERS, json={'kind':'submission_package','title':'空壳文件包','body':''})
+    assert response.status_code == 422 and response.json()['detail']['code'] == 'SUBMISSION_PLAN_REQUIRED'

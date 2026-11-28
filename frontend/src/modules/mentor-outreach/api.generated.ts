@@ -340,7 +340,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /**
              * Language
              * @default zh
@@ -366,6 +366,8 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Submission Plan Id */
+            submission_plan_id?: string | null;
             /** Template */
             template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
@@ -390,7 +392,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */

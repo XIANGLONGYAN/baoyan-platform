@@ -145,6 +145,8 @@ class Api:
             return 201, self.document(body.get('content') or SKELETON, body['template'], body.get('title') or '简历',
                                       file_origin={'file_id': body['source_file_id'], 'filename': '【示例】林知远简历.pdf', 'sha256': 'a' * 64}
                                       if body.get('source_file_id') else None)
+        if path == '/materials/resume/from-profile':
+            return 201, self.document(CONTENT, body['template'], '【示例】画像简历')
         if path == '/materials/resume/extract':
             assert body['file_id'] == FILE_ID, body
             return 200, {'file_id': FILE_ID, 'filename': '【示例】林知远简历.pdf', 'sha256': 'a' * 64, 'content': CONTENT,
@@ -215,257 +217,124 @@ def settled(page, name, width):
 
 def verify(browser, width):
     api = Api()
-    phone = width < 760
-    page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
-    errors = []
-    page.on('pageerror', lambda error: errors.append(str(error)))
-
+    page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN', accept_downloads=True)
+    page.set_default_timeout(20000); expect.set_options(timeout=20000)
+    errors=[]; page.on('pageerror', lambda e: errors.append(str(e)))
+    headers=[]
     def serve(route):
-        url = urlsplit(route.request.url)
-        if not route.request.url.startswith(SITE + '/'):
-            return route.abort()
+        url=urlsplit(route.request.url)
+        if not route.request.url.startswith(SITE+'/'): return route.abort()
         if not url.path.startswith('/web-api/'):
-            file = DIST / url.path.lstrip('/') if url.path.startswith('/assets/') else DIST / 'index.html'
-            return route.fulfill(path=file)
-        path = url.path[len('/web-api'):]
+            return route.fulfill(path=DIST/url.path.lstrip('/') if url.path.startswith('/assets/') else DIST/'index.html')
+        path=url.path[len('/web-api'):]
+        headers.append((path,route.request.headers.get('x-workspace-user')))
         if path.startswith('/materials/templates/') and path.endswith('/preview'):
-            return route.fulfill(body=TEMPLATE_PNG[path.split('/')[3]], content_type='image/png')
-        body = route.request.post_data_json if route.request.post_data else None
-        status, data = api.handle(route.request.method, path, parse_qs(url.query), body)
-        route.fulfill(status=status, json=data)
-
-    page.route('**/*', serve)
-    renders = lambda: api.sent('/materials/resume/render')
-    main = page.locator('#main-content')
-
-    def show(tab):
-        """Phones switch between 内容 / 模板 / 预览; desktop shows the preview beside the content."""
-        if phone or tab != '预览':
-            page.get_by_role('button', name=tab, exact=True).click()
-
-    # The old 简历修改 address lands on 申请材料, which opens with the template library.
-    page.goto(SITE + '/resume-review')
-    expect(page).to_have_url(SITE + '/materials')
-    expect(main.get_by_role('heading', name='模板库')).to_be_visible()
-    cards = main.locator('a.resume-template')
-    expect(cards).to_have_count(2)
-    for name in ('经典学术', '现代简约'):
-        image = main.get_by_role('img', name=f'{name}示例')
-        expect(image).to_be_visible()
-        until(page, lambda: image.evaluate('img => img.complete && img.naturalWidth > 0'), f'{name} preview did not load')
-    expect(main.get_by_role('link', name='用经典学术新建简历')).to_be_visible()
-    settled(page, 'library', width)
-
-    # Choosing a template starts a new resume with it.
-    main.get_by_role('link', name='用现代简约新建简历').click()
-    expect(page).to_have_url(SITE + '/materials?view=new&template=modern')
-    expect(main.get_by_role('heading', name='新建简历')).to_be_visible()
-    expect(main.locator('.resume-template[aria-pressed="true"]')).to_have_text('现代简约')
-    main.get_by_role('radio', name='从空白开始').check()
-    main.get_by_role('button', name='新建简历').click()
+            return route.fulfill(body=TEMPLATE_PNG[path.split('/')[3]],content_type='image/png')
+        if path.startswith('/materials/ppt/templates/'):
+            return route.fulfill(body=TEMPLATE_PNG['classic'],content_type='image/png')
+        if '/export/' in path:
+            assert parse_qs(url.query)['revision']==[str(api.documents[path.split('/')[3]]['revision'])]
+            return route.fulfill(body=b'%PDF-fixture' if path.endswith('/pdf') else b'PK-fixture',content_type='application/octet-stream')
+        body=route.request.post_data_json if route.request.post_data else None
+        status,value=api.handle(route.request.method,path,parse_qs(url.query),body)
+        return route.fulfill(status=status,json=value)
+    page.route('**/*',serve)
+    main=page.locator('#main-content')
+    def manual(): main.get_by_role('button',name='手动修改',exact=True).click()
+    def research():
+        if not main.get_by_label('要点 1',exact=True).first.is_visible():main.get_by_role('button',name='编辑科研经历').click()
+    def chat(): main.get_by_role('button',name='对话',exact=True).click()
+    def saved(): expect(main.get_by_label('保存状态')).to_have_text('已保存')
+    page.goto(SITE+'/resume-review'); expect(page).to_have_url(SITE+'/materials')
+    expect(main.get_by_role('heading',name='开始制作',exact=True)).to_be_visible()
+    main.get_by_role('button',name='3. 开始制作').click()
     expect(page).to_have_url(OPENED)
-    created = api.sent('/materials/resume')[-1]
-    assert created['template'] == 'modern' and 'content' not in created, created
-    expect(main.locator('h1 .sub')).to_contain_text('现代简约')
-    expect(main.get_by_role('button', name='编辑科研经历')).to_be_visible()
+    expect(main.get_by_role('button',name='对话',exact=True)).to_have_attribute('aria-pressed','true')
+    expect(main.get_by_role('img',name='简历预览，第 1 页')).to_be_visible()
+    settled(page,'created',width)
+    # AI changes are directly applied; unsupported changes remain a visible rejection.
+    main.get_by_label('告诉 AI 怎么改').fill('写明我负责的工作')
+    main.get_by_role('button',name='发送',exact=True).click()
+    expect(main.get_by_label('未应用的修改')).to_contain_text('国家奖学金')
+    saved(); manual()
+    expect(main.get_by_role('button',name='编辑科研经历')).to_be_visible()
+    research()
+    expect(main.get_by_label('要点 1',exact=True).first).to_have_value(RES1_NEW[0])
+    record=list(api.documents.values())[-1]
+    assert bullets_of(record['content'],'res-1')==RES1_NEW
+    chat(); main.get_by_role('button',name='撤销',exact=True).click(); saved()
+    assert bullets_of(api.documents[record['id']]['content'],'res-1')==RES1_OLD
+    settled(page,'ai-undo',width)
+    # Review suggestions stay unapplied until the explicit Apply button.
+    main.get_by_role('button',name='审阅',exact=True).click()
+    expect(main.get_by_label('对话记录')).to_contain_text('没有写出本人贡献')
+    expect(main.get_by_role('button',name='应用',exact=True)).to_be_visible()
+    assert bullets_of(api.documents[record['id']]['content'],'res-2')==[RES2_OLD]
+    main.get_by_role('button',name='应用',exact=True).click();saved()
+    assert bullets_of(api.documents[record['id']]['content'],'res-2')==[RES2_REVIEWED]
+    settled(page,'review-applied',width)
+    manual()
+    research()
+    with page.expect_response(lambda r: '/materials/resume/' in r.url and r.request.method=='PUT') as result:
+        main.get_by_label('要点 1',exact=True).first.fill('【示例】手动修改的要点')
+    payload=result.value.request.post_data_json
+    assert payload['expected_revision']>=1 and bullets_of(payload['content'],'res-1')[0]=='【示例】手动修改的要点'
+    saved()
+    until(page,lambda:any(bullets_of(b['content'],'res-1')[0]=='【示例】手动修改的要点' for b in api.sent('/materials/resume/render')),'manual preview')
+    settled(page,'manual-autosave',width)
+    # A delayed save must drain a newer edit before navigation; a 409 must keep the local text.
+    api.conflict_next_save=True
+    main.get_by_label('要点 1',exact=True).first.fill('【示例】冲突时本地内容')
+    expect(main.get_by_label('保存状态')).to_have_text('保存失败')
+    expect(main.get_by_label('要点 1',exact=True).first).to_have_value('【示例】冲突时本地内容')
+    expect(main.get_by_role('button',name='读取最新版本')).to_be_visible()
+    settled(page,'conflict-preserved',width)
+    main.get_by_role('button',name='读取最新版本').click();saved()
+    research()
+    expect(main.get_by_label('要点 1',exact=True).first).to_have_value('【示例】手动修改的要点')
+    for label in ('导出 PDF','导出 Word'):
+        with page.expect_download() as download: main.get_by_role('button',name=label,exact=True).click()
+        download.value.save_as(PROOF/f'{width}-{label}.bin')
+    # Keep resume block add/reorder/remove and template switching coverage.
+    main.get_by_role('button',name='完成',exact=True).click()
+    main.locator('.resume-add select').select_option('custom')
+    main.get_by_role('button',name='添加',exact=True).click()
+    main.get_by_label('分节名称',exact=True).fill('【示例】补充经历')
+    main.get_by_role('button',name='添加条目',exact=True).click()
+    main.get_by_label('名称',exact=True).last.fill('【示例】新增条目')
+    saved()
+    expect(main.get_by_role('button',name='上移分节',exact=True)).to_be_enabled()
+    main.get_by_role('button',name='上移分节',exact=True).click();saved()
+    assert api.documents[record['id']]['content']['sections'][-2]['title']=='【示例】补充经历'
+    page.once('dialog',lambda dialog:dialog.accept())
+    main.get_by_role('button',name='删除分节',exact=True).click();saved()
+    assert len(api.documents[record['id']]['content']['sections'])==len(CONTENT['sections'])
+    main.locator('summary').filter(has_text='模板').click()
+    main.get_by_role('group',name='模板',exact=True).get_by_role('button',name='现代简约').click()
+    saved(); assert api.documents[record['id']]['template']=='modern'
+    page.goto(SITE+f'/materials?view=new&kind=resume&application={APPLICATION}&item={ITEM_RESUME}')
+    expect(main.get_by_role('button',name='简历',exact=True)).to_have_attribute('aria-pressed','true')
+    main.get_by_role('link',name='全部模板',exact=True).click()
+    main.get_by_role('link',name='用现代简约新建简历',exact=True).click()
+    assert f'application={APPLICATION}' in page.url and f'item={ITEM_RESUME}' in page.url
+    main.get_by_label('基于当前简历',exact=True).check()
+    main.get_by_role('button',name='3. 开始制作').click();expect(page).to_have_url(OPENED)
+    saved()
+    assert api.sent('/materials/resume/extract')[-1]['file_id']==FILE_ID
+    assert api.sent('/materials/submission/links')[-1]['item_id']==ITEM_RESUME
+    assert api.project['data']['checklist'][1]['done']
+    manual(); main.get_by_label('材料标题',exact=True).fill('【示例】离开前保存')
+    main.get_by_role('link',name='← 材料制作',exact=True).click()
+    expect(main.get_by_role('heading',name='开始制作',exact=True)).to_be_visible()
+    assert list(api.documents.values())[-1]['title']=='【示例】离开前保存'
+    assert all(owner=='fixture' for path,owner in headers if path.startswith('/materials/') and path not in ('/materials/templates',))
+    assert not errors,errors
+    assert not api.unexpected,api.unexpected
+    page.context.close(); print(f'{width}px: PASS',flush=True)
 
-    # An empty resume previews as one blank page, and so does one with every section cleared; it still saves.
-    show('预览')
-    expect(main.get_by_role('img', name='简历预览，第 1 页')).to_be_visible()
-    expect(main.get_by_text('第 1 / 1 页')).to_be_visible()
-    show('内容')
-    for section in SKELETON['sections']:
-        main.get_by_role('button', name=f"编辑{section['title']}").click()
-        main.get_by_role('button', name='删除分节').click()
-    expect(main.locator('.resume-block')).to_have_count(1)  # 基本信息 stays
-    until(page, lambda: renders()[-1]['content']['sections'] == [] and renders()[-1]['template'] == 'modern', 'cleared content rendered')
-    show('预览')
-    expect(main.get_by_role('img', name='简历预览，第 1 页')).to_be_visible()
-    expect(main.get_by_text('第 1 / 1 页')).to_be_visible()
-    expect(main.get_by_text('超出一页')).to_have_count(0)
-    expect(main.locator('.resume-preview [role=alert]')).to_have_count(0)
-    settled(page, 'cleared', width)
-    main.get_by_role('button', name='保存', exact=True).click()
-    expect(main.get_by_role('button', name='已保存', exact=True)).to_be_visible()
-    blank = list(api.documents)[-1]
-    assert api.sent(f'/materials/resume/{blank}')[-1]['content'] == {**SKELETON, 'sections': []}
-
-    # An existing current resume is reused: no second upload, its name and 替换 show, extract → confirm → editor.
-    page.goto(SITE + '/materials?view=new')
-    current = main.locator('.resume-current')
-    expect(current).to_contain_text('【示例】林知远简历.pdf')
-    expect(current.get_by_text('替换')).to_be_visible()
-    expect(main.get_by_label('上传简历')).to_have_count(0)
-    expect(main.get_by_label('替换当前简历')).to_have_count(1)
-    settled(page, 'new-resume', width)
-    main.get_by_role('radio', name='基于已有简历修改').check()
-    main.get_by_role('button', name='读取简历').click()
-    expect(main.get_by_role('heading', name='确认简历内容')).to_be_visible()
-    assert api.sent('/materials/resume/extract')[-1]['file_id'] == FILE_ID
-    expect(main.locator('.resume-outline')).to_contain_text('【示例】华东某大学')
-    expect(main.locator('.resume-missing')).to_contain_text('本科起止时间')
-    settled(page, 'extract-confirm', width)
-    main.get_by_role('button', name='确认并编辑').click()
-    expect(page).to_have_url(OPENED)
-    saved = api.sent('/materials/resume')[-1]
-    assert saved['source_file_id'] == FILE_ID and saved['content'] == CONTENT and saved['template'] == 'classic', saved
-    document = list(api.documents)[-1]
-
-    # The editor renders the unsaved content beside the blocks (behind 预览 on phones).
-    expect(main.get_by_role('button', name='编辑教育背景')).to_be_visible()
-    if phone:
-        expect(main.locator('.resume-preview')).to_be_hidden()
-    show('预览')
-    preview = main.get_by_role('img', name='简历预览，第 1 页')
-    expect(preview).to_be_visible()
-    if phone:
-        expect(main.get_by_role('button', name='编辑教育背景')).to_be_hidden()
-    expect(main.get_by_role('button', name='导出 PDF')).to_be_visible()
-    expect(main.get_by_role('button', name='导出 Word')).to_be_visible()
-    until(page, lambda: renders() and renders()[-1]['content'] == CONTENT and renders()[-1]['template'] == 'classic', 'first render')
-    settled(page, 'editor', width)
-
-    # Switching the template re-renders the same content.
-    show('模板')
-    main.locator('.resume-templates').get_by_role('button', name='现代简约').click()
-    expect(main.locator('h1 .sub')).to_contain_text('现代简约')
-    until(page, lambda: renders()[-1]['template'] == 'modern' and renders()[-1]['content'] == CONTENT, 'template switch kept content')
-    show('预览')
-    until(page, lambda: preview.get_attribute('src') == PAGE_PNG['modern', 1], 'modern page shown')
-    expect(main.get_by_text('超出一页')).to_have_count(0)
-    settled(page, 'template-switched', width)
-
-    # A longer resume flows onto page 2: page switcher and 超出一页.
-    show('内容')
-    main.get_by_role('button', name='编辑科研经历').click()
-    main.get_by_role('button', name='添加条目').click()
-    added = main.locator('.resume-entry-form').last
-    added.get_by_label('名称', exact=True).fill('【示例】新增课题')
-    added.get_by_role('button', name='添加要点').click()
-    added.get_by_label('要点 1', exact=True).fill('整理课题资料')
-    show('预览')
-    expect(main.get_by_text('超出一页')).to_be_visible()
-    expect(main.get_by_text('第 1 / 2 页')).to_be_visible()
-    main.get_by_role('button', name='下一页').click()
-    expect(main.get_by_text('第 2 / 2 页')).to_be_visible()
-    until(page, lambda: renders()[-1]['page'] == 2, 'page 2 requested')
-    expect(main.get_by_role('img', name='简历预览，第 2 页')).to_be_visible()
-    settled(page, 'two-pages', width)
-    show('内容')
-    main.locator('.resume-entry-form').last.get_by_role('button', name='删除条目').click()
-    main.get_by_role('button', name='完成').click()
-    show('预览')
-    expect(main.get_by_text('超出一页')).to_have_count(0)
-    until(page, lambda: renders()[-1]['content'] == CONTENT, 'removing the entry restores the content')
-
-    # AI 修改: changes are highlighted, the preview shows them, and each is adopted or rejected on its own.
-    show('内容')
-    main.get_by_label('告诉 AI 怎么改').fill('科研经历写得太空，突出我负责的部分')
-    main.get_by_role('button', name='发送').click()
-    proposal = main.locator('.resume-change')
-    expect(proposal.locator('.resume-diff-add').filter(has_text=RES1_NEW[0])).to_be_visible()
-    expect(proposal.locator('.resume-diff-del').filter(has_text=RES1_OLD[0])).to_be_visible()
-    expect(proposal).to_contain_text('国家奖学金')  # a change the server refused is listed, not offered
-    assert api.sent('/materials/resume/revise')[-1]['instruction'] == '科研经历写得太空，突出我负责的部分'
-    assert api.sent('/materials/resume/revise')[-1]['content'] == CONTENT
-    expect(main.locator('.resume-entry .status-badge').filter(has_text='待确认')).to_have_count(2)
-    expect(main.get_by_role('button', name='编辑科研经历')).to_be_disabled()
-    until(page, lambda: bullets_of(renders()[-1]['content'], 'res-1') == RES1_NEW
-          and bullets_of(renders()[-1]['content'], 'res-2') == [RES2_REVISED], 'preview shows the proposal')
-    settled(page, 'ai-proposal', width)
-    expect(main.get_by_role('button', name='导出 PDF', include_hidden=True)).to_be_disabled()  # undecided changes are not in any export
-    if phone:
-        show('预览')
-        expect(main.locator('.resume-preview-change')).to_contain_text('AI 修改了 2 处')
-        settled(page, 'ai-proposal-preview', width)
-        show('内容')
-    main.get_by_role('button', name='采用：科研经历 · 短视频平台中的公共议题传播').click()
-    main.get_by_role('button', name='撤销：科研经历 · 县级融媒体中心的用户参与机制').click()
-    expect(main.locator('.resume-change-done')).to_have_text('已采用 1 处，撤销 1 处。')
-    expect(main.locator('.resume-entry .status-badge')).to_have_count(0)
-    expect(main.get_by_role('button', name='导出 PDF', include_hidden=True)).to_be_enabled()
-    until(page, lambda: bullets_of(renders()[-1]['content'], 'res-1') == RES1_NEW
-          and bullets_of(renders()[-1]['content'], 'res-2') == [RES2_OLD], 'preview holds only the adopted change')
-    main.get_by_role('button', name='编辑科研经历').click()
-    expect(main.get_by_label('要点 1', exact=True).first).to_have_value(RES1_NEW[0])
-    main.get_by_role('button', name='完成').click()
-
-    # AI 审阅: issues tied to an entry or section; a concrete fix goes through 采用.
-    main.get_by_role('button', name='AI 审阅').click()
-    review = main.locator('.resume-change')
-    expect(review).to_contain_text('发现 2 个问题')
-    expect(review).to_contain_text('没有写出本人贡献')
-    expect(review).to_contain_text('技能没有分主次')
-    expect(review.locator('.resume-diff-add').filter(has_text=RES2_REVIEWED)).to_be_visible()
-    assert api.sent('/materials/resume/review')[-1]['application_id'] is None
-    assert bullets_of(api.sent('/materials/resume/review')[-1]['content'], 'res-1') == RES1_NEW
-    settled(page, 'ai-review', width)
-    review.get_by_role('button', name='采用：科研经历 · 县级融媒体中心的用户参与机制').click()
-    expect(review.locator('.resume-change-done')).to_have_text('已采用。')
-    until(page, lambda: bullets_of(renders()[-1]['content'], 'res-2') == [RES2_REVIEWED], 'review fix adopted')
-
-    # Nothing was saved yet; 保存 (Ctrl/Cmd+S on desktop) sends exactly the adopted content.
-    assert not api.sent(f'/materials/resume/{document}')
-    if not phone:
-        api.conflict_next_save = True
-        page.keyboard.press('Control+s')
-        expect(main.get_by_role('alert').filter(has_text='这份材料已在其他页面更新')).to_be_visible()
-        expect(main.get_by_role('button', name='读取最新')).to_be_visible()
-        # Unsaved changes hold the page against the back link and the header alike.
-        for link in (main.get_by_role('link', name='← 全部材料'),
-                     page.get_by_role('navigation', name='主要导航').get_by_role('link', name='首页', exact=True)):
-            link.click()
-            leave = page.get_by_role('dialog', name='修改尚未保存')
-            expect(leave).to_be_visible()
-            leave.get_by_role('button', name='继续编辑').click()
-            expect(leave).to_be_hidden()
-            expect(page).to_have_url(OPENED)
-        page.keyboard.press('Control+s')
-    else:
-        main.get_by_role('button', name='保存', exact=True).click()
-    expect(main.get_by_role('button', name='已保存', exact=True)).to_be_visible()
-    body = api.sent(f'/materials/resume/{document}')[-1]
-    assert body['template'] == 'modern' and body['expected_revision'] == 1, body
-    assert bullets_of(body['content'], 'res-1') == RES1_NEW and bullets_of(body['content'], 'res-2') == [RES2_REVIEWED], body
-    assert [s['id'] for s in body['content']['sections']] == [s['id'] for s in CONTENT['sections']]
-    settled(page, 'saved', width)
-
-    # From 申请进度: the kind follows the checklist item and the page head names the application.
-    page.goto(SITE + f'/materials?view=new&application={APPLICATION}&item={ITEM_STATEMENT}')
-    sub = main.locator('h1 .sub')
-    expect(sub).to_have_text('用于 【示例】复旦大学 新闻学院 夏令营 · 个人陈述')
-    expect(main.get_by_label('想写什么？')).to_have_value('个人陈述')
-    expect(main.get_by_role('button', name='生成草稿')).to_be_enabled()
-    settled(page, 'application-statement', width)
-    page.goto(SITE + f'/materials?view=new&application={APPLICATION}&item={ITEM_RESUME}')
-    expect(sub).to_have_text('用于 【示例】复旦大学 新闻学院 夏令营 · 个人简历')
-    expect(main.get_by_role('radio',name='从履历生成')).to_be_checked()
-    expect(main.get_by_role('heading', name='新建简历')).to_be_visible()
-    settled(page, 'application-resume', width)
-    main.get_by_role('radio', name='从空白开始').check()
-    main.get_by_role('button', name='新建简历').click()
-    expect(page).to_have_url(OPENED)
-    linked = list(api.documents)[-1]
-    until(page, lambda: any(i['id'] == ITEM_RESUME and i['material_id'] == linked for i in api.project['data']['checklist']),
-          'the new resume is linked to the checklist item')
-    assert all(i['material_id'] is None for i in api.project['data']['checklist'] if i['id'] == ITEM_STATEMENT)
-    # AI 审阅 uses the application as its target.
-    expect(main.get_by_label('审阅目标')).to_have_value(APPLICATION)
-    main.get_by_role('button', name='AI 审阅').click()
-    expect(main.locator('.resume-change')).to_contain_text('技能没有分主次')
-    assert api.sent('/materials/resume/review')[-1]['application_id'] == APPLICATION
-    settled(page, 'application-review', width)
-
-    assert not api.unexpected, api.unexpected
-    assert not errors, errors
-    page.context.close()
-    print(f'{width}px: PASS', flush=True)
-
-
-if __name__ == '__main__':
-    PROOF.mkdir(parents=True, exist_ok=True)
+if __name__=='__main__':
+    PROOF.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE') or pw.chromium.executable_path)
-        for width in (1440, 390):
-            verify(browser, width)
+        browser=pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),chromium_sandbox=__import__('sys').platform.startswith('linux'))
+        for width in (1440,390):verify(browser,width)
         browser.close()

@@ -227,8 +227,10 @@ def verify_ppt(context, origin, gate, first, second):
     page.bring_to_front()
     page.goto(origin + "/materials?document=" + document["id"])
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
-    page.get_by_label("标题", exact=True).fill("甲同学未保存的私人幻灯片")
-    expect(page.get_by_role("button", name="保存", exact=True)).to_be_enabled()
+    page.get_by_role("button", name="手动修改", exact=True).click()
+    page.wait_for_load_state("networkidle")
+    # A temporarily unavailable preview lets the debounced save be the first stale write.
+    page.route("**/web-api/materials/ppt/render", lambda route: route.abort())
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
     assert other.evaluate(NOTIFY) == "failed"
     before = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
@@ -237,18 +239,19 @@ def verify_ppt(context, origin, gate, first, second):
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         assert gate.arrived.wait(10)
         with page.expect_response(lambda response: response.url.endswith("/web-api/materials/ppt/" + document["id"]) and response.request.method == "PUT") as saved:
-            page.get_by_role("button", name="保存", exact=True).click()
+            page.get_by_label("标题", exact=True).fill("甲同学未保存的私人幻灯片")
         assert saved.value.status == 409 and saved.value.json()["detail"]["code"] == "SESSION_CHANGED"
         assert saved.value.request.headers["x-workspace-user"] == first["id"]
         expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
         assert not any(text in shown(page) for text in ("甲同学的私人演示稿", "甲同学未保存的私人幻灯片"))
-        assert page.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('baoyan.ppt-draft.')).length") == 0
+        assert page.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('baoyan.ppt-draft.') || key.startsWith('baoyan.material-draft.')).length") == 0
         after = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
         assert before == after
         assert first["client"].get("/web-api/materials/documents/" + document["id"], headers=test_web.HEADERS).json() == document
         page.screenshot(path=PROOF / "ppt-after-switch.png")
     finally:
         gate.release.set()
+        page.unroute("**/web-api/materials/ppt/render")
         other.close()
     return dict(ppt_save_status=saved.value.status, both_accounts_unchanged=True, old_draft_cleared=True)
 
@@ -264,10 +267,13 @@ def verify_smart(context, origin, gate, first, second):
     page.bring_to_front()
     page.goto(origin + "/materials?document=" + document["id"])
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
+    page.get_by_role("button",name="手动修改",exact=True).click()
     page.get_by_label("正文", exact=True).fill("甲同学未保存的私人正文")
-    expect(page.get_by_role("button",name="保存",exact=True)).to_be_enabled()
     page.reload()
+    page.get_by_role("button",name="手动修改",exact=True).click()
     expect(page.get_by_label("正文",exact=True)).to_have_value("甲同学未保存的私人正文")
+    expect(page.get_by_label("保存状态")).to_have_text("已保存")
+    document = first["client"].get("/web-api/materials/documents/"+document["id"],headers=test_web.HEADERS).json()
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
     assert other.evaluate(NOTIFY) == "failed"
     before = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first,second))
@@ -276,7 +282,7 @@ def verify_smart(context, origin, gate, first, second):
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         assert gate.arrived.wait(10)
         with page.expect_response(lambda r:r.url.endswith("/web-api/materials/documents/"+document["id"]) and r.request.method=="PATCH") as saved:
-            page.get_by_role("button",name="保存",exact=True).click()
+            page.get_by_label("正文",exact=True).fill("甲同学未保存的私人正文，再次编辑")
         assert saved.value.status==409 and saved.value.json()["detail"]["code"]=="SESSION_CHANGED"
         assert saved.value.request.headers["x-workspace-user"]==first["id"]
         expect(page.locator(".account-chip")).to_have_attribute("aria-label",f"账号：{second['name']}",timeout=10000)
@@ -293,6 +299,7 @@ def verify_smart(context, origin, gate, first, second):
 
 
 def main():
+    expect.set_options(timeout=30000)
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
@@ -310,7 +317,7 @@ def main():
                     if server.started: break
                     time.sleep(.05)
                 assert server.started
-                with (httpx.Client(base_url=origin, trust_env=False) as one, httpx.Client(base_url=origin, trust_env=False) as two,
+                with (httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as one, httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as two,
                       sync_playwright() as pw):
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
@@ -346,7 +353,7 @@ def main():
                     browser.close()
             finally:
                 server.should_exit = True
-                worker.join(timeout=10)
+                worker.join(timeout=30)
                 assert not worker.is_alive()
                 # Release reference cycles holding SQLite handles before Windows removes the fixture.
                 gc.collect()

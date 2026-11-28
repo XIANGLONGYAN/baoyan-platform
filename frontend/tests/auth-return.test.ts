@@ -12,3 +12,8 @@ test('files page is a safe login return destination', () => {
   assert.equal(safeReturnPath('/files'), '/files');
   for (const path of ['/files/evil', '/files#bad', '/files?next=//evil.test']) assert.equal(safeReturnPath(path), '/');
 });
+
+test('material templates login preserves only the implemented library path', () => {
+  assert.equal(safeReturnPath('/materials/templates?tab=ppt'), '/materials/templates?tab=ppt');
+  assert.equal(safeReturnPath('/materials/templates/unknown'), '/');
+});
