@@ -33,12 +33,12 @@ async def test_candidate_paired_same_cases_no_auto_release_or_prompt_mutation(tm
         if stage=='proposal':return {'instruction':'保留明确学校原词','rationale':'generic only'}
         return {'queries':[{'goal_id':'g1','platform':'official','query':'天津大学 报名'}]}
     baseline='shared baseline'
-    proposal=await iteration.propose('queries',baseline,iteration.aggregate(store.path),runner)
+    proposal=iteration.candidate('queries','保留明确学校原词',baseline,iteration.aggregate(store.path))
     cases=[{'id':'explicit_school','origin':'synthetic','input':{'available_platforms':['official'],'goals':[{'goal_id':'g1'}]},'required_terms':['天津大学']}]
     report=await iteration.compare(proposal,baseline,cases,runner,iteration.query_checks)
     assert report['release_state']=='candidate_only' and report['publication']=='team_review_required'
-    assert calls[1][2]==calls[2][2] and all(report['cases'][0]['candidate']['checks'].values())
-    assert set(calls[0][2])=={'stage','baseline','aggregate'}
+    assert calls[0][2]==calls[1][2] and all(report['cases'][0]['candidate']['checks'].values())
+    assert not hasattr(iteration,'propose')
     with pytest.raises(ValueError):await iteration.compare(proposal,'changed',cases,runner,iteration.query_checks)
     with pytest.raises(ValueError):await iteration.compare(proposal,baseline,[{**cases[0],'origin':'private'}],runner,iteration.query_checks)
 
@@ -54,7 +54,8 @@ async def test_workflow_consumes_only_owner_feedback_on_wechat_planning(tmp_path
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
         assert (await client.post('/w/workflow/turns',json=body())).json()['state']=='completed'
         plans=[data for stage,data in fixture.calls if stage=='queries']
-        assert plans[0]['personal_wechat_feedback']['prefer']==['报名延期']
+        assert any(data['personal_wechat_feedback'].get('prefer')==['报名延期'] for data in plans)
+        assert all(data['available_platforms']==['wechat'] for data in plans if data['personal_wechat_feedback'])
         assert all('personal_wechat_feedback' not in data for stage,data in fixture.calls if stage!='queries')
         owner[0]='bob';fixture.calls.clear()
         assert (await client.post('/w/workflow/turns',json=body())).json()['state']=='completed'
@@ -107,3 +108,81 @@ async def test_official_only_never_reads_wechat_feedback(tmp_path):
         assert (await client.post('/w/workflow/turns',json=body(question='只看官网'))).json()['state']=='completed'
     assert all(sources==['official'] for _,_,sources in f.searches)
     assert all(not data['personal_wechat_feedback'] for stage,data in f.calls if stage=='queries')
+
+
+@pytest.mark.asyncio
+async def test_mixed_planning_cannot_leak_personal_terms_to_other_sources(tmp_path):
+    f=Fixture();owner,app,runtime=setup(tmp_path,f)
+    original=f.model
+    async def model(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='queries' and data['personal_wechat_feedback']:
+            for query in result['queries']:query['query']+=' 本人反馈词'
+        return result
+    runtime.runner=model
+    runtime.feedback_reader=lambda owner:{'version':1,'prefer':['本人反馈词'],'reduce':[]}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        assert (await client.post('/w/workflow/turns',json=body())).json()['state']=='completed'
+    assert any('本人反馈词' in query for _,query,sources in f.searches if sources==['wechat'])
+    assert all('本人反馈词' not in query for _,query,sources in f.searches if sources!=['wechat'])
+    for stage,data in f.calls:
+        if stage=='queries' and data['available_platforms']!=['wechat']:
+            assert not data['personal_wechat_feedback']
+            assert not any('本人反馈词' in q['query'] for q in data['previous_queries'])
+
+
+def test_invalid_optional_profile_degrades_without_breaking_search(tmp_path):
+    from baoyan.modules.information_search.wechat_preferences import PersonalStore,read_profile
+    store=PersonalStore(tmp_path/'follows.sqlite')
+    with store.database() as db:
+        db.execute('INSERT INTO wechat_profiles(owner,version,profile) VALUES(?,?,?)',('alice',1,'broken JSON'))
+    assert read_profile(store,'alice')=={}
+
+
+def test_candidate_checks_reject_excluded_terms_wrong_route_and_untrusted_url():
+    case={'input':{'available_platforms':['wechat'],'goals':[{'goal_id':'g1','platforms':{'value':['wechat']}}]},'forbidden_positive_terms':['报名延期']}
+    result=iteration.query_checks(case,{'queries':[{'goal_id':'g1','platform':'wechat','query':'天津大学 报名延期'}]})
+    assert not result['exclusions']
+    result=iteration.query_checks(case,{'queries':[{'goal_id':'g1','platform':'official','query':'天津大学','source_url':'https://untrusted.example'}]})
+    assert not result['source_constraints'] and not result['trusted_links']
+
+
+@pytest.mark.asyncio
+async def test_offline_comparison_uses_production_call_schema_and_prompt_wrapper(monkeypatch):
+    from baoyan.modules.information_search import workflow_model
+    calls=[]
+    async def model(stage,data,choice,schema,*,prompt_override=None):
+        calls.append((stage,choice,schema.__name__,prompt_override))
+        return {'queries':[{'goal_id':'g1','platform':'official','query':'public query'}]}
+    monkeypatch.setattr(workflow_model,'model_json',model)
+    output=await iteration.production_run('queries','candidate instruction',{},'deepseek-flash')
+    assert output['queries'] and calls==[('queries','deepseek-flash','QueryPlan','candidate instruction')]
+
+
+def test_single_owner_default_cli_never_generates_shared_candidate(tmp_path,monkeypatch):
+    import sys
+    store=WorkflowStore(tmp_path/'workflow.sqlite')
+    with store.db() as db:
+        db.execute('INSERT INTO search_turns VALUES(?,?,?,?,?,?,?,?,?)',('alice','t','r','fp','{}','completed','claim',0,'{}'))
+    async def forbidden(*args,**kwargs):raise AssertionError('Usage must not trigger global model calls')
+    monkeypatch.setattr(iteration,'production_run',forbidden)
+    output=tmp_path/'report'
+    monkeypatch.setattr(sys,'argv',['prompt_iteration',str(store.path),str(output)])
+    iteration.main()
+    assert json.loads((output/'aggregate.json').read_text())['users']==1
+    assert [p.name for p in output.iterdir()]==['aggregate.json']
+
+
+@pytest.mark.asyncio
+async def test_optional_wechat_planning_failure_preserves_other_source_results(tmp_path):
+    f=Fixture();owner,app,runtime=setup(tmp_path,f)
+    original=f.model
+    async def model(stage,data,choice,schema):
+        if stage=='queries' and data['personal_wechat_feedback']:raise ValueError('controlled optional plan failure')
+        return await original(stage,data,choice,schema)
+    runtime.runner=model;runtime.feedback_reader=lambda owner:{'version':1,'prefer':['报名'],'reduce':[]}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        result=(await client.post('/w/workflow/turns',json=body())).json()
+    assert result['state']=='completed' and result['cards']
+    assert any(sources==['official'] for _,_,sources in f.searches)
+    assert not any(sources==['wechat'] for _,_,sources in f.searches)

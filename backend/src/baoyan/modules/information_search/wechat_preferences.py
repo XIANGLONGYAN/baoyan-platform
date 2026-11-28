@@ -6,6 +6,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 import re
+import sqlite3
 import time
 from urllib.parse import parse_qs, urlsplit
 
@@ -54,10 +55,15 @@ class Profile(BaseModel):
 
 def read_profile(store,owner):
     """Read the last committed owner profile without another learning/model request."""
-    with store.database() as db:
-        row=db.execute('SELECT profile,version FROM wechat_profiles WHERE owner=?',(owner,)).fetchone()
-    if not row or not row['version']:return {}
-    return dict(version=row['version'],**Profile.model_validate_json(row['profile']).model_dump())
+    try:
+        with store.database() as db:
+            row=db.execute('SELECT profile,version FROM wechat_profiles WHERE owner=?',(owner,)).fetchone()
+        if not row or not row['version']:return {}
+        return dict(version=row['version'],**Profile.model_validate_json(row['profile']).model_dump())
+    except (sqlite3.DatabaseError,OSError,ValueError):
+        # Optional learned wording must not disable healthy search sources.
+        return {}
+
 
 
 def init(db):

@@ -55,29 +55,15 @@ async def compare(proposal,baseline,cases,run,check):
             'baseline_sha256':proposal['baseline_sha256'],'cases':results,
             'case_set_sha256':hashlib.sha256(json.dumps(cases,sort_keys=True,ensure_ascii=False).encode()).hexdigest()}
 
-async def propose(stage,baseline,counts,run):
-    # The optimization model sees counts and shared instructions, no personal profile or examples.
-    candidate(stage,'validation only',baseline,counts)
-    response=await run('proposal',
-        '根据枚举聚合提出一条通用提示词改进候选，不推断个人事实，不复述用户用词。无充分依据可返回空instruction。只输出JSON {"instruction":"...","rationale":"..."}。不声称少量样本证明有效。',
-        {'stage':stage,'baseline':baseline,'aggregate':counts})
-    if not response.get('instruction','').strip(): return None
-    return candidate(stage,response['instruction'],baseline,counts)
-
-
-async def provider_run(stage,prompt,data):
-    """Explicit offline invocation through the project's configured model, not a live prompt override."""
-    from ..xiaohongshu.connector.model import ModelSettings,create_model_client,run_model
-    class NoTools:
-        def tool_definitions(self): return []
-        async def call_tool(self,*args,**kwargs): return {'ok':False}
-    settings=ModelSettings.for_choice('deepseek-flash')
-    async with create_model_client(settings,timeout=25) as client:
-        result=await run_model(json.dumps(data,ensure_ascii=False),connector=NoTools(),model_client=client,
-            model_name=settings.model,max_rounds=1,max_tool_calls=0,skill_instructions=prompt,
-            thinking_mode=settings.thinking_mode,use_responses=settings.uses_responses)
-    if result.status!='completed' or not result.answer: raise ValueError('Incomplete model output')
-    return json.loads(result.answer)
+async def production_run(stage,prompt,data,choice='configured'):
+    """Use the production call, provider settings, schema assembly, retry and validation."""
+    from .workflow_model import Budget,call,model_json
+    from .workflow_models import QueryPlan
+    if stage!='queries':raise ValueError('This evaluation entry supports queries only')
+    async def runner(name,payload,model_choice,schema):
+        return await model_json(name,payload,model_choice,schema,prompt_override=prompt)
+    result=await call(stage,data,choice,QueryPlan,Budget(),runner=runner)
+    return result.model_dump()
 
 
 def query_checks(case,output):
@@ -88,6 +74,8 @@ def query_checks(case,output):
     goal_platforms={g['goal_id']:g.get('platforms',{}).get('value',[]) for g in case['input'].get('goals',[])}
     return {'schema':True,'source_constraints':all(q.platform in allowed and q.goal_id in goal_platforms and (not goal_platforms[q.goal_id] or q.platform in goal_platforms[q.goal_id]) for q in plan.queries),
             'explicit_terms':all(all(term in q.query for term in required) for q in plan.queries),
+            'exclusions':all(not any(term in q.query for term in case.get('forbidden_positive_terms',[])) for q in plan.queries),
+            'trusted_links':all(not q.source_url or q.source_url in case['input'].get('verified_directory_links',[]) for q in plan.queries) and all(url in case['input'].get('verified_directory_links',[]) for url in plan.follow_link_candidates),
             'has_queries':bool(plan.queries)}
 
 
@@ -98,19 +86,21 @@ def main():
     parser=argparse.ArgumentParser(description='Private-free aggregate and candidate-only paired evaluation')
     parser.add_argument('database',type=Path)
     parser.add_argument('output',type=Path)
-    parser.add_argument('--model-proposal',action='store_true',help='Explicitly spend model calls on a generic queries-stage candidate')
-    parser.add_argument('--cases',type=Path,help='Reviewed synthetic query cases, required to evaluate proposal')
+    parser.add_argument('--candidate',type=Path,help='Team-provided shared queries instruction JSON; no automatic proposal generation')
+    parser.add_argument('--cases',type=Path,help='Reviewed synthetic query cases')
+    parser.add_argument('--model-choice',default='configured',choices=('configured','deepseek-flash','gpt-6.2-sol'))
     args=parser.parse_args()
     counts=aggregate(args.database)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'aggregate.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2),encoding='utf-8')
-    if args.model_proposal:
-        if not args.cases: parser.error('--cases is required with --model-proposal')
+    if args.candidate:
+        if not args.cases: parser.error('--cases is required with --candidate')
         async def evaluate():
-            proposal=await propose('queries',PROMPTS['queries'],counts,provider_run)
-            if proposal is None: return {'release_state':'no_candidate'}
+            rule=json.loads(args.candidate.read_text(encoding='utf-8-sig'))
+            proposal=candidate('queries',rule['instruction'],PROMPTS['queries'],counts)
             cases=json.loads(args.cases.read_text(encoding='utf-8-sig'))
-            report=await compare(proposal,PROMPTS['queries'],cases,provider_run,query_checks)
+            async def run(stage,prompt,data):return await production_run(stage,prompt,data,args.model_choice)
+            report=await compare(proposal,PROMPTS['queries'],cases,run,query_checks)
             return {'candidate':proposal,'evaluation':report}
         report=asyncio.run(evaluate())
         (args.output/'candidate-evaluation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')

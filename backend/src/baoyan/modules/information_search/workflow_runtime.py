@@ -478,10 +478,29 @@ class Workflow:
             links={u for u in URL_PATTERN.findall(user_text) if official_url(u)}
             links|={u for d in data.get('read_documents_for_links',[]) for u in URL_PATTERN.findall(d['body']) if official_url(u)}
             feedback=await asyncio.to_thread(self.feedback_reader,data['owner_for_links']) if self.feedback_reader and 'wechat' in platforms else {}
-            plan=await model.call('queries',dict(original_question=request.question,goals=goals,personal_wechat_feedback=feedback,available_platforms=platforms,verified_directory_links=sorted(links),
-                platform_capabilities={p:{'boolean_syntax':False,'pagination':'adapter_defined'} for p in platforms},
-                verified_aliases=data.get('official_evidence',{}),previous_queries=queries,failure_summary=status,
-                budget_remaining={'may_expand':expansion==0}),request.model_choice,QueryPlan,budget,self.runner)
+            # Keep private feedback out of every non-WeChat planning context, including expansion history.
+            groups=([p for p in platforms if p!='wechat'],['wechat']) if feedback else (list(platforms),)
+            plan=QueryPlan()
+            for group in groups:
+                if not group:continue
+                group_goals=[g for g in goals if not g.get('platforms',{}).get('value') or set(g['platforms']['value']) & set(group)]
+                if not group_goals:continue
+                try:
+                    part=await model.call('queries',dict(original_question=request.question,goals=group_goals,
+                        personal_wechat_feedback=feedback if group==['wechat'] else {},available_platforms=group,verified_directory_links=sorted(links),
+                        platform_capabilities={p:{'boolean_syntax':False,'pagination':'adapter_defined'} for p in group},
+                        verified_aliases=data.get('official_evidence',{}),previous_queries=[q for q in queries if q['platform'] in group],
+                        failure_summary={p:status[p] for p in group if p in status},
+                        budget_remaining={'may_expand':expansion==0}),request.model_choice,QueryPlan,budget,self.runner)
+                except HTTPException:
+                    if group!=['wechat'] or not feedback or not plan.queries:raise
+                    # An optional feedback-enhanced plan must not discard healthy source plans.
+                    status['wechat']='unavailable'
+                    continue
+                if any(q.platform not in group or q.goal_id not in {g['goal_id'] for g in group_goals} for q in part.queries):
+                    raise ValueError('Query crossed isolated source planning boundary')
+                plan.queries.extend(part.queries)
+                plan.follow_link_candidates.extend(part.follow_link_candidates)
             explicit_links=[u for u in URL_PATTERN.findall(request.question) if official_url(u)]
             if explicit_links and 'official' in platforms:
                 return [q for g in goals for url in explicit_links if not g.get('platforms',{}).get('value') or 'official' in g['platforms']['value'] if (q:=Query(goal_id=g['goal_id'],platform='official',query='官网原文',source_url=url)).model_dump() not in queries]

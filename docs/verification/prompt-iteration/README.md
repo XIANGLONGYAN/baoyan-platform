@@ -1,37 +1,39 @@
-# 个人反馈接入与全站提示词候选评估
+# 个人反馈消费与全站提示词候选离线评估
 
-2026-11-29。基线 main `c2d4d09d19075634dc43e82e5a132c6e42806eac`。本批不改变部署、不合并PR。
+2026-11-29。基线main `c2d4d09d19075634dc43e82e5a132c6e42806eac`。本批不改变部署、不合并PR。
 
-用户确认：个人用词记忆、上下文按本人优化；通用规则可从大量用户使用习惯形成全站优化。全站先生成候选、离线对照、团队确认再发布。原话/个人用词不传其他用户、不拼接进共享提示词。未授权按少量样本自动生效，也不由实现者设定发布硬阈值。
+用户确认：个人用词记忆、上下文按本人优化；通用规则可从大量用户使用习惯形成全站优化。全站先候选、离线对照、团队确认后发布，个人原话/用词不传其他用户、不拼入共享提示词。充分样本、行为指标与发布阈值尚未确定，本批不自行设阈值，也不开放自动共享候选生成。
 
-## 实际改动
+## 当前实现
 
-- #98 已有逐篇反馈→模型学习→owner Profile版本和预算，以及旧微信主动搜索消费。复用已提交版本，不新增学习请求/配额，也不建第二套记忆库。
-- 新默认四阶段入口只在需要微信联网规划时读本人的已提交Profile。反馈作为微信等价表达的软参考，当前明确条件优先；不作为学校、时间、排除项等硬条件，不传入其他阶段。本人缓存足够直接返回时不读反馈、不请求外部检索。
-- `prompt_iteration.aggregate` 以SQLite只读连接计算固定状态/新题与追问计数、去重用户数量。SQL不返回owner、问题、上下文、材料、URL或个人词汇。未知状态只记other。
-- `propose` 可调用现有工作台DeepSeek Flash，输入仅共享基线和计数，生成通用候选；允许无候选。`compare` 对同一组经审查的synthetic样例配对运行基线/候选，输出程序检查结果和错误类型；不输出模型原始回答或错误正文。
-- 评估产物始终candidate_only/team_review_required。没有自动修改PROMPTS、自动获胜阈值、定时全站发布或新公开管理接口。
+- 复用#98已有逐篇反馈→模型学习→owner Profile版本和预算。只读已提交版本，不新增学习模型请求，也不建第二套记忆库；缺库/坏JSON等可选偏好读取失败降级为空。
+- 新默认入口仅在需要微信联网规划时读取本人反馈。混合来源分成非微信与微信独立规划；非微信调用不接收个人反馈，也不接收微信既往查询词。程序校验每组查询不得越过该组来源/目标边界。
+- 微信软偏好仅用于与当前目标相符的等价表达，显式学校、时间、内容、排除项等始终优先。它不作为新的硬条件。缓存足够直接返回时不读取反馈、不联网规划。
+- `aggregate` 通过SQLite只读连接汇总固定状态、新题/追问计数、去重人数。SQL不返回owner、问题、上下文、材料、URL或个人词汇；未知状态只计other。这些计数只供团队诊断，不能解释失败根因或证明规则有效。
+- 不存在自动propose入口。只有团队主动提供通用候选文件，CLI才能离线配对评测；单个用户或任意数量使用记录都不能自行触发共享候选生成。
+- 配对评测复用生产 `workflow_model.call`→`model_json` 的模型配置、提示装配、QueryPlan Schema、超时和重试。仅注入该次候选指令，不修改PROMPTS全局对象。两侧使用同组经审查的synthetic案例；逐项核对来源/目标路由、显式词、排除词和可信链接。
+- 产物固定candidate_only/team_review_required，无自动获胜阈值、自动生产修改、定时发布或公开管理接口。模型异常只记录类型，不落原始回答/错误正文。
 
 ## 可重复入口
 
-从仓库根目录，设置PYTHONPATH=backend/src，用项目Python执行：
+仓库根目录设置PYTHONPATH=backend/src，用项目Python执行：
 
 ```powershell
 python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sqlite var/prompt-review
-# 明确启用模型调用（本地正式模型配置应已装入进程环境）：
-python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sqlite var/prompt-review --model-proposal --cases docs/verification/prompt-iteration/synthetic-query-cases.json
+# 团队审查通用候选和合成案例后，显式执行离线模型评估：
+python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sqlite var/prompt-review --candidate TEAM_CANDIDATE.json --cases docs/verification/prompt-iteration/synthetic-query-cases.json --model-choice configured
 ```
 
-默认只做只读汇总。模型模式花费1次候选调用加每案例2次评估；无内部自动重试。运行前由团队审查案例与调用数量。产物应保留在私有团队审核目录，不自动上传。
+TEAM_CANDIDATE.json只含团队提供的instruction。本工具只支持queries阶段，其他阶段仍采用生产规则。默认不调用模型；评估每案例两侧各一次逻辑调用，生产包装可因Schema错误作有界重试。调用前由团队确认案例及成本；报告留在私有审核目录，不自动上传。
 
-## 验证及限度
+## 验证与未交付范围
 
-53项（含官网限定不读微信偏好、现有信息检索及真实队列恢复受控回归）：新聚合隐私/只读/枚举约束、同案例配对/基线哈希/禁止真实私有案例、本人Profile改版和另账号空结果、真实FastAPI工作流规划接收与隔离、本人缓存足够零规划零外搜，以及既有工作流17项、微信个人反馈11项。`git diff --check`通过。
+受控测试验证本人Profile改版/他人空结果、混合规划和扩展历史隔离、缓存足够零外搜、官网限定不读微信偏好；同案例配对、基线哈希、拒绝真实私有案例、排除词/错源/不可信链接负例、正式生产包装调用，以及既有工作流、个人反馈、真实队列恢复受控回归。
 
-本轮模型/适配器均为受控样本，尚未调用真实模型生成或评价通用候选，不声称提高真实检索质量。枚举计数不能解释失败根因，候选只是供团队评估的假设。给定两例离线样本也不能证明全站有效；发布仍需团队选择更充分的案例和真实验收。
+本轮尚未调用真实模型评测团队通用候选，不声称检索质量提升。小型合成样本不能证明全站有效；大量用户的充分性、行为指标及候选生成门槛留待用户/团队确定。持续全站自动优化、生产流量A/B和自动发布未启用。
 
 ## 原资料比较
 
-[DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/GEPA/overview.md)采用反馈、反思候选、验证集和预算；[GEPA接受条件](https://github.com/gepa-ai/gepa/blob/main/docs/docs/guides/acceptance-criterion.md)默认批次分数比较不是全站上线证明。[Microsoft PromptWizard](https://github.com/microsoft/PromptWizard/)提供生成/批评/修订循环。
+[DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/GEPA/overview.md)采用反馈、反思候选、验证集和预算；[GEPA接受条件](https://github.com/gepa-ai/gepa/blob/main/docs/docs/guides/acceptance-criterion.md)的默认批次分数比较不等于全站上线证明。[Microsoft PromptWizard](https://github.com/microsoft/PromptWizard/)提供生成、批评、修订循环。
 
-本批借鉴同案例配对和候选隔离，复用已有模型/Schema/个人学习，未引入新优化框架依赖。尚未做生产流量A/B、自动全站策略发布或跨用户原文训练。
+本批借鉴同案例配对及候选隔离，复用现有模型/Schema/个人学习，不引入新的优化框架依赖。
