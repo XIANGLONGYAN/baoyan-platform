@@ -21,7 +21,7 @@ function LegacySearchRoute() {
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
 const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
-const MessagesPage = lazy(() => import('../modules/information-library/MessagesPage'));
+const MessageDigestPage = lazy(() => import('../modules/information-library/MessageDigestPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
@@ -31,8 +31,6 @@ const MentorLibraryMatching = lazy(() => import("../modules/mentor-library/Match
 const OutreachPage = lazy(
   () => import("../modules/mentor-outreach/OutreachPage"),
 );
-const ReadingPage = lazy(() => import("../modules/reading/ReadingPage"));
-const NoticesPage = lazy(() => import("../modules/notices/NoticesPage"));
 const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
@@ -105,8 +103,8 @@ function Workbench() {
               <Route path="/mentor-matching" element={<Navigate replace to="/mentor-library/matching" />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<Navigate replace to="/mentor-library" />} />
-              <Route path="/reading" element={<ReadingPage />} />
-              <Route path="/notices" element={<NoticesPage />} />
+              <Route path="/reading" element={<Navigate to="/research" replace />} />
+              <Route path="/notices" element={<MessageDigestPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />
               <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/interview" element={<InterviewPage />} />
@@ -125,7 +123,7 @@ function Workbench() {
               {/* 简历修改 became AI 审阅 in the resume editor; old links land on 申请材料. */}
               <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
-              <Route path="/research/messages" element={<MessagesPage />} />
+              <Route path="/research/messages" element={<MessageDigestPage />} />
               <Route path="/research/unified" element={<LegacySearchRoute />} />
               <Route path="/research/library" element={<LibraryPage />} />
               <Route path="/research" element={<ResearchPage />} />
@@ -184,7 +182,7 @@ function Workbench() {
           </p>
           <h3>留意资料的完整性</h3>
           <p>
-            采集会保留可读取的正文与出处。图片需要在图文与扫描件页面单独选择读取，招生要求请核对院校官方通知。
+            采集会保留可读取的正文与出处。招生要求请核对院校官方通知。
           </p>
         </div>
       </Dialog>
