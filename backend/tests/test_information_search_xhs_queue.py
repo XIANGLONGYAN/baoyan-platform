@@ -104,7 +104,7 @@ async def test_wait_timeout_cancels_only_internal_task_and_busy_keeps_healthy_so
                  "excerpt": "合成面经已更新", "read_status": "readable"}]
 
     monkeypatch.setattr(api, "wechat_sources", wechat)
-    block = await build_block("alice", None, search, "合成面经", None, ("wechat", "xiaohongshu"))
+    block = await build_block("alice", search, "合成面经", None, ("wechat", "xiaohongshu"))
     assert block.status == "evidence" and block.busy_sources == ["xiaohongshu"] and not block.blocked_sources
     assert block.sources[0].platform == "wechat"
     assert store.get(existing.id).status == "queued"

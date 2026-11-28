@@ -227,7 +227,7 @@ async def test_synthetic_xhs_quality_regression(query, mentor, corpus, expected_
     async def read(owner, search_term):
         return await xhs.search_xhs(owner, search_term, connector_factory=lambda: connector)
 
-    block = await build_block('synthetic-user', None, read, query, mentor)
+    block = await build_block('synthetic-user', read, query, mentor)
     reads = [params['note_ref'] for action, params in connector.calls if action == 'xhs_read_note']
     ids = [source.url.rsplit('/', 1)[-1] for source in block.sources]
     assert block.status == 'evidence'
