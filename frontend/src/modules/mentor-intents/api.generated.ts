@@ -456,6 +456,11 @@ export interface components {
         };
         /** Paper */
         Paper: {
+            /**
+             * Article Url
+             * @default
+             */
+            article_url: string;
             author_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
             /** Content Evidence */
             content_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"][];
@@ -465,6 +470,11 @@ export interface components {
              */
             content_level: "metadata" | "abstract" | "excerpt";
             date_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
+            /**
+             * Download Url
+             * @default
+             */
+            download_url: string;
             /** Fit Note */
             fit_note: string;
             /** Id */

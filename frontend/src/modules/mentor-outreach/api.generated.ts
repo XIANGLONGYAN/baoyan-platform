@@ -105,6 +105,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/mentor-outreach/jobs/{identifier}/paper-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Paper Search */
+        post: operations["paper_search_web_api_mentor_outreach_jobs__identifier__paper_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/papers/{paper_id}/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reading */
+        get: operations["reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_get"];
+        /** Save Reading */
+        put: operations["save_reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/papers/{paper_id}/reading/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reading Summary */
+        post: operations["reading_summary_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_summary_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/mentor-outreach/jobs/{identifier}/resume": {
         parameters: {
             query?: never;
@@ -484,6 +536,8 @@ export interface components {
             paper_ids: string[];
             /** Profile Revision */
             profile_revision?: number | null;
+            /** Reading Paper Ids */
+            reading_paper_ids?: string[];
             /**
              * Request Id
              * Format: uuid
@@ -674,6 +728,11 @@ export interface components {
         };
         /** Paper */
         Paper: {
+            /**
+             * Article Url
+             * @default
+             */
+            article_url: string;
             author_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
             /** Content Evidence */
             content_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"][];
@@ -683,6 +742,11 @@ export interface components {
              */
             content_level: "metadata" | "abstract" | "excerpt";
             date_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
+            /**
+             * Download Url
+             * @default
+             */
+            download_url: string;
             /** Fit Note */
             fit_note: string;
             /** Id */
@@ -768,6 +832,60 @@ export interface components {
             revision: number;
             /** Updated At */
             updated_at: string;
+        };
+        /** ReadingNote */
+        ReadingNote: {
+            /** File Id */
+            file_id?: string | null;
+            /**
+             * Model Summary
+             * @default
+             */
+            model_summary: string;
+            /** Paper Id */
+            paper_id: string;
+            /**
+             * Reflection
+             * @default
+             */
+            reflection: string;
+            /**
+             * Revision
+             * @default 0
+             */
+            revision: number;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
+        };
+        /** ReadingSummary */
+        ReadingSummary: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+            /**
+             * Paper Confirmed
+             * @constant
+             */
+            paper_confirmed: true;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ReadingWrite */
+        ReadingWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** Reflection */
+            reflection: string;
         };
         /** ResumeContent */
         ResumeContent: {
@@ -1158,6 +1276,141 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    paper_search_web_api_mentor_outreach_jobs__identifier__paper_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingNote"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadingWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingNote"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reading_summary_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_summary_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadingSummary"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingNote"];
                 };
             };
             /** @description Validation Error */

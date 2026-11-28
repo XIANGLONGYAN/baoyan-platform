@@ -65,7 +65,7 @@ def test_preparation_pins_target_profile_sources_and_checks_paper_evidence(prepa
     web=Web();row=finish(client,job,web)
     assert row['status']=='succeeded' and row['papers'][0]['id']=='P1' and row['papers'][0]['content_level']=='abstract'
     assert row['request']['profile_revision']==1 and row['profile_hash']==job['profile_hash']
-    assert len(web.searches)==len(web.reads)==1 and row['usage']['model_requests']==1
+    assert len(web.searches)==2 and len(web.reads)==1 and row['usage']['model_requests']==1
     assert '同一人' in row['papers'][0]['unknowns'][-1]
     snapshot=client.get(BASE+'/jobs/'+job['id']+'/sources/W1',headers=HEADERS);assert snapshot.status_code==200 and snapshot.json()['text']==PAPER_TEXT
     service.execute(job['id'],client.app.state.outreach,engine=lambda *_:pytest.fail('Completed preparation cannot execute again'))
