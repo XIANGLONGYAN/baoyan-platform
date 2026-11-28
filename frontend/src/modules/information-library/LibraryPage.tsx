@@ -394,11 +394,8 @@ function SavedLibrary() {
       )}
       <div className={`information-layout${selected ? ' has-detail' : ''}`}>
         <div className="information-list">
-          <p role="status">
-            {list.isPending
-              ? '正在读取资料…'
-              : `共${list.data?.total ?? 0}条收藏记录`}
-          </p>
+          {list.isPending && <p role="status">正在读取资料…</p>}
+          {list.data && <p role="status">共{list.data.total}条收藏记录</p>}
           {list.data?.total === 0 && (
             <div className="information-empty">
               <Bookmark size={32} aria-hidden="true" />

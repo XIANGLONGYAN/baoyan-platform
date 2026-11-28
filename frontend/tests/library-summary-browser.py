@@ -885,6 +885,65 @@ async def check_account_switch(browser):
         await context.close()
 
 
+async def check_list_states(browser, width):
+    context = await browser.new_context(viewport={"width": width, "height": 850})
+    await context.add_init_script("localStorage.setItem('digest-setup:u1', 'done')")
+    released = asyncio.Event()
+    fail = True
+
+    async def serve(route):
+        path = urlsplit(route.request.url).path
+        if path == "/web-api/auth/me":
+            value = dict(id="u1", email="one@example.test", is_verified=True)
+        elif path in (BASE + "/items", "/web-api/information-messages/alerts"):
+            await released.wait()
+            if fail:
+                return await route.fulfill(status=503, json={"detail": "读取失败"})
+            value = dict(items=[], total=0, tags=[])
+        elif path == "/web-api/information-messages/sources":
+            value = dict(subscriptions=[], suggestions=[])
+        elif path == "/web-api/notices/following":
+            value = dict(targets=[])
+        elif path in ("/web-api/notices/following/feed", "/web-api/notices/platform"):
+            value = dict(items=[])
+        elif path.startswith("/web-api/"):
+            value = []
+        else:
+            asset = DIST / path.lstrip("/")
+            return await route.fulfill(path=asset if asset.is_file() else DIST / "index.html")
+        await route.fulfill(json=value)
+
+    await context.route(ORIGIN + "/**", serve)
+    page = await context.new_page()
+    try:
+        await page.goto(PAGE)
+        await expect(page.get_by_text("正在读取资料…", exact=True)).to_be_visible()
+        released.set()
+        await expect(page.get_by_role("button", name="重试", exact=True)).to_be_visible(timeout=15000)
+        await expect(page.get_by_text("共0条收藏记录", exact=True)).to_have_count(0)
+        fail = False
+        await page.get_by_role("button", name="重试", exact=True).click()
+        await expect(page.get_by_text("共0条收藏记录", exact=True)).to_be_visible()
+        await expect(page.get_by_role("heading", name="这里还没有收藏")).to_be_visible()
+
+        released.clear()
+        fail = True
+        await page.goto(ORIGIN + "/research/messages")
+        await expect(page.get_by_text("正在读取消息…", exact=True)).to_be_visible()
+        await expect(page.get_by_text("暂无消息。", exact=True)).to_have_count(0)
+        released.set()
+        await expect(page.get_by_text("部分消息读取失败，请刷新。", exact=True)).to_be_visible(timeout=15000)
+        await expect(page.get_by_text("暂无消息。", exact=True)).to_have_count(0)
+        fail = False
+        await page.get_by_role("button", name="刷新消息", exact=True).click()
+        await expect(page.get_by_text("暂无消息。", exact=True)).to_be_visible()
+        await page.get_by_role("checkbox", name="只看未读", exact=True).check()
+        await expect(page.get_by_text("没有符合当前筛选条件的消息。", exact=True)).to_be_visible()
+    finally:
+        released.set()
+        await context.close()
+
+
 async def main():
     async with async_playwright() as pw:
         executable = os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE")
@@ -903,6 +962,7 @@ async def main():
             await check_account_switch(browser)
             print("Switching accounts hides the previous selection and keeps its ids out of the next organize request.")
             for width in (1440, 375):
+                await check_list_states(browser, width)
                 await check_library_actions(browser, width)
                 await check_search_bookmarks(browser, width)
                 await check_xhs_clues(browser, width)
