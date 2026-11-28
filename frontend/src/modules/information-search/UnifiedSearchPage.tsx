@@ -1,8 +1,8 @@
 import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
 import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import { job as getReport } from '../mentor-discovery/api';
 import type { components } from './api.generated';
@@ -305,8 +305,16 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
 export function SearchForm({ params, initialQuery = '', experience = false }: {
   params: URLSearchParams; initialQuery?: string; experience?: boolean;
 }) {
-  const [query, setQuery] = useState(initialQuery);
-  const [source, setSource] = useState<SourceChoice>('');
+  const location = useLocation();
+  const draftKey = 'baoyan.source-search.' + JSON.stringify([location.key, location.pathname, location.search, experience, initialQuery]);
+  const [saved] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem(draftKey) || 'null'); } catch { return null; }
+  });
+  const [query, setQuery] = useState<string>(typeof saved?.query === 'string' ? saved.query : initialQuery);
+  const [source, setSource] = useState<SourceChoice>(() => sourceChoice(saved?.source));
+  useEffect(() => {
+    try { sessionStorage.setItem(draftKey, JSON.stringify({query, source})); } catch { /* Storage is optional. */ }
+  }, [draftKey, query, source]);
   const search = useFederatedSearch(params, query, source, experience);
   return <section className="information-page"><form className="information-filters" onSubmit={event => {
     event.preventDefault();
