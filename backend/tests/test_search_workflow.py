@@ -1,3 +1,4 @@
+import json
 import asyncio
 from copy import deepcopy
 from uuid import uuid4
@@ -295,3 +296,23 @@ async def test_provided_official_url_preserves_long_path_and_excludes_sentence_p
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
         result=(await c.post('/w/workflow/turns',json=body(question='只看官网，读'+url+'。'))).json()
     assert result['state']=='completed' and [q for _,q,_ in f.searches]==[url]
+
+
+@pytest.mark.asyncio
+async def test_composer_does_not_receive_source_failure_diagnostics(tmp_path):
+    f=Fixture();f.two=True
+    execute=f.execute;model=f.model
+    async def partial(payload,owner,**kwargs):
+        if payload.sources==['wechat']:raise TimeoutError('WECHAT_PROVIDER_UNAVAILABLE')
+        return await execute(payload,owner,**kwargs)
+    async def capture(stage,data,choice,schema):
+        if stage=='compose':assert data.get('platform_status',{})=={}
+        return await model(stage,data,choice,schema)
+    f.execute=partial;f.model=capture
+    owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        request=body();response=await c.post('/w/workflow/turns',json=request)
+        assert response.json()['state']=='completed'
+        data=json.loads(runtime.store.turn('alice',request['task_id'],request['turn_id'])['data'])
+        assert data['platform_status']['wechat']=='unavailable'
+        assert response.json()['answer_blocks']

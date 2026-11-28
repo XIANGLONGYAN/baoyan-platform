@@ -396,7 +396,7 @@ class Workflow:
         if (len(goals)>1 or reference) and approved:
             save('composing')
             composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
-                coverage_summary={},platform_status=status,budget_status={}),request.model_choice,Composition,budget,self.runner)
+                coverage_summary={},platform_status={},budget_status={}),request.model_choice,Composition,budget,self.runner)
             for block in composed.answer_blocks:
                 doc_goals={d['doc_id']:d['goal_id'] for d,_ in approved}
                 if block.goal_id not in ids or any(c.evidence_id not in evidence_ids.get(c.doc_id,set()) or doc_goals[c.doc_id]!=block.goal_id for c in block.citations):
