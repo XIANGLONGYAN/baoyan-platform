@@ -144,3 +144,64 @@ def test_reviewed_design_and_runtime_stage_instructions_match():
         assert design['prompts'][stage]['instruction']==instruction
         assert design['prompts'][stage]['instruction_characters']==len(instruction)
     assert '及真实渠道限制' not in PROMPTS['compose']
+
+
+@pytest.mark.asyncio
+async def test_three_windows_fit_complete_model_payload_on_real_route(tmp_path):
+    import json
+    class Many(ReadingFixture):
+        async def execute(self,payload,owner,**kwargs):
+            self.searches.append((owner,payload.query,payload.sources))
+            text='\n'.join([(f'interview evidence {i} '+('x'*800))[:800] for i in range(400)])
+            return SearchResponse(blocks=[SearchBlock(status='evidence',sources=[Source(platform='official',title='Large interview source',url='https://example.edu.cn/large',read_status='readable',read_text=text)],blocked_sources=[],points=[])])
+        async def model(self,stage,data,choice,schema):
+            answer=await super().model(stage,data,choice,schema)
+            if stage=='assess':
+                view=data['documents_with_paragraph_ids'][0]
+                answer['items'][0].update(next_read_segments=[view['unread_segments'][-1]['paragraph_id']] if view['unread_segments'] else [],satisfies_goal=False)
+            return answer
+    f=Many('valuable_tail');owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        response=await client.post('/w/workflow/turns',json=body())
+        assert response.json()['state']=='completed'
+        assert response.json()['cards'] and len(f.windows)>=3
+        calls=[data for stage,data in f.calls if stage=='assess']
+        assert all(len(json.dumps(data,ensure_ascii=False))<=32000 for data in calls)
+        assert all(data['body_read_status'][data['documents_with_paragraph_ids'][0]['doc_id']]=='partial' for data in calls)
+        assert len(f.searches)==1
+
+
+@pytest.mark.asyncio
+async def test_context_budget_exhaustion_keeps_previously_assessed_material(tmp_path,monkeypatch):
+    from baoyan.modules.information_search import workflow_model
+    f=ReadingFixture('valuable_tail');owner,app,runtime=setup(tmp_path,f)
+    budgets=[];initialize=workflow_model.Budget.__init__
+    def track(budget,*args,**kwargs):
+        initialize(budget,*args,**kwargs);budgets.append(budget)
+    monkeypatch.setattr(workflow_model.Budget,'__init__',track)
+    original=f.model
+    async def consume(stage,data,choice,schema):
+        answer=await original(stage,data,choice,schema)
+        if stage=='assess':budgets[0].used_chars=159999
+        return answer
+    runtime.runner=consume
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        response=await client.post('/w/workflow/turns',json=body())
+        assert response.json()['state']=='completed' and response.json()['cards']
+        assert len(f.windows)==1 and len(f.searches)==1
+
+
+@pytest.mark.asyncio
+async def test_retry_rechecks_actual_payload_after_correction_is_added():
+    from fastapi import HTTPException
+    from baoyan.modules.information_search import workflow_model
+    from baoyan.modules.information_search.workflow_models import QueryPlan
+    calls=[]
+    async def invalid(*args):
+        calls.append(True)
+        raise ValueError('x'*700)
+    budget=workflow_model.Budget()
+    with pytest.raises(HTTPException) as caught:
+        await workflow_model.call('queries',{'padding':'x'*9900},'configured',QueryPlan,budget,invalid)
+    assert caught.value.detail['code']=='SEARCH_CONTEXT_BUDGET'
+    assert len(calls)==1 and budget.calls==1

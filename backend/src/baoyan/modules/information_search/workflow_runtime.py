@@ -90,6 +90,7 @@ def reading_view(doc, selected=None, requested=()):
         selected.append(part);selected_ids.add(part['paragraph_id']);used+=cost;added+=cost
     unread=[part for part in parts if part['paragraph_id'] not in selected_ids]
     return {**{key:value for key,value in doc.items() if key!='body'},'paragraphs':selected,
+            'has_unread':bool(unread),
             'unread_segments':[{'paragraph_id':part['paragraph_id'],'heading':part['text'][:60]} for part in unread[:128]]}
 
 
@@ -295,14 +296,24 @@ class Workflow:
                 cost=len(json.dumps(view,ensure_ascii=False))
                 if chunk and size+cost>26000:break
                 doc=same.pop(0);chunk.append(doc);views.append(view);size+=cost
-            async def assess(window):
-                if save:save('reading')  # Check the persistent claim on both normal and recovery paths.
-                return await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=window,
-                    body_read_status={d['doc_id']:'partial' if d['unread_segments'] else 'readable' for d in window}),request.model_choice,Assessments,budget,self.runner,
-                    validator=lambda result:validate_batch(result,window,goal))
-            assessed=await assess(views)
-            lookup={d['doc_id']:d for d in chunk}
-            windows={d['doc_id']:d for d in views}
+            def payload_for(window):
+                # Fit the entire serialized input, including indexes and goal metadata.
+                windows=[{**view,'unread_segments':list(view['unread_segments'])} for view in window]
+                payload=dict(goal=goal,documents_with_paragraph_ids=windows,
+                    body_read_status={view['doc_id']:'partial' if view['has_unread'] else 'readable' for view in windows})
+                while len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):
+                    largest=max(windows,key=lambda view:len(view['unread_segments']))
+                    if not largest['unread_segments']:break
+                    largest['unread_segments'].pop()
+                return payload
+            async def assess(payload):
+                if save:save('reading')
+                return await model.call('assess',payload,request.model_choice,Assessments,budget,self.runner,
+                    validator=lambda result:validate_batch(result,payload['documents_with_paragraph_ids'],goal))
+            payload=payload_for(views)
+            assessed=await assess(payload)
+            lookup={doc['doc_id']:doc for doc in chunk}
+            windows={view['doc_id']:view for view in payload['documents_with_paragraph_ids']}
             for assessment in assessed.items:
                 doc=lookup[assessment.doc_id]
                 view=windows[assessment.doc_id]
@@ -316,8 +327,10 @@ class Workflow:
                     if not requested:break
                     expanded=reading_view(doc,view['paragraphs'],requested)
                     if len(expanded['paragraphs'])==len(view['paragraphs']):break
-                    revised=await assess([expanded])
-                    assessment=revised.items[0];view=expanded
+                    payload=payload_for([expanded])
+                    if len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):break
+                    revised=await assess(payload)
+                    assessment=revised.items[0];view=payload['documents_with_paragraph_ids'][0]
                 original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
                 for evidence in assessment.evidence:evidence.paragraph_id=original_ids[evidence.paragraph_id]
                 if validate_assessment(assessment,doc,goal):approved.append((doc,assessment))
@@ -388,7 +401,11 @@ class Workflow:
                 batch=[]
                 data['owner_for_links']=owner
                 data['read_documents_for_links']=documents
-                planned=await self._plan(request,goals,platforms,data,queries,status,expansion,budget)
+                try:
+                    planned=await self._plan(request,goals,platforms,data,queries,status,expansion,budget)
+                except HTTPException as error:
+                    if approved and isinstance(error.detail,dict) and error.detail.get('code')=='SEARCH_CONTEXT_BUDGET':break
+                    raise
             if not planned and not batch: break
             queries.extend(q.model_dump() for q in planned)
             save('searching' if planned else 'reading')

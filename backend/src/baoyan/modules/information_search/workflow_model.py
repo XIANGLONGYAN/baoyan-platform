@@ -9,6 +9,14 @@ from pydantic import ValidationError
 from .workflow_prompts import PROMPTS
 
 
+INPUT_LIMITS = {'interpret':10000,'queries':10000,'assess':32000,'compose':16000}
+TOTAL_INPUT_LIMIT = 160000
+
+
+def context_limit(stage, budget):
+    return max(0,min(INPUT_LIMITS[stage],TOTAL_INPUT_LIMIT-budget.used_chars))
+
+
 class Budget:
     def __init__(self, data=None, active_seconds=90):
         self.started = time.monotonic()
@@ -47,12 +55,11 @@ async def model_json(stage, data, choice, schema):
 
 
 async def call(stage, data, choice, schema, budget, runner=None, validator=None):
-    raw = json.dumps(data,ensure_ascii=False)
-    limits = {'interpret':10000,'queries':10000,'assess':32000,'compose':16000}
-    if len(raw) > limits[stage] or budget.used_chars+len(raw)>160000:
-        raise HTTPException(422, detail={'code':'SEARCH_CONTEXT_BUDGET'})
     runner = runner or model_json
     for attempt in range(2):
+        raw=json.dumps(data,ensure_ascii=False)
+        if len(raw)>context_limit(stage,budget):
+            raise HTTPException(422,detail={'code':'SEARCH_CONTEXT_BUDGET'})
         try:
             budget.calls += 1
             budget.used_chars += len(raw)
