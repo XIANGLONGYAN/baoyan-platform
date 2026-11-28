@@ -1,1 +1,1 @@
-"""WeChat imports and QQ subscription inbox."""
+"""WeChat imports and subscription inbox."""

@@ -1,8 +1,9 @@
 import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
-import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
-import { useState } from 'react';
+import { LinkBookmark } from '../information-library/Organization';
+import { useEffect, useState } from 'react';
+import { keepOpenableXhsSource, openExternalHref } from '../../shared/xhsNoteUrl';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
 import { job as getReport } from '../mentor-discovery/api';
 import type { components } from './api.generated';
@@ -13,7 +14,7 @@ type Result = components['schemas']['SearchResponse'];
 type Query = components['schemas']['InformationQuery'];
 const experienceSources: NonNullable<Query['sources']> = ['xiaohongshu', 'zhihu', 'wechat', 'official'];
 type Source = components['schemas']['Source'];
-const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
+const platform = { official: '学校 / 学院官网', wechat: '微信公众号', xiaohongshu: '小红书', zhihu: '知乎' };
 type Platform = keyof typeof platform;
 export type SourceChoice = Platform | '' | 'public';
 const publicSources: Platform[] = ['official', 'wechat', 'xiaohongshu', 'zhihu'];
@@ -91,14 +92,19 @@ function sourceKey(source:Source) {
   return url.href;
 }
 
+function dedupeSources(sources: Source[]) {
+  const map = new Map<string, Source>();
+  for (const source of sources) {
+    const key = sourceKey(source);
+    const previous = map.get(key);
+    map.set(key, previous ? keepOpenableXhsSource(previous, source) : source);
+  }
+  return [...map.values()];
+}
+
 function sourceDate(value: number | null | undefined) {
   const date = new Date((value ?? 0) * 1000);
   return value && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
-}
-
-function QQSourceBookmark({ url }: { url: string }) {
-  const match = /^\/research\/messages\?alert=([1-9]\d{0,18})#source-message$/.exec(url);
-  return match ? <MessageBookmark id={match[1]} /> : null;
 }
 
 function SourceInvitation({ source }: { source: Source }) {
@@ -156,7 +162,7 @@ function SourceCard({ source, savedId, userSuppliedText }: {
     return <div className="wechat-result">
       <p>小红书 · 平台搜索候选</p>
       <h4>{title || '小红书候选链接'}</h4>
-      <a href={source.url} target="_blank" rel="noreferrer">在小红书打开原文</a>
+      <a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">在小红书打开原文</a>
       <CandidateClue title={title} excerpt={source.excerpt} />
       {savedId && <Link to={'/research/library?item=' + encodeURIComponent(savedId)}>查看已收藏资料</Link>}
     </div>;
@@ -166,10 +172,9 @@ function SourceCard({ source, savedId, userSuppliedText }: {
   return <div className="wechat-result">
     <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
       source.bucket && publisherGroup[source.bucket], source.publisher, userSuppliedText ? '个人收藏正文 · 待核对' : readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
-    <h4><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></h4>
+    <h4><a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{source.title}</a></h4>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
     {savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
-      : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
     {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
@@ -225,8 +230,8 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
           if(result.blocks.some(b=>b.blocked_sources.length || b.busy_sources?.length)) status='需处理';
           setPartial(old=>({blocks:result.blocks.map((block,index)=>{
             const previous=old.blocks[index];
-            if(!previous)return {...block,sources:[...new Map(block.sources.map(s=>[sourceKey(s),s])).values()]};
-            const sources=[...new Map([...previous.sources,...block.sources].map(s=>[sourceKey(s),s])).values()];
+            if(!previous)return {...block,sources:dedupeSources(block.sources)};
+            const sources=dedupeSources([...previous.sources,...block.sources]);
             const blocked=[...new Set([...previous.blocked_sources,...block.blocked_sources])];
             return {...block,sources,status:sources.some(s=>s.read_status==='readable')?'evidence':blocked.length?'source_blocked':'no_evidence',
               points:[...new Map([...previous.points,...block.points].map(point=>[point.topic+'|'+point.source_url,point])).values()],blocked_sources:blocked,
@@ -280,7 +285,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
         <h3>{block.mentor ? [block.mentor.name, block.mentor.school, block.mentor.department].filter(Boolean).join(' · ') : '本次找到的资料'}</h3>
         {block.points.map(point => <blockquote key={point.topic+'|'+point.source_url}>
           <strong>{point.topic}</strong><p>{point.excerpt}</p>
-          <a href={point.source_url} target="_blank" rel="noreferrer">核对这条依据</a>
+          <a href={openExternalHref(point.source_url)} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
         {!!block.busy_sources?.length && <p>采集队列繁忙，请稍后重试：{block.busy_sources.map(name => platform[name]).join('、')}</p>}
         {!block.sources.length && <p>{block.status === 'source_blocked' && !block.busy_sources?.length ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
@@ -305,8 +310,16 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
 export function SearchForm({ params, initialQuery = '', experience = false }: {
   params: URLSearchParams; initialQuery?: string; experience?: boolean;
 }) {
-  const [query, setQuery] = useState(initialQuery);
-  const [source, setSource] = useState<SourceChoice>('');
+  const location = useLocation();
+  const draftKey = 'baoyan.source-search.' + JSON.stringify([location.key, location.pathname, location.search, experience, initialQuery]);
+  const [saved] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem(draftKey) || 'null'); } catch { return null; }
+  });
+  const [query, setQuery] = useState<string>(typeof saved?.query === 'string' ? saved.query : initialQuery);
+  const [source, setSource] = useState<SourceChoice>(() => sourceChoice(saved?.source));
+  useEffect(() => {
+    try { sessionStorage.setItem(draftKey, JSON.stringify({query, source})); } catch { /* Storage is optional. */ }
+  }, [draftKey, query, source]);
   const search = useFederatedSearch(params, query, source, experience);
   return <section className="information-page"><form className="information-filters" onSubmit={event => {
     event.preventDefault();

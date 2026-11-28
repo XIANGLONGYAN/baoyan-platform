@@ -19,7 +19,7 @@ from starlette.concurrency import run_in_threadpool
 
 from baoyan.modules.xiaohongshu.connector.client import ConnectorError
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
-from .schemas import LoginDemoQr, ResearchRequest, TaskRecord, WorkspaceCapabilities
+from .schemas import ConnectionStatus, LoginDemoQr, ResearchRequest, TaskRecord, WorkspaceCapabilities
 from .sessions import owner_client, personal_sessions, session_request
 from .settings import Settings
 from .store import login_issue, MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, IdempotencyConflict, TaskCapacityExceeded, TaskStore
@@ -102,6 +102,60 @@ def create_router(
     router = APIRouter(prefix=prefix)
     qr_lock = asyncio.Lock()
     recent_qr: tuple[tuple[str, str | None], LoginDemoQr] | None = None
+
+    def require_personal_session():
+        if not collection_enabled or not personal_sessions() or commit_guard is None:
+            raise HTTPException(503, detail={"code": "PERSONAL_SESSIONS_UNAVAILABLE",
+                "message": "工作台尚未启用个人小红书连接。"})
+
+    def verify_session(request, owner):
+        with commit_guard(request, owner):
+            pass
+
+    async def personal_qr(request, owner, replace_qr):
+        try:
+            async with session_request(owner, "qr", replace_qr=replace_qr) as payload:
+                qr = LoginDemoQr.model_validate(payload)
+        except ConnectorError:
+            raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
+                "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
+
+        if commit_guard is not None:
+            await run_in_threadpool(verify_session, request, owner)
+        return qr
+
+    async def probe_login(owner, *, corroborate_logout=False):
+        lease = await run_in_threadpool(store.begin_probe, owner)
+        if not lease:
+            raise HTTPException(429, detail={"code": "LOGIN_PROBE_BUSY", "message": "已有登录检查正在进行，请稍后重试。"},
+                                headers={"Retry-After": "8"})
+        try:
+            async with asyncio.timeout(12):
+                async with owner_client(owner, probe=True) as client:
+                    login = await client.check_login()
+                    if corroborate_logout and client.corroborate_logout and login["status"] == "not_logged_in":
+                        login = {"status": "unknown"}
+        except (ConnectorError, TimeoutError, OSError, ValueError):
+            raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
+                "message": "暂时无法检查采集账号的登录状态。"}) from None
+        finally:
+            await run_in_threadpool(store.end_probe, lease)
+        return login
+
+    @router.post("/connection/status", response_model=ConnectionStatus, tags=["service"])
+    async def connection_status(request: Request, response: Response, owner: Annotated[str, Depends(operator)]):
+        require_personal_session()
+        response.headers["Cache-Control"] = "no-store"
+        login = await probe_login(owner, corroborate_logout=True)
+        await run_in_threadpool(verify_session, request, owner)
+        return ConnectionStatus(status=login["status"])
+
+    @router.post("/connection/qr", response_model=LoginDemoQr, tags=["service"])
+    async def connection_qr(request: Request, response: Response, owner: Annotated[str, Depends(operator)],
+                            replace_qr: str | None = Query(None, max_length=64)):
+        require_personal_session()
+        response.headers["Cache-Control"] = "no-store"
+        return await personal_qr(request, owner, replace_qr)
 
     @router.get("/capabilities", response_model=WorkspaceCapabilities, tags=["service"])
     def capabilities(_owner: Annotated[str, Depends(operator)]):
@@ -186,12 +240,7 @@ def create_router(
         if not eligible or login_issue(record) != "LOGIN_REQUIRED":
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         if personal_sessions():
-            try:
-                async with session_request(owner, "qr", replace_qr=replace_qr) as payload:
-                    return LoginDemoQr.model_validate(payload)
-            except ConnectorError:
-                raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",
-                    "message": "暂时无法取得小红书登录二维码。请稍后重试。"}) from None
+            return await personal_qr(request, owner, replace_qr)
         async with qr_lock:
             record, eligible, _ = await run_in_threadpool(store.login_retry_state, task_id, owner)
             if not eligible or login_issue(record) != "LOGIN_REQUIRED":
@@ -225,19 +274,7 @@ def create_router(
         if not collection_enabled or not eligible:
             raise HTTPException(409, detail={"code": "LOGIN_RETRY_NOT_AVAILABLE",
                 "message": "此任务当前无法在登录恢复后重试。"})
-        lease = await run_in_threadpool(store.begin_probe, owner)
-        if not lease:
-            raise HTTPException(429, detail={"code": "LOGIN_PROBE_BUSY", "message": "已有登录检查正在进行，请稍后重试。"},
-                                headers={"Retry-After": "8"})
-        try:
-            async with asyncio.timeout(12):
-                async with owner_client(owner) as client:
-                    login = await client.check_login()
-        except (ConnectorError, TimeoutError, OSError, ValueError):
-            raise HTTPException(503, detail={"code": "LOGIN_CHECK_UNAVAILABLE",
-                "message": "暂时无法检查采集账号的登录状态。"}) from None
-        finally:
-            await run_in_threadpool(store.end_probe, lease)
+        login = await probe_login(owner)
         if login["status"] != "logged_in":
             current, _, used = await run_in_threadpool(store.login_retry_state, task_id, owner)
             if used:
