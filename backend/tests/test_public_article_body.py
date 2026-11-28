@@ -1,0 +1,50 @@
+import pytest
+
+from baoyan.modules.xiaohongshu.library.public_article_body import parse_public_article, read_public_article
+
+WX='https://mp.weixin.qq.com/s/sample'
+COLUMN='https://zhuanlan.zhihu.com/p/303'
+
+
+@pytest.mark.parametrize('kind,url,html,expected', [
+    ('wechat',WX,'<h1 id="activity-name">夏令营</h1><div id="js_content">材料要求<script>ignored</script></div>',('夏令营','材料要求')),
+    ('wechat',WX,'<title>安全验证</title><h1 id="activity-name">文</h1><div id="js_content">验证</div>',None),
+])
+def test_public_html(kind,url,html,expected):
+    assert parse_public_article(kind,url,url,html)==expected
+
+
+def test_transport_encoding_and_foreign_redirect(monkeypatch):
+    markup='<h1 id="activity-name">招生公告</h1><div id="js_content">请提交材料</div>'
+    monkeypatch.setattr('baoyan.modules.official_notices.reader.download',
+                        lambda *_, **options:(WX,'text/html; charset=GBK',markup.encode('gbk')))
+    assert read_public_article('wechat',WX)==('招生公告','请提交材料')
+    assert parse_public_article('wechat',WX,'https://mp.weixin.qq.com/s/another',markup) is None
+
+@pytest.mark.parametrize('limit,oversize', [(2*1024**2, True), (6*1024**2, False), (6*1024**2, True)])
+def test_download_size_boundary(monkeypatch, limit, oversize):
+    from unittest.mock import Mock
+    from baoyan.modules.official_notices import reader
+    connection = Mock()
+    response = connection.getresponse.return_value
+    response.status = 200
+    response.getheader.return_value = 'text/html'
+    response.read.return_value = b'x' * (limit + int(oversize))
+    monkeypatch.setattr(reader, 'public_addresses', lambda *_: ['93.184.216.34'])
+    monkeypatch.setattr(reader.socket, 'create_connection', Mock())
+    monkeypatch.setattr(reader.http.client, 'HTTPConnection', Mock(return_value=connection))
+    options = {} if limit == reader.MAX_BYTES else {'max_bytes':limit}
+    args = ('http://example.org/article', ('example.org',))
+    if oversize:
+        with pytest.raises(reader.WebError, match='OFFICIAL_PAGE_TOO_LARGE'):
+            reader.download(*args, **options)
+    else:
+        assert len(reader.download(*args, **options)[2]) == limit
+    response.read.assert_called_once_with(limit + 1)
+
+
+def test_hidden_article_and_login_page_fail_closed():
+    hidden = '<h1 id="activity-name">标题</h1><div hidden><div id="js_content">预览</div></div>'
+    assert parse_public_article('wechat', WX, WX, hidden) is None
+    markup = '<article><h1>标题</h1><div class="Post-RichText">全文</div></article>'
+    assert parse_public_article('zhihu', COLUMN, COLUMN, markup) is None

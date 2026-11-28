@@ -1,15 +1,16 @@
 [Unit]
 Description=Yanlu AI single research worker
-After=network.target
+After=network.target yanluai-xhs-sessions.service
 StartLimitIntervalSec=60
 StartLimitBurst=3
 
 [Service]
-Type=simple
+Type=exec
 User=yanluai
 Group=yanluai
 WorkingDirectory=/srv/yanluai/current
 EnvironmentFile=/etc/yanluai/workbench.env
+EnvironmentFile=-/etc/yanluai/xhs-personal.env
 ExecStart=/srv/yanluai/current/backend/.venv/bin/baoyan-xhs-worker
 Restart=on-failure
 RestartSec=3

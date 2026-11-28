@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "pull_request": 68,
+  "git_commit": "40c0c5aa2299cc9833816f2bf69608955c6520bb",
+  "run_type": "current-head local isolated workbench and live upstream",
+  "wechat_workbench_build_sha256": {
+    "index.html": "3f4bca262a59709bd1fd5ffc6f0594de3b47212c8b5c3570112da704822a672e",
+    "assets/local-article-reader.zip": "5dc3cf32db2747b66f9da3d0220f4ece10c60d4bdd65c1b4acf26f985a0626e1"
+  },
+  "wechat": {
+    "status": "passed",
+    "observations": [
+      {
+        "case": "baoyanren",
+        "source_url": "https://mp.weixin.qq.com/s/jkdFf0WSCnIpCDDAy8pnrA",
+        "title": "2027保研新手抢跑群招募开启！",
+        "body_codepoints": 2088,
+        "body_sha256": "8a3fb663756d129bb42d7acb13e2d38f4f1d26dbbe3eaa661009ad51f7306e0a",
+        "snapshot_sha256": "eef069a4b9f2086f520fb9335fe24c263f770a0b887ed92784b422fa6cb67093",
+        "final_revision": 1,
+        "active_matching_sqlite_rows": 1,
+        "same_original_url": true,
+        "browser_assertions": {
+          "save_http": 200,
+          "same_item_and_body_after_reopen_and_reload": true,
+          "repeat_save_http": 200,
+          "repeat_save_same_item_revision_body": true
+        },
+        "screenshot_at": "2026-11-24T15:22:03.509067+08:00",
+        "screenshot_sha256": "9c9bfe7d4dd30c0c2bc24eb5267b2392f8df477143cf74e2a730f7166a4b5c1b"
+      },
+      {
+        "case": "tju",
+        "source_url": "https://mp.weixin.qq.com/s/pgT74qP23fqGWLC0amwXWA",
+        "title": "通知｜合成生物与生物制造学院2026年优秀大学生暑期夏令营活动",
+        "body_codepoints": 2567,
+        "body_sha256": "a02442442a2e04e6bac2e6731ec35b0177f6f916f20977d39260816df1770450",
+        "snapshot_sha256": "b450c31876ad161f4ea2d10a32209c255ead717b04fe354b8880bb46f31248a7",
+        "final_revision": 1,
+        "active_matching_sqlite_rows": 1,
+        "same_original_url": true,
+        "browser_assertions": {
+          "save_http": 200,
+          "same_item_and_body_after_reopen_and_reload": true,
+          "repeat_save_http": 200,
+          "repeat_save_same_item_revision_body": true
+        },
+        "screenshot_at": "2026-11-24T15:22:05.794977+08:00",
+        "screenshot_sha256": "ebf27d66223fccf0dcfe0bccf7ee6966af2683af3a0f35f251f62580b2b86a36"
+      }
+    ],
+    "provenance": "browser assertions observed in original run; database hashes recomputed read-only",
+    "independent_origin_recheck": {
+      "utc": "2026-11-24T07:53:43Z",
+      "procedure": "Fresh download_public_article followed by parse_public_article on the tested commit; both final URLs identical to requested URLs. Compared full Unicode text length and UTF-8 SHA-256 against persisted snapshots.",
+      "matching_cases": [
+        "baoyanren",
+        "tju"
+      ]
+    }
+  },
+  "xiaohongshu": {
+    "status": "blocked",
+    "task_status": "failed",
+    "error": "LOGIN_REQUIRED",
+    "search_candidates": 0,
+    "readable_complete": 0,
+    "observed_at": "2026-11-24T15:50:17.315894+08:00",
+    "max_searches": 1,
+    "max_notes": 1,
+    "shared_account_used": false,
+    "checked": [
+      "normal authenticated workbench API",
+      "real Huey worker",
+      "dedicated existing authorized collector"
+    ],
+    "not_reached": [
+      "same note ID body read",
+      "save",
+      "reopen",
+      "repeat save",
+      "another-account real-article isolation"
+    ],
+    "original_stdout_sha256": "4d19e75709e8dd330cab83c90f9a1b4098610bc1612e2a5a18daa59bb91538db"
+  },
+  "excludes": [
+    "credentials",
+    "cookie",
+    "identity",
+    "restricted parameter",
+    "article body"
+  ],
+  "prior_xhs_observation": {
+    "commit": "b124e31ddbda0670fd70493aa1a08314805bd1b7",
+    "body_codepoints": 184,
+    "body_sha256": "0335670fc8d3df190816090da2c99241b77d7d18d7f5dc1ebe195aad83cf4941",
+    "source": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/68#issuecomment-7123469207",
+    "reader_git_blob": "76b0d6639b47657137dfab22920d6493c5f917d6",
+    "scope": "Earlier live read in an authenticated session. All xiaohongshu backend Python files plus web.py and jobs.py match the tested commit. The frontend changed. No fresh-login or expired-share assertion is inferred."
+  },
+  "zhihu": {
+    "head": "40c0c5aa2299cc9833816f2bf69608955c6520bb",
+    "started_at": "2026-11-24T15:54:18.323246+08:00",
+    "scope": "Production frontend, exact checkout's localhost-capable development extension, real Zhihu, authenticated isolated FastAPI and SQLite. Fresh Chromium profile without a Zhihu login.",
+    "build_sha256": {
+      "index.html": "3f4bca262a59709bd1fd5ffc6f0594de3b47212c8b5c3570112da704822a672e",
+      "assets/local-article-reader.zip": "5597bfb74d3671a064d16d53a00966fda99182c12281f0ad60ad5aa5394a36f6"
+    },
+    "development_extension_sha256": {
+      "manifest.json": "72759c3c3ae361af74ef582f51bdd52d1593e985cf30f1e51568f595f90d8e4e",
+      "bridge.js": "6c8d077781c957291b1d16cf48065201a05ae2043e15c2d0f2b1d91e6ac8e262",
+      "reader.js": "7086450b3e541826b9699271f2065b2c1599761a8e006ce513cc2cbfce476e71",
+      "worker.js": "c50ab9013fdf60cb4c5c8ad883a97a264444984b5659845a46bd6d174e89aee7"
+    },
+    "observations": [
+      {
+        "url": "https://zhuanlan.zhihu.com/p/2011825622272464357",
+        "patch_statuses": [],
+        "save_http": 200,
+        "initial_body_chars": 0,
+        "workbench_gate": true,
+        "background_target": [
+          "https://zhuanlan.zhihu.com/p/2011825622272464357"
+        ],
+        "revision": 1,
+        "snapshot_sha256": "8f1e7b6c8e66acdad03e6448fcb46df2caeeb37836e181021c0bc6949437fb0e",
+        "sqlite_reopened": true,
+        "source_url": "https://zhuanlan.zhihu.com/p/2011825622272464357",
+        "warnings": [],
+        "body_chars": 0,
+        "body_sha256": null
+      },
+      {
+        "url": "https://zhuanlan.zhihu.com/p/2037680627516977713",
+        "patch_statuses": [],
+        "save_http": 200,
+        "initial_body_chars": 0,
+        "workbench_gate": true,
+        "background_target": [
+          "https://zhuanlan.zhihu.com/p/2037680627516977713"
+        ],
+        "revision": 1,
+        "snapshot_sha256": "7a282d99bec0c31a505e7bd2d7175c4aa5544450fc0cd0a4cea777f1107035fd",
+        "sqlite_reopened": true,
+        "source_url": "https://zhuanlan.zhihu.com/p/2037680627516977713",
+        "warnings": [],
+        "body_chars": 0,
+        "body_sha256": null
+      }
+    ],
+    "workbench_account_bound": true,
+    "finished_at": "2026-11-24T15:54:42.940493+08:00"
+  }
+}

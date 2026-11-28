@@ -35,6 +35,9 @@ from baoyan.modules.daily_checkin.store import CheckinStore
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
+from baoyan.modules.mentor_matching.library.api import create_router as create_mentor_library_router
+from baoyan.modules.mentor_matching.library.repository import Library as MentorLibrary
+from baoyan.modules.mentor_matching.library.recommendations import Recommendations as MentorRecommendations
 from baoyan.modules.materials.api import create_router as create_materials_router
 from baoyan.modules.materials.store import MaterialStore
 from baoyan.modules.materials.revision.store import RevisionStore
@@ -67,6 +70,9 @@ PROFILE_BODY_BYTES = 650_000
 PROFILE_PATHS = {"/web-api/profile-intake/confirm", "/web-api/profile-intake/draft", "/web-api/profile-intake/validate"}
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client", "x-workspace-user"}
+PREFLIGHT_METHODS = ("GET", "POST", "PATCH")
+# Cross-origin PUT is allowed only on these routes (the structured resume save).
+PREFLIGHT_PUT_PATHS = (compile_path("/web-api/materials/resume/{identifier:uuid}")[0],)
 
 
 def _loopback(host: str) -> bool:
@@ -210,11 +216,12 @@ class BrowserBoundary:
                 cors = {"Access-Control-Allow-Origin": origins[0], "Access-Control-Allow-Credentials": "true", "Vary": "Origin"}
             if request.method == "OPTIONS":
                 requested_headers = {v.strip().lower() for v in request.headers.get("access-control-request-headers", "").split(",") if v.strip()}
-                if (not origin or request.headers.get("access-control-request-method") not in {"GET", "POST", "PATCH"}
+                methods = PREFLIGHT_METHODS + (("PUT",) if any(path.fullmatch(scope["path"]) for path in PREFLIGHT_PUT_PATHS) else ())
+                if (not origin or request.headers.get("access-control-request-method") not in methods
                     or "x-workspace-client" not in requested_headers or not requested_headers <= SAFE_HEADERS):
                     return await _error(403, "PREFLIGHT_REJECTED", "页面请求不受支持。")(scope, receive, send)
                 return await Response(status_code=204, headers={**cors, "Cache-Control": "no-store",
-                    "Access-Control-Allow-Methods": "GET, POST, PATCH",
+                    "Access-Control-Allow-Methods": ", ".join(methods),
                     "Access-Control-Allow-Headers": ", ".join(sorted(SAFE_HEADERS))})(scope, receive, send)
             if request.headers.getlist("x-workspace-client") != ["web"]:
                 return await _error(403, "BROWSER_HEADER_REQUIRED", "请使用工作台页面访问。")(scope, receive, send)
@@ -298,6 +305,7 @@ def create_web_app(
     reading_enqueue: Callable[[str], object] | None = None,
     outreach_enqueue: Callable[[str], object] | None = None,
     revision_enqueue: Callable[[str], object] | None = None,
+    mentor_library_enqueue: Callable[[str], object] | None = None,
     frontend_dir: Path | None = None,
     dev_origin: str | None = None,
 ) -> FastAPI:
@@ -346,6 +354,12 @@ def create_web_app(
             from baoyan.jobs import build_queue
             queue, _ = build_queue(settings)
             queue.revision_enqueue(identifier)
+    if mentor_library_enqueue is None:
+        def mentor_library_enqueue(identifier):
+            from baoyan.jobs import build_queue
+            queue, _ = build_queue(settings)
+            queue.mentor_library_enqueue(identifier)
+    mentor_recommendations = MentorRecommendations(settings.data_dir / 'mentor-recommendations.sqlite3')
     revisions = RevisionStore(settings.data_dir / 'material-revisions.sqlite3')
     outreach = OutreachStore(settings.data_dir / 'mentor-outreach.sqlite3')
     intents = IntentStore(settings.data_dir / 'mentor-intents.sqlite3')
@@ -364,6 +378,7 @@ def create_web_app(
     async def lifespan(app):
         await accounts.init()
         try:
+            mentor_recommendations.init()
             profiles.init()
             materials.init()
             discoveries.init()
@@ -402,12 +417,19 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
-    app.include_router(create_library_router(library, store, notices, owner, materials, message_path))
+    from baoyan.modules.information_search.xhs_queue import read_queued_xhs_link, search_queued_xhs
+
+    async def queued_xhs_link(identity, url, *, disconnected):
+        return await read_queued_xhs_link(store, enqueue, identity, url, disconnected=disconnected)
+
+    app.include_router(create_library_router(
+        library, store, notices, owner, materials, message_path,
+        xhs_link_reader=queued_xhs_link if settings.collection_enabled else None,
+    ))
     from baoyan.modules.message_sources.qq import callback as qq_callback
     app.add_route("/qq/events", qq_callback, methods=["POST"])
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
-    from baoyan.modules.information_search.xhs_queue import search_queued_xhs
 
     async def queued_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query)
@@ -419,7 +441,7 @@ def create_web_app(
     ))
     app.include_router(create_checkin_router(CheckinStore(settings.data_dir / 'daily-checkin.sqlite3'), owner))
     app.include_router(create_profile_router(profiles, owner))
-    app.include_router(create_materials_router(materials, profiles, owner))
+    app.include_router(create_materials_router(materials, profiles, owner, applications))
     app.include_router(create_revision_router(revisions, materials, profiles, owner, revision_enqueue))
     app.include_router(create_reading_router(reading, materials, store, owner, reading_enqueue))
     app.include_router(create_notice_router(notices, profiles, applications, owner, notice_enqueue, accounts.current_user))
@@ -430,7 +452,10 @@ def create_web_app(
     app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
     app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
+    mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
+    app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
+                                     commit_guard=accounts.session_commit_guard,
                                      max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))
 
@@ -465,6 +490,9 @@ def create_web_app(
     @app.get("/research/unified", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
+    @app.get("/mentor-library", include_in_schema=False)
+    @app.get("/mentor-library/matching", include_in_schema=False)
+    @app.get("/mentor-library/mentors/{mentor_id}", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/materials", include_in_schema=False)
     @app.get("/applications", include_in_schema=False)

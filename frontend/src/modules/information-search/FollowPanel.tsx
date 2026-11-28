@@ -1,3 +1,4 @@
+import { followStatus } from './followStatus';
 import { LinkBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -12,6 +13,8 @@ type Candidate = { name: string; school: string; department: string; index: numb
 const path = '/information-search/follows';
 const key = ['information-follows', 'management'];
 const reasons: Record<string, string> = {
+  OFFICIAL_ACCESS_RESTRICTED: '微信限制了原文访问，已暂停检查。',
+  FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
   VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
   LOGIN_REQUIRED: '小红书采集账号需要登录。',
   UPSTREAM_RATE_LIMITED: '平台限制访问频率。',
@@ -53,8 +56,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
     onSuccess: () => { setTopic(''); return changed(); },
   });
   const toggle = useMutation({
-    mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) => request(`${path}/${id}`, {
-      method: 'PATCH', body: JSON.stringify({ enabled }),
+    mutationFn: ({ id, enabled, recurring }: { id: string; enabled: boolean; recurring?: boolean }) => request(`${path}/${id}`, {
+      method: 'PATCH', body: JSON.stringify({ enabled, recurring }),
     }),
     onSuccess: changed,
   });
@@ -65,7 +68,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
   const error = discover.error || add.error || toggle.error || remove.error;
   return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
     <summary>定时关注与近期来源</summary>
-    <p>支持持续更新的来源可手动启用，启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    <p>公众号可先做首次核验。持续更新需单独启用，获准来源每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
@@ -113,13 +116,17 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
       {data.data.follows.length === 0 && <p>还没有关注的对象。</p>}
       {data.data.follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {!follow.updates_available ? '已保存，来源许可待核' : follow.enabled ? '已启用' : follow.error ? '已暂停' : '未启用'}</p>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {follow.recurring_enabled ? '持续更新已启用' : followStatus(follow).label}</p>
         {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
         {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
         {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
         <div className="information-actions">
-          {(follow.updates_available || follow.enabled) && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
-            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.enabled ? '暂停' : '启用'}{follow.platform === 'wechat' && '持续更新'}</button>}
+          {follow.updates_available && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
+            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.recurring_enabled ? '暂停持续更新' : followStatus(follow).action}</button>}
+          {follow.recurring_available && !follow.recurring_enabled && <button type="button" className="button button--secondary"
+            disabled={toggle.isPending || remove.isPending} onClick={() => toggle.mutate({ id: follow.id, enabled: true, recurring: true })}>
+            启用持续更新
+          </button>}
           <button type="button" className="button button--secondary" disabled={remove.isPending || toggle.isPending}
             onClick={() => { if (window.confirm('移除此关注和已发现的历史链接？')) remove.mutate(follow.id); }}>移除</button>
         </div>

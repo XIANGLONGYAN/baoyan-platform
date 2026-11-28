@@ -1,6 +1,6 @@
 # 简历逐条修改
 
-网页`/resume-review`；API`/web-api/resume-review`，位于材料模块内部，复用现有账号、材料、画像、模型、Huey与导出。
+API`/web-api/resume-review`，位于材料模块内部，复用现有账号、材料、画像、模型、Huey与导出。2026-11-24起网页`/resume-review`跳转到`/materials`，修改与审阅改在结构化简历编辑器的AI 修改/AI 审阅中进行（见上级README）；本目录接口与已有记录保留，下文为原网页流程。
 
 ## 流程
 

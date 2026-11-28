@@ -1,7 +1,12 @@
 """Manage only the authenticated workbench owner's follow targets."""
 
+import json
 import unicodedata
 from typing import Annotated, Literal
+
+from baoyan.modules.message_sources.wechat import read_article
+from baoyan.modules.message_sources.wechat_search import article_key, selected_ids, university_accounts
+from baoyan.web_sources import WebError
 from uuid import UUID
 
 from . import wechat_preferences as preferences
@@ -10,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
 from .scope import ScopeError, resolve_scope
+from .follows import UpdatesUnavailable
 
 
 CAMPUS_NAMES = {
@@ -23,6 +29,7 @@ Platform = Literal['wechat', 'xiaohongshu', 'zhihu']
 class FollowInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     platform: Platform
+    enable_on_create: bool | None = None
     account: str | None = Field(default=None, max_length=32)
     query: str | None = Field(default=None, max_length=96)
     discovery_id: UUID | None = None
@@ -32,6 +39,7 @@ class FollowInput(BaseModel):
 class Toggle(BaseModel):
     model_config = ConfigDict(extra='forbid')
     enabled: bool
+    recurring: bool = False
 
 
 class Evidence(BaseModel):
@@ -51,7 +59,11 @@ class ZhihuInbox(BaseModel):
 
 
 class Follow(BaseModel):
+    baseline_only: bool
+    baseline_ready: bool
     updates_available: bool
+    recurring_available: bool
+    recurring_enabled: bool
     id: str
     platform: Platform
     label: str
@@ -60,6 +72,10 @@ class Follow(BaseModel):
     last_checked: int | None
     error: str | None
     evidence: list[Evidence]
+
+
+class ArticleInput(BaseModel):
+    url: str = Field(max_length=2000)
 
 
 class PersonalArticle(Evidence):
@@ -124,13 +140,43 @@ def create_router(store, discoveries, owner_dependency):
             'follows': store.list(owner),
         }
 
+    @router.post('/wechat-article-follows', response_model=Created)
+    def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
+        try:
+            article = read_article(payload.url, include_publisher=True)
+            publisher, alias = article['publisher_id'], article['publisher_alias']
+            selected, campus = selected_ids(), university_accounts()
+        except WebError as error:
+            if error.code == 'VERIFICATION_REQUIRED':
+                raise HTTPException(422, detail={'code': error.code}) from None
+            raise HTTPException(422, detail={'code': 'FOLLOW_ARTICLE_UNAVAILABLE'}) from None
+        except ValueError:
+            raise HTTPException(422, detail={'code': 'FOLLOW_ARTICLE_UNAVAILABLE'}) from None
+        by_alias, by_id = UNIVERSITY_WECHAT_IDS.get(alias), campus.get(publisher)
+        if ((by_alias and by_id and by_alias != by_id) or ((by_alias or by_id) and publisher in selected)):
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        if by_alias and alias in CAMPUS_NAMES:
+            target, label, criteria = alias, CAMPUS_NAMES[alias], {'account': alias}
+        elif article['publisher'] and publisher and (by_id or publisher in selected):
+            target, label = 'biz:' + publisher, article['publisher']
+            criteria = {'publisher_id': publisher, 'name': label}
+        else:
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
+        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed, seed_publisher=publisher)
+        if not identifier:
+            raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
+        return {'id': identifier}
+
+
     personal = preferences.PersonalStore(store.path)
 
     @router.get('/wechat-accounts',response_model=list[FollowedAccount])
     def accounts(owner: str = Depends(owner_dependency)):
         with personal.database() as db:
             return [dict(row) for row in db.execute("""SELECT id,label,target FROM follows
-                WHERE owner=? AND platform='wechat' AND target NOT LIKE 'discovery:%' ORDER BY label,id""",(owner,))]
+                WHERE owner=? AND platform='wechat' AND target NOT LIKE 'discovery:%'
+                AND target NOT LIKE 'topic-discovery:%' ORDER BY label,id""",(owner,))]
 
     @router.get('/wechat-articles', response_model=list[Article])
     def articles(owner: str = Depends(owner_dependency)):
@@ -138,7 +184,7 @@ def create_router(store, discoveries, owner_dependency):
             db.execute("""INSERT OR IGNORE INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
                 SELECT f.owner,e.source_key,f.target,f.label,e.title,e.url,e.excerpt,e.found
                 FROM follows f JOIN follow_evidence e ON e.follow_id=f.id WHERE f.owner=? AND f.platform='wechat'
-                AND f.target NOT LIKE 'discovery:%' AND NOT EXISTS (SELECT 1 FROM personal_wechat_articles a
+                AND f.target NOT LIKE 'discovery:%' AND f.target NOT LIKE 'topic-discovery:%' AND NOT EXISTS (SELECT 1 FROM personal_wechat_articles a
                 WHERE a.owner=f.owner AND a.target=f.target AND substr(a.url,1,instr(a.url||'?','?')-1)=substr(e.url,1,instr(e.url||'?','?')-1)
                 AND e.url LIKE 'https://mp.weixin.qq.com/s/%')""",(owner,))
             preferences.import_read_state(db, owner)
@@ -211,7 +257,8 @@ def create_router(store, discoveries, owner_dependency):
             target = alias
         elif payload.platform == 'zhihu':
             words = unicodedata.normalize('NFKC', payload.query or '').casefold().split()
-            if (payload.account is not None or payload.discovery_id is not None or payload.candidate_index is not None
+            if (payload.enable_on_create is not None or payload.account is not None
+                    or payload.discovery_id is not None or payload.candidate_index is not None
                     or not 2 <= len(' '.join(words)) <= 96 or not 1 <= len(words) <= 6
                     or any(not all(char.isalnum() or char in '-·' for char in word) for word in words)):
                 raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
@@ -231,18 +278,17 @@ def create_router(store, discoveries, owner_dependency):
                 raise HTTPException(422, detail={'code': 'FOLLOW_MENTOR_DEPARTMENT_REQUIRED'})
             label = ' · '.join(criteria.values())
             target = label
-        identifier = store.add(owner, payload.platform, target, label, criteria)
+        identifier = store.add(owner, payload.platform, target, label, criteria, enabled=bool(payload.enable_on_create))
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}
 
     @router.patch('/follows/{identifier}', status_code=204)
     def toggle(identifier: str, payload: Toggle, owner: str = Depends(owner_dependency)):
-        from .follows import UpdatesUnavailable
         try:
-            found = store.toggle(owner, identifier, payload.enabled)
+            found = store.toggle(owner, identifier, payload.enabled, recurring=payload.recurring)
         except UpdatesUnavailable:
-            raise HTTPException(409, detail={'code': 'FOLLOW_UPDATES_UNAVAILABLE'}) from None
+            raise HTTPException(409, detail={'code': 'FOLLOW_TARGET_INVALID'}) from None
         if not found:
             raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
 

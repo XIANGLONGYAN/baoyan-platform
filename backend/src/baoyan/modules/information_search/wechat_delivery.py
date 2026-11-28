@@ -60,8 +60,10 @@ def publisher_bucket(target, criteria):
 
 
 def can_enable(row):
-    if row['platform'] != 'wechat' or not row['target'].startswith('biz:'):
-        return True
+    if row['platform'] != 'wechat':
+        return False
+    if not row['target'].startswith('biz:'):
+        return row['target'] in UNIVERSITY_WECHAT_IDS
     try:
         return bool(publisher_bucket(row['target'], json.loads(row['criteria'])))
     except WebError:
@@ -109,7 +111,7 @@ def normalize_key(db, follow, key, url):
             or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])
             or not candidate_url(url) or not re.fullmatch(r'/s/[A-Za-z0-9_-]+',urlsplit(url).path)
             or not hit.follow_account or (hit.follow_account.startswith('biz:') and hit.follow_account != 'biz:'+publisher)
-            or (not follow['target'].startswith('discovery:') and follow['target'] not in (hit.follow_account,'biz:'+publisher))
+            or (not follow['target'].startswith('topic-discovery:') and follow['target'] not in (hit.follow_account,'biz:'+publisher))
             or not same_short_url(url,url,identity) or json.dumps(identity)!=key):
         return
     if hit._publisher_alias in UNIVERSITY_WECHAT_IDS or not hit.follow_account.startswith('biz:'):
@@ -159,7 +161,7 @@ def normalize_key(db, follow, key, url):
 
 def record(db, follow, evidence, error, now):
     identifier = follow['id']
-    if follow['target'].startswith('biz:') and not has_permission(db, follow['owner'], identifier):
+    if not follow['target'].startswith('topic-discovery:') and not has_permission(db, follow['owner'], identifier):
         return
     ready = db.execute('SELECT 1 FROM wechat_delivery_cursors WHERE follow_id=?', (identifier,)).fetchone()
     if not ready:
@@ -187,7 +189,7 @@ def create_router(store, owner_dependency):
         topic = ' '.join(payload.topic.split())
         if not topic:
             raise HTTPException(422, detail={'code':'FOLLOW_TARGET_INVALID'})
-        identifier = store.add(owner, 'wechat', 'discovery:' + topic, '公开发现 · ' + topic, {'topic':topic})
+        identifier = store.add(owner, 'wechat', 'topic-discovery:' + topic, '公开发现 · ' + topic, {'topic':topic})
         if not identifier:
             raise HTTPException(409, detail={'code':'FOLLOW_LIMIT_REACHED'})
         return {'id':identifier}

@@ -1,3 +1,4 @@
+import { useArticleReader } from '../modules/information-library/articleReader';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
@@ -25,8 +26,9 @@ const LibraryPage = lazy(() => import('../modules/information-library/LibraryPag
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
 const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
+const MentorLibraryPage = lazy(() => import("../modules/mentor-library/LibraryPage"));
+const MentorLibraryMatching = lazy(() => import("../modules/mentor-library/MatchingPage"));
 const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
-const ReviewPage = lazy(() => import("../modules/resume-review/ReviewPage"));
 const OutreachPage = lazy(
   () => import("../modules/mentor-outreach/OutreachPage"),
 );
@@ -44,6 +46,7 @@ const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
 
 function Workbench() {
   const auth = useAuth();
+  useArticleReader(auth.user?.id);
   const location = useLocation();
   const initialPath = useRef(location.pathname);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -100,6 +103,9 @@ function Workbench() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/application-profile" element={<IntakePage />} />
               <Route path="/mentor-intents" element={<IntentsPage />} />
+              <Route path="/mentor-library" element={<MentorLibraryPage />} />
+              <Route path="/mentor-library/mentors/:mentorId" element={<MentorLibraryPage />} />
+              <Route path="/mentor-library/matching" element={<MentorLibraryMatching />} />
               <Route path="/mentor-matching" element={<MentorPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
@@ -120,7 +126,8 @@ function Workbench() {
                   </section>
                 }
               />
-              <Route path="/resume-review" element={<ReviewPage />} />
+              {/* 简历修改 became AI 审阅 in the resume editor; old links land on 申请材料. */}
+              <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessagesPage />} />
               <Route path="/research/unified" element={<LegacySearchRoute />} />
