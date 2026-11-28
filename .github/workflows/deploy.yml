@@ -101,6 +101,7 @@ jobs:
       - name: Verify experience rounds clarification and login recovery
         run: |
           node --test frontend/tests/search-clarifications.test.ts
+          backend/.venv/bin/python frontend/tests/search_workflow_browser.py
           backend/.venv/bin/python frontend/tests/experience_search_browser.py
           backend/.venv/bin/python frontend/tests/experience-login-browser.py
       - name: Preserve experience browser evidence
