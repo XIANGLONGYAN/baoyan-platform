@@ -383,3 +383,79 @@
   .favorites-page .information-list li { padding: 20px 16px; }
   .favorites-page .information-header { flex-wrap: wrap; gap: 12px; }
 }
+
+/* Keep the folder navigation, list and reader on a shared desktop baseline. */
+@media (min-width: 1000px) {
+  .favorites-content {
+    height: calc(100dvh - 248px);
+    min-height: 460px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px 24px;
+  }
+  .favorites-content > section:first-child {
+    grid-row: 3;
+    min-height: 0;
+    overflow: auto;
+  }
+  .favorites-content > .information-layout {
+    grid-row: 3;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .favorites-content > .information-layout.has-detail {
+    grid-template-columns: minmax(240px, .8fr) minmax(320px, 1.2fr);
+    gap: 20px;
+  }
+  .favorites-page .information-list,
+  .favorites-page .information-layout.has-detail > div:last-child {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .favorites-page .information-list > p,
+  .favorites-page .favorites-close {
+    min-height: 32px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+  .favorites-page .favorites-close { align-self: flex-start; }
+  .favorites-page .information-list > ul,
+  .favorites-page .information-detail {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    margin: 0;
+  }
+  .favorites-page .information-detail .information-source {
+    max-height: none;
+    overflow: visible;
+  }
+  .favorites-filters, .favorites-summary { grid-column: 1 / -1; }
+  .favorites-summary { max-height: 35vh; overflow: auto; }
+  .favorites-page .information-list,
+  .favorites-page .information-layout.has-detail > div:last-child {
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 16px;
+    background: #fff;
+  }
+  .favorites-page .information-detail { border: 0; padding: 0; border-radius: 0; }
+  .favorites-page .information-list li { padding: 16px; }
+
+  .favorites-filters { margin-bottom: 0; padding-bottom: 16px; }
+}
+@media (max-width: 999px) {
+  .favorites-content { align-items: stretch; }
+  .favorites-page .information-layout.has-detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .favorites-page .information-layout.has-detail > .information-list { display: none; }
+  .favorites-content { height: auto; min-height: 0; }
+}
