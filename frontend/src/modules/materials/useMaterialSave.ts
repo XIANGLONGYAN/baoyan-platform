@@ -11,6 +11,18 @@ export type Draft = Pick<Material, 'title' | 'body' | 'content' | 'ppt_content' 
 export const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 export const draftOf = (record: Material, plan: Plan | null = null): Draft => ({ title: record.title, body: record.body, content: record.content, ppt_content: record.ppt_content, template: record.template, form: record.form, plan });
 
+function sameContent(a: Draft, b: Draft) {
+  if (a.title.trim() !== b.title.trim()) return false;
+  if (a.content || b.content) return a.template === b.template && equal(a.content, b.content);
+  if (a.ppt_content || b.ppt_content) return a.template === b.template && equal(a.ppt_content, b.ppt_content);
+  if (a.form || b.form) return !!a.form && !!b.form && a.form.photo_file_id === b.form.photo_file_id
+    && equal(a.form.fields.map(f => [f.id, f.value, f.source]), b.form.fields.map(f => [f.id, f.value, f.source]));
+  if (a.plan || b.plan) return !!a.plan && !!b.plan && equal(
+    [a.plan.entries, a.plan.format, a.plan.requirements, a.plan.missing, a.plan.max_bytes, a.plan.application_id, a.plan.file_hashes],
+    [b.plan.entries, b.plan.format, b.plan.requirements, b.plan.missing, b.plan.max_bytes, b.plan.application_id, b.plan.file_hashes]);
+  return a.body === b.body;
+}
+
 /** Serial saves always use the revision returned by the previous write, even while the user keeps typing. */
 export function useMaterialSave(record: Material, owner: string, plan: Plan | null) {
   const cache = useQueryClient();
@@ -35,6 +47,7 @@ export function useMaterialSave(record: Material, owner: string, plan: Plan | nu
       if (!raw) return;
       const stored = JSON.parse(raw) as { revision: number; draft: Draft };
       if (typeof stored.draft?.title !== 'string' || typeof stored.draft?.body !== 'string' || !Number.isInteger(stored.revision)) return;
+      if (sameContent(stored.draft, baseline.current)) { sessionStorage.removeItem(draftKey); return; }
       latest.current = stored.draft; setState(stored.draft);
       if (stored.revision !== record.revision) { conflictRef.current = true; setConflict(true); setError('这份材料已在其他页面更新，请读取最新版本。'); }
     } catch { /* A malformed optional draft never blocks opening the server document. */ }
@@ -73,7 +86,7 @@ export function useMaterialSave(record: Material, owner: string, plan: Plan | nu
             path = `submission/documents/${record.id}`; method = 'PUT';
             body = { request_id: receipt.current.requestId, expected_revision: revision, title: snapshot.title, plan_id: snapshot.plan.id, entries: snapshot.plan.entries, format: snapshot.plan.format };
           }
-          const next = await request<Material>(`/materials/${path}`, { method, body: JSON.stringify(body), expectedUser: owner, keepalive });
+          const next = await request<Material>(`/materials/${path}`, { method, body: JSON.stringify(body), expectedUser: owner, keepalive: keepalive || new Blob([JSON.stringify(body)]).size < 60000 });
           saved.current = next; baseline.current = snapshot; receipt.current = null;
           if (alive.current) {
             try {
@@ -92,6 +105,19 @@ export function useMaterialSave(record: Material, owner: string, plan: Plan | nu
         return saved.current;
       } catch (value) {
         if (value instanceof ApiError && value.code === 'DOCUMENT_REVISION_CONFLICT') {
+          // A reload or a lost response can observe our successful write before its receipt arrived.
+          try {
+            const next = await request<Material>(`/materials/documents/${record.id}`, { expectedUser: owner });
+            const nextPlan = next.submission_plan_id ? await request<Plan>(`/materials/submission/plans/${next.submission_plan_id}`, { expectedUser: owner }) : null;
+            if (sameContent(latest.current, draftOf(next, nextPlan))) {
+              saved.current = next; baseline.current = latest.current; receipt.current = null;
+              if (alive.current) {
+                setSavedRevision(next.revision); setError(''); sessionStorage.removeItem(draftKey);
+                cache.setQueryData(['materials', owner, 'document', record.id], next);
+              }
+              return next;
+            }
+          } catch { /* A genuinely conflicting or unreadable revision keeps the local draft. */ }
           conflictRef.current = true; if (alive.current) setConflict(true);
         }
         if (alive.current) setError(formError(value));

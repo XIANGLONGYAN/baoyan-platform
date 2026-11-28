@@ -146,6 +146,7 @@ def verify(browser,width):
     main.get_by_role('button',name='对话',exact=True).click();api.fail_ai=True
     main.get_by_label('告诉 AI 怎么改').fill('编造获奖');main.get_by_role('button',name='发送',exact=True).click()
     expect(main.get_by_role('alert')).to_contain_text('没有的事实')
+    expect(main.get_by_label('未应用的修改')).to_contain_text('没有的事实')
     proof('rejected');assert not errors,errors
     assert all(owner=='fixture' for path,owner in api.headers if path.startswith('/materials/'))
     page.context.close();print(f'{width}px PPT: PASS',flush=True)

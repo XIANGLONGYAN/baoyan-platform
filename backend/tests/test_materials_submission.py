@@ -348,6 +348,8 @@ def test_unlinked_plan_document_manual_edit_undo_export_and_owner_isolation(web,
     client, *_ = web
     owner = client.get('/web-api/auth/me', headers=HEADERS).json()['id']
     doc = document(client, kind='resume')
+    with client.app.state.materials.connection() as db:
+        assert 'submission_plan_id' not in json.loads(db.execute('SELECT body FROM documents WHERE id=?', (doc['id'],)).fetchone()[0])
     calls = []
     stub(monkeypatch, SubmissionModelPlan(entries=[SubmissionSelection(source='document', id=doc['id'], revision=1, name='简历')], missing=['推荐信']), calls)
     body = {'request_id': str(uuid4()), 'requirements': '简历及推荐信。联系someone@example.com，13800000000'}

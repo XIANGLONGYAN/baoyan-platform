@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import Markdown from 'react-markdown';
 import { useAuth } from '../accounts/AuthProvider';
-import { request } from '../../shared/http';
+import { ApiError, request } from '../../shared/http';
 import * as api from './api';
 import * as hub from './hubApi';
 import { composeTextEdits } from './library';
@@ -74,8 +74,14 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
       if (!equal(before, current.current)) { setError('内容已有修改，请重新发送。'); return; }
       if (!review && !equal(before, next)) persist(next);
       setMessages(value => [...value, { id: crypto.randomUUID(), role: 'assistant', text: review ? issues.join('\n') || '已完成审阅。' : summary, dropped, before, proposal: review && !equal(before, next) ? next : undefined, expected: before, applied: !review && !equal(before, next) }]);
-    } catch (value) { if (alive.current) setError(ppt.message(value)); }
-    finally { if (alive.current) setBusy(false); }
+    } catch (value) {
+      if (alive.current) {
+        const text = ppt.message(value); setError(text);
+        if (value instanceof ApiError && ['PPT_UNSUPPORTED_FACT', 'SMART_UNSUPPORTED_FACT', 'MODEL_UNSUPPORTED_CAPABILITY'].includes(value.code)) {
+          setMessages(messages => [...messages, { id: crypto.randomUUID(), role: 'assistant', text: '保留了原来的内容。', dropped: [text], before }]);
+        }
+      }
+    } finally { if (alive.current) setBusy(false); }
   };
   const apply = (message: Message) => {
     if (!equal(current.current, message.expected)) { setError('内容已有修改，请重新审阅。'); return; }

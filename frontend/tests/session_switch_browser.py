@@ -228,6 +228,8 @@ def verify_ppt(context, origin, gate, first, second):
     expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{first['name']}")
     page.get_by_role("button", name="手动修改", exact=True).click()
     page.wait_for_load_state("networkidle")
+    # A temporarily unavailable preview lets the debounced save be the first stale write.
+    page.route("**/web-api/materials/ppt/render", lambda route: route.abort())
     assert other.evaluate(LOGIN, [second["email"], test_web.PASSWORD]) == 204
     assert other.evaluate(NOTIFY) == "failed"
     before = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
@@ -241,13 +243,14 @@ def verify_ppt(context, origin, gate, first, second):
         assert saved.value.request.headers["x-workspace-user"] == first["id"]
         expect(page.locator(".account-chip")).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
         assert not any(text in shown(page) for text in ("甲同学的私人演示稿", "甲同学未保存的私人幻灯片"))
-        assert page.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('baoyan.ppt-draft.')).length") == 0
+        assert page.evaluate("Object.keys(sessionStorage).filter(key => key.startsWith('baoyan.ppt-draft.') || key.startsWith('baoyan.material-draft.')).length") == 0
         after = tuple(account["client"].get("/web-api/materials/documents", headers=test_web.HEADERS).json() for account in (first, second))
         assert before == after
         assert first["client"].get("/web-api/materials/documents/" + document["id"], headers=test_web.HEADERS).json() == document
         page.screenshot(path=PROOF / "ppt-after-switch.png")
     finally:
         gate.release.set()
+        page.unroute("**/web-api/materials/ppt/render")
         other.close()
     return dict(ppt_save_status=saved.value.status, both_accounts_unchanged=True, old_draft_cleared=True)
 

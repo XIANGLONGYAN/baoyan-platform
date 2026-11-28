@@ -297,11 +297,11 @@ def verify(browser, width):
         download.value.save_as(PROOF/f'{width}-{label}.bin')
     # Keep resume block add/reorder/remove and template switching coverage.
     main.get_by_role('button',name='完成',exact=True).click()
-    main.get_by_label('分节类型',exact=True).select_option('custom')
+    main.locator('.resume-add select').select_option('custom')
     main.get_by_role('button',name='添加',exact=True).click()
     main.get_by_label('分节名称',exact=True).fill('【示例】补充经历')
     main.get_by_role('button',name='添加条目',exact=True).click()
-    main.get_by_label('名称',exact=True).fill('【示例】新增条目')
+    main.get_by_label('名称',exact=True).last.fill('【示例】新增条目')
     saved()
     expect(main.get_by_role('button',name='上移分节',exact=True)).to_be_enabled()
     main.get_by_role('button',name='上移分节',exact=True).click();saved()

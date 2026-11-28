@@ -226,7 +226,7 @@ def main():
                     if server.started:break
                     time.sleep(.05)
                 assert server.started
-                with httpx.Client(base_url=origin,trust_env=False) as client,sync_playwright() as pw:
+                with httpx.Client(base_url=origin,trust_env=False,limits=httpx.Limits(max_keepalive_connections=0)) as client,sync_playwright() as pw:
                     browser=pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),chromium_sandbox=sys.platform.startswith('linux'))
                     for width in (1440,390):verify(browser,origin,client,width)
                     browser.close()

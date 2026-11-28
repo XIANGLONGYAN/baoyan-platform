@@ -187,6 +187,8 @@ class MaterialStore:
     def _json(record):
         # Resume/PPT content is stored in separate per-revision tables, not in document JSON.
         excluded = set(resume_store.EXCLUDED) | {'ppt_content', 'application_id'}
+        if record.submission_plan_id is None:
+            excluded.add('submission_plan_id')
         if record.form is None:
             excluded.add('form')  # Keep ordinary documents readable by the existing strict old schema.
         return record.model_dump_json(exclude=excluded)
