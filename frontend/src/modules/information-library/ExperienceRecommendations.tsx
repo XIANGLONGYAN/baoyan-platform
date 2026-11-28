@@ -9,7 +9,7 @@ import { LinkBookmark } from './Organization';
 type Settings = components['schemas']['ExperiencePreferences'];
 type Feed = components['schemas']['ExperienceRecommendations'];
 type Feedback = components['schemas']['ExperienceFeedback']['preference'];
-const platforms = {zhihu: '知乎', xiaohongshu: '小红书', wechat: '微信公众号', official: '高校官网', qq: 'QQ'};
+const platforms = {zhihu: '知乎', xiaohongshu: '小红书', wechat: '微信公众号', official: '高校官网'};
 const fields = { schools: '目标院校', majors: '专业', stages: '申请阶段', interests: '感兴趣的话题' } as const;
 const fieldNames = Object.keys(fields) as (keyof typeof fields)[];
 const prefix = '/information-search/experience-';

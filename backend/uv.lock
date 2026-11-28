@@ -146,7 +146,6 @@ mentor-import = [
 ]
 message-sources = [
     { name = "beautifulsoup4" },
-    { name = "cryptography" },
     { name = "starlette" },
     { name = "uvicorn" },
 ]
@@ -166,7 +165,6 @@ requires-dist = [
     { name = "aiosqlite", marker = "extra == 'api'", specifier = ">=0.21,<1" },
     { name = "beautifulsoup4", marker = "extra == 'api'", specifier = ">=4.15.0" },
     { name = "beautifulsoup4", marker = "extra == 'message-sources'", specifier = ">=4.15.0" },
-    { name = "cryptography", marker = "extra == 'message-sources'", specifier = ">=50.0.2" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115,<1" },
     { name = "fastapi-users", extras = ["sqlalchemy"], marker = "extra == 'api'", specifier = "==15.0.3" },
     { name = "httpx2", specifier = ">=2.12,<3" },

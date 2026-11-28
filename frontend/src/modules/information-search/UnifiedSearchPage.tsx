@@ -1,5 +1,5 @@
 import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
-import { LinkBookmark, MessageBookmark } from '../information-library/Organization';
+import { LinkBookmark } from '../information-library/Organization';
 import { useEffect, useState } from 'react';
 import { keepOpenableXhsSource, openExternalHref } from '../../shared/xhsNoteUrl';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -14,7 +14,7 @@ type Result = components['schemas']['SearchResponse'];
 type Query = components['schemas']['InformationQuery'];
 const experienceSources: NonNullable<Query['sources']> = ['xiaohongshu', 'zhihu', 'wechat', 'official'];
 type Source = components['schemas']['Source'];
-const platform = { official: '学校 / 学院官网', wechat: '微信公众号', qq: '我的 QQ 群通知', xiaohongshu: '小红书', zhihu: '知乎' };
+const platform = { official: '学校 / 学院官网', wechat: '微信公众号', xiaohongshu: '小红书', zhihu: '知乎' };
 type Platform = keyof typeof platform;
 export type SourceChoice = Platform | '' | 'public';
 const publicSources: Platform[] = ['official', 'wechat', 'xiaohongshu', 'zhihu'];
@@ -107,11 +107,6 @@ function sourceDate(value: number | null | undefined) {
   return value && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
 }
 
-function QQSourceBookmark({ url }: { url: string }) {
-  const match = /^\/research\/messages\?alert=([1-9]\d{0,18})#source-message$/.exec(url);
-  return match ? <MessageBookmark id={match[1]} /> : null;
-}
-
 function SourceInvitation({ source }: { source: Source }) {
   const invite = source.invitation;
   const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
@@ -180,7 +175,6 @@ function SourceCard({ source, savedId, userSuppliedText }: {
     <h4><a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{source.title}</a></h4>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
     {savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
-      : source.platform==='qq' ? <QQSourceBookmark url={source.url}/>
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
     {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
