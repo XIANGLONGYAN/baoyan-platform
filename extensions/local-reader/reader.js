@@ -21,7 +21,7 @@ export function identify(raw) {
         return "wechat:msg:" + parts.map((a) => a[0]).join(":");
     }
   }
-  if (host === "www.zhihu.com") {
+  if (host === "www.zhihu.com" || host === "zhihu.com") {
     if ((m = p.match(/^\/question\/(\d+)\/answer\/(\d+)$/)))
       return "zhihu:answer:" + m[1] + ":" + m[2];
     if ((m = p.match(/^\/question\/(\d+)$/))) return "zhihu:question:" + m[1];
@@ -48,6 +48,12 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
   if (document.readyState === "loading") return { status: "pending" };
   if (
     location.hostname !== wanted.hostname &&
+    !(
+      expected.startsWith("zhihu:") &&
+      ["zhihu.com", "www.zhihu.com"].includes(wanted.hostname) &&
+      ["zhihu.com", "www.zhihu.com"].includes(location.hostname) &&
+      sameArticle
+    ) &&
     !(
       expected.startsWith("zhihu:") &&
       location.hostname === "www.zhihu.com" &&

@@ -29,6 +29,7 @@ DIST = ROOT.parents[1] / "frontend/dist"
 PACKAGE = DIST / "assets/local-article-reader.zip"
 SITE = "https://yanluai.cn"
 URL = "https://www.zhihu.com/question/12/answer/34"
+BARE = "https://zhihu.com/question/12/answer/34"
 ITEM = "feefc5c7-2e95-4694-b19d-b6d18704d7c3"
 NOTE = "https://www.xiaohongshu.com/explore/abcdef0123456789abcdef01"
 WECHAT = "https://mp.weixin.qq.com/s/AbC-01"
@@ -70,7 +71,7 @@ def run():
                     value = {
                         "id": state["item_id"],
                         "active": state["active"],
-                        "kind": {URL: "zhihu", COLUMN: "zhihu", NOTE: "xhs", WECHAT: "wechat", WECHAT_SECOND: "wechat"}[
+                        "kind": {URL: "zhihu", BARE: "zhihu", COLUMN: "zhihu", NOTE: "xhs", WECHAT: "wechat", WECHAT_SECOND: "wechat"}[
                             state["url"]
                         ],
                         "url": state["url"],
@@ -100,7 +101,7 @@ def run():
             state["source_opens"] += 1
             if state["login"]:
                 html = '<div class="SignFlowModal">请登录</div>'
-            elif url == URL:
+            elif url in (URL, BARE):
                 html = '<head><link rel="canonical" href="/question/12"></head>' + "".join(
                     f'<div class="AnswerItem" data-zop=\'{{"itemId":"{i}"}}\'><div class="RichContent-inner"><span class="RichText">{t}</span></div></div>'
                     for i, t in [("35", "other answer"), ("34", "target answer")]
@@ -145,6 +146,11 @@ def run():
                 if self.path == '/slow-image.gif':
                     slow_resource.wait(20)
                     self.send_response(204)
+                    self.end_headers()
+                    return
+                if url == BARE and state["variant"] == "bare-redirect":
+                    self.send_response(302)
+                    self.send_header("Location", URL)
                     self.end_headers()
                     return
                 if url == COLUMN and state["login"]:
@@ -192,7 +198,7 @@ def run():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         rules = ", ".join(
             "MAP " + host + " 127.0.0.1:" + str(server.server_port)
-            for host in ["www.zhihu.com", "zhuanlan.zhihu.com", "www.xiaohongshu.com", "mp.weixin.qq.com"]
+            for host in ["www.zhihu.com", "zhihu.com", "zhuanlan.zhihu.com", "www.xiaohongshu.com", "mp.weixin.qq.com"]
         )
         ctx = pw.chromium.launch_persistent_context(
             Path(profile) / "browser",
@@ -294,6 +300,13 @@ def run():
                 and not data["truncated"]
             )
         print("Production ZIP bound and read the verified article on each of three synthetic sites.")
+        for variant in ("", "bare-redirect"):
+            state.update(url=BARE, variant=variant, login=False)
+            start()
+            data=result("ok")
+            assert data["text"]=="target answer" and data["requestedUrl"]==BARE
+        print("Apex Zhihu reads directly and follows its same-article www redirect.")
+        state.update(url=URL,variant="")
         state.update(url=URL, login=True, variant='interactive')
         start()
         assert 'text' not in result('verification_required')
