@@ -545,6 +545,7 @@ def portfolio_journey(browser, origin, width, client):
         page.get_by_label('上传类别', exact=True).select_option('other')
         transfer = page.evaluate_handle("() => { const transfer = new DataTransfer(); transfer.items.add(new File(['【示例】补充材料'], '【示例】拖拽材料.txt', {type:'text/plain'})); return transfer; }")
         page.get_by_label('拖拽上传文件', exact=True).dispatch_event('drop', {'dataTransfer': transfer})
+        wait_for(lambda: any(f['filename'] == '【示例】拖拽材料.txt' and f['category'] == 'other' for f in call(client, 'GET', '/materials/files')), 'drop was not stored')
         expect(page.get_by_role('article', name='【示例】拖拽材料.txt', exact=True)).to_be_visible()
         dropped = page.get_by_role('article', name='【示例】拖拽材料.txt', exact=True)
         dropped.get_by_role('button', name='重命名', exact=True).click()

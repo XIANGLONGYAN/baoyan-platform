@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { FileText, Upload } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -67,7 +67,19 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
   const unconfirmed = (savedSuggestions.data ?? []).reduce((count, recognition) => count + recognition.items.filter(item => !item.confirmed).length, 0);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const idFor = (key: string) => { if (!requests.current.has(key)) requests.current.set(key, crypto.randomUUID()); return requests.current.get(key)!; };
-  const refresh = () => Promise.all([cache.invalidateQueries({ queryKey: filesKey(owner) }), cache.invalidateQueries({ queryKey: resumeKey(owner) }), cache.invalidateQueries({ queryKey: ['materials', owner, 'recognitions'] })]);
+  // A list request that started before this write may still be in flight (e.g. a drop right after the page opens).
+  // Invalidating alone would reuse that stale request, so cancel it first and fetch again.
+  const refresh = async () => {
+    const keys = [filesKey(owner), resumeKey(owner), ['materials', owner, 'recognitions']];
+    await Promise.all(keys.map(queryKey => cache.cancelQueries({ queryKey })));
+    await Promise.all(keys.map(queryKey => cache.invalidateQueries({ queryKey })));
+  };
+  const dropQueue = useRef(Promise.resolve());
+  function queueDrop(work: () => Promise<void>) {
+    const next = dropQueue.current.then(async () => { while (busy.current && alive.current) await new Promise(resolve => setTimeout(resolve, 50)); if (alive.current) await work(); });
+    dropQueue.current = next.catch(() => {});
+    return next;
+  }
   async function run(work: () => Promise<void>) {
     if (busy.current) return;
     busy.current = true; setPending(true); setError('');
@@ -141,7 +153,8 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     {error && <p className="pb-error" role="alert">{error}</p>}
   </>;
   // Listen on the whole document, including the navigation and the whitespace below folders.
-  useEffect(() => {
+  // A layout effect attaches the listeners in the same task as the first render, so a drop right after load is not lost.
+  useLayoutEffect(() => {
     if (mode !== 'files') return;
     const isFile = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files');
     const enter = (event: DragEvent) => { if (isFile(event)) { event.preventDefault(); dragDepth.current++; setDrag(true); } };
@@ -150,7 +163,8 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     const drop = (event: DragEvent) => {
       if (!isFile(event)) return;
       event.preventDefault(); dragDepth.current = 0; setDrag(false);
-      if (event.dataTransfer && !busy.current) void upload(event.dataTransfer.files, false, folder ?? uploadCategory);
+      // A drop during another upload is queued instead of silently ignored.
+      if (event.dataTransfer) { const dropped = Array.from(event.dataTransfer.files), category = folder ?? uploadCategory; void queueDrop(() => upload(dropped, false, category)); }
     };
     const clear = () => { dragDepth.current = 0; setDrag(false); };
     document.addEventListener('dragenter', enter); document.addEventListener('dragover', over);
