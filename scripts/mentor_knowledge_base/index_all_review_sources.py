@@ -12,7 +12,16 @@ from homepage_search_scope import classify_institution
 from baoyan.modules.mentor_matching.library.importer import normalize
 
 
-def index_reviews(db):
+def index_reviews(db, *, approvals=None, release=False):
+    approvals = approvals or []
+    if release and not approvals:
+        raise ValueError("Release requires per-record approvals")
+    approved = {}
+    for approval in approvals:
+        key = approval.get("record_id")
+        if not key or key in approved or not approval.get("reviewer", "").strip() or not approval.get("identity_evidence", "").strip() or approval.get("content_checked") is not True or approval.get("permission") != "authenticated_display":
+            raise ValueError("Invalid or duplicate per-record approval")
+        approved[key] = approval
     masters={m['id']:m for m in (json.loads(b) for b, in db.execute('select body from mentors'))}
     identities=defaultdict(list)
     for mid,m in masters.items():
@@ -71,13 +80,15 @@ def index_reviews(db):
             location={k:s[k] for k in ('file','sheet','row')};location['url']='attachments/'+s['file'];locs[canonical(location)]=location
         flags=privacy_flags(sources[0]['text']);is_cross=len(hash_owners[h])>1
         cross+=is_cross
-        value.update(text=sources[0]['text'],content_status='body_available',display_permission='authenticated_display',statement_type='anonymous_source_statement',review_date=value.get('review_date'),
+        display = release and all(s['record_id'] in approved and approved[s['record_id']].get('mentor_id') == mid and approved[s['record_id']].get('body_sha256') == h for s in sources)
+        permission = 'authenticated_display' if display else 'withheld'
+        value.update(text=sources[0]['text'],content_status='body_available',display_permission=permission,statement_type='anonymous_source_statement',review_date=value.get('review_date'),
             privacy_flags=flags,privacy_notice='含隐私信息，请勿传播或用于联系个人' if flags else None,
             source_locations=list(locs.values()),source_record_ids=sorted({s['record_id'] for s in sources}|set(value.get('source_record_ids',[]))),
-            same_text_other_identities=is_cross,identity_match_method='user_authorized_exact_school_name_department')
+            same_text_other_identities=is_cross,identity_match_method='exact_school_name_department', approval_evidence=[approved[s['record_id']] for s in sources] if display else [])
         if canonical(value)!=previous:
             db.execute('insert or replace into records values(?,?,?,?)',(rid,'reviews',mid,canonical(value)));changed+=1
-        db.executemany("update review_workbook_rows set mentor_id=?,review_record_id=?,association_status='linked',display_permission='authenticated_display' where record_id=?",[(mid,rid,s['record_id']) for s in sources]);affected.add(mid)
+        db.executemany("update review_workbook_rows set mentor_id=?,review_record_id=?,association_status='linked',display_permission=? where record_id=?",[(mid,rid,permission,s['record_id']) for s in sources]);affected.add(mid)
     for mid in affected:
         m=masters[mid];count=db.execute("select count(*) from records where kind='reviews' and mentor_id=?",(mid,)).fetchone()[0]
         m.setdefault('review_evidence',{}).update(status='indexed_with_body',indexed_review_count=count,message='匿名评价为来源陈述，身份按学校姓名院系关联，未自动完成官网核验。')
@@ -86,7 +97,7 @@ def index_reviews(db):
     return {'added_mentor_source_identities':created,'added_review_records':added,'changed_reviews':changed,'indexed_body_groups':len(groups),'indexed_mentors':len(affected),'cross_identity_text_groups_marked':cross,'unresolved_rows':dict(unresolved)}
 
 
-def build(source,destination,version):
+def build(source,destination,version, *, approvals=None, release=False):
     import re
     if not re.fullmatch('[A-Za-z0-9_-]{1,80}',version):raise ValueError('Invalid version')
     target=destination/'versions'/version;target.mkdir(parents=True,exist_ok=False)
@@ -96,7 +107,7 @@ def build(source,destination,version):
             old.backup(db);db.execute('pragma foreign_keys=on');db.execute('create index if not exists review_raw_mentor on review_workbook_rows(mentor_id)')
             db.execute('create index if not exists review_raw_review on review_workbook_rows(review_record_id)')
             with db:
-                report=index_reviews(db)
+                report=index_reviews(db, approvals=approvals, release=release)
                 totals={'mentors':db.execute('select count(*) from mentors').fetchone()[0],**dict(db.execute('select kind,count(*) from records group by kind'))}
                 db.execute('update metadata set value=? where key=?',(canonical(version),'dataset_version'));db.execute('update metadata set value=? where key=?',(canonical(totals),'counts'))
             if db.execute('pragma integrity_check').fetchone()[0]!='ok' or db.execute('pragma foreign_key_check').fetchall():raise ValueError('Integrity check failed')
@@ -112,4 +123,9 @@ def build(source,destination,version):
 if __name__=='__main__':
     p=argparse.ArgumentParser(__doc__)
     for k in ('source','destination'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--version',required=True);a=p.parse_args();build(a.source,a.destination,a.version)
+    p.add_argument('--version',required=True)
+    p.add_argument('--approvals',type=Path)
+    p.add_argument('--release',action='store_true')
+    a=p.parse_args()
+    approvals=json.loads(a.approvals.read_text(encoding='utf-8')) if a.approvals else None
+    build(a.source,a.destination,a.version,approvals=approvals,release=a.release)

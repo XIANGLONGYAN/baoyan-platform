@@ -82,3 +82,9 @@ python scripts/mentor_knowledge_base/parse_review_workbooks.py --attachments <�
 用户授权暂不官网核验，按学校、姓名、院系完整三字段为评价建立来源身份索引。`index_all_review_sources.py`在独立版本中处理全部234013行正文：227741行关联18395个来源身份，形成68148组身份正文，6272行保留隔离（学校异常4212、身份缺失2060）。补建966个来源身份，总档案40974；不能报告为已确认的独立导师人数。
 
 同一身份同正文合并多处来源；跨身份同文分别保留并标记`same_text_other_identities`，不据此合并导师。沿用旧ID，保留旧索引，正文纯文本显示；隐私提示、未知日期及匿名来源陈述标签保留。新档案不生成官网、研究或招生事实。原版本保留，真实正文和验证报告留在忽略目录。
+
+## 2026-11-28 审批与抓取边界修复
+
+全量来源索引默认保持正文 withheld。只有同时提供 --release 和 --approvals JSON 才能对逐条批准的来源行启用 authenticated_display；每项必须有 record_id、mentor_id、body_sha256、reviewer、identity_evidence、content_checked=true、permission=authenticated_display。同一正文组全部来源行均通过对应身份和正文哈希核对才展示；索引关联不等于展示批准。
+
+工作簿审批必须学校、姓名、院系三字段规范化一致，院系缺失或不一致不能以手工 approve 绕过。官网主页抓取不自动跟随重定向；重定向页面保留失败记录，不访问其跳转目标。

@@ -157,7 +157,7 @@ async def research(database, output, limit, candidate_only=False, env_file=None)
             jobs=[(mid,p) for mid,p in jobs if candidates.get(tuple(compact(json.loads(p)[k]) for k in ('institution','name','department')))]
         jobs=jobs[:limit]
         semaphore=asyncio.Semaphore(4)
-        async with httpx.AsyncClient(timeout=18,follow_redirects=True,headers={'User-Agent':'Mozilla/5.0 (compatible; academic-profile-research)'}) as client:
+        async with httpx.AsyncClient(timeout=18,follow_redirects=False,headers={'User-Agent':'Mozilla/5.0 (compatible; academic-profile-research)'}) as client:
             async def verify_domain(school,url,attempts,client):
                 root=institution_domain(urlsplit(url).hostname or '')
                 if not academic_domain(root):
@@ -190,7 +190,7 @@ async def research(database, output, limit, candidate_only=False, env_file=None)
                     domain_failures.add((school,root))
                 return False
             async def one(mid,profile):
-                async with semaphore, httpx.AsyncClient(timeout=httpx.Timeout(18,pool=30),follow_redirects=True,
+                async with semaphore, httpx.AsyncClient(timeout=httpx.Timeout(18,pool=30),follow_redirects=False,
                         headers={'User-Agent':'Mozilla/5.0 (compatible; academic-profile-research)'}) as client:
                     m=json.loads(profile);key=tuple(compact(m[k]) for k in ('institution','name','department'))
                     urls=list(sorted(candidates.get(key,[])));attempts=[]

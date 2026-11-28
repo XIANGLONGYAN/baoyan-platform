@@ -10,6 +10,30 @@ def test_personal_page_needs_domain_name_title_and_department():
     assert not accepted_page(mentor,'https://example.edu.cn.evil.test/a','张三','张三 化工学院',{'example.edu.cn'})
     assert not accepted_page(mentor,'https://example.edu.cn/list','师资目录','张三 化工学院',{'example.edu.cn'})
     assert not accepted_page(mentor,'https://example.edu.cn/a','张三','张三 材料学院',{'example.edu.cn'})
+
+
+def test_public_profile_redirect_never_requests_private_destination(tmp_path, monkeypatch):
+    import asyncio, httpx
+    from collections import defaultdict
+    import find_official_homepages as module
+    mentor = {'id': 'M1', 'name': 'Alice', 'institution': 'Example University', 'department': 'Chemistry', 'official_profile': ''}
+    monkeypatch.setattr(module, 'inputs', lambda _: ([mentor], defaultdict(set, {'Example University': {'example.edu'}}), {}))
+    requests = []
+    def handler(request):
+        requests.append(str(request.url))
+        if request.url.host == 'api.deepseek.com':
+            return httpx.Response(200, json={'results': [{'url': 'https://faculty.example.edu/alice'}]})
+        if request.url.host.endswith('example.edu'):
+            return httpx.Response(302, headers={'Location': 'http://169.254.169.254/latest/meta-data/', 'content-type': 'text/html'})
+        raise AssertionError('Redirect destination must never be fetched')
+    original = httpx.AsyncClient
+    monkeypatch.setattr(module.httpx, 'AsyncClient', lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    config = tmp_path / 'config'
+    config.write_text('MODEL_API_BASE=https://api.deepseek.com\nMODEL_API_KEY=synthetic', encoding='utf-8')
+    database = tmp_path / 'source'
+    database.write_bytes(b'synthetic')
+    asyncio.run(module.research(database, tmp_path / 'research', 1, env_file=config))
+    assert requests and not any('169.254.169.254' in url for url in requests)
     assert not accepted_page(mentor,'ftp://example.edu.cn/a','张三','张三 化工学院',{'example.edu.cn'})
     assert not public_url('http://127.0.0.1/a')
     assert not public_url('https://user:pass@example.edu.cn/a')

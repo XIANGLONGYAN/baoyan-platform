@@ -76,6 +76,24 @@ def test_same_body_across_identities_quarantined(tmp_path):
     assert module.read_jsonl(out / 'pilot-review.jsonl') == []
 
 
+@pytest.mark.parametrize('department', ['', 'Different department'])
+def test_approval_cannot_override_missing_or_mismatched_department(tmp_path, department):
+    from openpyxl import Workbook
+    book = Workbook()
+    book.active.append(['学校', '学院', '姓名', '评价'])
+    book.active.append(['甲大学', department, '同名', '评价正文'])
+    source = tmp_path / 'input.xlsx'
+    book.save(source)
+    mentors = [{'id': 'M1', 'institution': '甲大学', 'name': '同名', 'department': '化工'}]
+    manifest = module.stage([source], mentors, tmp_path / 'stage')
+    rows = module.read_jsonl(tmp_path / 'stage/staged.jsonl')
+    decision = {'record_id': rows[0]['record_id'], 'batch_id': manifest['batch_id'], 'decision': 'approve',
+                'mentor_id': 'M1', 'reviewer': 'test', 'identity_evidence': 'test',
+                'content_checked': True, 'permission': 'private_display'}
+    with pytest.raises(ValueError):
+        module.approved_delta(rows, [decision], manifest, mentors)
+
+
 def test_homonyms_and_formula_never_auto_approved(tmp_path):
     from openpyxl import Workbook
     book = Workbook()

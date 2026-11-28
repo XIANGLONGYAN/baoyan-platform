@@ -211,11 +211,13 @@ def approved_delta(staged, decisions, manifest, mentors):
         if (not decision.get('reviewer', '').strip() or not decision.get('identity_evidence', '').strip()
                 or decision.get('content_checked') is not True or decision.get('permission') != 'private_display'):
             raise ValueError('Approval needs identity evidence, reviewer, content and permission checks')
-        if not row.get('text') or 'same_text_different_identity' in row['issues'] or 'formula_cell' in row['issues']:
+        if not row.get('text') or 'same_text_different_identity' in row['issues'] or 'formula_cell' in row['issues'] or 'department_missing_or_mismatch' in row['issues']:
             raise ValueError('Unresolved text conflict or invalid narrative')
         identity = row['identity']
         canonical_school = manifest['aliases'].get(norm(mentor['institution']), norm(mentor['institution']))
-        if (identity['institution'], identity['name']) != (canonical_school, norm(mentor['name'])):
+        if (not norm(identity.get('department')) or
+                (norm(identity['institution']), norm(identity['name']), norm(identity['department'])) !=
+                (canonical_school, norm(mentor['name']), norm(mentor.get('department')))):
             raise ValueError('Identity outside exact candidates; separate identity resolution required')
         if text_owners.setdefault(row['text_hash'], mentor['id']) != mentor['id']:
             raise ValueError('Same text approved under different mentors')
