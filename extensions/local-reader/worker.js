@@ -125,6 +125,12 @@ chrome.runtime.onConnect.addListener((port) => {
             deadline = Date.now() + 8 * 60 * 1000;
             post({ status: "login_required" });
           } else if (result?.status === "ok") {
+            // Detect a visible login gate early, but do not publish a transient
+            // article while its document is still loading.
+            if (tab.status !== "complete") {
+              await wait(signalled ? 1500 : 450);
+              continue;
+            }
             if (
               identify(result.url) !== target ||
               !(await paired(sender.origin, job.userId))

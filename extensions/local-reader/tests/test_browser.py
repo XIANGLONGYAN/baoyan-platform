@@ -294,12 +294,12 @@ def run():
                 and not data["truncated"]
             )
         print("Production ZIP bound and read the verified article on each of three synthetic sites.")
-        state.update(url=COLUMN, variant='interactive')
+        state.update(url=URL, login=True, variant='interactive')
         start()
-        assert result('ok')['text'] == 'column text'
+        assert 'text' not in result('verification_required')
         slow_resource.set()
-        state['variant'] = ''
-        print('Interactive article read without waiting for a stalled image resource.')
+        state.update(login=False, variant='')
+        print('Interactive login gate detected without publishing a transient article.')
         for url, variant in [
             (NOTE, "different-note"), (URL, "collapsed"), (URL, "conflicting-answer"),
             (COLUMN, "different-column"),
