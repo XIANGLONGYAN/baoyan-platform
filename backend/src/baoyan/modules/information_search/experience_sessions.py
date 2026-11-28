@@ -6,10 +6,12 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+
+SOURCE_TIMEOUT_SECONDS = 120
 
 
 class RoundRequest(BaseModel):
@@ -52,6 +54,8 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
     def db():
         with sqlite3.connect(path, timeout=10) as connection, connection:
             connection.execute('CREATE TABLE IF NOT EXISTS experience_rounds(owner TEXT, session TEXT, round INTEGER, query TEXT, model TEXT, state TEXT, started REAL, result TEXT, PRIMARY KEY(owner,session,round))')
+            if 'claim' not in {row[1] for row in connection.execute('PRAGMA table_info(experience_rounds)')}:
+                connection.execute("ALTER TABLE experience_rounds ADD COLUMN claim TEXT NOT NULL DEFAULT ''")
             yield connection
 
     @router.get('/experience-sessions/{session_id}', response_model=ExperienceSession)
@@ -134,6 +138,7 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
             raise HTTPException(422, detail={'code':'EXPERIENCE_FOLLOWUP_INVALID'})
         preferences = await asyncio.to_thread(preference_reader, owner) if preference_reader else {}
         preference_key = json.dumps(preferences, ensure_ascii=False, sort_keys=True, separators=(',',':'))
+        claim = uuid4().hex
         with db() as connection:
             connection.execute('BEGIN IMMEDIATE')
             rows = connection.execute('SELECT round,query,model,state,started,result FROM experience_rounds WHERE owner=? AND session=? ORDER BY round', (owner, session)).fetchall()
@@ -150,11 +155,11 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                 raise HTTPException(409, detail={'code':'EXPERIENCE_ROUND_RUNNING'})
             if payload.round and not any(row[0] == payload.round-1 and row[3] == 'done' for row in rows):
                 raise HTTPException(409, detail={'code':'EXPERIENCE_PREVIOUS_ROUND_REQUIRED'})
-            connection.execute('INSERT OR REPLACE INTO experience_rounds VALUES(?,?,?,?,?,?,?,NULL)', (owner,session,payload.round,query,payload.model_choice,'running',time.time()))
+            connection.execute('INSERT OR REPLACE INTO experience_rounds(owner,session,round,query,model,state,started,result,claim) VALUES(?,?,?,?,?,?,?,NULL,?)', (owner,session,payload.round,query,payload.model_choice,'running',time.time(),claim))
         def report(stage, pending=(), finished=()):
             with db() as connection:
-                connection.execute("UPDATE experience_rounds SET result=? WHERE owner=? AND session=? AND round=? AND state='running'",
-                    (json.dumps(dict(stage=stage, pending=pending, finished=finished)), owner, session, payload.round))
+                connection.execute("UPDATE experience_rounds SET result=? WHERE owner=? AND session=? AND round=? AND state='running' AND claim=?",
+                    (json.dumps(dict(stage=stage, pending=pending, finished=finished)), owner, session, payload.round, claim))
 
         try:
             previous = [json.loads(row[5]) for row in rows if row[3] == 'done' and row[0] < payload.round]
@@ -195,13 +200,17 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                 report("search", pending, finished)
 
                 async def search_source(platform):
-                    result = await execute(InformationQuery(query=terms, sources=[platform]), owner, authoritative=True)
-                    pending.remove(platform)
-                    finished.append(platform)
-                    report("search", pending, finished)
-                    return result
+                    from .api import SearchResponse, SearchBlock
+                    try:
+                        return await asyncio.wait_for(execute(InformationQuery(query=terms, sources=[platform]), owner, authoritative=True), SOURCE_TIMEOUT_SECONDS)
+                    except Exception:
+                        return SearchResponse(blocks=[SearchBlock(status='source_blocked', sources=[], blocked_sources=[platform], points=[])])
+                    finally:
+                        pending.remove(platform)
+                        finished.append(platform)
+                        report("search", pending, finished)
 
-                results = await asyncio.wait_for(asyncio.gather(*(search_source(p) for p in PUBLIC_PLATFORMS)), 120)
+                results = await asyncio.gather(*(search_source(p) for p in PUBLIC_PLATFORMS))
                 recovery_tasks = list(dict.fromkeys(b.xhs_recovery_task_id for r in results for b in r.blocks if b.xhs_recovery_task_id))
                 candidates = [block.sources for result in results for block in result.blocks]
                 pool = []
@@ -229,11 +238,13 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
                       'blocked_sources':blocked, 'recovery_tasks':recovery_tasks, 'remaining':remaining, 'pending_count':len(remaining),
                       'can_expand':can_expand, 'exhausted':not remaining and not can_expand}
             with db() as connection:
-                connection.execute('UPDATE experience_rounds SET state=?,result=? WHERE owner=? AND session=? AND round=?', ('done',json.dumps(result,ensure_ascii=False),owner,session,payload.round))
+                written = connection.execute("UPDATE experience_rounds SET state=?,result=? WHERE owner=? AND session=? AND round=? AND state='running' AND claim=?", ('done',json.dumps(result,ensure_ascii=False),owner,session,payload.round,claim)).rowcount
+                if not written:
+                    raise HTTPException(409, detail={'code':'EXPERIENCE_ROUND_REPLACED'})
             return result
         except BaseException as error:
             with db() as connection:
-                connection.execute('UPDATE experience_rounds SET state=? WHERE owner=? AND session=? AND round=?', ('failed',owner,session,payload.round))
+                connection.execute("UPDATE experience_rounds SET state=? WHERE owner=? AND session=? AND round=? AND state='running' AND claim=?", ('failed',owner,session,payload.round,claim))
             from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelProtocolError
             if isinstance(error, ModelConfigurationError):
                 raise HTTPException(503, detail={'code':'MODEL_NOT_CONFIGURED'}) from None

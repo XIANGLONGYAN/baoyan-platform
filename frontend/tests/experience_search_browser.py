@@ -36,11 +36,16 @@ def read_preferences(owner):
 router.include_router(create_experience_router(preference_path,lambda:'browser-fixture',PROOF/'message.sqlite',None,None,None))
 sessions.install(router,PROOF/'rounds.sqlite',lambda:'browser-fixture',execute,preference_reader=read_preferences);app.include_router(router)
 with TestClient(app) as client, sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
+    browser=pw.chromium.launch(executable_path=__import__('os').environ.get('BAOYAN_CHROMIUM_EXECUTABLE'))
     for width in (1440,375):
         page=browser.new_page(viewport={'width':width,'height':1000})
+        pending_preparation=[]
+        hold_preparation=False
         def serve(route):
             path=urlsplit(route.request.url).path
+            if hold_preparation and path.endswith('/experience-prepare'):
+                pending_preparation.append(route)
+                return
             if path.startswith('/web-api/information-search/'):
                 response=client.request(route.request.method,path,content=route.request.post_data,headers={'content-type':'application/json'})
                 return route.fulfill(status=response.status_code,json=response.json())
@@ -70,6 +75,19 @@ with TestClient(app) as client, sync_playwright() as pw:
         expect(page.get_by_role('heading',name='第 2 轮 · 已读取正文 4 篇')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         page.screenshot(path=str(PROOF/f'{width}-experience.png'),full_page=True)
+        hold_preparation=True
+        page.get_by_label('你想了解什么？').fill('延迟的新问题')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_text('正在准备新搜索：延迟的新问题',exact=True)).to_be_visible()
+        expect(page.locator('.experience-round')).to_have_count(0)
+        expect(page.locator('.wechat-result')).to_have_count(0)
+        expect(page.get_by_label('你想了解什么？')).to_have_value('延迟的新问题')
+        assert pending_preparation
+        hold_preparation=False
+        route=pending_preparation.pop()
+        response=client.post('/web-api/information-search/experience-prepare',json=route.request.post_data_json)
+        route.fulfill(status=response.status_code,json=response.json())
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
         page.get_by_label('你想了解什么？').fill('失败B')
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('alert')).to_be_visible()

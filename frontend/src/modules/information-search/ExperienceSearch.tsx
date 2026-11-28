@@ -100,7 +100,7 @@ export default function ExperienceSearch() {
   return <div className="experience-desk">
     <form className="experience-compose" onSubmit={event => {
       event.preventDefault();
-      if (!privateSearch) setConfirmQuestion(query.trim());
+      if (!privateSearch) { setRounds([]); setFollowup(''); setFollowOpen(false); setClarify(null); setConfirmQuestion(query.trim()); }
     }}>
       <label className="field-label" htmlFor="experience-question">{privateSearch ? '搜索我的资料' : '你想了解什么？'}</label>
       <textarea id="experience-question" rows={2} maxLength={1000} value={query}
@@ -121,6 +121,7 @@ export default function ExperienceSearch() {
         </div>
       </div>
     </form>
+    {confirmQuestion!==null && <p role="status">正在准备新搜索：{confirmQuestion}</p>}
     {confirmQuestion!==null && <SearchClarifier question={confirmQuestion} model={selectedModel} onReady={preparedQuery=>{setQuery(preparedQuery);setConfirmQuestion(null);mutation.mutate({more:false,preparedQuery});}} onCancel={()=>setConfirmQuestion(null)}/>}
     {!privateSearch && followOpen && <section id="experience-followup" className="experience-followup" aria-label="继续当前搜索">
       <div className="experience-followup-heading"><strong>继续当前搜索</strong><button className="text-link" type="button" onClick={()=>setFollowOpen(false)}>收起</button></div>

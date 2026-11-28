@@ -5,7 +5,7 @@ ORIGIN='http://localhost:5173'
 DIST=Path(__file__).resolve().parents[1]/'dist'
 PNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZXsAAAAASUVORK5CYII='
 with sync_playwright() as p:
- with p.chromium.launch(channel='msedge') as browser:
+ with p.chromium.launch(executable_path=__import__('os').environ.get('BAOYAN_CHROMIUM_EXECUTABLE')) as browser:
   for width in (1440,375):
    for mode in ('recover','skip','refresh','timeout','verification'):
     page=browser.new_page(viewport={'width':width,'height':900})

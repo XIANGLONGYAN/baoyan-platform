@@ -10,3 +10,5 @@
 验证：新后端22通过，main信息搜索/队列/微信65通过；含Web批次127通过，唯一失败为Windows创建symlink权限1314（未修改对应实现）。另修正了独立迁移中的知乎quota_lock、微信私有正文属性和异常recovery_task_id，并保留主线个人浏览器正文需核对标识。TypeScript/build、api生成/契约、21前端及3澄清单测通过。正常/research入口由实际FastAPI round和memory路由/SQLite加受控模型/来源在1440/375通过追问、分页不新搜、换题、失败终态、刷新、术语/时间/官网名称确认持久化。截图var/experience-proof。小红书扫码恢复是模拟API浏览器；本次无真实网络模型或真人扫码。
 
 待独审：新的默认入口意味着主线旧ResearchForm浏览器脚本需确认预期兼容路径；本轮未声称全仓CI完成。FOLLOWUPS.md保留原实现任务说明。本文件为固定候选审查入口，不是上线记录。
+## 独审修复
+分源timeout/异常改为独立source_blocked，其他成功来源保留。SQLite旧库自动加claim列，每次领取uuid，progress/done/failed均要求当前running+claim；四反例覆盖单源超时/报错、180秒后新领取完成再放行旧成功/旧异常，全部通过。经验新测试共26通过。换题在点击提交进入准备阶段即清旧结果并显示新题，延迟prepare期间两屏验证零旧卡和正确新题。旧mode/source显式链接继续ResearchForm，六组合浏览器通过。正常经验/澄清持久浏览器两屏再通过，10扫码UI场景通过。工作流新增经验/澄清与恢复脚本。#118预演实际仅UnifiedSearchPage.tsx冲突。
