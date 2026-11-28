@@ -49,7 +49,8 @@ class NativeWeb:
             async with httpx2.AsyncClient(timeout=35, trust_env=False) as client:
                 response = await client.post('https://api.deepseek.com/v1/tools/' + endpoint,
                     headers={'Authorization': 'Bearer ' + self.settings.key}, json=payload)
-            if response.status_code in (401, 402, 429): raise WebError('MODEL_QUOTA_OR_AUTH')
+            if response.status_code == 402: raise WebError('MODEL_INSUFFICIENT_BALANCE')
+            if response.status_code in (401, 429): raise WebError('MODEL_QUOTA_OR_AUTH')
             if response.status_code != 200: raise WebError('WEB_PAGE_UNAVAILABLE')
             return response.json()
         except WebError: raise
@@ -60,7 +61,8 @@ class NativeWeb:
             raise WebError('SEARCH_QUERY_INVALID')
         data = await self.post('search', {'query': query, 'count': 6, 'need_content': False})
         if not isinstance(data.get('results'), list): raise WebError('WEB_INVALID_RESPONSE')
-        return [{'url': row['url'], 'title': str(row.get('title') or '')[:500]}
+        return [{'url': row['url'], 'title': str(row.get('title') or '')[:500],
+                 **({'snippet': row['snippet'][:260]} if isinstance(row.get('snippet'), str) and row['snippet'] else {})}
                 for row in data['results'] if isinstance(row, dict) and official_url(row.get('url'), self.domains)]
 
     async def read(self, url):

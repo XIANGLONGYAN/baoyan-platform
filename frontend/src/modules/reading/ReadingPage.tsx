@@ -6,6 +6,7 @@ import {Upload,Search,Save} from 'lucide-react';
 import {files,upload,type SourceFile} from '../materials/api';
 import {useAuth} from '../accounts/AuthProvider';
 import {formatDate} from '../../shared/format';
+import {xhsNoteHref} from '../../shared/xhsNoteUrl';
 import {Dialog} from '../../shared/Dialog';
 import * as api from './api';
 import './reading.css';
@@ -78,7 +79,7 @@ export default function ReadingPage(){
   </div>
   <section className="reading-history page-section"><div className="page-section-head"><h2>读取记录</h2><button className="text-link" type="button" onClick={()=>history.refetch()}>刷新</button></div>{history.isPending?<p role="status">正在读取…</p>:history.isError?<p role="alert">{api.message(history.error)}</p>:history.data.length?<ul className="row-list">{history.data.map(job=>{const status=job.id===selected&&data?data.status:job.status;return <li key={job.id}><Link to={`?job=${job.id}`} aria-current={job.id===selected?'page':undefined}><strong>{job.title}</strong><span className="reading-row-count">{job.units.length}/{job.total_units}页图</span><span className="status-badge" data-status={status}>{api.states[status]}</span><time>{formatDate(job.created_at)}</time></Link></li>;})}</ul>:<p className="muted">还没有读取记录。</p>}</section>
  </div>:<div className="reading-record"><Link className="back-link" to="/reading">← 全部读取记录</Link><section className="reading-main" ref={detail} tabIndex={-1} aria-label="读取结果">{current.isPending?<p role="status">正在读取进度…</p>:current.isError?<p role="alert">{api.message(current.error)}</p>:data&&<>
-  <div className="reading-record-head"><h2>{data.title}</h2>{data.source_url&&<a href={data.source_url} target="_blank" rel="noopener noreferrer">查看原笔记</a>}</div>
+  <div className="reading-record-head"><h2>{data.title}</h2>{data.source_url&&<a href={xhsNoteHref(data.source_url)??data.source_url} target="_blank" rel="noopener noreferrer">查看原笔记</a>}</div>
   <div className="reading-status" role="status"><strong>{api.states[data.status]}</strong><span>已选{data.units.length}/{data.total_units}页图 · 已识别{data.units.filter(u=>u.status==='succeeded').length}项{api.active(data)?` · ${data.operation==='summary'?'整理已读文字':'逐页逐图识别'}`:''}</span>{data.cancel_requested&&api.active(data)&&<span>正在取消…</span>}</div>
   <div className="reading-actions">{api.active(data)&&<button className="button button--secondary" type="button" disabled={action.isPending||data.cancel_requested} onClick={()=>action.mutate('cancel')}>取消本次处理</button>}{data.can_resume&&<button className="button button--secondary" type="button" disabled={action.isPending} onClick={()=>action.mutate('resume')}>{data.operation==='summary'?'重试文字整理':'继续未完成识别'}</button>}{!api.active(data)&&data.operation==='summary'&&retryable&&<button className="button button--secondary" type="button" disabled={action.isPending} onClick={()=>action.mutate('retry-units')}>重试未完成页图</button>}<button type="button" className="text-link" onClick={()=>current.refetch()}>读取最新进度</button></div>
   {data.error&&<p role="alert" className="reading-error">{api.message(data.error)}</p>}{action.isError&&<p role="alert" className="reading-error">{api.message(action.error)}</p>}{notice&&<p className="reading-success" role="status">{notice}</p>}

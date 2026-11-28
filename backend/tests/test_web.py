@@ -301,6 +301,26 @@ def test_body_is_bounded_for_declared_and_streamed_requests(web):
     assert client.post("/web-api/auth/register", headers=headers, content=b"x" * (MAX_BODY_BYTES + 1)).status_code == 413
 
 
+@pytest.mark.parametrize('character', ['a', '中', '😀'])
+def test_large_legal_favorite_payload_crosses_browser_boundary(web, tmp_path, character):
+    from uuid import uuid4
+    client, *_ = web
+    payload = {'request_id': str(uuid4()), 'manual': {'name': 'Test', 'school': 'Example'},
+               'preferences': {'personal_info': {'research': character * 10000,
+                    'custom_fields': {str(i): character * 4000 for i in range(30)}}}}
+    body = json.dumps(payload, ensure_ascii=True).encode('utf-8')
+    assert len(body) > 65536
+    headers = {**HEADERS, 'Content-Type': 'application/json'}
+    response = client.post('/web-api/mentor-intents', headers=headers, content=body)
+    assert response.status_code == 201, response.text
+    saved = response.json()
+    update = json.dumps({'request_id': str(uuid4()), 'expected_revision': saved['revision'],
+                         'preferences': saved['preferences']}, ensure_ascii=True).encode('utf-8')
+    assert client.patch('/web-api/mentor-intents/' + saved['id'], headers=headers, content=update).status_code == 200
+    assert client.patch('/web-api/mentor-intents/' + saved['id'], headers=headers,
+                        content=b'x' * (2 * 1024 * 1024 + 1)).status_code == 413
+
+
 def test_malformed_model_config_reports_false_without_exposing_values(web, monkeypatch):
     client, _, queued, *_ = web
     for name in ("DEEPSEEK_API_KEY", "OPENAI_API_KEY", "XHS_OPENAI_ENABLED", "MODEL_PROVIDER"):

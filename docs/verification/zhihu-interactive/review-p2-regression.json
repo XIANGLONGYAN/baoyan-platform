@@ -1,0 +1,23 @@
+{
+  "application_head": "5d06546f7423351e368a98db092815ca722ec44a",
+  "reviewed_parent": "135fb5695a80e16aa8768435b242276451e276f7",
+  "base": "2f83385f27447d02e324b1eaf674dbe1f3858524",
+  "scope": "P2 only: exact apex Zhihu host and same-article www redirect; public-reader documentation scope. Synthetic controlled HTTPS, packaged production extension, actual library API and SQLite. No real platform calls.",
+  "reader_version": "1.1.2",
+  "node_tests": "4 passed",
+  "production_zip_browser": "exit 0; three platform positives, apex direct/redirect positives, interactive gate, Unicode API/SQLite reopen, restricted unchanged bookmark, logout and revocation passed",
+  "real_public_positive": false,
+  "real_authenticated_resume_positive": false,
+  "p1_remaining": "Final public stable anonymous Zhihu positive remains missing. Historical 99b7 one-scan event is not current-head evidence. #97 owns explicit authenticated resume; #111 terminates at verification_required.",
+  "command": "PYTHONPATH=backend/src backend/.venv/Scripts/python.exe extensions/local-reader/tests/test_browser.py",
+  "validation_utc": "2026-11-28T15:30:57.200258+00:00",
+  "sha256": {
+    "extensions/local-reader/manifest.json": "c5548d6d3016513b3ba113acea6e475e481519a6f3a604c5dbcc0aace77d1d5d",
+    "extensions/local-reader/reader.js": "8a84cd1dd329ac5efaff3e3818e049849e46097da3fd834e3e17ef350541693a",
+    "extensions/local-reader/bridge.js": "6c8d077781c957291b1d16cf48065201a05ae2043e15c2d0f2b1d91e6ac8e262",
+    "extensions/local-reader/worker.js": "c27e12771c16c53f8b04fc21c22945e6c863fc7efba6e5226182b37081d127b4",
+    "extensions/local-reader/tests/reader.test.mjs": "b7caf6dd680413cebb46659fea8d27b837711cdc74dfacee7d8f3b9192a36e0e",
+    "extensions/local-reader/tests/test_browser.py": "e35993c0377bf5d3fa4ac695fdbcf012d6571fc8d3c48b1364ed3c7dc13c8d1c",
+    "frontend/dist/assets/local-article-reader.zip": "fdf43b6035ce2d862b134a22cc69955ae2e146d990ccab8948091449f94ec245"
+  }
+}

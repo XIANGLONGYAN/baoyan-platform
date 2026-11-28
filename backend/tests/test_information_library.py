@@ -356,14 +356,18 @@ def test_message_bookmark_rechecks_permissions_without_storing_message_text(web,
     owner=web[-1]['id']
     monkeypatch.setenv('BAOYAN_QQ_GROUPS',json.dumps({owner:['sandbox-qq']}))
     with database(client.app.state.message_path) as db:
+        retired_id=db.execute("INSERT INTO alerts(owner,source,event,content) VALUES(?,?,?,?)",
+                              (owner,'qq:sandbox-qq','old-fixture','retired group alert')).lastrowid
         identifier=db.execute("INSERT INTO alerts(owner,source,event,content) VALUES(?,?,?,?)",
-                              (owner,'qq:sandbox-qq','fixture','群内私有原文')).lastrowid
+                              (owner,'wechat','fixture','synthetic WeChat text')).lastrowid
+    assert client.post(BASE+f'/message-bookmarks/{retired_id}',headers=HEADERS).status_code==404
     item=client.post(BASE+f'/message-bookmarks/{identifier}',headers=HEADERS).json()
-    assert item['kind']=='message' and '群内私有原文' not in json.dumps(item,ensure_ascii=False)
+    assert item['kind']=='message' and 'synthetic WeChat text' not in json.dumps(item,ensure_ascii=False)
     assert client.patch(BASE+'/items/'+item['id']+'/body',headers=HEADERS,json={'expected_revision':1,'text':'禁止覆盖'}).status_code==409
     payload={'request_id':str(uuid4()),'title':'消息','question':'整理','items':[{'id':item['id'],'snapshot_sha256':item['snapshot_sha256']}]}
     assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).json()['detail']['code']=='LIBRARY_PRIVATE_REFERENCE'
-    monkeypatch.setenv('BAOYAN_QQ_GROUPS','{}')
+    with database(client.app.state.message_path) as db:
+        db.execute('UPDATE alerts SET source=? WHERE id=?', ('qq:sandbox-qq', identifier))
     assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).status_code==404
     assert client.get('/web-api/information-messages/alerts/'+str(identifier),headers=HEADERS).status_code==404
 

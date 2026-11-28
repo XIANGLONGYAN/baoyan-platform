@@ -11,7 +11,7 @@ from ..connector.schemas import ReadNoteInput, SearchInput
 
 NOTE_PATH = re.compile(r"/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?")
 NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "rednote.com"}
-DEADLINE_SECONDS = 15
+DEADLINE_SECONDS = 35
 
 
 async def _detail(note_id, token, owner, *, refresh_expired=False, recovery_hint=None):
@@ -19,24 +19,33 @@ async def _detail(note_id, token, owner, *, refresh_expired=False, recovery_hint
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
             async with owner_client(owner) as client:
-                detail = None
+                detail = expired_error = None
                 if token:
                     try:
                         detail = await client.read_shared_note(note_id, token)
                     except ConnectorError as error:
-                        if error.code != "NOTE_SHARE_EXPIRED" or not refresh_expired:
+                        if (error.code != "NOTE_SHARE_EXPIRED" or not refresh_expired
+                                or (await client.check_login())["status"] != "logged_in"):
                             raise
-                        if (await client.check_login())["status"] != "logged_in":
-                            return None
+                        expired_error = error
                 if detail is None:
-                    hint = await asyncio.to_thread(recovery_hint, note_id) if token and recovery_hint else ''
+                    hint = ''
+                    if recovery_hint:
+                        if expired_error is None:
+                            hint = await asyncio.to_thread(recovery_hint, note_id)
+                        else:
+                            hint = await asyncio.to_thread(recovery_hint, note_id, expired=True)
                     results = await client.search(SearchInput(keyword=hint or note_id, limit=20 if hint else 8))
                     card = next((row for row in results["notes"] if row["note_id"] == note_id), None)
                     if not card:
+                        if expired_error is not None:
+                            raise expired_error
                         return None
                     candidate_title = card["title"].strip()
                     ref = card.get("note_ref")
-                    if not ref or (token and not client.is_fresh_note_reference(ref, note_id, token)):
+                    if expired_error is not None and (not ref or not client.is_fresh_note_reference(ref, note_id, token)):
+                        raise expired_error
+                    if not ref:
                         return (candidate_title, "") if candidate_title else None
                     detail = await client.read_note(ReadNoteInput(note_ref=ref))
                 if detail["note_id"] != note_id:
@@ -46,14 +55,27 @@ async def _detail(note_id, token, owner, *, refresh_expired=False, recovery_hint
                     return title, detail["text"]
                 return (title, "") if title else None
     except ConnectorError as error:
-        return (candidate_title, "") if candidate_title and error.code != "NOTE_ID_MISMATCH" else None
-    except (TimeoutError, OSError, ValueError):
-        return (candidate_title, "") if candidate_title else None
+        if candidate_title and error.code != "NOTE_ID_MISMATCH":
+            error.verified_title = candidate_title
+        raise
+    except TimeoutError:
+        error = ConnectorError("UPSTREAM_TIMEOUT", "小红书原文读取超时，请稍后重试。")
+        error.verified_title = candidate_title
+        raise error from None
+    except OSError:
+        error = ConnectorError("CONNECTION_FAILED", "小红书采集连接暂不可用。")
+        error.verified_title = candidate_title
+        raise error from None
+    except ValueError:
+        error = ConnectorError("INVALID_UPSTREAM_RESPONSE", "小红书原文响应无法核验。")
+        error.verified_title = candidate_title
+        raise error from None
 
 
 async def read_xhs_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Read in the collection worker; pass the resolved URL for a short share."""
-    bound_owner = None if personal_sessions() else isolated_demo_owner()
+    personal = personal_sessions()
+    bound_owner = None if personal else isolated_demo_owner()
     if bound_owner is not None and (not bound_owner or owner != bound_owner):
         return None
     try:
@@ -65,9 +87,9 @@ async def read_xhs_link(url: str, *, owner: str | None = None, recovery_hint=Non
         if len(tokens) > 1:
             return None
         return await _detail(note_id, tokens[0] if tokens else None, owner,
-                             refresh_expired=personal_sessions() or bool(bound_owner),
+                             refresh_expired=bool(owner and (personal or bound_owner)),
                              recovery_hint=recovery_hint)
-    except (ConnectorError, TimeoutError, OSError, ValueError):
+    except (TimeoutError, OSError, ValueError):
         return None
 
 SHORT_HOSTS = {"xhslink.com", "www.xhslink.com"}
@@ -151,14 +173,34 @@ def read_public_xhs(url: str) -> tuple[str, str] | None:
     return _public_page(url)[0]
 
 
+def _retain_public_title(error: ConnectorError, public: tuple[str, str] | None) -> None:
+    if (error.code != 'NOTE_ID_MISMATCH' and public and public[0]
+            and not getattr(error, 'verified_title', '')):
+        error.verified_title = public[0]
+
+
 async def collect_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Run inside the sole durable collection worker."""
-    detail = await read_xhs_link(url, owner=owner, recovery_hint=recovery_hint) if _page_note(url) else None
+    original_error = None
+    try:
+        detail = await read_xhs_link(url, owner=owner, recovery_hint=recovery_hint) if _page_note(url) else None
+    except ConnectorError as error:
+        if error.code not in {'CONNECTION_FAILED', 'UPSTREAM_TIMEOUT'}:
+            raise
+        original_error = error
+        detail = None
     if detail and detail[1]:
         return detail
     public, resolved = await asyncio.to_thread(_public_page, url)
     if public and public[1]:
         return public
+    if original_error is not None:
+        _retain_public_title(original_error, public)
+        raise original_error
     if resolved:
-        return await read_xhs_link(resolved, owner=owner, recovery_hint=recovery_hint) or public
+        try:
+            return await read_xhs_link(resolved, owner=owner, recovery_hint=recovery_hint) or public
+        except ConnectorError as error:
+            _retain_public_title(error, public)
+            raise
     return detail or public

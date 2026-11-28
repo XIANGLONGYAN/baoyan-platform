@@ -4,6 +4,7 @@ import base64
 import asyncio
 import json
 import stat
+from urllib.parse import urlsplit
 
 import httpx2
 from mcp.types import CallToolResult, ImageContent, TextContent
@@ -11,11 +12,20 @@ import pytest
 
 from baoyan.modules.xiaohongshu.connector import client as client_module
 from baoyan.modules.xiaohongshu.connector.client import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.note_url import note_page_url
 
 
 NOTE_ID = "synthetic_note_1"
 SOURCE_TOKEN = "synthetic-source-access-token"
 AUTH_TOKEN = "synthetic-server-auth-token"
+
+
+def without_note_links(value):
+    if isinstance(value, dict):
+        return {key: without_note_links(item) for key, item in value.items() if key != "source_url"}
+    if isinstance(value, list):
+        return [without_note_links(item) for item in value]
+    return value
 
 
 @pytest.mark.parametrize("body_error", [None, ConnectorError("UPSTREAM_FAILURE", "safe failure")])
@@ -150,8 +160,9 @@ async def test_search_maps_filters_deduplicates_and_hides_access_tokens():
     assert data["notes"][0]["can_read_detail"] is True
     assert data["notes"][1]["note_ref"] is None
     assert data["notes"][1]["can_read_detail"] is False
-    assert data["notes"][0]["source_url"] == f"https://www.xiaohongshu.com/explore/{NOTE_ID}"
-    assert SOURCE_TOKEN not in json.dumps(result)
+    assert data["notes"][0]["source_url"] == note_page_url(NOTE_ID, SOURCE_TOKEN)
+    assert SOURCE_TOKEN not in data["notes"][0]["title"]
+    assert SOURCE_TOKEN not in json.dumps(without_note_links(result))
     assert AUTH_TOKEN not in json.dumps(result)
     assert client._session.calls[0][0:2] == ("search_feeds", {
         "keyword": "新闻传播", "filters": {"sort_by": "最新", "note_type": "图文", "publish_time": "一周内"},
@@ -215,7 +226,10 @@ async def test_read_restores_token_and_exposes_text_and_image_links_without_ocr_
     assert data["comments_requested"] is False
     assert "comments" not in data
     assert data["note_id"] == NOTE_ID
-    assert SOURCE_TOKEN not in json.dumps(result)
+    assert data["source_url"] == note_page_url(NOTE_ID, SOURCE_TOKEN)
+    assert SOURCE_TOKEN not in data["text"]
+    assert SOURCE_TOKEN not in "".join(data["image_urls"])
+    assert SOURCE_TOKEN not in json.dumps(without_note_links(result))
     assert AUTH_TOKEN not in json.dumps(result)
     assert client._session.calls[1][0:2] == ("get_feed_detail", {
         "feed_id": NOTE_ID, "xsec_token": SOURCE_TOKEN, "load_all_comments": False,
@@ -256,7 +270,8 @@ async def test_comments_are_opt_in_and_limited_without_requesting_scroll():
     assert len(result["data"]["comments"]) == 3
     assert "有限评论" in result["data"]["comments_scope"]
     assert client._session.calls[-1][1]["load_all_comments"] is False
-    assert SOURCE_TOKEN not in json.dumps(result)
+    assert result["data"]["source_url"] == note_page_url(NOTE_ID, SOURCE_TOKEN)
+    assert SOURCE_TOKEN not in json.dumps(without_note_links(result))
 
 
 async def test_expanded_comments_keep_more_than_twenty_and_report_partial_replies():
@@ -526,3 +541,42 @@ async def test_comment_limit_clamps_legacy_twenty_and_counts_replies():
     assert comments[-1]["text"] == "8"
     assert comments[-1]["parent_context"] == "parent"
     assert client._session.calls[-1][1]["load_all_comments"] is False
+
+
+async def test_search_link_keeps_token_padding_and_does_not_interpolate_query():
+    token = "ABn7gPN5J4oeAIlgTdlZx3IIhXzM2qsoX_JqbPYCoYYjg="
+    hostile = "aaaaaaaa&xsec_source=pc_feed&next=https://evil.example"
+    client = connected(json_result({"feeds": [feed(token=token), feed("second", token=hostile)], "count": 2}))
+    result = await client.call_tool("xhs_search", {"keyword": "测试"})
+    notes = result["data"]["notes"]
+    assert notes[0]["source_url"] == note_page_url(NOTE_ID, token)
+    assert urlsplit(notes[0]["source_url"]).query.endswith("xsec_source=pc_search")
+    assert "%3D" not in notes[0]["source_url"]
+    assert notes[1]["source_url"] == "https://www.xiaohongshu.com/explore/second"
+    assert notes[1]["can_read_detail"] is True
+    assert "evil.example" not in json.dumps(result)
+
+
+async def test_read_link_prefers_detail_token_and_keeps_it_out_of_the_body(tmp_path):
+    fresh = "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB="
+    payload = detail()
+    payload["data"]["note"]["xsecToken"] = fresh
+    payload["data"]["note"]["title"] += " " + fresh
+    payload["data"]["note"]["desc"] += " " + fresh
+    client = connected(json_result({"feeds": [feed()], "count": 1}), json_result(payload))
+    result = await client.call_tool("xhs_read_note", {"note_ref": await search_ref(client)})
+    data = result["data"]
+    assert data["source_url"] == note_page_url(NOTE_ID, fresh)
+    assert fresh not in data["title"]
+    assert fresh not in data["text"]
+    assert client._session.calls[-1][1]["xsec_token"] == SOURCE_TOKEN
+
+    from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore
+
+    path = tmp_path / "library.sqlite3"
+    store = LibraryStore(path)
+    store.init()
+    saved = store.capture("owner", link_data(LinkInput(url=data["source_url"], title=data["title"])))
+    reopened = LibraryStore(path).get("owner", saved.id)
+    assert reopened.url == reopened.snapshot.url == note_page_url(NOTE_ID, fresh)
