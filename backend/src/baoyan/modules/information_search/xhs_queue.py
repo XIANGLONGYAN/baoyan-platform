@@ -110,16 +110,26 @@ async def search_queued_xhs(store, enqueue, owner, query):
     return _evidence(await _wait_for_worker(store, enqueue, owner, _submit(store, owner, query)))
 
 
-async def run_link_task(url, _request, *, owner, on_progress):
+async def run_link_task(url, _request, *, owner, store, on_progress):
+    from functools import partial
+    from ..xiaohongshu.library.service import owned_note_search_hint
     from ..xiaohongshu.library.xhs_link_body import collect_link
 
-    article = await collect_link(url, owner=owner)
+    from ..xiaohongshu.connector import ConnectorError
+    try:
+        article = await collect_link(url, owner=owner, recovery_hint=partial(owned_note_search_hint, store, owner))
+    except ConnectorError as error:
+        return ExecutionOutcome(status='failed', result=ResearchResult(),
+                                error=Issue(code=error.code, message=str(error)))
+    if article is None:
+        return ExecutionOutcome(status='failed', result=ResearchResult(),
+                                error=Issue(code='NOTE_UNREADABLE', message='未能核实这篇小红书原文，请打开原始链接或提供新的分享链接。'))
     result = ResearchResult()
     if article:
         title, body = article
         result.sources.append(SourceRecord(
             note_id='saved-link', title=title, text=body or None, detail_read=bool(body),
-            source_url=url.split('?', 1)[0], fetched_at=datetime.now(timezone.utc).isoformat(),
+            source_url=url, fetched_at=datetime.now(timezone.utc).isoformat(),
         ))
         result.counts.notes_read = int(bool(body))
     await on_progress('collecting', result)
@@ -132,7 +142,9 @@ async def read_queued_xhs_link(store, enqueue, owner, url, *, disconnected=None)
         record = _submit(store, owner, '收藏原文', link=url)
         latest = await _wait_for_worker(store, enqueue, owner, record, disconnected=disconnected)
     except XhsSearchUnavailable:
-        return None
+        raise
+    if latest and latest.error:
+        raise XhsSearchUnavailable(latest.error.code, [])
     if latest and latest.status == 'succeeded' and latest.result.sources:
         source = latest.result.sources[0]
         return source.title, source.text or ''

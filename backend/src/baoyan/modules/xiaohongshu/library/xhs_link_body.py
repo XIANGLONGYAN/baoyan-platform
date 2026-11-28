@@ -11,18 +11,20 @@ from ..connector.schemas import ReadNoteInput, SearchInput
 
 NOTE_PATH = re.compile(r"/(?:explore|discovery/item)/([a-fA-F0-9]{24})/?")
 NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "rednote.com"}
-DEADLINE_SECONDS = 15
+DEADLINE_SECONDS = 35
 
 
-async def _detail(note_id, token, owner):
+async def _detail(note_id, token, owner, *, recovery_hint=None):
     candidate_title = ""
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
             async with owner_client(owner) as client:
+                detail = None
                 if token:
                     detail = await client.read_shared_note(note_id, token)
-                else:
-                    results = await client.search(SearchInput(keyword=note_id, limit=8))
+                if detail is None:
+                    hint = await asyncio.to_thread(recovery_hint, note_id) if recovery_hint else ''
+                    results = await client.search(SearchInput(keyword=hint or note_id, limit=20 if hint else 8))
                     card = next((row for row in results["notes"] if row["note_id"] == note_id), None)
                     if not card:
                         return None
@@ -37,13 +39,17 @@ async def _detail(note_id, token, owner):
                 if detail["text"].strip() and not detail["text_truncated"]:
                     return title, detail["text"]
                 return (title, "") if title else None
-    except ConnectorError as error:
-        return (candidate_title, "") if candidate_title and error.code != "NOTE_ID_MISMATCH" else None
-    except (TimeoutError, OSError, ValueError):
-        return (candidate_title, "") if candidate_title else None
+    except ConnectorError:
+        raise
+    except TimeoutError:
+        raise ConnectorError("UPSTREAM_TIMEOUT", "小红书原文读取超时，请稍后重试。") from None
+    except OSError:
+        raise ConnectorError("CONNECTION_FAILED", "小红书采集连接暂不可用。") from None
+    except ValueError:
+        raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "小红书原文响应无法核验。") from None
 
 
-async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str] | None:
+async def read_xhs_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Read in the collection worker; pass the resolved URL for a short share."""
     bound_owner = None if personal_sessions() else isolated_demo_owner()
     if bound_owner is not None and (not bound_owner or owner != bound_owner):
@@ -56,8 +62,9 @@ async def read_xhs_link(url: str, *, owner: str | None = None) -> tuple[str, str
         tokens = parse_qs(parsed.query, keep_blank_values=True).get("xsec_token", [])
         if len(tokens) > 1:
             return None
-        return await _detail(note_id, tokens[0] if tokens else None, owner)
-    except (ConnectorError, TimeoutError, OSError, ValueError):
+        return await _detail(note_id, tokens[0] if tokens else None, owner,
+                             recovery_hint=recovery_hint)
+    except (TimeoutError, OSError, ValueError):
         return None
 
 SHORT_HOSTS = {"xhslink.com", "www.xhslink.com"}
@@ -141,14 +148,14 @@ def read_public_xhs(url: str) -> tuple[str, str] | None:
     return _public_page(url)[0]
 
 
-async def collect_link(url: str, *, owner: str | None = None) -> tuple[str, str] | None:
+async def collect_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Run inside the sole durable collection worker."""
-    detail = await read_xhs_link(url, owner=owner) if _page_note(url) else None
+    detail = await read_xhs_link(url, owner=owner, recovery_hint=recovery_hint) if _page_note(url) else None
     if detail and detail[1]:
         return detail
     public, resolved = await asyncio.to_thread(_public_page, url)
     if public and public[1]:
         return public
     if resolved:
-        return await read_xhs_link(resolved, owner=owner) or public
+        return await read_xhs_link(resolved, owner=owner, recovery_hint=recovery_hint) or public
     return detail or public

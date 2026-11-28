@@ -1,0 +1,50 @@
+import pytest
+from baoyan.modules.information_search import xhs_queue
+from baoyan.modules.xiaohongshu.library import xhs_link_body
+from baoyan.modules.xiaohongshu.connector import ConnectorError
+from baoyan.modules.xiaohongshu.schemas import ResearchRequest
+@pytest.mark.asyncio
+@pytest.mark.parametrize("code",["LOGIN_REQUIRED","VERIFICATION_REQUIRED","UPSTREAM_TIMEOUT","UPSTREAM_RATE_LIMITED","CONNECTION_FAILED"])
+async def test_worker_preserves_link_failure(monkeypatch,code):
+ async def bad(*a,**k):raise ConnectorError(code,"safe")
+ monkeypatch.setattr(xhs_link_body,"collect_link",bad)
+ out=await xhs_queue.run_link_task("https://www.xiaohongshu.com/explore/"+"a"*24,ResearchRequest(mode="collect",keywords=["saved"]),owner="alice",store=None,on_progress=None)
+ assert out.status=="failed" and out.error.code==code
+def test_link_failure_saves_original_url_and_reports_code(tmp_path,monkeypatch):
+ from fastapi import FastAPI
+ from fastapi.testclient import TestClient
+ from baoyan.modules.xiaohongshu.library.api import create_router
+ from baoyan.modules.xiaohongshu.library.store import LibraryStore
+ from baoyan.modules.xiaohongshu.store import TaskStore
+ from baoyan.modules.information_search.xhs import XhsSearchUnavailable
+ async def blocked(*a,**k):raise XhsSearchUnavailable("LOGIN_REQUIRED",[])
+ monkeypatch.setattr(xhs_link_body,"read_public_xhs",lambda url:None)
+ store=LibraryStore(tmp_path/"library.sqlite3");tasks=TaskStore(tmp_path/"tasks.sqlite3")
+ store.init()
+ app=FastAPI();app.include_router(create_router(store,tasks,None,lambda:"alice",xhs_link_reader=blocked))
+ with TestClient(app) as c:
+  url="https://www.xiaohongshu.com/explore/"+"a"*24+"?xsec_source=pc_share"
+  r=c.post("/web-api/information-library/links",json={"url":url})
+  assert r.status_code==409,r.text
+  assert r.json()["detail"]["code"]=="LOGIN_REQUIRED"
+  identifier=r.json()["detail"]["saved_item_id"]
+  assert store.get("alice",identifier).url==url
+
+def test_existing_complete_body_is_not_cleared_or_reread(tmp_path):
+ from fastapi import FastAPI
+ from fastapi.testclient import TestClient
+ from baoyan.modules.xiaohongshu.library.api import create_router
+ from baoyan.modules.xiaohongshu.library.organization import LinkInput,link_data
+ from baoyan.modules.xiaohongshu.library.store import LibraryStore
+ from baoyan.modules.xiaohongshu.store import TaskStore
+ async def forbidden(*a,**k):raise AssertionError("complete body should not be collected again")
+ store=LibraryStore(tmp_path/"library.sqlite3");store.init()
+ tasks=TaskStore(tmp_path/"tasks.sqlite3")
+ url="https://www.xiaohongshu.com/explore/"+"a"*24+"?xsec_source=pc_share"
+ previous=store.capture("alice",link_data(LinkInput(url=url,title="own",text="already saved")))
+ app=FastAPI();app.include_router(create_router(store,tasks,None,lambda:"alice",xhs_link_reader=forbidden))
+ with TestClient(app) as c:
+  r=c.post("/web-api/information-library/links",json={"url":url})
+  assert r.status_code==200,r.text
+  assert r.json()["id"]==str(previous.id)
+  assert r.json()["snapshot"]["text"]=="already saved" and r.json()["url"]==url
