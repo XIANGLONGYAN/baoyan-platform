@@ -39,7 +39,7 @@ export default function CaptureButton({ source }: { source: api.Capture }) {
           ? '正在保存…'
           : saved.data?.active
             ? '取消收藏'
-            : '收藏到信息库'}
+            : '收藏'}
       </button>
       {saved.isError && (
         <button
@@ -52,12 +52,12 @@ export default function CaptureButton({ source }: { source: api.Capture }) {
       )}
       {saved.data?.active && (
         <Link to={`/research/library?item=${saved.data.id}`}>
-          查看收藏与笔记
+          查看收藏
         </Link>
       )}
       {mutation.isError && <p role="alert">{api.message(mutation.error)}</p>}
       {mutation.isSuccess && !saved.data?.active && (
-        <span role="status">已取消，原资料与笔记保留</span>
+        <span role="status">已取消收藏，笔记保留</span>
       )}
     </div>
   );

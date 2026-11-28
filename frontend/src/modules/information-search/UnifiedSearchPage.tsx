@@ -1,3 +1,5 @@
+import { QRCodeSVG } from 'qrcode.react';
+import { Dialog } from '../../shared/Dialog';
 import { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
 import { LinkBookmark } from '../information-library/Organization';
 import { useEffect, useState } from 'react';
@@ -109,7 +111,44 @@ function WechatSourceInvitation({ source }: { source: Source }) {
   </div>;
 }
 
-function SourceCard({ source, savedId, userSuppliedText }: {
+
+function ArticleTitle({ source }: { source: Source }) {
+  const [open, setOpen] = useState(false);
+  const [phone, setPhone] = useState(false);
+  const [copy, setCopy] = useState('');
+  if (!['xiaohongshu', 'wechat', 'zhihu'].includes(source.platform))
+    return <h4><a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{source.title}</a></h4>;
+  const text = source.read_status === 'readable' && source.read_text;
+  const isNote = source.platform === 'xiaohongshu';
+  const noteTitle = isNote && xhsCandidateTitle(source.title);
+  const displayTitle = isNote ? noteTitle || "小红书链接" : source.title;
+  const url = new URL(source.url, window.location.origin);
+  const shareLink = url.protocol === 'https:' && (
+    (['xhslink.com', 'xhslink.cn', 'www.xhslink.com'].includes(url.hostname) && url.pathname.length > 1)
+    || (['www.xiaohongshu.com', 'xiaohongshu.com', 'www.rednote.com', 'rednote.com'].includes(url.hostname)
+      && /^\/(?:explore|discovery\/item)\/[0-9a-f]{24}\/?$/i.test(url.pathname)
+      && url.searchParams.getAll('xsec_token').length <= 1)
+  );
+  return <><h4><button className="article-title-link" onClick={() => setOpen(true)}>{displayTitle}</button></h4>
+    {open && <Dialog open={open} title={displayTitle} onClose={() => {setOpen(false); setPhone(false); setCopy('');}}>
+      {text ? <div style={{whiteSpace:'pre-wrap', overflowWrap:'anywhere'}}>{text}</div>
+        : <><p>{source.excerpt ? '来源摘要' : source.read_status === 'verification_required' ? '原文需要平台验证' : '暂无已读取正文'}</p>{source.excerpt && <p>{source.excerpt}</p>}</>}
+      <div className="information-actions">
+        {(!isNote || shareLink) && <a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{isNote ? '打开小红书原文' : '打开平台原文'}</a>}
+        {(!isNote || shareLink) && <button type="button" className="text-link" onClick={() => setPhone(!phone)}>{phone ? '收起二维码' : '手机打开'}</button>}
+        {(!isNote || shareLink) && <button type="button" className="text-link" onClick={async () => {
+          try {await navigator.clipboard.writeText(source.url); setCopy('已复制原文链接');}
+          catch {setCopy('复制失败，请使用原文链接');}
+        }}>复制链接</button>}
+        {isNote && shareLink && /^\/(?:explore|discovery\/item)\//.test(url.pathname) && !url.searchParams.get('xsec_token') && <p>原文打不开时，可复制标题到小红书搜索。</p>}
+        {noteTitle && <button type="button" className="text-link" onClick={async () => {try {await navigator.clipboard.writeText(noteTitle); setCopy('已复制标题');} catch {setCopy('请选中标题复制');}}}>复制标题</button>}
+      </div>
+      {phone && <QRCodeSVG value={source.url} size={176} marginSize={4} title="原文链接"/>}
+      {copy && <p role="status">{copy}</p>}
+    </Dialog>}</>;
+}
+
+export function SourceCard({ source, savedId, userSuppliedText }: {
   source: Source;
   savedId?: string | null;
   userSuppliedText?: boolean;
@@ -117,25 +156,30 @@ function SourceCard({ source, savedId, userSuppliedText }: {
   if (source.platform === 'xiaohongshu' && source.read_status !== 'readable' && !userSuppliedText) {
     const title = xhsCandidateTitle(source.title);
     return <div className="wechat-result">
-      <p>小红书 · 平台搜索候选</p>
-      <h4>{title || '小红书候选链接'}</h4>
-      <a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">在小红书打开原文</a>
+      <p>小红书</p>
+      <ArticleTitle source={{...source,title:title || ''}}/>
+
       {source.excerpt && <p>{source.excerpt}</p>}
-      {savedId && <Link to={'/research/library?item=' + encodeURIComponent(savedId)}>查看已收藏资料</Link>}
+      <div className="result-bookmark">{savedId ? <Link to={'/research/library?item=' + encodeURIComponent(savedId)}>查看已收藏资料</Link>
+        : <LinkBookmark url={source.url} title={title} excerpt={source.excerpt ?? undefined}/>}</div>
     </div>;
   }
+
   const created = sourceDate(source.created_at);
   const edited = sourceDate(source.edited_at);
   return <div className="wechat-result">
-    <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
-      source.bucket && source.bucket !== 'unverified' && publisherGroup[source.bucket], source.publisher, userSuppliedText ? '个人收藏正文 · 待核对' : source.read_status === 'excerpt_only' ? '索引摘要' : ''].filter(Boolean).join(' · ')}</p>
-    <h4><a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{source.title}</a></h4>
+    <p>{platform[source.platform]}{userSuppliedText && " · 个人收藏正文"}</p>
+    <ArticleTitle source={source}/>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
-    {savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
-      : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}
     {source.excerpt && <p>{source.excerpt}</p>}
+
+    <div className="result-bookmark">{savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
+      : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}</div>
+
+
     {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
     {source.platform === 'official' && <SourceInvitation key={source.invitation?.id ?? source.url} source={source} />}
+
   </div>;
 }
 

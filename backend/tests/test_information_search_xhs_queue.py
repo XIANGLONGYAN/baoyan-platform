@@ -235,7 +235,7 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
         finally:
             active -= 1
 
-    async def collect_link(url, *, owner=None):
+    async def collect_link(url, *, owner=None, recovery_hint=None):
         await adapter("worker", url)
         return "收藏原文", "收藏正文"
 
@@ -280,10 +280,11 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 done, _ = wait(requests, timeout=4, return_when="FIRST_COMPLETED")
                 assert len(done) == 1
                 denied = done.pop().result()
-                assert denied.status_code == 200
+                assert denied.status_code == (409 if bookmark else 200)
                 if bookmark:
-                    assert not denied.json()["snapshot"]["text"]
-                    refused = denied.json()
+                    assert denied.json()["detail"]["code"] == "TASK_LIMIT_REACHED"
+                    refused = alice.get("/web-api/information-library/items/" + denied.json()["detail"]["saved_item_id"], headers=HEADERS).json()
+                    assert not refused["snapshot"]["text"]
                     library_path = "/web-api/information-library/items/" + refused["id"]
                     assert refused["revision"] == 1
                     if race in {"edit", "archive"}:
@@ -301,6 +302,8 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 assert evidence_calls == []
                 release_worker.set()
                 responses = [f.result(5) for f in requests]
+                if bookmark:
+                    responses = [res for res in responses if res is not denied]
             finally:
                 release_worker.set()
                 stop.set()
@@ -327,7 +330,7 @@ def test_cookie_requests_share_live_huey_queue_with_ordinary_worker(monkeypatch,
                 completed = alice.get(library_path, headers=HEADERS).json()
                 assert completed["revision"] == 2
                 assert completed["snapshot"]["text"] == "收藏正文"
-                assert [res.json()["id"] for res in responses[:2]] == [refused["id"]] * 2
+                assert [(res.json()["detail"]["saved_item_id"] if res.status_code == 409 else res.json()["id"]) for res in [f.result() for f in requests[:2]]] == [refused["id"]] * 2
         assert len(evidence_calls) == 2
         assert peak == 1
         assert [task.id for task in store.list(alice_user["id"])] == [response.json()["id"]]
@@ -342,7 +345,7 @@ async def test_link_disconnect_cancels_running_collector_and_hides_task(monkeypa
     started, disconnected, stopped = asyncio.Event(), asyncio.Event(), asyncio.Event()
     workers = []
 
-    async def collect_link(url, *, owner=None):
+    async def collect_link(url, *, owner=None, recovery_hint=None):
         assert owner == "alice"
         started.set()
         try:
