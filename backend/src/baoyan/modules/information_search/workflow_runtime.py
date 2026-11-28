@@ -67,7 +67,28 @@ def time_bounds(value, today=None):
 
 
 def paragraphs(text):
-    return [{'paragraph_id':f'p{i+1}','text':p.strip()} for i,p in enumerate(re.split(r'\n\s*\n|\n',text)) if p.strip()]
+    parts=[part.strip() for part in re.split(r'\n\s*\n|\n',text) if part.strip()]
+    bounded=[part[start:start+4000] for part in parts for start in range(0,len(part),4000)]
+    return [{'paragraph_id':f'p{i+1}','text':part} for i,part in enumerate(bounded)]
+
+
+def reading_view(doc, selected=None, requested=()):
+    """Expose bounded slices of the acquired snapshot, never fetch an unapproved URL."""
+    selected=list(selected or [])
+    selected_ids={p['paragraph_id'] for p in selected}
+    remaining=[p for p in doc['paragraphs'] if p['paragraph_id'] not in selected_ids]
+    priority={value for value in requested}
+    candidates=sorted(remaining,key=lambda p:p['paragraph_id'] not in priority) if priority else remaining
+    used=sum(len(p['text']) for p in selected)
+    added=0
+    for part in candidates:
+        cost=len(part['text'])
+        if used+cost>20000 or added+cost>8000:break
+        selected.append(part);selected_ids.add(part['paragraph_id']);used+=cost;added+=cost
+    unread=[p for p in doc['paragraphs'] if p['paragraph_id'] not in selected_ids]
+    return {**{k:v for k,v in doc.items() if k!='body'},'paragraphs':selected,
+            'unread_segments':[{'paragraph_id':p['paragraph_id'],'heading':p['text'][:100]} for p in unread[:64]]}
+
 
 
 def visible_text(text):
@@ -363,22 +384,38 @@ class Workflow:
             save('assessing')
             for goal in goals:
                 same=[d for d in batch if d['goal_id']==goal['goal_id']]
-                # Batches are a context bound, not a per-platform reading quota.
+                # Each assessment sees a bounded body window; acquired snapshots stay intact.
                 while same:
-                    chunk=[];size=0
+                    chunk=[];views=[];size=0
                     while same:
-                        cost=len(json.dumps({k:v for k,v in same[0].items() if k!='body'},ensure_ascii=False))
+                        view=reading_view(same[0])
+                        cost=len(json.dumps(view,ensure_ascii=False))
                         if chunk and size+cost>26000:break
-                        doc=same.pop(0);chunk.append(doc);size+=cost
-                    assessed=await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=[{k:v for k,v in d.items() if k!='body'} for d in chunk],
-                        body_read_status={d['doc_id']:'readable' for d in chunk}),request.model_choice,Assessments,budget,self.runner,
-                        validator=lambda result:validate_batch(result,chunk,goal))
+                        doc=same.pop(0);chunk.append(doc);views.append(view);size+=cost
+                    async def assess(window):
+                        save('reading')  # Recheck the persistent claim before every paid body assessment.
+                        return await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=window,
+                            body_read_status={d['doc_id']:'partial' if d['unread_segments'] else 'readable' for d in window}),request.model_choice,Assessments,budget,self.runner,
+                            validator=lambda result:validate_batch(result,window,goal))
+                    assessed=await assess(views)
                     lookup={d['doc_id']:d for d in chunk}
-                    if len(assessed.items)!=len(chunk) or {a.doc_id for a in assessed.items}!=set(lookup):
-                        raise ValueError('Assessment omitted or duplicated document')
+                    windows={d['doc_id']:d for d in views}
                     for assessment in assessed.items:
                         doc=lookup[assessment.doc_id]
-                        if validate_assessment(assessment,doc,goal): approved.append((doc,assessment))
+                        view=windows[assessment.doc_id]
+                        # Only valuable unfinished material can consume another body window.
+                        # Sufficient or unavailable sources never cause an additional read.
+                        while (assessment.decision!='discard' and assessment.read_priority=='high' and not assessment.satisfies_goal
+                               and assessment.coverage in ('partial','truncated') and assessment.next_read_segments
+                               and view['unread_segments'] and budget.remaining()>=5):
+                            allowed={part['paragraph_id'] for part in view['unread_segments']}
+                            requested=[pid for pid in assessment.next_read_segments if pid in allowed]
+                            if not requested:break
+                            expanded=reading_view(doc,view['paragraphs'],requested)
+                            if len(expanded['paragraphs'])==len(view['paragraphs']):break
+                            revised=await assess([expanded])
+                            assessment=revised.items[0];view=expanded
+                        if validate_assessment(assessment,doc,goal):approved.append((doc,assessment))
             sufficient={doc['goal_id'] for doc,a in approved if a.satisfies_goal}
             failed_channels=bool(planned) and all(status.get(q.platform)=='unavailable' for q in planned)
             if (not batch and failed_channels) or sufficient==ids or budget.remaining()<5:
