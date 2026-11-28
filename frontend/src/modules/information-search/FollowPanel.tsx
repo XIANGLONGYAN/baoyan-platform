@@ -89,7 +89,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
           onClick={() => add.mutate({ platform: 'xiaohongshu', discovery_id: discovery, candidate_index: Number(candidate) })}>
           添加导师关注
         </button>
-      </div> : <p><Link to="/mentor-discovery">从导师发现报告选择已确认院系的导师</Link></p>)}
+      </div> : <p><Link to="/mentor-library">查阅导师库</Link></p>)}
       {!wechatOnly && <>
         <div className="information-filters">
           <label>知乎关注关键词
