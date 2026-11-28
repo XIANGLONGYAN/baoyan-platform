@@ -1,0 +1,15 @@
+# 131 / 118 / 127 固定组合回放
+
+2026-11-28。本地副本 outputs/experience-131-118-combo，无推送，无切换服务。
+
+固定输入：131原头b48786479d749c4aec318653f62cc62e33cdd069，后续c0b4c1e1ae及兼容修复81311e314ca5527871aa91d13dc1087aba337751；118 f29200afd86b61a1033130864ac09fbb967b9e3f；127 7eb9733261e045611635955dba2742ffe57b038f。
+
+结果卡冲突保留131的ArticleTitle、进度、阅读窗和收藏按钮，实际外链统一用118 openExternalHref，不删除xsec访问引用；127冲突保留ExperienceSearch入口并去除QQ入口与旧文案。合并后重生成契约，删除TopicRecoveryQuery残留QQ枚举。
+
+发现阻断：127删除build_block的message_path位置参数，131恢复调用旧签名会TypeError。原131最新c0b4之上已独立修81311：通过注入execute的xhs_handler回填原任务结果，恢复路径不再直接调用build_block，不做版本探测。原131定向17项通过；组合20项通过，含恢复、追问、并发回收与note URL。测试fixture在127后同步移除退休的create_experience_router message_path参数。
+
+实际Edge1440/375运行frontend/tests/experience_search_browser.py通过：完整准备/搜索/追问/历史/进度/澄清/来源过滤；合成小红书结果打开阅读窗后，原文href保留synthetic-reference及pc_search；自然语言“只查QQ群里的内部消息”返回提示并保持来源调用数组不增加，未退到四平台。平台和模型为受控替身，非真实平台读取。
+
+build通过；26项前端通过；API首次发现合并残留QQ枚举，重生成后复验。截图var/experience-proof。
+
+回放：安装后端测试依赖和前端依赖，npm --prefix frontend run build。设置PYTHONPATH为本树backend/src，BAOYAN_CHROMIUM_EXECUTABLE为可用Chrome/Edge，运行frontend/tests/experience_search_browser.py。后端运行test_experience_sessions.py、test_experience_followups.py、test_experience_round_reclaim.py、test_xhs_note_url.py。合成全部改动补丁以81311为基线保存至outputs/experience-131-118-127.patch。

@@ -1,6 +1,7 @@
 """Owner-scoped cache of previously verified public pages and observed search timings."""
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import json
 import re
 import sqlite3
@@ -34,7 +35,28 @@ def database(path):
         db.execute("""CREATE TABLE IF NOT EXISTS pages(owner TEXT, platform TEXT, query TEXT, url TEXT,
             body TEXT NOT NULL, fetched INTEGER NOT NULL, PRIMARY KEY(owner,platform,query,url))""")
         db.execute("""CREATE TABLE IF NOT EXISTS timings(owner TEXT,platform TEXT,ms INTEGER)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS retrieval_recoveries(
+            task_id TEXT PRIMARY KEY, owner TEXT NOT NULL, request_digest TEXT NOT NULL)""")
         yield db
+
+
+def recovery_digest(query):
+    return sha256(query.model_dump_json().encode()).hexdigest()
+
+
+def store_recoveries(path, owner, query, identifiers):
+    digest = recovery_digest(query)
+    with database(path) as db:
+        db.executemany('INSERT OR IGNORE INTO retrieval_recoveries VALUES (?, ?, ?)',
+                       [(identifier, owner, digest) for identifier in identifiers])
+
+
+def recovery_matches(path, owner, query, identifier):
+    with database(path) as db:
+        return db.execute(
+            'SELECT 1 FROM retrieval_recoveries WHERE task_id=? AND owner=? AND request_digest=?',
+            (identifier, owner, recovery_digest(query)),
+        ).fetchone() is not None
 
 
 def identity(platform, url):
@@ -125,7 +147,7 @@ def saved_pages(library, owner, terms, platforms):
         params.append(term.casefold())
     with library.db() as db:
         rows=db.execute("""SELECT id,kind,json_extract(snapshot,'$.url') AS url,json_extract(snapshot,'$.title') AS title,
-            substr(json_extract(snapshot,'$.text'),1,260) AS text,substr(json_extract(snapshot,'$.preview'),1,260) AS preview,
+            substr(json_extract(snapshot,'$.text'),1,260) AS text,substr(json_extract(snapshot,'$.text'),1,12000) AS read_text,substr(json_extract(snapshot,'$.preview'),1,260) AS preview,
             json_extract(snapshot,'$.fetched_at') AS fetched,json_extract(snapshot,'$.warnings') AS warnings FROM information_items WHERE """+' AND '.join(conditions)
             +' ORDER BY updated_at DESC LIMIT 60',params).fetchall()
     for row in rows:
@@ -140,7 +162,7 @@ def saved_pages(library, owner, terms, platforms):
             continue
         user_supplied = any(warning in ('用户提供的正文','用户补充的正文','个人浏览器读取的正文') for warning in json.loads(row['warnings'] or '[]'))
         yield CachedSource(saved_item_id=row['id'],user_supplied_text=user_supplied,source=Source(platform=p,title=row['title'],url=row['url'],
-            excerpt=row['text'] or row['preview'] or '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
+            excerpt=row['text'] or row['preview'] or '',read_text=row['read_text'] if not user_supplied else '',read_status='readable' if row['text'] and not user_supplied else 'excerpt_only'),fetched_at=fetched)
 
 
 def plan(path, owner, query, platforms, fresh, scoped, stores, *, explicit=False, include_source=None):

@@ -80,7 +80,7 @@ def verify(browser, width, origin, primary, other, gate):
     with browser.new_context(viewport={"width": width, "height": 940}) as context:
         use_account(context, primary)
         page = context.new_page()
-        page.goto(origin + "/research/unified")
+        page.goto(origin + "/research/unified?source=")
         confirms = []
         page.on("request", lambda r: confirms.append(r.url) if r.url.endswith("/confirm") else None)
 
