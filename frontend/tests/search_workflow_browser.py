@@ -1,4 +1,4 @@
-import os,sys
+import os,sys,json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
@@ -39,10 +39,14 @@ with TemporaryDirectory() as temporary:
   browser=pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE'))
   for width in (1440,375):
    owner[0]='alice';page=browser.new_page(viewport=dict(width=width,height=1000))
+   hold_page=hold_post=hold_cancel=False;pending=[];posted=[]
    def serve(route):
     parsed=urlsplit(route.request.url);path=parsed.path
     if path.startswith('/web-api/information-search/') or path.startswith('/web-api/information-library/'):
      response=client.request(route.request.method,path+('?' + parsed.query if parsed.query else ''),content=route.request.post_data,headers={'content-type':'application/json'})
+     if path.endswith('/workflow/turns') and route.request.method=='POST':posted.append(route.request.post_data_json)
+     if (hold_page and parsed.query.startswith('offset=')) or (hold_post and path.endswith('/workflow/turns') and route.request.method=='POST') or (hold_cancel and '/workflow/' in path and route.request.method=='DELETE'):
+      pending.append((route,response));return
      return route.fulfill(status=response.status_code,body=response.content,content_type='application/json')
     if path.endswith('/auth/me'):data=dict(id=owner[0],email=owner[0]+'@example.org',is_verified=True,is_active=True)
     elif path.endswith('/xhs/capabilities'):data=dict(collection_enabled=True,model_configured=True,default_model='deepseek-flash',model_options=['deepseek-flash'])
@@ -64,6 +68,33 @@ with TemporaryDirectory() as temporary:
    region.locator('article').filter(has_text='院校官网').first.get_by_role('button',name='收藏',exact=True).click();saved=region.get_by_role('link',name='查看已收藏资料').first
    expect(saved).to_be_visible();saved.click();expect(page.locator('.information-detail').get_by_text('2026-11-20 interview report',exact=False).first).to_be_visible()
    assert len(f.searches)==before;page.screenshot(path=str(proof/f'{width}-saved.png'),full_page=True)
+   # Same-component navigation: late page two cannot replace the new task's page one.
+   page.goto(original_url);expect(region.locator('article')).to_have_count(10)
+   hold_page=True;region.get_by_role('button',name='查看更多结果',exact=True).click();page.wait_for_timeout(100);assert pending
+   page.get_by_label('你想了解什么？').fill('new task after deferred page')
+   page.get_by_role('button',name='开始搜索',exact=True).click()
+   expect(page.get_by_role('button',name='我想追问',exact=True)).to_be_enabled()
+   new_url=page.url;new_links=region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')
+   hold_page=False
+   for route,response in pending:route.fulfill(status=response.status_code,body=response.content,content_type='application/json')
+   pending.clear();page.wait_for_timeout(100)
+   assert page.url==new_url and region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==new_links
+   # Hold both old POST and cancel responses, navigate in-document to the completed task.
+   hold_post=True;page.get_by_label('你想了解什么？').fill('cancel delayed task')
+   page.get_by_role('button',name='开始搜索',exact=True).click();page.wait_for_timeout(100);assert pending
+   hold_cancel=True;page.get_by_role('button',name='取消本次搜索',exact=True).click();page.wait_for_timeout(100);assert len(pending)==2
+   page.evaluate("url=>{history.pushState({},'',url);dispatchEvent(new PopStateEvent('popstate'));}",new_url)
+   page.wait_for_timeout(100);hold_post=hold_cancel=False
+   for route,response in reversed(pending):route.fulfill(status=response.status_code,body=response.content,content_type='application/json')
+   pending.clear();page.wait_for_timeout(100)
+   assert page.url==new_url
+   page.get_by_role('button',name='我想追问',exact=True).click()
+   page.get_by_label('追问内容').fill('followup after old cancellation')
+   page.get_by_role('button',name='发送追问',exact=True).click()
+   expect(page.get_by_role('button',name='开始搜索',exact=True)).to_be_enabled()
+   from urllib.parse import parse_qs
+   assert posted[-1]['task_id']==parse_qs(urlsplit(new_url).query)['task'][0]
+   (proof/f'{width}-races.json').write_text(json.dumps(dict(pagination_late_response_ignored=True,cancel_late_response_keeps_current_task=True,followup_sent_to_current_task=True)),encoding='utf-8')
    owner[0]='bob';page.goto(original_url+'&q=alice-secret');expect(page.get_by_label('你想了解什么？')).to_have_value('')
    expect(page.get_by_role('region',name='已核对的搜索结果')).to_have_count(0)
    page.close();print(width,'PASS')

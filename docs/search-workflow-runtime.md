@@ -12,7 +12,7 @@
 
 - `backend/tests/test_search_workflow.py`：模型/来源受控，实际API和SQLite；缓存、偏好、隔离、时间、段落、取消、失效活动、限源、来源局部失败、目录链接、收藏档案。
 - `backend/tests/test_workflow_real_queue_recovery.py`：真实Cookie工作台、SQLite Huey和原任务，采集器/模型受控；登录任务曝光、本人恢复、另一账号拒绝、仅原任务重排、回填不新增采集。
-- `frontend/tests/search_workflow_browser.py`：生产构建1440/375，真实workflow/library/院系跟踪API与SQLite，外部模型/页面固定样本；正文、收藏关闭后重开、来源确认回读、B深链无A原话。
+- `frontend/tests/search_workflow_browser.py`：生产构建1440/375，真实workflow/library/院系跟踪API与SQLite，外部模型/页面固定样本；正文、收藏关闭后重开、来源确认回读、B深链无A原话；延迟旧分页后换题、延迟旧POST及取消响应后同页导航再追问，均断言当前任务/结果不被旧响应覆盖（1440/375）。新增对照在旧构建首先复现分页覆盖，修正版生产构建全部通过。
 - 原 experience_search_browser.py 与 experience-login-browser.py 明确走 legacy session；新增脚本由实际CI调用并收存workflow-proof工件。
 
 ## 真实模型与官网
