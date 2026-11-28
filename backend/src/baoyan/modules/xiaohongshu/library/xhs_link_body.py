@@ -158,12 +158,21 @@ def read_public_xhs(url: str) -> tuple[str, str] | None:
 
 async def collect_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Run inside the sole durable collection worker."""
-    detail = await read_xhs_link(url, owner=owner, recovery_hint=recovery_hint) if _page_note(url) else None
+    original_error = None
+    try:
+        detail = await read_xhs_link(url, owner=owner, recovery_hint=recovery_hint) if _page_note(url) else None
+    except ConnectorError as error:
+        if error.code not in {'CONNECTION_FAILED', 'UPSTREAM_TIMEOUT'}:
+            raise
+        original_error = error
+        detail = None
     if detail and detail[1]:
         return detail
     public, resolved = await asyncio.to_thread(_public_page, url)
     if public and public[1]:
         return public
+    if original_error is not None:
+        raise original_error
     if resolved:
         return await read_xhs_link(resolved, owner=owner, recovery_hint=recovery_hint) or public
     return detail or public

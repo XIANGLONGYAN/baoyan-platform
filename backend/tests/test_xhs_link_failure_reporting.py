@@ -65,3 +65,24 @@ def test_failed_worker_retains_only_matching_platform_title(monkeypatch,code):
  else:
   assert out.result.sources[0].title=='same note platform title'
   assert out.result.sources[0].source_url==url and not out.result.sources[0].detail_read
+
+@pytest.mark.parametrize('code',['CONNECTION_FAILED','UPSTREAM_TIMEOUT','LOGIN_REQUIRED','VERIFICATION_REQUIRED','UPSTREAM_RATE_LIMITED','NOTE_NOT_FOUND','NOTE_ID_MISMATCH'])
+@pytest.mark.parametrize('public_body',[True,False])
+def test_public_same_link_fallback_only_for_transient_collector_failures(monkeypatch,code,public_body):
+ import asyncio
+ seen=[]
+ error=ConnectorError(code,'controlled');error.verified_title='same note title'
+ async def fail(*a,**k):raise error
+ def public(url):
+  seen.append(url)
+  return (('verified public title','verified public body') if public_body else None),None
+ monkeypatch.setattr(xhs_link_body,'read_xhs_link',fail)
+ monkeypatch.setattr(xhs_link_body,'_public_page',public)
+ url='https://www.xiaohongshu.com/explore/'+'a'*24+'?xsec_source=pc_share'
+ transient=code in {'CONNECTION_FAILED','UPSTREAM_TIMEOUT'}
+ if transient and public_body:
+  assert asyncio.run(xhs_link_body.collect_link(url,owner='alice'))==('verified public title','verified public body')
+ else:
+  with pytest.raises(ConnectorError) as caught:asyncio.run(xhs_link_body.collect_link(url,owner='alice'))
+  assert caught.value is error and caught.value.verified_title=='same note title'
+ assert seen==([url] if transient else [])
