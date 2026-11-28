@@ -43,13 +43,25 @@ function Digest({ owner }: { owner: string }) {
   const official = params.has('notice') || params.has('job') || params.get('digest') === 'official'
     || (pathname === '/notices' && !params.has('alert') && params.get('digest') !== 'messages');
 
+  const emptySourceSetup = following.isSuccess && accounts.isSuccess
+    && !following.data.targets?.length && !accounts.data.length;
+  const existingFollows = useQuery({
+    queryKey: ['information-follows', 'management'],
+    queryFn: () => request<{ follows: unknown[] }>('/information-search/follows'),
+    enabled: !setupHandled && !deepLink && emptySourceSetup,
+  });
+
   useEffect(() => {
-    if (!setupHandled && !deepLink && following.isSuccess && accounts.isSuccess
-      && !following.data.targets?.length && !accounts.data.length) {
+    if (setupHandled || deepLink || !following.isSuccess || !accounts.isSuccess) return;
+    if (emptySourceSetup && !existingFollows.isSuccess) return;
+    setSetupHandled(true);
+    if (emptySourceSetup && !existingFollows.data?.follows?.length) {
       setEditing(true);
-      setSetupHandled(true);
+    } else {
+      try { localStorage.setItem(setupKey, 'done'); } catch { /* Storage can be unavailable. */ }
     }
-  }, [setupHandled, deepLink, following.isSuccess, following.data, accounts.isSuccess, accounts.data]);
+  }, [setupHandled, deepLink, following.isSuccess, accounts.isSuccess, emptySourceSetup,
+    existingFollows.isSuccess, existingFollows.data, setupKey]);
 
   function openSetup() {
     setupSession.current += 1;

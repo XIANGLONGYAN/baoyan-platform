@@ -6,7 +6,6 @@ import {
   FileSearch,
   Files,
   GraduationCap,
-  Image,
   Mail,
   MessagesSquare,
   Search,
@@ -91,13 +90,7 @@ const featureGroups = [
         icon: FileSearch,
         help: "输入问题后按主题选择来源。从导师报告进入时，搜索限定在所选名单。",
       },
-      {
-        path: "/reading",
-        title: "图文与扫描件",
-        description: "读取图片和扫描件，核对后整理文字。",
-        icon: Image,
-        help: "选择文件和需要读取的页图。逐项检查识别稿，修订后可以整理成材料。",
-      },
+
     ],
   },
   {
@@ -168,7 +161,6 @@ export const featureSections = [
     { path: "/research", title: "经验搜集" },
     { path: "/research/library", title: "收藏夹" },
     { path: "/research/messages", title: "消息速递" },
-    { path: "/reading", title: "图文读取" },
   ],
   [
     { path: "/applications", title: "申请管理" },
@@ -185,7 +177,6 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/mentor-matching",
           "/mentor-discovery",
           "/mentor-library/matching",
-          "/reading",
           "/calendar",
         ].includes(item.path),
     )
@@ -199,7 +190,7 @@ export function sectionFor(pathname: string) {
   );
 }
 export function navigationPath(pathname: string) {
-  if (pathname === "/notices") return "/research";
+  if (pathname === "/notices" || pathname === "/reading") return "/research";
   if (pathname === "/mentor-matching" || pathname.startsWith("/mentor-matching/")) return "/mentor-library";
   return sectionFor(pathname)?.[0].path || pathname;
 }

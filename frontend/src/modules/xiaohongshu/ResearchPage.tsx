@@ -269,7 +269,7 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
         {body && <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{body}</div>}
         {body && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
-        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
+        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。</p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
         {Boolean(source.queries?.length) && <p className="xhs-source-query">搜索词：{source.queries?.join('；')}</p>}
         {href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-text-link">在小红书查看原文 <ArrowUpRight size={14} aria-hidden="true" /></a>}

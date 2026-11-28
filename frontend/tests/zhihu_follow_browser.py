@@ -66,6 +66,7 @@ def check_page(browser, origin, client, width, tick, report):
         expect(page.get_by_role("heading", name=OTHER_TITLE, exact=True)).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         row.screenshot(path=PROOF / f"{width}-inbox.png")
+        expect(page.get_by_role("dialog", name="选择你想关注的来源")).to_have_count(0)
         row.get_by_role("button", name="标记已读").click()
         expect(row.get_by_role("button", name="已读", exact=True)).to_be_disabled()
         page.get_by_label("只看未读").check()
@@ -91,8 +92,10 @@ def check_page(browser, origin, client, width, tick, report):
         empty = page.get_by_text("还没有关注的对象。")
         expect(empty).to_be_visible()
         empty.locator("..").screenshot(path=PROOF / f"{width}-removed.png")
-        page.goto(origin + "/research/messages")
-        expect(page.get_by_text("当前没有符合条件的消息。", exact=False)).to_be_visible()
+        with page.expect_response(lambda r: "/information-search/zhihu-inbox?" in r.url) as inbox:
+            page.goto(origin + "/research/messages")
+        assert inbox.value.ok and inbox.value.json()["items"] == []
+        expect(page.get_by_label("消息类型")).to_be_visible()
         expect(row).to_have_count(0)
         report["viewports"].append(width)
         print(f"{width}px: create, enable, periodic delivery, source, read, pause and remove passed", flush=True)

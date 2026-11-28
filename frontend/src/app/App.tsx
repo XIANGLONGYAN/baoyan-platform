@@ -32,7 +32,6 @@ const MentorPage = lazy(() => import("../modules/mentor-matching/MentorPage"));
 const OutreachPage = lazy(
   () => import("../modules/mentor-outreach/OutreachPage"),
 );
-const ReadingPage = lazy(() => import("../modules/reading/ReadingPage"));
 const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
@@ -108,7 +107,7 @@ function Workbench() {
               <Route path="/mentor-matching" element={<MentorPage />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
               <Route path="/mentor-discovery" element={<DiscoveryPage />} />
-              <Route path="/reading" element={<ReadingPage />} />
+              <Route path="/reading" element={<Navigate to="/research" replace />} />
               <Route path="/notices" element={<MessageDigestPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />
               <Route path="/calendar" element={<CalendarPage />} />
@@ -187,7 +186,7 @@ function Workbench() {
           </p>
           <h3>留意资料的完整性</h3>
           <p>
-            采集会保留可读取的正文与出处。图片需要在图文与扫描件页面单独选择读取，招生要求请核对院校官方通知。
+            采集会保留可读取的正文与出处。招生要求请核对院校官方通知。
           </p>
         </div>
       </Dialog>
