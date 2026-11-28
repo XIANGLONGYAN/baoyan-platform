@@ -132,6 +132,15 @@ def journey(browser, origin, client, width):
             page.get_by_role('button', name='上传文件', exact=True).click()
         chooser.value.set_files({'name': '【示例】自动成绩单.txt', 'mimeType': 'text/plain', 'buffer': b'auto category'})
         expect(page.get_by_role('link', name='成绩与排名', exact=True)).to_contain_text('【示例】自动成绩单.txt')
+        expect(page.locator('.pb-library-notice')).to_have_text('已上传。')
+        if width == 1440:
+            page.set_viewport_size({'width': 1366, 'height': 768})
+            dimensions = page.evaluate('({width:innerWidth, innerHeight, scrollHeight:document.documentElement.scrollHeight, state:"upload-notice"})')
+            assert dimensions['scrollHeight'] <= dimensions['innerHeight'], dimensions
+            measurements.append(dimensions)
+            no_overflow(page)
+            page.screenshot(path=PROOF / 'overview-upload-1366x768.png', full_page=True)
+            page.set_viewport_size({'width': width, 'height': 900})
         page.get_by_label('上传类别', exact=True).select_option('language_score')
         with page.expect_file_chooser() as chooser:
             page.get_by_role('button', name='上传文件', exact=True).click()
