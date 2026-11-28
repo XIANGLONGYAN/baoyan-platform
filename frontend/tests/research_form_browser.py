@@ -38,7 +38,7 @@ def verify(browser, width, scenario):
         route.fulfill(json=data)
 
     page.route('**/*', serve)
-    query = '?mode=research&q=旧链接面经' if not ready else ('?mode=research' if scenario == 'default' else '')
+    query = '?mode=research&q=旧链接面经' if not ready else '?mode=research'
     page.goto(SITE + '/research' + query)
     manual = page.get_by_label('自己指定关键词')
     field = page.locator('#research-input')

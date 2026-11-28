@@ -1,6 +1,6 @@
-"""Exercise the redesigned reading and mentor-outreach pages with controlled API responses and no external traffic.
+"""Verify retired reading routes and mentor outreach with controlled API responses and no external traffic.
 
-Worker and model results (recognition, summaries, paper evidence, drafts) are synthetic and switched by the test,
+Worker and model results (paper evidence and drafts) are synthetic and switched by the test,
 so the pages must pick them up by polling. Every record is marked 【示例】.
 """
 import copy
@@ -19,14 +19,8 @@ SHELL = {'/notices/following/feed': {'items': [], 'total': 0, 'unread': 0}, '/no
          '/xhs/capabilities': {'collection_enabled': False, 'model_configured': False, 'default_model': None, 'model_options': []},
          '/xhs/tasks': []}
 
-FILE, NEW_JOB, OLD_JOB = 'f0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000001'
-U1, U2, U_OLD = 'c0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000009'
-# The scanned page says 6月20日; the transcription misreads the zero as the letter O and nobody has reviewed it.
-SCAN = '<h1>【示例】某大学新闻学院夏令营通知</h1><p>报名截止：2026年6月20日</p><p>申请条件：专业排名前15%</p>'
-MISREAD = '【示例】某大学新闻学院夏令营通知\n报名截止：2026年6月2O日\n申请条件：专业排名前15%'
-SUMMARY = {'body': '【示例】报名截止日期为 2026年6月2O日 [第1页]；材料需要个人简历、成绩单和两封推荐信 [第2页]。',
-           'citations': [{'unit_id': U1, 'quote': '报名截止：2026年6月2O日'}, {'unit_id': U2, 'quote': '两封推荐信'}],
-           'caveats': ['第1页尚未人工核对，日期可能误识别。']}
+FILE = 'f0000000-0000-4000-8000-000000000001'
+OLD_JOB = 'b0000000-0000-4000-8000-000000000001'
 
 
 def overflow_free(page, label):
@@ -38,20 +32,6 @@ def shot(page, width, name):
     # Full-page captures paint fixed/sticky elements at the current scroll position; capture from the top, unfocused.
     page.evaluate('document.activeElement?.blur(); window.scrollTo(0, 0)')
     page.screenshot(path=PROOF / f'{width}-{name}.png', full_page=True)
-
-
-def unit(uid, index, **over):
-    return {'id': uid, 'index': index, 'label': f'第{index}页', 'revision': 1, 'status': 'pending', 'attempts': 0, 'text': '',
-            'corrected_text': None, 'reviewed': False, 'uncertainties': [], 'layout_description': '', 'error': None,
-            'image_ready': False, 'width': None, 'height': None, 'tiles': 0, 'image_sha256': None, **over}
-
-
-def reading_job(jid, title, units, created, **over):
-    return {'id': jid, 'title': title, 'source_url': None, 'total_units': 2, 'revision': 1, 'status': 'queued', 'stage': 'queued',
-            'operation': 'ocr', 'created_at': created, 'updated_at': created, 'units': units, 'summary': None,
-            'usage': {'model_requests': 0}, 'error': None, 'cancel_requested': False, 'can_resume': False,
-            'request': {'source_kind': 'file', 'file_id': FILE, 'task_id': None, 'note_id': None, 'indices': [u['index'] for u in units],
-                        'request_id': 'd0000000-0000-4000-8000-000000000000'}, **over}
 
 
 def fixture(page, routes):
@@ -86,134 +66,43 @@ def fixture(page, routes):
     return seen
 
 
-def verify_reading(browser, width, scan_png):
+def verify_reading_redirect(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
-    jobs = {OLD_JOB: reading_job(OLD_JOB, '【示例】招生简章截图.png', [unit(U_OLD, 1, status='succeeded', text='【示例】招生简章', image_ready=True)],
-                                 EARLIER, status='succeeded', stage='complete', total_units=1)}
-    posts = []
+    original = '【示例】个人扫描件.pdf'
+    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf',
+              'bytes': 2048, 'sha256': '0' * 64, 'text': '保留的附件文字', 'created_at': EARLIER}]
 
     def routes(method, path, query, body):
-        if path == '/profile-intake':  # the header reads it to choose where 我的资料 leads
+        if path == '/profile-intake':
             return {'draft': None, 'latest': None, 'revisions': [], 'questionnaire_started': True}
-        if path == '/reading/capabilities':
-            return {'ready': True, 'note': '', 'max_units': 8, 'max_source_pixels': 40_000_000}
         if path == '/materials/files':
-            return [{'id': FILE, 'filename': '【示例】夏令营通知扫描件.pdf', 'media_type': 'application/pdf', 'bytes': 2048,
-                     'sha256': '0' * 64, 'text': '', 'created_at': EARLIER}]
-        if path == f'/reading/files/{FILE}/info':
-            return {'id': FILE, 'title': '【示例】夏令营通知扫描件.pdf', 'media_type': 'application/pdf', 'supported': True, 'total_units': 2, 'unit_name': '页'}
-        if path == '/reading/xhs/T1/N1':
-            return {'title': '【示例】夏令营经验笔记', 'source_url': 'https://www.xiaohongshu.com/explore/N1', 'total_units': 3, 'unit_name': '笔记图片'}
-        if path == '/reading/jobs' and method == 'GET':
-            return sorted(jobs.values(), key=lambda j: j['created_at'], reverse=True)
-        if path == '/reading/jobs' and method == 'POST':
-            posts.append(('create', body))
-            jobs[NEW_JOB] = reading_job(NEW_JOB, '【示例】夏令营通知扫描件.pdf', [unit(U1, 1), unit(U2, 2)], NOW)
-            return jobs[NEW_JOB]
-        for jid, job in jobs.items():
-            if path == f'/reading/jobs/{jid}':
-                return job
-            if path == f'/reading/jobs/{jid}/cancel':
-                posts.append(('cancel', None)); job['cancel_requested'] = True; return job
-            if path == f'/reading/jobs/{jid}/resume':
-                posts.append(('resume', None)); job.update(status='queued', stage='queued', can_resume=False, cancel_requested=False); return job
-            if path == f'/reading/jobs/{jid}/summary':
-                posts.append(('summary', body)); job.update(status='queued', stage='queued', operation='summary', revision=job['revision'] + 1); return job
-        if path.startswith('/reading/units/') and path.endswith('/image'):
-            return scan_png
+            return files
+        if path == f'/materials/files/{FILE}' and method == 'DELETE':
+            files.clear()
+            return {}
         return None
 
     seen = fixture(page, routes)
-    status = page.locator('.reading-status')
-
-    # Direct record URL, then the research and materials hand-offs.
-    page.goto(f'{SITE}/reading?job={OLD_JOB}')
-    expect(page.get_by_role('heading', name='【示例】招生简章截图.png')).to_be_visible()
-    expect(status).to_contain_text('本次处理完成')
-    page.goto(f'{SITE}/reading?task=T1&note=N1')
-    expect(page.locator('select[name=source-kind]')).to_have_value('xhs')
-    expect(page.locator('input[name=task]')).to_have_value('T1')
-    expect(page.locator('input[name=note]')).to_have_value('N1')
-    expect(page.get_by_text('【示例】夏令营经验笔记 · 共3笔记图片')).to_be_visible()
-    shot(page, width, 'reading-xhs-handoff')
-    page.goto(f'{SITE}/reading?file={FILE}')
-    expect(page.locator('select[name=file]')).to_have_value(FILE)
-    expect(page.get_by_text('【示例】夏令营通知扫描件.pdf · 共2页')).to_be_visible()
-    expect(page.locator('.reading-history .row-list li')).to_have_count(1)
-    page.locator('input[name=indices]').fill('1-2')
-    shot(page, width, 'reading-setup')
-
-    # Start, then follow the queued job through polling, cancel and resume.
-    page.get_by_role('button', name='开始读取').click()
-    expect(page).to_have_url(f'{SITE}/reading?job={NEW_JOB}')
-    (kind, body), = posts
-    assert kind == 'create' and {k: v for k, v in body.items() if k != 'request_id'} == {
-        'source_kind': 'file', 'file_id': FILE, 'task_id': None, 'note_id': None, 'indices': [1, 2]}, body
-    expect(status).to_contain_text('排队中')
-    polled = seen['gets'].get(f'/reading/jobs/{NEW_JOB}', 0)
-    jobs[NEW_JOB].update(status='running', stage='reading', units=[unit(U1, 1, status='reading', attempts=1), unit(U2, 2)])
-    expect(status).to_contain_text('正在读取')
-    assert seen['gets'][f'/reading/jobs/{NEW_JOB}'] > polled, 'the running state must arrive by polling'
-    page.get_by_role('button', name='取消本次处理').click()
-    expect(status).to_contain_text('正在取消…')
-    expect(page.get_by_role('button', name='取消本次处理')).to_be_disabled()
-    jobs[NEW_JOB].update(status='cancelled', stage='stopped', error=None, can_resume=True)
-    expect(status).to_contain_text('已取消')
-    shot(page, width, 'reading-cancelled')
-    page.get_by_role('button', name='继续未完成识别').click()
-    expect(status).to_contain_text('排队中')
-    image = {'image_ready': True, 'width': 900, 'height': 1200, 'tiles': 1, 'image_sha256': '1' * 64, 'attempts': 1}
-    jobs[NEW_JOB].update(status='succeeded', stage='complete', units=[
-        unit(U1, 1, status='succeeded', text=MISREAD, **image),
-        unit(U2, 2, status='succeeded', text='申请材料：个人简历、成绩单', corrected_text='申请材料：个人简历、成绩单、两封推荐信', reviewed=True, **image)])
-    expect(status).to_contain_text('本次处理完成')
-    expect(status).to_contain_text('已识别2项')
-    assert [k for k, _ in posts] == ['create', 'cancel', 'resume'], posts
-
-    # Recognition result: page image beside the unreviewed transcription.
-    first = page.locator('details.reading-unit').nth(0)
-    expect(first.locator('summary')).to_have_text('第1页 · 模型已识别')
-    expect(page.locator('details.reading-unit').nth(1).locator('summary')).to_have_text('第2页 · 模型已识别 · 已核对')
-    first.locator('summary').click()
-    expect(first.locator('pre')).to_contain_text('报名截止：2026年6月2O日')
-    preview = first.locator('.reading-preview img')
-    expect(preview).to_be_visible()
-    page.wait_for_function('img => img.complete && img.naturalWidth > 0', arg=preview.element_handle())
-
-    # A successful 整理 that quotes the unreviewed misread must name it as unreviewed recognised text, not 原文.
-    page.get_by_role('button', name='整理已读文字').click()
-    expect(status).to_contain_text('排队中')
-    expect(page.get_by_role('button', name='整理已读文字')).to_be_disabled()
-    kind, body = posts[-1]
-    assert kind == 'summary' and body['expected_revision'] == 1 and body['question'], body
-    jobs[NEW_JOB].update(status='succeeded', stage='complete', summary=SUMMARY)
-    summary = page.locator('.reading-summary')
-    expect(summary.get_by_role('heading', name='整理结果')).to_be_visible()
-    expect(summary.get_by_role('heading', name='引用的文字线索')).to_be_visible()
-    citations = summary.locator('.reading-citations li')
-    expect(citations).to_have_count(2)
-    expect(citations.nth(0)).to_have_text('第1页 · 识别稿（未核对）：报名截止：2026年6月2O日')
-    expect(citations.nth(1)).to_have_text('第2页 · 修订稿：两封推荐信')
-    expect(summary).not_to_contain_text('原文')
-    expect(summary).to_contain_text('第1页尚未人工核对，日期可能误识别。')
-    shot(page, width, 'reading-summary')
-
-    # Record -> list -> another record -> list.
-    page.get_by_role('link', name='← 全部读取记录').click()
-    expect(page).to_have_url(f'{SITE}/reading')
-    rows = page.locator('.reading-history .row-list li')
-    expect(rows).to_have_count(2)
-    expect(rows.nth(0)).to_contain_text('【示例】夏令营通知扫描件.pdf')
-    expect(rows.nth(0)).to_contain_text('本次处理完成')
-    shot(page, width, 'reading-list')
-    rows.nth(1).get_by_role('link').click()
-    expect(page).to_have_url(f'{SITE}/reading?job={OLD_JOB}')
-    expect(page.get_by_role('heading', name='【示例】招生简章截图.png')).to_be_visible()
-    page.get_by_role('link', name='← 全部读取记录').click()
-    expect(page.locator('select[name=source-kind]')).to_be_visible()
-    assert not seen['unexpected'], seen['unexpected']
+    for tail in ('', f'?job={OLD_JOB}', f'?file={FILE}', '?task=T1&note=N1'):
+        page.goto(SITE + '/reading' + tail)
+        expect(page).to_have_url(SITE + '/research')
+        expect(page.get_by_role('heading', name='经验搜集')).to_be_visible()
+        expect(page.get_by_role('link', name='图文读取')).to_have_count(0)
+    assert not any('/reading/' in path for path in seen['gets'])
+    shot(page, width, 'retired-reading-redirect')
+    page.goto(SITE + '/materials')
+    originals = page.get_by_role('region', name='原文件')
+    originals.get_by_role('button', name=original).click()
+    expect(originals.get_by_text('保留的附件文字')).to_be_visible()
+    expect(originals.get_by_role('button', name='下载')).to_be_enabled()
+    expect(originals.get_by_role('link', name='按页图读取')).to_have_count(0)
+    with page.expect_response(lambda r: r.url.endswith(f'/materials/files/{FILE}')
+                              and r.request.method == 'DELETE') as removed:
+        originals.get_by_role('button', name='删除').click()
+    assert removed.value.ok
+    expect(originals.get_by_text('还没有原文件。')).to_be_visible()
     page.context.close()
-    print(f'{width}px reading: PASS', flush=True)
+    print(f'{width}px retired reading redirects: PASS', flush=True)
 
 
 DISCOVERY, OUT_JOB, OUT_OLD, DRAFT, PROJECT = 'disc-1', 'e0000000-0000-4000-8000-000000000002', 'e0000000-0000-4000-8000-000000000001', 'doc-1', 'proj-1'
@@ -418,11 +307,7 @@ if __name__ == '__main__':
     PROOF.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE') or pw.chromium.executable_path)
-        scan = browser.new_page(viewport={'width': 600, 'height': 800})
-        scan.set_content(f'<body style="margin:0;padding:48px;font:20px/1.9 sans-serif;background:#fff">{SCAN}</body>')
-        scan_png = scan.screenshot(type='png')
-        scan.close()
         for width in (1440, 390):
-            verify_reading(browser, width, scan_png)
+            verify_reading_redirect(browser, width)
             verify_outreach(browser, width)
         browser.close()

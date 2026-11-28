@@ -118,7 +118,7 @@ async def check(browser, status, width):
         author = await context.new_page()
         await author.goto(PAGE + "?scope=library")
         await author.get_by_role("checkbox", name="选择资料").check()
-        await author.get_by_role("button", name="确认所选正文并生成整理").click()
+        await author.get_by_role("button", name="开始整理").click()
         await asyncio.wait_for(started.wait(), 5)
         viewer = await context.new_page()
         async with viewer.expect_response(
@@ -354,9 +354,9 @@ async def check_search_bookmarks(browser, width):
     try:
         await context.route("**/*", route_request)
         page = await context.new_page()
-        await page.goto(ORIGIN + search_page)
+        await page.goto(ORIGIN + search_page + "?source=")
         await expect(page.get_by_role("heading", name="经验搜集", exact=True)).to_be_visible()
-        await expect(page.get_by_role("heading", name="调研记录", exact=True)).to_be_visible()
+        await expect(page.get_by_text("调研记录", exact=True)).to_be_visible()
         await page.get_by_label("你想了解什么？").fill("目标学校招生材料")
         await page.get_by_role("button", name="开始搜索").click()
         results = page.get_by_role("region", name="检索结果", exact=True)
@@ -397,7 +397,9 @@ async def check_search_bookmarks(browser, width):
         await expect(leads.get_by_role("link", name="查看已收藏资料")).to_have_count(0)
         panel = page.get_by_role("region", name="来源与授权")
         await expect(panel).to_have_count(0)
-        await expect(leads.get_by_role("link", name=zhihu_lead["title"])).to_have_attribute("href", zhihu_lead["url"])
+        await leads.get_by_role("button", name=zhihu_lead["title"]).click()
+        await expect(page.get_by_role("dialog").get_by_role("link", name="打开平台原文")).to_have_attribute("href", zhihu_lead["url"])
+        await page.keyboard.press("Escape")
 
         await page.goto(ORIGIN + search_page + "?q=测试公开来源协作&source=public")
         await expect(page.get_by_label("你想了解什么？")).to_have_value("测试公开来源协作")
@@ -409,7 +411,9 @@ async def check_search_bookmarks(browser, width):
         await page.get_by_role("button", name="开始搜索").click()
         await expect(results.get_by_role("link", name=saved_official["title"])).to_have_attribute("href", saved_official["url"])
         await expect(page.get_by_role("button", name="开始搜索")).to_be_enabled()
-        await expect(results.get_by_role("link", name="公众号文章")).to_have_attribute("href", "https://mp.weixin.qq.com/s/fixture")
+        await results.get_by_role("button", name="公众号文章").click()
+        await expect(page.get_by_role("dialog").get_by_role("link", name="打开平台原文")).to_have_attribute("href", "https://mp.weixin.qq.com/s/fixture")
+        await page.keyboard.press("Escape")
         await expect(results.get_by_text("无链接条目")).to_have_count(0)
         await expect(panel).to_have_count(0)
         await expect(page.get_by_text(re.compile("需处理|需要登录授权|原文需验证|原文暂不可读|暂时无法读取|采集队列繁忙"))).to_have_count(0)
@@ -524,7 +528,7 @@ async def check_xhs_clues(browser, width):
     try:
         await context.route("**/*", route_request)
         page = await context.new_page()
-        await page.goto(ORIGIN + "/research/unified")
+        await page.goto(ORIGIN + "/research/unified?source=")
         await page.get_by_label("想了解什么？").fill("面试经验")
         await page.get_by_label("检索来源").select_option("xiaohongshu")
         await page.get_by_role("button", name="开始搜索").click()
@@ -535,8 +539,20 @@ async def check_xhs_clues(browser, width):
         await expect(page.get_by_text("不算命中的旧标题")).to_have_count(0)
         await expect(cards.nth(0).get_by_text("平台摘要文本", exact=True)).to_be_visible()
         await expect(cards.get_by_text("正文未读取", exact=False)).to_have_count(0)
-        await expect(cards.nth(1).get_by_text(titles[1], exact=True)).to_be_visible()
-        await expect(cards.nth(2).get_by_role("link", name="在小红书打开原文")).to_have_attribute("href", links[2])
+        await cards.nth(0).locator('h4 button').click()
+        dialog = page.get_by_role('dialog')
+        await expect(dialog.get_by_text('来源摘要', exact=True)).to_be_visible()
+        await expect(dialog.get_by_text('平台摘要文本', exact=True)).to_be_visible()
+        await page.keyboard.press('Escape')
+        await cards.nth(1).locator('h4 button').click()
+        await expect(dialog.get_by_text('暂无已读取正文', exact=True)).to_be_visible()
+        await dialog.get_by_role('button', name='复制标题').click()
+        assert await page.evaluate("navigator.clipboard.readText()") == titles[1]
+        await page.keyboard.press('Escape')
+        await cards.nth(2).locator('h4 button').click()
+        await expect(dialog.get_by_role('button', name='复制标题')).to_have_count(0)
+        await expect(dialog.get_by_role('link', name='打开小红书原文')).to_have_attribute('href', links[2])
+        await page.keyboard.press('Escape')
         await expect(cards.nth(3).get_by_role("button", name="收藏")).to_be_visible()
         assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -544,10 +560,11 @@ async def check_xhs_clues(browser, width):
             await page.goto(PAGE + "?item=" + str(i))
             await expect(page.get_by_role("link", name="打开原文")).to_have_attribute("href", links[i])
             if i == 1:
-                await page.get_by_role("button", name="复制标题").click()
+                await page.get_by_role("button", name="阅读笔记").click()
+                await page.get_by_role("dialog").get_by_role("button", name="复制标题").click()
                 assert await page.evaluate("navigator.clipboard.readText()") == titles[i]
             elif i == 2:
-                await expect(page.get_by_text("暂无可核对的标题", exact=False)).to_be_visible()
+                await expect(page.get_by_role("button", name="复制标题")).to_have_count(0)
                 await expect(page.get_by_role("button", name="复制标题")).to_have_count(0)
             else:
                 await expect(page.get_by_text("已经核验并入库的正文", exact=True)).to_be_visible()
@@ -567,7 +584,7 @@ async def check_xhs_clues(browser, width):
         await expect(page.get_by_text("未经证实的旧字段")).to_have_count(0)
 
         for i in (4, 5):
-            await page.goto(ORIGIN + "/research/unified")
+            await page.goto(ORIGIN + "/research/unified?source=")
             await page.get_by_label("想了解什么？").fill("私人资料")
             await page.get_by_label("检索来源").select_option("xiaohongshu")
             await page.get_by_role("button", name="开始搜索").click()
@@ -850,7 +867,7 @@ async def check_account_switch(browser):
         async with page.expect_request(
             lambda request: request.method == "POST" and urlsplit(request.url).path == BASE + "/summaries"
         ) as captured:
-            await page.get_by_role("button", name="确认所选正文并生成整理").click()
+            await page.get_by_role("button", name="开始整理").click()
         request = await captured.value
         body = request.post_data_json
         assert request.headers.get("x-workspace-user") == users["b"]["id"]

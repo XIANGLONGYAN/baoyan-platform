@@ -124,7 +124,7 @@ test("我的资料 has three tabs and the old resume review has no tab", () => {
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
   assert.equal(currentFeature("/research/library")?.title, "收藏夹");
-  assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
+  assert.equal(currentFeature("/research/messages")?.title, "消息速递");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
   assert.equal(currentFeature("/research/example")?.title, "经验搜集");
 });
@@ -142,7 +142,7 @@ test('scholarship search results expose the original page and no admission save 
     }));
     const scholarship = render('研究生奖学金公示');
     assert.match(scholarship, /href="https:\/\/tju.edu.cn\/notice"/);
-    assert.match(scholarship, /仅支持提取招生类公告/);
+    assert.match(scholarship, /仅招生公告可加入通知库/);
     assert.doesNotMatch(scholarship, /<button/);
     assert.match(render('夏令营通知'), /提取并保存通知/);
   } finally {
