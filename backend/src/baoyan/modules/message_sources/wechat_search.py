@@ -28,6 +28,7 @@ class WeChatHit(BaseModel):
     evidence_url: str | None = None
     follow_account: str | None = None
     excerpt: str | None = None
+    _read_text: str = PrivateAttr(default="")
     _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
     _access_restricted: bool = PrivateAttr(default=False)
 
@@ -105,6 +106,7 @@ async def read_hit(hit):
     hit._article_key = data.get('article_key')
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
+    hit._read_text = data['text'][:12_000]
     hit.read_status = 'readable'
     hit.excerpt = data['text'][:260]
     return data['publisher_id'], data['publisher_alias']

@@ -31,6 +31,7 @@ class XhsSearchUnavailable(WebError):
         super().__init__(code)
         self.status = 'verification_required' if code == 'VERIFICATION_REQUIRED' else 'unavailable'
         self.records = records.copy()
+        self.recovery_task_id = None
 
 
 def _result_data(response: dict, records: list[dict]) -> dict:

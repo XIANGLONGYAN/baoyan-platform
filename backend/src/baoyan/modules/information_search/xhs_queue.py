@@ -75,7 +75,7 @@ async def run_evidence_task(request, *, on_progress, owner):
                             result=result, error=issue)
 
 
-async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None):
+async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None, retain_login_recovery=False):
     try:
         try:
             enqueue(record.id)
@@ -102,12 +102,26 @@ async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None):
         store.request_cancel(record.id, owner, include_evidence=True)
         raise
     finally:
-        store.discard_evidence(record.id, owner)
+        if not retain_login_recovery:
+            store.discard_evidence(record.id, owner)
 
 
-async def search_queued_xhs(store, enqueue, owner, query):
+async def search_queued_xhs(store, enqueue, owner, query, *, retain_login_recovery=False):
     """Admit one HTTP request; timeout or cancellation stops its own task."""
-    return _evidence(await _wait_for_worker(store, enqueue, owner, _submit(store, owner, query)))
+    record = _submit(store, owner, query)
+    keep = False
+    try:
+        result = await _wait_for_worker(store, enqueue, owner, record, retain_login_recovery=retain_login_recovery)
+        try:
+            return _evidence(result)
+        except XhsSearchUnavailable as error:
+            if retain_login_recovery and store.expose_login_recovery(record.id, owner):
+                error.recovery_task_id = record.id
+                keep = True
+            raise
+    finally:
+        if retain_login_recovery and not keep:
+            store.discard_evidence(record.id, owner)
 
 
 async def run_link_task(url, _request, *, owner, on_progress):
@@ -149,3 +163,6 @@ async def search_xhs_in_worker(store, owner, query):
         return _evidence(store.get(record.id, owner, include_evidence=True))
     finally:
         store.discard_evidence(record.id, owner)
+
+
+evidence_records = _evidence

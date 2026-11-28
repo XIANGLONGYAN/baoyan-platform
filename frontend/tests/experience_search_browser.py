@@ -1,0 +1,113 @@
+"""Built UI against real round routes/SQLite; provider results are fixed samples."""
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi.testclient import TestClient
+from playwright.sync_api import sync_playwright, expect
+from baoyan.modules.information_search import experience_sessions as sessions
+from baoyan.modules.information_search import institution_check
+from baoyan.modules.information_search.api import SearchResponse, SearchBlock, Source
+from baoyan.modules.information_search.experience import create_experience_router,database,preferences_for
+
+ROOT=Path(__file__).resolve().parents[2]
+PROOF=ROOT/'var'/'experience-proof'
+PROOF.mkdir(parents=True,exist_ok=True)
+model_calls=[]; source_calls=[]
+async def terms(query,choice,previous,preferences=None,followup=""):
+    model_calls.append(query)
+    if query=='失败B': raise HTTPException(503,detail={'code':'MODEL_NOT_CONFIGURED'})
+    return query+str(len(previous))
+async def execute(payload,owner,**kwargs):
+    p=payload.sources[0]
+    source_calls.append(payload.query)
+    challenge='验证' in payload.query
+    return SearchResponse(blocks=[SearchBlock(status='evidence',blocked_sources=[],points=[],sources=[Source(platform=p,title=p+' 面试 '+payload.query+str(i),url='https://example.org/'+p+'/'+payload.query+str(i),read_status='verification_required' if challenge else 'readable') for i in range(6 if challenge else 1)])])
+async def no_clarification(question, model): return None
+institution_check.clarify_institution_expression=no_clarification
+async def institution(question, model):
+    return institution_check.InstitutionCandidate(key=institution_check.institution_expression(question),school="示例大学",department="计算机学院",source_url="https://example.edu.cn/department",evidence="示例大学计算机学院",read_method="fixture")
+institution_check.resolve_institution=institution
+sessions.search_terms=terms
+app=FastAPI(); router=APIRouter(prefix='/web-api/information-search')
+preference_path=PROOF/'preferences.sqlite'
+def read_preferences(owner):
+    with database(preference_path) as db: return preferences_for(db,owner).model_dump()
+router.include_router(create_experience_router(preference_path,lambda:'browser-fixture',PROOF/'message.sqlite',None,None,None))
+sessions.install(router,PROOF/'rounds.sqlite',lambda:'browser-fixture',execute,preference_reader=read_preferences);app.include_router(router)
+with TestClient(app) as client, sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
+    for width in (1440,375):
+        page=browser.new_page(viewport={'width':width,'height':1000})
+        def serve(route):
+            path=urlsplit(route.request.url).path
+            if path.startswith('/web-api/information-search/'):
+                response=client.request(route.request.method,path,content=route.request.post_data,headers={'content-type':'application/json'})
+                return route.fulfill(status=response.status_code,json=response.json())
+            if path.endswith('/auth/me'): data={'id':'browser-fixture','email':'demo@example.org','is_verified':True,'is_active':True}
+            elif path.endswith('/xhs/capabilities'): data={'collection_enabled':True,'model_configured':True,'default_model':'deepseek-flash','model_options':['deepseek-flash','gpt-6.2-sol']}
+            elif path.startswith('/web-api/'): data=[]
+            else:
+                file=ROOT/'frontend'/'dist'/(path.lstrip('/') if path.startswith('/assets/') else 'index.html')
+                return route.fulfill(path=file)
+            route.fulfill(json=data)
+        page.route('**/*',serve)
+        page.goto('http://127.0.0.1:5173/research')
+        page.get_by_label('你想了解什么？').fill('厦门大学面试')
+        assert page.get_by_label('搜索范围').count()==0
+        expect(page.get_by_label('调研模型')).to_be_enabled()
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
+        from urllib.parse import parse_qs
+        original_session=parse_qs(urlsplit(page.url).query)['session'][0]
+        page.get_by_role('button',name='我想追问',exact=True).click()
+        page.get_by_label('追问内容').fill('再找一些')
+        page.get_by_role('button',name='发送追问',exact=True).click()
+        expect(page.get_by_role('heading',name='第 2 轮 · 已读取正文 4 篇')).to_be_visible()
+        assert parse_qs(urlsplit(page.url).query)['session'][0]==original_session
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_have_count(0)
+        page.reload()
+        expect(page.get_by_role('heading',name='第 2 轮 · 已读取正文 4 篇')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        page.screenshot(path=str(PROOF/f'{width}-experience.png'),full_page=True)
+        page.get_by_label('你想了解什么？').fill('失败B')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_role('alert')).to_be_visible()
+        page.get_by_label('你想了解什么？').fill('验证')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 0 篇')).to_be_visible()
+        assert parse_qs(urlsplit(page.url).query)['session'][0]!=original_session
+        before=(len(model_calls),len(source_calls))
+        page.get_by_role('button',name='查看更多结果',exact=True).click()
+        expect(page.get_by_role('heading',name='第 2 轮 · 已读取正文 0 篇')).to_be_visible()
+        page.get_by_role('button',name='查看更多结果',exact=True).click()
+        expect(page.get_by_role('heading',name='第 3 轮 · 已读取正文 0 篇')).to_be_visible()
+        expect(page.get_by_role('button',name='继续寻找更多')).to_be_disabled()
+        assert page.locator('.wechat-result').count()==4
+        assert (len(model_calls),len(source_calls))==before
+        page.screenshot(path=str(PROOF/f'{width}-challenge-exhausted.png'),full_page=True)
+        page.get_by_label('你想了解什么？').fill('预推免面经')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        memory=client.get('/web-api/information-search/experience-search-memory').json()
+        if not memory['term_meanings']:
+            expect(page.get_by_role('heading',name='你说的“面经”，是指面试经验吗？')).to_be_visible()
+            page.get_by_role('button',name='确认并继续',exact=True).click()
+            expect(page.get_by_role('heading',name='这次预推免面试经验，想看多长时间范围？')).to_be_visible()
+            page.get_by_label('近两年',exact=True).check()
+            page.get_by_role('button',name='确认并搜索',exact=True).click()
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
+        memory=client.get('/web-api/information-search/experience-search-memory').json()
+        assert memory['term_meanings']['面经']=='面试经验'
+        assert memory['time_ranges']['预推免:面试经验']=='近两年'
+        page.get_by_label('你想了解什么？').fill('示例大学计算机学院面试')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        if not memory['institutions']:
+            expect(page.get_by_role('heading',name='你想查的是官网中的这个院系吗？')).to_be_visible()
+            expect(page.get_by_role('link',name='查看官方依据')).to_have_attribute('href','https://example.edu.cn/department')
+            page.get_by_role('button',name='确认并搜索',exact=True).click()
+        expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
+        assert client.get('/web-api/information-search/experience-search-memory').json()['institutions']
+        page.screenshot(path=str(PROOF/f'{width}-clarifications.png'),full_page=True)
+        page.close()
+        print(width,'PASS')
+    browser.close()

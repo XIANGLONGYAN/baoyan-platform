@@ -1,3 +1,4 @@
+import ExperienceSearch from '../information-search/ExperienceSearch';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -443,8 +444,9 @@ function History({ selectedId }: { selectedId?: string }) {
 
 export default function ResearchPage() {
   const { taskId } = useParams();
+  const [params] = useSearchParams();
   return <section className="xhs-page">
     <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
-    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
+    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : params.has('discovery') || params.has('candidate') ? <ResearchForm /> : <ExperienceSearch />}</div><History selectedId={taskId} /></div>
   </section>;
 }

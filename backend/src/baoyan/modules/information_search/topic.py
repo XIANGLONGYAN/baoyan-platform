@@ -1,6 +1,7 @@
 """Owner-scoped cache of previously verified public pages and observed search timings."""
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import json
 import re
 import sqlite3
@@ -34,7 +35,28 @@ def database(path):
         db.execute("""CREATE TABLE IF NOT EXISTS pages(owner TEXT, platform TEXT, query TEXT, url TEXT,
             body TEXT NOT NULL, fetched INTEGER NOT NULL, PRIMARY KEY(owner,platform,query,url))""")
         db.execute("""CREATE TABLE IF NOT EXISTS timings(owner TEXT,platform TEXT,ms INTEGER)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS retrieval_recoveries(
+            task_id TEXT PRIMARY KEY, owner TEXT NOT NULL, request_digest TEXT NOT NULL)""")
         yield db
+
+
+def recovery_digest(query):
+    return sha256(query.model_dump_json().encode()).hexdigest()
+
+
+def store_recoveries(path, owner, query, identifiers):
+    digest = recovery_digest(query)
+    with database(path) as db:
+        db.executemany('INSERT OR IGNORE INTO retrieval_recoveries VALUES (?, ?, ?)',
+                       [(identifier, owner, digest) for identifier in identifiers])
+
+
+def recovery_matches(path, owner, query, identifier):
+    with database(path) as db:
+        return db.execute(
+            'SELECT 1 FROM retrieval_recoveries WHERE task_id=? AND owner=? AND request_digest=?',
+            (identifier, owner, recovery_digest(query)),
+        ).fetchone() is not None
 
 
 def identity(platform, url):
