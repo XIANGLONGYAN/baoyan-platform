@@ -13,3 +13,5 @@
 2026-11-28 实际队列阻断：旧TaskStore没有expose_login_recovery，不能将此前模拟round恢复算完整队列验收。新增事务方法只把同owner、未取消、failed/partial且明确LOGIN_REQUIRED的evidence任务转为本人可见原任务；verification、限流、超时不暴露。保留warning-only旧partial，finally仅删除未被提升记录。
 
 新增实际TaskStore+SQLite Huey+认证Web API测试：experience-round首次真实入队，受控上游LOGIN_REQUIRED，helper提升持久任务且可回读；第二账号详情与retry均404；本人POST retry-login返回202，同一ID仅第二次执行；完成后experience-recover只回填此原任务、重复调用幂等且无第三次入队。外部采集器与模型为替身，不是本轮真人平台扫码。此前1133全量通过未覆盖这个缺失方法，不能替代本专项。
+
+旧格式入口追加：_evidence现在使用既有login_issue分类partial/error=null/warnings的明确登录中断，使恢复helper实际有机会执行。等待/清理测试同时覆盖新error字段和旧warning-only格式，verification仍不暴露扫码任务，其它普通partial警告保持原行为。15项实际存储/队列边界专项通过。

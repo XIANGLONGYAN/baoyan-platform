@@ -7,7 +7,7 @@ from ..xiaohongshu.schemas import (
     ExecutionOutcome, Issue, Limits, ResearchRequest, ResearchResult, SourceRecord,
     TERMINAL_STATUSES,
 )
-from ..xiaohongshu.store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, TaskCapacityExceeded
+from ..xiaohongshu.store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, TaskCapacityExceeded, login_issue
 from .xhs import DEADLINE_SECONDS, MAX_READS, XhsSearchUnavailable, _evidence_text, query_terms, search_xhs
 
 WAIT_SECONDS = 42
@@ -47,8 +47,9 @@ def _evidence(record):
             'excerpt': _evidence_text(source.text, terms) if readable else '',
             'match_text': source.text if readable else '', 'read_status': 'readable' if readable else 'excerpt_only',
         })
-    if record.error or record.status in {'cancelled', 'interrupted', 'failed'}:
-        raise XhsSearchUnavailable(record.error.code if record.error else 'XHS_WORKER_UNAVAILABLE', sources)
+    issue = record.error.code if record.error else login_issue(record)
+    if issue or record.status in {'cancelled', 'interrupted', 'failed'}:
+        raise XhsSearchUnavailable(issue or 'XHS_WORKER_UNAVAILABLE', sources)
     return sources
 
 

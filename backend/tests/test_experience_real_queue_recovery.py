@@ -28,17 +28,19 @@ def test_promotion_is_owner_bound_and_only_clear_login(tmp_path,code,warning_onl
  else:
   assert reopened.list('alice')==[]
 
-@pytest.mark.parametrize('code',['LOGIN_REQUIRED','VERIFICATION_REQUIRED','UPSTREAM_TIMEOUT'])
-def test_wait_finally_retains_only_promoted_login_record(tmp_path,code):
+@pytest.mark.parametrize(('code','warning_only'), [('LOGIN_REQUIRED',False),('VERIFICATION_REQUIRED',False),('UPSTREAM_TIMEOUT',False),('LOGIN_REQUIRED',True),('VERIFICATION_REQUIRED',True)])
+def test_wait_finally_retains_only_promoted_login_record(tmp_path,code,warning_only):
  store=TaskStore(tmp_path/'tasks.sqlite3')
  def enqueue(identifier):
   assert store.claim(identifier)
-  store.finish(identifier,'failed',ResearchResult(),Issue(code=code,message='controlled'))
+  issue=Issue(code=code,message='controlled')
+  store.finish(identifier,'partial' if warning_only else 'failed',ResearchResult(warnings=[issue] if warning_only else []),None if warning_only else issue)
  with pytest.raises(XhsSearchUnavailable) as caught:
   asyncio.run(xhs_queue.search_queued_xhs(store,enqueue,'alice','面试',retain_login_recovery=True))
  if code=='LOGIN_REQUIRED':
   identifier=caught.value.recovery_task_id
-  assert TaskStore(store.path).get(identifier,'alice').error.code==code
+  record=TaskStore(store.path).get(identifier,'alice')
+  assert (record.result.warnings[0].code if warning_only else record.error.code)==code
  else:
   assert not getattr(caught.value,'recovery_task_id',None)
   with store._connection() as db:
