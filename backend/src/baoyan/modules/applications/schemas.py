@@ -135,3 +135,7 @@ class ReminderPage(Input):
 class Compare(Input):
     projects: list[ProjectRead]
     note: str = '并列展示本人填写的Offer信息；空白代表未提供，不推断录取、资助或培养条件。'
+
+
+class MessageImport(Create):
+    confirmed: Literal[True]

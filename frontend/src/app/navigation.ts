@@ -9,7 +9,6 @@ import {
   Image,
   Mail,
   MessagesSquare,
-  Radar,
   Search,
   UserRound,
   Video,
@@ -93,13 +92,6 @@ const featureGroups = [
         help: "输入问题后按主题选择来源。从导师报告进入时，搜索限定在所选名单。",
       },
       {
-        path: "/notices",
-        title: "官方公告",
-        description: "关注招生通知与报名时间。",
-        icon: Radar,
-        help: "选择院校与专业查找官方通知。核对年份、条件和时间后，可以加入申请项目或开启关注。",
-      },
-      {
         path: "/reading",
         title: "图文与扫描件",
         description: "读取图片和扫描件，核对后整理文字。",
@@ -157,7 +149,7 @@ navigationItems.push({
 navigationItems.push(
   { path: "/research/library", title: "收藏夹", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
     help: "管理收藏和笔记，选择资料生成整理。" },
-  { path: "/research/messages", title: "关注与消息", description: "查看订阅和个人消息。", icon: MessagesSquare,
+  { path: "/research/messages", title: "消息速递", description: "查看订阅和个人消息。", icon: MessagesSquare,
     help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
 );
 export const featureSections = [
@@ -175,8 +167,7 @@ export const featureSections = [
   [
     { path: "/research", title: "经验搜集" },
     { path: "/research/library", title: "收藏夹" },
-    { path: "/research/messages", title: "关注与消息" },
-    { path: "/notices", title: "官方公告" },
+    { path: "/research/messages", title: "消息速递" },
     { path: "/reading", title: "图文读取" },
   ],
   [
@@ -194,7 +185,6 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/mentor-matching",
           "/mentor-discovery",
           "/mentor-library/matching",
-          "/notices",
           "/reading",
           "/calendar",
         ].includes(item.path),
@@ -209,6 +199,7 @@ export function sectionFor(pathname: string) {
   );
 }
 export function navigationPath(pathname: string) {
+  if (pathname === "/notices") return "/research";
   if (pathname === "/mentor-matching" || pathname.startsWith("/mentor-matching/")) return "/mentor-library";
   return sectionFor(pathname)?.[0].path || pathname;
 }

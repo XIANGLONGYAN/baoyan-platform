@@ -36,13 +36,13 @@ function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
 
-export default function FollowPanel({ discovery, candidates, initialOpen=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean }) {
+export default function FollowPanel({ discovery, candidates, initialOpen=false, embedded=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean; embedded?: boolean }) {
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
   const [candidate, setCandidate] = useState('');
   const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
-  const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened, refetchInterval: 60000 });
+  const data = useQuery({ queryKey: key, queryFn: () => request<FollowList>(path), enabled: opened || embedded, refetchInterval: 60000 });
   const changed = () => cache.invalidateQueries({ queryKey: ['information-follows'] });
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
@@ -59,8 +59,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
     onSuccess: changed,
   });
   const error = add.error || toggle.error || remove.error;
-  return <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
-    <summary>定时关注与近期来源</summary>
+  const content = <>
     <p>按发布者 ID 添加的公众号首次核验成功后停止检查。校园名单和导师来源启用后每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
@@ -118,5 +117,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false }
         </li>)}</ul>}
       </article>)}
     </>}
+  </>;
+  return embedded ? content : <details open={opened} className="information-summary" onToggle={event => setOpened(event.currentTarget.open)}>
+    <summary>定时关注与近期来源</summary>{content}
   </details>;
 }
