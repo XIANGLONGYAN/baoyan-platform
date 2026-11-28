@@ -86,6 +86,27 @@ async def test_xhs_verification_preserves_prior_evidence_and_stops_reads():
 
 
 @pytest.mark.asyncio
+async def test_xhs_keeps_the_note_access_query_needed_to_open_the_page():
+    token = "ABn7gPN5J4oeAIlgTdlZx3IIhXzM2qsoX_JqbPYCoYYjg="
+    url = f"https://www.xiaohongshu.com/explore/a?utm_source=copy&xsec_token={token}&xsec_source=pc_search"
+    connector = Connector([card("a", "样例大学 评价")], {
+        "opaque-a": detail("a", "样例大学组会评价。", url),
+    })
+    records = await xhs.search_xhs("owner", "样例大学 评价", connector_factory=lambda: connector)
+    assert records[0]["url"] == (
+        f"https://www.xiaohongshu.com/explore/a?xsec_token={token}&xsec_source=pc_search"
+    )
+    assert "utm_source" not in records[0]["url"]
+
+    other = "https://www.xiaohongshu.com/explore/bbbbbbbbbbbbbbbbbbbbbbbb?xsec_token=" + token
+    mismatched = Connector([card("a", "导师招生")], {"opaque-a": detail("a", "招收推免生", other)})
+    with pytest.raises(xhs.XhsSearchUnavailable) as stopped:
+        await xhs.search_xhs("owner", "导师招生", connector_factory=lambda: mismatched)
+    assert stopped.value.code == "NOTE_ID_MISMATCH"
+    assert stopped.value.records == []
+
+
+@pytest.mark.asyncio
 async def test_xhs_has_no_usable_citation_when_connector_identity_changes():
     connector = Connector([card('a', '导师招生')], {
         'opaque-a': detail('a', '招收推免生', 'https://example.org/other'),
@@ -216,3 +237,53 @@ async def test_synthetic_xhs_quality_regression(query, mentor, corpus, expected_
     for point in block.points:
         note_id = point.source_url.rsplit('/', 1)[-1]
         assert any(record_id == note_id and point.excerpt in body for record_id, _, body in corpus)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("detail_result", ["failed", "mismatch", "bare", "signed"])
+async def test_signed_search_card_survives_until_detail_is_verified(detail_result):
+    note_id = "ab" * 12
+    bare = "https://www.xiaohongshu.com/explore/" + note_id
+    signed = bare + "?xsec_token=fixture_search&xsec_source=pc_feed"
+    note = dict(card(note_id, "面试"), source_url=signed)
+    for url in (bare, signed):
+        candidate = xhs._search_candidate(dict(note, source_url=url), (), (), set())
+        assert candidate["url"] == url
+    for bad in (signed.replace(note_id, "cd" * 12), signed.replace("www.xiaohongshu.com", "example.test")):
+        assert xhs._search_candidate(dict(note, source_url=bad), (), (), set()) is None
+    short = dict(note, note_id="short", source_url=signed.replace(note_id, "short"))
+    assert xhs._search_candidate(short, (), (), set()) is None
+    fresh = signed.replace("fixture_search", "fixture_detail")
+    responses = {"failed": failed("NOTE_SHARE_EXPIRED"), "mismatch": detail(note_id, "面试", bare + "1"),
+                 "bare": detail(note_id, "面试", bare), "signed": detail(note_id, "面试", fresh)}
+    connector = Connector([note], {note["note_ref"]: responses[detail_result]})
+    if detail_result in {"failed", "mismatch"}:
+        with pytest.raises(xhs.XhsSearchUnavailable) as caught:
+            await xhs.search_xhs("owner", "面试", connector_factory=lambda: connector)
+        assert caught.value.records == ([candidate] if detail_result == "failed" else [])
+    else:
+        records = await xhs.search_xhs("owner", "面试", connector_factory=lambda: connector)
+        assert [(r["read_status"], r["url"]) for r in records] == [
+            ("readable", fresh if detail_result == "signed" else signed)
+        ]
+
+
+@pytest.mark.asyncio
+async def test_worker_persists_the_note_id_separately_from_the_signed_link(monkeypatch):
+    from baoyan.modules.information_search import xhs_queue
+    from baoyan.modules.xiaohongshu.schemas import ResearchRequest
+
+    note_id = "ab" * 12
+    signed = f"https://www.xiaohongshu.com/explore/{note_id}?xsec_token=fixture_worker&xsec_source=pc_feed"
+
+    async def found(owner, query):
+        return [{"title": "面试", "url": signed, "match_text": "正文"}]
+
+    async def progress(stage, result):
+        assert result.sources[0].note_id == note_id
+
+    monkeypatch.setattr(xhs_queue, "search_xhs", found)
+    result = await xhs_queue.run_evidence_task(
+        ResearchRequest(mode="collect", keywords=["面试"]), owner="owner", on_progress=progress,
+    )
+    assert result.result.sources[0].source_url == signed

@@ -221,6 +221,8 @@ uv run --project backend --extra api --extra model --frozen --env-file .env pyth
 }
 ```
 
+上面的 `source_url` 是不含访问参数的合成示例。真实搜索或读取在上游返回笔记级 `xsecToken` 时，原文链接为 `https://www.xiaohongshu.com/explore/<笔记ID>?xsec_token=<token>&xsec_source=pc_search`。没有这对参数时，小红书网页通常不能直接打开笔记。
+
 ## 来源、Skill 与答案
 
 [SKILL.md](skills/xhs-research/SKILL.md)指导关键词拆解、相关性判断、经验与政策区分、年份缺失处理和来源引用。应用从固定包内路径读取它，通过 `skill_instructions` 真正注入模型请求；每个使用模型的任务记录 `result.skill.name` 和 SHA256。该哈希对应本次加载的 Skill 字节，不是模型或结果的质量评分。纯采集任务不运行 Skill，`skill=null`。
