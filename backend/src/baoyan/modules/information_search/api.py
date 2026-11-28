@@ -607,8 +607,8 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         from .experience import database, preferences_for
         with database(Path(message_path).with_name('experience-discovery.sqlite3')) as db:
             return preferences_for(db, owner).model_dump()
-    async def experience_execute(payload, owner, *, authoritative=False):
-        return await execute_search(payload, owner, recoverable_xhs_search or xhs_search, authoritative=authoritative)
+    async def experience_execute(payload, owner, *, authoritative=False, xhs_handler=None):
+        return await execute_search(payload, owner, xhs_handler or recoverable_xhs_search or xhs_search, authoritative=authoritative)
     install_experience_sessions(router, Path(message_path).with_name('experience-rounds.sqlite3'), owner_dependency, experience_execute, topic_plan, experience_preferences, source_stores[0] if source_stores else None)
 
     return router

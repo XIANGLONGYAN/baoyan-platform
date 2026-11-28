@@ -16,6 +16,8 @@ async def test_rounds_are_persistent_private_idempotent_and_distinct(tmp_path, m
     async def terms(query, model, previous, preferences=None):
         return query + str(len(previous))
     async def execute(payload, identity, **kwargs):
+        if kwargs.get('xhs_handler'):
+            return await recovered_response(payload, identity, kwargs['xhs_handler'])
         calls.append((identity,payload.query,payload.sources))
         source = payload.sources[0]
         urls = [f'https://example.org/{source}/old',f'https://example.org/{source}/{payload.query}']
@@ -67,6 +69,8 @@ async def test_challenge_candidates_are_not_evidence_and_cached_pages_cost_no_se
     calls=[]; model_calls=[]
     async def terms(*args): model_calls.append(1); return '面试'
     async def execute(payload, owner, **kwargs):
+        if kwargs.get('xhs_handler'):
+            return await recovered_response(payload, owner, kwargs['xhs_handler'])
         p=payload.sources[0]; calls.append(p)
         return SearchResponse(blocks=[SearchBlock(status='source_blocked',blocked_sources=[p],points=[],sources=[Source(platform=p,title='验证',url=f'https://example.org/{p}/{i}',read_status='verification_required') for i in range(6)])])
     monkeypatch.setattr(sessions,'search_terms',terms)
@@ -139,6 +143,8 @@ async def test_login_recovery_is_saved_per_owner_and_round(tmp_path, monkeypatch
     owner=['alice']
     async def terms(*args): return '面试'
     async def execute(payload, identity, **kwargs):
+        if kwargs.get('xhs_handler'):
+            return await recovered_response(payload, identity, kwargs['xhs_handler'])
         platform=payload.sources[0]
         return SearchResponse(blocks=[SearchBlock(status='source_blocked', blocked_sources=[platform],
             points=[], sources=[], xhs_recovery_task_id=task.id if platform=='xiaohongshu' else None)])
@@ -189,6 +195,8 @@ async def test_remaining_candidates_do_not_inherit_login_recovery(tmp_path, monk
         return '面试'
 
     async def execute(payload, owner, **kwargs):
+        if kwargs.get('xhs_handler'):
+            return await recovered_response(payload, owner, kwargs['xhs_handler'])
         platform = payload.sources[0]
         calls.append(platform)
         if platform == 'xiaohongshu':
@@ -242,6 +250,8 @@ async def test_rounds_and_preparation_honor_the_users_source_scope(tmp_path, mon
         return '天津大学夏令营面经'
 
     async def execute(payload, owner, **kwargs):
+        if kwargs.get('xhs_handler'):
+            return await recovered_response(payload, owner, kwargs['xhs_handler'])
         calls.extend(payload.sources)
         return SearchResponse(blocks=[])
 
@@ -320,3 +330,10 @@ def test_parallel_first_requests_migrate_the_legacy_rounds_database_once(tmp_pat
     with closing(sqlite3.connect(path)) as db:
         assert [row[1] for row in db.execute('PRAGMA table_info(experience_rounds)')].count('claim') == 1
     path.unlink()
+
+
+async def recovered_response(payload, owner, handler):
+    records = await handler(owner, payload.query)
+    return SearchResponse(blocks=[SearchBlock(status='evidence', blocked_sources=[], points=[], sources=[
+        Source(platform='xiaohongshu', title=r['title'], url=r['url'], read_status=r['read_status'],
+               excerpt=r.get('excerpt'), read_text=r.get('match_text')) for r in records])])

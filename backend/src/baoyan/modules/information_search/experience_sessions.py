@@ -106,8 +106,9 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
         async def recovered_xhs(identity, term):
             return evidence_records(task) if identity==owner and task.request.keywords==[term] else []
         # Build a result from the already completed original task, with no new collection.
-        from .api import build_block
-        block = await build_block(owner, path, recovered_xhs, task.request.keywords[0], None, platforms=['xiaohongshu'])
+        response = await execute(InformationQuery(query=task.request.keywords[0], sources=['xiaohongshu']),
+                                 owner, authoritative=True, xhs_handler=recovered_xhs)
+        block = response.blocks[0]
         for source in block.sources:
             value = source.model_dump(mode='json')
             if not matches_school(value, result.get('school_scope', [])):
