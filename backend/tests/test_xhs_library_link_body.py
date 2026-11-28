@@ -303,4 +303,3 @@ def test_hint_uses_only_same_owner_verified_snapshot(tmp_path):
     assert owned_note_search_hint(tasks,'alice',NOTE)=='verified title'
     assert owned_note_search_hint(tasks,'bob',NOTE)==''
     assert owned_note_search_hint(tasks,'carol',NOTE)==''
-
