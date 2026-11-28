@@ -1,4 +1,4 @@
-import CandidateClue, { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
+import { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
 import { LinkBookmark } from '../information-library/Organization';
 import { useEffect, useState } from 'react';
 import { keepOpenableXhsSource, openExternalHref } from '../../shared/xhsNoteUrl';
@@ -26,56 +26,12 @@ export function sourceChoice(value: string | null): SourceChoice {
 export function requestedSources(choice: SourceChoice): Platform[] | undefined {
   return choice === 'public' ? publicSources : choice ? [choice] : undefined;
 }
-const accessMessages: Partial<Record<string, string>> = {
-  login_required: '需要登录授权，暂时无法读取该来源。',
-  verification_required: '原网站要求验证，相关原文待核。',
-  not_configured: '服务配置或授权不可用，需要平台处理。你可以先查看其他来源的结果。',
-  quota_unavailable: '服务授权或额度暂不可用。',
-  rate_limited: '该来源请求较频繁，请稍后重试。',
-};
-
-function SourceAccessPanel({ blocks, requested }: {
-  blocks: Result['blocks'];
-  requested?: Platform[];
-}) {
-  const unavailable = new Map<Platform, Set<string>>();
-  const allowed = (channel: Platform) => !requested || requested.includes(channel);
-  for (const block of blocks) {
-    for (const channel of block.blocked_sources) {
-      if (!allowed(channel)) continue;
-      const messages = unavailable.get(channel) ?? new Set<string>();
-      const reason: string | undefined = block.unavailable_reasons?.[channel];
-      messages.add((reason && accessMessages[reason]) || '该来源暂不可用。');
-      unavailable.set(channel, messages);
-    }
-  }
-  const sources = blocks.flatMap(block => [...block.sources, ...(block.unattributed_sources ?? [])]);
-  for (const source of sources) {
-    if (!allowed(source.platform) || source.read_status !== 'verification_required') continue;
-    const messages = unavailable.get(source.platform) ?? new Set<string>();
-    messages.add('原网站要求验证，相关原文待核。');
-    unavailable.set(source.platform, messages);
-  }
-  const official = allowed('official') && sources.some(source => source.platform === 'official');
-  const zhihu = allowed('zhihu') && sources.some(source => source.platform === 'zhihu');
-  if (!unavailable.size && !official && !zhihu) return null;
-  return <section className="information-summary" aria-labelledby="source-access-heading">
-    <h2 id="source-access-heading">来源与授权</h2>
-    <ul>
-      {official && <li>学校 / 学院官网 · 公开网页，可直接查看。</li>}
-      {zhihu && <li>知乎 · 工作台已通过官方接口取得线索，原文访问以知乎页面为准。</li>}
-      {[...unavailable].map(([channel, messages]) => <li key={channel}>
-        <strong>{platform[channel]}</strong>
-        <ul>{[...messages].map(message =>
-          <li key={message}>{message}</li>)}</ul>
-      </li>)}
-    </ul>
-  </section>;
-}
-
 const publisherGroup = { university: '高校 / 学院官方', selected: '精选保研号', unverified: '发布账号待核' };
-const readStatus = { readable: '已读材料', verification_required: '原文需验证', unavailable: '原文暂不可读', excerpt_only: '索引摘要 · 原文未读取' };
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
+
+function hasArticleUrl(value: string) {
+  try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; }
+}
 
 function sourceKey(source:Source) {
   const url=new URL(source.url,window.location.origin);
@@ -95,6 +51,7 @@ function sourceKey(source:Source) {
 function dedupeSources(sources: Source[]) {
   const map = new Map<string, Source>();
   for (const source of sources) {
+    if (!hasArticleUrl(source.url)) continue;
     const key = sourceKey(source);
     const previous = map.get(key);
     map.set(key, previous ? keepOpenableXhsSource(previous, source) : source);
@@ -114,7 +71,7 @@ function SourceInvitation({ source }: { source: Source }) {
     mutationFn: () => request('/information-search/source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
     onSuccess: () => setStage('done'),
   });
-  if (!invite?.id) return source.platform === 'official' ? <p>跟踪来源待核</p> : null;
+  if (!invite?.id) return null;
   if (stage === 'done' || invite.subscribed) return <Link to="/notices#following-title">已关注 · 查看公告跟踪</Link>;
   if (stage === 'skip') return null;
   return <div className="information-actions">
@@ -136,7 +93,7 @@ function WechatSourceInvitation({ source }: { source: Source }) {
     mutationFn: () => request('/information-search/wechat-source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
     onSuccess: () => setStage('done'),
   });
-  if (!invite?.id) return source.platform === 'wechat' ? <p>跟踪来源待核</p> : null;
+  if (!invite?.id) return null;
   const campus = invite.destination === 'notices';
   if (stage === 'done' || invite.subscribed) return <Link to={campus ? '/notices#following-title' : '/research/messages#source-follows'}>已关注 · 查看{campus ? '公告跟踪' : '来源关注'}</Link>;
   if (stage === 'skip') return null;
@@ -163,7 +120,7 @@ function SourceCard({ source, savedId, userSuppliedText }: {
       <p>小红书 · 平台搜索候选</p>
       <h4>{title || '小红书候选链接'}</h4>
       <a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">在小红书打开原文</a>
-      <CandidateClue title={title} excerpt={source.excerpt} />
+      {source.excerpt && <p>{source.excerpt}</p>}
       {savedId && <Link to={'/research/library?item=' + encodeURIComponent(savedId)}>查看已收藏资料</Link>}
     </div>;
   }
@@ -171,7 +128,7 @@ function SourceCard({ source, savedId, userSuppliedText }: {
   const edited = sourceDate(source.edited_at);
   return <div className="wechat-result">
     <p>{[platform[source.platform], source.retrieval_method === 'browser' ? '浏览器读取' : source.retrieval_method === 'official_reader' ? '官网直读' : '',
-      source.bucket && publisherGroup[source.bucket], source.publisher, userSuppliedText ? '个人收藏正文 · 待核对' : readStatus[source.read_status]].filter(Boolean).join(' · ')}</p>
+      source.bucket && source.bucket !== 'unverified' && publisherGroup[source.bucket], source.publisher, userSuppliedText ? '个人收藏正文 · 待核对' : source.read_status === 'excerpt_only' ? '索引摘要' : ''].filter(Boolean).join(' · ')}</p>
     <h4><a href={openExternalHref(source.url)} target="_blank" rel="noreferrer">{source.title}</a></h4>
     {(created || edited) && <p>{[created && `创建时间 ${created}`, edited && `发布或更新时间 ${edited}`].filter(Boolean).join(' · ')}</p>}
     {savedId ? <Link to={'/research/library?item='+encodeURIComponent(savedId)}>查看已收藏资料</Link>
@@ -195,16 +152,14 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
   const candidates = selected.map(index => report.data?.result?.candidates?.[index]);
   const ready = !scoped || (validScope && ['succeeded', 'partial'].includes(report.data?.status ?? '') && candidates.every(Boolean));
   const followCandidates = ready ? candidates.flatMap((item, i) => item?.department ? [{ ...item, index: selected[i] }] : []) : [];
-  type Progress = {platform:Platform; status:'搜索中'|'已完成'|'需处理'|'失败'; seconds?:number};
-  const [progress,setProgress] = useState<Progress[]>([]);
+  const [searching, setSearching] = useState<Platform[]>([]);
   const [cached,setCached] = useState<components['schemas']['CachedSource'][]>([]);
   const [partial,setPartial] = useState<Result>({blocks:[]});
   const savedBySource = new Map(cached.filter(hit=>hit.saved_item_id).map(hit=>[sourceKey(hit.source),hit.saved_item_id]));
   const privateSavedSourceKeys = new Set(cached.filter(hit => hit.user_supplied_text).map(hit => sourceKey(hit.source)));
-  const [covered,setCovered] = useState<Platform[]>([]);
   const search = useMutation({
     mutationFn: async (body: Query) => {
-      setPartial({blocks:[]}); setCached([]); setProgress([]); setCovered([]);
+      setPartial({blocks:[]}); setCached([]); setSearching([]);
       const plan = await request<components['schemas']['TopicPlan']>('/information-search/topic-plan',{
         method:'POST',body:JSON.stringify(body),
       });
@@ -212,22 +167,19 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       const online = plan.online.filter(allowed);
       const unique = new Map<string,components['schemas']['CachedSource']>();
       for (const item of plan.cached) {
-        if (!allowed(item.source.platform)) continue;
+        if (!allowed(item.source.platform) || !hasArticleUrl(item.source.url)) continue;
         if (item.source.platform === 'xiaohongshu' && item.source.read_status !== 'readable' && !item.user_supplied_text) continue;
         const key=sourceKey(item.source);
         const previous=unique.get(key);
         if (!previous || (!previous.saved_item_id && item.saved_item_id)) unique.set(key,item);
       }
       setCached([...unique.values()]);
-      setCovered(plan.covered.filter(allowed));
-      setProgress(online.map(p=>({platform:p,status:'搜索中',seconds:plan.estimates[p]})));
+      setSearching(online);
       const settled = await Promise.allSettled(online.map(async p=>{
-        let status:Progress['status']='已完成';
         try {
           const result = await request<Result>('/information-search/topic-source',{
             method:'POST',body:JSON.stringify({...body,sources:[p]}),
           });
-          if(result.blocks.some(b=>b.blocked_sources.length || b.busy_sources?.length)) status='需处理';
           setPartial(old=>({blocks:result.blocks.map((block,index)=>{
             const previous=old.blocks[index];
             if(!previous)return {...block,sources:dedupeSources(block.sources)};
@@ -240,10 +192,9 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
               unattributed_sources:[...(previous.unattributed_sources??[]),...(block.unattributed_sources??[])]};
           })}));
         } catch(error) {
-          status='失败';
           if(scoped && error instanceof ApiError && [404,409,422].includes(error.status)) throw error;
         } finally {
-          setProgress(old=>old.map(row=>row.platform===p?{...row,status}:row));
+          setSearching(active => active.filter(channel => channel !== p));
         }
       }));
       const failed = settled.find(r=>r.status==='rejected');
@@ -251,12 +202,12 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
     },
   });
   const unattributed = [...new Map(partial.blocks.flatMap(block =>
-    (block.unattributed_sources ?? []).map(hit => [hit.url, hit] as const)) ?? []).values()];
-  const displayProgress = progress.map(row =>
-    row.platform === 'xiaohongshu' && row.status === '已完成' &&
-    partial.blocks.some(block => block.blocked_sources.includes('xiaohongshu'))
-      ? { ...row, status: '需处理' } : row
-  );
+    (block.unattributed_sources ?? []).filter(hit => hasArticleUrl(hit.url)).map(hit => [hit.url, hit] as const)) ?? []).values()];
+  const resultBlocks = partial.blocks.map(block => ({
+    ...block,
+    points: block.points.filter(point => hasArticleUrl(point.source_url)),
+    sources: block.sources.filter(source => source.read_status === 'readable' || !privateSavedSourceKeys.has(sourceKey(source))),
+  })).filter(block => block.points.length || block.sources.length);
   const output = <>
     {scoped && <section className="information-summary" aria-label="导师检索范围">
       <h2>本次检索的导师</h2>
@@ -265,10 +216,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
         : <p role="alert">无法核对这份推荐名单，请回到导师报告重新选择。</p>}
       <Link to="/mentor-discovery">返回导师发现</Link>
     </section>}
-    {search.isPending && !progress.length && <p role="status">正在检查可访问的已存资料…</p>}
-    {!!progress.length && <div aria-live="polite"><p>已结束 {displayProgress.filter(row=>row.status!=='搜索中').length}/{displayProgress.length} 个来源</p>
-      {displayProgress.map(row=><span key={row.platform}>{platform[row.platform]} · {row.status}{row.status==='搜索中' && row.seconds ? '（历史平均 '+row.seconds+' 秒）' : ''}　</span>)}</div>}
-    {!!covered.length && <p>已从近期缓存取得：{covered.map(p=>platform[p]).join('、')}</p>}
+    {search.isPending && <p role="status">{searching.length ? `正在搜索：${searching.map(channel => platform[channel]).join('、')}…` : '正在搜索…'}</p>}
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>c.user_supplied_text || !partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
       <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span>
         <SourceCard source={c.source} savedId={c.saved_item_id} userSuppliedText={c.user_supplied_text ?? false}/>
@@ -276,21 +224,18 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
     {search.isError && <p role="alert">{search.error instanceof ApiError && search.error.code === 'INFORMATION_SEARCH_SOURCE_CONFLICT'
       ? '所选来源与问题中指定的来源不同，请调整其中一项后重试。'
       : search.error instanceof ApiError && [404, 409, 422].includes(search.error.status) && scoped
-      ? '无法按本次名单检索，请回到导师报告重新核对。' : errorMessage(search.error)}</p>}
-    <SourceAccessPanel blocks={partial.blocks} requested={search.variables?.sources ?? undefined} />
+      ? '无法按本次名单检索，请回到导师报告重新核对。' : '搜索未完成，请重试。'}</p>}
+    {search.isSuccess && !resultBlocks.length && !cached.length && !unattributed.length && <p role="status">暂无相关资料。</p>}
     {!experience && <FollowPanel discovery={discovery} candidates={followCandidates} />}
-    {partial.blocks.length > 0 && <section aria-label="检索结果">
+    {(resultBlocks.length > 0 || unattributed.length > 0) && <section aria-label="检索结果">
       <h2>{search.variables?.query}</h2>
-      {partial.blocks.map((block, index) => <article className="information-summary" key={index}>
+      {resultBlocks.map((block, index) => <article className="information-summary" key={index}>
         <h3>{block.mentor ? [block.mentor.name, block.mentor.school, block.mentor.department].filter(Boolean).join(' · ') : '本次找到的资料'}</h3>
         {block.points.map(point => <blockquote key={point.topic+'|'+point.source_url}>
           <strong>{point.topic}</strong><p>{point.excerpt}</p>
           <a href={openExternalHref(point.source_url)} target="_blank" rel="noreferrer">核对这条依据</a>
         </blockquote>)}
-        {!!block.busy_sources?.length && <p>采集队列繁忙，请稍后重试：{block.busy_sources.map(name => platform[name]).join('、')}</p>}
-        {!block.sources.length && <p>{block.status === 'source_blocked' && !block.busy_sources?.length ? '来源暂不可用，暂时无法给出可核验的结论。' : '没有找到能支持本次问题的证据。'}</p>}
-        {block.sources.filter(source => source.read_status === 'readable' || !privateSavedSourceKeys.has(sourceKey(source)))
-          .map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
+        {block.sources.map(source => <SourceCard key={source.url} source={source} savedId={savedBySource.get(sourceKey(source))} />)}
       </article>)}
       {unattributed.length > 0 && <section className="information-summary" aria-label="待核对知乎线索">
         <h3>待核对知乎线索</h3><p>这些索引摘要尚未核实导师身份。</p>
