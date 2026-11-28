@@ -105,25 +105,30 @@ function OwnedWorkflow() {
     <div className="information-actions"><button type="button" className="button" onClick={()=>void cancel()}>返回修改</button><button className="button button--primary" disabled={confirm.isPending||current.questions.some(q=>!skipped[q.field]&&!answers[q.field]?.trim())}>{confirm.isPending?'正在确认…':'确认并搜索'}</button></div>
   </form>:null;
   return <div className="experience-desk">
-    {preferences.data&&<details><summary>检索偏好</summary><Preferences settings={preferences.data}/></details>}
+    {preferences.data&&<details className="experience-preferences"><summary>检索偏好</summary><Preferences settings={preferences.data} className="experience-preference-fields"/></details>}
     <form className="experience-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
       <label className="field-label" htmlFor="workflow-question">你想了解什么？</label><textarea id="workflow-question" value={question} rows={2} maxLength={1000} onChange={e=>setQuestion(e.target.value)} disabled={busy}/>
       <div className="experience-actions"><label>调研模型<select value={model} onChange={e=>setModel(e.target.value)} disabled={busy}>{(capabilities.data?.model_options?.length?capabilities.data.model_options:['deepseek-flash']).map(value=><option key={value} value={value}>{value==='configured'?'工作台默认':value}</option>)}</select></label>
-        <button type="button" className="button" disabled={!display||busy} onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div>
+        <div className="experience-search-buttons"><button type="button" className="button button--secondary" disabled={!display||busy} onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div></div>
     </form>
-    {current&&labels[current.state]&&<p role="status">{labels[current.state]}{display?' 正在更新，下面仍是上轮结果。':''}</p>}
+    {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
     {busy&&<button type="button" className="text-link" onClick={()=>void cancel()}>取消本次搜索</button>}
     {current?.state==='failed'&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
-    {(submit.isError||confirm.isError)&&<p role="alert">{errorMessage(submit.error||confirm.error)}</p>}
+    {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
     <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
     {followOpen&&<section className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
     <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library">收藏夹</Link></div>
-    {current&&Object.entries(current.platform_status).map(([name,state])=>state==='unavailable'?<p role="status" key={name}>{platform[name]||name}暂时无法读取，其他来源结果继续保留。</p>:null)}
     {current?.recovery_tasks?.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{accept(await request<View>(`${root}/tasks/${current.task_id}/turns/${current.turn_id}/recover`,{method:'POST',body:JSON.stringify({task_id:id})}));}}/>)}
     {!display&&!busy&&!questions&&<p role="status">输入问题后，在这里查看有正文依据的资料。</p>}
     {display&&<section aria-label="已核对的搜索结果">{display.answer_blocks.map((block,i)=><p key={i}>{block.text}{block.citations.map(c=><a key={c.evidence_id} href={c.url} title={c.label} target="_blank" rel="noreferrer"> 来源</a>)}</p>)}
       {!display.cards.length&&<p role="status">本次没有找到符合要求的可读资料。</p>}
-      <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}><p>{platform[card.platform]}{card.publisher?' · '+card.publisher:''}</p><h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p><div className="information-actions"><button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>{card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}{card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}</article>)}</div>
+      <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}>
+        <p>{platform[card.platform]}{card.publisher?' · '+card.publisher:''}</p>
+        <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>
+        {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
+        {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
+        <div className="information-actions result-bookmark"><button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>
+      </article>)}</div>
       {bookmark.isError&&<p role="alert">{errorMessage(bookmark.error)}</p>}
       {display.has_more&&<button className="button" onClick={async()=>{const next=offset+10;const view=await request<View>(`${root}/tasks/${display.task_id}/turns/${display.turn_id}?offset=${next}`);if(mounted.current&&selected.current===view.task_id+':'+view.turn_id){setDisplay(view);setOffset(next);}}}>查看更多结果</button>}
       {display.can_continue&&<button className="button" disabled={busy} onClick={()=>{setFollowOpen(true);setFollowup('再找一些');void start(true,'再找一些');}}>继续寻找</button>}

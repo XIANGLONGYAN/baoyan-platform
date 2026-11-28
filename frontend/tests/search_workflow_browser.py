@@ -1,7 +1,7 @@
 import os,sys,json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,parse_qs
 from fastapi import FastAPI,APIRouter
 from fastapi.testclient import TestClient
 from playwright.sync_api import sync_playwright,expect
@@ -25,6 +25,7 @@ with TemporaryDirectory() as temporary:
  invites=Invitations(Store(base/'follows.sqlite'),notices)
  original_execute=f.execute
  async def execute(payload,identity,**kwargs):
+  if payload.sources==['wechat']:raise RuntimeError('WECHAT_PROVIDER_UNAVAILABLE')
   result=await original_execute(payload,identity,**kwargs)
   if payload.sources==['official']:
    for source in result.blocks[0].sources:source.invitation=Invitation(kind='notice',label='天津大学计算机学院',school='天津大学',department='计算机学院',source_url='https://cs.tju.edu.cn/')
@@ -54,9 +55,26 @@ with TemporaryDirectory() as temporary:
     else:return route.fulfill(path=ROOT/'frontend/dist'/(path.lstrip('/') if path.startswith('/assets/') else 'index.html'))
     route.fulfill(json=data)
    page.route('**/*',serve);page.goto('http://localhost:5173/research')
+   if page.get_by_role('button',name='知道了',exact=True).count():page.get_by_role('button',name='知道了',exact=True).click()
+   page.locator('details.experience-preferences summary').click()
+   fields=page.locator('.experience-preference-fields input')
+   expect(fields).to_have_count(4)
+   boxes=[fields.nth(i).bounding_box() for i in range(4)]
+   assert abs(boxes[0]['y']-boxes[1]['y'])<2
+   if width==1440:assert abs(boxes[0]['y']-boxes[3]['y'])<2
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   page.screenshot(path=str(proof/f'{width}-preferences.png'),full_page=True)
    page.get_by_label('你想了解什么？').fill('interview private question');page.get_by_role('button',name='开始搜索',exact=True).click()
    region=page.get_by_role('region',name='已核对的搜索结果');expect(region.locator('article')).to_have_count(10)
    assert 'q=' not in page.url
+   ids=parse_qs(urlsplit(page.url).query)
+   persisted=client.get('/web-api/information-search/workflow/tasks/'+ids['task'][0]+'/turns/'+ids['turn'][0]).json()
+   assert persisted['platform_status']['wechat']=='unavailable'
+   expect(page.get_by_text('微信公众号暂时无法读取',exact=False)).to_have_count(0)
+   expect(page.get_by_text('其他来源结果继续保留',exact=False)).to_have_count(0)
+   expect(page.get_by_text('WECHAT_PROVIDER_UNAVAILABLE',exact=False)).to_have_count(0)
+   page.screenshot(path=str(proof/f'{width}-default-results.png'),full_page=True)
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    original_url=page.url;before=len(f.searches)
    if not following.read(notices,'alice')['targets']:
     region.get_by_role('button',name='跟踪该院系公告',exact=True).first.click()
@@ -82,6 +100,8 @@ with TemporaryDirectory() as temporary:
    # Hold both old POST and cancel responses, navigate in-document to the completed task.
    hold_post=True;page.get_by_label('你想了解什么？').fill('cancel delayed task')
    page.get_by_role('button',name='开始搜索',exact=True).click();page.wait_for_timeout(100);assert pending
+   expect(page.get_by_role('progressbar',name='资料检索进度')).to_be_visible()
+   page.screenshot(path=str(proof/f'{width}-progress.png'),full_page=True)
    hold_cancel=True;page.get_by_role('button',name='取消本次搜索',exact=True).click();page.wait_for_timeout(100);assert len(pending)==2
    page.evaluate("url=>{history.pushState({},'',url);dispatchEvent(new PopStateEvent('popstate'));}",new_url)
    page.wait_for_timeout(100);hold_post=hold_cancel=False

@@ -16,7 +16,7 @@ const prefix = '/information-search/experience-';
 const key = ['experience-recommendations'];
 const settingsKey = ['experience-preferences'];
 
-export function Preferences({ settings }: { settings: Settings }) {
+export function Preferences({ settings, className = 'experience-settings' }: { settings: Settings; className?: string }) {
   const cache = useQueryClient();
   const [editing, setEditing] = useState(!fieldNames.some(field => settings[field]?.length));
   const save = useMutation({
@@ -36,7 +36,7 @@ export function Preferences({ settings }: { settings: Settings }) {
     ])));
   }
   if (!editing) return <button type="button" className="button" onClick={() => setEditing(true)}>调整推荐偏好</button>;
-  return <form className="experience-settings" onSubmit={submit}>
+  return <form className={className} onSubmit={submit}>
     {fieldNames.map(field => <label key={field}>{fields[field]}
       <input name={field} defaultValue={settings[field]?.join('、')} placeholder="多个选项用顿号分开" />
     </label>)}
