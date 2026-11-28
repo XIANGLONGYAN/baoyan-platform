@@ -262,7 +262,7 @@ def check_folder(db, owner, folder):
 
 
 def check_message(message_path, owner, identifier):
-    from baoyan.modules.message_sources.inbox import allowed, database
+    from baoyan.modules.message_sources.inbox import database
 
     if not message_path or not 0 < identifier < 2**63:
         raise HTTPException(404, detail={"code": "MESSAGE_NOT_FOUND"})
@@ -271,7 +271,7 @@ def check_message(message_path, owner, identifier):
         row = db.execute(
             "SELECT source FROM alerts WHERE owner=? AND id=?", (owner, identifier)
         ).fetchone()
-        if not row or row["source"] not in allowed(owner, db=db):
+        if not row or row["source"] != "wechat":
             raise HTTPException(404, detail={"code": "MESSAGE_NOT_FOUND"})
 
 

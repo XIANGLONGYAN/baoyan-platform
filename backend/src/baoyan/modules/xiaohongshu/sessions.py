@@ -33,7 +33,7 @@ async def session_request(owner, action, *, replace_qr=None):
 
 
 @asynccontextmanager
-async def owner_client(owner, *, recovered=False):
+async def owner_client(owner, *, recovered=False, probe=False):
     if not personal_sessions():
         demo_owner = os.environ.get("XHS_RECOVERY_DEMO_OWNER_ID") or ""
         if demo_owner and owner != demo_owner:
@@ -44,7 +44,13 @@ async def owner_client(owner, *, recovered=False):
         async with XiaohongshuClient.from_env() as client:
             yield client
         return
-    async with session_request(owner, "recovered_lease" if recovered else "lease") as binding:
+    if probe:
+        action = "probe"
+    elif recovered:
+        action = "recovered_lease"
+    else:
+        action = "lease"
+    async with session_request(owner, action) as binding:
         connector = XiaohongshuClient(f"http://127.0.0.1:{binding['port']}/mcp",
                                       token=binding["token"], corroborate_logout=binding["prior_login"])
         async with connector as client:
