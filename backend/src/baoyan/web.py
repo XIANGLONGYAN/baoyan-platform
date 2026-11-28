@@ -195,6 +195,10 @@ class BrowserBoundary:
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
             )) or scope["path"] in PROFILE_PATHS else MAX_BODY_BYTES
+            # Bounded personal fields can exceed 64KiB (including JSON Unicode escapes).
+            # 2MiB covers their combined schema maxima; other endpoints keep existing limits.
+            if request.method in {'POST', 'PATCH'} and (scope['path'] in {'/web-api/mentor-intents', '/web-api/mentor-intents/reorder'} or re.fullmatch(r'/web-api/mentor-intents/[0-9a-fA-F-]{36}', scope['path'])):
+                body_limit = 2 * 1024 * 1024
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
             elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/materials/resume', '/web-api/applications/projects')):
@@ -245,6 +249,10 @@ class BrowserBoundary:
             body = bytes(chunks)
             content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
             allowed_types = {"application/x-www-form-urlencoded"} if scope["path"] == "/web-api/auth/login" else {"application/json"}
+            # Bounded personal fields can exceed 64KiB (including JSON Unicode escapes).
+            # 2MiB covers their combined schema maxima; other endpoints keep existing limits.
+            if request.method in {'POST', 'PATCH'} and (scope['path'] in {'/web-api/mentor-intents', '/web-api/mentor-intents/reorder'} or re.fullmatch(r'/web-api/mentor-intents/[0-9a-fA-F-]{36}', scope['path'])):
+                body_limit = 2 * 1024 * 1024
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 allowed_types = {'multipart/form-data'}
             if body and content_type not in allowed_types:
@@ -447,10 +455,10 @@ def create_web_app(
     app.include_router(create_applications_router(applications, profiles, materials, owner))
     app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
-    app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue))
-    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue))
+    app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue, intents=intents))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
+    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue, library=mentor_library))
     app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      commit_guard=accounts.session_commit_guard,

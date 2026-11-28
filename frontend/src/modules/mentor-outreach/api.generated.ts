@@ -482,6 +482,8 @@ export interface components {
             paper_author_confirmed: true;
             /** Paper Ids */
             paper_ids: string[];
+            /** Profile Revision */
+            profile_revision?: number | null;
             /**
              * Request Id
              * Format: uuid
@@ -497,6 +499,11 @@ export interface components {
              * @constant
              */
             target_confirmed: true;
+            /**
+             * Use Profile
+             * @default true
+             */
+            use_profile: boolean;
         };
         /** History */
         History: {
@@ -508,7 +515,7 @@ export interface components {
              */
             id: string;
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /** School */
             school: string;
             /** Status */
@@ -586,12 +593,11 @@ export interface components {
         /** MentorContext */
         MentorContext: {
             /** Candidate Index */
-            candidate_index: number;
-            /**
-             * Discovery Id
-             * Format: uuid
-             */
-            discovery_id: string;
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Intent Id */
+            intent_id?: string | null;
             /** Mentor Name */
             mentor_name: string;
             /** Paper Ids */
@@ -853,12 +859,11 @@ export interface components {
         /** Start */
         Start: {
             /** Candidate Index */
-            candidate_index: number;
-            /**
-             * Discovery Id
-             * Format: uuid
-             */
-            discovery_id: string;
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Intent Id */
+            intent_id?: string | null;
             /**
              * Max Pages
              * @default 4
@@ -872,7 +877,7 @@ export interface components {
             /** Paper Urls */
             paper_urls?: string[];
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /**
              * Request Id
              * Format: uuid

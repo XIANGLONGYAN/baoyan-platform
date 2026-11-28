@@ -214,7 +214,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
       {ready ? <ul>{candidates.map((c, i) => c && <li key={selected[i]}>{c.name} · {c.school} · {c.department}</li>)}</ul>
         : scoped && validScope && report.isPending ? <p role="status">正在核对推荐名单…</p>
         : <p role="alert">无法核对这份推荐名单，请回到导师报告重新选择。</p>}
-      <Link to="/mentor-discovery">返回导师发现</Link>
+      <Link to="/mentor-library">返回导师发现</Link>
     </section>}
     {search.isPending && <p role="status">{searching.length ? `正在搜索：${searching.map(channel => platform[channel]).join('、')}…` : '正在搜索…'}</p>}
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>c.user_supplied_text || !partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
