@@ -101,7 +101,7 @@ async def main():
 asyncio.run(main())
 ```
 
-`note_ref`只在同一个client上下文有效。搜索取得的`xsecToken`保存在连接器内，用于后续详情调用；模型结果与原文链接不含该参数。需要跨会话重新使用时重新搜索，不把临时引用当成永久数据库ID。
+`note_ref`只在同一个client上下文有效。搜索取得的`xsecToken`仍只在连接器内存中用于后续详情调用，不写入日志或错误文本。用户点击的原文链接会带上这个笔记级参数和`xsec_source=pc_search`，否则小红书网页打不开笔记。账号令牌、正文和图片地址里的 token 仍然去掉。`xsec_token`会过期，也不能从笔记 ID 重新生成；旧的无参数链接需要重新检索。`note_ref`不是永久数据库 ID。
 
 远程MCP必须使用HTTPS。若自定义服务，可设置 `XHS_MCP_URL` 和 `XHS_CONNECTOR_TOKEN` 或 `XHS_CONNECTOR_TOKEN_FILE`；本机启动器生成的令牌只对回环地址自动加载，不自动发送给远程服务。`XHS_TIMEOUT_SECONDS`控制调用超时，默认180秒。
 

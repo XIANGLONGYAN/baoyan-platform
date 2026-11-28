@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from ..zhihu.connector import canonical_content_url
-from .api import Platform, build_block, compact, explicit_schools, normalize, source_url
+from .api import Platform, build_block, compact, explicit_schools, normalize, retired_qq_only, source_url
 from .topic import identity
 
 Label = Annotated[str, StringConstraints(min_length=1, max_length=40, strip_whitespace=True)]
@@ -111,14 +111,13 @@ def library_context(library, owner, folder_id, interests):
             if folder_id:
                 folder = db.execute('SELECT name FROM library_folders WHERE owner=? AND id=?',
                                     (owner, str(folder_id))).fetchone()
-            rows = db.execute("""SELECT i.kind, CASE WHEN i.kind='message' THEN json_extract(i.snapshot,'$.origin_path')
-                ELSE json_extract(i.snapshot,'$.url') END url,
+            rows = db.execute("""SELECT i.kind, json_extract(i.snapshot,'$.url') url,
                 json_extract(i.snapshot,'$.title') title, i.active, p.folder_id
                 FROM information_items i LEFT JOIN library_placements p ON i.id=p.item_id
                 WHERE i.owner=?""", (owner,)).fetchall()
     if folder_id and folder is None:
         raise HTTPException(404, detail={'code': 'EXPERIENCE_FOLDER_NOT_FOUND'})
-    kinds = {'message':'qq','xhs':'xiaohongshu','zhihu':'zhihu','wechat':'wechat','official':'official','notice':'official'}
+    kinds = {'xhs':'xiaohongshu','zhihu':'zhihu','wechat':'wechat','official':'official','notice':'official'}
     excluded, weights = set(), Counter()
     for row in rows:
         platform = kinds.get(row['kind'])
@@ -170,7 +169,7 @@ def conflicting_excerpt(source, targets):
     return bool(explicit_schools(title) or explicit_schools(source.excerpt.lstrip()))
 
 
-def create_experience_router(path, owner_dependency, message_path, library, xhs_search, zhihu_searcher):
+def create_experience_router(path, owner_dependency, library, xhs_search, zhihu_searcher):
     router = APIRouter()
 
     @router.get('/experience-preferences', response_model=ExperiencePreferences)
@@ -201,6 +200,8 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
     async def recommendations(payload: ExperienceRecommendationQuery | None = None,
                               owner: str = Depends(owner_dependency)):
         payload = payload or ExperienceRecommendationQuery()
+        if payload.query and retired_qq_only(normalize(payload.query)):
+            raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
         preferences, ratings = await asyncio.to_thread(preference_context, path, owner)
         saved, weights, folder = await asyncio.to_thread(
             library_context, library, owner, payload.folder_id, preferences.interests,
@@ -223,7 +224,7 @@ def create_experience_router(path, owner_dependency, message_path, library, xhs_
             # An unrecognized alias remains a search hint, without imposing a partial filter.
             school_targets = tuple(s for group in groups for s in group) if all(groups) else ()
         block = await build_block(
-            owner, message_path, xhs_search, query, None, platforms, zhihu_searcher=zhihu_searcher,
+            owner, xhs_search, query, None, platforms, zhihu_searcher=zhihu_searcher,
             include_source=unsaved_filter(saved),
             result_limit=20, school_targets=school_targets,
         )
