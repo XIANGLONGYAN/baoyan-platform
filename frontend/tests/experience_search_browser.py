@@ -46,8 +46,13 @@ with TestClient(app) as client, sync_playwright() as pw:
         hold_preparation=False
         hold_round=False
         pending_round=[]
+        hold_library=False
+        pending_assets=[]
         def serve(route):
             path=urlsplit(route.request.url).path
+            if hold_library and path.startswith('/assets/LibraryPage-'):
+                pending_assets.append(route)
+                return
             if hold_round and path.endswith('/experience-round'):
                 pending_round.append(route)
                 return
@@ -172,6 +177,7 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.get_by_role('button',name='开始搜索',exact=True).click()
         page.wait_for_timeout(500)
         assert pending_round
+        hold_library=True
         page.locator('a[href="/research/library"]').first.click()
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
         hold_round=False
@@ -180,13 +186,19 @@ with TestClient(app) as client, sync_playwright() as pw:
         route.fulfill(status=response.status_code,json=response.json())
         page.wait_for_timeout(500)
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
+        hold_library=False
+        for asset in pending_assets:
+            asset.fulfill(path=ROOT/'frontend'/'dist'/urlsplit(asset.request.url).path.lstrip('/'))
+        pending_assets.clear()
         page.goto('http://127.0.0.1:5173/research?q=厦门大学面试&session='+original_session+'&model=deepseek-flash')
-        page.wait_for_timeout(300)
+        expect(page.get_by_label('你想了解什么？')).to_have_value('厦门大学面试')
         hold_round=True
         page.get_by_label('你想了解什么？').fill('同页迟到响应')
         page.get_by_role('button',name='开始搜索',exact=True).click()
         page.wait_for_timeout(500)
         assert pending_round
+        assert pending_round[0].request.post_data_json['query']=='同页迟到响应'
+        expect(page).to_have_url('http://127.0.0.1:5173/research?session='+pending_round[0].request.post_data_json['session_id'])
         page.locator('nav.section-tabs a[href="/research"]').click()
         expect(page).to_have_url('http://127.0.0.1:5173/research')
         hold_round=False

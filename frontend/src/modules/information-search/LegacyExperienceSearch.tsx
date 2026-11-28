@@ -92,6 +92,7 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
   const mutation = useMutation({ mutationFn: async ({more, text='', preparedQuery}:{more:boolean; text?:string; preparedQuery?:string}) => {
     if (!mounted.current || lock.current) return;
     lock.current = true;
+    const requestPath = window.location.pathname;
     try {
       const root = more ? rounds[0].query : preparedQuery ?? query.trim();
       const signature=JSON.stringify([root,selectedModel,preferenceKey]);
@@ -106,7 +107,7 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
       setSession(id);
       const pendingParams = new URLSearchParams({session:id}); onOwnNavigation('?' + pendingParams.toString()); setParams(pendingParams,{replace:true});
       const result = await request<Round>('/information-search/experience-round', {method:'POST',body:JSON.stringify({session_id:id, query:root, followup:text, round, model_choice:selectedModel})});
-      if (!mounted.current) return;
+      if (!mounted.current || window.location.pathname !== requestPath || new URLSearchParams(window.location.search).get('session') !== id) return;
       setSession(id);
       setRounds(old => more ? [...old.filter(row=>row.round!==result.round), result] : [result]);
       attempt.current=null;
