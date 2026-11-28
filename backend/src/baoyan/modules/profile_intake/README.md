@@ -1,4 +1,4 @@
-# 研究画像采集
+# 个人画像采集
 
 2026-11-03：在 `feat/profile-intake`／PR #4 完整接入原版画像问卷交互，入口 `/application-profile`。复用工作台Cookie账号和Python后端，不部署旧Node网站或Bearer档案链接。
 

@@ -255,10 +255,17 @@ def save_from_top(browser, client, origin, width):
 
 def measure_questions(browser, client, origin):
     rows = []
+    # Legacy drafts may point at the removed review page; resume them at the final real question.
+    profile.call(client, 'POST', '/profile-intake/original/draft', json={
+        'state': {'questionnaire': {'v': 6, 'data': {}, 'resume': {}}, 'page': 18,
+                  'completion': {'is_complete': False}}, 'expected_revision': 0})
     context, page = open_page(browser, client, 1440)
     with context:
         page.goto(origin + '/application-profile')
+        page.get_by_role('button', name='继续填写', exact=True).click()
         frame = frame_of(page)
+        assert frame.evaluate('window.__workspaceGetSnapshot().page') == 17
+        expect(frame.locator('#next')).to_have_text('保存')
         for width, height in [(1440, 900), (1366, 768)]:
             page.set_viewport_size({'width': width, 'height': height})
             page.wait_for_timeout(150)  # settle the measured iframe height after resize

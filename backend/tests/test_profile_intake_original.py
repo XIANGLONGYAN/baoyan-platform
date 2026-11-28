@@ -436,6 +436,7 @@ def test_partial_save_skips_invalid_fields_preserves_answers_merges_and_retries(
     first = response.json()
     b = first["student_profile"]["background"]
     assert b["school"] == "半填的大学" and b["major"] == "新闻学"
+    assert b["entry_year"] == (2028 if background["entry_year"] == "2028" else None)
     assert b["grade_value"] is None and b["grade_scale"] == ""
     assert b["rank"] is None and b["cohort"] is None
     assert first["student_profile"]["application"]["progress"] == ["正在准备材料", "已联系导师"]
