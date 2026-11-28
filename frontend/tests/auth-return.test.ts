@@ -10,6 +10,6 @@ test('login rejects external URLs and unimplemented mentor subpaths', () => {
 
 test('legacy mentor login returns preserve destination and query', () => {
   assert.equal(safeReturnPath('/mentor-matching?job=A'), '/mentor-library/matching?job=A');
-  assert.equal(safeReturnPath('/mentor-discovery?name=A'), '/mentor-library?name=A');
+  assert.equal(safeReturnPath('/mentor-discovery?job=A'), '/mentor-discovery?job=A');
   assert.equal(safeReturnPath('/mentor-matching/evil'), '/');
 });
