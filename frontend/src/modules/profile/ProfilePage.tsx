@@ -154,10 +154,14 @@ export default function ProfilePage() {
   const directions = [...list(interests.accepted_topics), str(interests.custom_topic)].filter(Boolean).join(' · ');
   const numbers = figures(profile).figures;
   const grade = numbers.find(item => item.label === '成绩'), rank = numbers.find(item => item.label.includes('排名')), language = numbers.find(item => item !== grade && item !== rank);
-  const stats = [{ label: grade?.unit === '/100' ? '均分' : 'GPA', value: grade?.value ?? '', unit: grade?.unit },
-    { label: '排名', value: rank?.value ?? '', unit: rank?.unit }, { label: '语言成绩', value: language?.value ?? '', unit: language?.label },
-    { label: '获奖数', value: String(records.filter(record => ['competition', 'honor'].includes(record.category)).length) },
-    { label: '论文数', value: String(records.filter(record => record.category === 'publication' && str(obj(record.details).type) === '论文').length) }];
+  const categoryCounts = Object.entries(categories).map(([key, label]) => ({ label, value: String(records.filter(record => record.category === key).length) })).filter(item => Number(item.value) > 0).sort((a, b) => Number(b.value) - Number(a.value));
+  const stats: { label: string; value: string; unit?: string }[] = [
+    ...(grade?.value ? [{ label: grade.unit === '/100' ? '均分' : 'GPA', value: grade.value, unit: grade.unit }] : []),
+    ...(rank?.value ? [{ label: '排名', value: rank.value, unit: rank.unit }] : []),
+    ...(language?.value ? [{ label: '语言成绩', value: language.value, unit: language.label }] : []),
+    ...categoryCounts,
+  ].slice(0, 5);
+  const emptyCategories = Object.entries(categories).filter(([key]) => !records.some(record => record.category === key));
   const featured = records.filter(record => record.featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, 4);
   const target = [list(sec(profile, 'path').accepted_paths).join('、'), str(sec(profile, 'path').after_master), list(interests.accepted_topics).join('、'),
     (list(sec(profile, 'location').preferred_regions).length ? list(sec(profile, 'location').preferred_regions) : list(sec(profile, 'location').preferred)).join('、')].filter(Boolean).join(' · ');
@@ -179,7 +183,7 @@ export default function ProfilePage() {
       </div></div>
       <section aria-label="基本情况" className="pb-basic-entry"><button className="tile-edit" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>
     </header>
-    <dl className="pb-key-numbers">{stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd aria-label={`${stat.label}：${stat.value || '未填写'}${stat.unit || ''}`}><Count value={stat.value} />{stat.unit && <span className="pb-number-unit">{stat.unit}</span>}</dd></div>)}</dl>
+    {stats.length > 0 && <dl className="pb-key-numbers">{stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd aria-label={`${stat.label}：${stat.value || '未填写'}${stat.unit || ''}`}><Count value={stat.value} />{stat.unit && <span className="pb-number-unit">{stat.unit}</span>}</dd></div>)}</dl>}
     {notice && <p role="status" className="pb-saved">{notice}</p>}
     {resumeError && <p className="pb-error" role="alert">{resumeError}</p>}
     <div className={detail ? '' : 'pb-columns'}>
@@ -194,10 +198,12 @@ export default function ProfilePage() {
       </section> : <>
         {!records.length && <div className="pb-empty-profile"><h2>开始记录你的履历</h2><div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><Link className="button button--secondary" to="/files">去文件夹</Link></div></div>}
         {featured.length > 0 && <section className="pb-featured" aria-label="精选"><div className="page-section-head"><h2>精选</h2></div><div className="pb-featured-grid">{featured.map(record => renderCard(record, true))}</div></section>}
-        {Object.entries(categories).map(([key, title]) => { const items = records.filter(record => record.category === key); return <section className="page-section pb-category" key={key} aria-label={title}>
+        {Object.entries(categories).map(([key, title]) => { const items = records.filter(record => record.category === key); if (!items.length) return null; return <section className="page-section pb-category" key={key} aria-label={title}>
           <div className="page-section-head"><h2>{title}</h2>{items.length > 0 && <button className="tile-edit" aria-label={`新增${title}`} onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}><Plus size={18} aria-hidden="true" /></button>}</div>
-          {items.length ? <div className="pb-record-grid">{items.map(record => renderCard(record))}</div> : <div className="pb-category-empty"><span>未填写</span><button className="text-button" onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}>填写</button></div>}
+          <div className="pb-record-grid">{items.map(record => renderCard(record))}</div>
         </section>; })}
+        {emptyCategories.length > 0 && <div className="pb-empty-categories page-section" aria-label="还可以添加"><span>还可以添加：</span>{emptyCategories.map(([key, title], index) => <span key={key}>{index > 0 && <span aria-hidden="true"> · </span>}<button className="text-button" onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}>{title}</button></span>)}</div>}
+
       </>}
       </div>
       {!detail && <div className="pb-goals" aria-label="目标"><h2>目标</h2><div className="pb-target"><h2>{target || '未填写目标'}</h2></div>{(['interests', 'study', 'preferences'] as const).map((kind, index) => <section className="page-section" key={kind} aria-label={['研究兴趣', '升学目标', '择校偏好'][index]}><div className="page-section-head"><h2>{['研究兴趣', '升学目标', '择校偏好'][index]}</h2><button className="tile-edit" onClick={() => open({ kind })}>编辑</button></div>{kind === 'interests' ? <InterestsView profile={profile} /> : <GoalsView profile={profile} group={kind} />}</section>)}</div>}
