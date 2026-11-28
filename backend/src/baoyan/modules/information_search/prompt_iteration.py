@@ -25,7 +25,7 @@ def aggregate(path):
 def candidate(stage,instruction,baseline,counts):
     """Propose a general rule with aggregates, separate from personal learning."""
     if stage not in STAGES or not instruction.strip(): raise ValueError('Invalid candidate')
-    if set(counts)!= {'schema_version','users','turns','states','usage'} or set(counts['states']) != STATES|{'other'}:
+    if counts.get('schema_version')!=1 or set(counts)!= {'schema_version','users','turns','states','usage'} or set(counts['states']) != STATES|{'other'}:
         raise ValueError('Only aggregated telemetry is accepted')
     if set(counts['usage'])!={'new_task','followup','unknown'}:raise ValueError('Invalid usage enum')
     for value in [counts['users'],counts['turns'],*counts['states'].values(),*counts['usage'].values()]:
