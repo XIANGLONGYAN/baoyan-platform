@@ -203,5 +203,48 @@ async def test_retry_rechecks_actual_payload_after_correction_is_added():
     budget=workflow_model.Budget()
     with pytest.raises(HTTPException) as caught:
         await workflow_model.call('queries',{'padding':'x'*9900},'configured',QueryPlan,budget,invalid)
-    assert caught.value.detail['code']=='SEARCH_CONTEXT_BUDGET'
+    assert caught.value.detail['code']=='SEARCH_MODEL_RESPONSE_INVALID'
     assert len(calls)==1 and budget.calls==1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('mode,quota',[(mode,quota) for mode in ('next_chunk','next_goal','compose') for quota in ('context','active')]+[('invalid_composition','none')])
+async def test_budget_stops_preserve_cards_across_chunks_goals_and_composition(tmp_path,monkeypatch,mode,quota):
+    from baoyan.modules.information_search import workflow_model
+    class Stopping(Fixture):
+        def __init__(self):
+            super().__init__();self.two=mode!='next_chunk';self.assessments=0
+        async def execute(self,payload,owner,**kwargs):
+            self.searches.append((owner,payload.query,payload.sources))
+            text='\n'.join([('interview '+str(i)+' '+'x'*800)[:800] for i in range(400)]) if mode=='next_chunk' else 'Verified interview material.'
+            sources=[Source(platform='official',title='Interview material',url=f'https://example.edu.cn/item/{i}',read_status='readable',read_text=text) for i in range(2 if mode=='next_chunk' else 1)]
+            return SearchResponse(blocks=[SearchBlock(status='evidence',sources=sources,blocked_sources=[],points=[])])
+        async def model(self,stage,data,choice,schema):
+            answer=await super().model(stage,data,choice,schema)
+            if stage=='interpret':
+                for gid in (['g1','g2'] if self.two else ['g1']):
+                    answer['scope_patch'][f'goals.{gid}.platforms']={'value':['official'],'status':'explicit','source':data['source_turn_ref']}
+            if stage=='assess':
+                self.assessments+=1
+                for item in answer['items']:
+                    item['evidence'][0]['quote']=''
+                    item.update(satisfies_goal=True,read_priority='low')
+                if (mode in ('next_chunk','next_goal') and self.assessments==1) or (mode=='compose' and self.assessments==2):
+                    if quota=='context':budgets[0].used_chars=159999
+                    else:budgets[0].active_used=95
+            if stage=='compose' and mode=='invalid_composition':answer['answer_blocks'][0]['citations'][0]['doc_id']='not-provided'
+            return answer
+    budgets=[];initialize=workflow_model.Budget.__init__
+    def track(budget,*args,**kwargs):
+        initialize(budget,*args,**kwargs);budgets.append(budget)
+    monkeypatch.setattr(workflow_model.Budget,'__init__',track)
+    f=Stopping();owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        response=await client.post('/w/workflow/turns',json=body())
+        result=response.json()
+        if mode=='invalid_composition':
+            assert result['state']=='failed' and result['cards']==[]
+        else:
+            assert result['state']=='completed' and len(result['cards'])==(2 if mode=='compose' else 1)
+            assert result['answer_blocks']==[]
+            assert not any(stage=='compose' for stage,_ in f.calls)

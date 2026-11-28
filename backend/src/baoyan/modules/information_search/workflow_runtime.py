@@ -311,7 +311,11 @@ class Workflow:
                 return await model.call('assess',payload,request.model_choice,Assessments,budget,self.runner,
                     validator=lambda result:validate_batch(result,payload['documents_with_paragraph_ids'],goal))
             payload=payload_for(views)
-            assessed=await assess(payload)
+            try:
+                assessed=await assess(payload)
+            except HTTPException as error:
+                if approved and model.is_budget_stop(error):break
+                raise
             lookup={doc['doc_id']:doc for doc in chunk}
             windows={view['doc_id']:view for view in payload['documents_with_paragraph_ids']}
             for assessment in assessed.items:
@@ -404,7 +408,7 @@ class Workflow:
                 try:
                     planned=await self._plan(request,goals,platforms,data,queries,status,expansion,budget)
                 except HTTPException as error:
-                    if approved and isinstance(error.detail,dict) and error.detail.get('code')=='SEARCH_CONTEXT_BUDGET':break
+                    if approved and model.is_budget_stop(error):break
                     raise
             if not planned and not batch: break
             queries.extend(q.model_dump() for q in planned)
@@ -442,7 +446,11 @@ class Workflow:
             save('assessing')
             for goal in goals:
                 same=[d for d in batch if d['goal_id']==goal['goal_id']]
-                approved.extend(await self._assess_documents(request,goal,same,budget,save))
+                try:
+                    approved.extend(await self._assess_documents(request,goal,same,budget,save))
+                except HTTPException as error:
+                    if approved and model.is_budget_stop(error):break
+                    raise
             sufficient={doc['goal_id'] for doc,a in approved if a.satisfies_goal}
             failed_channels=bool(planned) and all(status.get(q.platform)=='unavailable' for q in planned)
             if (not batch and failed_channels) or sufficient==ids or budget.remaining()<5:
@@ -459,9 +467,13 @@ class Workflow:
         blocks=[]
         if (len(goals)>1 or reference) and approved:
             save('composing')
-            composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
-                coverage_summary={},platform_status={},budget_status={}),request.model_choice,Composition,budget,self.runner)
-            for block in composed.answer_blocks:
+            try:
+                composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
+                    coverage_summary={},platform_status={},budget_status={}),request.model_choice,Composition,budget,self.runner)
+            except HTTPException as error:
+                if not model.is_budget_stop(error):raise
+                composed=None
+            for block in (composed.answer_blocks if composed else []):
                 doc_goals={d['doc_id']:d['goal_id'] for d,_ in approved}
                 if block.goal_id not in ids or any(c.evidence_id not in evidence_ids.get(c.doc_id,set()) or doc_goals[c.doc_id]!=block.goal_id for c in block.citations):
                     raise ValueError('Composition cites nonexistent evidence')

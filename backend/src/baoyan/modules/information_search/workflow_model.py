@@ -17,6 +17,10 @@ def context_limit(stage, budget):
     return max(0,min(INPUT_LIMITS[stage],TOTAL_INPUT_LIMIT-budget.used_chars))
 
 
+def is_budget_stop(error):
+    return isinstance(error,HTTPException) and isinstance(error.detail,dict) and error.detail.get('code') in {'SEARCH_CONTEXT_BUDGET','SEARCH_ACTIVE_BUDGET'}
+
+
 class Budget:
     def __init__(self, data=None, active_seconds=90):
         self.started = time.monotonic()
@@ -58,8 +62,11 @@ async def call(stage, data, choice, schema, budget, runner=None, validator=None)
     runner = runner or model_json
     for attempt in range(2):
         raw=json.dumps(data,ensure_ascii=False)
-        if len(raw)>context_limit(stage,budget):
-            raise HTTPException(422,detail={'code':'SEARCH_CONTEXT_BUDGET'})
+        stopped='SEARCH_ACTIVE_BUDGET' if budget.remaining()<=0 else 'SEARCH_CONTEXT_BUDGET' if len(raw)>context_limit(stage,budget) else None
+        if stopped:
+            # A failed response must not become a benign stop merely because its correction cannot fit.
+            if attempt:raise HTTPException(502,detail={'code':'SEARCH_MODEL_RESPONSE_INVALID'})
+            raise HTTPException(422,detail={'code':stopped})
         try:
             budget.calls += 1
             budget.used_chars += len(raw)
