@@ -139,15 +139,24 @@ def run():
                 )
             return html.encode()
 
+        slow_resource = threading.Event()
+
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 url = "https://" + self.headers["Host"] + self.path
+                if self.path == '/slow-image.gif':
+                    slow_resource.wait(20)
+                    self.send_response(204)
+                    self.end_headers()
+                    return
                 if url in (COLUMN, COLUMN_SECOND) and state["login"]:
                     self.send_response(302)
                     self.send_header("Location", SIGNIN)
                     self.end_headers()
                     return
                 body = article(url)
+                if state['variant'] == 'interactive':
+                    body += b'<img src="/slow-image.gif">'
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
@@ -287,6 +296,15 @@ def run():
                 and not data["truncated"]
             )
         print("Production ZIP bound and read the verified article on each of three synthetic sites.")
+        state.update(url=URL, login=True, variant='interactive')
+        start()
+        assert 'text' not in result('login_required')
+        slow_resource.set()
+        state.update(login=False, variant='')
+        for source_tab in ctx.pages[1:]:
+            source_tab.reload()
+        assert result('ok')['text'] == 'target answer'
+        print('Interactive login gate detected without publishing a transient article.')
         for url, variant in [
             (NOTE, "different-note"), (URL, "collapsed"), (URL, "conflicting-answer"),
             (COLUMN, "different-column"),

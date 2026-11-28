@@ -45,6 +45,7 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
   const here = location.href;
   const wanted = new URL(wantedUrl);
   if (here !== observedUrl) return { status: "pending" };
+  if (document.readyState === "loading") return { status: "pending" };
   if (
     location.hostname !== wanted.hostname &&
     !(

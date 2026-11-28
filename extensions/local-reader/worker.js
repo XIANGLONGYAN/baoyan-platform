@@ -112,7 +112,7 @@ chrome.runtime.onConnect.addListener((port) => {
       let deadline = Date.now() + 30000;
       while (!closed && Date.now() < deadline) {
         const tab = await chrome.tabs.get(tabId);
-        if (tab.status === "complete") {
+        if (tab.status === "complete" || (tab.url && identify(tab.url) === target)) {
           if (!tab.url) return post({ status: "unavailable" });
           const [{ result }] = await chrome.scripting.executeScript({
             target: { tabId },
@@ -125,6 +125,10 @@ chrome.runtime.onConnect.addListener((port) => {
             deadline = Date.now() + 8 * 60 * 1000;
             post({ status: "login_required" });
           } else if (result?.status === "ok") {
+            if (tab.status !== "complete") {
+              await wait(signalled ? 1500 : 450);
+              continue;
+            }
             if (
               identify(result.url) !== target ||
               !(await paired(sender.origin, job.userId))
