@@ -304,6 +304,18 @@ class TaskStore:
         with self._connection(write=True) as conn:
             self._prune_evidence(conn)
 
+    def expose_login_recovery(self, task_id: str, owner_id: str) -> bool:
+        """Promote only this owner's completed login-blocked evidence task."""
+        with self._connection(write=True) as conn:
+            record = self._get(conn, task_id)
+            if (not record or record.owner_id != owner_id or record.cancel_requested
+                    or record.status not in {"failed", "partial"}
+                    or login_issue(record) != "LOGIN_REQUIRED"):
+                return False
+            return bool(conn.execute(
+                "DELETE FROM research_evidence_tasks WHERE task_id = ?", (task_id,),
+            ).rowcount)
+
     def discard_evidence(self, task_id: str, owner_id: str) -> None:
         with self._connection(write=True) as conn:
             deleted = conn.execute(

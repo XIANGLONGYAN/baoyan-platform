@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import * as api from './api';
 import './library.css';
+import FavoriteButton from './FavoriteButton';
 
 function Value({ value }: { value: unknown }) {
   if (value === null || value === undefined || value === '') return <>暂无记录</>;
@@ -25,6 +26,7 @@ function Detail({ id, version }: { id: string; version: string }) {
       ? [{ id, text: data.text }] : []) ?? [];
   const labels: Record<string, string> = { title: '职称', domain: '学科', directions: '研究方向', education: '教育经历', career: '任职经历', honors: '荣誉', limitations: '资料局限', official_profile: '个人主页', additional_sources: '其他来源', admissions_status: '招生核验状态' };
   return <><Link to="/mentor-library">← 返回导师查询</Link><header><h1>{item.name}</h1><p>{item.institution} · {item.department || '院系暂无记录'}</p><p className="ml-muted">数据版本：{item.dataset_version}</p></header>
+    <FavoriteButton id={item.id} version={item.dataset_version} name={item.name} />
     {item.warnings.map(w => <p className="ml-notice" key={w}>{w}</p>)}
     <section className="ml-card"><h2>导师档案</h2><dl className="ml-fields">{Object.entries(labels).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{key === 'admissions_status' && item.profile[key] === 'not_checked' ? '尚未核验' : <Value value={item.profile[key]} />}</dd></div>)}</dl>
       <details><summary>查看完整入库字段</summary><Value value={item.profile} /></details></section>
@@ -58,7 +60,7 @@ export default function LibraryPage() {
     {results.isFetching && <p role="status">正在查询…</p>}{results.isError && <p role="alert">{api.message(results.error)}</p>}
     {results.data && <section aria-label="导师查询结果"><p>找到 {results.data.total} 位候选 · 数据版本 {results.data.dataset_version}</p>{results.data.warnings?.map(w => <p className="ml-notice" key={w}>{w}</p>)}
       {!results.data.total && <p>当前范围未找到对应导师。可检查姓名、学校，或选择全部入库记录；系统不会补造导师。</p>}
-      <div className="ml-grid">{results.data.items.map(item => <article className="ml-card" key={item.id}><h2><Link to={`/mentor-library/mentors/${encodeURIComponent(item.id)}?${new URLSearchParams({ dataset_version: results.data.dataset_version })}`}>{item.name}</Link></h2><p>{item.institution} · {item.department || '院系暂无记录'}</p><p>{item.directions || '研究方向暂无记录'}</p><p className="ml-muted">{item.match_method === 'fuzzy_candidate' ? '模糊候选，请确认身份' : '请核对学校与院系'}</p></article>)}</div>
+      <div className="ml-grid">{results.data.items.map(item => <article className="ml-card" key={item.id}><h2><Link to={`/mentor-library/mentors/${encodeURIComponent(item.id)}?${new URLSearchParams({ dataset_version: results.data.dataset_version })}`}>{item.name}</Link></h2><FavoriteButton id={item.id} version={results.data.dataset_version} name={item.name} /><p>{item.institution} · {item.department || '院系暂无记录'}</p><p>{item.directions || '研究方向暂无记录'}</p><p className="ml-muted">{item.match_method === 'fuzzy_candidate' ? '模糊候选，请确认身份' : '请核对学校与院系'}</p></article>)}</div>
       <div className="ml-nav"><button disabled={Number(params.get('page') || 1) <= 1} onClick={() => { const next = new URLSearchParams(params); next.set('page', String(Number(params.get('page') || 1) - 1)); next.set('dataset_version', results.data.dataset_version); setParams(next); }}>上一页</button><button disabled={Number(params.get('page') || 1) * 20 >= results.data.total} onClick={() => { const next = new URLSearchParams(params); next.set('page', String(Number(params.get('page') || 1) + 1)); next.set('dataset_version', results.data.dataset_version); setParams(next); }}>下一页</button></div></section>}
   </>}</div>;
 }

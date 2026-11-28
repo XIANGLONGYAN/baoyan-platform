@@ -47,7 +47,7 @@ class Connector:
 
 
 @pytest.mark.asyncio
-async def test_xhs_prefers_relevant_cards_and_limits_deduplicated_reads():
+async def test_xhs_prefers_relevant_cards_and_reads_past_three_unique_candidates():
     notes = [card('noise', '校园日常'), card('a', '样例大学 张三 导师评价'),
              card('a', '重复'), card('b', '样例大学 评价'), card('c', '组会'),
              card('d', '校友纪念'), *(card(str(i), '辛苦啦') for i in range(12))]
@@ -55,6 +55,10 @@ async def test_xhs_prefers_relevant_cards_and_limits_deduplicated_reads():
         'opaque-a': detail('a', '样例大学张三组会：每周一次。'),
         'opaque-b': detail('b', '这段正文没有对应主题。'),
         'opaque-c': detail('c', '样例大学这条组会原文应保持原句。'),
+        'opaque-noise': detail('noise', '没有匹配内容。'),
+        'opaque-d': detail('d', '样例大学张三评价：第四篇有效正文。'),
+        'opaque-0': detail('0', '没有匹配内容。'),
+        'opaque-1': detail('1', '没有匹配内容。'),
     })
     records = await xhs.search_xhs('private-owner', ' 样例大学  张三 评价 ',
                                    connector_factory=lambda: connector)
@@ -65,8 +69,12 @@ async def test_xhs_prefers_relevant_cards_and_limits_deduplicated_reads():
         ('xhs_read_note', {'note_ref': 'opaque-a'}),
         ('xhs_read_note', {'note_ref': 'opaque-b'}),
         ('xhs_read_note', {'note_ref': 'opaque-c'}),
+        ('xhs_read_note', {'note_ref': 'opaque-noise'}),
+        ('xhs_read_note', {'note_ref': 'opaque-d'}),
+        ('xhs_read_note', {'note_ref': 'opaque-0'}),
+        ('xhs_read_note', {'note_ref': 'opaque-1'}),
     ]
-    assert [record['url'].rsplit('/', 1)[-1] for record in records] == ['a', 'c']
+    assert [record['url'].rsplit('/', 1)[-1] for record in records] == ['a', 'c', 'd']
     assert records[0]['excerpt'] == '样例大学张三组会：每周一次。'
     assert records[0]['read_status'] == 'readable'
 
@@ -232,7 +240,7 @@ async def test_synthetic_xhs_quality_regression(query, mentor, corpus, expected_
     ids = [source.url.rsplit('/', 1)[-1] for source in block.sources]
     assert block.status == 'evidence'
     assert ids == expected_ids, {'published_source_ids': ids, 'read_source_refs': reads}
-    assert len(reads) == xhs.MAX_READS == 3, {'read_source_refs': reads}
+    assert len(reads) == len(corpus), {'read_source_refs': reads}
     assert {point.topic for point in block.points} == expected_topics
     for point in block.points:
         note_id = point.source_url.rsplit('/', 1)[-1]

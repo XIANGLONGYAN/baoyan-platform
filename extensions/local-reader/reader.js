@@ -21,6 +21,13 @@ export function identify(raw) {
         return "wechat:msg:" + parts.map((a) => a[0]).join(":");
     }
   }
+  if (host === "www.zhihu.com" || host === "zhihu.com") {
+    if ((m = p.match(/^\/question\/(\d+)\/answer\/(\d+)$/)))
+      return "zhihu:answer:" + m[1] + ":" + m[2];
+    if ((m = p.match(/^\/question\/(\d+)$/))) return "zhihu:question:" + m[1];
+  }
+  if (host === "zhuanlan.zhihu.com" && (m = p.match(/^\/p\/(\d+)$/)))
+    return "zhihu:article:" + m[1];
   if (
     [
       "www.xiaohongshu.com",
@@ -38,8 +45,20 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
   const here = location.href;
   const wanted = new URL(wantedUrl);
   if (here !== observedUrl) return { status: "pending" };
+  if (document.readyState === "loading") return { status: "pending" };
   if (
     location.hostname !== wanted.hostname &&
+    !(
+      expected.startsWith("zhihu:") &&
+      ["zhihu.com", "www.zhihu.com"].includes(wanted.hostname) &&
+      ["zhihu.com", "www.zhihu.com"].includes(location.hostname) &&
+      sameArticle
+    ) &&
+    !(
+      expected.startsWith("zhihu:") &&
+      location.hostname === "www.zhihu.com" &&
+      /^\/(?:signin|account\/unhuman)(\/|$)/.test(location.pathname)
+    ) &&
     !(
       expected.startsWith("xhs:note:") &&
       /^(www\.)?(xiaohongshu|rednote)\.com$/.test(location.hostname)
@@ -57,13 +76,38 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
     "#js_verify,.SignFlow,.SignFlowModal,.LoginModal,.login-container,.login-modal,#captcha,.captcha-container,.verify-dialog";
   if (
     elements(document, loginSelector).length ||
+    (location.hostname === "www.zhihu.com" &&
+      /^\/(?:signin|account\/unhuman)(\/|$)/.test(location.pathname)) ||
     (location.hostname === "mp.weixin.qq.com" &&
       location.pathname === "/mp/wappoc_appmsgcaptcha")
   )
     return { status: "login_required" };
   // The URL can change as an SPA mounts; the caller also verifies the returned URL after extraction.
   if (!sameArticle) return { status: "unavailable" };
-  const [platform, , id] = expected.split(":");
+  const [platform, type, id, answer] = expected.split(":");
+  if (platform === "zhihu") {
+    const matchesPage = (raw) => {
+      try {
+        const url = new URL(raw, here);
+        const path = url.pathname.replace(/\/$/, "");
+        if (url.protocol !== "https:" || url.port || url.username || url.password)
+          return false;
+        if (type === "article")
+          return url.hostname === "zhuanlan.zhihu.com" && path === "/p/" + id;
+        const expectedPath = "/question/" + id +
+          (type === "answer" ? "/answer/" + answer : "");
+        return ["www.zhihu.com", "zhihu.com"].includes(url.hostname) &&
+          (path === expectedPath || (type === "answer" && path === "/question/" + id));
+      } catch {
+        return false;
+      }
+    };
+    const metadata = document.querySelectorAll('head link[rel="canonical"], head meta[property="og:url"]');
+    for (const marker of metadata) {
+      const raw = marker.getAttribute("content") || marker.getAttribute("href");
+      if (raw && !matchesPage(raw)) return { status: "unavailable" };
+    }
+  }
   let roots = [];
   if (platform === "wechat") roots = elements(document, "#js_content");
   if (platform === "xhs") {
@@ -83,6 +127,57 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
       ?.getAttribute("data-note-id");
     if ([linkedId, domId].some((value) => value && value.toLowerCase() !== id))
       return { status: "unavailable" };
+  }
+  if (type === "article")
+    roots = elements(
+      document,
+      "article .Post-RichTextContainer, .Post-RichTextContainer, article .Post-RichText",
+    );
+  if (type === "question")
+    roots = elements(document, ".QuestionHeader-detail .RichText");
+  if (type === "answer") {
+    // Pages may render many AnswerItems. Match the row's own ID or its permanent URL.
+    let conflictingIdentity = false;
+    const owners = elements(document, ".AnswerItem").filter((el) => {
+      const ids = new Set();
+      const attributeId = el.getAttribute("data-answer-id");
+      if (attributeId) ids.add(attributeId);
+      const answerId = el.getAttribute("data-zop") || "";
+      try {
+        const value = JSON.parse(answerId);
+        if (
+          typeof value.itemId === "string" ||
+          Number.isSafeInteger(value.itemId)
+        )
+          ids.add(String(value.itemId));
+      } catch {
+        /* Older layouts expose only itemprop=url. */
+      }
+      for (const link of el.querySelectorAll('[itemprop="url"]')) {
+        if (link.closest(".AnswerItem") !== el) continue;
+        const href = link.getAttribute("content") || link.getAttribute("href");
+        if (!href) continue;
+        try {
+          const target = new URL(href, location.href);
+          ids.add(
+            target.origin === location.origin &&
+            target.pathname.replace(/\/$/, "") === "/question/" + id + "/answer/" + answer
+              ? answer : null,
+          );
+        } catch {
+          ids.add(null);
+        }
+      }
+      if (!ids.has(answer)) return false;
+      if (ids.size === 1) return true;
+      conflictingIdentity = true;
+      return false;
+    });
+    if (conflictingIdentity) return { status: "unavailable" };
+    if (owners.length === 1)
+      roots = elements(owners[0], ".RichContent-inner > .RichText").filter(
+        (e) => e.closest(".AnswerItem") === owners[0],
+      );
   }
   // An empty or collapsed root is not a complete article. Never expand controls on behalf of the user.
   roots = roots.filter(

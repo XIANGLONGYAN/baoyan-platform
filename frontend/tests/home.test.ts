@@ -95,11 +95,11 @@ test("sidebar entries retain merged sections and include the database library", 
   assert.equal(currentFeature("/interview/video")?.title, "视频面试");
   assert.equal(currentFeature("/resume-review"), undefined);
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
-  assert.equal(currentFeature("/mentor-library/matching")?.title, "知识库匹配比较");
+  assert.equal(currentFeature("/mentor-library/matching")?.title, "匹配比较");
   assert.equal(navigationPath("/mentor-library/matching"), "/mentor-library");
   const mentorEntry = navigationGroups.find(group => group.title === "导师推荐")!.items[0];
   assert.equal(mentorEntry.path, "/mentor-library");
-  assert.equal(currentFeature("/mentor-discovery")?.title, "匹配比较");
+  assert.equal(currentFeature("/mentor-discovery"), undefined);
   assert.deepEqual(areas.find(area => area.title === "导师推荐")!.tabs.map(tab => tab.title),
     ["发现导师", "匹配比较", "意向导师", "联系准备"]);
 });
@@ -121,7 +121,7 @@ test("我的资料 has three tabs and the old resume review has no tab", () => {
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
   assert.equal(currentFeature("/research/library")?.title, "收藏夹");
-  assert.equal(currentFeature("/research/messages")?.title, "关注与消息");
+  assert.equal(currentFeature("/research/messages")?.title, "消息速递");
   assert.equal(currentFeature("/mentor-intents")?.title, "意向导师");
   assert.equal(currentFeature("/research/example")?.title, "经验搜集");
 });
@@ -139,7 +139,7 @@ test('scholarship search results expose the original page and no admission save 
     }));
     const scholarship = render('研究生奖学金公示');
     assert.match(scholarship, /href="https:\/\/tju.edu.cn\/notice"/);
-    assert.match(scholarship, /仅支持提取招生类公告/);
+    assert.match(scholarship, /仅招生公告可加入通知库/);
     assert.doesNotMatch(scholarship, /<button/);
     assert.match(render('夏令营通知'), /提取并保存通知/);
   } finally {
