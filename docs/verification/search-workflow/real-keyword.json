@@ -1,0 +1,54 @@
+{
+  "scope": "natural language only; no supplied or injected target URL",
+  "application_sha": "b12fb6fde80a68c34edb7b9216ab96715c7acf17",
+  "post_smoke_changes": "a1210aa8df separates trusted long URL from keyword length and clears successful XHS recovery status; independently covered offline. Does not relabel this earlier paid run as a new real run.",
+  "model": "Existing authorized DeepSeek Flash, process-only DPAPI; no key persisted",
+  "inputs": [
+    "只看官网，查天津大学招收2026级推免生的申请材料要求，不限学院，不限定发布时间。2026级是入学届别，不是发布时间。",
+    "这些材料中，成绩单有什么要求？仍只看官网，不限定发布时间。"
+  ],
+  "stages": [
+    "interpret",
+    "queries",
+    "assess",
+    "interpret",
+    "assess"
+  ],
+  "actual_body_reads": [
+    {
+      "url": "https://yzb.tju.edu.cn/xwzx/zxxx/202509/t20250904_324366.htm",
+      "title": "天津大学研究生招生网",
+      "status": "readable",
+      "body_chars": 4123
+    }
+  ],
+  "same_task": true,
+  "followup_zero_external_reads": true,
+  "ui": "Production compiled UI GET persisted result at 1440/375; internal schema fields absent",
+  "results": {
+    "first": {
+      "state": "completed",
+      "cards": [
+        {
+          "title": "天津大学研究生招生网",
+          "url": "https://yzb.tju.edu.cn/xwzx/zxxx/202509/t20250904_324366.htm",
+          "body_chars": 4123,
+          "body_sha256": "1c2e14b50002296cb863b80752bf692295320f567a9e98b5a8b4413b93072c2f",
+          "summary": "官方文件确认这是天津大学招收2026级推荐免试硕士及直博生的章程，适用于推免阶段2026级申请者。 基本申请条件包括：须为2026年应届本科毕业生且成绩优秀、须被推荐高校列入推免生名单、未受过影响录取的处分；有论文/科研成果/竞赛获奖者优先。 推免硕士生申请程序：须在教育部推免系统9月22日开通前通过天大推免申请系统填报志愿并提交电子版证明材料，本科成绩单需加盖学校教务处或院级单位红章原件。 已参加天大2026级夏令营获优秀营员或经招生宣传导师团选拔合格的考生，无需再通过该系统填报志愿。 直博生材料清单（证件证书验原件留复印件）：登记表、研究计划书、加盖教务公章的本科成绩单原件、身份证复印件、学生证复印件、应届本科生证明（本校生无需）、专家推荐书2份。 材料提交要求：第（2）-（6）项按顺序合并为一个清晰PDF上传报名系统，附件总大小不超过20M；所有材料用A4纸规格，按顺序整理，复试录取后交至学院研究生教务老师。"
+        }
+      ]
+    },
+    "followup": {
+      "state": "completed",
+      "cards": [
+        {
+          "title": "天津大学研究生招生网",
+          "url": "https://yzb.tju.edu.cn/xwzx/zxxx/202509/t20250904_324366.htm",
+          "body_chars": 4123,
+          "body_sha256": "1c2e14b50002296cb863b80752bf692295320f567a9e98b5a8b4413b93072c2f",
+          "summary": "天津大学校级章程，明确面向2026级推免硕士生（含直博生）的申请要求，属学校官方口径。 推免硕士生申请时须通过天大推免申请系统提交电子版证明材料，其中本科学习成绩单要求加盖所在学校教务处或院级单位公章（红章原件）。 直博生材料清单中，成绩单要求为《本科生课程成绩单》原件并加盖校级培养单位教务部门公章。 直博材料纸质整理要求为A4纸规格（成绩单纸型不限）；材料（2）-（6）须按顺序合并为一个PDF上传，总大小不超过20M。 成绩专业排名要求：本科期间学习成绩优秀，专业成绩或综合成绩名列本专业前茅，且须被推荐高校列入推免生名单。"
+        }
+      ]
+    }
+  }
+}

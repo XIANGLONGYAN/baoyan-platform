@@ -44,13 +44,15 @@ with TestClient(app) as client, sync_playwright() as pw:
         page=browser.new_page(viewport={'width':width,'height':1000})
         pending_preparation=[]
         hold_preparation=False
-        hold_library=False;pending_assets=[]
         hold_round=False
         pending_round=[]
+        hold_library=False
+        pending_assets=[]
         def serve(route):
             path=urlsplit(route.request.url).path
             if hold_library and path.startswith('/assets/LibraryPage-'):
-                pending_assets.append(route);return
+                pending_assets.append(route)
+                return
             if hold_round and path.endswith('/experience-round'):
                 pending_round.append(route)
                 return
@@ -71,7 +73,7 @@ with TestClient(app) as client, sync_playwright() as pw:
                 return route.fulfill(path=file)
             route.fulfill(json=data)
         page.route('**/*',serve)
-        page.goto('http://127.0.0.1:5173/research')
+        page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
         history = page.locator('.xhs-history')
         expect(history.locator('summary')).to_have_text('调研记录')
         assert history.evaluate('(element) => !element.open')
@@ -118,7 +120,6 @@ with TestClient(app) as client, sync_playwright() as pw:
         expect(page.get_by_label('你想了解什么？')).to_have_value('延迟的新问题')
         assert pending_preparation
         hold_preparation=False
-        hold_library=False;pending_assets=[]
         route=pending_preparation.pop()
         response=client.post('/web-api/information-search/experience-prepare',json=route.request.post_data_json)
         route.fulfill(status=response.status_code,json=response.json())
@@ -170,7 +171,7 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('alert')).to_be_visible()
         assert routed_calls[before:] == ['zhihu']
-        page.goto('http://127.0.0.1:5173/research')
+        page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
         hold_round=True
         page.get_by_label('你想了解什么？').fill('迟到响应隔离')
         page.get_by_role('button',name='开始搜索',exact=True).click()
@@ -180,9 +181,9 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.locator('a[href="/research/library"]').first.click()
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
         for _ in range(100):
-            if pending_assets:break
+            if pending_assets: break
             page.wait_for_timeout(50)
-        assert pending_assets, 'Cold library module must remain pending during the old response'
+        assert pending_assets, 'The destination module must still be waiting when the old round finishes'
         hold_round=False
         route=pending_round.pop()
         response=client.post('/web-api/information-search/experience-round',json=route.request.post_data_json)

@@ -66,7 +66,7 @@ function sourceDate(value: number | null | undefined) {
   return value && Number.isFinite(date.getTime()) ? dateFormat.format(date) : '';
 }
 
-function SourceInvitation({ source }: { source: Source }) {
+export function SourceInvitation({ source }: { source: Source }) {
   const invite = source.invitation;
   const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
   const mutation = useMutation({
@@ -88,7 +88,7 @@ function SourceInvitation({ source }: { source: Source }) {
   </div>;
 }
 
-function WechatSourceInvitation({ source }: { source: Source }) {
+export function WechatSourceInvitation({ source }: { source: Source }) {
   const invite = source.wechat_invitation;
   const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
   const mutation = useMutation({
