@@ -68,7 +68,7 @@ with TestClient(app) as client, sync_playwright() as pw:
                 return route.fulfill(path=file)
             route.fulfill(json=data)
         page.route('**/*',serve)
-        page.goto('http://127.0.0.1:5173/research')
+        page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
         history = page.locator('.xhs-history')
         expect(history.locator('summary')).to_have_text('调研记录')
         assert history.evaluate('(element) => !element.open')
@@ -166,7 +166,7 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('alert')).to_be_visible()
         assert routed_calls[before:] == ['zhihu']
-        page.goto('http://127.0.0.1:5173/research')
+        page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
         hold_round=True
         page.get_by_label('你想了解什么？').fill('迟到响应隔离')
         page.get_by_role('button',name='开始搜索',exact=True).click()

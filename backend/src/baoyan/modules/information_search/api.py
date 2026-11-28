@@ -412,7 +412,7 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
                 continue
             seen.add(key)
             source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable or platform == 'wechat' else '',
-                            read_text=(record.get('read_text') or record.get('match_text') or '')[:12_000] if readable and platform in ('wechat','xiaohongshu') else '',
+                            read_text=(record.get('read_text') or record.get('match_text') or '')[:12_000] if readable and platform in ('official','wechat','xiaohongshu') else '',
                             read_status=record['read_status'], publisher=record.get('publisher') or '',
                             bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
                             retrieval_method=record.get('retrieval_method'), invitation=record.get('invitation') if readable else None,
@@ -620,6 +620,6 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             return preferences_for(db, owner).model_dump()
     async def experience_execute(payload, owner, *, authoritative=False, xhs_handler=None):
         return await execute_search(payload, owner, xhs_handler or recoverable_xhs_search or xhs_search, authoritative=authoritative)
-    install_experience_sessions(router, Path(message_path).with_name('experience-rounds.sqlite3'), owner_dependency, experience_execute, topic_plan, experience_preferences, source_stores[0] if source_stores else None)
+    install_experience_sessions(router, Path(message_path).with_name('experience-rounds.sqlite3'), owner_dependency, experience_execute, topic_plan, experience_preferences, source_stores[0] if source_stores else None, source_stores[2] if source_stores else None)
 
     return router

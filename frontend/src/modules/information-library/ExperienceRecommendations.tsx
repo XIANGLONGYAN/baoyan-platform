@@ -16,7 +16,7 @@ const prefix = '/information-search/experience-';
 const key = ['experience-recommendations'];
 const settingsKey = ['experience-preferences'];
 
-function Preferences({ settings }: { settings: Settings }) {
+export function Preferences({ settings }: { settings: Settings }) {
   const cache = useQueryClient();
   const [editing, setEditing] = useState(!fieldNames.some(field => settings[field]?.length));
   const save = useMutation({
