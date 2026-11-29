@@ -38,7 +38,11 @@ class InterviewStore:
             db.executescript('''CREATE TABLE IF NOT EXISTS interview_sessions(id TEXT PRIMARY KEY, owner TEXT NOT NULL, body TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS interview_commands(id TEXT PRIMARY KEY, owner TEXT NOT NULL, session_id TEXT NOT NULL,
                     request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,kind TEXT NOT NULL,status TEXT NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,
-                    UNIQUE(owner,request_id));''')
+                    UNIQUE(owner,request_id));
+                CREATE TABLE IF NOT EXISTS interview_video_attempts(
+                    command_id TEXT PRIMARY KEY, owner TEXT NOT NULL, session_id TEXT NOT NULL, step INTEGER NOT NULL,
+                    attempt INTEGER NOT NULL, payload TEXT NOT NULL, question TEXT, error TEXT,
+                    UNIQUE(owner,session_id,step,attempt));''')
 
     @contextmanager
     def db(self):
@@ -175,11 +179,56 @@ class InterviewStore:
             session['revision'] += 1; self._save(db, session)
             return session, command['id'] if action == 'retry' else None
 
+    def submit_video(self, owner, request):
+        session_id = str(request.session_id)
+        step = len(request.turns)
+        body = canonical(request.model_dump(mode='json', exclude={'request_id', 'session_id', 'attempt'}))
+        fingerprint = self._fingerprint('video', request, session_id)
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            previous = db.execute('SELECT id,fingerprint FROM interview_commands WHERE owner=? AND request_id=?',
+                                  (owner, str(request.request_id))).fetchone()
+            if previous:
+                if previous['fingerprint'] != fingerprint:
+                    raise Conflict('INTERVIEW_REQUEST_CONFLICT')
+                return previous['id'], False
+            last = db.execute("""SELECT a.*,c.status FROM interview_video_attempts a
+                JOIN interview_commands c ON c.id=a.command_id WHERE a.owner=? AND a.session_id=? AND a.step=?
+                ORDER BY a.attempt DESC LIMIT 1""", (owner, session_id, step)).fetchone()
+            if last:
+                if last['payload'] != body:
+                    raise Conflict('INTERVIEW_REQUEST_CONFLICT')
+                if request.attempt <= last['attempt'] or last['status'] == 'done':
+                    return last['command_id'], False
+                if last['status'] != 'failed' or request.attempt != last['attempt'] + 1 or last['attempt'] >= 3:
+                    raise Conflict('INTERVIEW_NOT_RETRYABLE')
+            elif request.attempt != 1:
+                raise Conflict('INTERVIEW_NOT_RETRYABLE')
+            self._limit(db, owner)
+            identifier = str(uuid4())
+            db.execute("""INSERT INTO interview_commands(id,owner,session_id,request_id,fingerprint,kind,status)
+                        VALUES(?,?,?,?,?,'video','queued')""",
+                       (identifier, owner, session_id, str(request.request_id), fingerprint))
+            db.execute('INSERT INTO interview_video_attempts(command_id,owner,session_id,step,attempt,payload) VALUES(?,?,?,?,?,?)',
+                       (identifier, owner, session_id, step, request.attempt, body))
+            return identifier, True
+
+    def video_receipt(self, owner, identifier):
+        with self.db() as db:
+            row = db.execute("""SELECT c.id,c.status,a.attempt,a.question,a.error FROM interview_commands c
+                JOIN interview_video_attempts a ON a.command_id=c.id WHERE c.id=? AND c.owner=?""",
+                             (str(identifier), owner)).fetchone()
+            return dict(row) if row else None
+
     def claim(self, identifier):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM interview_commands WHERE id=?', (str(identifier),)).fetchone()
             if not row or row['status'] != 'queued': return None
+            if row['kind'] == 'video':
+                body = db.execute('SELECT payload FROM interview_video_attempts WHERE command_id=?', (row['id'],)).fetchone()
+                db.execute("UPDATE interview_commands SET status='running', attempts=attempts+1 WHERE id=?", (row['id'],))
+                return json.loads(body[0]), dict(row)
             session = self._read(db, row['session_id'])
             if not session or session['cancel_requested'] or session.get('_command') != str(identifier):
                 db.execute('UPDATE interview_commands SET status=? WHERE id=?', ('cancelled', str(identifier))); return None
@@ -188,11 +237,20 @@ class InterviewStore:
             db.execute("UPDATE interview_commands SET status='running', attempts=attempts+1 WHERE id=?", (str(identifier),))
             return session, dict(row)
 
-    def finish(self, identifier, generated=None, usage=None, model=None, error=None):
+    def fail_video_dispatch(self, identifier):
+        self.finish(identifier, error='QUEUE_UNAVAILABLE', queued_only=True)
+
+    def finish(self, identifier, generated=None, usage=None, model=None, error=None, *, queued_only=False):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             command = db.execute('SELECT * FROM interview_commands WHERE id=?', (str(identifier),)).fetchone()
             if not command or command['status'] not in ('running', 'queued'): return
+            if queued_only and command['status'] != 'queued': return
+            if command['kind'] == 'video':
+                db.execute('UPDATE interview_video_attempts SET question=?,error=? WHERE command_id=?',
+                           (None if error else generated.question, error, str(identifier)))
+                db.execute('UPDATE interview_commands SET status=? WHERE id=?', ('failed' if error else 'done', str(identifier)))
+                return
             session = self._read(db, command['session_id'])
             if not session or session.get('_command') != str(identifier): return
             if usage: session['total_tokens'] += int(usage.get('total_tokens', 0))
