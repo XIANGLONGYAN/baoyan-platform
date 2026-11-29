@@ -4,11 +4,15 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from baoyan.model_api import ModelConfig, ModelError
 from .schemas import Start, Action, Answer, Session, SessionSummary, Capabilities
+from ..profile_intake.schemas import StudentProfile
+from ..profile_intake.store import record_profile
 from .store import Conflict, public
 
 
 def create_router(store, profiles, materials, owner_dependency, enqueue):
     router = APIRouter(prefix='/web-api/interview', tags=['interview'])
+    from .video import create_router as video_router
+    router.include_router(video_router(store, owner_dependency, enqueue))
     from .question_bank import create_router as bank_router
     router.include_router(bank_router(store, owner_dependency))
 
@@ -46,7 +50,8 @@ def create_router(store, profiles, materials, owner_dependency, enqueue):
             previous = store.replay(owner, payload)
             if previous: return public(previous)
             profile = profiles.read(owner, payload.profile_revision)
-            if not profile: raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
+            if not profile:
+                profile = record_profile(StudentProfile(), str(UUID(int=0)), payload.profile_revision)
             document = materials.read(owner, payload.material_id) if payload.material_id else None
             if payload.material_id and not document: raise HTTPException(404, detail={'code': 'DOCUMENT_NOT_FOUND'})
             if document and len(document.body) > 24000: raise HTTPException(422, detail={'code': 'INTERVIEW_MATERIAL_TOO_LARGE'})
