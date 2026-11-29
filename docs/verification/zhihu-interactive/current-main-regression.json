@@ -1,0 +1,43 @@
+{
+  "tested_application_head": "8774d2b9d09c846880ec64c23bba129c170e8795",
+  "parents": [
+    "97bf70299268d4ded26bd5205bc022d452cea992",
+    "31c30b223cea9f9956d6bb8337457921c0e9d8d4"
+  ],
+  "validation_utc": "2026-11-29T14:22:44.055033+00:00",
+  "scope": "Synthetic HTTPS sites; production ZIP; actual built workbench/API/isolated SQLite; no personal cookies, platform login, scan or real-source request.",
+  "commands": [
+    "npm ci && npm run api:check && npm run build",
+    "node --test extensions/local-reader/tests/reader.test.mjs",
+    "PYTHONPATH=backend/src python -m pytest backend/tests/test_public_article_body.py backend/tests/test_library_external_reader.py -q",
+    "PYTHONPATH=backend/src PYTHONIOENCODING=utf-8 python -u extensions/local-reader/tests/test_browser.py"
+  ],
+  "results": {
+    "node": 4,
+    "backend": 19,
+    "production_zip_browser_exit": 0,
+    "api_check": "passed",
+    "typescript_build": "passed"
+  },
+  "cases": [
+    "pairing and three supported sites",
+    "apex/www exact same-article redirect",
+    "interactive gate rejects transient readable content",
+    "unconfirmed gate disappearance 2200ms: zero body writes",
+    "explicit continue same MessagePort: PATCH200 original bookmark; SQLite and browser refresh",
+    "Unicode limit/truncated body reopening",
+    "different article rejects",
+    "stale cached reader queue does not reopen or write; explicit item deep link works",
+    "logout/account switch/revoked binding or bookmark cancels without body delivery"
+  ],
+  "real_authenticated_resume_positive": false,
+  "real_public_positive": false,
+  "sha256": {
+    "extensions/local-reader/worker.js": "e1981c0e8c37767c6ab9d8abc35d53e0b4cde95b54bab2447e0deef1894df774",
+    "extensions/local-reader/bridge.js": "0e1e4a2ad34a83491b40eedb848ebee59f32344e213eb01f120f3932eb3af177",
+    "extensions/local-reader/reader.js": "8a84cd1dd329ac5efaff3e3818e049849e46097da3fd834e3e17ef350541693a",
+    "extensions/local-reader/tests/test_browser.py": "2e4a831a8ddfe6cd619de0dbc59e1527961ce833bb02e1aa649f7654280f104b",
+    "frontend/src/modules/information-library/articleReader.ts": "a7938e179119f0c433454eca66048a150b7fd9c35e5539ba540d02f77b35f16c",
+    "frontend/dist/assets/local-article-reader.zip": "c1f59f09c4d3233ab27c0256af663bf8fa2f1cb49109a57289de143d697e52cc"
+  }
+}
