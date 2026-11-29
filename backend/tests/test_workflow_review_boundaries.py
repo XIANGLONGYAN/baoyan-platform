@@ -97,7 +97,8 @@ async def test_truncated_source_never_becomes_complete_when_snapshot_is_consumed
 
 
 @pytest.mark.asyncio
-async def test_truncation_survives_official_xhs_queue_and_source_boundaries(monkeypatch):
+@pytest.mark.parametrize('upstream_cut',[False,True])
+async def test_truncation_survives_official_xhs_queue_and_source_boundaries(monkeypatch,upstream_cut):
     from test_information_search_official import setup_search
     from test_information_search_xhs import Connector,card,detail
     from baoyan.modules.information_search import official,xhs,xhs_queue
@@ -106,14 +107,24 @@ async def test_truncation_survives_official_xhs_queue_and_source_boundaries(monk
     url='https://cs.tju.edu.cn/notice/2026.htm'
     title='天津大学计算机学院2026年夏令营通知'
     async def browser(address):
-        return dict(url=address,title=title,text='天津大学计算机学院2026年夏令营报名材料研究计划。'+('背景正文。'*4000),text_truncated=True)
+        return dict(url=address,title=title,text='天津大学计算机学院2026年夏令营报名材料研究计划。'+('背景正文。'*4000),text_truncated=upstream_cut)
     setup_search(monkeypatch,[dict(url=url,title=title)],browser)
     records=await official.search_official('alice',title)
     assert records and records[0]['text_truncated'] is True
+    token=official.WORKFLOW_READ_ALL.set(True)
+    try:
+        full=await official.search_official('alice',title)
+        assert full[0]['text_truncated']==upstream_cut and len(full[0]['read_text'])>18000
+    finally:official.WORKFLOW_READ_ALL.reset(token)
     note='a'*24;value=detail(note,'面试经验正文。'*2500)
-    value['data']['text_truncated']=True
+    value['data']['text_truncated']=upstream_cut
     records=await xhs.search_xhs('alice','面试',connector_factory=lambda:Connector([card(note,'面试')],{'opaque-'+note:value}))
     assert records[0]['text_truncated'] is True
+    token=official.WORKFLOW_READ_ALL.set(True)
+    try:
+        full=await xhs.search_xhs('alice','面试',connector_factory=lambda:Connector([card(note,'面试')],{'opaque-'+note:value}))
+        assert full[0]['text_truncated']==upstream_cut and len(full[0]['read_text'])>12000
+    finally:official.WORKFLOW_READ_ALL.reset(token)
     async def acquired(*args):return records
     monkeypatch.setattr(xhs_queue,'search_xhs',acquired)
     async def progress(*args):pass
