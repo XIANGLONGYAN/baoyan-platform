@@ -16,6 +16,7 @@ import httpx
 import uvicorn
 from docx import Document
 from playwright.sync_api import expect, sync_playwright
+from material_workspace_layout import check_workspace
 
 from baoyan.accounts import AccountSettings
 from baoyan.model_api import ModelConfig
@@ -104,6 +105,7 @@ def main():
                             main.get_by_label('上传学校表格（Word 或可填写的 PDF）',exact=True).set_input_files(upload_path)
                             main.get_by_role('button',name='3. 开始制作',exact=True).click()
                             expect(page).to_have_url(__import__('re').compile(r'[?&]document='))
+                            check_workspace(page,PROOF,'form-chat')
                             main.get_by_role('button',name='手动修改',exact=True).click()
                             table = main.locator('.form-review')
                             expect(table.get_by_role('columnheader')).to_have_text(['表格项目','填入内容','来源'])
@@ -122,6 +124,7 @@ def main():
                             expect(table.get_by_text('需手工处理',exact=True).first).to_be_visible()
                             expect(table.get_by_role('img',name='证件照预览')).to_be_visible()
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                            check_workspace(page,PROOF,'review')
                             page.screenshot(path=PROOF/f'review-{width}.png',full_page=True)
                             table.get_by_label('姓名',exact=True).fill('【示例】核对后姓名')
                             table.get_by_label('民族',exact=True).fill('汉族')
@@ -138,6 +141,7 @@ def main():
                             expect(preview).to_contain_text('参与课程项目')
                             expect(preview.get_by_role('img',name='证件照预览')).to_be_visible()
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                            check_workspace(page,PROOF,'preview')
                             page.screenshot(path=PROOF/f'preview-{width}.png',full_page=True)
                             profile = client.get('/web-api/profile-intake',headers=headers).json()['latest']
                             assert profile['basic']['name'] == '【示例】核对后姓名', profile['basic']

@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 import zlib
 
 from playwright.sync_api import expect, sync_playwright
+from material_workspace_layout import check_workspace
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 PROOF = DIST.parents[1] / 'var' / 'materials-editor-proof'
@@ -211,6 +212,7 @@ def until(page, check, message, timeout=8000):
 
 def settled(page, name, width):
     """No horizontal page scroll; keep a full-page screenshot."""
+    check_workspace(page,PROOF,name)
     assert page.evaluate(OVERFLOW) <= 0, (name, width, page.evaluate(OVERFLOW))
     page.screenshot(path=PROOF / f'{width}-{name}.png', full_page=True)
 

@@ -66,7 +66,7 @@ export default function FilesPage() {
     {packages.isError && <p role="alert" className="pb-error">材料包暂时读不出来。<button className="text-button" onClick={() => void packages.refetch()}>重新读取</button></p>}
     {folder === 'materials' && <>
       <section aria-label="做好的材料">
-        {sortedDocuments.length ? <ul className="files-material-grid">{sortedDocuments.map(record => <li key={record.id}><Link to={`/materials?document=${record.id}`}><FileText size={24} aria-hidden="true" /><strong>{record.title}</strong><span>{materialType(record)}</span><time dateTime={record.updated_at}>{date(record.updated_at)}</time></Link></li>)}</ul> : !documents.isPending && !documents.isError && <p className="muted">还没有做好的材料。</p>}
+        {sortedDocuments.length ? <ul className="files-material-grid">{sortedDocuments.map(record => <li key={record.id}><Link to={`/files/materials/${record.id}`}><FileText size={24} aria-hidden="true" /><strong>{record.title}</strong><span>{materialType(record)}</span><time dateTime={record.updated_at}>{date(record.updated_at)}</time></Link></li>)}</ul> : !documents.isPending && !documents.isError && <p className="muted">还没有做好的材料。</p>}
       </section>
       <section className="page-section" aria-label="以前的材料包"><div className="page-section-head"><h2>以前的材料包</h2></div>
         {packages.data?.length ? <ul className="row-list files-packages">{packages.data.map(record => <li key={record.id}><span>{record.title}</span><span>提交文件包</span><time dateTime={record.created_at}>{date(record.created_at)}</time><button className="text-button" onClick={() => void downloadPackage(record)}>下载</button></li>)}</ul> : !packages.isPending && !packages.isError && <p className="muted">还没有材料包。</p>}

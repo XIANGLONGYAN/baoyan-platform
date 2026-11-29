@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
-import Markdown from 'react-markdown';
 import { useAuth } from '../accounts/AuthProvider';
 import { ApiError, request } from '../../shared/http';
 import * as api from './api';
@@ -10,12 +9,11 @@ import { composeTextEdits } from './library';
 import type { components } from './api.generated';
 import { useMaterialSave, equal, type Draft } from './useMaterialSave';
 import { MaterialFields } from './MaterialFields';
-import { usePreview } from './resume/usePreview';
-import { isTemplate, normalize } from './resume/model';
+import { normalize } from './resume/model';
 import { compose } from './resume/changes';
 import * as ppt from './ppt/api';
-import { usePptPreview } from './ppt/PptEditor';
-import { FormPreview } from './forms/FormWorkspace';
+import { MaterialPreview } from './MaterialPreview';
+import { materialFormats, downloadMaterial } from './materialExport';
 
 type Message = { id: string; role: 'user' | 'assistant'; text: string; dropped?: string[]; before?: Draft; proposal?: Draft; expected?: Draft; applied?: boolean; undone?: boolean };
 
@@ -92,61 +90,36 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
     if (busy) return; setBusy(true); setError('');
     try {
       const saved = await save.flush();
-      let path = `documents/${saved.id}/export/${format}?revision=${saved.revision}`, name = `${saved.title}.${format}`;
-      if (saved.submission_plan_id) { const built = await hub.build({ request_id: crypto.randomUUID(), plan_id: saved.submission_plan_id, format: draft.plan!.format }, owner); path = `submission/exports/${built.id}/download`; name = built.filename; }
-      const blob = await request<Blob>(`/materials/${path}`, { expectedUser: owner, responseType: 'blob' });
-      if (!alive.current) return;
-      const url = URL.createObjectURL(blob), anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 3000);
+      await downloadMaterial(saved, draft.plan, format, owner, () => alive.current);
     } catch (value) { if (alive.current) setError(ppt.message(value)); } finally { if (alive.current) setBusy(false); }
   };
-  const formats = draft.plan ? [['download', '下载']] : draft.form ? [[draft.form.format, '下载']] : draft.ppt_content ? [['pptx', '导出 PPTX'], ['pdf', '导出 PDF']] : [['pdf', '导出 PDF'], ['docx', '导出 Word']];
+  const formats = materialFormats(draft);
   // Undo is a stack: only the newest applied change can be reverted, so an older undo never discards later edits silently.
   const undoable = [...messages].reverse().find(m => m.applied && !m.undone)?.id;
   const canReview = !!draft.content || (!draft.form && !draft.plan && !draft.ppt_content);
   return <div className="materials-page material-workspace">
-    <Link className="back-link" to="/materials">← 材料制作</Link>
-    <div className="page-head"><h1>{draft.title || '材料制作'}<span className="sub">对话或手动修改，预览并导出材料。</span></h1><div className="page-actions"><span role="status" aria-label="保存状态">{save.error ? '保存失败' : save.saving || save.dirty ? '正在保存…' : '已保存'}</span></div></div>
+    <div className="page-head"><Link className="back-link" to="/materials">← 材料制作</Link><h1>{draft.title || '材料制作'}</h1><div className="page-actions"><span role="status" aria-label="保存状态">{save.error ? '保存失败' : save.saving || save.dirty ? '正在保存…' : '已保存'}</span></div></div>
     {(error || save.error) && <p role="alert" className="material-error">{error || save.error}</p>}
     {save.conflict ? <button type="button" className="button button--secondary" disabled={save.saving} onClick={() => { void save.reload().then(() => { setMessages([]); setError(''); }).catch(e => setError(api.materialError(e))); }}>读取最新版本</button> : save.error && <button type="button" className="text-button" onClick={save.retry}>重试保存</button>}
     <div className="material-work-grid">
       <section aria-label="材料修改" className="material-edit-side">
         <div className="segmented" role="group" aria-label="编辑方式"><button type="button" aria-pressed={tab === 'chat'} onClick={() => setTab('chat')}>对话</button><button type="button" aria-pressed={tab === 'manual'} onClick={() => setTab('manual')}>手动修改</button></div>
-        <div hidden={tab !== 'chat'}>
+        <div className="material-chat-panel" hidden={tab !== 'chat'}>
           <div className="material-chat" aria-label="对话记录" aria-live="polite">{messages.map(m => <article key={m.id} className={`material-chat-${m.role}`}><p>{m.text}</p>{!!m.dropped?.length && <ul aria-label="未应用的修改">{m.dropped.map((v, i) => <li key={i}>{v}</li>)}</ul>}{m.role === 'assistant' && (m.proposal || m.applied) && <div className="material-actions">{m.proposal && <button className="text-button" type="button" disabled={busy || save.conflict} onClick={() => apply(m)}>应用</button>}{m.applied && <button className="text-button" type="button" disabled={busy || save.conflict || m.undone || m.id !== undoable} onClick={() => undo(m)}>{m.undone ? '已撤销' : '撤销'}</button>}</div>}</article>)}</div>
           <form className="material-chat-form" onSubmit={e => { e.preventDefault(); void ai(); }}><fieldset disabled={busy || save.conflict}>
             {draft.form && <label>要修改的格子<select aria-label="要修改的格子" value={field} onChange={e => setField(e.target.value)}><option value="">请选择</option>{draft.form.fields.filter(f => f.kind === 'long' && !f.manual && !f.profile_field).map(f => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>}
-            <label>告诉 AI 怎么改<textarea rows={4} maxLength={1000} placeholder={draft.plan ? '例如：简历放在最前面' : draft.ppt_content ? '例如：精简当前页的要点' : '例如：缩短开头，突出我负责的工作'} value={ask} onChange={e => setAsk(e.target.value)} /></label>
+            <label>告诉 AI 怎么改<textarea rows={2} maxLength={1000} placeholder={draft.plan ? '例如：简历放在最前面' : draft.ppt_content ? '例如：精简当前页的要点' : '例如：缩短开头，突出我负责的工作'} value={ask} onChange={e => setAsk(e.target.value)} /></label>
             <div className="material-actions"><button type="submit" className="button button--primary" disabled={!ask.trim() || !!draft.form && !field}>{busy ? '处理中…' : '发送'}</button>{canReview && <button className="button button--secondary" type="button" onClick={() => void ai(true)}>审阅</button>}</div>
           </fieldset></form>
         </div>
-        <fieldset hidden={tab !== 'manual'} disabled={busy || save.conflict} className="material-manual"><MaterialFields draft={draft} change={update} page={page} setPage={setPage} owner={owner} /></fieldset>
+        <div hidden={tab !== 'manual'} className="material-manual"><fieldset disabled={busy || save.conflict}><MaterialFields draft={draft} change={update} page={page} setPage={setPage} owner={owner} /></fieldset></div>
         {record.kind === 'resume' && !draft.content && <button className="text-button" type="button" disabled={busy || save.conflict} onClick={() => {
           setBusy(true); void save.flush().then(saved => hub.structure(record.id, { request_id: crypto.randomUUID(), expected_revision: saved.revision }, owner)).then(next => { if (alive.current) onConverted(next); }).catch(e => { if (alive.current) setError(api.materialError(e)); }).finally(() => { if (alive.current) setBusy(false); });
         }}>转成结构化简历</button>}
       </section>
       <section className="material-preview-side" aria-label="成品预览"><div className="material-export-bar">{formats.map(([format, label]) => <button type="button" className="button button--secondary" key={format} disabled={busy || save.conflict} onClick={() => void exportFile(format)}>{label}</button>)}</div>
-        <Preview draft={draft} page={page} setPage={setPage} owner={owner} />
+        <div className="material-preview-content"><MaterialPreview draft={draft} page={page} setPage={setPage} owner={owner} /></div>
       </section>
     </div>
   </div>;
-}
-function Preview({ draft, page, setPage, owner }: { draft: Draft; page: number; setPage: (page: number) => void; owner: string }) {
-  if (draft.content) return <ResumePreview draft={draft} page={page} setPage={setPage} />;
-  if (draft.ppt_content) return <PptPreview draft={draft} page={page} setPage={setPage} owner={owner} />;
-  if (draft.form) return <FormPreview content={draft.form} values={Object.fromEntries(draft.form.fields.map(f => [f.id, f.value]))} photoId={draft.form.photo_file_id || null} owner={owner} />;
-  if (draft.plan) return <div className="material-package-preview"><h2>文件清单</h2><ol>{draft.plan.entries.map((e, i) => <li key={i}>{e.name}</li>)}</ol>{!draft.plan.entries.length && <p>暂无可用材料。</p>}<h2>缺少的材料</h2>{draft.plan.missing?.length ? <ul>{draft.plan.missing.map((m, i) => <li key={i}>{m}</li>)}</ul> : <p>没有缺失材料。</p>}</div>;
-  return <div className="material-a4-paper" aria-label="A4 预览"><h2>{draft.title}</h2><Markdown components={{ img: () => null, a: ({ children, href }) => <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>{draft.body}</Markdown></div>;
-}
-function Pages({ page, count, setPage }: { page: number; count: number; setPage: (page: number) => void }) {
-  return <div className="material-preview-pages"><button type="button" className="text-button" disabled={page <= 1} onClick={() => setPage(page - 1)}>上一页</button><span>第 {page} / {count} 页</span><button type="button" className="text-button" disabled={page >= count} onClick={() => setPage(page + 1)}>下一页</button></div>;
-}
-function ResumePreview({ draft, page, setPage }: { draft: Draft; page: number; setPage: (page: number) => void }) {
-  const preview = usePreview(normalize(draft.content), isTemplate(draft.template) ? draft.template : 'classic', page, 1240);
-  useEffect(() => { if (preview.result && preview.result.page !== page) setPage(preview.result.page); }, [preview.result]);
-  return <><Pages page={page} count={preview.result?.page_count || 1} setPage={setPage} />{preview.error && <p role="alert">{preview.error}</p>}{!!preview.result?.missing_glyphs.length && <p role="alert">这些字符无法导出：{preview.result.missing_glyphs.join(' ')}</p>}<div className="material-a4-image" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`简历预览，第 ${preview.result.page} 页`} /> : <p role="status">正在生成预览…</p>}</div></>;
-}
-function PptPreview({ draft, page, setPage, owner }: { draft: Draft; page: number; setPage: (page: number) => void; owner: string }) {
-  const content = ppt.normalize(draft.ppt_content as ppt.Content);
-  const preview = usePptPreview(content, ppt.isTemplate(draft.template) ? draft.template : 'ppt-classic', page, owner);
-  return <><Pages page={page} count={content.slides.length} setPage={setPage} /><div className="material-slide-paper" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`第 ${preview.result.page} 页预览`} /> : <p role="status">正在生成预览…</p>}</div>{preview.error && <p role="alert">{preview.error}</p>}</>;
 }
