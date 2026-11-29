@@ -214,3 +214,27 @@ def test_offline_check_rejects_nonofficial_url_and_repeated_keyword_pair():
     case={'input':{'available_platforms':['wechat'],'goals':[{'goal_id':'g1'}],'verified_directory_links':['https://cs.tju.edu.cn/post']}}
     assert not iteration.query_checks(case,{'queries':[{'goal_id':'g1','platform':'wechat','query':'topic','source_url':'https://cs.tju.edu.cn/post'}]})['trusted_links']
     assert not iteration.query_checks(case,{'queries':[{'goal_id':'g1','platform':'wechat','query':'topic'},{'goal_id':'g1','platform':'wechat','query':'same topic'}]})['unique_plans']
+
+
+def test_explicit_feedback_aggregate_counts_only_final_choice_and_no_private_words(tmp_path):
+    from baoyan.modules.information_search.wechat_preferences import PersonalStore,rate
+    store=PersonalStore(tmp_path/'follows.sqlite')
+    with store.database() as db:
+        for owner,key,title in [('alice','private-key-a','PRIVATE_ARTICLE_A'),('bob','private-key-b','PRIVATE_ARTICLE_B')]:
+            db.execute('INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found) VALUES(?,?,?,?,?,?,?,?)',(owner,key,'biz:private','private-label',title,'https://private.example','PRIVATE_BODY',0))
+        ids=[row[0] for row in db.execute('SELECT id FROM personal_wechat_articles ORDER BY id')]
+    assert rate(store,'alice',ids[0],'helpful')
+    assert rate(store,'alice',ids[0],'less')
+    assert rate(store,'bob',ids[1],'neutral')
+    assert not rate(store,'bob',ids[0],'helpful')
+    before=store.path.read_bytes();result=iteration.aggregate_feedback(store.path)
+    assert result['users']==2 and result['rated_articles']==2
+    assert result['ratings']==dict(helpful=0,neutral=1,less=1,other=0)
+    assert store.path.read_bytes()==before
+    assert not any(word in json.dumps(result) for word in ['alice','bob','PRIVATE','private-key','private.example'])
+    assert iteration.aggregate_feedback(tmp_path/'absent.sqlite')['availability']=='unavailable'
+    workflow=WorkflowStore(tmp_path/'workflow.sqlite')
+    with workflow.db():pass
+    proposal=iteration.candidate('queries','Team general rule','baseline',iteration.aggregate(workflow.path,store.path))
+    assert proposal['aggregate']['explicit_feedback']==result
+    assert proposal['signal_basis']=={'primary':'explicit_feedback','states_and_usage':'diagnostic_only','automatic_signal_selection':False}

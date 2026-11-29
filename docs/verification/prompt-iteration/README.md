@@ -37,3 +37,15 @@ TEAM_CANDIDATE.json只含团队提供的instruction。本工具只支持queries�
 [DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/GEPA/overview.md)采用反馈、反思候选、验证集和预算；[GEPA接受条件](https://github.com/gepa-ai/gepa/blob/main/docs/docs/guides/acceptance-criterion.md)的默认批次分数比较不等于全站上线证明。[Microsoft PromptWizard](https://github.com/microsoft/PromptWizard/)提供生成、批评、修订循环。
 
 本批借鉴同案例配对及候选隔离，复用现有模型/Schema/个人学习，不引入新的优化框架依赖。
+
+## 2026-11-29 审核补交：硬条件与主动反馈优先
+
+P1修前从实际FastAPI→适配器路径复现：模型按个人反馈生成含排除词、错校、错年或错内容的四种查询均会执行；修后反馈增强的微信子规划先对明确学校/院系/方向/阶段/内容/关注点、时间表达及排除项作规范化检查。已知英文标签采用固定中文等价词，全角年份和常见时间单位归一；自由表达不能证明等价则拒绝并走有界纠错，不自动补匹配、不让未执行post_filters顶替硬条件。含正确校名再加另一大学亦拒绝。正常查询和纠正后的查询仍进入适配器。该程序检查也接入离线案例评估。
+
+全站学习当前优先主动反馈：`--feedback-database`只读既有personal_wechat_ratings与对应文章ID关联，article主键只保留最终有效评分，改选不累计旧选择。只输出helpful/neutral/less/other枚举计数、有效评分文章数量和去重人数；不选择个人偏好词、原文、URL或账号值。表不可用明确报告unavailable，不伪装成零反馈。现有states/usage仅为间接诊断信号，与explicit_feedback分开；报告signal_basis明确主动反馈优先、自动选择间接信号尚未启用。候选仍由团队提供、团队确认后发布，不自动按单人或少量数据生成规则。
+
+```powershell
+python -m baoyan.modules.information_search.prompt_iteration PRIVATE_WORKFLOW.sqlite var/prompt-review --feedback-database PRIVATE_FOLLOWS.sqlite --candidate TEAM_CANDIDATE.json --cases docs/verification/prompt-iteration/synthetic-query-cases.json
+```
+
+受控评分改选helpful→less后只计less；另一账号不能替本人评分，汇总含两人计数但不含身份/原文。运行指令与设计JSON的queries文本已同步。没有新增真实模型效果声明。

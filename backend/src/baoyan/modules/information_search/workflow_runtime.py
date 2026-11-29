@@ -494,6 +494,9 @@ class Workflow:
                     for query in part.queries:
                         pair=(query.goal_id,query.platform)
                         goal=next(g for g in group_goals if g['goal_id']==query.goal_id)
+                        if feedback and group==['wechat']:
+                            from .workflow_scope import validate_feedback_query
+                            validate_feedback_query(query,goal)
                         if goal.get('platforms',{}).get('value') and query.platform not in goal['platforms']['value']:
                             raise ValueError('Query expanded explicit goal source constraint')
                         if query.source_url and (query.platform!='official' or query.source_url not in links):

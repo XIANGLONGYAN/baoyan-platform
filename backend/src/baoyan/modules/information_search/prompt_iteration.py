@@ -9,7 +9,25 @@ STATES = frozenset(('completed','failed','cancelled','awaiting_user','interpreti
 STAGES = frozenset(('interpret','queries','assess','compose'))
 
 
-def aggregate(path):
+def aggregate_feedback(path=None):
+    """Latest explicit choices only; never select personal words, article text or identity values."""
+    result={'availability':'not_configured','source':'latest_article_rating','users':0,'rated_articles':0,
+            'ratings':dict(helpful=0,neutral=0,less=0,other=0)}
+    if path is None:return result
+    try:
+        with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)) as db:
+            tables={row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if not {'personal_wechat_ratings','personal_wechat_articles'}<=tables:
+                result['availability']='unavailable';return result
+            result['users']=db.execute("SELECT COUNT(DISTINCT a.owner) FROM personal_wechat_ratings r JOIN personal_wechat_articles a ON a.id=r.article").fetchone()[0]
+            rows=db.execute("SELECT r.rating,COUNT(*) FROM personal_wechat_ratings r JOIN personal_wechat_articles a ON a.id=r.article GROUP BY r.rating").fetchall()
+        for rating,count in rows:result['ratings'][rating if rating in ('helpful','neutral','less') else 'other']+=count
+        result['rated_articles']=sum(result['ratings'].values());result['availability']='available'
+    except (sqlite3.DatabaseError,OSError):result['availability']='unavailable'
+    return result
+
+
+def aggregate(path,feedback_path=None):
     """Read counts only, never private requests, scope values, materials or owner identities."""
     with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)) as db:
         users=db.execute('SELECT COUNT(DISTINCT owner) FROM search_turns').fetchone()[0]
@@ -19,19 +37,23 @@ def aggregate(path):
     states['other']=0
     for state,count in rows:
         states[state if state in STATES else 'other']+=count
-    return {'schema_version':1,'users':users,'turns':sum(states.values()),'states':states,'usage':{key:usage.get(key,0) for key in ('new_task','followup','unknown')}}
+    return {'schema_version':2,'explicit_feedback':aggregate_feedback(feedback_path),'users':users,'turns':sum(states.values()),'states':states,'usage':{key:usage.get(key,0) for key in ('new_task','followup','unknown')}}
 
 
 def candidate(stage,instruction,baseline,counts):
     """Propose a general rule with aggregates, separate from personal learning."""
     if stage not in STAGES or not instruction.strip(): raise ValueError('Invalid candidate')
-    if counts.get('schema_version')!=1 or set(counts)!= {'schema_version','users','turns','states','usage'} or set(counts['states']) != STATES|{'other'}:
+    if counts.get('schema_version')!=2 or set(counts)!= {'schema_version','explicit_feedback','users','turns','states','usage'} or set(counts['states']) != STATES|{'other'}:
         raise ValueError('Only aggregated telemetry is accepted')
     if set(counts['usage'])!={'new_task','followup','unknown'}:raise ValueError('Invalid usage enum')
     for value in [counts['users'],counts['turns'],*counts['states'].values(),*counts['usage'].values()]:
         if type(value) is not int or value<0: raise ValueError('Invalid count')
+    feedback=counts['explicit_feedback']
+    if set(feedback)!={'availability','source','users','rated_articles','ratings'} or feedback['availability'] not in ('not_configured','unavailable','available') or feedback['source']!='latest_article_rating' or set(feedback['ratings'])!={'helpful','neutral','less','other'}:
+        raise ValueError('Invalid explicit feedback aggregate')
+    if any(type(value) is not int or value<0 for value in [feedback['users'],feedback['rated_articles'],*feedback['ratings'].values()]):raise ValueError('Invalid feedback count')
     return {'stage':stage,'baseline_sha256':hashlib.sha256(baseline.encode()).hexdigest(),
-            'instruction':instruction,'aggregate':counts,'release_state':'candidate_only',
+            'instruction':instruction,'aggregate':counts,'signal_basis':{'primary':'explicit_feedback','states_and_usage':'diagnostic_only','automatic_signal_selection':False},'release_state':'candidate_only',
             'publication':'team_review_required'}
 
 
@@ -78,7 +100,17 @@ def query_checks(case,output):
         pair=(query.goal_id,query.platform)
         if pair in pairs and (query.source_url or query.query) not in links:unique=False
         pairs.add(pair)
-    return {'schema':True,'unique_plans':unique,'source_constraints':all(q.platform in allowed and q.goal_id in goal_platforms and (not goal_platforms[q.goal_id] or q.platform in goal_platforms[q.goal_id]) for q in plan.queries),
+    hard_scope=True
+    if case['input'].get('personal_wechat_feedback'):
+        from .workflow_scope import validate_feedback_query
+        for query in plan.queries:
+            if query.platform=='wechat':
+                goal=next((g for g in case['input'].get('goals',[]) if g['goal_id']==query.goal_id),None)
+                try:
+                    if goal is None:raise ValueError('Unknown goal')
+                    validate_feedback_query(query,goal)
+                except ValueError:hard_scope=False
+    return {'schema':True,'hard_scope':hard_scope,'unique_plans':unique,'source_constraints':all(q.platform in allowed and q.goal_id in goal_platforms and (not goal_platforms[q.goal_id] or q.platform in goal_platforms[q.goal_id]) for q in plan.queries),
             'explicit_terms':all(all(term in q.query for term in required) for q in plan.queries),
             'exclusions':all(not any(term in q.query for term in case.get('forbidden_positive_terms',[])) for q in plan.queries),
             'trusted_links':all(not q.source_url or (q.platform=='official' and q.source_url in links) for q in plan.queries) and all(url in links for url in plan.follow_link_candidates),
@@ -92,11 +124,12 @@ def main():
     parser=argparse.ArgumentParser(description='Private-free aggregate and candidate-only paired evaluation')
     parser.add_argument('database',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--feedback-database',type=Path,help='Read-only database containing latest explicit article ratings')
     parser.add_argument('--candidate',type=Path,help='Team-provided shared queries instruction JSON; no automatic proposal generation')
     parser.add_argument('--cases',type=Path,help='Reviewed synthetic query cases')
     parser.add_argument('--model-choice',default='configured',choices=('configured','deepseek-flash','gpt-6.2-sol'))
     args=parser.parse_args()
-    counts=aggregate(args.database)
+    counts=aggregate(args.database,args.feedback_database)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'aggregate.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2),encoding='utf-8')
     if args.candidate:
