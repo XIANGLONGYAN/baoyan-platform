@@ -309,6 +309,15 @@ def verify_outreach(browser, width):
     assert {k: v for k, v in with_profile.items() if k not in ('request_id', 'use_profile', 'profile_revision')} == {
         k: v for k, v in body.items() if k not in ('request_id', 'use_profile', 'profile_revision')}
 
+    page.get_by_label('不使用论文依据', exact=True).check()
+    expect(confirm_author).to_have_count(0)
+    expect(generate).to_be_enabled()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/drafts')):
+        generate.click()
+    kind, without_paper = posts[-1]
+    assert kind == 'draft' and without_paper['paper_ids'] == without_paper['reading_paper_ids'] == []
+    assert not without_paper['paper_author_confirmed']
+
     # 记入申请项目 against an existing project of the same school.
     page.locator('select[name=outreach-project]').select_option(PROJECT)
     adopt = page.get_by_role('button', name='保存联系记录')
@@ -334,6 +343,16 @@ def verify_outreach(browser, width):
     rows.nth(0).get_by_role('link').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach?job={OUT_JOB}')
     expect(page.locator('.outreach-paper')).to_have_count(3)
+    jobs[OUT_OLD].update(status='partial', papers=[])
+    page.goto(f'{SITE}/mentor-outreach?job={OUT_OLD}')
+    expect(page.get_by_text('没有找到论文依据。')).to_be_visible()
+    expect(generate).to_be_disabled()
+    page.get_by_label('已核对导师姓名、院校和公开身份').check()
+    expect(confirm_author).to_have_count(0)
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/drafts')):
+        generate.click()
+    kind, empty_record_draft = posts[-1]
+    assert kind == 'draft' and empty_record_draft['paper_ids'] == empty_record_draft['reading_paper_ids'] == []
     assert not seen['unexpected'], seen['unexpected']
     page.context.close()
     print(f'{width}px outreach: PASS', flush=True)

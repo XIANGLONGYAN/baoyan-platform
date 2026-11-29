@@ -165,6 +165,8 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
         if any(i not in by_id for i in payload.paper_ids):raise HTTPException(422,detail={'code':'OUTREACH_PAPER_REQUIRED'})
         papers=[by_id[i] for i in payload.paper_ids]
         if set(payload.reading_paper_ids)-set(payload.paper_ids):raise HTTPException(422,detail={'code':'OUTREACH_PAPER_REQUIRED'})
+        if papers and not payload.paper_author_confirmed:
+            raise HTTPException(422, detail={'code': 'OUTREACH_AUTHOR_EVIDENCE_REQUIRED'})
         if any(not p['author_evidence'] and p['id'] not in payload.reading_paper_ids for p in papers):raise HTTPException(409,detail={'code':'OUTREACH_AUTHOR_EVIDENCE_REQUIRED'})
         sources={s['id']:s for s in job['sources']};target=job['target'];refs=set()
         rows=['目标导师：'+target['name']+'；学校：'+target['school']+'；院系：'+target['department'],'公开邮箱：'+(target['email'] or '本次未知，不得推测')]
@@ -185,7 +187,11 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 text='本人填写的阅读体会：\n'+note['reflection']+'\n模型基于上传文件生成的阅读参考（不等于本人已通读）：\n'+note['model_summary']
                 evidence.append(Evidence(id='R'+paper['id'],source=paper['title']+' · 用户选择的阅读笔记',text=text,confirmed=False,role='task_requirements'))
         context=MentorContext(preparation_id=identifier,discovery_id=job['request']['discovery_id'],candidate_index=job['request']['candidate_index'],intent_id=job['request'].get('intent_id'),mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
-        requirements='请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'+payload.requirements
+        if papers:
+            instructions = '请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
+        else:
+            instructions = '请为已核对身份的导师准备联系邮件。本次未选择论文。根据有据的导师公开研究方向和已提供的本人信息表达联系意向，不提及具体论文、论文结论或阅读经历。不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
+        requirements = instructions + payload.requirements
         request=GenerateWrite(kind='outreach',profile_revision=revision,request_id=payload.request_id,attachment_ids=payload.attachment_ids,requirements=requirements,language=payload.language)
         try:return await material_service.generate(materials,profiles,owner,request,extra_evidence=evidence,mentor_context=context)
         except MaterialConflict:raise HTTPException(409,detail={'code':'MATERIAL_REQUEST_CONFLICT'}) from None

@@ -529,11 +529,11 @@ export interface components {
             language: "zh" | "en";
             /**
              * Paper Author Confirmed
-             * @constant
+             * @default false
              */
-            paper_author_confirmed: true;
+            paper_author_confirmed: boolean;
             /** Paper Ids */
-            paper_ids: string[];
+            paper_ids?: string[];
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reading Paper Ids */

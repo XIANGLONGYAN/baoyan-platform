@@ -79,13 +79,13 @@ class Generate(Input):
     request_id:UUID
     use_profile:bool=True
     profile_revision:int|None=Field(default=None,ge=1)
-    paper_ids:list[str]=Field(min_length=1,max_length=3)
+    paper_ids:list[str]=Field(default_factory=list,max_length=3)
     reading_paper_ids:list[str]=Field(default_factory=list,max_length=3)
     attachment_ids:list[UUID]=Field(default_factory=list,max_length=3)
     requirements:str=Field(default='',max_length=3000)
     language:Literal['zh','en']='zh'
     target_confirmed:Literal[True]
-    paper_author_confirmed:Literal[True]
+    paper_author_confirmed:bool=False
     @field_validator('paper_ids')
     @classmethod
     def distinct(cls,ids):
