@@ -4,8 +4,8 @@ from .workflow_models import TurnRequest, ConfirmRequest, TurnView, WorkflowReco
 from .workflow_runtime import Workflow
 
 
-def install(router,path,owner_dependency,execute,*,runner=None,verify=None,tasks=None,cached_plan=None,preference_reader=None,library=None):
-    runtime=Workflow(path,execute,runner=runner,verify=verify,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,library=library)
+def install(router,path,owner_dependency,execute,*,runner=None,verify=None,tasks=None,cached_plan=None,preference_reader=None,feedback_reader=None,library=None):
+    runtime=Workflow(path,execute,runner=runner,verify=verify,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,feedback_reader=feedback_reader,library=library)
 
     @router.post('/workflow/turns',response_model=TurnView)
     async def turn(payload:TurnRequest,owner:str=Depends(owner_dependency)):
