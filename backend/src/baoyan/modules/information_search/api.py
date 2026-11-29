@@ -17,17 +17,16 @@ from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
 from .official import URL_PATTERN
 
-DEFAULT_PLATFORMS = ('official', 'wechat', 'qq', 'xiaohongshu')
+DEFAULT_PLATFORMS = ('official', 'wechat', 'xiaohongshu')
 PLATFORMS = (*DEFAULT_PLATFORMS, 'zhihu')
-PUBLIC_PLATFORMS = tuple(platform for platform in PLATFORMS if platform != 'qq')
 PLATFORM_TERMS = {
     'official': r'学校官网|学院官网|院校官网|学院网站|学校网站|招生官网|官网',
     'wechat': r'微信公众号|公众号|微信',
-    'qq': r'QQ\s*群|QQ',
     'xiaohongshu': r'小红书|XHS',
     'zhihu': r'知乎',
 }
-ALL_PLATFORM_TERMS = '|'.join(PLATFORM_TERMS.values())
+QQ_GROUP_TERMS = r'(?<![a-zA-Z0-9.])QQ(?:\s*群)?(?![a-zA-Z0-9.])'
+ALL_PLATFORM_TERMS = '|'.join((*PLATFORM_TERMS.values(), QQ_GROUP_TERMS))
 MAX_TARGETS = 3
 MAX_SOURCES = 6
 YEAR = re.compile(r'(?<![0-9])20[0-9]{2}(?![0-9])')
@@ -39,7 +38,7 @@ EVIDENCE_TOPICS = {
     '面经': ('面经', '面试', '笔试', '复试'),
     '申请背景': ('申请背景', 'bg', '绩点', '排名', '背景'),
 }
-Platform = Literal['official', 'wechat', 'qq', 'xiaohongshu', 'zhihu']
+Platform = Literal['official', 'wechat', 'xiaohongshu', 'zhihu']
 UnavailableReason = Literal[
     'not_configured', 'quota_unavailable', 'login_required', 'verification_required', 'rate_limited',
 ]
@@ -63,6 +62,10 @@ class InformationQuery(BaseModel):
         return sources
 
 
+class TopicRecoveryQuery(InformationQuery):
+    recovery_task_id: str = Field(pattern=r'^[0-9a-f]{32}$')
+
+
 class Mentor(BaseModel):
     name: str
     school: str
@@ -77,12 +80,24 @@ class WechatInvitation(BaseModel):
     subscribed: bool = False
 
 
+class Invitation(BaseModel):
+    kind: Literal['notice']
+    label: str
+    school: str = ''
+    department: str = ''
+    id: str = ''
+    subscribed: bool = False
+    source_url: str = ''
+
+
 class Source(BaseModel):
+    invitation: Invitation | None = None
     wechat_invitation: WechatInvitation | None = None
     platform: Platform
     title: str
     url: str
     excerpt: str = ''
+    read_text: str = ''
     read_status: Literal['readable', 'verification_required', 'unavailable', 'excerpt_only']
     publisher: str = ''
     bucket: Literal['university', 'selected', 'unverified'] | None = None
@@ -107,6 +122,7 @@ class SearchBlock(BaseModel):
     points: list[EvidencePoint]
     unavailable_reasons: dict[Platform, UnavailableReason] = Field(default_factory=dict)
     unattributed_sources: list[Source] = Field(default_factory=list)
+    xhs_recovery_task_id: str | None = None
 
 
 class SearchResponse(BaseModel):
@@ -129,7 +145,27 @@ def scoped_query(mentor: Mentor, question: str) -> str:
     return ' '.join((identity, *years, *(cues or ['招生', '评价'])))[:96]
 
 
+def explicit_source_restriction(question):
+    return re.search(
+        r'(?:只|仅)(?:查|搜|看)?\s*(?:在|从)?\s*((?:' + ALL_PLATFORM_TERMS + r')(?:\s*[、和与及]\s*(?:' + ALL_PLATFORM_TERMS + r'))*)',
+        question, re.I,
+    )
+
+
+def retired_qq_only(question, explicit=None):
+    restriction = explicit if explicit is not None else explicit_source_restriction(question)
+    if restriction:
+        return bool(re.fullmatch(QQ_GROUP_TERMS, restriction.group(1), re.I))
+    return bool(re.match(
+        r'(?:请|帮我|请帮我)?\s*(?:查|搜|找|查一下|搜一下)?\s*(?:在|从)\s*' + QQ_GROUP_TERMS,
+        question, re.I,
+    ))
+
+
 def source_plan(question: str, *, selected_sources=None, authoritative=False, defaults=DEFAULT_PLATFORMS):
+    explicit = explicit_source_restriction(question)
+    if retired_qq_only(question, explicit):
+        return ()
     if authoritative and selected_sources is not None:
         return tuple(platform for platform in PLATFORMS if platform in selected_sources)
     if bare_official_url(question):
@@ -138,10 +174,6 @@ def source_plan(question: str, *, selected_sources=None, authoritative=False, de
         question = URL_PATTERN.sub(' ', question)
         if not re.search(ALL_PLATFORM_TERMS, question, re.I):
             return ('official',)
-    explicit = re.search(
-        r'(?:只|仅)(?:查|搜|看)?\s*(?:在|从)?\s*((?:' + ALL_PLATFORM_TERMS + r')(?:\s*[、和与及]\s*(?:' + ALL_PLATFORM_TERMS + r'))*)',
-        question, re.I,
-    )
     if explicit:
         question = explicit.group(1)
     selected = []
@@ -165,8 +197,7 @@ def has_official_link(question: str) -> bool:
 
 
 def question_without_platform_terms(question: str) -> str:
-    for aliases in PLATFORM_TERMS.values():
-        question = re.sub(aliases, ' ', question, flags=re.I)
+    question = re.sub(ALL_PLATFORM_TERMS, ' ', question, flags=re.I)
     question = re.sub(r'^\s*(?:只查|只搜|只看|仅查|仅搜|仅看|优先查|查一下|搜一下|查|搜|在|从)+(?:[ 的里:：]*)', '', question)
     return ' '.join(question.split())
 
@@ -217,13 +248,11 @@ def source_url(platform: Platform, url: str) -> bool:
         parsed = urlsplit(url)
     except ValueError:
         return False
-    if platform == 'qq':
-        return not parsed.scheme and not parsed.netloc and parsed.path == '/research/messages'
     if platform == 'official':
         return official_url(url, DEFAULT_DOMAINS) is not None
     allowed = {
         'wechat': {'mp.weixin.qq.com'},
-        'xiaohongshu': {'www.xiaohongshu.com', 'xiaohongshu.com', 'xhslink.com'},
+        'xiaohongshu': {'www.xiaohongshu.com', 'xiaohongshu.com', 'xhslink.com', 'xhslink.cn'},
         'zhihu': {'www.zhihu.com', 'zhuanlan.zhihu.com'},
     }
     return parsed.scheme == 'https' and parsed.netloc in allowed[platform]
@@ -234,7 +263,7 @@ async def wechat_sources(query: str) -> list[dict]:
     records = []
     from .wechat_invites import CAMPUS_UNITS
     for hit in results.items:
-        row = {'platform': 'wechat', **hit.model_dump()}
+        row = {'platform': 'wechat', **hit.model_dump(), 'read_text': hit._read_text}
         if hit.read_status == 'readable' and hit.bucket == 'selected' and (hit.follow_account or '').startswith('biz:') and hit.publisher:
             row['wechat_invitation'] = dict(destination='messages', account=hit.follow_account, label=hit.publisher)
         elif hit.read_status == 'readable' and hit.bucket == 'university' and hit.follow_account in CAMPUS_UNITS:
@@ -267,9 +296,9 @@ def unavailable_reason(code: str) -> UnavailableReason | None:
         'ZHIHU_NOT_CONFIGURED': 'not_configured',
         'ZHIHU_FREE_QUOTA_UNAVAILABLE': 'quota_unavailable',
         'LOGIN_REQUIRED': 'login_required',
-        'ZHIHU_API_20001': 'login_required',
-        'ZHIHU_HTTP_401': 'login_required',
-        'ZHIHU_HTTP_403': 'login_required',
+        'ZHIHU_API_20001': 'not_configured',
+        'ZHIHU_HTTP_401': 'not_configured',
+        'ZHIHU_HTTP_403': 'not_configured',
         'VERIFICATION_REQUIRED': 'verification_required',
         'UPSTREAM_RATE_LIMITED': 'rate_limited',
         'ZHIHU_HTTP_429': 'rate_limited',
@@ -281,37 +310,32 @@ async def run_source(call):
     from .xhs_queue import BUSY_CODES
 
     try:
-        return await asyncio.wait_for(call(), timeout=48), None, None
+        return await asyncio.wait_for(call(), timeout=48), None, None, None
     except XhsSearchUnavailable as error:
-        return error.records, 'busy' if error.code in BUSY_CODES else 'blocked', unavailable_reason(error.code)
+        return error.records, 'busy' if error.code in BUSY_CODES else 'blocked', unavailable_reason(error.code), error.recovery_task_id
     except ZhihuSearchError as error:
-        return [], 'blocked', unavailable_reason(str(error))
+        return [], 'blocked', unavailable_reason(str(error)), None
     except WebError as error:
-        return [], 'blocked', unavailable_reason(error.code)
+        return [], 'blocked', unavailable_reason(error.code), None
     except (TimeoutError, ValueError, OSError, sqlite3.Error):
-        return [], 'blocked', None
+        return [], 'blocked', None, None
 
 
-async def build_block(owner, message_path, xhs_search, query: str, mentor: Mentor | None,
+async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
                       platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False,
                       include_source=None, result_limit=MAX_SOURCES, school_targets=None) -> SearchBlock:
-    from .qq import search_qq
-
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
     platforms = source_plan(query) if platforms is None else platforms
     direct_url = mentor is None and has_official_link(query)
     official_term = query if direct_url else search_term
     if not search_term:
         return SearchBlock(mentor=mentor, status='no_evidence', sources=[], blocked_sources=[], points=[])
-    mentor_fields = (mentor.name, mentor.school, mentor.department) if mentor else None
     from .official import search_official
 
     calls = {
         'official': lambda: (search_official(owner, query, notices_only=True) if official_notices_only
                              else official_sources(owner, official_term)),
         'wechat': lambda: wechat_sources(search_term),
-        'qq': lambda: asyncio.to_thread(search_qq, message_path, owner, search_term if mentor is None else query,
-                                        identity=mentor_fields),
         'xiaohongshu': lambda: xhs_search(owner, search_term),
         'zhihu': lambda: zhihu_sources(zhihu_searcher, search_term),
     }
@@ -331,7 +355,10 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
     schools = explicit_schools(search_term) if mentor is None else ()
     if school_targets is not None:
         schools = school_targets
-    for platform, (records, unavailable, reason) in zip(platforms, sources_status, strict=True):
+    recovery_task_id = None
+    for platform, (records, unavailable, reason, task_id) in zip(platforms, sources_status, strict=True):
+        if platform == 'xiaohongshu':
+            recovery_task_id = task_id
         evidence = []
         candidates = []
         if unavailable == 'busy':
@@ -380,14 +407,16 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
                 continue
             if readable and requested_years and requested_years.isdisjoint(YEAR.findall(f'{title}\n{excerpt}')):
                 continue
-            key = urlsplit(url)._replace(fragment='').geturl() if platform != 'qq' else url
+            key = urlsplit(url)._replace(fragment='').geturl()
             if key in seen:
                 continue
             seen.add(key)
-            source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable else '',
+            source = Source(platform=platform, title=title, url=url, excerpt=excerpt if readable or platform == 'wechat' else '',
+                            read_text=(record.get('read_text') or record.get('match_text') or '')[:12_000] if readable and platform in ('official','wechat','xiaohongshu') else '',
                             read_status=record['read_status'], publisher=record.get('publisher') or '',
                             bucket=record.get('bucket'), evidence_url=record.get('evidence_url'),
-                            retrieval_method=record.get('retrieval_method'), wechat_invitation=record.get('wechat_invitation') if readable else None)
+                            retrieval_method=record.get('retrieval_method'), invitation=record.get('invitation') if readable else None,
+                            wechat_invitation=record.get('wechat_invitation') if readable else None)
             (evidence if readable else candidates).append(source)
         evidence_by_platform.append(evidence)
         candidates_by_platform.append(candidates)
@@ -406,11 +435,12 @@ async def build_block(owner, message_path, xhs_search, query: str, mentor: Mento
                 points.append(EvidencePoint(topic=topic, excerpt=source.excerpt, source_url=source.url))
                 break
     return SearchBlock(mentor=mentor, status=status, sources=sources, blocked_sources=blocked, busy_sources=busy,
-                       points=points, unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed)
+                       points=points, unavailable_reasons=unavailable_reasons, unattributed_sources=unattributed,
+                       xhs_recovery_task_id=recovery_task_id)
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
-                  follow_path=None, source_stores=None):
+                  follow_path=None, source_stores=None, recoverable_xhs_search=None):
     from pathlib import Path
     from .follow_api import create_router as create_follow_router
     from .follows import Store
@@ -419,6 +449,9 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
     router.include_router(create_follow_router(follow_store, discoveries, owner_dependency))
 
+    from .invites import Invitations as OfficialInvitations
+    official_invitations = OfficialInvitations(follow_store, source_stores[1] if source_stores else None)
+    router.include_router(official_invitations.router(owner_dependency))
     from .wechat_invites import Invitations
     invitations = Invitations(follow_store, source_stores[1] if source_stores else None)
     router.include_router(invitations.router(owner_dependency))
@@ -434,6 +467,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         zhihu_searcher = ZhihuSearch.from_environment(quota_lock=follow_store.path.with_name('zhihu-quota.sqlite3'))
     except ValueError:
         zhihu_searcher = None
+
+    @router.get('/platform-capabilities', response_model=dict[str, bool])
+    def platform_capabilities(_owner: str = Depends(owner_dependency)):
+        return {'zhihu_search_configured': zhihu_searcher is not None,
+                'xhs_collection_enabled': collection_enabled}
 
     def discovery_filter(owner):
         from .experience import library_context, unsaved_filter
@@ -488,9 +526,10 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
         include = await asyncio.to_thread(discovery_filter, owner) if payload.exclude_saved else None
         blocks = await asyncio.gather(*(build_block(
-            owner, message_path, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
+            owner, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
             official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
+        official_invitations.prepare(owner, [s for block in blocks for s in block.sources])
         invitations.prepare(owner, [s for block in blocks for s in block.sources])
         return SearchResponse(blocks=blocks)
 
@@ -503,7 +542,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     def topic_plan(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         question = normalize(payload.query)
         platforms = source_plan(question, selected_sources=payload.sources,
-                                authoritative=True, defaults=PUBLIC_PLATFORMS)
+                                authoritative=True, defaults=PLATFORMS)
         if not platforms:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
         scoped = payload.discovery_id is not None or payload.candidate_indices is not None
@@ -511,6 +550,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         explicit = bool(payload.sources or re.search(ALL_PLATFORM_TERMS, question, re.I) or has_official_link(question))
         plan = topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit,
                           include_source=discovery_filter(owner) if payload.exclude_saved else None)
+        official_invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
         invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
         return plan
 
@@ -518,7 +558,11 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
     async def run_topic_source(payload, owner):
         started = time.monotonic()
-        result = await execute_search(payload, owner, xhs_search, authoritative=True)
+        handler = recoverable_xhs_search if collection_enabled and payload.sources == ['xiaohongshu'] else None
+        result = await execute_search(payload, owner, handler or xhs_search, authoritative=True)
+        recoveries = [block.xhs_recovery_task_id for block in result.blocks if block.xhs_recovery_task_id]
+        if recoveries:
+            await asyncio.to_thread(topic.store_recoveries, topic_path, owner, payload, recoveries)
         if not payload.exclude_saved and payload.discovery_id is None and payload.candidate_indices is None:
             await asyncio.to_thread(topic.record, topic_path, owner, normalize(payload.query), payload.sources[0],
                                     result, time.monotonic()-started)
@@ -528,8 +572,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     async def topic_source(payload: InformationQuery, owner: str = Depends(owner_dependency)):
         if not payload.sources or len(payload.sources) != 1:
             raise HTTPException(422, detail={'code': 'INFORMATION_SEARCH_SOURCE_CONFLICT'})
-        # Private inbox queries must recheck current group membership on each access.
-        if payload.sources == ['qq'] or payload.discovery_id is not None:
+        if payload.discovery_id is not None:
             return await run_topic_source(payload, owner)
         key = asyncio.get_running_loop(), owner, payload.model_dump_json()
         task = in_flight.get(key)
@@ -547,7 +590,39 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
 
     router.include_router(create_experience_router(
         Path(message_path).with_name('experience-discovery.sqlite3'), owner_dependency,
-        message_path, source_stores[2] if source_stores else None, xhs_search, zhihu_searcher,
+        source_stores[2] if source_stores else None, xhs_search, zhihu_searcher,
     ))
+
+    @router.post('/topic-recover', response_model=SearchResponse)
+    async def topic_recover(payload: TopicRecoveryQuery, owner: str = Depends(owner_dependency)):
+        from .xhs_queue import evidence_records
+
+        query = InformationQuery.model_validate(payload.model_dump(exclude={'recovery_task_id'}))
+        if query.sources != ['xiaohongshu'] or not source_stores or not await asyncio.to_thread(
+            topic.recovery_matches, topic_path, owner, query, payload.recovery_task_id,
+        ):
+            raise HTTPException(404, detail={'code': 'INFORMATION_SEARCH_RECOVERY_NOT_FOUND'})
+        task = await asyncio.to_thread(source_stores[0].get, payload.recovery_task_id, owner)
+        if task is None:
+            raise HTTPException(404, detail={'code': 'INFORMATION_SEARCH_RECOVERY_NOT_FOUND'})
+        if task.status not in ('succeeded', 'partial') or task.error:
+            raise HTTPException(409, detail={'code': 'INFORMATION_SEARCH_RECOVERY_NOT_READY'})
+
+        async def recovered_xhs(identity, term):
+            return evidence_records(task) if identity == owner and task.request.keywords == [term] else []
+
+        return await execute_search(query, owner, recovered_xhs, authoritative=True)
+
+    from .experience_sessions import install as install_experience_sessions
+    def experience_preferences(owner):
+        from .experience import database, preferences_for
+        with database(Path(message_path).with_name('experience-discovery.sqlite3')) as db:
+            return preferences_for(db, owner).model_dump()
+    async def experience_execute(payload, owner, *, authoritative=False, xhs_handler=None):
+        return await execute_search(payload, owner, xhs_handler or recoverable_xhs_search or xhs_search, authoritative=authoritative)
+    def personal_feedback(owner):
+        from .wechat_preferences import PersonalStore, read_profile
+        return read_profile(PersonalStore(follow_store.path),owner)
+    install_experience_sessions(router, Path(message_path).with_name('experience-rounds.sqlite3'), owner_dependency, experience_execute, topic_plan, experience_preferences, source_stores[0] if source_stores else None, source_stores[2] if source_stores else None, feedback_reader=personal_feedback)
 
     return router

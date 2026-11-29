@@ -38,12 +38,12 @@ export default function NoticeSearch({ initial, onSave, saving, canSave }: {
         <Search size={16} aria-hidden="true" />搜索公告
       </button>
     </form>
-    {search.isPending && <p role="status">正在查找并读取官网公告…</p>}
+    {search.isPending && <p role="status">正在搜索…</p>}
     {search.isError && <p role="alert">{errorMessage(search.error)}</p>}
     {search.data && <div aria-label="本次搜索结果">
       <h3>“{search.variables}”的搜索结果</h3>
       {unavailable && <p role="status">官网来源暂不可用，请稍后再试。</p>}
-      {!unavailable && !sources.length && <p role="status">没有找到匹配的官方公告，可换一个学校、学院或关键词。</p>}
+      {!unavailable && !sources.length && <p role="status">未找到公告。试试其他关键词。</p>}
       <ul className="notice-record-list">{sources.map(source => <NoticeResult key={source.url} source={source} canSave={canSave} saving={saving} onSave={onSave} />)}</ul>
     </div>}
   </section>;
@@ -60,6 +60,6 @@ export function NoticeResult({ source, canSave, saving, onSave }: {
         <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
         <p>{source.excerpt}</p>
         {canSave && admissions && <button type="button" className="text-link" disabled={saving} onClick={() => onSave(source)}>提取并保存通知</button>}
-        {!admissions && <small>可查看官网原文；通知库仅支持提取招生类公告。</small>}
+        {!admissions && <small>仅招生公告可加入通知库。</small>}
       </li>;
 }

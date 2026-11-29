@@ -1,0 +1,458 @@
+"""Verify the built reader ZIP against local synthetic pages and the library API."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import quote, urlsplit
+import json
+import datetime
+import ssl
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.x509.oid import NameOID
+
+from playwright.sync_api import sync_playwright
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from baoyan.modules.xiaohongshu.library.api import create_router
+from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data
+from baoyan.modules.xiaohongshu.library.store import LibraryStore
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT.parents[1] / "frontend/dist"
+PACKAGE = DIST / "assets/local-article-reader.zip"
+SITE = "https://yanluai.cn"
+URL = "https://www.zhihu.com/question/12/answer/34"
+BARE = "https://zhihu.com/question/12/answer/34"
+ITEM = "feefc5c7-2e95-4694-b19d-b6d18704d7c3"
+NOTE = "https://www.xiaohongshu.com/explore/abcdef0123456789abcdef01"
+WECHAT = "https://mp.weixin.qq.com/s/AbC-01"
+WECHAT_SECOND = "https://mp.weixin.qq.com/s/AbC-02"
+COLUMN = "https://zhuanlan.zhihu.com/p/62"
+SIGNIN = "https://www.zhihu.com/signin"
+
+
+def run():
+    with TemporaryDirectory() as profile, sync_playwright() as pw:
+        state = dict(
+            user="first", active=True, url=URL, login=False, source_opens=0, variant="", item_id=ITEM,
+            body_writes=0,
+        )
+        library = LibraryStore(Path(profile) / "reader.sqlite3")
+        library.init()
+        backend = FastAPI()
+        backend.include_router(create_router(library, None, None, lambda: "first"))
+        api = TestClient(backend)
+
+        def mock(route):
+            url = route.request.url
+            path = urlsplit(url).path
+            if path.startswith("/assets/"):
+                return route.fulfill(path=DIST / "assets" / Path(path).name)
+            if path == "/research/library":
+                return route.fulfill(path=DIST / "index.html")
+            if url.startswith(SITE + "/web-api/"):
+                item_path = "/web-api/information-library/items/" + state["item_id"]
+                if state["item_id"] != ITEM and path in (item_path, item_path + "/body"):
+                    if route.request.method == "PATCH":
+                        state["body_writes"] += 1
+                    response = api.request(route.request.method, path, json=route.request.post_data_json)
+                    return route.fulfill(status=response.status_code, content_type="application/json", body=response.text)
+                if path == "/web-api/auth/me":
+                    value = {"id": state["user"], "email": "synthetic@example.com",
+                             "display_name": "合成验收", "is_active": True, "is_verified": True}
+                elif path == item_path:
+                    value = {
+                        "id": state["item_id"],
+                        "active": state["active"],
+                        "kind": {URL: "zhihu", BARE: "zhihu", COLUMN: "zhihu", NOTE: "xhs", WECHAT: "wechat", WECHAT_SECOND: "wechat"}[
+                            state["url"]
+                        ],
+                        "url": state["url"],
+                    }
+                elif path == "/web-api/information-library/items":
+                    if state["item_id"] != ITEM:
+                        response = api.get(path + "?" + urlsplit(url).query)
+                        return route.fulfill(status=response.status_code, content_type="application/json", body=response.text)
+                    value = {"items": [], "total": 0, "tags": []}
+                elif path.endswith(("/folders", "/summaries", "/xhs/tasks")):
+                    value = []
+                else:
+                    value = {}
+                return route.fulfill(
+                    content_type="application/json", body=json.dumps(value)
+                )
+            if url.startswith(SITE):
+                return route.fulfill(
+                    content_type="text/html",
+                    body="<html><title>workbench</title></html>",
+                )
+            route.abort()
+
+        def article(url):
+            if url.endswith("/favicon.ico"):
+                return b""
+            state["source_opens"] += 1
+            if state["login"]:
+                html = '<div class="SignFlowModal">请登录</div>'
+            elif url in (URL, BARE):
+                html = '<head><link rel="canonical" href="/question/12"></head>' + "".join(
+                    f'<div class="AnswerItem" data-zop=\'{{"itemId":"{i}"}}\'><div class="RichContent-inner"><span class="RichText">{t}</span></div></div>'
+                    for i, t in [("35", "other answer"), ("34", "target answer")]
+                )
+            elif url in (WECHAT, WECHAT_SECOND):
+                if state["variant"].startswith("unicode"):
+                    text = ("中" * 39999 if state["variant"] == "unicode-limit" else "中" * 39998 + "𠀀")
+                    text += "😀" if state["variant"] == "unicode-limit" else "😀超出"
+                    html = f'<div id="js_content">{text}</div>'
+                else:
+                    html = '<div id="js_content">微信正文<span style="display:none">隐藏文字</span></div><div>其他文章</div>'
+            elif url == COLUMN:
+                html = '<article><div class="Post-RichText">column text</div></article>'
+            elif url == NOTE:
+                html = '<div id="noteContainer"><div id="detail-desc">笔记正文</div></div><aside>推荐笔记</aside>'
+                if state["variant"] == "different-note":
+                    html = (
+                        '<link rel="canonical" href="https://www.xiaohongshu.com/explore/111111111111111111111111">'
+                        + html
+                    )
+            else:
+                html = "<main>no article</main>"
+            if state["variant"] == "conflicting-answer":
+                html = html.replace(
+                    'data-zop=\'{"itemId":"34"}\'>',
+                    'data-zop=\'{"itemId":"34"}\' data-answer-id="35">'
+                    '<meta itemprop="url" content="/question/12/answer/35">',
+                )
+            elif state["variant"] == "different-column":
+                html = '<head><link rel="canonical" href="/p/63"></head>' + html
+            elif state["variant"] == "collapsed":
+                html = html.replace(
+                    'class="AnswerItem"', 'class="AnswerItem is-collapsed"'
+                )
+            return html.encode()
+
+        slow_resource = threading.Event()
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                url = "https://" + self.headers["Host"] + self.path
+                if self.path == '/slow-image.gif':
+                    slow_resource.wait(20)
+                    self.send_response(204)
+                    self.end_headers()
+                    return
+                if url == BARE and state["variant"] == "bare-redirect":
+                    self.send_response(302)
+                    self.send_header("Location", URL)
+                    self.end_headers()
+                    return
+                if url == COLUMN and state["login"]:
+                    self.send_response(302)
+                    self.send_header("Location", SIGNIN)
+                    self.end_headers()
+                    return
+                body = article(url)
+                if state['variant'] == 'interactive':
+                    body += b'<img src="/slow-image.gif">'
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "local-reader-test")])
+        now = datetime.datetime.now(datetime.timezone.utc)
+        cert = (
+            x509.CertificateBuilder()
+            .subject_name(name)
+            .issuer_name(name)
+            .public_key(key.public_key())
+            .serial_number(1)
+            .not_valid_before(now - datetime.timedelta(minutes=1))
+            .not_valid_after(now + datetime.timedelta(days=1))
+            .sign(key, hashes.SHA256())
+        )
+        pem = Path(profile) / "test.pem"
+        pem.write_bytes(
+            cert.public_bytes(serialization.Encoding.PEM)
+            + key.private_bytes(
+                serialization.Encoding.PEM,
+                serialization.PrivateFormat.PKCS8,
+                serialization.NoEncryption(),
+            )
+        )
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.load_cert_chain(pem)
+        server.socket = tls.wrap_socket(server.socket, server_side=True)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        rules = ", ".join(
+            "MAP " + host + " 127.0.0.1:" + str(server.server_port)
+            for host in ["www.zhihu.com", "zhihu.com", "zhuanlan.zhihu.com", "www.xiaohongshu.com", "mp.weixin.qq.com"]
+        )
+        ctx = pw.chromium.launch_persistent_context(
+            Path(profile) / "browser",
+            channel="chromium",
+            headless=True,
+            ignore_default_args=["--disable-extensions"],
+            args=[
+                "--enable-unsafe-extension-debugging",
+                "--no-proxy-server",
+                "--ignore-certificate-errors",
+                "--host-resolver-rules="
+                + rules
+                + ", MAP * ~NOTFOUND, EXCLUDE localhost",
+            ],
+        )
+        ctx.route(SITE + "/**", mock)
+        page = ctx.pages[0]
+        page.goto(SITE)
+        page.evaluate("""() => {
+            document.documentElement.dataset.yanluReaderUser='first';
+            window.run = (action,url,itemId,userId) => {
+              const c=new MessageChannel(), requestId=crypto.randomUUID();
+              window.messages=[];
+              c.port1.onmessage=e=>window.messages.push(e.data);
+              window.postMessage({channel:'yanlu-local-reader-v2',action,url,itemId,userId,requestId},location.origin,[c.port2]);
+            };
+        }""")
+
+        def start(action="read", user=None):
+            page.evaluate(
+                "args => window.run(...args)",
+                [action, state["url"], state["item_id"], user or state["user"]],
+            )
+
+        def result(status):
+            try:
+                page.wait_for_function(
+                    "s=>window.messages.some(x=>x.status===s)",
+                    arg=status,
+                    timeout=12000,
+                )
+            except Exception as exc:
+                detail = []
+                for p in ctx.pages[1:]:
+                    source = (
+                        (ROOT / "reader.js")
+                        .read_text(encoding="utf-8")
+                        .replace("export function", "function")
+                    )
+                    detail.append(
+                        (
+                            p.url,
+                            p.evaluate(
+                                "() => {"
+                                + source
+                                + ";return inspectPage(identify(location.href),location.href,location.href,true).status}"
+                            ),
+                        )
+                    )
+                raise AssertionError(
+                    (status, state, detail, page.evaluate("window.messages"))
+                ) from exc
+            return page.evaluate("s=>window.messages.find(x=>x.status===s)", status)
+
+        # Load after navigation, as happens when the user installs from an already open workbench.
+        cdp = ctx.browser.new_browser_cdp_session()
+        extension_dir = Path(profile) / "packaged-reader"
+        extension_dir.mkdir()
+        with ZipFile(PACKAGE) as archive:
+            archive.extractall(extension_dir)
+        extension = cdp.send("Extensions.loadUnpacked", {"path": str(extension_dir)})
+        tabs = cdp.send(
+            "Target.getTargets",
+            {"filter": [{"type": "tab", "exclude": False}, {"exclude": True}]},
+        )["targetInfos"]
+        target_id = next(tab["targetId"] for tab in tabs if tab["url"].startswith(SITE))
+        action = {"id": extension["id"], "targetId": target_id}
+        worker = (
+            ctx.service_workers[0]
+            if ctx.service_workers
+            else ctx.wait_for_event("serviceworker", timeout=8000)
+        )
+        worker.evaluate("() => chrome.runtime.getManifest()")
+        cdp.send("Extensions.triggerAction", action)
+        page.wait_for_timeout(400)
+        start("ping")
+        result("ready")
+        for url, expected in [
+            (URL, "target answer"),
+            (WECHAT, "微信正文"),
+            (NOTE, "笔记正文"),
+        ]:
+            state["url"] = url
+            start()
+            data = result("ok")
+            assert (
+                data["text"] == expected
+                and data["requestedUrl"] == url
+                and not data["truncated"]
+            )
+        print("Production ZIP bound and read the verified article on each of three synthetic sites.")
+        for variant in ("", "bare-redirect"):
+            state.update(url=BARE, variant=variant, login=False)
+            start()
+            data=result("ok")
+            assert data["text"]=="target answer" and data["requestedUrl"]==BARE
+        print("Apex Zhihu reads directly and follows its same-article www redirect.")
+        state.update(url=URL,variant="")
+        state.update(url=URL, login=True, variant='interactive')
+        start()
+        assert 'text' not in result('verification_required')
+        slow_resource.set()
+        state.update(login=False, variant='')
+        print('Interactive login gate detected without publishing a transient article.')
+        for url, variant in [
+            (NOTE, "different-note"), (URL, "collapsed"), (URL, "conflicting-answer"),
+            (COLUMN, "different-column"),
+        ]:
+            state.update(url=url, variant=variant)
+            start()
+            assert "text" not in result("unavailable")
+        for variant, expected, truncated in [
+            ("unicode-limit", "中" * 39999 + "😀", False),
+            ("unicode-over", "中" * 39998 + "𠀀😀", True),
+        ]:
+            # Each exact saved article needs an independent body row.
+            source_url = WECHAT_SECOND if truncated else WECHAT
+            label = "筛选补读实验 " + variant
+            entry = library.capture("first", link_data(LinkInput(url=source_url, title=label)))
+            item_id = str(entry.id)
+            state.update(url=source_url, variant=variant, item_id=item_id)
+            workbench = ctx.new_page()
+            with workbench.expect_response(
+                lambda r: r.url.endswith(f"/items/{item_id}/body") and r.request.method == "PATCH"
+            ) as capture:
+                workbench.goto(SITE + "/research/library?scope=library&kind=wechat&q=" +
+                               quote(label.split()[0]) + "&item=" + item_id)
+            saved = capture.value
+            assert saved.status == 200, saved.text()
+            assert saved.json()["snapshot"]["text"] == expected
+            assert saved.json()["snapshot"]["text_truncated"] is truncated
+            assert library.get("first", entry.id).snapshot.text == expected
+            workbench.reload()
+            assert workbench.get_by_label("来源", exact=True).input_value() == "wechat"
+            workbench.get_by_role("link", name=label, exact=True).wait_for(timeout=12000)
+            assert workbench.locator(".information-source").text_content() == expected
+            workbench.close()
+            print(f"{variant}: extension -> built workbench -> library PATCH -> SQLite reopened.")
+        with (
+            patch("baoyan.modules.xiaohongshu.library.public_article_body.download_public_article",
+                  return_value=(SIGNIN, "text/html", b"<p>login</p>")),
+            patch("baoyan.modules.information_search.browser.render_public_article", return_value=""),
+        ):
+            saved = api.post("/web-api/information-library/links", json={"url": COLUMN})
+        assert saved.status_code == 200
+        entry = library.get("first", saved.json()["id"])
+        assert not entry.snapshot.text and entry.snapshot.url == COLUMN
+        state.update(url=COLUMN, login=True, variant="", item_id=str(entry.id))
+        writes_before = state["body_writes"]
+        workbench = ctx.new_page()
+        workbench.goto(SITE + "/research/library?item=" + str(entry.id))
+        workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
+            timeout=12000,
+        )
+        workbench.reload()
+        workbench.get_by_text("原平台要求验证。原链接已保存，正文待补。", exact=True).wait_for(
+            timeout=12000,
+        )
+        assert workbench.get_by_role("link", name="打开原文").get_attribute("href") == COLUMN
+        assert library.get("first", entry.id) == entry
+        assert state["body_writes"] == writes_before
+        workbench.close()
+        state["item_id"] = ITEM
+        state["variant"] = ""
+        state.update(url=COLUMN, login=True)
+        start()
+        assert "text" not in result("verification_required")
+        assert worker.evaluate(
+            """async url => {
+                for (let i = 0; i < 40; i++) {
+                    if (!(await chrome.tabs.query({url})).length) return true;
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
+                return false;
+            }""",
+            SIGNIN,
+        )
+        assert page.evaluate("!window.messages.some(x => x.status === 'login_required')")
+        print("Restricted Zhihu left an unchanged bookmark after reopening and closed the verification tab.")
+        state.update(login=False, item_id=str(entry.id))
+        opens_before = state["source_opens"]
+        workbench = ctx.new_page()
+        workbench.add_init_script(
+            "sessionStorage.setItem('baoyan.draft-owner', 'first');"
+            "sessionStorage.setItem('baoyan.reader.first', JSON.stringify([" +
+            json.dumps(str(entry.id)) + "]))"
+        )
+        workbench.goto(SITE + "/research/library")
+        workbench.wait_for_function(
+            "sessionStorage.getItem('baoyan.reader.first') === '[]'",
+            timeout=12000,
+        )
+        assert state["source_opens"] == opens_before
+        assert state["body_writes"] == writes_before
+        assert library.get("first", entry.id) == entry
+        with workbench.expect_response(
+            lambda r: r.url.endswith(f"/items/{entry.id}/body") and r.request.method == "PATCH"
+        ) as capture:
+            workbench.goto(SITE + "/research/library?item=" + str(entry.id))
+        assert capture.value.status == 200, capture.value.text()
+        assert library.get("first", entry.id).snapshot.text == "column text"
+        workbench.close()
+        state["item_id"] = ITEM
+        state.update(url=NOTE, login=True)
+        start()
+        result("login_required")
+        target = next(p for p in ctx.pages if p.url == NOTE)
+        state["login"] = False
+        target.reload()
+        assert result("ok")["text"] == "笔记正文"
+        state["login"] = True
+        start()
+        result("login_required")
+        target = next(p for p in ctx.pages if p.url == NOTE)
+        state.update(active=False,login=False)
+        target.reload()
+        assert "text" not in result("cancelled")
+        state["active"] = True
+        state["login"] = True
+        start()
+        result("login_required")
+        state["user"] = "second"
+        page.evaluate("document.documentElement.dataset.yanluReaderUser='second'")
+        result("cancelled")
+        before = state["source_opens"]
+        start("ping")
+        result("unpaired")
+        cdp.send("Extensions.triggerAction", action)
+        page.wait_for_timeout(300)
+        start()
+        result("unpaired")
+        assert state["source_opens"] == before
+        page.evaluate("document.documentElement.dataset.yanluReaderUser='first'")
+        state.update(user="first", active=False)
+        start()
+        result("cancelled")
+        assert state["source_opens"] == before
+        ctx.close()
+        server.shutdown()
+        server.server_close()
+
+
+if __name__ == "__main__":
+    run()
+    print(
+        "Passed: pairing, exact saved article, three sites, restricted Zhihu, XHS resume, logout, revoked bookmark."
+    )

@@ -1,4 +1,4 @@
-import type { MaterialSummary } from './api';
+import type { Kind, MaterialSummary } from './api';
 
 export type ReviewFilter = 'all' | 'reviewed' | 'pending';
 
@@ -9,12 +9,15 @@ export function filterMaterials(records: MaterialSummary[], name: string, kind: 
     && (review === 'reviewed' ? record.reviewed : review === 'pending' ? !record.reviewed : true));
 }
 
-/** An invalid/stale explicit selection must not silently generate from another profile. */
-export function profileSelection(value: string | null, revisions: number[], latest: number | undefined) {
-  if (!value) return latest;
-  if (!/^[1-9]\d*$/.test(value)) return undefined;
-  const revision = Number(value);
-  return revisions.includes(revision) ? revision : undefined;
+// Checklist item titles from 申请进度 → the material kind to start with. First match wins.
+const itemKinds: [RegExp, Kind][] = [
+  [/推荐(?!免)/, 'recommender_brief'], [/简历|CV|résumé|resume/i, 'resume'], [/个人陈述|自述|陈述|statement|PS\b/i, 'statement'],
+  [/研究计划|科研计划|研究设想|研究方案|research\s*plan|proposal/i, 'research_plan'], [/自我介绍|自我简介|introduction/i, 'introduction'],
+  [/套磁|导师.*(邮件|联系)|联系导师|邮件|email/i, 'outreach'], [/答辩|演示|PPT|presentation/i, 'presentation'],
+];
+
+export function kindForItem(title: string | null | undefined): Kind | null {
+  return itemKinds.find(([pattern]) => pattern.test(title ?? ''))?.[1] ?? null;
 }
 
 /** Local objective signals only. Never changes text or grades factual quality. */

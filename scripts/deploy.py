@@ -30,6 +30,8 @@ import zipfile
 ROOT = Path('/srv/yanluai')
 STATE = Path('/var/lib/yanluai')
 BACKUPS = Path('/var/backups/yanluai')
+PERSONAL_ENV = Path('/etc/yanluai/xhs-personal.env')
+PERSONAL_SOCKET = '/run/yanluai-xhs-sessions/service.sock'
 UV_VERSION = '0.11.2'
 CODEX_VERSION = '0.166.0'
 ORIGIN = 'https://yanluai.cn'
@@ -196,6 +198,36 @@ def configure_profile_ai(source, env_file=Path('/etc/yanluai/workbench.env')):
     print(json.dumps({'profile_ai_configuration': 'installed', 'secrets_logged': False}))
 
 
+def configure_zhihu_search(source, env_file=Path('/etc/yanluai/workbench.env')):
+    """Install one operator-supplied Zhihu secret without changing other settings."""
+    root_only()
+    source, env_file = Path(source), Path(env_file)
+    if (source.is_symlink() or env_file.is_symlink() or not env_file.is_file()
+            or source.resolve() == env_file.resolve()):
+        raise ValueError('Private configuration path is invalid')
+    try:
+        values = json.loads(source.read_text())
+        if (not isinstance(values, dict) or set(values) != {'ZHIHU_ACCESS_SECRET'}
+                or not isinstance(values['ZHIHU_ACCESS_SECRET'], str)
+                or not re.fullmatch(r'[A-Za-z0-9_.-]{20,512}', values['ZHIHU_ACCESS_SECRET'])):
+            raise ValueError('Only a valid Zhihu search credential is accepted')
+        with lock('yanluai-deploy.lock'):
+            lines = [line for line in env_file.read_text().splitlines()
+                     if line.partition('=')[0].strip() != 'ZHIHU_ACCESS_SECRET']
+            text = '\n'.join(lines + [f"ZHIHU_ACCESS_SECRET={values['ZHIHU_ACCESS_SECRET']}"]) + '\n'
+            fd, filename = tempfile.mkstemp(prefix='.zhihu-search-', dir=env_file.parent)
+            try:
+                os.fchmod(fd, 0o600)
+                with os.fdopen(fd, 'w') as handle:
+                    handle.write(text)
+                Path(filename).replace(env_file)
+            finally:
+                Path(filename).unlink(missing_ok=True)
+    finally:
+        source.unlink(missing_ok=True)
+    print(json.dumps({'zhihu_search_configuration': 'installed', 'secrets_logged': False}))
+
+
 def bootstrap():
     root_only()
     for directory in [ROOT, ROOT / 'releases', ROOT / 'tools', ROOT / 'incoming', ROOT / 'python']:
@@ -323,6 +355,49 @@ def configure_xhs_credentials(state, config_dir):
                 handle.write(content)
         path.chmod(0o600)
     return token_file, env_file
+
+
+def probe_personal_collector():
+    # Service UID, pinned release Python, same owner-client path as the worker.
+    run(['timeout', '75', 'runuser', '-u', 'yanluai', '--', 'env',
+         f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}', ROOT / 'current/backend/.venv/bin/python',
+         '-m', 'baoyan.modules.xiaohongshu.sessions'])
+
+
+def verify_personal_routing():
+    if not PERSONAL_ENV.exists():
+        return
+    expected = f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}'.encode()
+    for unit in ('yanluai-web', 'yanluai-worker'):
+        pid = int(run(['systemctl', 'show', '--property=MainPID', '--value', unit]))
+        if pid <= 0 or expected not in (Path('/proc') / str(pid) / 'environ').read_bytes().split(b'\x00'):
+            raise RuntimeError(f'{unit} has not loaded personal session routing')
+    probe_personal_collector()
+
+
+def enable_personal_sessions():
+    root_only()
+    with lock('yanluai-deploy.lock'):
+        configured = PERSONAL_ENV.exists()
+        binary = STATE / 'xhs-mcp/bin/xiaohongshu-mcp-linux-amd64'
+        if not os.access(binary, os.X_OK) or not (STATE / 'xhs-mcp/cache').is_dir():
+            raise ValueError('Run prepare-xhs before enabling personal collectors')
+        run(['systemctl', 'start', 'yanluai-xhs-sessions'])
+        try:
+            probe_personal_collector()
+            if not configured:
+                with PERSONAL_ENV.open('x') as stream:
+                    stream.write(f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}\n')
+            run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            verify_personal_routing()
+            run(['systemctl', 'enable', 'yanluai-xhs-sessions'])
+        except Exception:
+            if not configured:
+                PERSONAL_ENV.unlink(missing_ok=True)
+                run(['systemctl', 'stop', 'yanluai-xhs-sessions'])
+                run(['systemctl', 'reset-failed', 'yanluai-web', 'yanluai-worker'])
+                run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            raise
 
 
 def prepare_official_browser():
@@ -526,6 +601,7 @@ def install(archive, revision):
         if release.exists():
             if current.is_symlink() and previous == release:
                 check_health(revision)
+                verify_personal_routing()
                 print(json.dumps({'revision': revision, 'status': 'already-active'}))
                 return
             raise ValueError('Release directory already exists; preserving it for inspection')
@@ -539,12 +615,19 @@ def install(archive, revision):
                 shutil.rmtree(stage)
         # Venv shebangs contain absolute paths: build only after the final rename.
         uv = ROOT / 'tools/uv'
-        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python')}
+        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python'), 'UV_LINK_MODE': 'copy'}
         venv = release / 'backend/.venv'
+        env['UV_PROJECT_ENVIRONMENT'] = str(venv)
+        env.pop('VIRTUAL_ENV', None)
         os.umask(0o022)
         run([uv, 'venv', '--python', '3.12', venv], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--require-hashes', '-r', release / 'artifacts/requirements.txt'], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--no-deps', release / manifest['wheel']], env=env)
+        # A cache entry can carry restrictive modes from a previous operator install. Keep each
+        # release independent and verify it as the actual service user before changing current.
+        run(['chmod', '-R', 'u=rwX,go=rX', venv])
+        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
+             'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
@@ -578,6 +661,7 @@ def install(archive, revision):
             run(['systemctl', 'enable', 'yanluai-web', 'yanluai-worker', 'yanluai-mentor', 'yanluai-backup.timer'])
             run(['systemctl', 'restart', 'yanluai-mentor', 'yanluai-web', 'yanluai-worker'])
             check_health(revision)
+            verify_personal_routing()
         except Exception:
             if previous is not None:
                 link.symlink_to(previous)
@@ -612,11 +696,14 @@ def main():
     pack.add_argument('--revision', required=True)
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
+    commands.add_parser('enable-xhs-sessions')
     commands.add_parser('prepare-xhs')
     commands.add_parser('prepare-official-browser')
     commands.add_parser('prepare-codex')
     profile_ai = commands.add_parser('configure-profile-ai')
     profile_ai.add_argument('--file', type=Path, required=True)
+    zhihu_search = commands.add_parser('configure-zhihu-search')
+    zhihu_search.add_argument('--file', type=Path, required=True)
     deploy = commands.add_parser('install')
     deploy.add_argument('--archive', type=Path, required=True)
     deploy.add_argument('--revision', required=True)
@@ -627,6 +714,8 @@ def main():
         bootstrap()
     elif args.command == 'backup':
         print(json.dumps({'backup': str(backup())}))
+    elif args.command == 'enable-xhs-sessions':
+        enable_personal_sessions()
     elif args.command == 'prepare-xhs':
         prepare_xhs()
     elif args.command == 'prepare-official-browser':
@@ -635,6 +724,8 @@ def main():
         prepare_codex()
     elif args.command == 'configure-profile-ai':
         configure_profile_ai(args.file)
+    elif args.command == 'configure-zhihu-search':
+        configure_zhihu_search(args.file)
     else:
         install(args.archive, args.revision)
 

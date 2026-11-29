@@ -2,11 +2,12 @@ name: Check and publish
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/mentor-library]
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
   push:
@@ -14,6 +15,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -59,7 +61,7 @@ jobs:
           DEBUG: pw:browser
         run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q backend/tests/test_information_search_browser.py
       - name: Verify backend
-        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q
+        run: uv run --project backend --extra api --extra model --extra message-sources --extra mentor-import --frozen pytest -q
       - name: Prepare private mentor runtime
         run: |
           mkdir -p var/mentor-runtime
@@ -70,6 +72,8 @@ jobs:
           var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
       - name: Verify mentor model response handling
         run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
+      - name: Verify local reader source identity
+        run: node --test extensions/local-reader/tests/reader.test.mjs
       - name: Verify and build frontend
         working-directory: frontend
         run: |
@@ -78,13 +82,60 @@ jobs:
           npm run typecheck
           npm run test:home
           npm run build
+      - name: Verify the bundled local reader with Chromium and library API
+        id: local_reader
+        shell: bash
+        run: |
+          mkdir -p var/local-reader-proof
+          git log -1 --format='%H %P' > var/local-reader-proof/checkout.txt
+          backend/.venv/bin/python extensions/local-reader/tests/test_browser.py 2>&1 | tee var/local-reader-proof/run.log
+      - name: Preserve local reader integration evidence
+        if: ${{ !cancelled() && (steps.local_reader.outcome == 'success' || steps.local_reader.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: local-reader-${{ github.sha }}
+          path: var/local-reader-proof
+          if-no-files-found: error
       - name: Verify ResearchForm in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/research_form_browser.py
+      - name: Verify experience rounds clarification and login recovery
+        run: |
+          node --test frontend/tests/search-clarifications.test.ts
+          backend/.venv/bin/python frontend/tests/search_workflow_browser.py
+          backend/.venv/bin/python frontend/tests/experience_search_browser.py
+          backend/.venv/bin/python frontend/tests/experience-login-browser.py
+      - name: Preserve experience browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: experience-${{ github.sha }}
+          path: |
+            var/experience-proof
+            var/workflow-proof
+          if-no-files-found: warn
       - name: Preserve ResearchForm browser evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: research-form-${{ github.sha }}
           path: var/research-form-proof
+          if-no-files-found: error
+      - name: Verify platform connections in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/platform_connections_browser.py
+      - name: Preserve platform connection screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: platform-connections-${{ github.sha }}
+          path: var/platform-connections
+          if-no-files-found: error
+      - name: Verify source invitation consent and destinations in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/source_invitation_browser.py
+      - name: Preserve both source invitation journeys
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-invitations-${{ github.sha }}
+          path: var/source-invite-proof
           if-no-files-found: error
       - name: Verify WeChat invitation consent and destination in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/wechat_invitation_browser.py
@@ -103,6 +154,24 @@ jobs:
         with:
           name: session-switch-${{ github.sha }}
           path: var/session-switch-proof
+          if-no-files-found: error
+      - name: Verify 个人资料, 入门问卷 and 我的资料 navigation in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/profile_browser.py
+      - name: Preserve 个人资料 browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-${{ github.sha }}
+          path: var/profile-proof
+          if-no-files-found: error
+      - name: Verify the 申请材料 resume editor, AI 修改 and AI 审阅 in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/materials_editor_browser.py
+      - name: Preserve 申请材料 editor browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: materials-editor-${{ github.sha }}
+          path: var/materials-editor-proof
           if-no-files-found: error
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
@@ -128,6 +197,10 @@ jobs:
           if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
+      - name: Verify mentor pagination and delayed actions in Chromium
+        run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
+      - name: Check Xiaohongshu personal login in Chromium
+        run: uv run --project backend --extra api --frozen python frontend/tests/xhs-personal-login-browser.py
       - name: Verify Zhihu follows in desktop and narrow Chromium
         id: zhihu_follow
         run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py
@@ -142,7 +215,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p var/video-interview-proof
-          backend/.venv/bin/python scripts/check_interview_model.py --archive frontend/dist/assets/speech/cn-0.22.tar.gz | tee var/video-interview-proof/model.log
+          curl --fail --silent --show-error --location --retry 2 https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip -o "$RUNNER_TEMP/vosk-cn-0.22.zip"
+          backend/.venv/bin/python scripts/check_interview_model.py --upstream-zip "$RUNNER_TEMP/vosk-cn-0.22.zip" --archive frontend/dist/assets/speech/cn-0.22.tar.gz | tee var/video-interview-proof/model.log
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
           espeak-ng -v cmn -s 145 -w "$RUNNER_TEMP/interview-cn.wav" '我主要负责数据清洗，研究结果显示准确率提高了。'
           ffmpeg -nostdin -loglevel error -y -i "$RUNNER_TEMP/interview-cn.wav" -af apad=pad_dur=2 -ar 48000 -ac 1 "$RUNNER_TEMP/interview-mic.wav"
@@ -154,6 +228,15 @@ jobs:
           name: video-interview-${{ github.sha }}
           path: var/video-interview-proof
           if-no-files-found: warn
+      - name: Verify profile-based pages send the latest profile without version pickers in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/profile_wording_browser.py
+      - name: Preserve profile wording browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-wording-${{ github.sha }}
+          path: var/profile-wording-proof
+          if-no-files-found: error
       - name: Package this commit
         run: python scripts/deploy.py package --revision "$GITHUB_SHA"
       - name: Preserve the verified release for publishing

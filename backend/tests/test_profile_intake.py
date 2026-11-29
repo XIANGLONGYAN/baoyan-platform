@@ -38,7 +38,7 @@ def submission(revision=0, profile=None, **overrides):
 
 def test_empty_state_draft_is_not_confirmed_and_survives_reopen(web):
     client, _, _, _, _, user = web
-    assert client.get(BASE, headers=HEADERS).json() == {"latest": None, "draft": None, "revisions": []}
+    assert client.get(BASE, headers=HEADERS).json() == {"latest": None, "draft": None, "revisions": [], "questionnaire_started": False}
     body = {"student_profile": {"background": {"school": "尚未填完的合成资料"}}, "expected_revision": 0}
     response = client.post(BASE + "/draft", json=body, headers=HEADERS)
     assert response.status_code == 200
@@ -80,7 +80,7 @@ def test_profiles_drafts_and_history_are_isolated_by_session(web):
     other = signup(client, account_dir, "profile-other@example.com")
     assert other["id"] != first_user["id"]
     state = client.get(BASE, headers=HEADERS).json()
-    assert state == {"latest": None, "draft": None, "revisions": []}
+    assert state == {"latest": None, "draft": None, "revisions": [], "questionnaire_started": False}
     assert client.get(BASE + "/revisions/1", headers={**HEADERS, "X-User-Id": first_user["id"]}).status_code == 404
     forbidden = submission(owner_id=first_user["id"])
     assert client.post(BASE + "/confirm", json=forbidden, headers=HEADERS).status_code == 422

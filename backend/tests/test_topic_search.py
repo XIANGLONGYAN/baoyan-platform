@@ -43,12 +43,12 @@ def test_topic_plan_routes_explicit_four_and_never_adds_sources_to_a_single_sele
             assert response.status_code == 200
             return response.json()['online']
 
-        public = list(api.PUBLIC_PLATFORMS)
+        public = list(api.PLATFORMS)
         assert plan(query='夏令营面经') == public
         assert plan(query='不要查知乎 夏令营面经') == [p for p in public if p != 'zhihu']
         assert plan(query='只看微信公众号的夏令营面经') == ['wechat']
         assert plan(query='只看微信公众号的夏令营面经', sources=public) == public
-        for channel in (*public, 'qq'):
+        for channel in public:
             assert plan(query='只看微信公众号的夏令营面经', sources=[channel]) == [channel]
 
 def test_saved_article_suffices_without_private_notes_or_other_owners(tmp_path):
@@ -144,12 +144,34 @@ def test_simultaneous_topic_requests_share_one_call_per_owner_and_retry_errors(t
     asyncio.run(exercise())
 
 
+def test_unread_xhs_cards_are_returned_without_evidence_or_cache(tmp_path):
+    app = FastAPI()
+    link = 'https://www.xiaohongshu.com/explore/' + 'a' * 24
+
+    async def xhs_search(_owner, _query):
+        return [dict(title='夏令营面试经验', url=link, read_status='excerpt_only')]
+
+    app.include_router(api.create_router(tmp_path/'messages.db', None, lambda user=Header(...):user, xhs_search=xhs_search))
+    with TestClient(app) as client:
+        body = {'query': '夏令营面试', 'sources': ['xiaohongshu']}
+        base = '/web-api/information-search/'
+        response = client.post(base+'topic-source', headers={'user': 'owner'}, json=body)
+        assert response.status_code == 200, response.text
+        block = response.json()['blocks'][0]
+        assert block['status'] == 'no_evidence' and block['points'] == []
+        assert [(item['title'], item['url'], item['read_status']) for item in block['sources']] == [
+            ('夏令营面试经验', link, 'excerpt_only'),
+        ]
+        plan = client.post(base+'topic-plan', headers={'user': 'owner'}, json=body).json()
+        assert plan['cached'] == [] and plan['covered'] == [] and plan['online'] == ['xiaohongshu']
+
+
 def test_default_refresh_requires_same_recent_body_to_cover_full_question(tmp_path):
     from baoyan.modules.information_search import topic
     from time import time
     current_year = datetime.now(timezone.utc).year
     query = f'我想了解厦门大学{current_year}年的夏令营通知'
-    channels = api.PUBLIC_PLATFORMS
+    channels = api.PLATFORMS
     now = int(time())
     def save(channel, url, text, **fields):
         source = api.Source(platform=channel, url=url, title=query, excerpt=text,
@@ -186,7 +208,7 @@ def test_topic_plan_requires_tail_conditions_even_when_recall_is_bounded(tmp_pat
             with topic.database(tmp_path/'cache') as db:
                 db.execute('INSERT OR REPLACE INTO pages VALUES(?,?,?,?,?,?)',
                            ('owner', 'official', query, hit.url, hit.model_dump_json(), int(time())))
-            for channels, explicit in [(api.PUBLIC_PLATFORMS, False), (['official'], True)]:
+            for channels, explicit in [(api.PLATFORMS, False), (['official'], True)]:
                 plan = topic.plan(tmp_path/'cache', 'owner', query, channels, False, False, None, explicit=explicit)
                 assert [entry.source.url for entry in plan.cached] == [hit.url]
                 assert plan.online == ([] if complete else list(channels))

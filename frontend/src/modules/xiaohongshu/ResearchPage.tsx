@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import ExperienceSearch from '../information-search/ExperienceSearch';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText, LoaderCircle, Plus, RefreshCw, Search, Square } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { cancelTask, createTask, isActive, keys, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type TaskRequest } from './api';
+import { cancelTask, createTask, getLoginDemoQr, isActive, keys, retryTaskAfterLogin, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type Task, type TaskRequest } from './api';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { sourceChoice, useFederatedSearch, type SourceChoice } from '../information-search/UnifiedSearchPage';
-import { errorMessage } from '../../shared/http';
+import { ApiError, errorMessage } from '../../shared/http';
 import './research.css';
+import CandidateClue, { xhsCandidateTitle } from './CandidateClue';
 import CaptureButton from '../information-library/CaptureButton';
 import '../information-library/library.css';
 
@@ -27,11 +30,13 @@ const stages: Record<string, string> = {
   reading: '读取笔记正文', summarizing: '整理资料与出处', researching: '分析与补充资料', finalizing: '保存结果',
 };
 const issueMessages: Record<string, string> = {
-  VERIFICATION_REQUIRED: '小红书要求后台采集账号本人完成安全验证，本次采集已停止。请联系管理员处理后重试；重新登录研路账号不能替代这项验证。',
+  VERIFICATION_REQUIRED: '小红书要求账号本人完成安全验证。请在小红书处理后，回到这里确认恢复。',
   UPSTREAM_TIMEOUT: '小红书页面等待超时，本次查询未完成，不能视为没有相关笔记。请稍后再试；反复出现时联系管理员检查采集端。',
   UPSTREAM_RATE_LIMITED: '小红书提示访问频率限制，本次采集已停止。请稍后再试，暂勿继续批量提交。',
 
-  LOGIN_REQUIRED: '小红书登录已失效，请联系工作台管理员完成扫码登录，再新建调研。',
+  TASK_LIMIT_REACHED: '个人采集器已达到服务并发上限，请稍后重试。',
+  LOGIN_REQUIRED: '小红书采集账号需要登录。',
+  XHS_PERSONAL_SESSION_REQUIRED: '当前小红书采集会话仅供已绑定账号使用。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
   MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
   NO_RESULTS: '这次搜索没有找到资料，可以缩短关键词或换一个说法。',
@@ -49,10 +54,10 @@ const issueMessages: Record<string, string> = {
   COMMENTS_UNSUPPORTED: '当前仅读取笔记正文，评论尚未纳入。',
 };
 
-function readDraft(): Draft {
+function readDraft(key: string, initial: Draft): Draft {
   try {
-    const raw = sessionStorage.getItem(draftKey);
-    if (!raw || raw.length > 16000) return { ...emptyDraft };
+    const raw = sessionStorage.getItem(key);
+    if (!raw || raw.length > 16000) return initial;
     const value = JSON.parse(raw);
     return {
       keywords: typeof value.keywords === 'string' ? value.keywords.slice(0, 602) : '',
@@ -62,13 +67,13 @@ function readDraft(): Draft {
       submission: typeof value.submission?.signature === 'string' && typeof value.submission?.key === 'string'
         && value.submission.key.length <= 100 ? value.submission : undefined,
     };
-  } catch { return { ...emptyDraft }; }
+  } catch { return initial; }
 }
 
 function issueText(code: string) {
   if (issueMessages[code]) return issueMessages[code];
   if (['CONNECTION_FAILED', 'NOT_CONNECTED', 'CONNECTOR_FAILURE', 'UPSTREAM_ERROR', 'UPSTREAM_FAILURE'].includes(code)) {
-    return '小红书采集暂时不可用，请联系工作台管理员检查采集服务与登录状态。';
+    return '小红书采集暂时不可用，请稍后重试。';
   }
   return '部分内容未能完成。已取得的资料仍可查看，可以稍后新建调研重试。';
 }
@@ -80,18 +85,18 @@ function RetryNotice({ error, onRetry }: { error: unknown; onRetry: () => void }
   </div>;
 }
 
-function ResearchForm() {
+function ResearchForm({ storageKey }: { storageKey: string }) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scoped = params.has('discovery') || params.has('candidate');
-  const source: SourceChoice = sourceChoice(params.get('source')) || (!scoped && params.has('mode') ? 'xiaohongshu' : '');
+  const retiredSource = params.get('source') === 'qq';
+  const source: SourceChoice = sourceChoice(params.get('source')) || (!retiredSource && !scoped && params.has('mode') ? 'xiaohongshu' : '');
   const requestedMode = params.get('mode');
   const canUseXhsControls = source === 'xiaohongshu' && !scoped;
   const legacyXhs = canUseXhsControls && (requestedMode === 'collect' || requestedMode === 'research');
   const [draft, setDraft] = useState<Draft>(() => {
-    const saved = readDraft();
     const query = params.get('q') || (scoped ? '查找近期招生信息和学生亲历评价' : '');
-    return query ? { ...saved, keywords: query.slice(0, 200), question: query.slice(0, 4000), submission: undefined } : saved;
+    return readDraft(storageKey, { ...emptyDraft, keywords: query.slice(0, 200), question: query.slice(0, 4000) });
   });
   const [validation, setValidation] = useState('');
   const [preferredModel, setPreferredModel] = useState<ModelChoice | ''>('');
@@ -115,8 +120,8 @@ function ResearchForm() {
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
-    try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch { /* The form still works when storage is blocked. */ }
-  }, [draft]);
+    try { sessionStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* The form still works when storage is blocked. */ }
+  }, [draft, storageKey]);
 
   function update(change: Partial<Draft>) {
     if (submitRef.current) return;
@@ -135,6 +140,10 @@ function ResearchForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitRef.current || federated.pending) return;
+    if (retiredSource) {
+      setValidation('此链接指定的检索来源已下线，请重新选择来源后搜索。');
+      return;
+    }
     if (!legacyXhs) {
       if (!draft.question.trim() || draft.question.trim().length > 1000) {
         setValidation('请填写 1 至 1000 个字符的问题。');
@@ -193,7 +202,7 @@ function ResearchForm() {
         placeholder={mode === 'collect' ? '例如：上海交通大学 新闻传播 保研 面经…' : '例如：帮我整理上海交通大学新闻传播专业的保研面试经验，关注专业问题和英语面试…'}
         onChange={event => update(mode === 'collect' ? { keywords: event.target.value } : { question: event.target.value })} />
       <div className="xhs-options"><div><label className="field-label" htmlFor="research-source">检索来源</label>
-        <select id="research-source" value={source} onChange={event => {
+        <select id="research-source" value={retiredSource ? 'retired' : source} onChange={event => {
           const next = new URLSearchParams(params);
           next.delete('mode');
           if (event.target.value) next.set('source', event.target.value);
@@ -201,11 +210,11 @@ function ResearchForm() {
           setParams(next);
           setValidation('');
         }}>
+          {retiredSource && <option value="retired" disabled>原来源已下线</option>}
           <option value="">按问题选择来源</option>
           <option value="public">跨来源搜索</option>
           <option value="official">学校 / 学院官网</option>
           <option value="wechat">微信公众号</option>
-          <option value="qq">我的 QQ 群通知</option>
           <option value="xiaohongshu">小红书</option>
           <option value="zhihu">知乎</option>
         </select>
@@ -248,17 +257,20 @@ function ResearchForm() {
 }
 
 function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
-  const href = safeExternalUrl(source.source_url);
+  const href = xhsNoteHref(source.source_url) ?? safeExternalUrl(source.source_url);
+  const body = source.detail_read && source.text?.trim() ? source.text : '';
+  const title = xhsCandidateTitle(source.title);
   return <li className="xhs-source" id={`source-${index + 1}`}>
     <div className="xhs-source-heading"><span className="xhs-source-index">{index + 1}</span><div>
-      <h4>{source.title || '未命名笔记'}</h4><p>{source.detail_read ? '已读取正文' : '正文未读取'}<span aria-hidden="true"> / </span>{formatDate(source.fetched_at)} 采集</p>
-    </div>{href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-source-link" aria-label={`打开小红书原文：${source.title || '未命名笔记'}（新窗口）`}><ArrowUpRight size={19} aria-hidden="true" /><span>原文</span></a>}</div>
+      <h4>{title || '小红书候选链接'}</h4><p>{body && <>已读取正文<span aria-hidden="true"> / </span></>}{formatDate(source.fetched_at)} 采集</p>
+    </div>{href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-source-link" aria-label={`打开小红书原文：${title || '小红书候选链接'}（新窗口）`}><ArrowUpRight size={19} aria-hidden="true" /><span>原文</span></a>}</div>
+    {!body && <CandidateClue title={title} />}
     <details className="xhs-source-detail"><summary><FileText size={15} aria-hidden="true" />查看采集内容<ChevronDown size={15} aria-hidden="true" /></summary>
       <div className="xhs-source-body">
-        {source.text ? <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{source.text}</div> : <p className="muted">{source.detail_read ? '这篇笔记没有取得可显示的正文。' : '目前只有搜索结果，未取得这篇笔记的正文。'}</p>}
-        {source.detail_read && source.text?.trim() && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
+        {body && <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{body}</div>}
+        {body && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
-        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
+        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。</p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
         {Boolean(source.queries?.length) && <p className="xhs-source-query">搜索词：{source.queries?.join('；')}</p>}
         {href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-text-link">在小红书查看原文 <ArrowUpRight size={14} aria-hidden="true" /></a>}
@@ -267,13 +279,99 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
   </li>;
 }
 
+function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolean, onRecovered: (task: Task) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [remaining, setRemaining] = useState(0);
+  const [pollError, setPollError] = useState('');
+  const lastQrId = useRef<string | undefined>(undefined);
+  const qr = useMutation({
+    mutationFn: (replaceQr: string | undefined) => getLoginDemoQr(id, replaceQr),
+    onMutate: () => setPollError(''),
+    onSuccess: data => { lastQrId.current = data.qr_id ?? undefined; },
+  });
+  const expiresAt = qr.data?.expires_at ?? 0;
+  const openedInitially = useRef(false);
+  const loadQr = qr.mutate;
+
+  useEffect(() => {
+    if (openedInitially.current || disabled) return;
+    openedInitially.current = true;
+    dialog.current?.showModal();
+    setOpen(true);
+    loadQr(undefined);
+  }, [disabled, loadQr]);
+
+  useEffect(() => {
+    if (!open || !qr.isSuccess || disabled) return;
+    let stopped = false;
+    let probeTimer: number;
+    const updateClock = () => setRemaining(Math.max(0, expiresAt - Math.floor(Date.now() / 1000)));
+    updateClock();
+    const clock = window.setInterval(updateClock, 1000);
+    async function probe() {
+      try {
+        const task = await retryTaskAfterLogin(id);
+        if (!stopped) onRecovered(task);
+      } catch (error) {
+        if (stopped) return;
+        if (error instanceof ApiError && ['LOGIN_NOT_READY', 'LOGIN_CHECK_UNAVAILABLE', 'LOGIN_PROBE_BUSY'].includes(error.code)) {
+          if (Date.now() < expiresAt * 1000) probeTimer = window.setTimeout(probe, 8000);
+        } else {
+          setPollError(errorMessage(error));
+        }
+      }
+    }
+    probeTimer = window.setTimeout(probe, qr.data?.image ? 3000 : 0);
+    return () => {
+      stopped = true;
+      window.clearTimeout(probeTimer);
+      window.clearInterval(clock);
+    };
+  }, [id, qr.isSuccess, qr.data?.image, disabled, expiresAt, onRecovered, open]);
+
+  function show() {
+    dialog.current?.showModal();
+    setOpen(true);
+    if (!qr.isPending) qr.mutate(undefined);
+  }
+
+  return <>
+    <button className="button button--primary" type="button" disabled={disabled} onClick={show}>在工作台扫码登录</button>
+    <dialog className="xhs-login-dialog" ref={dialog} aria-label="小红书登录" onClose={() => setOpen(false)}>
+    <h3>扫码登录小红书</h3>
+    <p>请用你的小红书 App 扫码。登录成功后，这项任务会自动继续。</p>
+    <button className="button button--secondary" type="button"
+      disabled={disabled || qr.isPending}
+      onClick={() => qr.mutate(lastQrId.current)}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
+    {qr.isSuccess && qr.data?.image && remaining > 0 && <>
+      <img width={224} height={224} style={{ display: 'block', maxWidth: '100%', objectFit: 'contain' }}
+        src={`data:image/png;base64,${qr.data.image}`} alt="使用小红书 App 扫描的登录二维码" />
+      <p>如果小红书提示二维码已过期，可立即获取新二维码。</p>
+    </>}
+    {qr.isSuccess && qr.data?.image && remaining === 0 && <p>二维码已过期，可获取新二维码。</p>}
+    {qr.isError && <p role="alert">{errorMessage(qr.error)}</p>}
+    {pollError && <p role="alert">{pollError}</p>}
+    <form method="dialog"><button className="button button--secondary">关闭</button></form>
+    </dialog>
+  </>;
+}
+
 function TaskDetail({ id }: { id: string }) {
   const taskQuery = useTask(id);
   const queryClient = useQueryClient();
   const task = taskQuery.data;
   const [sourceQuery, setSourceQuery] = useState('');
   const [readOnly, setReadOnly] = useState(false);
+  const updateTask = useCallback((updated: Task) => {
+    queryClient.setQueryData<Task>(keys.task(id), current =>
+      current && Date.parse(current.updated_at) > Date.parse(updated.updated_at) ? current : updated);
+    void queryClient.invalidateQueries({ queryKey: keys.tasks });
+  }, [queryClient, id]);
   const cancel = useMutation({ mutationFn: () => cancelTask(id), onSuccess: updated => {
+    queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
+  } });
+  const recovery = useMutation({ mutationFn: () => retryTaskAfterLogin(id), onSuccess: updated => {
     queryClient.setQueryData(keys.task(id), updated); void queryClient.invalidateQueries({ queryKey: keys.tasks });
   } });
   useEffect(() => {
@@ -284,9 +382,13 @@ function TaskDetail({ id }: { id: string }) {
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
-  const filteredSources = sources.filter(source => (!readOnly || source.detail_read) && (source.title + '\n' + (source.text || '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
+  const filteredSources = sources.filter(source => (!readOnly || (source.detail_read && source.text?.trim())) && (source.title + '\n' + (source.detail_read ? source.text || '' : '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
   const status = task.cancel_requested && active ? '正在停止' : statusLabels[task.status];
+  const hasSearchClues = sources.some(source => !source.detail_read && safeExternalUrl(source.source_url));
+  const sourceAccessBlocked = task.error?.code === 'LOGIN_REQUIRED' || task.error?.code === 'VERIFICATION_REQUIRED';
+  const taskNotice = task.error && (hasSearchClues && sourceAccessBlocked
+    ? '已保留本次搜索的候选线索与原链接，正文暂未读取。' : issueText(task.error.code));
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));
   return <article className="xhs-task" aria-labelledby="task-title">
     <div className="xhs-task-topline"><span className="status-badge" data-status={task.status}>{active ? <LoaderCircle size={13} className="xhs-spin" aria-hidden="true" /> : task.status === 'succeeded' ? <Check size={13} aria-hidden="true" /> : null}{status}</span><span>{formatDate(task.created_at)} 创建</span></div>
@@ -298,7 +400,18 @@ function TaskDetail({ id }: { id: string }) {
     </div>
     {taskQuery.isError && <RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} />}
     {cancel.isError && <div className="inline-notice xhs-error" role="alert">未能确认停止请求。<button className="xhs-text-button" type="button" onClick={() => cancel.mutate()}>重试停止</button></div>}
-    {task.error && <div className="inline-notice xhs-task-notice" role="alert">{issueText(task.error.code)}</div>}
+    {(task.error || task.login_retry_exhausted || task.login_demo_qr_available) && <div className="inline-notice xhs-task-notice" role="alert">{task.login_retry_exhausted ? "本任务已重试一次，仍需处理采集账号状态。已取得的资料可在下方查看。" : task.login_demo_qr_available ? "请扫码登录你的小红书账号，完成后将继续原任务。" : taskNotice}</div>}
+    {task.login_retry_available && <div className="inline-notice">
+      <p>采集账号处理完成后，可以用原来的调研设置再执行一次。</p>
+      {task.login_demo_qr_available && <DemoLogin id={id} disabled={cancel.isPending || recovery.isPending} onRecovered={updateTask} />}
+      <div className="information-actions">
+        {!task.login_demo_qr_available && <button className="button button--primary" type="button" disabled={recovery.isPending || cancel.isPending}
+          onClick={() => recovery.mutate()}>{recovery.isPending ? '正在检查登录…' : '确认恢复并重试'}</button>}
+        <button className="button button--secondary" type="button" disabled={recovery.isPending || cancel.isPending}
+          onClick={() => cancel.mutate()}>取消本次恢复</button>
+      </div>
+      {recovery.isError && <p role="alert">{errorMessage(recovery.error)}</p>}
+    </div>}
     {warnings.length > 0 && <details className="xhs-warnings"><summary aria-live="polite">本次资料说明（{warnings.length} 项）</summary><ul>{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></details>}
     {result.answer && <section className="xhs-answer" aria-labelledby="answer-heading"><h3 id="answer-heading">调研整理</h3><div className="xhs-markdown"><ReactMarkdown skipHtml components={{
       img: () => null,
@@ -322,22 +435,40 @@ function TaskDetail({ id }: { id: string }) {
 }
 
 function History({ selectedId }: { selectedId?: string }) {
+  const [showAll, setShowAll] = useState(false);
   const history = useTasks(20);
-  return <aside className="xhs-history" aria-labelledby="history-heading"><div className="xhs-section-heading"><h2 id="history-heading">调研记录</h2><Clock3 size={18} strokeWidth={1.5} aria-hidden="true" /></div>
-    <p className="xhs-history-hint">最近 20 次，随时回来继续查看。</p>
-    {history.isPending ? <p className="muted" role="status">正在读取记录…</p> : null}
+  const rows = history.data ?? [];
+  return <details className="xhs-history">
+    <summary><Clock3 size={15} aria-hidden="true" />调研记录</summary>
+    {history.isPending && <p role="status">正在读取记录…</p>}
     {history.isError && <RetryNotice error={history.error} onRetry={() => void history.refetch()} />}
-    {history.data?.length === 0 && <div className="xhs-history-empty"><span className="xhs-history-mark"><FileText size={25} strokeWidth={1.3} aria-hidden="true" /></span><p>第一份资料，从这里积累</p><span>发起调研后，进度和结果会保存在这里。</span></div>}
-    {Boolean(history.data?.length) && <ul>{history.data?.map(task => <li key={task.id}><Link to={`/research/${encodeURIComponent(task.id)}`} aria-current={task.id === selectedId ? 'page' : undefined}>
-      <span className="xhs-history-title">{taskTitle(task)}</span><span className="xhs-history-meta"><span className="xhs-status-dot" data-status={task.status} aria-hidden="true" />{task.cancel_requested && isActive(task) ? '正在停止' : statusLabels[task.status]}<time dateTime={task.created_at}>{formatDate(task.created_at)}</time></span>
-    </Link></li>)}</ul>}
-  </aside>;
+    {history.data?.length === 0 && <p>暂无调研记录。</p>}
+    {rows.length > 0 && <ul>{(showAll ? rows : rows.slice(0, 3)).map(task => <li key={task.id}>
+      <Link to={`/research/${encodeURIComponent(task.id)}`} aria-current={task.id === selectedId ? 'page' : undefined}>
+        <span className="xhs-history-title">{taskTitle(task)}</span>
+        <span className="xhs-history-meta"><span className="xhs-status-dot" data-status={task.status} aria-hidden="true" />
+          {task.cancel_requested && isActive(task) ? '正在停止' : statusLabels[task.status]}
+          <time dateTime={task.created_at}>{formatDate(task.created_at)}</time>
+        </span>
+      </Link>
+    </li>)}</ul>}
+    {rows.length > 3 && <button type="button" className="xhs-text-button" aria-expanded={showAll}
+      onClick={() => setShowAll(!showAll)}>{showAll ? '收起更多记录' : '查看更多记录'}</button>}
+  </details>;
 }
 
 export default function ResearchPage() {
   const { taskId } = useParams();
+  const [params] = useSearchParams();
+  const context = ['q', 'discovery', 'candidate'].flatMap(name => params.getAll(name).map(value => [name, value]));
+  const storageKey = context.length ? draftKey + JSON.stringify(context) : draftKey;
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
-    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
+    <header className="xhs-page-heading">
+      <h1>{taskId ? "调研详情" : "经验搜集"}</h1>
+      {taskId
+        ? <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>
+        : <Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link>}
+    </header>
+    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : params.has('discovery') || params.has('candidate') || params.has('mode') || params.has('source') ? <ResearchForm key={storageKey} storageKey={storageKey} /> : <ExperienceSearch />}</div><History selectedId={taskId} /></div>
   </section>;
 }

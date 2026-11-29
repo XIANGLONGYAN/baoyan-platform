@@ -221,6 +221,8 @@ uv run --project backend --extra api --extra model --frozen --env-file .env pyth
 }
 ```
 
+上面的 `source_url` 是不含访问参数的合成示例。真实搜索或读取在上游返回笔记级 `xsecToken` 时，原文链接为 `https://www.xiaohongshu.com/explore/<笔记ID>?xsec_token=<token>&xsec_source=pc_search`。没有这对参数时，小红书网页通常不能直接打开笔记。
+
 ## 来源、Skill 与答案
 
 [SKILL.md](skills/xhs-research/SKILL.md)指导关键词拆解、相关性判断、经验与政策区分、年份缺失处理和来源引用。应用从固定包内路径读取它，通过 `skill_instructions` 真正注入模型请求；每个使用模型的任务记录 `result.skill.name` 和 SHA256。该哈希对应本次加载的 Skill 字节，不是模型或结果的质量评分。纯采集任务不运行 Skill，`skill=null`。
@@ -345,3 +347,50 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 香港服务器已验证models与基础chat请求HTTP200；升级v2.7.0后，真实HTTPS关键词总结与自主调研均succeeded，各读取1篇正文、生成有效来源回答并保存历史，均无警告。关键词总结使用1轮模型，自主调研使用4轮。后续运行状态以[项目状态](../../../../../docs/project-state.md)为准。Codex为可选适配，本轮不依赖其服务器登录。API配置不影响同事模块现有独立DEEPSEEK_*配置；发布与密钥更新均保留用户数据库及登录会话。
 
 2026-11-08故障记录见[搜索安全验证故障](../../../../../docs/xhs-search-incident.md)。平台验证、明确登录、搜索超时和频率限制分码处理，失败不等于无相关笔记；完整本人扫码/正文及网页验收状态见故障记录。
+
+### 登录失效后继续原任务
+
+关键词采集和智能调研使用同一个恢复入口。仅原任务所有者可操作。账号明确恢复登录后，系统可以将该任务用原 ID 和原设置重新排队一次。重排之前保留旧结果。取消恢复后停止该任务，已经收集的结果仍可查看。实际重新执行由原采集及调研流程接手。
+
+本地隔离演示要求独立的工作台账号库、任务库和采集器 Cookie。将 `XHS_MCP_URL` 与 `XHS_RECOVERY_DEMO_MCP_URL` 同时设置为隔离采集器的同一非默认回环端口，并把 `XHS_RECOVERY_DEMO_OWNER_ID` 设置为该演示操作员的工作台账号 UUID。操作员打开登录失效任务时，工作台内会自动呈现由小红书采集器取回的二维码。在弹窗内可随时获取新二维码，扫码成功则自动重排任务。关闭弹窗可稍后重新打开；页面的「取消本次恢复」取消原任务。浏览器只在弹窗打开时检查登录状态。
+
+演示工作台用一个网页进程服务同一个隔离采集器。该进程只在当前扫码窗口内保留二维码，同一账号的多个标签页和任务默认读取当前二维码。点击「获取新二维码」会向上游换码，同时刷新同一张旧码的请求共用一次换码结果。上游会结束上一张码的扫码等待，请扫描最新显示的码。账号和任务权限在每次请求时核验。已进入重排的原任务从同一数据库读取任务状态及重排标记，迟到的登录检查不会把任务退回扫码前。
+
+团队共享采集器继续由账号本人通过私有运维流程扫码。锁定的 [v2.7.3 采集器](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/service.go) 会直接保存扫码后取得的 Cookie，无法通过现有接口撤回扫码会话。公开工作台不打开演示二维码。平台要求安全验证时，由账号本人完成平台验证，再回到任务页确认恢复。
+
+### 工作台个人采集会话
+
+工作台连接窗口在搜索前通过以下接口使用当前账号的个人采集器，账号从工作台登录态取得。取码和确认都无需创建任务。
+
+| 接口 | 用途与返回 |
+| --- | --- |
+| `POST /web-api/xhs/connection/status` | 实时检查，也用于扫码后确认。返回 `status`，取值 `logged_in`、`not_logged_in` 或 `unknown`。同账号已有检查时返回 429 和 `Retry-After`，上游检查失败返回 503。 |
+| `POST /web-api/xhs/connection/qr` | 初次获取或重开时取当前码，主动换码时带 `?replace_qr=<当前 qr_id>`。返回 `qr_id`、base64 PNG `image` 与 Unix 秒 `expires_at`。空图时再次调用状态接口。失败时收起旧图并允许重试。 |
+
+两个请求都沿用工作台 POST 身份和来源校验。工作台未启用个人采集器时返回 503 和 `PERSONAL_SESSIONS_UNAVAILABLE`。任务恢复窗口和连接窗口共享同一账号的码与探测限额。
+
+Linux 部署的 Web 与 worker 使用同一私有 Unix socket。采集器供应进程按工作台认证账号或持久任务的 owner 分配回环实例，每个实例使用独立随机令牌。Cookie 保存在 `/var/lib/yanluai-xhs-sessions/<owner 的 SHA-256>/cookies.json`。该目录只允许服务账号访问。账号首次采集时才启动实例。关闭进程或发布后，下一次按需启动会读取原 Cookie。
+
+启用前由管理员一次性安装项目锁定的 Linux 采集器和浏览器依赖（现有 `prepare-xhs` 部署命令），部署本版后运行 `python3 /srv/yanluai/current/scripts/deploy.py enable-xhs-sessions`。命令先用服务账号实际租用个人采集器并执行浏览器登录检查，成功后写入专属配置，重启 Web 和 worker，检查两者实际加载的 socket 并再次探测。首次启用失败会撤销切换。旧站点普通升级保留原有路由；显式启用后每次发布复核实际租用结果。可在供应服务的 systemd override 设置 `XHS_SESSION_LIMIT`，范围为 1 到任务全局上限，默认使用任务全局上限。用 `systemctl status yanluai-xhs-sessions` 检查服务。单独启动开发进程时，给供应端、Web 和 worker 配置同一个 `XHS_SESSION_SOCKET`；供应端另需 `XHS_SESSION_BINARY` 和 `XHS_SESSION_ROOT`。旧共享账号的 Cookie 不迁入私人目录。
+
+达到资源上限时返回繁忙。最后一个调用结束后实例至少保留 250 秒，覆盖官方码的扫码时间；后台周期性回收空闲实例并保留 Cookie。供应进程按实例复用有效二维码。原任务明确报告未登录后，工作台内弹码并检查登录；成功后沿用同一任务 ID 重排一次。
+
+上游依据见 [v2.7.3 登录检查](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/xiaohongshu/login.go)、[扫码与详情服务](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/service.go) 和 [Cookie 路径与读写](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.3/cookies/cookies.go)。登录检查通过导航元素判断状态。工作台已确认登录过的个人会话若只收到“未登录”，worker 继续用本次任务的搜索核实；遇到明确登录重定向时才走恢复。超时、安全验证和限流分别报告。详情仍按搜索取得的笔记 ID 与对应访问参数读取。线上频繁掉线的具体原因还需线上证据。
+
+#### 管理员回滚与私有状态备份
+
+供应服务把 Cookie、已确认登录标记保存在 `/var/lib/yanluai-xhs-sessions/`，目录模式 0700，服务 umask 为 0077。发布目录切换、停止服务和回滚不会清理该目录。`/run/yanluai-xhs-sessions/` 内的 socket 以及每个运行实例的令牌只在运行期使用，重启时重建。
+
+常规 `deploy.py backup` 收存主业务 SQLite 和 workbench.env。个人 Cookie 目录和独立启用文件 `/etc/yanluai/xhs-personal.env` 需由管理员另行处理。需要保留登录时，选择维护窗口，暂停新采集并等待在途任务结束，停止供应服务后将个人状态目录、启用文件与对应工作台账号数据库做同批加密备份，仅向受权运维开放。恢复时核对工作台账号 ID 与原库一致，私有目录恢复为 yanluai 服务用户所有、0700，Cookie 文件 0600；随后执行启用命令复验。缺少个人状态备份时，用户下次用官方码重新授权。
+
+首次启用中途失败会移除本次新增的启用文件并重启两端，保留个人状态目录。已启用站点需要退回旧发布时，先暂停采集（在 workbench.env 设置 XHS_COLLECTION_ENABLED=0 并重启两端），停止并禁用 yanluai-xhs-sessions，将 xhs-personal.env 移出启用路径，恢复原发布及相应 unit，执行 daemon-reload 并重启 Web 与 worker。确认两端配置和运维选择的采集模式后再开放采集。保留个人 Cookie 的私有目录可用于后续重新启用。
+
+#### 复核本地 systemd 试点
+
+[脱敏试点记录](../../../../../docs/xhs-personal-session-pilot.json) 保存了与实际安装副本逐字节比对的源码及 unit 的 SHA-256、服务身份与沙箱属性、真实任务 ID、重排次数、公开笔记 URL、正文长度及哈希。正文为 UTF-8 编码计算 SHA-256。三次查询命中同一笔记。记录来自独立 Ubuntu WSL，使用项目锁定的 v2.7.3 二进制；仅增加 Chromium 本机依赖库的加载路径。
+
+复现时在隔离安装的 worker unit 临时设置 `UnsetEnvironment=XHS_SESSION_SOCKET`，daemon-reload 后运行启用命令，观察首次启用失败、专属启用文件撤销、Web 和 worker 恢复运行。移除该临时设置并 daemon-reload，再次启用。使用已验证的工作台测试账号提交限读一篇的“保研 夏令营 面经”查询，在任务页扫码，核对原任务 ID、正文与重排记录；同账号再执行一次，重启 yanluai-xhs-sessions 后第三次执行。用 `systemctl show` 核对服务属性，用个人任务 API 或私有任务库回读来源。试点用真实 Web、持久 Huey 队列及独立 worker，人工扫码一次。
+
+恢复提交在账号数据库写锁内复核会话、账号有效性及归属，并提交重排、入队。过期、退出、重置密码和停用可撤回尚未提交的恢复。任务库对状态探测采用短期租约，同一 owner 只允许一个在途恢复探测，全局最多两个；超额返回 429，原任务继续可用。对于已有正文且中途因登录或验证停止的历史记录，恢复入口也识别保存在 warnings 中的原因。
+
+上述真人及 systemd 记录对应源码提交 `349604347f955faa86fbda67333931eaab213d81`；安装试点文件来自 Windows 工作树，记录的 11 项文件哈希按实测 CRLF 字节计算。从该提交取 Git blob 后，将 LF 换为 CRLF 即可复核。后续补丁把个人登录标记更新移至 worker 领取已授权重排的任务之后。该边界另由专属 Unix socket、实际供应进程加模拟 MCP 验证：慢探测中退出后拒绝重排，个人二维码与标记保持原值，正常恢复则由 worker 写入标记。

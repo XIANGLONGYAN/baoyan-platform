@@ -356,24 +356,28 @@ def test_message_bookmark_rechecks_permissions_without_storing_message_text(web,
     owner=web[-1]['id']
     monkeypatch.setenv('BAOYAN_QQ_GROUPS',json.dumps({owner:['sandbox-qq']}))
     with database(client.app.state.message_path) as db:
+        retired_id=db.execute("INSERT INTO alerts(owner,source,event,content) VALUES(?,?,?,?)",
+                              (owner,'qq:sandbox-qq','old-fixture','retired group alert')).lastrowid
         identifier=db.execute("INSERT INTO alerts(owner,source,event,content) VALUES(?,?,?,?)",
-                              (owner,'qq:sandbox-qq','fixture','群内私有原文')).lastrowid
+                              (owner,'wechat','fixture','synthetic WeChat text')).lastrowid
+    assert client.post(BASE+f'/message-bookmarks/{retired_id}',headers=HEADERS).status_code==404
     item=client.post(BASE+f'/message-bookmarks/{identifier}',headers=HEADERS).json()
-    assert item['kind']=='message' and '群内私有原文' not in json.dumps(item,ensure_ascii=False)
+    assert item['kind']=='message' and 'synthetic WeChat text' not in json.dumps(item,ensure_ascii=False)
     assert client.patch(BASE+'/items/'+item['id']+'/body',headers=HEADERS,json={'expected_revision':1,'text':'禁止覆盖'}).status_code==409
     payload={'request_id':str(uuid4()),'title':'消息','question':'整理','items':[{'id':item['id'],'snapshot_sha256':item['snapshot_sha256']}]}
     assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).json()['detail']['code']=='LIBRARY_PRIVATE_REFERENCE'
-    monkeypatch.setenv('BAOYAN_QQ_GROUPS','{}')
+    with database(client.app.state.message_path) as db:
+        db.execute('UPDATE alerts SET source=? WHERE id=?', ('qq:sandbox-qq', identifier))
     assert client.post(BASE+'/summaries',headers=HEADERS,json=payload).status_code==404
     assert client.get('/web-api/information-messages/alerts/'+str(identifier),headers=HEADERS).status_code==404
 
 
 @pytest.mark.parametrize('archived', [False, True])
 def test_native_body_completion_refreshes_saved_title_and_keeps_personal_fields(web, monkeypatch, archived):
-    from baoyan.modules.xiaohongshu.library import organization
+    from baoyan.modules.information_search import xhs_queue
 
     client, _, _, _, accounts, owner = web
-    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    monkeypatch.setattr(xhs_queue, "WAIT_SECONDS", .02)
     note_id = 'a' * 24
     url = 'https://www.xiaohongshu.com/explore/' + note_id
     old_title, old_excerpt = '旧链接标题甲', '旧检索摘录乙'
@@ -441,13 +445,13 @@ def test_native_and_public_note_share_collection_in_both_orders(web,monkeypatch)
 
 
 def test_native_search_index_upgrade_repairs_only_stale_fields_and_retries_atomically(web, monkeypatch):
-    from baoyan.modules.xiaohongshu.library import organization
+    from baoyan.modules.information_search import xhs_queue
 
     client, _, _, _, _, owner = web
     owner_id = owner['id']
     old_title, old_excerpt, body = '旧标题甲', '旧摘录乙', '旧版补全正文'
     note, tag = '私人备注', '自设标签'
-    monkeypatch.setattr(organization, 'read_public_link', lambda source: source)
+    monkeypatch.setattr(xhs_queue, "WAIT_SECONDS", .02)
     store = client.app.state.information_library
     folder = client.post(BASE + '/folders', headers=HEADERS, json={'name': '我的目录'}).json()['id']
     records = []
@@ -606,6 +610,23 @@ def test_zhihu_question_redirected_answer_and_column_have_distinct_read_rules(we
         assert response.status_code == 200, response.text
         item = response.json()
         assert item['url'] == requested and item['snapshot']['text'] == expected
+
+
+def test_zhihu_original_reader_rejects_cross_document_and_nested_card_metadata(web, monkeypatch):
+    from baoyan.modules.official_notices import reader
+
+    answer = 'https://www.zhihu.com/question/12/answer/34'
+    nested = ('<head><link rel="canonical" href="/question/12"></head><h1>问答</h1>'
+              '<div class="AnswerItem"><div class="RichContent-inner">外层错文</div>'
+              '<div class="AnswerItem"><link itemprop="url" href="/question/12/answer/34">'
+              '<div class="RichContent-inner"><span class="RichText">同一回答正文</span></div></div></div>')
+    column = 'https://zhuanlan.zhihu.com/p/62'
+    wrong_column = ('<head><link rel="canonical" href="/p/63"></head>'
+                    '<article><h1>另一篇</h1><div class="Post-RichText">错文</div></article>')
+    for url, markup, expected in [(answer, nested, '同一回答正文'), (column, wrong_column, '')]:
+        monkeypatch.setattr(reader, 'download', lambda *_: (url, 'text/html', markup.encode()))
+        result = web[0].post(BASE+'/links', headers=HEADERS, json={'url':url})
+        assert result.status_code == 200 and result.json()['snapshot']['text'] == expected
 
 def test_official_reader_truncation_survives_capture_reopen_and_summary(web, monkeypatch):
     from io import BytesIO

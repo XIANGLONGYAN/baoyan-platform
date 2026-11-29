@@ -27,7 +27,7 @@ class OutreachStore:
         try:
             with db:yield db
         finally:db.close()
-    def fingerprint(self,payload):return hashlib.sha256(dump(payload.model_dump(mode='json')).encode()).hexdigest()
+    def fingerprint(self,payload):return hashlib.sha256(dump({k:v for k,v in payload.model_dump(mode='json').items() if k!='intent_id' or v is not None}).encode()).hexdigest()
     def replay(self,owner,payload):
         with self.db() as db:row=db.execute('SELECT * FROM outreach_jobs WHERE owner=? AND request_id=?',(owner,str(payload.request_id))).fetchone()
         if not row:return None
@@ -46,7 +46,8 @@ class OutreachStore:
             self.limits(db,owner)
             if db.execute('SELECT count(*) FROM outreach_jobs WHERE owner=?',(owner,)).fetchone()[0]>=100:raise Conflict('OUTREACH_HISTORY_LIMIT')
             today=datetime.now(timezone.utc).date();year=today.year-3;start=today.replace(year=year,day=min(today.day,calendar.monthrange(year,today.month)[1]))
-            job=dict(id=str(uuid4()),_owner=owner,_profile=profile,_state={'searches':{},'fetches':{},'refs':[],'model_attempts':0},request=payload.model_dump(mode='json'),status='queued',stage='queued',created_at=now(),updated_at=now(),target=target,profile_facts=[f.model_dump() for f in profile_facts(ProfileRead.model_validate(profile))],profile_hash=profile['profile_hash'],lookback_start=start.isoformat(),sources=sources,papers=[],gaps=[],warnings=[],usage={'search_requests':0,'fetch_requests':0,'model_requests':0,'total_tokens':0},error=None,cancel_requested=False)
+            job=dict(id=str(uuid4()),_owner=owner,_profile=profile,_state={'searches':{},'fetches':{},'refs':[],'model_attempts':0},request=payload.model_dump(mode='json'),status='queued',stage='queued',created_at=now(),updated_at=now(),target=target,profile_facts=[f.model_dump() for f in profile_facts(ProfileRead.model_validate(profile))] if profile else [],profile_hash=profile['profile_hash'] if profile else '',lookback_start=start.isoformat(),sources=sources,papers=[],gaps=[],warnings=[],usage={'search_requests':0,'fetch_requests':0,'model_requests':0,'total_tokens':0},error=None,cancel_requested=False)
+            if payload.intent_id:job['_intent_id']=str(payload.intent_id)
             db.execute('INSERT INTO outreach_jobs VALUES(?,?,?,?,?,?)',(job['id'],owner,str(payload.request_id),self.fingerprint(payload),'queued',dump(job)))
         return job,False
     def get(self,identifier,owner=None):

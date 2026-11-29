@@ -98,10 +98,11 @@ def test_schema_one_migration_keeps_existing_profiles(tmp_path):
     with sqlite3.connect(path) as c:
         c.execute("DROP TABLE questionnaire_drafts")
         c.execute("DROP TABLE assist_calls")
+        c.execute("DROP TABLE questionnaire_visits")
         c.execute("PRAGMA user_version=1")
     store.init()
     with sqlite3.connect(path) as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert c.execute("PRAGMA user_version").fetchone()[0] == 3
         assert c.execute("SELECT count(*) FROM profiles").fetchone()[0] == 0
 
 
@@ -258,3 +259,84 @@ async def test_model_adapter_supplies_original_json_example_and_validates_respon
     system = captured["request"]["messages"][0]["content"]
     assert "JSON格式示例" in system and all(key in system for key in assist.SECTIONS)
     assert "synthetic-secret" not in system
+
+
+def section_save(client, revision, student, contact=None):
+    body = {"student_profile": student, "expected_revision": revision, "request_id": str(uuid4()), "confirmed": True,
+            "data_processing_consent": True, "allow_incomplete": True}
+    if contact is not None:
+        body["contact"] = contact
+    return client.post(BASE + "/confirm", headers=HEADERS, json=body)
+
+
+def with_contact(request, **contact):
+    request["profile"]["contact"] = {"name": "", "phone": "", "email": "", **contact}
+    return request
+
+
+def test_section_save_carries_original_profile_and_updates_contact(web):
+    client, *_ = web
+    request = with_contact(confirmation(), name="林同学", phone="13800000000", email="lin@example.com")
+    first = client.post(BASE + "/original/confirm", headers=HEADERS, json=request).json()
+    student = deepcopy(first["student_profile"])
+    student["background"]["major"] = "软件工程"
+    saved = section_save(client, 1, student)
+    assert saved.status_code == 200, saved.text
+    record = saved.json()
+    assert record["original_profile"] == request["profile"] and record["questionnaire_state"] is None
+    edited = section_save(client, 2, student, {"name": "林小同", "phone": "+86 138-0000", "email": ""}).json()
+    assert edited["original_profile"]["contact"] == {"name": "林小同", "phone": "+86 138-0000", "email": ""}
+    assert edited["original_profile"]["student_profile"] == request["profile"]["student_profile"]
+    for bad in ({"phone": "abc"}, {"email": "no-at"}, {"name": "x" * 41}):
+        assert section_save(client, 3, student, {"name": "", "phone": "", "email": "", **bad}).status_code == 422
+    # Old-style rows without original_profile read fine and gain one only when contact is saved.
+    fresh = section_save(client, 3, student, {"name": "新", "phone": "", "email": ""})
+    assert fresh.json()["original_profile"]["contact"]["name"] == "新"
+
+
+def test_questionnaire_save_merges_instead_of_overwriting_profile_page_edits(web):
+    client, *_ = web
+    first = with_contact(confirmation(), name="林同学", phone="1", email="a@b.co")
+    assert client.post(BASE + "/original/confirm", headers=HEADERS, json=first).status_code == 200
+    student = client.get(BASE, headers=HEADERS).json()["latest"]["student_profile"]
+    student["background"]["major"] = "软件工程"
+    assert section_save(client, 1, student, {"name": "林同学", "phone": "2", "email": "a@b.co"}).status_code == 200
+    # Questionnaire resumed from revision 1 answers (stale), changes only career.
+    second = with_contact(confirmation(2), name="林同学", phone="1", email="a@b.co")
+    second["profile"]["student_profile"]["career"]["routes"] = ["读博"]
+    record = client.post(BASE + "/original/confirm", headers=HEADERS, json=second)
+    assert record.status_code == 200, record.text
+    record = record.json()
+    assert record["student_profile"]["background"]["major"] == "软件工程"
+    assert record["student_profile"]["career"]["routes"] == ["读博"]
+    assert record["original_profile"]["contact"]["phone"] == "2"
+    assert client.post(BASE + "/original/confirm", headers=HEADERS, json=second).json() == record
+    # The next session's base is what the questionnaire produced, not the merged result.
+    third = with_contact(confirmation(3), name="林同学", phone="1", email="a@b.co")
+    third["profile"]["student_profile"]["career"]["routes"] = ["读博"]
+    third["profile"]["student_profile"]["goal"]["goals"] = ["了解导师"]
+    merged = client.post(BASE + "/original/confirm", headers=HEADERS, json=third).json()
+    assert merged["student_profile"]["background"]["major"] == "软件工程"
+    assert merged["student_profile"]["goal"]["goals"] == ["了解导师"]
+
+
+def test_merge_rules_for_never_saved_questionnaire_and_changed_contact():
+    from baoyan.modules.profile_intake.schemas import ProfileRead, StudentProfile
+    from baoyan.modules.profile_intake.store import merge_questionnaire_save, record_profile
+    page = StudentProfile.model_validate({"background": {"major": "页面专业"}, "career": {"routes": ["就业"]}})
+    latest = record_profile(page, str(uuid4()), 1)
+    latest.original_profile = {"contact": {"name": "页面", "phone": "", "email": ""}}
+    mine = StudentProfile.model_validate({"career": {"routes": ["读博"]}})
+    merged, original = merge_questionnaire_save([latest], mine, {"contact": {"name": "问卷", "phone": "9", "email": ""}})
+    assert merged.background.major == "页面专业" and merged.career.routes == ["读博"]
+    assert original["contact"] == {"name": "问卷", "phone": "9", "email": ""}
+
+
+def test_profile_facts_drop_phone_and_email_but_keep_name(web):
+    from baoyan.modules.profile_intake.context import profile_facts
+    from baoyan.modules.profile_intake.schemas import ProfileRead
+    client, *_ = web
+    request = with_contact(confirmation(), name="林同学", phone="13800000000", email="lin@example.com")
+    record = ProfileRead.model_validate(client.post(BASE + "/original/confirm", headers=HEADERS, json=request).json())
+    text = " ".join(f.text for f in profile_facts(record))
+    assert "林同学" in text and "13800000000" not in text and "lin@example.com" not in text

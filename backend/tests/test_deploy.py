@@ -22,6 +22,35 @@ ci_spec.loader.exec_module(ci)
 REVISION = 'a' * 40
 
 
+def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, monkeypatch):
+    previous = tmp_path / 'releases' / ('b' * 40)
+    previous.mkdir(parents=True)
+    (tmp_path / 'current').symlink_to(previous)
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    def extract(archive, target, revision):
+        (target / 'backend').mkdir()
+        return {'wheel': 'artifacts/synthetic.whl'}
+    monkeypatch.setattr(deploy, 'extract_verified', extract)
+    calls = []
+    def command(args, *, env=None):
+        calls.append(args)
+        if str(args[0]).endswith('/uv'):
+            assert env['UV_LINK_MODE'] == 'copy'
+            assert env['UV_PROJECT_ENVIRONMENT'] == str(tmp_path / 'releases' / REVISION / 'backend/.venv')
+            assert 'VIRTUAL_ENV' not in env
+        if args[0] == 'runuser':
+            assert args[1:4] == ['-u', 'yanluai', '--']
+            raise RuntimeError('synthetic service import failure')
+    monkeypatch.setattr(deploy, 'run', command)
+    with pytest.raises(RuntimeError, match='service import failure'):
+        deploy.install(tmp_path / 'release.tar.gz', REVISION)
+    assert (tmp_path / 'current').resolve() == previous
+    assert not (tmp_path / '.next').exists()
+    assert not any(args[0] == 'systemctl' for args in calls)
+
+
 @pytest.fixture
 def browser_install_root(tmp_path, monkeypatch):
     monkeypatch.setattr(deploy, 'ROOT', tmp_path)
@@ -244,3 +273,130 @@ def test_sqlite_backup_contains_committed_wal_and_preserves_live_data(tmp_path, 
             assert restored.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
         assert live.execute('SELECT value FROM sample').fetchone()[0] == 'after update'
     assert stat.S_IMODE((snapshot / 'accounts.sqlite3').stat().st_mode) == 0o600
+
+
+def test_legacy_xhs_install_is_opt_in_and_missing_collector_preserves_route(tmp_path, monkeypatch):
+    env = tmp_path / 'xhs-personal.env'
+    monkeypatch.setattr(deploy, 'PERSONAL_ENV', env)
+    monkeypatch.setattr(deploy, 'STATE', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    monkeypatch.setattr(deploy, 'run', lambda args: pytest.fail(str(args)))
+    deploy.verify_personal_routing()
+    with pytest.raises(ValueError, match='prepare-xhs'):
+        deploy.enable_personal_sessions()
+    assert not env.exists()
+    for name in ('web', 'worker'):
+        unit = (Path(deploy.__file__).parent / f'systemd/yanluai-{name}.service').read_text()
+        assert 'EnvironmentFile=-/etc/yanluai/xhs-personal.env' in unit
+        assert 'Wants=yanluai-xhs-sessions.service' not in unit
+
+
+@pytest.mark.parametrize('fail_after_switch', [False, True])
+def test_enable_personal_sessions_checks_lease_and_recovers_old_route(tmp_path, monkeypatch, fail_after_switch):
+    env = tmp_path / 'xhs-personal.env'
+    binary = tmp_path / 'xhs-mcp/bin/xiaohongshu-mcp-linux-amd64'
+    binary.parent.mkdir(parents=True)
+    binary.touch(mode=0o700)
+    (tmp_path / 'xhs-mcp/cache').mkdir()
+    monkeypatch.setattr(deploy, 'PERSONAL_ENV', env)
+    monkeypatch.setattr(deploy, 'STATE', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    calls = []
+    monkeypatch.setattr(deploy, 'run', calls.append)
+    def probe():
+        assert not env.exists()
+        calls.append('first lease')
+    def verify():
+        assert env.read_text() == f'XHS_SESSION_SOCKET={deploy.PERSONAL_SOCKET}\n'
+        calls.append('worker lease')
+        if fail_after_switch:
+            raise RuntimeError('lease failed')
+    monkeypatch.setattr(deploy, 'probe_personal_collector', probe)
+    monkeypatch.setattr(deploy, 'verify_personal_routing', verify)
+    if fail_after_switch:
+        with pytest.raises(RuntimeError, match='lease failed'):
+            deploy.enable_personal_sessions()
+        assert not env.exists()
+        assert calls[-1] == ['systemctl', 'restart', 'yanluai-web', 'yanluai-worker']
+    else:
+        deploy.enable_personal_sessions()
+        assert env.exists()
+        assert calls[-1] == ['systemctl', 'enable', 'yanluai-xhs-sessions']
+    assert calls.index('first lease') < calls.index('worker lease')
+
+
+def test_xhs_sessions_unit_is_not_stopped_with_the_web_service():
+    unit = (Path(deploy.__file__).parent / 'systemd/yanluai-xhs-sessions.service').read_text()
+    assert 'PartOf=yanluai-web.service' not in unit
+    assert 'BindsTo=yanluai-web.service' not in unit
+    assert 'After=network.target' in unit
+
+
+@pytest.fixture
+def zhihu_env(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    config = tmp_path / 'workbench.env'
+    config.write_text('ACCOUNT_REGISTRATION_MODE=closed\nDEEPSEEK_MODEL=existing\nZHIHU_ACCESS_SECRET=old\n')
+    incoming = tmp_path / 'zhihu.json'
+    return config, incoming
+
+
+def test_zhihu_private_install_preserves_settings_and_hides_secret(zhihu_env, capsys):
+    config, incoming = zhihu_env
+    synthetic = 'synthetic-zhihu-secret-12345678'
+    incoming.write_text(json.dumps({'ZHIHU_ACCESS_SECRET': synthetic}))
+    deploy.configure_zhihu_search(incoming, config)
+    assert config.read_text() == f'ACCOUNT_REGISTRATION_MODE=closed\nDEEPSEEK_MODEL=existing\nZHIHU_ACCESS_SECRET={synthetic}\n'
+    assert stat.S_IMODE(config.stat().st_mode) == 0o600
+    assert not incoming.exists()
+    assert synthetic not in capsys.readouterr().out
+    assert not list(config.parent.glob('.zhihu-search-*'))
+
+
+@pytest.mark.parametrize('payload', [
+    {'ACCOUNT_REGISTRATION_MODE': 'open'},
+    {'ZHIHU_ACCESS_SECRET': 'short'},
+    {'ZHIHU_ACCESS_SECRET': 'valid-looking-secret-123456\nACCOUNT_REGISTRATION_MODE=open'},
+    {'ZHIHU_ACCESS_SECRET': 12345678901234567890},
+    ['not-a-configuration'],
+])
+def test_zhihu_private_install_rejects_invalid_upload_without_changing_env(zhihu_env, payload):
+    config, incoming = zhihu_env
+    before = config.read_bytes()
+    incoming.write_text(json.dumps(payload))
+    with pytest.raises(ValueError):
+        deploy.configure_zhihu_search(incoming, config)
+    assert config.read_bytes() == before and not incoming.exists()
+
+
+def test_zhihu_private_install_failed_replace_preserves_live_env(zhihu_env, monkeypatch):
+    config, incoming = zhihu_env
+    before = config.read_bytes()
+    incoming.write_text(json.dumps({'ZHIHU_ACCESS_SECRET': 'synthetic-zhihu-secret-12345678'}))
+    def fail_replace(*args):
+        raise OSError('synthetic replace failure')
+    monkeypatch.setattr(Path, 'replace', fail_replace)
+    with pytest.raises(OSError):
+        deploy.configure_zhihu_search(incoming, config)
+    assert config.read_bytes() == before
+    assert not incoming.exists() and not list(config.parent.glob('.zhihu-search-*'))
+
+
+def test_zhihu_private_install_cannot_consume_the_live_env(zhihu_env):
+    config, _ = zhihu_env
+    before = config.read_bytes()
+    with pytest.raises(ValueError):
+        deploy.configure_zhihu_search(config, config)
+    assert config.read_bytes() == before
+
+
+def test_zhihu_private_install_cli_dispatch(monkeypatch, tmp_path):
+    calls = []
+    source = tmp_path / 'zhihu.json'
+    monkeypatch.setattr('sys.argv', ['deploy.py', 'configure-zhihu-search', '--file', str(source)])
+    monkeypatch.setattr(deploy, 'configure_zhihu_search', calls.append)
+    deploy.main()
+    assert calls == [source]

@@ -47,8 +47,8 @@ async def provider(config, instructions, payload, schema, **kwargs):
     return schema(question='关于“'+payload['turns'][-1]['answer'][:35]+'”，你如何验证？'), {}, 'ci-fixture'
 
 
-def run(browser, origin):
-    ctx = browser.new_context(permissions=['camera','microphone'],viewport={'width':1100,'height':800})
+def run(browser, origin, width):
+    ctx = browser.new_context(permissions=['camera','microphone'],viewport={'width':width,'height':900})
     page = ctx.new_page()
     errors = []
     page.on('pageerror',lambda exc: errors.append(str(exc)))
@@ -77,14 +77,15 @@ def run(browser, origin):
         texts.append(page.locator('textarea').input_value())
         if not i:
             page.wait_for_function("()=>[...document.querySelectorAll('.vi-stage video')].every(v=>v.videoWidth>0)")
-            page.screenshot(path=PROOF/'built-room.jpg')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.screenshot(path=PROOF/f'built-room-{width}.jpg')
         page.get_by_role('button',name='回答完毕').click()
     expect(page.get_by_role('heading',name='已完成三轮面试')).to_be_visible()
     submitted=page.locator('.vi-summary li p').all_text_contents()
     assert len(submitted)==3 and all(submitted)
     assert [c['turns'][-1]['answer'] for c in calls] == submitted[:2]
     assert page.evaluate("tracksSeen.length>0 && tracksSeen.every(t=>t.readyState==='ended')")
-    print('Production build: actual Chinese ASR partials',texts,'final answers',submitted,'camera/mic tracks ended.',flush=True)
+    print(f'Production build at {width}px: actual Chinese ASR partials',texts,'final answers',submitted,'camera/mic tracks ended.',flush=True)
     if LIVE:
         ctx.close()
         print('PASS: two live provider completions, three actual ASR turns.', flush=True)
@@ -112,7 +113,8 @@ def run(browser, origin):
     assert '换账号前的私有回答' not in page.locator('body').inner_text()
     assert page.evaluate("tracksSeen.every(t=>t.readyState==='ended')")
     assert not errors, errors
-    print('PASS: failure/retry, slow-result race, account switch, private draft and device cleanup.',flush=True)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    print(f'PASS at {width}px: failure/retry, slow-result race, account switch, private draft and device cleanup.',flush=True)
     ctx.close()
 
 
@@ -153,7 +155,9 @@ def main():
                     browser=pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE') or pw.chromium.executable_path,
                         args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
                               '--use-file-for-fake-audio-capture='+str(wav),'--autoplay-policy=no-user-gesture-required'])
-                    run(browser,origin)
+                    for width in ((1440,) if LIVE else (1440,375)):
+                        calls.clear()
+                        run(browser,origin,width)
                     browser.close()
             finally:
                 stop.set();server.should_exit=True;thread.join();worker.join()

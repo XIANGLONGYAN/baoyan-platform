@@ -17,6 +17,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/xhs/connection/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Connection Qr */
+        post: operations["connection_qr_api_xhs_connection_qr_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/xhs/connection/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Connection Status */
+        post: operations["connection_status_api_xhs_connection_status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/xhs/tasks": {
         parameters: {
             query?: never;
@@ -69,6 +103,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/xhs/tasks/{task_id}/demo-login-qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Demo Login Qr */
+        post: operations["demo_login_qr_api_xhs_tasks__task_id__demo_login_qr_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/xhs/tasks/{task_id}/retry-login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Login */
+        post: operations["retry_login_api_xhs_tasks__task_id__retry_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -90,6 +158,14 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ConnectionStatus */
+        ConnectionStatus: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "logged_in" | "not_logged_in" | "unknown";
+        };
         /** Counts */
         Counts: {
             /**
@@ -152,6 +228,15 @@ export interface components {
              * @default 300
              */
             timeout_seconds: number;
+        };
+        /** LoginDemoQr */
+        LoginDemoQr: {
+            /** Expires At */
+            expires_at?: number | null;
+            /** Image */
+            image?: string | null;
+            /** Qr Id */
+            qr_id?: string | null;
         };
         /** ResearchRequest */
         ResearchRequest: {
@@ -253,6 +338,21 @@ export interface components {
             finished_at?: string | null;
             /** Id */
             id: string;
+            /**
+             * Login Demo Qr Available
+             * @default false
+             */
+            login_demo_qr_available: boolean;
+            /**
+             * Login Retry Available
+             * @default false
+             */
+            login_retry_available: boolean;
+            /**
+             * Login Retry Exhausted
+             * @default false
+             */
+            login_retry_exhausted: boolean;
             /** Owner Id */
             owner_id: string;
             request: components["schemas"]["ResearchRequest"];
@@ -327,6 +427,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkspaceCapabilities"];
+                };
+            };
+        };
+    };
+    connection_qr_api_xhs_connection_qr_post: {
+        parameters: {
+            query?: {
+                replace_qr?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginDemoQr"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    connection_status_api_xhs_connection_status_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionStatus"];
                 };
             };
         };
@@ -441,6 +592,70 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    demo_login_qr_api_xhs_tasks__task_id__demo_login_qr_post: {
+        parameters: {
+            query?: {
+                replace_qr?: string | null;
+            };
+            header?: never;
+            path: {
+                task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginDemoQr"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_login_api_xhs_tasks__task_id__retry_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
