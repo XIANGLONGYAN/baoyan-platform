@@ -33,7 +33,7 @@ async def test_second_document_expansion_budget_keeps_first_card(tmp_path,monkey
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('mode',['exhausted','cancel_before','cancel_during','timeout'])
+@pytest.mark.parametrize('mode',['exhausted','cancel_before','cancel_during','timeout','provider_timeout'])
 async def test_recovery_read_obeys_budget_and_persistent_cancel(tmp_path,mode):
     f=Fixture();owner,app,runtime=setup(tmp_path,f)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
@@ -48,7 +48,9 @@ async def test_recovery_read_obeys_budget_and_persistent_cancel(tmp_path,mode):
         reads=[];cancelled=asyncio.Event();started=asyncio.Event()
         async def slow(*args,**kwargs):
             reads.append(1);started.set()
-            try:await asyncio.sleep(10)
+            try:
+                if mode=='provider_timeout':raise TimeoutError('Provider timed out')
+                await asyncio.sleep(10)
             finally:cancelled.set()
         runtime.execute=slow
         if mode=='cancel_before':
@@ -66,7 +68,8 @@ async def test_recovery_read_obeys_budget_and_persistent_cancel(tmp_path,mode):
             await asyncio.gather(pending,return_exceptions=True)
             pytest.fail('Recovery still waiting after budget/cancellation; caller did not cancel it')
         response=pending.result()
-        assert response.status_code in (409,422)
+        assert response.status_code==(502 if mode=='provider_timeout' else 409 if mode.startswith('cancel') else 422)
+        if mode=='provider_timeout':assert response.json()['detail']['code']=='SEARCH_SOURCE_TIMEOUT'
         if mode in ('exhausted','cancel_before'):assert reads==[]
         else:assert reads==[1] and cancelled.is_set()
         after=runtime.store.turn('alice',task,turn)
@@ -90,12 +93,23 @@ async def test_truncated_source_never_becomes_complete_when_snapshot_is_consumed
             result['items'][0].update(coverage='complete' if incorrect_complete and len(seen)==1 else 'truncated',satisfies_goal=True)
         return result
     f.execute=execute;f.model=runner;owner,app,runtime=setup(tmp_path,f)
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore
+    from baoyan.modules.information_search.topic import saved_pages
+    runtime.library=LibraryStore(tmp_path/'library.sqlite');runtime.library.init()
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
         request=body();result=(await c.post('/w/workflow/turns',json=request)).json()
         assert result['state']=='completed' and len(result['cards'])==1
         assert result['cards'][0]['text_truncated'] is True
         data=json.loads(runtime.store.turn('alice',request['task_id'],request['turn_id'])['data'])
         assert data['documents'][0]['text_truncated'] is True and len(seen)==(2 if incorrect_complete else 1)
+        route=f"/w/workflow/tasks/{request['task_id']}/turns/{request['turn_id']}/cards/{result['cards'][0]['doc_id']}"
+        # Browser-submitted metadata is not authoritative; use the server document.
+        saved=(await c.post(route,json={'text_truncated':False})).json()
+        reopened=LibraryStore(runtime.library.path)
+        assert reopened.get('alice',saved['id']).snapshot.text_truncated is True
+        cached,=list(saved_pages(reopened,'alice','',['official']))
+        assert cached.source.text_truncated is True
+        assert list(saved_pages(reopened,'bob','',['official']))==[]
 
 
 @pytest.mark.asyncio

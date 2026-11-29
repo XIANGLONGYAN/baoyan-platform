@@ -550,7 +550,9 @@ class Workflow:
                 try:
                     result=await budget.wait(read(),timeout=budget.remaining())
                 except TimeoutError:
-                    raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'}) from None
+                    if budget.remaining()<=0:
+                        raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'}) from None
+                    raise HTTPException(502,detail={'code':'SEARCH_SOURCE_TIMEOUT'}) from None
             finally:WORKFLOW_READ_ALL.reset(token)
             goal=next(g for g in scope['goals'] if g['goal_id']==context['goal_id'])
             docs=[]
@@ -622,5 +624,5 @@ class Workflow:
         if not document or not document.get('body'):
             raise HTTPException(404,detail={'code':'SEARCH_CARD_BODY_NOT_FOUND'})
         snapshot=link_data(LinkInput(url=document['url'],title=document['title']))
-        snapshot=with_public_body(snapshot,document['title'],document['body'])
+        snapshot=with_public_body(snapshot,document['title'],document['body'],upstream_truncated=bool(document.get('text_truncated')))
         return self.library.capture(owner,snapshot)
