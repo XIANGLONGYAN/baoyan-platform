@@ -24,6 +24,16 @@ async def execute(payload,owner,**kwargs):
     p=payload.sources[0]
     source_calls.append(payload.query)
     routed_calls.append(p)
+    if '来源边界' in payload.query or '无匹配资料核验' in payload.query:
+        links = []
+        if '来源边界' in payload.query and p == 'wechat':
+            links = [
+                Source(platform=p, title='可点公众号文章', url='https://mp.weixin.qq.com/s/visible',
+                       read_status='verification_required'),
+                Source(platform=p, title='缺少有效链接的资料', url='', read_status='unavailable'),
+            ]
+        return SearchResponse(blocks=[SearchBlock(status='source_blocked', blocked_sources=[p],
+            unavailable_reasons={p:'verification_required'}, points=[], sources=links)])
     challenge='验证' in payload.query
     return SearchResponse(blocks=[SearchBlock(status='evidence',blocked_sources=[],points=[],sources=[Source(platform=p,title=p+' 面试 '+payload.query+str(i),url=('https://www.xiaohongshu.com/explore/'+hashlib.md5((payload.query+str(i)).encode()).hexdigest()[:24]+'?xsec_token=synthetic-reference&xsec_source=pc_search' if p=='xiaohongshu' else 'https://example.org/'+p+'/'+payload.query+str(i)),read_status='verification_required' if challenge else 'readable') for i in range(6 if challenge else 1)])])
 async def no_clarification(question, model): return None
@@ -74,6 +84,14 @@ with TestClient(app) as client, sync_playwright() as pw:
             route.fulfill(json=data)
         page.route('**/*',serve)
         page.goto('http://127.0.0.1:5173/research?session=00000000-0000-4000-8000-000000000001')
+        heading = page.locator('.xhs-page-heading')
+        expect(heading.get_by_role('heading',name='经验搜集',exact=True)).to_be_visible()
+        expect(heading.get_by_role('link',name='返回首页',exact=True)).to_have_attribute('href','/')
+        expect(heading.get_by_role('link')).to_have_count(1)
+        expect(heading.get_by_text('把经验找出来，把出处留下来。')).to_have_count(0)
+        tabs = page.get_by_role('navigation',name='信息搜集内的功能',exact=True)
+        expect(tabs.get_by_role('link',name='收藏夹',exact=True)).to_have_attribute('href','/research/library')
+        expect(tabs.get_by_role('link',name='消息速递',exact=True)).to_have_attribute('href','/research/messages')
         history = page.locator('.xhs-history')
         expect(history.locator('summary')).to_have_text('调研记录')
         assert history.evaluate('(element) => !element.open')
@@ -126,7 +144,20 @@ with TestClient(app) as client, sync_playwright() as pw:
         expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 4 篇')).to_be_visible()
         page.get_by_label('你想了解什么？').fill('失败B')
         page.get_by_role('button',name='开始搜索',exact=True).click()
-        expect(page.get_by_role('alert')).to_be_visible()
+        expect(page.get_by_role('alert')).to_have_text('搜索未完成，请重试。')
+        page.get_by_label('你想了解什么？').fill('来源边界')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        links = page.get_by_role('region',name='搜索线索')
+        links.get_by_role('button',name='可点公众号文章',exact=True).click()
+        dialog = page.get_by_role('dialog')
+        expect(dialog.get_by_role('link',name='打开平台原文')).to_have_attribute('href','https://mp.weixin.qq.com/s/visible')
+        expect(dialog.get_by_text('原文需要平台验证')).to_have_count(0)
+        expect(page.get_by_text('缺少有效链接的资料')).to_have_count(0)
+        page.keyboard.press('Escape')
+        page.get_by_label('你想了解什么？').fill('无匹配资料核验')
+        page.get_by_role('button',name='开始搜索',exact=True).click()
+        expect(page.get_by_text('暂无相关资料。',exact=True)).to_be_visible()
+        expect(page.get_by_role('region',name='搜索线索')).to_have_count(0)
         page.get_by_label('你想了解什么？').fill('验证')
         page.get_by_role('button',name='开始搜索',exact=True).click()
         expect(page.get_by_role('heading',name='第 1 轮 · 已读取正文 0 篇')).to_be_visible()
@@ -178,7 +209,7 @@ with TestClient(app) as client, sync_playwright() as pw:
         page.wait_for_timeout(500)
         assert pending_round
         hold_library=True
-        page.locator('a[href="/research/library"]').first.click()
+        tabs.get_by_role('link',name='收藏夹',exact=True).click()
         expect(page).to_have_url('http://127.0.0.1:5173/research/library')
         for _ in range(100):
             if pending_assets: break
