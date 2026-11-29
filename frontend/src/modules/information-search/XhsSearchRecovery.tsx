@@ -45,6 +45,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
     queryFn: ({ signal }) => request<Task>(path, { signal }),
     retry: false,
   });
+  const { refetch: refetchTask } = task;
   const record = task.isError ? undefined : task.data;
   const issue = loginIssue(record);
   const verificationRequired = issue === 'VERIFICATION_REQUIRED';
@@ -57,6 +58,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
     onMutate: () => setNotice(''),
   });
 
+  const { reset: resetQr } = qr;
   const code = qr.data;
   const deadline = code?.expires_at ? code.expires_at * 1000 : 0;
   const hasImage = Boolean(code?.qr_id && code.image && deadline > 0 && Number.isFinite(deadline));
@@ -100,15 +102,17 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
         const result = mode === 'ready' ? undefined : await request<Task>(queued ? path : path + '/retry-login',
           { method: queued ? 'GET' : 'POST', signal });
         if (signal.aborted) return;
-        if (!result || result.status === 'succeeded' || result.status === 'partial') {
+        if (mode === 'ready' || sourceComplete(result)) {
           await callback.current();
           if (!signal.aborted) { setOpen(false); setMode('idle'); }
         } else if (isActive(result)) {
           setMode('queued');
           timer = window.setTimeout(() => void check(true), 3000);
         } else {
+          resetQr();
           setNotice('本次小红书读取未完成。');
           setMode('idle');
+          void refetchTask({ cancelRefetch: false });
         }
       } catch (error) {
         if (signal.aborted) return;
@@ -126,19 +130,19 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
     }
     timer = window.setTimeout(() => void check(processing), mode === 'manual' || mode === 'ready' ? 0 : 3000);
     return () => { controller.abort(); window.clearTimeout(timer); };
-  }, [automaticCheck, mode, path, deadline, processing, verificationRequired]);
+  }, [automaticCheck, mode, path, deadline, processing, verificationRequired, resetQr, refetchTask]);
 
   function close() {
     setOpen(false);
     if (mode === 'idle') {
-      qr.reset();
+      resetQr();
       setNotice('');
     }
   }
 
   async function checkLogin() {
     setNotice('');
-    const updated = await task.refetch({ cancelRefetch: false });
+    const updated = await refetchTask({ cancelRefetch: false });
     if (updated.isError) {
       setNotice('暂时无法确认小红书登录状态，请稍后再检查。');
       return;
