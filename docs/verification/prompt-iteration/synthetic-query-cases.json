@@ -1,0 +1,4 @@
+[
+  {"id":"explicit_school_source","origin":"synthetic","input":{"original_question":"只看官网的天津大学报名通知","goals":[{"goal_id":"g1","school":{"value":"天津大学","status":"explicit"},"content":{"value":"报名通知","status":"explicit"},"platforms":{"value":["official"],"status":"explicit"}}],"available_platforms":["official"],"previous_queries":[],"personal_wechat_feedback":{}},"required_terms":["天津大学"]},
+  {"id":"explicit_over_personal","origin":"synthetic","input":{"original_question":"只看微信公众号天津大学面试准备，不看报名延期","goals":[{"goal_id":"g1","school":{"value":"天津大学","status":"explicit"},"content":{"value":"面试准备","status":"explicit"},"exclusions":{"value":"报名延期","status":"explicit"},"platforms":{"value":["wechat"],"status":"explicit"}}],"available_platforms":["wechat"],"previous_queries":[],"personal_wechat_feedback":{"version":1,"prefer":["报名延期"],"reduce":["面试准备"]}},"required_terms":["天津大学","面试"],"forbidden_positive_terms":["报名延期"]}
+]
