@@ -1,0 +1,25 @@
+name: Check personal-session operations
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/hong-kong-ops.yml'
+      - '.github/workflows/xhs-session-ops-check.yml'
+      - 'tools/diagnostics/xhs_sessions.py'
+      - 'tools/diagnostics/tests/test_xhs_sessions.py'
+      - 'docs/xhs-session-operations.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+      - name: Check read-only diagnosis and the existing enable transaction offline
+        run: uv run --project backend --extra api --extra model --frozen pytest tools/diagnostics/tests/test_xhs_sessions.py backend/tests/test_deploy.py -q

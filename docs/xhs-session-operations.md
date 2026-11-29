@@ -1,0 +1,14 @@
+# 个人小红书会话运维
+
+在 GitHub Actions 的 **Hong Kong service diagnostics** 中选择 main 并手动运行：
+
+- `diagnose-xhs-sessions`：只读检查个人供应服务、socket 元数据及权限、Web/worker 实际进程加载的 `XHS_SESSION_SOCKET`。只输出布尔值；环境不可读时有独立的 `*_environment_inspected=false`，不能当作已经证明未配置。不会启动采集器、签发二维码、发起任务、重启服务或修改应用配置。
+- `enable-xhs-sessions`：管理员明确选择后，调用生产当前版本既有的 `scripts/deploy.py enable-xhs-sessions`。该动作复用部署互斥、服务 UID 实际采集器探测、配置写入、Web/worker 受控重启和首次失败回滚；本 PR 不复制服务供应逻辑。该手动动作成功后再执行上述布尔诊断。**诊断及普通 CI 不会自动启用或重启生产。**
+
+两个入口沿用既有香港实例校验、main-only 限制与 OIDC/Workbench 授权。诊断程序临时上传到既有 incoming 目录后执行，不读取令牌、Cookie或应用环境配置文件，不打印完整进程环境；仅筛取运行进程的非敏感 socket 设置。
+
+测试位于`tools/diagnostics/tests`，由独立的 **Check personal-session operations** 在PR或手动触发时运行；只有contents只读权限，不申请香港身份、不发布。运维PR净差异不触及产品发布工作流的main推送路径，因此合入这份PR本身不会触发整站部署和重启。
+
+`web_worker_same_nonempty_socket=true` 只说明两进程加载了同一非空设置；还应核对 `*_expected_socket_loaded`、`personal_running`、`socket_present` 和 `*_socket_permission`。各检查的 `*_inspected=false` 表示未能核验，不能把相应 false 当作已证实未启用或权限不足。这些是服务/路由元数据检查，**不证明本人已登录、上游页面可用或实际搜索成功**，也不会读取本人任务和文章正文。
+
+本次本地测试使用合成 systemd/proc 元数据覆盖一致、缺失、不同路径、权限不足及无运维权限的情况。生产启用未在本次 PR 中执行。合入后可先运行只读诊断，再由管理员决定是否执行显式启用。
