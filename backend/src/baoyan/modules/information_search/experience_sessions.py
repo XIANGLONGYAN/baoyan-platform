@@ -29,9 +29,9 @@ class RecoveryRequest(BaseModel):
     task_id: str = Field(pattern=r"^[0-9a-f]{32}$")
 
 
-def install(router, path, owner_dependency, execute, cached_plan=None, preference_reader=None, tasks=None, library=None):
+def install(router, path, owner_dependency, execute, cached_plan=None, preference_reader=None, tasks=None, library=None, feedback_reader=None):
     from .workflow_api import install as install_workflow
-    install_workflow(router,path,owner_dependency,execute,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,library=library)
+    install_workflow(router,path,owner_dependency,execute,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,feedback_reader=feedback_reader,library=library)
     from .api import Source
     from .search_memory import install as install_memory, read_memory, apply_memory
     install_memory(router, path, owner_dependency)
