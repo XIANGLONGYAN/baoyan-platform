@@ -212,9 +212,10 @@ jobs:
           path: var/zhihu-follow-proof
           if-no-files-found: error
       - name: Verify profile-based pages send the latest profile without version pickers in desktop and narrow Chromium
+        id: profile_wording
         run: backend/.venv/bin/python frontend/tests/profile_wording_browser.py
       - name: Preserve profile wording browser evidence
-        if: always()
+        if: ${{ !cancelled() && (steps.profile_wording.outcome == 'success' || steps.profile_wording.outcome == 'failure') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: profile-wording-${{ github.sha }}
