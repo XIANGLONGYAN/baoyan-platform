@@ -68,6 +68,7 @@ def verify_workflow_recovery(browser, width, mode):
     login_path = '/xhs/tasks/' + source_task
     retry_requests, recovered = [], []
     qr_requests = []
+    task_checks = []
     other = dict(doc_id='official-1', goal_id='g1', platform='official', title='官网已核对资料',
                  url='https://cs.tju.edu.cn/notice', summary='其他来源的公开资料', read_text='已有官网正文')
     resumed = dict(doc_id='xhs-1', goal_id='g1', platform='xiaohongshu', title='恢复后的正文',
@@ -94,7 +95,7 @@ def verify_workflow_recovery(browser, width, mode):
             data = view
         elif path.endswith(login_path + '/demo-login-qr'):
             qr_requests.append(route.request.url)
-            if mode == 'active' or (mode == 'blank' and len(qr_requests) == 2):
+            if mode in ('active', 'eligibility') or (mode == 'blank' and len(qr_requests) == 2):
                 data = dict(qr_id='real-code', image=PNG, expires_at=__import__('time').time() + 40)
             elif mode == 'expired':
                 data = dict(qr_id='stale-code', image=PNG, expires_at=1)
@@ -109,8 +110,12 @@ def verify_workflow_recovery(browser, width, mode):
             else:
                 return route.fulfill(status=409, json={'detail': {'code': 'LOGIN_NOT_READY'}})
         elif path.endswith(login_path):
+            task_checks.append(path)
             if mode == 'ready':
                 data = dict(status='succeeded', login_demo_qr_available=False, login_retry_available=False)
+            elif mode == 'partial-error':
+                data = dict(status='partial', error=dict(code='UPSTREAM_TIMEOUT'),
+                            login_demo_qr_available=False, login_retry_available=False)
             elif verification:
                 issue = dict(code='VERIFICATION_REQUIRED')
                 data = (dict(status='failed', error=issue) if mode == 'verification-failed' else
@@ -120,7 +125,8 @@ def verify_workflow_recovery(browser, width, mode):
                 queued_status.append(path)
                 data = dict(status='running' if len(queued_status) == 1 else 'succeeded')
             else:
-                data = dict(status='failed', error=dict(code='LOGIN_REQUIRED'), login_demo_qr_available=mode != 'offline',
+                can_issue = mode != 'offline' and (mode != 'eligibility' or len(task_checks) > 1)
+                data = dict(status='failed', error=dict(code='LOGIN_REQUIRED'), login_demo_qr_available=can_issue,
                             login_retry_available=True)
         elif '/web-api/' in path:
             data = []
@@ -132,7 +138,7 @@ def verify_workflow_recovery(browser, width, mode):
     try:
         page.route(ORIGIN + '/**', serve)
         page.goto(ORIGIN + f'/research?task={task}&turn={turn}')
-        if mode not in ('offline', 'ready') and not verification:
+        if mode not in ('offline', 'eligibility', 'ready', 'partial-error') and not verification:
             dialog = page.get_by_role('dialog')
             expect(dialog).to_be_visible()
         if mode in ('blank', 'expired', 'broken'):
@@ -148,9 +154,27 @@ def verify_workflow_recovery(browser, width, mode):
                 dialog.get_by_role('button', name='刷新二维码').click()
                 expect(dialog.get_by_role('img', name='小红书官方登录二维码')).to_be_visible()
                 expect(dialog.get_by_text('请用小红书 App', exact=False)).to_be_visible()
+        elif mode == 'eligibility':
+            button = page.get_by_role('button', name='检查授权并继续')
+            expect(button).to_be_visible()
+            assert len(task_checks) == 1 and not qr_requests and not retry_requests
+            start_url = page.url
+            button.click()
+            dialog = page.get_by_role('dialog')
+            expect(dialog.get_by_role('img', name='小红书官方登录二维码')).to_be_visible()
+            expect(dialog.get_by_text('请用小红书 App', exact=False)).to_be_visible()
+            assert len(task_checks) == 2 and len(qr_requests) == 1 and not retry_requests
+            assert page.url == start_url
         elif mode == 'ready':
             expect(page.get_by_role('link', name=resumed['title'])).to_be_visible()
             assert recovered == [source_task] and not qr_requests and not retry_requests
+        elif mode == 'partial-error':
+            button = page.get_by_role('button', name='重新检查登录状态')
+            expect(button).to_be_visible()
+            with page.expect_response(lambda response: urlsplit(response.url).path.endswith(login_path)):
+                button.click()
+            expect(button).to_be_enabled()
+            assert len(task_checks) == 2 and not recovered and not qr_requests and not retry_requests
         elif verification:
             expect(page.get_by_text('请完成小红书的安全验证后再检查登录状态。')).to_be_visible()
             expect(page.get_by_role('dialog')).to_have_count(0)
@@ -184,6 +208,6 @@ def verify_workflow_recovery(browser, width, mode):
 with sync_playwright() as playwright:
     with playwright.chromium.launch(executable_path=__import__('os').environ.get('BAOYAN_CHROMIUM_EXECUTABLE')) as chromium:
         for viewport in (1440, 375):
-            for scenario in ('blank', 'expired', 'broken', 'offline', 'verification-failed', 'verification-partial', 'active', 'ready'):
+            for scenario in ('blank', 'expired', 'broken', 'offline', 'verification-failed', 'verification-partial', 'active', 'ready', 'eligibility', 'partial-error'):
                 verify_workflow_recovery(chromium, viewport, scenario)
                 print(viewport, 'workflow', scenario, 'passed')
