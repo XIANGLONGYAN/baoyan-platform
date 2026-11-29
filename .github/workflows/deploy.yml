@@ -211,6 +211,23 @@ jobs:
           name: zhihu-follow-${{ github.sha }}
           path: var/zhihu-follow-proof
           if-no-files-found: error
+      - name: Verify video interview in the built workbench
+        shell: bash
+        run: |
+          mkdir -p var/video-interview-proof
+          curl --fail --silent --show-error --location --retry 2 https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip -o "$RUNNER_TEMP/vosk-cn-0.22.zip"
+          backend/.venv/bin/python scripts/check_interview_model.py --upstream-zip "$RUNNER_TEMP/vosk-cn-0.22.zip" --archive frontend/dist/assets/speech/cn-0.22.tar.gz | tee var/video-interview-proof/model.log
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          espeak-ng -v cmn -s 145 -w "$RUNNER_TEMP/interview-cn.wav" '我主要负责数据清洗，研究结果显示准确率提高了。'
+          ffmpeg -nostdin -loglevel error -y -i "$RUNNER_TEMP/interview-cn.wav" -af apad=pad_dur=2 -ar 48000 -ac 1 "$RUNNER_TEMP/interview-mic.wav"
+          VIDEO_ASR_WAV="$RUNNER_TEMP/interview-mic.wav" backend/.venv/bin/python frontend/tests/video_interview_browser.py | tee var/video-interview-proof/browser.log
+      - name: Preserve video interview evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: video-interview-${{ github.sha }}
+          path: var/video-interview-proof
+          if-no-files-found: warn
       - name: Verify profile-based pages send the latest profile without version pickers in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_wording_browser.py
       - name: Preserve profile wording browser evidence
