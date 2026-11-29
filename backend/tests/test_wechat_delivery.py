@@ -40,6 +40,44 @@ def test_legacy_shared_reads_require_unambiguous_owner_publisher_and_original(tm
         assert inbox_read()
 
 
+def test_topic_inbox_migration_preserves_personal_source_and_owner_boundaries(tmp_path):
+    from baoyan.modules.information_search.wechat_preferences import PersonalStore
+
+    path = tmp_path / 'upgrade.db'
+    store = Store(path)
+    topic = store.add('alice', 'wechat', 'topic-discovery:招生', '公开发现', {'topic': '招生'})
+    alice_source = store.add('alice', 'wechat', 'tju_yz', '天大研招', {'account': 'tju_yz'})
+    bob_source = store.add('bob', 'wechat', 'tju_yz', '天大研招', {'account': 'tju_yz'})
+    topic_key, personal_key = (json.dumps(path) for path in ('/s/topiconly', '/s/personalandtopic'))
+
+    with store.database() as db:
+        db.execute("""CREATE TABLE wechat_ratings(article INTEGER PRIMARY KEY REFERENCES wechat_inbox(id)
+            ON DELETE CASCADE,rating TEXT NOT NULL,revision INTEGER NOT NULL)""")
+        for owner, key, link, evidence, rating, revision in (
+            ('alice', topic_key, 'topiconly', [topic], 'less', 3),
+            ('alice', personal_key, 'personalandtopic', [topic, alice_source], 'helpful', 4),
+            ('bob', topic_key, 'topiconly', [bob_source], 'neutral', 5),
+        ):
+            url = 'https://mp.weixin.qq.com/s/' + link
+            for follow_id in evidence:
+                db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)', (follow_id,key,link,url,'摘要',1))
+            article = db.execute("""INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found,is_read)
+                VALUES(?,?,?,?,?,?,?,1) RETURNING id""", (owner,key,'来源',link,url,'摘要',1)).fetchone()[0]
+            db.execute('INSERT INTO wechat_ratings VALUES(?,?,?)', (article,rating,revision))
+
+    for _ in range(2):
+        with PersonalStore(path).database() as db:
+            assert [tuple(row) for row in db.execute("""SELECT a.owner,a.source_key,a.target,a.is_read,r.rating,r.revision
+                FROM personal_wechat_articles a JOIN personal_wechat_ratings r ON r.article=a.id
+                ORDER BY a.owner,a.source_key""")] == [
+                    ('alice', personal_key, 'tju_yz', 1, 'helpful', 4),
+                    ('bob', topic_key, 'tju_yz', 1, 'neutral', 5),
+                ]
+            assert db.execute('SELECT count(*) FROM personal_wechat_articles').fetchone()[0] == 2
+            assert db.execute('SELECT count(*) FROM wechat_inbox').fetchone()[0] == 3
+            assert db.execute('SELECT count(*) FROM wechat_ratings').fetchone()[0] == 3
+
+
 def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
     client, task_store, _, _, account_dir, alice = web
     monkeypatch.setenv('ACCOUNT_DATA_DIR', str(account_dir))

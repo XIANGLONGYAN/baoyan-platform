@@ -89,14 +89,29 @@ def initialize(db):
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     if not {'wechat_inbox','wechat_ratings'} <= tables:
         return
-    db.execute("""INSERT OR IGNORE INTO personal_wechat_articles
+    # Legacy inbox rows without a surviving follow still migrate. A row tied
+    # only to public topic discovery stays out of the personal article stream.
+    classified_inbox = """WITH classified AS (
+        SELECT i.*,
+        (SELECT f.target FROM follows f JOIN follow_evidence e ON e.follow_id=f.id
+         WHERE f.owner=i.owner AND e.source_key=i.source_key AND f.platform='wechat'
+         AND f.target NOT LIKE 'discovery:%' AND f.target NOT LIKE 'topic-discovery:%'
+         ORDER BY f.id LIMIT 1) AS personal_target,
+        EXISTS (SELECT 1 FROM follows f JOIN follow_evidence e ON e.follow_id=f.id
+                WHERE f.owner=i.owner AND e.source_key=i.source_key AND f.platform='wechat'
+                AND f.target LIKE 'topic-discovery:%') AS from_topic
+        FROM wechat_inbox i
+    ), eligible AS (
+        SELECT * FROM classified WHERE personal_target IS NOT NULL OR NOT from_topic
+    )"""
+    db.execute(f"""INSERT OR IGNORE INTO personal_wechat_articles
         (owner,source_key,target,label,title,url,excerpt,found,is_read)
-        SELECT i.owner,i.source_key,COALESCE((SELECT f.target FROM follows f JOIN follow_evidence e
-        ON e.follow_id=f.id WHERE f.owner=i.owner AND e.source_key=i.source_key AND f.platform='wechat'
-        AND f.target NOT LIKE 'discovery:%' ORDER BY f.id LIMIT 1),''),i.label,i.title,i.url,i.excerpt,i.found,i.is_read
-        FROM wechat_inbox i""")
-    db.execute("""INSERT OR IGNORE INTO personal_wechat_ratings
-        SELECT a.id,r.rating,r.revision FROM wechat_ratings r JOIN wechat_inbox i ON i.id=r.article
+        {classified_inbox}
+        SELECT owner,source_key,COALESCE(personal_target,''),label,title,url,excerpt,found,is_read
+        FROM eligible""")
+    db.execute(f"""INSERT OR IGNORE INTO personal_wechat_ratings
+        {classified_inbox}
+        SELECT a.id,r.rating,r.revision FROM wechat_ratings r JOIN eligible i ON i.id=r.article
         JOIN personal_wechat_articles a ON a.owner=i.owner AND a.source_key=i.source_key""")
     db.execute("INSERT OR IGNORE INTO personal_wechat_migrations VALUES('inbox-v1')")
 
