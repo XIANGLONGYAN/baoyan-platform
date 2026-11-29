@@ -1,0 +1,146 @@
+import asyncio
+import json
+import time
+from types import SimpleNamespace
+from uuid import uuid4
+import httpx
+import pytest
+from test_search_workflow import Fixture, setup, body
+from baoyan.modules.information_search.api import Source, SearchBlock, SearchResponse
+from baoyan.modules.information_search import workflow_model
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('code',['SEARCH_CONTEXT_BUDGET','SEARCH_ACTIVE_BUDGET'])
+async def test_second_document_expansion_budget_keeps_first_card(tmp_path,monkeypatch,code):
+    from fastapi import HTTPException
+    f=Fixture();original=f.model
+    async def runner(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='interpret':result['scope_patch']['goals.g1.platforms']=dict(value=['official'],status='explicit',source=data['source_turn_ref'])
+        if stage=='assess':
+            if len(data['documents_with_paragraph_ids'])==1:raise HTTPException(422,detail={'code':code})
+            result['items'][0].update(satisfies_goal=True)
+            result['items'][1].update(read_priority='high',coverage='partial',satisfies_goal=False,next_read_segments=['p11'])
+        return result
+    f.model=runner;owner,app,runtime=setup(tmp_path,f)
+    async def execute(*args,**kwargs):
+        sources=[Source(platform='official',title=str(i),url=f'https://example.edu.cn/{i}',read_status='readable',read_text='\n'.join(['A'*800]*11)) for i in range(2)]
+        return SearchResponse(blocks=[SearchBlock(status='evidence',sources=sources,points=[],blocked_sources=[])])
+    runtime.execute=execute
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        result=(await c.post('/w/workflow/turns',json=body())).json()
+        assert result['state']=='completed' and len(result['cards'])==1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('mode',['exhausted','cancel_before','cancel_during','timeout'])
+async def test_recovery_read_obeys_budget_and_persistent_cancel(tmp_path,mode):
+    f=Fixture();owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        request=body();await c.post('/w/workflow/turns',json=request)
+        identifier=uuid4().hex;task,turn=request['task_id'],request['turn_id'];route=f'/w/workflow/tasks/{task}/turns/{turn}'
+        row=runtime.store.turn('alice',task,turn);data=json.loads(row['data'])
+        data.update(recovery_tasks=[identifier],recovery_contexts={identifier:{'goal_id':'g1','query':'same'}})
+        if mode=='exhausted':data['budget']['active_used']=91
+        if mode=='timeout':data['budget']['active_used']=89.9
+        with runtime.store.db() as db:db.execute('UPDATE search_turns SET data=? WHERE id=?',(json.dumps(data),turn))
+        runtime.tasks=SimpleNamespace(get=lambda identifier,owner:SimpleNamespace(status='succeeded',error=None,request=SimpleNamespace(keywords=['same'])))
+        reads=[];cancelled=asyncio.Event();started=asyncio.Event()
+        async def slow(*args,**kwargs):
+            reads.append(1);started.set()
+            try:await asyncio.sleep(10)
+            finally:cancelled.set()
+        runtime.execute=slow
+        if mode=='cancel_before':
+            claim=runtime.store.claim_recovery
+            def cancel_on_claim(*args):
+                value=claim(*args);runtime.store.cancel(*args);return value
+            runtime.store.claim_recovery=cancel_on_claim
+        began=time.monotonic()
+        pending=asyncio.create_task(c.post(route+'/recover',json={'task_id':identifier}))
+        if mode=='cancel_during':
+            await asyncio.wait_for(started.wait(),1)
+            assert (await c.delete(route)).status_code==204
+        response=await asyncio.wait_for(pending,1)
+        assert time.monotonic()-began<.7
+        assert response.status_code in (409,422)
+        if mode in ('exhausted','cancel_before'):assert reads==[]
+        else:assert reads==[1] and cancelled.is_set()
+        after=runtime.store.turn('alice',task,turn)
+        assert json.loads(after['data'])['recovery_tasks']==[identifier]
+        assert after['state']==('cancelled' if mode.startswith('cancel') else 'completed')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('incorrect_complete',[False,True])
+async def test_truncated_source_never_becomes_complete_when_snapshot_is_consumed(tmp_path,incorrect_complete):
+    f=Fixture();original=f.model;seen=[]
+    async def execute(*args,**kwargs):
+        return SearchResponse(blocks=[SearchBlock(status='evidence',sources=[Source(platform='official',title='public',url='https://example.edu.cn/a',read_status='readable',read_text='verified positive body',text_truncated=True)],points=[],blocked_sources=[])])
+    async def runner(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='interpret':result['scope_patch']['goals.g1.platforms']=dict(value=['official'],status='explicit',source=data['source_turn_ref'])
+        if stage=='assess':
+            view=data['documents_with_paragraph_ids'][0];seen.append(data)
+            assert view['text_truncated'] is True and not view['has_unread']
+            assert data['body_read_status'][view['doc_id']]=='truncated'
+            result['items'][0].update(coverage='complete' if incorrect_complete and len(seen)==1 else 'truncated',satisfies_goal=True)
+        return result
+    f.execute=execute;f.model=runner;owner,app,runtime=setup(tmp_path,f)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        request=body();result=(await c.post('/w/workflow/turns',json=request)).json()
+        assert result['state']=='completed' and len(result['cards'])==1
+        assert result['cards'][0]['text_truncated'] is True
+        data=json.loads(runtime.store.turn('alice',request['task_id'],request['turn_id'])['data'])
+        assert data['documents'][0]['text_truncated'] is True and len(seen)==(2 if incorrect_complete else 1)
+
+
+@pytest.mark.asyncio
+async def test_truncation_survives_official_xhs_queue_and_source_boundaries(monkeypatch):
+    from test_information_search_official import setup_search
+    from test_information_search_xhs import Connector,card,detail
+    from baoyan.modules.information_search import official,xhs,xhs_queue
+    from baoyan.modules.information_search.api import build_block
+    from baoyan.modules.xiaohongshu.schemas import ResearchRequest
+    url='https://cs.tju.edu.cn/notice/2026.htm'
+    title='天津大学计算机学院2026年夏令营通知'
+    async def browser(address):
+        return dict(url=address,title=title,text='天津大学计算机学院2026年夏令营报名材料研究计划。'+('背景正文。'*4000),text_truncated=True)
+    setup_search(monkeypatch,[dict(url=url,title=title)],browser)
+    records=await official.search_official('alice',title)
+    assert records and records[0]['text_truncated'] is True
+    note='a'*24;value=detail(note,'面试经验正文。'*2500)
+    value['data']['text_truncated']=True
+    records=await xhs.search_xhs('alice','面试',connector_factory=lambda:Connector([card(note,'面试')],{'opaque-'+note:value}))
+    assert records[0]['text_truncated'] is True
+    async def acquired(*args):return records
+    monkeypatch.setattr(xhs_queue,'search_xhs',acquired)
+    async def progress(*args):pass
+    outcome=await xhs_queue.run_evidence_task(ResearchRequest(mode='collect',keywords=['面试']),on_progress=progress,owner='alice')
+    assert outcome.result.sources[0].text_truncated is True
+    record=SimpleNamespace(result=outcome.result,error=None,status='succeeded',request=SimpleNamespace(keywords=['面试']))
+    roundtrip=xhs_queue.evidence_records(record)
+    assert roundtrip[0]['text_truncated'] is True
+    async def replay(*args):return roundtrip
+    token=official.WORKFLOW_READ_ALL.set(True)
+    try:
+        block=await build_block('alice',replay,'面试',None,platforms=['xiaohongshu'])
+        assert block.sources[0].text_truncated is True
+    finally:official.WORKFLOW_READ_ALL.reset(token)
+
+
+@pytest.mark.parametrize('upstream_cut,text_size',[(False,12001),(True,100),(False,100)])
+def test_old_library_snapshot_clipping_remains_visible(tmp_path,upstream_cut,text_size):
+    from datetime import datetime,timezone
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore
+    from baoyan.modules.information_search.topic import saved_pages
+    library=LibraryStore(tmp_path/'saved.sqlite');library.init()
+    fetched=datetime.now(timezone.utc).isoformat()
+    snapshot=dict(title='interview',text='A'*text_size,text_truncated=upstream_cut,url='https://example.edu.cn/article',fetched_at=fetched)
+    with library.db() as db:
+        db.execute('INSERT INTO information_items VALUES(?,?,?,?,?,1,1,?,?,?,?,?)',('id','alice','link:id','official',json.dumps(snapshot),'[]','','',fetched,fetched))
+    source,=list(saved_pages(library,'alice','',['official']))
+    assert source.source.text_truncated==(upstream_cut or text_size>12000)
+    assert len(source.source.read_text)==min(12000,text_size)
+    assert list(saved_pages(library,'bob','',['official']))==[]

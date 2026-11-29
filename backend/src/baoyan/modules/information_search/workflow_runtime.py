@@ -103,6 +103,8 @@ def visible_text(text):
 def validate_assessment(item, doc, goal):
     if item.doc_id != doc['doc_id'] or item.goal_id != goal['goal_id']:
         raise ValueError('Assessment identity mismatch')
+    if doc.get('text_truncated') and item.coverage != 'truncated':
+        raise ValueError('Truncated source snapshot must retain truncated coverage')
     refs = {p['paragraph_id']:p['text'] for p in doc['paragraphs']}
     evidence = {}
     for e in item.evidence:
@@ -303,7 +305,7 @@ class Workflow:
                 # Fit the entire serialized input, including indexes and goal metadata.
                 windows=[{**view,'unread_segments':list(view['unread_segments'])} for view in window]
                 payload=dict(goal=goal,documents_with_paragraph_ids=windows,
-                    body_read_status={view['doc_id']:'partial' if view['has_unread'] else 'readable' for view in windows})
+                    body_read_status={view['doc_id']:'truncated' if view.get('text_truncated') else 'partial' if view['has_unread'] else 'readable' for view in windows})
                 while len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):
                     largest=max(windows,key=lambda view:len(view['unread_segments']))
                     if not largest['unread_segments']:break
@@ -336,7 +338,12 @@ class Workflow:
                     if len(expanded['paragraphs'])==len(view['paragraphs']):break
                     payload=payload_for([expanded])
                     if len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):break
-                    revised=await assess(payload)
+                    try:
+                        revised=await assess(payload)
+                    except HTTPException as error:
+                        if approved and model.is_budget_stop(error):
+                            return approved
+                        raise
                     assessment=revised.items[0];view=payload['documents_with_paragraph_ids'][0]
                 original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
                 for evidence in assessment.evidence:evidence.paragraph_id=original_ids[evidence.paragraph_id]
@@ -394,7 +401,7 @@ class Workflow:
                 for goal in goals:
                     if goal.get('platforms',{}).get('value') and s.platform not in goal['platforms']['value']: continue
                     did='d'+sha256((goal['goal_id']+str(identity(s.platform,s.url))).encode()).hexdigest()[:20]
-                    cached_batch.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
+                    cached_batch.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,text_truncated=s.text_truncated,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
         rounds=range(1) if reference else ([-1,0,1] if cached_batch else [0,1])
         for expansion in rounds:
             if reference:
@@ -443,7 +450,7 @@ class Workflow:
                         seen.add(key)
                         doc_id='d'+sha256((q.goal_id+str(key[1])).encode()).hexdigest()[:20]
                         doc=dict(doc_id=doc_id,goal_id=q.goal_id,title=source.title,url=source.url,platform=source.platform,
-                            publisher=source.publisher,invitation=source.invitation.model_dump() if source.invitation else None,wechat_invitation=source.wechat_invitation.model_dump() if source.wechat_invitation else None,body=source.read_text,paragraphs=paragraphs(source.read_text),created_at=source.created_at)
+                            publisher=source.publisher,invitation=source.invitation.model_dump() if source.invitation else None,wechat_invitation=source.wechat_invitation.model_dump() if source.wechat_invitation else None,body=source.read_text,text_truncated=source.text_truncated,paragraphs=paragraphs(source.read_text),created_at=source.created_at)
                         batch.append(doc)
             documents.extend(batch)
             save('assessing')
@@ -466,7 +473,7 @@ class Workflow:
         approved.sort(key=rank)
         evidence_ids={doc['doc_id']:{e.evidence_id for e in assessment.evidence} for doc,assessment in approved}
         cards=[Card(doc_id=doc['doc_id'],goal_id=doc['goal_id'],title=doc['title'],url=doc['url'],platform=doc['platform'],publisher=doc['publisher'],invitation=doc.get('invitation'),wechat_invitation=doc.get('wechat_invitation'),
-                    summary=' '.join(c.text for c in assessment.contributions)[:800],read_text=doc['body']).model_dump() for doc,assessment in approved]
+                    summary=' '.join(c.text for c in assessment.contributions)[:800],read_text=doc['body'],text_truncated=bool(doc.get('text_truncated'))).model_dump() for doc,assessment in approved]
         blocks=[]
         if (len(goals)>1 or reference) and approved:
             save('composing')
@@ -515,13 +522,35 @@ class Workflow:
             raise HTTPException(409,detail={'code':'SEARCH_SCOPE_CHANGED'})
         row=self.store.claim_recovery(owner,task,turn)
         budget=model.Budget(data.get('budget'))
+        def save_recovery(state):
+            data['budget']=budget.record()
+            self.store.write(owner,task,turn,row['claim'],state,data)
         try:
             async def exact(identity_owner,query):
                 return evidence_records(record) if identity_owner==owner and query==context['query'] else []
             from .official import WORKFLOW_READ_ALL
             token=WORKFLOW_READ_ALL.set(True)
             try:
-                result=await self.execute(InformationQuery(query=context['query'],sources=['xiaohongshu']),owner,authoritative=True,xhs_handler=exact)
+                # Recheck the durable claim before launching any source work, and
+                # cancel the in-flight reader promptly if the owner cancels it.
+                save_recovery('reading')
+                if budget.remaining()<=0:
+                    raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'})
+                async def read():
+                    pending=asyncio.create_task(self.execute(InformationQuery(query=context['query'],sources=['xiaohongshu']),owner,authoritative=True,xhs_handler=exact))
+                    try:
+                        while not pending.done():
+                            save_recovery('reading')
+                            await asyncio.wait({pending},timeout=.05)
+                        save_recovery('reading')
+                        return pending.result()
+                    finally:
+                        if not pending.done():pending.cancel()
+                        await asyncio.gather(pending,return_exceptions=True)
+                try:
+                    result=await budget.wait(read(),timeout=budget.remaining())
+                except TimeoutError:
+                    raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'}) from None
             finally:WORKFLOW_READ_ALL.reset(token)
             goal=next(g for g in scope['goals'] if g['goal_id']==context['goal_id'])
             docs=[]
@@ -529,16 +558,13 @@ class Workflow:
                 for s in block.sources:
                     if s.read_status=='readable' and s.read_text.strip():
                         did='d'+sha256((goal['goal_id']+str(identity(s.platform,s.url))).encode()).hexdigest()[:20]
-                        docs.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
+                        docs.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,text_truncated=s.text_truncated,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
             accepted=False
             if docs:
-                def save_recovery(state):
-                    data['budget']=budget.record()
-                    self.store.write(owner,task,turn,row['claim'],state,data)
                 accepted_docs=await self._assess_documents(request,goal,docs,budget,save_recovery)
                 for d,a in accepted_docs:
                     accepted=True
-                    card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body']).model_dump()
+                    card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body'],text_truncated=bool(d.get('text_truncated'))).model_dump()
                     data['cards']=[c for c in data.get('cards',[]) if c['doc_id']!=d['doc_id']]+[card]
                     data['documents']=[old for old in data.get('documents',[]) if old['doc_id']!=d['doc_id']]+[d]
             data['recovery_tasks']=[i for i in data['recovery_tasks'] if i!=identifier]
@@ -549,7 +575,8 @@ class Workflow:
             self.store.write(owner,task,turn,row['claim'],'completed',data)
         except BaseException:
             data['budget']=budget.record()
-            self.store.write(owner,task,turn,row['claim'],'completed',data)
+            try:self.store.write(owner,task,turn,row['claim'],'completed',data)
+            except HTTPException:pass  # A cancelled/replaced claim must remain cancelled.
             raise
         return self.view(self.store.turn(owner,task,turn))
 

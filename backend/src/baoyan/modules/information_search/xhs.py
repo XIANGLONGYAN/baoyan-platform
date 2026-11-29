@@ -159,6 +159,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                         'url': opened, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
                         'match_text': text[:12_000], 'read_status': 'readable',
                         'read_text': text if WORKFLOW_READ_ALL.get() else '',
+                        'text_truncated': detail.get('text_truncated') is True,
                     })
                 if last_error and not any(row['read_status'] == 'readable' for row in records):
                     raise XhsSearchUnavailable(last_error.code, records)
