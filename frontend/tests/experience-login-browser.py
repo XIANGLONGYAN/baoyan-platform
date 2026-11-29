@@ -69,6 +69,7 @@ def verify_workflow_recovery(browser, width, mode):
     retry_requests, recovered = [], []
     qr_requests = []
     task_checks = []
+    held_status = []
     other = dict(doc_id='official-1', goal_id='g1', platform='official', title='官网已核对资料',
                  url='https://cs.tju.edu.cn/notice', summary='其他来源的公开资料', read_text='已有官网正文')
     resumed = dict(doc_id='xhs-1', goal_id='g1', platform='xiaohongshu', title='恢复后的正文',
@@ -96,7 +97,7 @@ def verify_workflow_recovery(browser, width, mode):
             data = view
         elif path.endswith(login_path + '/demo-login-qr'):
             qr_requests.append(route.request.url)
-            if mode in ('active', 'eligibility') or incomplete or (mode == 'blank' and len(qr_requests) == 2):
+            if mode in ('active', 'eligibility', 'slow-status') or incomplete or (mode == 'blank' and len(qr_requests) == 2):
                 data = dict(qr_id='real-code', image=PNG, expires_at=__import__('time').time() + 40)
             elif mode == 'expired':
                 data = dict(qr_id='stale-code', image=PNG, expires_at=1)
@@ -106,12 +107,17 @@ def verify_workflow_recovery(browser, width, mode):
                 data = dict(qr_id=None, image=None, expires_at=None)
         elif path.endswith(login_path + '/retry-login'):
             retry_requests.append(path)
+            if mode == 'slow-status':
+                return route.fulfill(status=503, json={'detail': {'code': 'LOGIN_CHECK_UNAVAILABLE'}})
             if mode == 'active' or incomplete:
                 data = dict(status='queued')
             else:
                 return route.fulfill(status=409, json={'detail': {'code': 'LOGIN_NOT_READY'}})
         elif path.endswith(login_path):
             task_checks.append(path)
+            if mode == 'slow-status' and len(task_checks) == 2:
+                held_status.append(route)
+                return
             if mode == 'ready':
                 data = dict(status='succeeded', login_demo_qr_available=False, login_retry_available=False)
             elif mode == 'partial-error':
@@ -197,6 +203,17 @@ def verify_workflow_recovery(browser, width, mode):
             expect(page.get_by_text('暂未检测到可用登录', exact=False)).to_be_visible()
             expect(button).to_be_enabled()
             assert len(retry_requests) == 1 and not qr_requests and not recovered
+        elif mode == 'slow-status':
+            expect(dialog.get_by_text('暂时无法继续本次搜索，请稍后再检查。')).to_be_visible()
+            assert len(retry_requests) == 1
+            with page.expect_request(lambda req: urlsplit(req.url).path.endswith(login_path)):
+                dialog.get_by_role('button', name='检查授权并继续').click()
+            page.wait_for_timeout(3400)
+            assert len(held_status) == 1 and len(retry_requests) == 1
+            with page.expect_response(lambda response: urlsplit(response.url).path.endswith(login_path + '/retry-login')):
+                held_status.pop().fulfill(json=dict(status='failed', error=dict(code='LOGIN_REQUIRED'),
+                                                    login_demo_qr_available=True, login_retry_available=True))
+            assert len(retry_requests) == 2 and not recovered
         elif incomplete:
             expect(dialog.get_by_role('img', name='小红书官方登录二维码')).to_be_visible()
             expect(dialog.get_by_text('授权已确认，正在继续本次搜索。', exact=True)).to_be_visible()
@@ -226,6 +243,6 @@ def verify_workflow_recovery(browser, width, mode):
 with sync_playwright() as playwright:
     with playwright.chromium.launch(executable_path=__import__('os').environ.get('BAOYAN_CHROMIUM_EXECUTABLE')) as chromium:
         for viewport in (1440, 375):
-            for scenario in ('blank', 'expired', 'broken', 'offline', 'verification-failed', 'verification-partial', 'active', 'ready', 'eligibility', 'partial-error', 'poll-verify', 'poll-error'):
+            for scenario in ('blank', 'expired', 'broken', 'offline', 'verification-failed', 'verification-partial', 'active', 'ready', 'eligibility', 'partial-error', 'poll-verify', 'poll-error', 'slow-status'):
                 verify_workflow_recovery(chromium, viewport, scenario)
                 print(viewport, 'workflow', scenario, 'passed')

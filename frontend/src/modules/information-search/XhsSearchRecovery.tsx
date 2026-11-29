@@ -66,7 +66,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
   const currentQr = open && qrAllowed && code && hasImage && !expired && code !== brokenQr ? code : undefined;
   const canScan = currentQr !== undefined && currentQr === loadedQr;
   const processing = mode === 'queued' || mode === 'ready';
-  const automaticCheck = mode === 'idle' && canScan && !notice;
+  const automaticCheck = mode === 'idle' && canScan && !notice && !task.isFetching;
 
   useEffect(() => {
     if (!qrAllowed) {
