@@ -103,10 +103,14 @@ def execute(identifier, store, *, model=generate):
     if not claimed: return
     session, command = claimed
     try:
+        if command['kind'] == 'video':
+            from .video import generate as video_question
+            store.finish(identifier, asyncio.run(video_question(session)))
+            return
         result, usage, name = asyncio.run(asyncio.wait_for(model(session, command['kind']), timeout=90))
         # Validate injected adapters too, so fixtures cannot bypass publication checks.
         validate(result, session, command['kind'], context(session))
         store.finish(identifier, result, usage, name)
     except ModelError as error: store.finish(identifier, error=error.code)
-    except TimeoutError: store.finish(identifier, error='MODEL_UNAVAILABLE')
+    except TimeoutError: store.finish(identifier, error='VIDEO_FOLLOWUP_TIMEOUT' if command['kind'] == 'video' else 'MODEL_UNAVAILABLE')
     except Exception: store.finish(identifier, error='INTERVIEW_FAILED')
