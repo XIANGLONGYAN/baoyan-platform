@@ -33,7 +33,7 @@ uv run --project backend --extra api --frozen python -m baoyan.modules.mentor_ma
 
 registry格式为`{"机构全称":{"scope":"domestic","city":"上海","evidence":{"url":"...","note":"核对依据"}}}`；city缺失不自动填。scope为domestic/foreign/unknown，非unknown必须有依据。`--aliases`可提供已核验姓名别名数组，含mentor_id、alias、review_status=verified及evidence。
 
-默认读取模块`research-keywords.json`；自定义`--keywords`支持keyword_id、canonical_name、category、aliases。它是有限术语起点，不代表全面学科词典。MOF与催化不作为同义词合并。
+默认调用模块`vocabulary.load_keywords()`，组合2022官方学科分类、项目整理研究术语和兼容种子，共509个概念。`research-keywords.json`仅保留旧14词作为兼容种子，不是默认词库的全部内容；自定义`--keywords`支持keyword_id、canonical_name、category、aliases。扩展词库仍是有限术语起点，不代表穷尽的学科词典。MOF与催化不作为同义词合并。
 
 `MENTOR_LIBRARY_DIR`指定私有库目录，默认`XHS_APP_DATA_DIR/mentor-library`；推荐任务库位于`XHS_APP_DATA_DIR/mentor-recommendations.sqlite3`。web和worker需使用同一数据根。导入应使用生产服务账号并核验读取权限，不能仅证明管理员能打开文件。启动现有worker才能执行模型解释。
 

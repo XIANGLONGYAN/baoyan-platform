@@ -8,6 +8,23 @@ from baoyan.modules.mentor_matching.library.vocabulary import ROOT, load_keyword
 from baoyan.modules.mentor_matching.library.terms import contains_term
 
 
+def test_taxonomy_reproduction_rejects_unpinned_pdf_before_parsing(tmp_path, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+    script = Path(__file__).parents[2] / 'scripts/mentor_knowledge_base/build_discipline_taxonomy.py'
+    spec = importlib.util.spec_from_file_location('taxonomy_reproduction', script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.SOURCE_SHA256 == json.loads((ROOT / 'discipline-taxonomy.json').read_text('utf-8'))['source_sha256']
+    def unexpected_parse(*args):
+        pytest.fail('Untrusted PDF must be rejected before parsing')
+    monkeypatch.setattr(module, 'PdfReader', unexpected_parse)
+    source = tmp_path / 'changed.pdf'
+    source.write_bytes(b'%PDF-1.7\nmodified source')
+    with pytest.raises(ValueError, match='SHA-256 mismatch'):
+        module.extract(source)
+
+
 def test_official_taxonomy_complete_and_parented():
     nodes = json.loads((ROOT / 'discipline-taxonomy.json').read_text(encoding='utf-8'))['nodes']
     codes = {n['code'] for n in nodes}

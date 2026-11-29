@@ -4,6 +4,7 @@ Run from repository root, passing a downloaded official PDF. No network access.
 """
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -11,11 +12,16 @@ import re
 from pypdf import PdfReader
 
 SOURCE = 'https://www.gov.cn/zhengce/zhengceku/2022-09/14/5709785/files/bb23485679bf489aba5d3299c36e0606.pdf'
+SOURCE_SHA256 = '9693faf68dd3156afc0f580fadbfe4f64dd1a815eedf1f1e56b992887a7b0fba'
 
 
 def extract(path):
+    content = Path(path).read_bytes()
+    actual_hash = hashlib.sha256(content).hexdigest()
+    if actual_hash != SOURCE_SHA256:
+        raise ValueError(f'Official source PDF SHA-256 mismatch: expected {SOURCE_SHA256}, got {actual_hash}')
     nodes = []
-    pages = PdfReader(path).pages
+    pages = PdfReader(io.BytesIO(content)).pages
     # The first two pages are title and explanatory notes.
     for page_number, page in enumerate(pages[2:], 3):
         for line in page.extract_text().splitlines():
@@ -37,7 +43,7 @@ def extract(path):
     if counts != dict(discipline_group=14, first_level_discipline=117, professional_degree=67):
         raise ValueError(f'Unexpected official directory counts: {counts}')
     return dict(version='moe-graduate-2022', source_url=SOURCE,
-                source_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),
+                source_sha256=actual_hash,
                 scope='2022 published edition; later additions are not asserted',
                 nodes=sorted(nodes, key=lambda n: n['code']))
 
