@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location('xhs_ops_diagnostics', ROOT/'tools/diagnostics/xhs_sessions.py')
 diagnostics = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(diagnostics)
