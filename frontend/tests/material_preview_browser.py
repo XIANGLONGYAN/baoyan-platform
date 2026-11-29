@@ -26,7 +26,7 @@ from baoyan.modules.materials.submission.schemas import SubmissionModelPlan, Sub
 from baoyan.modules.materials.forms import service as form_service
 from baoyan.modules.materials.forms.schemas import Mappings, Mapping
 from baoyan.modules.materials.ppt.render import sample
-from materials_editor_browser import CONTENT
+from materials_editor_browser import CONTENT, until
 from profile_browser import call, open_page, no_overflow, test_web
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -125,7 +125,26 @@ def journey(browser, origin, client, other, width):
             main.get_by_role('link', name='去修改', exact=True).click()
             expect(page).to_have_url(origin + '/materials?document=' + record['id'])
             expect(main.get_by_role('button', name='手动修改', exact=True)).to_be_visible()
-            page.goto(origin + '/files/materials/' + record['id'])
+            if record['submission_plan_id']:
+                # A new immutable plan must not borrow the cached preview of the old plan.
+                main.get_by_role('button', name='手动修改', exact=True).click()
+                with page.expect_response(lambda response: '/submission/documents/' in response.url and response.request.method == 'PUT') as saved:
+                    main.get_by_label('文件 1', exact=True).fill('【示例】已更新清单')
+                record = saved.value.json()
+                expect(main.get_by_label('保存状态')).to_have_text('已保存')
+                page.get_by_role('link', name='文件夹', exact=True).click()
+                page.get_by_role('link', name='做好的材料', exact=True).click()
+                held = []
+                page.route('**/web-api/materials/submission/plans/' + record['submission_plan_id'], lambda route: held.append(route))
+                page.get_by_role('link', name=re.compile('^' + re.escape(record['title']))).click()
+                expect(main.get_by_role('status').filter(has_text='正在读取材料')).to_be_visible()
+                expect(main.get_by_role('heading', name='文件清单', exact=True)).to_have_count(0)
+                until(page, lambda: bool(held), 'new submission plan requested')
+                for route in held: route.continue_()
+                page.unroute('**/web-api/materials/submission/plans/' + record['submission_plan_id'])
+                expect(main.get_by_role('region', name='材料预览', exact=True)).to_contain_text('【示例】已更新清单')
+            else:
+                page.goto(origin + '/files/materials/' + record['id'])
             page.get_by_role('link', name='← 做好的材料', exact=True).click()
             expect(page).to_have_url(origin + '/files?folder=materials')
             # Another authenticated account receives no document, plan or exported bytes.

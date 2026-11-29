@@ -155,6 +155,7 @@ def verify(browser,width):
 
 if __name__=='__main__':
     PROOF.mkdir(parents=True,exist_ok=True)
+    (PROOF/'workspace-layout.json').write_text('[]')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),chromium_sandbox=sys.platform.startswith('linux'))
         for width in (1440,390):verify(browser,width)

@@ -24,7 +24,7 @@ export default function MaterialPreviewPage() {
 function PreviewPage({ owner, id }: { owner: string; id: string }) {
   const current = useQuery({ queryKey: ['materials', owner, 'document', id], queryFn: ({ signal }) => request<Material>(`/materials/documents/${id}`, { expectedUser: owner, signal }) });
   const record = current.data;
-  const plan = useQuery({ queryKey: ['materials', owner, 'submission-plan', id], queryFn: ({ signal }) => request<Plan>(`/materials/submission/plans/${record!.submission_plan_id}`, { expectedUser: owner, signal }), enabled: !!record?.submission_plan_id });
+  const plan = useQuery({ queryKey: ['materials', owner, 'submission-plan', record?.submission_plan_id], queryFn: ({ signal }) => request<Plan>(`/materials/submission/plans/${record!.submission_plan_id}`, { expectedUser: owner, signal }), enabled: !!record?.submission_plan_id });
   const [page, setPage] = useState(1), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);

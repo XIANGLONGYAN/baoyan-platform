@@ -49,6 +49,7 @@ async def model(config, instructions, payload, schema, **kwargs):
 
 def main():
     PROOF.mkdir(parents=True, exist_ok=True)
+    (PROOF/'workspace-layout.json').write_text('[]')
     fixtures = PROOF/'fixtures'; fixtures.mkdir(exist_ok=True)
     for layout in ('left','top','merged'):
         (fixtures/f'fictional-{layout}.docx').write_bytes(sample_docx(layout))

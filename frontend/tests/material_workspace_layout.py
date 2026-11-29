@@ -23,6 +23,8 @@ def check_workspace(page, proof, name):
         if width > 900:
             assert measurements['scrollHeight'] <= height, (name, width, measurements)
             assert abs(measurements['left'] - measurements['right']) <= 2, (name, measurements)
+            for button in workspace.locator('.material-export-bar button').all():
+                expect(button).to_be_in_viewport()
             textarea = workspace.get_by_label('告诉 AI 怎么改', exact=True)
             if textarea.count() and textarea.is_visible():
                 box = textarea.bounding_box()

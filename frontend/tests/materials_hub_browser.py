@@ -335,6 +335,7 @@ def without_profile(browser,origin,client,width):
 def main():
     global ACCOUNT_DIR
     PROOF.mkdir(parents=True,exist_ok=True)
+    (PROOF/'workspace-layout.json').write_text('[]')
     with TemporaryDirectory() as folder,socket.socket() as listener:
         root=Path(folder);ACCOUNT_DIR=root/'accounts';listener.bind(('127.0.0.1',0));origin=f'http://127.0.0.1:{listener.getsockname()[1]}'
         app=create_web_app(Settings(root/'data','synthetic-key',collection_enabled=False),account_settings=AccountSettings(data_dir=ACCOUNT_DIR,public_origin=origin),frontend_dir=ROOT/'frontend/dist',enqueue=lambda _:None,notice_enqueue=lambda _:None)
