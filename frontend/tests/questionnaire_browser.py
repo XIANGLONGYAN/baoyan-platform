@@ -210,12 +210,16 @@ def resume_and_complete(browser, client, origin, width):
             frame.get_by_role('button', name='替换', exact=True).click()
         frame.get_by_role('button', name='粘贴文字介绍', exact=True).click()
         frame.get_by_label('文字介绍', exact=True).fill(profile.RESUME_TEXT)
+        calls = len(profile.model_calls)
         frame.get_by_role('button', name='识别文字', exact=True).click()
+        # The previous result stays on screen until the new one arrives; wait for this recognition to finish.
+        profile.wait_for(lambda: len(profile.model_calls) == calls + 1, 'text was not recognized')
+        expect(frame.get_by_role('button', name='识别文字', exact=True)).to_be_enabled()
         expect(frame.get_by_role('button', name='确认并填入问卷')).to_be_visible()
-        assert frame.locator('#question input[type=checkbox]:checked').count() == 0
+        expect(frame.locator('#question input[type=checkbox]:checked')).to_have_count(0)
         frame.get_by_role('checkbox', name='院校：【示例】华东某大学', exact=True).check()
         frame.get_by_role('button', name='确认并填入问卷').click()
-        assert frame.evaluate("d('background').school") == FACTS['school']
+        frame.wait_for_function("d('background').school === %s" % json.dumps(FACTS['school']))
         assert not frame.evaluate("d('background').major")
         # A completed saved questionnaire opens its status instead of the embedded document.
         body = confirmation()
