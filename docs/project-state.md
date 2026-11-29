@@ -1,5 +1,12 @@
 # 当前项目状态与下一步
 
+## 2026-11-29 PR146/147个人小红书运维与恢复状态合入
+
+- 负责人明确要求#146、#147合入。维护侧核对5文件运维差异及3文件前端恢复差异，与main组合无冲突；原固定head的专用CI46244912540（39项）与完整CI46244474073均SUCCESS。依次普通merge，最终应用提交为 `1270b60d185264f6c3b90d256af4d3d79594f9f8`。
+- #146新增只读socket/服务/运行进程路由布尔诊断，以及main管理员显式enable入口；本轮不执行enable-xhs-sessions，不因合入运维工具自动配置或重启。#147修复无有效QR时的扫码误提示、资格刷新与续跑状态，保留其他来源正文，未将等待恢复显示为最终无结果。
+- 最终[发布46253880341](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46253880341)整体SUCCESS，1273项后端及恢复流程/主线浏览器检查、香港部署和发布后业务回归通过。独立公网health200、revision匹配1270b60d185264f6c3b90d256af4d3d79594f9f8。来源平台真人扫码与实际检索不由受控浏览器回放替代。
+- 发布前[只读诊断46253927885](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46253927885)与发布后[只读诊断46255847878](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46255847878)均SUCCESS：web/worker实际运行，但个人会话供应服务未运行/未设自启、socket及个人配置文件不存在，两进程未加载个人socket。对应检查均inspected=true；这是已核实未启用，不能归因于用户未扫码。未执行enable-xhs-sessions。本批代码上线不等同本人二维码或真实检索已可用。
+
 ## 2026-11-29 PR69按负责人要求合入
 
 - 负责人在维护侧修复后明确要求直接合入#69。已核对head c5b83272779690e206be2f88be08710d5ccf9ac5、main a8a9b21bd17c924397a22d256a369e4d0732ac38及CI46223775133成功，普通merge合入提交为 `76f7b111f774b4648008bdeedb84b512c60eca5d`。
