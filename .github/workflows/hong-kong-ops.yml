@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [diagnostics, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [diagnostics, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
 
 permissions:
   contents: read
@@ -106,6 +106,21 @@ jobs:
             *) exit 1;;
           esac
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c "$command"
+      - name: Explicitly enable personal Xiaohongshu sessions using the existing deploy transaction
+        if: inputs.operation == 'enable-xhs-sessions'
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B scripts/deploy.py enable-xhs-sessions'
+      - name: Inspect personal Xiaohongshu routing without issuing QR codes or logging credentials
+        if: inputs.operation == 'diagnose-xhs-sessions' || inputs.operation == 'enable-xhs-sessions'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_sessions.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_sessions.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_sessions.py /srv/yanluai/incoming/xhs_sessions.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_sessions.py'
       - name: Read service status and startup errors
         if: inputs.operation == 'diagnostics' || inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
