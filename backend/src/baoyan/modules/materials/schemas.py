@@ -20,6 +20,7 @@ class Input(BaseModel):
 
 class FileRead(Input):
     id: UUID
+    folder_id: UUID | None = None
     filename: str
     media_type: str
     bytes: int

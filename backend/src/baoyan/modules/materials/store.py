@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from .schemas import DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead
 from .resume import store as resume_store
@@ -59,6 +59,8 @@ class MaterialStore:
                     current = db.execute('SELECT 1 FROM current_resumes WHERE file_id=?', (row['id'],)).fetchone()
                     value['category'] = auto_category(value['filename'], bool(current))
                     db.execute('UPDATE files SET body=? WHERE id=?', (json.dumps(value, ensure_ascii=False), row['id']))
+            from .folders import migrate
+            migrate(db)
             from .packages import init_packages
             init_packages(db)
             resume_store.init_resume(db)
@@ -78,7 +80,7 @@ class MaterialStore:
         finally:
             db.close()
 
-    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False, category=None, width=None, height=None):
+    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False, category=None, folder_id=None, width=None, height=None):
         from uuid import UUID
         from .file_library import auto_category
         identifier = str(UUID(str(identifier))) if identifier is not None else str(uuid4())
@@ -89,10 +91,13 @@ class MaterialStore:
         try:
             with self.connection() as db:
                 db.execute('BEGIN IMMEDIATE')
+                from .folders import destination
+                folder = destination(db, owner, folder_id, record.category)
+                record.folder_id, record.category = UUID(folder['id']), folder['system_key'] or 'other'
                 old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
-                    if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category:raise Conflict()
+                    if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category or str(previous.folder_id)!=str(record.folder_id):raise Conflict()
                     if current_resume:self._mark_resume(db,owner,identifier)
                     return self._flag(db,owner,previous)
                 if path.is_symlink():raise ValueError('Invalid material path')
@@ -147,14 +152,17 @@ class MaterialStore:
             self._mark_resume(db, owner, identifier)
         return FileRead.model_validate_json(row[0]).model_copy(update={'current_resume': True})
 
-    def edit_file(self, owner, identifier, category, filename=None):
+    def edit_file(self, owner, identifier, category=None, filename=None, folder_id=None):
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT body FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
             if row is None:
                 return None
             record = FileRead.model_validate_json(row[0])
-            record.category = category
+            if folder_id is not None or category is not None:
+                from .folders import destination
+                folder = destination(db, owner, folder_id, category or record.category)
+                record.folder_id, record.category = UUID(folder['id']), folder['system_key'] or 'other'
             if filename is not None:
                 record.filename = filename
             db.execute('UPDATE files SET body=? WHERE owner=? AND id=?', (record.model_dump_json(exclude={'current_resume'}), owner, str(identifier)))

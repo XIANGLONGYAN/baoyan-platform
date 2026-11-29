@@ -295,6 +295,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/files/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Folders */
+        get: operations["folders_web_api_materials_files_folders_get"];
+        put?: never;
+        /** Create Folder */
+        post: operations["create_folder_web_api_materials_files_folders_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/files/folders/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Folder */
+        delete: operations["delete_folder_web_api_materials_files_folders__identifier__delete"];
+        options?: never;
+        head?: never;
+        /** Rename Folder */
+        patch: operations["rename_folder_web_api_materials_files_folders__identifier__patch"];
+        trace?: never;
+    };
     "/web-api/materials/forms/{identifier}": {
         parameters: {
             query?: never;
@@ -1216,6 +1252,8 @@ export interface components {
             current_resume: boolean;
             /** File */
             file: string;
+            /** Folder Id */
+            folder_id?: string | null;
             /** Request Id */
             request_id?: string | null;
         };
@@ -1657,13 +1695,12 @@ export interface components {
         };
         /** FileEdit */
         FileEdit: {
-            /**
-             * Category
-             * @enum {string}
-             */
-            category: "award_certificate" | "transcript" | "language_score" | "resume" | "other";
+            /** Category */
+            category?: ("award_certificate" | "transcript" | "language_score" | "resume" | "other") | null;
             /** Filename */
             filename?: string | null;
+            /** Folder Id */
+            folder_id?: string | null;
         };
         /** FileOrigin */
         FileOrigin: {
@@ -1698,6 +1735,8 @@ export interface components {
             current_resume: boolean;
             /** Filename */
             filename: string;
+            /** Folder Id */
+            folder_id?: string | null;
             /** Height */
             height?: number | null;
             /**
@@ -1715,6 +1754,47 @@ export interface components {
             text: string;
             /** Width */
             width?: number | null;
+        };
+        /** FolderCreate */
+        FolderCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** FolderRead */
+        FolderRead: {
+            /** Created At */
+            created_at: string;
+            /**
+             * File Count
+             * @default 0
+             */
+            file_count: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "system" | "custom";
+            /** Name */
+            name: string;
+            /** Sort Order */
+            sort_order: number;
+            /** System Key */
+            system_key?: ("award_certificate" | "transcript" | "language_score" | "resume" | "other") | null;
+        };
+        /** FolderWrite */
+        FolderWrite: {
+            /** Name */
+            name: string;
         };
         /** FormContent */
         FormContent: {
@@ -3993,6 +4073,123 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    folders_web_api_materials_files_folders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderRead"][];
+                };
+            };
+        };
+    };
+    create_folder_web_api_materials_files_folders_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FolderCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_folder_web_api_materials_files_folders__identifier__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_folder_web_api_materials_files_folders__identifier__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FolderWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderRead"];
                 };
             };
             /** @description Validation Error */
