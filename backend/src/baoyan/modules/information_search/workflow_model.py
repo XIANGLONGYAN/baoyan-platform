@@ -34,7 +34,17 @@ class Budget:
         return max(0, self.active_seconds-self.active_used-(time.monotonic()-self.started))
 
     async def wait(self, awaitable, timeout=25):
-        return await asyncio.wait_for(awaitable, min(timeout,self.remaining()))
+        remaining=self.remaining()
+        pending=asyncio.ensure_future(awaitable)
+        try:
+            return await asyncio.wait_for(pending,min(timeout,remaining))
+        except TimeoutError:
+            # On coarse clocks wait_for can fire slightly before monotonic reaches
+            # the deadline. Only its cancelled task proves our outer timeout;
+            # a provider's own TimeoutError leaves the task completed, not cancelled.
+            if pending.cancelled() and remaining<=timeout:
+                self.active_used=self.active_seconds
+            raise
 
     def record(self):
         return dict(calls=self.calls,retries=self.retries,used_chars=self.used_chars,

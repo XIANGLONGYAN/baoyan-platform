@@ -1,6 +1,5 @@
 import asyncio
 import json
-import time
 from types import SimpleNamespace
 from uuid import uuid4
 import httpx
@@ -57,13 +56,16 @@ async def test_recovery_read_obeys_budget_and_persistent_cancel(tmp_path,mode):
             def cancel_on_claim(*args):
                 value=claim(*args);runtime.store.cancel(*args);return value
             runtime.store.claim_recovery=cancel_on_claim
-        began=time.monotonic()
         pending=asyncio.create_task(c.post(route+'/recover',json={'task_id':identifier}))
         if mode=='cancel_during':
             await asyncio.wait_for(started.wait(),1)
             assert (await c.delete(route)).status_code==204
-        response=await asyncio.wait_for(pending,1)
-        assert time.monotonic()-began<.7
+        done,_=await asyncio.wait({pending},timeout=.5)
+        if pending not in done:
+            pending.cancel()
+            await asyncio.gather(pending,return_exceptions=True)
+            pytest.fail('Recovery still waiting after budget/cancellation; caller did not cancel it')
+        response=pending.result()
         assert response.status_code in (409,422)
         if mode in ('exhausted','cancel_before'):assert reads==[]
         else:assert reads==[1] and cancelled.is_set()
@@ -155,3 +157,23 @@ def test_old_library_snapshot_clipping_remains_visible(tmp_path,upstream_cut,tex
     assert source.source.text_truncated==(upstream_cut or text_size>12000)
     assert len(source.source.read_text)==min(12000,text_size)
     assert list(saved_pages(library,'bob','',['official']))==[]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('provider_timeout',[False,True])
+async def test_coarse_clock_outer_timeout_is_distinct_from_provider_timeout(provider_timeout):
+    from fastapi import HTTPException
+    from baoyan.modules.information_search.workflow_models import QueryPlan
+    class CoarseClock(workflow_model.Budget):
+        def remaining(self):return max(0,.04-self.active_used)
+    budget=CoarseClock(active_seconds=.04);calls=[]
+    async def runner(*args):
+        calls.append(1)
+        if provider_timeout:raise TimeoutError('Provider timer') from asyncio.CancelledError()
+        await asyncio.sleep(.2)
+        return dict(queries=[])
+    with pytest.raises(HTTPException) as caught:
+        await workflow_model.call('queries',{},'configured',QueryPlan,budget,runner)
+    assert caught.value.detail['code']==('SEARCH_MODEL_RESPONSE_INVALID' if provider_timeout else 'SEARCH_ACTIVE_BUDGET')
+    assert (budget.remaining()>0)==provider_timeout
+    assert len(calls)==(2 if provider_timeout else 1)
