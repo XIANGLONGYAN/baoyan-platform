@@ -69,6 +69,7 @@ function OwnedWorkflow() {
     return request<View>(`${root}/tasks/${current!.task_id}/turns/${current!.turn_id}/confirm`,{method:'POST',body:JSON.stringify({confirmations})});
   },onSuccess:accept});
   const busy=submit.isPending||confirm.isPending||Boolean(current&&labels[current.state]);
+  const pendingRecovery=Boolean(current?.recovery_tasks?.length);
   async function start(more:boolean,text?:string) {
     if(lock.current||busy)return;
     lock.current=true;
@@ -113,15 +114,15 @@ function OwnedWorkflow() {
     </form>
     {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
     {busy&&<button type="button" className="text-link" onClick={()=>void cancel()}>取消本次搜索</button>}
-    {current?.state==='failed'&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
+    {current?.state==='failed'&&!pendingRecovery&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
     {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
     <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
     {followOpen&&<section className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
     <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library">收藏夹</Link></div>
     {current?.recovery_tasks?.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{accept(await request<View>(`${root}/tasks/${current.task_id}/turns/${current.turn_id}/recover`,{method:'POST',body:JSON.stringify({task_id:id})}));}}/>)}
-    {!display&&!busy&&!questions&&<p role="status">输入问题后，在这里查看有正文依据的资料。</p>}
+    {!task&&!turn&&!display&&!busy&&!questions&&<p role="status">输入问题后，在这里查看有正文依据的资料。</p>}
     {display&&<section aria-label="已核对的搜索结果">{display.answer_blocks.map((block,i)=><p key={i}>{block.text}{block.citations.map(c=><a key={c.evidence_id} href={c.url} title={c.label} target="_blank" rel="noreferrer"> 来源</a>)}</p>)}
-      {!display.cards.length&&<p role="status">本次没有找到符合要求的可读资料。</p>}
+      {!display.cards.length&&!pendingRecovery&&!busy&&display.turn_id===current?.turn_id&&<p role="status">本次没有找到符合要求的可读资料。</p>}
       <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}>
         <p>{platform[card.platform]}{card.publisher?' · '+card.publisher:''}</p>
         <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>
