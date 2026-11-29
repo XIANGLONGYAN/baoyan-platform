@@ -49,14 +49,6 @@ def migrate(db):
         if not value.get('folder_id'):
             folder = destination(db, row['owner'], None, value.get('category', 'other'))
             value['folder_id'] = folder['id']
-            db.execute('UPDATE files SET body=? WHERE id=?', (json.dumps(value, ensure_ascii=False), row['id']))
-
-
-    for row in db.execute('SELECT id,owner,body FROM files').fetchall():
-        value = json.loads(row['body'])
-        if not value.get('folder_id'):
-            folder = destination(db, row['owner'], None, value.get('category', 'other'))
-            value['folder_id'] = folder['id']
             db.execute('UPDATE files SET body=? WHERE id=? AND owner=?', (json.dumps(value, ensure_ascii=False), row['id'], row['owner']))
 
 

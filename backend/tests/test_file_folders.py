@@ -41,7 +41,12 @@ def test_folder_lifecycle_replay_names_protection_and_semantics(web):
     assert client.patch(path, headers=HEADERS, json={'name': '其他'}).json()['detail']['code'] == 'FOLDER_NAME_EXISTS'
     assert client.patch(path, headers=HEADERS, json={'name': '报名附件'}).json()['name'] == '报名附件'
     # Uploading into custom folders intentionally keeps the forms photo meaning `other`.
-    photo = upload(client, '证件照.txt', folder_id=custom['id'])
+    upload_token = str(uuid4())
+    photo = upload(client, '证件照.txt', folder_id=custom['id'], request_id=upload_token)
+    assert upload(client, '证件照.txt', folder_id=custom['id'], request_id=upload_token) == photo
+    conflict = client.post(BASE, headers=HEADERS, data={'folder_id': defaults['other']['id'], 'request_id': upload_token},
+                           files={'file': ('证件照.txt', b'fictional', 'text/plain')})
+    assert conflict.status_code == 409
     assert photo['category'] == 'other' and photo['folder_id'] == custom['id']
     assert next(f for f in folders(client) if f['id'] == custom['id'])['file_count'] == 1
     file_path = BASE + '/' + photo['id']
@@ -127,3 +132,21 @@ def test_old_database_migration_is_idempotent_preserves_bytes_ids_and_meanings(t
         assert f.category == by_id[str(f.folder_id)] == previous['category']
         assert (root / 'files' / str(f.id)).read_bytes() == previous['category'].encode()
         assert f.text == previous['text'] and f.filename == previous['filename']
+
+
+def test_forms_photo_candidates_keep_custom_folder_category_semantics(web):
+    from io import BytesIO
+    from PIL import Image
+    from baoyan.modules.materials.forms.service import photo_candidates
+    client, *_, user = web
+    custom = create(client).json()
+    image = BytesIO()
+    with Image.new('RGB', (100, 150), 'white') as im:
+        im.save(image, 'PNG')
+    response = client.post(BASE, headers=HEADERS, data={'folder_id': custom['id']},
+                           files={'file': ('证件照.png', image.getvalue(), 'image/png')})
+    assert response.status_code == 201, response.text
+    photo = response.json()
+    assert photo['category'] == 'other' and photo['folder_id'] == custom['id']
+    assert [str(f.id) for f in photo_candidates(client.app.state.materials, user['id'])] == [photo['id']]
+    assert photo_candidates(client.app.state.materials, 'another-owner') == []

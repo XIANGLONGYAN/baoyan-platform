@@ -481,9 +481,10 @@ def portfolio_journey(browser, origin, width, client):
         shot(page, 'goals', width)
 
         # Folder view, upload and thumbnail; certificate extraction uses the server-side stub.
+        file_folder_ids = {f['system_key']: f['id'] for f in call(client, 'GET', '/materials/files/folders')}
         page.goto(origin + '/files')
         expect(page.get_by_role('link', name='获奖证书', exact=True)).to_be_visible()
-        page.get_by_label('上传类别', exact=True).select_option('award_certificate')
+        page.get_by_label('上传文件夹', exact=True).select_option(file_folder_ids['award_certificate'])
         before_ids = {record['id'] for record in status(client)['latest']['resume_records']}
         before_calls = len(model_calls)
         page.get_by_label('上传证明文件', exact=True).set_input_files({'name': '【示例】新证书.png', 'mimeType': 'image/png', 'buffer': image_bytes()})
@@ -520,10 +521,10 @@ def portfolio_journey(browser, origin, width, client):
         proof.get_by_role('button', name='查看识别记录').click()
         expect(page.get_by_role('status')).to_contain_text('识别出 1 条新记录')
         assert len(model_calls) == before_calls + 1
-        proof.get_by_label('分类' + recognized_file['filename'], exact=True).select_option('other')
+        proof.get_by_label('移到' + recognized_file['filename'], exact=True).select_option(file_folder_ids['other'])
         expect(proof).to_have_count(0)
         page.goto(origin + '/files?folder=other')
-        expect(proof.get_by_label('分类' + recognized_file['filename'], exact=True)).to_have_value('other')
+        expect(proof.get_by_label('移到' + recognized_file['filename'], exact=True)).to_have_value(file_folder_ids['other'])
         proof.get_by_role('button', name='删除', exact=True).click()
         expect(page.get_by_role('alert')).to_contain_text('已关联履历')
 
@@ -542,7 +543,7 @@ def portfolio_journey(browser, origin, width, client):
         no_overflow(page); shot(page, 'folders', width)
         # Actual drop event through the same upload path, without recognition for non-certificates.
         page.goto(origin + '/files?folder=other')
-        page.get_by_label('上传类别', exact=True).select_option('other')
+        page.get_by_label('上传文件夹', exact=True).select_option(file_folder_ids['other'])
         transfer = page.evaluate_handle("() => { const transfer = new DataTransfer(); transfer.items.add(new File(['【示例】补充材料'], '【示例】拖拽材料.txt', {type:'text/plain'})); return transfer; }")
         page.get_by_label('拖拽上传文件', exact=True).dispatch_event('drop', {'dataTransfer': transfer})
         wait_for(lambda: any(f['filename'] == '【示例】拖拽材料.txt' and f['category'] == 'other' for f in call(client, 'GET', '/materials/files')), 'drop was not stored')

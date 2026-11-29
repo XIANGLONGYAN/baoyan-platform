@@ -26,6 +26,7 @@ PROOF = ROOT / 'var/files-proof'
 
 def journey(browser, origin, client, width):
     confirm(client, STUDENT)
+    fids = {f['system_key']: f['id'] for f in call(client, 'GET', '/materials/files/folders')}
     file = call(client, 'POST', '/materials/files', files={'file': ('【示例】获奖证书.png', image_bytes(), 'image/png')}, data={'category': 'award_certificate'})
     for category, name in [('transcript', '成绩单'), ('language_score', '英语成绩'), ('resume', '简历'), ('other', '其他文件')]:
         call(client, 'POST', '/materials/files', files={'file': ('【示例】' + name + '.txt', name.encode(), 'text/plain')}, data={'category': category})
@@ -50,13 +51,13 @@ def journey(browser, origin, client, width):
         tabs = page.get_by_role('navigation', name='我的资料内的功能')
         expect(tabs.get_by_role('link')).to_have_text(['入门问卷', '个人画像', '材料制作', '文件夹'])
         expect(tabs.get_by_role('link', name='文件夹')).to_have_attribute('aria-current', 'page')
-        expect(page.get_by_label('上传类别', exact=True)).to_have_value('')
+        expect(page.get_by_label('上传文件夹', exact=True)).to_have_value('')
         expect(page.get_by_role('button', name='上传简历', exact=True)).to_have_count(0)
-        expect(page.locator('.files-folder')).to_have_count(6)
+        expect(page.locator('.files-folder')).to_have_count(7)
         for group in ['做好的材料', '获奖证书', '成绩与排名', '语言成绩', '简历', '其他']:
             tile = page.get_by_role('link', name=group, exact=True)
             expect(tile).to_be_visible()
-            expect(tile.get_by_label(group + '数量', exact=True)).to_have_text('7' if group == '做好的材料' else '1')
+            expect(tile.get_by_label(group + '数量', exact=True)).to_have_text('6' if group == '做好的材料' else '1')
         expect(page.get_by_role('link', name='获奖证书', exact=True).get_by_role('img')).to_be_visible()
         expect(page.get_by_role('link', name='简历', exact=True)).to_contain_text('【示例】简历.txt')
         no_overflow(page)
@@ -78,7 +79,7 @@ def journey(browser, origin, client, width):
         # Opening a folder updates the URL; native Back returns to the overview.
         page.get_by_role('link', name='获奖证书', exact=True).click()
         expect(page).to_have_url(origin + '/files?folder=award_certificate')
-        expect(page.get_by_label('上传类别', exact=True)).to_have_value('award_certificate')
+        expect(page.get_by_label('上传文件夹', exact=True)).to_have_value(fids['award_certificate'])
         proof = page.get_by_role('article', name=file['filename'], exact=True)
         expect(proof.get_by_role('img')).to_be_visible()
         proof.get_by_role('button', name='识别证书', exact=True).click()
@@ -87,7 +88,7 @@ def journey(browser, origin, client, width):
         expect(page.locator('.pb-library-notice')).to_have_text('识别出 2 条新记录，去个人画像确认')
         page.go_back()
         expect(page).to_have_url(origin + '/files')
-        expect(page.locator('.files-folder')).to_have_count(6)
+        expect(page.locator('.files-folder')).to_have_count(7)
         # A linked proof cannot be deleted. Unlink in the profile editor, then delete succeeds.
         page.get_by_role('link', name='获奖证书', exact=True).click()
         proof.get_by_role('button', name='删除', exact=True).click()
@@ -109,7 +110,7 @@ def journey(browser, origin, client, width):
             page.get_by_role('button', name='上传文件', exact=True).click()
         chooser.value.set_files({'name': '【示例】简历附件.txt', 'mimeType': 'text/plain', 'buffer': b'folder default'})
         uploaded = page.get_by_role('article', name='【示例】简历附件.txt', exact=True)
-        expect(uploaded.get_by_label('分类【示例】简历附件.txt', exact=True)).to_have_value('award_certificate')
+        expect(uploaded.get_by_label('移到【示例】简历附件.txt', exact=True)).to_have_value(fids['award_certificate'])
         # Renaming and recategorizing preserve the original file; changing category removes it from this folder.
         uploaded.get_by_role('button', name='重命名', exact=True).click()
         rename = page.get_by_role('dialog', name='文件重命名', exact=True)
@@ -117,7 +118,7 @@ def journey(browser, origin, client, width):
         rename.get_by_role('button', name='保存', exact=True).click()
         expect(rename).to_be_hidden()
         uploaded = page.get_by_role('article', name='【示例】已改名.txt', exact=True)
-        uploaded.get_by_label('分类【示例】已改名.txt', exact=True).select_option('transcript')
+        uploaded.get_by_label('移到【示例】已改名.txt', exact=True).select_option(fids['transcript'])
         expect(uploaded).to_have_count(0)
         page.goto(origin + '/files?folder=transcript')
         expect(uploaded).to_be_visible()
@@ -141,7 +142,7 @@ def journey(browser, origin, client, width):
             no_overflow(page)
             page.screenshot(path=PROOF / 'overview-upload-1366x768.png', full_page=True)
             page.set_viewport_size({'width': width, 'height': 900})
-        page.get_by_label('上传类别', exact=True).select_option('language_score')
+        page.get_by_label('上传文件夹', exact=True).select_option(fids['language_score'])
         with page.expect_file_chooser() as chooser:
             page.get_by_role('button', name='上传文件', exact=True).click()
         chooser.value.set_files({'name': '【示例】指定成绩单.txt', 'mimeType': 'text/plain', 'buffer': b'explicit category'})
@@ -154,7 +155,7 @@ def journey(browser, origin, client, width):
         expect(page.locator('.files-drop-overlay')).to_have_count(0)
         expect(page.get_by_role('link', name='语言成绩', exact=True)).to_contain_text('【示例】拖拽文件.txt')
         # Default auto classification for a drop in the overview.
-        page.get_by_label('上传类别', exact=True).select_option('')
+        page.get_by_label('上传文件夹', exact=True).select_option('')
         transfer = page.evaluate_handle("() => { const d = new DataTransfer(); d.items.add(new File(['drop auto'], '【示例】拖拽托福.txt', {type:'text/plain'})); return d; }")
         page.locator('body').dispatch_event('drop', {'dataTransfer': transfer})
         expect(page.get_by_role('link', name='语言成绩', exact=True)).to_contain_text('【示例】拖拽托福.txt')
@@ -164,7 +165,7 @@ def journey(browser, origin, client, width):
         expect(page.locator('.files-drop-overlay')).to_have_text('松开上传到其他')
         page.locator('body').dispatch_event('drop', {'dataTransfer': transfer})
         dropped = page.get_by_role('article', name='【示例】拖拽成绩单.txt', exact=True)
-        expect(dropped.get_by_label('分类【示例】拖拽成绩单.txt', exact=True)).to_have_value('other')
+        expect(dropped.get_by_label('移到【示例】拖拽成绩单.txt', exact=True)).to_have_value(fids['other'])
         no_overflow(page); page.screenshot(path=PROOF / f'folder-{width}.png', full_page=True)
         page.get_by_role('link', name='← 文件夹', exact=True).click()
         page.get_by_role('link', name='简历', exact=True).click()
@@ -176,6 +177,68 @@ def journey(browser, origin, client, width):
         chooser.value.set_files({'name': '【示例】替换简历.txt', 'mimeType': 'text/plain', 'buffer': b'replaced resume'})
         expect(page.locator('.pb-resume')).to_contain_text('【示例】替换简历.txt')
         page.get_by_role('link', name='← 文件夹', exact=True).click()
+        # Custom folders: naming errors preserve input, rename, upload, move, inline delete and fallback.
+        page.get_by_role('button', name='新建文件夹', exact=True).click()
+        manage = page.get_by_role('dialog', name='新建文件夹', exact=True)
+        manage.get_by_label('文件夹名称', exact=True).fill('【示例】申请附件')
+        manage.get_by_role('button', name='保存', exact=True).click()
+        expect(manage).to_be_hidden()
+        custom_link = page.get_by_role('link', name='【示例】申请附件', exact=True)
+        expect(custom_link).to_be_visible()
+        custom_id = custom_link.get_attribute('href').split('=')[1]
+        expect(page.locator('.files-folder')).to_have_count(8)
+        if width == 1440:
+            page.set_viewport_size({'width': 1366, 'height': 768})
+            assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
+            no_overflow(page); page.screenshot(path=PROOF / 'eight-tiles-1366x768.png', full_page=True)
+            page.set_viewport_size({'width': width, 'height': 900})
+        page.get_by_role('button', name='重命名【示例】申请附件文件夹', exact=True).click()
+        manage = page.get_by_role('dialog', name='重命名文件夹', exact=True)
+        manage.get_by_label('文件夹名称', exact=True).fill('简历')
+        manage.get_by_role('button', name='保存', exact=True).click()
+        expect(manage.get_by_role('alert')).to_contain_text('已有同名文件夹')
+        expect(manage.get_by_label('文件夹名称', exact=True)).to_have_value('简历')
+        manage.get_by_label('文件夹名称', exact=True).fill('【示例】学校附件')
+        manage.get_by_role('button', name='保存', exact=True).click()
+        expect(manage).to_be_hidden()
+        page.get_by_role('link', name='【示例】学校附件', exact=True).click()
+        expect(page.get_by_label('上传文件夹', exact=True)).to_have_value(custom_id)
+        with page.expect_file_chooser() as chooser:
+            page.get_by_role('button', name='上传文件', exact=True).click()
+        chooser.value.set_files({'name': '【示例】自建成绩单.txt', 'mimeType': 'text/plain', 'buffer': b'custom folder'})
+        custom_file = page.get_by_role('article', name='【示例】自建成绩单.txt', exact=True)
+        expect(custom_file).to_be_visible()
+        custom_file.get_by_label('移到【示例】自建成绩单.txt', exact=True).select_option(fids['other'])
+        expect(custom_file).to_have_count(0)
+        page.goto(origin + '/files?folder=other')
+        expect(custom_file).to_be_visible()
+        custom_file.get_by_label('移到【示例】自建成绩单.txt', exact=True).select_option(custom_id)
+        expect(custom_file).to_have_count(0)
+        page.goto(origin + '/files?folder=' + custom_id)
+        expect(custom_file).to_be_visible()
+        page.get_by_role('button', name='删除文件夹', exact=True).click()
+        manage = page.get_by_role('dialog', name='删除文件夹', exact=True)
+        expect(manage).to_contain_text('里面的文件会移到「其他」')
+        no_overflow(page); page.screenshot(path=PROOF / f'delete-folder-{width}.png', full_page=True)
+        manage.get_by_role('button', name='取消', exact=True).click()
+        expect(custom_file).to_be_visible()
+        page.get_by_role('button', name='删除文件夹', exact=True).click()
+        manage.get_by_role('button', name='确认删除', exact=True).click()
+        expect(page.get_by_role('link', name='【示例】学校附件', exact=True)).to_have_count(0)
+        expect(page.get_by_role('link', name='其他', exact=True)).to_contain_text('【示例】自建成绩单.txt')
+        # Deleted example folders stay deleted; auto classification falls back to Other.
+        page.get_by_role('button', name='删除获奖证书文件夹', exact=True).click()
+        page.get_by_role('dialog', name='删除文件夹', exact=True).get_by_role('button', name='确认删除', exact=True).click()
+        expect(page.get_by_role('link', name='获奖证书', exact=True)).to_have_count(0)
+        page.reload()
+        expect(page.get_by_role('link', name='获奖证书', exact=True)).to_have_count(0)
+        with page.expect_file_chooser() as chooser:
+            page.get_by_role('button', name='上传文件', exact=True).click()
+        chooser.value.set_files({'name': '【示例】已删类别证书.txt', 'mimeType': 'text/plain', 'buffer': b'deleted category'})
+        expect(page.get_by_role('link', name='其他', exact=True)).to_contain_text('【示例】已删类别证书.txt')
+        expect(page.get_by_role('button', name='删除简历文件夹', exact=True)).to_have_count(0)
+        expect(page.get_by_role('button', name='删除其他文件夹', exact=True)).to_have_count(0)
+        no_overflow(page); page.screenshot(path=PROOF / f'custom-folders-{width}.png', full_page=True)
         page.get_by_role('link', name='做好的材料', exact=True).click()
         for document in [*documents, form, submission]:
             link = page.get_by_role('link', name=document['title'], exact=False)
@@ -184,21 +247,15 @@ def journey(browser, origin, client, width):
         region = page.get_by_role('region', name='做好的材料', exact=True)
         for label in ['PPT', '介绍与答辩提纲', '提交文件包', '申请表', '个人陈述', '简历']:
             expect(region.get_by_text(label, exact=True)).to_be_visible()
-        legacy = page.get_by_role('region', name='以前的材料包')
-        expect(legacy).to_contain_text('【示例】旧材料包')
-        with page.expect_download() as downloading:
-            legacy.get_by_role('button', name='下载', exact=True).click()
-        assert downloading.value.suggested_filename == '【示例】旧材料包.zip'
-        downloaded = Path(os.environ['TMPDIR']) / f'legacy-package-{width}.zip'
-        downloading.value.save_as(downloaded)
-        assert downloaded.read_bytes().startswith(b'PK')
+        expect(page.get_by_role('region', name='以前的材料包')).to_have_count(0)
+        assert call(client, 'GET', '/materials/packages')[0]['id'] == package['id']
         no_overflow(page); page.screenshot(path=PROOF / f'materials-{width}.png', full_page=True)
         page.get_by_role('link', name='【示例】个人陈述', exact=False).click()
         expect(page).to_have_url(origin + '/materials?document=' + next(d['id'] for d in documents if d['kind'] == 'statement'))
         page.goto(origin + '/files')
         page.get_by_role('link', name='制作新材料', exact=True).click()
         expect(page).to_have_url(origin + '/materials')
-    return {'width': width, 'groups': 6, 'document_links': len(documents) + 2, 'upload_and_drop': True, 'renamed_and_reclassified': True, 'unlink_required': True, 'legacy_download': package['id'], 'no_overflow': True, 'overview_measurements': measurements}
+    return {'width': width, 'default_tiles': 7, 'custom_folder_crud_and_fallback': True, 'document_links': len(documents) + 2, 'upload_and_drop': True, 'renamed_and_reclassified': True, 'unlink_required': True, 'legacy_entry_removed_data_kept': True, 'no_overflow': True, 'overview_measurements': measurements}
 
 def main():
     with TemporaryDirectory() as directory, socket.socket() as listener:
