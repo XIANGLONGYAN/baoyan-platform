@@ -29,7 +29,7 @@ async def test_second_document_expansion_budget_keeps_first_card(tmp_path,monkey
     runtime.execute=execute
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
         result=(await c.post('/w/workflow/turns',json=body())).json()
-        assert result['state']=='completed' and len(result['cards'])==1
+        assert result['state']=='completed' and len(result['cards'])==2
 
 
 @pytest.mark.asyncio
@@ -191,3 +191,67 @@ async def test_coarse_clock_outer_timeout_is_distinct_from_provider_timeout(prov
     assert caught.value.detail['code']==('SEARCH_MODEL_RESPONSE_INVALID' if provider_timeout else 'SEARCH_ACTIVE_BUDGET')
     assert (budget.remaining()>0)==provider_timeout
     assert len(calls)==(2 if provider_timeout else 1)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('count',[1,2])
+@pytest.mark.parametrize('stop',['active','context','invalid'])
+async def test_optional_expansion_keeps_last_valid_window_and_other_assessed_docs(tmp_path,monkeypatch,count,stop):
+    from fastapi import HTTPException
+    import time
+    f=Fixture();original=f.model;assessments=[];wait=workflow_model.Budget.wait
+    async def model(stage,data,choice,schema):
+        if stage=='assess':
+            assessments.append(data)
+            if len(assessments)==2:
+                if stop=='active':await asyncio.sleep(.2)
+                raise HTTPException(422 if stop=='context' else 502,detail={'code':'SEARCH_CONTEXT_BUDGET' if stop=='context' else 'SEARCH_MODEL_RESPONSE_INVALID'})
+        result=await original(stage,data,choice,schema)
+        if stage=='interpret':result['scope_patch']['goals.g1.platforms']=dict(value=['official'],status='explicit',source=data['source_turn_ref'])
+        if stage=='assess':
+            view=data['documents_with_paragraph_ids'][0]
+            result['items'][0].update(read_priority='high',coverage='partial',satisfies_goal=False,next_read_segments=[view['unread_segments'][-1]['paragraph_id']])
+        return result
+    async def deadline(budget,awaitable,timeout=25):
+        if stop=='active' and len(assessments)==1:
+            budget.active_seconds=time.monotonic()-budget.started+.05
+        return await wait(budget,awaitable,timeout)
+    monkeypatch.setattr(workflow_model.Budget,'wait',deadline)
+    f.model=model;owner,app,runtime=setup(tmp_path,f)
+    async def execute(*args,**kwargs):
+        sources=[Source(platform='official',title=str(i),url=f'https://example.edu.cn/{i}',read_status='readable',read_text='\n'.join(['verified interview facts '+('A'*775)]*11)) for i in range(count)]
+        return SearchResponse(blocks=[SearchBlock(status='evidence',sources=sources,points=[],blocked_sources=[])])
+    runtime.execute=execute
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        result=(await client.post('/w/workflow/turns',json=body())).json()
+        assert len(assessments)==2
+        if stop=='invalid':assert result['state']=='failed' and result['cards']==[]
+        else:
+            assert result['state']=='completed' and len(result['cards'])==count
+            assert all(card['summary']=='Evidence-based material' for card in result['cards'])
+
+
+@pytest.mark.asyncio
+async def test_original_wechat_adapter_preserves_tail_for_workflow_and_marks_legacy_clipping(monkeypatch):
+    from unittest.mock import AsyncMock
+    from baoyan.modules.information_search.api import build_block
+    from baoyan.modules.information_search.official import WORKFLOW_READ_ALL
+    from baoyan.modules.message_sources import wechat_search,wechat
+    url='https://mp.weixin.qq.com/s/synthetic-article'
+    tail='FINAL_RECOMMENDATION'
+    text='admissions: '+('x'*13500)+tail
+    monkeypatch.setattr(wechat_search.NativeSettings,'from_env',lambda:object())
+    monkeypatch.setattr(wechat_search.NativeWeb,'search',AsyncMock(return_value=[dict(title='Synthetic admissions',url=url)]))
+    reads=[]
+    def read_article(address,**kwargs):
+        reads.append(address)
+        return dict(title='Synthetic admissions',publisher='Publisher',publisher_id='',publisher_alias='',text=text)
+    monkeypatch.setattr(wechat,'read_article',read_article)
+    before=await build_block('alice',None,'admissions',None,platforms=['wechat'])
+    assert len(before.sources[0].read_text)==12000 and before.sources[0].text_truncated is True
+    token=WORKFLOW_READ_ALL.set(True)
+    try:
+        full=await build_block('alice',None,'admissions',None,platforms=['wechat'])
+        assert full.sources[0].read_text.endswith(tail) and not full.sources[0].text_truncated
+        assert reads==[url,url]  # One normal article read per request, no special tail request.
+    finally:WORKFLOW_READ_ALL.reset(token)

@@ -342,8 +342,8 @@ class Workflow:
                     try:
                         revised=await assess(payload)
                     except HTTPException as error:
-                        if approved and model.is_budget_stop(error):
-                            return approved
+                        if model.is_budget_stop(error):
+                            break  # Retain this document's last validated window and the rest of the assessed batch.
                         raise
                     assessment=revised.items[0];view=payload['documents_with_paragraph_ids'][0]
                 original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
