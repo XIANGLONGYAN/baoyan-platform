@@ -316,6 +316,7 @@ function SavedLibrary() {
     queryFn: ({ signal }) =>
       request<api.Page>(endpoint, { signal }),
   });
+  const currentPage = list.isError ? undefined : list.data;
   const detail = useQuery({
     queryKey: [...api.key, 'item', selected],
     enabled: !!selected,
@@ -395,8 +396,8 @@ function SavedLibrary() {
       <div className={`information-layout${selected ? ' has-detail' : ''}`}>
         <div className="information-list">
           {list.isPending && <p role="status">正在读取资料…</p>}
-          {list.data && <p role="status">共{list.data.total}条收藏记录</p>}
-          {list.data?.total === 0 && (
+          {currentPage && <p role="status">共{currentPage.total}条收藏记录</p>}
+          {currentPage?.total === 0 && (
             <div className="information-empty">
               <Bookmark size={32} aria-hidden="true" />
               <h2>这里还没有收藏</h2>
@@ -413,7 +414,7 @@ function SavedLibrary() {
             </div>
           )}
           <ul>
-            {list.data?.items.map((row) =>
+            {currentPage?.items.map((row) =>
               (
                 <li
                   key={row.id}
@@ -464,7 +465,7 @@ function SavedLibrary() {
               ),
             )}
           </ul>
-          {(list.data?.total ?? 0) > 20 && (
+          {(currentPage?.total ?? 0) > 20 && (
             <div className="information-pagination">
               <button
                 type="button"
@@ -478,7 +479,7 @@ function SavedLibrary() {
               <span>第{Math.floor(offset / 20) + 1}页</span>
               <button
                 type="button"
-                disabled={offset + 20 >= (list.data?.total ?? 0)}
+                disabled={offset + 20 >= (currentPage?.total ?? 0)}
                 onClick={() => update({ offset: String(offset + 20) })}
               >
                 下一页
