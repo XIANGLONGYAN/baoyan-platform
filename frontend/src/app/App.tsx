@@ -35,6 +35,7 @@ const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
   () => import("../modules/applications/ApplicationsPage"),
 );
+const VideoInterview = lazy(() => import("../modules/interview/VideoInterview"));
 const InterviewPage = lazy(() => import("../modules/interview/InterviewPage"));
 const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
 
@@ -108,19 +109,8 @@ function Workbench() {
               <Route path="/applications" element={<ApplicationsPage />} />
               <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/interview" element={<InterviewPage />} />
-              <Route
-                path="/interview/video"
-                element={
-                  <section className="video-preview">
-                    <h1>视频面试</h1>
-                    <p>视频模拟面试正在准备中。</p>
-                    <Link className="button button--primary" to="/interview">
-                      开始文字面试
-                    </Link>
-                  </section>
-                }
-              />
-              {/* 简历修改 became AI 审阅 in the resume editor; old links land on 申请材料. */}
+              <Route path="/interview/video" element={<VideoInterview />} />
+              {/* Preserve the current resume editor destination for old links. */}
               <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessageDigestPage />} />
