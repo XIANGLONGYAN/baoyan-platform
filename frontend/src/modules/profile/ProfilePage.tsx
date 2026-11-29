@@ -154,13 +154,11 @@ export default function ProfilePage() {
   const directions = [...list(interests.accepted_topics), str(interests.custom_topic)].filter(Boolean).join(' · ');
   const numbers = figures(profile).figures;
   const grade = numbers.find(item => item.label === '成绩'), rank = numbers.find(item => item.label.includes('排名')), language = numbers.find(item => item !== grade && item !== rank);
-  const categoryCounts = Object.entries(categories).map(([key, label]) => ({ label, value: String(records.filter(record => record.category === key).length) })).filter(item => Number(item.value) > 0).sort((a, b) => Number(b.value) - Number(a.value));
   const stats: { label: string; value: string; unit?: string }[] = [
     ...(grade?.value ? [{ label: grade.unit === '/100' ? '均分' : 'GPA', value: grade.value, unit: grade.unit }] : []),
     ...(rank?.value ? [{ label: '排名', value: rank.value, unit: rank.unit }] : []),
     ...(language?.value ? [{ label: '语言成绩', value: language.value, unit: language.label }] : []),
-    ...categoryCounts,
-  ].slice(0, 5);
+  ];
   const emptyCategories = Object.entries(categories).filter(([key]) => !records.some(record => record.category === key));
   const featured = records.filter(record => record.featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, 4);
   const target = [list(sec(profile, 'path').accepted_paths).join('、'), str(sec(profile, 'path').after_master), list(interests.accepted_topics).join('、'),

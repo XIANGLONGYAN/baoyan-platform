@@ -110,6 +110,13 @@ def journey(browser, client, origin, width):
         expect(frame.locator('input[type=checkbox]')).to_have_count(0)
         page.screenshot(path=PROOF / f'start-{width}.png')
         frame.locator('#next').click()
+        # An unanswered question never blocks 下一步 (question 1 is skipped here, then answered after coming back).
+        with page.expect_response(lambda r: r.url.endswith('/original/draft') and r.request.method == 'POST'):
+            frame.locator('#next').click()
+        expect(frame.locator('#chapter-toggle')).to_contain_text('第 2/18 题')
+        expect(frame.locator('#error')).to_have_text('')
+        frame.locator('#prev').click()
+        expect(frame.locator('#chapter-toggle')).to_contain_text('第 1/18 题')
         frame.get_by_role('checkbox', name='正在准备材料', exact=True).check()
         with page.expect_response(lambda r: r.url.endswith('/original/draft') and r.request.method == 'POST'):
             frame.locator('#next').click()
@@ -254,7 +261,7 @@ def save_from_top(browser, client, origin, width):
 
 
 def measure_questions(browser, client, origin):
-    rows = []
+    rows, checked = [], 0
     # Legacy drafts may point at the removed review page; resume them at the final real question.
     profile.call(client, 'POST', '/profile-intake/original/draft', json={
         'state': {'questionnaire': {'v': 6, 'data': {}, 'resume': {}}, 'page': 18,
@@ -281,9 +288,14 @@ def measure_questions(browser, client, origin):
                     for option in range(count):
                         frame.evaluate('(i) => { state.data={};view.expanded={};page=i;render(); }', index)
                         frame.locator('#question > .options').first.locator('input').nth(option).check()
-                        if width == 1440:
-                            assert frame.locator('#question').evaluate('(n) => n.scrollHeight <= n.clientHeight'), (row, option)
+                        # A chosen answer opens its follow-up questions by itself; only the question area may scroll,
+                        # never the page.
+                        follow = frame.locator('#question > details')
+                        if follow.count():
+                            assert follow.first.evaluate('(n) => n.open'), (row, option)
+                            checked += 1
                         assert frame.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        assert frame.evaluate('document.documentElement.scrollHeight <= innerHeight + 2'), (row, option)
                     frame.evaluate('(i) => { state.data={};view.expanded={};page=i;render(); }', index)
                 fit(page, frame, width)
                 expect(frame.get_by_text('核对与保存', exact=True)).to_have_count(0)
@@ -294,6 +306,7 @@ def measure_questions(browser, client, origin):
         frame.locator('#next').click()
         expect(page).to_have_url(origin + '/profile?from=questionnaire')
         expect(page.get_by_role('dialog')).to_have_count(0)
+    assert checked > 10, checked  # many questions open their follow-up questions once an answer is chosen
     (PROOF / 'measure-after.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2))
 
 

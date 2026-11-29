@@ -164,7 +164,7 @@ render=function(){
   $('#next').textContent=page===-1?'开始填写':page===17?'保存':'下一步';
   $('#next').onclick=()=>{
     if(page===17){void submitCollection();return;}
-    if(page>=0){const error=validate(questions[page][0]);if(error){$('#error').textContent=error;return;}}
+    // A question may be skipped: its answers stay as they are and the next page opens.
     page++;render();
   };
   // Secondary questions keep their original fields and branch conditions, collapsed by default.
@@ -172,7 +172,10 @@ render=function(){
     const first=$('#question').querySelector(':scope > .options');
     if(first?.nextElementSibling){
       const key=questions[page][0]+':followup',wrapper=document.createElement('details'),summary=document.createElement('summary');
-      summary.textContent='进一步填写';wrapper.open=!!view.expanded[key];
+      summary.textContent='进一步填写';
+      // Once an answer above is chosen, its follow-up questions open by themselves; the user's own toggle wins afterwards.
+      if(!(key in view.expanded)&&first.querySelector('input:checked'))view.expanded[key]=true;
+      wrapper.open=!!view.expanded[key];
       wrapper.ontoggle=()=>{view.expanded[key]=wrapper.open;};
       while(first.nextSibling)wrapper.append(first.nextSibling);
       first.after(wrapper);wrapper.prepend(summary);
