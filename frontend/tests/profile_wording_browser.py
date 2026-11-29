@@ -54,7 +54,7 @@ FAVORITE_ID = '6f1c2b8e-0000-4000-8000-00000000f001'
 FAVORITES = {'items': [{'id': FAVORITE_ID, 'target': {'name': '\u3010\u793a\u4f8b\u3011\u738b\u8001\u5e08', 'school': '\u3010\u793a\u4f8b\u3011\u67d0\u5927\u5b66', 'department': '\u65b0\u95fb\u5b66\u9662'}, 'preferences': {'archived': False}}],
              'total': 1, 'active': 1, 'archived': 0}
 ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/generate",
-             "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-library/recommendations"}
+             "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-discovery/jobs"}
 
 
 def ready(field):
@@ -100,7 +100,8 @@ def with_profile(browser, origin, client, latest, project, width):
         page.route("**/web-api/interview/prepared-sessions", hold("interview"))
         page.route("**/web-api/materials/generate", hold("materials"))
         page.route("**/web-api/mentor-outreach/jobs", hold("outreach"))
-        page.route("**/web-api/mentor-library/recommendations", hold("mentor"))
+        page.route("**/web-api/mentor-discovery/jobs", hold("mentor"))
+        page.route("**/web-api/mentor-discovery/capabilities", ready("ready"))
         page.route("**/web-api/mentor-intents?*", lambda route: route.fulfill(json=FAVORITES))
 
         def start(name, button):
@@ -136,13 +137,13 @@ def with_profile(browser, origin, client, latest, project, width):
         result['outreach_without_profile'] = True
 
         page.goto(origin + "/mentor-matching")
-        expect(page).to_have_url(origin + '/mentor-library/matching')
-        button = page.get_by_role('button', name='生成推荐', exact=True)
+        expect(page).to_have_url(origin + '/mentor-discovery')
+        button = page.get_by_role('button', name='开始查找导师', exact=True)
         expect(button).to_be_enabled()
         with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(ENDPOINTS['mentor'])):
             button.click()
         assert sent['mentor']['profile_revision'] == latest
-        assert sent['mentor']['explain'] is False
+        assert sent['mentor']['question'] == ''
         assert page.locator('iframe.mentor-workspace-frame').count() == 0
         assert page.evaluate(OVERFLOW) <= 0
         result['mentor'] = latest
@@ -198,14 +199,19 @@ def without_profile(browser, origin, client, width):
         assert captured[0]['intent_id'] == FAVORITE_ID and 'profile_revision' not in captured[0]
         settled(page, 'no-profile-outreach', width)
         page.goto(origin + '/mentor-matching')
-        expect(page).to_have_url(origin + '/mentor-library/matching')
-        expect(page.get_by_role('button', name='生成推荐', exact=True)).to_be_disabled()
-        expect(page.get_by_role('link', name='请先建立并确认研究画像')).to_have_attribute('href', '/application-profile')
+        expect(page).to_have_url(origin + '/mentor-discovery')
+        expect(page.get_by_role('button', name='开始查找导师', exact=True)).to_be_disabled()
+        expect(page.get_by_role('link', name='研究画像', exact=True)).to_have_attribute('href', '/application-profile')
+        page.route('**/web-api/mentor-discovery/capabilities', ready('ready'))
+        page.reload()
+        page.get_by_role('combobox', name='查找方式').select_option('question')
+        page.locator('textarea[name="research-goal"]').fill('平台传播')
+        expect(page.get_by_role('button', name='开始查找导师', exact=True)).to_be_enabled()
         page.goto(origin + "/interview")
         page.locator("#main-content").get_by_role("link", name="个人资料", exact=True).click()
         expect(page).to_have_url(re.compile(r"/profile$"))
     return dict(width=width, prompt_pages=[name for name, _, _ in pages], outreach_without_profile=True,
-                library_matching_requires_profile=True)
+                discovery_supports_search_without_profile=True)
 
 
 def seed(client):
@@ -264,7 +270,7 @@ if __name__ == "__main__":
     commits = subprocess.check_output(["git", "rev-list", "--parents", "-n", "1", "HEAD"], cwd=ROOT, text=True).split()
     report = dict(checkout=commits[0], parents=commits[1:], checks=[], status="failed",
                   scope="Built application, real accounts, profile intake, applications and materials APIs on SQLite; "
-                        "start requests, capability flags and saved favorites are fixtures; library matching sends the latest "
+                        "start requests, capability flags and saved favorites are fixtures; mentor discovery sends the latest "
                         "profile, while outreach lookup sends no profile.")
     try:
         main()

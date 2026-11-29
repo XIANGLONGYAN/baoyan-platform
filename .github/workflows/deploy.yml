@@ -197,7 +197,7 @@ jobs:
           if-no-files-found: error
       - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
-      - name: Verify mentor pagination and delayed actions in Chromium
+      - name: Verify mentor discovery history, delayed actions and review pagination in Chromium
         run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
       - name: Check Xiaohongshu personal login in Chromium
         run: uv run --project backend --extra api --frozen python frontend/tests/xhs-personal-login-browser.py
