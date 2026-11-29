@@ -26,8 +26,11 @@ def excluded_terms(goal):
     result=[]
     for value in explicit_values(goal,'exclusions'):
         for part in re.split(r'[、,，;；\n]|以及|或者|或|和|及',value):
-            term=re.sub(r'^(?:排除|不要|不看|不含|不包括|不考虑|忽略|exclude|excluding|without|not)\s*','',part.strip())
-            if normalized(term):result.append(normalized(term))
+            term=normalized(part)
+            prefixes=('请不要看','不希望看到','不想看到','不要看','不想看','不包括','不考虑','excluding','without','exclude','not','排除','不要','不看','不含','忽略')
+            prefix=next((p for p in sorted(prefixes,key=len,reverse=True) if term.startswith(p)),None)
+            if prefix:term=term[len(prefix):]
+            if term:result.append(term)
     return result
 
 
@@ -44,7 +47,7 @@ def validate_feedback_query(query,goal):
     schools=[normalized(value) for value in explicit_values(goal,'school')]
     if schools:
         for added in re.findall(r'[\u4e00-\u9fff]{2,24}?(?:大学)',unicodedata.normalize('NFKC',query.query)):
-            if not any(normalized(added).endswith(school) for school in schools):
+            if not any(normalized(added).endswith(school) or school.startswith(normalized(added)) for school in schools):
                 raise ValueError('Learned query introduced another university')
     requested=explicit_values(goal,'time_range')
     if requested:

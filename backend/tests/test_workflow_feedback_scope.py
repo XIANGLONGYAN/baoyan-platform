@@ -70,3 +70,26 @@ def test_extra_university_and_relative_time_cannot_change_scope():
     validate_feedback_query(Query(goal_id='g1',platform='wechat',query='天津大学 近2年'),goal)
     with pytest.raises(ValueError):validate_feedback_query(Query(goal_id='g1',platform='wechat',query='天津大学 清华大学 近2年'),goal)
     with pytest.raises(ValueError):validate_feedback_query(Query(goal_id='g1',platform='wechat',query='天津大学 2025'),goal)
+
+
+@pytest.mark.asyncio
+async def test_long_negative_prefix_rejected_at_actual_adapter_boundary(tmp_path):
+    f=Fixture();original=f.model
+    async def model(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='interpret':
+            for field,value in dict(content='interview',exclusions='不要看活动回顾',platforms=['wechat']).items():
+                result['scope_patch']['goals.g1.'+field]={'value':value,'status':'explicit','source':data['source_turn_ref']}
+        if stage=='queries':result={'queries':[{'goal_id':'g1','platform':'wechat','query':'面试 活动回顾'}]}
+        return result
+    f.model=model;_,app,runtime=setup(tmp_path,f);runtime.feedback_reader=lambda owner:{'version':1,'prefer':['活动回顾']}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        result=(await client.post('/w/workflow/turns',json=body())).json()
+    assert result['state']=='failed' and f.searches==[]
+
+
+def test_exact_institution_with_university_affiliation_is_allowed():
+    from baoyan.modules.information_search.workflow_scope import validate_feedback_query
+    from baoyan.modules.information_search.workflow_models import Query
+    goal={'school':{'value':'北京大学医学部','status':'explicit'}}
+    validate_feedback_query(Query(goal_id='g1',platform='wechat',query='北京大学医学部 面试'),goal)
