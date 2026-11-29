@@ -12,7 +12,15 @@ EQUIVALENTS={
 
 
 def normalized(value):
-    return re.sub(r'[^\w\u4e00-\u9fff]','',unicodedata.normalize('NFKC',str(value)).casefold())
+    return re.sub(r'[\W_]','',unicodedata.normalize('NFKC',str(value)).casefold())
+
+
+def equivalent_terms(value):
+    term=normalized(value)
+    for group in EQUIVALENTS.values():
+        if term in {normalized(alias) for alias in group}:
+            return tuple(normalized(alias) for alias in group)
+    return (term,)
 
 
 def explicit_values(goal,key):
@@ -30,7 +38,7 @@ def excluded_terms(goal):
             prefixes=('请不要看','不希望看到','不想看到','不要看','不想看','不包括','不考虑','excluding','without','exclude','not','排除','不要','不看','不含','忽略')
             prefix=next((p for p in sorted(prefixes,key=len,reverse=True) if term.startswith(p)),None)
             if prefix:term=term[len(prefix):]
-            if term:result.append(term)
+            if term:result.extend(equivalent_terms(term))
     return result
 
 
@@ -41,7 +49,7 @@ def validate_feedback_query(query,goal):
         raise ValueError('Learned query contains an explicitly excluded term')
     for key in ('school','department','direction','stage','content','focus'):
         for value in explicit_values(goal,key):
-            alternatives=EQUIVALENTS.get(value,(value,))
+            alternatives=equivalent_terms(value)
             if not any(normalized(term) in text for term in alternatives):
                 raise ValueError('Learned query omitted explicit '+key)
     schools=[normalized(value) for value in explicit_values(goal,'school')]

@@ -93,3 +93,21 @@ def test_exact_institution_with_university_affiliation_is_allowed():
     from baoyan.modules.information_search.workflow_models import Query
     goal={'school':{'value':'北京大学医学部','status':'explicit'}}
     validate_feedback_query(Query(goal_id='g1',platform='wechat',query='北京大学医学部 面试'),goal)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('excluded,query',[('interview','天津大学 面试'),('面试','天津大学 interview')])
+async def test_excluded_known_equivalent_never_reaches_adapter(tmp_path,excluded,query):
+    f=Fixture();original=f.model
+    async def model(stage,data,choice,schema):
+        result=await original(stage,data,choice,schema)
+        if stage=='interpret':
+            result['scope_patch'].pop('goals.g1.content',None)
+            for field,value in dict(school='天津大学',exclusions=excluded,platforms=['wechat']).items():
+                result['scope_patch']['goals.g1.'+field]={'value':value,'status':'explicit','source':data['source_turn_ref']}
+        if stage=='queries':result={'queries':[{'goal_id':'g1','platform':'wechat','query':query}]}
+        return result
+    f.model=model;_,app,runtime=setup(tmp_path,f);runtime.feedback_reader=lambda owner:{'version':1,'prefer':['interview']}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        result=(await client.post('/w/workflow/turns',json=body())).json()
+    assert f.searches==[] and result['state']=='failed'
