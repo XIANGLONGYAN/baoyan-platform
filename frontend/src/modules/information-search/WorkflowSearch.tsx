@@ -1,0 +1,141 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { errorMessage, request } from '../../shared/http';
+import { Dialog } from '../../shared/Dialog';
+import { useAuth } from '../accounts/AuthProvider';
+import * as library from '../information-library/api';
+import { useCapabilities } from '../xiaohongshu/api';
+import { SourceInvitation, WechatSourceInvitation } from './UnifiedSearchPage';
+import { Preferences } from '../information-library/ExperienceRecommendations';
+import XhsSearchRecovery from './XhsSearchRecovery';
+import type { components } from './api.generated';
+import './experience-layout.css';
+
+type View = Omit<Required<components['schemas']['TurnView']>, 'questions'> & {questions: Required<components['schemas']['Question']>[]};
+type Card = components['schemas']['Card'];
+type Confirmation = components['schemas']['Confirmation'];
+const root='/information-search/workflow';
+const labels: Record<string,string>={interpreting:'正在理解问题…',verifying:'正在核对官网…',planning:'正在准备检索…',searching:'正在检索…',reading:'正在读取正文…',assessing:'正在核对内容…',composing:'正在整理结果…'};
+const platform: Record<string,string>={official:'院校官网',wechat:'微信公众号',zhihu:'知乎',xiaohongshu:'小红书'};
+
+export default function WorkflowSearch() {
+  const {user}=useAuth();
+  return <OwnedWorkflow key={user?.id||'guest'}/>;
+}
+
+function OwnedWorkflow() {
+  const {user}=useAuth();
+  const [params,setParams]=useSearchParams();
+  const [question,setQuestion]=useState(params.has('task')?'':params.get('q')||'');
+  const [followup,setFollowup]=useState('');
+  const [followOpen,setFollowOpen]=useState(false);
+  const [model,setModel]=useState('deepseek-flash');
+  const [current,setCurrent]=useState<View|null>(null);
+  const [display,setDisplay]=useState<View|null>(null);
+  const [answers,setAnswers]=useState<Record<string,string>>({});
+  const [skipped,setSkipped]=useState<Record<string,boolean>>({});
+  const [reading,setReading]=useState<Card|null>(null);
+  const [inline,setInline]=useState(false);
+  const [offset,setOffset]=useState(0);
+  const [saved,setSaved]=useState<Record<string,string>>({});
+  const cache=useQueryClient();
+  const mounted=useRef(true);
+  const selected=useRef(taskKey(params));
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+  useEffect(()=>{selected.current=taskKey(params);},[params.get('task'),params.get('turn')]);
+  const lock=useRef(false);
+  const attempt=useRef<{signature:string;body:object}|null>(null);
+  const preferences=useQuery({queryKey:['experience-preferences'],queryFn:()=>request<components['schemas']['ExperiencePreferences']>('/information-search/experience-preferences')});
+  const capabilities=useCapabilities();
+  const task=params.get('task'), turn=params.get('turn');
+  const poll=useQuery({queryKey:['search-workflow',user?.id,task,turn],enabled:Boolean(task&&turn),retry:false,
+    queryFn:({signal})=>request<View>(`${root}/tasks/${task}/turns/${turn}`,{signal}),
+    refetchInterval:q=>q.state.data && labels[q.state.data.state]?1000:false});
+  function accept(view:View) {
+    if(!mounted.current || selected.current!==view.task_id+':'+view.turn_id)return;
+    setCurrent(view);
+    if(view.state==='completed'){setDisplay(view);setOffset(0);}
+    if(view.state==='awaiting_user'){
+      setAnswers(Object.fromEntries(view.questions.map(q=>[q.field,q.options[0]||''])));setSkipped({});
+    }
+  }
+  useEffect(()=>{if(poll.data)accept(poll.data);},[poll.data]);
+  const submit=useMutation({mutationFn:async(body:object)=>request<View>(root+'/turns',{method:'POST',body:JSON.stringify(body)}),onSuccess:accept});
+  const bookmark=useMutation({mutationFn:({view,card}:{view:View;card:Card})=>request<library.Item>(`${root}/tasks/${view.task_id}/turns/${view.turn_id}/cards/${card.doc_id}`,{method:'POST'}),
+    onSuccess:(item,{card})=>{if(mounted.current){setSaved(old=>({...old,[card.doc_id]:item.id}));void cache.invalidateQueries({queryKey:library.key});}}});
+  const confirm=useMutation({mutationFn:async()=>{
+    const confirmations: Confirmation[]=(current?.questions||[]).map(q=>({field:q.field,value:answers[q.field]||'',skipped:!!skipped[q.field],remember_term:q.field.startsWith('term.')&&!skipped[q.field]?q.field.slice(5):'',context:'admission'}));
+    return request<View>(`${root}/tasks/${current!.task_id}/turns/${current!.turn_id}/confirm`,{method:'POST',body:JSON.stringify({confirmations})});
+  },onSuccess:accept});
+  const busy=submit.isPending||confirm.isPending||Boolean(current&&labels[current.state]);
+  const pendingRecovery=Boolean(current?.recovery_tasks?.length);
+  async function start(more:boolean,text?:string) {
+    if(lock.current||busy)return;
+    lock.current=true;
+    try {
+      const input=(text??(more?followup:question)).trim();if(!input)return;
+      setInline(more);
+      const task_id=more?current?.task_id:undefined;
+      const signature=JSON.stringify([task_id,input,model,more]);
+      if(attempt.current?.signature!==signature || (more&&input==='再找一些')){
+        const id=task_id||crypto.randomUUID();
+        attempt.current={signature,body:{task_id:id,turn_id:crypto.randomUUID(),expected_scope_version:more?current?.scope_version||0:0,question:input,model_choice:model,
+          displayed_turn_id:more?display?.turn_id:null,displayed_doc_ids:more?display?.cards.map(c=>c.doc_id)||[]:[]}};
+      }
+      const body=attempt.current.body as {task_id:string;turn_id:string};
+      selected.current=body.task_id+':'+body.turn_id;
+      setCurrent({task_id:body.task_id,turn_id:body.turn_id,scope_version:more?current?.scope_version||0:0,state:'interpreting',questions:[],cards:[],answer_blocks:[],platform_status:{},has_more:false,can_continue:false,recovery_tasks:[]});
+      const next=new URLSearchParams({task:body.task_id,turn:body.turn_id});setParams(next,{replace:true});
+      const result=await submit.mutateAsync(body);
+    } finally {lock.current=false;}
+  }
+  async function cancel(){
+    if(!current)return;
+    await request(`${root}/tasks/${current.task_id}/turns/${current.turn_id}`,{method:'DELETE'});
+    if(mounted.current&&selected.current===current.task_id+':'+current.turn_id){setCurrent({...current,state:'cancelled',questions:[]});attempt.current=null;}
+  }
+  const questions=current?.state==='awaiting_user'?<form onSubmit={(e:FormEvent)=>{e.preventDefault();confirm.mutate();}}>
+    <h2>先确认搜索范围</h2>
+    {current.questions.map(q=><fieldset key={q.field} disabled={confirm.isPending}><legend>{q.question}</legend>
+      {q.source_url&&<a href={q.source_url} target="_blank" rel="noreferrer">查看官方依据</a>}
+      {!!q.options.length&&<div className="experience-followup-options">{q.options.map(option=><button key={option} type="button" className="button button--secondary" onClick={()=>{setAnswers({...answers,[q.field]:option});setSkipped({...skipped,[q.field]:false});}}>{option}</button>)}</div>}
+      <label>你的补充<input aria-label={q.question} maxLength={1000} disabled={!!skipped[q.field]} value={answers[q.field]||''} onChange={e=>setAnswers({...answers,[q.field]:e.target.value})}/></label>
+      {q.can_skip&&<label><input type="checkbox" checked={!!skipped[q.field]} onChange={e=>setSkipped({...skipped,[q.field]:e.target.checked})}/>暂时跳过这一项</label>}
+    </fieldset>)}
+    <div className="information-actions"><button type="button" className="button" onClick={()=>void cancel()}>返回修改</button><button className="button button--primary" disabled={confirm.isPending||current.questions.some(q=>!skipped[q.field]&&!answers[q.field]?.trim())}>{confirm.isPending?'正在确认…':'确认并搜索'}</button></div>
+  </form>:null;
+  return <div className="experience-desk">
+    {preferences.data&&<details className="experience-preferences"><summary>检索偏好</summary><Preferences settings={preferences.data} className="experience-preference-fields"/></details>}
+    <form className="experience-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
+      <label className="field-label" htmlFor="workflow-question">你想了解什么？</label><textarea id="workflow-question" value={question} rows={2} maxLength={1000} onChange={e=>setQuestion(e.target.value)} disabled={busy}/>
+      <div className="experience-actions"><label>调研模型<select value={model} onChange={e=>setModel(e.target.value)} disabled={busy}>{(capabilities.data?.model_options?.length?capabilities.data.model_options:['deepseek-flash']).map(value=><option key={value} value={value}>{value==='configured'?'工作台默认':value}</option>)}</select></label>
+        <div className="experience-search-buttons"><button type="button" className="button button--secondary" disabled={!display||busy} onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div></div>
+    </form>
+    {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
+    {busy&&<button type="button" className="text-link" onClick={()=>void cancel()}>取消本次搜索</button>}
+    {current?.state==='failed'&&!pendingRecovery&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
+    {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
+    <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
+    {followOpen&&<section className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
+    <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library">收藏夹</Link></div>
+    {current?.recovery_tasks?.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{accept(await request<View>(`${root}/tasks/${current.task_id}/turns/${current.turn_id}/recover`,{method:'POST',body:JSON.stringify({task_id:id})}));}}/>)}
+    {!task&&!turn&&!display&&!busy&&!questions&&<p role="status">输入问题后，在这里查看有正文依据的资料。</p>}
+    {display&&<section aria-label="已核对的搜索结果">{display.answer_blocks.map((block,i)=><p key={i}>{block.text}{block.citations.map(c=><a key={c.evidence_id} href={c.url} title={c.label} target="_blank" rel="noreferrer"> 来源</a>)}</p>)}
+      {!display.cards.length&&!pendingRecovery&&!busy&&display.turn_id===current?.turn_id&&<p role="status">本次没有找到符合要求的可读资料。</p>}
+      <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}>
+        <p>{platform[card.platform]}{card.publisher?' · '+card.publisher:''}</p>
+        <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>
+        {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
+        {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
+        <div className="information-actions result-bookmark"><button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>
+      </article>)}</div>
+      {bookmark.isError&&<p role="alert">{errorMessage(bookmark.error)}</p>}
+      {display.has_more&&<button className="button" onClick={async()=>{const next=offset+10;const view=await request<View>(`${root}/tasks/${display.task_id}/turns/${display.turn_id}?offset=${next}`);if(mounted.current&&selected.current===view.task_id+':'+view.turn_id){setDisplay(view);setOffset(next);}}}>查看更多结果</button>}
+      {display.can_continue&&<button className="button" disabled={busy} onClick={()=>{setFollowOpen(true);setFollowup('再找一些');void start(true,'再找一些');}}>继续寻找</button>}
+    </section>}
+    <Dialog open={!!reading} title={reading?.title||'原文'} onClose={()=>setReading(null)}><div style={{whiteSpace:'pre-wrap'}}>{reading?.read_text}</div>{reading&&<a href={reading.url} target="_blank" rel="noreferrer">打开原文</a>}</Dialog>
+  </div>;
+}
+
+function taskKey(params:URLSearchParams){return (params.get('task')||'')+':'+(params.get('turn')||'');}

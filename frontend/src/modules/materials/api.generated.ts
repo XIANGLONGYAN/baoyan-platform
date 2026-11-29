@@ -1867,7 +1867,7 @@ export interface components {
              */
             language: "zh" | "en";
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /**
              * Request Id
              * Format: uuid
@@ -1993,12 +1993,11 @@ export interface components {
         /** MentorContext */
         MentorContext: {
             /** Candidate Index */
-            candidate_index: number;
-            /**
-             * Discovery Id
-             * Format: uuid
-             */
-            discovery_id: string;
+            candidate_index?: number | null;
+            /** Discovery Id */
+            discovery_id?: string | null;
+            /** Intent Id */
+            intent_id?: string | null;
             /** Mentor Name */
             mentor_name: string;
             /** Paper Ids */

@@ -2,12 +2,13 @@
 
 import asyncio
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 from ..xiaohongshu.schemas import (
     ExecutionOutcome, Issue, Limits, ResearchRequest, ResearchResult, SourceRecord,
     TERMINAL_STATUSES,
 )
-from ..xiaohongshu.store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, TaskCapacityExceeded
+from ..xiaohongshu.store import MAX_ACTIVE_PER_OWNER, MAX_ACTIVE_TOTAL, TaskCapacityExceeded, login_issue
 from .xhs import DEADLINE_SECONDS, MAX_READS, XhsSearchUnavailable, _evidence_text, query_terms, search_xhs
 
 WAIT_SECONDS = 42
@@ -47,8 +48,9 @@ def _evidence(record):
             'excerpt': _evidence_text(source.text, terms) if readable else '',
             'match_text': source.text if readable else '', 'read_status': 'readable' if readable else 'excerpt_only',
         })
-    if record.error or record.status in {'cancelled', 'interrupted', 'failed'}:
-        raise XhsSearchUnavailable(record.error.code if record.error else 'XHS_WORKER_UNAVAILABLE', sources)
+    issue = record.error.code if record.error else login_issue(record)
+    if issue or record.status in {'cancelled', 'interrupted', 'failed'}:
+        raise XhsSearchUnavailable(issue or 'XHS_WORKER_UNAVAILABLE', sources)
     return sources
 
 
@@ -63,7 +65,7 @@ async def run_evidence_task(request, *, on_progress, owner):
         issue = Issue(code=error.code, message='小红书证据采集暂未完成。')
     now = datetime.now(timezone.utc).isoformat()
     result = ResearchResult(sources=[
-        SourceRecord(note_id=item['url'].rsplit('/', 1)[-1], title=item['title'],
+        SourceRecord(note_id=urlsplit(item['url']).path.rsplit('/', 1)[-1], title=item['title'],
                      source_url=item['url'], text=item.get('match_text'),
                      detail_read=bool(item.get('match_text')), fetched_at=now,
                      queries=[request.keywords[0]])
@@ -75,7 +77,7 @@ async def run_evidence_task(request, *, on_progress, owner):
                             result=result, error=issue)
 
 
-async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None):
+async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None, retain_login_recovery=False):
     try:
         try:
             enqueue(record.id)
@@ -102,24 +104,53 @@ async def _wait_for_worker(store, enqueue, owner, record, *, disconnected=None):
         store.request_cancel(record.id, owner, include_evidence=True)
         raise
     finally:
-        store.discard_evidence(record.id, owner)
+        if not retain_login_recovery:
+            store.discard_evidence(record.id, owner)
 
 
-async def search_queued_xhs(store, enqueue, owner, query):
+async def search_queued_xhs(store, enqueue, owner, query, *, retain_login_recovery=False):
     """Admit one HTTP request; timeout or cancellation stops its own task."""
-    return _evidence(await _wait_for_worker(store, enqueue, owner, _submit(store, owner, query)))
+    record = _submit(store, owner, query)
+    keep = False
+    try:
+        result = await _wait_for_worker(store, enqueue, owner, record, retain_login_recovery=retain_login_recovery)
+        try:
+            return _evidence(result)
+        except XhsSearchUnavailable as error:
+            if retain_login_recovery and store.expose_login_recovery(record.id, owner):
+                error.recovery_task_id = record.id
+                keep = True
+            raise
+    finally:
+        if retain_login_recovery and not keep:
+            store.discard_evidence(record.id, owner)
 
 
-async def run_link_task(url, _request, *, owner, on_progress):
+async def run_link_task(url, _request, *, owner, store, on_progress):
+    from functools import partial
+    from ..xiaohongshu.library.service import owned_note_search_hint
     from ..xiaohongshu.library.xhs_link_body import collect_link
 
-    article = await collect_link(url, owner=owner)
+    from ..xiaohongshu.connector import ConnectorError
+    try:
+        article = await collect_link(url, owner=owner, recovery_hint=partial(owned_note_search_hint, store, owner))
+    except ConnectorError as error:
+        result = ResearchResult()
+        title = getattr(error, 'verified_title', '')
+        if title and error.code != 'NOTE_ID_MISMATCH':
+            result.sources.append(SourceRecord(note_id='saved-link', title=title, source_url=url,
+                detail_read=False, fetched_at=datetime.now(timezone.utc).isoformat()))
+        return ExecutionOutcome(status='failed', result=result,
+                                error=Issue(code=error.code, message=str(error)))
+    if article is None:
+        return ExecutionOutcome(status='failed', result=ResearchResult(),
+                                error=Issue(code='NOTE_UNREADABLE', message='未能核实这篇小红书原文，请打开原始链接或提供新的分享链接。'))
     result = ResearchResult()
     if article:
         title, body = article
         result.sources.append(SourceRecord(
             note_id='saved-link', title=title, text=body or None, detail_read=bool(body),
-            source_url=url.split('?', 1)[0], fetched_at=datetime.now(timezone.utc).isoformat(),
+            source_url=url, fetched_at=datetime.now(timezone.utc).isoformat(),
         ))
         result.counts.notes_read = int(bool(body))
     await on_progress('collecting', result)
@@ -132,7 +163,12 @@ async def read_queued_xhs_link(store, enqueue, owner, url, *, disconnected=None)
         record = _submit(store, owner, '收藏原文', link=url)
         latest = await _wait_for_worker(store, enqueue, owner, record, disconnected=disconnected)
     except XhsSearchUnavailable:
-        return None
+        raise
+    if latest and latest.error:
+        error = XhsSearchUnavailable(latest.error.code, [])
+        if latest.error.code != 'NOTE_ID_MISMATCH' and latest.result.sources:
+            error.verified_title = latest.result.sources[0].title
+        raise error
     if latest and latest.status == 'succeeded' and latest.result.sources:
         source = latest.result.sources[0]
         return source.title, source.text or ''
@@ -149,3 +185,6 @@ async def search_xhs_in_worker(store, owner, query):
         return _evidence(store.get(record.id, owner, include_evidence=True))
     finally:
         store.discard_evidence(record.id, owner)
+
+
+evidence_records = _evidence

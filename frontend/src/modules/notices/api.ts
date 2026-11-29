@@ -57,7 +57,7 @@ Object.assign(warningNames, {
  OFFICIAL_DNS_FAILED:'官网域名解析失败', OFFICIAL_ADDRESS_BLOCKED:'官网地址解析到非公网，已停止读取',
  OFFICIAL_CONNECTION_FAILED:'官网连接超时或失败，备用通道也未取得正文', OFFICIAL_ACCESS_RESTRICTED:'官网限制访问或要求验证，请在浏览器核对',
  OFFICIAL_HTTP_ERROR:'官网返回错误状态，请检查链接是否失效', OFFICIAL_PAGE_TOO_LARGE:'网页或附件过大，请下载后分项读取',
- OFFICIAL_SCANNED_PDF:'附件是扫描版，请到图文与扫描件识别', OFFICIAL_PDF_UNREADABLE:'PDF附件无法解析',
+ OFFICIAL_SCANNED_PDF:'附件是扫描版，请打开原文件核对', OFFICIAL_PDF_UNREADABLE:'PDF附件无法解析',
  OFFICIAL_CONTENT_UNAVAILABLE:'未取得有效正文，可能需要验证或网页渲染', OFFICIAL_REDIRECT_BLOCKED:'网页跳转到非允许的官方地址，已停止读取',
  OFFICIAL_REDIRECT_LIMIT:'网页跳转次数过多', OFFICIAL_FORMAT_UNSUPPORTED:'文件格式暂不支持'
 });

@@ -1,3 +1,4 @@
+import PlatformConnections from '../modules/information-search/PlatformConnections';
 import bumiluImage from "../assets/bumilu.png";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
@@ -142,6 +143,7 @@ export default function AppHeader({
           ))}
         </nav>
         <div className="header-actions">
+          <PlatformConnections key={pathname} />
           {connectionFailed && (
             <div className="connection" role="status">
               <WifiOff size={16} aria-hidden="true" />

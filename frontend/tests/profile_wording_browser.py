@@ -1,9 +1,8 @@
-"""Pages built on the student's profile use its latest confirmed revision, offer no revision picker and call it 个人画像.
+"""Profile-dependent pages use the latest revision and call it 个人画像; outreach paper lookup does not require or send it.
 
 The built frontend runs against the real web app (accounts, profile intake, applications and materials in SQLite).
 Start requests for interview, materials, outreach and mentor matching are answered by the test, and
-the mentor program's own service calls, the mentor search history and capability flags are fixtures: no model,
-queue, mentor service or network is used.
+the saved-favorite list and capability flags are fixtures: no model, queue, mentor service or external network is used.
 """
 import gc
 import json
@@ -23,9 +22,6 @@ import httpx
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
-# Allow lazy modules and account reads to settle on shared development and CI hosts.
-expect.set_options(timeout=20000)
-
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
@@ -37,7 +33,10 @@ import test_web
 PROOF = ROOT / "var/profile-wording-proof"
 WIDTHS = (1440, 390)
 # 学术画像 inside the mentor program describes the mentor, not the student.
-STUDENT_PROFILE_WORDS = re.compile(r"个人资料|研究画像|档案|最新确认版")
+# Allow lazy modules and account reads to settle on shared development and CI hosts.
+expect.set_options(timeout=20000)
+
+STUDENT_PROFILE_WORDS = re.compile(r"个人资料|(?<!学术|个人)画像|档案|最新确认版")
 OLD_PICKERS = 'select[name="profile-version"], select[name="review-profile"], select[name="outreach-profile"]'
 VISIBLE_TEXT = """() => { const root = document.querySelector('#main-content');
   return [root.innerText, ...[...root.querySelectorAll('option')].map(option => option.textContent),
@@ -54,17 +53,11 @@ PROFILE = {
     "career": {"routes": ["尚不确定"]}, "priorities": {"selected": ["研究契合"]},
     "location": {"mode": "地区不限"}, "strategy": {"strategy": "尚不确定"}, "constraints": {"mode": "暂无限制"},
 }
-DISCOVERY = "6f1c2b8e-0000-4000-8000-00000000d001"
-MENTOR_RUN = "6f1c2b8e-0000-4000-8000-00000000b001"
-# A finished mentor search made with the older profile revision; outreach must still send the latest one.
-DISCOVERY_JOB = {"id": DISCOVERY, "status": "succeeded", "stage": "complete", "created_at": "2026-11-20T08:00:00Z",
-                 "updated_at": "2026-11-20T08:05:00Z", "request": {"question": "【示例】平台传播方向导师", "profile_revision": 1},
-                 "result": {"candidates": [{"name": "【示例】王老师", "school": "【示例】某大学", "department": "新闻学院"}]}}
+FAVORITE_ID = '6f1c2b8e-0000-4000-8000-00000000f001'
+FAVORITES = {'items': [{'id': FAVORITE_ID, 'target': {'name': '\u3010\u793a\u4f8b\u3011\u738b\u8001\u5e08', 'school': '\u3010\u793a\u4f8b\u3011\u67d0\u5927\u5b66', 'department': '\u65b0\u95fb\u5b66\u9662'}, 'preferences': {'archived': False}}],
+             'total': 1, 'active': 1, 'archived': 0}
 ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/smart",
-             "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-matching/start"}
-MENTOR_CONFIG = {"steps": [["profile", "读取资料"], ["match", "比较导师"]], "live_available": False}
-MENTOR_PREVIEW = {"target": "【示例】平台传播与公共议题", "experience": "【示例】参与校级课题，负责访谈整理与编码。",
-                  "source": {"profile_revision": 2}, "target_evidence": [{"quote": "【示例】平台传播与公共议题"}], "preparation_evidence": []}
+             "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-library/recommendations"}
 
 
 def ready(field):
@@ -111,12 +104,8 @@ def with_profile(browser, origin, client, latest, project, width):
         page.route("**/web-api/interview/prepared-sessions", hold("interview"))
         page.route("**/web-api/materials/smart", hold("materials"))
         page.route("**/web-api/mentor-outreach/jobs", hold("outreach"))
-        page.route("**/web-api/mentor-matching/start", hold("mentor", {"id": MENTOR_RUN, "profile_revision": latest, "duplicate": False}))
-        page.route("**/web-api/mentor-discovery/jobs", lambda route: route.fulfill(json=[DISCOVERY_JOB]))
-        page.route(f"**/web-api/mentor-discovery/jobs/{DISCOVERY}", lambda route: route.fulfill(json=DISCOVERY_JOB))
-        page.route("**/web-api/mentor-matching/config", lambda route: route.fulfill(json=MENTOR_CONFIG))
-        page.route("**/web-api/mentor-matching/profile/**", lambda route: route.fulfill(json=MENTOR_PREVIEW))
-        page.route("**/web-api/mentor-matching/runs/**", lambda route: route.fulfill(json={"status": "awaiting_input", "trace": [], "can_retry": False}))
+        page.route("**/web-api/mentor-library/recommendations", hold("mentor"))
+        page.route("**/web-api/mentor-intents?*", lambda route: route.fulfill(json=FAVORITES))
 
         def start(name, button):
             expect(button).to_be_enabled()
@@ -141,20 +130,26 @@ def with_profile(browser, origin, client, latest, project, width):
         page.goto(origin + "/resume-review")
         expect(page).to_have_url(origin + "/materials")
 
-        page.goto(origin + "/mentor-outreach")
-        page.locator('select[name="source-discovery"]').select_option(DISCOVERY)
-        expect(page.locator('select[name="target-candidate"]')).to_contain_text("【示例】王老师")
-        start("outreach", page.get_by_role("button", name="查找论文并准备依据"))
+        page.goto(origin + f"/mentor-outreach?intent={FAVORITE_ID}")
+        expect(page.get_by_role('combobox', name='意向导师', exact=True)).to_have_value('【示例】王老师 · 【示例】某大学 · 新闻学院')
+        settled(page, 'outreach', width)
+        with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/mentor-outreach/jobs')):
+            page.get_by_role('button', name='查找论文并准备依据').click()
+        assert sent['outreach']['intent_id'] == FAVORITE_ID
+        assert 'profile_revision' not in sent['outreach']
+        result['outreach_without_profile'] = True
 
         page.goto(origin + "/mentor-matching")
-        start("mentor", page.get_by_role("button", name="生成导师推荐"))
-        frame = page.frame_locator("iframe.mentor-workspace-frame")
-        expect(frame.get_by_text("个人画像待完善")).to_be_visible()
-        expect(frame.locator("#profile-status")).to_have_text("已确认")
-        mentor_text = frame.locator("body").inner_text()
-        assert not STUDENT_PROFILE_WORDS.findall(mentor_text), STUDENT_PROFILE_WORDS.findall(mentor_text)
-        expect(page.get_by_role("button", name="读取推荐")).to_be_visible()
-        settled(page, "mentor", width)
+        expect(page).to_have_url(origin + '/mentor-library/matching')
+        button = page.get_by_role('button', name='生成推荐', exact=True)
+        expect(button).to_be_enabled()
+        with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(ENDPOINTS['mentor'])):
+            button.click()
+        assert sent['mentor']['profile_revision'] == latest
+        assert sent['mentor']['explain'] is False
+        assert page.locator('iframe.mentor-workspace-frame').count() == 0
+        assert page.evaluate(OVERFLOW) <= 0
+        result['mentor'] = latest
 
         # The application keeps the revision it was saved with, although the editor no longer shows it.
         before = client.get(f"/web-api/applications/projects/{project}", headers=test_web.HEADERS).json()
@@ -178,14 +173,14 @@ def with_profile(browser, origin, client, latest, project, width):
 
 def without_profile(browser, origin, client, width):
     pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "3. 开始制作"),
-             ("resume", "/materials?view=new", "3. 开始制作"), ("outreach", "/mentor-outreach", "查找论文并准备依据"),
-             ("mentor", "/mentor-matching", None)]
+             ("resume", "/materials?view=new", "3. 开始制作")]
     with browser_context(browser, client, width) as context:
         page = context.new_page()
         for name, path, button in pages:
             page.goto(origin + path)
             prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人画像。$"))
             if name in ('materials', 'resume'):
+                # Making materials no longer requires a profile: the checkbox starts unchecked and the button stays enabled.
                 expect(prompt).to_have_count(0)
                 expect(page.get_by_role('checkbox', name='参考我的个人画像')).not_to_be_checked()
                 expect(page.get_by_role('link', name='去完善')).to_have_attribute('href', '/profile')
@@ -194,17 +189,32 @@ def without_profile(browser, origin, client, width):
                 continue
             expect(prompt).to_have_count(1)
             expect(prompt.get_by_role("link", name="个人画像", exact=True)).to_have_attribute("href", "/profile")
-            if button:
-                expect(page.get_by_role("button", name=button)).to_be_disabled()
-            elif name == "resume":
-                expect(page.get_by_role("radio", name="从履历生成")).to_be_disabled()
-            else:
-                expect(page.get_by_role("button", name="生成导师推荐")).to_have_count(0)
+            expect(page.get_by_role("button", name=button)).to_be_disabled()
             settled(page, f"no-profile-{name}", width)
+        page.route('**/web-api/mentor-outreach/capabilities', ready('ready'))
+        page.route('**/web-api/mentor-intents?*', lambda route: route.fulfill(json=FAVORITES))
+        captured = []
+        def start_without_profile(route):
+            if route.request.method != 'POST': return route.continue_()
+            captured.append(route.request.post_data_json)
+            route.fulfill(status=503, json={'detail': {'code':'QUEUE_UNAVAILABLE'}})
+        page.route('**/web-api/mentor-outreach/jobs', start_without_profile)
+        page.goto(origin + f'/mentor-outreach?intent={FAVORITE_ID}')
+        button = page.get_by_role('button', name='查找论文并准备依据')
+        expect(button).to_be_enabled()
+        with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/mentor-outreach/jobs')):
+            button.click()
+        assert captured[0]['intent_id'] == FAVORITE_ID and 'profile_revision' not in captured[0]
+        settled(page, 'no-profile-outreach', width)
+        page.goto(origin + '/mentor-matching')
+        expect(page).to_have_url(origin + '/mentor-library/matching')
+        expect(page.get_by_role('button', name='生成推荐', exact=True)).to_be_disabled()
+        expect(page.get_by_role('link', name='请先建立并确认研究画像')).to_have_attribute('href', '/application-profile')
         page.goto(origin + "/interview")
         page.locator("#main-content").get_by_role("link", name="个人画像", exact=True).click()
         expect(page).to_have_url(re.compile(r"/profile$"))
-    return dict(width=width, prompt_pages=[name for name, _, _ in pages])
+    return dict(width=width, prompt_pages=[name for name, _, _ in pages], outreach_without_profile=True,
+                library_matching_requires_profile=True)
 
 
 def seed(client):
@@ -263,7 +273,8 @@ if __name__ == "__main__":
     commits = subprocess.check_output(["git", "rev-list", "--parents", "-n", "1", "HEAD"], cwd=ROOT, text=True).split()
     report = dict(checkout=commits[0], parents=commits[1:], checks=[], status="failed",
                   scope="Built application, real accounts, profile intake, applications and materials APIs on SQLite; "
-                        "start requests, capability flags, mentor search history and mentor program responses are fixtures.")
+                        "start requests, capability flags and saved favorites are fixtures; library matching sends the latest "
+                        "profile, while outreach lookup sends no profile.")
     try:
         main()
         report["status"] = "passed"

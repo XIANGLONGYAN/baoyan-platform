@@ -1,3 +1,4 @@
+import ExperienceSearch from '../information-search/ExperienceSearch';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -5,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronDown, Clock3, FileText
 import ReactMarkdown from 'react-markdown';
 import { cancelTask, createTask, getLoginDemoQr, isActive, keys, retryTaskAfterLogin, statusLabels, taskTitle, useCapabilities, useTask, useTasks, type Source, type Task, type TaskRequest } from './api';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { sourceChoice, useFederatedSearch, type SourceChoice } from '../information-search/UnifiedSearchPage';
 import { ApiError, errorMessage } from '../../shared/http';
 import './research.css';
@@ -52,10 +54,10 @@ const issueMessages: Record<string, string> = {
   COMMENTS_UNSUPPORTED: '当前仅读取笔记正文，评论尚未纳入。',
 };
 
-function readDraft(): Draft {
+function readDraft(key: string, initial: Draft): Draft {
   try {
-    const raw = sessionStorage.getItem(draftKey);
-    if (!raw || raw.length > 16000) return { ...emptyDraft };
+    const raw = sessionStorage.getItem(key);
+    if (!raw || raw.length > 16000) return initial;
     const value = JSON.parse(raw);
     return {
       keywords: typeof value.keywords === 'string' ? value.keywords.slice(0, 602) : '',
@@ -65,7 +67,7 @@ function readDraft(): Draft {
       submission: typeof value.submission?.signature === 'string' && typeof value.submission?.key === 'string'
         && value.submission.key.length <= 100 ? value.submission : undefined,
     };
-  } catch { return { ...emptyDraft }; }
+  } catch { return initial; }
 }
 
 function issueText(code: string) {
@@ -83,18 +85,18 @@ function RetryNotice({ error, onRetry }: { error: unknown; onRetry: () => void }
   </div>;
 }
 
-function ResearchForm() {
+function ResearchForm({ storageKey }: { storageKey: string }) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scoped = params.has('discovery') || params.has('candidate');
-  const source: SourceChoice = sourceChoice(params.get('source')) || (!scoped && params.has('mode') ? 'xiaohongshu' : '');
+  const retiredSource = params.get('source') === 'qq';
+  const source: SourceChoice = sourceChoice(params.get('source')) || (!retiredSource && !scoped && params.has('mode') ? 'xiaohongshu' : '');
   const requestedMode = params.get('mode');
   const canUseXhsControls = source === 'xiaohongshu' && !scoped;
   const legacyXhs = canUseXhsControls && (requestedMode === 'collect' || requestedMode === 'research');
   const [draft, setDraft] = useState<Draft>(() => {
-    const saved = readDraft();
     const query = params.get('q') || (scoped ? '查找近期招生信息和学生亲历评价' : '');
-    return query ? { ...saved, keywords: query.slice(0, 200), question: query.slice(0, 4000), submission: undefined } : saved;
+    return readDraft(storageKey, { ...emptyDraft, keywords: query.slice(0, 200), question: query.slice(0, 4000) });
   });
   const [validation, setValidation] = useState('');
   const [preferredModel, setPreferredModel] = useState<ModelChoice | ''>('');
@@ -118,8 +120,8 @@ function ResearchForm() {
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
-    try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch { /* The form still works when storage is blocked. */ }
-  }, [draft]);
+    try { sessionStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* The form still works when storage is blocked. */ }
+  }, [draft, storageKey]);
 
   function update(change: Partial<Draft>) {
     if (submitRef.current) return;
@@ -138,6 +140,10 @@ function ResearchForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitRef.current || federated.pending) return;
+    if (retiredSource) {
+      setValidation('此链接指定的检索来源已下线，请重新选择来源后搜索。');
+      return;
+    }
     if (!legacyXhs) {
       if (!draft.question.trim() || draft.question.trim().length > 1000) {
         setValidation('请填写 1 至 1000 个字符的问题。');
@@ -196,7 +202,7 @@ function ResearchForm() {
         placeholder={mode === 'collect' ? '例如：上海交通大学 新闻传播 保研 面经…' : '例如：帮我整理上海交通大学新闻传播专业的保研面试经验，关注专业问题和英语面试…'}
         onChange={event => update(mode === 'collect' ? { keywords: event.target.value } : { question: event.target.value })} />
       <div className="xhs-options"><div><label className="field-label" htmlFor="research-source">检索来源</label>
-        <select id="research-source" value={source} onChange={event => {
+        <select id="research-source" value={retiredSource ? 'retired' : source} onChange={event => {
           const next = new URLSearchParams(params);
           next.delete('mode');
           if (event.target.value) next.set('source', event.target.value);
@@ -204,11 +210,11 @@ function ResearchForm() {
           setParams(next);
           setValidation('');
         }}>
+          {retiredSource && <option value="retired" disabled>原来源已下线</option>}
           <option value="">按问题选择来源</option>
           <option value="public">跨来源搜索</option>
           <option value="official">学校 / 学院官网</option>
           <option value="wechat">微信公众号</option>
-          <option value="qq">我的 QQ 群通知</option>
           <option value="xiaohongshu">小红书</option>
           <option value="zhihu">知乎</option>
         </select>
@@ -251,7 +257,7 @@ function ResearchForm() {
 }
 
 function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
-  const href = safeExternalUrl(source.source_url);
+  const href = xhsNoteHref(source.source_url) ?? safeExternalUrl(source.source_url);
   const body = source.detail_read && source.text?.trim() ? source.text : '';
   const title = xhsCandidateTitle(source.title);
   return <li className="xhs-source" id={`source-${index + 1}`}>
@@ -264,7 +270,7 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
         {body && <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{body}</div>}
         {body && <CaptureButton source={{kind:'xhs',task_id:taskId,note_id:source.note_id}}/>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
-        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
+        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。</p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
         {Boolean(source.queries?.length) && <p className="xhs-source-query">搜索词：{source.queries?.join('；')}</p>}
         {href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-text-link">在小红书查看原文 <ArrowUpRight size={14} aria-hidden="true" /></a>}
@@ -429,22 +435,40 @@ function TaskDetail({ id }: { id: string }) {
 }
 
 function History({ selectedId }: { selectedId?: string }) {
+  const [showAll, setShowAll] = useState(false);
   const history = useTasks(20);
-  return <aside className="xhs-history" aria-labelledby="history-heading"><div className="xhs-section-heading"><h2 id="history-heading">调研记录</h2><Clock3 size={18} strokeWidth={1.5} aria-hidden="true" /></div>
-    <p className="xhs-history-hint">最近 20 次，随时回来继续查看。</p>
-    {history.isPending ? <p className="muted" role="status">正在读取记录…</p> : null}
+  const rows = history.data ?? [];
+  return <details className="xhs-history">
+    <summary><Clock3 size={15} aria-hidden="true" />调研记录</summary>
+    {history.isPending && <p role="status">正在读取记录…</p>}
     {history.isError && <RetryNotice error={history.error} onRetry={() => void history.refetch()} />}
-    {history.data?.length === 0 && <div className="xhs-history-empty"><span className="xhs-history-mark"><FileText size={25} strokeWidth={1.3} aria-hidden="true" /></span><p>第一份资料，从这里积累</p><span>发起调研后，进度和结果会保存在这里。</span></div>}
-    {Boolean(history.data?.length) && <ul>{history.data?.map(task => <li key={task.id}><Link to={`/research/${encodeURIComponent(task.id)}`} aria-current={task.id === selectedId ? 'page' : undefined}>
-      <span className="xhs-history-title">{taskTitle(task)}</span><span className="xhs-history-meta"><span className="xhs-status-dot" data-status={task.status} aria-hidden="true" />{task.cancel_requested && isActive(task) ? '正在停止' : statusLabels[task.status]}<time dateTime={task.created_at}>{formatDate(task.created_at)}</time></span>
-    </Link></li>)}</ul>}
-  </aside>;
+    {history.data?.length === 0 && <p>暂无调研记录。</p>}
+    {rows.length > 0 && <ul>{(showAll ? rows : rows.slice(0, 3)).map(task => <li key={task.id}>
+      <Link to={`/research/${encodeURIComponent(task.id)}`} aria-current={task.id === selectedId ? 'page' : undefined}>
+        <span className="xhs-history-title">{taskTitle(task)}</span>
+        <span className="xhs-history-meta"><span className="xhs-status-dot" data-status={task.status} aria-hidden="true" />
+          {task.cancel_requested && isActive(task) ? '正在停止' : statusLabels[task.status]}
+          <time dateTime={task.created_at}>{formatDate(task.created_at)}</time>
+        </span>
+      </Link>
+    </li>)}</ul>}
+    {rows.length > 3 && <button type="button" className="xhs-text-button" aria-expanded={showAll}
+      onClick={() => setShowAll(!showAll)}>{showAll ? '收起更多记录' : '查看更多记录'}</button>}
+  </details>;
 }
 
 export default function ResearchPage() {
   const { taskId } = useParams();
+  const [params] = useSearchParams();
+  const context = ['q', 'discovery', 'candidate'].flatMap(name => params.getAll(name).map(value => [name, value]));
+  const storageKey = context.length ? draftKey + JSON.stringify(context) : draftKey;
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信QQ收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
-    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : <ResearchForm />}</div><History selectedId={taskId} /></div>
+    <header className="xhs-page-heading">
+      <h1>{taskId ? "调研详情" : "经验搜集"}</h1>
+      {taskId
+        ? <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>
+        : <Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link>}
+    </header>
+    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : params.has('discovery') || params.has('candidate') || params.has('mode') || params.has('source') ? <ResearchForm key={storageKey} storageKey={storageKey} /> : <ExperienceSearch />}</div><History selectedId={taskId} /></div>
   </section>;
 }

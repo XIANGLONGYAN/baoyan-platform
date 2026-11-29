@@ -12,12 +12,19 @@ class Input(BaseModel):
 
 class Start(Input):
     request_id:UUID
-    discovery_id:UUID
-    candidate_index:int=Field(ge=0,le=5)
-    profile_revision:int=Field(ge=1)
+    discovery_id:UUID|None=None
+    candidate_index:int|None=Field(default=None,ge=0,le=5)
+    intent_id:UUID|None=None
+    profile_revision:int|None=Field(default=None,ge=1)
     paper_urls:list[str]=Field(default_factory=list,max_length=3)
     max_searches:int=Field(default=2,ge=0,le=2)
     max_pages:int=Field(default=4,ge=1,le=4)
+    @model_validator(mode='after')
+    def target_origin(self):
+        discovery = self.discovery_id is not None and self.candidate_index is not None
+        if (self.discovery_id is None) != (self.candidate_index is None) or discovery == (self.intent_id is not None):
+            raise ValueError('请选择意向导师或完整的历史查找候选')
+        return self
     @field_validator('paper_urls')
     @classmethod
     def allowed(cls,urls):
@@ -68,6 +75,8 @@ class Job(Input):
 
 class Generate(Input):
     request_id:UUID
+    use_profile:bool=True
+    profile_revision:int|None=Field(default=None,ge=1)
     paper_ids:list[str]=Field(min_length=1,max_length=3)
     attachment_ids:list[UUID]=Field(default_factory=list,max_length=3)
     requirements:str=Field(default='',max_length=3000)
@@ -96,7 +105,7 @@ class History(Input):
     id:UUID
     target_name:str
     school:str
-    profile_revision:int
+    profile_revision:int|None=None
     status:str
     created_at:str
 

@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Inspect startup errors or reset failed services without changing code or data
+        description: Inspect services, repair runtime permissions, or prepare/activate the fixed private mentor v8 delivery
         type: choice
         required: true
         default: diagnostics
-        options: [diagnostics, restart-services, repair-runtime-permissions, diagnose-deepseek]
+        options: [diagnostics, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
 
 permissions:
   contents: read
@@ -22,6 +22,9 @@ jobs:
     if: github.repository == 'XIANGLONGYAN/baoyan-platform' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    concurrency:
+      group: ${{ inputs.operation == 'activate-mentor-v8' && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
@@ -77,8 +80,49 @@ jobs:
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/deepseek_smoke.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/deepseek_smoke.py
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/deepseek_smoke.py /srv/yanluai/incoming/deepseek_smoke.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/deepseek_smoke.py'
+      - name: Inspect mentor library paths and service-user readability without logging records
+        if: inputs.operation == 'diagnose-mentor-library'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/mentor_library.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/mentor_library.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/mentor_library.py /srv/yanluai/incoming/mentor_library.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/mentor_library.py'
+      - name: Prepare or activate the owner's fixed private mentor v8 delivery
+        if: inputs.operation == 'prepare-mentor-v8' || inputs.operation == 'activate-mentor-v8'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+          OPS_OPERATION: ${{ inputs.operation }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/mentor_v8.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/mentor_v8.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/mentor_v8.py /srv/yanluai/incoming/mentor_v8.py -i "$YANLUAI_INSTANCE_ID" --force
+          case "$OPS_OPERATION" in
+            prepare-mentor-v8) command='cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/mentor_v8.py prepare';;
+            activate-mentor-v8) command='cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/mentor_v8.py activate';;
+            *) exit 1;;
+          esac
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c "$command"
+      - name: Explicitly enable personal Xiaohongshu sessions using the existing deploy transaction
+        if: inputs.operation == 'enable-xhs-sessions'
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B scripts/deploy.py enable-xhs-sessions'
+      - name: Inspect personal Xiaohongshu routing without issuing QR codes or logging credentials
+        if: inputs.operation == 'diagnose-xhs-sessions' || inputs.operation == 'enable-xhs-sessions'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_sessions.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_sessions.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_sessions.py /srv/yanluai/incoming/xhs_sessions.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_sessions.py'
       - name: Read service status and startup errors
-        if: inputs.operation != 'diagnose-deepseek'
+        if: inputs.operation == 'diagnostics' || inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
           test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'id -un; findmnt -T /srv/yanluai; findmnt -T /var/lib/yanluai; readlink -f /srv/yanluai/current; systemctl show yanluai-web yanluai-worker yanluai-mentor caddy --property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus; journalctl -u yanluai-web -u yanluai-worker -u yanluai-mentor --since "2026-11-24 09:45:00 UTC" --no-pager -n 100 | grep -E "Traceback|Error|error|failed|Failed|File |ModuleNotFound|Permission|Start request|status=|Exception|No such|Cannot|cannot|unable" | sed -E "s/((key|token|secret|password)[=:])[[:graph:]]+/\1[redacted]/Ig"'

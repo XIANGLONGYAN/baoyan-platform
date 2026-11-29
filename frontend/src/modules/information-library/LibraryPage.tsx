@@ -1,3 +1,4 @@
+import { Dialog } from '../../shared/Dialog';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
 import CandidateClue, { verifiedXhsTitleWarning } from '../xiaohongshu/CandidateClue';
@@ -6,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpRight, Bookmark } from 'lucide-react';
 import { request } from '../../shared/http';
 import { formatDate, safeExternalUrl } from '../../shared/format';
+import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { useAuth } from '../accounts/AuthProvider';
 import { FolderTools, CompleteBody, sourceNames } from './Organization';
 import SummaryPanel from './SummaryPanel';
@@ -70,7 +72,12 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       void cache.invalidateQueries({ queryKey: api.key });
     },
   });
-  const url = safeExternalUrl(entry.url);
+  const [postOpen, setPostOpen] = useState(false);
+  const [copiedTitle, setCopiedTitle] = useState(false);
+  const [linkCopy, setLinkCopy] = useState('');
+  const snapshot = entry.snapshot;
+  const external = safeExternalUrl(entry.url);
+  const url = external ? xhsNoteHref(external) ?? external : undefined;
   const platformTitle = entry.snapshot.warnings?.includes(verifiedXhsTitleWarning) ? entry.snapshot.title : undefined;
   const warnings = (entry.snapshot.warnings ?? []).filter(warning => warning !== verifiedXhsTitleWarning);
   return (
@@ -84,7 +91,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
       <h2>{entry.title}</h2>
       <p className="information-muted">
         来源读取于 {formatDate(entry.fetched_at)}
-        。{entry.snapshot.text ? '这份收藏保留首次加入的正文快照。' : '这份收藏已保留来源链接。'}
+        。{entry.snapshot.text ? '已保存收藏时的正文。' : '已保存来源链接。'}
       </p>
       <div className="information-actions">
         {entry.origin_path && <Link to={entry.origin_path}>回到来源记录</Link>}
@@ -94,6 +101,27 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
           </a>
         )}
       </div>
+      {entry.kind === 'xhs' && <>
+        {url && <button type="button" onClick={async () => {
+          try { await navigator.clipboard.writeText(url); setLinkCopy('链接已复制，可粘贴到浏览器或小红书尝试打开。'); }
+          catch { setLinkCopy('复制失败，请使用打开原文链接。'); }
+        }}>复制链接</button>}
+        {linkCopy && <p role="status">{linkCopy}</p>}
+        <button type="button" onClick={() => setPostOpen(true)}>阅读笔记</button>
+        {postOpen && <Dialog open={postOpen} onClose={() => setPostOpen(false)} title="笔记阅读">
+          <h3>{entry.title}</h3>
+          {snapshot.text
+            ? <pre className="information-source">{snapshot.text}</pre>
+            : <CandidateClue title={platformTitle} />}
+          {snapshot.text_truncated && <p>正文不完整。</p>}
+          {url && <a href={url} target="_blank" rel="noopener noreferrer">打开原始链接</a>}
+          {platformTitle && snapshot.text && <button type="button" onClick={async () => {
+            try { await navigator.clipboard.writeText(platformTitle); setCopiedTitle(true); }
+            catch { setCopiedTitle(false); }
+          }}>复制标题</button>}
+          {copiedTitle && <p role="status">标题已复制</p>}
+        </Dialog>}
+      </>}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -180,7 +208,7 @@ function ItemEditor({ entry, onComplete }: { entry: api.Item; onComplete:(update
         warnings.length > 0) && (
         <p className="information-muted">
           {entry.snapshot.text_truncated
-            ? '正文保存范围有限，已标记截断。'
+            ? '正文不完整。'
             : ''}{' '}
           {warnings.join('；')}
         </p>
@@ -288,6 +316,7 @@ function SavedLibrary() {
     queryFn: ({ signal }) =>
       request<api.Page>(endpoint, { signal }),
   });
+  const currentPage = list.isError ? undefined : list.data;
   const detail = useQuery({
     queryKey: [...api.key, 'item', selected],
     enabled: !!selected,
@@ -366,12 +395,9 @@ function SavedLibrary() {
       )}
       <div className={`information-layout${selected ? ' has-detail' : ''}`}>
         <div className="information-list">
-          <p role="status">
-            {list.isPending
-              ? '正在读取资料…'
-              : `共${list.data?.total ?? 0}条收藏记录`}
-          </p>
-          {list.data?.total === 0 && (
+          {list.isPending && <p role="status">正在读取资料…</p>}
+          {currentPage && <p role="status">共{currentPage.total}条收藏记录</p>}
+          {currentPage?.total === 0 && (
             <div className="information-empty">
               <Bookmark size={32} aria-hidden="true" />
               <h2>这里还没有收藏</h2>
@@ -388,7 +414,7 @@ function SavedLibrary() {
             </div>
           )}
           <ul>
-            {list.data?.items.map((row) =>
+            {currentPage?.items.map((row) =>
               (
                 <li
                   key={row.id}
@@ -439,7 +465,7 @@ function SavedLibrary() {
               ),
             )}
           </ul>
-          {(list.data?.total ?? 0) > 20 && (
+          {(currentPage?.total ?? 0) > 20 && (
             <div className="information-pagination">
               <button
                 type="button"
@@ -453,7 +479,7 @@ function SavedLibrary() {
               <span>第{Math.floor(offset / 20) + 1}页</span>
               <button
                 type="button"
-                disabled={offset + 20 >= (list.data?.total ?? 0)}
+                disabled={offset + 20 >= (currentPage?.total ?? 0)}
                 onClick={() => update({ offset: String(offset + 20) })}
               >
                 下一页

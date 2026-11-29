@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "api:generate": "node scripts/generate-api.mjs",
     "api:check": "node scripts/generate-api.mjs --check",
-    "test:home": "node --test tests/home.test.ts tests/materials.test.ts tests/auth-return.test.ts tests/library-selection.test.ts tests/resume-changes.test.ts",
+    "test:home": "node --test tests/home.test.ts tests/materials.test.ts tests/auth-return.test.ts tests/library-selection.test.ts tests/resume-changes.test.ts tests/xhs-note-url.test.ts",
     "test:materials": "node --test tests/materials.test.ts tests/resume-changes.test.ts"
   },
   "dependencies": {
@@ -19,7 +19,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "10.1.0",
-    "react-router": "8.4.0"
+    "react-router": "8.4.0",
+    "vosk-browser": "0.0.8"
   },
   "devDependencies": {
     "@types/node": "26.6.4",

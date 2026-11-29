@@ -278,6 +278,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/applications/projects/from-message": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** From Message */
+        post: operations["from_message_web_api_applications_projects_from_message_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/applications/reminders": {
         parameters: {
             query?: never;
@@ -608,6 +625,20 @@ export interface components {
             revision: number;
             /** Title */
             title: string;
+        };
+        /** MessageImport */
+        MessageImport: {
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            data: components["schemas"]["ProjectData"];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** Offer */
         Offer: {
@@ -1793,6 +1824,39 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    from_message_web_api_applications_projects_from_message_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageImport"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

@@ -28,8 +28,8 @@ GUIDES = {
 
 def facts_for(profile, attachments):
     from ..profile_intake.privacy import redact_text, private_values
-    private = private_values(profile)
-    facts = profile_facts(profile)
+    private = private_values(profile) if profile else []
+    facts = profile_facts(profile) if profile else []
     for attachment in attachments:
         for index, start in enumerate(range(0, len(attachment.text), 1800)):
             facts.append(Evidence(id=f'F{attachment.id.hex[:8]}_{index}', source=attachment.filename,
@@ -50,6 +50,8 @@ async def call_model(config, payload, evidence):
                     f'输出语言为{"中文" if payload.language == "zh" else "英文"}。'
                     '不附其他内容。')
     if payload.kind == 'outreach':
+        if payload.profile_revision is None:
+            instructions += '本次不使用个人画像，只根据目标导师、所选论文、用户明确选择的附件及写作要求起草。没有本人经历依据时写简短的联系意向与具体问题，姓名用【姓名待补充】，不得补造学校、成绩、技能、研究经历、申请年份或已经阅读论文的经历。'
         if not payload.attachment_ids:
             instructions += '本次没有选中任何附件，正文不要出现附上、随信附、见附件或附件清单占位；需要附件的建议只放missing_information。'
         if any(e.role == 'mentor_research' for e in evidence):
@@ -74,8 +76,8 @@ async def call_model(config, payload, evidence):
 async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite, *, extra_evidence=None, mentor_context=None):
     if payload.kind == 'application_form':
         raise MaterialError('FORM_TEMPLATE_REQUIRED', 422)
-    profile = profiles.read(owner, payload.profile_revision)
-    if profile is None:
+    profile = profiles.read(owner, payload.profile_revision) if payload.profile_revision else None
+    if (payload.profile_revision or payload.kind != 'outreach') and profile is None:
         raise MaterialError('PROFILE_NOT_FOUND', 404)
     attachments = [store.file(owner, identifier) for identifier in dict.fromkeys(payload.attachment_ids)]
     if any(item is None for item in attachments):
@@ -99,10 +101,10 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
         result, usage, model = await call_model(config, payload, evidence)
         if not result.evidence_ids or not set(result.evidence_ids) <= {entry.id for entry in evidence}:
             raise MaterialError('MODEL_INVALID_RESULT')
-        if mentor_context is not None and (not any(i.startswith('MP') for i in result.evidence_ids) or not any(i.startswith('P') for i in result.evidence_ids)):
+        if mentor_context is not None and (not any(i.startswith('MP') for i in result.evidence_ids) or profile is not None and not any(i.startswith('P') for i in result.evidence_ids)):
             raise MaterialError('MODEL_INVALID_RESULT')
         return store.generated(owner, payload.request_id, DocumentWrite(kind=payload.kind, title=result.title, body=result.body),
-                               profile_revision=profile.profile_revision, profile_hash=profile.profile_hash,
+                               profile_revision=profile.profile_revision if profile else None, profile_hash=profile.profile_hash if profile else None,
                                requirements=payload.requirements, language=payload.language, evidence=evidence,
                                evidence_ids=result.evidence_ids, missing_information=result.missing_information,
                                model=model, usage=usage, mentor_context=mentor_context, generation_version='outreach.v1' if mentor_context else 'materials.v1.1')

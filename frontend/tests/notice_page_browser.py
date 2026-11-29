@@ -58,7 +58,10 @@ def check_page(browser, width, origin, client, user, database_path, result):
         ])
         page = context.new_page()
         page.goto(origin + "/notices")
-        expect(page.get_by_role("heading", name="官方公告雷达")).to_be_visible()
+        expect(page.get_by_role("heading", name="消息速递")).to_be_visible()
+        setup = page.get_by_role("dialog", name="选择你想关注的来源")
+        setup.get_by_role("button", name="暂时跳过").click()
+        page.get_by_text("查找学校与学院公告", exact=True).click()
         search = page.get_by_role("region", name="搜索官方公告")
         submit = search.get_by_role("button", name="搜索公告")
         expect(submit).to_be_disabled()
@@ -82,7 +85,7 @@ def check_page(browser, width, origin, client, user, database_path, result):
             return response.json()["blocks"][0]
 
         for question, state, message, label in [
-            (NO_MATCH, "no_evidence", "没有找到匹配的官方公告", "empty"),
+            (NO_MATCH, "no_evidence", "未找到公告", "empty"),
             (UNAVAILABLE, "source_blocked", "官网来源暂不可用", "unavailable"),
         ]:
             block = run_query(question)
@@ -127,6 +130,25 @@ def check_page(browser, width, origin, client, user, database_path, result):
         assert stored["id"] == notice_id and stored["source"]["url"] == source["url"]
         assert stored["source"]["sha256"] == source["sha256"]
         saved_screenshot = screenshot(job_panel, "saved")
+        library = page.locator(".notice-library")
+        year_filter = library.get_by_label("入学年份")
+        phase_filter = library.get_by_label("招生阶段")
+        expect(year_filter).to_be_visible()
+        expect(phase_filter).to_be_visible()
+        assert library.locator("input,select").count() == 2
+        with page.expect_response(lambda r: "/notices/records?" in r.url and "entry_year=2099" in r.url):
+            year_filter.fill("2099")
+        expect(library.get_by_text("没有匹配的通知。")).to_be_visible()
+        year_filter.fill("")
+        actual_phase = stored["data"]["phase"]
+        other_phase = next(value for value in phase_filter.locator("option").evaluate_all(
+            "(options) => options.map(option => option.value)"
+        ) if value and value != actual_phase)
+        with page.expect_response(lambda r: "/notices/records?" in r.url and f"phase={other_phase}" in r.url):
+            phase_filter.select_option(other_phase)
+        expect(library.get_by_text("没有匹配的通知。")).to_be_visible()
+        phase_filter.select_option(actual_phase)
+        expect(library.get_by_role("link", name=source["title"], exact=False)).to_be_visible()
         page.locator(".notice-library").get_by_role("link", name=source["title"], exact=False).click()
         notice = page.get_by_role("region", name="通知详情")
         page.reload()
@@ -138,6 +160,7 @@ def check_page(browser, width, origin, client, user, database_path, result):
             detail_screenshot=screenshot(notice, "reopened"),
         )
         print(f"{width}px saved and reopened {notice_id} from {source['url']}", flush=True)
+        page.get_by_text("管理院校与学院关注", exact=True).click()
         follows = page.get_by_role("region", name="关注高校与学院")
         periodic = follows.get_by_role("checkbox", name="启用后台每日检查")
         expect(periodic).to_be_disabled()

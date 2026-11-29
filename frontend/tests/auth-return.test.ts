@@ -17,3 +17,9 @@ test('material templates login preserves only the implemented library path', () 
   assert.equal(safeReturnPath('/materials/templates?tab=ppt'), '/materials/templates?tab=ppt');
   assert.equal(safeReturnPath('/materials/templates/unknown'), '/');
 });
+
+test('legacy mentor login returns preserve destination and query', () => {
+  assert.equal(safeReturnPath('/mentor-matching?job=A'), '/mentor-library/matching?job=A');
+  assert.equal(safeReturnPath('/mentor-discovery?name=A'), '/mentor-library?name=A');
+  assert.equal(safeReturnPath('/mentor-matching/evil'), '/');
+});
