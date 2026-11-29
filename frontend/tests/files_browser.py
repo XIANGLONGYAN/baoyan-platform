@@ -189,7 +189,7 @@ def journey(browser, origin, client, width):
         with page.expect_download() as downloading:
             legacy.get_by_role('button', name='下载', exact=True).click()
         assert downloading.value.suggested_filename == '【示例】旧材料包.zip'
-        downloaded = Path(os.environ['TMPDIR']) / f'legacy-package-{width}.zip'
+        downloaded = PROOF / f'legacy-package-{width}.zip'  # CI sets no TMPDIR; the proof folder is uploaded anyway
         downloading.value.save_as(downloaded)
         assert downloaded.read_bytes().startswith(b'PK')
         no_overflow(page); page.screenshot(path=PROOF / f'materials-{width}.png', full_page=True)
