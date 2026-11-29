@@ -238,6 +238,13 @@ def journey(browser, origin, client, width):
         expect(page.get_by_role('link', name='其他', exact=True)).to_contain_text('【示例】已删类别证书.txt')
         expect(page.get_by_role('button', name='删除简历文件夹', exact=True)).to_have_count(0)
         expect(page.get_by_role('button', name='删除其他文件夹', exact=True)).to_have_count(0)
+        for tile in page.locator('.files-folder-shell').all():
+            previews = tile.locator('.files-preview-item')
+            assert previews.count() <= 2
+            if previews.count():
+                preview_box = previews.last.bounding_box()
+                actions_box = tile.locator('.files-tile-actions').bounding_box()
+                assert preview_box['y'] + preview_box['height'] <= actions_box['y'], (preview_box, actions_box)
         no_overflow(page); page.screenshot(path=PROOF / f'custom-folders-{width}.png', full_page=True)
         page.get_by_role('link', name='做好的材料', exact=True).click()
         for document in [*documents, form, submission]:

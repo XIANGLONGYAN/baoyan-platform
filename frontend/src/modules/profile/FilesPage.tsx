@@ -77,7 +77,7 @@ export default function FilesPage() {
         {(folderList.data ?? []).map(folder => <div key={folder.id} className="files-folder-shell">
           <Link className="files-folder" to={`?folder=${folder.system_key ?? folder.id}`} aria-label={folder.name}>
             <div className="files-folder-title"><Folder size={32} strokeWidth={1.4} aria-hidden="true" /><h2>{folder.name}</h2><span className="files-folder-count" aria-label={`${folder.name}数量`}>{files.isPending || files.isError ? '—' : folder.file_count}</span></div>
-            <div className="files-folder-preview">{sortedFiles.filter(file => file.folder_id === folder.id).slice(0, 3).map(file => <div className="files-preview-item" key={file.id}>{file.media_type.startsWith('image/') ? <FileThumbnail file={file} owner={owner} /> : <FileText size={18} aria-hidden="true" />}<span>{file.filename}</span></div>)}{!files.isPending && !files.isError && !folder.file_count && <span className="muted">空</span>}</div>
+            <div className="files-folder-preview">{sortedFiles.filter(file => file.folder_id === folder.id).slice(0, 2).map(file => <div className="files-preview-item" key={file.id}>{file.media_type.startsWith('image/') ? <FileThumbnail file={file} owner={owner} /> : <FileText size={18} aria-hidden="true" />}<span>{file.filename}</span></div>)}{!files.isPending && !files.isError && !folder.file_count && <span className="muted">空</span>}</div>
           </Link>
           <div className="files-tile-actions"><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => open('rename', folder)}>重命名</button>{deletable(folder) && <button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => open('delete', folder)}>删除</button>}</div>
         </div>)}

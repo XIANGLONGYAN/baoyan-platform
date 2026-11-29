@@ -40,6 +40,8 @@ def test_folder_lifecycle_replay_names_protection_and_semantics(web):
     path = BASE + '/folders/' + custom['id']
     assert client.patch(path, headers=HEADERS, json={'name': '其他'}).json()['detail']['code'] == 'FOLDER_NAME_EXISTS'
     assert client.patch(path, headers=HEADERS, json={'name': '报名附件'}).json()['name'] == '报名附件'
+    assert create(client, '申请附件', token).json() == custom
+    assert len([f for f in folders(client) if f['kind'] == 'custom']) == 1
     # Uploading into custom folders intentionally keeps the forms photo meaning `other`.
     upload_token = str(uuid4())
     photo = upload(client, '证件照.txt', folder_id=custom['id'], request_id=upload_token)
@@ -59,6 +61,8 @@ def test_folder_lifecycle_replay_names_protection_and_semantics(web):
     assert legacy['folder_id'] == defaults['other']['id'] and legacy['category'] == 'other'
     client.patch(file_path, headers=HEADERS, json={'folder_id': custom['id']})
     assert client.delete(path, headers=HEADERS).status_code == 204
+    assert create(client, '申请附件', token).json() == custom
+    assert not any(f['kind'] == 'custom' for f in folders(client))
     saved = next(f for f in client.get(BASE, headers=HEADERS).json() if f['id'] == photo['id'])
     assert saved['folder_id'] == defaults['other']['id'] and saved['category'] == 'other'
     for key in ('resume', 'other'):
