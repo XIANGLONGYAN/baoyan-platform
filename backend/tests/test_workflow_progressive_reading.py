@@ -339,3 +339,39 @@ async def test_missing_required_hard_match_is_corrected_not_silently_dropped(tmp
             assert result['state']=='completed'
             assert len(result['cards'])==(0 if mode in ('unknown','conflict') else 1)
             assert len(assessments)==(2 if mode=='repair' else 1)
+
+
+@pytest.mark.asyncio
+async def test_owner_wechat_feedback_and_progressive_body_work_in_same_turn(tmp_path):
+    class Partner(ReadingFixture):
+        async def model(self,stage,data,choice,schema):
+            result=await super().model(stage,data,choice,schema)
+            if stage=='interpret':
+                for key,value in dict(platforms=['wechat'],school='Tianjin University',exclusions=['career talk']).items():
+                    result['scope_patch']['goals.g1.'+key]=dict(value=value,status='explicit',source=data['source_turn_ref'])
+            if stage=='queries':
+                self.feedback_seen=data['personal_wechat_feedback']
+                term=' mock enrichment' if self.feedback_seen.get('prefer') else ''
+                result=dict(queries=[dict(goal_id='g1',platform='wechat',query='Tianjin University 2026 interview'+term)])
+            return result
+        async def execute(self,*args,**kwargs):
+            result=await super().execute(*args,**kwargs)
+            source=result.blocks[0].sources[0]
+            source.platform='wechat';source.url='https://mp.weixin.qq.com/s/combined-probe'
+            return result
+    fixture=Partner('valuable_tail');owner,app,runtime=setup(tmp_path,fixture)
+    runtime.feedback_reader=lambda key:{'prefer':['mock enrichment'],'reduce':[]} if key=='alice' else {}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        alice=body(question='WeChat Tianjin University 2026 interview')
+        result=(await client.post('/w/workflow/turns',json=alice)).json()
+        assert result['state']=='completed' and FACT in result['cards'][0]['summary']
+        assert fixture.feedback_seen['prefer']==['mock enrichment']
+        assert fixture.searches==[('alice','Tianjin University 2026 interview mock enrichment',['wechat'])]
+        assert len(fixture.windows)==2 and 'p40' not in fixture.windows[0] and 'p40' in fixture.windows[1]
+        owner[0]='bob'
+        path=f"/w/workflow/tasks/{alice['task_id']}/turns/{alice['turn_id']}"
+        assert (await client.get(path)).status_code==404
+        baseline=(await client.post('/w/workflow/turns',json=body(question='WeChat Tianjin University 2026 interview'))).json()
+        assert baseline['state']=='completed' and FACT in baseline['cards'][0]['summary']
+        assert not fixture.feedback_seen.get('prefer')
+        assert fixture.searches[-1]==('bob','Tianjin University 2026 interview',['wechat'])

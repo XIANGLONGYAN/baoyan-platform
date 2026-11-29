@@ -201,8 +201,8 @@ export default function MessagesPage() {
         (filter === 'all' || row.kind === filter) && (!unread || !row.read),
     )
     .sort((a, b) => b.at.localeCompare(a.at));
-  const failure =
-    sources.isError || alerts.isError || following.isError || platform.isError || zhihu.isError;
+  const loading = sources.isPending || alerts.isPending || following.isPending || platform.isPending || zhihu.isPending;
+  const failure = sources.isError || alerts.isError || following.isError || platform.isError || zhihu.isError;
   return (
     <section className="information-page messages-page">
       <header className="information-header">
@@ -414,8 +414,9 @@ export default function MessagesPage() {
           刷新消息
         </button>
       </div>
-      {(alerts.isPending || following.isPending || platform.isPending || zhihu.isPending) && (
-        <p role="status">正在读取消息…</p>
+      {loading && <p role="status">正在读取消息…</p>}
+      {!loading && !failure && !rows.length && (
+        <p role="status">{filter === 'all' && !unread ? '暂无消息。' : '没有符合当前筛选条件的消息。'}</p>
       )}
       {failure && (
         <p role="alert">
