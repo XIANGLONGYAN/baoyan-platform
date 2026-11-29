@@ -35,13 +35,13 @@ def loaded_socket(pid):
 
 def socket_access(user):
     if not user:
-        return False
+        return False, False
     try:
-        return subprocess.run(['runuser', '-u', user, '--', 'test', '-w', str(SOCKET)],
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                              timeout=5, check=False).returncode == 0
+        result = subprocess.run(['runuser', '-u', user, '--', 'test', '-w', str(SOCKET)],
+                                capture_output=True, text=True, timeout=5, check=False)
+        return result.returncode == 0, result.returncode in (0, 1) and not result.stderr
     except (OSError, subprocess.SubprocessError):
-        return False
+        return False, False
 
 
 def collect():
@@ -67,7 +67,9 @@ def collect():
         result[label + '_environment_inspected'] = readable
         result[label + '_personal_socket_loaded'] = bool(value)
         result[label + '_expected_socket_loaded'] = value == str(SOCKET)
-        result[label + '_socket_permission'] = running and socket_access(properties.get('User', ''))
+        allowed, inspected_access = socket_access(properties.get('User', '')) if running else (False, False)
+        result[label + '_socket_permission'] = allowed
+        result[label + '_socket_permission_inspected'] = inspected_access
     result['web_worker_same_nonempty_socket'] = bool(values['web']) and values['web'] == values['worker']
     try:
         result['socket_present'] = stat.S_ISSOCK(SOCKET.lstat().st_mode)

@@ -7,6 +7,6 @@
 
 两个入口沿用既有香港实例校验、main-only 限制与 OIDC/Workbench 授权。诊断程序临时上传到既有 incoming 目录后执行，不读取令牌、Cookie或应用环境配置文件，不打印完整进程环境；仅筛取运行进程的非敏感 socket 设置。
 
-`web_worker_same_nonempty_socket=true` 只说明两进程加载了同一非空设置；还应核对 `*_expected_socket_loaded`、`personal_running`、`socket_present` 和 `*_socket_permission`。这些是服务/路由元数据检查，**不证明本人已登录、上游页面可用或实际搜索成功**，也不会读取本人任务和文章正文。
+`web_worker_same_nonempty_socket=true` 只说明两进程加载了同一非空设置；还应核对 `*_expected_socket_loaded`、`personal_running`、`socket_present` 和 `*_socket_permission`。各检查的 `*_inspected=false` 表示未能核验，不能把相应 false 当作已证实未启用或权限不足。这些是服务/路由元数据检查，**不证明本人已登录、上游页面可用或实际搜索成功**，也不会读取本人任务和文章正文。
 
 本次本地测试使用合成 systemd/proc 元数据覆盖一致、缺失、不同路径、权限不足及无运维权限的情况。生产启用未在本次 PR 中执行。合入后可先运行只读诊断，再由管理员决定是否执行显式启用。

@@ -25,7 +25,7 @@ def fixture(monkeypatch,tmp_path,*,worker_socket=None,deny_environment=False,den
             pid='11' if args[2]=='yanluai-web' else '12' if args[2]=='yanluai-worker' else '13'
             return SimpleNamespace(returncode=0,stdout=f'MainPID={pid}\nUser=yanluai\nActiveState=active\nUnitFileState=enabled\n')
         assert args[:5]==['runuser','-u','yanluai','--','test'] and args[5]=='-w'
-        return SimpleNamespace(returncode=int(deny_socket))
+        return SimpleNamespace(returncode=int(deny_socket),stderr='')
     def read(path):
         read_paths.append(path.as_posix())
         assert path.as_posix() in ('/proc/11/environ','/proc/12/environ')
@@ -66,6 +66,7 @@ def test_unreadable_environment_is_distinct_from_proven_absence(monkeypatch,tmp_
     assert not result['worker_environment_inspected']
     assert not result['worker_personal_socket_loaded'] and not result['web_worker_same_nonempty_socket']
     assert not result['worker_socket_permission']
+    assert result['worker_socket_permission_inspected']
 
 
 def test_unprivileged_diagnostic_emits_only_denial_booleans(monkeypatch,capsys):
@@ -91,3 +92,15 @@ def test_service_inspection_failure_does_not_claim_routing_is_enabled(monkeypatc
     assert not result['web_service_inspected'] and not result['worker_service_inspected']
     assert not result['personal_running'] and not result['web_worker_same_nonempty_socket']
     assert all(type(value) is bool for value in result.values())
+
+
+def test_permission_command_failure_is_not_reported_as_proven_denial(monkeypatch,tmp_path):
+    fixture(monkeypatch,tmp_path)
+    run=diagnostics.subprocess.run
+    def failed_permission(args,**kwargs):
+        if args[0]=='runuser':return SimpleNamespace(returncode=1,stderr='Synthetic operator access failure')
+        return run(args,**kwargs)
+    monkeypatch.setattr(diagnostics.subprocess,'run',failed_permission)
+    result=diagnostics.collect()
+    assert result['web_environment_inspected']
+    assert not result['web_socket_permission'] and not result['web_socket_permission_inspected']
