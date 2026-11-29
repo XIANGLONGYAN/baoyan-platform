@@ -463,7 +463,12 @@ export default function ResearchPage() {
   const context = ['q', 'discovery', 'candidate'].flatMap(name => params.getAll(name).map(value => [name, value]));
   const storageKey = context.length ? draftKey + JSON.stringify(context) : draftKey;
   return <section className="xhs-page">
-    <header className="xhs-page-heading"><div><Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link><h1>{taskId ? "调研详情" : "经验搜集"}</h1><Link to="/research/library" className="xhs-text-link">收藏与笔记</Link><Link to="/research/messages" className="xhs-text-link">关注更新与微信收件箱</Link><p>把经验找出来，把出处留下来。</p></div>{taskId && <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>}</header>
+    <header className="xhs-page-heading">
+      <h1>{taskId ? "调研详情" : "经验搜集"}</h1>
+      {taskId
+        ? <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>
+        : <Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link>}
+    </header>
     <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : params.has('discovery') || params.has('candidate') || params.has('mode') || params.has('source') ? <ResearchForm key={storageKey} storageKey={storageKey} /> : <ExperienceSearch />}</div><History selectedId={taskId} /></div>
   </section>;
 }

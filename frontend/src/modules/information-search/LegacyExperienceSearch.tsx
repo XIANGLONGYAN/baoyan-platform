@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, useLocation, Link } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { request, errorMessage } from '../../shared/http';
-import { SourceCard } from './UnifiedSearchPage';
+import { hasArticleUrl, SourceCard } from './UnifiedSearchPage';
 import { useCapabilities } from '../xiaohongshu/api';
 import type { components } from './api.generated';
 import type { SourcePage, Page } from '../information-library/api';
@@ -18,7 +18,7 @@ const platformNames: Record<string, string> = { official: '院校官网', wechat
 function SearchProgress({ session, round, hasMoreResults }: { session: string; round: number; hasMoreResults: boolean }) {
   const { data } = useQuery({
     queryKey: ['experience-progress', session, round],
-    queryFn: ({signal}) => request<{ stage?: string; pending?: string[]; finished?: string[] }>(
+    queryFn: ({signal}) => request<{ stage?: string; pending?: string[] }>(
       '/information-search/experience-progress/' + session + '/' + round, {signal}),
     refetchInterval: 1200, retry: false, gcTime: 0,
   });
@@ -30,7 +30,6 @@ function SearchProgress({ session, round, hasMoreResults }: { session: string; r
   return <div className="experience-progress">
     <div className="experience-progress-label" role="status">
       <strong>{label}</strong>
-      {Boolean(data?.finished?.length) && <small>已返回：{names(data?.finished)}</small>}
     </div>
     <div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i /></div>
   </div>;
@@ -170,18 +169,22 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
     {!privateSearch && <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library"><Bookmark size={15} aria-hidden="true"/>收藏夹</Link></div>}
     {!privateSearch && mutation.isPending && <SearchProgress session={session} round={activeRound} hasMoreResults={Boolean(mutation.variables?.more && !mutation.variables?.text && rounds.at(-1)?.pending_count)} />}
     {!privateSearch && !mutation.isPending && !rounds.length && !mutation.isError && <div className="experience-results-empty"><Search size={21} aria-hidden="true"/><span role="status">输入问题后，在这里查看和收藏资料。</span></div>}
-  {mutation.isError && <p role="alert">{errorMessage(mutation.error)}</p>}
+  {mutation.isError && <p role="alert">搜索未完成，请重试。</p>}
   {privateSearch ? <section><h2>我的资料</h2>{saved.isError && <p role="alert">{errorMessage(saved.error)}</p>}{saved.data?.items.map(item=><article key={item.id}><Link to={'/research/library?item='+item.id}>{item.title}</Link><p>{item.excerpt}</p></article>)}{!params.get('folder') && <>{stored.isError && <p role="alert">{errorMessage(stored.error)}</p>}{stored.data?.items.filter(item=>!item.saved_id).map(item=><article key={item.origin_path+item.title}><Link to={item.origin_path}>{item.title}</Link><p>{item.excerpt}</p><CaptureButton source={item.capture}/></article>)}</>}{stored.data?.total===0 && saved.data?.total===0 && <p>没有匹配的已存资料，可切换到跨来源找新经验。</p>}</section> : <>
 
     {rounds.slice(-1).map(round => {
-      const articles = round.sources.filter(source => source.read_status === 'readable');
-      const leads = [...round.sources.filter(source => source.read_status !== 'readable'), ...(round.leads ?? [])];
+      const sources = round.sources.filter(source => hasArticleUrl(source.url));
+      const articles = sources.filter(source => source.read_status === 'readable');
+      const leads = [...sources.filter(source => source.read_status !== 'readable'),
+        ...(round.leads ?? []).filter(source => hasArticleUrl(source.url))];
+      const recoveryTasks = round.recovery_tasks ?? [];
       return <section className="experience-round" key={round.session_id + round.round}>
-        {round.recovery_tasks?.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{
+        {recoveryTasks.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{
           const updated=await request<Round>('/information-search/experience-recover',{method:'POST',body:JSON.stringify({session_id:round.session_id,round:round.round,task_id:id})});
           setRounds(old=>old.map(row=>row.session_id===updated.session_id && row.round===updated.round ? updated : row));
         }}/>)}
         <h3>第 {round.round + 1} 轮 · 已读取正文 {articles.length} 篇</h3>
+        {!articles.length && !leads.length && !recoveryTasks.length && <p role="status">暂无相关资料。</p>}
         <div className="experience-card-grid">{articles.map(source => <SourceCard key={source.url} source={source}/>)}</div>
         {!!leads.length && <section aria-label="搜索线索"><h3>相关链接</h3>
           <div className="experience-card-grid">{leads.map(source => <SourceCard key={source.url} source={source}/>)}</div></section>}
