@@ -1,7 +1,7 @@
 """Bounded real-provider acceptance on isolated local HTTP and Huey staging.
 
 Credentials come from --env-file. No production accounts or databases are used.
-The recovery fault is injected once before a matching request, after real source
+The recovery fault is injected once at a saved checkpoint after real source
 reads. Cancellation follows a real read. Both are labelled controlled faults.
 """
 import argparse
@@ -74,6 +74,16 @@ def run(args, report, prompts):
     async def monitored(job, store):
         mode = state['mode']
 
+        class ObservedStore:
+            def save(self, current):
+                store.save(current)
+                if mode == 'recovery' and not state['injected'] and current['result']['sources'] and current['stage'] == 'researching':
+                    state['injected'] = True
+                    raise WebError('MODEL_QUOTA_OR_AUTH')
+
+            def get(self, identifier):
+                return store.get(identifier)
+
         class ObservedWeb(NativeWeb):
             async def post(self, endpoint, payload):
                 limit = 2 if endpoint == 'search' else 3
@@ -93,15 +103,14 @@ def run(args, report, prompts):
                 return source
 
         async def model(config, messages, *, tools=None):
-            if tools is None and mode == 'recovery' and not state['injected']:
-                assert job['result']['sources'], 'Recovery must follow real source reads'
-                state['injected'] = True
-                raise WebError('MODEL_QUOTA_OR_AUTH')
-            prompts.append({'job': job['id'], 'messages': json.loads(json.dumps(messages)), 'tools': tools})
+            captured = {'job': job['id'], 'messages': json.loads(json.dumps(messages)), 'tools': tools}
+            prompts.append(captured)
             assert len([item for item in prompts if item['job'] == job['id']]) <= 5
-            return await engine.model_response(config, messages, tools=tools)
+            response = await engine.model_response(config, messages, tools=tools)
+            captured['response'] = response.model_dump(mode='json')
+            return response
 
-        await engine.discover(job, store, web=ObservedWeb(settings), model=model)
+        await engine.discover(job, ObservedStore(), web=ObservedWeb(settings), model=model)
 
     def observed_execute(identifier, store):
         return original_execute(identifier, store, engine=monitored)
@@ -196,6 +205,7 @@ def run(args, report, prompts):
                     replay = checked(client.post(BASE + '/jobs', json=body), 202)
                     assert replay['id'] == identifier
                     failed = wait(identifier)
+                    report['failure_checkpoint'] = failed
                     assert failed['status'] == 'failed' and failed['error'] == 'MODEL_QUOTA_OR_AUTH', failed.get('error')
                     assert state['injected'] and failed['can_resume']
                     before = store.get(identifier)['result']['sources']
@@ -203,6 +213,7 @@ def run(args, report, prompts):
                     calls_before = len(transport)
                     checked(client.post(f'{BASE}/jobs/{identifier}/resume'))
                     completed = wait(identifier)
+                    report['recovered_job'] = completed
                     assert completed['status'] == 'succeeded' and completed['result']['candidates'], completed.get('error') or completed['status']
                     assert store.get(identifier)['result']['sources'] == before, 'Resume changed source snapshots'
                     assert len(transport) == calls_before, 'Resume repeated successful paid web calls'
@@ -219,7 +230,6 @@ def run(args, report, prompts):
                         assert quotes and all(engine.compact(q['quote']) in engine.compact(by_id[q['source_id']]['text']) for q in quotes)
                         identity = engine.compact(''.join(q['quote'] for q in quotes))
                         assert engine.compact(candidate['name']) in identity and engine.compact(candidate['school']) in identity
-                    report['recovered_job'] = completed
                     report['source_snapshots'] = snapshots
                     report['controlled_auth_failure_and_resume'] = {'injected': True, 'source_snapshots_preserved': True, 'repeated_successful_web_calls': 0}
 
