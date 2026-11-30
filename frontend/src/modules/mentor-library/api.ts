@@ -1,18 +1,10 @@
 import { ApiError, request } from '../../shared/http';
 import type { components } from './api.generated';
 
-export type Job = components['schemas']['RecommendationRead'];
-export type Candidate = components['schemas']['Candidate'];
 export const status = () => request<components['schemas']['LibraryStatus']>('/mentor-library/status');
 export const search = (params: URLSearchParams) => request<components['schemas']['SearchResult']>(`/mentor-library/mentors?${params}`);
 export const detail = (id: string, version = '') => request<components['schemas']['MentorDetail']>(`/mentor-library/mentors/${encodeURIComponent(id)}?${new URLSearchParams(version ? { dataset_version: version } : {})}`);
 export const reviews = (id: string, version: string, page = 1) => request<components['schemas']['ReviewPage']>(`/mentor-library/mentors/${encodeURIComponent(id)}/reviews?${new URLSearchParams({ dataset_version: version, page: String(page), page_size: '20' })}`);
-export const history = (page = 1) => request<Job[]>(`/mentor-library/recommendations?${new URLSearchParams({ page: String(page), page_size: '20' })}`);
-export const job = (id: string) => request<Job>(`/mentor-library/recommendations/${encodeURIComponent(id)}`);
-export const create = (body: components['schemas']['RecommendationStart']) => request<Job>('/mentor-library/recommendations', { method: 'POST', body: JSON.stringify(body) });
-export const action = (id: string, name: 'cancel' | 'resume') => request<Job>(`/mentor-library/recommendations/${encodeURIComponent(id)}/${name}`, { method: 'POST' });
-export const compare = (id: string, mentor_ids: string[]) => request<components['schemas']['Comparison']>(`/mentor-library/recommendations/${encodeURIComponent(id)}/compare`, { method: 'POST', body: JSON.stringify({ mentor_ids }) });
-export const active = (job?: Job) => job?.status === 'queued' || job?.status === 'running';
 export function message(error: unknown): string {
   if (error instanceof ApiError) {
     const messages: Record<string, string> = {

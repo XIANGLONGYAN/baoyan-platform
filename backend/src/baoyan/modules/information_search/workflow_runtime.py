@@ -70,6 +70,30 @@ def paragraphs(text):
     return [{'paragraph_id':f'p{i+1}','text':p.strip()} for i,p in enumerate(re.split(r'\n\s*\n|\n',text)) if p.strip()]
 
 
+def reading_view(doc, selected=None, requested=()):
+    """Use temporary window IDs; never renumber persisted source paragraph IDs."""
+    parts=[]
+    for paragraph in doc['paragraphs']:
+        text=paragraph['text'];original=paragraph['paragraph_id']
+        for start in range(0,len(text),800):
+            identifier=original if len(text)<=800 else f'{original}~{start}'
+            parts.append({'paragraph_id':identifier,'source_paragraph_id':original,'text':text[start:start+800]})
+    selected=list(selected or [])
+    selected_ids={part['paragraph_id'] for part in selected}
+    remaining=[part for part in parts if part['paragraph_id'] not in selected_ids]
+    priority=set(requested)
+    candidates=sorted(remaining,key=lambda part:part['paragraph_id'] not in priority) if priority else remaining
+    used=sum(len(part['text']) for part in selected);added=0
+    for part in candidates:
+        cost=len(part['text'])
+        if used+cost>20000 or added+cost>8000:break
+        selected.append(part);selected_ids.add(part['paragraph_id']);used+=cost;added+=cost
+    unread=[part for part in parts if part['paragraph_id'] not in selected_ids]
+    return {**{key:value for key,value in doc.items() if key!='body'},'paragraphs':selected,
+            'has_unread':bool(unread),
+            'unread_segments':[{'paragraph_id':part['paragraph_id'],'heading':part['text'][:60]} for part in unread[:128]]}
+
+
 def visible_text(text):
     if re.search(r'未读全|局部正文|读取覆盖|截断|scope_version|budget|每页\d|候选\d|后台筛选',text,re.I):
         raise ValueError('Internal implementation text in visible result')
@@ -79,6 +103,8 @@ def visible_text(text):
 def validate_assessment(item, doc, goal):
     if item.doc_id != doc['doc_id'] or item.goal_id != goal['goal_id']:
         raise ValueError('Assessment identity mismatch')
+    if doc.get('text_truncated') and item.coverage != 'truncated':
+        raise ValueError('Truncated source snapshot must retain truncated coverage')
     refs = {p['paragraph_id']:p['text'] for p in doc['paragraphs']}
     evidence = {}
     for e in item.evidence:
@@ -102,8 +128,11 @@ def validate_assessment(item, doc, goal):
         return False
     for dimension in ('school','department','stage','content'):
         field=goal.get(dimension,{})
-        if field.get('value') and field.get('status') not in ('skipped','unrestricted','missing') and item.hard_match.get(dimension) != 'match':
-            return False
+        if field.get('value') and field.get('status') not in ('skipped','unrestricted','missing'):
+            if dimension not in item.hard_match:
+                raise ValueError(f'Missing required hard match: {dimension}')
+            if item.hard_match[dimension] != 'match':
+                return False
     bounds=time_bounds(goal.get('time_range',{}).get('value')) if goal.get('time_range',{}).get('status') not in ('skipped','unrestricted','missing') else None
     if bounds:
         if item.time_basis=='unknown':
@@ -262,6 +291,66 @@ class Workflow:
             if isinstance(error,asyncio.CancelledError): raise
             return self.view(self.store.turn(owner,task,turn))
 
+    async def _assess_documents(self,request,goal,documents,budget,save=None):
+        same=list(documents)
+        approved=[]
+        # Each assessment sees a bounded body window; acquired snapshots stay intact.
+        while same:
+            chunk=[];views=[];size=0
+            while same:
+                view=reading_view(same[0])
+                cost=len(json.dumps(view,ensure_ascii=False))
+                if chunk and size+cost>26000:break
+                doc=same.pop(0);chunk.append(doc);views.append(view);size+=cost
+            def payload_for(window):
+                # Fit the entire serialized input, including indexes and goal metadata.
+                windows=[{**view,'unread_segments':list(view['unread_segments'])} for view in window]
+                payload=dict(goal=goal,documents_with_paragraph_ids=windows,
+                    body_read_status={view['doc_id']:'truncated' if view.get('text_truncated') else 'partial' if view['has_unread'] else 'readable' for view in windows})
+                while len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):
+                    largest=max(windows,key=lambda view:len(view['unread_segments']))
+                    if not largest['unread_segments']:break
+                    largest['unread_segments'].pop()
+                return payload
+            async def assess(payload):
+                if save:save('reading')
+                return await model.call('assess',payload,request.model_choice,Assessments,budget,self.runner,
+                    validator=lambda result:validate_batch(result,payload['documents_with_paragraph_ids'],goal))
+            payload=payload_for(views)
+            try:
+                assessed=await assess(payload)
+            except HTTPException as error:
+                if approved and model.is_budget_stop(error):break
+                raise
+            lookup={doc['doc_id']:doc for doc in chunk}
+            windows={view['doc_id']:view for view in payload['documents_with_paragraph_ids']}
+            for assessment in assessed.items:
+                doc=lookup[assessment.doc_id]
+                view=windows[assessment.doc_id]
+                # Only valuable unfinished material can consume another body window.
+                # Sufficient or unavailable sources never cause an additional read.
+                while (assessment.decision!='discard' and assessment.read_priority=='high' and not assessment.satisfies_goal
+                       and assessment.coverage in ('partial','truncated') and assessment.next_read_segments
+                       and view['unread_segments'] and budget.remaining()>=5):
+                    allowed={part['paragraph_id'] for part in view['unread_segments']}
+                    requested=[pid for pid in assessment.next_read_segments if pid in allowed]
+                    if not requested:break
+                    expanded=reading_view(doc,view['paragraphs'],requested)
+                    if len(expanded['paragraphs'])==len(view['paragraphs']):break
+                    payload=payload_for([expanded])
+                    if len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):break
+                    try:
+                        revised=await assess(payload)
+                    except HTTPException as error:
+                        if model.is_budget_stop(error):
+                            break  # Retain this document's last validated window and the rest of the assessed batch.
+                        raise
+                    assessment=revised.items[0];view=payload['documents_with_paragraph_ids'][0]
+                original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
+                for evidence in assessment.evidence:evidence.paragraph_id=original_ids[evidence.paragraph_id]
+                if validate_assessment(assessment,doc,goal):approved.append((doc,assessment))
+        return approved
+
     async def _search(self,owner,row,request,scope,data,budget,save):
         from .api import InformationQuery
         from .experience_sessions import experience_platforms
@@ -313,7 +402,7 @@ class Workflow:
                 for goal in goals:
                     if goal.get('platforms',{}).get('value') and s.platform not in goal['platforms']['value']: continue
                     did='d'+sha256((goal['goal_id']+str(identity(s.platform,s.url))).encode()).hexdigest()[:20]
-                    cached_batch.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
+                    cached_batch.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,text_truncated=s.text_truncated,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
         rounds=range(1) if reference else ([-1,0,1] if cached_batch else [0,1])
         for expansion in rounds:
             if reference:
@@ -327,7 +416,11 @@ class Workflow:
                 batch=[]
                 data['owner_for_links']=owner
                 data['read_documents_for_links']=documents
-                planned=await self._plan(request,goals,platforms,data,queries,status,expansion,budget)
+                try:
+                    planned=await self._plan(request,goals,platforms,data,queries,status,expansion,budget)
+                except HTTPException as error:
+                    if approved and model.is_budget_stop(error):break
+                    raise
             if not planned and not batch: break
             queries.extend(q.model_dump() for q in planned)
             save('searching' if planned else 'reading')
@@ -358,28 +451,17 @@ class Workflow:
                         seen.add(key)
                         doc_id='d'+sha256((q.goal_id+str(key[1])).encode()).hexdigest()[:20]
                         doc=dict(doc_id=doc_id,goal_id=q.goal_id,title=source.title,url=source.url,platform=source.platform,
-                            publisher=source.publisher,invitation=source.invitation.model_dump() if source.invitation else None,wechat_invitation=source.wechat_invitation.model_dump() if source.wechat_invitation else None,body=source.read_text,paragraphs=paragraphs(source.read_text),created_at=source.created_at)
+                            publisher=source.publisher,invitation=source.invitation.model_dump() if source.invitation else None,wechat_invitation=source.wechat_invitation.model_dump() if source.wechat_invitation else None,body=source.read_text,text_truncated=source.text_truncated,paragraphs=paragraphs(source.read_text),created_at=source.created_at)
                         batch.append(doc)
             documents.extend(batch)
             save('assessing')
             for goal in goals:
                 same=[d for d in batch if d['goal_id']==goal['goal_id']]
-                # Batches are a context bound, not a per-platform reading quota.
-                while same:
-                    chunk=[];size=0
-                    while same:
-                        cost=len(json.dumps({k:v for k,v in same[0].items() if k!='body'},ensure_ascii=False))
-                        if chunk and size+cost>26000:break
-                        doc=same.pop(0);chunk.append(doc);size+=cost
-                    assessed=await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=[{k:v for k,v in d.items() if k!='body'} for d in chunk],
-                        body_read_status={d['doc_id']:'readable' for d in chunk}),request.model_choice,Assessments,budget,self.runner,
-                        validator=lambda result:validate_batch(result,chunk,goal))
-                    lookup={d['doc_id']:d for d in chunk}
-                    if len(assessed.items)!=len(chunk) or {a.doc_id for a in assessed.items}!=set(lookup):
-                        raise ValueError('Assessment omitted or duplicated document')
-                    for assessment in assessed.items:
-                        doc=lookup[assessment.doc_id]
-                        if validate_assessment(assessment,doc,goal): approved.append((doc,assessment))
+                try:
+                    approved.extend(await self._assess_documents(request,goal,same,budget,save))
+                except HTTPException as error:
+                    if approved and model.is_budget_stop(error):break
+                    raise
             sufficient={doc['goal_id'] for doc,a in approved if a.satisfies_goal}
             failed_channels=bool(planned) and all(status.get(q.platform)=='unavailable' for q in planned)
             if (not batch and failed_channels) or sufficient==ids or budget.remaining()<5:
@@ -392,13 +474,17 @@ class Workflow:
         approved.sort(key=rank)
         evidence_ids={doc['doc_id']:{e.evidence_id for e in assessment.evidence} for doc,assessment in approved}
         cards=[Card(doc_id=doc['doc_id'],goal_id=doc['goal_id'],title=doc['title'],url=doc['url'],platform=doc['platform'],publisher=doc['publisher'],invitation=doc.get('invitation'),wechat_invitation=doc.get('wechat_invitation'),
-                    summary=' '.join(c.text for c in assessment.contributions)[:800],read_text=doc['body']).model_dump() for doc,assessment in approved]
+                    summary=' '.join(c.text for c in assessment.contributions)[:800],read_text=doc['body'],text_truncated=bool(doc.get('text_truncated'))).model_dump() for doc,assessment in approved]
         blocks=[]
         if (len(goals)>1 or reference) and approved:
             save('composing')
-            composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
-                coverage_summary={},platform_status=status,budget_status={}),request.model_choice,Composition,budget,self.runner)
-            for block in composed.answer_blocks:
+            try:
+                composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
+                    coverage_summary={},platform_status={},budget_status={}),request.model_choice,Composition,budget,self.runner)
+            except HTTPException as error:
+                if not model.is_budget_stop(error):raise
+                composed=None
+            for block in (composed.answer_blocks if composed else []):
                 doc_goals={d['doc_id']:d['goal_id'] for d,_ in approved}
                 if block.goal_id not in ids or any(c.evidence_id not in evidence_ids.get(c.doc_id,set()) or doc_goals[c.doc_id]!=block.goal_id for c in block.citations):
                     raise ValueError('Composition cites nonexistent evidence')
@@ -437,29 +523,53 @@ class Workflow:
             raise HTTPException(409,detail={'code':'SEARCH_SCOPE_CHANGED'})
         row=self.store.claim_recovery(owner,task,turn)
         budget=model.Budget(data.get('budget'))
+        def save_recovery(state):
+            data['budget']=budget.record()
+            self.store.write(owner,task,turn,row['claim'],state,data)
         try:
             async def exact(identity_owner,query):
                 return evidence_records(record) if identity_owner==owner and query==context['query'] else []
-            result=await self.execute(InformationQuery(query=context['query'],sources=['xiaohongshu']),owner,authoritative=True,xhs_handler=exact)
+            from .official import WORKFLOW_READ_ALL
+            token=WORKFLOW_READ_ALL.set(True)
+            try:
+                # Recheck the durable claim before launching any source work, and
+                # cancel the in-flight reader promptly if the owner cancels it.
+                save_recovery('reading')
+                if budget.remaining()<=0:
+                    raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'})
+                async def read():
+                    pending=asyncio.create_task(self.execute(InformationQuery(query=context['query'],sources=['xiaohongshu']),owner,authoritative=True,xhs_handler=exact))
+                    try:
+                        while not pending.done():
+                            save_recovery('reading')
+                            await asyncio.wait({pending},timeout=.05)
+                        save_recovery('reading')
+                        return pending.result()
+                    finally:
+                        if not pending.done():pending.cancel()
+                        await asyncio.gather(pending,return_exceptions=True)
+                try:
+                    result=await budget.wait(read(),timeout=budget.remaining())
+                except TimeoutError:
+                    if budget.remaining()<=0:
+                        raise HTTPException(422,detail={'code':'SEARCH_ACTIVE_BUDGET'}) from None
+                    raise HTTPException(502,detail={'code':'SEARCH_SOURCE_TIMEOUT'}) from None
+            finally:WORKFLOW_READ_ALL.reset(token)
             goal=next(g for g in scope['goals'] if g['goal_id']==context['goal_id'])
             docs=[]
             for block in result.blocks:
                 for s in block.sources:
                     if s.read_status=='readable' and s.read_text.strip():
                         did='d'+sha256((goal['goal_id']+str(identity(s.platform,s.url))).encode()).hexdigest()[:20]
-                        docs.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
+                        docs.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,text_truncated=s.text_truncated,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
             accepted=False
             if docs:
-                assessed=await model.call('assess',dict(goal=goal,documents_with_paragraph_ids=[{k:v for k,v in d.items() if k!='body'} for d in docs],body_read_status={d['doc_id']:'readable' for d in docs}),request.model_choice,Assessments,budget,self.runner)
-                lookup={d['doc_id']:d for d in docs}
-                if len(assessed.items)!=len(lookup) or {a.doc_id for a in assessed.items}!=set(lookup): raise ValueError('Invalid recovery assessment IDs')
-                for a in assessed.items:
-                    d=lookup[a.doc_id]
-                    if validate_assessment(a,d,goal):
-                        accepted=True
-                        card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body']).model_dump()
-                        data['cards']=[c for c in data.get('cards',[]) if c['doc_id']!=d['doc_id']]+[card]
-                        data['documents']=[old for old in data.get('documents',[]) if old['doc_id']!=d['doc_id']]+[d]
+                accepted_docs=await self._assess_documents(request,goal,docs,budget,save_recovery)
+                for d,a in accepted_docs:
+                    accepted=True
+                    card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body'],text_truncated=bool(d.get('text_truncated'))).model_dump()
+                    data['cards']=[c for c in data.get('cards',[]) if c['doc_id']!=d['doc_id']]+[card]
+                    data['documents']=[old for old in data.get('documents',[]) if old['doc_id']!=d['doc_id']]+[d]
             data['recovery_tasks']=[i for i in data['recovery_tasks'] if i!=identifier]
             if accepted and not data['recovery_tasks']:data.get('platform_status',{}).pop('xiaohongshu',None)
             data.setdefault('recovered_tasks',[]).append(identifier)
@@ -467,7 +577,9 @@ class Workflow:
             data['budget']=budget.record()
             self.store.write(owner,task,turn,row['claim'],'completed',data)
         except BaseException:
-            self.store.write(owner,task,turn,row['claim'],'completed',data)
+            data['budget']=budget.record()
+            try:self.store.write(owner,task,turn,row['claim'],'completed',data)
+            except HTTPException:pass  # A cancelled/replaced claim must remain cancelled.
             raise
         return self.view(self.store.turn(owner,task,turn))
 
@@ -552,5 +664,5 @@ class Workflow:
         if not document or not document.get('body'):
             raise HTTPException(404,detail={'code':'SEARCH_CARD_BODY_NOT_FOUND'})
         snapshot=link_data(LinkInput(url=document['url'],title=document['title']))
-        snapshot=with_public_body(snapshot,document['title'],document['body'])
+        snapshot=with_public_body(snapshot,document['title'],document['body'],upstream_truncated=bool(document.get('text_truncated')))
         return self.library.capture(owner,snapshot)

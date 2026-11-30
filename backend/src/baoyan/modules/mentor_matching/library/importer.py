@@ -206,8 +206,13 @@ def build(root: Path, destination: Path, version: str, *, registry=None, keyword
     if target.exists():
         raise ValueError('Version exists; immutable builds cannot be overwritten')
     registry, aliases = registry or {}, aliases or []
+    from .vocabulary import load_keywords, validate_keywords, VERSION as vocabulary_version
     if keywords is None:
-        keywords = json.loads(Path(__file__).with_name('research-keywords.json').read_text(encoding='utf-8'))
+        keywords = load_keywords()
+        vocabulary_release = vocabulary_version
+    else:
+        vocabulary_release = 'custom'
+    validate_keywords(keywords)
     staging = Path(tempfile.mkdtemp(prefix='.build-', dir=versions))
     engine = None
     try:
@@ -219,7 +224,8 @@ def build(root: Path, destination: Path, version: str, *, registry=None, keyword
                 if statement.strip():
                     connection.exec_driver_sql(statement)
             metadata = {'dataset_version': version, 'schema_version': 1,
-                        'dictionary_version': digest(canonical(keywords)), 'registry_version': digest(canonical(registry)),
+                        'dictionary_version': digest(canonical(keywords)), 'vocabulary_release': vocabulary_release,
+                        'registry_version': digest(canonical(registry)),
                         'mentor_alias_version': digest(canonical(aliases)),
                         'normalization_version': 'nfkc-casefold-space-v1', 'counts': report['counts']}
             for key, value in metadata.items():

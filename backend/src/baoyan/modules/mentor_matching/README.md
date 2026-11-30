@@ -14,6 +14,8 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 
 ## 联网找导师（原生 DeepSeek Search / Fetch）
 
+2026-11-28：匹配比较支持两种输入：选择确认画像，或不使用画像、直接填写一段研究需求。`DiscoveryRequest.profile_revision` 可为 null；此时必须有非空 question，后端不读取画像、不保存画像快照、不向模型发送画像事实。模型负责关键词规划、官网搜索与读取、候选及研究契合解释；数据库仅核对姓名/学校/院系唯一身份并将已入库候选置前，不参与规则推荐。未核对到唯一库内身份的候选简洁显示解释与已读官网链接，更多证据和后续准备可展开。`/mentor-library/matching` 旧入口转向 `/mentor-discovery`，页面不再提供“请求模型辅助解释”。
+
 新增入口 `/mentor-discovery`，与上述两样本工作台共存。`discovery_api.py`提供账号接口，`discovery.py`保存每个账号的任务、固定画像快照和过程，`discovery_engine.py`执行只读工具循环。网页对应`frontend/src/modules/mentor-discovery`；实际Pydantic接口生成前端类型。
 
 使用[DeepSeek官方Search / Fetch](https://api-docs.deepseek.com/guides/search/)，复用已有官方`MODEL_API_BASE=https://api.deepseek.com/v1`及`MODEL_API_KEY/MODEL_NAME`，或`DEEPSEEK_API_KEY/DEEPSEEK_MODEL`。无需Tavily，无新账号；搜索、读取与模型分别计费，以供应商账单为准。能力状态仅检查配置，不证明实时连通。

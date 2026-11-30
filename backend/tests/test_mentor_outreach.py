@@ -65,11 +65,35 @@ def test_preparation_pins_target_profile_sources_and_checks_paper_evidence(prepa
     web=Web();row=finish(client,job,web)
     assert row['status']=='succeeded' and row['papers'][0]['id']=='P1' and row['papers'][0]['content_level']=='abstract'
     assert row['request']['profile_revision']==1 and row['profile_hash']==job['profile_hash']
-    assert len(web.searches)==len(web.reads)==1 and row['usage']['model_requests']==1
+    assert len(web.searches)==2 and len(web.reads)==1 and row['usage']['model_requests']==1
     assert '同一人' in row['papers'][0]['unknowns'][-1]
     snapshot=client.get(BASE+'/jobs/'+job['id']+'/sources/W1',headers=HEADERS);assert snapshot.status_code==200 and snapshot.json()['text']==PAPER_TEXT
     service.execute(job['id'],client.app.state.outreach,engine=lambda *_:pytest.fail('Completed preparation cannot execute again'))
     assert client.app.state.discoveries.get(discovery['id'],user['id'])['result']['sources'][0]['id']=='S1'
+
+
+def test_draft_without_papers_uses_only_available_mentor_evidence(prepared, monkeypatch):
+    client, _, _, job, *_ = prepared
+    store = client.app.state.outreach
+    raw = store.get(job['id'])
+    raw.update(status='partial', stage='complete', papers=[])
+    store.save(raw)
+    from baoyan.modules.materials import service as materials
+
+    async def draft(config, payload, evidence):
+        assert [item.id for item in evidence if item.role == 'mentor_research'] == ['M0']
+        assert '研究方向为平台治理' in evidence[0].text
+        assert '不提及具体论文、论文结论或阅读经历' in payload.requirements
+        return Generated(title='联系草稿', body='张老师您好，我想了解平台治理方向的研究。', evidence_ids=['M0'], missing_information=[]), {}, 'synthetic-model'
+
+    monkeypatch.setattr(materials, 'call_model', draft)
+    body = {'request_id': str(uuid4()), 'use_profile': False, 'paper_ids': [], 'target_confirmed': True}
+    url = f"{BASE}/jobs/{job['id']}/drafts"
+    response = client.post(url, json=body, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    assert response.json()['mentor_context']['paper_ids'] == []
+    assert client.post(url, json=body, headers=HEADERS).json()['id'] == response.json()['id']
+    assert client.post(url, json={**body, 'reading_paper_ids': ['P1']}, headers=HEADERS).status_code == 422
 
 
 def test_generated_material_and_draft_contact_are_version_pinned_and_replayable(prepared,monkeypatch):
