@@ -102,7 +102,7 @@ export function ResumeFill({ section, file, owner, profile, needsConsent, saving
         </label></li>)}
       </ul>}
       {needsConsent && items.length > 0 && <label className="pb-consent"><input type="checkbox" checked={consent} onChange={event => { setConsent(event.target.checked); setProblem(''); }} />
-        <span>同意保存我的个人资料；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
+        <span>同意保存我的个人画像；使用智能功能时由 DeepSeek 处理相关内容。</span></label>}
       {(problem || error) && <p className="pb-error" role="alert">{problem || error}</p>}
       <div className="form-actions">
         {items.length > 0 && <button className="button button--primary" type="button" disabled={saving || chosen.size === 0} onClick={save}>{saving ? '正在保存…' : '填入所选'}</button>}

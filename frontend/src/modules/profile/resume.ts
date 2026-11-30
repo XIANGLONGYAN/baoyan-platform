@@ -56,7 +56,7 @@ export async function keepCurrentResume(file: File, user: string, known: Map<str
 export function uploadError(error: unknown) {
   if (error instanceof ApiError) {
     if (error.status === 413) return '简历需小于 5 MB。';
-    if (error.code === 'FILE_LIMIT_REACHED') return '文件已达上限，请先在申请材料中删除旧文件。';
+    if (error.code === 'FILE_LIMIT_REACHED') return '文件已达上限，请先在文件夹中删除旧文件。';
     if (error.status === 422) return '无法读取这个文件，请换成 PDF 或 Word。';
     if (error.status === 401) return '登录已过期，请重新登录。';
   }

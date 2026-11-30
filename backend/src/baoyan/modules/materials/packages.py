@@ -31,7 +31,10 @@ def copy_document(store, owner, identifier, payload):
         raise GenerationState('DOCUMENT_NOT_FOUND')
     # Copies are editable drafts, not new model results or approvals for another target.
     metadata = {key: getattr(source, key) for key in ('profile_revision', 'profile_hash', 'language',
-                'evidence', 'evidence_ids', 'missing_information', 'file_origin', 'content', 'template')}
+                'evidence', 'evidence_ids', 'missing_information', 'file_origin', 'content', 'template', 'ppt_content', 'form')}
+    if source.form:
+        # A copy must not silently replace the source application's checklist material on its next save.
+        metadata['form'] = source.form.model_copy(update={'application_id': None, 'item_id': None})
     metadata.update(copy_context=CopyContext(source_document_id=source.id, source_revision=source.revision,
         source_title=source.title, target=payload.target, purpose=payload.purpose),
         requirements=payload.target or source.requirements, generation_version='materials.copy.v1')
@@ -133,7 +136,11 @@ def build_package(store, owner, payload):
                 source = store.read(owner, item.id, item.revision)
                 if source is None:
                     raise GenerationState('DOCUMENT_NOT_FOUND')
-                content, _ = export_document(source, item.format)
+                if source.kind == 'application_form':
+                    from .forms.service import export as export_form
+                    content, _ = export_form(store, owner, source, item.format)
+                else:
+                    content, _ = export_document(source, item.format)
                 name = f'materials/{index:02d}-{safe_name(source.title)}-v{source.revision}.{item.format}'
                 snapshot = source.model_dump_json().encode()
                 snapshot_path = f'records/{index:02d}.json'

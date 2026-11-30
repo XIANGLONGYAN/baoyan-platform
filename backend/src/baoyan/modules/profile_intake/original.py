@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from copy import deepcopy
 import math
+import re
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .schemas import Issue, ProfileRead, StudentProfile, profile_issues
 
@@ -28,6 +29,7 @@ class OriginalConfirmWrite(OriginalDraftWrite):
     request_id: UUID
     confirmed: Literal[True]
     data_processing_consent: Literal[True]
+    allow_incomplete: bool = Field(default=False, strict=True)
 
 
 class AssistStatus(BaseModel):
@@ -43,6 +45,8 @@ class OriginalStateRead(BaseModel):
     draft_revision: int
     latest: ProfileRead | None
     ai: AssistStatus
+    last_saved_at: str | None = None
+    questionnaire_complete: bool = False
 
 
 class OriginalRevisionRead(BaseModel):
@@ -77,7 +81,7 @@ def private_state(state: dict) -> dict:
     return value
 
 
-def confirmed_student(raw: dict) -> StudentProfile:
+def confirmed_student(raw: dict, *, allow_incomplete: bool = False) -> StudentProfile:
     value = deepcopy(raw)
     model = StudentProfile()
     for key in StudentProfile.model_fields:
@@ -95,11 +99,65 @@ def confirmed_student(raw: dict) -> StudentProfile:
         if v is None or v == "":
             background[key] = None
         elif isinstance(v, str):
-            number = float(v)
-            if not math.isfinite(number):
-                raise ValueError("无效的成绩或年份。")
-            background[key] = int(number) if key != "grade_value" and number.is_integer() else number
-    return StudentProfile.model_validate(value)
+            try:
+                number = float(v)
+                if not math.isfinite(number):
+                    raise ValueError("无效的成绩或年份。")
+                background[key] = int(number) if key != "grade_value" and number.is_integer() else number
+            except ValueError:
+                if not allow_incomplete:
+                    raise
+                background[key] = None
+    if not allow_incomplete:
+        return StudentProfile.model_validate(value)
+    # Partial saves keep valid siblings and original answers. Never invent a replacement fact.
+    result = {}
+    for key in StudentProfile.model_fields:
+        section_model = type(getattr(model, key))
+        section = value[key]
+        defaults = getattr(model, key).model_dump()
+        for _attempt in range(200):
+            if key == "background":
+                # Cross-field validators report a section-level error; clear only the related pair.
+                for name in ("entry_year", "rank", "cohort", "grade_value"):
+                    try:
+                        n = section.get(name)
+                        if n is not None and (not isinstance(n, (int, float)) or isinstance(n, bool)
+                            or not math.isfinite(n) or n < (2000 if name == "entry_year" else 0 if name == "grade_value" else 1)
+                            or (name != "grade_value" and (not float(n).is_integer() or name == "entry_year" and n > 2100))):
+                            section[name] = None
+                    except (ValueError, TypeError, OverflowError):
+                        section[name] = None
+                rank, cohort = section.get("rank"), section.get("cohort")
+                if (rank is None) != (cohort is None) or rank is not None and rank > cohort:
+                    section.update(rank=None, cohort=None)
+                score, scale = section.get("grade_value"), section.get("grade_scale")
+                maximum = re.match(r"^\s*(\d+(?:\.\d+)?)\s*分制", scale) if isinstance(scale, str) else None
+                if (score is not None) != (isinstance(scale, str) and bool(scale.strip())) or maximum and score is not None and score > float(maximum[1]):
+                    section.update(grade_value=None, grade_scale="")
+            try:
+                result[key] = section_model.model_validate(section)
+                break
+            except ValidationError as error:
+                # Remove one invalid leaf per pass so list indices cannot shift under another error.
+                location = error.errors()[0]["loc"]
+                if not location:
+                    result[key] = section_model()
+                    break
+                target = section
+                for part in location[:-1]:
+                    target = target[part]
+                leaf = location[-1]
+                if isinstance(target, list):
+                    target.pop(leaf)
+                elif len(location) == 1 and leaf in defaults:
+                    target[leaf] = deepcopy(defaults[leaf])
+                else:
+                    target.pop(leaf, None)
+        else:
+            # An error the cleanup cannot remove must not loop forever; drop only this section.
+            result[key] = section_model()
+    return StudentProfile(**result)
 
 
 def original_issues(p: StudentProfile) -> list[Issue]:

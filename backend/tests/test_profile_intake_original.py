@@ -77,6 +77,60 @@ def test_original_draft_is_account_scoped_and_not_confirmation(web):
     assert client.get(BASE + "/original/revisions/1", headers=HEADERS).status_code == 404
 
 
+def test_partial_questionnaire_save_records_gaps_and_keeps_three_way_merge(web):
+    client, *_ = web
+    body = confirmation()
+    body.update(allow_incomplete=True)
+    body["profile"] = {"student_profile": {"background": {"school": "部分填写的学校"}}}
+    first = client.post(BASE + "/original/confirm", headers=HEADERS, json=body)
+    assert first.status_code == 200, first.text
+    first = first.json()
+    assert first["student_profile"]["background"]["school"] == "部分填写的学校"
+    assert any(gap.endswith("未填写") for gap in first["gaps"])
+    assert client.post(BASE + "/original/confirm", headers=HEADERS, json=body).json() == first
+    edited = deepcopy(first["student_profile"])
+    edited["background"]["major"] = "个人资料里新填的专业"
+    edited["career"]["routes"] = ["读博"]
+    page_save = section_save(client, 1, edited)
+    assert page_save.status_code == 200, page_save.text
+    second = deepcopy(body)
+    second.update(expected_revision=2, request_id=str(uuid4()))
+    second["profile"]["student_profile"]["supplement"] = {"text": "问卷补充"}
+    saved = client.post(BASE + "/original/confirm", headers=HEADERS, json=second)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["student_profile"]["background"]["major"] == "个人资料里新填的专业"
+    assert saved.json()["student_profile"]["career"]["routes"] == ["读博"]
+    assert saved.json()["student_profile"]["supplement"]["text"] == "问卷补充"
+    assert saved.json()["gaps"]
+    status = client.get(BASE + "/original/state", headers=HEADERS).json()
+    assert status["last_saved_at"] == saved.json()["created_at"]
+    assert status["questionnaire_complete"] is False
+
+
+def test_questionnaire_status_uses_latest_draft_and_clear_preserves_profile(web):
+    client, *_ = web
+    saved = client.post(BASE + "/original/confirm", headers=HEADERS, json=confirmation()).json()
+    assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is True
+    cleared = {"questionnaire": {"v": 6, "data": {}, "resume": {}}, "page": -1,
+               "completion": {"is_complete": False}}
+    draft = client.post(BASE + "/original/draft", headers=HEADERS, json={"state": cleared, "expected_revision": 0})
+    assert draft.status_code == 200
+    status = client.get(BASE + "/original/state", headers=HEADERS).json()
+    assert status["last_saved_at"] == draft.json()["updated_at"]
+    assert status["questionnaire_complete"] is False and status["state"]["questionnaire"]["data"] == {}
+    assert status["latest"] == saved
+    # Old snapshots did not report completion; newer unconfirmed work must still offer Continue.
+    legacy = client.post(BASE + "/original/draft", headers=HEADERS, json={
+        "state": {"v": 6, "data": {"background": {"school": "旧草稿"}}}, "expected_revision": 1})
+    assert legacy.status_code == 200
+    assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is False
+    # Even a fully answered draft must be resumed until the user confirms saving it to the profile.
+    ready = client.post(BASE + "/original/draft", headers=HEADERS, json={
+        "state": {**cleared, "completion": {"is_complete": True}}, "expected_revision": 2})
+    assert ready.status_code == 200
+    assert client.get(BASE + "/original/state", headers=HEADERS).json()["questionnaire_complete"] is False
+
+
 def test_original_exams_constraints_and_canonical_owner_are_checked(web):
     client, *_ = web
     body = confirmation()
@@ -102,7 +156,7 @@ def test_schema_one_migration_keeps_existing_profiles(tmp_path):
         c.execute("PRAGMA user_version=1")
     store.init()
     with sqlite3.connect(path) as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 3
+        assert c.execute("PRAGMA user_version").fetchone()[0] == 4
         assert c.execute("SELECT count(*) FROM profiles").fetchone()[0] == 0
 
 
@@ -165,6 +219,26 @@ def test_parse_resume_returns_confirmable_facts_and_reuses_same_paid_request(web
     assert len(calls) == 1
     assert post_assist(client, "parse-resume", {"text": "不同内容"}, request_id).status_code == 409
     assert client.get(BASE + "/original/state", headers=HEADERS).json()["latest"] is None
+
+
+def test_resume_contact_and_identity_values_never_reach_model(web, model):
+    client, *_ = web
+    calls, results = model
+    facts = {key: "" for key in ("name", "phone", "email", "school", "major", "rank", "cohort", "rank_basis", "grade_value", "grade_scale")}
+    facts.update(school="合成大学", english=[], experiences=[])
+    results["parse-resume"] = facts
+    private = ["lin@example.org", "+86 138-1234-5678", "11010120000101123X", "+852 2123 4567", "010-12345678"]
+    facts.update(phone="模型编造的电话", email="invented@example.org")
+    response = post_assist(client, "parse-resume", {"files": [{"filename": "lin@example.org.txt", "text": "合成大学\n" + "\n".join(private)}]})
+    assert response.status_code == 200, response.text
+    # Invented model values are discarded; phone and email are read locally from the resume text.
+    assert response.json()["facts"]["phone"] == "+86 138-1234-5678"
+    assert response.json()["facts"]["email"] == "lin@example.org"
+    # Synthetic model sees the exact server-bound content, without any of these values.
+    content = calls[-1][1]
+    assert "合成大学" in content and not any(value in content for value in private)
+    structured = assist.model_content(json.dumps({"phone": "私密值", "contact": {"email": "邮箱值", "id_number": "证件值"}, "school": "合成大学"}))
+    assert "合成大学" in structured and not any(value in structured for value in ("私密值", "邮箱值", "证件值"))
 
 
 def test_suggest_and_direction_finish_obey_catalog_and_round_boundaries(web, model):
@@ -340,3 +414,43 @@ def test_profile_facts_drop_phone_and_email_but_keep_name(web):
     record = ProfileRead.model_validate(client.post(BASE + "/original/confirm", headers=HEADERS, json=request).json())
     text = " ".join(f.text for f in profile_facts(record))
     assert "林同学" in text and "13800000000" not in text and "lin@example.com" not in text
+
+
+@pytest.mark.parametrize("background", [
+    {"entry_year": "尚未确定", "grade_value": "88", "grade_scale": "", "rank": "5", "cohort": ""},
+    {"entry_year": "20", "grade_value": "NaN", "grade_scale": "100分制", "rank": "2.5", "cohort": "10"},
+    {"entry_year": "2028", "grade_value": "101", "grade_scale": "100分制", "rank": "20", "cohort": "10"},
+])
+def test_partial_save_skips_invalid_fields_preserves_answers_merges_and_retries(web, background):
+    """New account: answer progress, background with half scores/year, then top Save."""
+    client, *_ = web
+    body = confirmation()
+    body.update(allow_incomplete=True)
+    body["profile"] = {"student_profile": {
+        "application": {"progress": ["正在准备材料", None, "已联系导师"]},
+        "background": {"school": "半填的大学", "major": "新闻学", **background},
+    }}
+    body["state"] = {"questionnaire": {"v": 6, "data": {"background": background}}, "page": 3}
+    response = client.post(BASE + "/original/confirm", headers=HEADERS, json=body)
+    assert response.status_code == 200, response.text
+    first = response.json()
+    b = first["student_profile"]["background"]
+    assert b["school"] == "半填的大学" and b["major"] == "新闻学"
+    assert b["entry_year"] == (2028 if background["entry_year"] == "2028" else None)
+    assert b["grade_value"] is None and b["grade_scale"] == ""
+    assert b["rank"] is None and b["cohort"] is None
+    assert first["student_profile"]["application"]["progress"] == ["正在准备材料", "已联系导师"]
+    assert first["questionnaire_state"]["questionnaire"]["data"] == body["state"]["questionnaire"]["data"]
+    assert first["original_profile"] == body["profile"]
+    assert client.post(BASE + "/original/confirm", headers=HEADERS, json=body).json() == first
+    edited = deepcopy(first["student_profile"])
+    edited["career"]["routes"] = ["读博"]
+    edited["background"]["major"] = "页面更新的专业"
+    assert section_save(client, 1, edited).status_code == 200
+    body.update(expected_revision=2, request_id=str(uuid4()))
+    body["profile"]["student_profile"]["supplement"] = {"text": "新补充"}
+    saved = client.post(BASE + "/original/confirm", headers=HEADERS, json=body)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["student_profile"]["career"]["routes"] == ["读博"]
+    assert saved.json()["student_profile"]["background"]["major"] == "页面更新的专业"
+    assert saved.json()["student_profile"]["supplement"]["text"] == "新补充"
