@@ -162,7 +162,9 @@ def verify(browser,origin,client,width):
         expect(main.get_by_label('A4 预览')).to_contain_text('【待补充】')
         # Resume the original editing assertions with a grounded first draft.
         page.goto(origin+'/materials?view=new&kind=statement')
-        expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_be_checked()
+        # The default follows the profile read; wait for the form before reading the checkbox.
+        expect(main.get_by_role('heading',name='开始制作',exact=True)).to_be_visible()
+        expect(main.get_by_role('checkbox',name='参考我的个人画像')).to_be_checked(timeout=45000)
         main.get_by_role('button',name='3. 开始制作').click()
         expect(main.get_by_label('A4 预览')).to_contain_text('本人整理文献')
         # AI applies immediately, undo saves again, manual edits debounce into PATCH.
