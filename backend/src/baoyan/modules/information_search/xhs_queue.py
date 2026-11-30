@@ -47,6 +47,7 @@ def _evidence(record):
             'platform': 'xiaohongshu', 'title': source.title, 'url': source.source_url,
             'excerpt': _evidence_text(source.text, terms) if readable else '',
             'match_text': source.text if readable else '', 'read_status': 'readable' if readable else 'excerpt_only',
+            'text_truncated': source.text_truncated,
         })
     issue = record.error.code if record.error else login_issue(record)
     if issue or record.status in {'cancelled', 'interrupted', 'failed'}:
@@ -66,8 +67,9 @@ async def run_evidence_task(request, *, on_progress, owner):
     now = datetime.now(timezone.utc).isoformat()
     result = ResearchResult(sources=[
         SourceRecord(note_id=urlsplit(item['url']).path.rsplit('/', 1)[-1], title=item['title'],
-                     source_url=item['url'], text=item.get('match_text'),
+                     source_url=item['url'], text=item.get('read_text') or item.get('match_text'),
                      detail_read=bool(item.get('match_text')), fetched_at=now,
+                     text_truncated=item.get('text_truncated') is True,
                      queries=[request.keywords[0]])
         for item in records
     ])
