@@ -289,10 +289,14 @@ async def test_provider_timeout_with_active_budget_is_not_a_normal_budget_stop()
 async def test_active_deadline_during_second_document_keeps_first_card(tmp_path,monkeypatch):
     import asyncio,time
     from baoyan.modules.information_search import workflow_model
-    budgets=[];entered=[];initialize=workflow_model.Budget.__init__
-    def track(budget,*args,**kwargs):
-        initialize(budget,*args,**kwargs);budgets.append(budget)
-    monkeypatch.setattr(workflow_model.Budget,'__init__',track)
+    entered=[];call=workflow_model.call
+    async def deadline_on_second_call(stage,data,choice,schema,budget,*args,**kwargs):
+        if stage=='assess' and len(entered)==1:
+            # Arm the deadline after snapshot persistence and serialization work,
+            # so slow storage cannot exhaust it before the second model starts.
+            budget.active_seconds=time.monotonic()-budget.started+.2
+        return await call(stage,data,choice,schema,budget,*args,**kwargs)
+    monkeypatch.setattr(workflow_model,'call',deadline_on_second_call)
     class Deadline(Fixture):
         async def execute(self,*args,**kwargs):
             text='\n'.join(['x'*800]*400)
@@ -304,8 +308,7 @@ async def test_active_deadline_during_second_document_keeps_first_card(tmp_path,
                 entered.append(True)
                 for item in answer['items']:
                     item['evidence'][0]['quote']='';item.update(satisfies_goal=True,read_priority='low')
-                if len(entered)==1:budgets[0].active_seconds=time.monotonic()-budgets[0].started+.2
-                else:await asyncio.sleep(.5)
+                if len(entered)>1:await asyncio.sleep(.5)
             return answer
     f=Deadline();owner,app,runtime=setup(tmp_path,f)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
