@@ -114,6 +114,8 @@ class IntentStore:
                 if count >= 1000:
                     raise Conflict('INTENT_LIMIT_REACHED')
                 row = dict(snapshot, id=str(uuid4()), revision=1, created_at=now(), updated_at=now(), preferences=payload.preferences.model_dump(mode='json'))
+                if snapshot.get('origin') == 'discovery':
+                    row['preferences']['personal_info']['match_explanation'] = snapshot['target']['fit_reason']
                 db.execute('INSERT INTO mentor_intents VALUES(?,?,?,?)', (row['id'], owner, source_key, dump(row)))
                 self._version(db, owner, row)
             self._receipt(db, owner, payload, fingerprint, row)

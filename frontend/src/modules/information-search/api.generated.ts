@@ -706,6 +706,11 @@ export interface components {
              * @default
              */
             summary: string;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
             /** Title */
             title: string;
             /** Url */
@@ -1350,6 +1355,11 @@ export interface components {
             read_text: string;
             /** Retrieval Method */
             retrieval_method?: ("browser" | "official_reader") | null;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
             /** Title */
             title: string;
             /** Url */

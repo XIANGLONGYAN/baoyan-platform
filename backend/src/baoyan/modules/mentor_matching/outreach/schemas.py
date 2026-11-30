@@ -48,6 +48,8 @@ class Paper(Input):
     fit_note:str=Field(max_length=1800)
     profile_fact_ids:list[str]=Field(max_length=12)
     unknowns:list[str]=Field(max_length=12)
+    article_url:str=''
+    download_url:str=''
 
 class ResearchResult(Input):
     papers:list[Paper]=Field(max_length=6)
@@ -77,12 +79,13 @@ class Generate(Input):
     request_id:UUID
     use_profile:bool=True
     profile_revision:int|None=Field(default=None,ge=1)
-    paper_ids:list[str]=Field(min_length=1,max_length=3)
+    paper_ids:list[str]=Field(default_factory=list,max_length=3)
+    reading_paper_ids:list[str]=Field(default_factory=list,max_length=3)
     attachment_ids:list[UUID]=Field(default_factory=list,max_length=3)
     requirements:str=Field(default='',max_length=3000)
     language:Literal['zh','en']='zh'
     target_confirmed:Literal[True]
-    paper_author_confirmed:Literal[True]
+    paper_author_confirmed:bool=False
     @field_validator('paper_ids')
     @classmethod
     def distinct(cls,ids):
@@ -112,3 +115,25 @@ class History(Input):
 class Capabilities(Input):
     ready:bool
     note:str='检索公开论文线索；作者身份、内容层级和时效须本人核对。只生成草稿，不发送邮件。'
+
+
+class ReadingNote(Input):
+    paper_id:str
+    revision:int=0
+    reflection:str=''
+    model_summary:str=''
+    file_id:UUID|None=None
+    text_truncated:bool=False
+
+class ReadingWrite(Input):
+    expected_revision:int=Field(ge=0)
+    reflection:str=Field(max_length=10000)
+
+class ReadingSummary(Input):
+    request_id:UUID
+    expected_revision:int=Field(ge=0)
+    file_id:UUID
+    paper_confirmed:Literal[True]
+
+class PaperSummary(Input):
+    summary:str=Field(min_length=1,max_length=8000)

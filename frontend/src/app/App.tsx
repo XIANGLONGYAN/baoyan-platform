@@ -26,9 +26,9 @@ const MessageDigestPage = lazy(() => import('../modules/information-library/Mess
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
 const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
 const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
+const DiscoveryPage = lazy(() => import("../modules/mentor-discovery/DiscoveryPage"));
 const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
 const MentorLibraryPage = lazy(() => import("../modules/mentor-library/LibraryPage"));
-const MentorLibraryMatching = lazy(() => import("../modules/mentor-library/MatchingPage"));
 const OutreachPage = lazy(
   () => import("../modules/mentor-outreach/OutreachPage"),
 );
@@ -101,10 +101,10 @@ function Workbench() {
               <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-library" element={<MentorLibraryPage />} />
               <Route path="/mentor-library/mentors/:mentorId" element={<MentorLibraryPage />} />
-              <Route path="/mentor-library/matching" element={<MentorLibraryMatching />} />
-              <Route path="/mentor-matching" element={<Navigate replace to="/mentor-library/matching" />} />
+              <Route path="/mentor-library/matching" element={<Navigate replace to="/mentor-discovery" />} />
+              <Route path="/mentor-matching" element={<Navigate replace to="/mentor-discovery" />} />
               <Route path="/mentor-outreach" element={<OutreachPage />} />
-              <Route path="/mentor-discovery" element={<Navigate replace to="/mentor-library" />} />
+              <Route path="/mentor-discovery" element={<DiscoveryPage />} />
               <Route path="/reading" element={<Navigate to="/research" replace />} />
               <Route path="/notices" element={<MessageDigestPage />} />
               <Route path="/applications" element={<ApplicationsPage />} />

@@ -165,6 +165,7 @@ class Card(Contract):
     wechat_invitation: WechatInvitation | None = None
     summary: str = ''
     read_text: str = ''
+    text_truncated: bool = False
 
 
 class TurnView(Contract):

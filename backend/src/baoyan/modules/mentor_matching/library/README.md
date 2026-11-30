@@ -1,5 +1,7 @@
 # 导师知识库（本地开发版）
 
+2026-11-24新增分层学科词库，默认新导入使用`vocabulary.load_keywords()`：完整2022官方学科分类快照及跨门类研究主题基线，共509个概念和361个别名。旧14词JSON保留为兼容种子；现有私有库不自动改写或激活。覆盖范围、来源、复现命令和限制见[术语库说明](../../../../../../docs/discipline-vocabulary.md)。
+
 新入口`/mentor-library`、`/mentor-library/matching`，详情`/mentor-library/mentors/{mentor_id}`。仅查询版本化数据库，不自动联网。原联网发现、两样本推荐和意向导师URL保留。
 
 当前本地导航：“导师推荐”包含发现导师、匹配比较、意向导师和联系准备。“发现导师”进入 `/mentor-library` 姓名查询。“匹配比较”进入 `/mentor-discovery`，由模型联网检索，姓名、学校、院系唯一核对到库内身份的候选优先展示。原库内匹配记录仍可通过 `/mentor-library/matching` 读取。
@@ -7,6 +9,8 @@
 评价接口仅在记录明确标记 `display_permission=authenticated_display` 且正文非空时返回正文；其余记录继续仅返回允许的索引字段。页面只展示获准正文，翻页仍使用完整索引数量。该标记是技术过滤条件，不证明来源许可已独立审核；本次未激活新数据或部署。
 
 ## 当前实现
+
+- 2026-11-28 本地调整：发现导师的“学院或学校”为可选筛选，`institution` 参数对学校和院系字段做连续片段包含匹配，英文忽略大小写，首尾空白忽略；不自动展开简称或纠正错字，百分号/下划线按普通字符处理。独立 `department` 参数仍为精确筛选。页面移除地域范围选项并始终检索全部机构，旧URL的scope不再限制页面查询。保留姓名和机构输入的搜索历史。
 
 - 交付包SHA256、ID/分类/详情/评价关联审计、工作簿物理行身份核验、不可覆盖版本构建和原子激活。
 - SQLAlchemy只读版本查询、姓名非唯一索引、经核对别名、RapidFuzz候选、机构范围、分页、详情、评价出处及管理员附件下载。
@@ -31,7 +35,7 @@ uv run --project backend --extra api --frozen python -m baoyan.modules.mentor_ma
 
 registry格式为`{"机构全称":{"scope":"domestic","city":"上海","evidence":{"url":"...","note":"核对依据"}}}`；city缺失不自动填。scope为domestic/foreign/unknown，非unknown必须有依据。`--aliases`可提供已核验姓名别名数组，含mentor_id、alias、review_status=verified及evidence。
 
-默认读取模块`research-keywords.json`；自定义`--keywords`支持keyword_id、canonical_name、category、aliases。它是有限术语起点，不代表全面学科词典。MOF与催化不作为同义词合并。
+默认调用模块`vocabulary.load_keywords()`，组合2022官方学科分类、项目整理研究术语和兼容种子，共509个概念。`research-keywords.json`仅保留旧14词作为兼容种子，不是默认词库的全部内容；自定义`--keywords`支持keyword_id、canonical_name、category、aliases。扩展词库仍是有限术语起点，不代表穷尽的学科词典。MOF与催化不作为同义词合并。
 
 `MENTOR_LIBRARY_DIR`指定私有库目录，默认`XHS_APP_DATA_DIR/mentor-library`；推荐任务库位于`XHS_APP_DATA_DIR/mentor-recommendations.sqlite3`。web和worker需使用同一数据根。导入应使用生产服务账号并核验读取权限，不能仅证明管理员能打开文件。启动现有worker才能执行模型解释。
 
