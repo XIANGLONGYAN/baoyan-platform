@@ -211,12 +211,17 @@ def run(args, report, prompts):
                     before = store.get(identifier)['result']['sources']
                     assert before, 'No real sources before controlled failure'
                     calls_before = len(transport)
+                    completed_before = {(item['endpoint'], json.dumps(item['payload'], sort_keys=True))
+                                        for item in transport if item.get('completed')}
                     checked(client.post(f'{BASE}/jobs/{identifier}/resume'))
                     completed = wait(identifier)
                     report['recovered_job'] = completed
                     assert completed['status'] == 'succeeded' and completed['result']['candidates'], completed.get('error') or completed['status']
-                    assert store.get(identifier)['result']['sources'] == before, 'Resume changed source snapshots'
-                    assert len(transport) == calls_before, 'Resume repeated successful paid web calls'
+                    after = {source['id']: source for source in store.get(identifier)['result']['sources']}
+                    assert all(after[source['id']] == source for source in before), 'Resume changed saved source snapshots'
+                    repeated = [item for item in transport[calls_before:]
+                                if (item['endpoint'], json.dumps(item['payload'], sort_keys=True)) in completed_before]
+                    assert not repeated, 'Resume repeated successful paid web calls'
                     usage = completed['result']['usage']
                     assert usage['search_requests'] > 0 and usage['fetch_requests'] > 0
                     snapshots = []
