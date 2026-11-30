@@ -846,6 +846,11 @@ export interface components {
             /** Interview At */
             interview_at?: string | null;
             /**
+             * Material Requirements
+             * @default
+             */
+            material_requirements: string;
+            /**
              * Notes
              * @default
              */

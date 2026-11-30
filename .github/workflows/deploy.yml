@@ -31,7 +31,7 @@ jobs:
   verify:
     name: Check backend and frontend
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -155,16 +155,52 @@ jobs:
           name: session-switch-${{ github.sha }}
           path: var/session-switch-proof
           if-no-files-found: error
-      - name: Verify 个人资料, 入门问卷 and 我的资料 navigation in desktop and narrow Chromium
+      - name: Verify profile portfolio, folders, certificate confirmation and reduced motion in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_browser.py
-      - name: Preserve 个人资料 browser evidence
+      - name: Verify compact folder overview at 1440x900 and 1366x768, uploads and file actions at desktop and narrow widths
+        run: backend/.venv/bin/python frontend/tests/files_browser.py
+      - name: Preserve files browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: files-${{ github.sha }}
+          path: var/files-proof
+          if-no-files-found: error
+      - name: Verify questionnaire viewport, partial saves and resume reuse
+        run: backend/.venv/bin/python frontend/tests/questionnaire_browser.py
+      - name: Preserve questionnaire browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: questionnaire-${{ github.sha }}
+          path: var/questionnaire-proof
+          if-no-files-found: error
+      - name: Preserve profile browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: profile-${{ github.sha }}
           path: var/profile-proof
           if-no-files-found: error
-      - name: Verify the 申请材料 resume editor, AI 修改 and AI 审阅 in desktop and narrow Chromium
+      - name: Verify profile name and email fallback in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/profile_identity_browser.py
+      - name: Preserve profile identity browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-identity-${{ github.sha }}
+          path: var/profile-identity-proof
+          if-no-files-found: error
+      - name: Verify material templates, unified workspaces, autosave and native exports
+        run: backend/.venv/bin/python frontend/tests/materials_hub_browser.py
+      - name: Preserve materials hub browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: materials-hub-${{ github.sha }}
+          path: var/materials-hub-proof
+          if-no-files-found: error
+      - name: Verify unified resume conversation, review, undo and autosave in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/materials_editor_browser.py
       - name: Preserve 申请材料 editor browser evidence
         if: always()
@@ -175,6 +211,23 @@ jobs:
           if-no-files-found: error
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
+      - name: Verify structured PPT in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/ppt_browser.py
+      - name: Preserve PPT browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ppt-${{ github.sha }}
+          path: var/ppt-proof
+      - name: Verify application forms in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/forms_browser.py
+      - name: Preserve application form browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: application-forms-${{ github.sha }}
+          path: var/forms-proof
+          if-no-files-found: error
       - name: Preserve reading and mentor outreach browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

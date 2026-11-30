@@ -4,10 +4,12 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from ..profile_intake.context import Evidence
 from .resume.model import ResumeContent, TemplateId
+from .forms.schemas import FormContent
+from .ppt.model import PptContent, TemplateId as PptTemplateId
 
-Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
+Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation', 'custom', 'application_form', 'submission_package']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
-         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲'}
+         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲', 'custom': '智能材料', 'application_form': '申请表', 'submission_package': '提交文件包'}
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Body = Annotated[str, StringConstraints(max_length=40000)]
 
@@ -25,6 +27,9 @@ class FileRead(Input):
     created_at: str
     text: str
     parse_warning: str | None = None
+    category: Literal['award_certificate', 'transcript', 'language_score', 'resume', 'other'] = 'other'
+    width: int | None = None
+    height: int | None = None
     # Derived from current_resumes on every read; never stored in the file body.
     current_resume: bool = False
 
@@ -122,6 +127,7 @@ class DocumentRead(Input):
     created_at: str
     updated_at: str
     reviewed: bool
+    application_id: UUID | None = None
     profile_revision: int | None = None
     profile_hash: str | None = None
     requirements: str = ''
@@ -139,7 +145,10 @@ class DocumentRead(Input):
     # Structured resume of this revision (kind `resume` only); `body` is then its derived text.
     # Stored in resume_contents, never in the document JSON. None means a text document.
     content: ResumeContent | None = None
-    template: TemplateId | None = None
+    template: TemplateId | PptTemplateId | None = None
+    ppt_content: PptContent | None = None
+    form: FormContent | None = None
+    submission_plan_id: UUID | None = None
 
 
 class DocumentSummary(Input):
@@ -149,9 +158,10 @@ class DocumentSummary(Input):
     revision: int
     updated_at: str
     reviewed: bool
+    application_id: UUID | None = None
     profile_revision: int | None = None
-    # Template of a structured resume revision; None for text documents.
-    template: TemplateId | None = None
+    # Template of a structured resume or PPT revision; None for text documents.
+    template: TemplateId | PptTemplateId | None = None
 
 
 class Capabilities(Input):

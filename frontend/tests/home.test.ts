@@ -77,10 +77,11 @@ test("nearest future event is selected, with overdue fallback", () => {
   );
 });
 test("sidebar entries retain merged sections and include the database library", () => {
-  assert.equal(navigationGroups.flatMap((group) => group.items).length, 8);
+  assert.equal(navigationGroups.flatMap((group) => group.items).length, 9);
   for (const [child, parent] of [
     ["/profile", "/application-profile"],
     ["/materials", "/application-profile"],
+    ["/files", "/application-profile"],
     ["/mentor-matching", "/mentor-library"],
     ["/notices", "/research"],
     ["/reading", "/research"],
@@ -107,19 +108,20 @@ test("sidebar entries retain merged sections and include the database library", 
     ["发现导师", "匹配比较", "意向导师", "联系准备"]);
 });
 
-test("我的资料 has three tabs and the old resume review has no tab", () => {
+test("我的资料 has four tabs and the old resume review has no tab", () => {
   const mine = areas.find((area) => area.title === "我的资料");
   assert.deepEqual(mine?.tabs, [
     { path: "/application-profile", title: "入门问卷" },
-    { path: "/profile", title: "个人资料" },
-    { path: "/materials", title: "申请材料" },
+    { path: "/profile", title: "个人画像" },
+    { path: "/materials", title: "材料制作" },
+    { path: "/files", title: "文件夹" },
   ]);
-  assert.equal(locate("/profile")?.tab.title, "个人资料");
+  assert.equal(locate("/profile")?.tab.title, "个人画像");
   assert.deepEqual(areas.map((area) => area.title), ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]);
   assert.equal(locate("/resume-review"), undefined);
   assert.ok(!areas.some((area) => area.tabs.some((tab) => tab.path === "/resume-review")));
   for (const item of navigationGroups.flatMap((group) => group.items))
-    assert.doesNotMatch(item.help + item.description + item.title, /画像/);
+    assert.doesNotMatch(item.help + item.description + item.title, /个人资料|研究画像/);
 });
 
 test("new nested research pages resolve their own title instead of a generic ancestor", () => {
