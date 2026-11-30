@@ -66,7 +66,6 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const accounts = follows.data ?? [];
   const otherArticles = articles.data?.filter(a=>!accounts.some(f=>f.target===a.target)) ?? [];
   const already = (id:string) => accounts.some(f=>f.target===id);
-  const [selectedId, setSelectedId] = useState('');
   const tracking = useQuery({queryKey: ['information-follows','management'], queryFn: () => request<FollowList>(base+'/follows'), refetchInterval:60000});
   const schools = useQuery({queryKey:['notice-following'],queryFn:following,enabled:!!name.trim()});
   const schoolMatch = (label:string) => schools.data?.targets?.some(t=>t.school && label.includes(t.school));
@@ -85,7 +84,6 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
       return result.id;
     },
     onSuccess: async (id, action) => {
-      setSelectedId(id);
       await cache.invalidateQueries({queryKey:['information-follows']});
       if ('id' in action) return;
       if (onFollowed) onFollowed();
@@ -115,12 +113,11 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         const rows=articles.data?.filter(a=>a.target===f.target) ?? [];
         const state=tracking.data?.follows.find(row=>row.id===f.id);
         return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
-          {state && <div><p>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}
-            {state.last_checked ? ' · 上次检查 '+new Date(state.last_checked*1000).toLocaleString() : ''}
-            {state.error && ' · 最近检查受阻（'+state.error+'）'}</p>
-            {!state.baseline_ready && <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{followStatus(state).action}</button>}
-            <button type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
-            {selectedId===f.id && <span role="status">已定位此关注</span>}</div>}
+          {state && <div className="digest-follow-controls">
+            <span>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
+            {!state.baseline_ready && <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{followStatus(state).action}</button>}
+            <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
+          </div>}
           {rows.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
             <p>{a.excerpt}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</section>;
       })}
@@ -130,7 +127,6 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         <button disabled={!name.trim()||lookup.isPending}>查找公众号</button></form>
       {campusMatches.map(m=><p key={m.id}>{m.label} {schoolMatch(m.label) && <small>已关注院校</small>} <button disabled={already(m.id)||update.isPending}
         onClick={()=>update.mutate({account:m.id})}>{already(m.id)?'已关注':'关注'}</button></p>)}
-      <p>按发布者 ID 关注的账号完成首次核验后停止检查，校园名单中的账号可启用每日检查。</p>
       {(tracking.isError || update.isError) && <p role="alert">{searchError(tracking.error || update.error)}</p>}
       {finding===name.trim() && matches.data?.filter(m=>!campusMatches.some(a=>a.id===m.target)).map(m=><p key={m.target}>{m.label} <button disabled={already(m.target)||action.isPending}
         onClick={()=>confirm(m.target)}>{already(m.target)?'已关注':'关注'}</button></p>)}
