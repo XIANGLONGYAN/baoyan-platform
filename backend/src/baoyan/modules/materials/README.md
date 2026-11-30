@@ -116,3 +116,12 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 `POST /web-api/materials/smart` 增加 `use_profile: bool = true`。为 false 时不读取画像或文件事实，以空 evidence 调用 `private_completion`，只按类型与表达要求起草，未知事实用【待补充】；保留原有数字、院校机构、奖项、论文和职责检查，输入输出联系方式仍脱敏。缺失或空 evidence_ids 仅在 evidence 本身为空时允许。`blank: true` 直接创建空正文，不读取画像、不调用模型。对话修改和审阅继续采用已有画像事实。
 
 默认 true 从文档提交指纹和 AI 回执指纹中省略，兼容变更前的持久请求；显式 false 纳入指纹，避免混用两种首稿。无新表或新迁移，旧数据库幂等初始化及旧回执重放由 `test_materials_without_profile.py` 覆盖。简历与 PPT 空白首稿继续复用原有 `/resume`、`/ppt`，不增加接口。
+
+
+## 用户自建文件夹（R3c D，2026-11-29，本地待整合）
+
+新增 `GET/POST /web-api/materials/files/folders` 和 `PATCH/DELETE /web-api/materials/files/folders/{id}`。名称去除首尾空白后 1～40 字，同账号不重名（ASCII 大小写不敏感）；创建必须带 request_id，持久回执保证重放不重复创建。删除系统 resume/other 返回 `FOLDER_PROTECTED`；其他文件夹删除与文件转移在同一 SQLite 写事务完成，文件 ID、字节和关联保持不变。
+
+启动时幂等创建 `file_folders`、`file_folder_owners`、`file_folder_requests`，为已有文件账号建立五个示例文件夹并补入 JSON 元数据 folder_id。初始化标记独立保存，已删除示例不会被重新创建。新账号首次列表读取（或首次上传）惰性初始化。没有为「做好的材料」建表行。
+
+文件上传与 PATCH 新增可选 folder_id，响应 FileRead 增加 folder_id；原 category 继续兼容。指定 folder_id 优先：系统文件夹沿用 system_key，自建文件夹使用 other；自动分类只找仍存在的示例，缺失时转入系统 other，重命名不会改变系统语义。申请表的 `category == 'other'` 证件照查找继续可用。所有列表和写入按 owner 校验，跨账号 folder_id 返回 `FOLDER_NOT_FOUND`。无新依赖；旧 packages 接口与数据不变。迁移与兼容测试见 `backend/tests/test_file_folders.py`，报告见 [D 交付报告](../../../../../docs/reports/r3c-D.md)。

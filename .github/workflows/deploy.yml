@@ -157,7 +157,7 @@ jobs:
           if-no-files-found: error
       - name: Verify profile portfolio, folders, certificate confirmation and reduced motion in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_browser.py
-      - name: Verify compact folder overview at 1440x900 and 1366x768, uploads and file actions at desktop and narrow widths
+      - name: Verify custom folders, safe deletion and moves, compact overview and uploads at desktop and narrow widths
         run: backend/.venv/bin/python frontend/tests/files_browser.py
       - name: Preserve files browser evidence
         if: always()
