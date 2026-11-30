@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from .schemas import DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead
 from .resume import store as resume_store
+from .ppt import store as ppt_store
 
 
 def now():
@@ -50,9 +51,20 @@ class MaterialStore:
               CREATE INDEX IF NOT EXISTS material_files_owner ON files(owner);
               CREATE TABLE IF NOT EXISTS current_resumes(owner TEXT PRIMARY KEY, file_id TEXT NOT NULL, marked_at TEXT NOT NULL);
             ''')
+            # Existing JSON rows gain category/dimensions in-place; file bytes and IDs stay intact.
+            from .file_library import auto_category
+            for row in db.execute('SELECT id,body FROM files').fetchall():
+                value = json.loads(row['body'])
+                if 'category' not in value:
+                    current = db.execute('SELECT 1 FROM current_resumes WHERE file_id=?', (row['id'],)).fetchone()
+                    value['category'] = auto_category(value['filename'], bool(current))
+                    db.execute('UPDATE files SET body=? WHERE id=?', (json.dumps(value, ensure_ascii=False), row['id']))
             from .packages import init_packages
             init_packages(db)
             resume_store.init_resume(db)
+            ppt_store.init_ppt(db)
+            from .submission.store import init as init_submission
+            init_submission(db)
             from .resume.assist import init_assist
             init_assist(db)
 
@@ -66,11 +78,12 @@ class MaterialStore:
         finally:
             db.close()
 
-    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False):
+    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False, category=None, width=None, height=None):
         from uuid import UUID
+        from .file_library import auto_category
         identifier = str(UUID(str(identifier))) if identifier is not None else str(uuid4())
         record = FileRead(id=identifier, filename=filename, media_type=media_type, bytes=len(data),
-                          sha256=hashlib.sha256(data).hexdigest(), created_at=now(), text=text, parse_warning=warning)
+                          sha256=hashlib.sha256(data).hexdigest(), created_at=now(), text=text, parse_warning=warning, category=category or auto_category(filename, current_resume), width=width, height=height)
         path = self.root / 'files' / identifier
         created = False
         try:
@@ -79,16 +92,13 @@ class MaterialStore:
                 old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
-                    if old['owner']!=owner or previous.sha256!=record.sha256:raise Conflict()
+                    if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category:raise Conflict()
                     if current_resume:self._mark_resume(db,owner,identifier)
                     return self._flag(db,owner,previous)
                 if path.is_symlink():raise ValueError('Invalid material path')
                 if path.exists():
                     if hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
                     path.unlink()  # Matching orphan left by an interrupted deterministic file creation.
-                count = db.execute('SELECT COUNT(*) FROM files WHERE owner=?', (owner,)).fetchone()[0]
-                if count >= 100:
-                    raise GenerationState('FILE_LIMIT_REACHED')
                 fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
                 created = True
                 with os.fdopen(fd, 'wb') as stream:
@@ -137,11 +147,30 @@ class MaterialStore:
             self._mark_resume(db, owner, identifier)
         return FileRead.model_validate_json(row[0]).model_copy(update={'current_resume': True})
 
+    def edit_file(self, owner, identifier, category, filename=None):
+        with self.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT body FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
+            if row is None:
+                return None
+            record = FileRead.model_validate_json(row[0])
+            record.category = category
+            if filename is not None:
+                record.filename = filename
+            db.execute('UPDATE files SET body=? WHERE owner=? AND id=?', (record.model_dump_json(exclude={'current_resume'}), owner, str(identifier)))
+            return self._flag(db, owner, record)
+
     def delete_file(self, owner, identifier):
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
             if not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
                 return False
+            # Check references under the same write lock as deletion; a concurrent form commit cannot
+            # attach a template/photo/output between the check and byte removal.
+            if db.execute("SELECT 1 FROM versions WHERE owner=? AND (json_extract(body,'$.form.template_file_id')=? "
+                          "OR json_extract(body,'$.form.photo_file_id')=? OR json_extract(body,'$.form.output_file_id')=?) LIMIT 1",
+                          (owner, str(identifier), str(identifier), str(identifier))).fetchone():
+                raise GenerationState('FILE_IN_USE')
             (self.root / 'files' / str(identifier)).unlink(missing_ok=True)
             db.execute('DELETE FROM files WHERE owner=? AND id=?', (owner, str(identifier)))
             db.execute('DELETE FROM current_resumes WHERE owner=? AND file_id=?', (owner, str(identifier)))
@@ -156,16 +185,26 @@ class MaterialStore:
 
     @staticmethod
     def _json(record):
-        # Structured content is stored per revision in resume_contents, not in the document JSON.
-        return record.model_dump_json(exclude=resume_store.EXCLUDED)
+        # Resume/PPT content is stored in separate per-revision tables, not in document JSON.
+        excluded = set(resume_store.EXCLUDED) | {'ppt_content', 'application_id'}
+        if record.submission_plan_id is None:
+            excluded.add('submission_plan_id')
+        if record.form is None:
+            excluded.add('form')  # Keep ordinary documents readable by the existing strict old schema.
+        return record.model_dump_json(exclude=excluded)
 
     def _insert(self, db, owner, record):
         db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
         self._version(db, owner, record)
 
     def _version(self, db, owner, record):
+        if record.form:
+            for identifier in (record.form.template_file_id, record.form.photo_file_id, record.form.output_file_id):
+                if identifier and not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
+                    raise GenerationState('FILE_NOT_FOUND')
         db.execute('INSERT INTO versions VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
         resume_store.write_version(db, owner, record)
+        ppt_store.write_version(db, owner, record)
 
     def _update(self, db, owner, record):
         db.execute('UPDATE documents SET revision=?,body=? WHERE id=? AND owner=?', (record.revision, self._json(record), str(record.id), owner))
@@ -173,38 +212,53 @@ class MaterialStore:
 
     def _current(self, db, owner, identifier):
         row = db.execute('SELECT body FROM documents WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
-        return resume_store.attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+        return self._attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+
+    @staticmethod
+    def _attach(db, owner, record):
+        record = ppt_store.attach(db, owner, resume_store.attach(db, owner, record))
+        linked = db.execute('SELECT application_id FROM document_applications WHERE owner=? AND document_id=?', (owner, str(record.id))).fetchone()
+        if linked:
+            from uuid import UUID
+            record.application_id = UUID(linked[0])
+        return record
 
     def read(self, owner, identifier, revision=None):
         with self.connection() as db:
             if revision is None:
                 return self._current(db, owner, identifier)
             row = db.execute('SELECT body FROM versions WHERE id=? AND owner=? AND revision=?', (str(identifier), owner, revision)).fetchone()
-            return resume_store.attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
+            return self._attach(db, owner, DocumentRead.model_validate_json(row[0])) if row else None
 
     @staticmethod
     def _summaries(rows):
-        fields = set(DocumentSummary.model_fields) - {'template'}
-        return [DocumentSummary(**DocumentRead.model_validate_json(r['body']).model_dump(include=fields), template=r['template'])
+        fields = set(DocumentSummary.model_fields) - {'template', 'application_id'}
+        return [DocumentSummary(**DocumentRead.model_validate_json(r['body']).model_dump(include=fields), template=r['template'], application_id=r['application_id'])
                 for r in rows]
 
     def list(self, owner):
         with self.connection() as db:
-            rows = db.execute('SELECT d.body, r.template FROM documents d LEFT JOIN resume_contents r ON r.document_id=d.id '
-                              'AND r.revision=d.revision AND r.owner=d.owner WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
+            rows = db.execute('SELECT d.body, COALESCE(r.template,p.template) AS template, COALESCE(a.application_id,p.application_id) AS application_id FROM documents d '
+                              'LEFT JOIN resume_contents r ON r.document_id=d.id AND r.revision=d.revision AND r.owner=d.owner '
+                              'LEFT JOIN ppt_contents p ON p.document_id=d.id AND p.revision=d.revision AND p.owner=d.owner '
+                              'LEFT JOIN document_applications a ON a.document_id=d.id AND a.owner=d.owner '
+                              'WHERE d.owner=? ORDER BY d.rowid DESC', (owner,)).fetchall()
         return self._summaries(rows)
 
     def versions(self, owner, identifier):
         with self.connection() as db:
-            rows = db.execute('SELECT v.body, r.template FROM versions v LEFT JOIN resume_contents r ON r.document_id=v.id '
-                              'AND r.revision=v.revision AND r.owner=v.owner WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',
+            rows = db.execute('SELECT v.body, COALESCE(r.template,p.template) AS template, COALESCE(a.application_id,p.application_id) AS application_id FROM versions v '
+                              'LEFT JOIN resume_contents r ON r.document_id=v.id AND r.revision=v.revision AND r.owner=v.owner '
+                              'LEFT JOIN ppt_contents p ON p.document_id=v.id AND p.revision=v.revision AND p.owner=v.owner '
+                              'LEFT JOIN document_applications a ON a.document_id=v.id AND a.owner=v.owner '
+                              'WHERE v.id=? AND v.owner=? ORDER BY v.revision DESC',
                               (str(identifier), owner)).fetchall()
         return self._summaries(rows)
 
     @staticmethod
     def _keep_structure(previous, body):
-        # A text edit keeps the structured resume only while the text is still its derived body.
-        return {} if body == previous.body else {'content': None, 'template': None}
+        # A text edit keeps structure only while the text is still its derived body.
+        return {} if body == previous.body else {'content': None, 'ppt_content': None, 'template': None}
 
     def edit(self, owner, identifier, payload: EditWrite):
         with self.connection() as db:
@@ -242,6 +296,8 @@ class MaterialStore:
                 return False
             db.execute('DELETE FROM versions WHERE id=? AND owner=?', (str(identifier), owner))
             resume_store.remove(db, owner, identifier)
+            ppt_store.remove(db, owner, identifier)
+            db.execute('DELETE FROM document_applications WHERE owner=? AND document_id=?', (owner,str(identifier)))
             db.execute('UPDATE material_commits SET document_id=NULL WHERE document_id=? AND owner=?',(str(identifier),owner))
             db.execute('UPDATE generations SET document_id=NULL WHERE document_id=? AND owner=?', (str(identifier), owner))
         return True
@@ -284,7 +340,7 @@ class MaterialStore:
         if not row['document_id']:raise GenerationState('REVISION_COMMIT_REMOVED')
         record=db.execute('SELECT body FROM versions WHERE owner=? AND id=? AND revision=?',(owner,row['document_id'],row['revision'])).fetchone()
         if not record:raise GenerationState('REVISION_COMMIT_REMOVED')
-        return resume_store.attach(db,owner,DocumentRead.model_validate_json(record[0]))
+        return self._attach(db,owner,DocumentRead.model_validate_json(record[0]))
 
     def commit(self,owner,request_id,fingerprint,payload,*,identifier=None,expected_revision=None,metadata=None):
         from uuid import uuid5,NAMESPACE_URL

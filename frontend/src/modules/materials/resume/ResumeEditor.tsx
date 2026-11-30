@@ -12,7 +12,7 @@ import * as assistApi from './assist';
 import { ResumeBlocks } from './ResumeBlocks';
 import { TemplateCards } from './TemplateCards';
 import { renderWidth, usePreview } from './usePreview';
-import { normalize, sameContent, templateNames, withinLimits, type Content, type TemplateId } from './model';
+import { isTemplate, normalize, sameContent, templateNames, withinLimits, type Content, type TemplateId } from './model';
 
 type Tab = 'content' | 'template' | 'preview';
 type Snapshot = { title: string; template: TemplateId; content: Content };
@@ -34,7 +34,7 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const key = ['materials', user?.id];
   const [saved, setSaved] = useState(record);
   const [title, setTitle] = useState(record.title);
-  const [template, setTemplate] = useState<TemplateId>(record.template ?? 'classic');
+  const [template, setTemplate] = useState<TemplateId>(isTemplate(record.template) ? record.template : 'classic');
   const [content, setContent] = useState(() => normalize(record.content));
   const [tab, setTab] = useState<Tab>('content');
   const [page, setPage] = useState(1);
@@ -44,7 +44,7 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const [assistBusy, setAssistBusy] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const savedContent = useMemo(() => normalize(saved.content), [saved]);
-  const dirty = title !== saved.title || template !== (saved.template ?? 'classic') || !sameContent(content, savedContent);
+  const dirty = title !== saved.title || template !== (isTemplate(saved.template) ? saved.template : 'classic') || !sameContent(content, savedContent);
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
   const contentRef = useRef(content);
@@ -53,7 +53,7 @@ export function ResumeEditor({ record, listHref, banner, applicationId, notify, 
   const leaving = useRef(false);
 
   const adopt = (next: materials.Material) => {
-    setSaved(next); setTitle(next.title); setTemplate(next.template ?? 'classic'); setContent(normalize(next.content)); setConflict(false); setAssist(null);
+    setSaved(next); setTitle(next.title); setTemplate(isTemplate(next.template) ? next.template : 'classic'); setContent(normalize(next.content)); setConflict(false); setAssist(null);
   };
   const undecided = assistApi.undecided(assist);
   const decide = (ids: string[], decision: assistApi.Decision) => {

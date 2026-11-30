@@ -69,7 +69,7 @@ def fixture(page, routes):
 def verify_reading_redirect(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
     original = '【示例】个人扫描件.pdf'
-    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf',
+    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf', 'category': 'other', 'current_resume': False,
               'bytes': 2048, 'sha256': '0' * 64, 'text': '保留的附件文字', 'created_at': EARLIER}]
 
     def routes(method, path, query, body):
@@ -90,17 +90,19 @@ def verify_reading_redirect(browser, width):
         expect(page.get_by_role('link', name='图文读取')).to_have_count(0)
     assert not any('/reading/' in path for path in seen['gets'])
     shot(page, width, 'retired-reading-redirect')
-    page.goto(SITE + '/materials')
-    originals = page.get_by_role('region', name='原文件')
-    originals.get_by_role('button', name=original).click()
-    expect(originals.get_by_text('保留的附件文字')).to_be_visible()
-    expect(originals.get_by_role('button', name='下载')).to_be_enabled()
-    expect(originals.get_by_role('link', name='按页图读取')).to_have_count(0)
+    # Uploaded originals now live in 文件夹; they stay downloadable and deletable with no page-image reading entry.
+    page.goto(SITE + '/files?folder=other')
+    originals = page.get_by_role('region', name='其他', exact=True)
+    card = originals.get_by_role('article', name=original, exact=True)
+    expect(card).to_be_visible()
+    expect(card.get_by_role('button', name='下载' + original)).to_be_enabled()
+    expect(page.get_by_role('link', name='按页图读取')).to_have_count(0)
+    page.once('dialog', lambda dialog: dialog.accept())
     with page.expect_response(lambda r: r.url.endswith(f'/materials/files/{FILE}')
                               and r.request.method == 'DELETE') as removed:
-        originals.get_by_role('button', name='删除').click()
+        card.get_by_role('button', name='删除', exact=True).click()
     assert removed.value.ok
-    expect(originals.get_by_text('还没有原文件。')).to_be_visible()
+    expect(originals.get_by_role('article', name=original, exact=True)).to_have_count(0)
     page.context.close()
     print(f'{width}px retired reading redirects: PASS', flush=True)
 
@@ -249,7 +251,7 @@ def verify_outreach(browser, width):
 
     # Draft generation needs a paper with author evidence and both confirmations, including the content level.
     generate = page.get_by_role('button', name='生成联系草稿')
-    expect(page.get_by_label('使用个人资料生成草稿', exact=True)).not_to_be_checked()
+    expect(page.get_by_label('使用个人画像生成草稿', exact=True)).not_to_be_checked()
     page.get_by_label('【示例】社交媒体中的健康谣言传播').check()
     page.get_by_label('已核对导师姓名、院校和公开身份').check()
     expect(generate).to_be_disabled()
@@ -265,7 +267,7 @@ def verify_outreach(browser, width):
     expect(page.locator('select[name=saved-outreach]')).to_have_value(DRAFT)
     expect(page.get_by_role('link', name='在材料库编辑')).to_have_attribute('href', f'/materials?document={DRAFT}')
     # Opting into personal facts is explicit and uses the latest confirmed revision.
-    page.get_by_label('使用个人资料生成草稿', exact=True).check()
+    page.get_by_label('使用个人画像生成草稿', exact=True).check()
     with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(f'/mentor-outreach/jobs/{OUT_JOB}/drafts')):
         generate.click()
     kind, with_profile = posts[-1]

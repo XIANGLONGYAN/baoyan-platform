@@ -1,4 +1,4 @@
-"""Profile-dependent pages use the latest revision; outreach paper lookup does not require or send it.
+"""Profile-dependent pages use the latest revision and call it 个人画像; outreach paper lookup does not require or send it.
 
 The built frontend runs against the real web app (accounts, profile intake, applications and materials in SQLite).
 Start requests for interview, materials, outreach and mentor matching are answered by the test, and
@@ -33,7 +33,10 @@ import test_web
 PROOF = ROOT / "var/profile-wording-proof"
 WIDTHS = (1440, 390)
 # 学术画像 inside the mentor program describes the mentor, not the student.
-STUDENT_PROFILE_WORDS = re.compile(r"(?<!学术)画像|档案|最新确认版")
+# Allow lazy modules and account reads to settle on shared development and CI hosts.
+expect.set_options(timeout=20000)
+
+STUDENT_PROFILE_WORDS = re.compile(r"个人资料|(?<!学术|个人)画像|档案|最新确认版")
 OLD_PICKERS = 'select[name="profile-version"], select[name="review-profile"], select[name="outreach-profile"]'
 VISIBLE_TEXT = """() => { const root = document.querySelector('#main-content');
   return [root.innerText, ...[...root.querySelectorAll('option')].map(option => option.textContent),
@@ -53,7 +56,7 @@ PROFILE = {
 FAVORITE_ID = '6f1c2b8e-0000-4000-8000-00000000f001'
 FAVORITES = {'items': [{'id': FAVORITE_ID, 'target': {'name': '\u3010\u793a\u4f8b\u3011\u738b\u8001\u5e08', 'school': '\u3010\u793a\u4f8b\u3011\u67d0\u5927\u5b66', 'department': '\u65b0\u95fb\u5b66\u9662'}, 'preferences': {'archived': False}}],
              'total': 1, 'active': 1, 'archived': 0}
-ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/generate",
+ENDPOINTS = {"interview": "/interview/prepared-sessions", "materials": "/materials/smart",
              "outreach": "/mentor-outreach/jobs", "mentor": "/mentor-library/recommendations"}
 
 
@@ -72,6 +75,7 @@ def browser_context(browser, client, width):
 
 
 def settled(page, name, width):
+    expect(page.get_by_label("称呼", exact=True)).to_have_count(0)
     """No student-profile wording or revision picker, no horizontal scroll; keep a screenshot."""
     expect(page.locator(OLD_PICKERS)).to_have_count(0)
     words = STUDENT_PROFILE_WORDS.findall(page.evaluate(VISIBLE_TEXT))
@@ -98,7 +102,7 @@ def with_profile(browser, origin, client, latest, project, width):
         page.route("**/web-api/materials/capabilities", ready("generation_ready"))
         page.route("**/web-api/mentor-outreach/capabilities", ready("ready"))
         page.route("**/web-api/interview/prepared-sessions", hold("interview"))
-        page.route("**/web-api/materials/generate", hold("materials"))
+        page.route("**/web-api/materials/smart", hold("materials"))
         page.route("**/web-api/mentor-outreach/jobs", hold("outreach"))
         page.route("**/web-api/mentor-library/recommendations", hold("mentor"))
         page.route("**/web-api/mentor-intents?*", lambda route: route.fulfill(json=FAVORITES))
@@ -110,6 +114,7 @@ def with_profile(browser, origin, client, latest, project, width):
             # the controlled response completes before inspecting the request and its side effects.
             with page.expect_response(lambda r: r.request.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
                 button.click()
+            if name == "materials": assert sent[name]["use_profile"] is True
             assert sent[name]["profile_revision"] == latest, (name, width, sent[name])
             result[name] = sent[name]["profile_revision"]
 
@@ -119,8 +124,7 @@ def with_profile(browser, origin, client, latest, project, width):
         settled(page, "interview", width)
 
         page.goto(origin + "/materials?view=new&kind=statement")
-        expect(page.locator("#main-content").get_by_role("link", name="查看个人资料")).to_have_attribute("href", "/profile")
-        start("materials", page.get_by_role("button", name="生成草稿"))
+        start("materials", page.get_by_role("button", name="3. 开始制作"))
 
         # 简历修改 is now AI 审阅 inside the resume editor; its old address opens 申请材料.
         page.goto(origin + "/resume-review")
@@ -168,19 +172,24 @@ def with_profile(browser, origin, client, latest, project, width):
 
 
 def without_profile(browser, origin, client, width):
-    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "生成草稿"),
-             ("resume", "/materials?view=new", None)]
+    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "3. 开始制作"),
+             ("resume", "/materials?view=new", "3. 开始制作")]
     with browser_context(browser, client, width) as context:
         page = context.new_page()
         for name, path, button in pages:
             page.goto(origin + path)
-            prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人资料。$"))
+            prompt = page.locator("#main-content").locator("p, span").filter(has_text=re.compile(r"^先完善个人画像。$"))
+            if name in ('materials', 'resume'):
+                # Making materials no longer requires a profile: the checkbox starts unchecked and the button stays enabled.
+                expect(prompt).to_have_count(0)
+                expect(page.get_by_role('checkbox', name='参考我的个人画像')).not_to_be_checked()
+                expect(page.get_by_role('link', name='去完善')).to_have_attribute('href', '/profile')
+                expect(page.get_by_role('button', name=button)).to_be_enabled()
+                settled(page, f"no-profile-{name}", width)
+                continue
             expect(prompt).to_have_count(1)
-            expect(prompt.get_by_role("link", name="个人资料", exact=True)).to_have_attribute("href", "/profile")
-            if button:
-                expect(page.get_by_role("button", name=button)).to_be_disabled()
-            elif name == "resume":
-                expect(page.get_by_role("radio", name="从个人资料生成")).to_be_disabled()
+            expect(prompt.get_by_role("link", name="个人画像", exact=True)).to_have_attribute("href", "/profile")
+            expect(page.get_by_role("button", name=button)).to_be_disabled()
             settled(page, f"no-profile-{name}", width)
         page.route('**/web-api/mentor-outreach/capabilities', ready('ready'))
         page.route('**/web-api/mentor-intents?*', lambda route: route.fulfill(json=FAVORITES))
@@ -202,7 +211,7 @@ def without_profile(browser, origin, client, width):
         expect(page.get_by_role('button', name='生成推荐', exact=True)).to_be_disabled()
         expect(page.get_by_role('link', name='请先建立并确认研究画像')).to_have_attribute('href', '/application-profile')
         page.goto(origin + "/interview")
-        page.locator("#main-content").get_by_role("link", name="个人资料", exact=True).click()
+        page.locator("#main-content").get_by_role("link", name="个人画像", exact=True).click()
         expect(page).to_have_url(re.compile(r"/profile$"))
     return dict(width=width, prompt_pages=[name for name, _, _ in pages], outreach_without_profile=True,
                 library_matching_requires_profile=True)

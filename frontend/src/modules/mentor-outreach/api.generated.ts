@@ -312,6 +312,8 @@ export interface components {
         };
         /** DocumentRead */
         DocumentRead: {
+            /** Application Id */
+            application_id?: string | null;
             /** Body */
             body: string;
             content?: components["schemas"]["ResumeContent"] | null;
@@ -323,6 +325,7 @@ export interface components {
             /** Evidence Ids */
             evidence_ids?: string[];
             file_origin?: components["schemas"]["FileOrigin"] | null;
+            form?: components["schemas"]["FormContent"] | null;
             /**
              * Generation Version
              * @default materials.v1
@@ -337,7 +340,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /**
              * Language
              * @default zh
@@ -348,6 +351,7 @@ export interface components {
             missing_information?: string[];
             /** Model */
             model?: string | null;
+            ppt_content?: components["schemas"]["PptContent"] | null;
             /** Profile Hash */
             profile_hash?: string | null;
             /** Profile Revision */
@@ -362,8 +366,10 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Submission Plan Id */
+            submission_plan_id?: string | null;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -375,6 +381,8 @@ export interface components {
         };
         /** DocumentSummary */
         DocumentSummary: {
+            /** Application Id */
+            application_id?: string | null;
             /**
              * Id
              * Format: uuid
@@ -384,7 +392,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -392,7 +400,7 @@ export interface components {
             /** Revision */
             revision: number;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -464,6 +472,87 @@ export interface components {
             sha256: string;
             /** Warning */
             warning?: string | null;
+        };
+        /** FormContent */
+        FormContent: {
+            /** Application Id */
+            application_id?: string | null;
+            /** Fields */
+            fields: components["schemas"]["FormField"][];
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "docx" | "pdf";
+            /** Item Id */
+            item_id?: string | null;
+            /** Output File Id */
+            output_file_id?: string | null;
+            /** Photo File Id */
+            photo_file_id?: string | null;
+            /** Tables */
+            tables?: components["schemas"]["PreviewTable"][];
+            /**
+             * Template File Id
+             * Format: uuid
+             */
+            template_file_id: string;
+        };
+        /** FormField */
+        FormField: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default short
+             * @enum {string}
+             */
+            kind: "short" | "long" | "photo";
+            /** Label */
+            label: string;
+            /**
+             * Limit Unit
+             * @default characters
+             * @enum {string}
+             */
+            limit_unit: "characters" | "words";
+            /**
+             * Manual
+             * @default false
+             */
+            manual: boolean;
+            /**
+             * Max Length
+             * @default 6000
+             */
+            max_length: number;
+            /**
+             * Min Length
+             * @default 0
+             */
+            min_length: number;
+            /** Options */
+            options?: string[];
+            /** Pdf States */
+            pdf_states?: {
+                [key: string]: string;
+            };
+            /** Placeholder */
+            placeholder?: string | null;
+            position: components["schemas"]["Position"];
+            /** Profile Field */
+            profile_field?: string | null;
+            /**
+             * Source
+             * @default missing
+             * @enum {string}
+             */
+            source: "profile" | "ai" | "missing";
+            /**
+             * Value
+             * @default
+             */
+            value: string;
         };
         /** Generate */
         Generate: {
@@ -697,6 +786,56 @@ export interface components {
             /** Unknowns */
             unknowns: string[];
         };
+        /** Position */
+        Position: {
+            /** Column */
+            column?: number | null;
+            /** Page */
+            page?: number | null;
+            /** Paragraph */
+            paragraph?: number | null;
+            /** Pdf Field */
+            pdf_field?: string | null;
+            /** Row */
+            row?: number | null;
+            /** Table */
+            table?: number | null;
+        };
+        /** PptContent */
+        PptContent: {
+            /** Slides */
+            slides: components["schemas"]["Slide"][];
+        };
+        /** PreviewCell */
+        PreviewCell: {
+            /**
+             * Colspan
+             * @default 1
+             */
+            colspan: number;
+            /** Column */
+            column: number;
+            /** Field Id */
+            field_id?: string | null;
+            /** Row */
+            row: number;
+            /**
+             * Rowspan
+             * @default 1
+             */
+            rowspan: number;
+            /** Text */
+            text: string;
+        };
+        /** PreviewTable */
+        PreviewTable: {
+            /** Cells */
+            cells: components["schemas"]["PreviewCell"][];
+            /** Columns */
+            columns: number;
+            /** Rows */
+            rows: number;
+        };
         /** ProjectData */
         ProjectData: {
             /**
@@ -724,6 +863,11 @@ export interface components {
             follow_up_at?: string | null;
             /** Interview At */
             interview_at?: string | null;
+            /**
+             * Material Requirements
+             * @default
+             */
+            material_requirements: string;
             /**
              * Notes
              * @default
@@ -812,6 +956,29 @@ export interface components {
              * @enum {string}
              */
             kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
+        /** Slide */
+        Slide: {
+            /** Bullets */
+            bullets?: string[];
+            /** Id */
+            id?: string;
+            /**
+             * Layout
+             * @default bullets
+             * @enum {string}
+             */
+            layout: "cover" | "bullets" | "section";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
             /**
              * Title
              * @default

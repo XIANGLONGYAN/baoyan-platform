@@ -28,6 +28,13 @@ class ModelConfig:
         return cls(key.strip(), base.rstrip('/'), model)
 
 
+async def private_completion(config, instructions, payload, schema, **options):
+    """Model call for a student's own materials: contact and identity values are removed first.
+    Other modules (official notices, mentor pages, reading) keep public contact details they must read."""
+    from baoyan.modules.profile_intake.privacy import sanitize
+    return await json_completion(config, instructions, sanitize(payload), schema, **options)
+
+
 async def json_completion(config, instructions, payload, schema, *, max_tokens=6500, images=None):
     import json
     from openai import AsyncOpenAI, APIError, APIConnectionError, APITimeoutError

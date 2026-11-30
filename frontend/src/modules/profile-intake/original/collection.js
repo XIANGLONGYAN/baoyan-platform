@@ -51,7 +51,7 @@ async function submitCollection(){
   finally{collectionBusy=false;render();}
 }
 render=function(){collectionBaseRender();
-  const privacy=document.querySelector('.privacy p');if(privacy)privacy.textContent='草稿仅在你选择保存时保存在当前浏览器。提交后将保存问卷和你确认的个人资料；使用智能功能时，相关内容交由 DeepSeek 处理。你可以不上传材料，也可以保留未知信息。';
+  const privacy=document.querySelector('.privacy p');if(privacy)privacy.textContent='草稿仅在你选择保存时保存在当前浏览器。提交后将保存问卷和你确认的个人画像；使用智能功能时，相关内容交由 DeepSeek 处理。你可以不上传材料，也可以保留未知信息。';
 };
 Object.assign(labels,{entry_year:'申请入学年份',qualification:'推免资格状态',rank_basis:'排名口径'});
 fetch('/api/platform-status').then(r=>r.json()).then(data=>{collectionPlatform=data;render();}).catch(()=>{});

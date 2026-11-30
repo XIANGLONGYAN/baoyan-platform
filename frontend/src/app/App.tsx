@@ -20,6 +20,7 @@ function LegacySearchRoute() {
 }
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
+const FilesPage = lazy(() => import("../modules/profile/FilesPage"));
 const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
 const MessageDigestPage = lazy(() => import('../modules/information-library/MessageDigestPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
@@ -82,7 +83,6 @@ function Workbench() {
         跳到主要内容
       </a>
       <AppHeader
-        accountName={auth.user?.display_name || auth.user?.email || "我"}
         unread={followingNews.data?.unread || 0}
         connectionFailed={connection.isError}
         onRetry={() => void connection.refetch()}
@@ -96,6 +96,7 @@ function Workbench() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/files" element={<FilesPage />} />
               <Route path="/application-profile" element={<IntakePage />} />
               <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-library" element={<MentorLibraryPage />} />
@@ -113,6 +114,7 @@ function Workbench() {
               {/* Preserve the current resume editor destination for old links. */}
               <Route path="/resume-review" element={<Navigate replace to="/materials" />} />
               <Route path="/materials" element={<MaterialsPage />} />
+              <Route path="/materials/templates" element={<MaterialsPage />} />
               <Route path="/research/messages" element={<MessageDigestPage />} />
               <Route path="/research/unified" element={<LegacySearchRoute />} />
               <Route path="/research/library" element={<LibraryPage />} />
