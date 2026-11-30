@@ -76,6 +76,59 @@ def test_loop_executes_search_read_then_validates_citations_and_keeps_snapshot(t
     engine.execute_discovery(job['id'], store, engine=lambda *_: pytest.fail('terminal must not rerun'))
 
 
+def test_free_text_discovery_never_reads_or_sends_profile(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store = DiscoveryStore(tmp_path / 'free-text.sqlite3'); store.init()
+    request = DiscoveryRequest(request_id=uuid4(), question='机器学习研究方向')
+    job, _ = store.create('owner-one', request, None)
+    calls = []
+    async def model(settings, messages, tools=None):
+        calls.append(messages)
+        if len(calls) == 1: return response(tools=[call('search_web', {'query': '机器学习 导师'})])
+        if len(calls) == 2: return response(tools=[call('read_page', {'ref': 'r1'})])
+        if len(calls) == 3: return response('done')
+        return response(json.dumps(report(), ensure_ascii=False))
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=FakeWeb(), model=model))
+    saved = store.get(job['id'])
+    assert saved['status'] == 'succeeded'
+    assert saved['_profile'] is None and saved['request']['profile_revision'] is None
+    assert saved['result']['profile_facts'] == []
+    assert saved['result']['candidates'][0]['profile_fact_ids'] == []
+    assert saved['result']['candidates'][0]['fit_reason'] == report()['candidates'][0]['fit_reason']
+    assert json.loads(calls[0][1]['content'])['research_interests'] is None
+    assert json.loads(calls[-1][1]['content'])['profile_facts'] == []
+
+
+def test_free_text_gateway_requires_question_and_skips_profile_lookup(web, monkeypatch):
+    client, _, _, _, _, _ = web
+    from baoyan.modules.xiaohongshu import queue
+    monkeypatch.setattr(queue, 'build_queue', lambda _: (SimpleNamespace(discovery_enqueue=lambda _: None), None))
+    body = {'request_id': str(uuid4()), 'question': '查找机器学习导师', 'profile_revision': None}
+    result = client.post(BASE + '/jobs', json=body, headers=HEADERS)
+    assert result.status_code == 202, result.text
+    assert client.app.state.discoveries.get(result.json()['id'])['_profile'] is None
+    assert client.post(BASE + '/jobs', json={**body, 'question': ' '}, headers=HEADERS).status_code == 422
+    assert client.post(BASE + '/jobs', json={**body, 'profile_revision': 999}, headers=HEADERS).status_code == 404
+
+
+@pytest.mark.parametrize('repair', [True, False])
+def test_report_format_repair_is_bounded_and_preserves_citation_checks(tmp_path, monkeypatch, repair):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, job = setup_job(tmp_path)
+    job['_state'] = {'phase': 'match', 'messages': [{'role': 'system', 'content': 'synthetic'}], 'refs': {}}
+    job['result']['sources'] = [{'id': 'S1', **asyncio.run(FakeWeb().read('https://synthetic.edu.cn/teacher'))}]
+    store.save(job)
+    calls = []
+    async def model(settings, messages, tools=None):
+        calls.append(messages)
+        return response(json.dumps(report()) if len(calls) == 2 and repair else '{"wrong":true}')
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=FakeWeb(), model=model))
+    saved = store.get(job['id'])
+    assert len(calls) == 2 and saved['result']['usage']['model_requests'] == 2
+    assert saved['status'] == ('succeeded' if repair else 'failed')
+    assert saved['error'] == (None if repair else 'MODEL_INVALID_RESULT')
+
+
 def test_citation_filter_rejects_invented_identity_even_when_model_returns_candidate(tmp_path):
     _, job = setup_job(tmp_path)
     raw = report(); raw['candidates'][0]['identity_evidence'][0]['quote'] = '不存在的合成大学 张老师'
