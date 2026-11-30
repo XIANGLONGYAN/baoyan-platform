@@ -21,6 +21,8 @@ class OutreachStore:
             db.execute('PRAGMA journal_mode=WAL')
             db.execute('CREATE TABLE IF NOT EXISTS outreach_adoptions(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,job_id TEXT NOT NULL,prepared TEXT NOT NULL,project_id TEXT,revision INTEGER,PRIMARY KEY(owner,request_id))')
             db.execute('CREATE TABLE IF NOT EXISTS outreach_jobs(id TEXT PRIMARY KEY,owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,UNIQUE(owner,request_id))')
+            db.execute('CREATE TABLE IF NOT EXISTS outreach_reading(owner TEXT NOT NULL,job_id TEXT NOT NULL,paper_id TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(owner,job_id,paper_id))')
+            db.execute('CREATE TABLE IF NOT EXISTS outreach_reading_requests(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,result TEXT,PRIMARY KEY(owner,request_id))')
     @contextmanager
     def db(self):
         db=sqlite3.connect(self.path,timeout=10);db.row_factory=sqlite3.Row
@@ -99,4 +101,34 @@ class OutreachStore:
             if row[0] in ('queued','running'):raise Conflict('OUTREACH_BUSY')
             db.execute('DELETE FROM outreach_adoptions WHERE job_id=? AND owner=?',(str(identifier),owner))
             db.execute('DELETE FROM outreach_jobs WHERE id=? AND owner=?',(str(identifier),owner))
+            db.execute('DELETE FROM outreach_reading WHERE job_id=? AND owner=?',(str(identifier),owner))
         return True
+
+    def reading(self,owner,identifier,paper_id):
+        with self.db() as db:
+            row=db.execute('SELECT body FROM outreach_reading WHERE owner=? AND job_id=? AND paper_id=?',(owner,str(identifier),paper_id)).fetchone()
+        return json.loads(row[0]) if row else dict(paper_id=paper_id,revision=0,reflection='',model_summary='',file_id=None,text_truncated=False)
+
+    def save_reading(self,owner,identifier,paper_id,revision,changes):
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if not db.execute('SELECT id FROM outreach_jobs WHERE owner=? AND id=?',(owner,str(identifier))).fetchone():raise Conflict('OUTREACH_NOT_FOUND')
+            row=db.execute('SELECT body FROM outreach_reading WHERE owner=? AND job_id=? AND paper_id=?',(owner,str(identifier),paper_id)).fetchone()
+            note=json.loads(row[0]) if row else self.reading(owner,identifier,paper_id)
+            if note['revision']!=revision:raise Conflict('READING_REVISION_CONFLICT')
+            note.update(changes,revision=revision+1)
+            db.execute('INSERT OR REPLACE INTO outreach_reading VALUES(?,?,?,?)',(owner,str(identifier),paper_id,dump(note)))
+        return note
+
+    def reading_request(self,owner,request_id,fingerprint):
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute('SELECT fingerprint,result FROM outreach_reading_requests WHERE owner=? AND request_id=?',(owner,str(request_id))).fetchone()
+            if row:
+                if row[0]!=fingerprint:raise Conflict('OUTREACH_REQUEST_CONFLICT')
+                if not row[1]:raise Conflict('READING_SUMMARY_IN_PROGRESS')
+                return json.loads(row[1])
+            db.execute('INSERT INTO outreach_reading_requests VALUES(?,?,?,NULL)',(owner,str(request_id),fingerprint))
+
+    def finish_reading_request(self,owner,request_id,note):
+        with self.db() as db:db.execute('UPDATE outreach_reading_requests SET result=? WHERE owner=? AND request_id=?',(dump(note),owner,str(request_id)))
