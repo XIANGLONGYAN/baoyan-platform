@@ -21,7 +21,7 @@ const materialType = (record: MaterialSummary) => record.kind === 'presentation'
 // Kept independent so the material-preview work can replace this view without touching folders.
 function FinishedMaterials({ documents, pending, failed }: { documents: MaterialSummary[]; pending: boolean; failed: boolean }) {
   return <section aria-label="做好的材料">
-    {documents.length ? <ul className="files-material-grid">{documents.map(record => <li key={record.id}><Link to={`/materials?document=${record.id}`}><FileText size={24} aria-hidden="true" /><strong>{record.title}</strong><span>{materialType(record)}</span><time dateTime={record.updated_at}>{date(record.updated_at)}</time></Link></li>)}</ul> : !pending && !failed && <p className="muted">还没有做好的材料。</p>}
+    {documents.length ? <ul className="files-material-grid">{documents.map(record => <li key={record.id}><Link to={`/files/materials/${record.id}`}><FileText size={24} aria-hidden="true" /><strong>{record.title}</strong><span>{materialType(record)}</span><time dateTime={record.updated_at}>{date(record.updated_at)}</time></Link></li>)}</ul> : !pending && !failed && <p className="muted">还没有做好的材料。</p>}
   </section>;
 }
 

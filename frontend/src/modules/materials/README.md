@@ -8,8 +8,14 @@
 
 `useMaterialSave` 等待约 1.5 秒保存手动修改，串行排队并使用最新返回版本号；对话与撤销立即保存。站内离开等待队列完成；409 保留编辑、暂停保存并显示读取最新版本。页面关闭使用 keepalive 请求，账号隔离的 sessionStorage 草稿可在刷新时恢复；身份切换沿用 AuthProvider 清理。所有 await 后续请求固定 expectedUser。材料生成完成继续使用后端关联接口同步申请清单。
 
-文件包是 kind `submission_package` 的普通文档，详情通过 submission_plan_id 读取不可变计划；文件夹沿用文档列表和 document 深链接。手动可更名、重排、移除文件和选择格式；下载调用原生打包，不把清单文字冒充文件包。
+文件包是 kind `submission_package` 的普通文档，详情通过 submission_plan_id 读取不可变计划；文件夹沿用文档列表，材料卡片先进入只读预览，再通过 document 深链接修改。手动可更名、重排、移除文件和选择格式；下载调用原生打包，不把清单文字冒充文件包。
 
 验收脚本：`materials_hub_browser.py`、`materials_editor_browser.py`、`ppt_browser.py`、`forms_browser.py`，以及受影响的 `session_switch_browser.py`、`profile_wording_browser.py`。模型全部用桩；1440/390 截图分别写入 var 下既有 proof 目录，CI 保留 always 上传。
 
 2026-11-28 晚（N，本地待整合）：简历、PPT、六种文字类型显示「参考我的个人画像」；已有画像默认选中，无画像默认不选并显示「去完善」。画像缺失不禁用开始按钮。申请表和提交文件包沿用各自流程，不显示该勾选。勾选只影响首稿：不选的简历/PPT用原 `/resume`、`/ppt` 创建空骨架，忽略要求文本、不调用模型；文字首稿传 `use_profile: false`，模型只写结构与【待补充】，不取画像和文件事实。当前简历提取只在参考画像时提供；制作界面的 AI 修改、审阅继续读取已有画像。空白恢复使用独立请求编号，不复用失败生成回执。
+
+2026-11-29（S，本地待整合）：制作界面在桌面按应用剩余高度分配两栏；对话记录、手动字段和预览各自滚动，输入与操作按钮固定在栏底/栏顶。1440×900、1366×768 的页面无纵向滚动，390 下自然上下排列。手动编辑使用定位的滚动容器承接无障碍隐藏标签，避免长表单撑出整页。
+
+新增 `/files/materials/:materialId` 只读预览，文件夹材料卡片先进入这里，再点“去修改”回 `/materials?document=<id>`。`MaterialPreview` 共用简历/PPT 渲染、申请表近似预览和文件包清单；文字材料按当前 A4 尺寸本地分页，窗口变化会重新计页。`materialExport` 共用原生下载，制作页仍先 flush；只读页读取已保存版本，不调用保存逻辑。未新增业务 API。既有申请关联、自动保存/409、撤销和身份隔离保持。
+
+新增 `material_preview_browser.py`，覆盖 1440/390 五类材料、翻页、真实导出、跳转、刷新与另一账号拒绝访问，证据 `var/material-preview-proof/`。四份制作浏览器测试共用 `material_workspace_layout.py`，在 1440×900、1366×768 验证页面高度、两栏等高、聊天输入可见，在 390 验证无横向溢出。详见 `docs/reports/r3c-S.md`。

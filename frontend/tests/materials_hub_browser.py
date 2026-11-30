@@ -16,6 +16,7 @@ from uuid import uuid4
 import httpx
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
+from material_workspace_layout import check_workspace
 
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
@@ -69,6 +70,7 @@ async def completion(config, instruction, context, model, **kwargs):
 
 
 def settled(page,name,width):
+    check_workspace(page,PROOF,name)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,name)
     page.evaluate('window.scrollTo(0,0)')
     page.screenshot(path=PROOF/f'{width}-{name}.png',full_page=True)
@@ -263,6 +265,7 @@ def verify(browser,origin,client,width):
         expect(main.get_by_role('button',name='3. 开始制作')).to_be_enabled()
         main.get_by_role('button',name='3. 开始制作').click()
         expect(main.get_by_role('status').filter(has_text='正在生成首稿')).to_be_visible()
+        settled(page,'first-draft-pending',width)
         assert held and not pending_writes
         with page.expect_response(lambda response:response.url.endswith('/materials/smart') and response.request.method=='POST') as pending:
             for route in held: route.continue_()
@@ -332,6 +335,7 @@ def without_profile(browser,origin,client,width):
 def main():
     global ACCOUNT_DIR
     PROOF.mkdir(parents=True,exist_ok=True)
+    (PROOF/'workspace-layout.json').write_text('[]')
     with TemporaryDirectory() as folder,socket.socket() as listener:
         root=Path(folder);ACCOUNT_DIR=root/'accounts';listener.bind(('127.0.0.1',0));origin=f'http://127.0.0.1:{listener.getsockname()[1]}'
         app=create_web_app(Settings(root/'data','synthetic-key',collection_enabled=False),account_settings=AccountSettings(data_dir=ACCOUNT_DIR,public_origin=origin),frontend_dir=ROOT/'frontend/dist',enqueue=lambda _:None,notice_enqueue=lambda _:None)

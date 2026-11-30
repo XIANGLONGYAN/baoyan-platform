@@ -249,7 +249,7 @@ def journey(browser, origin, client, width):
         page.get_by_role('link', name='做好的材料', exact=True).click()
         for document in [*documents, form, submission]:
             link = page.get_by_role('link', name=document['title'], exact=False)
-            expect(link).to_have_attribute('href', '/materials?document=' + document['id'])
+            expect(link).to_have_attribute('href', '/files/materials/' + document['id'])
             expect(link.locator('time')).to_be_visible()
         region = page.get_by_role('region', name='做好的材料', exact=True)
         for label in ['PPT', '介绍与答辩提纲', '提交文件包', '申请表', '个人陈述', '简历']:
@@ -258,7 +258,7 @@ def journey(browser, origin, client, width):
         assert call(client, 'GET', '/materials/packages')[0]['id'] == package['id']
         no_overflow(page); page.screenshot(path=PROOF / f'materials-{width}.png', full_page=True)
         page.get_by_role('link', name='【示例】个人陈述', exact=False).click()
-        expect(page).to_have_url(origin + '/materials?document=' + next(d['id'] for d in documents if d['kind'] == 'statement'))
+        expect(page).to_have_url(origin + '/files/materials/' + next(d['id'] for d in documents if d['kind'] == 'statement'))
         page.goto(origin + '/files')
         page.get_by_role('link', name='制作新材料', exact=True).click()
         expect(page).to_have_url(origin + '/materials')

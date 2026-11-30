@@ -23,3 +23,10 @@ test('legacy mentor login returns preserve destination and query', () => {
   assert.equal(safeReturnPath('/mentor-discovery?name=A'), '/mentor-library?name=A');
   assert.equal(safeReturnPath('/mentor-matching/evil'), '/');
 });
+
+// File previews are UUID-scoped SPA pages; other file subpaths stay rejected.
+test('material preview login returns only to implemented UUID paths', () => {
+  const path = '/files/materials/6f1c2b8e-0000-4000-8000-0000000a0001';
+  assert.equal(safeReturnPath(path), path);
+  for (const invalid of [path + '/evil', path + '?next=//evil.test', '/files/materials/unknown']) assert.equal(safeReturnPath(invalid), '/');
+});
