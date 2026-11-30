@@ -30,8 +30,19 @@ class PersonalInfo(Input):
     phone: str = Field(default='', max_length=500)
     homepage: str = Field(default='', max_length=2000)
     research: str = Field(default='', max_length=10000)
+    match_explanation: str = Field(default='', max_length=10000)
     contact_status: str = Field(default='', max_length=500)
     custom_fields: dict[str, str] = Field(default_factory=dict, max_length=30)
+
+    @field_validator('homepage')
+    @classmethod
+    def homepage_link(cls, value):
+        from urllib.parse import urlsplit
+        if value:
+            parsed = urlsplit(value)
+            if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError('请填写有效的http或https主页链接')
+        return value
 
     @field_validator('custom_fields')
     @classmethod
