@@ -11,7 +11,7 @@ import math
 import re
 import unicodedata
 
-from baoyan.model_api import ModelConfig, ModelError, json_completion
+from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 
 from ...profile_intake.context import SEMANTICS, profile_facts
 from ...profile_intake.store import canonical
@@ -137,7 +137,7 @@ def outcome_rows(student):
         if not isinstance(item, dict) or not known(item.get('name')):
             continue
         name, kind = known(item.get('name')), known(item.get('type'))
-        if kind == '竞赛获奖':
+        if kind in ('竞赛获奖', '奖学金与荣誉'):
             awards.append(entry(name, known(item.get('level')) + known(item.get('award'))))
         elif kind == '论文':
             authorship = {'独立或第一作者': '第一作者'}.get(item.get('authorship'), known(item.get('authorship')))
@@ -238,7 +238,9 @@ async def model_bullets(config, items, evidence):
 
 
 async def model_extract(config, source):
-    return await json_completion(config, EXTRACT_GUIDE, {'resume_text': source}, Extracted, max_tokens=6500)
+    from ...profile_intake.privacy import redact_text
+    from ..ppt.service import sanitize
+    return await json_completion(config, EXTRACT_GUIDE, {'resume_text': sanitize(redact_text(source))}, Extracted, max_tokens=6500)
 
 
 def checked(bullets, facts, evidence):
@@ -252,7 +254,8 @@ def checked(bullets, facts, evidence):
 
 async def from_profile(profile, template):
     """(ResumeContent, missing_information, model, usage). Calls the model at most once."""
-    student = profile.student_profile.model_dump(mode='json')
+    from ...profile_intake.privacy import sanitize, private_values
+    student = sanitize(profile.student_profile.model_dump(mode='json'), private_values(profile))
     rows = experiences(student)
     missing, model, usage = [], None, {}
     bullets = [fallback_bullets(facts) for _, _, facts in rows]
@@ -261,7 +264,7 @@ async def from_profile(profile, template):
             config = ModelConfig.from_env()
         except ModelError:
             config = None
-            missing.append('智能整理未启用，经历要点直接取自个人资料原文')
+            missing.append('智能整理未启用，经历要点直接取自个人画像原文')
         if config:
             evidence = profile_facts(profile)
             # The model sees only what bullets may draw on; contact details and preferences elsewhere stay local.
@@ -274,6 +277,9 @@ async def from_profile(profile, template):
                     bullets[item.index] = kept
     sections = [dict(id=new_id(), kind='education', title=SECTION_TITLES['education'],
                      entries=[e for e in [education(student)] if e])]
+    if profile.basic:
+        for row in sections[0]['entries']:
+            row['start'], row['end'] = profile.basic.undergraduate_start, profile.basic.undergraduate_end
     for kind in ('research', 'projects'):
         entries = [entry(**fields, bullets=bullets[i]) for i, (k, fields, _) in enumerate(rows) if k == kind]
         if entries:
@@ -286,14 +292,34 @@ async def from_profile(profile, template):
                          entries=[e for e in [skills(student)] if e]))
     if topics := interests(student):
         sections.append(dict(id=new_id(), kind='custom', title='研究兴趣', entries=[topics]))
+    # StudentProfile is B's canonical projection of the current resume records. Include the
+    # secondary education and explicit award dates that the older questionnaire cannot express.
+    records = profile.resume_records or []
+    education_records = [r for r in records if r.category == 'education']
+    primary = next((r for r in education_records if r.source_section == 'background'), next(iter(education_records),None))
+    if primary and sections[0]['entries']:
+        sections[0]['entries'][0]['start'] = (profile.basic.undergraduate_start if profile.basic else '') or primary.start_month
+        sections[0]['entries'][0]['end'] = (profile.basic.undergraduate_end if profile.basic else '') or primary.end_month
+    for record in education_records:
+        if primary and record.id == primary.id:
+            continue
+        row = education({'background':{**record.details,'school':record.organization,
+            'major':record.details.get('major') or next(iter(record.description),'')}}) or entry(record.name,record.organization)
+        row['start'],row['end'] = record.start_month,record.end_month
+        sections[0]['entries'].append(row)
+    for section in sections:
+        for row in section['entries']:
+            match = next((r for r in records if r.category in ('competition','honor','publication') and (r.name == row['title'] or row['title'].startswith('《' + r.name + '》') or row['title'].startswith(r.name + '（'))),None)
+            if match:
+                row['start'],row['end'] = match.start_month,match.end_month
     try:
         content = ResumeContent.model_validate(dict(basics=basics(profile, student, template), sections=sections))
     except ValueError:
         raise ModelError('RESUME_CONTENT_TOO_LARGE', 422) from None
     if not content.basics.name:
-        missing.append('姓名与联系方式未在个人资料中填写')
+        missing.append('姓名与联系方式未在个人画像中填写')
     if any(s.kind == 'education' for s in content.sections) and not any(e.start for s in content.sections for e in s.entries if s.kind == 'education'):
-        missing.append('本科起止时间未在个人资料中填写')
+        missing.append('本科起止时间未在个人画像中填写')
     return content, list(dict.fromkeys(missing))[:25], model, usage
 
 
@@ -301,15 +327,35 @@ async def extract(source):
     """(ResumeContent, missing_information, model, usage) from a file's extracted text."""
     config = ModelConfig.from_env()
     result, usage, model = await model_extract(config, source)
+    # Contact values are recovered locally; the model receives only redacted source text.
+    from ..ppt.service import PRIVATE, PHONE_RUN
+    result.basics.phone = result.basics.email = ''
+    for match in [*PRIVATE.finditer(source), *(m for m in PHONE_RUN.finditer(source) if m[0].startswith('+'))]:
+        value = match[0]
+        if '@' in value:
+            result.basics.email = value[:120]
+        elif len(re.sub(r'\D','',value)) <= 14:
+            result.basics.phone = value[:40]
     content = ResumeContent.model_validate(dict(
         basics=result.basics.model_dump(),
         sections=[dict(id=new_id(), kind=s.kind, title=s.title or SECTION_TITLES[s.kind],
                        entries=[dict(id=new_id(), **e.model_dump()) for e in s.entries]) for s in result.sections]))
+    # A plain name must also occur in the local source; contact values are never model guesses.
+    if content.basics.name and content.basics.name not in clean_line(source):
+        raise ModelError('MODEL_INVALID_RESULT')
     # Copying is the whole job: any number the file does not contain was made up.
     if not numbers_in(strings(content)) <= numbers(source):
         raise ModelError('MODEL_INVALID_RESULT')
     return content, [clean_line(m)[:300] for m in result.missing_information if clean_line(m)], model, usage
 
 
+def request_data(operation, payload):
+    data = payload.model_dump(mode='json')
+    # Preserve both persisted hashes for requests made before this optional field existed.
+    if operation == 'smart-create' and data.get('use_profile') is True:
+        data.pop('use_profile')
+    return data
+
+
 def fingerprint(operation, payload, *extra):
-    return hashlib.sha256(canonical([operation, payload.model_dump(mode='json'), *extra]).encode()).hexdigest()
+    return hashlib.sha256(canonical([operation, request_data(operation, payload), *extra]).encode()).hexdigest()

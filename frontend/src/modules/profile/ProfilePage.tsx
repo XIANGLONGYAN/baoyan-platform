@@ -1,235 +1,219 @@
-import { Fragment, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
-import { Link, useBlocker } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Link, useBlocker, useSearchParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ClipboardList, FileText, Pencil, Upload } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
-import { getProfile, type Profile as AccountProfile } from '../accounts/api';
 import { confirmProfile, profileStatusQuery, type StudentProfile } from '../profile-intake/api';
-import { Dialog } from '../../shared/Dialog';
-import { ApiError, request } from '../../shared/http';
-import { num, sec, sectionEmpty, str, type Profile, type ProfileStatus, type SectionKey } from './model';
-import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError, type FillSection } from './resume';
-import { ResumeFill } from './ResumeFill';
-import { BasicEditor, BasicView, ExperienceEditor, ExperienceView, GoalsEditor, GoalsView, InterestsEditor, InterestsView, ScoresEditor, ScoresView, contactOf, type Contact, type Editing } from './sections';
+import { Dialog } from './ProfileDialog';
+import { ApiError } from '../../shared/http';
+import { figures, list, obj, rows, sec, str, type Profile, type ProfileRecord, type ProfileStatus } from './model';
+import { GoalsEditor, GoalsView, InterestsEditor, InterestsView, type Editing } from './sections';
+import { BasicDetailsEditor, RecordEditor } from './PortfolioEditors';
+import { EvidenceLibrary, FileThumbnail, downloadEvidence, portfolioError } from './EvidenceLibrary';
+import { categories, deleteRecord, emptyBasic, filesKey, getFiles, newRecord, period, recordPoints, saveBasic, saveRecord, type FileRecord, type ResumeRecord } from './portfolio';
+import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError } from './resume';
 import './profile.css';
 
-const tiles: { key: SectionKey; title: string; className: string; resume?: FillSection }[] = [
-  { key: 'basic', title: '基本情况', className: 't-basic', resume: 'basic' },
-  { key: 'scores', title: '成绩与语言', className: 't-scores', resume: 'scores' },
-  { key: 'experience', title: '经历与成果', className: 't-exp', resume: 'experience' },
-  { key: 'interests', title: '研究兴趣', className: 't-interests' },
-  { key: 'goals', title: '目标与偏好', className: 't-goals' },
-];
-const dayParts = new Intl.DateTimeFormat('en-US', { month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
-const day = (value: string) => { const parts = Object.fromEntries(dayParts.formatToParts(new Date(value)).map(p => [p.type, p.value])); return `${parts.month}月${parts.day}日`; };
-
-function saveError(error: unknown) {
-  if (error instanceof ApiError) {
-    if (error.status === 422) return '请检查填写格式：排名与总人数、成绩与计分制要成对填写。';
-    if (error.status === 413) return '内容过长，请删减后重试。';
-    if (error.status === 401) return '登录已过期，请重新登录。';
-  }
-  return '保存没有成功，请稍后重试。';
+function Count({ value }: { value: string }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const target = Number(value);
+    if (!value || !Number.isFinite(target) || matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(value); return; }
+    let frame = 0;
+    const start = performance.now(), precision = value.split('.')[1]?.length ?? 0;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / 850);
+      setShown(progress === 1 ? value : (target * (1 - (1 - progress) ** 3)).toFixed(precision));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <span aria-hidden="true">{shown || '—'}</span>;
 }
 
-function Tile({ tile, empty, editing, saved, locked, onEdit, children }: {
-  tile: (typeof tiles)[number]; empty: boolean; editing: boolean; saved: boolean; locked: boolean; onEdit: () => void; children: ReactNode;
+function RecordCard({ record, featured, files, owner, onOpen, onEdit }: {
+  record: ResumeRecord; featured?: boolean; files: FileRecord[]; owner: string; onOpen: () => void; onEdit: () => void;
 }) {
-  const id = `pb-${tile.key}`;
-  return <section className={`tile ${tile.className}${editing ? ' is-editing' : empty ? ' is-empty' : ''}`} aria-labelledby={id}>
-    <div className="tile-head">
-      <h2 id={id}>{tile.title}</h2>
-      {saved && <span className="pb-saved" role="status">已保存。</span>}
-      {!editing && <button className="tile-edit" type="button" aria-label={`编辑${tile.title}`} disabled={locked} onClick={onEdit}><Pencil size={14} aria-hidden="true" />{empty ? '填写' : '编辑'}</button>}
+  const [flipped, setFlipped] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = ref.current!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        element.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 450, delay: Number(getComputedStyle(element).getPropertyValue('--order') || 0) * 55, easing: 'ease-out', fill: 'backwards' });
+        observer.disconnect();
+      }
+    }, { threshold: .08 });
+    observer.observe(element); return () => observer.disconnect();
+  }, []);
+  const award = ['competition', 'honor'].includes(record.category);
+  const proof = files.find(file => record.file_ids?.includes(file.id) && file.media_type.startsWith('image/'));
+  return <article ref={ref} className={`pb-record${featured ? ' is-featured' : ''}${flipped ? ' is-flipped' : ''}`} aria-label={record.name}>
+    <div className="pb-card-turn">
+      <div className="pb-card-front" inert={flipped}>
+        <div className="pb-record-top"><span>{categories[record.category]}</span><button className="tile-edit" onClick={onEdit}>编辑</button></div>
+        {record.level && <strong className="pb-record-level">{record.level}</strong>}
+        <button className="pb-record-open" onClick={() => { if (ref.current) ref.current.style.viewTransitionName = `record-${record.id}`; onOpen(); }}><h3>{record.name}</h3><ArrowUpRight size={18} aria-hidden="true" /></button>
+        <p className="pb-record-meta">{[record.organization, record.role, period(record)].filter(Boolean).join(' · ')}</p>
+        <p className="pb-record-description">{recordPoints(record).slice(0, 3).join('；')}</p>
+        {award && <button className="text-button pb-flip" onClick={() => setFlipped(true)}>翻面看奖状</button>}
+      </div>
+      <div className="pb-card-back" inert={!flipped}>
+        {proof ? <FileThumbnail file={proof} owner={owner} /> : <p className="muted">未关联奖状</p>}
+        <button className="text-button" onClick={() => setFlipped(false)}>返回正面</button>
+      </div>
     </div>
-    {children}
-  </section>;
+  </article>;
 }
 
+type Editor = { kind: 'basic' | 'interests' | 'study' | 'preferences'; revision: number } | { kind: 'record'; record: ResumeRecord; revision: number; existing: boolean };
 export default function ProfilePage() {
-  const auth = useAuth();
-  const cache = useQueryClient();
-  const owner = auth.user?.id;
+  const [searchParams] = useSearchParams();
+  const auth = useAuth(), cache = useQueryClient(), owner = auth.user!.id;
   const status = useQuery(profileStatusQuery);
-  const account = useQuery({ queryKey: ['account', 'profile'], queryFn: ({ signal }) => getProfile(signal), retry: false, refetchOnWindowFocus: false });
-  const resume = useQuery({ queryKey: resumeKey(owner), queryFn: ({ signal }) => getCurrentResume(signal), refetchOnWindowFocus: false });
-  const [editing, setEditing] = useState<SectionKey | null>(null);
-  const [saved, setSaved] = useState<SectionKey | null>(null);
-  const [fill, setFill] = useState<FillSection | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [dirty, setDirty] = useState(false);
-  // Bumped after a conflict so the open form re-reads the latest stored values.
-  const [generation, setGeneration] = useState(0);
-  const [uploading, setUploading] = useState(false);
-  const [uploadProblem, setUploadProblem] = useState('');
-  const busy = useRef(false);
-  // An operation that awaits must not continue for another account, nor after this page left.
-  const alive = useRef(true);
-  const signedIn = useRef(owner);
-  signedIn.current = owner;
-  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  const known = useRef(new Map<string, string>());
-  const attempt = useRef({ signature: '', id: '' });
-  // Each opened form or fill dialog is one edit session; a save only closes the session it was made from.
-  const session = useRef(0);
-  // Revision the open form or fill dialog was based on; a save made elsewhere since then is a conflict.
-  const opened = useRef(0);
-  const fileInput = useRef<HTMLInputElement>(null);
-  const uploadFor = useRef<FillSection | null>(null);
+  const files = useQuery({ queryKey: filesKey(owner), queryFn: ({ signal }) => getFiles(signal, owner) });
+  const [editor, setEditor] = useState<Editor | null>(null), [detail, setDetail] = useState<ResumeRecord | null>(null);
+  const [dirty, setDirty] = useState(false), [saving, setSaving] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
+  const currentResume = useQuery({ queryKey: resumeKey(owner), queryFn: ({ signal }) => getCurrentResume(signal, owner) });
+  const resumeInput = useRef<HTMLInputElement>(null), knownResumes = useRef(new Map<string, string>());
+  const [uploadingResume, setUploadingResume] = useState(false), [resumeError, setResumeError] = useState('');
+  const resumeBusy = useRef(false);
+  async function uploadCurrentResume(file: File) {
+    if (resumeBusy.current) return;
+    resumeBusy.current = true; setUploadingResume(true); setResumeError('');
+    try {
+      const saved = await keepCurrentResume(file, owner, knownResumes.current, () => alive.current);
+      if (!alive.current || !saved) return;
+      cache.setQueryData(resumeKey(owner), saved);
+      await cache.invalidateQueries({ queryKey: filesKey(owner) });
+      if (alive.current) setNotice('已上传。');
+    } catch (problem) { if (alive.current) setResumeError(uploadError(problem)); }
+    finally { resumeBusy.current = false; if (alive.current) setUploadingResume(false); }
+  }
+  const [consent, setConsent] = useState(false), [conflict, setConflict] = useState(false);
+  const attempt = useRef({ key: '', id: '' }), busy = useRef(false), alive = useRef(true);
   const blocker = useBlocker(dirty);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
+    addEventListener('beforeunload', warn); return () => removeEventListener('beforeunload', warn);
   }, [dirty]);
-
-  const latest = status.data?.latest ?? null;
+  const latest = status.data?.latest;
   const profile = (latest?.student_profile ?? {}) as unknown as Profile;
-  const name = account.data?.display_name || auth.user?.display_name || auth.user?.email || '我';
-  const needsConsent = !latest;
-
-  const revisionNow = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
-  /** Applies one section's change to the latest stored profile and saves it as a new confirmed revision. */
-  async function persist(apply: (profile: Profile) => void, displayName: string | undefined, consented: boolean, contact?: Contact) {
-    const user = owner;
-    if (busy.current || !user) return false;
-    const current = cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest ?? null;
-    const base = (current?.student_profile ?? {}) as unknown as Profile;
-    const next = structuredClone(base);
-    apply(next);
-    const contactChanged = !!contact && JSON.stringify(contact) !== JSON.stringify(contactOf(current));
-    const changed = contactChanged || JSON.stringify(next) !== JSON.stringify(base);
-    if (changed && !current && !consented) { setError('请先勾选同意保存。'); return false; }
+  const records = latest?.resume_records ?? [], basic = latest?.basic ?? emptyBasic, allFiles = files.data ?? [];
+  const name = basic.name || auth.user?.email?.split('@')[0] || '我';
+  const revision = () => cache.getQueryData<ProfileStatus>(profileStatusQuery.queryKey)?.latest?.profile_revision ?? 0;
+  function accept(record: ProfileRecord) {
+    cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], questionnaire_started: true, ...old, latest: record }));
+    void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
+  }
+  function closeEditor() {
+    if (busy.current || (dirty && !window.confirm('当前修改尚未保存，确定放弃吗？'))) return;
+    setEditor(null); setDirty(false); setError(''); setConflict(false);
+  }
+  function open(next: Omit<Extract<Editor, { kind: 'record' }>, 'revision'> | { kind: 'basic' | 'interests' | 'study' | 'preferences' }) {
+    setEditor({ ...next, revision: revision() } as Editor); setDirty(false); setError(''); setNotice(''); setConflict(false);
+  }
+  async function persist(key: unknown, work: (id: string) => Promise<ProfileRecord>) {
+    if (busy.current) return;
+    if (!latest && !consent) { setError('请先勾选同意保存。'); return; }
+    const signature = JSON.stringify([editor?.revision, key]);
+    if (attempt.current.key !== signature) attempt.current = { key: signature, id: crypto.randomUUID() };
     busy.current = true; setSaving(true); setError('');
     try {
-      if (changed) {
-        const expected = opened.current;
-        if ((current?.profile_revision ?? 0) !== expected) throw new ApiError('PROFILE_REVISION_CONFLICT', 409);
-        // A retry of the same content reuses its request id, so a lost response cannot save twice.
-        const signature = JSON.stringify([next, expected, contactChanged ? contact : null]);
-        if (attempt.current.signature !== signature) attempt.current = { signature, id: crypto.randomUUID() };
-        const record = await confirmProfile({ student_profile: next as unknown as StudentProfile, expected_revision: expected, request_id: attempt.current.id,
-          confirmed: true, data_processing_consent: true, allow_incomplete: true, ...(contactChanged ? { contact } : {}) }, user);
-        cache.setQueryData<ProfileStatus>(profileStatusQuery.queryKey, old => ({ draft: null, revisions: [], ...old, latest: record, questionnaire_started: true }));
-        void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
-        opened.current = record.profile_revision;
-      }
-      if (displayName !== undefined && displayName !== name) {
-        const updated = await request<AccountProfile>('/account/profile', { method: 'PATCH', body: JSON.stringify({ display_name: displayName }), expectedUser: user });
-        cache.setQueryData(['account', 'profile'], updated);
-        void auth.refresh();
-      }
-      return true;
+      const saved = await work(attempt.current.id);
+      if (!alive.current) return;
+      accept(saved); setEditor(null); setDirty(false); setNotice('已保存到个人画像。'); attempt.current = { key: '', id: '' };
     } catch (problem) {
-      if (problem instanceof ApiError && problem.status === 409) {
-        // The open form holds the whole section, so it must not re-save values read before the other save.
-        await cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
-        opened.current = revisionNow(); setGeneration(value => value + 1); setDirty(false);
-        setError('这份资料刚在别处更新过，已换成最新内容，请重新修改后保存。');
-      } else setError(saveError(problem));
-      return false;
-    } finally { busy.current = false; setSaving(false); }
+      if (!alive.current) return;
+      if (problem instanceof ApiError && problem.status === 409 && problem.code !== 'SESSION_CHANGED') setConflict(true);
+      setError(portfolioError(problem));
+    } finally { busy.current = false; if (alive.current) setSaving(false); }
   }
-
-  function open(key: SectionKey) {
-    // While a save is in flight no other section opens, so its result cannot close a newer draft.
-    if (editing === key || busy.current) return;
-    if (dirty && !window.confirm('当前修改尚未保存，确定放弃吗？')) return;
-    session.current++; opened.current = revisionNow(); setEditing(key); setSaved(null); setError(''); setDirty(false);
+  function saveGoals(apply: (profile: Profile) => void) {
+    if (!editor) return;
+    const next = structuredClone(profile); apply(next);
+    void persist(next, id => confirmProfile({ student_profile: next as unknown as StudentProfile, expected_revision: editor.revision,
+      request_id: id, confirmed: true, data_processing_consent: true, allow_incomplete: true }, owner));
   }
-  function startFill(section: FillSection) {
-    if (busy.current) return;
-    session.current++; opened.current = revisionNow(); setError(''); setFill(section);
+  const ctx: Editing = { save: saveGoals, fail: setError, cancel: closeEditor, touch: () => setDirty(true), saving, error,
+    needsConsent: !latest, consent, setConsent };
+  function transitionDetail(next: ResumeRecord | null) {
+    // Native View Transitions animate the selected card into its expanded view; React flushes inside the snapshot.
+    const change = () => flushSync(() => setDetail(next));
+    const doc = document as Document & { startViewTransition?: (work: () => void) => unknown };
+    if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(change);
+    else change();
   }
-  const ctx: Editing = {
-    save: (apply, displayName, contact) => {
-      const section = editing, mine = session.current;
-      void persist(apply, displayName, consent, contact).then(ok => { if (ok && session.current === mine) { setDirty(false); setEditing(null); setSaved(section); } });
-    },
-    fail: setError,
-    cancel: () => { session.current++; setEditing(null); setError(''); setDirty(false); },
-    touch: () => setDirty(true),
-    saving, error, needsConsent, consent,
-    setConsent: value => { setConsent(value); setError(''); },
-  };
-
-  function chooseFile(section: FillSection | null) { uploadFor.current = section; fileInput.current?.click(); }
-  async function upload(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0], target = uploadFor.current;
-    event.target.value = ''; uploadFor.current = null;
-    if (!file) return;
-    setUploading(true); setUploadProblem('');
-    try {
-      const user = owner;
-      if (!user) return;
-      // Re-selecting the current resume does not store a second copy.
-      const record = await keepCurrentResume(file, user, known.current, () => alive.current && signedIn.current === user);
-      if (!record || !alive.current) return;
-      cache.setQueryData(resumeKey(user), record);
-      void cache.invalidateQueries({ queryKey: ['materials', user] });
-      if (target) startFill(target);
-    } catch (problem) { if (alive.current) setUploadProblem(uploadError(problem)); }
-    finally { if (alive.current) setUploading(false); }
-  }
-
-  if (status.isPending) return <div className="pb"><div className="page-loading" role="status">正在读取个人资料…</div></div>;
-  if (status.isError) return <div className="pb"><p className="pb-error" role="alert">个人资料暂时读不出来。<button className="text-button" type="button" onClick={() => void status.refetch()}>重新读取</button></p></div>;
-
-  const b = sec(profile, 'background');
-  const identity = [str(b.school), str(b.major), num(b.entry_year) !== null ? `申请 ${b.entry_year} 年入学` : ''].filter(Boolean);
-  const fallback = { school: account.data?.university.trim() ?? '', major: account.data?.major.trim() ?? '' };
-  const views: Record<SectionKey, () => ReactNode> = {
-    basic: () => <BasicView profile={profile} name={name} contact={contactOf(latest)} />, scores: () => <ScoresView profile={profile} />, experience: () => <ExperienceView profile={profile} />,
-    interests: () => <InterestsView profile={profile} />, goals: () => <GoalsView profile={profile} />,
-  };
-  const forms: Record<SectionKey, () => ReactNode> = {
-    basic: () => <BasicEditor profile={profile} name={name} contact={contactOf(latest)} fallback={fallback} ctx={ctx} />, scores: () => <ScoresEditor profile={profile} ctx={ctx} />,
-    experience: () => <ExperienceEditor profile={profile} ctx={ctx} />, interests: () => <InterestsEditor profile={profile} ctx={ctx} />, goals: () => <GoalsEditor profile={profile} ctx={ctx} />,
-  };
-
+  const background = sec(profile, 'background'), interests = sec(profile, 'interests');
+  const identity = [str(background.school), str(background.major), [basic.undergraduate_start, basic.undergraduate_end].filter(Boolean).join(' — ')].filter(Boolean);
+  const directions = [...list(interests.accepted_topics), str(interests.custom_topic)].filter(Boolean).join(' · ');
+  const numbers = figures(profile).figures;
+  const grade = numbers.find(item => item.label === '成绩'), rank = numbers.find(item => item.label.includes('排名')), language = numbers.find(item => item !== grade && item !== rank);
+  const stats: { label: string; value: string; unit?: string }[] = [
+    ...(grade?.value ? [{ label: grade.unit === '/100' ? '均分' : 'GPA', value: grade.value, unit: grade.unit }] : []),
+    ...(rank?.value ? [{ label: '排名', value: rank.value, unit: rank.unit }] : []),
+    ...(language?.value ? [{ label: '语言成绩', value: language.value, unit: language.label }] : []),
+  ];
+  const emptyCategories = Object.entries(categories).filter(([key]) => !records.some(record => record.category === key));
+  const featured = records.filter(record => record.featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, 4);
+  const target = [list(sec(profile, 'path').accepted_paths).join('、'), str(sec(profile, 'path').after_master), list(interests.accepted_topics).join('、'),
+    (list(sec(profile, 'location').preferred_regions).length ? list(sec(profile, 'location').preferred_regions) : list(sec(profile, 'location').preferred)).join('、')].filter(Boolean).join(' · ');
+  if (status.isPending) return <p role="status">正在读取个人画像…</p>;
+  if (status.isError) return <p className="pb-error" role="alert">个人画像暂时读不出来。<button className="text-button" onClick={() => void status.refetch()}>重新读取</button></p>;
+  const renderCard = (record: ResumeRecord, isFeatured = false) => <RecordCard key={record.id} record={record} featured={isFeatured} files={allFiles} owner={owner}
+    onOpen={() => transitionDetail(record)} onEdit={() => open({ kind: 'record', record, existing: true })} />;
   return <div className="pb">
-    <header className="pb-head">
-      <div className="pb-id">
-        <span className="pb-avatar" aria-hidden="true">{Array.from(name.trim())[0]?.toUpperCase() || '我'}</span>
-        <h1>{name}<span className="sub">{identity.length ? identity.map((part, i) => <Fragment key={part}>{i > 0 && ' '}<span className="nw">{part}{i < identity.length - 1 ? ' ·' : ''}</span></Fragment>) : '补全背景、经历与目标。'}</span></h1>
-      </div>
-      {!resume.isError && <div className="pb-resume">
-        <span className="pb-resume-icon"><FileText size={20} aria-hidden="true" /></span>
-        <span className="pb-resume-text">{resume.data
-          ? <><strong>{resume.data.filename}</strong><span>{day(resume.data.created_at)}上传</span></>
-          : <><strong>简历</strong><span>{resume.isPending ? '正在读取…' : '未上传'}</span></>}</span>
-        <button className="text-button" type="button" disabled={uploading || resume.isPending} onClick={() => chooseFile(null)}>{uploading ? '正在上传…' : resume.data ? '替换' : '上传'}</button>
-      </div>}
-      <input ref={fileInput} type="file" accept={resumeAccept} className="sr-only" tabIndex={-1} aria-label="上传简历" onChange={event => void upload(event)} />
+    {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人画像。 <Link to="/materials">去材料制作</Link></p>}
+    {files.isError && <p role="alert" className="pb-error">文件暂时读不出来。<button className="text-button" onClick={() => void files.refetch()}>重新读取</button></p>}
+    <EvidenceLibrary mode="suggestions" owner={owner} files={allFiles} revision={revision} onConfirmed={accept} />
+    <header className="page-head pb-head">
+      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h1>{name}</h1><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人画像'}</p>{directions && <p className="pb-direction">{directions}</p>}
+        <div className="pb-current-resume" aria-label="当前简历">
+          {currentResume.isPending ? <span role="status">正在读取简历…</span> : currentResume.isError ? <span role="alert">简历暂时读不出来。<button className="text-button" onClick={() => void currentResume.refetch()}>重新读取</button></span> : currentResume.data ? <><span>{currentResume.data.filename}</span><time dateTime={currentResume.data.created_at}>{new Date(currentResume.data.created_at).toLocaleDateString('zh-CN')}</time></> : <span>未上传简历</span>}
+          <button className="text-button" disabled={uploadingResume} onClick={() => resumeInput.current?.click()}>{uploadingResume ? '上传中…' : currentResume.data ? '替换' : '上传'}</button>
+          <input ref={resumeInput} disabled={uploadingResume} className="sr-only" type="file" accept={resumeAccept} aria-label="上传或替换当前简历" onChange={event => { const file = event.target.files?.[0]; if (file) void uploadCurrentResume(file); event.target.value = ''; }} />
+        </div>
+      </div></div>
+      <section aria-label="基本情况" className="pb-basic-entry"><button className="tile-edit" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>
     </header>
-    {uploadProblem && <p className="pb-error pb-head-error" role="alert">{uploadProblem}</p>}
-    <div className={`pb-grid${editing ? ' is-editing' : ''}`}>
-      {tiles.map(tile => {
-        const empty = sectionEmpty(profile, tile.key), isEditing = editing === tile.key;
-        return <Tile key={tile.key} tile={tile} empty={empty} editing={isEditing} saved={saved === tile.key} locked={saving} onEdit={() => open(tile.key)}>
-          {isEditing ? <Fragment key={generation}>{forms[tile.key]()}</Fragment> : empty ? <div className="pb-empty">
-            <p>未填写。</p>
-            <div className="pb-empty-actions">
-              <Link className="button button--secondary" to="/application-profile"><ClipboardList size={16} aria-hidden="true" />用入门问卷填写</Link>
-              {tile.resume && (resume.data
-                ? <button className="button button--secondary" type="button" disabled={saving} onClick={() => startFill(tile.resume!)}><FileText size={16} aria-hidden="true" />从简历补全</button>
-                : <button className="button button--secondary" type="button" disabled={saving || uploading || resume.isPending} onClick={() => chooseFile(tile.resume!)}><Upload size={16} aria-hidden="true" />上传简历</button>)}
-            </div>
-          </div> : views[tile.key]()}
-        </Tile>;
-      })}
-    </div>
-    <ResumeFill key={fill ?? 'closed'} section={fill} file={resume.data ?? null} owner={owner ?? ''} profile={profile} needsConsent={needsConsent}
-      saving={saving} error={fill ? error : ''} onClose={() => { setFill(null); setError(''); }}
-      onSave={apply => { const section = fill, mine = session.current; void persist(apply, undefined, true).then(ok => { if (ok && session.current === mine) { setFill(null); setSaved(section); } }); }} />
-    <Dialog open={blocker.state === 'blocked'} onClose={() => { if (blocker.state === 'blocked') blocker.reset(); }} title="修改尚未保存">
-      <div className="form-actions pb-dialog-actions">
-        <button className="button button--secondary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.reset(); }}>继续编辑</button>
-        <button className="button button--primary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.proceed(); }}>放弃修改并离开</button>
+    {stats.length > 0 && <dl className="pb-key-numbers">{stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd aria-label={`${stat.label}：${stat.value || '未填写'}${stat.unit || ''}`}><Count value={stat.value} />{stat.unit && <span className="pb-number-unit">{stat.unit}</span>}</dd></div>)}</dl>}
+    {notice && <p role="status" className="pb-saved">{notice}</p>}
+    {resumeError && <p className="pb-error" role="alert">{resumeError}</p>}
+    <div className={detail ? '' : 'pb-columns'}>
+      <div className="pb-history" aria-label="履历">{!detail && <h2>履历</h2>}
+      {detail ? <section className="pb-detail page-narrow" style={{ viewTransitionName: `record-${detail.id}` }}>
+        <button className="text-button" onClick={() => transitionDetail(null)}>← 履历</button><div className="page-section-head"><h2>{detail.name}</h2><button className="tile-edit" onClick={() => { open({ kind: 'record', record: detail, existing: true }); setDetail(null); }}>编辑</button></div>
+        <p>{[categories[detail.category], detail.level, detail.organization, detail.role, period(detail)].filter(Boolean).join(' · ')}</p>
+        {recordPoints(detail).map((line, index) => <p className="pb-prose" key={index}>{line}</p>)}
+        <dl className="pb-lines">{Object.entries({ grade_value: '成绩', grade_scale: '计分制', rank: '排名', cohort: '总人数', rank_basis: '排名口径', status: '状态', scale: '计分制', venue: '刊物', authorship: '署名', period: '时间', date: '时间' }).map(([key, label]) => str(obj(detail.details)[key]) && <div key={key}><dt>{label}</dt><dd>{str(obj(detail.details)[key])}</dd></div>)}</dl>
+        {rows(obj(detail.details).outcomes).map((outcome, index) => <div className="page-section" key={index}><h3>{str(outcome.name) || str(outcome.type) || '成果'}</h3><p>{[str(outcome.type), str(outcome.award), str(outcome.status), str(outcome.date)].filter(Boolean).join(' · ')}</p>{str(outcome.contribution) && <p className="pb-prose">{str(outcome.contribution)}</p>}</div>)}
+        <h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button pb-detail-proof" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}><FileThumbnail file={file} owner={owner} /><span>{file.filename}</span></button>)}{!detail.file_ids?.length && <p className="muted">未关联</p>}
+      </section> : <>
+        {!records.length && <div className="pb-empty-profile"><h2>开始记录你的履历</h2><div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><Link className="button button--secondary" to="/files">去文件夹</Link></div></div>}
+        {featured.length > 0 && <section className="pb-featured" aria-label="精选"><div className="page-section-head"><h2>精选</h2></div><div className="pb-featured-grid">{featured.map(record => renderCard(record, true))}</div></section>}
+        {Object.entries(categories).map(([key, title]) => { const items = records.filter(record => record.category === key); if (!items.length) return null; return <section className="page-section pb-category" key={key} aria-label={title}>
+          <div className="page-section-head"><h2>{title}</h2>{items.length > 0 && <button className="tile-edit" aria-label={`新增${title}`} onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}><Plus size={18} aria-hidden="true" /></button>}</div>
+          <div className="pb-record-grid">{items.map(record => renderCard(record))}</div>
+        </section>; })}
+        {emptyCategories.length > 0 && <div className="pb-empty-categories page-section" aria-label="还可以添加"><span>还可以添加：</span>{emptyCategories.map(([key, title], index) => <span key={key}>{index > 0 && <span aria-hidden="true"> · </span>}<button className="text-button" onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}>{title}</button></span>)}</div>}
+
+      </>}
       </div>
+      {!detail && <div className="pb-goals" aria-label="目标"><h2>目标</h2><div className="pb-target"><h2>{target || '未填写目标'}</h2></div>{(['interests', 'study', 'preferences'] as const).map((kind, index) => <section className="page-section" key={kind} aria-label={['研究兴趣', '升学目标', '择校偏好'][index]}><div className="page-section-head"><h2>{['研究兴趣', '升学目标', '择校偏好'][index]}</h2><button className="tile-edit" onClick={() => open({ kind })}>编辑</button></div>{kind === 'interests' ? <InterestsView profile={profile} /> : <GoalsView profile={profile} group={kind} />}</section>)}</div>}
+    </div>
+    <Dialog open={!!editor} onClose={closeEditor} title={editor?.kind === 'record' ? `${editor.existing ? '编辑' : '新增'}履历` : ({ basic: '基本情况', interests: '研究兴趣', study: '升学目标', preferences: '择校偏好' } as const)[editor?.kind ?? 'basic']} className={`pb pb-editor${saving ? ' is-saving' : ''}`}>
+      {conflict && <button className="text-button" onClick={() => { if (window.confirm('放弃当前修改并读取最新内容？')) { void status.refetch().then(() => { setEditor(null); setDirty(false); setError(''); setConflict(false); }); } }}>读取最新内容</button>}
+      {editor?.kind === 'basic' && <><div className="pb-basic-education"><p>{identity.join(' · ') || '本科背景未填写'}</p><button className="text-button" disabled={saving} onClick={() => { if (dirty && !window.confirm('当前修改尚未保存，确定放弃吗？')) return; const education = records.find(record => record.category === 'education' && record.source_section === 'background') ?? records.find(record => record.category === 'education'); open({ kind: 'record', record: education ?? newRecord('education'), existing: !!education }); }}>编辑本科背景</button></div><BasicDetailsEditor basic={basic} ctx={ctx} onSave={value => void persist(value, id => saveBasic(value, editor.revision, id, owner))} /></>}
+      {editor?.kind === 'record' && <RecordEditor record={editor.record} files={allFiles} ctx={ctx} onSave={value => void persist(value, id => saveRecord(value, editor.revision, id, owner))}
+        onDelete={editor.existing ? () => void persist(['delete', editor.record.id], id => deleteRecord(editor.record, editor.revision, id, owner)) : undefined} />}
+      {editor?.kind === 'interests' && <InterestsEditor profile={profile} ctx={ctx} />}
+      {(editor?.kind === 'study' || editor?.kind === 'preferences') && <GoalsEditor profile={profile} ctx={ctx} group={editor.kind} />}
     </Dialog>
+    <Dialog open={blocker.state === 'blocked'} onClose={() => { if (blocker.state === 'blocked') blocker.reset(); }} title="修改尚未保存"><div className="form-actions"><button className="button button--secondary" onClick={() => { if (blocker.state === 'blocked') blocker.reset(); }}>继续编辑</button><button className="button button--primary" onClick={() => { if (blocker.state === 'blocked') blocker.proceed(); }}>放弃修改并离开</button></div></Dialog>
   </div>;
 }

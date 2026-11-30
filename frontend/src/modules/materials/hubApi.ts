@@ -1,0 +1,20 @@
+import { request } from '../../shared/http';
+import type { components } from './api.generated';
+import type { Material } from './api';
+import type { Project } from '../applications/api';
+
+export type Plan = components['schemas']['SubmissionPlanRead'];
+export type ExportRecord = components['schemas']['SubmissionExportRead'];
+export type SmartInput = components['schemas']['SmartCreateWrite'];
+export type Assist = components['schemas']['SmartAssistRead'];
+export type Change = components['schemas']['SmartChange'];
+const post = <T>(path: string, body: unknown, owner: string) => request<T>(`/materials/${path}`, { method: 'POST', body: JSON.stringify(body), expectedUser: owner });
+export const requirements = (id: string, body: components['schemas']['RequirementsWrite'], owner: string) => post<Project>(`submission/applications/${id}/requirements`, body, owner);
+export const link = (body: components['schemas']['MaterialLinkWrite'], owner: string) => post<Project>('submission/links', body, owner);
+export const copy = (id: string, body: components['schemas']['SubmissionCopyWrite'], owner: string) => post<Material>(`submission/documents/${id}/copies`, body, owner);
+export const plan = (id: string, body: components['schemas']['SubmissionPlanWrite'], owner: string) => post<Plan>(`submission/applications/${id}/plans`, body, owner);
+export const build = (body: components['schemas']['SubmissionExportWrite'], owner: string) => post<ExportRecord>('submission/exports', body, owner);
+export const exports = (id: string) => request<ExportRecord[]>(`/materials/submission/applications/${id}/exports`);
+export const smart = (body: SmartInput, owner: string) => post<Material>('smart', body, owner);
+export const assist = (operation: 'revise' | 'review', body: components['schemas']['SmartAssistWrite'], owner: string) => post<Assist>(`smart/${operation}`, body, owner);
+export const structure = (id: string, body: components['schemas']['TextConvertWrite'], owner: string) => post<Material>(`smart/${id}/structure`, body, owner);

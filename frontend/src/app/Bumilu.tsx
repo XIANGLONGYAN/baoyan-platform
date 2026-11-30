@@ -271,7 +271,7 @@ export default function Bumilu({
               <h2>{feature.title}</h2>
               <p>{feature.help}</p>
               <Link to="/profile" onClick={close}>
-                整理我的个人资料
+                整理我的个人画像
                 <ArrowRight size={14} />
               </Link>
             </div>
