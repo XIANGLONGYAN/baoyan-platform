@@ -68,6 +68,14 @@ def plain(line):
 
 
 def export_document(record, kind):
+    if record.kind == 'application_form':
+        # A form must export its original filled binary through forms.service.export, never be re-typeset.
+        raise ValueError('FORM_EXPORT_REQUIRES_FILE')
+    if getattr(record, 'ppt_content', None) is not None and kind in ('pdf', 'pptx'):
+        from .ppt.render import render_pdf, render_pptx
+        data = (render_pdf(record.ppt_content, record.template, title=record.title, strict=True)[0]
+                if kind == 'pdf' else render_pptx(record.ppt_content, record.template, title=record.title))
+        return data, MIME[kind]
     if getattr(record, 'content', None) is not None and kind in ('pdf', 'docx'):
         # Structured resumes export in their template; text formats keep using the derived body.
         if kind == 'docx':
@@ -86,6 +94,7 @@ def export_document(record, kind):
         from docx.oxml.ns import qn
         document = Document()
         section = document.sections[0]
+        section.page_width, section.page_height = Cm(21), Cm(29.7)
         section.top_margin = section.bottom_margin = Cm(1.8)
         style = document.styles['Normal']
         style.font.name, style.font.size = 'Calibri', Pt(11)

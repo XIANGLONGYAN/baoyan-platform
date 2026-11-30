@@ -96,7 +96,6 @@ export function DrawerNavigation({ onNavigate }: { onNavigate: () => void }) {
 }
 
 export default function AppHeader({
-  accountName,
   unread,
   connectionFailed,
   onRetry,
@@ -105,7 +104,6 @@ export default function AppHeader({
   onOpenMenu,
   onOpenHelp,
 }: {
-  accountName: string;
   unread: number;
   connectionFailed: boolean;
   onRetry: () => void;
@@ -115,6 +113,9 @@ export default function AppHeader({
   onOpenHelp: () => void;
 }) {
   const { pathname } = useLocation();
+  const auth = useAuth();
+  const profile = useQuery(profileStatusQuery);
+  const accountName = profile.data?.latest?.basic?.name || auth.user?.email?.split('@')[0] || '我';
   const located = locate(pathname);
   const areaPath = useAreaPath();
   const tabs = located && located.area.tabs.length > 1 ? located.area.tabs : null;

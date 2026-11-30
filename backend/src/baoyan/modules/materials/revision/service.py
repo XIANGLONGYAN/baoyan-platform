@@ -1,6 +1,6 @@
 import asyncio,difflib,re
 from uuid import uuid4
-from baoyan.model_api import ModelConfig,ModelError,json_completion
+from baoyan.model_api import ModelConfig,ModelError,private_completion as json_completion
 from ...profile_intake.context import Evidence,SEMANTICS
 from ..claims import preference_conflicts
 from .schemas import Analysis,Suggestion,Preview,Segment

@@ -1,6 +1,7 @@
 """Canonical profile fields and confirmation rules; never infer missing answers."""
 from __future__ import annotations
 
+from datetime import date
 import re
 from typing import Annotated, Literal
 from uuid import UUID
@@ -219,6 +220,117 @@ class Contact(BaseModel):
         return value
 
 
+Category = Literal['education', 'language', 'research', 'project', 'publication', 'competition', 'honor', 'skill', 'internship', 'student_work']
+CATEGORIES = {'education': '教育与成绩', 'language': '语言考试', 'research': '科研经历', 'project': '项目与实践',
+              'publication': '论文与成果', 'competition': '竞赛获奖', 'honor': '奖学金与荣誉', 'skill': '技能与证书',
+              'internship': '实习', 'student_work': '学生工作'}
+
+
+
+class Basic(Contact):
+    # Old questionnaire contact fields were unvalidated. Keep them readable during migration;
+    # new basic writes still validate against Contact below.
+    name: str = ''
+    phone: str = ''
+    email: str = ''
+
+    @field_validator('phone')
+    @classmethod
+    def phone_shape(cls, value):
+        return value
+
+    @field_validator('email')
+    @classmethod
+    def email_shape(cls, value):
+        return value
+
+    undergraduate_start: str = ''
+    undergraduate_end: str = ''
+    entry_year: int | None = Field(None, ge=2000, le=2100, strict=True)
+    qualification: str = Field('', max_length=300)
+    application_progress: list[str] = Field(default_factory=list, max_length=40)
+    gender: str = Field('', max_length=40)
+    birth_date: str = ''
+    ethnicity: str = Field('', max_length=80)
+    political_status: str = Field('', max_length=80)
+    id_number: str = Field('', max_length=40)
+    # School-specific short fields are kept locally for the next application form, never model facts.
+    form_fields: dict[Annotated[str, StringConstraints(min_length=1, max_length=500)],
+                      Annotated[str, StringConstraints(max_length=6000)]] = Field(default_factory=dict, max_length=100)
+
+    @field_validator('undergraduate_start', 'undergraduate_end')
+    @classmethod
+    def month(cls, value):
+        if value and not re.fullmatch(r'(19|20)\d{2}-(0[1-9]|1[0-2])', value):
+            raise ValueError('年月格式须为 YYYY-MM。')
+        return value
+
+    @field_validator('birth_date')
+    @classmethod
+    def birthday(cls, value):
+        if value and date.fromisoformat(value).isoformat() != value:
+            raise ValueError('出生日期格式须为 YYYY-MM-DD。')
+        return value
+
+    @model_validator(mode='after')
+    def chronological(self):
+        if self.undergraduate_start and self.undergraduate_end and self.undergraduate_start > self.undergraduate_end:
+            raise ValueError('本科毕业时间不能早于入学时间。')
+        return self
+
+
+class ResumeRecord(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    id: UUID
+    category: Category
+    name: str = Field(min_length=1, max_length=300)
+    role: str = Field('', max_length=300)
+    organization: str = Field('', max_length=300)
+    start_month: str = ''
+    end_month: str = ''
+    description: list[str] = Field(default_factory=list, max_length=40)
+    level: str = Field('', max_length=300)
+    featured: bool = False
+    featured_order: int = Field(0, ge=0, le=10000)
+    file_ids: list[UUID] = Field(default_factory=list, max_length=100)
+    # Exact legacy values preserve richer questionnaire facts without inventing them.
+    source_section: Literal['background', 'english', 'experience', 'skills'] | None = None
+    source_key: str = Field('', max_length=300)
+    details: dict = Field(default_factory=dict)
+
+    _month = field_validator('start_month', 'end_month')(Basic.month.__func__)
+
+    @model_validator(mode='after')
+    def validate_record(self):
+        if self.start_month and self.end_month and self.start_month > self.end_month:
+            raise ValueError('结束时间不能早于开始时间。')
+        if any(not isinstance(x, str) or len(x) > 6000 for x in self.description):
+            raise ValueError('描述过长。')
+        self.file_ids = list(dict.fromkeys(self.file_ids))
+        if self.category == 'education':
+            Background.model_validate({k: v for k, v in self.details.items() if k not in ('entry_year', 'qualification')})
+        return self
+
+
+class VersionWrite(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    expected_revision: int = Field(ge=0, strict=True)
+    request_id: UUID
+
+
+class BasicWrite(VersionWrite):
+    basic: Basic
+
+    @model_validator(mode='after')
+    def validate_contact(self):
+        Contact.model_validate({k: getattr(self.basic, k) for k in ('name', 'phone', 'email')})
+        return self
+
+
+class RecordWrite(VersionWrite):
+    record: ResumeRecord
+
+
 class ProfileWrite(BaseModel):
     model_config = ConfigDict(extra="forbid")
     student_profile: StudentProfile
@@ -267,6 +379,8 @@ class ProfileRead(BaseModel):
     gaps: list[str]
     model_requests: Literal[0] = 0
     search_requests: Literal[0] = 0
+    basic: Basic | None = None
+    resume_records: list[ResumeRecord] | None = None
     original_profile: dict | None = None
     questionnaire_state: dict | None = None
 
