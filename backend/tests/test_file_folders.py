@@ -66,9 +66,45 @@ def test_folder_lifecycle_replay_names_protection_and_semantics(web):
     saved = next(f for f in client.get(BASE, headers=HEADERS).json() if f['id'] == photo['id'])
     assert saved['folder_id'] == defaults['other']['id'] and saved['category'] == 'other'
     for key in ('resume', 'other'):
-        protected = BASE + '/folders/' + defaults[key]['id']
-        assert client.delete(protected, headers=HEADERS).json()['detail']['code'] == 'FOLDER_PROTECTED'
-        assert client.patch(protected, headers=HEADERS, json={'name': '重命名' + key}).status_code == 200
+        assert client.patch(BASE + '/folders/' + defaults[key]['id'], headers=HEADERS, json={'name': '重命名' + key}).status_code == 200
+
+
+def test_every_folder_can_be_deleted_without_losing_files(web):
+    client, *_ = web
+    defaults = {f['system_key']: f for f in folders(client)}
+    resume = upload(client, '我的简历.txt', request_id=str(uuid4()))
+    other = upload(client, '杂项.txt', request_id=str(uuid4()))
+    assert resume['folder_id'] == defaults['resume']['id'] and other['folder_id'] == defaults['other']['id']
+    client.put('/web-api/materials/current-resume', headers=HEADERS, json={'file_id': resume['id']})
+    # 简历 can be deleted; its files go to 其他 and the current resume mark survives.
+    assert client.delete(BASE + '/folders/' + defaults['resume']['id'], headers=HEADERS).status_code == 204
+    moved = {f['id']: f for f in client.get(BASE, headers=HEADERS).json()}
+    assert moved[resume['id']]['folder_id'] == defaults['other']['id']
+    assert client.get('/web-api/materials/current-resume', headers=HEADERS).json()['id'] == resume['id']
+    # 其他 can be deleted too: its files land in a recreated 其他, nothing is lost.
+    assert client.delete(BASE + '/folders/' + defaults['other']['id'], headers=HEADERS).status_code == 204
+    remaining = folders(client)
+    fallback = [f for f in remaining if f['system_key'] == 'other']
+    assert len(fallback) == 1 and fallback[0]['id'] != defaults['other']['id'] and fallback[0]['name'] == '其他'
+    files = {f['id']: f for f in client.get(BASE, headers=HEADERS).json()}
+    assert {files[resume['id']]['folder_id'], files[other['id']]['folder_id']} == {fallback[0]['id']}
+    # Deleting every folder keeps files: a 其他 holding them is recreated, never an orphan file.
+    for folder in folders(client):
+        assert client.delete(BASE + '/folders/' + folder['id'], headers=HEADERS).status_code == 204
+    left = folders(client)
+    assert [f['system_key'] for f in left] == ['other'] and left[0]['file_count'] == 2
+    # With no folder left at all, the next upload recreates 其他 instead of failing.
+    for f in client.get(BASE, headers=HEADERS).json():
+        if f['id'] != resume['id']:
+            assert client.delete(BASE + '/' + f['id'], headers=HEADERS).status_code == 204
+    client.put('/web-api/materials/current-resume', headers=HEADERS, json={'file_id': resume['id']})
+    assert client.delete(BASE + '/folders/' + left[0]['id'], headers=HEADERS).status_code == 204
+    late = upload(client, '最后上传.txt', request_id=str(uuid4()))
+    assert next(f for f in folders(client) if f['id'] == late['folder_id'])['system_key'] == 'other'
+    client.app.state.materials.init()
+    stored = client.get(BASE, headers=HEADERS).json()
+    assert {f['id'] for f in stored} >= {resume['id'], late['id']}
+    assert all(any(f['folder_id'] == g['id'] for g in folders(client)) for f in stored)
 
 
 def test_deleted_examples_fallback_upload_compatibility_and_links(web):

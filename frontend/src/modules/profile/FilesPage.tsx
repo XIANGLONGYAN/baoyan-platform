@@ -61,14 +61,13 @@ export default function FilesPage() {
   }
   const sortedFiles = [...files.data ?? []].sort((a, b) => b.created_at.localeCompare(a.created_at));
   const sortedDocuments = [...documents.data ?? []].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-  const deletable = (folder: FileFolder) => !['resume', 'other'].includes(folder.system_key ?? '');
   return <div className="pb files-page" aria-label="拖拽上传文件">
     <EvidenceLibrary owner={owner} files={files.data ?? []} revision={() => 0} onConfirmed={() => {}} folder={currentFolder?.id ?? null} renderHeader={controls => <>
       {(currentFolder || materials) && <Link className="back-link" to="/files">← 文件夹</Link>}
       <div className="page-head"><div><h1>{materials ? '做好的材料' : currentFolder?.name ?? '文件夹'}<span className="sub">管理上传的文件和做好的材料。</span></h1></div>
         <div className="page-actions files-upload-actions">{controls}<Link className="button button--secondary" to="/materials">制作新材料</Link></div>
       </div>
-      {currentFolder && <div className="files-folder-actions"><button className="text-button" onClick={() => open('rename', currentFolder)}>重命名文件夹</button>{deletable(currentFolder) && <button className="text-button" onClick={() => open('delete', currentFolder)}>删除文件夹</button>}</div>}
+      {currentFolder && <div className="files-folder-actions"><button className="text-button" onClick={() => open('rename', currentFolder)}>重命名文件夹</button><button className="text-button" onClick={() => open('delete', currentFolder)}>删除文件夹</button></div>}
       {!currentFolder && !materials && <div className="files-folders" aria-label="文件夹总览">
         <Link className="files-folder" to="?folder=materials" aria-label="做好的材料">
           <div className="files-folder-title"><Folder size={32} strokeWidth={1.4} aria-hidden="true" /><h2>做好的材料</h2><span className="files-folder-count" aria-label="做好的材料数量">{documents.isPending || documents.isError ? '—' : sortedDocuments.length}</span></div>
@@ -79,7 +78,7 @@ export default function FilesPage() {
             <div className="files-folder-title"><Folder size={32} strokeWidth={1.4} aria-hidden="true" /><h2>{folder.name}</h2><span className="files-folder-count" aria-label={`${folder.name}数量`}>{files.isPending || files.isError ? '—' : folder.file_count}</span></div>
             <div className="files-folder-preview">{sortedFiles.filter(file => file.folder_id === folder.id).slice(0, 2).map(file => <div className="files-preview-item" key={file.id}>{file.media_type.startsWith('image/') ? <FileThumbnail file={file} owner={owner} /> : <FileText size={18} aria-hidden="true" />}<span>{file.filename}</span></div>)}{!files.isPending && !files.isError && !folder.file_count && <span className="muted">空</span>}</div>
           </Link>
-          <div className="files-tile-actions"><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => open('rename', folder)}>重命名</button>{deletable(folder) && <button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => open('delete', folder)}>删除</button>}</div>
+          <div className="files-tile-actions"><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => open('rename', folder)}>重命名</button><button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => open('delete', folder)}>删除</button></div>
         </div>)}
         <button className="files-folder files-new-folder" onClick={() => open('create')}><Plus size={28} aria-hidden="true" /><span>新建文件夹</span></button>
       </div>}
@@ -92,7 +91,7 @@ export default function FilesPage() {
     <Dialog open={!!dialog} onClose={() => { if (!pending) setDialog(null); }} title={dialog?.action === 'delete' ? '删除文件夹' : dialog?.action === 'rename' ? '重命名文件夹' : '新建文件夹'} className="pb">
       {error && <p role="alert" className="pb-error">{error}</p>}
       {dialog && <form onSubmit={event => { event.preventDefault(); void saveFolder(); }}>
-        {dialog.action === 'delete' ? <p>删除「{dialog.folder!.name}」？里面的文件会移到「其他」。</p> : <label className="files-folder-name">文件夹名称<input autoFocus required minLength={1} maxLength={40} value={name} onChange={event => setName(event.target.value)} /></label>}
+        {dialog.action === 'delete' ? <p>删除「{dialog.folder!.name}」？{dialog.folder!.file_count ? '里面的文件会移到「其他」，不会被删除。' : '这个文件夹是空的。'}</p> : <label className="files-folder-name">文件夹名称<input autoFocus required minLength={1} maxLength={40} value={name} onChange={event => setName(event.target.value)} /></label>}
         <div className="files-dialog-actions"><button className="button button--secondary" type="button" disabled={pending} onClick={() => setDialog(null)}>取消</button><button className="button button--primary" disabled={pending || (dialog.action !== 'delete' && !name.trim())}>{pending ? '处理中…' : dialog.action === 'delete' ? '确认删除' : '保存'}</button></div>
       </form>}
     </Dialog>

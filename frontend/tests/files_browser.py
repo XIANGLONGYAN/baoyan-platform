@@ -236,8 +236,9 @@ def journey(browser, origin, client, width):
             page.get_by_role('button', name='上传文件', exact=True).click()
         chooser.value.set_files({'name': '【示例】已删类别证书.txt', 'mimeType': 'text/plain', 'buffer': b'deleted category'})
         expect(page.get_by_role('link', name='其他', exact=True)).to_contain_text('【示例】已删类别证书.txt')
-        expect(page.get_by_role('button', name='删除简历文件夹', exact=True)).to_have_count(0)
-        expect(page.get_by_role('button', name='删除其他文件夹', exact=True)).to_have_count(0)
+        # No folder is protected: 简历 and 其他 show 删除 too.
+        expect(page.get_by_role('button', name='删除简历文件夹', exact=True)).to_be_visible()
+        expect(page.get_by_role('button', name='删除其他文件夹', exact=True)).to_be_visible()
         for tile in page.locator('.files-folder-shell').all():
             previews = tile.locator('.files-preview-item')
             assert previews.count() <= 2
@@ -259,7 +260,19 @@ def journey(browser, origin, client, width):
         no_overflow(page); page.screenshot(path=PROOF / f'materials-{width}.png', full_page=True)
         page.get_by_role('link', name='【示例】个人陈述', exact=False).click()
         expect(page).to_have_url(origin + '/files/materials/' + next(d['id'] for d in documents if d['kind'] == 'statement'))
+        # Deleting 其他 while it holds files keeps them: they land in a recreated 其他.
         page.goto(origin + '/files')
+        before = {f['id'] for f in call(client, 'GET', '/materials/files') if f['category'] == 'other'}
+        assert before
+        page.get_by_role('button', name='删除其他文件夹', exact=True).click()
+        confirm_delete = page.get_by_role('dialog', name='删除文件夹', exact=True)
+        expect(confirm_delete).to_contain_text('不会被删除')
+        confirm_delete.get_by_role('button', name='确认删除', exact=True).click()
+        expect(confirm_delete).to_be_hidden()
+        recreated = [f for f in call(client, 'GET', '/materials/files/folders') if f['system_key'] == 'other']
+        assert len(recreated) == 1 and recreated[0]['file_count'] >= len(before)
+        assert before <= {f['id'] for f in call(client, 'GET', '/materials/files') if f['folder_id'] == recreated[0]['id']}
+        expect(page.get_by_role('link', name='其他', exact=True)).to_be_visible()
         page.get_by_role('link', name='制作新材料', exact=True).click()
         expect(page).to_have_url(origin + '/materials')
     return {'width': width, 'default_tiles': 7, 'custom_folder_crud_and_fallback': True, 'document_links': len(documents) + 2, 'upload_and_drop': True, 'renamed_and_reclassified': True, 'unlink_required': True, 'legacy_entry_removed_data_kept': True, 'no_overflow': True, 'overview_measurements': measurements}

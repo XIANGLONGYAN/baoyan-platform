@@ -27,6 +27,15 @@ def destination(db, owner, identifier, category):
         row = db.execute('SELECT * FROM file_folders WHERE owner=? AND system_key=?', (owner, category)).fetchone()
         if row is None:
             row = db.execute("SELECT * FROM file_folders WHERE owner=? AND system_key='other'", (owner,)).fetchone()
+    if row is None and identifier is None:
+        # Every folder may be deleted, 其他 included. A file still needs a home, so the fallback is recreated on demand.
+        order = db.execute('SELECT COALESCE(MAX(sort_order),0)+1 FROM file_folders WHERE owner=?', (owner,)).fetchone()[0]
+        name, suffix = FILE_CATEGORIES['other'], 1
+        while db.execute('SELECT 1 FROM file_folders WHERE owner=? AND name=?', (owner, name)).fetchone():
+            suffix += 1
+            name = f"{FILE_CATEGORIES['other']}{suffix}"
+        db.execute('INSERT INTO file_folders VALUES(?,?,?,?,?,?,?,?)', (str(uuid4()), owner, name, 'system', 'other', order, now(), None))
+        row = db.execute("SELECT * FROM file_folders WHERE owner=? AND system_key='other'", (owner,)).fetchone()
     if row is None:
         raise GenerationState('FOLDER_NOT_FOUND')
     return row
@@ -106,9 +115,10 @@ def add_routes(router, store, owner_dependency):
             row = db.execute('SELECT * FROM file_folders WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
             if row is None:
                 raise HTTPException(404, detail={'code': 'FOLDER_NOT_FOUND'})
-            if row['system_key'] in ('resume', 'other'):
-                raise HTTPException(409, detail={'code': 'FOLDER_PROTECTED'})
-            target = destination(db, owner, None, 'other')
-            db.execute("UPDATE files SET body=json_set(body,'$.folder_id',?,'$.category','other') WHERE owner=? AND json_extract(body,'$.folder_id')=?",
-                       (target['id'], owner, str(identifier)))
+            # No folder is protected. Files move to 其他; deleting 其他 itself moves them to a new 其他 so nothing is lost.
+            has_files = db.execute("SELECT 1 FROM files WHERE owner=? AND json_extract(body,'$.folder_id')=?", (owner, str(identifier))).fetchone()
             db.execute('DELETE FROM file_folders WHERE owner=? AND id=?', (owner, str(identifier)))
+            if has_files:
+                target = destination(db, owner, None, 'other')
+                db.execute("UPDATE files SET body=json_set(body,'$.folder_id',?,'$.category','other') WHERE owner=? AND json_extract(body,'$.folder_id')=?",
+                           (target['id'], owner, str(identifier)))
