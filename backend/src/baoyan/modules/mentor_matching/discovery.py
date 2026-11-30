@@ -8,7 +8,7 @@ import sqlite3
 from typing import Literal
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
 
 
@@ -18,11 +18,17 @@ def now():
 
 class DiscoveryRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    profile_revision: int = Field(ge=1)
+    profile_revision: int | None = Field(default=None, ge=1)
     request_id: UUID
     question: str = Field(default='', max_length=2000)
     max_searches: int = Field(default=4, ge=1, le=6)
     max_pages: int = Field(default=6, ge=1, le=10)
+
+    @model_validator(mode='after')
+    def require_goal(self):
+        if self.profile_revision is None and not self.question.strip():
+            raise ValueError('A research question is required without a profile')
+        return self
 
 
 class Source(BaseModel):
