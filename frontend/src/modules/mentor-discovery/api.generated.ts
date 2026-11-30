@@ -206,7 +206,7 @@ export interface components {
              */
             max_searches: number;
             /** Profile Revision */
-            profile_revision: number;
+            profile_revision?: number | null;
             /**
              * Question
              * @default

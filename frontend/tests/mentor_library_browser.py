@@ -1,5 +1,6 @@
 """Mentor UI regressions with isolated synthetic accounts and delayed API responses."""
 import os
+import re
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
@@ -8,9 +9,9 @@ DIST = Path(__file__).resolve().parents[1] / 'dist'
 SITE = 'http://127.0.0.1:5173'
 
 def job(identifier, state='queued'):
-    return dict(id=identifier, status=state, profile_revision=1 if identifier=='A' else 2,
-                dataset_version='v1', rule_version='test', created_at='2026-11-23T00:00:00Z',
-                candidates=[], pending_candidates=[], warnings=[], can_resume=state=='interrupted')
+    return dict(id=identifier, status=state, stage=state, cancel_requested=False,
+                request={'question': '查找 '+identifier, 'profile_revision': 1 if identifier=='A' else 2},
+                created_at='2026-11-23T00:00:00Z', can_resume=state=='interrupted')
 
 def verify(browser, width, operation):
     context = browser.new_context(viewport={'width':width, 'height':900})
@@ -27,13 +28,12 @@ def verify(browser, width, operation):
         if path.endswith('/auth/me'): data=dict(id=owner[0], email=owner[0]+'@example.com', is_verified=True, is_active=True)
         elif path == '/web-api/mentor-intents': data={'items':[], 'total':0, 'active':0, 'archived':0}
         elif path.endswith('/profile-intake'): data={'revisions':[]}
-        elif path.endswith('/mentor-library/recommendations'):
-            records=history if owner[0]=='first' else [job('OTHER')]
-            start=(int(query.get('page',['1'])[0])-1)*20
-            assert query.get('page_size')==['20']
-            data=records[start:start+20]
-        elif '/recommendations/' in path:
-            identifier=path.split('/recommendations/')[1].split('/')[0]
+        elif path == '/web-api/mentor-discovery/capabilities':
+            data={'ready': True}
+        elif path == '/web-api/mentor-discovery/jobs':
+            data=history if owner[0]=='first' else [job('OTHER')]
+        elif path.startswith('/web-api/mentor-discovery/jobs/'):
+            identifier=path.split('/jobs/')[1].split('/')[0]
             if route.request.method=='POST':
                 actions.append((identifier,path.rsplit('/',1)[-1])); pending.append(route); return
             data=states.get(identifier,job(identifier))
@@ -46,42 +46,42 @@ def verify(browser, width, operation):
         else: data=[]
         route.fulfill(json=data)
     page.route('**/*',serve)
-    page.goto(SITE+'/mentor-discovery')
-    expect(page).to_have_url(SITE+'/mentor-library')
-    expect(page.locator('.app-header a[href^="/mentor-"]').filter(has_text='匹配比较')).to_have_count(1)
-    for title in ('发现导师', '意向导师', '联系准备'):
-        expect(page.locator('.app-header').get_by_role('link', name=title, exact=True)).to_have_count(1)
-    expect(page.locator('.app-header a[href="/mentor-library/matching"]')).to_have_count(1)
-    expect(page.locator('.app-header a[href="/mentor-discovery"], .app-header a[href="/mentor-matching"]')).to_have_count(0)
-    page.goto(SITE+'/mentor-matching')
-    expect(page).to_have_url(SITE+'/mentor-library/matching')
-    page.goto(SITE+'/mentor-library/matching?job=A')
-    page.get_by_text('历史推荐',exact=True).click()
-    page.get_by_role('button',name='加载更多历史',exact=True).click()
-    links=page.locator('details a')
+    page.goto(SITE+'/mentor-library')
+    header = page.locator('.app-header')
+    for title in ('发现导师', '匹配比较', '意向导师', '联系准备'):
+        expect(header.get_by_role('link', name=title, exact=True)).to_have_count(1)
+    matching = header.get_by_role('link', name='匹配比较', exact=True)
+    expect(matching).to_have_attribute('href', '/mentor-discovery')
+    matching.click()
+    expect(page).to_have_url(SITE+'/mentor-discovery')
+    expect(page.get_by_role('heading', name='查找记录', exact=True)).to_be_visible()
+    for path in ('/mentor-matching', '/mentor-library/matching', '/mentor-library/matching?job=OLD'):
+        page.goto(SITE+path)
+        expect(page).to_have_url(SITE+'/mentor-discovery')
+    links = page.get_by_role('link', name=re.compile(r'^查找 '))
     expect(links).to_have_count(21)
-    assert len(set(links.evaluate_all('(es)=>es.map(e=>e.href)')))==21
-    links.last.click(); expect(page).to_have_url(SITE+'/mentor-library/matching?job=H21')
+    links.last.click()
+    expect(page).to_have_url(SITE+'/mentor-discovery?job=H21')
     links.first.click()
-    button='继续解释（可能产生调用费用）' if operation=='resume' else '取消解释'
-    page.get_by_role('button',name=button,exact=True).click()
-    page.wait_for_timeout(100)
-    assert len(pending)==1
-    links.nth(1).click(); expect(page).to_have_url(SITE+'/mentor-library/matching?job=B')
-    result=page.get_by_role('region',name='推荐结果')
-    expect(result).to_contain_text('画像v2')
-    states['A']=job('A','cancelled' if operation=='cancel' else 'queued')
-    pending.pop(0).fulfill(json=states['A'])
-    expect(result).to_contain_text('画像v2')
-    page.get_by_role('button',name='取消解释',exact=True).click()
-    page.wait_for_timeout(100)
-    assert actions[-1]==('B','cancel')
-    states['B']=job('B','cancelled'); pending.pop(0).fulfill(json=states['B'])
-    links.first.click(); expect(result).to_contain_text('画像v1')
-    expect(result.get_by_role('heading',name='已取消' if operation=='cancel' else '等待解释',exact=True)).to_be_visible()
-    owner[0]='second'; page.reload(); page.get_by_text('历史推荐',exact=True).click()
-    expect(page.locator('details a')).to_have_count(1)
-    expect(page.locator('details a')).to_have_attribute('href','/mentor-library/matching?job=OTHER')
+    result = page.get_by_role('region', name='导师查找结果')
+    expect(result.get_by_role('heading', name='查找 A')).to_be_visible()
+    button = '继续这次查找' if operation=='resume' else '取消查找'
+    result.get_by_role('button', name=button, exact=True).click()
+    links.nth(1).click()
+    expect(page).to_have_url(SITE+'/mentor-discovery?job=B')
+    expect(result.get_by_role('heading', name='查找 B')).to_be_visible()
+    assert actions == [('A', operation)]
+    states['A'] = job('A', 'cancelled' if operation=='cancel' else 'queued')
+    with page.expect_response(lambda response: response.url.endswith('/jobs/A/'+operation)):
+        pending.pop(0).fulfill(json=states['A'])
+    expect(result.get_by_role('heading', name='查找 B')).to_be_visible()
+    links.first.click()
+    expect(result.get_by_role('heading', name='查找 A')).to_be_visible()
+    expect(result.get_by_role('button', name=button, exact=True)).to_have_count(0)
+    owner[0]='second'
+    page.goto(SITE+'/mentor-discovery')
+    expect(links).to_have_count(1)
+    expect(links).to_have_attribute('href', '/mentor-discovery?job=OTHER')
     page.goto(SITE+'/mentor-library/mentors/M1?dataset_version=v1')
     page.get_by_role('button',name='查看评价',exact=True).click()
     expect(page.get_by_text('评价正文20',exact=True)).to_be_visible()
@@ -94,7 +94,7 @@ def verify(browser, width, operation):
     expect(page.get_by_role('button',name='加载更多评价',exact=True)).to_have_count(0)
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
     context.close()
-    print(f'{width}px {operation}: delayed cache, 21 histories, 20 visible reviews, account isolation PASS',flush=True)
+    print(f'{width}px {operation}: delayed discovery actions, 21 histories, 20 visible reviews, account isolation PASS',flush=True)
 
 if __name__=='__main__':
     with sync_playwright() as pw:

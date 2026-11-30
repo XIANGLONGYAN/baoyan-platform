@@ -87,9 +87,11 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 sources = [SourceSnapshot.model_validate(s).model_dump(mode='json') for s in job['result'].get('sources', []) if s['id'] in refs]
                 if not sources or not target['identity_evidence']:
                     raise HTTPException(409, detail={'code': 'INTENT_NO_EVIDENCE'})
+                identity_refs = [q['source_id'] for q in target['identity_evidence']]
+                homepage = next((s['url'] for ref in identity_refs for s in sources if s['id'] == ref), '')
                 snapshot = dict(origin='discovery', discovery_id=str(payload.discovery_id), candidate_index=payload.candidate_index,
-                                profile_revision=job['request']['profile_revision'], profile_hash=job['_profile']['profile_hash'],
-                                target=target, homepage=sources[0]['url'], profile_facts=job['result'].get('profile_facts', []),
+                                profile_revision=job['request']['profile_revision'], profile_hash=(job.get('_profile') or {}).get('profile_hash'),
+                                target=target, homepage=homepage, profile_facts=job['result'].get('profile_facts', []),
                                 sources=sources, _profile=copy.deepcopy(job['_profile']))
             else:
                 manual = payload.manual
