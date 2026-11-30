@@ -110,6 +110,24 @@ def test_name_disambiguation_scope_and_query_safety(installed):
     assert error.value.status == 404
 
 
+def test_school_or_department_partial_search(installed):
+    assert {m['id'] for m in installed.search(name='张明', institution='大学')['items']} == {'M1', 'M2'}
+    assert installed.search(name='张明', institution='  甲大  ')['items'][0]['id'] == 'M1'
+    assert installed.search(name='张明', institution='材料')['items'][0]['id'] == 'M1'
+    assert installed.search(institution='化学')['items'][0]['id'] == 'M2'
+    assert installed.search(institution='foreign uni')['items'][0]['id'] == 'M3'
+    assert installed.search(institution='学院不存在')['total'] == 0
+    assert installed.search(institution='%')['total'] == 0
+    assert installed.search(institution='_')['total'] == 0
+    assert installed.search(institution="' OR 1=1 --")['total'] == 0
+    assert installed.search(institution='大学', department='化学系')['total'] == 1
+    assert installed.search(institution='University', scope='domestic')['total'] == 0
+    first = installed.search(institution='大学', page_size=1, page=1)
+    second = installed.search(institution='大学', page_size=1, page=2)
+    assert first['total'] == second['total'] == 2
+    assert {first['items'][0]['id'], second['items'][0]['id']} == {'M1', 'M2'}
+
+
 def test_versions_immutable_read_only_and_no_fallback(installed, delivery):
     with pytest.raises(ValueError):
         build(delivery, installed.root, 'v1')

@@ -36,10 +36,11 @@ def create_router(store, profiles, owner_dependency, enqueue):
 
     @router.post('/jobs', response_model=DiscoveryJob, status_code=202)
     def create(payload: DiscoveryRequest, owner: str = Depends(owner_dependency)):
-        profile = profiles.read(owner, payload.profile_revision)
-        if not profile: raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
+        profile = profiles.read(owner, payload.profile_revision) if payload.profile_revision is not None else None
+        if payload.profile_revision is not None and not profile:
+            raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
         try:
-            job, replay = store.create(owner, payload, profile.model_dump(mode='json'))
+            job, replay = store.create(owner, payload, profile.model_dump(mode='json') if profile else None)
         except DiscoveryConflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None
         # Replaying a durable request never starts a second paid task.

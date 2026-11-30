@@ -78,10 +78,14 @@ class Library:
     def search(self, *, name='', institution='', department='', scope='all', version=None, page=1, page_size=20):
         version = self.version(version)
         clauses, params = [], {}
-        for field, value in [('institution', institution), ('department', department)]:
-            if value:
-                clauses.append(f'{field}=:{field}')
-                params[field] = value
+        institution = institution.strip()
+        if institution:
+            clauses.append('(instr(lower(institution), lower(:institution)) > 0 OR '
+                           'instr(lower(department), lower(:institution)) > 0)')
+            params['institution'] = institution
+        if department:
+            clauses.append('department=:department')
+            params['department'] = department
         if scope != 'all':
             clauses.append('scope=:scope')
             params['scope'] = scope
