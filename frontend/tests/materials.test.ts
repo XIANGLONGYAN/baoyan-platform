@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { diagnoseText, filterMaterials, kindForItem } from '../src/modules/materials/library.ts';
+import { diagnoseText, filterMaterials, kindForItem, serviceForItem, composeTextEdits } from '../src/modules/materials/library.ts';
 import type { MaterialSummary } from '../src/modules/materials/api.ts';
 
 const records = [
@@ -35,6 +35,26 @@ test('checklist item titles from 申请进度 prefill the material kind', () => 
   assert.equal(kindForItem('自我介绍视频稿'), 'introduction');
   assert.equal(kindForItem('联系导师邮件'), 'outreach');
   assert.equal(kindForItem('成绩单'), null);
-  assert.equal(kindForItem('推荐免试申请表'), null);
+  assert.equal(kindForItem('推荐免试申请表'), 'application_form');
+  assert.equal(kindForItem('夏令营报名表'), 'application_form');
   assert.equal(kindForItem(undefined), null);
+});
+
+
+test('the four services route unfamiliar checklist items to smart material creation', () => {
+  assert.equal(serviceForItem('报名表'), 'application_form');
+  assert.equal(serviceForItem('推荐免试申请表'), 'application_form');
+  assert.equal(serviceForItem('科研答辩 PPT'), 'presentation');
+  assert.equal(serviceForItem('简历'), 'resume');
+  assert.equal(serviceForItem('成绩证明说明'), 'smart');
+});
+
+test('text adoption and undo compose independent Unicode edits from the original text', () => {
+  const base = '我😀整理文献，继续学习。';
+  const changes = [{id:'a',start:2,end:4,after:'梳理'}, {id:'b',start:7,end:11,after:'计划开展研究'}];
+  assert.equal(composeTextEdits(base, changes, {a:true,b:false}), '我😀梳理文献，继续学习。');
+  assert.equal(composeTextEdits(base, changes, {a:false,b:true}), '我😀整理文献，计划开展研究。');
+  assert.equal(composeTextEdits(base, changes, {a:true,b:true}), '我😀梳理文献，计划开展研究。');
+  assert.equal(composeTextEdits(base, changes, {a:false,b:false}), base);
+  assert.equal(changes[0].start,2);
 });

@@ -6,7 +6,7 @@ export type MaterialSummary = components['schemas']['DocumentSummary'];
 export type SourceFile = components['schemas']['FileRead'];
 export type Kind = components['schemas']['DocumentWrite']['kind'];
 export type GenerateInput = components['schemas']['GenerateWrite'];
-export const kinds: Record<Kind, string> = { resume: '学术简历', statement: '个人陈述', introduction: '自我介绍', research_plan: '研究计划', outreach: '套磁邮件', recommender_brief: '推荐人事实提纲', presentation: '介绍与答辩提纲' };
+export const kinds: Record<Kind, string> = { resume: '学术简历', statement: '个人陈述', introduction: '自我介绍', research_plan: '研究计划', outreach: '套磁邮件', recommender_brief: '推荐人事实提纲', presentation: '介绍与答辩提纲', custom: '智能材料', application_form: '申请表', submission_package: '提交文件包' };
 export const capabilities = () => request<components['schemas']['Capabilities']>('/materials/capabilities');
 export const files = () => request<SourceFile[]>('/materials/files');
 export const materials = () => request<MaterialSummary[]>('/materials/documents');
@@ -44,12 +44,20 @@ export async function download(path: string, name: string) {
 export function materialError(error: unknown) {
   if (error instanceof ApiError) {
     const messages: Record<string, string> = {
-      MODEL_NOT_CONFIGURED: '智能生成尚未配置。你可以先上传文件或手动新建材料。',
+      SMART_UNSUPPORTED_FACT: '生成内容含资料里没有的事实，请补充履历或手动编辑。',
+      SUBMISSION_SIZE_LIMIT: '压缩后仍超过学校的大小限制，请调整选取内容后重新生成。',
+      SUBMISSION_FILE_REQUIRES_ZIP: '所选文件无法合并为 PDF，请使用 ZIP 导出。',
+      SUBMISSION_INVALID_PLAN: '提交计划含不可用的材料，没有制作文件，请重新生成。',
+      SUBMISSION_IN_PROGRESS: '本次处理仍在进行，请稍后重试。',
+      SUBMISSION_EMPTY: '还没有可导出的材料。',
+      SUBMISSION_BUILD_FAILED: '提交文件制作失败，请调整选取内容后重试。',
+      APPLICATION_REVISION_CONFLICT: '申请已在其他页面更新，请刷新后重试。',
+      MODEL_NOT_CONFIGURED: '智能生成暂不可用，请稍后重试。',
       MODEL_UNAVAILABLE: '模型暂时无法完成生成，可以先手动编辑或稍后重试。',
       MODEL_QUOTA: '模型额度或请求频率受限，请联系管理员检查。',
-      MODEL_UNSUPPORTED_CAPABILITY: '草稿把方法意向写成了已有能力，修正后仍未通过检查，未保存。请核对个人资料或手动编辑。',
+      MODEL_UNSUPPORTED_CAPABILITY: '草稿把方法意向写成了已有能力，修正后仍未通过检查，未保存。请核对个人画像或手动编辑。',
       MODEL_INVALID_RESULT: '本次模型输出未通过格式或事实编号检查，没有保存为材料。请重试。',
-      PROFILE_NOT_FOUND: '请先完善个人资料，再使用智能生成。',
+      PROFILE_NOT_FOUND: '先完善个人画像。',
       DOCUMENT_REVISION_CONFLICT: '这份材料已在其他页面更新。当前编辑仍保留，请先复制备份，再重新读取最新版本。',
       MATERIAL_REQUEST_CONFLICT: '本次请求编号已用于其他内容，请重新发起生成。',
       GENERATION_IN_PROGRESS: '你的材料仍在生成，请稍后刷新材料列表，避免重复提交。',
@@ -78,7 +86,7 @@ export function materialError(error: unknown) {
       APPLICATION_NOT_FOUND: '关联的申请项目不存在，可能已删除。',
       PDF_GLYPH_UNSUPPORTED: '正文含当前PDF字体未覆盖的字符。可先导出DOCX，或替换特殊符号后再导出PDF。',
       FILE_LIMIT_REACHED: '文件库已达到100份，请先删除不再使用的原文件。',
-      MATERIAL_CONTEXT_TOO_LARGE: '资料文字过多，请减少附件或简化个人资料中的长文本。',
+      MATERIAL_CONTEXT_TOO_LARGE: '资料文字过多，请减少附件或简化个人画像中的长文本。',
       REVISION_COMMIT_REMOVED: '原保存结果已删除，同一请求不会重新创建。请重新开始另存操作。',
       PACKAGE_REMOVED: '原材料包已删除，同一请求不会重新创建。请修改清单后重新确认制作。',
       PACKAGE_SOURCE_CHANGED: '原文件的校验值已变化，请移除该附件、刷新文件库后重新选择。',
