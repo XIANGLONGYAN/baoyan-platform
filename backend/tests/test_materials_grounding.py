@@ -295,3 +295,13 @@ def test_shortened_award_name_is_still_checked():
     # 校级一等奖学金 shortened to 校级奖学金 is not accepted; similar names can be different awards.
     guard = Facts(ResumeContent(), [fact('【示例】校级一等奖学金')])
     assert guard.problem('获得国家奖学金。')
+
+
+def test_eligibility_label_with_only_a_placeholder_is_not_a_claim():
+    guard = Facts(ResumeContent(), [])
+    for text in ('- 推免资格状态：【待补充：如尚未确认，保留原状态】', '## 推免资格状态\n推免资格状态：【待补充】',
+                 '推免资格：【待补充】', '## 推免资格状态\n【待补充】'):
+        assert guard.problem(text) is None, text
+    for text in ('## 推免资格状态\n已获得推免资格。', '推免资格状态：已获得', '## 推免资格\n- 已获得',
+                 '已获得推免资格【待补充：时间】'):
+        assert guard.problem(text), text

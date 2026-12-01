@@ -440,7 +440,10 @@ class Facts:
             if word.casefold() not in self.folded and word.casefold() not in lexical.casefold():
                 return f'资料中没有的名称：{word}'
         # A 【待补充…】 placeholder asks the student for a fact; its examples are not claims.
-        claims_text = re.sub(r'【待补充[^】]*】', '', text)
+        # So is a bare field label whose only value is such a placeholder (推免资格状态：【待补充】).
+        claims_text = re.sub(r'(?m)^[ \t]*(?:#{1,6}[ \t]*)?(?:[-*+][ \t]*)?推免资格(?:状态)?[：:]?[ \t]*'
+                             r'(?:\n[ \t]*(?:[-*+][ \t]*)?(?:推免资格(?:状态)?[：:][ \t]*)?)?(?=【待补充)', '', text)
+        claims_text = re.sub(r'【待补充[^】]*】', '', claims_text)
         for marker in CLAIMS:
             if marker == '推免资格' and any(e.role == 'eligibility_status' for e in self.evidence):
                 continue
