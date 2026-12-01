@@ -19,6 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 from baoyan.accounts import AccountSettings
 from baoyan.modules.information_search.follows import Store
 from baoyan.modules.information_search import api
+from baoyan.modules.information_search import follow_api
 from baoyan.modules.information_search import wechat_preferences as preferences
 from baoyan.modules.message_sources import api as message_api
 from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResults
@@ -34,8 +35,8 @@ TITLE = "示例夏令营通知"
 PUBLISHER = "示例保研资讯"
 
 
-async def wechat_search(_query):
-    return WeChatResults(items=[
+def historical_articles():
+    result = WeChatResults(items=[
         WeChatHit(title=TITLE, url="https://mp.weixin.qq.com/s/invitefixture",
                   publisher=PUBLISHER, follow_account="biz:fixture01", bucket="selected",
                   read_status="readable", excerpt="夏令营通知"),
@@ -45,6 +46,24 @@ async def wechat_search(_query):
         WeChatHit(title="未核验的夏令营线索", url="https://mp.weixin.qq.com/s/unknownfixture",
                   read_status="readable", excerpt="夏令营线索"),
     ])
+    result.items[0]._publisher_id = 'fixture01'
+    result.items[0]._article_key = ('fixture01', '1', '1')
+    return result
+
+
+async def wechat_search(_query):
+    return historical_articles()
+
+
+async def account_lookup(_query, **_kwargs):
+    hit = (await wechat_search(_query)).items[0]
+    return WeChatResults(items=[hit])
+
+
+def article_fixture(_url, **_kwargs):
+    return dict(publisher_id='fixture01', publisher_alias='', publisher=PUBLISHER,
+                title=TITLE, url='https://mp.weixin.qq.com/s/invitefixture',
+                article_key=('fixture01', '1', '1'), text='夏令营通知')
 
 
 def use_account(context, client):
@@ -226,70 +245,75 @@ def verify(browser, width, origin, primary, other, gate, store):
                     publisher=PUBLISHER, switch_status=refused.value.status, in_flight_owner_isolated=True, confirmation_requests=len(confirms))
 
 
-def verify_feedback(browser, width, origin, primary, other):
+def verify_feedback(browser, width, origin, primary, other, store):
+    # Existing reading history, not a replacement for the retired message-page search.
+    # Every recommendation decision, follow, rating and read below still uses the UI.
+    for client in (primary, other):
+        identity = client.get('/web-api/auth/me', headers=test_web.HEADERS)
+        identity.raise_for_status()
+        owner = identity.json()['id']
+        with preferences.PersonalStore(store.path).database() as db:
+            hits = historical_articles().items
+            preferences.remember_articles(db, owner, hits)
+            preferences.remember_hits(db, owner, hits, '与既有阅读历史相关')
     with browser.new_context(viewport={"width": width, "height": 940}) as context:
         use_account(context, primary)
         context.route("https://mp.weixin.qq.com/**", lambda route: route.fulfill(body="fixture"))
         page = context.new_page()
-        url = origin + "/research/messages#source-follows"
+        url = origin + "/research/messages?digest=messages"
         page.goto(url)
-        panel = page.get_by_role("dialog", name="管理定时关注")
+        panel = page.get_by_role("dialog", name="选择你想关注的来源")
         manager = panel.get_by_role("heading", name=PUBLISHER, exact=True)
         personal = page.get_by_role("region", name="公众号动态")
-        invitation = personal.get_by_role("heading", name=f"需要关注「{PUBLISHER}」吗？")
+        invitation = panel.get_by_role("heading", name=f"需要关注「{PUBLISHER}」吗？")
+        invitation_card = panel.get_by_role("article").filter(
+            has=page.get_by_role("heading", name=f"需要关注「{PUBLISHER}」吗？", exact=True))
 
         def close_manager():
             if panel.is_visible():
-                panel.get_by_role("button", name="关闭").click()
+                panel.get_by_role("button", name="暂时跳过", exact=True).click()
 
         def open_manager():
-            page.get_by_role("button", name="管理定时关注", exact=True).click()
+            page.get_by_role("button", name="＋ 管理关注", exact=True).click()
 
-        def expand(label):
-            summary = personal.get_by_text(label, exact=True)
-            if not summary.evaluate("(element) => element.parentElement.open"):
-                summary.click()
-
-        def search():
-            close_manager()
-            expand("查找公众号文章")
-            personal.get_by_label("检索关键词", exact=True).fill(PUBLISHER)
-            with page.expect_response(lambda r: r.url.endswith("/wechat/search")) as found:
-                personal.get_by_role("button", name="搜索公众号文章").click()
-            assert found.value.status == 200
-            expand("添加公众号与来源推荐")
+        def open_recommendations():
+            if not panel.is_visible():
+                open_manager()
 
         def lookup():
-            expand("添加公众号与来源推荐")
-            personal.get_by_label("还想关注哪个公众号？").fill(PUBLISHER)
-            personal.get_by_role("button", name="查找公众号").click()
+            if not panel.is_visible():
+                open_manager()
+            panel.get_by_label("公众号名称、文章标题或原文链接", exact=True).fill(PUBLISHER)
+            with page.expect_response(lambda r: r.url.endswith('/wechat-account-lookup')) as found:
+                panel.get_by_role("button", name="搜索公众号", exact=True).click()
+            assert found.value.status == 200
 
-        expect(panel).to_be_visible()
-        search()
+        open_recommendations()
         expect(invitation).to_be_visible()
-        personal.get_by_role("button", name="暂不关注").click()
+        invitation_card.get_by_role("button", name="暂不关注").click()
         expect(invitation).to_have_count(0)
         page.reload()
-        expect(panel).to_be_visible()
-        search()
+        open_recommendations()
         expect(invitation).to_have_count(0)
         lookup()
-        add = personal.get_by_role("button", name="关注", exact=True)
+        add = panel.get_by_role("button", name="关注该公众号", exact=True)
         add.click()
-        open_manager()
         expect(manager).to_be_visible()
+        expect(panel.get_by_role("button", name="已保存到工作台", exact=True)).to_be_disabled()
         close_manager()
         account = personal.locator("section").filter(has=page.get_by_role("heading", name=f"{PUBLISHER} · 1 篇未读"))
         expect(account).to_be_visible()
-        expect(personal.get_by_role("button", name="已关注", exact=True)).to_be_disabled()
         open_manager()
         page.once("dialog", lambda d: d.accept())
         panel.get_by_role("article").filter(has=page.get_by_role("heading", name=PUBLISHER, exact=True)).get_by_role("button", name="移除").click()
         expect(manager).to_have_count(0)
         close_manager()
         expect(account).to_have_count(0)
+        lookup()
         expect(add).to_be_enabled()
         add.click()
+        expect(panel.get_by_role("button", name="已保存到工作台", exact=True)).to_be_disabled()
+        close_manager()
         expect(account).to_be_visible()
         article = personal.locator("section article").filter(has_text=TITLE)
         helpful = article.get_by_role("button", name="很有帮助")
@@ -305,7 +329,6 @@ def verify_feedback(browser, width, origin, primary, other):
         zero = personal.get_by_role("heading", name=f"{PUBLISHER} · 0 篇未读")
         expect(zero).to_be_visible()
         page.reload()
-        expect(panel).to_be_visible()
         close_manager()
         expect(zero).to_be_visible()
         expect(less).to_have_attribute("aria-pressed", "true")
@@ -317,10 +340,11 @@ def verify_feedback(browser, width, origin, primary, other):
         assert switched.value.json()['email'] == f'other-{width}@example.org'
         close_manager()
         expect(manager).to_have_count(0)
-        expect(personal.get_by_text("暂无公众号动态。")).to_be_visible()
-        search()
+        expect(personal.get_by_text("暂无公众号动态，可在顶部「管理关注」添加公众号。")).to_be_visible()
+        open_recommendations()
         expect(invitation).to_be_visible()
-        personal.get_by_role("button", name="关注公众号", exact=True).click()
+        invitation_card.get_by_role("button", name="关注公众号", exact=True).click()
+        expect(panel).not_to_be_visible()
         expect(account).to_be_visible()
         expect(less).to_have_attribute("aria-pressed", "false")
         expect(helpful).to_have_attribute("aria-pressed", "false")
@@ -391,6 +415,8 @@ def main():
         worker = threading.Thread(target=server.run,kwargs={"sockets":[listener]},daemon=True)
         with (patch.object(api, "search_wechat", wechat_search),
               patch.object(message_api, "search_wechat", wechat_search),
+              patch.object(follow_api, "search_wechat", account_lookup),
+              patch.object(follow_api, "read_article", article_fixture),
               patch.object(preferences, "json_completion", AsyncMock(return_value=(preferences.Profile(), {}, None))),
               patch.dict(os.environ, {"BAOYAN_WECHAT_SELECTED_IDS":'["fixture01"]', "MODEL_API_KEY":"fixture"}),
               patch.object(test_web, "HEADERS", {"Origin":origin,"X-Workspace-Client":"web"})):
@@ -408,7 +434,7 @@ def main():
                             for label,client in [("primary",primary),("other",other)]:
                                 test_web.signup(client,root/"accounts",f"{label}-{width}@example.org")
                             journey = verify(browser,width,origin,primary,other,gate,Store(root/"data/information-follows.sqlite3"))
-                            verify_feedback(browser,width,origin,primary,other)
+                            verify_feedback(browser,width,origin,primary,other,Store(root/"data/information-follows.sqlite3"))
                             verify_shared_read(browser, width, origin, primary, other,
                                                Store(root/"data"/"information-follows.sqlite3"))
                             report["viewports"].append(dict(journey, feedback_and_follow_sync=True,
