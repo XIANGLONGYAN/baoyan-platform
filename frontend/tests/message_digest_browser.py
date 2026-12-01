@@ -69,7 +69,7 @@ def check(browser, origin, client, width, store):
             field.fill(query)
             dialog.get_by_role('button', name='查找公众号', exact=True).click()
             expect(dialog.get_by_role('heading', name='示例招生办', exact=True)).to_be_visible()
-        dialog.get_by_role('button', name='关注公众号', exact=True).click()
+        dialog.get_by_role('button', name='关注并接收更新', exact=True).click()
         expect(dialog).not_to_be_visible()
         page.reload()
         expect(page.get_by_text('已启用 · 每15分钟检查', exact=True)).to_be_visible()
@@ -100,7 +100,7 @@ def check(browser, origin, client, width, store):
         field.fill('无法连接')
         dialog.get_by_role('button', name='查找公众号', exact=True).click()
         expect(dialog.get_by_text('公众号服务暂时无法连接，请稍后重试。')).to_be_visible()
-        expect(dialog.get_by_role('button', name='关注公众号', exact=True)).to_have_count(0)
+        expect(dialog.get_by_role('button', name='关注并接收更新', exact=True)).to_have_count(0)
         STATE['fail'] = False
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=PROOF/f'{width}-management.png', full_page=True)
@@ -125,7 +125,7 @@ def main():
                         if server.started: break
                         time.sleep(.05)
                     with sync_playwright() as pw:
-                        browser = pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE', 'C:/Program Files/Google/Chrome/Application/chrome.exe'))
+                        browser = pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE'))
                         for width in (1280, 375):
                             with httpx.Client(base_url=origin, trust_env=False) as client:
                                 test_web.signup(client, account_dir, email=f'digest-{width}@example.com')

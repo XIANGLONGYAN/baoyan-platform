@@ -15,6 +15,12 @@ PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZ
 def verify(browser, width):
     context = browser.new_context(viewport={'width': width, 'height': 920})
     page = context.new_page()
+    page.add_init_script("""window.readerReply = null;
+      window.addEventListener('message', event => {
+        if (event.data?.channel !== 'yanlu-local-reader-v2' || event.data.action !== 'ping') return;
+        if (window.readerReply || event.data.userId !== 'a') event.ports[0].postMessage({requestId:event.data.requestId,
+          status:event.data.userId === 'a' ? window.readerReply : 'unpaired'});
+      });""")
     owner = 'a'
     personal_session = False
     logged = False
@@ -23,11 +29,13 @@ def verify(browser, width):
     probe_failure = None
     qq_requests = []
     subscribed = True
+    lookup_saved = False
+    lookup_saves = []
     null_qr = False
     identity_requests = []
 
     def serve(route):
-        nonlocal subscribed, logged, probe_failure
+        nonlocal subscribed, logged, probe_failure, lookup_saved
         url = urlsplit(route.request.url)
         path = url.path.removeprefix('/web-api')
         if not url.path.startswith('/web-api/'):
@@ -40,10 +48,23 @@ def verify(browser, width):
         elif '/qq/' in path:
             qq_requests.append(path)
             return route.fulfill(status=410,json={})
+        elif path == '/information-search/wechat-account-lookup':
+            assert route.request.post_data_json == {'query': '普通账号的具体文章标题', 'mode': 'article'}
+            data = [dict(publisher_id='sample01',label='普通资讯号',title='普通账号的具体文章标题',url='https://mp.weixin.qq.com/s/sample',official_evidence_url=None)]
         elif path == '/information-search/follows':
             saved_wechat = [dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[])] if subscribed else []
+            if lookup_saved:
+                saved_wechat.append(dict(id='g',label='普通资讯号',platform='wechat',updates_available=False,evidence=[]))
             saved_xhs = dict(id='x',label='保留的小红书导师关注',platform='xiaohongshu',updates_available=False,evidence=[])
             data=dict(follows=[*saved_wechat, saved_xhs],accounts=[])
+        elif path == '/information-search/wechat-article-follows':
+            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=False,expected_publisher_id='sample01')
+            lookup_saved = True
+            lookup_saves.append(owner)
+            data = dict(id='g')
+        elif path == '/information-search/follows/g':
+            lookup_saved = False
+            return route.fulfill(status=204)
         elif path == '/information-search/follows/f':
             subscribed=False
             return route.fulfill(status=204)
@@ -96,16 +117,56 @@ def verify(browser, width):
         for name in ('小红书','微信','知乎'):
             expect(dialog.get_by_role('heading',name=name,exact=True)).to_be_visible()
         expect(dialog.get_by_text('工作台公开检索凭据已配置')).to_be_visible()
+        zhihu = dialog.locator('section').filter(has=page.get_by_role('heading',name='知乎',exact=True))
+        login = zhihu.get_by_role('link',name='前往知乎登录',exact=True)
+        expect(login).to_have_attribute('href','https://www.zhihu.com/signin')
+        expect(login).to_have_attribute('target','_blank')
+        expect(zhihu.get_by_role('link',name='打开收藏夹继续阅读')).to_have_attribute('href','/research/library')
+        zhihu.get_by_text('登录后如何回到工作台继续阅读？',exact=True).click()
+        expect(zhihu.get_by_role('link',name='下载本机阅读器')).to_have_attribute('href','/assets/local-article-reader.zip')
+        expect(zhihu.get_by_text('本人知乎登录由知乎页面确认',exact=False)).to_be_visible()
+        expect(zhihu.get_by_text('本人已登录',exact=True)).to_have_count(0)
+        expect(zhihu.get_by_text('未检测到可用的本机阅读器',exact=False)).to_be_visible(timeout=8000)
+        page.evaluate("window.readerReply = 'unpaired'")
+        zhihu.get_by_role('button',name='检查本机阅读器').click()
+        expect(zhihu.get_by_text('本机阅读器尚未绑定当前工作台账号',exact=False)).to_be_visible()
+        page.evaluate("window.readerReply = 'ready'; window.dispatchEvent(new Event('yanlu-reader-connected'))")
+        expect(zhihu.get_by_text('本机阅读器已连接当前工作台账号。',exact=True)).to_be_visible()
         expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(0)
         expect(dialog.locator('iframe')).to_have_count(0)
         expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
         expect(dialog.get_by_role('button',name='连接微信',exact=True)).to_have_count(0)
+        expect(dialog.get_by_text('个人小红书连接尚未启用，当前无法扫码。',exact=True)).to_be_visible()
+        expect(dialog.get_by_text('需要授权时，请查看原采集任务的提示。',exact=False)).to_have_count(0)
+        assert not issued
         expect(dialog.get_by_role('button',name='获取小红书二维码')).to_have_count(0)
         dialog.screenshot(path=PROOF/f'platform-{width}.png')
         expect(dialog.get_by_role('heading',name='QQ',exact=True)).to_have_count(0)
         assert not qq_requests
         dialog.get_by_role('button',name='管理公众号关注').click()
-        expect(dialog.get_by_label('高校或院系公众号')).to_be_visible()
+        expect(dialog.get_by_label('公众号名称、文章标题或原文链接')).to_be_visible()
+        expect(dialog.get_by_label('查找方式')).to_have_value('account')
+        dialog.get_by_label('查找方式').select_option('article')
+        dialog.get_by_label('公众号名称、文章标题或原文链接').fill('普通账号的具体文章标题')
+        dialog.get_by_role('button',name='搜索公众号',exact=True).click()
+        expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('link',name='普通账号的具体文章标题',exact=True)).to_have_attribute('href','https://mp.weixin.qq.com/s/sample')
+        dialog.get_by_text('用微信扫码打开原文',exact=True).click()
+        expect(dialog.locator('svg[role="img"]')).to_be_visible()
+        dialog.screenshot(path=PROOF/f'wechat-title-{width}.png')
+        dialog.get_by_role('button',name='关注该公众号',exact=True).click()
+        expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+        page.once('dialog',lambda confirm:confirm.accept())
+        dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
+        expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_be_enabled()
+        dialog.get_by_role('button',name='关注该公众号',exact=True).click()
+        expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+        assert lookup_saves == ['a','a']
+        page.once('dialog',lambda confirm:confirm.accept())
+        dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
+        dialog.get_by_label('公众号名称、文章标题或原文链接').fill('另一篇文章')
+        expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_have_count(0)
+        dialog.get_by_label('查找方式').select_option('account')
         expect(dialog.get_by_label('知乎关注关键词')).to_have_count(0)
         expect(dialog.get_by_text('保留的小红书导师关注')).to_have_count(0)
         expect(dialog.get_by_role('link',name='从导师发现报告选择已确认院系的导师')).to_have_count(0)
@@ -162,6 +223,8 @@ def verify(browser, width):
         expect(chooser).to_have_value('zhihu')  # Explicit URL filter survives sign-in changes.
         trigger.click()
         expect(dialog.get_by_text('本人未登录')).to_be_visible()
+        expect(dialog.get_by_text('本机阅读器尚未绑定当前工作台账号',exact=False)).to_be_visible()
+        expect(dialog.get_by_text('本机阅读器已连接当前工作台账号。',exact=True)).to_have_count(0)
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
         null_qr=True
         dialog.get_by_role('button',name='刷新登录状态').click()

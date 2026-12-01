@@ -1,5 +1,6 @@
 """R2 canonical facts, old SQLite migrations, owner isolation and native image processing."""
 import copy
+import hashlib
 from io import BytesIO
 import json
 import sqlite3
@@ -11,7 +12,7 @@ import pytest
 from test_web import web, HEADERS, signup
 from test_profile_intake import sample, submission, BASE
 from baoyan.modules.profile_intake.schemas import ProfileWrite, BasicWrite, RecordWrite, ResumeRecord
-from baoyan.modules.profile_intake.store import ProfileStore
+from baoyan.modules.profile_intake.store import ProfileStore, canonical
 from baoyan.modules.profile_intake.context import profile_facts
 from baoyan.modules.materials.store import MaterialStore
 from baoyan.modules.materials.file_library import normalize
@@ -195,11 +196,19 @@ def test_certificate_suggestions_explicit_confirmation_replay_and_errors(web, mo
     f = client.post('/web-api/materials/files', headers=HEADERS, files={'file': ('证书.jpg', image(), 'image/jpeg')}).json()
     path = f"/web-api/materials/files/{f['id']}"
     data = {'request_id': str(uuid4())}
+    for denied in (data, {**data, 'image_consent': False}):
+        response = client.post(path + '/recognize', headers=HEADERS, json=denied)
+        assert response.status_code == 422 and response.json()['detail']['code'] == 'IMAGE_CONSENT_REQUIRED'
+        assert calls == []
+    data['image_consent'] = True
     result = client.post(path + '/recognize', headers=HEADERS, json=data)
     assert result.status_code == 200, result.text
     result = result.json()
+    assert result['consented_at'] and result['consented_at'].endswith('Z')
     assert result['items'][0]['recipient_mismatch'] and result['items'][0]['suggested_filename'] == '2025-06_数学建模竞赛_二等奖.jpg'
     assert client.post(path + '/recognize', headers=HEADERS, json=data).json() == result and len(calls) == 1
+    assert client.post(path + '/recognize', headers=HEADERS, json={'request_id': data['request_id']}).status_code == 422
+    assert len(calls) == 1
     assert client.get(BASE, headers=HEADERS).json()['latest']['resume_records'] == []
     confirm = version(1, recognition_id=data['request_id'], item_index=0, confirmed=False)
     assert client.post(path + '/confirm-recognition', headers=HEADERS, json=confirm).status_code == 422
@@ -215,10 +224,32 @@ def test_certificate_suggestions_explicit_confirmation_replay_and_errors(web, mo
     async def failure(*args, **kwargs):
         raise ModelError('MODEL_QUOTA', 429)
     monkeypatch.setattr(certificates, 'json_completion', failure)
-    failed = {'request_id': str(uuid4())}
+    failed = {'request_id': str(uuid4()), 'image_consent': True}
     for _ in range(2):
         response = client.post(path + '/recognize', headers=HEADERS, json=failed)
         assert response.status_code == 429 and response.json()['detail']['code'] == 'MODEL_QUOTA'
+
+
+def test_old_certificate_receipt_is_readable_and_replay_still_requires_image_consent(web, monkeypatch):
+    client, *_, user = web
+    monkeypatch.setattr(certificates, 'json_completion', lambda *a, **kw: pytest.fail('old receipt must replay without a model call'))
+    file = client.post('/web-api/materials/files', headers=HEADERS, files={'file': ('旧证书.jpg', image(), 'image/jpeg')}).json()
+    request_id = str(uuid4())
+    receipt = dict(request_id=request_id, file_id=file['id'], sha256=file['sha256'], items=[])
+    fingerprint = hashlib.sha256(canonical(['certificate.v1', file['id'], file['sha256']]).encode()).hexdigest()
+    profiles = client.app.state.profiles
+    profiles.reserve_assist(user['id'], request_id, fingerprint, '2026-11-27', 200)
+    profiles.finish_assist(user['id'], request_id, succeeded=True, result=receipt)
+    path = f"/web-api/materials/files/{file['id']}"
+    response = client.get(path+'/recognitions/'+request_id, headers=HEADERS)
+    assert response.status_code == 200 and response.json()['consented_at'] is None
+    response = client.post(path+'/recognize', headers=HEADERS, json={'request_id': request_id})
+    assert response.status_code == 422 and response.json()['detail']['code'] == 'IMAGE_CONSENT_REQUIRED'
+    response = client.post(path+'/recognize', headers=HEADERS, json={'request_id': request_id, 'image_consent': True})
+    assert response.status_code == 200 and response.json()['consented_at'] is None
+    with profiles.connection() as db:
+        assert json.loads(db.execute('SELECT result FROM assist_calls WHERE owner=? AND request_id=?',
+                                    (user['id'], request_id)).fetchone()[0]) == receipt
 
 
 def test_canonical_facts_keep_multiple_education_and_redact_private_text(tmp_path):

@@ -122,7 +122,7 @@ def test_provider_upgrade_retains_identity_history_and_pause(tmp_path, upstream)
     assert store.add_provider('a', BIZ, 'new', MP) == old
     row, = store.list('a')
     assert not row['enabled'] and row['due'] is None and len(row['evidence']) == 1
-    assert not row['baseline_only']
+    assert row['baseline_only'] and not row['recurring_enabled']
     store.toggle('a', old, True)
     lease = store.claim(now=9999999999)
     assert store.add_provider('a',BIZ,'new',MP) == old
@@ -352,3 +352,71 @@ def test_network_failure_phase_logged_without_private_payload_then_recovers(upst
     state['failed']=False
     articles,error=WeRSS().collect({'werss_biz':BIZ,'werss_id':MP})
     assert error is None and len(articles)==1
+
+
+def test_provider_combines_explicit_permission_baseline_dedup_and_revocation(tmp_path,upstream,monkeypatch):
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:100)
+    store=Store(tmp_path/'combined.db')
+    first=store.add_provider('alice',BIZ,'publisher',MP)
+    assert store.add_provider('alice',BIZ,'publisher',MP)==first
+    assert store.list('alice')[0]['recurring_enabled']
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+    with store.database() as db:
+        assert db.execute('SELECT COUNT(*) FROM wechat_delivery_cursors').fetchone()[0]==1
+        assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==0
+    upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:1000,owner_active=lambda _:True)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:1900,owner_active=lambda _:True)
+    stale=store.claim(now=2800)
+    assert stale and store.toggle('alice',first,False)
+    store.finish(stale,[('late','late','https://mp.weixin.qq.com/s/late','late')],None,now=2801)
+    reopened=Store(store.path)
+    with reopened.database() as db:
+        assert not db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE follow_id=?',(first,)).fetchone()
+        rows=db.execute('SELECT owner,url FROM wechat_inbox').fetchall()
+        assert [(r['owner'],r['url']) for r in rows]==[('alice','https://mp.weixin.qq.com/s/new')]
+    assert not reopened.list('alice')[0]['enabled'] and reopened.list('bob')==[]
+
+
+def test_legacy_provider_permission_migrates_once_without_main_one_check(tmp_path,upstream,monkeypatch):
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:100)
+    store=Store(tmp_path/'legacy-provider.db')
+    old=store.add_provider('alice',BIZ,'provider',MP)
+    main=store.add('bob','wechat','biz:'+BIZ,'one check',{'publisher_id':BIZ,'name':'publisher'},enabled=True)
+    with store.database() as db:
+        db.execute('DELETE FROM wechat_delivery_permissions')
+        db.execute('DELETE FROM follow_schema_migrations')
+    reopened=Store(store.path)
+    assert reopened.list('alice')[0]['recurring_enabled']
+    assert not reopened.list('bob')[0]['recurring_enabled']
+    stale=reopened.claim(now=100)
+    # Revoke whichever migrated provider lease was active; another owner's lease cannot write it.
+    assert reopened.toggle('alice',old,False)
+    if stale and stale['id']==old:
+        reopened.finish(stale,[('late','late','https://mp.weixin.qq.com/s/late','late')],None,now=101)
+    with Store(store.path).database() as db:
+        assert not db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE follow_id=?',(old,)).fetchone()
+    assert store.add_provider('bob',BIZ,'upgraded',MP)==main
+    row=store.list('bob')[0]
+    assert row['baseline_only'] and not row['recurring_enabled']
+
+
+def test_main_one_check_upgrade_then_explicit_recurring_keeps_due(tmp_path,upstream,monkeypatch):
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:100)
+    store=Store(tmp_path/'one-check-recurring.db')
+    identifier=store.add('alice','wechat','biz:'+BIZ,'one check',{'publisher_id':BIZ,'name':'publisher'})
+    assert store.add_provider('alice',BIZ,'provider',MP)==identifier
+    assert not store.list('alice')[0]['recurring_enabled']
+    assert store.toggle('alice',identifier,True,recurring=True)
+    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+    row=store.list('alice')[0]
+    assert row['recurring_enabled'] and row['due']==1000 and not row['baseline_only']
+    with store.database() as db:
+        assert db.execute('SELECT COUNT(*) FROM wechat_delivery_cursors').fetchone()[0]==1
+        assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==0
+    upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
+    for now in (1000,1900):
+        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
+    assert store.list('alice')[0]['due']==2800
+    with store.database() as db:
+        assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==1

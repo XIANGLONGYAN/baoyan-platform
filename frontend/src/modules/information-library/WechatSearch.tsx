@@ -1,4 +1,5 @@
 import { followNextCheck, followStatus, wechatRateLimitMessage } from '../information-search/followStatus';
+import FollowPanel from '../information-search/FollowPanel';
 import OpportunityImport from './OpportunityImport';
 import { useId, useLayoutEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -51,7 +52,15 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const action = useMutation({
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
       request(base+url,{method,body:body && JSON.stringify(body)}),
-    onSuccess: (_, {url}) => { void cache.invalidateQueries({queryKey: url === '/wechat-provider/confirm' ? ['information-follows'] : key}); if(url === '/wechat-provider/confirm') onFollowed?.(); }
+    onSuccess: async (_, {url}) => {
+      const confirmed = url === '/wechat-suggestions/confirm' || url === '/wechat-provider/confirm';
+      const updates = [cache.invalidateQueries({queryKey: confirmed ? ['information-follows'] : key})];
+      if (url.endsWith('/read')) {
+        updates.push(cache.invalidateQueries({queryKey: ['information-messages', 'wechat-inbox']}));
+      }
+      if (confirmed) onFollowed?.();
+      await Promise.all(updates);
+    }
   });
   const lookup = useMutation({
     mutationFn: (term:string) => request<ProviderDiscovery>(base+'/wechat-provider/discover', {method:'POST',body:JSON.stringify({query:term})}),
@@ -93,14 +102,14 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
             <p>{a.excerpt}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</section>;
       })}
       {!managementOpen && !accounts.length && follows.isSuccess && <p className="digest-empty">暂无公众号动态，可在顶部「管理关注」添加公众号。</p>}
-      {managementOpen && <div className="digest-tools"><h3>查找并关注公众号</h3>
+      {managementOpen && provider.data?.configured === false && <FollowPanel discovery="" candidates={[]} initialOpen embedded wechatOnly />}
+      {managementOpen && provider.data?.configured !== false && <div className="digest-tools"><h3>查找并关注公众号</h3>
       <form className="information-filters" onSubmit={e=>{e.preventDefault();if(name.trim()) lookup.mutate(name.trim());}}>
         <label>公众号名称、文章标题或文章链接<input type="search" placeholder="输入你想关注的公众号或一篇文章" value={name} maxLength={2000} onChange={e=>setName(e.target.value)}/></label>
         <button className="button button--primary" disabled={!name.trim()||lookup.isPending||!provider.data?.configured}>查找公众号</button></form>
       <p className="information-muted">输入公众号名称、文章标题或微信文章链接，查找发布账号后关注。</p>
       {lookup.data?.article_title_scope === 'provider_library' && <p className="information-muted" role="status">本次标题查找仅覆盖服务已收录的文章，公开文章检索暂不可用。</p>}
       {provider.isPending && <p role="status">正在读取公众号服务状态…</p>}
-      {provider.data?.configured === false && <p role="status">公众号查找服务尚未配置，请联系管理员。</p>}
       {lookup.data?.warning && <p role="status" className="information-muted">{warningMessage(lookup.data.warning)}</p>}
       {lookup.isPending && <p role="status">正在查找匹配公众号…</p>}
       {(tracking.isError || update.isError || provider.isError) && <p role="alert">{searchError(tracking.error || update.error || provider.error)}</p>}
@@ -108,7 +117,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         {m.description && <p>{m.description}</p>}
         {m.article_url && <a href={m.article_url} target="_blank" rel="noreferrer">{m.article_title || '查看匹配文章'}</a>}
         <div className="information-actions"><button className="button button--primary" disabled={already(m.id)||action.isPending}
-          onClick={()=>confirm(m.id)}>{already(m.id)?'已关注':'关注公众号'}</button></div></article>)}
+          onClick={()=>confirm(m.id)}>{already(m.id)?'已关注':'关注并接收更新'}</button></div></article>)}
       {lookup.isSuccess && lookup.variables===name.trim() && !lookup.data.candidates.length && <p role="status">暂未找到匹配公众号，可换用名称或文章链接重试。</p>}
       </div>}
       {(action.isError||lookup.isError||articles.isError||follows.isError) &&
