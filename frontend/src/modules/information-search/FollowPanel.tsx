@@ -74,7 +74,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   });
   const remove = useMutation({
     mutationFn: (id: string) => request(`${path}/${id}`, { method: 'DELETE' }),
-    onSuccess: changed,
+    onSuccess: () => { setSavedAccount(''); addAccount.reset(); return changed(); },
   });
   const error = discover.error || add.error || toggle.error || remove.error;
   const follows = data.data?.follows.filter(follow => !wechatOnly || follow.platform === 'wechat') ?? [];
@@ -88,12 +88,12 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         event.preventDefault();
         if (account.trim().length >= 2 && !lookup.isPending) lookup.mutate(account.trim());
       }}>
-        <label>查找方式<select value={lookupMode} onChange={event => { setLookupMode(event.target.value as 'account' | 'article'); lookup.reset(); }}>
+        <label>查找方式<select value={lookupMode} onChange={event => { setLookupMode(event.target.value as 'account' | 'article'); lookup.reset(); addAccount.reset(); setSavedAccount(''); }}>
           <option value="account">公众号名称</option><option value="article">文章标题</option>
         </select></label>
         <label>公众号名称、文章标题或原文链接
           <input value={account} maxLength={2000} placeholder={lookupMode === 'article' ? '输入文章标题，也可粘贴微信原文链接' : '输入公众号名称，也可粘贴微信原文链接'}
-            onChange={event => { setAccount(event.target.value); lookup.reset(); }} />
+            onChange={event => { setAccount(event.target.value); lookup.reset(); addAccount.reset(); setSavedAccount(''); }} />
         </label>
         <button type="submit" className="button button--secondary" disabled={account.trim().length < 2 || lookup.isPending}>
           {lookup.isPending ? '正在搜索公众号…' : '搜索公众号'}

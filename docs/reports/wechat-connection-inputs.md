@@ -11,3 +11,5 @@
 截图：[桌面](../frontend-review/wechat-account-lookup/desktop.png)、[窄屏](../frontend-review/wechat-account-lookup/mobile.png)，使用合成账号与文章，不是真实微信检索证据。浏览器入口为 frontend/tests/platform_connections_browser.py，继续由现有 CI 平台连接回归执行。
 
 本批未执行真实微信检索或本人微信内关注，未配置生产、推送或发布。真实样本召回、手机扫描原文和微信实际关注仍待主控继续验收。用户隔离和保存沿用原 #154/#99 的认证 API 与稳定 ID 校验。
+
+独审补修：原窗口关注后移除时，候选保留旧“已保存”标记导致不能再点。移除成功清除保存标记和反馈；修改输入或模式也清除旧反馈。现有平台连接浏览器新增同窗口关注、删除、重新关注并确认两次实际 POST 的回归。
