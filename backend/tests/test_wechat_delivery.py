@@ -300,6 +300,7 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
     search_results = ['impostor', 'original', 'unproven']
     official_url = 'https://grad.example.edu.cn/news/open-day'
     university_pages = []
+    university_row = '信息学院'
 
     async def search(self, query):
         if query.endswith('site:edu.cn'):
@@ -309,7 +310,7 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
 
     def download_university(url, domains, **options):
         assert url == official_url
-        return url, 'text/html', f'<title>样例大学招生</title><table><tr><td>信息学院</td><td>{articles}original</td></tr></table>'.encode()
+        return url, 'text/html', f'<title>样例大学招生</title><table><tr><td>{university_row}</td><td>{articles}original</td></tr></table>'.encode()
 
     def download(url, domains, **options):
         assert domains == ('mp.weixin.qq.com',)
@@ -330,6 +331,11 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
     assert lookup.status_code == 200 and lookup.json() == []
     search_results.clear()
     university_pages.append(official_url)
+    university_row = '另一所大学信息学院'
+    sources['original'] = (biz, '1', '另一所大学信息学院')
+    ambiguous = client.post(api + '/wechat-account-lookup', json={'query': publisher}, headers=HEADERS)
+    assert ambiguous.status_code == 200 and ambiguous.json() == []
+    university_row = '信息学院'
     sources['original'] = (biz, '1', 'Information School')
     fallback = client.post(api + '/wechat-account-lookup', json={'query': publisher}, headers=HEADERS)
     sources['original'] = (biz, '1', publisher)
@@ -364,7 +370,9 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
         task.execute()
         return client.get(api + '/wechat-inbox', headers=HEADERS).json()
 
-    assert not tick(['original', 'impostor'])
+    assert not tick(['impostor'])
+    with store.database() as db:
+        assert db.execute('SELECT 1 FROM wechat_delivery_cursors WHERE follow_id=?', (follow_id,)).fetchone()
     notice, = tick(['original', 'impostor', 'new'])
     assert notice['url'] == articles + 'new' and not notice['is_read']
     assert tick(['original', 'new']) == [notice]
@@ -374,3 +382,35 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
     assert client.get(api + '/wechat-inbox', headers=HEADERS).json() == []
     assert client.patch(api + '/follows/' + follow_id,
                         json={'enabled': False, 'recurring': False}, headers=HEADERS).status_code == 404
+
+def test_unlisted_publisher_search_respects_platform_verification(monkeypatch):
+    import asyncio
+
+    from baoyan.web_sources import WebError
+
+    options = {'publisher_id': 'unlisted01', 'short_links': {}}
+    criteria = {'name': 'Publisher'}
+
+    async def never_search_another_source(*args, **kwargs):
+        raise AssertionError('A verification response ends this scheduled check.')
+
+    monkeypatch.setattr(follow_runner, 'university_article_links', never_search_another_source)
+
+    async def restricted(*args, **kwargs):
+        raise WebError('OFFICIAL_ACCESS_RESTRICTED')
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', restricted)
+    try:
+        asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    except WebError as error:
+        assert error.code == 'OFFICIAL_ACCESS_RESTRICTED'
+    else:
+        raise AssertionError('The platform restriction must be preserved.')
+
+    async def verification(*args, **kwargs):
+        return WeChatResults(items=[WeChatHit(title='Verification', url='https://mp.weixin.qq.com/s/testgate',
+                                              read_status='verification_required')])
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', verification)
+    result = asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    assert follow_runner.wechat_check_error(result.items) == 'VERIFICATION_REQUIRED'

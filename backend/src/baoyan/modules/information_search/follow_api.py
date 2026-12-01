@@ -190,6 +190,9 @@ def create_router(store, discoveries, owner_dependency):
                 if not same_name and reference:
                     section = account_name(reference[2])
                     campus = re.fullmatch(r'(.{2,16}?大学)(.{3,})', name)
+                    if campus and any(re.search(r'大学(?!生)', value.replace(campus[1], ''))
+                                      for value in (section, publisher)):
+                        continue
                     same_name = name in section or bool(
                         campus and campus[1] in account_name(reference[1])
                         and (campus[2] in section or campus[2] in publisher))
@@ -251,6 +254,11 @@ def create_router(store, discoveries, owner_dependency):
             criteria = {'publisher_id': publisher, 'name': label}
             if not by_id and publisher not in selected:
                 criteria['unlisted_publisher'] = True
+                heading = unicodedata.normalize('NFKC', article['title']).strip()
+                prefix, *activity = re.split(r'20[0-9]{2}|夏令营|招生|预推免|考核|复试|报名', heading, maxsplit=1)
+                subject = account_name(prefix)
+                if activity and 3 <= len(subject) <= 64:
+                    criteria['publisher_search_term'] = subject
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])

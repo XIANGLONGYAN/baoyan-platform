@@ -8,7 +8,9 @@ import time
 from urllib.parse import urlsplit
 
 from baoyan.accounts import can_run_background_job
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat, verified_identity
+from baoyan.modules.message_sources.wechat_search import (
+    UNIVERSITY_WECHAT_IDS, search_wechat, university_article_links, verified_identity,
+)
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import WebError
 from .api import Mentor, compact, identity_excerpt, scoped_query, source_url
@@ -68,6 +70,36 @@ async def collect_zhihu(query, searcher):
     return evidence, None
 
 
+async def search_unlisted_publisher(criteria, options):
+    query = criteria['name'] + ' 推免 夏令营 最新通知'
+    result = None
+    search_error = None
+    try:
+        result = await search_wechat(query, allow_unlisted_publisher=True, **options)
+    except WebError as error:
+        if error.code != 'FOLLOW_TEMPORARILY_UNAVAILABLE':
+            raise
+        search_error = error
+    if result and (any(verified_identity(hit) for hit in result.items) or wechat_check_error(result.items) == 'VERIFICATION_REQUIRED'):
+        return result
+
+    async def read_public_links():
+        references = await university_article_links(criteria.get('publisher_search_term') or criteria['name'])
+        if references:
+            return await search_wechat('', direct_urls=references, allow_unlisted_publisher=True, **options)
+        return None
+
+    try:
+        alternative = await asyncio.wait_for(read_public_links(), timeout=14)
+        if alternative and any(verified_identity(hit) for hit in alternative.items):
+            return alternative
+    except (WebError, TimeoutError):
+        pass
+    if search_error is not None:
+        raise search_error
+    return result
+
+
 async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
@@ -93,9 +125,8 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
                 raise WebError('FOLLOW_TARGET_INVALID')
             unlisted = criteria.get('unlisted_publisher') is True
             options = {'publisher_id': publisher, 'short_links': follow.get('short_links')}
-            if unlisted:
-                options['allow_unlisted_publisher'] = True
-            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', **options)
+            result = (await search_unlisted_publisher(criteria, options) if unlisted else
+                      await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', **options))
             if selected_only and (not selected_publisher(publisher) or any(
                 hit.read_status == 'readable' and (hit.bucket != 'selected' or hit.follow_account != 'biz:' + publisher)
                 for hit in result.items

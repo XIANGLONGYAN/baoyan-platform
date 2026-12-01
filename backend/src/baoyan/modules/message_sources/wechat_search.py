@@ -129,6 +129,8 @@ def public_article_links(page_url):
     if 'html' not in media.partition(';')[0].lower():
         return {}
     document = BeautifulSoup(html, 'html.parser')
+    for hidden in document.select('script, style, template, noscript'):
+        hidden.decompose()
     headings = ' '.join(' '.join(node.stripped_strings) for node in document.select('title, h1, h2')[:4])
     candidates = {}
     for anchor in document.select('a[href]'):
