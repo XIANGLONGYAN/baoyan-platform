@@ -90,7 +90,7 @@ async def generate(payload, profile, target=None):
         '首页cover，正文bullets，章节页section。每页要点简洁，标题不超过30字，要点每条不超过70字。'
         '仅以profile_facts为事实来源，不编造学校、经历、成果、成绩、数字、能力或论文。'
         '没有的事实直接省略；申请是写作场景，不是学生经历。讲稿也必须核对事实。'
-        '不要页码或时长数字进入正文，不输出联系方式或内部证据编号。' + SEMANTICS)
+        '不要页码或时长数字进入正文，不输出联系方式或内部证据编号，不在页面或讲稿里解释写作规则。' + SEMANTICS)
     guard = Facts(ResumeContent(), facts, requirements=context['requirements'], allow_intent=True)
     usage = {}
     for attempt in range(2):

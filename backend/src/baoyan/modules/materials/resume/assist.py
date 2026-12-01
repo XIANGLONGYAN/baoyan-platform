@@ -417,7 +417,7 @@ class Facts:
                     numeric_text = re.sub(
                         r'[^。！？；\n]*',
                         lambda m: re.sub(r'(?<!\d)' + re.escape(e.text) + r'(?!\d)', '', m[0]) if re.search(r'拟|计划|希望|申请|意向', m[0])
-                        and re.search(r'入学|入读|读研|研究生', m[0])
+                        and re.search(r'入学|入读|读研|研究生|硕士|博士|学硕|专硕|直博', m[0])
                         and not re.search(r'本科|毕业|起止', m[0]) else m[0], numeric_text)
                 elif e.text in text:
                     allowed_numbers = allowed_numbers | all_numbers(e.text)
@@ -437,10 +437,12 @@ class Facts:
         for word in LATIN.findall(text):
             if word.casefold() not in self.folded and word.casefold() not in lexical.casefold():
                 return f'资料中没有的名称：{word}'
+        # A 【待补充…】 placeholder asks the student for a fact; its examples are not claims.
+        claims_text = re.sub(r'【待补充[^】]*】', '', text)
         for marker in CLAIMS:
             if marker == '推免资格' and any(e.role == 'eligibility_status' for e in self.evidence):
                 continue
-            if stated(text, marker) and not stated(self.text, marker):
+            if stated(claims_text, marker) and not stated(self.text, marker):
                 return f'资料中没有的说法：{marker}'
         if preference_conflicts(text, self.evidence):
             return '把方法意向写成了已有能力'

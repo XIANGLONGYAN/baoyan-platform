@@ -256,3 +256,21 @@ def test_internal_field_names_are_removed_from_placeholders_only():
     assert clean_generated_text('熟悉 Python 与 C++，使用 PyTorch。', []) == '熟悉 Python 与 C++，使用 PyTorch。'
     # A name that is still left in the text is still checked against the evidence.
     assert smart.grounded_problem('使用 target 工具。', [])
+
+
+def test_placeholder_examples_are_not_claims_but_text_outside_still_is():
+    guard = Facts(ResumeContent(), [])
+    assert guard.problem('- 认识方式：【待补充】（如课程任课教师、实习单位负责人等）')
+    assert guard.problem('【待补充：推荐人如何认识（如课程任课教师、实习单位负责人等）】') is None
+    assert guard.problem('【待补充：拟申请研究生入学年份；当前推免资格状态】') is None
+    assert guard.problem('我已获得推免资格。【待补充：入学年份】')
+    # Numbers and names in a placeholder are still checked.
+    assert guard.problem('【待补充：均分99.8分】')
+
+
+def test_target_year_also_covers_master_and_doctoral_wording():
+    guard = Facts(ResumeContent(), [fact('2027', 'target_time')], allow_intent=True)
+    for text in ('拟申请 2027 年学术硕士。', '计划在2027年申请直博。'):
+        assert guard.problem(text) is None, text
+    assert guard.problem('2027年获得硕士学位。')
+    assert guard.problem('拟申请2028年学术硕士。')
