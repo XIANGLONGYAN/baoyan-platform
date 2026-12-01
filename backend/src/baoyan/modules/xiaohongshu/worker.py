@@ -17,21 +17,35 @@ from .store import TaskStore
 
 @contextmanager
 def worker_lock(directory: Path):
-    """Only one consumer may use this account/state directory (macOS/Linux v0.1)."""
-    import fcntl
+    """Only one consumer may use this account/state directory."""
     path = directory / "worker.lock"
     descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
-    with os.fdopen(descriptor, "w") as handle:
+    with os.fdopen(descriptor, "r+") as handle:
+        if os.name == 'nt':
+            import msvcrt
+            def acquire():
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            def release():
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            def acquire():
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            def release():
+                fcntl.flock(handle, fcntl.LOCK_UN)
         try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            acquire()
+        except OSError:
             raise RuntimeError("此数据目录已有worker运行；单账号初版只允许一个worker。") from None
         try:
             handle.write(str(os.getpid()))
+            handle.truncate()
             handle.flush()
             yield
         finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
+            release()
 
 
 class RequestedCancellation(Exception):

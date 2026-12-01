@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as api from './api';
+import NoticeSearch from './NoticeSearch';
 
 const blank = (): api.FollowTarget => ({ school: '', department: '', source_url: '' });
 const date = (value?: string | null) => value ? new Date(value).toLocaleString('zh-CN') : '尚未完成首次检查';
@@ -25,6 +26,7 @@ export function NewsTicker() {
 }
 
 export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }: { onSaved?: () => void; onDirtyChange?: (dirty: boolean) => void; onSubmitReady?: (submit: () => Promise<boolean>) => void } = {}) {
+  const [discovering, setDiscovering] = useState<number | null>(null);
   const cache = useQueryClient();
   const state = useQuery({ queryKey: ['notice-following'], queryFn: api.following, refetchInterval: 5000 });
   const [enabled, setEnabled] = useState(false);
@@ -67,7 +69,7 @@ export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }
   }, [onSubmitReady, state.isSuccess, dirty, complete, minimum, targets, year, save.mutateAsync]);
   const update = (index: number, key: keyof api.FollowTarget, value: string) => setTargets(rows => rows.map((row, i) => i === index ? { ...row, [key]: value } : row));
   return <section className="notice-following notice-search" aria-labelledby="following-title">
-    <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">请选择 {minimum}–7 组学校和学院。</p></div><span className="notice-following-count">{complete}/7</span></div>
+    <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">输入 {minimum}–7 组学校和学院，可查找官网来源后保存。</p></div><span className="notice-following-count">{complete}/7</span></div>
     {state.isError ? <p role="alert">暂时无法读取关注设置。<button className="text-link" onClick={() => state.refetch()}>重试</button></p> : <>
       <fieldset disabled={busy}>
         <legend className="sr-only">设置关注院校</legend>
@@ -82,6 +84,8 @@ export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }
           <label>高校<input value={target.school} maxLength={80} placeholder="例如：华东理工大学" onChange={e => update(index, 'school', e.target.value)}/></label>
           <label>学院<input value={target.department} maxLength={80} placeholder="例如：化工学院" onChange={e => update(index, 'department', e.target.value)}/></label>
           <label>官网通知栏目（可选）<input type="url" value={target.source_url || ''} placeholder="https://…" onChange={e => update(index, 'source_url', e.target.value)}/></label>
+          <button type="button" className="text-link" disabled={!target.school.trim() || !target.department.trim()} onClick={() => setDiscovering(discovering === index ? null : index)}>查找官网来源</button>
+          {discovering === index && <div className="digest-school-discovery"><NoticeSearch key={target.school+' '+target.department} initial={target.school+' '+target.department+' 推免招生'} chooseSource canSave saving={false} onSave={source => { update(index, 'source_url', source.url); setDiscovering(null); }}/></div>}
           {targets.length > minimum && <button type="button" className="text-link notice-following-remove" onClick={() => setTargets(rows => rows.filter((_, i) => i !== index))}>移除</button>}
         </div>)}</div>
         <div className="notice-following-actions"><button type="button" className="text-link" disabled={targets.length >= 7} onClick={() => setTargets(rows => [...rows, blank()])}>+ 添加关注学校学院</button><button className="button button--primary" disabled={complete < minimum || complete !== targets.length || !year} onClick={() => save.mutate()}>保存关注设置</button>{!!dirty && <span className="notice-muted">尚未保存</span>}</div>

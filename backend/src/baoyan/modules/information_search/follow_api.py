@@ -296,4 +296,6 @@ def create_router(store, discoveries, owner_dependency):
         if not store.read_zhihu(owner, identifier):
             raise HTTPException(404, detail={'code': 'FOLLOW_EVIDENCE_NOT_FOUND'})
 
+    from .wechat_provider_api import create_router as provider_router
+    router.include_router(provider_router(store, owner_dependency))
     return router

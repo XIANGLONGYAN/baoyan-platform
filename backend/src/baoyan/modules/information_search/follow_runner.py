@@ -62,6 +62,9 @@ async def collect_zhihu(query, searcher):
 async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
+        if 'werss_biz' in criteria:
+            from baoyan.modules.message_sources.werss import WeRSS
+            return await asyncio.to_thread(WeRSS().collect, criteria)
         if 'publisher_id' in criteria:
             publisher = criteria['publisher_id']
             selected_only = criteria.get('selected_only')
@@ -138,7 +141,7 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
     if error in BUSY_CODES or error == 'ZHIHU_QUOTA_BUSY':
         store.defer_busy(follow, now=int(clock()))
         return
-    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE', 'ZHIHU_FREE_QUOTA_UNAVAILABLE'}:
+    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE', 'ZHIHU_FREE_QUOTA_UNAVAILABLE', 'WERSS_AUTH_REQUIRED', 'WERSS_NOT_CONFIGURED'}:
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     store.finish(follow, [(key, title[:500], url, excerpt[:260])
                           for key, title, url, excerpt in evidence],

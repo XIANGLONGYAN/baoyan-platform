@@ -1,31 +1,34 @@
 import { followStatus } from '../information-search/followStatus';
 import OpportunityImport from './OpportunityImport';
-import { LinkBookmark } from './Organization';
 import { useId, useLayoutEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, errorMessage, request } from '../../shared/http';
-import type { paths } from '../information-messages/api.generated';
 
 import type { components } from '../information-search/api.generated';
 type Article = components['schemas']['Article'];
-type Suggestion = components['schemas']['Suggestion'];
+type ProviderDiscovery = components['schemas']['ProviderDiscovery'];
+type ProviderStatus = components['schemas']['ProviderStatus'];
 type FollowedAccount = components['schemas']['FollowedAccount'];
-import { following } from '../notices/api';
 type FollowList = components['schemas']['FollowList'];
-type Search = paths['/web-api/information-messages/wechat/search']['post'];
-type Results = Search['responses'][200]['content']['application/json'];
-type Bucket = Results['items'][number]['bucket'];
-const groups: Record<Bucket, string> = {
-  university: '高校 / 学院官方',
-  selected: '精选保研号',
-  unverified: '其他待核',
-};
-
+function warningMessage(code: string) {
+  const messages: Record<string, string> = {
+    MODEL_NOT_CONFIGURED: '公开文章检索尚未配置，本次只查已收录的文章。',
+    MODEL_QUOTA_OR_AUTH: '公开文章检索的授权或额度暂不可用，本次只查已收录的文章。',
+    WERSS_AUTH_REQUIRED: '公众号服务需要重新扫码授权，请联系管理员。',
+    WERSS_UNAVAILABLE: '公众号服务暂时无法连接，请稍后重试。',
+    FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查未完成，服务恢复后会再次检查。',
+  };
+  return messages[code] ?? '部分来源本次未能完成检索，可稍后重试。';
+}
 function searchError(error: unknown) {
   if (error instanceof ApiError) {
+    if (error.code === 'WERSS_AUTH_REQUIRED') return '公众号服务需要重新扫码授权，请联系管理员。';
+    if (error.code === 'WERSS_NOT_CONFIGURED') return '公众号查找服务尚未配置，请联系管理员。';
+    if (error.code === 'WERSS_UNAVAILABLE') return '公众号服务暂时无法连接，请稍后重试。';
+    if (error.code === 'FOLLOW_NOT_FOUND') return '匹配结果已失效，请重新查找。';
     if (error.code === 'VERIFICATION_REQUIRED') return '微信要求验证，请在微信中打开原文查看。';
     if (error.code === 'FOLLOW_ARTICLE_UNAVAILABLE') return '暂时无法读取并核验这篇原文。';
-    if (error.code === 'FOLLOW_TARGET_INVALID') return '此发布账号尚不在可关注的来源名单中。';
+    if (error.code === 'FOLLOW_TARGET_INVALID') return '暂时无法确认这个发布账号，请重新查找。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '微信公开搜索尚未配置，请联系管理员。';
     if (error.code === 'MODEL_QUOTA_OR_AUTH') return '检索服务授权或额度暂不可用，请联系管理员。';
     if (error.code === 'WECHAT_SEARCH_CONFIGURATION') return '公众号来源配置有误，请联系管理员。';
@@ -39,22 +42,20 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const cache = useQueryClient();
   const key = ['information-follows', 'personal-wechat'];
   const [name, setName] = useState('');
-  const [finding, setFinding] = useState('');
+  const [confirmed, setConfirmed] = useState<string[]>([]);
   const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles'), refetchInterval: 15000});
   const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowedAccount[]>(base+'/wechat-accounts'), refetchInterval: 15000});
-  const suggested = useQuery({queryKey: [...key,'suggestions'], queryFn: () => request<Suggestion[]>(base+'/wechat-suggestions')});
-  const matches = useQuery({queryKey: [...key,'matches',finding], enabled: !!finding,
-    queryFn: () => request<Suggestion[]>(base+'/wechat-account-search?q='+encodeURIComponent(finding))});
+  const provider = useQuery({queryKey: [...key, 'provider'], queryFn: () => request<ProviderStatus>(base+'/wechat-provider/status'), enabled: managementOpen});
   const action = useMutation({
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
       request(base+url,{method,body:body && JSON.stringify(body)}),
-    onSuccess: (_, {url}) => { void cache.invalidateQueries({queryKey: url === '/wechat-suggestions/confirm' ? ['information-follows'] : key}); if(url === '/wechat-suggestions/confirm') onFollowed?.(); }
+    onSuccess: (_, {url}) => { void cache.invalidateQueries({queryKey: url === '/wechat-provider/confirm' ? ['information-follows'] : key}); if(url === '/wechat-provider/confirm') onFollowed?.(); }
   });
   const lookup = useMutation({
-    mutationFn: (term:string) => request('/information-messages/wechat/search', {method:'POST',body:JSON.stringify({query:term})}),
-    onSuccess: (_,term) => {setFinding(term); void cache.invalidateQueries({queryKey:key});}
+    mutationFn: (term:string) => request<ProviderDiscovery>(base+'/wechat-provider/discover', {method:'POST',body:JSON.stringify({query:term})}),
+    onSuccess: () => setConfirmed([])
   });
-  const confirm = (target:string) => action.mutate({url:'/wechat-suggestions/confirm',method:'POST',body:{target}});
+  const confirm = (candidate_id:string) => action.mutate({url:'/wechat-provider/confirm',method:'POST',body:{candidate_id}}, {onSuccess: () => setConfirmed(ids => [...ids, candidate_id])});
   const read = (a:Article) => {if (!a.is_read) action.mutate({url:'/wechat-articles/'+a.id+'/read',method:'POST'});};
   function ratings(a:Article) {
     return <div className="information-tabs" role="group" aria-label={'对'+a.title+'的反馈'}>
@@ -65,125 +66,54 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   }
   const accounts = follows.data ?? [];
   const otherArticles = articles.data?.filter(a=>!accounts.some(f=>f.target===a.target)) ?? [];
-  const already = (id:string) => accounts.some(f=>f.target===id);
+  const already = (id:string) => confirmed.includes(id) || accounts.some(f=>f.target===id);
   const tracking = useQuery({queryKey: ['information-follows','management'], queryFn: () => request<FollowList>(base+'/follows'), refetchInterval:60000});
-  const schools = useQuery({queryKey:['notice-following'],queryFn:following,enabled:!!name.trim()});
-  const schoolMatch = (label:string) => schools.data?.targets?.some(t=>t.school && label.includes(t.school));
-  const campusMatches = (tracking.data?.accounts ?? []).filter(a=>name.trim() && (a.label+a.id).toLowerCase().includes(name.trim().toLowerCase()))
-    .sort((a,b)=>Number(Boolean(schoolMatch(b.label)))-Number(Boolean(schoolMatch(a.label))));
   const update = useMutation({
-    mutationFn: async (action: {account: string} | {url: string} | {id: string; enabled?: boolean}) => {
-      if ('id' in action) {
-        await request(base + '/follows/' + action.id, action.enabled === undefined ? {method:'DELETE'} :
-          {method:'PATCH', body: JSON.stringify({enabled: action.enabled})});
-        return action.id;
-      }
-      const result = await request<{id:string}>(base + ('url' in action ? '/wechat-article-follows' : '/follows'), {
-        method:'POST', body:JSON.stringify('url' in action ? action : {platform:'wechat',account:action.account,enable_on_create:true})
-      });
-      return result.id;
-    },
-    onSuccess: async (id, action) => {
-      await cache.invalidateQueries({queryKey:['information-follows']});
-      if ('id' in action) return;
-      if (onFollowed) onFollowed();
-      else document.getElementById('wechat-follow-' + id)?.focus();
-    },
+    mutationFn: (action: {id: string; enabled?: boolean}) => request(base + '/follows/' + action.id,
+      action.enabled === undefined ? {method:'DELETE'} : {method:'PATCH', body: JSON.stringify({enabled: action.enabled})}),
+    onSuccess: () => cache.invalidateQueries({queryKey:['information-follows']}),
   });
-  const [query, setQuery] = useState('');
-  useLayoutEffect(() => { onDirtyChange?.(!!name.trim() || !!query.trim()); }, [name, query, onDirtyChange]);
-  const [bucket, setBucket] = useState<Bucket>('university');
-  const search = useMutation({
-    mutationFn: (term: string) => request<Results>('/information-messages/wechat/search', {
-      method: 'POST', body: JSON.stringify({ query: term }),
-    }),
-    onSuccess: result => {
-      void cache.invalidateQueries({queryKey:key});
-      const first = (Object.keys(groups) as Bucket[]).find(group =>
-        result.items.some(item => item.bucket === group));
-      if (first) setBucket(first);
-    },
-  });
-  const items = search.data?.items ?? [];
-  const visible = items.filter(item => item.bucket === bucket);
+  useLayoutEffect(() => { onDirtyChange?.(!!name.trim()); }, [name, onDirtyChange]);
   return (
     <section className="wechat-search" aria-labelledby={heading}>
-      <div className="digest-section-heading"><h2 id={heading}>公众号动态</h2><span>{articles.data?.length ?? 0} 篇文章</span></div>
-      {!managementOpen && accounts.map(f=>{
+      <div className="digest-section-heading"><h2 id={heading}>{managementOpen ? '关注公众号' : '公众号动态'}</h2>{!managementOpen && <span>{articles.data?.length ?? 0} 篇文章</span>}</div>
+      {accounts.map(f=>{
         const rows=articles.data?.filter(a=>a.target===f.target) ?? [];
         const state=tracking.data?.follows.find(row=>row.id===f.id);
         return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
           {state && <div className="digest-follow-controls">
-            <span>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
-            {!state.baseline_ready && <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{followStatus(state).action}</button>}
+            <span>{state.error ? warningMessage(state.error) : state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
+            <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{state.enabled ? '暂停检查' : followStatus(state).action || '启用'}</button>
             <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
           </div>}
-          {rows.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
+          {!managementOpen && !rows.length && <p className="information-muted">尚无已收录文章。</p>}
+          {!managementOpen && rows.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
             <p>{a.excerpt}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</section>;
       })}
-      {!managementOpen && !accounts.length && follows.isSuccess && <p className="digest-empty">暂无公众号动态。</p>}<details className="digest-tools" open={managementOpen || undefined}><summary>添加公众号与来源推荐</summary>
+      {!managementOpen && !accounts.length && follows.isSuccess && <p className="digest-empty">暂无公众号动态，可在顶部「管理关注」添加公众号。</p>}
+      {managementOpen && <div className="digest-tools"><h3>查找并关注公众号</h3>
       <form className="information-filters" onSubmit={e=>{e.preventDefault();if(name.trim()) lookup.mutate(name.trim());}}>
-        <label>还想关注哪个公众号？<input type="search" value={name} maxLength={96} onChange={e=>setName(e.target.value)}/></label>
-        <button disabled={!name.trim()||lookup.isPending}>查找公众号</button></form>
-      {campusMatches.map(m=><p key={m.id}>{m.label} {schoolMatch(m.label) && <small>已关注院校</small>} <button disabled={already(m.id)||update.isPending}
-        onClick={()=>update.mutate({account:m.id})}>{already(m.id)?'已关注':'关注'}</button></p>)}
-      {(tracking.isError || update.isError) && <p role="alert">{searchError(tracking.error || update.error)}</p>}
-      {finding===name.trim() && matches.data?.filter(m=>!campusMatches.some(a=>a.id===m.target)).map(m=><p key={m.target}>{m.label} <button disabled={already(m.target)||action.isPending}
-        onClick={()=>confirm(m.target)}>{already(m.target)?'已关注':'关注'}</button></p>)}
-      {lookup.isSuccess && finding===name.trim() && matches.isSuccess && !matches.data.length && !campusMatches.length && <p>暂未找到可核验的匹配公众号。</p>}
-      {suggested.data?.map(m=><article key={m.target}><h3>需要关注「{m.label}」吗？</h3><p>{m.reason}</p>
-        <a href={m.url} target="_blank" rel="noreferrer">{m.title}</a>
-        <div className="information-actions"><button disabled={action.isPending} onClick={()=>confirm(m.target)}>关注公众号</button>
-        <button disabled={action.isPending} onClick={()=>action.mutate({url:'/wechat-suggestions?target='+encodeURIComponent(m.target),method:'DELETE'})}>暂不关注</button></div></article>)}
-      </details>
-      {(action.isError||lookup.isError||articles.isError||follows.isError||suggested.isError||matches.isError) &&
-        <p role="alert">{errorMessage(action.error||lookup.error||articles.error||follows.error||suggested.error||matches.error)}</p>}
+        <label>公众号名称、文章标题或文章链接<input type="search" placeholder="输入你想关注的公众号或一篇文章" value={name} maxLength={2000} onChange={e=>setName(e.target.value)}/></label>
+        <button className="button button--primary" disabled={!name.trim()||lookup.isPending||!provider.data?.configured}>查找公众号</button></form>
+      <p className="information-muted">输入公众号名称、文章标题或微信文章链接，查找发布账号后关注。</p>
+      {lookup.data?.article_title_scope === 'provider_library' && <p className="information-muted" role="status">本次标题查找仅覆盖服务已收录的文章，公开文章检索暂不可用。</p>}
+      {provider.isPending && <p role="status">正在读取公众号服务状态…</p>}
+      {provider.data?.configured === false && <p role="status">公众号查找服务尚未配置，请联系管理员。</p>}
+      {lookup.data?.warning && <p role="status" className="information-muted">{warningMessage(lookup.data.warning)}</p>}
+      {lookup.isPending && <p role="status">正在查找匹配公众号…</p>}
+      {(tracking.isError || update.isError || provider.isError) && <p role="alert">{searchError(tracking.error || update.error || provider.error)}</p>}
+      {lookup.variables===name.trim() && lookup.data?.candidates.map(m=><article key={m.id}><h3>{m.label}</h3>
+        {m.description && <p>{m.description}</p>}
+        {m.article_url && <a href={m.article_url} target="_blank" rel="noreferrer">{m.article_title || '查看匹配文章'}</a>}
+        <div className="information-actions"><button className="button button--primary" disabled={already(m.id)||action.isPending}
+          onClick={()=>confirm(m.id)}>{already(m.id)?'已关注':'关注公众号'}</button></div></article>)}
+      {lookup.isSuccess && lookup.variables===name.trim() && !lookup.data.candidates.length && <p role="status">暂未找到匹配公众号，可换用名称或文章链接重试。</p>}
+      </div>}
+      {(action.isError||lookup.isError||articles.isError||follows.isError) &&
+        <p role="alert">{searchError(action.error||lookup.error||articles.error||follows.error)}</p>}
       {!managementOpen && otherArticles.length>0 && <details><summary>我读到的其他公众号文章</summary>
         {otherArticles.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
           <p>{a.label}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</details>}
-      <details className="digest-tools"><summary>查找公众号文章</summary>
-      <form className="information-filters" onSubmit={event => {
-        event.preventDefault();
-        if (query.trim() && !search.isPending) {
-          setBucket('university');
-          search.mutate(query.trim());
-        }
-      }}>
-        <label>检索关键词
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-            placeholder="学校、学院或主题" required maxLength={96} />
-        </label>
-        <button className="button button--primary" disabled={search.isPending || !query.trim()}>
-          搜索公众号文章
-        </button>
-      </form>
-      {search.isPending && <p role="status">正在检索…</p>}
-      {search.isError && <p role="alert">{searchError(search.error)}</p>}
-      {search.data && <>
-        <p role="status">“{search.variables}”共找到 {items.length} 篇候选文章。</p>
-        {items.length > 0 && <>
-          <div className="information-tabs wechat-source-buttons" role="group" aria-label="按公众号来源筛选">
-            {(Object.keys(groups) as Bucket[]).map(key =>
-              <button key={key} type="button" aria-pressed={key === bucket} onClick={() => setBucket(key)}>
-                {groups[key]}（{items.filter(item => item.bucket === key).length}）
-              </button>)}
-          </div>
-          {visible.length === 0 && <p>本次没有归入“{groups[bucket]}”的文章。</p>}
-          {visible.map(item => {
-            const saved=articles.data?.find(a=>a.url===item.url && a.target===item.follow_account);
-            return <article className="wechat-result" key={item.url}>
-            <h3><a href={item.url} target="_blank" rel="noreferrer" onClick={()=>{if(saved) read(saved);}}>{item.title || '打开微信原文'}</a></h3>
-            <p>{groups[item.bucket]} · {item.publisher || '发布账号待核'} · {item.read_status === 'readable' ? '已读取原文'
-              : item.read_status === 'verification_required' ? '微信要求验证，可打开原文查看' : '原文暂时无法读取'}</p>
-            {item.follow_account && <button type="button" disabled={update.isPending} onClick={()=>update.mutate({url:item.url})}>关注发布公众号</button>}
-            <LinkBookmark url={item.url} title={item.title} excerpt={item.excerpt ?? undefined}/>
-            {item.excerpt && <p>{item.excerpt}</p>}
-            {item.evidence_url && <a href={item.evidence_url} target="_blank" rel="noreferrer">查看来源核验依据</a>}
-            {saved && ratings(saved)}
-          </article>;})}
-        </>}
-      </>}
-      </details>
     </section>
   );
 }

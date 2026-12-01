@@ -395,6 +395,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-provider/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_information_search_wechat_provider_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-provider/discover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Discover */
+        post: operations["discover_web_api_information_search_wechat_provider_discover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-provider/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status */
+        get: operations["status_web_api_information_search_wechat_provider_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-source-invitations/{identifier}/confirm": {
         parameters: {
             query?: never;
@@ -1067,6 +1118,58 @@ export interface components {
             name: string;
             /** School */
             school: string;
+        };
+        /** ProviderCandidate */
+        ProviderCandidate: {
+            /** Article Title */
+            article_title: string;
+            /** Article Url */
+            article_url: string;
+            /** Description */
+            description: string;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+        };
+        /** ProviderCreated */
+        ProviderCreated: {
+            /** Id */
+            id: string;
+        };
+        /** ProviderDiscovery */
+        ProviderDiscovery: {
+            /**
+             * Article Title Scope
+             * @default provider_library
+             */
+            article_title_scope: string;
+            /** Candidates */
+            candidates: components["schemas"]["ProviderCandidate"][];
+            /** Warning */
+            warning?: string | null;
+        };
+        /** ProviderQuery */
+        ProviderQuery: {
+            /** Query */
+            query: string;
+        };
+        /** ProviderSelection */
+        ProviderSelection: {
+            /** Candidate Id */
+            candidate_id: string;
+        };
+        /** ProviderStatus */
+        ProviderStatus: {
+            /**
+             * Article Title Scope
+             * @default provider_library
+             */
+            article_title_scope: string;
+            /** Configured */
+            configured: boolean;
+            /** Warning */
+            warning?: string | null;
         };
         /** Question */
         Question: {
@@ -2264,6 +2367,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_web_api_information_search_wechat_provider_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProviderSelection"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderCreated"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discover_web_api_information_search_wechat_provider_discover_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProviderQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderDiscovery"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    status_web_api_information_search_wechat_provider_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderStatus"];
                 };
             };
         };

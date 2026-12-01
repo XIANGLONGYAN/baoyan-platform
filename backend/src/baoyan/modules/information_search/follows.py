@@ -158,6 +158,28 @@ class Store:
                            (identifier, *seed, int(time.time())))
             return identifier
 
+    def add_provider(self, owner, biz, label, provider_id):
+        """Upgrade a verified publisher in place without changing its opt-in state."""
+        criteria = {'werss_biz': biz, 'werss_id': provider_id}
+        target = 'biz:' + biz
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            existing = db.execute("SELECT id,enabled,criteria FROM follows WHERE owner=? AND platform='wechat' AND target=?",
+                                  (owner, target)).fetchone()
+            if existing:
+                if 'werss_biz' not in json.loads(existing['criteria']):
+                    db.execute('DELETE FROM wechat_baselines WHERE follow_id=?', (existing['id'],))
+                    db.execute('UPDATE follows SET criteria=?,due=?,lease_token=NULL,lease_until=NULL WHERE id=?',
+                               (json.dumps(criteria), int(time.time()) if existing['enabled'] else None, existing['id']))
+                return existing['id']
+            count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
+            if count >= MAX_FOLLOWS:
+                return None
+            identifier = uuid4().hex
+            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,1,?)',
+                       (identifier, owner, 'wechat', target, label, json.dumps(criteria), int(time.time())))
+            return identifier
+
     def toggle(self, owner, identifier, enabled):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -245,7 +267,7 @@ class Store:
             if is_wechat:
                 publishers = follow.get('original_publishers', {})
                 evidence = [(verified_evidence_key(db, follow['id'], key, url,
-                             publishers.get(url, follow['criteria'].get('publisher_id'))), title, url, excerpt)
+                             publishers.get(url, follow['criteria'].get('publisher_id') or follow['criteria'].get('werss_biz'))), title, url, excerpt)
                             for key,title,url,excerpt in evidence]
                 if completed:
                     db.execute('INSERT INTO wechat_baselines(follow_id,verified_key) VALUES (?,?)',

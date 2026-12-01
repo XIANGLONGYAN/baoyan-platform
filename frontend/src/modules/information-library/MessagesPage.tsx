@@ -1,4 +1,4 @@
-import { Bell, FileInput } from 'lucide-react';
+import { FileInput } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
 import OpportunityImport from './OpportunityImport';
 import CaptureButton from './CaptureButton';
@@ -9,7 +9,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
-import FollowPanel from '../information-search/FollowPanel';
 import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
 import type { components as SearchComponents } from '../information-search/api.generated';
@@ -43,7 +42,7 @@ export default function MessagesPage() {
   const [offset, setOffset] = useState(0);
   const [unread, setUnread] = useState(false);
   const source = 'wechat';
-  const [tool, setTool] = useState<'follow'|'import'|null>(() => window.location.hash === '#source-follows' ? 'follow' : null);
+  const [tool, setTool] = useState<'import'|null>(null);
   const [mode, setMode] = useState<'article'|'text'|'rules'>('article');
   const [keywords, setKeywords] = useState('');
   const [text, setText] = useState('');
@@ -229,12 +228,8 @@ export default function MessagesPage() {
       )}
       <WechatSearch />
       <div className="message-shortcuts" id="source-follows">
-        <button type="button" onClick={()=>setTool('follow')}><Bell size={18} aria-hidden="true"/><span><strong>管理定时关注</strong></span></button>
         <button type="button" onClick={()=>setTool('import')}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
       </div>
-      <Dialog open={tool==='follow'} onClose={()=>setTool(null)} title="管理定时关注">
-        {tool==='follow' && <FollowPanel discovery="" candidates={[]} embedded/>}
-      </Dialog>
       <Dialog open={tool==='import'} onClose={()=>setTool(null)} title="导入微信消息">
         <div className="message-import-modes" aria-label="微信消息操作">
           {([['article','文章链接'],['text','微信文本'],['rules','收件关键词']] as const).map(([value,label])=>
