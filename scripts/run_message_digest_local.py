@@ -66,7 +66,15 @@ def main():
     parser.add_argument('--with-werss', action='store_true')
     parser.add_argument('--werss-port', type=int, default=18081)
     args = parser.parse_args()
-    PRIVATE.mkdir(parents=True, exist_ok=True)
+    if os.name != 'nt':
+        os.umask(0o077)
+    PRIVATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.name != 'nt':
+        PRIVATE.chmod(0o700)
+        for name in ('login.json', 'werss-operator.json', 'werss-access.json', 'werss.env'):
+            secret_file = PRIVATE / name
+            if secret_file.exists():
+                secret_file.chmod(0o600)
     origin = f'http://127.0.0.1:{args.port}'
     env = os.environ.copy()
     env.update(ACCOUNT_DATA_DIR=str(PRIVATE / 'accounts'), ACCOUNT_PUBLIC_ORIGIN=origin,
