@@ -40,6 +40,7 @@ def word(content, entry, photo=None):
 def fill_text(shape, values, title=False):
     """Retain the sample's first paragraph and run properties for every new paragraph."""
     from pptx.util import Pt
+    from pptx.enum.text import MSO_AUTO_SIZE
     from ..resume.layout import BOLD, REGULAR, Style, break_lines, ensure_fonts
     frame = shape.text_frame
     first = frame.paragraphs[0]
@@ -71,6 +72,9 @@ def fill_text(shape, values, title=False):
         raise ValueError('PPT_LAYOUT_OVERFLOW')
     frame.clear()
     frame.word_wrap = True
+    # PowerPoint/LibreOffice must not silently shrink below our computed minimum
+    # or grow a template box after the complete text has passed the fit check.
+    frame.auto_size = MSO_AUTO_SIZE.NONE
     for number, value in enumerate(values):
         paragraph = frame.paragraphs[0] if number == 0 else frame.add_paragraph()
         if paragraph_properties is not None:

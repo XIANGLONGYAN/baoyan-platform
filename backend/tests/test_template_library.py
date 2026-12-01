@@ -10,6 +10,7 @@ import pytest
 from docx import Document
 from PIL import Image
 from pptx import Presentation
+from pptx.enum.text import MSO_AUTO_SIZE
 from pypdf import PdfReader
 from pydantic import ValidationError
 
@@ -69,6 +70,7 @@ def test_ppt_all_layouts_pictures_notes_and_overflow(library):
         assert slide.notes_slide.notes_text_frame.text=='讲稿 '+LAYOUTS[index]
         assert any(s.shape_type==13 for s in slide.shapes)
         assert next(s for s in slide.shapes if s.name=='title').text==LAYOUTS[index]
+        assert all(s.text_frame.auto_size==MSO_AUTO_SIZE.NONE for s in slide.shapes if s.has_text_frame)
     assert next(s for s in presentation.slides[2].shapes if s.name=='number').text=='03'
     content=PptContent(slides=[Slide(title='密集',bullets=['字'*240]*8)])
     with pytest.raises(ValueError,match='PPT_LAYOUT_OVERFLOW'):ppt(content,get('ppt-fixture-blue'))
