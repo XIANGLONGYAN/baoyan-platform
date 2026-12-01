@@ -10,6 +10,36 @@ from baoyan.modules.xiaohongshu.settings import Settings
 from test_web import HEADERS, web, signup
 
 
+def test_general_account_article_title_lookup(web, monkeypatch):
+    from baoyan.modules.information_search import follow_api
+    client, *_ = web
+    hit = WeChatHit(title='读书方法与学习安排', publisher='日常阅读',
+                    url='https://mp.weixin.qq.com/s/general', read_status='readable')
+    hit._publisher_id = 'general01'
+    hit._article_key = ('general01', '1', '1')
+
+    async def search(query, **kwargs):
+        return WeChatResults(items=[hit])
+
+    monkeypatch.setattr(follow_api, 'search_wechat', search)
+    monkeypatch.setattr(follow_api, 'university_article_links', lambda query: None)
+    response = client.post('/web-api/information-search/wechat-account-lookup',
+        json={'query': '读书方法与学习安排', 'mode': 'article'}, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    assert response.json()[0]['label'] == '日常阅读'
+    for short_title in ('读书', '读书会'):
+        hit.title = short_title
+        response = client.post('/web-api/information-search/wechat-account-lookup',
+            json={'query': short_title, 'mode': 'article'}, headers=HEADERS)
+        assert response.status_code == 200 and response.json()[0]['label'] == '日常阅读'
+    assert client.post('/web-api/information-search/wechat-account-lookup',
+        json={'query': '读书', 'mode': 'article'}, headers=HEADERS).json() == []
+    hit.title = '读书方法与学习安排'
+    hit._article_key = ('other001', '1', '1')
+    assert client.post('/web-api/information-search/wechat-account-lookup',
+        json={'query': '读书方法与学习安排', 'mode': 'article'}, headers=HEADERS).json() == []
+
+
 def test_legacy_shared_reads_require_unambiguous_owner_publisher_and_original(tmp_path):
     from baoyan.modules.information_search import wechat_preferences as prefs
     store = prefs.PersonalStore(tmp_path/'reads.db')
@@ -329,6 +359,15 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
                              'url': articles + 'original', 'official_evidence_url': None, 'discovery_url': None}]
     lookup = client.post(api + '/wechat-account-lookup', json={'query': '完全不同学校'}, headers=HEADERS)
     assert lookup.status_code == 200 and lookup.json() == []
+    title_lookup = client.post(api + '/wechat-account-lookup',
+        json={'query': f'{publisher} 招生公告 1', 'mode': 'article'}, headers=HEADERS)
+    assert title_lookup.status_code == 200 and [r['publisher_id'] for r in title_lookup.json()] == [biz]
+    wrong_title = client.post(api + '/wechat-account-lookup',
+        json={'query': '完全不同的文章标题', 'mode': 'article'}, headers=HEADERS)
+    assert wrong_title.status_code == 200 and wrong_title.json() == []
+    unverified_title = client.post(api + '/wechat-account-lookup',
+        json={'query': f'{publisher} 招生公告 4', 'mode': 'article'}, headers=HEADERS)
+    assert unverified_title.status_code == 200 and unverified_title.json() == []
     search_results.clear()
     university_pages.append(official_url)
     university_row = '另一所大学信息学院'

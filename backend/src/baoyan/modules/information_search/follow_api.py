@@ -85,6 +85,7 @@ class ArticleInput(BaseModel):
 
 
 class WechatAccountLookup(BaseModel):
+    mode: Literal['account', 'article'] = 'account'
     query: str = Field(min_length=2, max_length=2000)
 
 
@@ -174,7 +175,7 @@ def create_router(store, discoveries, owner_dependency):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         try:
             result = await asyncio.wait_for(
-                search_wechat(f'{term} 公众号', direct_urls=(original,) if original else ()), timeout=35,
+                search_wechat(term if payload.mode == 'article' else f'{term} 公众号', direct_urls=(original,) if original else ()), timeout=35,
             )
         except TimeoutError:
             raise HTTPException(503, detail={'code': 'FOLLOW_TEMPORARILY_UNAVAILABLE'}) from None
@@ -196,7 +197,9 @@ def create_router(store, discoveries, owner_dependency):
                     same_name = name in section or bool(
                         campus and campus[1] in account_name(reference[1])
                         and (campus[2] in section or campus[2] in publisher))
-                if not original and not same_name:
+                title = account_name(hit.title)
+                title_matches = name == title or (len(name) >= 4 and name in title)
+                if not original and not (title_matches if payload.mode == 'article' else same_name):
                     continue
                 matches.setdefault(hit.verified_publisher_id, WechatAccountMatch(
                     publisher_id=hit.verified_publisher_id, label=hit.publisher, title=hit.title,
@@ -206,7 +209,7 @@ def create_router(store, discoveries, owner_dependency):
 
         matches = {}
         collect_matches(result.items, {})
-        if not matches and not original:
+        if not matches and not original and payload.mode == 'account':
             async def check_public_links():
                 references = await university_article_links(name)
                 if not references:

@@ -1518,6 +1518,12 @@ export interface components {
         };
         /** WechatAccountLookup */
         WechatAccountLookup: {
+            /**
+             * Mode
+             * @default account
+             * @enum {string}
+             */
+            mode: "account" | "article";
             /** Query */
             query: string;
         };
