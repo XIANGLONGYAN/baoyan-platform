@@ -274,3 +274,24 @@ def test_target_year_also_covers_master_and_doctoral_wording():
         assert guard.problem(text) is None, text
     assert guard.problem('2027年获得硕士学位。')
     assert guard.problem('拟申请2028年学术硕士。')
+
+
+@pytest.mark.parametrize('text', ['2024 年 7 月至 9 月', '2024 年7月 至 9月', '2024 . 7 – 9'])
+def test_month_ranges_with_spaces(text):
+    guard = Facts(ResumeContent(), [fact('2024-07 至 2024-09')])
+    assert guard.problem(text) is None
+    assert guard.problem(text.replace('9', '8'))
+
+
+def test_talk_structure_counts_are_not_facts():
+    guard = Facts(ResumeContent(), [])
+    for text in ('我分科研训练和研究兴趣两部分汇报。', '下面从三个方面介绍。'):
+        assert guard.problem(text) is None, text
+    for text in ('完成了三个项目。', '发表了两部专著。'):
+        assert guard.problem(text), text
+
+
+def test_shortened_award_name_is_still_checked():
+    # 校级一等奖学金 shortened to 校级奖学金 is not accepted; similar names can be different awards.
+    guard = Facts(ResumeContent(), [fact('【示例】校级一等奖学金')])
+    assert guard.problem('获得国家奖学金。')

@@ -321,7 +321,9 @@ def all_numbers(text):
     # the same representation, so 十二 still matches 12 and mixed new quantities can be sorted.
     text = expand_month_ranges(text)
     return numbers(text) | {('number', str(cn_value(m[1]))) for m in CN_NUMBER.finditer(text)
-                                    if not (m[1] == '一' and text[m.end(1):m.end(1) + 1] and text[m.end(1)] in '个名位项份')}
+                                    if not (m[1] == '一' and text[m.end(1):m.end(1) + 1] and text[m.end(1)] in '个名位项份')
+                                    # 分两部分 / 三个方面: the structure of the talk, not a student fact.
+                                    and not re.match(r'个?(?:部分|方面)', text[m.end(1):])}
 
 
 def stated(text, marker):

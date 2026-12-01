@@ -43,8 +43,8 @@ def expand_month_ranges(text):
             return m[0]
         return f'{m["year"]}年{m["start"]}月 至 {m["year"]}年{m["end"]}月'
     return re.sub(
-        r'(?<!\d)(?P<year>(?:19|20)\d{2})(?P<sep>年|[./-])\s*(?P<start>0?[1-9]|1[0-2])'
-        r'(?P<month>月?)\s*(?P<range>至|到|[–—~～-])\s*(?P<end>0?[1-9]|1[0-2])(?!\d)(?P<last>月?)',
+        r'(?<!\d)(?P<year>(?:19|20)\d{2})\s*(?P<sep>年|[./-])\s*(?P<start>0?[1-9]|1[0-2])'
+        r'\s*(?P<month>月?)\s*(?P<range>至|到|[–—~～-])\s*(?P<end>0?[1-9]|1[0-2])(?!\d)\s*(?P<last>月?)',
         expand, text)
 
 
