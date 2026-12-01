@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
 from .scope import ScopeError, resolve_scope
+from .follows import UpdatesUnavailable
 
 
 CAMPUS_NAMES = {
@@ -38,6 +39,7 @@ class FollowInput(BaseModel):
 class Toggle(BaseModel):
     model_config = ConfigDict(extra='forbid')
     enabled: bool
+    recurring: bool = False
 
 
 class Evidence(BaseModel):
@@ -60,6 +62,8 @@ class Follow(BaseModel):
     baseline_only: bool
     baseline_ready: bool
     updates_available: bool
+    recurring_available: bool
+    recurring_enabled: bool
     id: str
     platform: Platform
     label: str
@@ -124,7 +128,9 @@ class Created(BaseModel):
 
 
 def create_router(store, discoveries, owner_dependency):
+    from . import wechat_delivery
     router = APIRouter()
+    router.include_router(wechat_delivery.create_router(store, owner_dependency))
 
     @router.get('/follows', response_model=FollowList)
     def follows(owner: str = Depends(owner_dependency)):
@@ -169,7 +175,8 @@ def create_router(store, discoveries, owner_dependency):
     def accounts(owner: str = Depends(owner_dependency)):
         with personal.database() as db:
             return [dict(row) for row in db.execute("""SELECT id,label,target FROM follows
-                WHERE owner=? AND platform='wechat' AND target NOT LIKE 'discovery:%' ORDER BY label,id""",(owner,))]
+                WHERE owner=? AND platform='wechat' AND target NOT LIKE 'discovery:%'
+                AND target NOT LIKE 'topic-discovery:%' ORDER BY label,id""",(owner,))]
 
     @router.get('/wechat-articles', response_model=list[Article])
     def articles(owner: str = Depends(owner_dependency)):
@@ -177,7 +184,7 @@ def create_router(store, discoveries, owner_dependency):
             db.execute("""INSERT OR IGNORE INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
                 SELECT f.owner,e.source_key,f.target,f.label,e.title,e.url,e.excerpt,e.found
                 FROM follows f JOIN follow_evidence e ON e.follow_id=f.id WHERE f.owner=? AND f.platform='wechat'
-                AND f.target NOT LIKE 'discovery:%' AND NOT EXISTS (SELECT 1 FROM personal_wechat_articles a
+                AND f.target NOT LIKE 'discovery:%' AND f.target NOT LIKE 'topic-discovery:%' AND NOT EXISTS (SELECT 1 FROM personal_wechat_articles a
                 WHERE a.owner=f.owner AND a.target=f.target AND substr(a.url,1,instr(a.url||'?','?')-1)=substr(e.url,1,instr(e.url||'?','?')-1)
                 AND e.url LIKE 'https://mp.weixin.qq.com/s/%')""",(owner,))
             preferences.import_read_state(db, owner)
@@ -278,7 +285,11 @@ def create_router(store, discoveries, owner_dependency):
 
     @router.patch('/follows/{identifier}', status_code=204)
     def toggle(identifier: str, payload: Toggle, owner: str = Depends(owner_dependency)):
-        if not store.toggle(owner, identifier, payload.enabled):
+        try:
+            found = store.toggle(owner, identifier, payload.enabled, recurring=payload.recurring)
+        except UpdatesUnavailable:
+            raise HTTPException(409, detail={'code': 'FOLLOW_TARGET_INVALID'}) from None
+        if not found:
             raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
 
     @router.delete('/follows/{identifier}', status_code=204)

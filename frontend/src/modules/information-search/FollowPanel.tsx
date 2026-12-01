@@ -19,6 +19,7 @@ function showDate(seconds: number) {
 export default function FollowPanel({ discovery, candidates, initialOpen=false, embedded=false, wechatOnly=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean; embedded?: boolean; wechatOnly?: boolean }) {
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
+  const [topic, setTopic] = useState('');
   const [candidate, setCandidate] = useState('');
   const [zhihuQuery, setZhihuQuery] = useState('');
   const cache = useQueryClient();
@@ -28,9 +29,15 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
     onSuccess: changed,
   });
+  const discover = useMutation({
+    mutationFn: (value: string) => request('/information-search/wechat-discoveries', {
+      method: 'POST', body: JSON.stringify({topic: value}),
+    }),
+    onSuccess: () => { setTopic(''); return changed(); },
+  });
   const toggle = useMutation({
-    mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) => request(`${path}/${id}`, {
-      method: 'PATCH', body: JSON.stringify({ enabled }),
+    mutationFn: ({ id, enabled, recurring }: { id: string; enabled: boolean; recurring?: boolean }) => request(`${path}/${id}`, {
+      method: 'PATCH', body: JSON.stringify({ enabled, recurring }),
     }),
     onSuccess: changed,
   });
@@ -38,7 +45,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
     mutationFn: (id: string) => request(`${path}/${id}`, { method: 'DELETE' }),
     onSuccess: changed,
   });
-  const error = add.error || toggle.error || remove.error;
+  const error = discover.error || add.error || toggle.error || remove.error;
   const follows = data.data?.follows.filter(follow => !wechatOnly || follow.platform === 'wechat') ?? [];
   const content = <>
     <p><Link to="/notices">查看院校官网订阅</Link></p>
@@ -55,6 +62,14 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         <button type="button" className="button button--secondary" disabled={!account || add.isPending}
           onClick={() => add.mutate({ platform: 'wechat', account })}>添加公众号关注</button>
       </div>
+      <form className="information-filters" onSubmit={event => {
+        event.preventDefault();
+        if (topic.trim()) discover.mutate(topic.trim());
+      }}>
+        <label>公开文章关注主题<input value={topic} maxLength={60} onChange={event=>setTopic(event.target.value)} /></label>
+        <button className="button button--secondary" disabled={!topic.trim() || discover.isPending}>添加主题关注</button>
+      </form>
+      {discover.isSuccess && <p role="status">主题已保存，可在列表启用。</p>}
       {!wechatOnly && (candidates.length > 0 ? <div className="information-filters">
         <label>小红书导师证据
           <select value={candidate} onChange={e => setCandidate(e.target.value)}>
@@ -83,10 +98,14 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
       {follows.length === 0 && <p>{wechatOnly ? '还没有关注的公众号。' : '还没有关注的对象。'}</p>}
       {follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
-        <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {followStatus(follow).label}</p>
+        <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {follow.recurring_enabled ? '持续更新已启用' : followStatus(follow).label}</p>
         <div className="information-actions">
           {follow.updates_available && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
-            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{followStatus(follow).action}</button>}
+            onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.recurring_enabled ? '暂停持续更新' : followStatus(follow).action}</button>}
+          {follow.recurring_available && !follow.recurring_enabled && <button type="button" className="button button--secondary"
+            disabled={toggle.isPending || remove.isPending} onClick={() => toggle.mutate({ id: follow.id, enabled: true, recurring: true })}>
+            启用持续更新
+          </button>}
           <button type="button" className="button button--secondary" disabled={remove.isPending || toggle.isPending}
             onClick={() => { if (window.confirm('移除此关注和已发现的历史链接？')) remove.mutate(follow.id); }}>移除</button>
         </div>
