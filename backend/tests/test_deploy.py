@@ -471,22 +471,19 @@ def test_office_install_failure_changes_nothing(staged_install, monkeypatch):
     assert not (root / 'releases' / REVISION).exists()
 
 
-def test_failed_office_conversion_leaves_the_current_release_untouched(staged_install, service_user, monkeypatch):
+def test_failed_office_conversion_is_reported_without_blocking_the_release(staged_install, monkeypatch):
     root, previous = staged_install
     monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
-    calls = []
-    def command(args, *, env=None):
-        calls.append(args)
-        if args[0] == 'runuser' and deploy.OFFICE_SMOKE in args:
-            raise RuntimeError('synthetic conversion failure')
-    monkeypatch.setattr(deploy, 'run', command)
-    with pytest.raises(RuntimeError, match='conversion failure'):
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: '')
+    checked = []
+    monkeypatch.setattr(deploy, 'office_smoke', lambda python: checked.append(python) or {'ok': False, 'detail': 'crash'})
+    def reached_backup():
+        raise RuntimeError('sentinel: reached backup')
+    monkeypatch.setattr(deploy, 'backup', reached_backup)
+    with pytest.raises(RuntimeError, match='reached backup'):
         deploy.install(root / 'release.tar.gz', REVISION)
-    smoke = next(args for args in calls if deploy.OFFICE_SMOKE in args)
-    assert smoke[:4] == ['runuser', '-u', 'yanluai', '--']
+    assert checked == [root / 'releases' / REVISION / 'backend/.venv/bin/python']
     assert (root / 'current').resolve() == previous
-    assert not (root / '.next').exists()
-    assert not any(args[0] == 'systemctl' for args in calls)
 
 
 def test_office_smoke_is_valid_python():
@@ -497,7 +494,7 @@ def test_office_smoke_is_valid_python():
 def test_office_smoke_converts_chinese_word_and_ppt():
     result = subprocess.run([sys.executable, '-B', '-c', deploy.OFFICE_SMOKE], capture_output=True, text=True, timeout=300)
     assert result.returncode == 0, result.stderr
-    assert 'office conversion passed' in result.stdout
+    assert '"stage": "passed"' in result.stdout
 
 
 @pytest.fixture
@@ -517,11 +514,10 @@ def test_office_smoke_gets_its_own_writable_temp_and_cleans_up(service_user, mon
         if fail:
             raise RuntimeError('synthetic conversion failure')
     monkeypatch.setattr(deploy, 'run', command)
+    result = deploy.office_smoke(Path('/srv/python'))
+    assert result['ok'] is not fail
     if fail:
-        with pytest.raises(RuntimeError, match='conversion failure'):
-            deploy.office_smoke(Path('/srv/python'))
-    else:
-        deploy.office_smoke(Path('/srv/python'))
+        assert 'conversion failure' in result['detail']
     args = calls[0]
     assert args[:5] == ['runuser', '-u', 'yanluai', '--', 'env']
     assert f'TMPDIR={service_user}' in args and f'HOME={service_user}' in args
@@ -601,5 +597,6 @@ def test_office_smoke_failure_reports_disk_space(service_user, monkeypatch):
         raise RuntimeError('No usable temporary directory found')
     monkeypatch.setattr(deploy, 'run', fail)
     monkeypatch.setattr(deploy, 'disk_free', lambda: {'service_user_free_bytes': 0, 'root_free_bytes': 1, 'total_bytes': 2})
-    with pytest.raises(RuntimeError, match='service_user_free_bytes'):
-        deploy.office_smoke(Path('/srv/python'))
+    result = deploy.office_smoke(Path('/srv/python'))
+    assert result['ok'] is False and result['disk']['service_user_free_bytes'] == 0
+    assert 'No usable temporary directory' in result['detail']
