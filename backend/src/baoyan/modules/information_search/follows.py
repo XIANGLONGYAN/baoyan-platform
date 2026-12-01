@@ -341,13 +341,16 @@ class Store:
                 db.execute("""INSERT INTO follow_source_cooldowns(source,until_time) VALUES('werss',?)
                     ON CONFLICT(source) DO UPDATE SET until_time=MAX(until_time,excluded.until_time)""", (now + interval,))
             if is_wechat:
+                if 'werss_biz' in follow['criteria']:
+                    evidence = [(verified_evidence_key(db, follow['id'], key, url, follow['criteria']['werss_biz']), title, url, excerpt)
+                                for key, title, url, excerpt in evidence]
                 if follow.get('recurring') or follow['target'].startswith('topic-discovery:'):
                     wechat_delivery.record(db, follow, evidence, error, now)
                 if pause:
                     db.execute('DELETE FROM wechat_delivery_permissions WHERE owner=? AND follow_id=?',
                                (follow['owner'], follow['id']))
                 publishers = follow.get('original_publishers', {})
-                evidence = [(verified_evidence_key(db, follow['id'], key, url,
+                evidence = evidence if 'werss_biz' in follow['criteria'] else [(verified_evidence_key(db, follow['id'], key, url,
                              publishers.get(url, follow['criteria'].get('publisher_id') or follow['criteria'].get('werss_biz'))), title, url, excerpt)
                             for key,title,url,excerpt in evidence]
                 if completed:

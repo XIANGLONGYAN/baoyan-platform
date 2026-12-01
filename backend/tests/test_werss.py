@@ -420,3 +420,39 @@ def test_main_one_check_upgrade_then_explicit_recurring_keeps_due(tmp_path,upstr
     assert store.list('alice')[0]['due']==2800
     with store.database() as db:
         assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==1
+
+
+def test_completed_main_baseline_upgrade_does_not_notify_same_short_link(tmp_path,upstream,monkeypatch):
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:100)
+    store=Store(tmp_path/'completed-upgrade.db')
+    oldkey=json.dumps([BIZ,'123','1'])
+    identifier=store.add('alice','wechat','biz:'+BIZ,'old',{'publisher_id':BIZ,'name':'publisher'},enabled=True)
+    first=store.claim(now=100)
+    store.finish(first,[(oldkey,'old',URL,'old')],None,now=100)
+    assert store.list('alice')[0]['baseline_ready']
+    assert store.add_provider('alice',BIZ,'provider',MP)==identifier
+    assert not store.list('alice')[0]['recurring_enabled']
+    store.toggle('alice',identifier,True,recurring=True)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+    with store.database() as db:
+        assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==0
+        assert [r[0] for r in db.execute('SELECT source_key FROM follow_evidence')]==[oldkey]
+    upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
+    for now in (1000,1900):
+        run_due(store,task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
+    with store.database() as db:
+        assert [r[0] for r in db.execute('SELECT url FROM wechat_inbox')]==['https://mp.weixin.qq.com/s/new']
+    assert store.list('alice')[0]['due']==2800
+
+
+def test_provider_short_key_does_not_guess_between_conflicting_verified_tuples(tmp_path):
+    from baoyan.modules.information_search.follows import verified_evidence_key
+    store=Store(tmp_path/'ambiguous.db')
+    identifier=store.add_provider('alice',BIZ,'same display name',MP)
+    keys=[json.dumps([BIZ,str(mid),'1']) for mid in (123,456)]
+    with store.database() as db:
+        for key in keys:
+            db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,key,'same title',URL,'',100))
+        result=verified_evidence_key(db,identifier,json.dumps('/s/sample'),URL,BIZ)
+        assert result==json.dumps('/s/sample')
+        assert sorted(r[0] for r in db.execute('SELECT source_key FROM follow_evidence'))==sorted(keys)
