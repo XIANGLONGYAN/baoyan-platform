@@ -365,6 +365,9 @@ class Facts:
         statuses = [e.text for e in self.evidence if e.role == 'eligibility_status']
         uncertain = r'未|没有|待确认|待定|确认中|确认过程|不确定|无资格|不具备|较有把握|有望'
         acquired = r'已(?:经)?(?:获(?:得)?|取得|确认|具备|拥有|落实|拿到)|获得|取得|具备|拥有|具有'
+        # A short status under a field heading has the same meaning as an inline value.
+        text = re.sub(r'(?m)^(?:#{1,6}\s*)?推免资格[：:]?\s*\n[ \t]*(?:[-*+]\s*)?'
+                      r'(?=(?:已|尚未|未|待|较有把握|有望))', '推免资格：', text)
         for sentence in re.split(r'[。！？；\n]', text):
             if statuses and '推免资格' in sentence:
                 is_uncertain = any(re.search(uncertain, status) for status in statuses)

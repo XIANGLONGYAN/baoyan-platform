@@ -155,6 +155,13 @@ def test_target_year_only_authorizes_graduate_application_intent():
     assert guard.problem('拟于2029年入读研究生。')
 
 
+@pytest.mark.parametrize('heading', ['推免资格', '## 推免资格', '#### 1. 推免资格', '推免资格：'])
+def test_eligibility_heading_does_not_authorize_acquired_status(heading):
+    guard = Facts(ResumeContent(), [fact('尚未确认，较有把握', 'eligibility_status')])
+    assert guard.problem(heading + '\n- 已获得')
+    assert guard.problem(heading + '\n尚未确认，较有把握') is None
+
+
 @pytest.mark.parametrize('kind', ['smart', 'ppt'])
 @pytest.mark.parametrize('second_valid', [True, False])
 def test_first_draft_rewrites_once_and_replays_without_model(demo, monkeypatch, kind, second_valid):
