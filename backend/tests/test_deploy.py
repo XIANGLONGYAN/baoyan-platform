@@ -6,9 +6,11 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import sqlite3
 import stat
 import subprocess
+import sys
 import tarfile
 
 import pytest
@@ -29,6 +31,7 @@ def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, mo
     monkeypatch.setattr(deploy, 'ROOT', tmp_path)
     monkeypatch.setattr(deploy, 'root_only', lambda: None)
     monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
     def extract(archive, target, revision):
         (target / 'backend').mkdir()
         return {'wheel': 'artifacts/synthetic.whl'}
@@ -400,3 +403,95 @@ def test_zhihu_private_install_cli_dispatch(monkeypatch, tmp_path):
     monkeypatch.setattr(deploy, 'configure_zhihu_search', calls.append)
     deploy.main()
     assert calls == [source]
+
+
+@pytest.fixture
+def staged_install(tmp_path, monkeypatch):
+    previous = tmp_path / 'releases' / ('b' * 40)
+    previous.mkdir(parents=True)
+    (tmp_path / 'current').symlink_to(previous)
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    def extract(archive, target, revision):
+        (target / 'backend').mkdir()
+        return {'wheel': 'artifacts/synthetic.whl'}
+    monkeypatch.setattr(deploy, 'extract_verified', extract)
+    return tmp_path, previous
+
+
+def test_office_install_skips_apt_when_everything_is_present(monkeypatch):
+    calls = []
+    monkeypatch.setattr(deploy, 'missing_packages', lambda packages: [])
+    monkeypatch.setattr(deploy.shutil, 'which', lambda name: '/usr/bin/soffice')
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: calls.append(args))
+    assert deploy.ensure_office() == []
+    assert calls == []
+
+
+def test_office_install_adds_only_missing_packages_noninteractively(monkeypatch):
+    calls, checks = [], iter([['libreoffice-impress-nogui', 'fontconfig'], []])
+    monkeypatch.setattr(deploy, 'missing_packages', lambda packages: next(checks))
+    monkeypatch.setattr(deploy.shutil, 'which', lambda name: '/usr/bin/soffice')
+    def command(args, *, env=None):
+        assert env['DEBIAN_FRONTEND'] == 'noninteractive' and env['NEEDRESTART_MODE'] == 'l'
+        calls.append(args)
+    monkeypatch.setattr(deploy, 'run', command)
+    assert deploy.ensure_office() == ['libreoffice-impress-nogui', 'fontconfig']
+    assert calls[0] == ['apt-get', '-o', 'DPkg::Lock::Timeout=300', 'update', '-qq']
+    assert calls[1] == ['apt-get', '-o', 'DPkg::Lock::Timeout=300', 'install', '-y', '-qq', '--no-install-recommends',
+                        'libreoffice-impress-nogui', 'fontconfig']
+
+
+@pytest.mark.parametrize('after, which, message', [
+    (['fonts-noto-cjk'], '/usr/bin/soffice', 'still missing: fonts-noto-cjk'),
+    ([], None, 'soffice is not on PATH'),
+])
+def test_office_install_fails_loudly_when_it_did_not_work(monkeypatch, after, which, message):
+    checks = iter([['fonts-noto-cjk'], after])
+    monkeypatch.setattr(deploy, 'missing_packages', lambda packages: next(checks))
+    monkeypatch.setattr(deploy.shutil, 'which', lambda name: which)
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: None)
+    with pytest.raises(RuntimeError, match=message):
+        deploy.ensure_office()
+
+
+def test_office_install_failure_changes_nothing(staged_install, monkeypatch):
+    root, previous = staged_install
+    def fail():
+        raise RuntimeError('synthetic apt failure')
+    monkeypatch.setattr(deploy, 'ensure_office', fail)
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: pytest.fail('nothing may run after a failed office install'))
+    with pytest.raises(RuntimeError, match='apt failure'):
+        deploy.install(root / 'release.tar.gz', REVISION)
+    assert (root / 'current').resolve() == previous
+    assert not (root / 'releases' / REVISION).exists()
+
+
+def test_failed_office_conversion_leaves_the_current_release_untouched(staged_install, monkeypatch):
+    root, previous = staged_install
+    monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
+    calls = []
+    def command(args, *, env=None):
+        calls.append(args)
+        if args[0] == 'runuser' and deploy.OFFICE_SMOKE in args:
+            raise RuntimeError('synthetic conversion failure')
+    monkeypatch.setattr(deploy, 'run', command)
+    with pytest.raises(RuntimeError, match='conversion failure'):
+        deploy.install(root / 'release.tar.gz', REVISION)
+    smoke = next(args for args in calls if deploy.OFFICE_SMOKE in args)
+    assert smoke[:4] == ['runuser', '-u', 'yanluai', '--']
+    assert (root / 'current').resolve() == previous
+    assert not (root / '.next').exists()
+    assert not any(args[0] == 'systemctl' for args in calls)
+
+
+def test_office_smoke_is_valid_python():
+    compile(deploy.OFFICE_SMOKE, 'office-smoke', 'exec')
+
+
+@pytest.mark.skipif(not shutil.which('soffice'), reason='LibreOffice is only installed on the server')
+def test_office_smoke_converts_chinese_word_and_ppt():
+    result = subprocess.run([sys.executable, '-B', '-c', deploy.OFFICE_SMOKE], capture_output=True, text=True, timeout=300)
+    assert result.returncode == 0, result.stderr
+    assert 'office conversion passed' in result.stdout
