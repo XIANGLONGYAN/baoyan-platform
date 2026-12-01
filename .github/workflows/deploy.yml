@@ -157,7 +157,7 @@ jobs:
           if-no-files-found: error
       - name: Verify profile portfolio, folders, certificate confirmation and reduced motion in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_browser.py
-      - name: Verify compact folder overview at 1440x900 and 1366x768, uploads and file actions at desktop and narrow widths
+      - name: Verify custom folders, safe deletion and moves, compact overview and uploads at desktop and narrow widths
         run: backend/.venv/bin/python frontend/tests/files_browser.py
       - name: Preserve files browser evidence
         if: always()
@@ -219,6 +219,15 @@ jobs:
         with:
           name: ppt-${{ github.sha }}
           path: var/ppt-proof
+      - name: Verify material previews in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/material_preview_browser.py
+      - name: Preserve material preview browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: material-preview-${{ github.sha }}
+          path: var/material-preview-proof/
+          if-no-files-found: error
       - name: Verify application forms in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/forms_browser.py
       - name: Preserve application form browser evidence

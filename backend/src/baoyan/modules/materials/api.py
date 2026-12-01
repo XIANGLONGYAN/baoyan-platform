@@ -53,13 +53,16 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         return Capabilities(generation_ready=ready, kinds=KINDS, upload_limit_bytes=MAX_UPLOAD,
                             file_formats=list(MIME) + ['heic', 'heif'], export_formats=['md', 'txt', 'docx', 'pdf', 'pptx'])
 
+    from .folders import add_routes as add_folder_routes
+    add_folder_routes(router, store, owner_dependency)
+
     @router.get('/files', response_model=list[FileRead])
     def files(owner: str = Depends(owner_dependency)):
         return store.files(owner)
 
     @router.post('/files', response_model=FileRead, status_code=201)
     async def upload(file: UploadFile = File(), current_resume: bool = Form(False), category: FileCategory | None = Form(None),
-                     request_id: UUID | None = Form(None), owner: str = Depends(owner_dependency)):
+                     request_id: UUID | None = Form(None), folder_id: UUID | None = Form(None), owner: str = Depends(owner_dependency)):
         try:
             name = filename(file.filename)
             is_image = PurePosixPath(name).suffix.lower().lstrip('.') in IMAGE_EXTENSIONS
@@ -73,13 +76,13 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
             media_type, text, warning = await asyncio.to_thread(read_document, name, data)
             return store.add_file(owner, name, media_type, data, text, warning, current_resume=current_resume,
                                   identifier=uuid5(NAMESPACE_URL, 'source-upload:' + owner + ':' + str(request_id)) if request_id else None,
-                                  category=category, width=width, height=height)
+                                  category=category, folder_id=folder_id, width=width, height=height)
         except HTTPException:
             raise
         except Conflict:
             raise HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'}) from None
         except GenerationState as error:
-            raise HTTPException(429, detail={'code': error.code}) from None
+            raise HTTPException(404 if error.code.endswith('_NOT_FOUND') else 429, detail={'code': error.code}) from None
         except Exception:
             raise HTTPException(422, detail={'code': 'FILE_PARSE_FAILED'}) from None
         finally:
@@ -87,7 +90,10 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.patch('/files/{identifier}', response_model=FileRead)
     def edit_file(identifier: UUID, payload: FileEdit, owner: str = Depends(owner_dependency)):
-        record = store.edit_file(owner, identifier, payload.category, filename(payload.filename) if payload.filename else None)
+        try:
+            record = store.edit_file(owner, identifier, payload.category, filename(payload.filename) if payload.filename else None, payload.folder_id)
+        except GenerationState as error:
+            raise HTTPException(404, detail={'code': error.code}) from None
         if record is None:
             raise HTTPException(404, detail={'code': 'FILE_NOT_FOUND'})
         return record

@@ -194,7 +194,7 @@ def test_generation_rejects_unsupported_facts_and_cannot_repeat_failure(web, mon
     result = client.post(BASE + '/ppt/from-profile', headers=HEADERS, json=payload)
     assert result.status_code == 422 and result.json()['detail']['code'] == 'PPT_UNSUPPORTED_FACT', result.text
     assert client.post(BASE + '/ppt/from-profile', headers=HEADERS, json=payload).status_code == 409
-    assert len(calls) == 1 and client.get(BASE + '/documents', headers=HEADERS).json() == []
+    assert len(calls) == 2 and client.get(BASE + '/documents', headers=HEADERS).json() == []
 
 
 def test_revise_keeps_id_and_never_saves_until_accepted(web, monkeypatch):

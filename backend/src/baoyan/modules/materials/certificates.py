@@ -7,7 +7,7 @@ import re
 from uuid import UUID, NAMESPACE_URL, uuid5
 
 from fastapi import Depends, HTTPException
-from pydantic import Field
+from pydantic import Field, StrictBool
 
 from baoyan.model_api import ModelConfig, ModelError, private_completion as json_completion
 from ..profile_intake.schemas import RecordWrite, ResumeRecord, VersionWrite
@@ -19,6 +19,7 @@ from .documents import filename
 
 class RecognitionWrite(Input):
     request_id: UUID
+    image_consent: StrictBool = False
 
 
 class CertificateItem(Input):
@@ -46,6 +47,8 @@ class RecognitionRead(Input):
     sha256: str
     items: list[Suggestion]
     requires_confirmation: bool = True
+    # Old durable results remain readable; only new recognitions record image consent.
+    consented_at: datetime | None = None
 
 
 class CertificateConfirm(VersionWrite):
@@ -69,6 +72,9 @@ def get_result(profiles, owner, request_id):
 
 
 async def recognize(store, profiles, owner, identifier, payload):
+    if payload.image_consent is not True:
+        raise ModelError('IMAGE_CONSENT_REQUIRED', 422)
+    consented_at = datetime.now(timezone.utc)
     file = store.file(owner, identifier)
     if file is None:
         raise ModelError('FILE_NOT_FOUND', 404)
@@ -86,7 +92,7 @@ async def recognize(store, profiles, owner, identifier, payload):
     if state == 'budget_exhausted':
         raise ModelError('MODEL_DAILY_LIMIT', 429)
     try:
-        # Only the normalized certificate pixels are sent. No profile/contact, EXIF or filename.
+        # Pixels are not redacted: the user must explicitly approve this image before sending it.
         raw = await asyncio.to_thread((store.root / 'files' / str(identifier)).read_bytes)
         result, _, _ = await json_completion(ModelConfig.from_env(),
             '逐字提取证书上的名称、等级、颁发单位、颁发时间、获奖人。不要推断或补写缺失内容。'
@@ -103,7 +109,8 @@ async def recognize(store, profiles, owner, identifier, payload):
             suggested = filename('_'.join(name_parts)[:150] + '.jpg')
             mismatch = bool(name.strip() and clean.recipient.strip() and re.sub(r'\s', '', name) != re.sub(r'\s', '', clean.recipient))
             items.append(Suggestion(**clean.model_dump(), record_id=uuid5(NAMESPACE_URL, f'certificate:{identifier}:{payload.request_id}:{index}'), recipient_mismatch=mismatch, suggested_filename=suggested))
-        output = RecognitionRead(request_id=payload.request_id, file_id=identifier, sha256=file.sha256, items=items)
+        output = RecognitionRead(request_id=payload.request_id, file_id=identifier, sha256=file.sha256, items=items,
+                                 consented_at=consented_at)
         profiles.finish_assist(owner, str(payload.request_id), succeeded=True, result=output.model_dump(mode='json'))
         return output
     except BaseException as error:
