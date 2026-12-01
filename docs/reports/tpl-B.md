@@ -23,7 +23,7 @@
 | 中文简约彩条 | `backend/src/baoyan/modules/materials/templates/resume-cn-accent/preview-1.png` |
 | 英文 CV | `backend/src/baoyan/modules/materials/templates/resume-en-cv/preview-1.png` |
 
-未改网页，无浏览器页面截图。预览来自实际 LibreOffice PDF，不是设计稿或手绘截图。
+未改网页，无浏览器页面截图。预览来自实际 LibreOffice PDF，不是设计稿或手绘截图。六套最终缩略图总览另存于挂载卷 `/volume/pt-dev/users/yxiang03/tmp/tpl-B/review-six-final.png`，已实际查看。
 
 ## 代负责人作出的决定与兼容取舍
 
@@ -38,11 +38,11 @@ LibreOffice 与 Word 在替代字体的西文宽度、换行、分页、细线�
 
 ## 验证与提交
 
-- 提交：`9b127353cc`（六套生成器）、`f7de11e330`（照片零边距兼容）、`945d748169`（六套文件、预览及专项测试）。报告另行提交。
-- 最新契约检查：**50 passed**（105.81 秒，`word-contract-final.log`），涵盖元数据、必需文件、图片宽度/数量、A4/边距、中文/英文/空/稀疏/长/特殊字符、照片有无、双栏分流和全 XML 字体声明。
-- 最新 LibreOffice 专项：**6 passed**（310.71 秒，`word-convert-final.log`），六套示例姓名可从 PDF 读回、实际页数与元数据一致，六套长内容跨页且每节最后一个尾部标记均可读回。照片零边距新增断言另行 **1 passed**（`photo-zero-test.log`）；学术姓名行高修正后对应全部检查再次 **9 passed**（21.89 秒，`academic-header-test.log`）。此前未补中文长样本及双栏新增断言时，整文件首次 **55 passed**（468.60 秒，`word-release.log`）。
+- 提交：`9b127353cc`（六套生成器）、`f7de11e330`（照片零边距兼容）、`945d748169`（六套文件、预览及专项测试）、`69c9f46397`（阶段报告）、`1abe7b1fdc`（学术姓名行高）。最终产物同步和回归结果另行提交。
+- 按最终脚本重新完整构建六套后，Word 专项整文件 **56 passed**（253.99 秒，`word-complete-final.log`）。涵盖元数据、必需文件、图片宽度/数量、A4/边距、中文/英文/空/稀疏/长/特殊字符、照片有无与零边距、双栏分流和全 XML 字体声明；六套示例姓名均可从 PDF 读回、实际页数与元数据一致，六套长内容均跨页且每节最后一个尾部标记均可读回。
 - 现有 `test_resume_engine.py`、`test_resume_assist.py`：**72 passed**（726.38 秒，`resume.log`）。
 - 完整后端回归：收尾时补齐实际结果，不将进行中的测试写成通过。
+- 本机 Chromium 验证：使用共同说明指定的 `no_sandbox.py` 本地包装器，`test_information_search_browser.py` **9 passed**（127.70 秒，`browser-local.log`）。不改业务代码或 CI 沙箱设置；完整回归中的浏览器失败仍须对照最终失败详情确认。
 
 日志均保存在挂载卷 `/volume/pt-dev/users/yxiang03/tmp/tpl-B/`，未调用模型、真实学生数据或 GPU。相对基线的完整变更审查与 `git diff --check` 未发现额外问题；生成文件全部受 Git 跟踪。
 
