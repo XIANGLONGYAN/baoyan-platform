@@ -403,6 +403,8 @@ export interface components {
             current_resume: boolean;
             /** Filename */
             filename: string;
+            /** Folder Id */
+            folder_id?: string | null;
             /** Height */
             height?: number | null;
             /**
