@@ -8,7 +8,8 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, PrivateAttr
 
-from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
+from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
+from ..official_notices.reader import download
 from . import wechat
 
 WECHAT_DOMAIN = 'mp.weixin.qq.com'
@@ -112,12 +113,61 @@ async def read_hit(hit):
     return data['publisher_id'], data['publisher_alias']
 
 
-async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_links=None):
+def verified_identity(hit):
+    identity = hit._article_key
+    return bool(hit.read_status == 'readable' and hit.publisher and hit.verified_publisher_id
+                and identity and identity[0] == hit.verified_publisher_id)
+
+
+def public_article_links(page_url):
+    from bs4 import BeautifulSoup
+
+    try:
+        final_url, media, html = download(page_url, DEFAULT_DOMAINS, max_bytes=2 * 1024 * 1024)
+    except WebError:
+        return {}
+    if 'html' not in media.partition(';')[0].lower():
+        return {}
+    document = BeautifulSoup(html, 'html.parser')
+    headings = ' '.join(' '.join(node.stripped_strings) for node in document.select('title, h1, h2')[:4])
+    candidates = {}
+    for anchor in document.select('a[href]'):
+        url = candidate_url(anchor.get('href'))
+        if url:
+            row = anchor.find_parent(['tr', 'li', 'p']) or anchor
+            candidates.setdefault(url, row.get_text(' ', strip=True)[:500])
+    # Some official notices publish the original address as table text, without an anchor.
+    for text in document.find_all(string=re.compile(r'https?://mp\.weixin\.qq\.com/s')):
+        row = text.find_parent(['tr', 'li', 'p']) or text.parent
+        for address in re.findall(r'https?://mp\.weixin\.qq\.com/s(?:/[A-Za-z0-9_-]+|\?[^\s<>”"。]+)', text):
+            url = candidate_url(address)
+            if url:
+                candidates.setdefault(url, row.get_text(' ', strip=True)[:500])
+    return {url: (final_url, headings[:800], context) for url, context in list(candidates.items())[:6]}
+
+
+async def university_article_links(query):
+    """Find WeChat links on university pages without promoting account affiliation."""
+    settings = NativeSettings.from_env()
+    web = NativeWeb(settings, domains=DEFAULT_DOMAINS)
+    rows = await web.search(query + ' 夏令营 公众号 site:edu.cn')
+    found = await asyncio.gather(*(asyncio.to_thread(public_article_links, row['url']) for row in rows[:3]))
+    references = {}
+    for links in found:
+        for url, evidence in links.items():
+            references.setdefault(url, evidence)
+    return dict(list(references.items())[:6])
+
+
+async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_links=None,
+                        allow_unlisted_publisher=False, direct_urls=()):
     selected = selected_ids()
     campus_accounts = university_accounts()
-    settings = NativeSettings.from_env()
-    search_web = NativeWeb(settings, domains=(WECHAT_DOMAIN,))
-    rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
+    if direct_urls:
+        rows = [{'url': url, 'title': ''} for url in direct_urls]
+    else:
+        search_web = NativeWeb(NativeSettings.from_env(), domains=(WECHAT_DOMAIN,))
+        rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
     expected_by_url = {}
     rejected_identity = False
@@ -174,7 +224,8 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
         if targeted and hit.read_status == 'readable' and (
             (campus_alias is not None and alias != campus_alias)
             or (publisher_id is not None and publisher != publisher_id)
-            or hit.bucket == 'unverified'
+            or (hit.bucket == 'unverified' and not (
+                allow_unlisted_publisher and publisher_id and verified_identity(hit)))
         ):
             rejected_identity = True
             continue

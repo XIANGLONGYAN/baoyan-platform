@@ -3,15 +3,26 @@ import { LinkBookmark } from '../information-library/Organization';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
-import { errorMessage, request } from '../../shared/http';
+import { ApiError, errorMessage, request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import type { components } from './api.generated';
 
 type FollowInput = components['schemas']['FollowInput'];
 type FollowList = components['schemas']['FollowList'];
+type AccountMatch = components['schemas']['WechatAccountMatch'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
 export const sourceFollowsKey = ['information-follows', 'management'];
+function accountError(error: unknown) {
+  if (error instanceof ApiError) {
+    if (error.code === 'VERIFICATION_REQUIRED') return '微信限制读取部分公开原文。可在微信打开核对，或粘贴另一篇公开原文链接。';
+    if (error.code === 'FOLLOW_TARGET_INVALID' || error.code === 'FOLLOW_ARTICLE_UNAVAILABLE') return '这篇原文的发布账号暂未核实，可以换一篇公开原文。';
+    if (error.code === 'MODEL_NOT_CONFIGURED') return '公众号名称搜索暂未启用，可以粘贴公开原文链接。';
+    if (error.code === 'FOLLOW_LIMIT_REACHED') return '已达到关注数量上限，请先移除不再关注的账号。';
+  }
+  return errorMessage(error);
+}
+
 function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
@@ -19,6 +30,7 @@ function showDate(seconds: number) {
 export default function FollowPanel({ discovery, candidates, initialOpen=false, embedded=false, wechatOnly=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean; embedded?: boolean; wechatOnly?: boolean }) {
   const [opened, setOpened] = useState(initialOpen);
   const [account, setAccount] = useState('');
+  const [savedAccount, setSavedAccount] = useState('');
   const [topic, setTopic] = useState('');
   const [candidate, setCandidate] = useState('');
   const [zhihuQuery, setZhihuQuery] = useState('');
@@ -28,6 +40,19 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   const add = useMutation({
     mutationFn: (body: FollowInput) => request(path, { method: 'POST', body: JSON.stringify(body) }),
     onSuccess: changed,
+  });
+  const lookup = useMutation({
+    mutationFn: (query: string) => request<AccountMatch[]>('/information-search/wechat-account-lookup', {
+      method: 'POST', body: JSON.stringify({ query }),
+    }),
+  });
+  const addAccount = useMutation({
+    mutationFn: (match: AccountMatch) => request('/information-search/wechat-article-follows', {
+      method: 'POST', body: JSON.stringify({
+        url: match.url, enable_on_create: false, expected_publisher_id: match.publisher_id,
+      }),
+    }),
+    onSuccess: (_, match) => { setSavedAccount(match.url); return changed(); },
   });
   const discover = useMutation({
     mutationFn: (value: string) => request('/information-search/wechat-discoveries', {
@@ -52,16 +77,32 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
-      <div className="information-filters">
+      <form className="information-filters" onSubmit={event => {
+        event.preventDefault();
+        if (account.trim().length >= 2 && !lookup.isPending) lookup.mutate(account.trim());
+      }}>
         <label>高校或院系公众号
-          <select value={account} onChange={e => setAccount(e.target.value)}>
-            <option value="">选择账号</option>
-            {data.data.accounts.map(item => <option value={item.id} key={item.id}>{item.label}</option>)}
-          </select>
+          <input value={account} maxLength={2000} placeholder="输入学校、学院或公众号名称，也可粘贴原文链接"
+            onChange={event => { setAccount(event.target.value); lookup.reset(); }} />
         </label>
-        <button type="button" className="button button--secondary" disabled={!account || add.isPending}
-          onClick={() => add.mutate({ platform: 'wechat', account })}>添加公众号关注</button>
-      </div>
+        <button type="submit" className="button button--secondary" disabled={account.trim().length < 2 || lookup.isPending}>
+          {lookup.isPending ? '正在搜索公众号…' : '搜索公众号'}
+        </button>
+      </form>
+      {lookup.isError && <p role="alert">{accountError(lookup.error)}</p>}
+      {lookup.isSuccess && !lookup.data.length && <p role="status">暂未找到可核实的账号。可试试公众号完整名称，或粘贴公开原文链接。</p>}
+      {lookup.data?.map(match => <article className="wechat-result" key={match.url}>
+        <h3>{match.label}</h3>
+        <p>{match.official_evidence_url
+          ? <a target="_blank" rel="noreferrer" href={match.official_evidence_url}>查看院校官方认证来源</a>
+          : '微信发布者已核验 · 院校归属待核'}</p>
+        <p><a target="_blank" rel="noreferrer" href={match.url}>{match.title}</a></p>
+        {!match.official_evidence_url && match.discovery_url && <p><a target="_blank" rel="noreferrer" href={match.discovery_url}>查看公开引用页面</a></p>}
+        <button type="button" className="button button--secondary" disabled={addAccount.isPending || savedAccount === match.url}
+          onClick={() => addAccount.mutate(match)}>{savedAccount === match.url ? '已关注' : '关注该公众号'}</button>
+      </article>)}
+      {addAccount.isError && <p role="alert">{accountError(addAccount.error)}</p>}
+      {addAccount.isSuccess && <p role="status">公众号已保存，可在列表启用持续更新。</p>}
       <form className="information-filters" onSubmit={event => {
         event.preventDefault();
         if (topic.trim()) discover.mutate(topic.trim());

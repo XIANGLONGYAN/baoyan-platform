@@ -278,3 +278,99 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
                     FROM wechat_inbox i JOIN wechat_ratings r ON r.article=i.id WHERE owner=? ORDER BY revision""",(owner,))]
         assert ratings('alice')==[(new_key,1,'helpful',2)]
         assert ratings('bob')==[(new_key,0,'neutral',1),(old_key,1,'helpful',2)]
+
+def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, monkeypatch):
+    from baoyan.modules.message_sources import wechat, wechat_search
+
+    client, task_store, _, _, accounts, alice = web
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
+    monkeypatch.setenv('ACCOUNT_DATA_DIR', str(accounts))
+    api = '/web-api/information-search'
+    articles = 'https://mp.weixin.qq.com/s/'
+    publisher = '样例大学信息学院'
+    biz = 'unlisted01'
+    sources = {
+        'original': (biz, '1', publisher),
+        'new': (biz, '2', publisher),
+        'impostor': ('unlisted02', '3', '外校转载号'),
+        'unproven': ('', '4', publisher),
+    }
+    search_results = ['impostor', 'original', 'unproven']
+    official_url = 'https://grad.example.edu.cn/news/open-day'
+    university_pages = []
+
+    async def search(self, query):
+        if query.endswith('site:edu.cn'):
+            return [{'url': url, 'title': '院校公开汇总'} for url in university_pages]
+        assert self.domains == ('mp.weixin.qq.com',) and query.endswith('site:mp.weixin.qq.com')
+        return [{'url': articles + slug, 'title': '索引可能错写发布者'} for slug in search_results]
+
+    def download_university(url, domains, **options):
+        assert url == official_url
+        return url, 'text/html', f'<title>样例大学招生</title><table><tr><td>信息学院</td><td>{articles}original</td></tr></table>'.encode()
+
+    def download(url, domains, **options):
+        assert domains == ('mp.weixin.qq.com',)
+        account, mid, name = sources[url.removeprefix(articles)]
+        identity = f'var biz = "{account}";\nvar mid = "{mid}";\nvar idx = "1";' if account else ''
+        return url, 'text/html', (f'<head><script>{identity}</script></head>'
+            f'<h1 id="activity-name">{publisher} 招生公告 {mid}</h1>'
+            f'<a id="js_name">{name}</a><div id="js_content">可核实的测试原文</div>').encode()
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat, 'download', download)
+    monkeypatch.setattr(wechat_search, 'download', download_university)
+    lookup = client.post(api + '/wechat-account-lookup', json={'query': '样例大学 信息学院'}, headers=HEADERS)
+    assert lookup.status_code == 200, lookup.text
+    assert lookup.json() == [{'publisher_id': biz, 'label': publisher, 'title': f'{publisher} 招生公告 1',
+                             'url': articles + 'original', 'official_evidence_url': None, 'discovery_url': None}]
+    lookup = client.post(api + '/wechat-account-lookup', json={'query': '完全不同学校'}, headers=HEADERS)
+    assert lookup.status_code == 200 and lookup.json() == []
+    search_results.clear()
+    university_pages.append(official_url)
+    sources['original'] = (biz, '1', 'Information School')
+    fallback = client.post(api + '/wechat-account-lookup', json={'query': publisher}, headers=HEADERS)
+    sources['original'] = (biz, '1', publisher)
+    assert fallback.json()[0]['publisher_id'] == biz and fallback.json()[0]['official_evidence_url'] is None
+    assert fallback.json()[0]['discovery_url'] == official_url
+    original_lookup = client.post(api + '/wechat-account-lookup', json={'query': articles + 'original'}, headers=HEADERS)
+    assert original_lookup.status_code == 200 and original_lookup.json()[0]['publisher_id'] == biz
+    save = {'url': articles + 'original', 'expected_publisher_id': biz, 'enable_on_create': False}
+    assert client.post(api + '/wechat-article-follows', json={**save, 'expected_publisher_id': 'impostor0'}, headers=HEADERS).status_code == 422
+    assert client.post(api + '/wechat-article-follows', json={'url': articles + 'original'}, headers=HEADERS).status_code == 422
+    assert client.post(api + '/wechat-article-follows', json={**save, 'url': articles + 'unproven'}, headers=HEADERS).status_code == 422
+    assert client.get(api + '/follows', headers=HEADERS).json()['follows'] == []
+    response = client.post(api + '/wechat-article-follows', json=save, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    follow_id = response.json()['id']
+    assert client.post(api + '/wechat-article-follows', json=save, headers=HEADERS).json() == {'id': follow_id}
+    row, = client.get(api + '/follows', headers=HEADERS).json()['follows']
+    assert row['label'] == publisher and row['recurring_available'] and not row['enabled']
+    assert client.patch(api + '/follows/' + follow_id,
+                        json={'enabled': True, 'recurring': True}, headers=HEADERS).status_code == 204
+
+    settings = Settings(task_store.path.parent, 'x' * 32)
+    store = Store(settings.data_dir/'information-follows.sqlite3')
+    huey, _ = build_queue(settings)
+    task, = [item for item in huey.read_periodic(datetime(2026,12,1,10,7))
+             if item.name == 'baoyan.information_search.follows']
+
+    def tick(slugs):
+        search_results[:] = slugs
+        with store.database() as db:
+            db.execute('UPDATE follows SET due=0 WHERE id=?', (follow_id,))
+        task.execute()
+        return client.get(api + '/wechat-inbox', headers=HEADERS).json()
+
+    assert not tick(['original', 'impostor'])
+    notice, = tick(['original', 'impostor', 'new'])
+    assert notice['url'] == articles + 'new' and not notice['is_read']
+    assert tick(['original', 'new']) == [notice]
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, accounts, 'lookup-other@example.com')
+    assert client.get(api + '/follows', headers=HEADERS).json()['follows'] == []
+    assert client.get(api + '/wechat-inbox', headers=HEADERS).json() == []
+    assert client.patch(api + '/follows/' + follow_id,
+                        json={'enabled': False, 'recurring': False}, headers=HEADERS).status_code == 404

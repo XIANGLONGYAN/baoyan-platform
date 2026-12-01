@@ -8,7 +8,7 @@ import time
 from urllib.parse import urlsplit
 
 from baoyan.accounts import can_run_background_job
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat
+from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, search_wechat, verified_identity
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import WebError
 from .api import Mentor, compact, identity_excerpt, scoped_query, source_url
@@ -91,8 +91,11 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
             selected_only = criteria.get('selected_only')
             if selected_only and not selected_publisher(publisher):
                 raise WebError('FOLLOW_TARGET_INVALID')
-            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', publisher_id=publisher,
-                                        short_links=follow.get('short_links'))
+            unlisted = criteria.get('unlisted_publisher') is True
+            options = {'publisher_id': publisher, 'short_links': follow.get('short_links')}
+            if unlisted:
+                options['allow_unlisted_publisher'] = True
+            result = await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', **options)
             if selected_only and (not selected_publisher(publisher) or any(
                 hit.read_status == 'readable' and (hit.bucket != 'selected' or hit.follow_account != 'biz:' + publisher)
                 for hit in result.items
@@ -100,9 +103,10 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
                 raise WebError('FOLLOW_TARGET_INVALID')
             if recurring and publisher_bucket(follow['target'], criteria) != bucket:
                 raise WebError('FOLLOW_TARGET_INVALID')
-            hits = [hit for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
-                    and source_url('wechat', hit.url) and (not recurring or
-                    (hit.verified_publisher_id == publisher and hit.bucket == bucket))]
+            hits = [hit for hit in result.items if hit.read_status == 'readable'
+                    and source_url('wechat', hit.url) and (hit.bucket != 'unverified' or
+                        (unlisted and verified_identity(hit) and hit.verified_publisher_id == publisher))
+                    and (not recurring or (hit.verified_publisher_id == publisher and hit.bucket == bucket))]
             error = wechat_check_error(result.items)
             if recurring and not hits and not error:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'

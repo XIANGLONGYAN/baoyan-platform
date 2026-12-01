@@ -293,6 +293,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-account-lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lookup Accounts */
+        post: operations["lookup_accounts_web_api_information_search_wechat_account_lookup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-account-search": {
         parameters: {
             query?: never;
@@ -666,6 +683,13 @@ export interface components {
         };
         /** ArticleInput */
         ArticleInput: {
+            /**
+             * Enable On Create
+             * @default true
+             */
+            enable_on_create: boolean;
+            /** Expected Publisher Id */
+            expected_publisher_id?: string | null;
             /** Url */
             url: string;
         };
@@ -1492,6 +1516,26 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** WechatAccountLookup */
+        WechatAccountLookup: {
+            /** Query */
+            query: string;
+        };
+        /** WechatAccountMatch */
+        WechatAccountMatch: {
+            /** Discovery Url */
+            discovery_url?: string | null;
+            /** Label */
+            label: string;
+            /** Official Evidence Url */
+            official_evidence_url: string | null;
+            /** Publisher Id */
+            publisher_id: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** WechatInboxItem */
         WechatInboxItem: {
             /** Excerpt */
@@ -2171,6 +2215,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lookup_accounts_web_api_information_search_wechat_account_lookup_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WechatAccountLookup"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WechatAccountMatch"][];
                 };
             };
             /** @description Validation Error */
