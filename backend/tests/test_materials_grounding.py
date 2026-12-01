@@ -215,3 +215,44 @@ def test_contacts_still_fail_first_draft(demo, monkeypatch, text):
     monkeypatch.setattr(smart, 'json_completion', completion)
     response = client.post(BASE + '/smart', headers=HEADERS, json=dict(request_id=str(uuid4()), prompt='写个人陈述'))
     assert response.status_code == 422 and len(calls) == 2
+
+
+# --- Round-3d follow-up: false positives seen with the real model after the first fix ---
+
+def test_lone_one_before_a_measure_word_is_an_article_not_a_count():
+    guard = Facts(ResumeContent(), [])
+    for text in ('我参与了一个项目。', '担任一名核心成员。', '负责一项子课题。', '作为一位本科生。'):
+        assert guard.problem(text) is None, text
+    # Real counts, and the same word in front of other measure words, are still facts.
+    for text in ('参与了三个项目。', '发表了一篇论文。', '获得了十二项奖励。', '实习一年。', '共有两名导师。'):
+        assert guard.problem(text), text
+    assert Facts(ResumeContent(), [fact('发表一篇论文')]).problem('发表了一篇论文。') is None
+
+
+def test_requested_duration_is_allowed_only_for_the_stated_value():
+    requirements = '自我介绍，2分钟'
+    assert smart.grounded_problem('保研自我介绍（约2分钟）', [], requirements=requirements) is None
+    assert smart.grounded_problem('保研自我介绍（约2分钟）', [])
+    assert smart.grounded_problem('保研自我介绍（约3分钟）', [], requirements=requirements)
+    assert smart.grounded_problem('均分2分。', [], requirements=requirements)
+    assert smart.grounded_problem('获得2项国家级奖励。', [], requirements=requirements)
+
+
+def test_conditional_wording_is_not_a_claim_of_having_the_qualification():
+    guard = Facts(ResumeContent(), [fact('尚未确认，较有把握', 'eligibility_status')])
+    for text in ('若能有幸获得推免资格（目前尚未确认，较有把握），我将继续巩固基础。',
+                 '如果获得推免资格，我将尽快联系导师。', '争取获得推免资格。'):
+        assert guard.problem(text) is None, text
+    for text in ('已获得推免资格。', '我已经获得推免资格，较有把握。', '推免资格尚未确认，但已获得推免资格。'):
+        assert guard.problem(text), text
+
+
+def test_internal_field_names_are_removed_from_placeholders_only():
+    assert clean_generated_text('拟入学年份为【待补充：target_time，拟申请研究生入学年份】。', []) == \
+        '拟入学年份为【待补充：拟申请研究生入学年份】。'
+    assert clean_generated_text('【待补充：推免资格状态（eligibility_status），如尚未确认请如实说明】', []) == \
+        '【待补充：推免资格状态，如尚未确认请如实说明】'
+    assert clean_generated_text('可接受的研究方法（accepted_methods）。', []) == '可接受的研究方法。'
+    assert clean_generated_text('熟悉 Python 与 C++，使用 PyTorch。', []) == '熟悉 Python 与 C++，使用 PyTorch。'
+    # A name that is still left in the text is still checked against the evidence.
+    assert smart.grounded_problem('使用 target 工具。', [])

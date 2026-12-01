@@ -16,12 +16,13 @@ def strip_evidence_ids(text, evidence):
 
 def clean_generated_text(text, evidence):
     text = strip_evidence_ids(text, evidence)
-    # A missing-information placeholder may echo the model-only semantic field name.
-    roles = {e.role for e in evidence} & {'target_time', 'eligibility_status'}
-    for role in roles:
-        text = re.sub(r'【待补充[^】]*】',
-                      lambda m: re.sub(r'[（(]' + role + r'[）)]', '', m[0]), text)
-    return text
+    # Internal semantic field names (target_time, accepted_methods...) never belong in a material.
+    field = r'[a-z]+(?:_[a-z]+)+'
+    def placeholder(m):
+        inner = re.sub(r'[（(]\s*' + field + r'\s*[）)]', '', m[0])
+        return re.sub(r'(?<![A-Za-z0-9_])' + field + r'(?![A-Za-z0-9_])\s*[，,：:]?', '', inner)
+    text = re.sub(r'【待补充[^】]*】', placeholder, text)
+    return re.sub(r'[（(]\s*' + field + r'\s*[）)]', '', text)
 
 
 def without_structure(text):
@@ -47,7 +48,7 @@ def expand_month_ranges(text):
         expand, text)
 
 
-QUANTITY = re.compile(r'(?<![\d.])\d+(?:\s*(?:至|到|[–—~～-])\s*\d+)?\s*(?:字|词|段|项)(?![A-Za-z0-9_])')
+QUANTITY = re.compile(r'(?<![\d.])\d+(?:\s*(?:至|到|[–—~～-])\s*\d+)?\s*(?:分钟|字|词|段|项|页|秒)(?![A-Za-z0-9_])')
 
 
 def without_requested_quantities(text, requirements):

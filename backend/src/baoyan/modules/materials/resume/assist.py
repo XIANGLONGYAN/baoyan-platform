@@ -320,7 +320,8 @@ def all_numbers(text):
     # The engine represents decimal numbers and dates as tagged tuples. Chinese quantities use
     # the same representation, so 十二 still matches 12 and mixed new quantities can be sorted.
     text = expand_month_ranges(text)
-    return numbers(text) | {('number', str(cn_value(m))) for m in CN_NUMBER.findall(text)}
+    return numbers(text) | {('number', str(cn_value(m[1]))) for m in CN_NUMBER.finditer(text)
+                                    if not (m[1] == '一' and text[m.end(1):m.end(1) + 1] and text[m.end(1)] in '个名位项份')}
 
 
 def stated(text, marker):
@@ -374,7 +375,7 @@ class Facts:
                 for clause in re.split(r'[，,]|但是|但|不过|然而', sentence):
                     if '推免资格' not in clause:
                         continue
-                    if is_uncertain and any(not re.search(NEGATION.pattern + r'|有望|可能|预计', clause[max(0, m.start()-16):m.start()], re.I)
+                    if is_uncertain and any(not re.search(NEGATION.pattern + r'|有望|可能|预计|若|如果|假如|倘若|如能|能否|是否|争取|期待', clause[max(0, m.start()-16):m.start()], re.I)
                                             for m in re.finditer(acquired, clause)):
                         return '推免资格尚未确认，不能写成已获得'
                 if not is_uncertain and any(re.search(acquired, s) for s in statuses) and re.search(uncertain, sentence):
