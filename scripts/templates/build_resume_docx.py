@@ -267,8 +267,12 @@ def header(parent, design, *, align=WD_ALIGN_PARAGRAPH.CENTER, color='000000',
     control(parent, 'endfor')
 
 
-def normalize_fonts(path):
-    """Remove python-docx's bundled theme fonts, including unused default styles."""
+def normalize_docx(path):
+    """Use approved fonts and explicit zero spacing for inline pictures.
+
+    LibreOffice otherwise imports docxtpl's unspecified inline spacing as 9pt,
+    shifting a full-width 25mm picture outside its 25mm frame.
+    """
     with ZipFile(path) as package:
         files = [(item, package.read(item.filename)) for item in package.infolist()]
     with ZipFile(path, 'w', compression=ZIP_DEFLATED) as package:
@@ -288,6 +292,10 @@ def normalize_fonts(path):
                         node.set(qn('w:' + key), 'Arial')
                     node.set(qn('w:eastAsia'), '微软雅黑')
                 for node in root.iter():
+                    if etree.QName(node).localname == 'inline' and etree.QName(node).namespace == (
+                            'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'):
+                        for edge in ('distT', 'distB', 'distL', 'distR'):
+                            node.set(edge, '0')
                     if 'typeface' in node.attrib:
                         node.set('typeface', '微软雅黑' if etree.QName(node).localname == 'ea' else 'Arial')
                     if node.tag == qn('w:sym') and qn('w:font') in node.attrib:
@@ -300,6 +308,11 @@ def normalize_fonts(path):
 
 def build_template(design, path):
     doc = Document()
+    # Override bundled table padding as well as direct cell padding; renderers
+    # differ in how they inherit the default table style for inline pictures.
+    for margin in doc.styles['Normal Table']._element.iter(qn('w:tblCellMar')):
+        for edge in margin:
+            edge.set(qn('w:w'), '0')
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Mm(210), Mm(297)
     sec.top_margin = sec.bottom_margin = sec.left_margin = sec.right_margin = Mm(18)
@@ -377,7 +390,7 @@ def build_template(design, path):
     doc.core_properties.author = '研路 AI'
     doc.core_properties.subject = '原创虚构示例 / Original fictional sample'
     doc.save(path)
-    normalize_fonts(path)
+    normalize_docx(path)
 
 
 def build_photo(path):
@@ -484,6 +497,7 @@ def main():
                 context.update(has_photo=True, photo=InlineImage(doc, str(TEMPLATES / '_samples/photo.png'), width=Mm(25), height=Mm(35)))
             doc.render(context, autoescape=True)
             doc.save(output / 'sample.docx')
+            normalize_docx(output / 'sample.docx')
             pdf = convert_pdf(output / 'sample.docx', work, config, soffice, args.timeout)
             pages = preview_images(pdf, output)
             meta = dict(id=design.id, kind='resume_docx', name=design.name, language=design.language,
