@@ -83,11 +83,11 @@ def clean_slide(slide, facts):
 async def generate(payload, profile, target=None):
     facts = evidence(profile)
     context = sanitize({'purpose': payload.purpose, 'duration_minutes': payload.duration, 'requirements': payload.requirements,
-                        'suggested_slide_count': {3: 4, 5: 6, 8: 9}[payload.duration],
+                        'suggested_slide_count': {3: 6, 5: 8, 8: 11}[payload.duration],
                         'profile_facts': [e.model_dump() for e in facts], 'application': target}, private_values(profile))
     context_limit(context)
     guide = ('你为保研学生制作简体中文16:9演示稿。每页给出layout、title、bullets、notes（自然口语讲稿）。'
-        '第一页用cover封面；第二页可用agenda目录；section用于章节过渡；bullets用于普通要点；two_column用于两组对照内容；timeline用于经历时间线，每条以资料里已有的年月开头，没有日期不写；最后一页用closing结束页。每页要点简洁，标题不超过30字，要点每条不超过70字。'
+        '第一页用cover封面；总页数不少于8页时第二页可用agenda目录，页数少时不用目录；封面和结束页之外的页面都要讲具体内容；section用于章节过渡；bullets用于普通要点；two_column用于两组对照内容；timeline用于经历时间线，每条以资料里已有的年月开头，没有日期不写；最后一页用closing结束页。每页要点简洁，标题不超过30字，要点每条不超过70字。'
         '仅以profile_facts为事实来源，不编造学校、经历、成果、成绩、数字、能力或论文。'
         '没有的事实直接省略；申请是写作场景，不是学生经历。讲稿也必须核对事实。'
         '不要页码或时长数字进入正文，不输出联系方式或内部证据编号，不在页面或讲稿里解释写作规则。' + SEMANTICS)
