@@ -192,6 +192,7 @@ def journey(browser, origin, client, width):
             assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
             no_overflow(page); page.screenshot(path=PROOF / 'eight-tiles-1366x768.png', full_page=True)
             page.set_viewport_size({'width': width, 'height': 900})
+        page.get_by_label('【示例】申请附件文件夹操作', exact=True).click()
         page.get_by_role('button', name='重命名【示例】申请附件文件夹', exact=True).click()
         manage = page.get_by_role('dialog', name='重命名文件夹', exact=True)
         manage.get_by_label('文件夹名称', exact=True).fill('简历')
@@ -227,6 +228,7 @@ def journey(browser, origin, client, width):
         expect(page.get_by_role('link', name='【示例】学校附件', exact=True)).to_have_count(0)
         expect(page.get_by_role('link', name='其他', exact=True)).to_contain_text('【示例】自建成绩单.txt')
         # Deleted example folders stay deleted; auto classification falls back to Other.
+        page.get_by_label('获奖证书文件夹操作', exact=True).click()
         page.get_by_role('button', name='删除获奖证书文件夹', exact=True).click()
         page.get_by_role('dialog', name='删除文件夹', exact=True).get_by_role('button', name='确认删除', exact=True).click()
         expect(page.get_by_role('link', name='获奖证书', exact=True)).to_have_count(0)
@@ -237,15 +239,17 @@ def journey(browser, origin, client, width):
         chooser.value.set_files({'name': '【示例】已删类别证书.txt', 'mimeType': 'text/plain', 'buffer': b'deleted category'})
         expect(page.get_by_role('link', name='其他', exact=True)).to_contain_text('【示例】已删类别证书.txt')
         # No folder is protected: 简历 and 其他 show 删除 too.
-        expect(page.get_by_role('button', name='删除简历文件夹', exact=True)).to_be_visible()
-        expect(page.get_by_role('button', name='删除其他文件夹', exact=True)).to_be_visible()
+        for name in ('简历', '其他'):
+            page.get_by_label(name + '文件夹操作', exact=True).click()
+            expect(page.get_by_role('button', name='删除' + name + '文件夹', exact=True)).to_be_visible()
+            page.get_by_label(name + '文件夹操作', exact=True).click()
         for tile in page.locator('.files-folder-shell').all():
             previews = tile.locator('.files-preview-item')
             assert previews.count() <= 2
             if previews.count():
                 preview_box = previews.last.bounding_box()
-                actions_box = tile.locator('.files-tile-actions').bounding_box()
-                assert preview_box['y'] + preview_box['height'] <= actions_box['y'], (preview_box, actions_box)
+                tile_box = tile.bounding_box()
+                assert preview_box['y'] + preview_box['height'] <= tile_box['y'] + tile_box['height'], (preview_box, tile_box)
         no_overflow(page); page.screenshot(path=PROOF / f'custom-folders-{width}.png', full_page=True)
         page.get_by_role('link', name='做好的材料', exact=True).click()
         for document in [*documents, form, submission]:
@@ -264,6 +268,7 @@ def journey(browser, origin, client, width):
         page.goto(origin + '/files')
         before = {f['id'] for f in call(client, 'GET', '/materials/files') if f['category'] == 'other'}
         assert before
+        page.get_by_label('其他文件夹操作', exact=True).click()
         page.get_by_role('button', name='删除其他文件夹', exact=True).click()
         confirm_delete = page.get_by_role('dialog', name='删除文件夹', exact=True)
         expect(confirm_delete).to_contain_text('不会被删除')

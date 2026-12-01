@@ -112,3 +112,11 @@
 }
 .material-manual { position: relative; }
 .material-workspace .material-fields { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.material-chat-empty { display: grid; gap: 14px; align-content: start; color: var(--muted); }
+.material-chat-empty p { margin: 0; }
+.material-chat-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.material-chat-example { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; cursor: pointer; }
+.material-chat-example:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.material-chat-example:disabled { opacity: .55; cursor: default; }
+/* Reading view: give the A4 page the full height and a wider column than the editing workspace. */
+.material-preview-page .material-preview-content { max-width: 1100px; }

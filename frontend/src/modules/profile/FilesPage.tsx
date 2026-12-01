@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Folder, FileText, Plus } from 'lucide-react';
+import { Folder, FileText, Plus, MoreHorizontal } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../accounts/AuthProvider';
 import type { MaterialSummary } from '../materials/api';
@@ -78,7 +78,9 @@ export default function FilesPage() {
             <div className="files-folder-title"><Folder size={32} strokeWidth={1.4} aria-hidden="true" /><h2>{folder.name}</h2><span className="files-folder-count" aria-label={`${folder.name}数量`}>{files.isPending || files.isError ? '—' : folder.file_count}</span></div>
             <div className="files-folder-preview">{sortedFiles.filter(file => file.folder_id === folder.id).slice(0, 2).map(file => <div className="files-preview-item" key={file.id}>{file.media_type.startsWith('image/') ? <FileThumbnail file={file} owner={owner} /> : <FileText size={18} aria-hidden="true" />}<span>{file.filename}</span></div>)}{!files.isPending && !files.isError && !folder.file_count && <span className="muted">空</span>}</div>
           </Link>
-          <div className="files-tile-actions"><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => open('rename', folder)}>重命名</button><button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => open('delete', folder)}>删除</button></div>
+          <details className="files-tile-menu"><summary aria-label={`${folder.name}文件夹操作`}><MoreHorizontal size={18} aria-hidden="true" /></summary>
+            <div className="files-tile-menu-list"><button type="button" aria-label={`重命名${folder.name}文件夹`} onClick={event => { (event.currentTarget.closest('details') as HTMLDetailsElement).open = false; open('rename', folder); }}>重命名</button><button type="button" className="files-tile-danger" aria-label={`删除${folder.name}文件夹`} onClick={event => { (event.currentTarget.closest('details') as HTMLDetailsElement).open = false; open('delete', folder); }}>删除</button></div>
+          </details>
         </div>)}
         <button className="files-folder files-new-folder" onClick={() => open('create')}><Plus size={28} aria-hidden="true" /><span>新建文件夹</span></button>
       </div>}

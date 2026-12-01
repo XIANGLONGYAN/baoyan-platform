@@ -73,3 +73,15 @@
   .files-folder-shell { height:196px; }
   .files-tile-actions { right:12px; gap:10px; }
 }
+.files-tile-menu { position:absolute; top:12px; right:12px; }
+.files-tile-menu > summary { list-style:none; display:grid; place-items:center; width:32px; height:32px; border-radius:8px; color:var(--muted); cursor:pointer; }
+.files-tile-menu > summary::-webkit-details-marker { display:none; }
+.files-tile-menu > summary:hover, .files-tile-menu[open] > summary { background:var(--gray-50); color:var(--ink); }
+.files-tile-menu-list { position:absolute; top:36px; right:0; z-index:5; display:grid; min-width:120px; padding:6px; border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:0 8px 24px rgb(0 0 0 / .08); }
+.files-tile-menu-list button { padding:8px 12px; border:0; border-radius:6px; background:none; text-align:left; font-size:14px; color:var(--ink); cursor:pointer; }
+.files-tile-menu-list button:hover { background:var(--gray-50); }
+.files-tile-menu-list .files-tile-danger { color:#b42318; }
+/* The ⋯ menu sits top-right on user folders; keep the count clear of it and drop the old bottom action strip spacing. */
+.files-folder-shell .files-folder-count { margin-right:34px; }
+.files-folder-shell .files-folder { padding-bottom:22px; }
+@media (max-width: 560px) { .files-folder-shell .files-folder-count { margin-right:0; } .files-folder-shell .files-folder-title h2 { padding-right:30px; } }
