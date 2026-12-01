@@ -146,4 +146,4 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 
 模板库 `/materials/templates` 仅展示文件模板；编辑器保留当前旧模板。文件模板预览防抖 1.2 秒，加载时保留上一张图，显示「近似效果，以下载的文件为准」。测试模板由 `backend/tests/template_fixtures.py` 临时生成，不作为正式模板发布。
 
-文件模板请求直接使用 Office 的 90 秒队列，不套用旧代码预览的 15 秒渲染槽位限制。fontconfig 的可写缓存优先指向材料数据卷里的 `office-cache/font-cache/`，在转换之间复用；LibreOffice 用户配置仍逐次隔离。
+文件模板请求直接使用 Office 的 90 秒队列，不套用旧代码预览的 15 秒渲染槽位限制。fontconfig 的可写缓存优先使用显式配置的绝对路径 `XDG_CACHE_HOME/fontconfig/`，未配置时回落材料数据目录的 `office-cache/font-cache/`，在转换及应用实例之间复用；LibreOffice 用户配置仍逐次隔离。

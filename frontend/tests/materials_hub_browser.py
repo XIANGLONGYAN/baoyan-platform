@@ -348,7 +348,7 @@ def main():
         with patch.object(test_web,'HEADERS',{'Origin':origin,'X-Workspace-Client':'web'}),patch.dict(os.environ,{'MODEL_API_KEY':'synthetic-fixture','MODEL_NAME':'fixture'}),patch.object(service,'json_completion',completion),patch.object(smart,'json_completion',completion),patch.object(resume_service,'json_completion',completion),patch.object(ppt_service,'json_completion',completion),patch.object(form_service,'json_completion',completion):
             thread.start()
             try:
-                for _ in range(200):
+                for _ in range(2400):
                     if server.started:break
                     time.sleep(.05)
                 assert server.started

@@ -84,9 +84,11 @@ def test_office_busy_missing_cache_and_eviction(tmp_path,monkeypatch):
     monkeypatch.setenv('BAOYAN_SOFFICE','/missing/soffice')
     with pytest.raises(office.OfficeError,match='OFFICE_UNAVAILABLE'):office.pdf_cache(b'raw','docx',b'missing',tmp_path)
     monkeypatch.setenv('BAOYAN_SOFFICE','true')
+    monkeypatch.setenv('XDG_CACHE_HOME',str(tmp_path/'shared-cache'))
     def conversion(command,environment):
         config=Path(environment['FONTCONFIG_FILE']);assert config.is_file()
         assert 'Noto Serif CJK SC' in config.read_text()
+        assert str(tmp_path/'shared-cache'/'fontconfig') in config.read_text()
         Path(command[-1]).with_suffix('.pdf').write_bytes(b'%PDF-fixture')
     with patch.object(office,'convert',side_effect=conversion) as run:
         assert office.pdf_cache(b'raw','docx',b'same',tmp_path)==b'%PDF-fixture'
