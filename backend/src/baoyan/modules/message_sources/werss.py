@@ -159,7 +159,12 @@ class WeRSS:
         result = []
         # Bounded pages; stable URL keys survive repeated runs and service restarts.
         for offset in range(0, 1000, 100):
-            data = self.request('GET', '/articles', params={'mp_id': mp, 'limit': 100, 'offset': offset})
+            try:
+                data = self.request('GET', '/articles', params={'mp_id': mp, 'limit': 100, 'offset': offset})
+            except WebError:
+                if refresh_error == 'WERSS_RATE_LIMITED':
+                    return result, refresh_error
+                raise
             rows = data.get('list', [])
             for item in rows:
                 url = item.get('url', '')
