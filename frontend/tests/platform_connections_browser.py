@@ -23,11 +23,13 @@ def verify(browser, width):
     probe_failure = None
     qq_requests = []
     subscribed = True
+    lookup_saved = False
+    lookup_saves = []
     null_qr = False
     identity_requests = []
 
     def serve(route):
-        nonlocal subscribed, logged, probe_failure
+        nonlocal subscribed, logged, probe_failure, lookup_saved
         url = urlsplit(route.request.url)
         path = url.path.removeprefix('/web-api')
         if not url.path.startswith('/web-api/'):
@@ -40,10 +42,23 @@ def verify(browser, width):
         elif '/qq/' in path:
             qq_requests.append(path)
             return route.fulfill(status=410,json={})
+        elif path == '/information-search/wechat-account-lookup':
+            assert route.request.post_data_json == {'query': '普通账号的具体文章标题', 'mode': 'article'}
+            data = [dict(publisher_id='sample01',label='普通资讯号',title='普通账号的具体文章标题',url='https://mp.weixin.qq.com/s/sample',official_evidence_url=None)]
         elif path == '/information-search/follows':
             saved_wechat = [dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[])] if subscribed else []
+            if lookup_saved:
+                saved_wechat.append(dict(id='g',label='普通资讯号',platform='wechat',updates_available=False,evidence=[]))
             saved_xhs = dict(id='x',label='保留的小红书导师关注',platform='xiaohongshu',updates_available=False,evidence=[])
             data=dict(follows=[*saved_wechat, saved_xhs],accounts=[])
+        elif path == '/information-search/wechat-article-follows':
+            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=False,expected_publisher_id='sample01')
+            lookup_saved = True
+            lookup_saves.append(owner)
+            data = dict(id='g')
+        elif path == '/information-search/follows/g':
+            lookup_saved = False
+            return route.fulfill(status=204)
         elif path == '/information-search/follows/f':
             subscribed=False
             return route.fulfill(status=204)
@@ -108,7 +123,29 @@ def verify(browser, width):
         expect(dialog.get_by_role('heading',name='QQ',exact=True)).to_have_count(0)
         assert not qq_requests
         dialog.get_by_role('button',name='管理公众号关注').click()
-        expect(dialog.get_by_label('高校或院系公众号')).to_be_visible()
+        expect(dialog.get_by_label('公众号名称、文章标题或原文链接')).to_be_visible()
+        expect(dialog.get_by_label('查找方式')).to_have_value('account')
+        dialog.get_by_label('查找方式').select_option('article')
+        dialog.get_by_label('公众号名称、文章标题或原文链接').fill('普通账号的具体文章标题')
+        dialog.get_by_role('button',name='搜索公众号',exact=True).click()
+        expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('link',name='普通账号的具体文章标题',exact=True)).to_have_attribute('href','https://mp.weixin.qq.com/s/sample')
+        dialog.get_by_text('用微信扫码打开原文',exact=True).click()
+        expect(dialog.locator('svg[role="img"]')).to_be_visible()
+        dialog.screenshot(path=PROOF/f'wechat-title-{width}.png')
+        dialog.get_by_role('button',name='关注该公众号',exact=True).click()
+        expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+        page.once('dialog',lambda confirm:confirm.accept())
+        dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
+        expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_be_enabled()
+        dialog.get_by_role('button',name='关注该公众号',exact=True).click()
+        expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+        assert lookup_saves == ['a','a']
+        page.once('dialog',lambda confirm:confirm.accept())
+        dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
+        dialog.get_by_label('公众号名称、文章标题或原文链接').fill('另一篇文章')
+        expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_have_count(0)
+        dialog.get_by_label('查找方式').select_option('account')
         expect(dialog.get_by_label('知乎关注关键词')).to_have_count(0)
         expect(dialog.get_by_text('保留的小红书导师关注')).to_have_count(0)
         expect(dialog.get_by_role('link',name='从导师发现报告选择已确认院系的导师')).to_have_count(0)

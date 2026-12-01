@@ -10,6 +10,36 @@ from baoyan.modules.xiaohongshu.settings import Settings
 from test_web import HEADERS, web, signup
 
 
+def test_general_account_article_title_lookup(web, monkeypatch):
+    from baoyan.modules.information_search import follow_api
+    client, *_ = web
+    hit = WeChatHit(title='读书方法与学习安排', publisher='日常阅读',
+                    url='https://mp.weixin.qq.com/s/general', read_status='readable')
+    hit._publisher_id = 'general01'
+    hit._article_key = ('general01', '1', '1')
+
+    async def search(query, **kwargs):
+        return WeChatResults(items=[hit])
+
+    monkeypatch.setattr(follow_api, 'search_wechat', search)
+    monkeypatch.setattr(follow_api, 'university_article_links', lambda query: None)
+    response = client.post('/web-api/information-search/wechat-account-lookup',
+        json={'query': '读书方法与学习安排', 'mode': 'article'}, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    assert response.json()[0]['label'] == '日常阅读'
+    for short_title in ('读书', '读书会'):
+        hit.title = short_title
+        response = client.post('/web-api/information-search/wechat-account-lookup',
+            json={'query': short_title, 'mode': 'article'}, headers=HEADERS)
+        assert response.status_code == 200 and response.json()[0]['label'] == '日常阅读'
+    assert client.post('/web-api/information-search/wechat-account-lookup',
+        json={'query': '读书', 'mode': 'article'}, headers=HEADERS).json() == []
+    hit.title = '读书方法与学习安排'
+    hit._article_key = ('other001', '1', '1')
+    assert client.post('/web-api/information-search/wechat-account-lookup',
+        json={'query': '读书方法与学习安排', 'mode': 'article'}, headers=HEADERS).json() == []
+
+
 def test_legacy_shared_reads_require_unambiguous_owner_publisher_and_original(tmp_path):
     from baoyan.modules.information_search import wechat_preferences as prefs
     store = prefs.PersonalStore(tmp_path/'reads.db')
@@ -278,3 +308,170 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
                     FROM wechat_inbox i JOIN wechat_ratings r ON r.article=i.id WHERE owner=? ORDER BY revision""",(owner,))]
         assert ratings('alice')==[(new_key,1,'helpful',2)]
         assert ratings('bob')==[(new_key,0,'neutral',1),(old_key,1,'helpful',2)]
+
+def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, monkeypatch):
+    from baoyan.modules.message_sources import wechat, wechat_search
+
+    client, task_store, _, _, accounts, alice = web
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
+    monkeypatch.setenv('ACCOUNT_DATA_DIR', str(accounts))
+    api = '/web-api/information-search'
+    articles = 'https://mp.weixin.qq.com/s/'
+    publisher = '样例大学信息学院'
+    biz = 'unlisted01'
+    sources = {
+        'original': (biz, '1', publisher),
+        'new': (biz, '2', publisher),
+        'impostor': ('unlisted02', '3', '外校转载号'),
+        'unproven': ('', '4', publisher),
+    }
+    search_results = ['impostor', 'original', 'unproven']
+    official_url = 'https://grad.example.edu.cn/news/open-day'
+    university_pages = []
+    university_row = '信息学院'
+
+    async def search(self, query):
+        if query.endswith('site:edu.cn'):
+            return [{'url': url, 'title': '院校公开汇总'} for url in university_pages]
+        assert self.domains == ('mp.weixin.qq.com',) and query.endswith('site:mp.weixin.qq.com')
+        return [{'url': articles + slug, 'title': '索引可能错写发布者'} for slug in search_results]
+
+    def download_university(url, domains, **options):
+        assert url == official_url
+        return url, 'text/html', f'<title>样例大学招生</title><table><tr><td>{university_row}</td><td>{articles}original</td></tr></table>'.encode()
+
+    def download(url, domains, **options):
+        assert domains == ('mp.weixin.qq.com',)
+        account, mid, name = sources[url.removeprefix(articles)]
+        identity = f'var biz = "{account}";\nvar mid = "{mid}";\nvar idx = "1";' if account else ''
+        return url, 'text/html', (f'<head><script>{identity}</script></head>'
+            f'<h1 id="activity-name">{publisher} 招生公告 {mid}</h1>'
+            f'<a id="js_name">{name}</a><div id="js_content">可核实的测试原文</div>').encode()
+
+    monkeypatch.setattr(wechat_search.NativeWeb, 'search', search)
+    monkeypatch.setattr(wechat, 'download', download)
+    monkeypatch.setattr(wechat_search, 'download', download_university)
+    lookup = client.post(api + '/wechat-account-lookup', json={'query': '样例大学 信息学院'}, headers=HEADERS)
+    assert lookup.status_code == 200, lookup.text
+    assert lookup.json() == [{'publisher_id': biz, 'label': publisher, 'title': f'{publisher} 招生公告 1',
+                             'url': articles + 'original', 'official_evidence_url': None, 'discovery_url': None}]
+    lookup = client.post(api + '/wechat-account-lookup', json={'query': '完全不同学校'}, headers=HEADERS)
+    assert lookup.status_code == 200 and lookup.json() == []
+    title_lookup = client.post(api + '/wechat-account-lookup',
+        json={'query': f'{publisher} 招生公告 1', 'mode': 'article'}, headers=HEADERS)
+    assert title_lookup.status_code == 200 and [r['publisher_id'] for r in title_lookup.json()] == [biz]
+    wrong_title = client.post(api + '/wechat-account-lookup',
+        json={'query': '完全不同的文章标题', 'mode': 'article'}, headers=HEADERS)
+    assert wrong_title.status_code == 200 and wrong_title.json() == []
+    unverified_title = client.post(api + '/wechat-account-lookup',
+        json={'query': f'{publisher} 招生公告 4', 'mode': 'article'}, headers=HEADERS)
+    assert unverified_title.status_code == 200 and unverified_title.json() == []
+    search_results.clear()
+    university_pages.append(official_url)
+    university_row = '另一所大学信息学院'
+    sources['original'] = (biz, '1', '另一所大学信息学院')
+    ambiguous = client.post(api + '/wechat-account-lookup', json={'query': publisher}, headers=HEADERS)
+    assert ambiguous.status_code == 200 and ambiguous.json() == []
+    university_row = '信息学院'
+    sources['original'] = (biz, '1', 'Information School')
+    fallback = client.post(api + '/wechat-account-lookup', json={'query': publisher}, headers=HEADERS)
+    sources['original'] = (biz, '1', publisher)
+    assert fallback.json()[0]['publisher_id'] == biz and fallback.json()[0]['official_evidence_url'] is None
+    assert fallback.json()[0]['discovery_url'] == official_url
+    original_lookup = client.post(api + '/wechat-account-lookup', json={'query': articles + 'original'}, headers=HEADERS)
+    assert original_lookup.status_code == 200 and original_lookup.json()[0]['publisher_id'] == biz
+    save = {'url': articles + 'original', 'expected_publisher_id': biz, 'enable_on_create': False}
+    assert client.post(api + '/wechat-article-follows', json={**save, 'expected_publisher_id': 'impostor0'}, headers=HEADERS).status_code == 422
+    assert client.post(api + '/wechat-article-follows', json={'url': articles + 'original'}, headers=HEADERS).status_code == 422
+    assert client.post(api + '/wechat-article-follows', json={**save, 'url': articles + 'unproven'}, headers=HEADERS).status_code == 422
+    assert client.get(api + '/follows', headers=HEADERS).json()['follows'] == []
+    response = client.post(api + '/wechat-article-follows', json=save, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    follow_id = response.json()['id']
+    assert client.post(api + '/wechat-article-follows', json=save, headers=HEADERS).json() == {'id': follow_id}
+    row, = client.get(api + '/follows', headers=HEADERS).json()['follows']
+    assert row['label'] == publisher and row['recurring_available'] and not row['enabled']
+    assert client.patch(api + '/follows/' + follow_id,
+                        json={'enabled': True, 'recurring': True}, headers=HEADERS).status_code == 204
+
+    settings = Settings(task_store.path.parent, 'x' * 32)
+    store = Store(settings.data_dir/'information-follows.sqlite3')
+    huey, _ = build_queue(settings)
+    task, = [item for item in huey.read_periodic(datetime(2026,12,1,10,7))
+             if item.name == 'baoyan.information_search.follows']
+
+    def tick(slugs):
+        search_results[:] = slugs
+        with store.database() as db:
+            db.execute('UPDATE follows SET due=0 WHERE id=?', (follow_id,))
+        task.execute()
+        return client.get(api + '/wechat-inbox', headers=HEADERS).json()
+
+    assert not tick(['impostor'])
+    with store.database() as db:
+        assert db.execute('SELECT 1 FROM wechat_delivery_cursors WHERE follow_id=?', (follow_id,)).fetchone()
+    notice, = tick(['original', 'impostor', 'new'])
+    assert notice['url'] == articles + 'new' and not notice['is_read']
+    assert tick(['original', 'new']) == [notice]
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    signup(client, accounts, 'lookup-other@example.com')
+    assert client.get(api + '/follows', headers=HEADERS).json()['follows'] == []
+    assert client.get(api + '/wechat-inbox', headers=HEADERS).json() == []
+    assert client.patch(api + '/follows/' + follow_id,
+                        json={'enabled': False, 'recurring': False}, headers=HEADERS).status_code == 404
+
+def test_unlisted_publisher_search_respects_platform_verification(monkeypatch):
+    import asyncio
+
+    from baoyan.web_sources import WebError
+
+    options = {'publisher_id': 'unlisted01', 'short_links': {}}
+    criteria = {'name': 'Publisher'}
+
+    async def never_search_another_source(*args, **kwargs):
+        raise AssertionError('A verification response ends this scheduled check.')
+
+    monkeypatch.setattr(follow_runner, 'university_article_links', never_search_another_source)
+
+    async def restricted(*args, **kwargs):
+        raise WebError('OFFICIAL_ACCESS_RESTRICTED')
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', restricted)
+    try:
+        asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    except WebError as error:
+        assert error.code == 'OFFICIAL_ACCESS_RESTRICTED'
+    else:
+        raise AssertionError('The platform restriction must be preserved.')
+
+    async def verification(*args, **kwargs):
+        return WeChatResults(items=[WeChatHit(title='Verification', url='https://mp.weixin.qq.com/s/testgate',
+                                              read_status='verification_required')])
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', verification)
+    result = asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    assert follow_runner.wechat_check_error(result.items) == 'VERIFICATION_REQUIRED'
+
+    async def one_reference(*args, **kwargs):
+        return ['https://mp.weixin.qq.com/s/testgate']
+
+    async def no_primary_hit_then_gate(*args, **kwargs):
+        return await verification() if kwargs.get('direct_urls') else WeChatResults(items=[])
+
+    monkeypatch.setattr(follow_runner, 'university_article_links', one_reference)
+    monkeypatch.setattr(follow_runner, 'search_wechat', no_primary_hit_then_gate)
+    second = asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    assert follow_runner.wechat_check_error(second.items) == 'VERIFICATION_REQUIRED'
+
+    async def no_primary_hit_then_restriction(*args, **kwargs):
+        return await restricted() if kwargs.get('direct_urls') else WeChatResults(items=[])
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', no_primary_hit_then_restriction)
+    try:
+        asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    except WebError as error:
+        assert error.code == 'OFFICIAL_ACCESS_RESTRICTED'
+    else:
+        raise AssertionError('The restriction of an indexed public reference must be preserved.')
