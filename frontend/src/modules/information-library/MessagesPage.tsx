@@ -15,6 +15,8 @@ import type { components } from '../information-messages/api.generated';
 import type { components as SearchComponents } from '../information-search/api.generated';
 import './library.css';
 
+import type { components as FollowTypes } from '../information-search/api.generated';
+type WechatInbox = FollowTypes['schemas']['WechatInboxItem'][];
 type Sources = components['schemas']['Sources'];
 type Alerts = components['schemas']['Alerts'];
 type Alert = components['schemas']['Alert'];
@@ -64,6 +66,8 @@ export default function MessagesPage() {
       ),
     refetchInterval: 15000,
   });
+  const wechatInbox = useQuery({queryKey:[...key,'wechat-inbox',unread],
+    queryFn:({signal})=>request<WechatInbox>('/information-search/wechat-inbox?unread='+unread,{signal}),refetchInterval:15000});
   const following = useQuery({
     queryKey: ['following-feed'],
     queryFn: notices.followingFeed,
@@ -120,7 +124,8 @@ export default function MessagesPage() {
   });
   const markRead = useMutation({
     mutationFn: async (row: FeedRow) => {
-      if (row.kind === 'message')
+      if (row.kind === 'wechat-follow') await request<void>('/information-search/wechat-inbox/'+row.id+'/read',{method:'POST'});
+      else if (row.kind === 'message')
         await request<void>(`/information-messages/alerts/${row.id}/read`, {
           method: 'POST',
         });
@@ -128,15 +133,18 @@ export default function MessagesPage() {
       else if (row.kind === 'following') await notices.markRead(row.id);
       else await notices.readBulletin(row.id);
     },
-    onSuccess: () => {
+    onSuccess: (_, row) => {
       changed();
+      if (row.kind === 'wechat-follow') {
+        void cache.invalidateQueries({ queryKey: ['information-follows', 'personal-wechat', 'articles'] });
+      }
       void cache.invalidateQueries({ queryKey: ['following-feed'] });
       void cache.invalidateQueries({ queryKey: ['notice-records'] });
       void cache.invalidateQueries({ queryKey: ['platform-bulletins'] });
     },
   });
   type FeedRow = {
-    kind: 'message' | 'following' | 'platform' | 'zhihu';
+    kind: 'message' | 'wechat-follow' | 'following' | 'platform' | 'zhihu';
     id: string;
     title: string;
     content: string;
@@ -149,6 +157,8 @@ export default function MessagesPage() {
     label: string;
   };
   const rows: FeedRow[] = [
+    ...(wechatInbox.data ?? []).map(row=>({kind:'wechat-follow' as const,id:String(row.id),sourceUrl:row.url,title:row.title,
+      content:row.excerpt,at:new Date(row.found*1000).toISOString(),read:row.is_read,path:'',label:row.label})),
     ...(alerts.data?.items || []).map((row) => ({
       kind: 'message' as const,
       id: String(row.id),
@@ -198,11 +208,11 @@ export default function MessagesPage() {
   ]
     .filter(
       (row) =>
-        (filter === 'all' || row.kind === filter) && (!unread || !row.read),
+        (filter === 'all' || row.kind === filter || (row.kind === 'wechat-follow' && filter === 'message')) && (!unread || !row.read),
     )
     .sort((a, b) => b.at.localeCompare(a.at));
-  const loading = sources.isPending || alerts.isPending || following.isPending || platform.isPending || zhihu.isPending;
-  const failure = sources.isError || alerts.isError || following.isError || platform.isError || zhihu.isError;
+  const loading = wechatInbox.isPending || sources.isPending || alerts.isPending || following.isPending || platform.isPending || zhihu.isPending;
+  const failure = wechatInbox.isError || sources.isError || alerts.isError || following.isError || platform.isError || zhihu.isError;
   return (
     <section className="information-page messages-page">
       <header className="information-header">
@@ -428,7 +438,7 @@ export default function MessagesPage() {
           {rows.map((row) => (
             <li key={row.kind + row.id}>
               <p className="information-muted">
-                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {date(row.at)} · {row.read ? '已读' : '未读'}
+                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {row.kind === 'wechat-follow' && '新发现 · 发现时间 '}{date(row.at)} · {row.read ? '已读' : '未读'}
               </p>
               <h2>{row.title}</h2>{row.provenance==='article' && row.sourceUrl && <OpportunityImport title={row.title} url={row.sourceUrl} excerpt={row.content}/> }
               <details>
@@ -442,7 +452,7 @@ export default function MessagesPage() {
                 {row.path && <Link to={row.path}>查看原记录</Link>}
                 {row.sourceUrl && (
                   <a href={row.sourceUrl} target="_blank" rel="noreferrer">
-                    {row.kind === 'zhihu' ? '打开知乎原文' : row.provenance === 'article' ? '打开公众号原文' : '打开用户提供的链接'}
+                    {row.kind === 'zhihu' ? '打开知乎原文' : row.provenance === 'article' || row.kind === 'wechat-follow' ? '打开公众号原文' : '打开用户提供的链接'}
                   </a>
                 )}
                 <button
