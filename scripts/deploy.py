@@ -635,6 +635,50 @@ def ensure_office():
     return missing
 
 
+# Every deploy uploads a ~150 MB archive and its deploy script to ROOT/incoming; nothing ever removed them.
+# ext4 keeps ~5% for root, so a nearly full disk still lets root deploy while the service user cannot write.
+INCOMING_KEEP = 3
+MIN_SERVICE_FREE = 1_500_000_000
+INCOMING_FILE = re.compile(r'yanluai-([0-9a-f]{40})\.tar\.gz|deploy-([0-9a-f]{40})\.py')
+
+
+def disk_free():
+    stats = os.statvfs(ROOT if ROOT.exists() else '/')
+    return {'service_user_free_bytes': stats.f_bavail * stats.f_frsize,
+            'root_free_bytes': stats.f_bfree * stats.f_frsize, 'total_bytes': stats.f_blocks * stats.f_frsize}
+
+
+def prune_incoming(revision):
+    """Keep this revision's upload and the newest few others; other files in incoming are left alone."""
+    incoming = ROOT / 'incoming'
+    if not incoming.is_dir() or incoming.is_symlink():
+        return []
+    uploads = {}
+    for path in incoming.iterdir():
+        match = INCOMING_FILE.fullmatch(path.name)
+        if match and path.is_file() and not path.is_symlink():
+            uploads.setdefault(match[1] or match[2], []).append(path)
+    others = sorted((sha for sha in uploads if sha != revision),
+                    key=lambda sha: max(p.stat().st_mtime for p in uploads[sha]), reverse=True)
+    removed = []
+    for sha in others[INCOMING_KEEP:]:
+        for path in uploads[sha]:
+            path.unlink(missing_ok=True)
+            removed.append(path.name)
+    return removed
+
+
+def free_space(revision):
+    """Remove stale uploads and the apt download cache, then refuse to deploy onto a disk the service cannot write."""
+    removed = prune_incoming(revision)
+    run(['apt-get', 'clean'])
+    free = disk_free()
+    if free['service_user_free_bytes'] < MIN_SERVICE_FREE:
+        raise RuntimeError(f"Only {free['service_user_free_bytes'] / 1e9:.2f} GB is free for the service user "
+                           f"({free['root_free_bytes'] / 1e9:.2f} GB for root); free disk space before deploying")
+    return removed, free
+
+
 def office_smoke(python):
     """Run OFFICE_SMOKE as the service user. Outside systemd it has no writable /tmp or home, so give it its own."""
     work = STATE / 'office-smoke'
@@ -647,6 +691,8 @@ def office_smoke(python):
     try:
         run(['runuser', '-u', 'yanluai', '--', 'env', f'TMPDIR={work}', f'HOME={work}', f'XDG_CACHE_HOME={work / "cache"}',
              python, '-B', '-c', OFFICE_SMOKE])
+    except RuntimeError as error:
+        raise RuntimeError(f'{error}\nDisk: {json.dumps(disk_free())}') from error
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -670,6 +716,7 @@ def install(archive, revision):
     root_only()
     revision_value(revision)
     with lock('yanluai-deploy.lock'):
+        pruned, free_before = free_space(revision)
         installed_office = ensure_office()
         releases = ROOT / 'releases'
         releases.mkdir(parents=True, exist_ok=True)
@@ -766,7 +813,8 @@ def install(archive, revision):
             if path not in keep:
                 shutil.rmtree(path)
         print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot),
-                          'office_packages_installed': installed_office}))
+                          'office_packages_installed': installed_office, 'incoming_pruned': len(pruned),
+                          'disk_before': free_before, 'disk_after': disk_free()}))
 
 
 def main():
