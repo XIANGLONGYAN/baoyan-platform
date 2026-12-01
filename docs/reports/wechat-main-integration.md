@@ -25,3 +25,11 @@
 ## 真实来源边界
 
 本批只能证明组合实现和受控流程。源服务真实文章仍为0，不能用本批基线、fixture文章或合并成功替代真实新文入箱验收。source真实DNS故障与微信限流的后续恢复、手机扫码和未来新发布自然投递仍由主控和来源负责人接续验证。管理员仅负责PR合入及服务器相关操作；其他验证由本模块继续负责。
+
+## 顶部管理持续授权补证
+
+旧main一次性关注升级provider后，顶部管理弹窗现在通过既有PATCH recurring:true提供“启用持续更新”；已授权来源不重复显示授权按钮。未配置provider时仅渲染完整FollowPanel，避免同一来源重复管理控件。原main稳定文章键在provider record前按已有可信唯一映射规范化，同文tuple/短链不重复投递；无唯一映射时不按标题或名称猜测。原文章ID、已读与评分保留。
+
+本轮49项相关后端测试通过；生产构建、API一致性、typecheck与1280/375浏览器通过。浏览器从普通顶部管理入口覆盖provider=true旧一次性来源→明确授权→首轮旧文inbox0→后续新文只一次，并实际切换provider=false验证授权控件仅一份。另将主控ad188所含独立QA wechat_invitation_browser.py脚本只读加载到本候选执行，1440/375通过；未修改该QA文件，账号切换及延迟确认隔离、跨页面已读与评分保留均通过。
+
+持续授权受控截图：[桌面](../frontend-review/message-digest-integration/legacy-consent-desktop.png)、[窄屏](../frontend-review/message-digest-integration/legacy-consent-mobile.png)。全部使用合成来源与隔离SQLite；上述通过不代表真实微信文章已入箱。

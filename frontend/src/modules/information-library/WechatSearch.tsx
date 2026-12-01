@@ -82,21 +82,24 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const already = (id:string) => confirmed.includes(id) || accounts.some(f=>f.target===id);
   const tracking = useQuery({queryKey: ['information-follows','management'], queryFn: () => request<FollowList>(base+'/follows'), refetchInterval:60000});
   const update = useMutation({
-    mutationFn: (action: {id: string; enabled?: boolean}) => request(base + '/follows/' + action.id,
-      action.enabled === undefined ? {method:'DELETE'} : {method:'PATCH', body: JSON.stringify({enabled: action.enabled})}),
+    mutationFn: (action: {id: string; enabled?: boolean; recurring?: boolean}) => request(base + '/follows/' + action.id,
+      action.enabled === undefined ? {method:'DELETE'} : {method:'PATCH', body: JSON.stringify({enabled: action.enabled, recurring: action.recurring})}),
     onSuccess: () => cache.invalidateQueries({queryKey:['information-follows']}),
   });
   useLayoutEffect(() => { onDirtyChange?.(!!name.trim()); }, [name, onDirtyChange]);
   return (
     <section className="wechat-search" aria-labelledby={heading}>
       <div className="digest-section-heading"><h2 id={heading}>{managementOpen ? '关注公众号' : '公众号动态'}</h2>{!managementOpen && <span>{articles.data?.length ?? 0} 篇文章</span>}</div>
-      {accounts.map(f=>{
+      {(!managementOpen || provider.data?.configured === true) && accounts.map(f=>{
         const rows=articles.data?.filter(a=>a.target===f.target) ?? [];
         const state=tracking.data?.follows.find(row=>row.id===f.id);
         return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
           {state && <div className="digest-follow-controls">
             <span>{followStatus(state).label}{state.error && <small className="digest-follow-error">{warningMessage(state.error)}{state.enabled && state.error === 'WERSS_RATE_LIMITED' && state.due !== null && <><br/>{followNextCheck(state.due)}</>}</small>}</span>
             <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{state.enabled ? '暂停检查' : followStatus(state).action || '启用'}</button>
+            {managementOpen && state.recurring_available && !state.recurring_enabled && <button
+              className="button button--secondary" type="button" disabled={update.isPending}
+              onClick={()=>update.mutate({id:f.id,enabled:true,recurring:true})}>启用持续更新</button>}
             <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
           </div>}
           {!managementOpen && !rows.length && <p className="information-muted">尚无已收录文章。</p>}
