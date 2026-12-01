@@ -58,6 +58,7 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
   const [pending, setPending] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [drag, setDrag] = useState(false), [suggestions, setSuggestions] = useState<Suggestion[]>([]), [confirming, setConfirming] = useState(false);
   const [rename, setRename] = useState<FileRecord | null>(null);
+  const [recognizing, setRecognizing] = useState<FileRecord | null>(null);
   const input = useRef<HTMLInputElement>(null), resumeInput = useRef<HTMLInputElement>(null);
   const alive = useRef(true), busy = useRef(false), known = useRef(new Map<string, string>());
   const requests = useRef(new Map<string, string>());
@@ -99,13 +100,13 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     dialogRevision.current = revision(); setSuggestions(next); setNotice(next.length ? `识别出 ${next.length} 条新记录，` : '未识别出新记录。');
   }
   async function recognize(file: FileRecord): Promise<Recognition> {
-    return request<Recognition>(`/materials/files/${file.id}/recognize`, { method: 'POST', body: JSON.stringify({ request_id: idFor(`recognize:${file.id}`) }), expectedUser: owner });
+    return request<Recognition>(`/materials/files/${file.id}/recognize`, { method: 'POST', body: JSON.stringify({ request_id: idFor(`recognize:${file.id}`), image_consent: true }), expectedUser: owner });
   }
   async function upload(selected: FileList | File[], resume: boolean, category = uploadCategory) {
     const batch = Array.from(selected);
     if (!batch.length) return;
     await run(async () => {
-      const results: Recognition[] = [];
+      let hasImage = false;
       for (const file of batch) {
         let stored: FileRecord | null;
         if (resume) stored = await keepCurrentResume(file, owner, known.current, () => alive.current);
@@ -119,13 +120,11 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
         if (!alive.current || !stored) return;
         await refresh();
         if (!alive.current) return;
-        if (stored.media_type.startsWith('image/')) {
-          try { results.push(await recognize(stored)); } catch (problem) { if (alive.current) setError(portfolioError(problem)); }
-        }
+        hasImage ||= stored.media_type.startsWith('image/');
       }
       if (!alive.current) return;
-      setNotice('已上传。');
-      if (results.length) showSuggestions(results);
+      setSuggestions([]);
+      setNotice(hasImage ? '已上传。可以识别证书里的获奖信息' : '已上传。');
     });
   }
   async function confirmSelected() {
@@ -205,7 +204,7 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
       <div className="pb-file-actions">
         {file.current_resume ? <button className="text-button" disabled={pending} onClick={() => resumeInput.current?.click()}>替换</button> : file.category === 'resume' && <button className="text-button" disabled={pending} onClick={() => void run(async () => { await markCurrentResume(file.id, owner); await refresh(); })}>设为当前简历</button>}
         {file.media_type.startsWith('image/') && <>
-          <button className="text-button" disabled={pending} onClick={() => void run(async () => { const result = await recognize(file); if (alive.current) showSuggestions([result]); })}>识别证书</button>
+          <button className="text-button" disabled={pending} onClick={() => setRecognizing(file)}>识别证书</button>
           <button className="text-button" disabled={pending} onClick={() => void run(async () => { const results = await request<Recognition[]>(`/materials/files/${file.id}/recognitions`, { expectedUser: owner }); if (alive.current) showSuggestions(results); })}>查看识别记录</button>
         </>}
         <button className="text-button" disabled={pending} onClick={() => setRename(file)}>重命名</button>
@@ -213,6 +212,14 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
       </div>
     </article>)}</div></section>)}
     </>}
+    <Dialog open={!!recognizing} onClose={() => { if (!pending) setRecognizing(null); }} title="识别证书" className="pb">
+      <p>这张图片会发给 AI 识别。请先确认图片里没有身份证号、手机号等个人信息，或已遮挡。</p>
+      {error && <p className="pb-error" role="alert">{error}</p>}
+      <div className="page-actions">
+        <button className="button button--primary" disabled={pending} onClick={() => { const file = recognizing; if (file) void run(async () => { const result = await recognize(file); if (alive.current) { setRecognizing(null); showSuggestions([result]); } }); }}>{pending ? '正在识别…' : '确认识别'}</button>
+        <button className="button button--secondary" disabled={pending} onClick={() => setRecognizing(null)}>取消</button>
+      </div>
+    </Dialog>
     <Dialog open={!!rename} onClose={() => setRename(null)} title="文件重命名" className="pb">
       {error && <p className="pb-error" role="alert">{error}</p>}
       {rename && <form onSubmit={e => { e.preventDefault(); const value = rename; void run(async () => { await request(`/materials/files/${value.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ filename: value.filename }) }); if (alive.current) setRename(null); await refresh(); }); }}>

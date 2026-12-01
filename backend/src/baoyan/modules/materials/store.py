@@ -1,4 +1,4 @@
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone, timedelta
 import hashlib
 import json
@@ -350,10 +350,14 @@ class MaterialStore:
         if not record:raise GenerationState('REVISION_COMMIT_REMOVED')
         return self._attach(db,owner,DocumentRead.model_validate_json(record[0]))
 
-    def commit(self,owner,request_id,fingerprint,payload,*,identifier=None,expected_revision=None,metadata=None):
+    def commit(self,owner,request_id,fingerprint,payload,*,identifier=None,expected_revision=None,metadata=None,db=None):
         from uuid import uuid5,NAMESPACE_URL
-        with self.connection() as db:
-            db.execute('BEGIN IMMEDIATE');old=self._commit_replay(db,owner,request_id,fingerprint)
+        if db is not None and not db.in_transaction:
+            raise ValueError('A caller-owned material transaction is required')
+        with (self.connection() if db is None else nullcontext(db)) as db:
+            if not db.in_transaction:
+                db.execute('BEGIN IMMEDIATE')
+            old=self._commit_replay(db,owner,request_id,fingerprint)
             if old:return old
             previous=None
             if identifier:
