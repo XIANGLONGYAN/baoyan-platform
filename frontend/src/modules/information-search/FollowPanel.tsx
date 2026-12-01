@@ -12,26 +12,6 @@ type FollowList = components['schemas']['FollowList'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
 export const sourceFollowsKey = ['information-follows', 'management'];
-const reasons: Record<string, string> = {
-  OFFICIAL_ACCESS_RESTRICTED: '微信限制了原文访问，已暂停检查。',
-  FOLLOW_NO_VERIFIED_ARTICLES: '尚未发现可核验的文章，系统将再次检查。',
-  VERIFICATION_REQUIRED: '平台要求验证原文或访问权限。',
-  LOGIN_REQUIRED: '小红书采集账号需要登录。',
-  UPSTREAM_RATE_LIMITED: '平台限制访问频率。',
-  MODEL_QUOTA_OR_AUTH: '检索服务额度不足或认证失败。',
-  MODEL_NOT_CONFIGURED: '检索服务尚未配置。',
-  WECHAT_SEARCH_CONFIGURATION: '公众号检索配置暂不可用。',
-  FOLLOW_TARGET_INVALID: '关注对象不在当前支持名单。',
-  XHS_COLLECTION_DISABLED: '小红书采集未启用。',
-  FOLLOW_OWNER_INACTIVE: '账号已停用、未验证或不存在，关注已暂停。',
-  FOLLOW_ACCOUNT_STATUS_UNAVAILABLE: '暂时无法核对账号状态，本周期未发布关注结果。',
-  FOLLOW_SOURCE_BUSY: '来源正在处理其他任务，本次检查已顺延。',
-  ZHIHU_NOT_CONFIGURED: '知乎搜索尚未配置，关注已暂停。',
-  ZHIHU_AUTH_REQUIRED: '知乎搜索凭据需要更新，关注已暂停。',
-  ZHIHU_FREE_QUOTA_UNAVAILABLE: '本次知乎免费额度不可用，将在下一周期重试。',
-  FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查暂时失败，将在下一个周期重试。',
-};
-
 function showDate(seconds: number) {
   return formatDate(new Date(seconds * 1000).toISOString());
 }
@@ -68,7 +48,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   const error = discover.error || add.error || toggle.error || remove.error;
   const follows = data.data?.follows.filter(follow => !wechatOnly || follow.platform === 'wechat') ?? [];
   const content = <>
-    <p>公众号可先做首次核验。持续更新需单独启用，获准来源每 24 小时检查一次。<Link to="/notices">查看院校官网订阅</Link></p>
+    <p><Link to="/notices">查看院校官网订阅</Link></p>
     {data.isPending && <p role="status">正在读取关注列表…</p>}
     {data.isError && <p role="alert">{errorMessage(data.error)}</p>}
     {data.data && <>
@@ -101,7 +81,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
           onClick={() => add.mutate({ platform: 'xiaohongshu', discovery_id: discovery, candidate_index: Number(candidate) })}>
           添加导师关注
         </button>
-      </div> : <p><Link to="/mentor-library">从导师发现报告选择已确认院系的导师</Link></p>)}
+      </div> : <p><Link to="/mentor-library">查阅导师库</Link></p>)}
       {!wechatOnly && <>
         <div className="information-filters">
           <label>知乎关注关键词
@@ -119,9 +99,6 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
       {follows.map(follow => <article className="wechat-result" key={follow.id}>
         <h3>{follow.label}</h3>
         <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {follow.recurring_enabled ? '持续更新已启用' : followStatus(follow).label}</p>
-        {follow.updates_available && follow.due && <p>最早下次检查 {showDate(follow.due)}</p>}
-        {follow.last_checked && <p>上次检查 {showDate(follow.last_checked)}</p>}
-        {follow.error && <p>{reasons[follow.error] ?? '来源暂时不可用。'}</p>}
         <div className="information-actions">
           {follow.updates_available && <button type="button" className="button button--secondary" disabled={toggle.isPending || remove.isPending}
             onClick={() => toggle.mutate({ id: follow.id, enabled: !follow.enabled })}>{follow.recurring_enabled ? '暂停持续更新' : followStatus(follow).action}</button>}

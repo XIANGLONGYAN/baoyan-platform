@@ -182,7 +182,13 @@ def verify(browser, width, origin, primary, other, gate, store):
         due = enabled["due"]
         claim = store.claim(now=due)
         assert claim["id"] == enabled["id"]
-        store.finish(claim, [], None, now=due)
+        store.finish(claim, [], "VERIFICATION_REQUIRED", now=due)
+        assert subscriptions(primary)[1][0]["error"] == "VERIFICATION_REQUIRED"
+        page.reload()
+        for surface in (row, follow):
+            expect(surface).not_to_contain_text("VERIFICATION_REQUIRED")
+            expect(surface).not_to_contain_text("上次检查")
+            expect(surface).not_to_contain_text("平台要求验证原文或访问权限")
         follow.get_by_role("button", name="暂停", exact=True).click()
         expect(follow).to_contain_text("已暂停")
         follow.get_by_role("button", name="恢复", exact=True).click()
