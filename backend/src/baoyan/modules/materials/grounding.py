@@ -55,7 +55,19 @@ def without_requested_quantities(text, requirements):
     def key(value):
         return re.sub(r'至|到|[–—~～-]', '-', re.sub(r'\s+', '', value))
     allowed = {key(m[0]) for m in QUANTITY.finditer(requirements)}
-    return QUANTITY.sub(lambda m: '' if key(m[0]) in allowed else m[0], text)
+    def replace(match):
+        if key(match[0]) not in allowed:
+            return match[0]
+        start = max(text.rfind(mark, 0, match.start()) for mark in '。！？；\n') + 1
+        end = re.search(r'[。！？；\n]', text[match.end():])
+        clause = text[start:match.end() + end.start() if end else len(text)]
+        # Counts in a writing instruction cannot authorize a completed student achievement.
+        if re.search(r'已完成|完成了|已开展|已发表|获得|获奖|发表|承担|主持', clause):
+            return match[0]
+        if match[0].rstrip().endswith('项') and not re.search(r'选择|选取|选出|列出|列举|挑选|展开|举例|撰写|提纲|建议', clause):
+            return match[0]
+        return ''
+    return QUANTITY.sub(replace, text)
 
 
 def merge_usage(first, second):

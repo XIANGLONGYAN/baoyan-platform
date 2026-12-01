@@ -120,7 +120,7 @@ def test_requirements_only_authorize_writing_quantities():
     for text in ('请写800字以内。', '约150字。', '选择1–2项具体展开。'):
         assert smart.grounded_problem(text, evidence, requirements=requirements) is None
         assert smart.grounded_problem(text, evidence)
-    for text in ('均分800。', '排名150。', '99字以内。', '完成800份访谈。'):
+    for text in ('均分800。', '排名150。', '99字以内。', '完成800份访谈。', '已完成1至2项研究。', '本人参与1至2项研究。'):
         assert smart.grounded_problem(text, evidence, requirements=requirements)
     assert smart.grounded_problem('均分99。', evidence, requirements='均分99。')
 
