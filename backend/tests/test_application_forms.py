@@ -1,9 +1,10 @@
 """Fictional school forms only: native layout, private correspondence and account isolation."""
 from copy import deepcopy
+from contextlib import contextmanager
 from io import BytesIO
 import json
 import sqlite3
-from uuid import UUID, uuid4
+from uuid import UUID, uuid4, uuid5, NAMESPACE_URL
 from zipfile import ZipFile
 
 from docx import Document
@@ -19,7 +20,7 @@ from baoyan.model_api import ModelError
 from baoyan.modules.materials.forms import service
 from baoyan.modules.materials.forms.native import parse, fill
 from baoyan.modules.materials.forms.schemas import Mappings, Mapping, Drafts, Draft
-from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.materials.store import MaterialStore, Conflict
 from baoyan.modules.profile_intake.schemas import BasicWrite, Basic
 
 BASE = '/web-api/materials'
@@ -216,10 +217,13 @@ def test_full_form_flow_private_mapping_writeback_idempotence_and_package(web, m
     response = client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=save)
     assert response.status_code == 200, response.text
     saved = response.json()
+    before_replay = client.get('/web-api/profile-intake', headers=HEADERS).json()
     assert client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=save).json() == saved
+    assert client.get('/web-api/profile-intake', headers=HEADERS).json() == before_replay
     latest = client.get('/web-api/profile-intake', headers=HEADERS).json()['latest']
     assert latest['basic']['ethnicity'] == '汉族' and latest['basic']['form_fields']['籍贯'] == '【示例】某地'
     assert latest['basic']['phone'] == '13800000000'
+    assert latest['profile_revision'] == saved['profile_revision'] == 3
     output_id = saved['form']['output_file_id']
     output = client.get(BASE+'/files/'+output_id+'/download', headers=HEADERS).content
     assert b'PK' == output[:2]
@@ -334,6 +338,124 @@ def test_limits_parsed_and_server_validates_before_profile_changes(web,monkeypat
     response = client.put(BASE+'/forms/'+doc['id'],headers=HEADERS,json=payload)
     assert response.status_code == 422
     assert client.get('/web-api/profile-intake',headers=HEADERS).json()['latest']['basic']['ethnicity'] == ''
+
+
+@pytest.mark.parametrize('failure', ['stale', 'race', 'commit', 'transaction_commit', 'profile', 'request_id'])
+def test_failed_form_save_preserves_exact_profile_and_cleans_output(web, monkeypatch, failure):
+    client, *_, user = web
+    model_stub(monkeypatch); seed(client)
+    doc, _ = analyze(client, upload(client))
+    payload = save_payload(client, doc, 民族='汉族')
+    materials, profiles = client.app.state.materials, client.app.state.profiles
+    staged = []
+    original_write = service.write_basic
+    def staged_basic(*args, **kwargs):
+        result = original_write(*args, **kwargs)
+        staged.append(result.profile_revision)
+        assert kwargs['db'].execute('SELECT MAX(revision) FROM profiles WHERE owner=?', (user['id'],)).fetchone()[0] == 3
+        assert profiles.status(user['id']).latest.profile_revision == 2
+        return result
+    monkeypatch.setattr(service, 'write_basic', staged_basic)
+    if failure == 'stale':
+        payload['expected_revision'] = doc['revision'] + 1
+    elif failure == 'profile':
+        payload['expected_profile_revision'] = 1
+    elif failure == 'request_id':
+        occupied = materials.commit(user['id'], payload['request_id'], 'another-operation',
+                                    service.DocumentWrite(kind='statement', title='【示例】其他操作', body='内容'))
+        assert occupied
+    elif failure == 'race':
+        original_add = materials.add_file
+        def concurrent_edit(*args, **kwargs):
+            output = original_add(*args, **kwargs)
+            # Another tab wins after the early revision check but before the locked preflight.
+            materials.commit(user['id'], uuid4(), 'concurrent-edit',
+                service.DocumentWrite(kind='application_form', title='【示例】另一标签页', body=doc['body']),
+                identifier=doc['id'], expected_revision=doc['revision'])
+            return output
+        monkeypatch.setattr(materials, 'add_file', concurrent_edit)
+    elif failure == 'commit':
+        def fail_after_profile(*args, **kwargs):
+            # The profile is staged in this transaction, invisible to concurrent readers.
+            assert kwargs['db'].in_transaction
+            raise Conflict()
+        monkeypatch.setattr(materials, 'commit', fail_after_profile)
+    else:
+        connection = materials.connection
+        @contextmanager
+        def failed_sqlite_commit():
+            with connection() as db:
+                yield db
+                if db.execute('SELECT 1 FROM material_commits WHERE owner=? AND request_id=?',
+                              (user['id'], payload['request_id'])).fetchone():
+                    # All SQL, including profile write, succeeded; the material COMMIT still fails.
+                    raise Conflict()
+        monkeypatch.setattr(materials, 'connection', failed_sqlite_commit)
+    before = client.get('/web-api/profile-intake', headers=HEADERS).json()
+    before_files = {str(f.id) for f in materials.files(user['id'])}
+    before_bytes = {p.name for p in (materials.root/'files').iterdir()}
+    with profiles.connection() as db:
+        before_rows = [tuple(row) for row in db.execute('SELECT * FROM profiles ORDER BY owner,revision')]
+    response = client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=payload)
+    assert response.status_code == 409, response.text
+    assert staged == ([3] if failure in ('commit', 'transaction_commit') else [])
+    assert client.get('/web-api/profile-intake', headers=HEADERS).json() == before
+    with profiles.connection() as db:
+        assert [tuple(row) for row in db.execute('SELECT * FROM profiles ORDER BY owner,revision')] == before_rows
+    assert {str(f.id) for f in materials.files(user['id'])} == before_files
+    assert {p.name for p in (materials.root/'files').iterdir()} == before_bytes
+
+
+def test_concurrent_form_replay_skips_profile_write_and_discards_own_output(web, monkeypatch):
+    client, *_, user = web
+    model_stub(monkeypatch); seed(client)
+    doc, _ = analyze(client, upload(client))
+    payload = save_payload(client, doc, 民族='汉族')
+    materials = client.app.state.materials
+    original_add = materials.add_file
+    winner = []
+    def winning_request(*args, **kwargs):
+        output = original_add(*args, **kwargs)
+        monkeypatch.setattr(materials, 'add_file', original_add)
+        result = client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=payload)
+        assert result.status_code == 200, result.text
+        winner.append(result.json())
+        return output
+    monkeypatch.setattr(materials, 'add_file', winning_request)
+    result = client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=payload)
+    assert result.status_code == 200 and result.json() == winner[0]
+    assert client.get('/web-api/profile-intake', headers=HEADERS).json()['latest']['profile_revision'] == 3
+    assert {str(f.id) for f in materials.files(user['id'])} == {doc['form']['template_file_id'], winner[0]['form']['output_file_id']}
+
+
+def test_profile_commit_failure_keeps_committed_material_output_and_old_profile(web, monkeypatch):
+    client, *_, user = web
+    model_stub(monkeypatch); seed(client)
+    doc, _ = analyze(client, upload(client))
+    payload = save_payload(client, doc, 民族='汉族')
+    materials, profiles = client.app.state.materials, client.app.state.profiles
+    before = client.get('/web-api/profile-intake', headers=HEADERS).json()
+    request_id = str(uuid5(NAMESPACE_URL, 'forms.basic:' + user['id'] + ':' + payload['request_id']))
+    connection = profiles.connection
+    @contextmanager
+    def fail_profile_commit():
+        with connection() as db:
+            yield db
+            if db.in_transaction and db.execute('SELECT 1 FROM profiles WHERE owner=? AND request_id=?',
+                                               (user['id'], request_id)).fetchone():
+                raise Conflict()
+    monkeypatch.setattr(profiles, 'connection', fail_profile_commit)
+    response = client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=payload)
+    assert response.status_code == 409, response.text
+    assert client.get('/web-api/profile-intake', headers=HEADERS).json() == before
+    saved = materials.read(user['id'], doc['id'])
+    assert saved.revision == 2 and saved.form.output_file_id
+    output, data = service.file_bytes(materials, user['id'], saved.form.output_file_id)
+    assert data.startswith(b'PK') and output.id == saved.form.output_file_id
+    # Replay never repeats the profile mutation, even at this documented two-database boundary.
+    response = client.put(BASE+'/forms/'+doc['id'], headers=HEADERS, json=payload)
+    assert response.status_code == 200 and response.json()['revision'] == 2
+    assert client.get('/web-api/profile-intake', headers=HEADERS).json() == before
 
 
 def test_request_conflicts_quota_and_wrong_photo_owner(web,monkeypatch):

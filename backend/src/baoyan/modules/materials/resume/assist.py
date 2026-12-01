@@ -21,6 +21,7 @@ from baoyan.model_api import ModelConfig, ModelError, private_completion as json
 from ...profile_intake.context import SEMANTICS, profile_facts
 from ...profile_intake.store import canonical
 from ..claims import preference_conflicts
+from ..grounding import expand_month_ranges, without_structure, without_requested_quantities
 from ..store import Conflict, GenerationState, now
 from .model import (Basics, Entry, Id, Line, Model, Pair, ResumeContent, Section, SectionKind, clean_line, dates, new_id,
                     pair_text, section_title, strings)
@@ -318,7 +319,11 @@ def cn_value(text):
 def all_numbers(text):
     # The engine represents decimal numbers and dates as tagged tuples. Chinese quantities use
     # the same representation, so 十二 still matches 12 and mixed new quantities can be sorted.
-    return numbers(text) | {('number', str(cn_value(m))) for m in CN_NUMBER.findall(text)}
+    text = expand_month_ranges(text)
+    return numbers(text) | {('number', str(cn_value(m[1]))) for m in CN_NUMBER.finditer(text)
+                                    if not (m[1] == '一' and text[m.end(1):m.end(1) + 1] and text[m.end(1)] in '个名位项份')
+                                    # 分两部分 / 三个方面: the structure of the talk, not a student fact.
+                                    and not re.match(r'个?(?:部分|方面)', text[m.end(1):])}
 
 
 def stated(text, marker):
@@ -349,13 +354,48 @@ def institutions(text, cut):
 class Facts:
     """Everything a change may draw on: the resume as sent, the student's own 个人画像 and the instruction."""
 
-    def __init__(self, content, evidence, instruction=''):
+    def __init__(self, content, evidence, instruction='', *, requirements='', allow_intent=False):
         self.evidence = evidence
+        self.requirements = requirements
+        self.allow_intent = allow_intent
         self.shared = '\n'.join([*(e.text for e in evidence if e.role in FACT_ROLES), instruction])
         self.text = '\n'.join([*strings(content), self.shared])
         self.folded = self.text.casefold()
         self.numbers = all_numbers(self.text)
         self.known = set(institutions(self.text, cut=False))
+
+    def semantic_problem(self, text):
+        statuses = [e.text for e in self.evidence if e.role == 'eligibility_status']
+        uncertain = r'未|没有|待确认|待定|确认中|确认过程|不确定|无资格|不具备|较有把握|有望'
+        acquired = r'已(?:经)?(?:获(?:得)?|取得|确认|具备|拥有|落实|拿到)|获得|取得|具备|拥有|具有'
+        # A short status under a field heading has the same meaning as an inline value.
+        text = re.sub(r'(?m)^(?:#{1,6}\s*)?推免资格[：:]?\s*\n[ \t]*(?:[-*+]\s*)?'
+                      r'(?=(?:已|尚未|未|待|较有把握|有望))', '推免资格：', text)
+        for sentence in re.split(r'[。！？；\n]', text):
+            if statuses and '推免资格' in sentence:
+                is_uncertain = any(re.search(uncertain, status) for status in statuses)
+                for clause in re.split(r'[，,]|但是|但|不过|然而', sentence):
+                    if '推免资格' not in clause:
+                        continue
+                    if is_uncertain and any(not re.search(NEGATION.pattern + r'|有望|可能|预计|若|如果|假如|倘若|如能|能否|是否|争取|期待', clause[max(0, m.start()-16):m.start()], re.I)
+                                            for m in re.finditer(acquired, clause)):
+                        return '推免资格尚未确认，不能写成已获得'
+                if not is_uncertain and any(re.search(acquired, s) for s in statuses) and re.search(uncertain, sentence):
+                    return '推免资格状态与资料不符'
+        # Match a concrete planned activity rather than granting all completion verbs because
+        # another, unrelated activity was completed somewhere in the profile.
+        for source in re.split(r'[。！？；，,\n]', self.text):
+            planned = re.search(r'(?:拟|计划|希望|打算)(?:开展|完成|进行|参与|学习|研究)?\s*([^"“”\[\]{}]{2,60})', source)
+            if not planned:
+                continue
+            topic = planned[1].strip(' 。：:')
+            for clause in re.split(r'[。！？；，,\n]', text):
+                completed = r'完成|开展|进行了|参与了|掌握|熟练|熟悉'
+                if topic in clause and re.search(completed, clause) and not NEGATION.search(clause):
+                    if not any(topic in s and re.search(completed, s)
+                               and not NEGATION.search(s) for s in re.split(r'[。！？；，,\n]', self.text)):
+                        return '把计划写成了已完成'
+        return None
 
     def problem(self, text, local=None):
         """A short reason when `text` states something the inputs do not, else None.
@@ -363,12 +403,31 @@ class Facts:
         `local` is the text the change replaces: numbers and award levels must then come from it or from the
         profile and instruction, so a figure or level from another entry cannot be moved in.
         """
+        text = without_structure(text)
+        if reason := self.semantic_problem(text):
+            return reason
         scope = self.text if local is None else local + '\n' + self.shared
-        if extra := sorted(all_numbers(text) - (self.numbers if local is None else all_numbers(scope)), key=str):
+        lexical = self.text
+        numeric_text = without_requested_quantities(text, self.requirements)
+        allowed_numbers = self.numbers if local is None else all_numbers(scope)
+        if self.allow_intent:
+            intent = [e for e in self.evidence if e.role in ('preference', 'target_time')]
+            lexical += '\n' + '\n'.join(e.text for e in intent)
+            for e in intent:
+                # The target year permits an application plan, never an undergraduate date.
+                if e.role == 'target_time':
+                    numeric_text = re.sub(
+                        r'[^。！？；\n]*',
+                        lambda m: re.sub(r'(?<!\d)' + re.escape(e.text) + r'(?!\d)', '', m[0]) if re.search(r'拟|计划|希望|申请|意向', m[0])
+                        and re.search(r'入学|入读|读研|研究生|硕士|博士|学硕|专硕|直博', m[0])
+                        and not re.search(r'本科|毕业|起止', m[0]) else m[0], numeric_text)
+                elif e.text in text:
+                    allowed_numbers = allowed_numbers | all_numbers(e.text)
+        if extra := sorted(all_numbers(numeric_text) - allowed_numbers, key=str):
             return '资料中没有的数字：' + '、'.join('-'.join(map(str, item[1:])) for item in extra[:3])
         for match in TITLES.finditer(text):
             title = next(g for g in match.groups() if g)
-            if title not in self.text:
+            if title not in lexical:
                 return f'资料中没有的名称：{match.group(0)}'
         for name in institutions(text, cut=True):
             # 北京师范大学 is not 华东师范大学; a shorter or longer form of a known name is the same institution.
@@ -378,10 +437,17 @@ class Facts:
             if match.group(0) not in scope:
                 return f'资料中没有的名称：{match.group(0)}'
         for word in LATIN.findall(text):
-            if word.casefold() not in self.folded:
+            if word.casefold() not in self.folded and word.casefold() not in lexical.casefold():
                 return f'资料中没有的名称：{word}'
+        # A 【待补充…】 placeholder asks the student for a fact; its examples are not claims.
+        # So is a bare field label whose only value is such a placeholder (推免资格状态：【待补充】).
+        claims_text = re.sub(r'(?m)^[ \t]*(?:#{1,6}[ \t]*)?(?:[-*+][ \t]*)?推免资格(?:状态)?[：:]?[ \t]*'
+                             r'(?:\n[ \t]*(?:[-*+][ \t]*)?(?:推免资格(?:状态)?[：:][ \t]*)?)?(?=【待补充)', '', text)
+        claims_text = re.sub(r'【待补充[^】]*】', '', claims_text)
         for marker in CLAIMS:
-            if stated(text, marker) and not stated(self.text, marker):
+            if marker == '推免资格' and any(e.role == 'eligibility_status' for e in self.evidence):
+                continue
+            if stated(claims_text, marker) and not stated(self.text, marker):
                 return f'资料中没有的说法：{marker}'
         if preference_conflicts(text, self.evidence):
             return '把方法意向写成了已有能力'

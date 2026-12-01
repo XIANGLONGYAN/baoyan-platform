@@ -4,7 +4,9 @@ from pathlib import PurePosixPath
 
 from PIL import Image, ImageOps
 from pydantic import Field
-from typing import Literal
+from typing import Annotated, Literal
+from uuid import UUID
+from pydantic import StringConstraints
 
 from .schemas import Input
 
@@ -15,8 +17,30 @@ MAX_IMAGE_INPUT = 40 * 1024 * 1024
 
 
 class FileEdit(Input):
-    category: FileCategory
+    category: FileCategory | None = None
+    folder_id: UUID | None = None
     filename: str | None = Field(None, min_length=1, max_length=160)
+
+
+FolderName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+
+
+class FolderWrite(Input):
+    name: FolderName
+
+
+class FolderCreate(FolderWrite):
+    request_id: UUID
+
+
+class FolderRead(Input):
+    id: UUID
+    name: str
+    kind: Literal['system', 'custom']
+    system_key: FileCategory | None = None
+    sort_order: int
+    created_at: str
+    file_count: int = 0
 
 
 def auto_category(name, current_resume=False):

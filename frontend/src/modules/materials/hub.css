@@ -57,3 +57,73 @@
   .material-ppt-purpose, .material-form-source { grid-template-columns: minmax(0,1fr); }
   .material-a4-paper { padding: 20px; min-height: 450px; }
 }
+
+/* The workspace owns the remaining app height; only its two panes scroll. */
+.material-preview-content { min-width: 0; }
+.material-preview-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); margin: 8px 0 0; }
+.material-text-window { height: 100%; overflow: hidden; }
+.material-text-flow { height: 100%; columns: 1; column-gap: 32px; column-fill: auto; overflow-wrap: anywhere; }
+.material-text-flow > :first-child { margin-top: 0; }
+.material-text-flow h2, .material-text-flow h3 { break-after: avoid; }
+.material-text-flow pre { white-space: pre-wrap; }
+.material-a4-paper { min-height: 0; }
+.material-preview-page .form-preview { margin: 0; }
+.material-preview-page .material-preview-content { max-width: 900px; width: 100%; margin-inline: auto; }
+.material-preview-page > .page-head h1 { overflow-wrap: anywhere; }
+@media (min-width: 901px) {
+  .app-shell:has(.material-workspace, .material-preview-page) { height: 100dvh; min-height: 0; }
+  .main-content:has(.material-workspace, .material-preview-page) { display: flex; min-height: 0; padding-block: 16px; }
+  .material-workspace, .material-preview-page { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+  .material-workspace > .back-link, .material-preview-page > .back-link { margin-bottom: 8px; flex-shrink: 0; }
+  .material-workspace > .page-head, .material-preview-page > .page-head { flex-shrink: 0; margin-bottom: 12px; gap: 12px; }
+  .material-workspace > .page-head { align-items: center; flex-wrap: nowrap; }
+  .material-workspace > .page-head .back-link { white-space: nowrap; margin: 0; }
+  .material-workspace > .page-head h1 { font-size: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .material-workspace > .page-head .sub { display: none; }
+  .material-workspace > .page-head .page-actions { white-space: nowrap; }
+  .material-workspace > .material-error, .material-preview-page > .material-error { flex-shrink: 0; max-height: 80px; overflow: auto; margin-block: 0 8px; }
+  .material-workspace > button { align-self: start; flex-shrink: 0; margin-bottom: 8px; }
+  .material-work-grid { flex: 1; min-height: 0; align-items: stretch; }
+  .material-edit-side, .material-preview-side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .material-edit-side > .segmented { flex-shrink: 0; margin-bottom: 12px; }
+  .material-chat-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .material-chat { display: flex; flex-direction: column; flex: 1; min-height: 0; max-height: none; margin-bottom: 12px; overscroll-behavior: contain; }
+  .material-chat-form { flex-shrink: 0; }
+  .material-chat-form fieldset { gap: 10px; }
+  .material-chat-form textarea { max-height: 120px; }
+  .material-chat-form .material-actions { margin: 0; }
+  .material-manual { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .material-export-bar { flex-shrink: 0; margin-bottom: 12px; }
+  .material-preview-content { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container-type: size; display: flex; flex-direction: column; align-items: center; }
+  .material-preview-content > * { flex-shrink: 0; max-width: 100%; }
+  .material-preview-pages { width: 100%; }
+  .material-a4-image, .material-slide-paper { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto; border: 0; }
+  .material-a4-image img, .material-slide-paper img { width: 100%; height: 100%; object-fit: contain; }
+  .material-a4-paper { width: min(100%, calc((100cqh - 48px) * 210 / 297)); height: auto; min-height: 0; aspect-ratio: 210 / 297; padding: 24px; }
+  .material-preview-content > .form-preview, .material-package-preview { width: 100%; }
+  .material-preview-page > .material-preview-side { flex: 1; }
+}
+@media (max-width: 900px) {
+  .material-workspace > .page-head { flex-wrap: wrap; }
+  .material-preview-side { min-width: 0; }
+  .material-a4-paper { height: auto; min-height: 0; }
+  .material-preview-content { overflow-x: auto; }
+  .material-chat { max-height: 320px; }
+}
+.material-manual { position: relative; }
+.material-workspace .material-fields { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.material-chat-empty { display: grid; gap: 14px; align-content: start; color: var(--muted); }
+.material-chat-empty p { margin: 0; }
+.material-chat-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.material-chat-example { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; cursor: pointer; }
+.material-chat-example:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.material-chat-example:disabled { opacity: .55; cursor: default; }
+/* Reading view: the page is sized by width (larger than the editor's fit-to-height page) and scrolls inside its column. */
+.material-preview-page .material-preview-content { max-width: 1100px; }
+@media (min-width: 901px) {
+  .material-preview-page .material-a4-paper { width: min(100%, 820px); padding: 48px 56px; font-size: 16px; }
+  .material-preview-page .material-a4-image { flex: none; width: min(100%, 820px); height: auto; aspect-ratio: auto; }
+  .material-preview-page .material-a4-image img { height: auto; object-fit: initial; }
+  .material-preview-page .material-slide-paper { flex: none; width: min(100%, 1000px); height: auto; aspect-ratio: 16 / 9; }
+  .material-preview-page .material-preview-pages { max-width: 820px; }
+}

@@ -5,12 +5,14 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dialog } from './ProfileDialog';
 import { ApiError, request } from '../../shared/http';
 import { Text, Choice } from './controls';
-import { categories, filesKey, folders, newRecord, type FileRecord, type Recognition, type ResumeRecord } from './portfolio';
+import { categories, filesKey, folders, foldersKey, getFolders, newRecord, type FileRecord, type Recognition, type ResumeRecord } from './portfolio';
 import { fileHash, keepCurrentResume, markCurrentResume, resumeKey } from './resume';
 import type { ProfileRecord } from './model';
 
 export function portfolioError(error: unknown) {
   if (error instanceof ApiError) {
+    if (error.code === 'FOLDER_NAME_EXISTS') return '已有同名文件夹，请换一个名称。';
+    if (error.code === 'FOLDER_NOT_FOUND') return '文件夹已不存在，请重新读取。';
     if (error.code === 'FILE_IN_USE') return '这份文件已关联履历，请先在履历中解除关联。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '证书识别尚未启用，可以手动填写履历。';
     if (error.code === 'MODEL_DAILY_LIMIT' || error.status === 429) return '今天的识别次数已用完，请稍后再试。';
@@ -45,14 +47,18 @@ export async function downloadEvidence(file: FileRecord, owner: string) {
 
 type Suggestion = { recognition: Recognition; index: number; record: ResumeRecord; checked: boolean };
 export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'files', folder = null, renderHeader }: {
-  folder?: FileRecord['category'] | null; renderHeader?: (controls: ReactNode) => ReactNode;
+  folder?: string | null; renderHeader?: (controls: ReactNode) => ReactNode;
   mode?: 'files' | 'suggestions'; owner: string; files: FileRecord[]; revision: () => number; onConfirmed: (record: ProfileRecord) => void;
 }) {
   const cache = useQueryClient();
-  const [uploadCategory, setUploadCategory] = useState<FileRecord['category'] | ''>('');
+  const folderList = useQuery({ queryKey: foldersKey(owner), queryFn: ({ signal }) => getFolders(signal, owner), enabled: mode === 'files' });
+  const availableFolders = folderList.data ?? [];
+  const folderName = (id: string) => availableFolders.find(item => item.id === id)?.name ?? '';
+  const [uploadCategory, setUploadCategory] = useState('');
   const [pending, setPending] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [drag, setDrag] = useState(false), [suggestions, setSuggestions] = useState<Suggestion[]>([]), [confirming, setConfirming] = useState(false);
   const [rename, setRename] = useState<FileRecord | null>(null);
+  const [recognizing, setRecognizing] = useState<FileRecord | null>(null);
   const input = useRef<HTMLInputElement>(null), resumeInput = useRef<HTMLInputElement>(null);
   const alive = useRef(true), busy = useRef(false), known = useRef(new Map<string, string>());
   const requests = useRef(new Map<string, string>());
@@ -70,7 +76,7 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
   // A list request that started before this write may still be in flight (e.g. a drop right after the page opens).
   // Invalidating alone would reuse that stale request, so cancel it first and fetch again.
   const refresh = async () => {
-    const keys = [filesKey(owner), resumeKey(owner), ['materials', owner, 'recognitions']];
+    const keys = [filesKey(owner), foldersKey(owner), resumeKey(owner), ['materials', owner, 'recognitions']];
     await Promise.all(keys.map(queryKey => cache.cancelQueries({ queryKey })));
     await Promise.all(keys.map(queryKey => cache.invalidateQueries({ queryKey })));
   };
@@ -94,33 +100,31 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     dialogRevision.current = revision(); setSuggestions(next); setNotice(next.length ? `识别出 ${next.length} 条新记录，` : '未识别出新记录。');
   }
   async function recognize(file: FileRecord): Promise<Recognition> {
-    return request<Recognition>(`/materials/files/${file.id}/recognize`, { method: 'POST', body: JSON.stringify({ request_id: idFor(`recognize:${file.id}`) }), expectedUser: owner });
+    return request<Recognition>(`/materials/files/${file.id}/recognize`, { method: 'POST', body: JSON.stringify({ request_id: idFor(`recognize:${file.id}`), image_consent: true }), expectedUser: owner });
   }
   async function upload(selected: FileList | File[], resume: boolean, category = uploadCategory) {
     const batch = Array.from(selected);
     if (!batch.length) return;
     await run(async () => {
-      const results: Recognition[] = [];
+      let hasImage = false;
       for (const file of batch) {
         let stored: FileRecord | null;
         if (resume) stored = await keepCurrentResume(file, owner, known.current, () => alive.current);
         else {
           const hash = await fileHash(file);
           if (!alive.current) return;
-          const body = new FormData(); body.append('file', file); if (category) body.append('category', category);
+          const body = new FormData(); body.append('file', file); if (category) body.append('folder_id', category);
           body.append('request_id', idFor(`upload:${hash}:${file.name}:${category}`));
           stored = await request<FileRecord>('/materials/files', { method: 'POST', body, expectedUser: owner });
         }
         if (!alive.current || !stored) return;
         await refresh();
         if (!alive.current) return;
-        if (stored.media_type.startsWith('image/')) {
-          try { results.push(await recognize(stored)); } catch (problem) { if (alive.current) setError(portfolioError(problem)); }
-        }
+        hasImage ||= stored.media_type.startsWith('image/');
       }
       if (!alive.current) return;
-      setNotice('已上传。');
-      if (results.length) showSuggestions(results);
+      setSuggestions([]);
+      setNotice(hasImage ? '已上传。可以识别证书里的获奖信息' : '已上传。');
     });
   }
   async function confirmSelected() {
@@ -140,7 +144,7 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
         const suggestedName = [suggestion.record.start_month || suggestion.recognition.items[suggestion.index].time, suggestion.record.name, suggestion.record.level].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g, '_').slice(0, 150) + '.jpg';
         if (file && file.filename !== suggestedName) {
           try { await request(`/materials/files/${file.id}`, { method: 'PATCH', expectedUser: owner,
-            body: JSON.stringify({ category: file.category, filename: suggestedName }) }); }
+            body: JSON.stringify({ filename: suggestedName }) }); }
           catch { if (alive.current) setError('履历已保存，文件重命名未成功，可以手动修改。'); }
         }
       }
@@ -175,7 +179,7 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     };
   });
   const controls = <>
-    <select aria-label="上传类别" value={uploadCategory} disabled={pending} onChange={e => setUploadCategory(e.target.value as typeof uploadCategory)}><option value="">自动分类</option>{Object.entries(folders).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+    <select aria-label="上传文件夹" value={uploadCategory} disabled={pending} onChange={e => setUploadCategory(e.target.value as typeof uploadCategory)}><option value="">自动分类</option>{availableFolders.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
     <button className="button button--primary" disabled={pending} onClick={() => input.current?.click()}><Upload size={16} aria-hidden="true" />{pending ? '处理中…' : '上传文件'}</button>
   </>;
   return <>
@@ -190,17 +194,17 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
     <input ref={input} type="file" multiple className="sr-only" aria-label="上传证明文件" onChange={e => { if (e.target.files) void upload(e.target.files, false); e.target.value = ''; }} />
     <input ref={resumeInput} type="file" accept=".pdf,.docx,.txt" className="sr-only" aria-label="替换当前简历" onChange={e => { if (e.target.files) void upload(e.target.files, true); e.target.value = ''; }} />
     {feedback}
-    {drag && <div className="files-drop-overlay" role="status"><Upload size={32} aria-hidden="true" /><strong>松开上传到{folder ? folders[folder] : uploadCategory ? folders[uploadCategory] : '文件夹'}</strong></div>}
-    {Object.entries(folders).filter(([category]) => category === folder).map(([category, title]) => <section key={category} className="page-section" aria-label={title}>
-    {!files.some(file => file.category === category) && <p className="muted">空</p>}
-    <div className="pb-evidence-grid">{files.filter(file => file.category === category).map(file => <article key={file.id} className={`pb-file${file.current_resume ? ' pb-resume' : ''}`} aria-label={file.filename}>
+    {drag && <div className="files-drop-overlay" role="status"><Upload size={32} aria-hidden="true" /><strong>松开上传到{folder ? folderName(folder) : uploadCategory ? folderName(uploadCategory) : '文件夹'}</strong></div>}
+    {availableFolders.filter(item => item.id === folder).map(({ id: category, name: title }) => <section key={category} className="page-section" aria-label={title}>
+    {!files.some(file => file.folder_id === category) && <p className="muted">空</p>}
+    <div className="pb-evidence-grid">{files.filter(file => file.folder_id === category).map(file => <article key={file.id} className={`pb-file${file.current_resume ? ' pb-resume' : ''}`} aria-label={file.filename}>
       <button className="pb-file-preview" aria-label={`下载${file.filename}`} onClick={() => void run(() => downloadEvidence(file, owner))}><FileThumbnail file={file} owner={owner} /></button>
-      <h3>{file.filename}</h3><span className="pb-file-category">{folders[file.category]}</span>{file.current_resume && <span className="pb-current">当前简历</span>}
-      <label className="pb-file-classify">类别<select aria-label={`分类${file.filename}`} value={file.category} disabled={pending} onChange={e => void run(async () => { await request(`/materials/files/${file.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ category: e.target.value }) }); await refresh(); })}>{Object.entries(folders).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+      <h3>{file.filename}</h3><span className="pb-file-category">{folderName(file.folder_id ?? '') || folders[file.category]}</span>{file.current_resume && <span className="pb-current">当前简历</span>}
+      <label className="pb-file-classify">移到<select aria-label={`移到${file.filename}`} value={file.folder_id ?? ''} disabled={pending} onChange={e => void run(async () => { await request(`/materials/files/${file.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: e.target.value }) }); await refresh(); })}>{availableFolders.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <div className="pb-file-actions">
         {file.current_resume ? <button className="text-button" disabled={pending} onClick={() => resumeInput.current?.click()}>替换</button> : file.category === 'resume' && <button className="text-button" disabled={pending} onClick={() => void run(async () => { await markCurrentResume(file.id, owner); await refresh(); })}>设为当前简历</button>}
         {file.media_type.startsWith('image/') && <>
-          <button className="text-button" disabled={pending} onClick={() => void run(async () => { const result = await recognize(file); if (alive.current) showSuggestions([result]); })}>识别证书</button>
+          <button className="text-button" disabled={pending} onClick={() => setRecognizing(file)}>识别证书</button>
           <button className="text-button" disabled={pending} onClick={() => void run(async () => { const results = await request<Recognition[]>(`/materials/files/${file.id}/recognitions`, { expectedUser: owner }); if (alive.current) showSuggestions(results); })}>查看识别记录</button>
         </>}
         <button className="text-button" disabled={pending} onClick={() => setRename(file)}>重命名</button>
@@ -208,9 +212,17 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
       </div>
     </article>)}</div></section>)}
     </>}
+    <Dialog open={!!recognizing} onClose={() => { if (!pending) setRecognizing(null); }} title="识别证书" className="pb">
+      <p>这张图片会发给 AI 识别。请先确认图片里没有身份证号、手机号等个人信息，或已遮挡。</p>
+      {error && <p className="pb-error" role="alert">{error}</p>}
+      <div className="page-actions">
+        <button className="button button--primary" disabled={pending} onClick={() => { const file = recognizing; if (file) void run(async () => { const result = await recognize(file); if (alive.current) { setRecognizing(null); showSuggestions([result]); } }); }}>{pending ? '正在识别…' : '确认识别'}</button>
+        <button className="button button--secondary" disabled={pending} onClick={() => setRecognizing(null)}>取消</button>
+      </div>
+    </Dialog>
     <Dialog open={!!rename} onClose={() => setRename(null)} title="文件重命名" className="pb">
       {error && <p className="pb-error" role="alert">{error}</p>}
-      {rename && <form onSubmit={e => { e.preventDefault(); const value = rename; void run(async () => { await request(`/materials/files/${value.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ category: value.category, filename: value.filename }) }); if (alive.current) setRename(null); await refresh(); }); }}>
+      {rename && <form onSubmit={e => { e.preventDefault(); const value = rename; void run(async () => { await request(`/materials/files/${value.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ filename: value.filename }) }); if (alive.current) setRename(null); await refresh(); }); }}>
         <Text label="文件名" required value={rename.filename} onChange={filename => setRename({ ...rename, filename })} /><button className="button button--primary" disabled={pending}>保存</button>
       </form>}
     </Dialog>
