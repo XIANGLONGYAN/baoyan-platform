@@ -76,6 +76,10 @@ def test_every_folder_can_be_deleted_without_losing_files(web):
     other = upload(client, '杂项.txt', request_id=str(uuid4()))
     assert resume['folder_id'] == defaults['resume']['id'] and other['folder_id'] == defaults['other']['id']
     client.put('/web-api/materials/current-resume', headers=HEADERS, json={'file_id': resume['id']})
+    # Contract: no folder is protected, every example folder deletes with 204 (never FOLDER_PROTECTED).
+    for key in ('award_certificate', 'transcript', 'language_score'):
+        response = client.delete(BASE + '/folders/' + defaults[key]['id'], headers=HEADERS)
+        assert response.status_code == 204 and 'FOLDER_PROTECTED' not in response.text
     # 简历 can be deleted; its files go to 其他 and the current resume mark survives.
     assert client.delete(BASE + '/folders/' + defaults['resume']['id'], headers=HEADERS).status_code == 204
     moved = {f['id']: f for f in client.get(BASE, headers=HEADERS).json()}

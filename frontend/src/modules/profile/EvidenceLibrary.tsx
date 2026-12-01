@@ -12,7 +12,6 @@ import type { ProfileRecord } from './model';
 export function portfolioError(error: unknown) {
   if (error instanceof ApiError) {
     if (error.code === 'FOLDER_NAME_EXISTS') return '已有同名文件夹，请换一个名称。';
-    if (error.code === 'FOLDER_PROTECTED') return '这个文件夹不能删除。';
     if (error.code === 'FOLDER_NOT_FOUND') return '文件夹已不存在，请重新读取。';
     if (error.code === 'FILE_IN_USE') return '这份文件已关联履历，请先在履历中解除关联。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '证书识别尚未启用，可以手动填写履历。';

@@ -120,7 +120,7 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 
 ## 用户自建文件夹（R3c D，2026-11-29，本地待整合）
 
-新增 `GET/POST /web-api/materials/files/folders` 和 `PATCH/DELETE /web-api/materials/files/folders/{id}`。名称去除首尾空白后 1～40 字，同账号不重名（ASCII 大小写不敏感）；创建必须带 request_id，持久回执保证重放不重复创建。删除系统 resume/other 返回 `FOLDER_PROTECTED`；其他文件夹删除与文件转移在同一 SQLite 写事务完成，文件 ID、字节和关联保持不变。
+新增 `GET/POST /web-api/materials/files/folders` 和 `PATCH/DELETE /web-api/materials/files/folders/{id}`。名称去除首尾空白后 1～40 字，同账号不重名（ASCII 大小写不敏感）；创建必须带 request_id，持久回执保证重放不重复创建。任何文件夹都可删除（负责人 2026-11-30 确认，没有受保护的文件夹）：删除与文件转移在同一 SQLite 写事务完成，文件移到系统「其他」；删除「其他」本身时文件进入自动重建的「其他」，全部删光后上传同样重建「其他」，文件 ID、字节、当前简历指针和履历关联保持不变。
 
 启动时幂等创建 `file_folders`、`file_folder_owners`、`file_folder_requests`，为已有文件账号建立五个示例文件夹并补入 JSON 元数据 folder_id。初始化标记独立保存，已删除示例不会被重新创建。新账号首次列表读取（或首次上传）惰性初始化。没有为「做好的材料」建表行。
 

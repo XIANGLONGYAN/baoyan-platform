@@ -11,7 +11,7 @@
 
 ## 实现范围
 
-- 按账号持久化文件夹及数量，新建、改名、删除，名称 1～40 字、同账号不重名、request_id 幂等。简历和其他以 system_key 保护，即使改名仍不可删；获奖证书、成绩与排名、语言成绩和自建文件夹可删。
+- 按账号持久化文件夹及数量，新建、改名、删除，名称 1～40 字、同账号不重名、request_id 幂等。负责人 2026-11-30 确认所有文件夹均可删除（含简历、其他）；删除「其他」时文件进入自动重建的「其他」。
 - 删除与文件移到系统「其他」在一个 SQLite 写事务完成；不改文件 ID、文件字节、履历关联、当前简历指针或材料版本引用。原有文件删除保护保留。
 - 上传与文件 PATCH 支持 folder_id，保留 category 参数与系统语义；指定自建文件夹时 category=other。自动分类只进入仍存在的示例，已删除示例对应文件进入系统 other。证件照候选、证书识别和当前简历继续可用。
 - 总览第一块「做好的材料」，其后为账号文件夹，最后「新建文件夹」；桌面三列、手机两列。支持页面内删除确认、文件夹内上传默认选择、拖拽上传、文件卡片「移到」。
@@ -25,7 +25,7 @@
 | GET `/web-api/materials/files/folders` | 账号文件夹列表，包含 file_count；新账号惰性初始化 |
 | POST `/web-api/materials/files/folders` | name + request_id 创建并持久回执 |
 | PATCH `/web-api/materials/files/folders/{id}` | 改名 |
-| DELETE `/web-api/materials/files/folders/{id}` | 删除并移动文件；保护目录返回 FOLDER_PROTECTED |
+| DELETE `/web-api/materials/files/folders/{id}` | 删除并把文件移到「其他」（无受保护目录；「其他」缺失时自动重建） |
 | POST `/web-api/materials/files` | 新增可选 folder_id，兼容 category |
 | PATCH `/web-api/materials/files/{id}` | 新增可选 folder_id；filename-only 不改变归属 |
 
