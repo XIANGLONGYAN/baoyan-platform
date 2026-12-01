@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+import pwd
 import shutil
 import sqlite3
 import stat
@@ -468,7 +469,7 @@ def test_office_install_failure_changes_nothing(staged_install, monkeypatch):
     assert not (root / 'releases' / REVISION).exists()
 
 
-def test_failed_office_conversion_leaves_the_current_release_untouched(staged_install, monkeypatch):
+def test_failed_office_conversion_leaves_the_current_release_untouched(staged_install, service_user, monkeypatch):
     root, previous = staged_install
     monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
     calls = []
@@ -495,3 +496,43 @@ def test_office_smoke_converts_chinese_word_and_ppt():
     result = subprocess.run([sys.executable, '-B', '-c', deploy.OFFICE_SMOKE], capture_output=True, text=True, timeout=300)
     assert result.returncode == 0, result.stderr
     assert 'office conversion passed' in result.stdout
+
+
+@pytest.fixture
+def service_user(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'STATE', tmp_path / 'state')
+    me = pwd.getpwuid(os.getuid())
+    monkeypatch.setattr(deploy.pwd, 'getpwnam', lambda name: me)
+    return tmp_path / 'state' / 'office-smoke'
+
+
+@pytest.mark.parametrize('fail', [False, True])
+def test_office_smoke_gets_its_own_writable_temp_and_cleans_up(service_user, monkeypatch, fail):
+    calls = []
+    def command(args, *, env=None):
+        assert service_user.is_dir() and stat.S_IMODE(service_user.stat().st_mode) == 0o700
+        calls.append(args)
+        if fail:
+            raise RuntimeError('synthetic conversion failure')
+    monkeypatch.setattr(deploy, 'run', command)
+    if fail:
+        with pytest.raises(RuntimeError, match='conversion failure'):
+            deploy.office_smoke(Path('/srv/python'))
+    else:
+        deploy.office_smoke(Path('/srv/python'))
+    args = calls[0]
+    assert args[:5] == ['runuser', '-u', 'yanluai', '--', 'env']
+    assert f'TMPDIR={service_user}' in args and f'HOME={service_user}' in args
+    assert f'XDG_CACHE_HOME={service_user / "cache"}' in args
+    assert args[-3:] == ['-B', '-c', deploy.OFFICE_SMOKE]
+    assert not service_user.exists()
+
+
+def test_office_smoke_refuses_a_symlinked_work_dir(service_user, tmp_path, monkeypatch):
+    service_user.parent.mkdir(parents=True)
+    (tmp_path / 'elsewhere').mkdir()
+    service_user.symlink_to(tmp_path / 'elsewhere')
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: pytest.fail('must not run'))
+    with pytest.raises(ValueError, match='symbolic link'):
+        deploy.office_smoke(Path('/srv/python'))
+    assert (tmp_path / 'elsewhere').is_dir()
