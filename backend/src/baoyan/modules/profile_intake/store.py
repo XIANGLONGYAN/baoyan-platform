@@ -1,7 +1,7 @@
 """Immutable confirmed versions and optimistic drafts in the existing private state root."""
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -214,15 +214,20 @@ class ProfileStore:
                       (owner, result.revision, result.updated_at, canonical(payload.student_profile.model_dump(mode="json"))))
         return result
 
-    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False, edit: dict | None = None) -> ProfileRead:
+    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False, edit: dict | None = None, *, db=None) -> ProfileRead:
         # Keep fingerprints of requests stored before allow_incomplete and contact existed unchanged.
         body = payload.model_dump(mode="json", exclude={k for k, keep in (("allow_incomplete", payload.allow_incomplete),
                                                                          ("contact", payload.contact is not None)) if not keep})
         if edit is not None:
             body = edit
         fingerprint = hashlib.sha256(canonical(body).encode()).hexdigest()
-        with self.connection() as c:
-            c.execute("BEGIN IMMEDIATE")
+        # A form save can stage the profile in its caller-owned transaction. A failed material
+        # commit then rolls it back without publishing an extra profile revision or replay record.
+        if db is not None and not db.in_transaction:
+            raise ValueError('A caller-owned profile transaction is required')
+        with (self.connection() if db is None else nullcontext(db)) as c:
+            if db is None:
+                c.execute("BEGIN IMMEDIATE")
             previous = c.execute("SELECT request_hash, body FROM profiles WHERE owner=? AND request_id=?", (owner, str(payload.request_id))).fetchone()
             if previous:
                 if previous["request_hash"] != fingerprint:
@@ -285,11 +290,11 @@ class ProfileStore:
                        str(payload.request_id), fingerprint, result.model_dump_json()))
         return result
 
-    def edit_portfolio(self, owner, payload, operation, identifier=None):
+    def edit_portfolio(self, owner, payload, operation, identifier=None, *, db=None):
         edit = payload.model_dump(mode='json')
         edit.update(operation=operation, identifier=str(identifier) if identifier else None)
         return self.confirm(owner, ProfileWrite(student_profile=StudentProfile(), expected_revision=payload.expected_revision,
-            request_id=payload.request_id, confirmed=True, data_processing_consent=True, allow_incomplete=True), edit=edit)
+            request_id=payload.request_id, confirmed=True, data_processing_consent=True, allow_incomplete=True), edit=edit, db=db)
 
     def original_draft(self, owner: str, state: dict, expected_revision: int):
         from .original import OriginalDraftRead, private_state

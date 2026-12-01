@@ -8,6 +8,7 @@ import sys
 from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
+from material_workspace_layout import check_workspace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from materials_editor_browser import Api as MaterialsApi, DIST, SITE, NOW, APPLICATION, ITEM_RESUME, until
@@ -93,6 +94,7 @@ def verify(browser,width):
         return route.fulfill(status=status,json=value)
     page.route('**/*',serve);main=page.locator('#main-content')
     def proof(name):
+        check_workspace(page,PROOF,name)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),name
         page.screenshot(path=PROOF/f'{width}-{name}.png',full_page=True)
     def saved():expect(main.get_by_label('保存状态')).to_have_text('已保存')
@@ -153,6 +155,7 @@ def verify(browser,width):
 
 if __name__=='__main__':
     PROOF.mkdir(parents=True,exist_ok=True)
+    (PROOF/'workspace-layout.json').write_text('[]')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),chromium_sandbox=sys.platform.startswith('linux'))
         for width in (1440,390):verify(browser,width)

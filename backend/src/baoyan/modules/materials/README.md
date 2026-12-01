@@ -90,7 +90,7 @@
 
 files 新增 category、width/height（旧行启动幂等补分类），5类为获奖证书、成绩与排名、语言成绩、简历、其他。增加分类/重命名 PATCH 和360px JPEG缩略图；复用当前简历标记。图片先转正/缩到长边2000px、去EXIF、统一JPEG（含HEIC，pillow-heif），再按5MiB检查；输入保护边界40MiB。非图片仍5MiB。
 
-证书识别复用 model_api 和资料库持久 assist 回执/每日额度，只产出待确认建议。GET文件recognitions可恢复，确认接口才创建指定稳定ID的履历并关联文件，姓名不匹配在本地比较，重命名通过单独PATCH。不会把个人资料的联系方式、出生日期、身份证发给模型；规范化图片中的可见文字并未经过本地OCR脱敏，上传前应遮盖敏感文字。测试只用合成模型。已关联当前履历的文件返回FILE_IN_USE，需先解除关联，检查与删除用资料事务串行化。
+证书识别复用 model_api 和资料库持久 assist 回执/每日额度，只产出待确认建议。GET文件recognitions可恢复，确认接口才创建指定稳定ID的履历并关联文件，姓名不匹配在本地比较，重命名通过单独PATCH。不会把个人画像的联系方式、出生日期、身份证作为文字上下文发给模型；规范化图片像素并未脱敏。上传不自动识别；`POST /files/{id}/recognize` 必须带 `image_consent: true`，否则返回422 `IMAGE_CONSENT_REQUIRED` 且不占用模型额度。用户先在页面内确认遮挡敏感信息，再发送图片；新识别回执写入UTC `consented_at`，旧回执该字段为null，成功重放不改变时间也不再调用模型。测试只用合成模型。已关联当前履历的文件返回FILE_IN_USE，需先解除关联，检查与删除用资料事务串行化。
 2026-11-27 第二轮增加[结构化 PPT 基础服务](ppt/README.md)，包含两套 16:9 模板、按修订保存、从个人资料生成、逐页编辑和 AI 修改、PDF/PNG 预览与带讲稿备注的 PPTX 导出；[接入合约](../../../../../docs/ppt-round2.md)供材料页面后续整合。当前为本地实现与离线验证，未发布。
 
 ## 2026-11-27 第二轮申请材料（D，本地待审）
@@ -116,3 +116,18 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 `POST /web-api/materials/smart` 增加 `use_profile: bool = true`。为 false 时不读取画像或文件事实，以空 evidence 调用 `private_completion`，只按类型与表达要求起草，未知事实用【待补充】；保留原有数字、院校机构、奖项、论文和职责检查，输入输出联系方式仍脱敏。缺失或空 evidence_ids 仅在 evidence 本身为空时允许。`blank: true` 直接创建空正文，不读取画像、不调用模型。对话修改和审阅继续采用已有画像事实。
 
 默认 true 从文档提交指纹和 AI 回执指纹中省略，兼容变更前的持久请求；显式 false 纳入指纹，避免混用两种首稿。无新表或新迁移，旧数据库幂等初始化及旧回执重放由 `test_materials_without_profile.py` 覆盖。简历与 PPT 空白首稿继续复用原有 `/resume`、`/ppt`，不增加接口。
+
+## 2026-12-01 防编造误判修正（G，本地待整合）
+
+共用 `Facts` 按资格字段的实际值校验推免状态，拒绝未确认到已获得的升级；数字比对前识别行首结构编号和省略年份的月区间，保留 ISO 日期、正文数字、成绩与排名检查。智能材料/PPT 允许有据的研究兴趣和研究生申请年份表达，同时保留计划到完成、方法意向到已有能力的拦截；写作要求只授权相同数值与单位的字数、词数、段数或条目数量，不能充当成绩等学生事实。
+
+智能材料和 PPT 首稿先清理本次 evidence 的正文编号，再检查；事实或联系信息检查被拒时，通过 `private_completion` 携带脱敏原因和问题句重写一次，两次均失败仍返回原来的 `SMART_UNSUPPORTED_FACT` / `PPT_UNSUPPORTED_FACT`（422）。两次用量合并记录，沿用原请求指纹和持久回执，成功或失败重放均不再调用模型。对话修改/审阅不增加重写。无新接口、路由、依赖或数据库迁移；回归与逐条样本结果见 [G 交付报告](../../../../../docs/reports/r3d-G.md)。
+
+
+## 用户自建文件夹（R3c D，2026-11-29，本地待整合）
+
+新增 `GET/POST /web-api/materials/files/folders` 和 `PATCH/DELETE /web-api/materials/files/folders/{id}`。名称去除首尾空白后 1～40 字，同账号不重名（ASCII 大小写不敏感）；创建必须带 request_id，持久回执保证重放不重复创建。任何文件夹都可删除（负责人 2026-11-30 确认，没有受保护的文件夹）：删除与文件转移在同一 SQLite 写事务完成，文件移到系统「其他」；删除「其他」本身时文件进入自动重建的「其他」，全部删光后上传同样重建「其他」，文件 ID、字节、当前简历指针和履历关联保持不变。
+
+启动时幂等创建 `file_folders`、`file_folder_owners`、`file_folder_requests`，为已有文件账号建立五个示例文件夹并补入 JSON 元数据 folder_id。初始化标记独立保存，已删除示例不会被重新创建。新账号首次列表读取（或首次上传）惰性初始化。没有为「做好的材料」建表行。
+
+文件上传与 PATCH 新增可选 folder_id，响应 FileRead 增加 folder_id；原 category 继续兼容。指定 folder_id 优先：系统文件夹沿用 system_key，自建文件夹使用 other；自动分类只找仍存在的示例，缺失时转入系统 other，重命名不会改变系统语义。申请表的 `category == 'other'` 证件照查找继续可用。所有列表和写入按 owner 校验，跨账号 folder_id 返回 `FOLDER_NOT_FOUND`。无新依赖；旧 packages 接口与数据不变。迁移与兼容测试见 `backend/tests/test_file_folders.py`，报告见 [D 交付报告](../../../../../docs/reports/r3c-D.md)。

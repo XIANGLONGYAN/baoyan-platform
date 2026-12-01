@@ -186,7 +186,7 @@ def valid_length(field, text):
     return field.min_length <= length <= field.max_length
 
 
-def write_basic(profiles, owner, payload, content, original):
+def write_basic(profiles, owner, payload, content, original, *, db=None):
     profile = profiles.read(owner, payload.expected_profile_revision) if payload.expected_profile_revision else None
     if payload.expected_profile_revision and not profile:
         raise ModelError('PROFILE_NOT_FOUND', 404)
@@ -222,7 +222,7 @@ def write_basic(profiles, owner, payload, content, original):
     update = BasicWrite(expected_revision=payload.expected_profile_revision,
         request_id=uuid5(NAMESPACE_URL, 'forms.basic:' + owner + ':' + str(payload.request_id)), basic=basic)
     # B's interface provides append-only versions, optimistic locking and durable request replay.
-    return profiles.edit_portfolio(owner, update, 'basic')
+    return profiles.edit_portfolio(owner, update, 'basic', db=db)
 
 
 def link_application(store, profiles, applications, owner, record):
@@ -295,19 +295,39 @@ def save(store, profiles, applications, owner, identifier, payload):
     output = fill(raw, content, photo)
     if len(output) > MAX_UPLOAD:
         raise ModelError('FILE_TOO_LARGE', 413)
-    # Native output is validated before any profile mutation.
-    profile = write_basic(profiles, owner, payload, content, record.form)
-    # Reuse an exact-operation output after an interruption between binary creation and document commit.
-    file_id = uuid5(NAMESPACE_URL, 'forms.output:' + owner + ':' + fingerprint)
-    output_file = store.file(owner, file_id)
-    if output_file is None:
-        output_file = store.add_file(owner, filename(payload.title) + '.' + content.format, MIME[content.format], output,
-                                    body(content), None, identifier=file_id, category='other')
+    # Each attempt owns its output. A concurrent replay must not delete another attempt's file.
+    document = DocumentWrite(kind='application_form', title=payload.title, body=body(content))
+    output_file = store.add_file(owner, filename(payload.title) + '.' + content.format, MIME[content.format], output,
+                                 body(content), None, category='other')
     content.output_file_id = output_file.id
-    saved = store.commit(owner, payload.request_id, fingerprint,
-        DocumentWrite(kind='application_form', title=payload.title, body=body(content)), identifier=identifier,
-        expected_revision=payload.expected_revision, metadata={'form': content,
-            'profile_revision': profile.profile_revision if profile else None, 'profile_hash': profile.profile_hash if profile else None})
+    material_committed = False
+    try:
+        # Keep profile changes invisible until the material transaction has committed. Rollback
+        # preserves both the old profile revision and its durable request-id state on any failure.
+        with profiles.connection() as profile_db:
+            profile_db.execute('BEGIN IMMEDIATE')
+            with store.connection() as material_db:
+                material_db.execute('BEGIN IMMEDIATE')
+                saved = store._commit_replay(material_db, owner, payload.request_id, fingerprint)
+                if saved is None:
+                    current = store._current(material_db, owner, identifier)
+                    if current is None:
+                        raise ModelError('FORM_NOT_FOUND', 404)
+                    if current.revision != payload.expected_revision:
+                        raise ModelError('DOCUMENT_REVISION_CONFLICT', 409)
+                    # Validate all file references while holding the same lock as commit.
+                    for file_id in (content.template_file_id, content.photo_file_id, content.output_file_id):
+                        if file_id and not material_db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(file_id))).fetchone():
+                            raise ModelError('FILE_NOT_FOUND', 404)
+                    profile = write_basic(profiles, owner, payload, content, record.form, db=profile_db)
+                    saved = store.commit(owner, payload.request_id, fingerprint, document, identifier=identifier,
+                        expected_revision=payload.expected_revision, metadata={'form': content,
+                            'profile_revision': profile.profile_revision if profile else None,
+                            'profile_hash': profile.profile_hash if profile else None}, db=material_db)
+            material_committed = True
+    finally:
+        if not material_committed or saved.form.output_file_id != output_file.id:
+            store.delete_file(owner, output_file.id)
     link_application(store, profiles, applications, owner, saved)
     return saved
 
