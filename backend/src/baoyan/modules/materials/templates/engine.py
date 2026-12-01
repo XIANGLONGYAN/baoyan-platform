@@ -40,7 +40,7 @@ def word(content, entry, photo=None):
 def fill_text(shape, values, title=False):
     """Retain the sample's first paragraph and run properties for every new paragraph."""
     from pptx.util import Pt
-    from ..resume.layout import REGULAR, Style, break_lines, ensure_fonts
+    from ..resume.layout import BOLD, REGULAR, Style, break_lines, ensure_fonts
     frame = shape.text_frame
     first = frame.paragraphs[0]
     paragraph_properties = deepcopy(first._p.pPr)
@@ -50,6 +50,7 @@ def fill_text(shape, values, title=False):
     width = (shape.width - frame.margin_left - frame.margin_right) / 12700
     height = (shape.height - frame.margin_top - frame.margin_bottom) / 12700
     ensure_fonts()
+    font = BOLD if (first.runs and first.runs[0].font.bold) or first.font.bold else REGULAR
     values = values or ['']
     for size in range(int(start), (20 if title else 14) - 1, -1):
         needed = 0
@@ -62,7 +63,7 @@ def fill_text(shape, values, title=False):
         indent = paragraph_properties.get('marL', '0') if paragraph_properties is not None else '0'
         usable = width - max(0, int(indent) / 12700)
         for value in values:
-            lines = break_lines([(value, Style(REGULAR, size))], max(1, usable))
+            lines = break_lines([(value, Style(font, size))], max(1, usable))
             needed += max(1, len(lines)) * leading + before + after
         if width > 0 and needed <= height:
             break

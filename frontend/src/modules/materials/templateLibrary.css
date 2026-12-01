@@ -17,3 +17,4 @@
 @media(max-width:1000px) { .template-library-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:700px) { .template-library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .template-library-grid { grid-template-columns:minmax(0,1fr); } .template-strip-files a { width:64px; } .template-strip-files a:nth-child(n+2) { display:none; } }
+.template-library-dialog .form-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px; }

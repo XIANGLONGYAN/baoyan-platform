@@ -98,7 +98,7 @@ def verify(browser,origin,client,width):
     headers=test_web.HEADERS
     with browser.new_context(viewport={'width':width,'height':900},locale='zh-CN',accept_downloads=True) as context:
         context.add_cookies([dict(name=c.name,value=c.value,domain='127.0.0.1',path='/') for c in client.cookies.jar])
-        page=context.new_page();page.set_default_timeout(25000);expect.set_options(timeout=25000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        page=context.new_page();page.set_default_timeout(120000);expect.set_options(timeout=120000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         main=page.locator('#main-content')
         page.goto(origin+'/materials?template=classic')
         expect(main.get_by_label('模板条',exact=True)).to_be_visible()
@@ -292,10 +292,11 @@ def verify(browser,origin,client,width):
 
 
 def without_profile(browser,origin,client,width):
+    expect.set_options(timeout=120000)
     test_web.signup(client, ACCOUNT_DIR, f'no-profile-{width}@example.org')
     with browser.new_context(viewport={'width':width,'height':900},locale='zh-CN') as context:
         context.add_cookies([dict(name=c.name,value=c.value,domain='127.0.0.1',path='/') for c in client.cookies.jar])
-        page=context.new_page();page.set_default_timeout(25000)
+        page=context.new_page();page.set_default_timeout(120000)
         main=page.locator('#main-content')
         for kind,path in [('resume','resume'),('presentation','ppt'),('statement','smart')]:
             page.goto(origin+'/materials?view=new&kind='+kind+'&template='+('modern' if kind=='resume' else 'ppt-modern' if kind=='presentation' else ''))

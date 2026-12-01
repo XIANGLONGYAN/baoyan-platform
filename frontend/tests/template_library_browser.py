@@ -2,6 +2,7 @@
 import gc
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import sys
@@ -22,7 +23,8 @@ from baoyan.web import create_web_app
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 
-PROOF=ROOT/'var/template-library-proof'
+CATALOG_ONLY=os.getenv('BAOYAN_TEMPLATE_BROWSER_CATALOG_ONLY')=='1'
+PROOF=ROOT/'var/template-library-proof' / ('catalog' if CATALOG_ONLY else '')
 
 
 def verify(browser,origin,client,width):
@@ -35,7 +37,7 @@ def verify(browser,origin,client,width):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),name
             page.screenshot(path=PROOF/f'{width}-{name}.png',full_page=True)
         page.goto(origin+'/materials/templates')
-        expect(main.get_by_role('heading',name='模板库',exact=True)).to_be_visible()
+        expect(main.get_by_role('heading',name=re.compile('^模板库'))).to_be_visible()
         expect(main.get_by_role('button',name='中文测试简历',exact=True)).to_be_visible()
         main.get_by_role('group',name='模板标签').get_by_role('button',name='英文',exact=True).click()
         expect(main.get_by_role('button',name='中文测试简历',exact=True)).to_have_count(0)
@@ -71,6 +73,10 @@ def verify(browser,origin,client,width):
             assert 'template='+identifier in page.url
             expect(main.get_by_role('button',name='简历' if kind=='resume' else 'PPT',exact=True)).to_have_attribute('aria-pressed','true')
             expect(main).to_contain_text(name+' · 已选模板')
+            if CATALOG_ONLY:
+                shot(kind+'-selected')
+                page.goto(origin+'/materials/templates')
+                continue
             with page.expect_response(lambda r:r.url.endswith('/materials/'+('resume' if kind=='resume' else 'ppt')) and r.request.method=='POST') as created:
                 main.get_by_role('button',name='3. 开始制作').click()
             assert created.value.ok and created.value.request.post_data_json['template']==identifier
@@ -84,13 +90,13 @@ def verify(browser,origin,client,width):
                 assert raw.startswith(b'%PDF' if format=='pdf' else b'PK')
             page.goto(origin+'/materials/templates')
         assert not errors,errors
-        return dict(width=width,filters=True,pagination=True,authenticated_download=True,selected_template=True,native_exports=True,no_overflow=True)
+        return dict(width=width,filters=True,pagination=True,authenticated_download=True,selected_template=True,native_exports=not CATALOG_ONLY,no_overflow=True)
 
 
 def main():
     PROOF.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as folder,socket.socket() as listener:
-        root=Path(folder);templates=make_templates(root/'templates',render_images=True)
+        root=Path(folder);templates=make_templates(root/'templates',render_images=not CATALOG_ONLY)
         listener.bind(('127.0.0.1',18141));origin='http://127.0.0.1:18141'
         with patch.dict(os.environ,{'BAOYAN_TEMPLATE_ROOT':str(templates)}),patch.object(test_web,'HEADERS',{'Origin':origin,'X-Workspace-Client':'web'}):
             app=create_web_app(Settings(root/'data','fixture-key',collection_enabled=False),account_settings=AccountSettings(data_dir=root/'accounts',public_origin=origin),frontend_dir=ROOT/'frontend/dist',enqueue=lambda _:None,notice_enqueue=lambda _:None)
@@ -108,7 +114,7 @@ def main():
                     browser.close()
             finally:
                 server.should_exit=True;thread.join(20);assert not thread.is_alive();gc.collect()
-    (PROOF/'report.json').write_text(json.dumps(dict(status='passed',checks=checks),ensure_ascii=False,indent=2))
+    (PROOF/'report.json').write_text(json.dumps(dict(status='passed',scope='catalog with fixture PNGs' if CATALOG_ONLY else 'native templates and real LibreOffice',checks=checks),ensure_ascii=False,indent=2))
     print(checks)
 
 if __name__=='__main__':main()

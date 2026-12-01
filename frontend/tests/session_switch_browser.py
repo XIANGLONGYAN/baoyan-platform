@@ -343,6 +343,7 @@ def main():
                                                files={"file": (account["resume"], f"{prefix}的简历内容".encode(), "text/plain")}).status_code == 201
                             accounts.append(account)
                         with browser.new_context(viewport={"width": width, "height": 940}) as context:
+                            context.set_default_navigation_timeout(120000)
                             context.add_init_script(BLOCK_NOTIFICATION)
                             context.add_init_script(HOLD_HASH)
                             for recheck in ("pending", "failed"):

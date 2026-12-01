@@ -10,7 +10,6 @@ export type Content = { basics: Basics; sections: Section[] };
 
 export { resumeNames as templateNames } from '../templateRegistry.ts';
 import { resumeNames as templateNames } from '../templateRegistry.ts';
-export const templateIds = Object.keys(templateNames) as TemplateId[];
 export const sectionTitles: Record<SectionKind, string> = {
   education: '教育背景', research: '科研经历', projects: '项目与实践', publications: '论文与成果', awards: '获奖', skills: '技能', custom: '其他',
 };

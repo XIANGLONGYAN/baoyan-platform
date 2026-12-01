@@ -77,7 +77,9 @@ def add_routes(router, store, profiles, owner_dependency):
     def render(payload: RenderWrite, owner: str = Depends(owner_dependency)):
         if not limiter.allow(owner):
             raise HTTPException(429, detail={'code': 'RENDER_RATE_LIMITED'}, headers={'Retry-After': '10'})
-        if not slots.acquire(timeout=15):
+        legacy = payload.template in TEMPLATE_NAMES
+        acquired = slots.acquire(timeout=15) if legacy else False
+        if legacy and not acquired:
             raise HTTPException(503, detail={'code': 'RENDER_BUSY'})
         try:
             if payload.template in TEMPLATE_NAMES:
@@ -95,7 +97,8 @@ def add_routes(router, store, profiles, owner_dependency):
                 raise HTTPException(error.status, detail={'code': error.code}) from None
             raise HTTPException(422, detail={'code': str(error) if str(error).startswith('RESUME_') else 'RENDER_FAILED'}) from None
         finally:
-            slots.release()
+            if acquired:
+                slots.release()
         return RenderRead(template=payload.template, page=page, page_count=pages, width=width, height=height,
                           image='data:image/png;base64,' + base64.b64encode(image).decode('ascii'), missing_glyphs=missing)
 

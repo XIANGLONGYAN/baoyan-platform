@@ -145,3 +145,5 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 `office.py` 进程级同时转换 1 份，排队上限 90 秒（`OFFICE_BUSY`），转换上限 60 秒；`BAOYAN_SOFFICE` 默认 `soffice`，不可执行时报 `OFFICE_UNAVAILABLE`。每次独立 LibreOffice 用户配置及 fontconfig；`BAOYAN_FONT_DIRS` 用冒号分隔额外字体目录，微软雅黑等别名回退思源字体。缓存位于材料数据目录 `office-cache/`，SHA-256 覆盖模板编号、模板字节、内容与照片，超过 200 MiB 按最旧写入时间清理。缓存及转换临时文件不进入 Git。
 
 模板库 `/materials/templates` 仅展示文件模板；编辑器保留当前旧模板。文件模板预览防抖 1.2 秒，加载时保留上一张图，显示「近似效果，以下载的文件为准」。测试模板由 `backend/tests/template_fixtures.py` 临时生成，不作为正式模板发布。
+
+文件模板请求直接使用 Office 的 90 秒队列，不套用旧代码预览的 15 秒渲染槽位限制。fontconfig 的可写缓存优先指向材料数据卷里的 `office-cache/font-cache/`，在转换之间复用；LibreOffice 用户配置仍逐次隔离。

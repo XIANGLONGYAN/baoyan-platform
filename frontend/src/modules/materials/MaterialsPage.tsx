@@ -31,7 +31,8 @@ function Workspace() {
     void cache.invalidateQueries({ queryKey: ['applications'] });
     setParams({ document: record.id }, { replace: true });
   };
-  if (library.isPending) return <p role="status">正在读取模板…</p>;
+  const template = params.get('template');
+  if (library.isPending && template && !['classic', 'modern', 'ppt-classic', 'ppt-modern'].includes(template)) return <p role="status">正在读取模板…</p>;
   if (location.pathname === '/materials/templates') return <MaterialTemplates />;
   if (!selected) return <MaterialsHub onOpened={opened} />;
   if (current.isPending) return <p role="status">正在读取材料…</p>;

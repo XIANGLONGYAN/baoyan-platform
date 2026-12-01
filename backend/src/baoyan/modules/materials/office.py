@@ -1,5 +1,6 @@
 """One bounded LibreOffice worker per process, with a private persistent PDF cache."""
 import hashlib
+import logging
 import os
 from pathlib import Path
 import shutil
@@ -13,6 +14,7 @@ SLOTS = BoundedSemaphore(1)
 QUEUE_SECONDS = 90
 CONVERT_SECONDS = 60
 CACHE_BYTES = 200 * 1024 * 1024
+LOG = logging.getLogger(__name__)
 
 
 class OfficeError(ValueError):
@@ -42,14 +44,18 @@ def convert(command, environment):
         raise subprocess.CalledProcessError(process.returncode, command)
 
 
-def fontconfig(directory):
+def fontconfig(directory, font_cache=None):
     config = ['<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd"><fontconfig>']
+    # Put the writable volume cache first, before system-config cachedirs. Reuse it
+    # across conversions; only the LibreOffice profile and config XML must be private.
+    font_cache = font_cache or directory / 'font-cache'
+    font_cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+    config.append('<cachedir>' + escape(str(font_cache)) + '</cachedir>')
     if Path('/etc/fonts/fonts.conf').is_file():
         config.append('<include ignore_missing="yes">/etc/fonts/fonts.conf</include>')
     for path in os.environ.get('BAOYAN_FONT_DIRS', '').split(os.pathsep):
         if path and Path(path).is_dir():
             config.append('<dir>' + escape(str(Path(path).resolve())) + '</dir>')
-    config.append('<cachedir>' + escape(str(directory / 'font-cache')) + '</cachedir>')
     for name in ('微软雅黑', 'Microsoft YaHei', '等线', 'DengXian', 'Arial', 'Calibri', '宋体', 'SimSun', 'Times New Roman'):
         families = ['Noto Serif CJK SC', 'Noto Sans CJK SC'] if name in ('宋体', 'SimSun', 'Times New Roman') else ['Noto Sans CJK SC']
         config.append('<alias><family>' + name + '</family><prefer>' + ''.join('<family>' + f + '</family>' for f in families) + '</prefer></alias>')
@@ -80,17 +86,22 @@ def pdf_cache(raw, extension, key, data_root):
             work = Path(temporary)
             source = work / ('document.' + extension)
             source.write_bytes(raw)
-            environment = {**os.environ, 'FONTCONFIG_FILE': str(fontconfig(work)),
+            environment = {**os.environ, 'FONTCONFIG_FILE': str(fontconfig(work, cache / 'font-cache')),
                            'TMPDIR': str(work), 'TMP': str(work), 'TEMP': str(work)}
             try:
                 convert([binary, '-env:UserInstallation=' + (work / 'profile').as_uri(),
                          '--headless', '--convert-to', 'pdf', '--outdir', str(work), str(source)], environment)
+            except FileNotFoundError:
+                raise OfficeError('OFFICE_UNAVAILABLE') from None
+            except (subprocess.SubprocessError, OSError) as error:
+                LOG.warning('LibreOffice conversion failed (%s, timeout=%ss)', type(error).__name__, CONVERT_SECONDS)
+                raise OfficeError('OFFICE_CONVERSION_FAILED') from None
+            try:
                 result = source.with_suffix('.pdf').read_bytes()
                 if not result.startswith(b'%PDF-'):
                     raise ValueError('not a PDF')
-            except FileNotFoundError:
-                raise OfficeError('OFFICE_UNAVAILABLE') from None
-            except (subprocess.SubprocessError, OSError, ValueError):
+            except (OSError, ValueError):
+                LOG.warning('LibreOffice conversion did not produce a PDF')
                 raise OfficeError('OFFICE_CONVERSION_FAILED') from None
             staged = work / 'cached.pdf'
             staged.write_bytes(result)

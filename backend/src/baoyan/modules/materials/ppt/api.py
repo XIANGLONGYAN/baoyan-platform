@@ -80,7 +80,9 @@ def add_routes(router, store, profiles, applications, owner_dependency):
     def render(payload: PptRender, owner: str = Depends(owner_dependency)):
         if not render_limiter.allow(owner):
             raise HTTPException(429, detail={'code': 'RENDER_RATE_LIMITED'}, headers={'Retry-After': '10'})
-        if not slots.acquire(timeout=15):
+        legacy = payload.template in TEMPLATES
+        acquired = slots.acquire(timeout=15) if legacy else False
+        if legacy and not acquired:
             raise HTTPException(503, detail={'code': 'RENDER_BUSY'})
         try:
             if payload.template in TEMPLATES:
@@ -95,7 +97,8 @@ def add_routes(router, store, profiles, applications, owner_dependency):
         except ValueError as error:
             raise api_error(error) from None
         finally:
-            slots.release()
+            if acquired:
+                slots.release()
 
     @router.post('/ppt', response_model=DocumentRead, status_code=201)
     def create(payload: PptCreate, owner: str = Depends(owner_dependency)):

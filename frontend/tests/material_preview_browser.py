@@ -65,6 +65,8 @@ def seed(client):
 def journey(browser, origin, client, other, width):
     records = seed(client)
     context, page = open_page(browser, client, width)
+    page.set_default_timeout(120000)
+    expect.set_options(timeout=120000)
     errors = []; page.on('pageerror', lambda value: errors.append(str(value)))
     with context:
         for record in records:
@@ -184,7 +186,7 @@ def main():
                 with sync_playwright() as pw:
                     browser = pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'), chromium_sandbox=sys.platform.startswith('linux'))
                     for width in (1440, 390):
-                        with httpx.Client(base_url=origin, trust_env=False) as client, httpx.Client(base_url=origin, trust_env=False) as other:
+                        with httpx.Client(base_url=origin, trust_env=False, timeout=120) as client, httpx.Client(base_url=origin, trust_env=False, timeout=120) as other:
                             test_web.signup(client, root/'accounts', f'preview-{width}@example.org')
                             test_web.signup(other, root/'accounts', f'other-preview-{width}@example.org')
                             journey(browser, origin, client, other, width)

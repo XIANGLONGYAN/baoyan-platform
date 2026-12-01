@@ -155,3 +155,89 @@ def test_office_timeout_reaps_process_group(monkeypatch):
         assert popen.call_args.kwargs['start_new_session'] is True
         assert process.communicate.call_count==2
         kill.assert_called_once_with(process.pid,office.signal.SIGKILL)
+
+
+def test_photo_is_selected_only_from_current_owner(library,tmp_path):
+    from baoyan.modules.materials.store import MaterialStore
+    from baoyan.modules.materials.templates.engine import owner_photo
+    store=MaterialStore(tmp_path/'photo-store');store.init()
+    image=BytesIO();Image.new('RGB',(50,70),'gray').save(image,format='PNG')
+    photo=store.add_file('alice','证件照片.png','image/png',image.getvalue(),'',None,category='other')
+    assert owner_photo(store,'alice')==image.getvalue()
+    assert owner_photo(store,'bob') is None
+    assert len(Document(BytesIO(word(sample(),get('resume-fixture-cn'),owner_photo(store,'alice')))).inline_shapes)==1
+    store.delete_file('alice',photo.id)
+    assert owner_photo(store,'alice') is None
+
+
+def test_legacy_templates_support_all_new_layouts():
+    from baoyan.modules.materials.ppt.render import render_pdf,render_pptx
+    content=PptContent(slides=[Slide(layout=layout,title='研究经历',bullets=['整理文献'],notes='讲稿') for layout in LAYOUTS])
+    for template in ('ppt-classic','ppt-modern'):
+        assert len(PdfReader(BytesIO(render_pdf(content,template)[0])).pages)==7
+        assert len(Presentation(BytesIO(render_pptx(content,template))).slides)==7
+
+
+def test_word_long_content_flows_to_more_pages(library,tmp_path):
+    from baoyan.modules.materials.templates.engine import render_pdf
+    content=sample()
+    content.sections[1].entries[0].bullets=['超长中文研究经历 '+('内容说明 '*75)]*10
+    pdf,count,_=render_pdf(content,'resume-fixture-cn',tmp_path)
+    assert count>1
+    assert '超长中文研究经历' in ''.join(p.extract_text() for p in PdfReader(BytesIO(pdf)).pages)
+
+
+def test_file_template_generation_with_stub_and_revision_conflicts(web,library,monkeypatch):
+    from test_ppt import profile,model_stub
+    from baoyan.modules.materials.resume import service as resume_service
+    client,*_=web
+    profile(client)
+    calls=model_stub(monkeypatch)
+    ppt_body=dict(request_id=str(uuid4()),template='ppt-fixture-blue',duration=3)
+    made=client.post(BASE+'/ppt/from-profile',headers=HEADERS,json=ppt_body)
+    assert made.status_code==201,made.text
+    record=made.json()
+    assert len(calls)==1 and record['template']=='ppt-fixture-blue'
+    assert client.post(BASE+'/ppt/from-profile',headers=HEADERS,json=ppt_body).json()==record
+    saved=dict(expected_revision=1,title=record['title'],template=record['template'],content=record['ppt_content'])
+    saved['content']['slides'][0]['title']='本人整理资料'
+    response=client.put(BASE+'/ppt/'+record['id'],headers=HEADERS,json=saved)
+    assert response.status_code==200,response.text
+    assert client.put(BASE+'/ppt/'+record['id'],headers=HEADERS,json=saved).status_code==409
+    async def from_profile(profile,template):
+        assert template=='resume-fixture-cn'
+        return sample(),[], 'fixture-model',{}
+    monkeypatch.setattr(resume_service,'from_profile',from_profile)
+    made=client.post(BASE+'/resume/from-profile',headers=HEADERS,json=dict(request_id=str(uuid4()),template='resume-fixture-cn'))
+    assert made.status_code==201,made.text
+    resume=made.json();saved=dict(expected_revision=1,title='手动修改',template=resume['template'],content=resume['content'])
+    assert client.put(BASE+'/resume/'+resume['id'],headers=HEADERS,json=saved).status_code==200
+    assert client.put(BASE+'/resume/'+resume['id'],headers=HEADERS,json=saved).status_code==409
+    # Archiving uses the owner-aware native engine as well.
+    archive=client.post(BASE+'/packages',headers=HEADERS,json=dict(request_id=str(uuid4()),title='文件模板包',confirmed=True,
+        items=[dict(source='document',id=resume['id'],revision=2,format='docx'),dict(source='document',id=record['id'],revision=2,format='pptx')]))
+    assert archive.status_code==201,archive.text
+    downloaded=client.get(BASE+'/packages/'+archive.json()['id']+'/download',headers=HEADERS)
+    with ZipFile(BytesIO(downloaded.content)) as zipped:
+        assert any(name.endswith('.docx') for name in zipped.namelist())
+        assert any(name.endswith('.pptx') for name in zipped.namelist())
+
+
+def test_file_render_uses_office_queue_instead_of_legacy_render_slots(library,tmp_path):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from unittest.mock import Mock
+    from baoyan.modules.materials.api import create_router
+    from baoyan.modules.materials.store import MaterialStore
+    from baoyan.modules.materials.resume import api as resume_api
+    from baoyan.modules.materials.ppt import api as ppt_api
+    store=MaterialStore(tmp_path/'queue-store');store.init()
+    full=Mock();full.acquire.return_value=False
+    with patch.object(resume_api,'BoundedSemaphore',return_value=full),patch.object(ppt_api,'BoundedSemaphore',return_value=full):
+        app=FastAPI();app.include_router(create_router(store,Mock(),lambda:'owner'))
+    with TestClient(app) as client,patch('baoyan.modules.materials.templates.engine.render_pdf',side_effect=office.OfficeError('OFFICE_BUSY')):
+        for path,template,content in [('resume','resume-fixture-cn',sample().model_dump(mode='json')),
+            ('ppt','ppt-fixture-blue',PptContent(slides=[Slide(title='研究')]).model_dump(mode='json'))]:
+            result=client.post(BASE+'/'+path+'/render',json=dict(template=template,content=content))
+            assert result.status_code==503 and result.json()['detail']['code']=='OFFICE_BUSY'
+    full.acquire.assert_not_called();full.release.assert_not_called()
