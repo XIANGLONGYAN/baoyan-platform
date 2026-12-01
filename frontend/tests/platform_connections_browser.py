@@ -15,6 +15,12 @@ PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZ
 def verify(browser, width):
     context = browser.new_context(viewport={'width': width, 'height': 920})
     page = context.new_page()
+    page.add_init_script("""window.readerReply = null;
+      window.addEventListener('message', event => {
+        if (event.data?.channel !== 'yanlu-local-reader-v2' || event.data.action !== 'ping') return;
+        if (window.readerReply || event.data.userId !== 'a') event.ports[0].postMessage({requestId:event.data.requestId,
+          status:event.data.userId === 'a' ? window.readerReply : 'unpaired'});
+      });""")
     owner = 'a'
     personal_session = False
     logged = False
@@ -96,6 +102,21 @@ def verify(browser, width):
         for name in ('小红书','微信','知乎'):
             expect(dialog.get_by_role('heading',name=name,exact=True)).to_be_visible()
         expect(dialog.get_by_text('工作台公开检索凭据已配置')).to_be_visible()
+        zhihu = dialog.locator('section').filter(has=page.get_by_role('heading',name='知乎',exact=True))
+        login = zhihu.get_by_role('link',name='前往知乎登录',exact=True)
+        expect(login).to_have_attribute('href','https://www.zhihu.com/signin')
+        expect(login).to_have_attribute('target','_blank')
+        expect(zhihu.get_by_role('link',name='打开收藏夹继续阅读')).to_have_attribute('href','/research/library')
+        zhihu.get_by_text('登录后如何回到工作台继续阅读？',exact=True).click()
+        expect(zhihu.get_by_role('link',name='下载本机阅读器')).to_have_attribute('href','/assets/local-article-reader.zip')
+        expect(zhihu.get_by_text('本人知乎登录由知乎页面确认',exact=False)).to_be_visible()
+        expect(zhihu.get_by_text('本人已登录',exact=True)).to_have_count(0)
+        expect(zhihu.get_by_text('未检测到可用的本机阅读器',exact=False)).to_be_visible(timeout=8000)
+        page.evaluate("window.readerReply = 'unpaired'")
+        zhihu.get_by_role('button',name='检查本机阅读器').click()
+        expect(zhihu.get_by_text('本机阅读器尚未绑定当前工作台账号',exact=False)).to_be_visible()
+        page.evaluate("window.readerReply = 'ready'; window.dispatchEvent(new Event('yanlu-reader-connected'))")
+        expect(zhihu.get_by_text('本机阅读器已连接当前工作台账号。',exact=True)).to_be_visible()
         expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(0)
         expect(dialog.locator('iframe')).to_have_count(0)
         expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
@@ -165,6 +186,8 @@ def verify(browser, width):
         expect(chooser).to_have_value('zhihu')  # Explicit URL filter survives sign-in changes.
         trigger.click()
         expect(dialog.get_by_text('本人未登录')).to_be_visible()
+        expect(dialog.get_by_text('本机阅读器尚未绑定当前工作台账号',exact=False)).to_be_visible()
+        expect(dialog.get_by_text('本机阅读器已连接当前工作台账号。',exact=True)).to_have_count(0)
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
         null_qr=True
         dialog.get_by_role('button',name='刷新登录状态').click()
