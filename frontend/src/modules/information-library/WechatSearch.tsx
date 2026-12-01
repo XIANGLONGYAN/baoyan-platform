@@ -7,6 +7,7 @@ import { ApiError, errorMessage, request } from '../../shared/http';
 
 import type { components } from '../information-search/api.generated';
 type Article = components['schemas']['Article'];
+type Suggestion = components['schemas']['Suggestion'];
 type ProviderDiscovery = components['schemas']['ProviderDiscovery'];
 type ProviderStatus = components['schemas']['ProviderStatus'];
 type FollowedAccount = components['schemas']['FollowedAccount'];
@@ -49,6 +50,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles'), refetchInterval: 15000});
   const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowedAccount[]>(base+'/wechat-accounts'), refetchInterval: 15000});
   const provider = useQuery({queryKey: [...key, 'provider'], queryFn: () => request<ProviderStatus>(base+'/wechat-provider/status'), enabled: managementOpen});
+  const suggested = useQuery({queryKey: [...key, 'suggestions'], queryFn: () => request<Suggestion[]>(base+'/wechat-suggestions'), enabled: managementOpen});
   const action = useMutation({
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
       request(base+url,{method,body:body && JSON.stringify(body)}),
@@ -102,6 +104,18 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
             <p>{a.excerpt}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</section>;
       })}
       {!managementOpen && !accounts.length && follows.isSuccess && <p className="digest-empty">暂无公众号动态，可在顶部「管理关注」添加公众号。</p>}
+      {managementOpen && suggested.data?.map(suggestion => <article className="digest-tools" key={suggestion.target}>
+        <h3>需要关注「{suggestion.label}」吗？</h3><p>{suggestion.reason}</p>
+        <a href={suggestion.url} target="_blank" rel="noreferrer">{suggestion.title}</a>
+        <div className="information-actions">
+          <button type="button" disabled={action.isPending} onClick={()=>action.mutate({
+            url:'/wechat-suggestions/confirm',method:'POST',body:{target:suggestion.target}
+          })}>关注公众号</button>
+          <button type="button" disabled={action.isPending} onClick={()=>action.mutate({
+            url:'/wechat-suggestions?target='+encodeURIComponent(suggestion.target),method:'DELETE'
+          })}>暂不关注</button>
+        </div>
+      </article>)}
       {managementOpen && provider.data?.configured === false && <FollowPanel discovery="" candidates={[]} initialOpen embedded wechatOnly />}
       {managementOpen && provider.data?.configured !== false && <div className="digest-tools"><h3>查找并关注公众号</h3>
       <form className="information-filters" onSubmit={e=>{e.preventDefault();if(name.trim()) lookup.mutate(name.trim());}}>
@@ -120,8 +134,8 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
           onClick={()=>confirm(m.id)}>{already(m.id)?'已关注':'关注并接收更新'}</button></div></article>)}
       {lookup.isSuccess && lookup.variables===name.trim() && !lookup.data.candidates.length && <p role="status">暂未找到匹配公众号，可换用名称或文章链接重试。</p>}
       </div>}
-      {(action.isError||lookup.isError||articles.isError||follows.isError) &&
-        <p role="alert">{searchError(action.error||lookup.error||articles.error||follows.error)}</p>}
+      {(action.isError||lookup.isError||articles.isError||follows.isError||(managementOpen&&suggested.isError)) &&
+        <p role="alert">{searchError(action.error||lookup.error||articles.error||follows.error||suggested.error)}</p>}
       {!managementOpen && otherArticles.length>0 && <details><summary>我读到的其他公众号文章</summary>
         {otherArticles.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
           <p>{a.label}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</details>}
