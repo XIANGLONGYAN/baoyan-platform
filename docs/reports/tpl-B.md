@@ -38,14 +38,16 @@ LibreOffice 与 Word 在替代字体的西文宽度、换行、分页、细线�
 
 ## 验证与提交
 
-- 提交：`9b127353cc`（六套生成器）、`f7de11e330`（照片零边距兼容）、`945d748169`（六套文件、预览及专项测试）、`69c9f46397`（阶段报告）、`1abe7b1fdc`（学术姓名行高）。最终产物同步和回归结果另行提交。
+- 提交：`9b127353cc`（六套生成器）、`f7de11e330`（照片零边距兼容）、`945d748169`（六套文件、预览及专项测试）、`69c9f46397`（阶段报告）、`1abe7b1fdc`（学术姓名行高）、`58ad9080f5`（最终产物同步和 56 项专项结果）、`3197f4a4fb`（部署自检环境限制）。最终回归结果随本报告收尾提交，见分支 HEAD。
 - 按最终脚本重新完整构建六套后，Word 专项整文件 **56 passed**（253.99 秒，`word-complete-final.log`）。涵盖元数据、必需文件、图片宽度/数量、A4/边距、中文/英文/空/稀疏/长/特殊字符、照片有无与零边距、双栏分流和全 XML 字体声明；六套示例姓名均可从 PDF 读回、实际页数与元数据一致，六套长内容均跨页且每节最后一个尾部标记均可读回。
 - 现有 `test_resume_engine.py`、`test_resume_assist.py`：**72 passed**（726.38 秒，`resume.log`）。
-- 完整后端回归：收尾时补齐实际结果，不将进行中的测试写成通过。
-- 本机 Chromium 验证：使用共同说明指定的 `no_sandbox.py` 本地包装器，`test_information_search_browser.py` **9 passed**（127.70 秒，`browser-local.log`）。不改业务代码或 CI 沙箱设置；完整回归中的浏览器失败仍须对照最终失败详情确认。
+- 完整后端回归已实际跑完：**1584 passed、8 failed、1 skipped、1 warning**，5627.07 秒（1:33:47，`backend-all.log`）。不报告全绿。7 个失败均在 `test_information_search_browser.py`：初次全量没有套用本机禁用沙箱包装器，出现浏览器不可用以及后续原用例回退失败；按共同说明用 `no_sandbox.py` 复验该文件，**9 passed**（127.70 秒，`browser-local.log`），没有修改业务代码或 CI 沙箱设置。
+- 另一失败是 `test_mentor_library.py::test_web_restart_during_model_response_preserves_result`，全量中状态为 `partial`、断言预期 `running`。原用例的模型桩只等待 15 秒；未改代码单独复验 **1 passed**（8.77 秒，`mentor-restart.log`）。高负载时序是可能原因，未据此宣称根因已修复。全量另有一条异步子进程事件循环已关闭的警告，原始日志保留。
 - 部署转换自检在完整回归中因系统 PATH 没有 `soffice` 跳过；将便携版加入 PATH 后补跑，确认本机缺少 `fc-list`，在字体检查阶段失败（`office-smoke.log`）。按任务约束没有安装新工具或修改部署测试。该限制不影响本任务六套模板已通过的实际 PDF 转换检查。
 
-日志均保存在挂载卷 `/volume/pt-dev/users/yxiang03/tmp/tpl-B/`，未调用模型、真实学生数据或 GPU。相对基线的完整变更审查与 `git diff --check` 未发现额外问题；生成文件全部受 Git 跟踪。
+日志均保存在挂载卷 `/volume/pt-dev/users/yxiang03/tmp/tpl-B/`，未使用真实学生资料或 GPU。模型生成相关测试使用桩；初次浏览器失败后的原用例回退使用 `fixture` 凭据，返回鉴权错误，没有真实模型推理。相对基线的完整变更审查与 `git diff --check` 未发现额外问题；生成文件全部受 Git 跟踪。
+
+未完成的验证：Microsoft Word 实机对照（本机无 Word）、部署转换自检（缺 `fc-list`），以及 A 分支集成后的网页/运行时验收（属于 A/负责人的合并验收范围）。未改 A/C 文件、未修分工外导师库时序用例、未安装依赖。结束时确认本任务的测试和转换进程均已退出。
 
 复现环境：先 source `/volume/pt-dev/users/yxiang03/.config/dev-persistent-env.sh`，将 `TMPDIR/TMP/TEMP` 指向上述任务目录，设置 `PYTHONPATH=<工作树>/backend/src:<工作树>/frontend/tests`、`BAOYAN_SOFFICE=/volume/pt-dev/users/yxiang03/tools/libreoffice/soffice`。使用现有 `/volume/pt-dev/users/yxiang03/code/baoyan-wt/r2-fix/backend/.venv/bin/python`；未安装依赖、未运行 uv、未使用或修改 `/opt/venv`。
 
