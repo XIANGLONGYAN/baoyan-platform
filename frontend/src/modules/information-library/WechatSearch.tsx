@@ -90,7 +90,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   return (
     <section className="wechat-search" aria-labelledby={heading}>
       <div className="digest-section-heading"><h2 id={heading}>{managementOpen ? '关注公众号' : '公众号动态'}</h2>{!managementOpen && <span>{articles.data?.length ?? 0} 篇文章</span>}</div>
-      {accounts.map(f=>{
+      {(!managementOpen || provider.data?.configured === true) && accounts.map(f=>{
         const rows=articles.data?.filter(a=>a.target===f.target) ?? [];
         const state=tracking.data?.follows.find(row=>row.id===f.id);
         return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>

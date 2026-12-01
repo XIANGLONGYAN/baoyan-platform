@@ -134,7 +134,15 @@ def check_legacy_recurring_consent(browser,origin,client,width,store):
         assert before['is_read']==1 and before['rating']=='helpful'
         page.get_by_role('button',name='＋ 管理关注',exact=True).click()
         dialog=page.get_by_role('dialog',name='选择你想关注的来源')
+        with patch.dict(os.environ, {'BAOYAN_WERSS_URL':''}):
+            page.reload()
+            page.get_by_role('button',name='＋ 管理关注',exact=True).click()
+            expect(dialog.get_by_label('公众号名称、文章标题或原文链接')).to_be_visible()
+            expect(dialog.get_by_role('button',name='启用持续更新',exact=True)).to_have_count(1)
+        page.reload()
+        page.get_by_role('button',name='＋ 管理关注',exact=True).click()
         expect(dialog.get_by_label('公众号名称、文章标题或文章链接')).to_be_visible()
+        dialog.get_by_role('button',name='启用持续更新',exact=True).scroll_into_view_if_needed()
         dialog.screenshot(path=PROOF/f'{width}-legacy-consent.png')
         with page.expect_response(lambda r:r.url.endswith('/follows/'+identifier) and r.request.method=='PATCH') as response:
             dialog.get_by_role('button',name='启用持续更新',exact=True).click()
