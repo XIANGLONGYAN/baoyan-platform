@@ -14,6 +14,7 @@ from baoyan.web_sources import WebError
 from .api import Mentor, compact, identity_excerpt, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
 from .wechat_invites import selected_publisher
+from .wechat_delivery import publisher_bucket
 from .xhs import XhsSearchUnavailable
 from .xhs_queue import BUSY_CODES, search_xhs_in_worker
 
@@ -33,6 +34,14 @@ def wechat_check_error(items):
     if 'unavailable' in statuses:
         return 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     return None
+
+
+def wechat_evidence(follow, hits):
+    follow['original_publishers'] = {hit.url: hit._publisher_id for hit in hits}
+    follow['verified_articles'] = {
+        (json.dumps(hit.source_key()), hit.url): hit for hit in hits if hit._article_key and hit.verified_publisher_id
+    }
+    return [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '') for hit in hits]
 
 
 async def collect_zhihu(query, searcher):
@@ -62,8 +71,23 @@ async def collect_zhihu(query, searcher):
 async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
     criteria = follow['criteria']
     if follow['platform'] == 'wechat':
+        if 'topic' in criteria:
+            topic = criteria['topic']
+            result = await search_wechat(f'{topic} 保研 推免 招生通知')
+            matching = []
+            for hit in result.items:
+                text = hit.title + ' ' + (hit.excerpt or '')
+                if (hit.read_status == 'readable' and hit.bucket in ('selected', 'university')
+                        and source_url('wechat', hit.url) and all(word in text for word in topic.split())
+                        and any(word in text for word in ('保研', '推免', '夏令营', '招生'))):
+                    matching.append(hit)
+            return wechat_evidence(follow, matching), wechat_check_error(result.items)
         if 'publisher_id' in criteria:
             publisher = criteria['publisher_id']
+            recurring = follow.get('recurring', False)
+            bucket = publisher_bucket(follow['target'], criteria) if recurring else None
+            if recurring and not bucket:
+                raise WebError('FOLLOW_TARGET_INVALID')
             selected_only = criteria.get('selected_only')
             if selected_only and not selected_publisher(publisher):
                 raise WebError('FOLLOW_TARGET_INVALID')
@@ -74,21 +98,23 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
                 for hit in result.items
             )):
                 raise WebError('FOLLOW_TARGET_INVALID')
-            evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
-                        for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
-                        and source_url('wechat', hit.url)]
-            return evidence, wechat_check_error(result.items)
+            if recurring and publisher_bucket(follow['target'], criteria) != bucket:
+                raise WebError('FOLLOW_TARGET_INVALID')
+            hits = [hit for hit in result.items if hit.read_status == 'readable' and hit.bucket != 'unverified'
+                    and source_url('wechat', hit.url) and (not recurring or
+                    (hit.verified_publisher_id == publisher and hit.bucket == bucket))]
+            error = wechat_check_error(result.items)
+            if recurring and not hits and not error:
+                error = 'FOLLOW_NO_VERIFIED_ARTICLES'
+            return wechat_evidence(follow, hits), error
         account = criteria.get('account')
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
         result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
-        follow['original_publishers'] = {hit.url: hit._publisher_id for hit in result.items}
-        evidence = [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '')
-                    for hit in result.items if hit.read_status == 'readable'
-                    and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
-        return evidence, ('VERIFICATION_REQUIRED' if any(
-            hit.read_status == 'verification_required' for hit in result.items) else None)
+        hits = [hit for hit in result.items if hit.read_status == 'readable'
+                and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
+        return wechat_evidence(follow, hits), wechat_check_error(result.items)
 
     if follow['platform'] == 'zhihu':
         return await collect_zhihu(criteria.get('query'), zhihu_searcher)

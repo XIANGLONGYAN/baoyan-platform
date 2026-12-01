@@ -42,6 +42,14 @@ async def test_selected_invitation_saved_without_scheduling(tmp_path, monkeypatc
     toggle_url = '/follows/' + target['id']
     assert client.patch(toggle_url, headers={'user': 'two'}, json={'enabled': True}).status_code == 404
     assert store.claim(now=2**32) is None
+    recurring = {'enabled': True, 'recurring': True}
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
+    assert client.patch(toggle_url, headers={'user': 'one'}, json=recurring).status_code == 409
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["fixture01"]')
+    assert client.patch(toggle_url, headers={'user': 'one'}, json=recurring).status_code == 204
+    assert store.claim(now=2**32)['id'] == target['id']
+    assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': False}).status_code == 204
+    assert store.claim(now=2**32) is None
     assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': True}).status_code == 204
     assert store.claim(now=2**32)['id'] == target['id']
     assert client.delete(toggle_url, headers={'user': 'one'}).status_code == 204
