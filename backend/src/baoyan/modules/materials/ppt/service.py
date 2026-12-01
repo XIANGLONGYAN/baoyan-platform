@@ -87,7 +87,7 @@ async def generate(payload, profile, target=None):
                         'profile_facts': [e.model_dump() for e in facts], 'application': target}, private_values(profile))
     context_limit(context)
     guide = ('你为保研学生制作简体中文16:9演示稿。每页给出layout、title、bullets、notes（自然口语讲稿）。'
-        '首页cover，正文bullets，章节页section。每页要点简洁，标题不超过30字，要点每条不超过70字。'
+        '第一页用cover封面；第二页可用agenda目录；section用于章节过渡；bullets用于普通要点；two_column用于两组对照内容；timeline用于经历时间线，每条以资料里已有的年月开头，没有日期不写；最后一页用closing结束页。每页要点简洁，标题不超过30字，要点每条不超过70字。'
         '仅以profile_facts为事实来源，不编造学校、经历、成果、成绩、数字、能力或论文。'
         '没有的事实直接省略；申请是写作场景，不是学生经历。讲稿也必须核对事实。'
         '不要页码或时长数字进入正文，不输出联系方式或内部证据编号，不在页面或讲稿里解释写作规则。' + SEMANTICS)
@@ -126,6 +126,7 @@ async def revise(payload, profile):
     result, _, _ = await json_completion(ModelConfig.from_env(),
         '只修改选中的这一页PPT，返回layout、title、bullets、notes。保留原意，语言简练。'
         '指令只控制表达，不授权补造事实；只能引用原页和profile_facts中的事实。'
+        '版式可用cover封面、agenda目录、section章节、bullets要点、two_column双栏、timeline时间线、closing结束页。时间线只使用资料已有年月。'
         '不添加联系方式；保留否定和计划时态。' + SEMANTICS,
         context, SlideText, max_tokens=4500)
     # The instruction is never a factual source. Only this page and confirmed profile facts are.

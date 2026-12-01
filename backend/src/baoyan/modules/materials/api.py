@@ -30,6 +30,9 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         return record
 
     def expansion_error(error):
+        from .office import OfficeError
+        if isinstance(error, OfficeError):
+            return HTTPException(error.status, detail={'code': error.code})
         if isinstance(error, service.MaterialError):
             return HTTPException(error.status, detail={'code': error.code})
         if isinstance(error, Conflict):
@@ -52,6 +55,9 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
             ready = False
         return Capabilities(generation_ready=ready, kinds=KINDS, upload_limit_bytes=MAX_UPLOAD,
                             file_formats=list(MIME) + ['heic', 'heif'], export_formats=['md', 'txt', 'docx', 'pdf', 'pptx'])
+
+    from .templates.api import add_routes as add_template_library_routes
+    add_template_library_routes(router, owner_dependency)
 
     from .folders import add_routes as add_folder_routes
     add_folder_routes(router, store, owner_dependency)
@@ -254,7 +260,7 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
                 from .forms.service import export as export_form
                 content, _ = export_form(store, owner, record, 'pdf')
             else:
-                content, _ = export_document(record, 'pdf')
+                content, _ = export_document(record, 'pdf', store=store, owner=owner)
             page_count = len(PdfReader(BytesIO(content)).pages)
             if page_count > 80:
                 raise HTTPException(422, detail={'code': 'PREVIEW_TOO_MANY_PAGES'})
@@ -268,6 +274,9 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         except service.MaterialError as error:
             raise HTTPException(error.status, detail={'code': error.code}) from None
         except ValueError as error:
+            from .office import OfficeError
+            if isinstance(error, OfficeError):
+                raise HTTPException(error.status, detail={'code': error.code}) from None
             if str(error) == 'PDF_GLYPH_UNSUPPORTED':
                 raise HTTPException(422, detail={'code': 'PDF_GLYPH_UNSUPPORTED'}) from None
             raise HTTPException(422, detail={'code': 'PREVIEW_UNAVAILABLE'}) from None
@@ -288,9 +297,12 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
                 'Content-Disposition': "attachment; filename*=UTF-8''" + quote(filename(record.title) + '.' + format, safe=''),
                 'Cache-Control': 'no-store'})
         try:
-            content, media_type = export_document(record, format)
+            content, media_type = export_document(record, format, store=store, owner=owner)
         except ValueError as error:
-            if str(error) == 'PDF_GLYPH_UNSUPPORTED' or str(error).startswith('RESUME_'):
+            from .office import OfficeError
+            if isinstance(error, OfficeError):
+                raise HTTPException(error.status, detail={'code': error.code}) from None
+            if str(error) == 'PDF_GLYPH_UNSUPPORTED' or str(error).startswith(('RESUME_', 'PPT_', 'TEMPLATE_')):
                 raise HTTPException(422, detail={'code': str(error)}) from None
             raise
         output_name = filename(record.title) + f'-v{record.revision}.' + format

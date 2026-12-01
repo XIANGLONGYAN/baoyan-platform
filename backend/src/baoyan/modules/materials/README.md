@@ -131,3 +131,17 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 启动时幂等创建 `file_folders`、`file_folder_owners`、`file_folder_requests`，为已有文件账号建立五个示例文件夹并补入 JSON 元数据 folder_id。初始化标记独立保存，已删除示例不会被重新创建。新账号首次列表读取（或首次上传）惰性初始化。没有为「做好的材料」建表行。
 
 文件上传与 PATCH 新增可选 folder_id，响应 FileRead 增加 folder_id；原 category 继续兼容。指定 folder_id 优先：系统文件夹沿用 system_key，自建文件夹使用 other；自动分类只找仍存在的示例，缺失时转入系统 other，重命名不会改变系统语义。申请表的 `category == 'other'` 证件照查找继续可用。所有列表和写入按 owner 校验，跨账号 folder_id 返回 `FOLDER_NOT_FOUND`。无新依赖；旧 packages 接口与数据不变。迁移与兼容测试见 `backend/tests/test_file_folders.py`，报告见 [D 交付报告](../../../../../docs/reports/r3c-D.md)。
+
+## 文件模板
+
+`templates/CONTRACT.md` 是文件模板唯一约定。应用组装时扫描包内 `templates/*/meta.json`；`BAOYAN_TEMPLATE_ROOT` 可指向测试 fixture 目录。不合法、缺文件、编号或标签错误的模板记录警告并跳过。Word、PPT 仅使用原创模板；LaTeX 提供带许可证的 zip 下载，不进入 AI 填充流程。
+
+登录后可读取 `GET /web-api/materials/template-library`，取得类型、名称、语言、标签、照片、排序、页数与许可证；`/{id}/images/{name}` 只提供 `thumbnail.png`、`preview-1.png` 至 `preview-7.png`，`/{id}/download` 提供原生示例文件，中文下载名使用 RFC 5987。所有接口沿用账号鉴权。
+
+`templates/engine.py` 提供 `word(content, entry, photo)`、`ppt(content, entry)` 和 `render_pdf(content, template, data_root, photo)`。Word 使用 `resume_context` 与 `autoescape=True`，照片沿用申请表的候选规则，在当前 owner 的文件库读取，宽 25mm。PPT 复制对应示例页及形状关系，以命名框填充七种版式，保留首段格式与讲稿；用已有测宽算法逐级缩字，正文至少 14pt、标题至少 20pt，超出则报 `PPT_LAYOUT_OVERFLOW`。
+
+文件模板沿用现有创建、生成、编辑、撤销与导出接口。预览先填原生文件，再用 LibreOffice 转 PDF，再用既有 PDF 图片渲染。旧代码模板继续走原路径。导出入口必须提供 `store` 和 `owner`，材料包和提交计划也沿用此入口。
+
+`office.py` 进程级同时转换 1 份，排队上限 90 秒（`OFFICE_BUSY`），转换上限 60 秒；`BAOYAN_SOFFICE` 默认 `soffice`，不可执行时报 `OFFICE_UNAVAILABLE`。每次独立 LibreOffice 用户配置及 fontconfig；`BAOYAN_FONT_DIRS` 用冒号分隔额外字体目录，微软雅黑等别名回退思源字体。缓存位于材料数据目录 `office-cache/`，SHA-256 覆盖模板编号、模板字节、内容与照片，超过 200 MiB 按最旧写入时间清理。缓存及转换临时文件不进入 Git。
+
+模板库 `/materials/templates` 仅展示文件模板；编辑器保留当前旧模板。文件模板预览防抖 1.2 秒，加载时保留上一张图，显示「近似效果，以下载的文件为准」。测试模板由 `backend/tests/template_fixtures.py` 临时生成，不作为正式模板发布。
