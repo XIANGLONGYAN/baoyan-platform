@@ -379,6 +379,13 @@ jobs:
           target.write_text(json.dumps({'current': 'ci', 'profiles': {'ci': profile}}))
           target.chmod(0o600)
           PY
+      - name: Free server disk space before uploading
+        # The upload itself needs ~150 MB. Old uploads and never-activated releases are re-creatable;
+        # data, backups and the active release are not touched.
+        run: |
+          test -n "$YANLUAI_INSTANCE_ID"
+          cleanup='df -h /; du -xsh /srv/yanluai/incoming /srv/yanluai/releases /srv/yanluai/tools /srv/yanluai/python /var/backups/yanluai /var/lib/yanluai /var/log /var/cache 2>/dev/null; find /srv/yanluai/incoming -maxdepth 1 -type f -regextype posix-extended -regex ".*/(yanluai-[0-9a-f]{40}[.]tar[.]gz|deploy-[0-9a-f]{40}[.]py)" -print -delete; current=$(readlink -f /srv/yanluai/current); for d in /srv/yanluai/releases/*; do if [ -d "$d" ] && [ ! -L "$d" ] && [ -n "$current" ] && [ "$d" != "$current" ] && [ "$d" -nt "$current" ]; then echo "remove never-activated $d"; rm -rf -- "${d:?}"; fi; done; apt-get clean; journalctl --vacuum-size=200M >/dev/null 2>&1; df -h /'
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c "$cleanup"
       - name: Upload and activate release
         env:
           YANLUAI_DEEPSEEK_API_KEY: ${{ secrets.YANLUAI_DEEPSEEK_API_KEY }}

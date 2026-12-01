@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+import pwd
 import shutil
 import sqlite3
 import stat
@@ -32,6 +33,7 @@ def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, mo
     monkeypatch.setattr(deploy, 'root_only', lambda: None)
     monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
     monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
+    monkeypatch.setattr(deploy, 'free_space', lambda revision: ([], {}))
     def extract(archive, target, revision):
         (target / 'backend').mkdir()
         return {'wheel': 'artifacts/synthetic.whl'}
@@ -413,6 +415,7 @@ def staged_install(tmp_path, monkeypatch):
     monkeypatch.setattr(deploy, 'ROOT', tmp_path)
     monkeypatch.setattr(deploy, 'root_only', lambda: None)
     monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    monkeypatch.setattr(deploy, 'free_space', lambda revision: ([], {}))
     def extract(archive, target, revision):
         (target / 'backend').mkdir()
         return {'wheel': 'artifacts/synthetic.whl'}
@@ -468,7 +471,7 @@ def test_office_install_failure_changes_nothing(staged_install, monkeypatch):
     assert not (root / 'releases' / REVISION).exists()
 
 
-def test_failed_office_conversion_leaves_the_current_release_untouched(staged_install, monkeypatch):
+def test_failed_office_conversion_leaves_the_current_release_untouched(staged_install, service_user, monkeypatch):
     root, previous = staged_install
     monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
     calls = []
@@ -495,3 +498,108 @@ def test_office_smoke_converts_chinese_word_and_ppt():
     result = subprocess.run([sys.executable, '-B', '-c', deploy.OFFICE_SMOKE], capture_output=True, text=True, timeout=300)
     assert result.returncode == 0, result.stderr
     assert 'office conversion passed' in result.stdout
+
+
+@pytest.fixture
+def service_user(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'STATE', tmp_path / 'state')
+    me = pwd.getpwuid(os.getuid())
+    monkeypatch.setattr(deploy.pwd, 'getpwnam', lambda name: me)
+    return tmp_path / 'state' / 'office-smoke'
+
+
+@pytest.mark.parametrize('fail', [False, True])
+def test_office_smoke_gets_its_own_writable_temp_and_cleans_up(service_user, monkeypatch, fail):
+    calls = []
+    def command(args, *, env=None):
+        assert service_user.is_dir() and stat.S_IMODE(service_user.stat().st_mode) == 0o700
+        calls.append(args)
+        if fail:
+            raise RuntimeError('synthetic conversion failure')
+    monkeypatch.setattr(deploy, 'run', command)
+    if fail:
+        with pytest.raises(RuntimeError, match='conversion failure'):
+            deploy.office_smoke(Path('/srv/python'))
+    else:
+        deploy.office_smoke(Path('/srv/python'))
+    args = calls[0]
+    assert args[:5] == ['runuser', '-u', 'yanluai', '--', 'env']
+    assert f'TMPDIR={service_user}' in args and f'HOME={service_user}' in args
+    assert f'XDG_CACHE_HOME={service_user / "cache"}' in args
+    assert args[-3:] == ['-B', '-c', deploy.OFFICE_SMOKE]
+    assert not service_user.exists()
+
+
+def test_office_smoke_refuses_a_symlinked_work_dir(service_user, tmp_path, monkeypatch):
+    service_user.parent.mkdir(parents=True)
+    (tmp_path / 'elsewhere').mkdir()
+    service_user.symlink_to(tmp_path / 'elsewhere')
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: pytest.fail('must not run'))
+    with pytest.raises(ValueError, match='symbolic link'):
+        deploy.office_smoke(Path('/srv/python'))
+    assert (tmp_path / 'elsewhere').is_dir()
+
+
+def test_prune_incoming_keeps_this_revision_and_the_newest_uploads(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    incoming = tmp_path / 'incoming'
+    incoming.mkdir()
+    shas = [f'{i:x}' * 40 for i in range(1, 7)]
+    for age, sha in enumerate(shas):
+        for name in (f'yanluai-{sha}.tar.gz', f'deploy-{sha}.py'):
+            (incoming / name).write_text('x')
+            os.utime(incoming / name, (1_000_000 + age, 1_000_000 + age))
+    current = 'f' * 40
+    (incoming / f'yanluai-{current}.tar.gz').write_text('x')
+    os.utime(incoming / f'yanluai-{current}.tar.gz', (1, 1))
+    (incoming / 'deepseek_smoke.py').write_text('ops tool')
+    (incoming / f'deploy-{"e" * 40}.py').symlink_to(incoming / 'deepseek_smoke.py')
+    removed = deploy.prune_incoming(current)
+    assert sorted(removed) == sorted(f'{p}-{sha}.{ext}' for sha in shas[:3] for p, ext in (('yanluai', 'tar.gz'), ('deploy', 'py')))
+    left = {path.name for path in incoming.iterdir()}
+    assert f'yanluai-{current}.tar.gz' in left and 'deepseek_smoke.py' in left and f'deploy-{"e" * 40}.py' in left
+    assert all(f'yanluai-{sha}.tar.gz' in left for sha in shas[3:])
+
+
+def test_prune_incoming_ignores_a_missing_or_linked_directory(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    assert deploy.prune_incoming('a' * 40) == []
+    (tmp_path / 'elsewhere').mkdir()
+    (tmp_path / 'incoming').symlink_to(tmp_path / 'elsewhere')
+    assert deploy.prune_incoming('a' * 40) == []
+
+
+@pytest.mark.parametrize('free, ok', [(5_000_000_000, True), (900_000_000, False)])
+def test_free_space_cleans_apt_and_refuses_a_disk_the_service_cannot_write(monkeypatch, free, ok):
+    calls = []
+    monkeypatch.setattr(deploy, 'prune_incoming', lambda revision: ['old.tar.gz'])
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: calls.append(args))
+    monkeypatch.setattr(deploy, 'disk_free', lambda: {'service_user_free_bytes': free, 'root_free_bytes': free + 2_000_000_000,
+                                                      'total_bytes': 40_000_000_000})
+    if ok:
+        assert deploy.free_space(REVISION)[0] == ['old.tar.gz']
+    else:
+        with pytest.raises(RuntimeError, match='0.90 GB is free for the service user'):
+            deploy.free_space(REVISION)
+    assert calls == [['apt-get', 'clean']]
+
+
+def test_low_disk_stops_before_anything_changes(staged_install, monkeypatch):
+    root, previous = staged_install
+    def full(revision):
+        raise RuntimeError('synthetic full disk')
+    monkeypatch.setattr(deploy, 'free_space', full)
+    monkeypatch.setattr(deploy, 'ensure_office', lambda: pytest.fail('nothing may run on a full disk'))
+    with pytest.raises(RuntimeError, match='full disk'):
+        deploy.install(root / 'release.tar.gz', REVISION)
+    assert (root / 'current').resolve() == previous
+    assert not (root / 'releases' / REVISION).exists()
+
+
+def test_office_smoke_failure_reports_disk_space(service_user, monkeypatch):
+    def fail(args, *, env=None):
+        raise RuntimeError('No usable temporary directory found')
+    monkeypatch.setattr(deploy, 'run', fail)
+    monkeypatch.setattr(deploy, 'disk_free', lambda: {'service_user_free_bytes': 0, 'root_free_bytes': 1, 'total_bytes': 2})
+    with pytest.raises(RuntimeError, match='service_user_free_bytes'):
+        deploy.office_smoke(Path('/srv/python'))
