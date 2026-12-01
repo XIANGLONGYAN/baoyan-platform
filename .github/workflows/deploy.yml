@@ -318,7 +318,7 @@ jobs:
     needs: verify
     if: github.repository == 'XIANGLONGYAN/baoyan-platform' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -389,7 +389,7 @@ jobs:
             workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py configure-profile-ai --file /etc/yanluai/profile-input/${GITHUB_SHA}.json"
             rm "$RUNNER_TEMP/profile-ai.json"
           fi
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py install --archive /srv/yanluai/incoming/yanluai-${GITHUB_SHA}.tar.gz --revision ${GITHUB_SHA}"
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 1500 -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py install --archive /srv/yanluai/incoming/yanluai-${GITHUB_SHA}.tar.gz --revision ${GITHUB_SHA}"
       - name: Verify public release
         run: |
           curl --fail --silent --show-error --retry 6 --retry-delay 3 https://yanluai.cn/health -o "$RUNNER_TEMP/yanluai-health.json"

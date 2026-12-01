@@ -574,6 +574,67 @@ def prepare_codex():
                       'login': 'not_checked', 'public_model_configuration_changed': False}))
 
 
+# Headless LibreOffice turns filled Word/PPT templates into PDF and preview images. The -nogui
+# packages leave out the desktop UI; fonts-noto-cjk gives it Chinese glyphs and fontconfig indexes them. No office process
+# runs as a service: the application starts one per conversion.
+OFFICE_PACKAGES = ('libreoffice-writer-nogui', 'libreoffice-impress-nogui', 'fonts-noto-cjk', 'fontconfig')
+OFFICE_SMOKE = r'''
+import subprocess, tempfile
+from pathlib import Path
+from docx import Document
+from pptx import Presentation
+import pypdfium2
+
+SAMPLE = '研路模板转换自检'
+fonts = subprocess.run(['fc-list', ':lang=zh', 'family'], check=True, capture_output=True, text=True).stdout
+assert fonts.strip(), 'No Chinese font is visible to the service account'
+with tempfile.TemporaryDirectory() as work:
+    work = Path(work)
+    document = Document()
+    document.add_paragraph(SAMPLE)
+    document.save(work / 'writer.docx')
+    deck = Presentation()
+    deck.slides.add_slide(deck.slide_layouts[0]).shapes.title.text = SAMPLE
+    deck.save(work / 'impress.pptx')
+    subprocess.run(['soffice', '--headless', '--norestore', '--nolockcheck',
+                    '-env:UserInstallation=' + (work / 'profile').as_uri(), '--convert-to', 'pdf',
+                    '--outdir', str(work), str(work / 'writer.docx'), str(work / 'impress.pptx')],
+                   check=True, capture_output=True, timeout=180, cwd=work)
+    for name in ('writer.pdf', 'impress.pdf'):
+        pdf = pypdfium2.PdfDocument(work / name)
+        try:
+            text = pdf[0].get_textpage().get_text_range()
+        finally:
+            pdf.close()
+        assert SAMPLE in text.replace(' ', ''), name + ' lost the Chinese sample text'
+print('office conversion passed')
+'''
+
+
+def missing_packages(packages):
+    missing = []
+    for name in packages:
+        result = subprocess.run(['dpkg-query', '-W', '-f=${Status}', name], capture_output=True, text=True)
+        if result.returncode or result.stdout.strip() != 'install ok installed':
+            missing.append(name)
+    return missing
+
+
+def ensure_office():
+    """Install headless LibreOffice once. Runs before the release changes, so a failure keeps the live site."""
+    missing = missing_packages(OFFICE_PACKAGES)
+    if missing:
+        apt_env = {**os.environ, 'DEBIAN_FRONTEND': 'noninteractive', 'NEEDRESTART_MODE': 'l'}
+        wait = ['-o', 'DPkg::Lock::Timeout=300']
+        run(['apt-get', *wait, 'update', '-qq'], env=apt_env)
+        run(['apt-get', *wait, 'install', '-y', '-qq', '--no-install-recommends', *missing], env=apt_env)
+        if still := missing_packages(OFFICE_PACKAGES):
+            raise RuntimeError('Office packages are still missing: ' + ', '.join(still))
+    if not shutil.which('soffice'):
+        raise RuntimeError('LibreOffice is installed but soffice is not on PATH')
+    return missing
+
+
 def check_health(revision):
     for _ in range(40):
         try:
@@ -593,6 +654,7 @@ def install(archive, revision):
     root_only()
     revision_value(revision)
     with lock('yanluai-deploy.lock'):
+        installed_office = ensure_office()
         releases = ROOT / 'releases'
         releases.mkdir(parents=True, exist_ok=True)
         release = releases / revision
@@ -628,6 +690,8 @@ def install(archive, revision):
         run(['chmod', '-R', 'u=rwX,go=rX', venv])
         run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
              'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
+        # Convert real Chinese Word and PPT files as the service user before this release goes live.
+        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c', OFFICE_SMOKE])
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
@@ -685,7 +749,8 @@ def install(archive, revision):
         for path in old:
             if path not in keep:
                 shutil.rmtree(path)
-        print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot)}))
+        print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot),
+                          'office_packages_installed': installed_office}))
 
 
 def main():
