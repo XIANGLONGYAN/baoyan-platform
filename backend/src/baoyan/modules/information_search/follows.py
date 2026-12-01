@@ -143,11 +143,14 @@ class Store:
             wechat_delivery.init(db)
             db.execute('CREATE TABLE IF NOT EXISTS follow_schema_migrations(name TEXT PRIMARY KEY)')
             if not db.execute("SELECT 1 FROM follow_schema_migrations WHERE name='werss-permissions-v1'").fetchone():
-                # Legacy provider confirms explicitly opted into updates. Main's one-check sources did not.
-                for row in db.execute("SELECT * FROM follows WHERE enabled=1 AND json_type(criteria,'$.werss_biz')='text'"):
-                    if 'publisher_id' not in json.loads(row['criteria']) and wechat_delivery.can_enable(row):
-                        db.execute('INSERT OR IGNORE INTO wechat_delivery_permissions VALUES(?,?)', (row['id'], row['owner']))
-                db.execute("INSERT INTO follow_schema_migrations VALUES('werss-permissions-v1')")
+                db.execute('BEGIN IMMEDIATE')
+                # Recheck after acquiring the writer lock: another connection may have migrated.
+                if not db.execute("SELECT 1 FROM follow_schema_migrations WHERE name='werss-permissions-v1'").fetchone():
+                    # Legacy provider confirms opted into updates. Main's one-check sources did not.
+                    for row in db.execute("SELECT * FROM follows WHERE enabled=1 AND json_type(criteria,'$.werss_biz')='text'"):
+                        if 'publisher_id' not in json.loads(row['criteria']) and wechat_delivery.can_enable(row):
+                            db.execute('INSERT OR IGNORE INTO wechat_delivery_permissions VALUES(?,?)', (row['id'], row['owner']))
+                    db.execute("INSERT INTO follow_schema_migrations VALUES('werss-permissions-v1')")
                 db.commit()
             yield db
 
