@@ -6,6 +6,7 @@ Optional --xhs-source contains a public SourceRecord (not a cookie or account).
 import argparse
 import asyncio
 from io import BytesIO
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,7 @@ from uuid import uuid4
 
 import httpx2 as httpx
 from fastapi_users.password import PasswordHelper
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.utils import ImageReader
 from sqlalchemy import delete
@@ -119,7 +120,20 @@ async def run(with_model,xhs_source=None):
                     r=await client.post(BASE+f"/jobs/{job['id']}/text-file",json=body_export);assert r.status_code==201,r.text
                     exported=r.json();all_files.append(exported['id']);assert correction in exported['text'] and '本人已核对' in exported['text']
                     assert (await client.post(BASE+f"/jobs/{job['id']}/text-file",json=body_export)).json()['id']==exported['id']
-                    assert (await client.get(f"/web-api/materials/files/{file['id']}/download")).content==raw
+                    downloaded=await client.get(f"/web-api/materials/files/{file['id']}/download")
+                    assert downloaded.status_code==200,'Source download failed'
+                    assert len(downloaded.content)==file['bytes'],'Stored download size changed'
+                    assert hashlib.sha256(downloaded.content).hexdigest()==file['sha256'],'Stored download hash changed'
+                    if media.startswith('image/'):
+                        # Uploads intentionally become metadata-free JPEGs; verify the
+                        # stored file and visible fixture instead of original PNG bytes.
+                        with Image.open(BytesIO(downloaded.content)) as actual, Image.open(BytesIO(raw)) as original:
+                            assert actual.format=='JPEG' and not actual.getexif(),'Image normalization was not applied'
+                            assert actual.size==original.size==(file['width'],file['height']),'Image dimensions changed'
+                            difference=ImageChops.difference(actual.convert('RGB'),original.convert('RGB'))
+                            assert max(ImageStat.Stat(difference).mean)<5,'Synthetic image content changed'
+                    else:
+                        assert downloaded.content==raw,'Original PDF bytes changed'
                 if public_source:
                     source_task,_=tasks.create(ResearchRequest(mode='collect',keywords=['公开竞品图文验收']),owners[0]);tasks.finish(source_task.id,'succeeded',ResearchResult(sources=[public_source]))
                     r=await client.post(BASE+'/jobs',json={'request_id':str(uuid4()),'source_kind':'xhs','task_id':source_task.id,'note_id':public_source.note_id,'indices':[1]});assert r.status_code==202,r.text

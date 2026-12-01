@@ -100,6 +100,9 @@ def verify(browser, width):
         expect(dialog.locator('iframe')).to_have_count(0)
         expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
         expect(dialog.get_by_role('button',name='连接微信',exact=True)).to_have_count(0)
+        expect(dialog.get_by_text('个人小红书连接尚未启用，当前无法扫码。',exact=True)).to_be_visible()
+        expect(dialog.get_by_text('需要授权时，请查看原采集任务的提示。',exact=False)).to_have_count(0)
+        assert not issued
         expect(dialog.get_by_role('button',name='获取小红书二维码')).to_have_count(0)
         dialog.screenshot(path=PROOF/f'platform-{width}.png')
         expect(dialog.get_by_role('heading',name='QQ',exact=True)).to_have_count(0)

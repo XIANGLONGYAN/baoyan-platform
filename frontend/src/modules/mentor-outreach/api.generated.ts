@@ -105,6 +105,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/mentor-outreach/jobs/{identifier}/paper-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Paper Search */
+        post: operations["paper_search_web_api_mentor_outreach_jobs__identifier__paper_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/papers/{paper_id}/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reading */
+        get: operations["reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_get"];
+        /** Save Reading */
+        put: operations["save_reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-outreach/jobs/{identifier}/papers/{paper_id}/reading/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reading Summary */
+        post: operations["reading_summary_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_summary_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/mentor-outreach/jobs/{identifier}/resume": {
         parameters: {
             query?: never;
@@ -312,6 +364,8 @@ export interface components {
         };
         /** DocumentRead */
         DocumentRead: {
+            /** Application Id */
+            application_id?: string | null;
             /** Body */
             body: string;
             content?: components["schemas"]["ResumeContent"] | null;
@@ -323,6 +377,7 @@ export interface components {
             /** Evidence Ids */
             evidence_ids?: string[];
             file_origin?: components["schemas"]["FileOrigin"] | null;
+            form?: components["schemas"]["FormContent"] | null;
             /**
              * Generation Version
              * @default materials.v1
@@ -337,7 +392,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /**
              * Language
              * @default zh
@@ -348,6 +403,7 @@ export interface components {
             missing_information?: string[];
             /** Model */
             model?: string | null;
+            ppt_content?: components["schemas"]["PptContent"] | null;
             /** Profile Hash */
             profile_hash?: string | null;
             /** Profile Revision */
@@ -362,8 +418,10 @@ export interface components {
             /** Revision */
             revision: number;
             revision_context?: components["schemas"]["RevisionContext"] | null;
+            /** Submission Plan Id */
+            submission_plan_id?: string | null;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -375,6 +433,8 @@ export interface components {
         };
         /** DocumentSummary */
         DocumentSummary: {
+            /** Application Id */
+            application_id?: string | null;
             /**
              * Id
              * Format: uuid
@@ -384,7 +444,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation";
+            kind: "resume" | "statement" | "introduction" | "research_plan" | "outreach" | "recommender_brief" | "presentation" | "custom" | "application_form" | "submission_package";
             /** Profile Revision */
             profile_revision?: number | null;
             /** Reviewed */
@@ -392,7 +452,7 @@ export interface components {
             /** Revision */
             revision: number;
             /** Template */
-            template?: ("classic" | "modern") | null;
+            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -465,6 +525,87 @@ export interface components {
             /** Warning */
             warning?: string | null;
         };
+        /** FormContent */
+        FormContent: {
+            /** Application Id */
+            application_id?: string | null;
+            /** Fields */
+            fields: components["schemas"]["FormField"][];
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "docx" | "pdf";
+            /** Item Id */
+            item_id?: string | null;
+            /** Output File Id */
+            output_file_id?: string | null;
+            /** Photo File Id */
+            photo_file_id?: string | null;
+            /** Tables */
+            tables?: components["schemas"]["PreviewTable"][];
+            /**
+             * Template File Id
+             * Format: uuid
+             */
+            template_file_id: string;
+        };
+        /** FormField */
+        FormField: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default short
+             * @enum {string}
+             */
+            kind: "short" | "long" | "photo";
+            /** Label */
+            label: string;
+            /**
+             * Limit Unit
+             * @default characters
+             * @enum {string}
+             */
+            limit_unit: "characters" | "words";
+            /**
+             * Manual
+             * @default false
+             */
+            manual: boolean;
+            /**
+             * Max Length
+             * @default 6000
+             */
+            max_length: number;
+            /**
+             * Min Length
+             * @default 0
+             */
+            min_length: number;
+            /** Options */
+            options?: string[];
+            /** Pdf States */
+            pdf_states?: {
+                [key: string]: string;
+            };
+            /** Placeholder */
+            placeholder?: string | null;
+            position: components["schemas"]["Position"];
+            /** Profile Field */
+            profile_field?: string | null;
+            /**
+             * Source
+             * @default missing
+             * @enum {string}
+             */
+            source: "profile" | "ai" | "missing";
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
         /** Generate */
         Generate: {
             /** Attachment Ids */
@@ -477,13 +618,15 @@ export interface components {
             language: "zh" | "en";
             /**
              * Paper Author Confirmed
-             * @constant
+             * @default false
              */
-            paper_author_confirmed: true;
+            paper_author_confirmed: boolean;
             /** Paper Ids */
-            paper_ids: string[];
+            paper_ids?: string[];
             /** Profile Revision */
             profile_revision?: number | null;
+            /** Reading Paper Ids */
+            reading_paper_ids?: string[];
             /**
              * Request Id
              * Format: uuid
@@ -674,6 +817,11 @@ export interface components {
         };
         /** Paper */
         Paper: {
+            /**
+             * Article Url
+             * @default
+             */
+            article_url: string;
             author_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
             /** Content Evidence */
             content_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"][];
@@ -683,6 +831,11 @@ export interface components {
              */
             content_level: "metadata" | "abstract" | "excerpt";
             date_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"] | null;
+            /**
+             * Download Url
+             * @default
+             */
+            download_url: string;
             /** Fit Note */
             fit_note: string;
             /** Id */
@@ -696,6 +849,56 @@ export interface components {
             title_evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"];
             /** Unknowns */
             unknowns: string[];
+        };
+        /** Position */
+        Position: {
+            /** Column */
+            column?: number | null;
+            /** Page */
+            page?: number | null;
+            /** Paragraph */
+            paragraph?: number | null;
+            /** Pdf Field */
+            pdf_field?: string | null;
+            /** Row */
+            row?: number | null;
+            /** Table */
+            table?: number | null;
+        };
+        /** PptContent */
+        PptContent: {
+            /** Slides */
+            slides: components["schemas"]["Slide"][];
+        };
+        /** PreviewCell */
+        PreviewCell: {
+            /**
+             * Colspan
+             * @default 1
+             */
+            colspan: number;
+            /** Column */
+            column: number;
+            /** Field Id */
+            field_id?: string | null;
+            /** Row */
+            row: number;
+            /**
+             * Rowspan
+             * @default 1
+             */
+            rowspan: number;
+            /** Text */
+            text: string;
+        };
+        /** PreviewTable */
+        PreviewTable: {
+            /** Cells */
+            cells: components["schemas"]["PreviewCell"][];
+            /** Columns */
+            columns: number;
+            /** Rows */
+            rows: number;
         };
         /** ProjectData */
         ProjectData: {
@@ -724,6 +927,11 @@ export interface components {
             follow_up_at?: string | null;
             /** Interview At */
             interview_at?: string | null;
+            /**
+             * Material Requirements
+             * @default
+             */
+            material_requirements: string;
             /**
              * Notes
              * @default
@@ -769,6 +977,60 @@ export interface components {
             /** Updated At */
             updated_at: string;
         };
+        /** ReadingNote */
+        ReadingNote: {
+            /** File Id */
+            file_id?: string | null;
+            /**
+             * Model Summary
+             * @default
+             */
+            model_summary: string;
+            /** Paper Id */
+            paper_id: string;
+            /**
+             * Reflection
+             * @default
+             */
+            reflection: string;
+            /**
+             * Revision
+             * @default 0
+             */
+            revision: number;
+            /**
+             * Text Truncated
+             * @default false
+             */
+            text_truncated: boolean;
+        };
+        /** ReadingSummary */
+        ReadingSummary: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+            /**
+             * Paper Confirmed
+             * @constant
+             */
+            paper_confirmed: true;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
+        /** ReadingWrite */
+        ReadingWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** Reflection */
+            reflection: string;
+        };
         /** ResumeContent */
         ResumeContent: {
             basics?: components["schemas"]["Basics"];
@@ -812,6 +1074,29 @@ export interface components {
              * @enum {string}
              */
             kind: "education" | "research" | "projects" | "publications" | "awards" | "skills" | "custom";
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
+        /** Slide */
+        Slide: {
+            /** Bullets */
+            bullets?: string[];
+            /** Id */
+            id?: string;
+            /**
+             * Layout
+             * @default bullets
+             * @enum {string}
+             */
+            layout: "cover" | "bullets" | "section";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
             /**
              * Title
              * @default
@@ -1158,6 +1443,141 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    paper_search_web_api_mentor_outreach_jobs__identifier__paper_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingNote"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_reading_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadingWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingNote"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reading_summary_web_api_mentor_outreach_jobs__identifier__papers__paper_id__reading_summary_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadingSummary"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingNote"];
                 };
             };
             /** @description Validation Error */

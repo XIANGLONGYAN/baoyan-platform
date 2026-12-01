@@ -28,6 +28,7 @@ def test_choice_pins_snapshots_preserves_original_and_survives_reopen(prepared):
     original = copy.deepcopy(client.app.state.discoveries.get(discovery['id'], user['id']))
     item, body = add(client, discovery)
     assert item['profile_revision'] == 1 and item['profile_hash'] == original['_profile']['profile_hash']
+    assert item['preferences']['personal_info']['match_explanation'] == original['result']['candidates'][0]['fit_reason']
     assert '_profile' not in item and 'text' not in item['sources'][0]
     assert client.app.state.discoveries.get(discovery['id'], user['id']) == original
     source = client.get(BASE+'/'+item['id']+'/sources/S1', headers=HEADERS).json()
@@ -41,6 +42,23 @@ def test_choice_pins_snapshots_preserves_original_and_survives_reopen(prepared):
     reloaded.init()
     assert reloaded.public(reloaded.get(user['id'], item['id'])).model_dump(mode='json') == item
     assert client.get('/mentor-intents').status_code == 200
+
+
+def test_free_text_favorite_copies_explanation_and_allows_homepage_maintenance(prepared):
+    client, user, discovery, *_ = prepared
+    job = client.app.state.discoveries.get(discovery['id'], user['id'])
+    job['_profile'] = None
+    job['request']['profile_revision'] = None
+    client.app.state.discoveries.save(job)
+    item, _ = add(client, discovery)
+    assert item['profile_hash'] is None and item['profile_revision'] is None
+    assert item['preferences']['personal_info']['match_explanation'] == job['result']['candidates'][0]['fit_reason']
+    info = {**item['preferences']['personal_info'], 'match_explanation': '我的新判断', 'homepage': 'https://example.edu.cn/teacher'}
+    saved, _ = edit(client, item, personal_info=info)
+    assert saved.status_code == 200
+    assert client.get(BASE+'/'+item['id'], headers=HEADERS).json()['preferences']['personal_info'] == info
+    bad, _ = edit(client, saved.json(), personal_info={**info, 'homepage': 'javascript:alert(1)'})
+    assert bad.status_code == 422
 
 
 def test_versions_conflicts_idempotency_and_archive_do_not_reset_choices(prepared):

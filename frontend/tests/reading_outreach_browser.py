@@ -53,7 +53,7 @@ def fixture(page, routes):
             return route.fulfill(json={'id': 'fixture', 'email': 'user@example.org', 'display_name': '林同学', 'is_verified': True, 'is_active': True})
         if path in SHELL:  # requests from the app shell (header, assistant), not from the pages under test
             return route.fulfill(json=SHELL[path])
-        body = request.post_data_json if request.method in ('POST', 'PATCH') and request.post_data else None
+        body = request.post_data_json if request.method in ('POST', 'PATCH', 'PUT') and request.post_data else None
         answer = routes(request.method, path, parse_qs(url.query), body)
         if answer is None:
             seen['unexpected'].append(f'{request.method} {path}')
@@ -69,7 +69,7 @@ def fixture(page, routes):
 def verify_reading_redirect(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
     original = '【示例】个人扫描件.pdf'
-    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf',
+    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf', 'category': 'other', 'current_resume': False,
               'bytes': 2048, 'sha256': '0' * 64, 'text': '保留的附件文字', 'created_at': EARLIER}]
 
     def routes(method, path, query, body):
@@ -90,17 +90,19 @@ def verify_reading_redirect(browser, width):
         expect(page.get_by_role('link', name='图文读取')).to_have_count(0)
     assert not any('/reading/' in path for path in seen['gets'])
     shot(page, width, 'retired-reading-redirect')
-    page.goto(SITE + '/materials')
-    originals = page.get_by_role('region', name='原文件')
-    originals.get_by_role('button', name=original).click()
-    expect(originals.get_by_text('保留的附件文字')).to_be_visible()
-    expect(originals.get_by_role('button', name='下载')).to_be_enabled()
-    expect(originals.get_by_role('link', name='按页图读取')).to_have_count(0)
+    # Uploaded originals now live in 文件夹; they stay downloadable and deletable with no page-image reading entry.
+    page.goto(SITE + '/files?folder=other')
+    originals = page.get_by_role('region', name='其他', exact=True)
+    card = originals.get_by_role('article', name=original, exact=True)
+    expect(card).to_be_visible()
+    expect(card.get_by_role('button', name='下载' + original)).to_be_enabled()
+    expect(page.get_by_role('link', name='按页图读取')).to_have_count(0)
+    page.once('dialog', lambda dialog: dialog.accept())
     with page.expect_response(lambda r: r.url.endswith(f'/materials/files/{FILE}')
                               and r.request.method == 'DELETE') as removed:
-        originals.get_by_role('button', name='删除').click()
+        card.get_by_role('button', name='删除', exact=True).click()
     assert removed.value.ok
-    expect(originals.get_by_text('还没有原文件。')).to_be_visible()
+    expect(originals.get_by_role('article', name=original, exact=True)).to_have_count(0)
     page.context.close()
     print(f'{width}px retired reading redirects: PASS', flush=True)
 
@@ -140,6 +142,7 @@ def verify_outreach(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
     jobs = {OUT_OLD: outreach_job(OUT_OLD, 0, EARLIER, status='succeeded', stage='complete', papers=copy.deepcopy(PAPERS[1:2]), sources=[SOURCE])}
     drafts, posts = [], []
+    notes = {}
     document = {'id': DRAFT, 'kind': 'outreach', 'title': '【示例】致李老师的联系邮件', 'revision': 1, 'reviewed': False,
                 'body': '李老师您好：\n\n【示例】我在阅读您的《社交媒体中的健康谣言传播》时留意到……', 'missing_information': ['请补充本人联系方式。'],
                 'requirements': '', 'language': 'zh', 'generation_version': 'fixture', 'created_at': NOW, 'updated_at': NOW}
@@ -180,11 +183,23 @@ def verify_outreach(browser, width):
                 posts.append(('cancel', None)); job['cancel_requested'] = True; return job
             if path == f'/mentor-outreach/jobs/{jid}/resume':
                 posts.append(('resume', None)); job.update(status='queued', stage='queued', can_resume=False, cancel_requested=False); return job
+            for paper in job['papers']:
+                paper_id = paper['id']
+                if path != f'/mentor-outreach/jobs/{jid}/papers/{paper_id}/reading':
+                    continue
+                note = notes.setdefault((jid, paper_id), {
+                    'paper_id': paper_id, 'revision': 0, 'reflection': '', 'model_summary': '',
+                    'file_id': None, 'text_truncated': False})
+                if method == 'PUT':
+                    assert body['expected_revision'] == note['revision']
+                    note.update(reflection=body['reflection'], revision=note['revision'] + 1)
+                if method in ('GET', 'PUT'):
+                    return note
             if path == f'/mentor-outreach/jobs/{jid}/drafts' and method == 'GET':
                 return drafts if jid == OUT_JOB else []
             if path == f'/mentor-outreach/jobs/{jid}/drafts':
                 posts.append(('draft', body))
-                drafts.append({k: document[k] for k in ('id', 'kind', 'title', 'revision', 'reviewed')} | {'updated_at': NOW})
+                drafts[:] = [{k: document[k] for k in ('id', 'kind', 'title', 'revision', 'reviewed')} | {'updated_at': NOW}]
                 return document
             if path == f'/mentor-outreach/jobs/{jid}/application':
                 posts.append(('adopt', body))
@@ -236,42 +251,74 @@ def verify_outreach(browser, width):
     assert [k for k, _ in posts] == ['create', 'cancel', 'resume'], posts
 
     # The content level is the model's own label: show it as model-marked and pending review.
-    papers = page.locator('.outreach-paper')
-    expect(papers).to_have_count(3)
-    expect(papers.nth(0).locator('.outreach-meta')).to_have_text('2025年 · 模型标为正文节选，待核对')
-    expect(papers.nth(0).locator('blockquote').nth(1)).to_have_text('收录于：【示例】新闻与传播研究，2025年第3期，第45-60页')
-    expect(papers.nth(1).locator('.outreach-meta')).to_have_text('2024年 · 模型标为摘要，待核对')
-    expect(papers.nth(2).locator('.outreach-meta')).to_have_text('发表时间未知 · 公开元数据')
-    expect(papers.nth(2)).to_contain_text('作者原文不足，暂不能用于生成。')
+    picker = page.get_by_label('选择阅读的论文')
+    paper = page.locator('.outreach-paper:visible')
+    expect(picker.locator('option')).to_have_count(3)
+    expect(picker).to_have_value('P1')
+    expect(paper.locator('.outreach-meta')).to_have_text('2025年 · 模型标为正文节选，待核对')
+    expect(paper.locator('blockquote').nth(1)).to_have_text('收录于：【示例】新闻与传播研究，2025年第3期，第45-60页')
+    picker.select_option('P2')
+    expect(paper.locator('.outreach-meta')).to_have_text('2024年 · 模型标为摘要，待核对')
+    picker.select_option('P3')
+    expect(paper.locator('.outreach-meta')).to_have_text('发表时间未知 · 公开元数据')
+    expect(paper).to_contain_text('请核对作者归属')
     expect(page.get_by_text('正文节选', exact=True)).to_have_count(0)
     expect(page.get_by_text('摘要', exact=True)).to_have_count(0)
     shot(page, width, 'outreach-papers')
 
-    # Draft generation needs a paper with author evidence and both confirmations, including the content level.
+    # A paper without author evidence requires an explicitly selected saved note.
     generate = page.get_by_role('button', name='生成联系草稿')
-    expect(page.get_by_label('使用个人资料生成草稿', exact=True)).not_to_be_checked()
-    page.get_by_label('【示例】社交媒体中的健康谣言传播').check()
+    expect(page.get_by_label('使用个人画像生成草稿', exact=True)).not_to_be_checked()
+    draft_note = page.get_by_label('使用哪篇论文的阅读体会')
+    expect(draft_note.locator('option[value=P3]')).to_be_disabled()
+    confirm_author = page.get_by_label('已核对所选论文的作者归属与内容层级')
     page.get_by_label('已核对导师姓名、院校和公开身份').check()
+    confirm_author.check()
+    expect(generate).to_be_disabled()
+    paper.get_by_label('我的阅读体会').fill('【示例】希望进一步了解研究方法。')
+    paper.get_by_role('button', name='保存阅读体会').click()
+    expect(paper.get_by_role('status')).to_have_text('阅读体会已保存')
+    expect(draft_note.locator('option[value=P3]')).to_be_enabled()
+    expect(generate).to_be_disabled()
+    draft_note.select_option('P3')
+    expect(confirm_author).not_to_be_checked()
+    confirm_author.check()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/drafts')):
+        generate.click()
+    kind, saved_note_draft = posts[-1]
+    assert kind == 'draft' and saved_note_draft['paper_ids'] == saved_note_draft['reading_paper_ids'] == ['P3']
+    draft_note.select_option('')
+    picker.select_option('P1')
     expect(generate).to_be_disabled()
     page.get_by_label('已核对所选论文的作者归属与内容层级').check()
     expect(generate).to_be_enabled()
     page.locator('textarea[name=outreach-requirements]').fill('【示例】重点介绍舆情分析项目中本人负责的数据清洗。')
-    generate.click()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/drafts')):
+        generate.click()
     expect(page.locator('.outreach-preview')).to_contain_text('我在阅读您的《社交媒体中的健康谣言传播》时留意到')
     kind, body = posts[-1]
     assert kind == 'draft' and {k: v for k, v in body.items() if k != 'request_id'} == {
-        'paper_ids': ['P1'], 'requirements': '【示例】重点介绍舆情分析项目中本人负责的数据清洗。', 'language': 'zh', 'attachment_ids': [],
+        'paper_ids': ['P1'], 'reading_paper_ids': [], 'requirements': '【示例】重点介绍舆情分析项目中本人负责的数据清洗。', 'language': 'zh', 'attachment_ids': [],
         'target_confirmed': True, 'paper_author_confirmed': True, 'use_profile': False}, body
     expect(page.locator('select[name=saved-outreach]')).to_have_value(DRAFT)
     expect(page.get_by_role('link', name='在材料库编辑')).to_have_attribute('href', f'/materials?document={DRAFT}')
     # Opting into personal facts is explicit and uses the latest confirmed revision.
-    page.get_by_label('使用个人资料生成草稿', exact=True).check()
+    page.get_by_label('使用个人画像生成草稿', exact=True).check()
     with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(f'/mentor-outreach/jobs/{OUT_JOB}/drafts')):
         generate.click()
     kind, with_profile = posts[-1]
     assert kind == 'draft' and with_profile['use_profile'] is True and with_profile['profile_revision'] == 2
     assert {k: v for k, v in with_profile.items() if k not in ('request_id', 'use_profile', 'profile_revision')} == {
         k: v for k, v in body.items() if k not in ('request_id', 'use_profile', 'profile_revision')}
+
+    page.get_by_label('不使用论文依据', exact=True).check()
+    expect(confirm_author).to_have_count(0)
+    expect(generate).to_be_enabled()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/drafts')):
+        generate.click()
+    kind, without_paper = posts[-1]
+    assert kind == 'draft' and without_paper['paper_ids'] == without_paper['reading_paper_ids'] == []
+    assert not without_paper['paper_author_confirmed']
 
     # 记入申请项目 against an existing project of the same school.
     page.locator('select[name=outreach-project]').select_option(PROJECT)
@@ -298,6 +345,16 @@ def verify_outreach(browser, width):
     rows.nth(0).get_by_role('link').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach?job={OUT_JOB}')
     expect(page.locator('.outreach-paper')).to_have_count(3)
+    jobs[OUT_OLD].update(status='partial', papers=[])
+    page.goto(f'{SITE}/mentor-outreach?job={OUT_OLD}')
+    expect(page.get_by_text('没有找到论文依据。')).to_be_visible()
+    expect(generate).to_be_disabled()
+    page.get_by_label('已核对导师姓名、院校和公开身份').check()
+    expect(confirm_author).to_have_count(0)
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/drafts')):
+        generate.click()
+    kind, empty_record_draft = posts[-1]
+    assert kind == 'draft' and empty_record_draft['paper_ids'] == empty_record_draft['reading_paper_ids'] == []
     assert not seen['unexpected'], seen['unexpected']
     page.context.close()
     print(f'{width}px outreach: PASS', flush=True)

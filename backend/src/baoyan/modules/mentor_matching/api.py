@@ -64,7 +64,7 @@ class Gateway:
     def profile(self, owner: str, revision: int):
         record=self.profiles.read(owner,revision)
         if record is None:
-            raise HTTPException(404,detail={"code":"PROFILE_NOT_FOUND","message":"请先保存并确认研究画像。"})
+            raise HTTPException(404,detail={"code":"PROFILE_NOT_FOUND","message":"先完善个人画像。"})
         profile=deepcopy(record.original_profile) if record.original_profile else {}
         # The stored questionnaire output can be older than the confirmed profile, and its contact box (phone, email)
         # is not the mentor program's business: send the confirmed profile and the other questionnaire keys only.
@@ -73,6 +73,8 @@ class Gateway:
         # A profile saved section by section may still miss whole sections; the mentor flow then asks for them.
         profile["completion"]={"is_complete":is_complete(record),"portrait_confirmed":True}
         profile["schema_version"]="baoyan_student_profile.v1.0"
+        from ..profile_intake.privacy import sanitize, private_values
+        profile = sanitize(profile, private_values(record))
         return {"profile":profile,"submission_id":str(record.submission_id),"profile_revision":record.profile_revision,"profile_created_at":record.created_at}
 
     def authorize(self, owner: str, run_id: str):

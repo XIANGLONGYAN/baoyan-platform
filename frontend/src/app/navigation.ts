@@ -22,22 +22,23 @@ const featureGroups = [
         title: "入门问卷",
         description: "回答问题，整理经历、研究兴趣与目标。",
         icon: GraduationCap,
-        help: "按题填写经历和目标，也可以先上传简历自动填写。填完后保存到个人资料。",
+        help: "按题填写经历和目标，也可以先上传简历自动填写。填完后保存到个人画像。",
       },
       {
         path: "/profile",
-        title: "个人资料",
+        title: "个人画像",
         description: "查看和修改自己的背景、经历与目标。",
         icon: UserRound,
         help: "每一块都可以单独编辑。空着的部分可以用入门问卷或简历补全。",
       },
       {
         path: "/materials",
-        title: "申请材料",
-        description: "保存文件，起草、编辑和导出材料。",
+        title: "材料制作",
+        description: "起草、编辑和导出申请材料。",
         icon: Files,
-        help: "上传原文件或新建材料。智能起草会使用你的个人资料，核对后再保存和导出。",
+        help: "上传原文件或新建材料。智能起草会使用你的个人画像，核对后再保存和导出。",
       },
+      { path: "/files", title: "文件夹", description: "管理上传文件和做好的材料。", icon: Files, help: "上传、分类和下载文件，证书识别后去个人画像确认。" },
     ],
   },
   {
@@ -51,11 +52,11 @@ const featureGroups = [
         help: "只在版本化知识库内查找导师。同名需核对学校与院系，缺失信息不自动补全。",
       },
       {
-        path: "/mentor-library/matching",
+        path: "/mentor-discovery",
         title: "匹配比较",
-        description: "根据确认画像检索并比较导师。",
+        description: "使用画像或研究需求联网检索并比较导师。",
         icon: Compass,
-        help: "使用确认画像在知识库内匹配；限制未知的候选单独列出，推荐不代表招生或录取概率。",
+        help: "由模型按画像或直接填写的研究需求联网检索，优先展示身份已核对到导师库的候选。",
       },
       {
         path: "/mentor-outreach",
@@ -134,14 +135,15 @@ navigationItems.push(
 export const featureSections = [
   [
     { path: "/mentor-library", title: "发现导师" },
-    { path: "/mentor-library/matching", title: "匹配比较" },
+    { path: "/mentor-discovery", title: "匹配比较" },
     { path: "/mentor-intents", title: "意向导师" },
     { path: "/mentor-outreach", title: "联系准备" },
   ],
   [
     { path: "/application-profile", title: "入门问卷" },
-    { path: "/profile", title: "个人资料" },
-    { path: "/materials", title: "申请材料" },
+    { path: "/profile", title: "个人画像" },
+    { path: "/materials", title: "材料制作" },
+    { path: "/files", title: "文件夹" },
   ],
   [
     { path: "/research", title: "经验搜集" },
@@ -184,7 +186,7 @@ export const currentFeature = (pathname: string) =>
   [...navigationItems]
     .sort((a, b) => b.path.length - a.path.length)
     .find(
-      (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
+      (item) => (pathname === '/mentor-library/matching' ? '/mentor-discovery' : pathname) === item.path || pathname.startsWith(`${item.path}/`),
     );
 export const homeHelp = {
   title: "工作台",

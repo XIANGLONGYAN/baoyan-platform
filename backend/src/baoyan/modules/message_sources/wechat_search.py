@@ -106,7 +106,7 @@ async def read_hit(hit):
     hit._article_key = data.get('article_key')
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
-    hit._read_text = data['text'][:12_000]
+    hit._read_text = data['text']
     hit.read_status = 'readable'
     hit.excerpt = data['text'][:260]
     return data['publisher_id'], data['publisher_alias']

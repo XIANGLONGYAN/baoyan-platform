@@ -5,14 +5,16 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import sqlite3
-from uuid import uuid4
+from uuid import uuid4, uuid5, NAMESPACE_URL
 
 from pydantic import ValidationError
 
 from .context import SECTIONS
+from . import portfolio
 from .original import confirmed_student, original_issues
 from .schemas import DraftRead, DraftWrite, Evidence, ProfileRead, ProfileStatus, ProfileWrite, RevisionSummary, StudentProfile
 
@@ -62,7 +64,7 @@ def questionnaire_base(records: list[ProfileRead]) -> tuple[dict, dict]:
     original = source.original_profile if source and isinstance(source.original_profile, dict) else {}
     raw = original.get("student_profile")
     try:
-        base = confirmed_student(raw).model_dump(mode="json") if isinstance(raw, dict) else {}
+        base = confirmed_student(raw, allow_incomplete=True).model_dump(mode="json") if isinstance(raw, dict) else {}
     except (ValueError, TypeError, ValidationError):
         base = {}
     contact = original.get(MARKER, original.get("contact"))
@@ -92,6 +94,7 @@ def merge_questionnaire_save(records: list[ProfileRead], mine: StudentProfile, o
 class ProfileStore:
     def __init__(self, path: Path):
         self.path = Path(path)
+        self.file_lookup = None
 
     def init(self):
         if self.path.is_symlink() or self.path.parent.is_symlink():
@@ -103,7 +106,7 @@ class ProfileStore:
         with self.connection() as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in {0, 1, 2, 3}:
+            if version not in {0, 1, 2, 3, 4}:
                 raise RuntimeError("画像数据库版本不兼容，需先迁移。")
             if version == 0:
                 if c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone():
@@ -135,6 +138,35 @@ class ProfileStore:
                     PRAGMA user_version=3;
                     COMMIT;
                 """)
+
+            # Append a canonical migration snapshot; never rewrite historical profile bodies.
+            c.execute('BEGIN IMMEDIATE')
+            rows = c.execute('SELECT p.* FROM profiles p WHERE revision=(SELECT MAX(revision) FROM profiles WHERE owner=p.owner)').fetchall()
+            for row in rows:
+                old = ProfileRead.model_validate_json(row['body'])
+                if old.resume_records is not None:
+                    continue
+                try:
+                    basic, records = portfolio.from_student(old.student_profile, old.original_profile)
+                except (ValueError, TypeError, AttributeError, KeyError) as error:
+                    # One unusual stored answer must not stop the service; that account stays on its old revision.
+                    logging.getLogger(__name__).warning('profile portfolio migration skipped for one account: %s', type(error).__name__)
+                    continue
+                result = old.model_copy(deep=True)
+                result.basic, result.resume_records = basic, records
+                # Migration is not a questionnaire save: keep its actual date and newer drafts intact.
+                result.questionnaire_state = None
+                result.profile_revision += 1
+                result.created_at = datetime.now(timezone.utc).isoformat()
+                result.profile_hash = self._hash(result)
+                identifier = str(uuid5(NAMESPACE_URL, 'profile-portfolio-migration:' + row['owner'] + ':' + str(row['revision'])))
+                c.execute('INSERT INTO profiles VALUES(?,?,?,?,?,?)', (row['owner'], result.profile_revision, str(result.submission_id), identifier, 'portfolio-migration-v1', result.model_dump_json()))
+            c.execute('PRAGMA user_version=4')
+
+    @staticmethod
+    def _hash(record):
+        return hashlib.sha256(canonical({'student_profile': record.student_profile.model_dump(mode='json'),
+            'basic': record.basic.model_dump(mode='json'), 'resume_records': [r.model_dump(mode='json') for r in record.resume_records]}).encode()).hexdigest()
 
     @contextmanager
     def connection(self):
@@ -182,10 +214,12 @@ class ProfileStore:
                       (owner, result.revision, result.updated_at, canonical(payload.student_profile.model_dump(mode="json"))))
         return result
 
-    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False) -> ProfileRead:
+    def confirm(self, owner: str, payload: ProfileWrite, missing: list[str] = (), merge_questionnaire: bool = False, edit: dict | None = None) -> ProfileRead:
         # Keep fingerprints of requests stored before allow_incomplete and contact existed unchanged.
         body = payload.model_dump(mode="json", exclude={k for k, keep in (("allow_incomplete", payload.allow_incomplete),
                                                                          ("contact", payload.contact is not None)) if not keep})
+        if edit is not None:
+            body = edit
         fingerprint = hashlib.sha256(canonical(body).encode()).hexdigest()
         with self.connection() as c:
             c.execute("BEGIN IMMEDIATE")
@@ -199,6 +233,7 @@ class ProfileStore:
             revision = last["revision"] if last else 0
             if revision != payload.expected_revision:
                 raise RevisionConflict()
+            previous_record = ProfileRead.model_validate_json(last['body']) if last else None
             student, original = payload.student_profile, payload.original_profile
             if merge_questionnaire and last:
                 records = [ProfileRead.model_validate_json(r["body"]) for r in rows]
@@ -209,12 +244,52 @@ class ProfileStore:
                 original = ProfileRead.model_validate_json(last["body"]).original_profile
             if payload.contact is not None:
                 original = {**(original or {}), "contact": payload.contact.model_dump()}
+            previous_basic = previous_record.basic if previous_record else None
+            previous_records = previous_record.resume_records or [] if previous_record else []
+            if edit is not None:
+                from .schemas import Basic, ResumeRecord
+                basic = previous_basic or Basic()
+                records = [r.model_copy(deep=True) for r in previous_records]
+                if edit['operation'] == 'basic':
+                    basic = Basic.model_validate(edit['basic'])
+                else:
+                    identifier = edit['identifier']
+                    existing = next((r for r in records if str(r.id) == identifier), None)
+                    if edit['operation'] == 'delete' and existing is None:
+                        raise KeyError('RECORD_NOT_FOUND')
+                    if edit['operation'] == 'delete':
+                        records = [r for r in records if str(r.id) != identifier]
+                    elif edit['operation'] == 'record':
+                        record = ResumeRecord.model_validate(edit['record'])
+                        records = [record if str(r.id) == identifier else r for r in records]
+                        if existing is None:
+                            records.append(record)
+                student = portfolio.project(previous_record.student_profile if previous_record else student, basic, records)
+                missing = [i.field for i in original_issues(student)]
+            else:
+                changed = [k for k in portfolio.FACT_SECTIONS if not previous_record or getattr(student, k) != getattr(previous_record.student_profile, k)]
+                basic, records = portfolio.from_student(student, original, previous_basic, previous_records, changed)
+                student = portfolio.project(student, basic, records)
+            if self.file_lookup:
+                for r in records:
+                    if any(self.file_lookup(owner, file_id) is None for file_id in r.file_ids):
+                        raise KeyError('FILE_NOT_FOUND')
+            if any(getattr(basic, k) for k in CONTACT_FIELDS) or isinstance(original, dict) and 'contact' in original or payload.contact is not None or edit is not None:
+                original = {**(original or {}), 'contact': {k: getattr(basic, k) for k in CONTACT_FIELDS}}
             result = record_profile(student, last["submission_id"] if last else str(uuid4()), revision + 1, missing)
+            result.basic, result.resume_records = basic, records
+            result.profile_hash = self._hash(result)
             result.original_profile = original
             result.questionnaire_state = payload.questionnaire_state
             c.execute("INSERT INTO profiles VALUES(?,?,?,?,?,?)", (owner, result.profile_revision, str(result.submission_id),
                        str(payload.request_id), fingerprint, result.model_dump_json()))
         return result
+
+    def edit_portfolio(self, owner, payload, operation, identifier=None):
+        edit = payload.model_dump(mode='json')
+        edit.update(operation=operation, identifier=str(identifier) if identifier else None)
+        return self.confirm(owner, ProfileWrite(student_profile=StudentProfile(), expected_revision=payload.expected_revision,
+            request_id=payload.request_id, confirmed=True, data_processing_consent=True, allow_incomplete=True), edit=edit)
 
     def original_draft(self, owner: str, state: dict, expected_revision: int):
         from .original import OriginalDraftRead, private_state

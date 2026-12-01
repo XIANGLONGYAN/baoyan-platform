@@ -10,6 +10,8 @@ from baoyan.modules.xiaohongshu.sessions import personal_sessions
 from baoyan.modules.xiaohongshu.note_url import canonical_note_url
 from baoyan.web_sources import WebError
 
+from .official import WORKFLOW_READ_ALL
+
 MAX_CANDIDATES = 8
 # This is the current adapter candidate batch, not a three-article reading quota.
 # All ranked candidates in the batch are eligible within the shared deadline.
@@ -156,6 +158,8 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                         'platform': 'xiaohongshu', 'title': detail.get('title') or note.get('title') or '小红书笔记',
                         'url': opened, 'excerpt': _evidence_text(text, tuple(sorted(years)) or topics or keywords),
                         'match_text': text[:12_000], 'read_status': 'readable',
+                        'read_text': text if WORKFLOW_READ_ALL.get() else '',
+                        'text_truncated': detail.get('text_truncated') is True or (not WORKFLOW_READ_ALL.get() and len(text)>12_000),
                     })
                 if last_error and not any(row['read_status'] == 'readable' for row in records):
                     raise XhsSearchUnavailable(last_error.code, records)
