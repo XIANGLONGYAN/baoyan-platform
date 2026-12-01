@@ -42,7 +42,7 @@ export function usePreview(content: Content, template: TemplateId, page: number,
       } finally {
         if (sequence.current === id) setPending(false);
       }
-    }, first.current ? 0 : DEBOUNCE);
+    }, first.current ? 0 : ['classic', 'modern'].includes(template) ? DEBOUNCE : 1200);
     first.current = false;
     return () => { clearTimeout(timer); clearTimeout(retryTimer); controller.abort(); };
     // `request` stands for content, template, page and width by value.

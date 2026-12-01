@@ -2,7 +2,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../accounts/AuthProvider';
 import * as api from './api';
-import { MaterialsHub, MaterialTemplates } from './MaterialsHub';
+import { MaterialsHub } from './MaterialsHub';
+import { MaterialTemplates, useTemplateLibrary } from './templateLibrary';
 import { MaterialWorkspace } from './MaterialWorkspace';
 import './materials.css';
 import './resume/resume.css';
@@ -21,6 +22,7 @@ function Workspace() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const cache = useQueryClient();
+  const library = useTemplateLibrary();
   const selected = params.get('document');
   const current = useQuery({ queryKey: ['materials', user?.id, 'document', selected], queryFn: () => api.material(selected!), enabled: !!selected });
   const opened = (record: api.Material) => {
@@ -29,6 +31,7 @@ function Workspace() {
     void cache.invalidateQueries({ queryKey: ['applications'] });
     setParams({ document: record.id }, { replace: true });
   };
+  if (library.isPending) return <p role="status">正在读取模板…</p>;
   if (location.pathname === '/materials/templates') return <MaterialTemplates />;
   if (!selected) return <MaterialsHub onOpened={opened} />;
   if (current.isPending) return <p role="status">正在读取材料…</p>;

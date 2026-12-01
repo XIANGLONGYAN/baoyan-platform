@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { Check } from 'lucide-react';
 import { useAuth } from '../../accounts/AuthProvider';
 import * as api from './api';
-import { templateIds, templateNames, type TemplateId } from './model';
+import { templateNames, type TemplateId } from './model';
 
 /** Page 1 of a template's fictional sample, as an object URL revoked when the card unmounts. */
 function usePreview(id: TemplateId) {
@@ -34,7 +34,7 @@ type Props = { value?: TemplateId; onChoose?: (id: TemplateId) => void; link?: (
 export function TemplateCards({ value, onChoose, link, disabled, className = '' }: Props) {
   const { user } = useAuth();
   const list = useQuery({ queryKey: ['materials', user?.id, 'templates'], queryFn: api.templates, staleTime: Infinity });
-  const items = list.data?.length ? list.data.filter(item => templateIds.includes(item.id)) : templateIds.map(id => ({ id, name: templateNames[id] }));
+  const items = list.data?.length ? list.data.filter(item => !['classic', 'modern'].includes(item.id) || value === item.id) : value && templateNames[value] ? [{ id: value, name: templateNames[value] }] : [];
   return <div className={`resume-templates ${className}`} role="group" aria-label="模板">
     {items.map(item => link
       ? <Link key={item.id} className="resume-template" to={link(item.id)} aria-label={`用${item.name}新建简历`}><Card id={item.id} name={item.name} /></Link>

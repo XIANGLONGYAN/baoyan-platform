@@ -37,6 +37,7 @@ sys.path.insert(0,str(ROOT/'backend/tests'))
 import test_web
 from test_profile_intake import submission
 from test_application_forms import sample_docx
+from template_fixtures import make_templates
 PROOF=ROOT/'var/materials-hub-proof'
 CHECKS=[]
 MODEL_CALLS=[]
@@ -122,12 +123,13 @@ def verify(browser,origin,client,width):
         main.get_by_role('link',name='全部模板',exact=True).click()
         expect(page).to_have_url(origin+'/materials/templates')
         expect(main.get_by_role('heading',name=re.compile('^模板库'))).to_be_visible()
-        expect(main.get_by_role('img',name='经典学术示例',exact=True)).to_be_visible()
+        expect(main.get_by_role('img',name='中文测试简历示例',exact=True)).to_be_visible()
         settled(page,'resume-templates',width)
         main.get_by_role('group',name='模板类型').get_by_role('button',name='PPT',exact=True).click()
-        expect(main.get_by_role('img',name='现代简约模板预览')).to_be_visible()
+        expect(main.get_by_role('img',name='蓝色测试演示示例')).to_be_visible()
         settled(page,'ppt-templates',width)
-        main.get_by_role('button',name='现代简约',exact=True).click()
+        main.get_by_role('button',name='蓝色测试演示',exact=True).click()
+        page.get_by_role('dialog').get_by_role('link',name='用这个模板做').click()
         expect(main.get_by_role('button',name='PPT',exact=True)).to_have_attribute('aria-pressed','true')
         expect(main).to_contain_text('已选模板')
         main.get_by_role('button',name='3. 开始制作').click()
@@ -339,7 +341,7 @@ def main():
     PROOF.mkdir(parents=True,exist_ok=True)
     (PROOF/'workspace-layout.json').write_text('[]')
     with TemporaryDirectory() as folder,socket.socket() as listener:
-        root=Path(folder);ACCOUNT_DIR=root/'accounts';listener.bind(('127.0.0.1',0));origin=f'http://127.0.0.1:{listener.getsockname()[1]}'
+        root=Path(folder);ACCOUNT_DIR=root/'accounts';os.environ['BAOYAN_TEMPLATE_ROOT']=str(make_templates(root/'templates'));listener.bind(('127.0.0.1',0));origin=f'http://127.0.0.1:{listener.getsockname()[1]}'
         app=create_web_app(Settings(root/'data','synthetic-key',collection_enabled=False),account_settings=AccountSettings(data_dir=ACCOUNT_DIR,public_origin=origin),frontend_dir=ROOT/'frontend/dist',enqueue=lambda _:None,notice_enqueue=lambda _:None)
         server=uvicorn.Server(uvicorn.Config(app,log_level='warning',access_log=False));thread=threading.Thread(target=server.run,kwargs={'sockets':[listener]},daemon=True)
         with patch.object(test_web,'HEADERS',{'Origin':origin,'X-Workspace-Client':'web'}),patch.dict(os.environ,{'MODEL_API_KEY':'synthetic-fixture','MODEL_NAME':'fixture'}),patch.object(service,'json_completion',completion),patch.object(smart,'json_completion',completion),patch.object(resume_service,'json_completion',completion),patch.object(ppt_service,'json_completion',completion),patch.object(form_service,'json_completion',completion):

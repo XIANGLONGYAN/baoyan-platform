@@ -56,6 +56,10 @@ jobs:
           # Ubuntu 24 requires a per-executable user namespace profile for the Chromium sandbox.
           printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile yanluai-ci-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$executable" |
             sudo apparmor_parser --replace
+      - name: Prepare file template conversion
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer-nogui libreoffice-impress-nogui fonts-noto-cjk fontconfig
       - name: Verify dynamic university pages in sandboxed Chromium
         env:
           DEBUG: pw:browser
@@ -190,6 +194,15 @@ jobs:
         with:
           name: profile-identity-${{ github.sha }}
           path: var/profile-identity-proof
+          if-no-files-found: error
+      - name: Verify authenticated file template library in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/template_library_browser.py
+      - name: Preserve template library browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: template-library-${{ github.sha }}
+          path: var/template-library-proof/
           if-no-files-found: error
       - name: Verify material templates, unified workspaces, autosave and native exports
         run: backend/.venv/bin/python frontend/tests/materials_hub_browser.py

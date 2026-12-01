@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useAuth } from '../accounts/AuthProvider';
 import * as applications from '../applications/api';
 import { ApiError, request } from '../../shared/http';
@@ -8,10 +8,9 @@ import { getIntake } from '../profile-intake/api';
 import * as api from './api';
 import * as hub from './hubApi';
 import { kindForItem, serviceForItem } from './library';
-import { TemplateCards } from './resume/TemplateCards';
-import { isTemplate, normalize } from './resume/model';
+import { TemplateStrip, useTemplateLibrary } from './templateLibrary';
+import { isTemplate, normalize, templateNames } from './resume/model';
 import * as ppt from './ppt/api';
-import { Templates } from './ppt/Templates';
 import * as forms from './forms/api';
 import type { components } from './api.generated';
 
@@ -35,25 +34,11 @@ export function useRequestId() {
 }
 export const choices = [['resume', '简历'], ['presentation', 'PPT'], ['application_form', '申请表'], ['statement', '个人陈述'], ['research_plan', '研究计划'], ['outreach', '套磁邮件'], ['introduction', '自我介绍'], ['recommender_brief', '推荐人提纲'], ['submission_package', '提交文件包'], ['custom', '其他']] as const;
 
-export function MaterialTemplates() {
-  const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const templatePath = (kind: string, id: string) => { const next = new URLSearchParams(params); next.delete('tab'); next.set('view', 'new'); next.set('kind', kind); next.set('template', id); return `/materials?${next}`; };
-  const [tab, setTab] = useState(params.get('tab') === 'ppt' ? 'ppt' : 'resume');
-  const choosePpt = (id: ppt.TemplateId) => { navigate(templatePath('presentation', id)); };
-  return <div className="materials-page material-template-library">
-    <Link className="back-link" to="/materials">← 材料制作</Link>
-    <div className="page-head"><h1>模板库<span className="sub">选择简历或 PPT 的版式。</span></h1></div>
-    <div className="segmented" role="group" aria-label="模板类型">{[['resume', '简历'], ['ppt', 'PPT']].map(([key, label]) => <button type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>)}</div>
-    {tab === 'resume' ? <TemplateCards link={id => templatePath('resume', id)} /> : <Templates value="ppt-classic" onChoose={choosePpt} />}
-  </div>;
-}
-
 export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) => void }) {
   const { user } = useAuth();
   const owner = user!.id;
+  useTemplateLibrary();
   const [params] = useSearchParams();
-  const navigate = useNavigate();
   const templateParams = new URLSearchParams();
   for (const key of ['application', 'item']) if (params.get(key)) templateParams.set(key, params.get(key)!);
   const templateLibrary = '/materials/templates' + (templateParams.size ? `?${templateParams}` : '');
@@ -153,11 +138,11 @@ export function MaterialsHub({ onOpened }: { onOpened: (record: api.Material) =>
   return <div className="materials-page materials-hub">
     <div className="page-head"><h1>材料制作<span className="sub">简历、PPT、申请表和各类其他材料，都能在这里完成。</span></h1></div>
     <section className="material-template-strip" aria-label="模板条">
-      <div className="material-strip-group"><span className="material-strip-label">简历</span><TemplateCards link={() => templateLibrary} /></div>
-      <div className="material-strip-group material-strip-ppt"><span className="material-strip-label">PPT</span><Templates value="ppt-classic" onChoose={() => navigate(templateLibrary + (templateParams.size ? '&' : '?') + 'tab=ppt')} /></div>
+      <div className="material-strip-group"><span className="material-strip-label">简历</span><TemplateStrip kind="resume_docx" href={templateLibrary} /></div>
+      <div className="material-strip-group material-strip-ppt"><span className="material-strip-label">PPT</span><TemplateStrip kind="ppt" href={templateLibrary + (templateParams.size ? '&' : '?') + 'tab=ppt'} /></div>
       <Link className="text-link" to={templateLibrary}>全部模板</Link>
     </section>
-    <section className="page-section material-start-section"><div className="page-section-head"><h2>开始制作</h2>{((kind === 'resume' && isTemplate(template)) || (kind === 'presentation' && ppt.isTemplate(template))) && <span>{ppt.isTemplate(template) ? ppt.names[template] : template === 'modern' ? '现代简历' : '经典简历'} · 已选模板</span>}</div>
+    <section className="page-section material-start-section"><div className="page-section-head"><h2>开始制作</h2>{((kind === 'resume' && isTemplate(template)) || (kind === 'presentation' && ppt.isTemplate(template))) && <span>{ppt.isTemplate(template) ? ppt.names[template] : templateNames[template]} · 已选模板</span>}</div>
       <form className="material-start-form" onSubmit={e => { e.preventDefault(); void run(); }}>
         <fieldset disabled={busy || (!!application && project.isPending)}>
           <legend>1. 要制作什么材料？</legend>
