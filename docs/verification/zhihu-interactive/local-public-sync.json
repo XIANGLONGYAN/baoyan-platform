@@ -1,0 +1,30 @@
+{
+  "application_head": "6264aeecfdb042dec7cf897067c3c70191e505b1",
+  "parents": [
+    "2d4cc2c2293eadab9178fd5c9a378eb32afeca9b",
+    "4e0437e0eda82d1dc4ca84bde595e09c0505c43e"
+  ],
+  "status": "local preview only; remote draft unchanged",
+  "conflicts_resolved": [
+    "extensions/local-reader/README.md",
+    "extensions/local-reader/tests/test_browser.py"
+  ],
+  "scope": "Keep exact apex/www Zhihu identity and permission from public PR111; keep PR97 explicit continue and both-column restoration fixtures. Controlled HTTPS/production ZIP/API/SQLite only.",
+  "node_tests": "4 passed",
+  "build": "npm --prefix frontend run build passed including TypeScript",
+  "production_zip_browser": "exit 0: three sites, apex direct/redirect, interactive gate, explicit exact-article resume/write/reopen, Unicode, logout and revocation",
+  "real_public_positive": false,
+  "real_authenticated_resume_positive": false,
+  "user_scan_requested": false,
+  "confirmation_boundary": "Requires explicit user confirmation of a legally visible original article; a fresh scan is necessary only if the platform actually requires login. Does not infer login from disappearing overlay.",
+  "validation_utc": "2026-11-28T15:41:19.910812+00:00",
+  "sha256": {
+    "extensions/local-reader/manifest.json": "c5548d6d3016513b3ba113acea6e475e481519a6f3a604c5dbcc0aace77d1d5d",
+    "extensions/local-reader/reader.js": "8a84cd1dd329ac5efaff3e3818e049849e46097da3fd834e3e17ef350541693a",
+    "extensions/local-reader/worker.js": "e1981c0e8c37767c6ab9d8abc35d53e0b4cde95b54bab2447e0deef1894df774",
+    "extensions/local-reader/bridge.js": "0e1e4a2ad34a83491b40eedb848ebee59f32344e213eb01f120f3932eb3af177",
+    "extensions/local-reader/tests/test_browser.py": "2e4a831a8ddfe6cd619de0dbc59e1527961ce833bb02e1aa649f7654280f104b",
+    "frontend/src/modules/information-library/articleReader.ts": "a7938e179119f0c433454eca66048a150b7fd9c35e5539ba540d02f77b35f16c",
+    "frontend/dist/assets/local-article-reader.zip": "b86c154e8002adaf23340cf13134018f5b5324edb7bd6f812f368ea8115bc80d"
+  }
+}
