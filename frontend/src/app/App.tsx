@@ -38,6 +38,7 @@ const ApplicationsPage = lazy(
 );
 const VideoInterview = lazy(() => import("../modules/interview/VideoInterview"));
 const InterviewPage = lazy(() => import("../modules/interview/InterviewPage"));
+const MaterialPreviewPage = lazy(() => import("../modules/materials/MaterialPreviewPage"));
 const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
 
 function Workbench() {
@@ -97,6 +98,7 @@ function Workbench() {
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/files" element={<FilesPage />} />
+              <Route path="/files/materials/:materialId" element={<MaterialPreviewPage />} />
               <Route path="/application-profile" element={<IntakePage />} />
               <Route path="/mentor-intents" element={<IntentsPage />} />
               <Route path="/mentor-library" element={<MentorLibraryPage />} />

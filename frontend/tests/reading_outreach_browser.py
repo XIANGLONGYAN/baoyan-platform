@@ -69,7 +69,9 @@ def fixture(page, routes):
 def verify_reading_redirect(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
     original = '【示例】个人扫描件.pdf'
-    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf', 'category': 'other', 'current_resume': False,
+    other = 'f0000000-0000-4000-8000-0000000000f0'
+    folders = [{'id': other, 'name': '其他', 'kind': 'system', 'system_key': 'other', 'sort_order': 0, 'created_at': EARLIER, 'file_count': 1}]
+    files = [{'id': FILE, 'filename': original, 'media_type': 'application/pdf', 'category': 'other', 'folder_id': other, 'current_resume': False,
               'bytes': 2048, 'sha256': '0' * 64, 'text': '保留的附件文字', 'created_at': EARLIER}]
 
     def routes(method, path, query, body):
@@ -77,6 +79,10 @@ def verify_reading_redirect(browser, width):
             return {'draft': None, 'latest': None, 'revisions': [], 'questionnaire_started': True}
         if path == '/materials/files':
             return files
+        if path == '/materials/files/folders':
+            return [{**folders[0], 'file_count': len(files)}]
+        if path in ('/materials/documents', '/materials/packages'):
+            return []
         if path == f'/materials/files/{FILE}' and method == 'DELETE':
             files.clear()
             return {}
