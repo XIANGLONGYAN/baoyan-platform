@@ -33,3 +33,14 @@
 本轮49项相关后端测试通过；生产构建、API一致性、typecheck与1280/375浏览器通过。浏览器从普通顶部管理入口覆盖provider=true旧一次性来源→明确授权→首轮旧文inbox0→后续新文只一次，并实际切换provider=false验证授权控件仅一份。另将主控ad188所含独立QA wechat_invitation_browser.py脚本只读加载到本候选执行，1440/375通过；未修改该QA文件，账号切换及延迟确认隔离、跨页面已读与评分保留均通过。
 
 持续授权受控截图：[桌面](../frontend-review/message-digest-integration/legacy-consent-desktop.png)、[窄屏](../frontend-review/message-digest-integration/legacy-consent-mobile.png)。全部使用合成来源与隔离SQLite；上述通过不代表真实微信文章已入箱。
+
+
+## 消息速递主控最终本地整合（2026-12-02）
+
+复核175cf71候选时独立复现provider短链补全tuple后个人文章与inbox已读不同步，以及确认入口越过共享冷却/重复登记上游。隔离修复提交873d9ec2cd2ecbd607fb320a8851421dba63fb6d补齐跨表身份迁移并保留原ID、已读与评分；确认在短事务内检查既有来源、共享冷却及容量，HTTP在全库写锁之外执行，使用同来源登记预约与提交前复查。另修复慢请求期间取消旧关注被迟到结果重新创建的问题。主要回归先失败后修复，独立89项组合通过。
+
+主控从3f006快进到固定873d9ec2，在实际验收工作树复跑98项微信/WeRSS/偏好/邀请/关注/部署补丁/授权迁移/缓存故障回归通过；API一致性、TypeScript、构建和2项状态测试通过。消息速递1280/375、旧微信邀请1440/375、平台连接1440/375浏览器检查均通过。浏览器使用独立临时SQLite和模拟上游，不写真实验收库。
+
+仅停止本机消息速递自己的stack后，用SQLite backup API一致备份18个数据库及10项私有状态文件，位于忽略的var/message-digest-local/pre-main-integration-20261202。快进并构建后重新启动网页/worker/WeRSS；本机登录与关注列表HTTP200。比对确认原关注ID/owner/target/启用状态不变，证据数0->0，旧明确持续关注迁移权限1条，账号及微信授权文件哈希不变。微信读书pilot18239保持原PID57592，本轮没有触碰扩展实际加载目录。
+
+当前仍WERSS_RATE_LIMITED、0篇真实文章，没有为本次整合手动刷新微信。备份、fixture和功能合并不能代替真实文章入箱与自然推送验收，未提交正式功能PR。下一步分别跟进自然检查固定阶段日志和由平台连接主控承接的微信读书真实来源验证。
