@@ -1,4 +1,4 @@
-import { followStatus } from '../information-search/followStatus';
+import { followNextCheck, followStatus, wechatRateLimitMessage } from '../information-search/followStatus';
 import OpportunityImport from './OpportunityImport';
 import { useId, useLayoutEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -14,6 +14,7 @@ function warningMessage(code: string) {
   const messages: Record<string, string> = {
     MODEL_NOT_CONFIGURED: '公开文章检索尚未配置，本次只查已收录的文章。',
     MODEL_QUOTA_OR_AUTH: '公开文章检索的授权或额度暂不可用，本次只查已收录的文章。',
+    WERSS_RATE_LIMITED: wechatRateLimitMessage,
     WERSS_AUTH_REQUIRED: '公众号服务需要重新扫码授权，请联系管理员。',
     WERSS_UNAVAILABLE: '公众号服务暂时无法连接，请稍后重试。',
     FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查未完成，服务恢复后会再次检查。',
@@ -22,6 +23,7 @@ function warningMessage(code: string) {
 }
 function searchError(error: unknown) {
   if (error instanceof ApiError) {
+    if (error.code === 'WERSS_RATE_LIMITED') return wechatRateLimitMessage;
     if (error.code === 'WERSS_AUTH_REQUIRED') return '公众号服务需要重新扫码授权，请联系管理员。';
     if (error.code === 'WERSS_NOT_CONFIGURED') return '公众号查找服务尚未配置，请联系管理员。';
     if (error.code === 'WERSS_UNAVAILABLE') return '公众号服务暂时无法连接，请稍后重试。';
@@ -82,7 +84,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         const state=tracking.data?.follows.find(row=>row.id===f.id);
         return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
           {state && <div className="digest-follow-controls">
-            <span>{state.error ? warningMessage(state.error) : state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
+            <span>{followStatus(state).label}{state.error && <small className="digest-follow-error">{warningMessage(state.error)}{state.enabled && state.error === 'WERSS_RATE_LIMITED' && state.due !== null && <><br/>{followNextCheck(state.due)}</>}</small>}</span>
             <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{state.enabled ? '暂停检查' : followStatus(state).action || '启用'}</button>
             <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
           </div>}

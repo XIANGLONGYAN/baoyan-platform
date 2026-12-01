@@ -11,6 +11,17 @@ from uuid import uuid4
 
 
 INTERVAL_SECONDS = 24 * 60 * 60
+def check_interval(criteria):
+    if 'werss_biz' not in criteria:
+        return INTERVAL_SECONDS
+    try:
+        seconds = int(os.getenv('BAOYAN_WERSS_POLL_SECONDS', '900'))
+    except ValueError:
+        seconds = 900
+    return max(300, min(seconds, INTERVAL_SECONDS))
+
+
+WERSS_RATE_LIMIT_RETRY_SECONDS = 60 * 60
 BUSY_RETRY_SECONDS = 5 * 60
 LEASE_SECONDS = 120
 MAX_FOLLOWS = 5
@@ -100,6 +111,8 @@ class Store:
             db.execute("""CREATE TABLE IF NOT EXISTS zhihu_inbox_reads (
                 owner TEXT NOT NULL, source_key TEXT NOT NULL, PRIMARY KEY(owner, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
+            # One configured WeRSS upstream per deployment shares one scheduler database.
+            db.execute("CREATE TABLE IF NOT EXISTS follow_source_cooldowns(source TEXT PRIMARY KEY, until_time INTEGER NOT NULL)")
             # Earlier stores tracked evidence but never recorded an explicit delivery baseline.
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_baselines(
                 follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, verified_key TEXT NOT NULL)""")
@@ -121,12 +134,12 @@ class Store:
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute(f"""SELECT id,platform,label,enabled,
+            follows = db.execute(f"""SELECT id,platform,label,enabled,criteria,
                 CASE WHEN b.follow_id IS NULL THEN due END AS due,last_checked,error,
                 COALESCE({PUBLISHER_BASELINE},0) AS baseline_only, b.follow_id IS NOT NULL AS baseline_ready
                 FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, updates_available=not row['baseline_ready'], evidence=[dict(item) for item in db.execute(
+                dict(row, check_interval_seconds=check_interval(json.loads(row['criteria'])), updates_available=not row['baseline_ready'], evidence=[dict(item) for item in db.execute(
                     """SELECT title,url,excerpt,found FROM follow_evidence
                     WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
                 )])
@@ -229,9 +242,24 @@ class Store:
     def claim(self, *, now):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
+            # Preserve an outstanding limit recorded before shared cooldowns existed.
+            db.execute("""INSERT INTO follow_source_cooldowns(source,until_time)
+                SELECT 'werss',MAX(due) FROM follows
+                WHERE platform='wechat' AND json_type(criteria,'$.werss_biz')='text'
+                AND error='WERSS_RATE_LIMITED' AND due>?
+                HAVING MAX(due) IS NOT NULL
+                ON CONFLICT(source) DO UPDATE SET until_time=MAX(until_time,excluded.until_time)""", (now,))
+            # Existing subscriptions may still carry the old daily due time.
+            db.execute('''UPDATE follows SET due=MIN(due,COALESCE(last_checked,?)+?)
+                WHERE enabled=1 AND platform='wechat' AND due IS NOT NULL
+                AND json_type(criteria,'$.werss_biz')='text'
+                AND COALESCE(error,'')!='WERSS_RATE_LIMITED' ''',
+                       (now, check_interval({'werss_biz': True})))
             row = db.execute(f"""SELECT * FROM follows WHERE enabled=1 AND due<=? AND {ACTIVE_SCOPE}
                 AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)
-                AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
+                AND NOT (platform='wechat' AND json_type(criteria,'$.werss_biz') IS 'text'
+                    AND EXISTS (SELECT 1 FROM follow_source_cooldowns WHERE source='werss' AND until_time>?))
+                AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now, now)).fetchone()
             if row is None:
                 return None
             token = uuid4().hex
@@ -257,13 +285,19 @@ class Store:
             if one_check and not error and not evidence:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'
             completed = one_check and bool(evidence) and not error
+            interval = check_interval(follow.get('criteria', {}))
+            if error == 'WERSS_RATE_LIMITED' and 'werss_biz' in follow.get('criteria', {}):
+                interval = max(interval, WERSS_RATE_LIMIT_RETRY_SECONDS)
             changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                 last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}
                 AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)""",
-                                 (not pause, None if pause or completed else now + INTERVAL_SECONDS, now,
+                                 (not pause, None if pause or completed else now + interval, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return
+            if error == 'WERSS_RATE_LIMITED' and 'werss_biz' in follow.get('criteria', {}):
+                db.execute("""INSERT INTO follow_source_cooldowns(source,until_time) VALUES('werss',?)
+                    ON CONFLICT(source) DO UPDATE SET until_time=MAX(until_time,excluded.until_time)""", (now + interval,))
             if is_wechat:
                 publishers = follow.get('original_publishers', {})
                 evidence = [(verified_evidence_key(db, follow['id'], key, url,

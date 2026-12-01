@@ -66,6 +66,11 @@ class WeRSS:
                 failure = body.get('detail', body)
                 if isinstance(failure, dict) and failure.get('code') != 0:
                     message = str(failure.get('message', ''))
+                    if failure.get('code') == 40402:
+                        raise WebError('FOLLOW_SOURCE_BUSY')
+                    if ('200013' in message
+                            or 'freq control' in message.lower() or 'rate limit' in message.lower()):
+                        raise WebError('WERSS_RATE_LIMITED')
                     if any(word in message for word in ('\u626b\u7801', '\u6388\u6743', 'Cookie', '\u767b\u5f55')):
                         raise WebError('WERSS_AUTH_REQUIRED')
                     raise ValueError

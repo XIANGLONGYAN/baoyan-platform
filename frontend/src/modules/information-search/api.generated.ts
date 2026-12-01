@@ -929,6 +929,8 @@ export interface components {
             baseline_only: boolean;
             /** Baseline Ready */
             baseline_ready: boolean;
+            /** Check Interval Seconds */
+            check_interval_seconds: number;
             /** Due */
             due: number | null;
             /** Enabled */

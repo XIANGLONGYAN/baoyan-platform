@@ -90,6 +90,8 @@ def main():
             python = source / ('.venv/Scripts/python.exe' if os.name == 'nt' else '.venv/bin/python')
             if not python.exists():
                 raise RuntimeError('请先按 docs/message-digest-local.md 安装 WeRSS。')
+            from apply_werss_rate_limit_patch import apply
+            apply(source)
             config = source / 'config.yaml'
             if not config.exists():
                 shutil.copyfile(source / 'config.example.yaml', config)
@@ -101,7 +103,10 @@ def main():
                                 SECRET_KEY=operator['secret'], REDIS_SERVER_ENABLED='False',
                                 REDIS_URL='', ENABLE_JOB='False')
             # Workbench Huey owns update requests; the upstream's extra jobs are disabled.
-            code = ('import init_sys; init_sys.init(); import uvicorn; '
+            code = ('import init_sys; init_sys.init(); '
+                    'import driver.wx; from functools import partial; '
+                    'driver.wx.PlaywrightController=partial(driver.wx.PlaywrightController,apply_anti_crawler=False); '
+                    'import uvicorn; '
                     f"uvicorn.run('web:app',host='127.0.0.1',port={args.werss_port},access_log=False)")
             upstream = launch([str(python), '-c', code], source, upstream_env, 'werss.log')
             base = f'http://127.0.0.1:{args.werss_port}/api/v1/wx'

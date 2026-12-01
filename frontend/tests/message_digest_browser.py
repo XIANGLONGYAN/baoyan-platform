@@ -72,6 +72,7 @@ def check(browser, origin, client, width, store):
         dialog.get_by_role('button', name='关注公众号', exact=True).click()
         expect(dialog).not_to_be_visible()
         page.reload()
+        expect(page.get_by_text('已启用 · 每15分钟检查', exact=True)).to_be_visible()
         expect(page.get_by_role('heading', name='示例招生办 · 0 篇未读')).to_be_visible()
         expect(page.get_by_text('添加公众号与来源推荐', exact=True)).to_have_count(0)
         expect(page.get_by_text('查找公众号文章', exact=True)).to_have_count(0)

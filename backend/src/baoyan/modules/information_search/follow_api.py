@@ -57,6 +57,7 @@ class ZhihuInbox(BaseModel):
 
 
 class Follow(BaseModel):
+    check_interval_seconds: int
     baseline_only: bool
     baseline_ready: bool
     updates_available: bool

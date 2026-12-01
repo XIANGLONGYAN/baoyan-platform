@@ -138,10 +138,10 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
         evidence, error = [], 'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'
     except (TimeoutError, OSError):
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
-    if error in BUSY_CODES or error == 'ZHIHU_QUOTA_BUSY':
+    if error in BUSY_CODES or error in {'ZHIHU_QUOTA_BUSY', 'FOLLOW_SOURCE_BUSY'}:
         store.defer_busy(follow, now=int(clock()))
         return
-    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE', 'ZHIHU_FREE_QUOTA_UNAVAILABLE', 'WERSS_AUTH_REQUIRED', 'WERSS_NOT_CONFIGURED'}:
+    if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE', 'ZHIHU_FREE_QUOTA_UNAVAILABLE', 'WERSS_AUTH_REQUIRED', 'WERSS_NOT_CONFIGURED', 'WERSS_RATE_LIMITED'}:
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     store.finish(follow, [(key, title[:500], url, excerpt[:260])
                           for key, title, url, excerpt in evidence],
