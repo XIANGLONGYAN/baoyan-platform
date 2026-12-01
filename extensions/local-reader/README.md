@@ -5,9 +5,9 @@
 1. 将工作台提供的扩展 ZIP 解压到固定目录。开发者可直接使用本目录。
 2. 在 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions` 开启开发者模式，选择「加载已解压的扩展」，选中含 `manifest.json` 的目录。
 3. 打开已登录的研路工作台，点击浏览器工具栏中的「研路 · 本机原文阅读器」。对勾（✓）表示绑定成功。浏览器配置文件一次绑定一个工作台账号。其他工作台账号请使用各自的浏览器配置文件。
-4. 保持该工作台页面打开。扩展使用当前浏览器可访问的页面在后台读取原文。遇到平台验证，工作台保留链接并提示正文待补。微信和小红书的后台标签在八分钟内取得有效会话时，阅读器会继续尝试读取。已安装阅读器时，请下载 1.1.2 或更新版，并在扩展管理页重新加载。
+4. 保持该工作台页面打开。微信和小红书按既有受控等待流程读取。知乎首次报告登录或验证后保持暂停，即使遮罩消失也不自动读；本人在官方页面确认原文合法可见后，回工作台点“已在官方页面确认可读，继续补读”。桥接会再次核对本人工作台身份、原收藏、URL和同一port，才允许继续。已安装阅读器时，重新下载并加载本次构建的1.1.2 ZIP。
 
-微信支持公众号文章，知乎支持 zhihu.com / www.zhihu.com 的公开可读取具体回答、问题描述，以及 zhuanlan.zhihu.com 专栏文章，小红书支持含完整笔记 ID 的笔记链接。知乎答案在文章内按回答 ID 定位。短链缺少可核验身份、站点阻止访问、正文折叠或页面结构无法识别时，工作台可以继续保留链接。知乎要求登录或验证时，阅读器结束本次后台读取，工作台保留原链接并提示正文待补。图片、评论和推荐列表不作为正文。
+微信支持公众号文章，知乎支持 zhihu.com / www.zhihu.com 的具体问题/回答以及 zhuanlan.zhihu.com 专栏，小红书支持完整笔记ID链接。裸域与www只对同文章身份等价，不支持任意子域。知乎回答按问题和回答ID定位。专栏登录流程回主站首页时只回确切原文一次；仍须本人显式继续才交付正文。任务仅在当前工作台页有效，刷新后须重开原收藏；错文章、隐藏/折叠正文、验证未完成时不交付。图片、评论、推荐不作为正文。
 
 ## 工作台对接
 
@@ -28,6 +28,6 @@ window.postMessage({
 
 ## 验证
 
-`node --test extensions/local-reader/tests/reader.test.mjs` 检查平台链接身份及权限清单。前端构建后，用项目环境的 Playwright 和完整 Chromium 运行 `python extensions/local-reader/tests/test_browser.py`。CI 在临时配置里安装本次构建的生产 ZIP，通过本机合成网站验证绑定、微信/小红书受控等待路径、知乎遇门槛终止、撤权及 Unicode 正文写回资料库。知乎显式登录后续读由后续独立 PR #97 承接，不属于本公共阅读器。
+`node --test extensions/local-reader/tests/reader.test.mjs` 检查平台链接身份及权限清单。前端构建后，用项目环境的 Playwright 和完整 Chromium 运行 `python extensions/local-reader/tests/test_browser.py`。CI 在临时配置里安装本次构建的生产 ZIP，通过本机合成网站验证绑定、微信/小红书受控等待、知乎门槛后暂停及本人显式继续、同文章裸域重定向、撤权及Unicode正文写回。本分支为#97显式恢复实现；公共#111已合入main，遇门槛即终止，不含#97的显式继续协议。
 
 扩展采用 Chrome 官方 [消息通信](https://developer.chrome.com/docs/extensions/develop/concepts/messaging) 和 [限定标签下的脚本执行](https://developer.chrome.com/docs/extensions/reference/api/scripting)。
