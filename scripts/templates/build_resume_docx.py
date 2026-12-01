@@ -243,7 +243,7 @@ def header(parent, design, *, align=WD_ALIGN_PARAGRAPH.CENTER, color='000000',
            name_size=22, stacked=False, academic=False):
     if academic:
         control(parent, 'if name or intent')
-        p = line(parent, after=3)
+        p = line(parent, size=20, after=3)
         p.paragraph_format.tab_stops.add_tab_stop(Mm(174), WD_TAB_ALIGNMENT.RIGHT)
         font(p.add_run('{{ name }}'), size=20, bold=True)
         font(p.add_run('{% if intent %}\t{{ intent }}{% endif %}'), size=10, color=design.color)

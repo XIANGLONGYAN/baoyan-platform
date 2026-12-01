@@ -40,7 +40,7 @@ LibreOffice 与 Word 在替代字体的西文宽度、换行、分页、细线�
 
 - 提交：`9b127353cc`（六套生成器）、`f7de11e330`（照片零边距兼容）、`945d748169`（六套文件、预览及专项测试）。报告另行提交。
 - 最新契约检查：**50 passed**（105.81 秒，`word-contract-final.log`），涵盖元数据、必需文件、图片宽度/数量、A4/边距、中文/英文/空/稀疏/长/特殊字符、照片有无、双栏分流和全 XML 字体声明。
-- 最新 LibreOffice 专项：**6 passed**（310.71 秒，`word-convert-final.log`），六套示例姓名可从 PDF 读回、实际页数与元数据一致，六套长内容跨页且每节最后一个尾部标记均可读回。照片零边距新增断言另行 **1 passed**（`photo-zero-test.log`）。此前未补中文长样本及双栏新增断言时，整文件首次 **55 passed**（468.60 秒，`word-release.log`）。
+- 最新 LibreOffice 专项：**6 passed**（310.71 秒，`word-convert-final.log`），六套示例姓名可从 PDF 读回、实际页数与元数据一致，六套长内容跨页且每节最后一个尾部标记均可读回。照片零边距新增断言另行 **1 passed**（`photo-zero-test.log`）；学术姓名行高修正后对应全部检查再次 **9 passed**（21.89 秒，`academic-header-test.log`）。此前未补中文长样本及双栏新增断言时，整文件首次 **55 passed**（468.60 秒，`word-release.log`）。
 - 现有 `test_resume_engine.py`、`test_resume_assist.py`：**72 passed**（726.38 秒，`resume.log`）。
 - 完整后端回归：收尾时补齐实际结果，不将进行中的测试写成通过。
 
