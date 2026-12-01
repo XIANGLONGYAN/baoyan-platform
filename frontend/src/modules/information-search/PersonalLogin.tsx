@@ -49,7 +49,7 @@ export default function PersonalLogin({ owner, collection }: {owner: string; col
   const logged = status.isSuccess && status.data.status === 'logged_in';
   useEffect(() => { if (logged) setCode(null); }, [logged]);
   if (unsupported(status.error)) return <p>{collection === undefined ? '个人扫码当前不可用。' :
-    collection ? '工作台采集已启用。需要授权时，请查看原采集任务的提示。' : '工作台采集未启用。'}</p>;
+    collection ? '个人小红书连接尚未启用，当前无法扫码。' : '工作台采集未启用。'}</p>;
   const errorMessage = status.error instanceof ApiError && status.error.status === 429
     ? '登录检查过于频繁，稍后再试。' : '暂时无法确认本人登录状态。';
   if (status.isError && !status.data) return <><p>{errorMessage}</p>

@@ -263,7 +263,7 @@ def test_legacy_empty_marker_with_seed_does_not_prove_first_verified_baseline(tm
     assert reopened.claim(now=2**32) is None
     with reopened.database() as db:
         assert db.execute('SELECT verified_key FROM wechat_baselines').fetchone()[0] == 'verified'
-        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox'").fetchone()
+        assert not db.execute('SELECT 1 FROM wechat_inbox').fetchone()
 
 @pytest.mark.parametrize('seed_first', [True, False])
 def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypatch, seed_first):
@@ -517,7 +517,10 @@ def test_preview_topic_rows_remain_stored_but_are_not_visible_or_scheduled(tmp_p
         assert not db.execute('SELECT 1 FROM follow_evidence').fetchone()
     app = FastAPI()
     app.include_router(create_router(store,None,lambda:'one'))
-    assert TestClient(app).post('/wechat-discoveries',json={'topic':'天津大学'}).status_code == 404
+    response = TestClient(app).post('/wechat-discoveries',json={'topic':'天津大学'})
+    assert response.status_code == 200 and response.json()['id'] != ident
+    assert not store.claim(now=2**32)
+    assert store.list('one')[0]['label'] == '公开发现 · 天津大学'
 
 
 def test_campus_alias_with_old_marker_resumes_daily_without_delivery(tmp_path, monkeypatch):
@@ -537,4 +540,4 @@ def test_campus_alias_with_old_marker_resumes_daily_without_delivery(tmp_path, m
     assert store.claim(now=due)['id'] == ident
     with store.database() as db:
         assert not db.execute('SELECT 1 FROM wechat_baselines').fetchone()
-        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox'").fetchone()
+        assert not db.execute('SELECT 1 FROM wechat_inbox').fetchone()

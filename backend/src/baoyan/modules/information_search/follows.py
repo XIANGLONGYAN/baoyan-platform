@@ -9,6 +9,8 @@ import time
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
+from . import wechat_delivery
+
 
 INTERVAL_SECONDS = 24 * 60 * 60
 BUSY_RETRY_SECONDS = 5 * 60
@@ -17,6 +19,14 @@ MAX_FOLLOWS = 5
 
 # Topic discovery rows from preview builds remain stored until the discovery worker is available.
 ACTIVE_SCOPE = "NOT (platform='wechat' AND target LIKE 'discovery:%')"
+
+
+RECURRING = """EXISTS (SELECT 1 FROM wechat_delivery_permissions p
+    WHERE p.follow_id=follows.id AND p.owner=follows.owner)"""
+
+
+class UpdatesUnavailable(Exception):
+    pass
 
 
 PUBLISHER_BASELINE = "(platform='wechat' AND json_type(criteria,'$.publisher_id')='text')"
@@ -117,19 +127,26 @@ class Store:
                     WHERE enabled AND id IN ({invalid})""", (int(time.time()),))
                 db.execute(f'DELETE FROM wechat_baselines WHERE follow_id IN ({invalid})')
                 db.commit()
+            wechat_delivery.init(db)
             yield db
 
     def list(self, owner):
         with self.database() as db:
-            follows = db.execute(f"""SELECT id,platform,label,enabled,
-                CASE WHEN b.follow_id IS NULL THEN due END AS due,last_checked,error,
-                COALESCE({PUBLISHER_BASELINE},0) AS baseline_only, b.follow_id IS NOT NULL AS baseline_ready
-                FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
+            follows = db.execute(f"""SELECT follows.id,platform,target,criteria,label,enabled,
+                CASE WHEN b.follow_id IS NULL OR {RECURRING} THEN due END AS due,last_checked,error,
+                COALESCE({PUBLISHER_BASELINE},0) AND NOT {RECURRING} AS baseline_only,
+                b.follow_id IS NOT NULL AND NOT {RECURRING} AS baseline_ready,
+                {RECURRING} AS recurring_enabled
+                FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id
+                WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, updates_available=not row['baseline_ready'], evidence=[dict(item) for item in db.execute(
-                    """SELECT title,url,excerpt,found FROM follow_evidence
-                    WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
-                )])
+                dict(row, updates_available=not row['baseline_ready'],
+                     recurring_available=row['platform'] == 'wechat' and not row['target'].startswith('topic-discovery:')
+                                        and wechat_delivery.can_enable(row),
+                     evidence=[dict(item) for item in db.execute(
+                         """SELECT title,url,excerpt,found FROM follow_evidence
+                         WHERE follow_id=? ORDER BY found DESC,rowid DESC LIMIT 10""", (row['id'],)
+                     )])
                 for row in follows
             ]
 
@@ -158,17 +175,30 @@ class Store:
                            (identifier, *seed, int(time.time())))
             return identifier
 
-    def toggle(self, owner, identifier, enabled):
+    def toggle(self, owner, identifier, enabled, *, recurring=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            found = db.execute(f'''SELECT enabled, EXISTS(SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) AS ready
-                                  FROM follows WHERE owner=? AND id=? AND {ACTIVE_SCOPE}''', (owner, identifier)).fetchone()
+            found = db.execute(f"""SELECT enabled, platform, target, criteria, {RECURRING} AS recurring,
+                    EXISTS(SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) AS ready
+                    FROM follows WHERE owner=? AND id=? AND {ACTIVE_SCOPE}""", (owner, identifier)).fetchone()
             if not found:
                 return False
-            if bool(found['enabled']) != enabled:
+            delivery_source = found['platform'] == 'wechat' and not found['target'].startswith('topic-discovery:')
+            if recurring and (not enabled or not delivery_source or not wechat_delivery.can_enable(found)):
+                raise UpdatesUnavailable
+            use_recurring = enabled and (recurring or bool(found['recurring']))
+            if use_recurring and not wechat_delivery.can_enable(found):
+                raise UpdatesUnavailable
+            if use_recurring != bool(found['recurring']):
+                if use_recurring:
+                    db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier, owner))
+                else:
+                    db.execute('DELETE FROM wechat_delivery_permissions WHERE follow_id=? AND owner=?', (identifier, owner))
+            if bool(found['enabled']) != enabled or use_recurring != bool(found['recurring']):
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                     error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
-                           (enabled, int(time.time()) if enabled and not found['ready'] else None, enabled, owner, identifier))
+                           (enabled, int(time.time()) if enabled and (use_recurring or not found['ready']) else None,
+                            enabled, owner, identifier))
             return True
 
     def remove(self, owner, identifier):
@@ -207,8 +237,8 @@ class Store:
     def claim(self, *, now):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute(f"""SELECT * FROM follows WHERE enabled=1 AND due<=? AND {ACTIVE_SCOPE}
-                AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)
+            row = db.execute(f"""SELECT *, {RECURRING} AS recurring FROM follows WHERE enabled=1 AND due<=? AND {ACTIVE_SCOPE}
+                AND (NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) OR {RECURRING})
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now)).fetchone()
             if row is None:
                 return None
@@ -231,18 +261,23 @@ class Store:
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             is_wechat = follow['platform'] == 'wechat'
-            one_check = is_wechat and bool(follow.get('criteria', {}).get('publisher_id'))
+            one_check = is_wechat and bool(follow.get('criteria', {}).get('publisher_id')) and not follow.get('recurring', False)
             if one_check and not error and not evidence:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'
             completed = one_check and bool(evidence) and not error
             changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                 last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}
-                AND NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id)""",
+                AND (NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) OR {RECURRING})""",
                                  (not pause, None if pause or completed else now + INTERVAL_SECONDS, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return
             if is_wechat:
+                if follow.get('recurring') or follow['target'].startswith('topic-discovery:'):
+                    wechat_delivery.record(db, follow, evidence, error, now)
+                if pause:
+                    db.execute('DELETE FROM wechat_delivery_permissions WHERE owner=? AND follow_id=?',
+                               (follow['owner'], follow['id']))
                 publishers = follow.get('original_publishers', {})
                 evidence = [(verified_evidence_key(db, follow['id'], key, url,
                              publishers.get(url, follow['criteria'].get('publisher_id'))), title, url, excerpt)
@@ -253,6 +288,10 @@ class Store:
             db.executemany("""INSERT OR IGNORE INTO follow_evidence
                 (follow_id,source_key,title,url,excerpt,found) VALUES (?,?,?,?,?,?)""",
                 [(follow['id'], key, title, url, excerpt, now) for key, title, url, excerpt in evidence])
+
+            if is_wechat and any(key.startswith('"') for key, *_ in evidence) and wechat_delivery.personal_articles_exist(db):
+                from .wechat_preferences import sync_legacy_reads
+                sync_legacy_reads(db, follow['owner'])
 
     def defer_busy(self, follow, *, now):
         with self.database() as db:
