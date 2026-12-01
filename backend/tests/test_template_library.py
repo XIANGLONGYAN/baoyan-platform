@@ -53,6 +53,8 @@ def test_word_language_empty_long_special_and_photo(library):
             for photo in (None,image.getvalue()):
                 result=Document(BytesIO(word(value,entry,photo)))
                 assert len(result.inline_shapes)==int(entry.meta.photo and bool(photo))
+                for shape in result.inline_shapes:
+                    assert all(shape._inline.get(edge)=='0' for edge in ('distT','distB','distL','distR'))
                 if value.basics.name:assert result.paragraphs[0].text==value.basics.name
         long=content.model_copy(deep=True)
         long.sections[1].entries[0].bullets=['中文内容 '+('very long text '*25)]*10
@@ -71,7 +73,11 @@ def test_ppt_all_layouts_pictures_notes_and_overflow(library):
         assert any(s.shape_type==13 for s in slide.shapes)
         assert next(s for s in slide.shapes if s.name=='title').text==LAYOUTS[index]
         assert all(s.text_frame.auto_size==MSO_AUTO_SIZE.NONE for s in slide.shapes if s.has_text_frame)
-    assert next(s for s in presentation.slides[2].shapes if s.name=='number').text=='03'
+    assert next(s for s in presentation.slides[2].shapes if s.name=='number').text=='01'
+    # Chapter numbers count section slides only, wherever they fall in the deck.
+    sections=PptContent(slides=[Slide(layout=layout,title=layout) for layout in ('cover','section','bullets','bullets','section')])
+    numbered=Presentation(BytesIO(ppt(sections,get('ppt-fixture-blue'))))
+    assert [next(s for s in numbered.slides[i].shapes if s.name=='number').text for i in (1,4)]==['01','02']
     content=PptContent(slides=[Slide(title='密集',bullets=['字'*240]*8)])
     with pytest.raises(ValueError,match='PPT_LAYOUT_OVERFLOW'):ppt(content,get('ppt-fixture-blue'))
 

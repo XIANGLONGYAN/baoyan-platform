@@ -88,8 +88,9 @@ def pdf_cache(raw, extension, key, data_root):
             source.write_bytes(raw)
             shared_cache = Path(os.environ.get('XDG_CACHE_HOME', ''))
             font_cache = shared_cache / 'fontconfig' if shared_cache.is_absolute() else cache / 'font-cache'
+            # The service runs with ProtectHome, so LibreOffice gets this conversion's directory as its home too.
             environment = {**os.environ, 'FONTCONFIG_FILE': str(fontconfig(work, font_cache)),
-                           'TMPDIR': str(work), 'TMP': str(work), 'TEMP': str(work)}
+                           'TMPDIR': str(work), 'TMP': str(work), 'TEMP': str(work), 'HOME': str(work)}
             try:
                 convert([binary, '-env:UserInstallation=' + (work / 'profile').as_uri(),
                          '--headless', '--convert-to', 'pdf', '--outdir', str(work), str(source)], environment)

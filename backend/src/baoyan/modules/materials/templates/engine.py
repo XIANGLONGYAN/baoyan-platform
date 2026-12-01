@@ -32,6 +32,11 @@ def word(content, entry, photo=None):
     if entry.meta.photo and photo:
         context.update(photo=InlineImage(document, BytesIO(photo), width=Mm(25)), has_photo=True)
     document.render(context, autoescape=True)
+    # docxtpl leaves inline-picture spacing unset; LibreOffice reads that as 9pt and pushes the photo out of its frame.
+    inline = '{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}inline'
+    for node in document.docx.element.body.iter(inline):
+        for edge in ('distT', 'distB', 'distL', 'distR'):
+            node.set(edge, '0')
     output = BytesIO()
     document.save(output)
     return output.getvalue()
@@ -98,7 +103,10 @@ def ppt(content, entry):
     for sample, names in zip(samples, REQUIRED):
         if not set(names).issubset({s.name for s in sample.shapes if s.has_text_frame}):
             raise ValueError('PPT_TEMPLATE_INVALID')
-    for number, item in enumerate(content.slides, 1):
+    sections = 0
+    for item in content.slides:
+        # The big chapter number counts section slides only: the first section is 01 wherever it falls.
+        sections += item.layout == 'section'
         source = samples[LAYOUTS.index(item.layout)]
         slide = presentation.slides.add_slide(source.slide_layout)
         for shape in list(slide.shapes):
@@ -120,7 +128,7 @@ def ppt(content, entry):
             slide.shapes._spTree.insert_element_before(element, 'p:extLst')
         split = (len(item.bullets) + 1) // 2
         values = {'title': [item.title], 'subtitle': item.bullets, 'body': item.bullets,
-                  'left': item.bullets[:split], 'right': item.bullets[split:], 'number': [f'{number:02d}']}
+                  'left': item.bullets[:split], 'right': item.bullets[split:], 'number': [f'{max(sections, 1):02d}']}
         for shape in slide.shapes:
             if shape.has_text_frame and shape.name in values:
                 fill_text(shape, values[shape.name], title=shape.name == 'title')
