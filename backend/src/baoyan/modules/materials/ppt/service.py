@@ -6,6 +6,7 @@ from ...profile_intake.context import SEMANTICS, profile_facts
 from ...profile_intake.store import canonical
 from ..resume.assist import Facts
 from ..resume.model import ResumeContent
+from ..grounding import clean_generated_text, merge_usage, REWRITE
 from .model import GeneratedSlides, PptContent, Slide, SlideText
 from .render import validate_layout
 
@@ -61,8 +62,22 @@ def context_limit(payload):
 
 def check(slide, facts):
     text = '\n'.join([slide.title, *slide.bullets, slide.notes])
-    if PLACEHOLDER in text or sanitize(text) != text or facts.problem(text):
-        raise ModelError('PPT_UNSUPPORTED_FACT', 422)
+    reason = facts.problem(text)
+    if PLACEHOLDER in text or sanitize(text) != text:
+        reason = '不能新增联系信息'
+    if reason:
+        error = ModelError('PPT_UNSUPPORTED_FACT', 422)
+        error.reason = reason
+        error.sentence = next((line for line in text.splitlines() if facts.problem(line)), text)
+        raise error
+
+
+def clean_slide(slide, facts):
+    return slide.model_copy(update={
+        'title': clean_generated_text(slide.title, facts).strip(),
+        'bullets': [clean_generated_text(b, facts).strip() for b in slide.bullets],
+        'notes': clean_generated_text(slide.notes, facts).strip(),
+    })
 
 
 async def generate(payload, profile, target=None):
@@ -71,16 +86,30 @@ async def generate(payload, profile, target=None):
                         'suggested_slide_count': {3: 4, 5: 6, 8: 9}[payload.duration],
                         'profile_facts': [e.model_dump() for e in facts], 'application': target}, private_values(profile))
     context_limit(context)
-    result, usage, model = await json_completion(ModelConfig.from_env(),
-        '你为保研学生制作简体中文16:9演示稿。每页给出layout、title、bullets、notes（自然口语讲稿）。'
+    guide = ('你为保研学生制作简体中文16:9演示稿。每页给出layout、title、bullets、notes（自然口语讲稿）。'
         '首页cover，正文bullets，章节页section。每页要点简洁，标题不超过30字，要点每条不超过70字。'
         '仅以profile_facts为事实来源，不编造学校、经历、成果、成绩、数字、能力或论文。'
         '没有的事实直接省略；申请是写作场景，不是学生经历。讲稿也必须核对事实。'
-        '不要页码或时长数字进入正文，不输出联系方式。' + SEMANTICS,
-        context, GeneratedSlides, max_tokens=11000)
-    guard = Facts(ResumeContent(), facts)
-    for slide in result.slides:
-        check(slide, guard)
+        '不要页码或时长数字进入正文，不输出联系方式或内部证据编号。' + SEMANTICS)
+    guard = Facts(ResumeContent(), facts, requirements=context['requirements'], allow_intent=True)
+    usage = {}
+    for attempt in range(2):
+        result, more, model = await json_completion(ModelConfig.from_env(), guide if attempt == 0 else guide + REWRITE,
+                                                    context, GeneratedSlides, max_tokens=11000)
+        usage = merge_usage(usage, more)
+        result.slides = [clean_slide(slide, facts) for slide in result.slides]
+        rejected = []
+        for slide in result.slides:
+            try:
+                check(slide, guard)
+            except ModelError as error:
+                rejected.append({'reason': error.reason, 'sentence': error.sentence})
+        if not rejected:
+            break
+        if attempt:
+            raise ModelError('PPT_UNSUPPORTED_FACT', 422)
+        context = sanitize({**context, 'rejected': rejected}, private_values(profile))
+        context_limit(context)
     content = PptContent(slides=[Slide(**slide.model_dump()) for slide in result.slides])
     validate_layout(content, payload.template)
     return content, facts, model, usage
@@ -102,6 +131,7 @@ async def revise(payload, profile):
     # The instruction is never a factual source. Only this page and confirmed profile facts are.
     from ...profile_intake.context import Evidence
     guard = Facts(ResumeContent(), [*facts, Evidence(id='current-slide', source='当前页', confirmed=True,
-                                                    role='self_report', text='\n'.join([local['title'], *local['bullets'], local['notes']]))])
+                                                    role='self_report', text='\n'.join([local['title'], *local['bullets'], local['notes']]))], allow_intent=True)
+    result = clean_slide(result, facts)
     check(result, guard)
     return Slide(id=base.id, **result.model_dump())
