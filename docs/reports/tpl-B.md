@@ -43,6 +43,7 @@ LibreOffice 与 Word 在替代字体的西文宽度、换行、分页、细线�
 - 现有 `test_resume_engine.py`、`test_resume_assist.py`：**72 passed**（726.38 秒，`resume.log`）。
 - 完整后端回归：收尾时补齐实际结果，不将进行中的测试写成通过。
 - 本机 Chromium 验证：使用共同说明指定的 `no_sandbox.py` 本地包装器，`test_information_search_browser.py` **9 passed**（127.70 秒，`browser-local.log`）。不改业务代码或 CI 沙箱设置；完整回归中的浏览器失败仍须对照最终失败详情确认。
+- 部署转换自检在完整回归中因系统 PATH 没有 `soffice` 跳过；将便携版加入 PATH 后补跑，确认本机缺少 `fc-list`，在字体检查阶段失败（`office-smoke.log`）。按任务约束没有安装新工具或修改部署测试。该限制不影响本任务六套模板已通过的实际 PDF 转换检查。
 
 日志均保存在挂载卷 `/volume/pt-dev/users/yxiang03/tmp/tpl-B/`，未调用模型、真实学生数据或 GPU。相对基线的完整变更审查与 `git diff --check` 未发现额外问题；生成文件全部受 Git 跟踪。
 
