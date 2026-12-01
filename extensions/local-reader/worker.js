@@ -7,9 +7,11 @@ const origins = new Set([
 ]);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const pending = new Set();
-function loginHome(url, original) {
+function loginHome(url, original, target) {
   const landed = new URL(url);
-  return landed.pathname === "/" && landed.origin === new URL(original).origin;
+  return landed.pathname === "/" &&
+    (landed.origin === new URL(original).origin ||
+     (target.startsWith("zhihu:") && landed.origin === "https://www.zhihu.com"));
 }
 async function paired(origin, userId) {
   const { binding } = await chrome.storage.local.get("binding");
@@ -69,6 +71,9 @@ chrome.runtime.onConnect.addListener((port) => {
     return port.disconnect();
   let closed = false;
   let started = false;
+  let signalled = false;
+  let userApproved = false;
+  let activeUser;
   let tabId;
   const post = (value) => {
     if (!closed) port.postMessage(value);
@@ -85,8 +90,13 @@ chrome.runtime.onConnect.addListener((port) => {
     void cleanup();
   });
   port.onMessage.addListener(async (job) => {
+    if (started && job.action === 'resume') {
+      if (signalled && await paired(sender.origin, activeUser)) userApproved = true;
+      return;
+    }
     if (started) return;
     started = true;
+    activeUser = job.userId;
     let key;
     try {
       if (!(await paired(sender.origin, job.userId)))
@@ -105,7 +115,6 @@ chrome.runtime.onConnect.addListener((port) => {
       tabId = (await chrome.tabs.create({ url: job.url, active: false })).id;
       if (closed) return;
       post({ status: "reading" });
-      let signalled = false;
       let returned = false;
       let readableCandidate;
       let readableSince = 0;
@@ -124,15 +133,15 @@ chrome.runtime.onConnect.addListener((port) => {
             readableCandidate = undefined;
             readableSince = 0;
           }
-          if (result?.status === "login_required" && target.startsWith("zhihu:"))
-            return post({ status: "verification_required" });
           if (result?.status === "login_required" && !signalled) {
             signalled = true;
             deadline = Date.now() + 8 * 60 * 1000;
             post({ status: "login_required" });
           } else if (result?.status === "ok") {
-            // Detect a visible login gate early, but do not publish a transient
-            // article while its document is still loading.
+            if (signalled && target.startsWith('zhihu:') && !userApproved) {
+              await wait(1500);
+              continue;
+            }
             if (tab.status !== "complete") {
               await wait(signalled ? 1500 : 450);
               continue;
@@ -155,7 +164,7 @@ chrome.runtime.onConnect.addListener((port) => {
           } else if (
             signalled &&
             !returned &&
-            loginHome(tab.url, job.url)
+            loginHome(tab.url, job.url, target)
           ) {
             returned = true;
             await chrome.tabs.update(tabId, { url: job.url });

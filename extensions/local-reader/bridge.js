@@ -86,6 +86,12 @@
     }
     reply.onmessage = (e) => {
       if (e.data?.action === "cancel") end({ status: "cancelled" });
+      if (e.data?.action === 'resume') {
+        void allowed().then(ok => {
+          if (ok && !ended) service?.postMessage({action:'resume'});
+          else end({status:'cancelled'});
+        }, () => end({status:'cancelled'}));
+      }
     };
     reply.addEventListener("close", () => end());
     try {
