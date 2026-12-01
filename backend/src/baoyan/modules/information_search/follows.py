@@ -76,6 +76,7 @@ def verified_evidence_key(db, identifier, key, url, publisher):
         key = saved['source_key']
     if not key.startswith('['):
         return key
+    wechat_delivery.normalize_provider_key(db, identifier, key, url, publisher)
     old = db.execute('SELECT url FROM follow_evidence WHERE follow_id=? AND source_key=?',
                      (identifier, old_key)).fetchone()
     if not old:
@@ -201,26 +202,98 @@ class Store:
 
     def add_provider(self, owner, biz, label, provider_id):
         """Upgrade a verified publisher in place without changing its opt-in state."""
-        criteria = {'werss_biz': biz, 'werss_id': provider_id}
-        target = 'biz:' + biz
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
-            existing = db.execute("SELECT id,enabled,criteria FROM follows WHERE owner=? AND platform='wechat' AND target=?",
-                                  (owner, target)).fetchone()
-            if existing:
-                if 'werss_biz' not in json.loads(existing['criteria']):
-                    criteria = {**json.loads(existing['criteria']), **criteria}
-                    db.execute('UPDATE follows SET criteria=?,lease_token=NULL,lease_until=NULL WHERE id=?',
-                               (json.dumps(criteria), existing['id']))
-                return existing['id']
+            return self._add_provider(db, owner, biz, label, provider_id)
+
+    def _add_provider(self, db, owner, biz, label, provider_id):
+        criteria = {'werss_biz': biz, 'werss_id': provider_id}
+        target = 'biz:' + biz
+        existing = db.execute("SELECT id,enabled,criteria FROM follows WHERE owner=? AND platform='wechat' AND target=?",
+                              (owner, target)).fetchone()
+        if existing:
+            if 'werss_biz' not in json.loads(existing['criteria']):
+                criteria = {**json.loads(existing['criteria']), **criteria}
+                db.execute('UPDATE follows SET criteria=?,lease_token=NULL,lease_until=NULL WHERE id=?',
+                           (json.dumps(criteria), existing['id']))
+            return existing['id']
+        count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
+        if count >= MAX_FOLLOWS:
+            return None
+        identifier = uuid4().hex
+        db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,1,?)',
+                   (identifier, owner, 'wechat', target, label, json.dumps(criteria), int(time.time())))
+        db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier, owner))
+        return identifier
+
+    def confirm_provider(self, owner, candidate, subscribe):
+        """Reserve a shared registration briefly; perform HTTP outside the DB lock."""
+        from baoyan.modules.message_sources.werss import identity
+        from baoyan.web_sources import WebError
+        biz = candidate['biz']
+        provider_id = identity(biz)
+
+        def limited(db):
+            return (db.execute("SELECT 1 FROM follow_source_cooldowns WHERE source='werss' AND until_time>?",
+                               (int(time.time()),)).fetchone() or
+                    db.execute("""SELECT 1 FROM follows WHERE platform='wechat'
+                        AND json_type(criteria,'$.werss_biz')='text' AND error='WERSS_RATE_LIMITED' AND due>?""",
+                               (int(time.time()),)).fetchone())
+
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            # Repeated confirmation never re-enables an explicitly paused follow.
+            existing = db.execute("SELECT id,criteria FROM follows WHERE owner=? AND platform='wechat' AND target=?",
+                                  (owner, 'biz:' + biz)).fetchone()
+            if existing and json.loads(existing['criteria']).get('werss_id') == provider_id:
+                return self._add_provider(db, owner, biz, candidate['label'], provider_id)
+            if limited(db):
+                raise WebError('WERSS_RATE_LIMITED')
             count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
-            if count >= MAX_FOLLOWS:
+            if not existing and count >= MAX_FOLLOWS:
                 return None
-            identifier = uuid4().hex
-            db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,1,?)',
-                       (identifier, owner, 'wechat', target, label, json.dumps(criteria), int(time.time())))
-            db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier, owner))
-            return identifier
+            db.execute("CREATE TABLE IF NOT EXISTS wechat_provider_sources(id TEXT PRIMARY KEY,biz TEXT NOT NULL)")
+            registered = db.execute('SELECT 1 FROM wechat_provider_sources WHERE id=? AND biz=?',
+                                    (provider_id,biz)).fetchone()
+            registered = registered or db.execute("""SELECT 1 FROM follows WHERE platform='wechat'
+                AND json_extract(criteria,'$.werss_id')=? AND json_extract(criteria,'$.werss_biz')=?""",
+                                                  (provider_id,biz)).fetchone()
+            if registered:
+                db.execute('INSERT OR IGNORE INTO wechat_provider_sources VALUES(?,?)', (provider_id,biz))
+                return self._add_provider(db, owner, biz, candidate['label'], provider_id)
+            db.execute("""CREATE TABLE IF NOT EXISTS wechat_provider_registrations(
+                id TEXT PRIMARY KEY, token TEXT NOT NULL, until_time INTEGER NOT NULL)""")
+            if db.execute('SELECT 1 FROM wechat_provider_registrations WHERE id=? AND until_time>?',
+                          (provider_id,int(time.time()))).fetchone():
+                raise WebError('FOLLOW_SOURCE_BUSY')
+            token = uuid4().hex
+            db.execute('INSERT OR REPLACE INTO wechat_provider_registrations VALUES(?,?,?)',
+                       (provider_id,token,int(time.time())+LEASE_SECONDS))
+        try:
+            if subscribe(candidate) != provider_id:
+                raise WebError('WERSS_UNAVAILABLE')
+        except Exception:
+            with self.database() as db:
+                db.execute('DELETE FROM wechat_provider_registrations WHERE id=? AND token=?', (provider_id,token))
+            raise
+        blocked = False
+        cancelled = False
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if not db.execute('DELETE FROM wechat_provider_registrations WHERE id=? AND token=?',
+                              (provider_id,token)).rowcount:
+                raise WebError('FOLLOW_SOURCE_BUSY')
+            # Registration is reusable even if capacity or cooldown changed during HTTP.
+            db.execute('INSERT OR IGNORE INTO wechat_provider_sources VALUES(?,?)', (provider_id,biz))
+            blocked = bool(limited(db))
+            cancelled = bool(existing and not db.execute('SELECT 1 FROM follows WHERE owner=? AND id=?',
+                                                          (owner,existing['id'])).fetchone())
+            result = None if blocked or cancelled else self._add_provider(db, owner, biz, candidate['label'], provider_id)
+        if cancelled:
+            raise WebError('FOLLOW_NOT_FOUND')
+        if blocked:
+            raise WebError('WERSS_RATE_LIMITED')
+        return result
 
     def toggle(self, owner, identifier, enabled, *, recurring=False):
         with self.database() as db:

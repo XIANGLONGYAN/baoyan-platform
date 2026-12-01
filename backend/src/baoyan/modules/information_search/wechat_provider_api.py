@@ -112,10 +112,9 @@ def create_router(store, owner_dependency):
             raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
         candidate = json.loads(row['body'])
         try:
-            provider_id = WeRSS().subscribe(candidate)
+            identifier = store.confirm_provider(owner, candidate, lambda selected: WeRSS().subscribe(selected))
         except WebError as error:
-            raise HTTPException(503, detail={'code': error.code}) from None
-        identifier = store.add_provider(owner, candidate['biz'], candidate['label'], provider_id)
+            raise HTTPException(404 if error.code == 'FOLLOW_NOT_FOUND' else 503, detail={'code': error.code}) from None
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}

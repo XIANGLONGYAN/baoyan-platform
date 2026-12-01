@@ -114,6 +114,55 @@ def same_short_url(stored, current, identity):
                for name, part in zip(('__biz','mid','idx'), identity, strict=True))
 
 
+def normalize_provider_key(db, identifier, key, url, publisher):
+    """Reconcile personal delivery using the same scoped provider proof as evidence."""
+    row = db.execute('SELECT owner,target,criteria FROM follows WHERE id=?', (identifier,)).fetchone()
+    if not publisher or not row or row['target'] != 'biz:' + publisher or json.loads(row['criteria']).get('werss_biz') != publisher:
+        return
+    identity = json.loads(key)
+    if (not isinstance(identity,list) or len(identity)!=3 or identity[0]!=publisher
+            or not all(isinstance(part,str) for part in identity)
+            or not re.fullmatch(r'[0-9]{1,20}',identity[1]) or not re.fullmatch(r'[0-9]{1,4}',identity[2])
+            or not re.fullmatch(r'/s/[A-Za-z0-9_-]+',urlsplit(url).path)
+            or not same_short_url(url,url,identity)):
+        return
+    old = json.dumps(urlsplit(url).path)
+    sources = db.execute("""SELECT f.target,e.url FROM follows f JOIN follow_evidence e ON e.follow_id=f.id
+        WHERE f.owner=? AND f.platform='wechat' AND e.source_key IN (?,?)""", (row['owner'], old, key)).fetchall()
+    unambiguous = sources and all(source['target'] == row['target'] and same_short_url(source['url'],url,identity)
+                                for source in sources)
+    for table, ratings in (('personal_wechat_articles','personal_wechat_ratings'), ('wechat_inbox','wechat_ratings')):
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+            continue
+        previous = db.execute(f'SELECT * FROM {table} WHERE owner=? AND source_key=?', (row['owner'],old)).fetchone()
+        if not previous or not same_short_url(previous['url'],url,identity):
+            continue
+        if table == 'personal_wechat_articles':
+            if previous['target'] != row['target']:
+                continue
+        elif not unambiguous:
+            continue
+        current = db.execute(f'SELECT * FROM {table} WHERE owner=? AND source_key=?', (row['owner'],key)).fetchone()
+        if current:
+            if table == 'personal_wechat_articles' and current['target'] != row['target']:
+                continue
+            db.execute(f'UPDATE {table} SET is_read=max(is_read,?) WHERE id=?', (current['is_read'],previous['id']))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (ratings,)).fetchone():
+                db.execute(f"""INSERT INTO {ratings}(article,rating,revision)
+                    SELECT ?,rating,revision FROM {ratings} WHERE article=?
+                    ON CONFLICT(article) DO UPDATE SET rating=excluded.rating,revision=excluded.revision
+                    WHERE excluded.revision>{ratings}.revision""", (previous['id'],current['id']))
+            db.execute(f'DELETE FROM {table} WHERE id=?', (current['id'],))
+        db.execute(f'UPDATE {table} SET source_key=? WHERE id=?', (key,previous['id']))
+    if personal_articles_exist(db) and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wechat_inbox'").fetchone():
+        db.execute("""UPDATE wechat_inbox SET is_read=1 WHERE owner=? AND source_key=?
+            AND EXISTS(SELECT 1 FROM personal_wechat_articles WHERE owner=? AND source_key=? AND is_read=1)""",
+                   (row['owner'],key,row['owner'],key))
+        db.execute("""UPDATE personal_wechat_articles SET is_read=1 WHERE owner=? AND source_key=?
+            AND EXISTS(SELECT 1 FROM wechat_inbox WHERE owner=? AND source_key=? AND is_read=1)""",
+                   (row['owner'],key,row['owner'],key))
+
+
 def normalize_key(db, follow, key, url):
     hit = follow.get('verified_articles', {}).get((key, url))
     if not hit or hit.read_status != 'readable' or hit.bucket not in ('university','selected'):

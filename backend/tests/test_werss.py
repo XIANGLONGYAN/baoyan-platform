@@ -456,3 +456,143 @@ def test_provider_short_key_does_not_guess_between_conflicting_verified_tuples(t
         result=verified_evidence_key(db,identifier,json.dumps('/s/sample'),URL,BIZ)
         assert result==json.dumps('/s/sample')
         assert sorted(r[0] for r in db.execute('SELECT source_key FROM follow_evidence'))==sorted(keys)
+
+def test_confirm_respects_shared_cooldown_and_does_not_resubscribe(tmp_path, upstream, monkeypatch):
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:100)
+    store=Store(tmp_path/'confirm.db')
+    app=FastAPI()
+    app.include_router(create_router(store,None,lambda user=Header(...):user))
+    with TestClient(app) as client:
+        ticket=client.post('/wechat-provider/discover',json={'query':'publisher'},headers={'user':'alice'}).json()['candidates'][0]['id']
+        with store.database() as db:
+            db.execute("INSERT INTO follow_source_cooldowns VALUES('werss',?)",(9999999999,))
+        upstream['calls'].clear()
+        blocked=client.post('/wechat-provider/confirm',json={'candidate_id':ticket},headers={'user':'alice'})
+        assert blocked.status_code==503 and blocked.json()['detail']['code']=='WERSS_RATE_LIMITED'
+        assert not upstream['calls'] and not store.list('alice')
+        with store.database() as db:
+            db.execute('DELETE FROM follow_source_cooldowns')
+        first=client.post('/wechat-provider/confirm',json={'candidate_id':ticket},headers={'user':'alice'})
+        assert first.status_code==200
+        identifier=first.json()['id']
+        assert store.toggle('alice',identifier,False)
+        upstream['calls'].clear()
+        repeated=client.post('/wechat-provider/confirm',json={'candidate_id':ticket},headers={'user':'alice'})
+        assert repeated.json()==first.json() and not upstream['calls']
+        assert not store.list('alice')[0]['enabled'] and not store.list('alice')[0]['recurring_enabled']
+        # Another owner can follow the recorded source without creating/updating it again.
+        bobticket=client.post('/wechat-provider/discover',json={'query':'publisher'},headers={'user':'bob'}).json()['candidates'][0]['id']
+        upstream['calls'].clear()
+        assert client.post('/wechat-provider/confirm',json={'candidate_id':bobticket},headers={'user':'alice'}).status_code==404
+        assert client.post('/wechat-provider/confirm',json={'candidate_id':bobticket},headers={'user':'bob'}).status_code==200
+        assert not upstream['calls']
+
+
+@pytest.mark.parametrize('evidence_already_canonical',[False,True])
+@pytest.mark.parametrize('explicit_url_identity',[False,True])
+def test_provider_tuple_upgrade_reconciles_personal_and_inbox_keys(tmp_path,monkeypatch,evidence_already_canonical,explicit_url_identity):
+    from baoyan.modules.information_search import wechat_preferences as preferences
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:100)
+    store=Store(tmp_path/'keys.db')
+    identifier=store.add_provider('alice',BIZ,'publisher',MP)
+    old=json.dumps('/s/sample');canonical=json.dumps([BIZ,'123','1'])
+    with store.database() as db:
+        preferences.init(db)
+        from baoyan.modules.information_search import wechat_delivery
+        wechat_delivery.init(db)
+        db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,canonical if evidence_already_canonical else old,'old',URL,'',100))
+        db.execute('INSERT INTO wechat_delivery_cursors VALUES(?)',(identifier,))
+        pid=db.execute('''INSERT INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found)
+            VALUES(?,?,?,?,?,?,?,?) RETURNING id''',('alice',old,'biz:'+BIZ,'publisher','old',URL,'',100)).fetchone()[0]
+        iid=db.execute('''INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
+            VALUES(?,?,?,?,?,?,?) RETURNING id''',('alice',old,'publisher','old',URL,'',100)).fetchone()[0]
+        db.execute('INSERT INTO personal_wechat_ratings VALUES(?,?,?)',(pid,'more',7))
+    follow=store.claim(now=100)
+    updated_url=URL+'?__biz='+BIZ+'&mid=123&idx=1' if explicit_url_identity else URL
+    store.finish(follow,[(canonical,'old',updated_url,'')],None,now=101)
+    with Store(store.path).database() as db:
+        assert db.execute('SELECT source_key FROM personal_wechat_articles WHERE id=?',(pid,)).fetchone()[0]==canonical
+        assert db.execute('SELECT source_key FROM wechat_inbox WHERE id=?',(iid,)).fetchone()[0]==canonical
+        assert db.execute('SELECT rating,revision FROM personal_wechat_ratings WHERE article=?',(pid,)).fetchone()[:]==('more',7)
+        assert preferences.mark_read(db,'alice',pid)
+        assert db.execute('SELECT is_read FROM wechat_inbox WHERE id=?',(iid,)).fetchone()[0]==1
+        assert db.execute('SELECT count(*) FROM wechat_inbox').fetchone()[0]==1
+
+def test_confirm_capacity_and_upstream_failure_leave_no_partial_optin(tmp_path):
+    from baoyan.modules.information_search.follows import MAX_FOLLOWS
+    candidate={'biz':BIZ,'label':'publisher','description':''}
+    store=Store(tmp_path/'confirm-atomic.db')
+    for i in range(MAX_FOLLOWS):
+        assert store.add('full','zhihu',f'target{i}',f'target{i}',{'query':'term'})
+    calls=[]
+    assert store.confirm_provider('full',candidate,lambda c:calls.append(c)) is None
+    assert calls==[]
+    def fails(candidate):
+        calls.append(candidate)
+        raise WebError('WERSS_UNAVAILABLE')
+    with pytest.raises(WebError):
+        store.confirm_provider('alice',candidate,fails)
+    assert store.list('alice')==[]
+    with store.database() as db:
+        assert not db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE owner=?',('alice',)).fetchone()
+    # The rollback does not mark an unsuccessfully registered source as reusable.
+    assert store.confirm_provider('alice',candidate,lambda c:MP)
+    assert len(store.list('alice'))==1
+
+def test_confirm_http_does_not_lock_other_owners_and_same_source_is_reserved(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    store=Store(tmp_path/'parallel-confirm.db')
+    candidate={'biz':BIZ,'label':'publisher','description':''}
+    entered,release=Event(),Event()
+    def slow_subscribe(candidate):
+        entered.set()
+        assert release.wait(10)
+        return MP
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        pending=executor.submit(store.confirm_provider,'alice',candidate,slow_subscribe)
+        try:
+            assert entered.wait(3)
+            unrelated=executor.submit(store.add,'bob','zhihu','topic','topic',{'query':'topic'})
+            assert unrelated.result(timeout=2)
+            with pytest.raises(WebError) as busy:
+                store.confirm_provider('bob',candidate,lambda c:pytest.fail('duplicate registration'))
+            assert busy.value.code=='FOLLOW_SOURCE_BUSY'
+            # A new shared cooldown during HTTP prevents late local opt-in.
+            with store.database() as db:
+                db.execute("INSERT INTO follow_source_cooldowns VALUES('werss',?)",(9999999999,))
+        finally:
+            release.set()
+        with pytest.raises(WebError) as limited:
+            pending.result(timeout=3)
+        assert limited.value.code=='WERSS_RATE_LIMITED' and store.list('alice')==[]
+    with store.database() as db:
+        db.execute('DELETE FROM follow_source_cooldowns')
+    assert store.confirm_provider('alice',candidate,lambda c:pytest.fail('successful source was already registered'))
+
+def test_delete_existing_follow_during_provider_upgrade_cancels_late_optin(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    store=Store(tmp_path/'cancel-confirm.db')
+    original=store.add('alice','wechat','biz:'+BIZ,'main',{'publisher_id':BIZ,'name':'publisher'})
+    candidate={'biz':BIZ,'label':'publisher','description':''}
+    entered,release=Event(),Event()
+    def slow(candidate):
+        entered.set()
+        assert release.wait(10)
+        return MP
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        pending=executor.submit(store.confirm_provider,'alice',candidate,slow)
+        try:
+            assert entered.wait(3)
+            assert store.remove('alice',original)
+        finally:
+            release.set()
+        with pytest.raises(WebError) as cancelled:
+            pending.result(timeout=3)
+        assert cancelled.value.code=='FOLLOW_NOT_FOUND'
+    assert store.list('alice')==[]
+    with store.database() as db:
+        assert not db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE owner=?',('alice',)).fetchone()
+    # A later explicit follow can reuse the successful source registration.
+    assert store.confirm_provider('alice',candidate,lambda c:pytest.fail('duplicate registration'))
