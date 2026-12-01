@@ -56,6 +56,8 @@ def publisher_bucket(target, criteria):
         return 'selected'
     if campus and not selected and not criteria.get('selected_only'):
         return 'university'
+    if not selected and not campus and criteria.get('unlisted_publisher') is True:
+        return 'unverified'
     return None
 
 
