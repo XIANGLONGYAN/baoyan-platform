@@ -635,6 +635,22 @@ def ensure_office():
     return missing
 
 
+def office_smoke(python):
+    """Run OFFICE_SMOKE as the service user. Outside systemd it has no writable /tmp or home, so give it its own."""
+    work = STATE / 'office-smoke'
+    if work.is_symlink():
+        raise ValueError('Office smoke directory cannot be a symbolic link')
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(mode=0o700, parents=True)
+    user = pwd.getpwnam('yanluai')
+    os.chown(work, user.pw_uid, user.pw_gid)
+    try:
+        run(['runuser', '-u', 'yanluai', '--', 'env', f'TMPDIR={work}', f'HOME={work}', f'XDG_CACHE_HOME={work / "cache"}',
+             python, '-B', '-c', OFFICE_SMOKE])
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def check_health(revision):
     for _ in range(40):
         try:
@@ -691,7 +707,7 @@ def install(archive, revision):
         run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
              'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
         # Convert real Chinese Word and PPT files as the service user before this release goes live.
-        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c', OFFICE_SMOKE])
+        office_smoke(venv / 'bin/python')
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
