@@ -23,6 +23,7 @@ from xml.sax.saxutils import escape
 
 from lxml import etree
 import pypdfium2 as pdfium
+from pypdf import PdfReader
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -139,8 +140,8 @@ def text(slide, name, lines, x, y, w, h, *, size=22, color="333333", bold=False,
     return shape
 
 
-def furniture(slide, theme, page):
-    """Quiet folio and header; no content-specific decoration survives filling."""
+def furniture(slide, theme):
+    """Quiet header and footer; no fixed page numbers survive slide copying."""
     if theme.id == "ppt-academic-blue":
         block(slide, 0, 0, 13.333, .08, theme.ink)
         block(slide, .76, 1.62, .5, .045, theme.accent)
@@ -152,8 +153,6 @@ def furniture(slide, theme, page):
         block(slide, 10.9, 0, 2.433, .17, theme.soft)
         block(slide, .8, 1.61, .55, .055, theme.accent, rounded=True)
     block(slide, .8, 7.02, 11.7, .012, theme.line if theme.id == "ppt-dark" else "E4E7EB")
-    text(slide, "deco-folio", [f"{page:02d}"], 11.92, 7.1, .58, .22,
-         size=10, color=theme.muted, after=0)
 
 
 def heading(slide, theme, title):
@@ -221,8 +220,8 @@ def section(slide, theme, item):
              size=44, color=theme.ink, bold=True)
 
 
-def content(slide, theme, item, page):
-    furniture(slide, theme, page)
+def content(slide, theme, item):
+    furniture(slide, theme)
     heading(slide, theme, item["title"])
     layout = item["layout"]
     if layout == "two_column":
@@ -285,7 +284,7 @@ def build_deck(theme: Theme, samples: list[dict], target: Path):
     for relation in list(prs.part.package._rels.values()):
         if relation.reltype.endswith("/thumbnail"):
             prs.part.package.drop_rel(relation.rId)
-    for index, item in enumerate(samples, 1):
+    for item in samples:
         slide = prs.slides.add_slide(prs.slide_layouts[6])
         slide.name = item["layout"]
         slide._template_accent = theme.accent
@@ -298,7 +297,7 @@ def build_deck(theme: Theme, samples: list[dict], target: Path):
         elif item["layout"] == "closing":
             closing(slide, theme, item)
         else:
-            content(slide, theme, item, index)
+            content(slide, theme, item)
         slide.notes_slide.notes_text_frame.text = item["notes"]
     # Avoid hidden Calibri/theme fallbacks in masters, layouts and notes.
     for part in prs.part.package.iter_parts():
@@ -351,6 +350,17 @@ def convert_pdf(pptx: Path, output: Path, soffice: str, fonts: Path) -> Path:
     pdf = output / f"{pptx.stem}.pdf"
     if process.returncode or not pdf.is_file():
         raise RuntimeError(f"LibreOffice conversion failed: {stdout}\n{stderr}")
+    reader = PdfReader(pdf)
+    expected = Presentation(pptx)
+    if len(reader.pages) != len(expected.slides):
+        raise ValueError("LibreOffice changed the slide count")
+    for page, slide in zip(reader.pages, expected.slides):
+        extracted = "".join(page.extract_text().split())
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                for paragraph in shape.text_frame.paragraphs:
+                    if "".join(paragraph.text.split()) not in extracted:
+                        raise ValueError(f"LibreOffice dropped text from {slide.name}/{shape.name}")
     return pdf
 
 
@@ -397,14 +407,20 @@ def main():
     for theme in THEMES:
         target = TEMPLATES / theme.id
         target.mkdir(parents=True, exist_ok=True)
-        build_deck(theme, samples, target / "template.pptx")
-        with tempfile.TemporaryDirectory(prefix=theme.id + "-", dir=temporary) as work:
-            pdf = convert_pdf(target / "template.pptx", Path(work), args.soffice, args.font_dir)
-            render_previews(pdf, target)
         meta = dict(id=theme.id, kind="ppt", name=theme.name, language="zh", tags=[theme.tag],
                     photo=False, order=theme.order, pages=7,
                     license=dict(name="原创", source="", file=""))
-        (target / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        with tempfile.TemporaryDirectory(prefix=theme.id + "-", dir=temporary) as work:
+            staging = Path(work) / "assets"
+            staging.mkdir()
+            build_deck(theme, samples, staging / "template.pptx")
+            pdf = convert_pdf(staging / "template.pptx", Path(work) / "office", args.soffice, args.font_dir)
+            render_previews(pdf, staging)
+            (staging / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            # Publish only verified complete files; a concurrent reader must
+            # never see a half-written PPTX or a preview from a failed export.
+            for artifact in staging.iterdir():
+                artifact.replace(target / artifact.name)
         print(f"Built {theme.id}: template.pptx, thumbnail.png, 7 previews", flush=True)
 
 
