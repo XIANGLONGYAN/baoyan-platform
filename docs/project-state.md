@@ -1,5 +1,11 @@
 # 当前项目状态与下一步
 
+## 2026-12-01 生产个人小红书扫码供应服务已启用
+
+- 用户明确要求按main的`enable-xhs-sessions`操作执行一次。执行前核对main与公网均为`e0706882ae2eb3a328df109c17e078b7ad04ac6d`、发布46607172481整体SUCCESS，没有其他发布/运维进行中。自动审核临时暂停，避免并行自动合并。
+- [运维46630511568](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46630511568)整体SUCCESS，启用事务exit_code=0。2026-12-01 10:50:52 UTC的布尔诊断全部inspected=true：个人配置存在，personal_running=true、personal_enabled_on_boot=true、socket_present=true；web/worker均运行、均加载预期socket，权限均通过，web_worker_same_nonempty_socket=true。独立公网health正常且revision仍为e0706882ae。
+- 结论为供应服务已启用并完成web/worker路由探针；本轮未索取或展示Cookie/令牌，未代用户扫码、发起二维码或进行真人检索。用户应在自己的工作台连接页获取二维码并使用自己的账号授权，再分别验收登录状态、有限检索、恢复/撤销与隔离。历史未启用诊断保留其日期，本条覆盖当前运维状态。
+
 ## 2026-11-30 PR143复核与合入准备
 
 - 负责人要求 #143 无阻断问题则合入。原head `25e6bbd04119bfb599220204ad0c75386261c5d5` 的CI46256353437成功，GitHub API确认其tree与CI合并提交 `08f2d93f8463e5e25c9e814eb9a8ac05c1302f5b` 完全相同（e7c9855a2667cbceb3e46aa055ec7118a98d98c0）。历史自动审核仅因CI检出合并提交阻断的判断不成立；上一轮三项实际问题已修复，最新完整审查没有新增P1/P2。
