@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import { useAuth } from '../accounts/AuthProvider';
 import FollowPanel, { sourceFollowsKey } from './FollowPanel';
 import PersonalLogin from './PersonalLogin';
+import ReaderConnection from './ReaderConnection';
 import './platform-connections.css';
 
 function useStatus<T>(key: readonly string[], path: string) {
@@ -24,7 +25,20 @@ function Contents({owner}: {owner:string}) {
       <button type="button" aria-expanded={section === 'wechat'} onClick={() => setSection(section === 'wechat' ? null : 'wechat')}>管理公众号关注</button>
       {section === 'wechat' && <FollowPanel discovery="" candidates={[]} initialOpen wechatOnly />}</section>
     <section><h3>知乎</h3><p>{capability.data ? capability.data.zhihu_search_configured ? '工作台公开检索凭据已配置' : '工作台公开检索凭据未配置' : capability.isError ? '暂时无法读取检索配置' : '正在读取检索配置…'}</p>
-      <p>遇到受限文章，可从检索结果打开知乎原文，在知乎确认本人登录。</p></section>
+      <p>在知乎完成本人登录后，可用同一个浏览器读取本人可见的文章。</p>
+      <ReaderConnection key={owner} owner={owner} />
+      <p><a href="https://www.zhihu.com/signin" target="_blank" rel="noreferrer">前往知乎登录</a>
+        {' · '}<Link to="/research/library">打开收藏夹继续阅读</Link></p>
+      <details>
+        <summary>登录后如何回到工作台继续阅读？</summary>
+        <ol>
+          <li>在知乎登录窗口完成登录，打开需要阅读的原文，确认正文可见。</li>
+          <li>返回工作台收藏夹，打开同一篇收藏，使用本机阅读器补读。</li>
+          <li>如果补读暂停并出现“已在官方页面确认可读，继续补读”，点击该按钮继续读取原收藏。</li>
+        </ol>
+        <p>桌面 Chrome 或 Edge 可<a href="/assets/local-article-reader.zip" download>下载本机阅读器</a>并解压，在扩展管理页开启开发者模式，加载已解压的扩展。返回已登录的工作台，点击阅读器图标绑定当前工作台账号。</p>
+        <p>此处显示的是工作台公开搜索配置。本人知乎登录由知乎页面确认，搜索凭据配置后仍需实际检索才能确认可用。</p>
+      </details></section>
   </div>;
 }
 
