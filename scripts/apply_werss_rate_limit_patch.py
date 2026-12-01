@@ -11,6 +11,18 @@ UPSTREAM_COMMIT = '8fe5bf93874383b5956026f3747885e3674b1857'
 START = "                if msg['base_resp']['ret'] == 200013:\n"
 END = "                if msg['base_resp']['ret'] == 200003:\n"
 REPLACEMENT = START + "                    raise RuntimeError('WeChat freq control ret=200013; wait before retrying')\n\n"
+NETWORK_HANDLERS = '''            except requests.exceptions.Timeout:
+                print("Request timed out")
+                break
+            except requests.exceptions.RequestException as e:
+                print(f"Request error: {e}")
+                break
+'''
+NETWORK_REPLACEMENT = '''            except requests.exceptions.Timeout:
+                raise RuntimeError('WeRSS upstream request timeout') from None
+            except requests.exceptions.RequestException:
+                raise RuntimeError('WeRSS upstream network failure') from None
+'''
 
 
 def apply(checkout: Path):
@@ -26,10 +38,13 @@ def apply(checkout: Path):
     if expected.count(START) != 1 or expected.count(END) != 1:
         raise ValueError('Unexpected WeRSS rate-limit branch')
     first, last = expected.index(START), expected.index(END)
-    patched = expected[:first] + REPLACEMENT + expected[last:]
+    rate_patched = expected[:first] + REPLACEMENT + expected[last:]
+    if rate_patched.count(NETWORK_HANDLERS) != 1:
+        raise ValueError('Unexpected WeRSS network exception handlers')
+    patched = rate_patched.replace(NETWORK_HANDLERS, NETWORK_REPLACEMENT)
     if source == patched:
         return False
-    if source != expected:
+    if source not in (expected, rate_patched):
         raise ValueError('WeRSS collector has other local edits; refusing to replace them')
     path.write_text(patched, encoding='utf-8', newline='\n')
     return True

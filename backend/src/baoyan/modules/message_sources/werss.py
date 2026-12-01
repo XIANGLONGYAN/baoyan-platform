@@ -4,12 +4,21 @@ Only the operator-configured origin receives HTTP requests; upstream avatar URLs
 are intentionally never forwarded to the subscription endpoint.
 """
 import base64
+import json
+import logging
 import os
 import re
 from urllib.parse import quote, urlsplit
 
 import httpx
 from baoyan.web_sources import WebError
+
+logger = logging.getLogger(__name__)
+
+
+def request_failure(phase, kind):
+    # Fixed fields only: request URLs and exception text can contain credentials.
+    logger.warning(json.dumps({'event': 'werss_request', 'phase': phase, 'error_type': kind}))
 
 
 def configured():
@@ -53,6 +62,8 @@ class WeRSS:
             raise WebError('WERSS_NOT_CONFIGURED')
 
     def request(self, method, path, **kwargs):
+        phase = 'refresh' if path.startswith('/mps/update/') else 'article_list' if path == '/articles' else 'discovery'
+        failure_kind = 'UpstreamResponseError'
         try:
             with httpx.Client(timeout=25, follow_redirects=False, trust_env=False) as client:
                 r = client.request(method, self.base + path,
@@ -66,6 +77,12 @@ class WeRSS:
                 failure = body.get('detail', body)
                 if isinstance(failure, dict) and failure.get('code') != 0:
                     message = str(failure.get('message', ''))
+                    if 'WeRSS upstream request timeout' in message:
+                        failure_kind = 'UpstreamTimeout'
+                        raise WebError('WERSS_UNAVAILABLE')
+                    if 'WeRSS upstream network failure' in message:
+                        failure_kind = 'UpstreamNetworkError'
+                        raise WebError('WERSS_UNAVAILABLE')
                     if failure.get('code') == 40402:
                         raise WebError('FOLLOW_SOURCE_BUSY')
                     if ('200013' in message
@@ -78,9 +95,13 @@ class WeRSS:
                 if not isinstance(data, dict):
                     raise ValueError
                 return data
-        except WebError:
+        except WebError as error:
+            request_failure(phase, error.code if error.code != 'WERSS_UNAVAILABLE' else failure_kind)
             raise
-        except (httpx.HTTPError, ValueError, KeyError):
+        except (httpx.HTTPError, ValueError, KeyError) as error:
+            kind = next((cls.__name__ for cls in (httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError,
+                                                  httpx.HTTPError, ValueError, KeyError) if isinstance(error, cls)), 'OtherError')
+            request_failure(phase, kind)
             raise WebError('WERSS_UNAVAILABLE') from None
 
     def candidate(self, biz, label, description='', title='', url=''):

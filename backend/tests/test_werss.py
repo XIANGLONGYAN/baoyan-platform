@@ -319,3 +319,36 @@ def test_upgrade_seeds_shared_cooldown_from_existing_limited_follow(tmp_path, up
     with store.database() as db:
         assert db.execute("SELECT until_time FROM follow_source_cooldowns WHERE source='werss'").fetchone()[0] == 3700
     assert Store(store.path).claim(now=3700) is not None
+
+
+@pytest.mark.parametrize('failure_phase', ['refresh','refresh_timeout','article_list'])
+def test_network_failure_phase_logged_without_private_payload_then_recovers(upstream, monkeypatch, caplog, failure_phase):
+    import logging
+    from baoyan.modules.message_sources import werss
+    caplog.set_level(logging.WARNING,logger=werss.__name__)
+    private='private-token-cookie-url'
+    state={'failed':True}
+    target_phase='refresh' if failure_phase.startswith('refresh') else 'article_list'
+    def handle(request):
+        is_refresh='/mps/update/' in request.url.path
+        phase='refresh' if is_refresh else 'article_list'
+        if state['failed'] and phase==target_phase:
+            if is_refresh:
+                return httpx.Response(200,json={'code':50002,'message':('WeRSS upstream request timeout ' if failure_phase=='refresh_timeout' else 'WeRSS upstream network failure ')+private})
+            raise httpx.ReadTimeout(private)
+        return httpx.Response(200,json={'code':0,'data':{'list':[] if is_refresh else upstream['articles']}})
+    monkeypatch.setattr(werss.httpx,'Client',lambda **kw:httpx._client.Client(transport=httpx.MockTransport(handle),**kw))
+    if target_phase=='refresh':
+        articles,error=WeRSS().collect({'werss_biz':BIZ,'werss_id':MP})
+        assert error=='WERSS_UNAVAILABLE' and len(articles)==1
+    else:
+        with pytest.raises(WebError) as failure:
+            WeRSS().collect({'werss_biz':BIZ,'werss_id':MP})
+        assert failure.value.code=='WERSS_UNAVAILABLE'
+    events=[json.loads(r.message) for r in caplog.records if r.name==werss.__name__]
+    assert events[-1]=={'event':'werss_request','phase':target_phase,'error_type':('UpstreamTimeout' if failure_phase=='refresh_timeout' else 'UpstreamNetworkError') if target_phase=='refresh' else 'TimeoutException'}
+    assert private not in caplog.text
+    assert all(set(e)=={'event','phase','error_type'} for e in events)
+    state['failed']=False
+    articles,error=WeRSS().collect({'werss_biz':BIZ,'werss_id':MP})
+    assert error is None and len(articles)==1
