@@ -1,11 +1,15 @@
 """Manage only the authenticated workbench owner's follow targets."""
 
+import asyncio
 import json
+import re
 import unicodedata
 from typing import Annotated, Literal
 
 from baoyan.modules.message_sources.wechat import read_article
-from baoyan.modules.message_sources.wechat_search import article_key, selected_ids, university_accounts
+from baoyan.modules.message_sources.wechat_search import (
+    article_key, candidate_url, search_wechat, selected_ids, university_accounts, university_article_links, verified_identity,
+)
 from baoyan.web_sources import WebError
 from uuid import UUID
 
@@ -76,6 +80,27 @@ class Follow(BaseModel):
 
 class ArticleInput(BaseModel):
     url: str = Field(max_length=2000)
+    enable_on_create: bool = True
+    expected_publisher_id: str | None = Field(default=None, max_length=80)
+
+
+class WechatAccountLookup(BaseModel):
+    mode: Literal['account', 'article'] = 'account'
+    query: str = Field(min_length=2, max_length=2000)
+
+
+class WechatAccountMatch(BaseModel):
+    publisher_id: str
+    label: str
+    title: str
+    url: str
+    official_evidence_url: str | None
+    discovery_url: str | None = None
+
+
+def account_name(value: str) -> str:
+    normalized = unicodedata.normalize('NFKC', value).casefold()
+    return ''.join(char for char in normalized if char.isalnum()).removesuffix('微信公众号')
 
 
 class PersonalArticle(Evidence):
@@ -140,6 +165,69 @@ def create_router(store, discoveries, owner_dependency):
             'follows': store.list(owner),
         }
 
+    @router.post('/wechat-account-lookup', response_model=list[WechatAccountMatch])
+    async def lookup_accounts(payload: WechatAccountLookup, owner: str = Depends(owner_dependency)):
+        term = payload.query.strip()
+        original = candidate_url(term)
+        name = account_name(term)
+        if not original and (not 2 <= len(term) <= 96 or len(name) < 2
+                             or not any(char.isalnum() for char in name)):
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        try:
+            result = await asyncio.wait_for(
+                search_wechat(term if payload.mode == 'article' else f'{term} 公众号', direct_urls=(original,) if original else ()), timeout=35,
+            )
+        except TimeoutError:
+            raise HTTPException(503, detail={'code': 'FOLLOW_TEMPORARILY_UNAVAILABLE'}) from None
+        except WebError as error:
+            raise HTTPException(503, detail={'code': error.code}) from None
+        def collect_matches(hits, references):
+            for hit in hits:
+                if not verified_identity(hit):
+                    continue
+                reference = references.get(hit.url)
+                publisher = account_name(hit.publisher)
+                same_name = name in publisher or name in account_name(CAMPUS_NAMES.get(hit._publisher_alias, ''))
+                if not same_name and reference:
+                    section = account_name(reference[2])
+                    campus = re.fullmatch(r'(.{2,16}?大学)(.{3,})', name)
+                    if campus and any(re.search(r'大学(?!生)', value.replace(campus[1], ''))
+                                      for value in (section, publisher)):
+                        continue
+                    same_name = name in section or bool(
+                        campus and campus[1] in account_name(reference[1])
+                        and (campus[2] in section or campus[2] in publisher))
+                title = account_name(hit.title)
+                title_matches = name == title or (len(name) >= 4 and name in title)
+                if not original and not (title_matches if payload.mode == 'article' else same_name):
+                    continue
+                matches.setdefault(hit.verified_publisher_id, WechatAccountMatch(
+                    publisher_id=hit.verified_publisher_id, label=hit.publisher, title=hit.title,
+                    url=hit.url, official_evidence_url=hit.evidence_url,
+                    discovery_url=reference[0] if reference else None,
+                ))
+
+        matches = {}
+        collect_matches(result.items, {})
+        if not matches and not original and payload.mode == 'account':
+            async def check_public_links():
+                references = await university_article_links(name)
+                if not references:
+                    return [], {}
+                public_links = await search_wechat('', direct_urls=references)
+                return public_links.items, references
+
+            try:
+                alternatives, references = await asyncio.wait_for(check_public_links(), timeout=14)
+            except (TimeoutError, WebError):
+                alternatives, references = [], {}
+            collect_matches(alternatives, references)
+        else:
+            alternatives = []
+        if not matches and any(hit.read_status == 'verification_required' for hit in (*result.items, *alternatives)):
+            raise HTTPException(422, detail={'code': 'VERIFICATION_REQUIRED'})
+        return list(matches.values())
+
     @router.post('/wechat-article-follows', response_model=Created)
     def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
         try:
@@ -155,15 +243,29 @@ def create_router(store, discoveries, owner_dependency):
         by_alias, by_id = UNIVERSITY_WECHAT_IDS.get(alias), campus.get(publisher)
         if ((by_alias and by_id and by_alias != by_id) or ((by_alias or by_id) and publisher in selected)):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        if payload.expected_publisher_id and (
+            publisher != payload.expected_publisher_id
+            or (article.get('article_key') or (None,))[0] != publisher
+        ):
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         if by_alias and alias in CAMPUS_NAMES:
             target, label, criteria = alias, CAMPUS_NAMES[alias], {'account': alias}
-        elif article['publisher'] and publisher and (by_id or publisher in selected):
+        elif article['publisher'] and publisher and (
+            by_id or publisher in selected or payload.expected_publisher_id
+        ):
             target, label = 'biz:' + publisher, article['publisher']
             criteria = {'publisher_id': publisher, 'name': label}
+            if not by_id and publisher not in selected:
+                criteria['unlisted_publisher'] = True
+                heading = unicodedata.normalize('NFKC', article['title']).strip()
+                prefix, *activity = re.split(r'20[0-9]{2}|夏令营|招生|预推免|考核|复试|报名', heading, maxsplit=1)
+                subject = account_name(prefix)
+                if activity and 3 <= len(subject) <= 64:
+                    criteria['publisher_search_term'] = subject
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
-        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=True, seed=seed, seed_publisher=publisher)
+        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=payload.enable_on_create, seed=seed, seed_publisher=publisher)
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}
