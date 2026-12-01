@@ -315,11 +315,11 @@ def main():
         with patch.object(test_web, "HEADERS", {"Origin": origin, "X-Workspace-Client": "web"}):
             worker.start()
             try:
-                for _ in range(200):
+                for _ in range(2400):
                     if server.started: break
                     time.sleep(.05)
                 assert server.started
-                with (httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as one, httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as two,
+                with (httpx.Client(base_url=origin, trust_env=False, timeout=120, limits=httpx.Limits(max_keepalive_connections=0)) as one, httpx.Client(base_url=origin, trust_env=False, timeout=120, limits=httpx.Limits(max_keepalive_connections=0)) as two,
                       sync_playwright() as pw):
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))

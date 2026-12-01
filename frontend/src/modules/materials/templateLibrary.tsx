@@ -35,7 +35,7 @@ export function TemplateImage({ id, name = 'thumbnail.png', label }: { id: strin
 
 export function TemplateStrip({ kind, href }: { kind: 'resume_docx' | 'ppt'; href: string }) {
   const library = useTemplateLibrary();
-  return <div className="template-strip-files">{library.data?.filter(t => t.kind === kind).slice(0, 3).map(item => <Link key={item.id} to={href} aria-label={`查看${item.name}模板`}><TemplateImage id={item.id} label={item.name + '示例'} /><span>{item.name}</span></Link>)}</div>;
+  return <div className="template-strip-files">{library.data?.filter(t => t.kind === kind).slice(0, 3).map(item => <Link key={item.id} to={href} aria-label={`查看${item.name}模板`}><TemplateImage id={item.id} label={item.name + '示例'} /></Link>)}</div>;
 }
 
 export function MaterialTemplates() {

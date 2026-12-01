@@ -99,6 +99,8 @@ def test_authenticated_catalog_download_and_native_journeys(web,library,monkeypa
     client,_,_,_,account_dir,_=web
     # Runtime test root is selected before the requests; production scans at application assembly.
     data=client.get(BASE+'/template-library',headers=HEADERS).json();assert len(data)==4
+    assert [t['id'] for t in client.get(BASE+'/templates',headers=HEADERS).json()]==['classic','modern']
+    assert [t['id'] for t in client.get(BASE+'/ppt/templates',headers=HEADERS).json()]==['ppt-classic','ppt-modern']
     for meta in data:
         response=client.get(BASE+f"/template-library/{meta['id']}/download",headers=HEADERS)
         assert response.status_code==200 and "filename*=UTF-8''" in response.headers['content-disposition']

@@ -62,8 +62,7 @@ def add_routes(router, store, profiles, applications, owner_dependency):
 
     @router.get('/ppt/templates', response_model=list[PptTemplate])
     def templates(owner: str = Depends(owner_dependency)):
-        from ..templates.registry import registry
-        return [PptTemplate(id=e.meta.id, name=e.meta.name, preview_url=f'/web-api/materials/template-library/{e.meta.id}/images/thumbnail.png') for e in registry().values() if e.meta.kind == 'ppt'] + [PptTemplate(id=key, name=name, preview_url=f'/web-api/materials/ppt/templates/{key}/preview')
+        return [PptTemplate(id=key, name=name, preview_url=f'/web-api/materials/ppt/templates/{key}/preview')
                 for key, name in TEMPLATES.items()]
 
     @router.get('/ppt/templates/{template}/preview', response_class=Response)

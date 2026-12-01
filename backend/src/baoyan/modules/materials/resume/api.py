@@ -58,8 +58,7 @@ def add_routes(router, store, profiles, owner_dependency):
 
     @router.get('/templates', response_model=list[TemplateRead])
     def templates(owner: str = Depends(owner_dependency)):
-        from ..templates.registry import registry
-        return [TemplateRead(id=e.meta.id, name=e.meta.name) for e in registry().values() if e.meta.kind == 'resume_docx'] + [TemplateRead(id=key, name=name) for key, name in TEMPLATE_NAMES.items()]
+        return [TemplateRead(id=key, name=name) for key, name in TEMPLATE_NAMES.items()]
 
     @router.get('/templates/{template}/preview', response_class=Response,
                 responses={200: {'content': {'image/png': {}}, 'description': 'Page 1 of the fictional sample'}})
