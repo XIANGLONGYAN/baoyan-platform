@@ -91,9 +91,13 @@ async def search_unlisted_publisher(criteria, options):
 
     try:
         alternative = await asyncio.wait_for(read_public_links(), timeout=14)
-        if alternative and any(verified_identity(hit) for hit in alternative.items):
+        if alternative and (any(verified_identity(hit) for hit in alternative.items)
+                            or wechat_check_error(alternative.items) == 'VERIFICATION_REQUIRED'):
             return alternative
-    except (WebError, TimeoutError):
+    except WebError as error:
+        if error.code in {'OFFICIAL_ACCESS_RESTRICTED', 'VERIFICATION_REQUIRED'}:
+            raise
+    except TimeoutError:
         pass
     if search_error is not None:
         raise search_error

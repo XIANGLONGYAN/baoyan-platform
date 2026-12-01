@@ -414,3 +414,25 @@ def test_unlisted_publisher_search_respects_platform_verification(monkeypatch):
     monkeypatch.setattr(follow_runner, 'search_wechat', verification)
     result = asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
     assert follow_runner.wechat_check_error(result.items) == 'VERIFICATION_REQUIRED'
+
+    async def one_reference(*args, **kwargs):
+        return ['https://mp.weixin.qq.com/s/testgate']
+
+    async def no_primary_hit_then_gate(*args, **kwargs):
+        return await verification() if kwargs.get('direct_urls') else WeChatResults(items=[])
+
+    monkeypatch.setattr(follow_runner, 'university_article_links', one_reference)
+    monkeypatch.setattr(follow_runner, 'search_wechat', no_primary_hit_then_gate)
+    second = asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    assert follow_runner.wechat_check_error(second.items) == 'VERIFICATION_REQUIRED'
+
+    async def no_primary_hit_then_restriction(*args, **kwargs):
+        return await restricted() if kwargs.get('direct_urls') else WeChatResults(items=[])
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', no_primary_hit_then_restriction)
+    try:
+        asyncio.run(follow_runner.search_unlisted_publisher(criteria, options))
+    except WebError as error:
+        assert error.code == 'OFFICIAL_ACCESS_RESTRICTED'
+    else:
+        raise AssertionError('The restriction of an indexed public reference must be preserved.')
