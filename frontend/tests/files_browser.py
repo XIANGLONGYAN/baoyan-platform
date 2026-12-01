@@ -18,7 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.web import create_web_app
-from profile_browser import call, confirm, image_bytes, no_overflow, open_page, record_put, status, STUDENT, test_web, certificate_model, certificates
+from profile_browser import call, confirm, image_bytes, no_overflow, open_page, record_put, status, STUDENT, test_web, certificate_model, certificates, model_calls
 
 ROOT = Path(__file__).resolve().parents[2]
 PROOF = ROOT / 'var/files-proof'
@@ -82,8 +82,27 @@ def journey(browser, origin, client, width):
         expect(page.get_by_label('上传文件夹', exact=True)).to_have_value(fids['award_certificate'])
         proof = page.get_by_role('article', name=file['filename'], exact=True)
         expect(proof.get_by_role('img')).to_be_visible()
+        before_calls = len(model_calls)
+        page.get_by_label('上传证明文件', exact=True).set_input_files({'name': '【示例】等待识别.png', 'mimeType': 'image/png', 'buffer': image_bytes()})
+        expect(page.locator('.pb-library-notice')).to_have_text('已上传。可以识别证书里的获奖信息')
+        assert len(model_calls) == before_calls
+        waiting = page.get_by_role('article', name='【示例】等待识别.jpg', exact=True)
+        expect(waiting.get_by_role('button', name='识别证书', exact=True)).to_be_visible()
+        waiting.get_by_role('button', name='删除', exact=True).click()
+        expect(waiting).to_have_count(0)
         proof.get_by_role('button', name='识别证书', exact=True).click()
+        consent = page.get_by_role('dialog', name='识别证书', exact=True)
+        expect(consent).to_contain_text('这张图片会发给 AI 识别。请先确认图片里没有身份证号、手机号等个人信息，或已遮挡。')
+        assert len(model_calls) == before_calls
+        no_overflow(page); page.screenshot(path=PROOF / f'image-consent-{width}.png', full_page=True)
+        consent.get_by_role('button', name='取消', exact=True).click()
+        expect(consent).to_be_hidden()
+        assert len(model_calls) == before_calls
+        proof.get_by_role('button', name='识别证书', exact=True).click()
+        consent.get_by_role('button', name='确认识别', exact=True).click()
+        expect(consent).to_be_hidden()
         expect(page.locator('.pb-library-notice')).to_have_text('识别出 2 条新记录，去个人画像确认')
+        assert len(model_calls) == before_calls + 1
         proof.get_by_role('button', name='查看识别记录', exact=True).click()
         expect(page.locator('.pb-library-notice')).to_have_text('识别出 2 条新记录，去个人画像确认')
         page.go_back()

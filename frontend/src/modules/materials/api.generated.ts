@@ -2701,6 +2701,8 @@ export interface components {
         };
         /** RecognitionRead */
         RecognitionRead: {
+            /** Consented At */
+            consented_at?: string | null;
             /**
              * File Id
              * Format: uuid
@@ -2723,6 +2725,11 @@ export interface components {
         };
         /** RecognitionWrite */
         RecognitionWrite: {
+            /**
+             * Image Consent
+             * @default false
+             */
+            image_consent: boolean;
             /**
              * Request Id
              * Format: uuid
