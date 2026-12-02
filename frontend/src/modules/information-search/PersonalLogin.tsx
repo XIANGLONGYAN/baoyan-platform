@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ApiError, request } from '../../shared/http';
 
@@ -9,14 +9,23 @@ const endpoint = '/xhs/connection';
 const pollInterval = 3000;
 const failureBackoff = 8000;
 const maximumQrWait = 240000;
+// The server's QR request has a 35-second bound. Allow transport overhead too.
+const qrRequestTimeout = 45000;
 function unsupported(error: unknown) {
   return error instanceof ApiError && (error.status === 404 || error.code === 'PERSONAL_SESSIONS_UNAVAILABLE');
 }
 
 export default function PersonalLogin({ owner, collection }: {owner: string; collection?: boolean}) {
+  return <OwnerLogin key={owner} owner={owner} collection={collection} />;
+}
+
+function OwnerLogin({ owner, collection }: {owner: string; collection?: boolean}) {
   const [code, setCode] = useState<(Code & { deadline: number }) | null>(null);
   const [expired, setExpired] = useState(false);
+  const qrRequest = useRef<AbortController | null>(null);
+  useEffect(() => () => { qrRequest.current?.abort(); }, []);
   const status = useQuery({queryKey: ['personal-xhs-status', owner], retry: false, gcTime: 0,
+    networkMode: 'always',
     refetchOnWindowFocus: false,
     queryFn: ({signal}) => request<Login>(endpoint + '/status', {
       method: 'POST', signal: AbortSignal.any([signal, AbortSignal.timeout(14000)]),
@@ -35,10 +44,21 @@ export default function PersonalLogin({ owner, collection }: {owner: string; col
     return () => clearTimeout(timeout);
   }, [code]);
   const issue = useMutation({
-    mutationFn: (previous: string | undefined) => request<QrResponse>(endpoint + '/qr' +
-      (previous ? '?' + new URLSearchParams({replace_qr:previous}) : ''), {method:'POST'}),
-    onError: () => setCode(null),
-    onSuccess: next => {
+    networkMode: 'always',
+    mutationFn: async (previous: string | undefined) => {
+      qrRequest.current?.abort();
+      const controller = new AbortController();
+      qrRequest.current = controller;
+      const next = await request<QrResponse>(endpoint + '/qr' +
+        (previous ? '?' + new URLSearchParams({replace_qr:previous}) : ''), {
+        method:'POST', expectedUser: owner,
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(qrRequestTimeout)]),
+      });
+      return {next, controller};
+    },
+    onError: () => { if (!qrRequest.current?.signal.aborted) setCode(null); },
+    onSuccess: ({next, controller}) => {
+      if (controller.signal.aborted || qrRequest.current !== controller) return;
       const now = Date.now();
       const deadline = next.image ? Math.min(next.expires_at * 1000, now + maximumQrWait) : now;
       setCode(next.image ? {...next, deadline} : null);

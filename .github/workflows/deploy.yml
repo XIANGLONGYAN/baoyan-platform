@@ -121,12 +121,16 @@ jobs:
           if-no-files-found: error
       - name: Verify platform connections in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/platform_connections_browser.py
+      - name: Verify personal login timeouts, offline recovery and account boundaries
+        run: backend/.venv/bin/python frontend/tests/xhs_personal_login_browser.py
       - name: Preserve platform connection screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: platform-connections-${{ github.sha }}
-          path: var/platform-connections
+          path: |
+            var/platform-connections
+            var/xhs-personal-login
           if-no-files-found: error
       - name: Verify source invitation consent and destinations in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/source_invitation_browser.py
