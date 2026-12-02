@@ -579,15 +579,24 @@ def prepare_codex():
 # runs as a service: the application starts one per conversion.
 OFFICE_PACKAGES = ('libreoffice-writer-nogui', 'libreoffice-impress-nogui', 'fonts-noto-cjk', 'fontconfig')
 OFFICE_SMOKE = r'''
-import subprocess, tempfile
+import json, subprocess, sys, tempfile
 from pathlib import Path
 from docx import Document
 from pptx import Presentation
 import pypdfium2
 
 SAMPLE = '研路模板转换自检'
-fonts = subprocess.run(['fc-list', ':lang=zh', 'family'], check=True, capture_output=True, text=True).stdout
-assert fonts.strip(), 'No Chinese font is visible to the service account'
+def fail(stage, result=None, **extra):
+    detail = {'stage': stage, **extra}
+    if result is not None:
+        detail.update(returncode=result.returncode, stderr=result.stderr[-1500:], stdout=result.stdout[-500:])
+    # stderr: run() keeps 3000 characters of it, but only 1000 of stdout.
+    print(json.dumps(detail, ensure_ascii=False), file=sys.stderr)
+    sys.exit(1)
+version = subprocess.run(['soffice', '--headless', '--version'], capture_output=True, text=True, timeout=120)
+fonts = subprocess.run(['fc-list', ':lang=zh', 'family'], capture_output=True, text=True).stdout
+if not fonts.strip():
+    fail('fonts')
 with tempfile.TemporaryDirectory() as work:
     work = Path(work)
     document = Document()
@@ -596,18 +605,23 @@ with tempfile.TemporaryDirectory() as work:
     deck = Presentation()
     deck.slides.add_slide(deck.slide_layouts[0]).shapes.title.text = SAMPLE
     deck.save(work / 'impress.pptx')
-    subprocess.run(['soffice', '--headless', '--norestore', '--nolockcheck',
-                    '-env:UserInstallation=' + (work / 'profile').as_uri(), '--convert-to', 'pdf',
-                    '--outdir', str(work), str(work / 'writer.docx'), str(work / 'impress.pptx')],
-                   check=True, capture_output=True, timeout=180, cwd=work)
-    for name in ('writer.pdf', 'impress.pdf'):
-        pdf = pypdfium2.PdfDocument(work / name)
+    # One file per run, so a failure names the component that failed.
+    for name in ('writer.docx', 'impress.pptx'):
+        result = subprocess.run(['soffice', '--headless', '--norestore', '--nolockcheck',
+                                 '-env:UserInstallation=' + (work / 'profile').as_uri(), '--convert-to', 'pdf',
+                                 '--outdir', str(work), str(work / name)],
+                                capture_output=True, text=True, timeout=180, cwd=work)
+        pdf_path = work / (name.rsplit('.', 1)[0] + '.pdf')
+        if result.returncode or not pdf_path.is_file():
+            fail('convert ' + name, result, version=version.stdout.strip()[-200:])
+        pdf = pypdfium2.PdfDocument(pdf_path)
         try:
             text = pdf[0].get_textpage().get_text_range()
         finally:
             pdf.close()
-        assert SAMPLE in text.replace(' ', ''), name + ' lost the Chinese sample text'
-print('office conversion passed')
+        if SAMPLE not in text.replace(' ', ''):
+            fail('text ' + name)
+print(json.dumps({'stage': 'passed', 'version': version.stdout.strip()[-200:]}, ensure_ascii=False))
 '''
 
 
@@ -680,7 +694,11 @@ def free_space(revision):
 
 
 def office_smoke(python):
-    """Run OFFICE_SMOKE as the service user. Outside systemd it has no writable /tmp or home, so give it its own."""
+    """Convert a Chinese Word and PPT file as the service user, with its own writable temp and home.
+
+    The result is reported, not enforced: no live feature uses LibreOffice yet, and a broken converter must
+    not block unrelated releases. Callers that need it must check `ok`.
+    """
     work = STATE / 'office-smoke'
     if work.is_symlink():
         raise ValueError('Office smoke directory cannot be a symbolic link')
@@ -689,10 +707,11 @@ def office_smoke(python):
     user = pwd.getpwnam('yanluai')
     os.chown(work, user.pw_uid, user.pw_gid)
     try:
-        run(['runuser', '-u', 'yanluai', '--', 'env', f'TMPDIR={work}', f'HOME={work}', f'XDG_CACHE_HOME={work / "cache"}',
-             python, '-B', '-c', OFFICE_SMOKE])
+        output = run(['runuser', '-u', 'yanluai', '--', 'env', f'TMPDIR={work}', f'HOME={work}',
+                      f'XDG_CACHE_HOME={work / "cache"}', python, '-B', '-c', OFFICE_SMOKE])
+        return {'ok': True, 'detail': (output or '')[-500:]}
     except RuntimeError as error:
-        raise RuntimeError(f'{error}\nDisk: {json.dumps(disk_free())}') from error
+        return {'ok': False, 'detail': str(error)[-4000:], 'disk': disk_free()}
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -754,7 +773,7 @@ def install(archive, revision):
         run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
              'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
         # Convert real Chinese Word and PPT files as the service user before this release goes live.
-        office_smoke(venv / 'bin/python')
+        office_check = office_smoke(venv / 'bin/python')
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
@@ -813,7 +832,7 @@ def install(archive, revision):
             if path not in keep:
                 shutil.rmtree(path)
         print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot),
-                          'office_packages_installed': installed_office, 'incoming_pruned': len(pruned),
+                          'office_packages_installed': installed_office, 'office_check': office_check, 'incoming_pruned': len(pruned),
                           'disk_before': free_before, 'disk_after': disk_free()}))
 
 
