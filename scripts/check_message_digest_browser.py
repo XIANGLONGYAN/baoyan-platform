@@ -1,11 +1,11 @@
-import json, threading, time
+import json, threading, time, re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from fastapi import FastAPI, Header
 from fastapi.testclient import TestClient
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 from baoyan.modules.applications.store import ApplicationStore
 from baoyan.modules.applications.api import create_router
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,7 +23,8 @@ server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=serv
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE"),headless=True)
  for width in (1440,375):
-  empty=False; article_reads=[]
+  empty=False; article_reads=[]; lookup_requests=[]; saved_accounts=[]
+  school_state={'targets':[],'enabled':False,'revision':0,'entry_year':2027,'running':False}
   context=browser.new_context(viewport={'width':width,'height':1000});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   def handle(route):
    path=route.request.url.split('/web-api')[-1].split('?')[0]
@@ -32,10 +33,17 @@ with sync_playwright() as pw:
    data=[]
    if path=='/auth/me':data={'id':'11111111-1111-4111-8111-111111111111','email':'demo@example.com','display_name':'演示账号','is_verified':True}
    elif path=='/auth/config':data={'registration_open':False}
-   elif path=='/notices/following':data={'targets':[],'enabled':False,'revision':0,'entry_year':2027,'running':False}
+   elif path=='/notices/following':
+    if route.request.method=='PUT':school_state.update(route.request.post_data_json);school_state['revision']+=1
+    data=school_state
    elif path=='/notices/following/feed':data={'items':[],'unread':0}
    elif path=='/information-search/wechat-accounts':data=[] if empty else [{'id':'1','target':'biz:demo','label':'示例学院（受控来源样例）'}]
-   elif path=='/information-search/wechat-account-search':data=[{'target':'biz:new','label':'新公众号','reason':'示例','title':'示例文章','url':'https://mp.weixin.qq.com/s/new'}]
+   elif path=='/information-search/wechat-provider/status':data={'configured':False,'article_title_scope':'provider_library'}
+   elif path=='/information-search/wechat-account-lookup':
+    lookup_requests.append(route.request.post_data_json)
+    data=[{'publisher_id':'MTIzNDU2Nzg=','label':'新公众号','title':'示例文章','url':'https://mp.weixin.qq.com/s/new','official_evidence_url':None}]
+   elif path=='/information-search/wechat-article-follows':
+    saved_accounts.append(route.request.post_data_json);data={'id':'2'}
    elif path=='/information-search/wechat-articles':
     article_reads.append(1)
     data=[{'id':1,'target':'biz:demo','label':'示例学院','title':'2027年夏令营报名通知','url':'https://mp.weixin.qq.com/s/digest-e2e-'+str(width),'excerpt':'示例：招生报名机会，请核对原文。','found':1795500000,'is_read':False,'rating':None},{'id':2,'target':'biz:demo','label':'示例学院','title':'校园活动回顾','url':'https://mp.weixin.qq.com/s/news','excerpt':'普通资讯','found':1795500000,'is_read':False,'rating':None}]
@@ -84,13 +92,23 @@ with sync_playwright() as pw:
   for i in range(3):
    dialog.get_by_label('高校',exact=True).nth(i).fill('学校'+str(i))
    dialog.get_by_label('学院',exact=True).nth(i).fill('学院'+str(i))
-  dialog.get_by_role('searchbox',name='还想关注哪个公众号？').fill('新公众号')
-  dialog.get_by_role('button',name='查找公众号',exact=True).click()
-  dialog.get_by_role('button',name='关注',exact=True).click()
+  account_input=dialog.get_by_label('公众号名称、文章标题或原文链接',exact=True)
+  for mode,query in [('account','新公众号'),('article','示例文章标题'),('article','https://mp.weixin.qq.com/s/new')]:
+   dialog.get_by_role('combobox',name=re.compile('^查找方式')).select_option(mode)
+   account_input.fill(query)
+   dialog.get_by_role('button',name='搜索公众号',exact=True).click()
+   expect(dialog.get_by_role('heading',name='新公众号',exact=True)).to_be_visible()
+   assert lookup_requests[-1]=={'query':query,'mode':mode}
+  dialog.get_by_role('button',name='关注该公众号',exact=True).click()
+  expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+  assert saved_accounts[-1]=={'url':'https://mp.weixin.qq.com/s/new','enable_on_create':False,'expected_publisher_id':'MTIzNDU2Nzg='}
   assert dialog.is_visible()
   assert dialog.get_by_label('高校',exact=True).first.input_value()=='学校0'
   page.screenshot(path=str(OUT/f'{width}-mixed-setup.png'),full_page=True)
   dialog.get_by_role('button',name='完成选择',exact=True).click()
+  expect(dialog).not_to_be_visible()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  assert not errors,errors
   context.close()
  browser.close()
 print('BROWSER_PASS')
