@@ -1,0 +1,432 @@
+"""Metadata-only companion with conservative WeChatAppEx UIA tab ownership.
+Real UI driver follows an observed AX contract; dedicated device validation is
+still required. Default invocation defers without touching any window.
+"""
+from __future__ import annotations
+import argparse
+import base64
+from contextlib import contextmanager
+from dataclasses import dataclass
+from datetime import datetime, timezone, timedelta
+import importlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+from typing import Protocol
+from urllib.parse import urlsplit, parse_qs, urlencode
+from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
+
+CHINA = timezone(timedelta(hours=8))
+KEYS = ('__biz', 'mid', 'idx', 'sn')
+
+class Deferred(Exception): pass
+
+@dataclass(frozen=True)
+class Profile:
+    process: str
+    automation_id: str
+    control_type: str
+    value: str
+    account_name: str
+
+@dataclass(frozen=True)
+class Card:
+    handle: str
+    title: str
+    pinned: bool = False
+
+@dataclass(frozen=True)
+class Article:
+    token: str  # opaque handle to ONLY the newly opened article window/tab
+    url: str
+    title: str  # header activity-name only, never document/body text
+    publisher: str  # header js_name only
+
+class UIDriver(Protocol):
+    def busy(self) -> bool: ...
+    def profile(self) -> Profile | None: ...
+    def cards(self, limit: int) -> list[Card]: ...
+    def open_article(self, card: Card) -> Article: ...
+    def close_article(self, token: str) -> bool: ...
+
+class UnvalidatedDriver:
+    """Intentionally does not import pywinauto or inspect a machine."""
+    def busy(self): return True
+
+class PywinautoDriver:
+    """Read only bound profile/card headers and article URL/header fields."""
+    def __init__(self, config):
+        self.config = config
+        self.document = None
+        self.window = None
+        self.card_controls = {}
+        self._desktop = None
+        self._owned = {}
+        self._own_input = None
+    def desktop(self):
+        if self._desktop is None:
+            if sys.platform != 'win32': raise Deferred('windows_required')
+            from pywinauto import Desktop  # optional, lazy
+            self._desktop = Desktop(backend='uia')
+        return self._desktop
+    @staticmethod
+    def process_name(pid):
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)]
+        kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        handle = kernel.OpenProcess(0x1000, False, pid)
+        if not handle: return ''
+        try:
+            size = wintypes.DWORD(32768); buffer = ctypes.create_unicode_buffer(size.value)
+            if not kernel.QueryFullProcessImageNameW(handle, 0, buffer, ctypes.byref(size)): return ''
+            return Path(buffer.value).name
+        finally: kernel.CloseHandle(handle)
+    def input_clock(self):
+        import ctypes
+        from ctypes import wintypes
+        class LastInput(ctypes.Structure):
+            _fields_ = [('cbSize', wintypes.UINT), ('dwTime', wintypes.DWORD)]
+        last = LastInput(); last.cbSize = ctypes.sizeof(last)
+        if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last)): raise Deferred('input_unknown')
+        idle = (ctypes.windll.kernel32.GetTickCount() - last.dwTime) & 0xffffffff
+        return last.dwTime, idle
+    def busy(self):
+        tick, idle = self.input_clock()
+        return idle < 10000 and tick != self._own_input
+    def foreground(self):
+        import ctypes
+        return ctypes.windll.user32.GetForegroundWindow()
+    def click(self, control):
+        if self.busy() or self.foreground() != self.window.handle: raise Deferred('user_busy')
+        control.click_input()
+        self._own_input = self.input_clock()[0]
+    def profile(self):
+        matches = []
+        for window in self.desktop().windows():
+            if self.process_name(window.element_info.process_id) != 'WeChatAppEx.exe': continue
+            for doc in window.descendants(control_type='Document', auto_id='RootWebArea'):
+                # Read only document value/name, never full document text.
+                value = doc.iface_value.CurrentValue
+                parsed = urlsplit(value)
+                if (parsed.scheme == 'weixin' and parsed.netloc == 'resourceid'
+                    and parsed.path == '/SubscriptionProfile/profile.html'
+                    and parse_qs(parsed.query).get('userName') == [self.config['profile_username']]
+                    and doc.element_info.name == self.config['account_name']):
+                    matches.append((window, doc, value))
+        if len(matches) != 1: return None
+        window, doc, value = matches[0]
+        if self.foreground() != window.handle: raise Deferred('foreground_mismatch')
+        self.window, self.document = window, doc
+        return Profile('WeChatAppEx.exe', 'RootWebArea', 'Document', value, doc.element_info.name)
+    def cards(self, limit=10):
+        if self.document is None: raise Deferred('profile_missing')
+        apps = self.document.children(control_type='Group', auto_id='app')
+        if len(apps) != 1: raise Deferred('card_container_unknown')
+        result = []; ordinary = False; self.card_controls = {}
+        for child in apps[0].children():
+            if child.element_info.control_type == 'Text':
+                label = child.element_info.name
+                if label == '置顶': ordinary = False
+                elif re.fullmatch(r'今天|昨天|\d{1,2}月\d{1,2}日|\d{4}年\d{1,2}月\d{1,2}日', label): ordinary = True
+                continue
+            if not ordinary or child.element_info.control_type != 'Group': continue
+            # Immediate text header only; do not traverse body descendants.
+            texts = child.children(control_type='Text')
+            if not texts: continue
+            title = texts[0].element_info.name.strip()
+            if not title or title.startswith('阅读'): continue
+            key = str(len(result)); self.card_controls[key] = child
+            result.append(Card(key, title))
+            if len(result) >= min(limit, 10): break
+        return result
+    @staticmethod
+    def runtime(control):
+        value = control.element_info.runtime_id
+        if not value: raise Deferred('runtime_missing')
+        return tuple(value)
+    @staticmethod
+    def active_close(container):
+        buttons = container.children(control_type='Button')
+        more = [b for b in buttons if b.element_info.name == '更多']
+        close = [b for b in buttons if b.element_info.name == '关闭']
+        return close[0] if len(more) == len(close) == 1 else None
+    def tabs(self):
+        views = self.window.descendants(control_type='Pane', auto_id='view_22')
+        if len(views) != 1: raise Deferred('tabs_unknown')
+        candidates = []
+        for parent in views[0].children(control_type='Pane'):
+            children = parent.children(control_type='Pane')
+            if children and sum(self.active_close(item) is not None for item in children) == 1:
+                mapping = {self.runtime(item): item for item in children}
+                if len(mapping) != len(children): raise Deferred('runtime_duplicate')
+                candidates.append(mapping)
+        if len(candidates) != 1: raise Deferred('tabs_unknown')
+        return candidates[0]
+    def article_header(self, title):
+        matches = []
+        for doc in self.window.descendants(control_type='Document', auto_id='RootWebArea'):
+            value = doc.iface_value.CurrentValue
+            parsed = urlsplit(value)
+            if parsed.scheme != 'https' or parsed.netloc != 'mp.weixin.qq.com' or parsed.path != '/s': continue
+            headings = doc.descendants(control_type='Heading', auto_id='activity-name')
+            publishers = doc.descendants(control_type='Button', auto_id='js_name')
+            if len(headings) != 1 or len(publishers) != 1: continue
+            if headings[0].element_info.name.strip() != title.strip(): continue
+            article = Article('', value, headings[0].element_info.name, publishers[0].element_info.name)
+            canonical_metadata(article, self.config['expected_biz'])
+            if article.publisher.strip() == self.config['account_name']: matches.append(article)
+        if len(matches) != 1: raise Deferred('article_document_unknown')
+        return matches[0]
+    def open_article(self, card):
+        exact_profile(self, self.config)
+        if card.handle not in self.card_controls: raise Deferred('card_stale')
+        before = self.tabs()
+        control = self.card_controls[card.handle]
+        # Immediate title reread avoids clicking a recycled card control.
+        texts = control.children(control_type='Text')
+        if not texts or texts[0].element_info.name.strip() != card.title.strip(): raise Deferred('card_stale')
+        self.click(control)
+        deadline = time.monotonic() + 8
+        while True:
+            after = self.tabs()
+            added = set(after) - set(before)
+            if len(added) == 1 and set(before) < set(after):
+                identity = next(iter(added)); close = self.active_close(after[identity])
+                if close is None: raise Deferred('new_tab_inactive')
+                try: article = self.article_header(card.title)
+                except Deferred:
+                    if time.monotonic() >= deadline: raise
+                else:
+                    token = str(identity)
+                    self._owned[token] = (identity, set(before))
+                    return Article(token, article.url, article.title, article.publisher)
+            elif set(after) != set(before): raise Deferred('new_tab_ambiguous')
+            if time.monotonic() >= deadline: raise Deferred('new_tab_unknown')
+            time.sleep(.2)
+    def close_article(self, token):
+        if token not in self._owned: return False
+        identity, before = self._owned[token]
+        current = self.tabs()
+        if set(current) != before | {identity}: return False
+        close = self.active_close(current[identity])
+        if close is None: return False
+        self.click(close)  # exact newly created tab child, never global Window close
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            if set(self.tabs()) == before:
+                try: exact_profile(self, self.config)
+                except Deferred: pass
+                else:
+                    del self._owned[token]
+                    return True
+            time.sleep(.2)
+        return False
+
+def pywinauto_driver(config): return PywinautoDriver(config)
+
+def canonical_metadata(article: Article, expected_biz: str):
+    p = urlsplit(article.url)
+    if p.scheme != 'https' or p.netloc != 'mp.weixin.qq.com' or p.path != '/s':
+        raise Deferred('article_scope')
+    query = parse_qs(p.query, keep_blank_values=True)
+    if any(len(query.get(k, [])) != 1 for k in KEYS): raise Deferred('article_identity')
+    fields = {k: query[k][0] for k in KEYS}
+    if fields['__biz'] != expected_biz: raise Deferred('publisher_mismatch')
+    if not re.fullmatch(r'\d{1,20}', fields['mid']) or not re.fullmatch(r'\d{1,4}', fields['idx']) or not re.fullmatch(r'[a-fA-F0-9]{32}', fields['sn']):
+        raise Deferred('article_identity')
+    title = article.title.strip()
+    if not title or len(title) > 500: raise Deferred('article_header')
+    url = 'https://mp.weixin.qq.com/s?' + urlencode(fields)
+    # Keep identity compatible with backend; title and sn are not identities.
+    identity = json.dumps([fields['__biz'], fields['mid'], fields['idx']])
+    return identity, {'title': title, 'url': url}
+
+def validate_config(config, *, register=False):
+    p = urlsplit(config['workbench_origin'])
+    if p.scheme != 'http' or p.hostname not in ('127.0.0.1', 'localhost', '::1') or p.username or p.password or p.path not in ('', '/') or p.query or p.fragment:
+        raise Deferred('origin_invalid')
+    if not (register and not config.get('boundfollow_id')) and not re.fullmatch(r'[a-f0-9]{32}', config.get('boundfollow_id','')): raise Deferred('follow_invalid')
+    if not re.fullmatch(r'gh_[0-9a-f]{12}', config['profile_username']): raise Deferred('profile_invalid')
+    if not config.get('expected_biz') or not config.get('owner_id') or not config.get('account_name'):
+        raise Deferred('binding_missing')
+    try:
+        if not re.fullmatch(r'\d{1,32}', base64.b64decode(config['expected_biz'], validate=True).decode('ascii')):
+            raise ValueError
+    except (ValueError, UnicodeError): raise Deferred('biz_invalid') from None
+    return config
+
+def exact_profile(driver, config):
+    if driver.busy(): raise Deferred('user_busy')
+    p = driver.profile()
+    if p is None: raise Deferred('window_missing')
+    value = urlsplit(p.value)
+    users = parse_qs(value.query).get('userName', [])
+    if (p.process != 'WeChatAppEx.exe' or p.automation_id != 'RootWebArea'
+        or p.control_type != 'Document' or p.account_name != config['account_name']
+        or value.scheme != 'weixin' or value.netloc != 'resourceid'
+        or value.path != '/SubscriptionProfile/profile.html'
+        or users != [config['profile_username']]):
+        raise Deferred('profile_mismatch')
+
+def capture(driver, config):
+    exact_profile(driver, config)
+    batch = {}; count = 0
+    for card in driver.cards(limit=10):
+        if card.pinned: continue
+        if count >= 10: break
+        exact_profile(driver, config)
+        article = driver.open_article(card)
+        if not article.token: raise Deferred('new_window_unknown')
+        try:
+            if article.title.strip() != card.title.strip() or article.publisher.strip() != config['account_name']:
+                raise Deferred('article_header_mismatch')
+            key, metadata = canonical_metadata(article, config['expected_biz'])
+            batch[key] = metadata
+        finally:
+            if not driver.close_article(article.token): raise Deferred('restore_failed')
+        exact_profile(driver, config)
+        count += 1
+    if not batch: raise Deferred('no_articles')
+    return batch
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs): raise Deferred('http_redirect')
+
+class Workbench:
+    def __init__(self, config):
+        self.config = config
+        # Private file schema is {owner_id, cookie}; never a password, never logged.
+        auth = json.loads(Path(config['login_file']).read_text(encoding='utf-8'))
+        if auth.get('owner_id') != config['owner_id']: raise Deferred('owner_mismatch')
+        self.cookie = auth['cookie']
+    def request(self, path, payload=None):
+        c = self.config
+        encoded = json.dumps(payload).encode() if payload is not None else None
+        request = Request(c['workbench_origin'].rstrip('/')+'/web-api'+path, data=encoded,
+            headers={'Content-Type':'application/json', 'Cookie':self.cookie, 'Origin':c['workbench_origin'].rstrip('/'),
+                'X-Workspace-Client':'web', 'X-Workspace-User':c['owner_id']})
+        opener = build_opener(ProxyHandler({}), NoRedirect())
+        with opener.open(request, timeout=20) as response: return json.load(response)
+    def verify_owner(self):
+        if self.request('/auth/me').get('id') != self.config['owner_id']: raise Deferred('owner_mismatch')
+    def submit(self, articles):
+        receipt = self.request('/information-search/wechat-desktop-links', {'follow_id': self.config['boundfollow_id'], 'articles': articles})
+        if not isinstance(receipt.get('baseline_established'), bool): raise Deferred('receipt_invalid')
+        return receipt
+    def register(self, articles):
+        receipt = self.request('/information-search/wechat-desktop-sources', {
+            'profile_id':self.config['profile_username'], 'publisher_name':self.config['account_name'],
+            'enable':True, 'articles':articles})
+        if not re.fullmatch(r'[a-f0-9]{32}',receipt.get('id','')) or not isinstance(receipt.get('baseline_established'),bool): raise Deferred('receipt_invalid')
+        return receipt
+
+def load_ledger(path, config):
+    binding = [config.get(k) for k in ('owner_id','boundfollow_id','profile_username','expected_biz')]
+    if path.exists():
+        ledger = json.loads(path.read_text(encoding='utf-8'))
+        if ledger['binding'] != binding: raise Deferred('ledger_binding_mismatch')
+        return ledger
+    return {'binding':binding, 'completed_day':None, 'seen':[], 'baseline':False}
+
+def save_ledger(path, ledger):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(ledger, ensure_ascii=False), encoding='utf-8')
+    os.replace(temporary, path)
+
+@contextmanager
+def exclusive(path):
+    lock = path.with_suffix('.lock')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # OS file lock releases automatically on process termination; no stale PID lock.
+    with lock.open('a+b') as stream:
+        if stream.tell() == 0: stream.write(b'0'); stream.flush()
+        stream.seek(0)
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: raise Deferred('companion_busy') from None
+        try: yield
+        finally:
+            stream.seek(0)
+            if os.name == 'nt': msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            else: fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+def due(now, ledger):
+    local = now.astimezone(CHINA)
+    return local.hour >= 12 and ledger['completed_day'] != local.date().isoformat()
+
+def run_once(config, ledger_path, driver, transport=None, *, send=False, now=None, scheduled=False, register=False, config_path=None):
+    validate_config(config, register=register)
+    now = now or datetime.now(timezone.utc)
+    with exclusive(ledger_path):
+        ledger = load_ledger(ledger_path, config)
+        if send and now.timestamp() < ledger.get('retry_after', 0): return 'cooldown', 0
+        if scheduled and not due(now, ledger): return 'not_due', 0
+        client = None
+        if send:
+            client = transport if transport is not None else Workbench(config)
+            client.verify_owner()  # verify expected login before UI or registration
+        batch = capture(driver, config)
+        if not send: return 'dry_run', len(batch)
+        # First captured batch is submitted atomically in full to establish baseline.
+        # Subsequent batches also include already-seen items for server idempotence.
+        try:
+            if register and not config.get('boundfollow_id'):
+                receipt = client.register(list(batch.values()))
+                config['boundfollow_id'] = receipt['id']
+                if config_path is not None: save_ledger(config_path,config)
+                ledger['binding'][1] = receipt['id']
+            else: client.submit(list(batch.values()))
+        except Exception:
+            ledger['retry_after'] = now.timestamp() + 300
+            save_ledger(ledger_path, ledger)
+            raise
+        ledger['baseline'] = True
+        ledger['seen'] = sorted(set(ledger['seen']) | set(batch))
+        ledger['completed_day'] = now.astimezone(CHINA).date().isoformat()
+        ledger['retry_after'] = 0
+        save_ledger(ledger_path, ledger)
+        return 'submitted', len(batch)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--ledger', type=Path, required=True)
+    parser.add_argument('--driver', help='Trusted local module:factory; no validated real UI driver bundled')
+    modes = parser.add_mutually_exclusive_group(); modes.add_argument('--once', action='store_true'); modes.add_argument('--watch', action='store_true')
+    parser.add_argument('--send', action='store_true', help='Explicitly submit to loopback workbench; default dry-run')
+    parser.add_argument('--register-source', action='store_true', help='Register captured initial batch and persist returned follow id; never resumes paused follows')
+    args = parser.parse_args()
+    if args.send and not (args.once or args.watch): parser.error('--send requires --once or --watch')
+    try:
+        config = validate_config(json.loads(args.config.read_text(encoding='utf-8')), register=args.register_source)
+        if args.driver:
+            module, factory = args.driver.split(':', 1)
+            driver = getattr(importlib.import_module(module), factory)(config)
+        else: driver = UnvalidatedDriver()
+        while True:
+            try:
+                status, count = run_once(config, args.ledger, driver, send=args.send, scheduled=args.watch, register=args.register_source, config_path=args.config)
+                print(f'{status} count={count}', flush=True)
+            except Exception as error:
+                print(f'deferred error={type(error).__name__} count=0', flush=True)
+            if not args.watch: break
+            time.sleep(30)
+    except Exception as error:
+        print(f'deferred error={type(error).__name__} count=0', flush=True)
+        return 1
+    return 0
+
+if __name__ == '__main__': sys.exit(main())

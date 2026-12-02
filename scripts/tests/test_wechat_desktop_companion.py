@@ -1,0 +1,161 @@
+import importlib.util
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+import contextlib
+import io
+from datetime import datetime, timedelta
+from types import SimpleNamespace
+
+PATH = Path(__file__).resolve().parents[1] / 'wechat_desktop_companion.py'
+spec = importlib.util.spec_from_file_location('companion', PATH)
+c = importlib.util.module_from_spec(spec); sys.modules[spec.name] = c; spec.loader.exec_module(c)
+BIZ = 'MTIzNDU2Nzg='
+CONFIG = dict(workbench_origin='http://127.0.0.1:18180', boundfollow_id='a'*32,
+              profile_username='gh_012345abcdef', account_name='测试号', expected_biz=BIZ, owner_id='user-a')
+PROFILE = c.Profile('WeChatAppEx.exe','RootWebArea','Document',
+    'weixin://resourceid/SubscriptionProfile/profile.html?userName=gh_012345abcdef', '测试号')
+NOON = datetime(2026,12,2,12,0,tzinfo=c.CHINA)
+
+class UI:
+    def __init__(self): self.current = PROFILE; self.restored=True; self.closed=[]; self.opened=[]; self.blocked=False
+    def busy(self): return self.blocked
+    def profile(self): return self.current
+    def cards(self, limit): return [c.Card('p','置顶',True), c.Card('1','同题'),c.Card('2','同题')]
+    def open_article(self, card):
+        self.opened.append(card.handle)
+        return c.Article(card.handle, f'https://mp.weixin.qq.com/s?__biz={BIZ}&mid={card.handle}&idx=1&sn={"a"*32}&uin=PRIVATE&key=PRIVATE&exportkey=PRIVATE#BODY', '同题', '测试号')
+    def close_article(self, token): self.closed.append(token); return self.restored
+
+class HTTP:
+    def __init__(self): self.calls=[]; self.fail=False
+    def verify_owner(self): pass
+    def register(self,batch):
+        self.submit(batch);return {'id':'b'*32,'baseline_established':True}
+    def submit(self, batch):
+        if self.fail: raise RuntimeError('PRIVATEURL_COOKIE_BODY')
+        self.calls.append(batch); return {'baseline_established': len(self.calls)==1}
+
+class Companion(unittest.TestCase):
+    def test_metadata_batch_dryrun_and_strip(self):
+        with TemporaryDirectory() as d:
+            ledger=Path(d)/'ledger.json'; ui=UI(); http=HTTP()
+            self.assertEqual(c.run_once(CONFIG,ledger,ui,http,now=NOON),('dry_run',2))
+            self.assertFalse(ledger.exists()); self.assertEqual(http.calls,[])
+            c.run_once(CONFIG,ledger,ui,http,send=True,now=NOON)
+            self.assertEqual(len(http.calls),1); self.assertEqual(len(http.calls[0]),2)
+            for serialized in (json.dumps(http.calls),ledger.read_text()):
+                for secret in ('PRIVATE','uin','exportkey','BODY','publisher'):
+                    self.assertNotIn(secret,serialized)
+            self.assertEqual(ui.closed,['1','2','1','2'])
+            self.assertEqual(c.run_once(CONFIG,ledger,ui,http,send=True,now=NOON,scheduled=True),('not_due',0))
+    def test_scope_busy_restore_fail_stop(self):
+        for condition in ('busy','profile','restore'):
+            ui=UI()
+            if condition=='busy': ui.blocked=True
+            if condition=='profile': ui.current=c.Profile('Weixin.exe','RootWebArea','Document',PROFILE.value,'测试号')
+            if condition=='restore': ui.restored=False
+            with self.assertRaises(c.Deferred): c.capture(ui,CONFIG)
+            self.assertLessEqual(len(ui.opened),1)
+    def test_clock_noon_weekday_weekend_and_restart_cooldown(self):
+        self.assertFalse(c.due(NOON-timedelta(seconds=1), {'completed_day':None}))
+        self.assertTrue(c.due(NOON, {'completed_day':None}))
+        self.assertTrue(c.due(NOON+timedelta(days=3), {'completed_day':None})) # Saturday is also daily
+        with TemporaryDirectory() as d:
+            ledger=Path(d)/'ledger.json'; http=HTTP(); http.fail=True
+            with self.assertRaises(RuntimeError): c.run_once(CONFIG,ledger,UI(),http,send=True,now=NOON)
+            self.assertIsNone(json.loads(ledger.read_text())['completed_day'])
+            http.fail=False
+            self.assertEqual(c.run_once(CONFIG,ledger,UI(),http,send=True,now=NOON+timedelta(seconds=1)),('cooldown',0))
+            c.run_once(CONFIG,ledger,UI(),http,send=True,now=NOON+timedelta(minutes=5))
+            self.assertEqual(len(http.calls),1)
+            changed={**CONFIG,'owner_id':'other'}
+            with self.assertRaises(c.Deferred): c.run_once(changed,ledger,UI(),http,send=True,now=NOON)
+    def test_origin_and_owner(self):
+        for origin in ('https://example.org','http://127.0.0.1@evil.test','http://127.0.0.1/path'):
+            with self.assertRaises(c.Deferred): c.validate_config({**CONFIG,'workbench_origin':origin})
+        with TemporaryDirectory() as d:
+            auth=Path(d)/'auth.json';auth.write_text(json.dumps({'owner_id':'other','cookie':'PRIVATE'}))
+            with self.assertRaises(c.Deferred): c.Workbench({**CONFIG,'login_file':str(auth)})
+    def test_register_entire_baseline_then_persist_id(self):
+        with TemporaryDirectory() as d:
+            root=Path(d);config={**CONFIG};config.pop('boundfollow_id');http=HTTP()
+            c.run_once(config,root/'ledger.json',UI(),http,send=True,register=True,config_path=root/'config.json',now=NOON)
+            self.assertEqual(json.loads((root/'config.json').read_text(encoding='utf-8'))['boundfollow_id'],'b'*32)
+            self.assertEqual(len(http.calls),1);self.assertEqual(len(http.calls[0]),2)
+            self.assertEqual(json.loads((root/'ledger.json').read_text())['binding'][1],'b'*32)
+    def test_actual_driver_fails_before_unknown_click(self):
+        driver=c.PywinautoDriver(CONFIG)
+        with patch.object(c,'exact_profile'):
+            with self.assertRaises(c.Deferred): driver.open_article(c.Card('1','标题'))
+    def test_wrong_header_closes_only_owned_article_and_stops(self):
+        ui=UI()
+        with patch.object(ui,'open_article',return_value=c.Article('owned',f'https://mp.weixin.qq.com/s?__biz={BIZ}&mid=1&idx=1&sn={"a"*32}','其他题','测试号')):
+            with self.assertRaises(c.Deferred): c.capture(ui,CONFIG)
+        self.assertEqual(ui.closed,['owned'])
+    def test_cli_never_logs_raw_error(self):
+        with TemporaryDirectory() as d:
+            config=Path(d)/'config.json'; config.write_text(json.dumps(CONFIG))
+            stream=io.StringIO()
+            with patch.object(sys,'argv',['companion','--config',str(config),'--ledger',str(Path(d)/'ledger.json')]), patch.object(c,'run_once',side_effect=RuntimeError('COOKIE_PASSWORD_PRIVATEURL_BODY')), contextlib.redirect_stdout(stream):
+                c.main()
+            self.assertEqual(stream.getvalue(),'deferred error=RuntimeError count=0\n')
+
+class Node:
+    def __init__(self, kind, name='', aid='', rid=None, children=(), value='', action=None):
+        self.element_info=SimpleNamespace(control_type=kind,name=name,automation_id=aid,runtime_id=rid)
+        self.nodes=list(children);self.iface_value=SimpleNamespace(CurrentValue=value);self.action=action
+    def children(self, **filters):
+        return [n for n in self.nodes if all(getattr(n.element_info,{'auto_id':'automation_id'}.get(k,k))==v for k,v in filters.items())]
+    def descendants(self, **filters):
+        return self.children(**filters)+[n for child in self.nodes for n in child.descendants(**filters)]
+    def click_input(self):
+        if self.action:self.action()
+
+class Lifecycle(c.PywinautoDriver):
+    def __init__(self):
+        super().__init__(CONFIG);self.state='profile';self.clicked=[];self.extra=False
+        self.card=Node('Group',children=[Node('Text','同题')],action=self.open_new)
+        self.card_controls={'1':self.card};self.window=self;self.handle=1
+    def open_new(self):self.clicked.append('card');self.state='article'
+    def close_new(self):self.clicked.append('new_close');self.state='profile'
+    def busy(self):return False
+    def foreground(self):return 1
+    def input_clock(self):return 1,20000
+    def profile(self):return PROFILE if self.state=='profile' else None
+    def tree(self):
+        tabs=[]
+        for rid in (10,20)+((30,) if self.state=='article' else ()):
+            active=(rid==30 if self.state=='article' else rid==20)
+            buttons=[Node('Button','更多'),Node('Button','关闭',action=self.close_new if rid==30 else lambda:self.clicked.append('OLD_CLOSE'))] if active else []
+            tabs.append(Node('Pane',rid=[rid],children=buttons))
+        if self.extra:tabs.append(Node('Pane',rid=[40]))
+        nodes=[Node('Pane',aid='view_22',children=[Node('Pane',children=tabs)]),Node('Button','关闭',action=lambda:self.clicked.append('GLOBAL_CLOSE'))]
+        if self.state=='article':
+            nodes.append(Node('Document',aid='RootWebArea',value=f'https://mp.weixin.qq.com/s?__biz={BIZ}&mid=1&idx=1&sn={"a"*32}&uin=SECRET',children=[Node('Heading','同题',aid='activity-name'),Node('Button','测试号',aid='js_name')]))
+            # A small iframe must not become the article document.
+            nodes.append(Node('Document',aid='RootWebArea',value='https://iframe.invalid'))
+        return Node('Window',children=nodes)
+    def descendants(self,**filters):return self.tree().descendants(**filters)
+
+class TabLifecycle(unittest.TestCase):
+    def test_runtime_owned_tab_only(self):
+        driver=Lifecycle(); article=driver.open_article(c.Card('1','同题'))
+        self.assertEqual(article.title,'同题');self.assertNotEqual(article.token,'')
+        self.assertTrue(driver.close_article(article.token))
+        self.assertEqual(driver.clicked,['card','new_close'])
+        self.assertEqual(driver.profile(),PROFILE)
+    def test_extra_tab_or_unknown_token_never_closes(self):
+        driver=Lifecycle();article=driver.open_article(c.Card('1','同题'));driver.extra=True
+        self.assertFalse(driver.close_article(article.token));self.assertFalse(driver.close_article('old'))
+        self.assertEqual(driver.clicked,['card'])
+    def test_no_new_tab_defers_without_closing(self):
+        driver=Lifecycle();driver.card.action=lambda:driver.clicked.append('card')
+        with patch.object(c.time,'monotonic',side_effect=[0,9]):
+            with self.assertRaises(c.Deferred):driver.open_article(c.Card('1','同题'))
+        self.assertEqual(driver.clicked,['card'])
+
+if __name__=='__main__': unittest.main()
