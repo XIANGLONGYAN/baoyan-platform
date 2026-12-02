@@ -133,7 +133,7 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 
 运行示例：从仓库根目录设置PYTHONPATH为仓库绝对路径，再执行 `uv run --project backend --extra api --extra desktop-companion --frozen python scripts/wechat_desktop_companion.py --config <private-config.json> --ledger <private-ledger.json> --driver scripts.wechat_desktop_companion:pywinauto_driver --register-source --once --send`。先去掉--send试运行；--watch在北京时间12点后每天完成一轮，持久化日期、身份与去重账本。只对前台已绑定profile且用户空闲的窗口操作；日期分组只用于卡片识别，不推断发表时间。不可读文章tab选择状态时，需要本次明确核验文章tab并配置带时区article_tab_confirmed_at。
 
-限制：当前仅扫描可见卡片（visible_subset），没有滚动补全、自动切换多个公众号、后台隐藏读取或完备历史覆盖。首次未看到的旧文章以后出现，仍可能作为“新发现”进入收件箱，因此newness=unverified；不能声称严格只推新发表文章。自然新文、实际中午无人值守执行与端到端延迟仍待实机证据。用户正在使用键鼠或公众号页不在前台时助手顺延，不抢聊天输入。此边界尚不能当作工作台稳定自动推送的最终交付。
+限制：当前仅扫描可见卡片（visible_subset），没有滚动补全、自动切换多个公众号、后台隐藏读取或完备历史覆盖。后续修复已加入固定发表时间门槛：只有明确晚于首次桌面基线且不晚于接收时间的文章才可通知；历史或时间不明的文章只保存链接，不因之后补时间自动补推。helper仍标注newness=unverified，因为时间来自桌面元数据，真实客户端是否提供完整时间尚未验收。自然新文、实际中午无人值守执行与端到端延迟仍待实机证据。用户正在使用键鼠或公众号页不在前台时助手顺延，不抢聊天输入。此边界尚不能当作工作台稳定自动推送的最终交付。
 
 ### 白天实机暂停与晚间接续
 
@@ -146,3 +146,31 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 
 ### 网页入口复核 2026-12-02T19:56:31.793143+08:00
 总控反馈18441未连通后，本机只读核验原网页PID56204仍监听127.0.0.1:18441，无需重启。实际GET http://localhost:18441/research/messages?digest=messages 为200 text/html；IP地址127.0.0.1形式为403，因ACCOUNT_PUBLIC_ORIGIN配置localhost，不能把两者混用。重新运行已有私有browser_acceptance.py，真实登录后1280/375网页检查通过，截图已刷新。正确验收入口 http://localhost:18441/research/messages?digest=messages 。未操作微信、未启动桌面助手、未改服务配置。脱敏收据var/wechat-desktop-pilot/web-availability.json。
+
+
+## 无需微信实机的修复与专项交接（2026-12-02T22:18:57.510357+08:00）
+
+固定实现组合6a578510524dcfa374f484ae2f88b38feccc2844已完成主控整合与独立审查：公众号/WeRSS/查号/缓存/持续投递/偏好/桌面助手227项和2个subtests通过；API类型一致性、TypeScript、build通过；主控最终消息页1440/375 fixture浏览器通过。后端一键关注独审60项、公开metadata修复独审92项、发表时间门槛独审50项均通过。这里的227项不等于全仓后端或远端CI通过，Windows全仓既有环境限制见前述记录。
+
+### 本轮可确认的行为
+
+- 新关注一次操作即可启用持续更新：FollowPanel发送enable_on_create=true；Store.add只有真正新建且来源可持续时，在同一事务内写permission并安排北京时间12点批次。已有暂停、关闭持续、旧一次性及活跃来源重复添加都保持原ID、状态、权限、due和身份；通用Store.add默认一次性语义不变，seed失败整事务回滚。后端316e9492a9、前端6a57851052。
+- 公开名称/标题/链接查号与添加关注使用metadata核验，不要求正文存在，不提取正文或保存正文摘要；默认完整阅读功能保持。验证码、重定向、可信发布者、完整文章key和短链canonical一致性继续校验，且共享冷却不变。HTML仍整页下载，这不是仅下载metadata，也未解除微信频控。
+- 公开metadata的长链只保留biz/mid/idx/sn，短链移除query/fragment；read_hit、响应、缓存query/body、lease和seed均使用规范链接。lookup:metadata-v1命名空间避免旧rawURL缓存重放，不手工清理真实库。对应8fbbc1f8f4+7d5cc4b001。
+- 桌面新增可选published_at：固定首批baseline_at，旧receipts只迁移一次最早接收时间。历史、时间不明、同分钟不足以证明晚于基线的文章只入私人文章列表；后补时间不自动补推。未来时间整批拒绝回滚；仅明确基线后且接收前的未见文章可通知。helper只取精确publish_time完整日期时间，绝不使用正文、星期分组或当前时间补齐。对应15db65b206+7c3d3ecf。
+- 已投递且已读旧文主动搜索仍返回的API对照已持久化为test_wechat_provider_cache.py回归（a182a00429）；原有12点、同号合并、不同来源串行、跨天去重和限流保留状态继续通过。
+
+### 实际网页加载
+
+18项隔离pilot SQLite通过SQLite backup保存后，仅停止经祖先链确认的18441网页进程，重新加载本机6a57851052代码和最终build。原18180网页、18081来源、原worker与微信授权未处理；没有启动桌面watch或操作微信。22:16实际GET localhost页面200，/openapi.json包含published_at，127.0.0.1形式仍403。重新实际登录的1280/375页面核验通过，既有真实TJU标题/规范链接仍一份。证据var/wechat-desktop-pilot/offline-fixes-loaded.json、browser-acceptance.json及pre-offline-fixes-backup.json。入口仅本机http://localhost:18441/research/messages?digest=messages，不是公网验收地址。
+
+此前GitHub直连超时；本轮再次正常推送成功，远端任务分支已同步至6a57851052。未新建功能PR，未合main、未生产部署。文档补交随后另记。
+
+### 四类待办与主控裁决
+
+1. 需要管理员处理：本轮无新增Issue。未把本机网络超时或尚未证明的搜索配置问题转成服务器管理员故障。
+2. 需要合入的PR：本轮功能仍在codex/message-digest-open-sources，按本人本地验收后再新提PR；现有PR全部合入不会自动带入本轮尚未提PR代码，也不能代替真实来源验收。最新main/CI/冲突在正式提PR前重新核对，不复用旧基线绿灯。
+3. 需要本人协助登录或测试：仍遵守本人明确交机后才恢复公众号单卡实机；本轮不新增催办或扫码要求。网页预览与离线代码可单独验收。
+4. 需要继续探索或开发：真实稳定文章供给、自然新文入箱/日扫/延迟和桌面窗口生命周期仍未通过。桌面只覆盖前台可见文章且依赖本机微信；完整多公众号覆盖和服务端无人值守能力尚缺。普通公开检索/WeRSS仍主要按未见文章键判断增量，未在所有来源统一发表时间门槛。
+
+另交主控产品裁决而非向本人逐项追问：学校/学院都是自由input，已无学校名单select，但新用户仍被前后端限制至少3组且学院必填，不能只保存一所学校。是否改1–7组/支持仅学校需纳入后续范围。provider主入口本身支持名称、标题和链接自动识别；配置存在但不可用时不能切到公开核验备用表单，这属于备用入口可达性改进，不能绕共享冷却。公开名称/标题检索还依赖适用DeepSeek搜索配置；MODEL_NOT_CONFIGURED与WERSS_NOT_CONFIGURED是不同外部状态，不能说没有标题代码或保证全微信账号完整覆盖。输入覆盖审计原件位于wechat-desktop-companion/ponyfish/var/requirements-audit.md。
