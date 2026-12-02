@@ -438,4 +438,6 @@ def create_router(store, discoveries, owner_dependency):
 
     from .wechat_provider_api import create_router as provider_router
     router.include_router(provider_router(store, owner_dependency))
+    from .wechat_desktop_links import create_router as desktop_router
+    router.include_router(desktop_router(store, owner_dependency))
     return router
