@@ -143,3 +143,29 @@ def test_finish_clock_after_midnight_uses_fresh_timestamp(setup):
     row=store.list('alice')[0]
     assert row['last_checked']==stamp('2026-12-03',0)
     assert row['due']==stamp('2026-12-03',4)
+
+def test_rate_limit_cools_one_hour_but_does_not_retry_daily_attempt(setup):
+    store,state,run=setup
+    now=stamp('2026-12-02',9)
+    state['error']='WERSS_RATE_LIMITED'
+    run(now)
+    assert store.werss_cooldown_until(now)==now+3600
+    run(now+3601)
+    assert state['calls']==1
+    state['error']=None
+    run(stamp('2026-12-03'))
+    assert state['calls']==2
+
+def test_non_wechat_cadence_still_runs_before_noon(setup,monkeypatch):
+    store,state,run=setup
+    identifier=store.add('carol','zhihu','topic','topic',{'query':'topic'},enabled=True)
+    now=stamp('2026-12-02',3)
+    with store.database() as db:db.execute('UPDATE follows SET due=? WHERE id=?',(now,identifier))
+    calls=[]
+    async def collect(follow,**kwargs):
+        calls.append(follow['platform'])
+        return [],None
+    monkeypatch.setattr('baoyan.modules.information_search.follow_runner.collect',collect)
+    run(now)
+    assert calls==['zhihu'] and state['calls']==0
+    assert store.list('carol')[0]['due']==now+86400

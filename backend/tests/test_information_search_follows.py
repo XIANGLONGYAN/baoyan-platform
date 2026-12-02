@@ -163,7 +163,7 @@ def test_xhs_requires_all_mentor_identity_fields_and_honors_quota(tmp_path, monk
 
 def test_scheduler_registers_real_huey_periodic_task(tmp_path):
     huey, _ = build_queue(Settings(data_dir=tmp_path, api_key='x' * 32))
-    names = [task.name for task in huey.read_periodic(datetime(2026, 11, 22, 10, 7))]
+    names = [task.name for task in huey.read_periodic(datetime(2026, 11, 22, 10, 5))]
     assert 'baoyan.information_search.follows' in names
 
 

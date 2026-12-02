@@ -235,7 +235,7 @@ class Store:
             return (db.execute("SELECT 1 FROM follow_source_cooldowns WHERE source='werss' AND until_time>?",
                                (int(time.time()),)).fetchone() or
                     db.execute("""SELECT 1 FROM follows WHERE platform='wechat'
-                        AND json_type(criteria,'$.werss_biz')='text' AND error='WERSS_RATE_LIMITED' AND due>?""",
+                        AND json_type(criteria,'$.werss_biz')='text' AND error='WERSS_RATE_LIMITED' AND MIN(due,COALESCE(last_checked+3600,due))>?""",
                                (int(time.time()),)).fetchone())
 
         with self.database() as db:
@@ -361,10 +361,10 @@ class Store:
             db.execute('BEGIN IMMEDIATE')
             # Preserve an outstanding limit recorded before shared cooldowns existed.
             db.execute("""INSERT INTO follow_source_cooldowns(source,until_time)
-                SELECT 'werss',MAX(due) FROM follows
+                SELECT 'werss',MAX(MIN(due,COALESCE(last_checked+3600,due))) FROM follows
                 WHERE platform='wechat' AND json_type(criteria,'$.werss_biz')='text'
-                AND error='WERSS_RATE_LIMITED' AND due>?
-                HAVING MAX(due) IS NOT NULL
+                AND error='WERSS_RATE_LIMITED' AND MIN(due,COALESCE(last_checked+3600,due))>?
+                HAVING MAX(MIN(due,COALESCE(last_checked+3600,due))) IS NOT NULL
                 ON CONFLICT(source) DO UPDATE SET until_time=MAX(until_time,excluded.until_time)""", (now,))
             # Existing subscriptions may still carry the old daily due time.
             db.execute('''UPDATE follows SET due=MIN(due,COALESCE(last_checked,?)+?)
@@ -388,8 +388,8 @@ class Store:
     def werss_cooldown_until(self, now):
         with self.database() as db:
             shared = db.execute("SELECT MAX(until_time) FROM follow_source_cooldowns WHERE source='werss' AND until_time>?", (now,)).fetchone()[0]
-            legacy = db.execute("""SELECT MAX(due) FROM follows WHERE platform='wechat'
-                AND json_type(criteria,'$.werss_biz')='text' AND error='WERSS_RATE_LIMITED' AND due>?""", (now,)).fetchone()[0]
+            legacy = db.execute("""SELECT MAX(MIN(due,COALESCE(last_checked+3600,due))) FROM follows WHERE platform='wechat'
+                AND json_type(criteria,'$.werss_biz')='text' AND error='WERSS_RATE_LIMITED' AND MIN(due,COALESCE(last_checked+3600,due))>?""", (now,)).fetchone()[0]
             return max(shared or 0, legacy or 0)
 
     def claim_daily_wechat(self, *, now):
@@ -474,7 +474,7 @@ class Store:
             completed = one_check and bool(evidence) and not error
             interval = check_interval(follow.get('criteria', {}))
             if error == 'WERSS_RATE_LIMITED' and 'werss_biz' in follow.get('criteria', {}):
-                interval = max(interval, WERSS_RATE_LIMIT_RETRY_SECONDS)
+                interval = WERSS_RATE_LIMIT_RETRY_SECONDS
             changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                 last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}
                 AND (NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) OR {RECURRING})""",
