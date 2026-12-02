@@ -63,6 +63,29 @@ def uia_controls(root, method, *, control_type=None, auto_id=None):
     if auto_id is None: return values
     return [value for value in values if value.element_info.automation_id == auto_id]
 
+def client_screen_bounds(window):
+    """True client area via WinAPI; UIAWrapper has no client_rect method."""
+    import ctypes
+    from ctypes import wintypes
+    user = ctypes.WinDLL('user32', use_last_error=True)
+    user.GetClientRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
+    user.GetClientRect.restype = wintypes.BOOL
+    user.ClientToScreen.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.POINT)]
+    user.ClientToScreen.restype = wintypes.BOOL
+    rectangle = wintypes.RECT()
+    if not user.GetClientRect(window.handle, ctypes.byref(rectangle)): raise Deferred('client_area_unknown')
+    first = wintypes.POINT(rectangle.left, rectangle.top)
+    last = wintypes.POINT(rectangle.right, rectangle.bottom)
+    if not user.ClientToScreen(window.handle, ctypes.byref(first)) or not user.ClientToScreen(window.handle, ctypes.byref(last)):
+        raise Deferred('client_area_unknown')
+    return first.x, first.y, last.x, last.y
+
+def legacy_document_value(doc):
+    # UIAWrapper exposes no iface_legacy_iaccessible property in 0.6.9.
+    # Request only CurrentValue, never legacy_properties()'s full property dump.
+    from pywinauto.uia_defines import get_elem_interface
+    return get_elem_interface(doc.element_info.element, 'LegacyIAccessible').CurrentValue
+
 class PywinautoDriver:
     """Read only bound profile/card headers and article URL/header fields."""
     def __init__(self, config):
@@ -117,7 +140,7 @@ class PywinautoDriver:
     def document_value(doc):
         try: value = doc.iface_value.CurrentValue
         except Exception:
-            try: value = doc.iface_legacy_iaccessible.CurrentValue
+            try: value = legacy_document_value(doc)
             except Exception: raise Deferred('document_value_unavailable') from None
         if not isinstance(value,str) or len(value)>32768: raise Deferred('document_value_invalid')
         return value
@@ -127,9 +150,7 @@ class PywinautoDriver:
             rect = control.rectangle()
             if rect.right <= rect.left or rect.bottom <= rect.top: return False
             x, y = (rect.left+rect.right)//2, (rect.top+rect.bottom)//2
-            client = self.window.client_rect()
-            left, top = self.window.client_to_screen((client.left,client.top))
-            right, bottom = self.window.client_to_screen((client.right,client.bottom))
+            left, top, right, bottom = client_screen_bounds(self.window)
             if not (left <= x < right and top <= y < bottom): return False
             if card:
                 content = self.document.rectangle()

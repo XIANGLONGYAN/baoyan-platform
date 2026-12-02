@@ -116,23 +116,26 @@ class Companion(unittest.TestCase):
         self.assertIn('x%2By%3D',c.canonical_metadata(article,'x+y=')[1]['url'])
         with self.assertRaises(c.Deferred):c.canonical_metadata(c.Article('owned',article.url+'&mid=2','标题','测试号'),'x+y=')
     def test_document_value_bounded_legacy_fallback(self):
-        doc=SimpleNamespace(iface_legacy_iaccessible=SimpleNamespace(CurrentValue='https://mp.weixin.qq.com/s'))
-        self.assertEqual(c.PywinautoDriver.document_value(doc),'https://mp.weixin.qq.com/s')
-        doc.iface_legacy_iaccessible.CurrentValue='x'*32769
-        with self.assertRaises(c.Deferred):c.PywinautoDriver.document_value(doc)
+        doc=SimpleNamespace()
+        with patch.object(c,'legacy_document_value',return_value='https://mp.weixin.qq.com/s'):
+            self.assertEqual(c.PywinautoDriver.document_value(doc),'https://mp.weixin.qq.com/s')
+        with patch.object(c,'legacy_document_value',return_value='x'*32769):
+            with self.assertRaises(c.Deferred):c.PywinautoDriver.document_value(doc)
     def test_click_scope_rejects_offscreen_disabled_and_outside_profile(self):
         rect=lambda l,t,r,b:SimpleNamespace(left=l,top=t,right=r,bottom=b)
         control=SimpleNamespace(is_visible=lambda:True,is_enabled=lambda:True,rectangle=lambda:rect(20,20,40,40))
         driver=c.PywinautoDriver(CONFIG)
-        driver.window=SimpleNamespace(client_rect=lambda:rect(0,0,100,100),client_to_screen=lambda p:p)
+        driver.window=SimpleNamespace(handle=1)
         driver.document=SimpleNamespace(rectangle=lambda:rect(10,10,80,80))
-        self.assertTrue(driver.click_scope(control,card=True))
-        control.rectangle=lambda:rect(120,120,140,140)
-        self.assertFalse(driver.click_scope(control,card=True))
-        control.rectangle=lambda:rect(0,0,4,4)
-        self.assertFalse(driver.click_scope(control,card=True))
-        control.is_visible=lambda:False
-        self.assertFalse(driver.click_scope(control))
+        self.assertFalse(hasattr(driver.window,'client_rect'))
+        with patch.object(c,'client_screen_bounds',return_value=(0,0,100,100)):
+            self.assertTrue(driver.click_scope(control,card=True))
+            control.rectangle=lambda:rect(120,120,140,140)
+            self.assertFalse(driver.click_scope(control,card=True))
+            control.rectangle=lambda:rect(0,0,4,4)
+            self.assertFalse(driver.click_scope(control,card=True))
+            control.is_visible=lambda:False
+            self.assertFalse(driver.click_scope(control))
 
 class Node:
     def __init__(self, kind, name='', aid='', rid=None, children=(), value='', action=None):
