@@ -23,7 +23,11 @@ jobs:
           tar -xzf "$RUNNER_TEMP/go.tar.gz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/go/bin" >> "$GITHUB_PATH"
       - name: Test real Chromium DOM and build verified Linux artifact
-        run: python3 scripts/build_xhs_collector.py --browser "$(command -v google-chrome)"
+        run: |
+          browser=$(command -v google-chrome)
+          test -n "$browser"
+          test -x "$browser"
+          python3 scripts/build_xhs_collector.py --browser "$browser"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: xhs-collector-${{ github.sha }}

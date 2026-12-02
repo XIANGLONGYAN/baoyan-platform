@@ -18,6 +18,8 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'var/xhs-build')
     parser.add_argument('--browser', help='Run the isolated Chromium DOM regression before building')
     args = parser.parse_args()
+    if args.browser is not None and (not args.browser or not Path(args.browser).is_file() or not os.access(args.browser, os.X_OK)):
+        parser.error('--browser requires an existing executable Chromium path')
     version = subprocess.check_output(['go', 'version'], text=True).split()[2]
     if version != 'go1.27.4':
         raise ValueError('Expected pinned Go 1.27.4')

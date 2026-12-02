@@ -2,8 +2,18 @@
 import hashlib
 from pathlib import Path
 import importlib.util
+import subprocess
+import sys
 import pytest
 from baoyan.modules.xiaohongshu.connector import service
+
+
+@pytest.mark.parametrize('browser', ['', '/missing/chromium'])
+def test_explicit_invalid_browser_fails_before_build(browser):
+    script=Path(__file__).resolve().parents[2]/'scripts/build_xhs_collector.py'
+    result=subprocess.run([sys.executable,str(script),'--browser',browser],capture_output=True,text=True)
+    assert result.returncode==2
+    assert '--browser requires an existing executable' in result.stderr
 
 
 def test_install_artifact_preserves_old_on_failure_then_recovers(tmp_path, monkeypatch):

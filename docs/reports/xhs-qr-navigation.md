@@ -20,7 +20,7 @@ Windows Go1.27.4 SDK来自go.dev，官方SHA256 178ab98950ac69ab25069307dc6ade79
 
 两次Windows交叉Linux编译摘要一致。真实Chrome+本地HTTP fixture五场景通过：区域重定向→国内延迟QR、原国内QR、已登录、无QR、回退仍无QR。真实匿名Chrome仅一次公开FetchQrcodeImage，7.856秒取得非空QR，logged=false；未保存QR、Cookie或导入用户会话。原始integration导航panic断言已同步为Error，profile清理断言保留；Windows编译该integration成功，实际Linux运行由新增CI承担，尚未本地声称通过。
 
-相关Python测试8 passed、2 skipped（Windows不支持项）；脚本编译通过。Python覆盖坏artifact不替换原程序→缺artifact不回旧版→合法artifact成功→重复安装不下载；覆盖完整补丁幂等与漂移拒绝。独立CI在该PR对固定源执行实际ChromiumDOM、Linux原integration、构建及受审manifest SHA核对，上传binary+receipt，未改deploy.yml。
+相关Python测试8 passed、2 skipped（Windows不支持项）；脚本编译通过。CI浏览器发现步骤显式检查非空/可执行；构建脚本显式空或不存在的--browser在构建前报错，两个反例通过（artifact专项4 passed）。未传该参数仍允许只构建。Python覆盖坏artifact不替换原程序→缺artifact不回旧版→合法artifact成功→重复安装不下载；覆盖完整补丁幂等与漂移拒绝。独立CI在该PR对固定源执行实际ChromiumDOM、Linux原integration、构建及受审manifest SHA核对，上传binary+receipt，未改deploy.yml。
 
 ## 管理员安装和回滚
 
