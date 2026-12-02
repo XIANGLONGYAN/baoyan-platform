@@ -98,3 +98,16 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 实际组合源码146项后端回归通过，覆盖日界、晚启动、重启、同源双用户、串行租约、失败/忙/冷却、撤销/暂停/账号查询失败、基线、去重、已读/身份迁移、搜索缓存及原文关注保护。API类型、TypeScript与build通过；状态3项测试通过。新增页面说明后的最后浏览器/加载收据另记，不能把上述测试当作真实微信文章成功。
 
 请求放大证据见[请求审计](reports/werss-request-audit.md)，缓存边界见[搜索缓存交接](reports/wechat-active-search-cache.md)。人工全文导入和独立经验搜集的公共阅读路径不等于WeRSS授权会话采集，未将所有网络读取一概拦截。
+
+
+### 11:10实际加载收据
+
+- 当前代码固定提交dd1a3a66a190148cb907fdb0587ca4eeaea98ef2（本地codex/message-digest-open-sources，未推送/未新建功能PR）。汇合日批次、搜索缓存与各入口冷却，修复日扫due误延长搜索冷却及下次检查时间误显示旧间隔。
+- 实际组合源码147项后端回归通过，含每日策略11项。API类型一致性、TypeScript、build通过，状态3项通过。最终dd固定组合消息速递1280/375与旧邀请1440/375通过，平台连接1440/375此前在本轮eaf组合通过；所有内容样本均明确fixture，不写真实库。消息页显示北京时间12点与首次基线说明。
+- 只停止本聊天18180网页，经Windows虚拟环境shim向上验证launcher祖先后退出自己的stack，没有按共享解释器广泛停进程。18项SQLite和10项私有文件备份到var/message-digest-local/pre-daily-scan-20261202，保留旧备份，再启动本地网页/worker/WeRSS。
+- 11:10:36真实本机登录204，关注接口200；读取上游/configs只取安全字段，确认max_page=0、gather.model=web、gather.content=False、gather.content_auto_check=False、server.enable_job=False。未请求微信搜索/刷新，未重新扫码。wx.lic、账号secret、operator、AKSK、登录文件哈希不变；worker.lock被正常运行进程锁定，未据此报文件损坏。
+- 实际唯一关注持续授权仍在，last_checked北京时间10:38:01、WERSS_RATE_LIMITED；API下次检查北京时间2026-12-02 12:00:00，check_interval_seconds86400。真实证据、个人文章、inbox、cursor均0，权限1。收据var/message-digest-local/daily-scan-loaded.json。来源18081当次PID27880、网页18180当次PID83756，仅为当次收据。
+- 当天12点后每5分钟领取一个稳定公众号来源，跨用户共享一次采集并分别入箱；忙/共享冷却可顺延，当天真正尝试失败不自动再抓，晚启动只补当天。远端成功后提交前崩溃仍可能重采，用户通知幂等不重推。日扫只取最新一页，高频来源超出一页时补齐仍缺能力。
+- 15分钟研发简报automation-5保持启用，新增mode=ro实际库/固定阶段错误读取，禁止采集、重试、写库、改代码或重启；只读运行状态能报告自然12点结果，不是后台继续编程。
+
+未完成两类：①已有PR/主线收件箱基础在本地组合已验证，目前没有新证据证明某个待合现有PR能解除微信文章接口频控；管理员线上发布状态不由本轮代判。②本轮新日扫/缓存/入口保护虽已本地实现，仍需用户本地验收后新功能PR；真实首轮文章获取、后续自然新文入箱及实测延迟仍未通过，全部现有PR合入不能替代这项来源验证。微信读书已取消，不再列为待本人扫码事项。
