@@ -90,6 +90,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   return (
     <section className="wechat-search" aria-labelledby={heading}>
       <div className="digest-section-heading"><h2 id={heading}>{managementOpen ? '关注公众号' : '公众号动态'}</h2>{!managementOpen && <span>{articles.data?.length ?? 0} 篇文章</span>}</div>
+      {!managementOpen && <p className="information-muted">每天北京时间12:00开始依次检查新文章，已推送过的文章不再重复提醒。首次获取的历史文章会收入下方列表，后续新文章进入消息。</p>}
       {(!managementOpen || provider.data?.configured === true) && accounts.map(f=>{
         const rows=articles.data?.filter(a=>a.target===f.target) ?? [];
         const state=tracking.data?.follows.find(row=>row.id===f.id);
