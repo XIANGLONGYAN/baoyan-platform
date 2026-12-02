@@ -21,12 +21,14 @@ def app_store(tmp_path):
 def submit(client,identifier,articles,owner='alice',**extra):
     return client.post('/wechat-desktop-links',headers={'user':owner},json={'follow_id':identifier,'articles':articles,**extra})
 
-def test_first_batch_baseline_repeat_and_later_increment_read_state(app_store):
+def test_first_batch_baseline_repeat_and_later_increment_read_state(app_store,monkeypatch):
     client,store,identifier=app_store
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
     first=submit(client,identifier,[REAL]);assert first.status_code==200,first.text
     assert first.json()=={'evidence_added':1,'inbox_added':0,'baseline_established':True,'provenance':'desktop_user_metadata'}
     assert submit(client,identifier,[REAL]).json()['evidence_added']==0
-    next_batch=submit(client,identifier,[REAL,FIXTURE]).json()
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:200)
+    next_batch=submit(client,identifier,[REAL,{**FIXTURE,'published_at':150}]).json()
     assert next_batch['evidence_added']==1 and next_batch['inbox_added']==1
     with store.database() as db:
         article=db.execute('SELECT id FROM personal_wechat_articles WHERE title=?',(FIXTURE['title'],)).fetchone()[0]
@@ -84,6 +86,7 @@ def test_desktop_registration_no_external_call_and_excluded_from_workers(tmp_pat
     app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
     monkeypatch.setattr('baoyan.modules.message_sources.werss.WeRSS.subscribe',lambda *a:pytest.fail('no external registration'))
     monkeypatch.setattr('baoyan.modules.message_sources.werss.WeRSS.collect',lambda *a:pytest.fail('desktop must not run through WeRSS'))
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
     result=register(client,[REAL])
     assert result.status_code==200,result.text
     data=result.json();assert data['baseline_established'] and data['inbox_added']==0
@@ -103,7 +106,8 @@ def test_desktop_registration_no_external_call_and_excluded_from_workers(tmp_pat
     run_due(store,task_store=None,xhs_enabled=False,clock=lambda:noon,owner_active=lambda _:True)
     assert store.claim(now=noon) is None and store.claim_daily_wechat(now=noon) is None
     repeat=register(client,[REAL]);assert repeat.json()['id']==identifier and repeat.json()['evidence_added']==0
-    assert register(client,[REAL,FIXTURE]).json()['inbox_added']==1
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:200)
+    assert register(client,[REAL,{**FIXTURE,'published_at':150}]).json()['inbox_added']==1
     store.toggle('alice',identifier,False)
     assert register(client,[REAL]).status_code==409
     assert not store.list('alice')[0]['enabled']
@@ -166,3 +170,81 @@ def test_local_desktop_source_is_not_proof_of_upstream_werss_registration(tmp_pa
         return 'MP_WXS_2396676120'
     store.confirm_provider('bob',{'biz':BIZ,'label':'publisher','description':''},upstream)
     assert calls==[BIZ]
+
+@pytest.mark.parametrize('published',[None,50,100])
+def test_visible_subset_old_or_unknown_articles_stay_silent_even_after_time_added(app_store,monkeypatch,published):
+    client,store,identifier=app_store
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
+    assert submit(client,identifier,[REAL]).json()['baseline_established']
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:200)
+    unseen={**FIXTURE,'published_at':published}
+    result=submit(client,identifier,[unseen]).json()
+    assert result['evidence_added']==1 and result['inbox_added']==0
+    # A later header cannot turn a conservatively accepted personal article into a push.
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:400)
+    assert submit(client,identifier,[{**FIXTURE,'published_at':350}]).json()['inbox_added']==0
+    with store.database() as db:
+        assert db.execute('SELECT count(*) FROM personal_wechat_articles').fetchone()[0]==2
+        assert db.execute('SELECT count(*) FROM wechat_inbox').fetchone()[0]==0
+        assert db.execute('SELECT baseline_at FROM wechat_desktop_baselines').fetchone()[0]==100
+
+
+def test_old_receipts_migrate_once_and_survive_restart(app_store,monkeypatch):
+    client,store,identifier=app_store
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
+    submit(client,identifier,[REAL])
+    with store.database() as db:db.execute('DROP TABLE wechat_desktop_baselines')
+    reopened=Store(store.path)
+    app=FastAPI();app.include_router(create_router(reopened,lambda user=Header(...):user));again=TestClient(app)
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:300)
+    result=submit(again,identifier,[{**FIXTURE,'published_at':200}]).json()
+    assert result['inbox_added']==1 and not result['baseline_established']
+    with reopened.database() as db:
+        assert db.execute('SELECT baseline_at FROM wechat_desktop_baselines').fetchone()[0]==100
+        # Even changes to the old evidence used for migration cannot move the fixed gate.
+        db.execute('UPDATE wechat_desktop_receipts SET received=250')
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:500)
+    assert submit(again,identifier,[REAL]).json()['inbox_added']==0
+    with reopened.database() as db:
+        assert db.execute('SELECT baseline_at FROM wechat_desktop_baselines').fetchone()[0]==100
+
+
+def test_future_timestamp_in_mixed_batch_rolls_back_all_metadata(app_store,monkeypatch):
+    client,store,identifier=app_store
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
+    submit(client,identifier,[REAL])
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:200)
+    future={**FIXTURE,'title':'SYNTHETIC FUTURE','url':FIXTURE['url'].replace('9999999999','8888888888'),'published_at':201}
+    response=submit(client,identifier,[{**FIXTURE,'published_at':150},future])
+    assert response.status_code==422 and response.json()['detail']['code']=='DESKTOP_PUBLISHED_AT_FUTURE'
+    with store.database() as db:
+        for table in ('follow_evidence','personal_wechat_articles','wechat_desktop_receipts'):
+            assert db.execute('SELECT count(*) FROM '+table).fetchone()[0]==1
+        assert db.execute('SELECT count(*) FROM wechat_inbox').fetchone()[0]==0
+        assert db.execute('SELECT baseline_at FROM wechat_desktop_baselines').fetchone()[0]==100
+
+
+@pytest.mark.parametrize('published',[True,False,150.0,'150',-1])
+def test_published_at_is_optional_but_strict_nonnegative_integer(app_store,published):
+    client,store,identifier=app_store
+    assert submit(client,identifier,[{**REAL,'published_at':published}]).status_code==422
+    with store.database() as db:assert db.execute('SELECT count(*) FROM follow_evidence').fetchone()[0]==0
+
+def test_mixed_unknown_and_known_time_for_same_article_is_conservatively_silent(app_store,monkeypatch):
+    client,store,identifier=app_store
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
+    submit(client,identifier,[REAL])
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:200)
+    result=submit(client,identifier,[FIXTURE,{**FIXTURE,'published_at':150}]).json()
+    assert result['evidence_added']==1 and result['inbox_added']==0
+
+
+def test_future_first_source_batch_does_not_leave_registration(tmp_path,monkeypatch):
+    store=Store(tmp_path/'future-register.db')
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
+    assert register(client,[REAL,{**FIXTURE,'published_at':101}]).status_code==422
+    assert store.list('alice')==[]
+    with store.database() as db:
+        assert not db.execute("SELECT 1 FROM wechat_delivery_permissions WHERE owner='alice'").fetchone()
+        assert db.execute('SELECT count(*) FROM follow_evidence').fetchone()[0]==0

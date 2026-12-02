@@ -7,7 +7,7 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import urlsplit, unquote, urlencode
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from baoyan.web_sources import WebError
 from baoyan.modules.message_sources.werss import identity
 from . import wechat_delivery
@@ -17,6 +17,10 @@ class DesktopLink(BaseModel):
     model_config = ConfigDict(extra='forbid')
     title: str = Field(min_length=1, max_length=500)
     url: str = Field(min_length=1, max_length=2000)
+    published_at: StrictInt | None = Field(
+        default=None, ge=0,
+        description='UTC Unix seconds from the desktop publication header; absent or unclear time is never auto-notified.',
+    )
 
 
 class DesktopBatch(BaseModel):
@@ -70,11 +74,14 @@ def canonical_article(url):
 
 def receive(store, owner, payload, *, _db=None):
     articles = []
+    now = int(time.time())
     for item in payload.articles:
         publisher,key,url = canonical_article(item.url)
         if not item.title.strip():
             raise ValueError('DESKTOP_LINK_INVALID')
-        articles.append((publisher,key,item.title.strip(),url))
+        if item.published_at is not None and item.published_at > now:
+            raise ValueError('DESKTOP_PUBLISHED_AT_FUTURE')
+        articles.append((publisher,key,item.title.strip(),url,item.published_at))
     with (nullcontext(_db) if _db is not None else store.database()) as db:
         if _db is None:
             db.execute('BEGIN IMMEDIATE')
@@ -84,7 +91,7 @@ def receive(store, owner, payload, *, _db=None):
             raise LookupError('FOLLOW_NOT_FOUND')
         follow = dict(row,criteria=json.loads(row['criteria']))
         expected = follow['criteria'].get('werss_biz') or follow['criteria'].get('publisher_id')
-        if not expected or any(expected != publisher for publisher,_,_,_ in articles) or follow['target'] != 'biz:' + expected:
+        if not expected or any(expected != publisher for publisher,_,_,_,_ in articles) or follow['target'] != 'biz:' + expected:
             raise ValueError('DESKTOP_PUBLISHER_MISMATCH')
         if not follow['enabled'] or not wechat_delivery.has_permission(db,owner,follow['id']):
             raise PermissionError('FOLLOW_UPDATES_NOT_ENABLED')
@@ -95,28 +102,36 @@ def receive(store, owner, payload, *, _db=None):
             PRIMARY KEY(owner,follow_id,source_key))""")
         from . import wechat_preferences as preferences
         preferences.init(db)
-        now = int(time.time())
         first_desktop_batch = not db.execute('SELECT 1 FROM wechat_desktop_receipts WHERE owner=? AND follow_id=?',
                                              (owner,follow['id'])).fetchone()
+        db.execute("""CREATE TABLE IF NOT EXISTS wechat_desktop_baselines(
+            owner TEXT NOT NULL,follow_id TEXT NOT NULL REFERENCES follows(id) ON DELETE CASCADE,
+            baseline_at INTEGER NOT NULL,PRIMARY KEY(owner,follow_id))""")
+        # Seed old installations once from their first desktop receipt, never from a later scan.
+        db.execute("""INSERT OR IGNORE INTO wechat_desktop_baselines(owner,follow_id,baseline_at)
+            SELECT ?,?,COALESCE(MIN(received),?) FROM wechat_desktop_receipts WHERE owner=? AND follow_id=?""",
+                   (owner,follow['id'],now,owner,follow['id']))
+        baseline_at = db.execute('SELECT baseline_at FROM wechat_desktop_baselines WHERE owner=? AND follow_id=?',
+                                 (owner,follow['id'])).fetchone()[0]
         before_inbox = db.execute('SELECT count(*) FROM wechat_inbox WHERE owner=?',(owner,)).fetchone()[0]
-        evidence = [(key,title,url,'') for _,key,title,url in articles]
-        added = 0
-
-        def save_evidence():
+        evidence = [(key,title,url,'') for _,key,title,url,_ in articles]
+        silent_keys = {key for _,key,_,_,published in articles
+                       if published is None or published <= baseline_at}
+        eligible = [item for item in evidence if item[0] not in silent_keys]
+        def save_evidence(items):
             count = 0
-            for key,title,url,excerpt in evidence:
+            for key,title,url,excerpt in items:
                 count += db.execute("""INSERT OR IGNORE INTO follow_evidence
                     (follow_id,source_key,title,url,excerpt,found) VALUES(?,?,?,?,?,?)""",
                                     (follow['id'],key,title,url,excerpt,now)).rowcount
             return count
 
-        # Establish this desktop source's entire initial visible batch as seen,
-        # even when another collector already established a delivery cursor.
-        if first_desktop_batch:
-            added = save_evidence()
-        wechat_delivery.record(db,follow,evidence,None,now)
-        if not first_desktop_batch:
-            added = save_evidence()
+        # Unknown or historical metadata is permanently seen without notification;
+        # adding a timestamp on a later scan must not promote that article.
+        silent = evidence if first_desktop_batch else [item for item in evidence if item[0] in silent_keys]
+        added = save_evidence(silent)
+        wechat_delivery.record(db,follow,evidence if first_desktop_batch else eligible,None,now)
+        added += save_evidence(eligible if not first_desktop_batch else [])
         for key,title,url,excerpt in evidence:
             db.execute("INSERT OR IGNORE INTO wechat_desktop_receipts VALUES(?,?,?,?,'desktop_user_metadata')",
                        (owner,follow['id'],key,now))
