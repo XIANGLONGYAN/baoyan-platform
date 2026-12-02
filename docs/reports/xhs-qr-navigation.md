@@ -81,7 +81,11 @@ sudo systemctl restart yanluai-xhs-sessions yanluai-xhs-mcp
 }
 ```
 
-CI的artifact上传前必须与该manifest SHA匹配。安装仍沿前述prepare-xhs --binary原子校验及备份/回滚机制，不增加全机Go或网络配置。现有install-reviewed-qr174操作固定旧artifact ID与旧SHA，遇当前新manifest将明确拒绝；管理员必须等本轮PR同SHA的collector CI通过并取新artifact，由主控提供新的固定ID/摘要安装操作后再验证，不能重跑旧操作冒充新补丁已加载。该现场部署联调不在本地通过结论内。
+CI的artifact上传前必须与该manifest SHA匹配。安装仍沿前述prepare-xhs --binary原子校验及备份/回滚机制，不增加全机Go或网络配置。本轮同时更新install-reviewed-qr174操作：必须显式填写本仓库的正整数collector_artifact_id，安装器固定EXPECTED与本收据相同；runner和服务器共同校验二进制、receipt的upstream/platform及当前release manifest，保留idle/备份/回滚。其他诊断操作不要求该输入；不接受任意URL或用户指定期待SHA。
+
+管理员接续顺序：本PR正式CI通过、合入并实际发布含新manifest的应用版本后，在Hong Kong service diagnostics选择install-reviewed-qr174，填主控交付的本轮实际CI artifact ID。ID在构建成功后才产生，不在代码中填占位值。安装完成后先确认该owner现有登录态能否识别，再决定是否需要本人重新扫码；不预先清理或重置既有会话。现场部署和本人登录结果仍不属于本地验收结论。
+
+主控组合树验收：相关pytest 9 passed/2 Windows skips，安装器WSL标准库8项全部通过；包含选定ZIP成功→require_artifact组合校验、摘要/receipt不匹配与重复成员拒绝、旧安装失败恢复用例。未调用外部平台或操作服务器。
 
 
 可见性审查补修：判别元素必须有非零布局矩形，元素及祖先不得display:none、visibility:hidden/collapse或opacity:0。仅隐藏QR或仅隐藏channel时保持未知错误；隐藏channel不覆盖可见QR的未登录判断，WaitForLogin不变。新增四条真实Chrome DOM对照在原776352实现全部失败，修复后18场景全过；artifact专项4 passed，幂等/漂移与可重复构建继续通过。最新binary/navigation摘要已在上文收据与manifest同步，旧9819产物不再可安装为本候选。
