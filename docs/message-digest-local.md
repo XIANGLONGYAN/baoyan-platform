@@ -174,3 +174,18 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 4. 需要继续探索或开发：真实稳定文章供给、自然新文入箱/日扫/延迟和桌面窗口生命周期仍未通过。桌面只覆盖前台可见文章且依赖本机微信；完整多公众号覆盖和服务端无人值守能力尚缺。普通公开检索/WeRSS仍主要按未见文章键判断增量，未在所有来源统一发表时间门槛。
 
 另交主控产品裁决而非向本人逐项追问：学校/学院都是自由input，已无学校名单select，但新用户仍被前后端限制至少3组且学院必填，不能只保存一所学校。是否改1–7组/支持仅学校需纳入后续范围。provider主入口本身支持名称、标题和链接自动识别；配置存在但不可用时不能切到公开核验备用表单，这属于备用入口可达性改进，不能绕共享冷却。公开名称/标题检索还依赖适用DeepSeek搜索配置；MODEL_NOT_CONFIGURED与WERSS_NOT_CONFIGURED是不同外部状态，不能说没有标题代码或保证全微信账号完整覆盖。输入覆盖审计原件位于wechat-desktop-companion/ponyfish/var/requirements-audit.md。
+
+
+## 单校消息来源交付（2026-12-02T23:34:17.065805+08:00）
+
+按总控明确裁决，仅调整消息订阅来源：允许从1所学校开始，学院可不填；保留1–7组、已有多组数据、学校必填和其他模块契约。FollowingPanel仅被消息速递和公告订阅页复用；FollowTarget只属于official_notices.following及官方/微信邀请转关注，未改学生档案、申请或通用Criteria。
+
+固定实现为UI16b522fba971fa2892893bc92aded648411621d8、backend a766f81419988c6c4fe393a1fe472b6e78cd36b8，自动生成类型e6409ff9d934a0209f16c457ca3144472b2f3bdb。新页面初始一行，学校即可保存及查找官网，学院为空不显示多余分隔符；已有3/7组保存刷新、3→1缩减保持ID/字段，revision冲突、owner隔离、上限、重复源和官方URL校验继续保留。新学校单独查询的Criteria仍包含指定学校，不会变成无学校检索。
+
+一并修复已确认的消息缓存归属缺口：原快路径只核学院，空学院或跨校同名学院可能直接附上其他学校通知。现只在_follow消息任务的缓存复用增加学校校验，采用原新提取路径相同学校匹配规则；不匹配走原提取/归属核验，匹配学校仍零额外模型调用。没有更改其他业务的学校名规则或契约。
+
+最终e640组合294项后端及2个subtests通过，包含公众号、WeRSS、消息关注、官网阅读/发现、学校来源和邀请；独立完整差异审查52项通过、无P1/P2。API一致性、TypeScript、build通过，主控最终1440/375消息页fixture浏览器BROWSER_PASS；作者也在新schema下完成API/TS/build。所有保存/刷新/缓存负例均使用临时库和fake模型，不是真实官网检索验收，也不代表全仓CI通过。
+
+18项pilot SQLite一致备份后，仅重新加载18441隔离网页，未改原18180/18081/worker或微信会话。23:32实际页面200，OpenAPI school为必填、department可省略且default为空字符串；真实TJU文章网页1280/375仍通过。运行源码e640（后续文档提交不改变源码），入口http://localhost:18441/research/messages?digest=messages，收据var/wechat-desktop-pilot/school-only-loaded.json、school-only-backup.json和final-school-source-*日志。没有进行微信桌面操作。
+
+四类待办：管理员本轮无；功能PR继续等本人本地验收后新提，未合main/未部署生产；本人协助本轮不新增，仅继续等本人明确交机才恢复微信实机；后续仍需稳定公众号真实供给、自然入箱/日扫/延迟及桌面窗口生命周期和完整覆盖验证。本次单校/可选学院缺口已解决，不再列待裁决；公开备用入口及全通道发表时间策略仍沿既有专项交接。
