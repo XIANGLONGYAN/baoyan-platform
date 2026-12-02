@@ -44,3 +44,18 @@
 仅停止本机消息速递自己的stack后，用SQLite backup API一致备份18个数据库及10项私有状态文件，位于忽略的var/message-digest-local/pre-main-integration-20261202。快进并构建后重新启动网页/worker/WeRSS；本机登录与关注列表HTTP200。比对确认原关注ID/owner/target/启用状态不变，证据数0->0，旧明确持续关注迁移权限1条，账号及微信授权文件哈希不变。微信读书pilot18239保持原PID57592，本轮没有触碰扩展实际加载目录。
 
 当前仍WERSS_RATE_LIMITED、0篇真实文章，没有为本次整合手动刷新微信。备份、fixture和功能合并不能代替真实文章入箱与自然推送验收，未提交正式功能PR。下一步分别跟进自然检查固定阶段日志和由平台连接主控承接的微信读书真实来源验证。
+
+
+## 2026-12-02 11:53 日扫版最终固定交接（供平台连接主控独立整合）
+
+本节取代旧文末微信读书待扫码/待验证安排：用户已取消微信读书，仅微信公众号。私有试验目录和知乎扩展保留。平台连接主控报告PR174 head c8247550/base54381eaf含新版PlatformConnections、PersonalLogin与XHS修复；这些远端状态为来源报告，本聊天不覆盖其文件、不重推该PR。
+
+- 消息速递最终功能代码SHA：dd1a3a66a190148cb907fdb0587ca4eeaea98ef2；完整本地验收文档提交：c97026c984（其parent为dd）。分支codex/message-digest-open-sources。11:53核验时工作树干净，未推送/未提交新功能PR。
+- 已读身份与冷却确认入口修复：873d9ec2cd2ecbd607fb320a8851421dba63fb6d。若整合方仍停175cf71，必须保留该提交；若已有5f4875b24e，则日扫增量在5f之后。本轮源码差异范围175cf71..c970不含PlatformConnections、PersonalLogin或XHS采集器文件，不能用旧快照整文件覆盖新主线页面。整合到新main仍需独立解决实际冲突并完整复验，不复用旧head的CI结论。
+- 日扫增量提交链（按顺序）：ae348f33关闭添加即历史抓取；f3d155d879日批次；47ac937bea租约与账号状态；4b66c3956b冷却/次日due分离；39dc7f51测试迁移；54d6c4e9ac私有搜索缓存；5315cd8d1d日扫状态与浏览器fixture；5e13b80b邀请/共享失败测试；eaf80880ce原文关注与搜索频控持久化；bb370cce页面规则说明；dd1a3a66a1下次检查与上海中午对齐；c97026c984加载文档。它们是本树cherry-pick后的实际SHA，不是实施Agent隔离树的原SHA。
+- 行为：北京时间每日12:00开始，每五分钟领取一个稳定公众号来源，部署内全局串行、同来源跨用户一次获取再按授权分发；每日批次持久化，晚启动仅补当天；忙/冷却顺延，真正尝试失败当天不自动重抓。初次历史只建基线，后续新文按本人去重入箱，旧ID/已读/评分保留。
+- 搜索按owner/操作/查询/来源配置缓存一小时，保留已推送结果；冷却miss先于模型与来源拦截，相同查询并发用900秒租约。provider发现每个HTTP前检查冷却；原文关注读取也先guard。共享冷却一小时独立于日扫due，反复操作不延期；人工全文导入及独立经验搜集公共阅读路径不冒称均被WeRSS冷却覆盖。
+- 固定dd实际源码147项后端回归通过（test_werss/test_werss_patch/test_werss_permission_migration/test_werss_limit_cache_failure/test_wechat_delivery/test_wechat_preferences/test_wechat_invites/test_information_search_follows/test_wechat_daily/test_wechat_provider_cache/test_wechat_search）。每日策略11项。API一致性/TS/build、状态3项通过。最终dd消息速递1280/375和旧邀请1440/375通过；平台连接1440/375此前本轮eaf组合通过，PR174新版由平台连接主控另验。样本均fixture，不是真实微信文章。
+- 11:10已加载dd代码，18SQLite/10私有文件备份var/message-digest-local/pre-daily-scan-20261202；本地登录204、关注200。来源安全配置实际GET确认max_page=0、gather.model=web、gather.content=False、gather.content_auto_check=False、server.enable_job=False；账号/微信授权/AKSK文件哈希不变，worker.lock由运行进程正常占用。加载收据var/message-digest-local/daily-scan-loaded.json。
+- 11:53 mode=ro复核：follow_evidence/personal_wechat_articles/wechat_inbox/wechat_delivery_cursors仍全0；最近自然检查10:38:01 WERSS_RATE_LIMITED。12点尚未到，没有今日批次，不为此次回报手动请求微信。11:44只读曾确认本地共享冷却计时结束，仅代表本地计时，不代表上游解除风控。
+- 已有PR路径：收件箱基础已在组合里验证，不能用它证明来源放行。新PR路径：本轮日扫/缓存/入口保护已本地实现仍待验收提交；真实文章获取、后续自然增量入箱、实测延迟、最新一页之外的高频来源补齐仍是未通过/未实现边界。所有既有PR合入也不能取代这些真实验收。
