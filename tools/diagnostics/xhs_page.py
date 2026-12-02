@@ -14,12 +14,12 @@ async def inspect():
     candidates=[p for p in Path('/var/lib/yanluai/xhs-mcp/cache').rglob('chrome') if p.is_file() and os.access(p,os.X_OK)]
     async with async_playwright() as engine:
         executable=str(candidates[0]) if candidates else engine.chromium.executable_path
-        result={'uses_collector_cached_chrome':bool(candidates),'fresh_anonymous_context':True,'user_cookie_read':False,'image_exported':False,'pages':[]}
-        browser=await engine.chromium.launch(executable_path=executable,chromium_sandbox=True,timeout=12000)
+        result={'uses_collector_cached_chrome':bool(candidates),'fresh_anonymous_context':True,'locale':'zh-CN','user_cookie_read':False,'image_exported':False,'pages':[]}
+        browser=await engine.chromium.launch(executable_path=executable,chromium_sandbox=True,timeout=12000,args=['--lang=zh-CN'])
         try:
             for address in ('https://www.xiaohongshu.com/explore','https://www.xiaohongshu.com/ai_chat'):
                 row={'requested_path':urlsplit(address).path}
-                context=await browser.new_context(service_workers='block',accept_downloads=False)
+                context=await browser.new_context(service_workers='block',accept_downloads=False,locale='zh-CN')
                 try:
                     page=await context.new_page()
                     response=await page.goto(address,wait_until='domcontentloaded',timeout=20000)
