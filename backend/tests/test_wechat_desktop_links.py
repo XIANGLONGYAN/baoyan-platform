@@ -155,3 +155,14 @@ def test_registration_limit_and_storage_failure_roll_back_source_and_permission(
         assert db.execute('SELECT count(*) FROM follow_evidence').fetchone()[0]==0
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_desktop_profiles'").fetchone():
             assert not db.execute("SELECT 1 FROM wechat_desktop_profiles WHERE owner='alice'").fetchone()
+
+def test_local_desktop_source_is_not_proof_of_upstream_werss_registration(tmp_path):
+    store=Store(tmp_path/'separate-channels.db')
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    assert register(client,[REAL]).status_code==200
+    calls=[]
+    def upstream(candidate):
+        calls.append(candidate['biz'])
+        return 'MP_WXS_2396676120'
+    store.confirm_provider('bob',{'biz':BIZ,'label':'publisher','description':''},upstream)
+    assert calls==[BIZ]

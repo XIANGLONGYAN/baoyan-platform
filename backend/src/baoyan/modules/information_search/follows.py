@@ -276,6 +276,7 @@ class Store:
             registered = db.execute('SELECT 1 FROM wechat_provider_sources WHERE id=? AND biz=?',
                                     (provider_id,biz)).fetchone()
             registered = registered or db.execute("""SELECT 1 FROM follows WHERE platform='wechat'
+                AND COALESCE(json_extract(criteria,'$.collector'),'')!='desktop'
                 AND json_extract(criteria,'$.werss_id')=? AND json_extract(criteria,'$.werss_biz')=?""",
                                                   (provider_id,biz)).fetchone()
             if registered:
