@@ -259,3 +259,8 @@ Linux 采集器仍基于固定上游3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9，�
 管理员合入并等待该workflow绿后，下载同commit artifact，上传到服务UID可读的临时路径。部署该commit后运行`sudo python3 /srv/yanluai/current/scripts/deploy.py prepare-xhs --binary /absolute/path/xiaohongshu-mcp-linux-amd64`。安装按upstream.json中固定SHA验证，坏包保留原程序；没有artifact时明确失败，避免回退旧版。现有会话服务不会因替换磁盘文件自动加载新程序：管理员随后重启yanluai-xhs-sessions及yanluai-xhs-mcp，并使用既有个人会话探针检验。不要删除Cookie或复用其他owner会话。Mac官方二进制保持原锁定版本，尚无本补丁产物。
 
 本地：Chromium本地HTTP fixture五场景、安装失败/恢复、补丁幂等/漂移拒绝通过；Windows交叉Linux两次摘要相同。一次新匿名Chrome公开取码返回非空QR，7.856秒，未保存QR或会话。香港同UID内置浏览器/扫码后登录与后续搜索尚待部署后验收；本地匿名成功不能替代该结论。Linux CI还运行原上游导航失败→返回error及浏览器profile清理测试。
+
+
+### 登录状态检查地域兼容补证（2026-12-02）
+
+后续补丁让CheckLoginStatus与取码共用同一地域导航与真实DOM判断；不是只有二维码取到就视为登录。可见的已登录channel、可见的未登录非空QR分别明确判断，无法确认/回退异常返回检查错误，不把地域落地页当未登录。WaitForLogin、Cookie写入与owner目录不变。18个受控Chrome场景通过，未触真实QR或用户Cookie。当前Linux binary SHA与新增patch/source收据见[修复报告](../../../../../../docs/reports/xhs-qr-navigation.md)文末；旧install-reviewed-qr174固定旧产物，需新PR collector CI artifact及管理员后续固定ID安装操作。本地结果不等于用户现场Cookie已保存或香港已部署。

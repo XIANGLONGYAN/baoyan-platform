@@ -1,4 +1,6 @@
-# 小红书地域跳转取码修复
+# 小红书地域跳转与登录检查修复
+
+当前追加：登录检查兼容补丁，基线main fb1ae448d645cf5a56aeebf9564b0baadc407aa9，最新产物及边界见文末“登录状态检查补证”。下方原取码批次收据为历史证据。
 
 核查：2026-12-02。基线main 54381eaf68ab1baee954e79162123d8bc6cab48f；独立工作树xhs-qr-navigation，未修改微信来源线程代码。
 
@@ -55,3 +57,35 @@ sudo systemctl restart yanluai-xhs-sessions yanluai-xhs-mcp
 只读审核main eccf8280发现：多unit restart部分成功后失败或超时时，原restarted标志尚未置位，磁盘虽恢复旧binary，已启动的服务仍可能加载新binary。prepare-xhs本身也可能enable --now启动共享采集器后health失败。最小修复在任何安装异常恢复旧binary后无条件重启两个采集服务；回滚本身失败明确报固定rollback failed，并保留原安装异常cause，不输出子进程原始输出。不改变artifact、owner授权或会话目录。
 
 离线WSL对照：原安装器在部分重启失败、部分重启超时、prepare换包启服务后失败、回滚重启失败四条新测试均失败；修复后含既有artifact校验的6条stdlib unittest全部通过。所有服务命令、系统路径、UID操作均mock/重定向到临时目录，未操作服务器或真实会话。原测试的外机固定临时目录改标准TemporaryDirectory，新增路径限定三分钟CI，未修改完整应用deploy workflow。管理员原安装job状态与是否已执行需主控另外核对，本地测试不代表已部署。
+
+
+## 登录状态检查补证
+
+用户反馈“手机已确认、工作台仍未登录”后，只读定位到已复现缺口：原CheckLoginStatus新建浏览器加载本owner Cookie，仍直接/explore并只看channel；QR取码已经回退国内入口，状态检查未做同样处理。本轮把QR与CheckLoginStatus统一到同一实际地域导航和DOM判断：仅实际落到rednote才/ai_chat回退；最终落地必须为国内入口域名；可见channel明确为已登录、可见非空QR明确为未登录，空白/未知页面或二次跳出国内域名返回固定不含URL的检查错误。仍以真实网页状态为准，没有使用手机提示直接置为已登录。
+
+取码仍20秒上限，API检查继承原请求期限；未改后台WaitForLogin的4分钟独立context、Cookie保存、owner隔离、已保存会话。受控DOM复现已证明取码ctx取消不影响原page的后台检测和Cookie读取。本轮没有请求真实二维码、读取/复制用户Cookie、修改服务器或重启服务；用户现场是否Cookie成功保存仍待Issue157管理员脱敏回执。
+
+固定Go1.27.4及源归档摘要不变；patch脚本增加CheckLoginStatus替换、原始snapshot SHA校验，原文件和已完成的本补丁可幂等重复应用，漂移拒绝。更换补丁后使用新的构建输出目录，从锁定源归档开始，避免复用旧overlay目录。独立collector CI已显式执行全部三个Go回归入口：QR5个、public CheckLoginStatus12个（国内/地域已登录与未登录、空页、回退仍rednote、未知host、祖先display:none/visibility:hidden隐藏QR、隐藏channel伴随可见QR及单独隐藏channel）、取消QRctx后后台成功1个，共18场景；本地真实Chrome+拦截/本地HTTP通过，未请求平台。Python相关10 passed、2 Windows skips。原Linuxintegration保留在CI执行，本地Windows只编译过，不声称运行完成。
+
+最终三次Windows交叉Linux编译摘要一致；当前manifest固定新摘要，收据为：
+
+```json
+{
+  "upstream_commit": "3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9",
+  "go": "go1.27.4",
+  "source_sha256": "d59790cb01f0b0c0b94a9670564446cf39e4685220bfe067575b819962c1cf51",
+  "binary_sha256": "cc294d99039d510696b71d6f34d88c860ec9abf6df541d175893b546c2e07375",
+  "platform": "linux-amd64",
+  "patched_login_sha256": "afb5fe1f1a64303ce28d5eb4876703a82968bebac0c7dbb70b87816d18297d07",
+  "navigation_sha256": "cf80b124310b0c4af45c326a01cc2ec2750857c63e3a8de24154f416e246e462"
+}
+```
+
+CI的artifact上传前必须与该manifest SHA匹配。安装仍沿前述prepare-xhs --binary原子校验及备份/回滚机制，不增加全机Go或网络配置。本轮同时更新install-reviewed-qr174操作：必须显式填写本仓库的正整数collector_artifact_id，安装器固定EXPECTED与本收据相同；runner和服务器共同校验二进制、receipt的upstream/platform及当前release manifest，保留idle/备份/回滚。其他诊断操作不要求该输入；不接受任意URL或用户指定期待SHA。
+
+管理员接续顺序：本PR正式CI通过、合入并实际发布含新manifest的应用版本后，在Hong Kong service diagnostics选择install-reviewed-qr174，填主控交付的本轮实际CI artifact ID。ID在构建成功后才产生，不在代码中填占位值。安装完成后先确认该owner现有登录态能否识别，再决定是否需要本人重新扫码；不预先清理或重置既有会话。现场部署和本人登录结果仍不属于本地验收结论。
+
+主控组合树验收：相关pytest 9 passed/2 Windows skips，安装器WSL标准库8项全部通过；包含选定ZIP成功→require_artifact组合校验、摘要/receipt不匹配与重复成员拒绝、旧安装失败恢复用例。未调用外部平台或操作服务器。
+
+
+可见性审查补修：判别元素必须有非零布局矩形，元素及祖先不得display:none、visibility:hidden/collapse或opacity:0。仅隐藏QR或仅隐藏channel时保持未知错误；隐藏channel不覆盖可见QR的未登录判断，WaitForLogin不变。新增四条真实Chrome DOM对照在原776352实现全部失败，修复后18场景全过；artifact专项4 passed，幂等/漂移与可重复构建继续通过。最新binary/navigation摘要已在上文收据与manifest同步，旧9819产物不再可安装为本候选。
