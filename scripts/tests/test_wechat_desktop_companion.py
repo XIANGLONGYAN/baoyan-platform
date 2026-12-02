@@ -139,8 +139,10 @@ class Node:
         self.element_info=SimpleNamespace(control_type=kind,name=name,automation_id=aid,runtime_id=rid)
         self.nodes=list(children);self.iface_value=SimpleNamespace(CurrentValue=value);self.action=action
     def children(self, **filters):
+        if 'auto_id' in filters: raise TypeError('unsupported pywinauto condition')
         return [n for n in self.nodes if all(getattr(n.element_info,{'auto_id':'automation_id'}.get(k,k))==v for k,v in filters.items())]
     def descendants(self, **filters):
+        if 'auto_id' in filters: raise TypeError('unsupported pywinauto condition')
         return self.children(**filters)+[n for child in self.nodes for n in child.descendants(**filters)]
     def click_input(self):
         if self.action:self.action()
@@ -175,6 +177,11 @@ class Lifecycle(c.PywinautoDriver):
     def descendants(self,**filters):return self.tree().descendants(**filters)
 
 class TabLifecycle(unittest.TestCase):
+    def test_uia_autoid_filtered_locally_not_passed_to_pywinauto(self):
+        desired=Node('Text','标题',aid='activity-name')
+        root=Node('Document',children=[desired,Node('Text','正文',aid='body')])
+        self.assertEqual(c.uia_controls(root,'descendants',control_type='Text',auto_id='activity-name'),[desired])
+        self.assertEqual(c.uia_controls(root,'children',control_type='Text',auto_id='activity-name'),[desired])
     def test_weekday_boundary_skips_pinned_and_uses_visible_subset(self):
         driver=Lifecycle()
         pinned=Node('Group',children=[Node('Text','置顶旧文')])

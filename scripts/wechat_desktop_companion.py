@@ -56,6 +56,13 @@ class UnvalidatedDriver:
     """Intentionally does not import pywinauto or inspect a machine."""
     def busy(self): return True
 
+def uia_controls(root, method, *, control_type=None, auto_id=None):
+    """pywinauto 0.6.9 children/descendants do not accept auto_id conditions."""
+    filters = {'control_type':control_type} if control_type else {}
+    values = getattr(root, method)(**filters)
+    if auto_id is None: return values
+    return [value for value in values if value.element_info.automation_id == auto_id]
+
 class PywinautoDriver:
     """Read only bound profile/card headers and article URL/header fields."""
     def __init__(self, config):
@@ -138,7 +145,7 @@ class PywinautoDriver:
         matches = []
         for window in self.desktop().windows():
             if self.process_name(window.element_info.process_id) != 'WeChatAppEx.exe': continue
-            for doc in window.descendants(control_type='Document', auto_id='RootWebArea'):
+            for doc in uia_controls(window, 'descendants', control_type='Document', auto_id='RootWebArea'):
                 # Read only document value/name, never full document text.
                 if not doc.is_visible(): continue
                 try: value = self.document_value(doc)
@@ -170,7 +177,7 @@ class PywinautoDriver:
         return Profile('WeChatAppEx.exe', 'RootWebArea', 'Document', value, doc.element_info.name)
     def cards(self, limit=10):
         if self.document is None: raise Deferred('profile_missing')
-        apps = self.document.children(control_type='Group', auto_id='app')
+        apps = uia_controls(self.document, 'children', control_type='Group', auto_id='app')
         if len(apps) != 1: raise Deferred('card_container_unknown')
         result = []; ordinary = False; self.card_controls = {}
         for child in apps[0].children():
@@ -202,7 +209,7 @@ class PywinautoDriver:
         close = [b for b in buttons if b.element_info.name == '关闭']
         return close[0] if len(more) == len(close) == 1 else None
     def tabs(self):
-        views = self.window.descendants(control_type='Pane', auto_id='view_22')
+        views = uia_controls(self.window, 'descendants', control_type='Pane', auto_id='view_22')
         if len(views) != 1: raise Deferred('tabs_unknown')
         candidates = []
         for parent in views[0].children(control_type='Pane'):
@@ -215,14 +222,14 @@ class PywinautoDriver:
         return candidates[0]
     def article_header(self, title):
         matches = []
-        for doc in self.window.descendants(control_type='Document', auto_id='RootWebArea'):
+        for doc in uia_controls(self.window, 'descendants', control_type='Document', auto_id='RootWebArea'):
             if not doc.is_visible(): continue
             try: value = self.document_value(doc)
             except Deferred: continue
             parsed = urlsplit(value)
             if parsed.scheme != 'https' or parsed.netloc != 'mp.weixin.qq.com' or parsed.path != '/s': continue
-            headings = doc.descendants(auto_id='activity-name')
-            publishers = doc.descendants(control_type='Button', auto_id='js_name')
+            headings = uia_controls(doc, 'descendants', control_type='Text', auto_id='activity-name')
+            publishers = uia_controls(doc, 'descendants', control_type='Button', auto_id='js_name')
             if len(headings) != 1 or len(publishers) != 1: continue
             if headings[0].element_info.name.strip() != title.strip(): continue
             article = Article('', value, headings[0].element_info.name, publishers[0].element_info.name)
