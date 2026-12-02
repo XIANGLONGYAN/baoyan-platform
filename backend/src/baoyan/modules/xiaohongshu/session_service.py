@@ -4,6 +4,7 @@ import base64
 from dataclasses import dataclass, field
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import secrets
@@ -14,6 +15,31 @@ import time
 
 from .store import MAX_ACTIVE_TOTAL
 from .connector.client import ConnectorError, XiaohongshuClient
+
+logger = logging.getLogger(__name__)
+
+
+class SessionDiagnostics:
+    """Service-local correlation only; never serialize request or exception data."""
+    def __init__(self):
+        self.request_id = secrets.token_hex(8)
+        self.started = time.monotonic()
+        self.phase = 'request'
+
+    def stage(self, phase):
+        self.phase = phase
+        self.report('started')
+
+    def report(self, outcome, error=None):
+        event = {'event': 'xhs_session', 'request_id': self.request_id,
+                 'phase': self.phase, 'outcome': outcome,
+                 'elapsed_ms': int((time.monotonic() - self.started) * 1000)}
+        if error is not None:
+            event['error_type'] = next((kind.__name__ for kind in (
+                ConnectorError, TimeoutError, OSError, KeyError, ValueError, TypeError
+            ) if isinstance(error, kind)), 'OtherError')
+        # No exc_info: upstream errors can contain tokens, URLs and article bodies.
+        logger.log(logging.WARNING if outcome == 'failed' else logging.INFO, json.dumps(event))
 
 
 @dataclass
@@ -28,15 +54,25 @@ class Instance:
     qr: dict = field(default_factory=dict)
     status_only: bool = False
 
-    async def get_qr(self, replace_qr=None):
+    async def get_qr(self, replace_qr=None, *, diagnostic=None):
+        if diagnostic:
+            diagnostic.stage('qr_lock')
         async with self.qr_lock:
             if self.qr.get("expires_at", 0) > time.time() and self.qr["qr_id"] != replace_qr:
+                if diagnostic:
+                    diagnostic.stage('qr_cache')
                 return self.qr
             # Issuing a replacement can invalidate the previous challenge even if the reply is lost.
             self.qr = {}
             async with asyncio.timeout(25):
+                if diagnostic:
+                    diagnostic.stage('mcp_connect')
                 async with XiaohongshuClient(f"http://127.0.0.1:{self.port}/mcp", token=self.token) as client:
+                    if diagnostic:
+                        diagnostic.stage('qr_fetch')
                     image = await client.login_qr_image()
+            if diagnostic:
+                diagnostic.stage('qr_encode')
             self.qr = {"qr_id": secrets.token_hex(16), "image": base64.b64encode(image).decode(), "expires_at": int(time.time()) + 230} if image else {}
             return self.qr
 
@@ -102,6 +138,7 @@ class Pool:
 
     async def handle(self, reader, writer):
         item = None
+        diagnostic = SessionDiagnostics()
         try:
             request = json.loads(await asyncio.wait_for(reader.readline(), 3))
             owner = request["owner"]
@@ -110,8 +147,10 @@ class Pool:
             action = request.get("action")
             if action not in {"lease", "recovered_lease", "qr", "probe"}:
                 return
+            diagnostic.stage('acquire')
             item = self.acquire(owner, purpose=action)
             if item:
+                diagnostic.stage('collector_ready')
                 async with asyncio.timeout(8):
                     while item.process.poll() is None:
                         try:
@@ -122,10 +161,12 @@ class Pool:
                         probe.close()
                         break
                     else:
+                        diagnostic.report('collector_exited')
                         return
                 if action == "qr":
-                    binding = await item.get_qr(request.get("replace_qr"))
+                    binding = await item.get_qr(request.get("replace_qr"), diagnostic=diagnostic)
                 else:
+                    diagnostic.stage('lease_binding')
                     if action == "recovered_lease":
                         async with item.qr_lock:
                             item.qr = {}
@@ -133,13 +174,17 @@ class Pool:
                     binding = {"port": item.port, "token": item.token,
                                "prior_login": (item.state / "confirmed-login").exists()}
             else:
+                diagnostic.report('busy')
                 binding = {"busy": True}
+            diagnostic.stage('response')
             writer.write(json.dumps(binding).encode() + b"\n")
             await writer.drain()
+            diagnostic.report('succeeded')
             if item:
+                diagnostic.stage('lease_release')
                 await reader.read(1)
-        except (ConnectorError, OSError, TimeoutError, KeyError, ValueError, TypeError):
-            pass
+        except (ConnectorError, OSError, TimeoutError, KeyError, ValueError, TypeError) as error:
+            diagnostic.report('failed', error)
         finally:
             if item:
                 item.leases -= 1
@@ -178,6 +223,8 @@ async def main():
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.WARNING, format='%(message)s')
+    logger.setLevel(logging.INFO)
     try:
         asyncio.run(main())
     except asyncio.CancelledError:
