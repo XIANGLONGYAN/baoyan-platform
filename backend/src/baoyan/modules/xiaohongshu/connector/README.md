@@ -248,3 +248,14 @@ Windows 本地运行 `py -3 backend/examples/xhs_query_experiment.py`，使用�
 replay 使用已保存结果检查结构、引用和参考标签一致性。run 指定 prompt-file 后，通过既有 GPT Judge 配置对同一组标准输入重新调用模型。每次保存数据集ID、案例ID、输入哈希、提示词快照、程序哈希、实际模型、输出、用量、耗时和异常。--resume 加原运行ID可沿用已完成预测。--labels 可导入case_id、item_id、label组成的人工标注JSONL，缺少人工标注或正例池时相关质量指标保持未评估。
 
 历史事件的未知时间保留null，已审查输出标明post_audit。访问凭据字段及URL中的访问令牌在导出时清理。完整命令和已完成验证记录见私有评测目录使用说明。
+
+
+## 2026-12-02 地域跳转取码兼容补丁
+
+Linux 采集器仍基于固定上游3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9，叠加仓库`scripts/xhs-patches/`补丁。匿名/explore实际落地rednote.com时，取码流程才回退同一浏览器的国内/ai_chat入口，继续等待实际登录DOM或非空二维码src；20秒总预算，不增加服务端25秒期限。导航/DOM错误返回固定阶段信息，不输出URL、Cookie或二维码。不改变owner进程、数据目录或Cookie读写。
+
+构建：Go 1.27.4，运行`python scripts/build_xhs_collector.py --browser <Chromium路径>`；固定源归档SHA、完整原文校验、幂等补丁、Go模块校验与最终binary SHA均核对。独立workflow `Build reviewed XHS collector`产出`xhs-collector-<commit>`，含Linux程序及receipt.json；不上传源码缓存、会话或二维码。原始login及integration测试快照来自上述Apache-2.0上游，仅用于严格校验/可复现补丁，不替代上游许可证。
+
+管理员合入并等待该workflow绿后，下载同commit artifact，上传到服务UID可读的临时路径。部署该commit后运行`sudo python3 /srv/yanluai/current/scripts/deploy.py prepare-xhs --binary /absolute/path/xiaohongshu-mcp-linux-amd64`。安装按upstream.json中固定SHA验证，坏包保留原程序；没有artifact时明确失败，避免回退旧版。现有会话服务不会因替换磁盘文件自动加载新程序：管理员随后重启yanluai-xhs-sessions及yanluai-xhs-mcp，并使用既有个人会话探针检验。不要删除Cookie或复用其他owner会话。Mac官方二进制保持原锁定版本，尚无本补丁产物。
+
+本地：Chromium本地HTTP fixture五场景、安装失败/恢复、补丁幂等/漂移拒绝通过；Windows交叉Linux两次摘要相同。一次新匿名Chrome公开取码返回非空QR，7.856秒，未保存QR或会话。香港同UID内置浏览器/扫码后登录与后续搜索尚待部署后验收；本地匿名成功不能替代该结论。Linux CI还运行原上游导航失败→返回error及浏览器profile清理测试。
