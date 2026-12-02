@@ -887,6 +887,11 @@ export interface components {
         };
         /** DesktopLink */
         DesktopLink: {
+            /**
+             * Published At
+             * @description UTC Unix seconds from the desktop publication header; absent or unclear time is never auto-notified.
+             */
+            published_at?: number | null;
             /** Title */
             title: string;
             /** Url */
