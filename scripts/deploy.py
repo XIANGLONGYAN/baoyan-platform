@@ -431,7 +431,7 @@ with sync_playwright() as p:
     print(json.dumps({'official_browser': 'ready'}))
 
 
-def prepare_xhs():
+def prepare_xhs(artifact=None):
     """Install the pinned private connector without enabling public collection."""
     root_only()
     current = ROOT / 'current'
@@ -459,7 +459,7 @@ def prepare_xhs():
     install_env = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
                    'XHS_RUNTIME_DIR': str(state)}
     run(['runuser', '-u', 'yanluai', '--', interpreter,
-         current / 'scripts/xhs_service.py', 'install'], env=install_env)
+         current / 'scripts/xhs_service.py', 'install', *(['--binary', str(artifact.resolve())] if artifact else [])], env=install_env)
     unit = Path(__file__).parent / 'systemd/yanluai-xhs-mcp.service'
     target = Path('/etc/systemd/system') / unit.name
     shutil.copy2(unit, target)
@@ -845,7 +845,8 @@ def main():
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
     commands.add_parser('enable-xhs-sessions')
-    commands.add_parser('prepare-xhs')
+    xhs = commands.add_parser('prepare-xhs')
+    xhs.add_argument('--binary', type=Path)
     commands.add_parser('prepare-official-browser')
     commands.add_parser('prepare-codex')
     profile_ai = commands.add_parser('configure-profile-ai')
@@ -865,7 +866,7 @@ def main():
     elif args.command == 'enable-xhs-sessions':
         enable_personal_sessions()
     elif args.command == 'prepare-xhs':
-        prepare_xhs()
+        prepare_xhs(args.binary)
     elif args.command == 'prepare-official-browser':
         prepare_official_browser()
     elif args.command == 'prepare-codex':
