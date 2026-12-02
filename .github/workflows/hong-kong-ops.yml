@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
 
 permissions:
   contents: read
@@ -131,6 +131,16 @@ jobs:
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_runtime.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_runtime.py
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_runtime.py /srv/yanluai/incoming/xhs_runtime.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_runtime.py'
+      - name: Inspect fresh anonymous public XHS page selectors as the service user
+        if: inputs.operation == 'diagnose-xhs-page'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_page.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_page.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_page.py /srv/yanluai/incoming/xhs_page.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_page.py'
       - name: Run scoped issue157 and issue158 operator support
         if: contains(fromJSON('["inspect-157-158","restart-xhs-diagnostics","install-existing-zhihu","diagnose-office","probe-xhs-qr"]'), inputs.operation)
         env:
