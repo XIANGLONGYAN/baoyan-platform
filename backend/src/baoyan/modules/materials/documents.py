@@ -67,7 +67,12 @@ def plain(line):
     return re.sub(r'^[#>]+\s*', '', line).replace('**', '').replace('`', '')
 
 
-def export_document(record, kind):
+def export_document(record, kind, *, store=None, owner=None):
+    if getattr(record, "template", None) not in (None, "classic", "modern", "ppt-classic", "ppt-modern") and kind in ("pdf", "docx", "pptx"):
+        from .templates.engine import export_record
+        if store is None or owner is None:
+            raise ValueError("TEMPLATE_EXPORT_REQUIRES_OWNER")
+        return export_record(store, owner, record, kind)
     if record.kind == 'application_form':
         # A form must export its original filled binary through forms.service.export, never be re-typeset.
         raise ValueError('FORM_EXPORT_REQUIRES_FILE')

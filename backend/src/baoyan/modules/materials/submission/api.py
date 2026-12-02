@@ -19,6 +19,9 @@ from .schemas import (RequirementsWrite, MaterialLinkWrite, SubmissionCopyWrite,
 
 
 def failure(error):
+    from ..office import OfficeError
+    if isinstance(error, OfficeError):
+        return HTTPException(error.status, detail={'code': error.code})
     if isinstance(error, HTTPException):
         return error
     if isinstance(error, ModelError):

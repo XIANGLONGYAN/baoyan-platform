@@ -140,7 +140,7 @@ def build_package(store, owner, payload):
                     from .forms.service import export as export_form
                     content, _ = export_form(store, owner, source, item.format)
                 else:
-                    content, _ = export_document(source, item.format)
+                    content, _ = export_document(source, item.format, store=store, owner=owner)
                 name = f'materials/{index:02d}-{safe_name(source.title)}-v{source.revision}.{item.format}'
                 snapshot = source.model_dump_json().encode()
                 snapshot_path = f'records/{index:02d}.json'

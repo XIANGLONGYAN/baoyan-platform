@@ -11,8 +11,9 @@ export type Rendered = Schemas['PptRendered'];
 export type Create = Schemas['PptCreate'];
 export type Generate = Schemas['PptGenerate'];
 export type Save = Schemas['PptSave'];
-export const names: Record<TemplateId, string> = { 'ppt-classic': '经典学术', 'ppt-modern': '现代简约' };
-export const isTemplate = (value: unknown): value is TemplateId => value === 'ppt-classic' || value === 'ppt-modern';
+export { pptNames as names } from '../templateRegistry';
+import { pptNames as names } from '../templateRegistry';
+export const isTemplate = (value: unknown): value is TemplateId => typeof value === 'string' && Object.hasOwn(names, value);
 const post = <T>(path: string, body: unknown, expectedUser: string, signal?: AbortSignal) =>
   request<T>(`/materials/ppt${path}`, { method: 'POST', body: JSON.stringify(body), expectedUser, signal });
 export const create = (body: Create, owner: string) => post<Material>('', body, owner);

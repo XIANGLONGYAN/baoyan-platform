@@ -2,9 +2,13 @@
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, AfterValidator, field_validator, model_validator
 
-TemplateId = Literal['ppt-classic', 'ppt-modern']
+def _template(value):
+    from ..templates.registry import validate_ppt
+    return validate_ppt(value)
+
+TemplateId = Annotated[str, AfterValidator(_template)]
 TEMPLATES = {'ppt-classic': '经典学术', 'ppt-modern': '现代简约'}
 Line = Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)]
 Bullet = Annotated[str, StringConstraints(strip_whitespace=True, max_length=240)]
@@ -16,7 +20,7 @@ class Model(BaseModel):
 
 
 class SlideText(Model):
-    layout: Literal['cover', 'bullets', 'section'] = 'bullets'
+    layout: Literal['cover', 'agenda', 'section', 'bullets', 'two_column', 'timeline', 'closing'] = 'bullets'
     title: Line = ''
     bullets: list[Bullet] = Field(default_factory=list, max_length=8)
     notes: Annotated[str, StringConstraints(strip_whitespace=True, max_length=3000)] = ''

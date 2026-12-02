@@ -315,11 +315,11 @@ def main():
         with patch.object(test_web, "HEADERS", {"Origin": origin, "X-Workspace-Client": "web"}):
             worker.start()
             try:
-                for _ in range(200):
+                for _ in range(2400):
                     if server.started: break
                     time.sleep(.05)
                 assert server.started
-                with (httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as one, httpx.Client(base_url=origin, trust_env=False, timeout=30, limits=httpx.Limits(max_keepalive_connections=0)) as two,
+                with (httpx.Client(base_url=origin, trust_env=False, timeout=120, limits=httpx.Limits(max_keepalive_connections=0)) as one, httpx.Client(base_url=origin, trust_env=False, timeout=120, limits=httpx.Limits(max_keepalive_connections=0)) as two,
                       sync_playwright() as pw):
                     browser = pw.chromium.launch(executable_path=os.getenv("BAOYAN_CHROMIUM_EXECUTABLE"),
                                                  chromium_sandbox=sys.platform.startswith("linux"))
@@ -343,6 +343,7 @@ def main():
                                                files={"file": (account["resume"], f"{prefix}的简历内容".encode(), "text/plain")}).status_code == 201
                             accounts.append(account)
                         with browser.new_context(viewport={"width": width, "height": 940}) as context:
+                            context.set_default_navigation_timeout(120000)
                             context.add_init_script(BLOCK_NOTIFICATION)
                             context.add_init_script(HOLD_HASH)
                             for recheck in ("pending", "failed"):

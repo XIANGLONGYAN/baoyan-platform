@@ -70,7 +70,7 @@ ACCOUNT_MAIL_BACKEND=local
 
 发布先备份数据，保留近3个代码版本及回退版本；新版本本机健康检查失败时切回原代码，不覆盖数据库。
 
-每次发布最先清理 `/srv/yanluai/incoming` 里的旧上传包（保留本次和最近 3 次的安装包与部署脚本，其他文件不动）并执行 `apt-get clean`，然后检查普通账号可用的磁盘空间，不足 1.5GB 时停止发布。ext4 为 root 预留约 5%，磁盘将满时 root 仍能安装，服务账号却已无法写入，所以按普通账号可用空间判断。接着检查无界面 LibreOffice（`libreoffice-writer-nogui`、`libreoffice-impress-nogui`）、`fonts-noto-cjk` 和 `fontconfig`，缺了才用 apt 安装，供材料模板把填好的 Word/PPT 转成 PDF 和预览图。这一步失败时不解包新版本、不改线上。新版本切换前，以 yanluai 用户实际转换一份中文 Word 和一份中文 PPT，并从 PDF 读回中文，失败则不切换。LibreOffice 不作为常驻服务，由应用每次转换时单独启动。2026-12-01 起改变 r2 申请表「不装 LibreOffice」的决定；申请表仍按原格式输出。发布会重启网页与worker，运行中的调研可能中断；没有零停机保证。schema变更须另设计迁移，不能把代码回退当作数据回滚。
+每次发布最先清理 `/srv/yanluai/incoming` 里的旧上传包（保留本次和最近 3 次的安装包与部署脚本，其他文件不动）并执行 `apt-get clean`，然后检查普通账号可用的磁盘空间，不足 1.5GB 时停止发布。ext4 为 root 预留约 5%，磁盘将满时 root 仍能安装，服务账号却已无法写入，所以按普通账号可用空间判断。接着用 apt 补齐 `fonts-noto-cjk`、`fontconfig` 和 LibreOffice 需要的系统库，这一步失败时不解包新版本、不改线上。LibreOffice 用的是官方构建 26.2.7.3，装在 `/opt/libreoffice26.2`：Ubuntu 22.04 自带的 7.3 版在无界面模式下打开任何 PPTX 都会崩溃（signal 6）。部署脚本从 TDF 官方存档下载固定版本的 deb 压缩包，核对大小和 SHA-256（该包有 LibreOffice Build Team 的签名，密钥 `C2839ECAD9408FBE9531C3E9F434A1EFAFEEAEA3`），只装无界面转换 Word/PPT 需要的 14 个包；已经装好就跳过。下载或安装失败只写进发布输出的 `office_release`，不阻止发布。网页与 worker 通过 `BAOYAN_SOFFICE` 使用这个版本，供材料模板把填好的 Word/PPT 转成 PDF 和预览图。新版本切换前，以 yanluai 用户用同一个 soffice 实际转换一份中文 Word 和一份中文 PPT，并从 PDF 读回中文，结果写进发布输出的 `office_check`，失败也不阻止发布。LibreOffice 不作为常驻服务，由应用每次转换时单独启动。2026-12-01 起改变 r2 申请表「不装 LibreOffice」的决定；申请表仍按原格式输出。发布会重启网页与worker，运行中的调研可能中断；没有零停机保证。schema变更须另设计迁移，不能把代码回退当作数据回滚。
 
 ### 学校与学院官网浏览器验收
 

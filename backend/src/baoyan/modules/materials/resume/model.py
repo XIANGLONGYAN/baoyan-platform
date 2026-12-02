@@ -5,7 +5,12 @@ from uuid import uuid4
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-TemplateId = Literal['classic', 'modern']
+# Import validators lazily to keep registry/context imports acyclic.
+def _template(value):
+    from ..templates.registry import validate_resume
+    return validate_resume(value)
+
+TemplateId = Annotated[str, AfterValidator(_template)]
 SectionKind = Literal['education', 'research', 'projects', 'publications', 'awards', 'skills', 'custom']
 TEMPLATE_NAMES = {'classic': '经典学术', 'modern': '现代简约'}
 SECTION_TITLES = {'education': '教育背景', 'research': '科研经历', 'projects': '项目与实践',

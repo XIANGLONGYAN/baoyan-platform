@@ -8,8 +8,8 @@ export type Section = { id: string; kind: SectionKind; title: string; entries: E
 export type Basics = { name: string; phone: string; email: string; intent: string; extra_lines: string[] };
 export type Content = { basics: Basics; sections: Section[] };
 
-export const templateNames: Record<TemplateId, string> = { classic: '经典学术', modern: '现代简约' };
-export const templateIds = Object.keys(templateNames) as TemplateId[];
+export { resumeNames as templateNames } from '../templateRegistry.ts';
+import { resumeNames as templateNames } from '../templateRegistry.ts';
 export const sectionTitles: Record<SectionKind, string> = {
   education: '教育背景', research: '科研经历', projects: '项目与实践', publications: '论文与成果', awards: '获奖', skills: '技能', custom: '其他',
 };
@@ -18,7 +18,7 @@ export const sectionKinds = Object.keys(sectionTitles) as SectionKind[];
 export const rowKinds = new Set<SectionKind>(['publications', 'awards']);
 export const limits = { sections: 12, entries: 30, total: 80, bullets: 10, pairs: 12, extra: 3, text: 20000 };
 
-export const isTemplate = (value: string | null | undefined): value is TemplateId => !!value && value in templateNames;
+export const isTemplate = (value: string | null | undefined): value is TemplateId => !!value && Object.hasOwn(templateNames, value);
 export const newId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 12);
 
 type Raw = components['schemas']['ResumeContent'];
