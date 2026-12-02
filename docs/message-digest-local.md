@@ -134,3 +134,11 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 运行示例：从仓库根目录设置PYTHONPATH为仓库绝对路径，再执行 `uv run --project backend --extra api --extra desktop-companion --frozen python scripts/wechat_desktop_companion.py --config <private-config.json> --ledger <private-ledger.json> --driver scripts.wechat_desktop_companion:pywinauto_driver --register-source --once --send`。先去掉--send试运行；--watch在北京时间12点后每天完成一轮，持久化日期、身份与去重账本。只对前台已绑定profile且用户空闲的窗口操作；日期分组只用于卡片识别，不推断发表时间。不可读文章tab选择状态时，需要本次明确核验文章tab并配置带时区article_tab_confirmed_at。
 
 限制：当前仅扫描可见卡片（visible_subset），没有滚动补全、自动切换多个公众号、后台隐藏读取或完备历史覆盖。首次未看到的旧文章以后出现，仍可能作为“新发现”进入收件箱，因此newness=unverified；不能声称严格只推新发表文章。自然新文、实际中午无人值守执行与端到端延迟仍待实机证据。用户正在使用键鼠或公众号页不在前台时助手顺延，不抢聊天输入。此边界尚不能当作工作台稳定自动推送的最终交付。
+
+### 白天实机暂停与晚间接续
+
+用户最新决定白天先验收网页，微信操作等晚上不再使用电脑时进行。未启动常驻桌面watch；最终只读核对没有desktop_driver_probe或wechat_desktop_companion运行进程，不会在白天自动点击微信。原WeRSS日扫服务与隔离网页仍保留，未因此停止或改配置。
+
+已修复真实环境发现的窗口枚举遗漏：助手现在只从前台HWND绑定窗口，先检查WeChatAppEx进程与可见性再读取该窗口内的目标profile，不枚举其他应用文档。CLI单次失败返回非零，避免被脚本报成成功。最终root组合桌面API与助手35项及2个subtests通过。受控实机最后一次已发出卡片点击，但8秒内未确认新tab（new_tab_unknown），随后观察到原窗口不可见；未登记新文章token、未执行关闭文章步骤、未提交该轮批次，原因尚未证实。不能将其改写为取链成功或单纯归因于用户操作。
+
+晚上继续前重新发现窗口，先只验证一张可见卡片，记录目标窗口、点击坐标、DPI与点击前后标签集合；确认真实新增文章页和恢复profile后，再整批初始基线及后续增量。若窗口不可见、身份不符或用户重新操作，停止并保留脱敏收据。已登录浏览器自动预览的脚本启动被自动审批拒绝（仅返回blocked by policy），未重复执行；现有网页截图与API验收可单独查阅。
