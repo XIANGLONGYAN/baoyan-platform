@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [verify-pr174-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
-      group: ${{ (inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
+      group: ${{ (inputs.operation == 'verify-pr174-live' || inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
       cancel-in-progress: false
     permissions:
       contents: read
@@ -187,6 +187,16 @@ jobs:
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/collector-qr174-receipt.json /srv/yanluai/incoming/collector-qr174-receipt.json -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/install_qr_collector.py /srv/yanluai/incoming/install_qr_collector.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/install_qr_collector.py'
+      - name: Verify the exact published PR174 release after a model smoke failure
+        if: inputs.operation == 'verify-pr174-live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/pr174_live_checks.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/pr174_live_checks.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/pr174_live_checks.py /srv/yanluai/incoming/pr174_live_checks.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/pr174_live_checks.py'
       - name: Read service status and startup errors
         if: inputs.operation == 'diagnostics' || inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
