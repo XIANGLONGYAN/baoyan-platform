@@ -188,6 +188,21 @@ class Lifecycle(c.PywinautoDriver):
     def descendants(self,**filters):return self.tree().descendants(**filters)
 
 class TabLifecycle(unittest.TestCase):
+    def test_foreground_binding_works_when_enumeration_omits_window(self):
+        config={**CONFIG,'article_tab_confirmed_at':'2026-12-02T12:00:00+08:00'}
+        driver=c.PywinautoDriver(config)
+        doc=Node('Document',CONFIG['account_name'],aid='RootWebArea',value=PROFILE.value)
+        window=Node('Window',children=[doc]);window.handle=58660214;window.element_info.process_id=16312
+        desktop=SimpleNamespace(window=lambda **kwargs:SimpleNamespace(wrapper_object=lambda:window),
+            windows=lambda: self.fail('must not enumerate desktop windows'))
+        with patch.object(driver,'foreground',return_value=58660214),patch.object(driver,'desktop',return_value=desktop),patch.object(driver,'process_name',return_value='WeChatAppEx.exe'):
+            self.assertEqual(driver.profile(),PROFILE)
+    def test_nonwechat_foreground_never_reads_document(self):
+        driver=c.PywinautoDriver(CONFIG)
+        window=SimpleNamespace(element_info=SimpleNamespace(process_id=1),descendants=lambda **kwargs:self.fail('non-WeChat document read'))
+        desktop=SimpleNamespace(window=lambda **kwargs:SimpleNamespace(wrapper_object=lambda:window))
+        with patch.object(driver,'foreground',return_value=100),patch.object(driver,'desktop',return_value=desktop),patch.object(driver,'process_name',return_value='notepad.exe'):
+            with self.assertRaises(c.Deferred):driver.profile()
     def test_uia_autoid_filtered_locally_not_passed_to_pywinauto(self):
         desired=Node('Text','标题',aid='activity-name')
         root=Node('Document',children=[desired,Node('Text','正文',aid='body')])

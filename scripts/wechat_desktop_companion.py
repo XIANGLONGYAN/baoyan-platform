@@ -163,20 +163,25 @@ class PywinautoDriver:
         control.click_input()
         self._own_input = self.input_clock()[0]
     def profile(self):
+        handle = self.foreground()
+        if not handle: raise Deferred('foreground_missing')
+        try: window = self.desktop().window(handle=handle).wrapper_object()
+        except Exception: raise Deferred('foreground_window_unavailable') from None
+        # Do not enumerate other windows or inspect any non-WeChat document.
+        if self.process_name(window.element_info.process_id) != 'WeChatAppEx.exe':
+            raise Deferred('foreground_process_mismatch')
+        if not window.is_visible(): raise Deferred('foreground_window_hidden')
         matches = []
-        for window in self.desktop().windows():
-            if self.process_name(window.element_info.process_id) != 'WeChatAppEx.exe': continue
-            for doc in uia_controls(window, 'descendants', control_type='Document', auto_id='RootWebArea'):
-                # Read only document value/name, never full document text.
-                if not doc.is_visible(): continue
-                try: value = self.document_value(doc)
-                except Deferred: continue
-                parsed = urlsplit(value)
-                if (parsed.scheme == 'weixin' and parsed.netloc == 'resourceid'
-                    and parsed.path == '/SubscriptionProfile/profile.html'
-                    and parse_qs(parsed.query).get('userName') == [self.config['profile_username']]
-                    and doc.element_info.name == self.config['account_name']):
-                    matches.append((window, doc, value))
+        for doc in uia_controls(window, 'descendants', control_type='Document', auto_id='RootWebArea'):
+            if not doc.is_visible(): continue
+            try: value = self.document_value(doc)
+            except Deferred: continue
+            parsed = urlsplit(value)
+            if (parsed.scheme == 'weixin' and parsed.netloc == 'resourceid'
+                and parsed.path == '/SubscriptionProfile/profile.html'
+                and parse_qs(parsed.query).get('userName') == [self.config['profile_username']]
+                and doc.element_info.name == self.config['account_name']):
+                matches.append((window, doc, value))
         if len(matches) != 1: return None
         window, doc, value = matches[0]
         if self.foreground() != window.handle: raise Deferred('foreground_mismatch')
