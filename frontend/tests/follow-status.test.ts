@@ -20,3 +20,13 @@ test('rate limit shows delayed retry and the actual server due time instead of n
   assert.equal(followNextCheck(state.due), `下次检查：${new Date(1800000000000).toLocaleString('zh-CN')}`);
   assert.equal(followNextCheck(null), '');
 });
+
+test('recurring WeChat uses the noon batch policy even with an obsolete interval or retained baseline', () => {
+  const state = { enabled: true, platform: 'wechat', baseline_ready: true, recurring_enabled: true,
+    error: null, check_interval_seconds: 900,
+  } as Parameters<typeof followStatus>[0];
+  assert.equal(followStatus(state).label, '已启用 · 每日12:00开始依次检查');
+  assert.equal(followStatus({ ...state, recurring_enabled: false }).label, '首次核验已完成');
+  assert.equal(followStatus({ ...state, enabled: false, baseline_ready: false, last_checked: 123 }).label, '已暂停');
+  assert.equal(followStatus({ ...state, platform: 'zhihu', baseline_ready: false }).label, '已启用');
+});

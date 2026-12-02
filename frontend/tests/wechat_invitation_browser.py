@@ -221,7 +221,9 @@ def verify(browser, width, origin, primary, other, gate, store):
         assert store.claim(now=2**32) is None
         follow.get_by_role("button", name="启用持续更新", exact=True).click()
         expect(follow.get_by_text("持续更新已启用", exact=False)).to_be_visible()
-        assert store.claim(now=2**32)["id"] == follows[0]["id"]
+        batch = store.claim_daily_wechat(now=2**32)
+        assert batch and batch['follows'][0]['id'] == follows[0]['id']
+        store.defer_daily_wechat(batch)
         follow.get_by_role("button", name="暂停持续更新", exact=True).click()
         expect(follow.get_by_text("首次核验已完成", exact=False)).to_be_visible()
         page.once("dialog", lambda dialog: dialog.accept())

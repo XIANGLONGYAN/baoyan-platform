@@ -1,5 +1,6 @@
 """Built UI + real cookie APIs/SQLite; WeRSS HTTP responses are explicit fixtures."""
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 import base64
 import json
 import os
@@ -74,13 +75,13 @@ def check(browser, origin, client, width, store):
         dialog.get_by_role('button', name='关注并接收更新', exact=True).click()
         expect(dialog).not_to_be_visible()
         page.reload()
-        expect(page.get_by_text('已启用 · 每15分钟检查', exact=True)).to_be_visible()
+        expect(page.get_by_text('已启用 · 每日12:00开始依次检查', exact=True)).to_be_visible()
         expect(page.get_by_role('heading', name='示例招生办 · 0 篇未读')).to_be_visible()
         expect(page.get_by_text('添加公众号与来源推荐', exact=True)).to_have_count(0)
         expect(page.get_by_text('查找公众号文章', exact=True)).to_have_count(0)
         expect(page.get_by_role('button', name='查找公众号', exact=True)).to_have_count(0)
         with ThreadPoolExecutor(max_workers=1) as worker:
-            worker.submit(run_due, store, task_store=None, xhs_enabled=False, owner_active=lambda _: True).result(timeout=30)
+            worker.submit(run_due, store, task_store=None, xhs_enabled=False, clock=lambda:daily_fixture_noon(width), owner_active=lambda _: True).result(timeout=30)
         page.reload()
         expect(page.get_by_role('link', name=TITLE, exact=True)).to_be_visible()
         page.get_by_role('button', name='暂停检查', exact=True).click()
@@ -106,6 +107,10 @@ def check(browser, origin, client, width, store):
         STATE['fail'] = False
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=PROOF/f'{width}-management.png', full_page=True)
+
+
+def daily_fixture_noon(width, stage=0):
+    return int((datetime(2030,1,1,4,tzinfo=timezone.utc)+timedelta(days=width*10+stage)).timestamp())
 
 
 def check_legacy_recurring_consent(browser,origin,client,width,store):
@@ -152,7 +157,7 @@ def check_legacy_recurring_consent(browser,origin,client,width,store):
         row=store.list(owner)[0]
         assert row['recurring_enabled'] and row['due'] is not None
         with ThreadPoolExecutor(max_workers=1) as worker:
-            worker.submit(run_due,store,task_store=None,xhs_enabled=False,clock=lambda:row['due'],owner_active=lambda _:True).result(timeout=30)
+            worker.submit(run_due,store,task_store=None,xhs_enabled=False,clock=lambda:daily_fixture_noon(width,1),owner_active=lambda _:True).result(timeout=30)
         with store.database() as db:
             assert db.execute('SELECT COUNT(*) FROM wechat_delivery_cursors WHERE follow_id=?',(identifier,)).fetchone()[0]==1
             assert db.execute('SELECT COUNT(*) FROM wechat_inbox WHERE owner=?',(owner,)).fetchone()[0]==0

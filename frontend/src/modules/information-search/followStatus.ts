@@ -13,9 +13,9 @@ export function followNextCheck(due: number | null) {
 }
 
 export function followStatus(follow: components['schemas']['Follow']) {
-  if (follow.baseline_ready) return { label: '首次核验已完成', action: '' };
+  if (follow.baseline_ready && !follow.recurring_enabled) return { label: '首次核验已完成', action: '' };
   if (follow.enabled && follow.error === 'WERSS_RATE_LIMITED') return { label: '已启用 · 已延后重试', action: '暂停' };
-  if (follow.enabled) return { label: follow.platform === 'wechat' ? `已启用 · ${followCadence(follow.check_interval_seconds)}` : '已启用', action: '暂停' };
+  if (follow.enabled) return { label: follow.platform === 'wechat' ? `已启用 · ${follow.recurring_enabled ? '每日12:00开始依次检查' : followCadence(follow.check_interval_seconds)}` : '已启用', action: '暂停' };
   if (follow.platform === 'zhihu') return { label: follow.error ? '已暂停' : '未启用', action: '启用' };
   if (follow.last_checked !== null || follow.error) return { label: '已暂停', action: '恢复' };
   return { label: '未启用', action: '启用' };
