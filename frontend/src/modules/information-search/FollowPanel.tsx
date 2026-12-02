@@ -55,7 +55,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   const addAccount = useMutation({
     mutationFn: (match: AccountMatch) => request('/information-search/wechat-article-follows', {
       method: 'POST', body: JSON.stringify({
-        url: match.url, enable_on_create: false, expected_publisher_id: match.publisher_id,
+        url: match.url, enable_on_create: true, expected_publisher_id: match.publisher_id,
       }),
     }),
     onSuccess: (_, match) => { setSavedAccount(match.url); return changed(); },
@@ -113,10 +113,10 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         </details>
         {!match.official_evidence_url && match.discovery_url && <p><a target="_blank" rel="noreferrer" href={match.discovery_url}>查看公开引用页面</a></p>}
         <button type="button" className="button button--secondary" disabled={addAccount.isPending || savedAccount === match.url}
-          onClick={() => addAccount.mutate(match)}>{savedAccount === match.url ? '已保存到工作台' : '关注该公众号'}</button>
+          onClick={() => addAccount.mutate(match)}>{savedAccount === match.url ? '已保存到工作台' : '关注并自动接收更新'}</button>
       </article>)}
       {addAccount.isError && <p role="alert">{accountError(addAccount.error)}</p>}
-      {addAccount.isSuccess && <p role="status">公众号已保存到本人工作台，可在列表启用持续更新。微信内关注需在微信中完成。</p>}
+      {addAccount.isSuccess && <p role="status">公众号已保存到本人工作台。新关注将每日北京时间12:00自动检查并推送新发现的文章；已有关注保持原设置。微信内关注仍需在微信中完成。</p>}
       <form className="information-filters" onSubmit={event => {
         event.preventDefault();
         if (topic.trim()) discover.mutate(topic.trim());

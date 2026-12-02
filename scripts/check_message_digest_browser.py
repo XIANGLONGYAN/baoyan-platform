@@ -99,9 +99,10 @@ with sync_playwright() as pw:
    dialog.get_by_role('button',name='搜索公众号',exact=True).click()
    expect(dialog.get_by_role('heading',name='新公众号',exact=True)).to_be_visible()
    assert lookup_requests[-1]=={'query':query,'mode':mode}
-  dialog.get_by_role('button',name='关注该公众号',exact=True).click()
+  dialog.get_by_role('button',name='关注并自动接收更新',exact=True).click()
   expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
-  assert saved_accounts[-1]=={'url':'https://mp.weixin.qq.com/s/new','enable_on_create':False,'expected_publisher_id':'MTIzNDU2Nzg='}
+  assert saved_accounts[-1]=={'url':'https://mp.weixin.qq.com/s/new','enable_on_create':True,'expected_publisher_id':'MTIzNDU2Nzg='}
+  expect(dialog.get_by_text('公众号已保存到本人工作台。新关注将每日北京时间12:00自动检查并推送新发现的文章；已有关注保持原设置。微信内关注仍需在微信中完成。',exact=True)).to_be_visible()
   assert dialog.is_visible()
   assert dialog.get_by_label('高校',exact=True).first.input_value()=='学校0'
   page.screenshot(path=str(OUT/f'{width}-mixed-setup.png'),full_page=True)
