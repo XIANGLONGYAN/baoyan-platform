@@ -33,6 +33,7 @@ def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, mo
     monkeypatch.setattr(deploy, 'root_only', lambda: None)
     monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
     monkeypatch.setattr(deploy, 'ensure_office', lambda: [])
+    monkeypatch.setattr(deploy, 'ensure_office_release', lambda: {'ok': True})
     monkeypatch.setattr(deploy, 'free_space', lambda revision: ([], {}))
     def extract(archive, target, revision):
         (target / 'backend').mkdir()
@@ -416,6 +417,7 @@ def staged_install(tmp_path, monkeypatch):
     monkeypatch.setattr(deploy, 'root_only', lambda: None)
     monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
     monkeypatch.setattr(deploy, 'free_space', lambda revision: ([], {}))
+    monkeypatch.setattr(deploy, 'ensure_office_release', lambda: {'ok': True})
     def extract(archive, target, revision):
         (target / 'backend').mkdir()
         return {'wheel': 'artifacts/synthetic.whl'}
@@ -446,17 +448,115 @@ def test_office_install_adds_only_missing_packages_noninteractively(monkeypatch)
                         'libreoffice-impress-nogui', 'fontconfig']
 
 
-@pytest.mark.parametrize('after, which, message', [
-    (['fonts-noto-cjk'], '/usr/bin/soffice', 'still missing: fonts-noto-cjk'),
-    ([], None, 'soffice is not on PATH'),
-])
-def test_office_install_fails_loudly_when_it_did_not_work(monkeypatch, after, which, message):
-    checks = iter([['fonts-noto-cjk'], after])
+def test_office_install_fails_loudly_when_it_did_not_work(monkeypatch):
+    checks = iter([['fonts-noto-cjk'], ['fonts-noto-cjk']])
     monkeypatch.setattr(deploy, 'missing_packages', lambda packages: next(checks))
-    monkeypatch.setattr(deploy.shutil, 'which', lambda name: which)
     monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: None)
-    with pytest.raises(RuntimeError, match=message):
+    with pytest.raises(RuntimeError, match='still missing: fonts-noto-cjk'):
         deploy.ensure_office()
+
+
+def test_office_packages_no_longer_include_the_distribution_libreoffice():
+    # Ubuntu 22.04's LibreOffice 7.3 aborts on every PPTX; the pinned official build replaces it.
+    assert not any(name.startswith('libreoffice') for name in deploy.OFFICE_PACKAGES)
+    assert deploy.SOFFICE == Path('/opt/libreoffice26.2/program/soffice')
+    for unit in ('yanluai-web.service', 'yanluai-worker.service'):
+        text = (Path(deploy.__file__).parent / 'systemd' / unit).read_text()
+        assert 'Environment=BAOYAN_SOFFICE=/opt/libreoffice26.2/program/soffice' in text
+
+
+def fake_office_release(tmp_path, monkeypatch, names=None):
+    """A small archive shaped like the official deb tarball, pinned in place of the real one."""
+    version = deploy.OFFICE_RELEASE['version']
+    names = deploy.OFFICE_DEBS if names is None else names
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode='w:gz') as bundle:
+        for name in [*names, 'libobasis26.2-kde-integration']:
+            data = name.encode()
+            info = tarfile.TarInfo(f'LibreOffice_x_deb/DEBS/{name}_{version}_amd64.deb')
+            info.size = len(data)
+            bundle.addfile(info, io.BytesIO(data))
+        escape = tarfile.TarInfo(f'../DEBS/libreoffice26.2_{version}_amd64.deb')
+        escape.size = 1
+        bundle.addfile(escape, io.BytesIO(b'x'))
+    raw = buffer.getvalue()
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path / 'srv')
+    monkeypatch.setattr(deploy, 'OFFICE_RELEASE', {**deploy.OFFICE_RELEASE, 'url': 'https://example.invalid/office.tar.gz',
+                                                   'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)})
+    monkeypatch.setattr(deploy.urllib.request, 'urlopen', lambda url, timeout: io.BytesIO(raw))
+    return raw
+
+
+def test_office_release_skips_the_download_when_already_installed(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'office_release_installed', lambda: True)
+    monkeypatch.setattr(deploy.urllib.request, 'urlopen', lambda *a, **k: pytest.fail('no download when installed'))
+    assert deploy.ensure_office_release() == {'ok': True, 'installed': False, 'version': deploy.OFFICE_RELEASE['version']}
+
+
+def test_office_release_installs_only_the_pinned_packages(tmp_path, monkeypatch):
+    fake_office_release(tmp_path, monkeypatch)
+    states, calls = iter([False, True]), []
+    monkeypatch.setattr(deploy, 'office_release_installed', lambda: next(states))
+    def command(args, *, env=None):
+        assert env['DEBIAN_FRONTEND'] == 'noninteractive'
+        names = sorted(Path(path).name for path in args[7:])
+        assert all(Path(path).parent == tmp_path / 'srv' / 'office-download' for path in args[7:])
+        assert all((tmp_path / 'srv' / 'office-download' / name).is_file() for name in names)
+        calls.append((args[:7], names))
+    monkeypatch.setattr(deploy, 'run', command)
+    result = deploy.ensure_office_release()
+    assert result == {'ok': True, 'installed': True, 'version': deploy.OFFICE_RELEASE['version']}
+    version = deploy.OFFICE_RELEASE['version']
+    assert calls == [(['apt-get', '-o', 'DPkg::Lock::Timeout=300', 'install', '-y', '-qq', '--no-install-recommends'],
+                      sorted(f'{name}_{version}_amd64.deb' for name in deploy.OFFICE_DEBS))]
+    assert not (tmp_path / 'srv' / 'office-download').exists() and not (tmp_path / 'DEBS').exists()
+
+
+def test_office_release_rejects_an_archive_that_repeats_a_package(tmp_path, monkeypatch):
+    version = deploy.OFFICE_RELEASE['version']
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode='w:gz') as bundle:
+        for top in ('a', 'b'):
+            for name in deploy.OFFICE_DEBS:
+                info = tarfile.TarInfo(f'{top}/DEBS/{name}_{version}_amd64.deb')
+                info.size = 1
+                bundle.addfile(info, io.BytesIO(b'x'))
+    raw = buffer.getvalue()
+    monkeypatch.setattr(deploy, 'ROOT', tmp_path)
+    monkeypatch.setattr(deploy, 'OFFICE_RELEASE', {**deploy.OFFICE_RELEASE, 'sha256': hashlib.sha256(raw).hexdigest(),
+                                                   'bytes': len(raw)})
+    monkeypatch.setattr(deploy.urllib.request, 'urlopen', lambda url, timeout: io.BytesIO(raw))
+    monkeypatch.setattr(deploy, 'office_release_installed', lambda: False)
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: pytest.fail('nothing may be installed'))
+    result = deploy.ensure_office_release()
+    assert result['ok'] is False and 'repeats' in result['error']
+
+
+@pytest.mark.parametrize('problem', ['checksum', 'missing-package', 'apt'])
+def test_office_release_failure_is_reported_and_cleaned_up(tmp_path, monkeypatch, problem):
+    fake_office_release(tmp_path, monkeypatch, deploy.OFFICE_DEBS[:-1] if problem == 'missing-package' else None)
+    if problem == 'checksum':
+        monkeypatch.setattr(deploy, 'OFFICE_RELEASE', {**deploy.OFFICE_RELEASE, 'sha256': '0' * 64})
+    monkeypatch.setattr(deploy, 'office_release_installed', lambda: False)
+    def command(args, *, env=None):
+        if problem != 'apt':
+            pytest.fail('nothing may be installed from a rejected archive')
+        raise RuntimeError('synthetic dpkg failure')
+    monkeypatch.setattr(deploy, 'run', command)
+    result = deploy.ensure_office_release()
+    assert result['ok'] is False and result['installed'] is False
+    assert {'checksum': 'SHA-256', 'missing-package': 'lacks some', 'apt': 'dpkg failure'}[problem] in result['error']
+    assert not (tmp_path / 'srv' / 'office-download').exists()
+
+
+def test_office_release_reports_a_download_that_is_too_large(tmp_path, monkeypatch):
+    raw = fake_office_release(tmp_path, monkeypatch)
+    monkeypatch.setattr(deploy.urllib.request, 'urlopen', lambda url, timeout: io.BytesIO(raw + b'more'))
+    monkeypatch.setattr(deploy, 'office_release_installed', lambda: False)
+    monkeypatch.setattr(deploy, 'run', lambda args, *, env=None: pytest.fail('nothing may be installed'))
+    result = deploy.ensure_office_release()
+    assert result['ok'] is False and 'larger than the pinned' in result['error']
+    assert not (tmp_path / 'srv' / 'office-download').exists()
 
 
 def test_office_install_failure_changes_nothing(staged_install, monkeypatch):
@@ -522,6 +622,7 @@ def test_office_smoke_gets_its_own_writable_temp_and_cleans_up(service_user, mon
     assert args[:5] == ['runuser', '-u', 'yanluai', '--', 'env']
     assert f'TMPDIR={service_user}' in args and f'HOME={service_user}' in args
     assert f'XDG_CACHE_HOME={service_user / "cache"}' in args
+    assert f'BAOYAN_SOFFICE={deploy.SOFFICE}' in args
     assert args[-3:] == ['-B', '-c', deploy.OFFICE_SMOKE]
     assert not service_user.exists()
 
@@ -586,6 +687,7 @@ def test_low_disk_stops_before_anything_changes(staged_install, monkeypatch):
         raise RuntimeError('synthetic full disk')
     monkeypatch.setattr(deploy, 'free_space', full)
     monkeypatch.setattr(deploy, 'ensure_office', lambda: pytest.fail('nothing may run on a full disk'))
+    monkeypatch.setattr(deploy, 'ensure_office_release', lambda: pytest.fail('nothing may run on a full disk'))
     with pytest.raises(RuntimeError, match='full disk'):
         deploy.install(root / 'release.tar.gz', REVISION)
     assert (root / 'current').resolve() == previous

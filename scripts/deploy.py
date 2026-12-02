@@ -574,10 +574,31 @@ def prepare_codex():
                       'login': 'not_checked', 'public_model_configuration_changed': False}))
 
 
-# Headless LibreOffice turns filled Word/PPT templates into PDF and preview images. The -nogui
-# packages leave out the desktop UI; fonts-noto-cjk gives it Chinese glyphs and fontconfig indexes them. No office process
-# runs as a service: the application starts one per conversion.
-OFFICE_PACKAGES = ('libreoffice-writer-nogui', 'libreoffice-impress-nogui', 'fonts-noto-cjk', 'fontconfig')
+# Headless LibreOffice turns filled Word/PPT templates into PDF and preview images. No office process runs as a
+# service: the application starts one per conversion.
+#
+# Ubuntu 22.04's own LibreOffice 7.3 aborts (signal 6) on every PPTX it opens headless, whatever the VCL backend, so the
+# official build the templates were verified with is installed under /opt instead, pinned by version and SHA-256 and
+# signed by the LibreOffice Build Team (key C2839ECAD9408FBE9531C3E9F434A1EFAFEEAEA3). Only the 14 packages a headless
+# Writer/Impress conversion needs are installed; the GTK, KDE, Java and media integrations are left out.
+OFFICE_RELEASE = {
+    'version': '26.2.7.3-3',
+    'url': 'https://downloadarchive.documentfoundation.org/libreoffice/old/26.2.7.3/deb/x86_64/'
+           'LibreOffice_26.2.7.3_Linux_x86-64_deb.tar.gz',
+    'sha256': '8cd04a88396a9230264ff784ec89cc090cbfd0960c192483ba2b80fa53939416',
+    'bytes': 218_569_368,
+}
+OFFICE_DEBS = ('libreoffice26.2-ure', 'libobasis26.2-ooofonts', 'libobasis26.2-core', 'libobasis26.2-images',
+               'libreoffice26.2', 'libobasis26.2-writer', 'libreoffice26.2-writer', 'libobasis26.2-impress',
+               'libreoffice26.2-impress', 'libobasis26.2-draw', 'libreoffice26.2-draw', 'libobasis26.2-graphicfilter',
+               'libobasis26.2-en-us', 'libreoffice26.2-en-us')
+SOFFICE = Path('/opt/libreoffice26.2/program/soffice')
+# fonts-noto-cjk gives Chinese glyphs and fontconfig indexes them; the rest are the system libraries the official build
+# links against and does not bundle (X11 client libraries are needed even headless).
+OFFICE_PACKAGES = ('fonts-noto-cjk', 'fontconfig', 'libfontconfig1', 'libfreetype6', 'libx11-6', 'libx11-xcb1',
+                   'libxcb1', 'libxext6', 'libxinerama1', 'libxrandr2', 'libxrender1', 'libsm6', 'libice6', 'libcairo2',
+                   'libcups2', 'libdbus-1-3', 'libnss3', 'libnspr4', 'libglib2.0-0', 'libavahi-client3',
+                   'libavahi-common3', 'zlib1g')
 OFFICE_SMOKE = r'''
 import json, subprocess, sys, tempfile
 from pathlib import Path
@@ -593,7 +614,9 @@ def fail(stage, result=None, **extra):
     # stderr: run() keeps 3000 characters of it, but only 1000 of stdout.
     print(json.dumps(detail, ensure_ascii=False), file=sys.stderr)
     sys.exit(1)
-version = subprocess.run(['soffice', '--headless', '--version'], capture_output=True, text=True, timeout=120)
+import os
+SOFFICE = os.environ.get('BAOYAN_SOFFICE', 'soffice')
+version = subprocess.run([SOFFICE, '--headless', '--version'], capture_output=True, text=True, timeout=120)
 fonts = subprocess.run(['fc-list', ':lang=zh', 'family'], capture_output=True, text=True).stdout
 if not fonts.strip():
     fail('fonts')
@@ -607,7 +630,7 @@ with tempfile.TemporaryDirectory() as work:
     deck.save(work / 'impress.pptx')
     # One file per run, so a failure names the component that failed.
     for name in ('writer.docx', 'impress.pptx'):
-        result = subprocess.run(['soffice', '--headless', '--norestore', '--nolockcheck',
+        result = subprocess.run([SOFFICE, '--headless', '--norestore', '--nolockcheck',
                                  '-env:UserInstallation=' + (work / 'profile').as_uri(), '--convert-to', 'pdf',
                                  '--outdir', str(work), str(work / name)],
                                 capture_output=True, text=True, timeout=180, cwd=work)
@@ -644,9 +667,65 @@ def ensure_office():
         run(['apt-get', *wait, 'install', '-y', '-qq', '--no-install-recommends', *missing], env=apt_env)
         if still := missing_packages(OFFICE_PACKAGES):
             raise RuntimeError('Office packages are still missing: ' + ', '.join(still))
-    if not shutil.which('soffice'):
-        raise RuntimeError('LibreOffice is installed but soffice is not on PATH')
     return missing
+
+
+def office_release_installed():
+    for name in OFFICE_DEBS:
+        result = subprocess.run(['dpkg-query', '-W', '-f=${Status}|${Version}', name], capture_output=True, text=True)
+        if result.returncode or result.stdout.strip() != 'install ok installed|' + OFFICE_RELEASE['version']:
+            return False
+    return SOFFICE.is_file()
+
+
+def ensure_office_release():
+    """Install the pinned official LibreOffice build once. Reports instead of raising: a download outage must not
+    block unrelated releases, and the office check after it shows whether conversion works."""
+    if office_release_installed():
+        return {'ok': True, 'installed': False, 'version': OFFICE_RELEASE['version']}
+    work = ROOT / 'office-download'
+    try:
+        if work.is_symlink():
+            raise ValueError('Office download directory cannot be a symbolic link')
+        shutil.rmtree(work, ignore_errors=True)
+        work.mkdir(mode=0o755, parents=True)
+        archive, digest, size = work / 'office.tar.gz', hashlib.sha256(), 0
+        with urllib.request.urlopen(OFFICE_RELEASE['url'], timeout=60) as response, archive.open('wb') as target:
+            while chunk := response.read(1 << 20):
+                size += len(chunk)
+                if size > OFFICE_RELEASE['bytes']:
+                    raise ValueError('Office download is larger than the pinned release')
+                digest.update(chunk)
+                target.write(chunk)
+        if size != OFFICE_RELEASE['bytes'] or digest.hexdigest() != OFFICE_RELEASE['sha256']:
+            raise ValueError('Office download does not match the pinned SHA-256')
+        wanted = {f"{name}_{OFFICE_RELEASE['version']}_amd64.deb": name for name in OFFICE_DEBS}
+        debs = {}
+        with tarfile.open(archive) as bundle:
+            for member in bundle.getmembers():
+                parts = PurePosixPath(member.name).parts
+                # Only <top>/DEBS/<pinned name>; the file lands under a fixed flat name, never an archive-chosen path.
+                if not (member.isfile() and len(parts) == 3 and parts[1] == 'DEBS' and parts[2] in wanted
+                        and parts[0] not in ('', '.', '..')):
+                    continue
+                if parts[2] in debs:
+                    raise ValueError('Office archive repeats ' + parts[2])
+                target = work / parts[2]
+                with bundle.extractfile(member) as source, target.open('wb') as output:
+                    shutil.copyfileobj(source, output)
+                debs[parts[2]] = str(target)
+        if len(debs) != len(wanted):
+            raise ValueError('Office archive lacks some of the pinned packages')
+        apt_env = {**os.environ, 'DEBIAN_FRONTEND': 'noninteractive', 'NEEDRESTART_MODE': 'l'}
+        run(['apt-get', '-o', 'DPkg::Lock::Timeout=300', 'install', '-y', '-qq', '--no-install-recommends',
+             *sorted(debs.values())], env=apt_env)
+        if not office_release_installed():
+            raise RuntimeError('The pinned LibreOffice packages are not installed after apt-get')
+        return {'ok': True, 'installed': True, 'version': OFFICE_RELEASE['version']}
+    except (OSError, ValueError, RuntimeError, tarfile.TarError) as error:
+        return {'ok': False, 'installed': False, 'error': f'{type(error).__name__}: {error}'[-2000:]}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 # Every deploy uploads a ~150 MB archive and its deploy script to ROOT/incoming; nothing ever removed them.
@@ -708,7 +787,7 @@ def office_smoke(python):
     os.chown(work, user.pw_uid, user.pw_gid)
     try:
         output = run(['runuser', '-u', 'yanluai', '--', 'env', f'TMPDIR={work}', f'HOME={work}',
-                      f'XDG_CACHE_HOME={work / "cache"}', python, '-B', '-c', OFFICE_SMOKE])
+                      f'XDG_CACHE_HOME={work / "cache"}', f'BAOYAN_SOFFICE={SOFFICE}', python, '-B', '-c', OFFICE_SMOKE])
         return {'ok': True, 'detail': (output or '')[-500:]}
     except RuntimeError as error:
         return {'ok': False, 'detail': str(error)[-4000:], 'disk': disk_free()}
@@ -737,6 +816,7 @@ def install(archive, revision):
     with lock('yanluai-deploy.lock'):
         pruned, free_before = free_space(revision)
         installed_office = ensure_office()
+        office_release = ensure_office_release()
         releases = ROOT / 'releases'
         releases.mkdir(parents=True, exist_ok=True)
         release = releases / revision
@@ -832,7 +912,7 @@ def install(archive, revision):
             if path not in keep:
                 shutil.rmtree(path)
         print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot),
-                          'office_packages_installed': installed_office, 'office_check': office_check, 'incoming_pruned': len(pruned),
+                          'office_packages_installed': installed_office, 'office_release': office_release, 'office_check': office_check, 'incoming_pruned': len(pruned),
                           'disk_before': free_before, 'disk_after': disk_free()}))
 
 
