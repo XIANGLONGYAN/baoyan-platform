@@ -210,7 +210,10 @@ async def run(job,store,*,web=None,model=extract):
             state['processed'].append(url);state['pending'].pop(0);persist('reading');continue
         previous=store.notice(owner,None,url=url)
         cached_department_ok=not job.get('_follow') or (previous and compact(job['_follow']['department']) in compact(previous['data'].get('department')) and compact(job['_follow']['department']) in compact(source['text']))
-        if cached_department_ok and previous and previous['source']['sha256']==source['sha256'] and previous['source']['title']==source['title'] and previous['profile_revision']==criteria.get('profile_revision'):
+        cached_school_ok=not job.get('_follow') or (previous and (not criteria['schools'] or any(
+            compact(school) in compact(previous['data']['school']) or compact(previous['data']['school']) in compact(school)
+            for school in criteria['schools'])))
+        if cached_school_ok and cached_department_ok and previous and previous['source']['sha256']==source['sha256'] and previous['source']['title']==source['title'] and previous['profile_revision']==criteria.get('profile_revision'):
             if source['text_truncated'] and 'SOURCE_TEXT_TRUNCATED' not in job['warnings']:
                 job['warnings'].append('SOURCE_TEXT_TRUNCATED')
             store.touch(owner,previous['id']);identifier=previous['id'];job['trace'].append({'step':'unchanged','url':url,'at':now()})

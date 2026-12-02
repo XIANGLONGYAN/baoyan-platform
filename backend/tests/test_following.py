@@ -11,18 +11,18 @@ def target(school, department, source_url=''):
     return {'school': school, 'department': department, 'source_url': source_url}
 
 
-def test_following_requires_three_targets_saves_progress_and_is_owner_private(web, monkeypatch):
+def test_following_accepts_one_target_saves_progress_and_is_owner_private(web, monkeypatch):
     client, _, _, _, account_dir, user = web
     queued = []
     from baoyan import jobs
     monkeypatch.setattr(jobs, 'build_queue', lambda _: (type('Queue', (), {'notice_enqueue': queued.append})(), None))
     assert client.get(BASE, headers=HEADERS).status_code == 200
-    short = {'expected_revision': 0, 'enabled': True, 'entry_year': 2027, 'targets': [target('合成大学', '合成学院'), target('第二大学', '第二学院')]}
-    assert client.put(BASE, json=short, headers=HEADERS).status_code == 422
-    body = {**short, 'targets': short['targets'] + [target('第三大学', '第三学院', 'https://third.edu.cn/admission')]} 
+    short = {'expected_revision': 0, 'enabled': True, 'entry_year': 2027, 'targets': [{'school':'合成大学'}]}
+    assert client.put(BASE, json=short, headers=HEADERS).status_code == 200
+    body = {**short, 'expected_revision':1, 'targets': short['targets'] + [target('第二大学','第二学院'), target('第三大学', '第三学院', 'https://third.edu.cn/admission')]}
     saved = client.put(BASE, json=body, headers=HEADERS)
     assert saved.status_code == 200, saved.text
-    state = saved.json(); assert state['revision'] == 1 and len(state['targets']) == 3
+    state = saved.json(); assert state['revision'] == 2 and len(state['targets']) == 3
     checked = client.post(BASE + '/check', headers=HEADERS)
     assert checked.status_code == 409  # no model/search configuration in this offline fixture
     # Save remains available and stale revisions cannot overwrite targets.

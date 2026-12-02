@@ -16,7 +16,7 @@ DAILY = timedelta(hours=24)
 
 class FollowTarget(Input):
     school: Name
-    department: Name
+    department: Annotated[str, StringConstraints(strip_whitespace=True, max_length=80)] = ''
     source_url: str = Field(default='', max_length=2000)
 
     @field_validator('source_url')
@@ -107,7 +107,6 @@ def save(store, owner, payload):
         row = db.execute('SELECT body FROM notice_follows WHERE owner=?', (owner,)).fetchone()
         state = json.loads(row[0]) if row else empty()
         if state['revision'] != payload.expected_revision: raise Conflict('FOLLOW_REVISION_CONFLICT')
-        if len(payload.targets)<3 and not (0<len(state['targets'])<3): raise Conflict('FOLLOW_MINIMUM_TARGETS')
         if state['running']: raise Conflict('FOLLOW_CHECK_ACTIVE')
         targets = []
         for target in payload.targets:
@@ -141,7 +140,7 @@ def next_job(store, db, owner, state, *, background=False):
     while state.get('_remaining'):
         target_id = state['_remaining'][0]
         target = next(t for t in state['targets'] if t['id']==target_id)
-        criteria = Criteria(schools=[target['school']],topic=target['department']+' 推免 夏令营 招生通知',
+        criteria = Criteria(schools=[target['school']],topic=' '.join(part for part in (target['department'],'推免 夏令营 招生通知') if part),
                             entry_year=state['entry_year'],max_searches=4,max_pages=8,
                             source_urls=[target['source_url']] if target['source_url'] else [])
         try: job,_ = store._create(db,owner,Start(request_id=uuid4(),criteria=criteria),None)
@@ -298,7 +297,7 @@ def create_router(store,owner_dependency,enqueue):
     @router.put('',response_model=FollowState)
     def put(payload:FollowWrite,owner:str=Depends(owner_dependency)):
         try:state=save(store,owner,payload)
-        except Conflict as error:raise HTTPException(422 if str(error)=='FOLLOW_MINIMUM_TARGETS' else 409,detail={'code':str(error)}) from None
+        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
         return FollowState(**{k:v for k,v in state.items() if not k.startswith('_')})
 
     @router.post('/check',response_model=FollowState)
