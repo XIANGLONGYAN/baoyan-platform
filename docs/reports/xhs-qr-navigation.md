@@ -1,0 +1,50 @@
+# 小红书地域跳转取码修复
+
+核查：2026-12-02。基线main 54381eaf68ab1baee954e79162123d8bc6cab48f；独立工作树xhs-qr-navigation，未修改微信来源线程代码。
+
+## 改动与证据
+
+上游固定3b352aa的FetchQrcodeImage无条件进入/explore并MustElement等待固定QR；管理员已证实同UID匿名落地rednote.com时该DOM不存在，/ai_chat可回国内页。补丁仅实际检测rednote落地后回退国内入口，复用同一owner浏览器、不清Cookie、不改session生命周期。去除本函数Must panic，20秒总预算内检查实际登录DOM或非空QR src，失败返回固定无URL阶段信息。无延长25秒服务期限。
+
+Windows Go1.27.4 SDK来自go.dev，官方SHA256 178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e；LinuxCI SDK官方SHA256 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840。源归档和产物收据如下（未含QR/会话）：
+
+```json
+{
+  "upstream_commit": "3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9",
+  "go": "go1.27.4",
+  "source_sha256": "d59790cb01f0b0c0b94a9670564446cf39e4685220bfe067575b819962c1cf51",
+  "binary_sha256": "3be403ee91fe891336948bb544a41dd6b393b079d8f3f33aabc367491b592c39",
+  "platform": "linux-amd64"
+}
+```
+
+两次Windows交叉Linux编译摘要一致。真实Chrome+本地HTTP fixture五场景通过：区域重定向→国内延迟QR、原国内QR、已登录、无QR、回退仍无QR。真实匿名Chrome仅一次公开FetchQrcodeImage，7.856秒取得非空QR，logged=false；未保存QR、Cookie或导入用户会话。原始integration导航panic断言已同步为Error，profile清理断言保留；Windows编译该integration成功，实际Linux运行由新增CI承担，尚未本地声称通过。
+
+相关Python测试8 passed、2 skipped（Windows不支持项）；脚本编译通过。CI浏览器发现步骤显式检查非空/可执行；构建脚本显式空或不存在的--browser在构建前报错，两个反例通过（artifact专项4 passed）。未传该参数仍允许只构建。Python覆盖坏artifact不替换原程序→缺artifact不回旧版→合法artifact成功→重复安装不下载；覆盖完整补丁幂等与漂移拒绝。独立CI在该PR对固定源执行实际ChromiumDOM、Linux原integration、构建及受审manifest SHA核对，上传binary+receipt，未改deploy.yml。
+
+## 管理员安装和回滚
+
+合入并等待`Build reviewed XHS collector`绿，取同commit的`xhs-collector-<SHA>` artifact。上传到服务UID可读的临时目录。先备份原程序（不含用户数据）：
+
+```sh
+sudo install -m 600 /var/lib/yanluai/xhs-mcp/bin/xiaohongshu-mcp-linux-amd64 /root/xhs-collector-before-qr
+sudo sha256sum /root/xhs-collector-before-qr
+sudo python3 /srv/yanluai/current/scripts/deploy.py prepare-xhs --binary /absolute/path/xiaohongshu-mcp-linux-amd64
+sudo systemctl restart yanluai-xhs-sessions yanluai-xhs-mcp
+```
+
+安装在目标bin同目录创建临时文件，写入后先对固定SHA校验，chmod0700，再Path.replace原子替换。校验失败不会替换旧程序；重复调用维持已匹配版本。系统服务实际加载与扫码仍由管理员在零活动任务时安排，不删除owner目录。现有prepare不会自动重启已active的个人服务，因此上述明确restart不可省略。
+
+回滚：管理员先按现有发布流程回到原应用revision（避免新manifest误认旧binary），并恢复已记录SHA的原程序：
+
+```sh
+sudo cp /root/xhs-collector-before-qr /var/lib/yanluai/xhs-mcp/bin/collector.rollback
+sudo chown yanluai:yanluai /var/lib/yanluai/xhs-mcp/bin/collector.rollback
+sudo chmod 700 /var/lib/yanluai/xhs-mcp/bin/collector.rollback
+sudo mv -T /var/lib/yanluai/xhs-mcp/bin/collector.rollback /var/lib/yanluai/xhs-mcp/bin/xiaohongshu-mcp-linux-amd64
+sudo systemctl restart yanluai-xhs-sessions yanluai-xhs-mcp
+```
+
+## 待实际验收
+
+本轮未操作服务器。CI尚待主控提交后执行；香港服务UID/内置Chrome取码、本人扫码完成、扫码后真实搜索仍需管理员部署后探针及用户验证。本地匿名成功不能等同香港修复上线；Mac官方包未加入地域补丁。

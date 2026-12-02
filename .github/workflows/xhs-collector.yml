@@ -1,0 +1,37 @@
+name: Build reviewed XHS collector
+on:
+  pull_request:
+    paths: ['scripts/xhs-patches/**', 'scripts/*xhs*.py', 'backend/src/baoyan/modules/xiaohongshu/connector/**', '.github/workflows/xhs-collector.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/xhs-patches/**', 'scripts/*xhs*.py', 'backend/src/baoyan/modules/xiaohongshu/connector/**', '.github/workflows/xhs-collector.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install checksum-pinned isolated Go SDK
+        run: |
+          curl -fLsS https://go.dev/dl/go1.27.4.linux-amd64.tar.gz -o "$RUNNER_TEMP/go.tar.gz"
+          echo "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840  $RUNNER_TEMP/go.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/go.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/go/bin" >> "$GITHUB_PATH"
+      - name: Test real Chromium DOM and build verified Linux artifact
+        run: |
+          browser=$(command -v google-chrome)
+          test -n "$browser"
+          test -x "$browser"
+          python3 scripts/build_xhs_collector.py --browser "$browser"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: xhs-collector-${{ github.sha }}
+          path: |
+            var/xhs-build/xiaohongshu-mcp-linux-amd64
+            var/xhs-build/receipt.json
+          if-no-files-found: error
