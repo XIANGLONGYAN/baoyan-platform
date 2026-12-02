@@ -161,17 +161,24 @@ def office():
 
 
 
-def probe_qr():
+def probe_qr(extended=False):
     # No production account is involved. The service has explicit cleanup for
     # this reserved deployment-only owner when the short lease closes.
     user=pwd.getpwnam('yanluai')
     os.environ['XHS_SESSION_SOCKET']='/run/yanluai-xhs-sessions/service.sock'
     os.initgroups(user.pw_name,user.pw_gid);os.setgid(user.pw_gid);os.setuid(user.pw_uid)
     import asyncio,time
-    from baoyan.modules.xiaohongshu.sessions import session_request
+    from baoyan.modules.xiaohongshu.sessions import session_request, owner_client
     async def probe():
         started=time.monotonic()
         try:
+            if extended:
+                async with asyncio.timeout(60):
+                    async with owner_client('deployment-health-check') as client:
+                        image=await client.login_qr_image()
+                        emit(synthetic_owner=True,qr_available=bool(image),qr_payload_exported=False,
+                             direct_mcp_control=True,elapsed_ms=int((time.monotonic()-started)*1000))
+                return
             async with session_request('deployment-health-check','qr') as value:
                 emit(synthetic_owner=True,qr_available=bool(value.get('image')),qr_payload_exported=False,
                      elapsed_ms=int((time.monotonic()-started)*1000))
@@ -183,9 +190,9 @@ def probe_qr():
 
 def main():
     if os.geteuid()!=0:raise RuntimeError('Operator required')
-    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=['inspect','restart-xhs','install-zhihu','office','probe-qr'])
+    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=['inspect','restart-xhs','install-zhihu','office','probe-qr','probe-qr-extended'])
     operation=parser.parse_args().operation
-    {'inspect':inspect,'restart-xhs':restart_xhs,'install-zhihu':install_zhihu,'office':office,'probe-qr':probe_qr}[operation]()
+    {'inspect':inspect,'restart-xhs':restart_xhs,'install-zhihu':install_zhihu,'office':office,'probe-qr':probe_qr,'probe-qr-extended':lambda:probe_qr(True)}[operation]()
 
 
 if __name__=='__main__':main()
