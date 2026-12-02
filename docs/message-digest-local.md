@@ -142,3 +142,7 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 已修复真实环境发现的窗口枚举遗漏：助手现在只从前台HWND绑定窗口，先检查WeChatAppEx进程与可见性再读取该窗口内的目标profile，不枚举其他应用文档。CLI单次失败返回非零，避免被脚本报成成功。最终root组合桌面API与助手35项及2个subtests通过。受控实机最后一次已发出卡片点击，但8秒内未确认新tab（new_tab_unknown），随后观察到原窗口不可见；未登记新文章token、未执行关闭文章步骤、未提交该轮批次，原因尚未证实。不能将其改写为取链成功或单纯归因于用户操作。
 
 晚上继续前重新发现窗口，先只验证一张可见卡片，记录目标窗口、点击坐标、DPI与点击前后标签集合；确认真实新增文章页和恢复profile后，再整批初始基线及后续增量。若窗口不可见、身份不符或用户重新操作，停止并保留脱敏收据。已登录浏览器自动预览的脚本启动被自动审批拒绝（仅返回blocked by policy），未重复执行；现有网页截图与API验收可单独查阅。
+
+
+### 网页入口复核 2026-12-02T19:56:31.793143+08:00
+总控反馈18441未连通后，本机只读核验原网页PID56204仍监听127.0.0.1:18441，无需重启。实际GET http://localhost:18441/research/messages?digest=messages 为200 text/html；IP地址127.0.0.1形式为403，因ACCOUNT_PUBLIC_ORIGIN配置localhost，不能把两者混用。重新运行已有私有browser_acceptance.py，真实登录后1280/375网页检查通过，截图已刷新。正确验收入口 http://localhost:18441/research/messages?digest=messages 。未操作微信、未启动桌面助手、未改服务配置。脱敏收据var/wechat-desktop-pilot/web-availability.json。
