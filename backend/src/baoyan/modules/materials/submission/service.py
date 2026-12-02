@@ -197,7 +197,7 @@ def source_bytes(store, profiles, owner, plan, item, merged):
             from ..forms.service import export as export_form
             data, _ = export_form(store, owner, document, 'pdf' if merged else item.format)
         else:
-            data, _ = export_document(document, 'pdf' if merged else item.format)
+            data, _ = export_document(document, 'pdf' if merged else item.format, store=store, owner=owner)
         return data, 'pdf' if merged else item.format
     if item.source == 'awards_summary':
         return awards_pdf(profiles.read(owner, plan.profile_revision)), 'pdf'

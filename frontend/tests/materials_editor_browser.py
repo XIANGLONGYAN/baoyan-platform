@@ -113,8 +113,10 @@ class Api:
                              'draft': None, 'revisions': [{'profile_revision': 1, 'created_at': NOW}], 'questionnaire_started': True}
             if path == '/materials/capabilities':
                 return 200, {'generation_ready': True, 'kinds': {}, 'upload_limit_bytes': 5242880, 'file_formats': [], 'export_formats': []}
+            if path == '/materials/template-library':
+                return 200, [dict(id='resume-fixture-modern',kind='resume_docx',name='现代测试简历',language='zh',tags=['单栏'],photo=False,order=1,pages=2,license={'name':'原创','source':'','file':''})]
             if path == '/materials/templates':
-                return 200, [{'id': 'classic', 'name': '经典学术', 'kind': 'resume'}, {'id': 'modern', 'name': '现代简约', 'kind': 'resume'}]
+                return 200, [{'id': 'classic', 'name': '经典学术', 'kind': 'resume'}, {'id': 'resume-fixture-modern', 'name': '现代测试简历', 'kind': 'resume'}]
             if path == '/materials/current-resume':
                 return 200, {'id': FILE_ID, 'filename': '【示例】林知远简历.pdf', 'media_type': 'application/pdf', 'bytes': 81234,
                              'sha256': 'a' * 64, 'created_at': NOW, 'text': '【示例】简历原文', 'parse_warning': None, 'current_resume': True}
@@ -141,7 +143,7 @@ class Api:
             pages = 2 if sum(len(s['entries']) for s in body['content']['sections']) > ENTRIES else 1
             page = min(body['page'], pages)
             return 200, {'template': body['template'], 'page': page, 'page_count': pages, 'width': body['width'],
-                         'height': round(body['width'] * 297 / 210), 'image': PAGE_PNG[body['template'], page], 'missing_glyphs': []}
+                         'height': round(body['width'] * 297 / 210), 'image': PAGE_PNG['modern' if body['template']=='resume-fixture-modern' else body['template'], page], 'missing_glyphs': []}
         if path == '/materials/resume' and method == 'POST':
             return 201, self.document(body.get('content') or SKELETON, body['template'], body.get('title') or '简历',
                                       file_origin={'file_id': body['source_file_id'], 'filename': '【示例】林知远简历.pdf', 'sha256': 'a' * 64}
@@ -230,8 +232,10 @@ def verify(browser, width):
             return route.fulfill(path=DIST/url.path.lstrip('/') if url.path.startswith('/assets/') else DIST/'index.html')
         path=url.path[len('/web-api'):]
         headers.append((path,route.request.headers.get('x-workspace-user')))
+        if path.startswith('/materials/template-library/') and '/images/' in path:
+            return route.fulfill(body=TEMPLATE_PNG['modern'],content_type='image/png')
         if path.startswith('/materials/templates/') and path.endswith('/preview'):
-            return route.fulfill(body=TEMPLATE_PNG[path.split('/')[3]],content_type='image/png')
+            return route.fulfill(body=TEMPLATE_PNG.get(path.split('/')[3],TEMPLATE_PNG['modern']),content_type='image/png')
         if path.startswith('/materials/ppt/templates/'):
             return route.fulfill(body=TEMPLATE_PNG['classic'],content_type='image/png')
         if '/export/' in path:
@@ -312,12 +316,13 @@ def verify(browser, width):
     main.get_by_role('button',name='删除分节',exact=True).click();saved()
     assert len(api.documents[record['id']]['content']['sections'])==len(CONTENT['sections'])
     main.locator('summary').filter(has_text='模板').click()
-    main.get_by_role('group',name='模板',exact=True).get_by_role('button',name='现代简约').click()
-    saved(); assert api.documents[record['id']]['template']=='modern'
+    main.get_by_role('group',name='模板',exact=True).get_by_role('button',name='现代测试简历').click()
+    saved(); assert api.documents[record['id']]['template']=='resume-fixture-modern'
     page.goto(SITE+f'/materials?view=new&kind=resume&application={APPLICATION}&item={ITEM_RESUME}')
     expect(main.get_by_role('button',name='简历',exact=True)).to_have_attribute('aria-pressed','true')
     main.get_by_role('link',name='全部模板',exact=True).click()
-    main.get_by_role('link',name='用现代简约新建简历',exact=True).click()
+    main.get_by_role('button',name='现代测试简历',exact=True).click()
+    page.get_by_role('dialog').get_by_role('link',name='用这个模板做').click()
     assert f'application={APPLICATION}' in page.url and f'item={ITEM_RESUME}' in page.url
     main.get_by_label('基于当前简历',exact=True).check()
     main.get_by_role('button',name='3. 开始制作').click();expect(page).to_have_url(OPENED)

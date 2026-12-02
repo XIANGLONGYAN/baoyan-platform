@@ -979,6 +979,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/materials/template-library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Library */
+        get: operations["library_web_api_materials_template_library_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/template-library/{identifier}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download */
+        get: operations["download_web_api_materials_template_library__identifier__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/materials/template-library/{identifier}/images/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Image */
+        get: operations["image_web_api_materials_template_library__identifier__images__name__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/materials/templates": {
         parameters: {
             query?: never;
@@ -1510,7 +1561,7 @@ export interface components {
             /** Submission Plan Id */
             submission_plan_id?: string | null;
             /** Template */
-            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
+            template?: string | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -1541,7 +1592,7 @@ export interface components {
             /** Revision */
             revision: number;
             /** Template */
-            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
+            template?: string | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -2014,6 +2065,21 @@ export interface components {
             /** Section Id */
             section_id?: string | null;
         };
+        /** License */
+        License: {
+            /**
+             * File
+             * @default
+             */
+            file: string;
+            /** Name */
+            name: string;
+            /**
+             * Source
+             * @default
+             */
+            source: string;
+        };
         /** Location */
         Location: {
             /**
@@ -2353,9 +2419,8 @@ export interface components {
             /**
              * Template
              * @default ppt-classic
-             * @enum {string}
              */
-            template: "ppt-classic" | "ppt-modern";
+            template: string;
             /**
              * Title
              * @default PPT
@@ -2394,9 +2459,8 @@ export interface components {
             /**
              * Template
              * @default ppt-classic
-             * @enum {string}
              */
-            template: "ppt-classic" | "ppt-modern";
+            template: string;
             /**
              * Title
              * @default PPT
@@ -2414,9 +2478,8 @@ export interface components {
             /**
              * Template
              * @default ppt-classic
-             * @enum {string}
              */
-            template: "ppt-classic" | "ppt-modern";
+            template: string;
             /**
              * Width
              * @default 1280
@@ -2435,11 +2498,8 @@ export interface components {
             page: number;
             /** Page Count */
             page_count: number;
-            /**
-             * Template
-             * @enum {string}
-             */
-            template: "ppt-classic" | "ppt-modern";
+            /** Template */
+            template: string;
             /** Width */
             width: number;
         };
@@ -2466,21 +2526,15 @@ export interface components {
             content: components["schemas"]["PptContent"];
             /** Expected Revision */
             expected_revision: number;
-            /**
-             * Template
-             * @enum {string}
-             */
-            template: "ppt-classic" | "ppt-modern";
+            /** Template */
+            template: string;
             /** Title */
             title: string;
         };
         /** PptTemplate */
         PptTemplate: {
-            /**
-             * Id
-             * @enum {string}
-             */
-            id: "ppt-classic" | "ppt-modern";
+            /** Id */
+            id: string;
             /**
              * Kind
              * @default presentation
@@ -2544,9 +2598,8 @@ export interface components {
             /**
              * Template
              * @default classic
-             * @enum {string}
              */
-            template: "classic" | "modern";
+            template: string;
             /** Title */
             title?: string | null;
         };
@@ -2748,11 +2801,8 @@ export interface components {
             page: number;
             /** Page Count */
             page_count: number;
-            /**
-             * Template
-             * @enum {string}
-             */
-            template: "classic" | "modern";
+            /** Template */
+            template: string;
             /** Width */
             width: number;
         };
@@ -2770,9 +2820,8 @@ export interface components {
             /**
              * Template
              * @default classic
-             * @enum {string}
              */
-            template: "classic" | "modern";
+            template: string;
             /**
              * Width
              * @default 1240
@@ -2810,9 +2859,8 @@ export interface components {
             /**
              * Template
              * @default classic
-             * @enum {string}
              */
-            template: "classic" | "modern";
+            template: string;
             /**
              * Title
              * @default 简历
@@ -2894,11 +2942,8 @@ export interface components {
              * @default false
              */
             reviewed: boolean;
-            /**
-             * Template
-             * @enum {string}
-             */
-            template: "classic" | "modern";
+            /** Template */
+            template: string;
             /** Title */
             title: string;
         };
@@ -2990,7 +3035,7 @@ export interface components {
              * @default bullets
              * @enum {string}
              */
-            layout: "cover" | "bullets" | "section";
+            layout: "cover" | "agenda" | "section" | "bullets" | "two_column" | "timeline" | "closing";
             /**
              * Notes
              * @default
@@ -3326,13 +3371,36 @@ export interface components {
              */
             time: string;
         };
-        /** TemplateRead */
-        TemplateRead: {
+        /** TemplateMeta */
+        TemplateMeta: {
+            /** Id */
+            id: string;
             /**
-             * Id
+             * Kind
              * @enum {string}
              */
-            id: "classic" | "modern";
+            kind: "resume_docx" | "resume_latex" | "ppt";
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "zh" | "en";
+            license: components["schemas"]["License"];
+            /** Name */
+            name: string;
+            /** Order */
+            order: number;
+            /** Pages */
+            pages: number;
+            /** Photo */
+            photo: boolean;
+            /** Tags */
+            tags: string[];
+        };
+        /** TemplateRead */
+        TemplateRead: {
+            /** Id */
+            id: string;
             /**
              * Kind
              * @default resume
@@ -5486,6 +5554,89 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubmissionPlanRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    library_web_api_materials_template_library_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateMeta"][];
+                };
+            };
+        };
+    };
+    download_web_api_materials_template_library__identifier__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    image_web_api_materials_template_library__identifier__images__name__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

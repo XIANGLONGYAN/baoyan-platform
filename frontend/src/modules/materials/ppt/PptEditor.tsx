@@ -32,7 +32,7 @@ export function usePptPreview(content: api.Content, template: api.TemplateId, pa
         setError(api.message(value));
         if (value instanceof ApiError && ['RENDER_RATE_LIMITED', 'RENDER_BUSY'].includes(value.code)) retryTimer = setTimeout(() => setRetry(n => n + 1), 10000);
       } finally { if (!controller.signal.aborted) setPending(false); }
-    }, 400);
+    }, ['ppt-classic', 'ppt-modern'].includes(template) ? 400 : 1200);
     return () => { clearTimeout(timer); clearTimeout(retryTimer); controller.abort(); };
   }, [serialized, owner, retry]);
   return { result, pending, error };
@@ -76,7 +76,7 @@ export function PptEditor({ record, listHref }: { record: Material; listHref: st
         if (typeof draft.title === 'string' && api.isTemplate(draft.template) && Number.isInteger(draft.revision) &&
             draft.content?.slides?.length > 0 && draft.content.slides.length <= 24 && draft.content.slides.every(item =>
               typeof item.id === 'string' && typeof item.title === 'string' && typeof item.notes === 'string' &&
-              ['cover', 'section', 'bullets'].includes(item.layout || '') && Array.isArray(item.bullets) && item.bullets.every(b => typeof b === 'string'))) {
+              ['cover', 'agenda', 'section', 'bullets', 'two_column', 'timeline', 'closing'].includes(item.layout || '') && Array.isArray(item.bullets) && item.bullets.every(b => typeof b === 'string'))) {
           setForm(draft); setNotice('已恢复未保存的编辑。');
           if (draft.revision !== record.revision) setConflict(true);
         }
@@ -217,7 +217,7 @@ export function PptEditor({ record, listHref }: { record: Material; listHref: st
                 }}>删除这一页</button></div>
             </section>
             <section className="page-section ppt-form"><h2>当前页</h2>
-              <label>版式<select aria-label="版式" value={slide.layout} onChange={event => patchSlide({ layout: event.target.value as api.Slide['layout'] })}><option value="cover">封面</option><option value="bullets">要点</option><option value="section">章节</option></select></label>
+              <label>版式<select aria-label="版式" value={slide.layout} onChange={event => patchSlide({ layout: event.target.value as api.Slide['layout'] })}><option value="cover">封面</option><option value="agenda">目录</option><option value="section">章节</option><option value="bullets">要点</option><option value="two_column">双栏</option><option value="timeline">时间线</option><option value="closing">结束页</option></select></label>
               <label>标题<input value={slide.title} maxLength={100} onChange={event => patchSlide({ title: event.target.value })} /></label>
               <div className="ppt-form"><div className="page-section-head"><h3>要点</h3><button type="button" className="text-button" disabled={(slide.bullets?.length || 0) >= 8} onClick={() => patchSlide({ bullets: [...(slide.bullets || []), ''] })}>＋ 添加要点</button></div>
                 {slide.bullets?.map((bullet, index) => <div className="ppt-bullet" key={index}><label>要点 {index + 1}<textarea value={bullet} rows={2} maxLength={240} onChange={event => patchSlide({ bullets: slide.bullets!.map((v, i) => i === index ? event.target.value : v) })} /></label>

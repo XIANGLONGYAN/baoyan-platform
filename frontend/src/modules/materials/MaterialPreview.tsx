@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import type { Draft } from './useMaterialSave';
 import { usePreview } from './resume/usePreview';
-import { isTemplate, normalize } from './resume/model';
+import { normalize } from './resume/model';
 import * as ppt from './ppt/api';
 import { usePptPreview } from './ppt/PptEditor';
 import { FormPreview } from './forms/FormWorkspace';
@@ -18,14 +18,14 @@ function Pages({ page, count, setPage }: { page: number; count: number; setPage:
   return <div className="material-preview-pages"><button type="button" className="text-button" disabled={page <= 1} onClick={() => setPage(page - 1)}>上一页</button><span>第 {page} / {count} 页</span><button type="button" className="text-button" disabled={page >= count} onClick={() => setPage(page + 1)}>下一页</button></div>;
 }
 function ResumePreview({ draft, page, setPage }: { draft: Draft; page: number; setPage: (page: number) => void }) {
-  const preview = usePreview(normalize(draft.content), isTemplate(draft.template) ? draft.template : 'classic', page, 1240);
+  const preview = usePreview(normalize(draft.content), draft.template || 'classic', page, 1240);
   useEffect(() => { if (preview.result && preview.result.page !== page) setPage(preview.result.page); }, [preview.result]);
-  return <><Pages page={page} count={preview.result?.page_count || 1} setPage={setPage} />{preview.error && <p role="alert">{preview.error}</p>}{!!preview.result?.missing_glyphs.length && <p role="alert">这些字符无法导出：{preview.result.missing_glyphs.join(' ')}</p>}<div className="material-a4-image" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`简历预览，第 ${preview.result.page} 页`} /> : <p role="status">正在生成预览…</p>}</div></>;
+  return <>{draft.template && !['classic', 'modern'].includes(draft.template) && <p>近似效果，以下载的文件为准</p>}<Pages page={page} count={preview.result?.page_count || 1} setPage={setPage} />{preview.error && <p role="alert">{preview.error}</p>}{!!preview.result?.missing_glyphs.length && <p role="alert">这些字符无法导出：{preview.result.missing_glyphs.join(' ')}</p>}<div className="material-a4-image" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`简历预览，第 ${preview.result.page} 页`} /> : <p role="status">正在生成预览…</p>}</div></>;
 }
 function PptPreview({ draft, page, setPage, owner }: { draft: Draft; page: number; setPage: (page: number) => void; owner: string }) {
   const content = ppt.normalize(draft.ppt_content as ppt.Content);
-  const preview = usePptPreview(content, ppt.isTemplate(draft.template) ? draft.template : 'ppt-classic', page, owner);
-  return <><Pages page={page} count={content.slides.length} setPage={setPage} /><div className="material-slide-paper" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`第 ${preview.result.page} 页预览`} /> : <p role="status">正在生成预览…</p>}</div>{preview.error && <p role="alert">{preview.error}</p>}</>;
+  const preview = usePptPreview(content, draft.template || 'ppt-classic', page, owner);
+  return <>{draft.template && !['ppt-classic', 'ppt-modern'].includes(draft.template) && <p>近似效果，以下载的文件为准</p>}<Pages page={page} count={content.slides.length} setPage={setPage} /><div className="material-slide-paper" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`第 ${preview.result.page} 页预览`} /> : <p role="status">正在生成预览…</p>}</div>{preview.error && <p role="alert">{preview.error}</p>}</>;
 }
 
 /** CSS columns paginate the same Markdown blocks at the current A4 size, including after resizing. */

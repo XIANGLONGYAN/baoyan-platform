@@ -26,6 +26,9 @@ class PptTemplate(Model):
 
 
 def api_error(error):
+    from ..office import OfficeError
+    if isinstance(error, OfficeError):
+        return HTTPException(error.status, detail={'code': error.code})
     if isinstance(error, Conflict):
         return HTTPException(409, detail={'code': 'DOCUMENT_REVISION_CONFLICT'})
     if isinstance(error, ModelError):
@@ -65,17 +68,27 @@ def add_routes(router, store, profiles, applications, owner_dependency):
     @router.get('/ppt/templates/{template}/preview', response_class=Response)
     def preview(template: str, owner: str = Depends(owner_dependency)):
         if template not in TEMPLATES:
-            raise HTTPException(404, detail={'code': 'TEMPLATE_NOT_FOUND'})
+            from ..templates.registry import get
+            try:
+                return Response(get(template, 'ppt').file('thumbnail.png').read_bytes(), media_type='image/png')
+            except ValueError:
+                raise HTTPException(404, detail={'code': 'TEMPLATE_NOT_FOUND'}) from None
         return Response(template_preview(template), media_type='image/png')
 
     @router.post('/ppt/render', response_model=PptRendered)
     def render(payload: PptRender, owner: str = Depends(owner_dependency)):
         if not render_limiter.allow(owner):
             raise HTTPException(429, detail={'code': 'RENDER_RATE_LIMITED'}, headers={'Retry-After': '10'})
-        if not slots.acquire(timeout=15):
+        legacy = payload.template in TEMPLATES
+        acquired = slots.acquire(timeout=15) if legacy else False
+        if legacy and not acquired:
             raise HTTPException(503, detail={'code': 'RENDER_BUSY'})
         try:
-            pdf, pages, missing = render_pdf(payload.content, payload.template)
+            if payload.template in TEMPLATES:
+                pdf, pages, missing = render_pdf(payload.content, payload.template)
+            else:
+                from ..templates.engine import render_pdf as file_pdf
+                pdf, pages, missing = file_pdf(payload.content, payload.template, store.root)
             page = min(payload.page, pages)
             image, width, height = page_image(pdf, page, payload.width)
             return PptRendered(template=payload.template, page=page, page_count=pages, width=width, height=height,
@@ -83,7 +96,8 @@ def add_routes(router, store, profiles, applications, owner_dependency):
         except ValueError as error:
             raise api_error(error) from None
         finally:
-            slots.release()
+            if acquired:
+                slots.release()
 
     @router.post('/ppt', response_model=DocumentRead, status_code=201)
     def create(payload: PptCreate, owner: str = Depends(owner_dependency)):

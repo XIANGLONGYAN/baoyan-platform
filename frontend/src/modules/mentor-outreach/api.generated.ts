@@ -421,7 +421,7 @@ export interface components {
             /** Submission Plan Id */
             submission_plan_id?: string | null;
             /** Template */
-            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
+            template?: string | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -452,7 +452,7 @@ export interface components {
             /** Revision */
             revision: number;
             /** Template */
-            template?: ("classic" | "modern") | ("ppt-classic" | "ppt-modern") | null;
+            template?: string | null;
             /** Title */
             title: string;
             /** Updated At */
@@ -1091,7 +1091,7 @@ export interface components {
              * @default bullets
              * @enum {string}
              */
-            layout: "cover" | "bullets" | "section";
+            layout: "cover" | "agenda" | "section" | "bullets" | "two_column" | "timeline" | "closing";
             /**
              * Notes
              * @default

@@ -57,7 +57,7 @@ def scene(slide: Slide, template: str, index: int, count: int):
     rects = [Rect(0, 0, WIDTH, HEIGHT, '#ffffff')]
     rects += ([Rect(0, 0, 12, HEIGHT, GREEN), Rect(56, 66, 44, 4, GREEN)] if modern
               else [Rect(56, 54, 848, 1.3, INK)])
-    cover = slide.layout in ('cover', 'section')
+    cover = slide.layout in ('cover', 'section', 'closing')
     title_top, title_size = (122, 38) if cover else (78, 29)
     title = block(slide.title, 56, title_top, 848, title_size, True)
     if len(title) > 2:
@@ -89,6 +89,10 @@ def scene(slide: Slide, template: str, index: int, count: int):
 
 
 def validate_layout(content, template):
+    if template not in TEMPLATES:
+        from ..templates.engine import native
+        native(content, template)
+        return
     for index, slide in enumerate(content.slides, 1):
         scene(slide, template, index, len(content.slides))
 

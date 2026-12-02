@@ -64,7 +64,11 @@ def add_routes(router, store, profiles, owner_dependency):
                 responses={200: {'content': {'image/png': {}}, 'description': 'Page 1 of the fictional sample'}})
     def preview_template(template: str, owner: str = Depends(owner_dependency)):
         if template not in TEMPLATE_NAMES:
-            raise HTTPException(404, detail={'code': 'TEMPLATE_NOT_FOUND'})
+            from ..templates.registry import get
+            try:
+                return Response(get(template, 'resume_docx').file('thumbnail.png').read_bytes(), media_type='image/png')
+            except ValueError:
+                raise HTTPException(404, detail={'code': 'TEMPLATE_NOT_FOUND'}) from None
         # Rendered once per process; the browser boundary marks every API response no-store.
         return Response(template_preview(template), media_type='image/png')
 
@@ -72,16 +76,28 @@ def add_routes(router, store, profiles, owner_dependency):
     def render(payload: RenderWrite, owner: str = Depends(owner_dependency)):
         if not limiter.allow(owner):
             raise HTTPException(429, detail={'code': 'RENDER_RATE_LIMITED'}, headers={'Retry-After': '10'})
-        if not slots.acquire(timeout=15):
+        legacy = payload.template in TEMPLATE_NAMES
+        acquired = slots.acquire(timeout=15) if legacy else False
+        if legacy and not acquired:
             raise HTTPException(503, detail={'code': 'RENDER_BUSY'})
         try:
-            pdf, pages, missing = render_pdf(payload.content, payload.template)
+            if payload.template in TEMPLATE_NAMES:
+                pdf, pages, missing = render_pdf(payload.content, payload.template)
+            else:
+                from ..templates.engine import render_pdf as file_pdf, owner_photo
+                from ..templates.registry import get
+                photo = owner_photo(store, owner) if get(payload.template).meta.photo else None
+                pdf, pages, missing = file_pdf(payload.content, payload.template, store.root, photo)
             page = max(1, min(payload.page, pages))
             image, width, height = page_image(pdf, page, payload.width)
         except ValueError as error:
+            from ..office import OfficeError
+            if isinstance(error, OfficeError):
+                raise HTTPException(error.status, detail={'code': error.code}) from None
             raise HTTPException(422, detail={'code': str(error) if str(error).startswith('RESUME_') else 'RENDER_FAILED'}) from None
         finally:
-            slots.release()
+            if acquired:
+                slots.release()
         return RenderRead(template=payload.template, page=page, page_count=pages, width=width, height=height,
                           image='data:image/png;base64,' + base64.b64encode(image).decode('ascii'), missing_glyphs=missing)
 
