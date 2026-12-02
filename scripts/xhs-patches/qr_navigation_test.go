@@ -26,7 +26,7 @@ func TestRegionalQrcode(t *testing.T) {
 		case "/domestic":
 			w.Write([]byte(`<div class="login-container"><img class="qrcode-img"></div><script>setTimeout(()=>document.querySelector('img').src='data:image/png;base64,fixture',150)</script>`))
 		case "/logged":
-			w.Write([]byte(`<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel"></div></div></div></div>`))
+			w.Write([]byte(`<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel">账号</div></div></div></div>`))
 		default:
 			w.Write([]byte(`<main>no login UI</main>`))
 		}
@@ -82,7 +82,7 @@ func TestRegionalLoginStatus(t *testing.T) {
 	defer l.Cleanup()
 	b := rod.New().ControlURL(u).MustConnect()
 	defer b.MustClose()
-	loggedHTML := `<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel"></div></div></div></div>`
+	loggedHTML := `<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel">账号</div></div></div></div>`
 	qrHTML := `<div class="login-container"><img class="qrcode-img" src="fixture"></div>`
 	for _, tc := range []struct {
 		name, content, destination string
@@ -92,6 +92,10 @@ func TestRegionalLoginStatus(t *testing.T) {
 		{"regional logged in", loggedHTML, "", true, true, false},
 		{"domestic logged out", qrHTML, "", false, false, false},
 		{"regional logged out", qrHTML, "", true, false, false},
+		{"ancestor display-none QR is unknown", `<div style="display:none">` + qrHTML + `</div>`, "", false, false, true},
+		{"ancestor visibility-hidden QR is unknown", `<div style="visibility:hidden">` + qrHTML + `</div>`, "", true, false, true},
+		{"hidden channel does not override visible QR", `<div style="display:none">` + loggedHTML + `</div>` + qrHTML, "", true, false, false},
+		{"hidden channel alone is unknown", `<div style="visibility:hidden">` + loggedHTML + `</div>`, "", false, false, true},
 		{"domestic unknown page", `<main>empty</main>`, "", false, false, true},
 		{"regional unknown page", `<main>empty</main>`, "", true, false, true},
 		{"regional fallback redirects again", loggedHTML, "https://rednote.com/unavailable", true, false, true},
@@ -157,7 +161,7 @@ func TestQrcodeContextDoesNotCancelBackgroundScan(t *testing.T) {
 	defer page.MustClose()
 	router := page.HijackRequests()
 	router.MustAdd("*", func(c *rod.Hijack) {
-		c.Response.SetBody(`<div class="login-container"><img class="qrcode-img" src="fixture"></div><script>setTimeout(()=>document.body.innerHTML='<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel"></div></div></div></div>',700)</script>`)
+		c.Response.SetBody(`<div class="login-container"><img class="qrcode-img" src="fixture"></div><script>setTimeout(()=>document.body.innerHTML='<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel">账号</div></div></div></div>',700)</script>`)
 	})
 	go router.Run()
 	defer router.MustStop()

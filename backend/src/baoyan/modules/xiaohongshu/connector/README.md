@@ -263,4 +263,4 @@ Linux 采集器仍基于固定上游3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9，�
 
 ### 登录状态检查地域兼容补证（2026-12-02）
 
-后续补丁让CheckLoginStatus与取码共用同一地域导航与真实DOM判断；不是只有二维码取到就视为登录。已登录channel、未登录非空QR分别明确判断，无法确认/回退异常返回检查错误，不把地域落地页当未登录。WaitForLogin、Cookie写入与owner目录不变。14个受控Chrome场景通过，未触真实QR或用户Cookie。当前Linux binary SHA与新增patch/source收据见[修复报告](../../../../../../docs/reports/xhs-qr-navigation.md)文末；旧install-reviewed-qr174固定旧产物，需新PR collector CI artifact及管理员后续固定ID安装操作。本地结果不等于用户现场Cookie已保存或香港已部署。
+后续补丁让CheckLoginStatus与取码共用同一地域导航与真实DOM判断；不是只有二维码取到就视为登录。可见的已登录channel、可见的未登录非空QR分别明确判断，无法确认/回退异常返回检查错误，不把地域落地页当未登录。WaitForLogin、Cookie写入与owner目录不变。18个受控Chrome场景通过，未触真实QR或用户Cookie。当前Linux binary SHA与新增patch/source收据见[修复报告](../../../../../../docs/reports/xhs-qr-navigation.md)文末；旧install-reviewed-qr174固定旧产物，需新PR collector CI artifact及管理员后续固定ID安装操作。本地结果不等于用户现场Cookie已保存或香港已部署。
