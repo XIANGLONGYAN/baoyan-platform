@@ -16,7 +16,7 @@ export function NewsTicker() {
     <div className="notice-news-window"><div className={`notice-news-track${paused ? ' is-paused' : ''}`} style={{ animationDuration: `${Math.max(36, feed.data.items.length * 14)}s` }}>
       {[0, 1].map(copy => <div className="notice-news-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
         {feed.data.items.map(item => <Link key={item.id} tabIndex={copy === 1 ? -1 : undefined} to={`?notice=${item.notice.id}`} className={item.notice.unread ? 'is-unread' : ''}>
-          <span>{item.school} · {item.department}</span>{item.notice.data.title}
+          <span>{item.school}{item.department ? ' · '+item.department : ''}</span>{item.notice.data.title}
           <small>{item.kind === 'updated' ? '内容更新' : item.kind === 'new' ? '新通知' : '补充发现'}</small>
         </Link>)}
       </div>)}
@@ -32,14 +32,14 @@ export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }
   const [enabled, setEnabled] = useState(false);
   const [periodic, setPeriodic] = useState(false);
   const [year, setYear] = useState(new Date().getFullYear() + 1);
-  const [targets, setTargets] = useState<api.FollowTarget[]>([blank(), blank(), blank()]);
+  const [targets, setTargets] = useState<api.FollowTarget[]>([blank()]);
   const revision = state.data?.revision;
   useEffect(() => {
     const data = state.data;
     if (data) {
       setEnabled(data.enabled); setPeriodic(data.periodic ?? false); setYear(data.entry_year);
       const rows = data.targets ?? [];
-      setTargets((rows.length ? rows : [blank(), blank(), blank()]).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' })));
+      setTargets((rows.length ? rows : [blank()]).map(t => ({ school: t.school, department: t.department ?? '', source_url: t.source_url || '' })));
     }
   }, [revision]);
   const progress = `${state.data?.last_attempt_at}-${state.data?.checked}-${state.data?.running}`;
@@ -52,10 +52,10 @@ export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }
     mutationFn: () => api.saveFollowing({ expected_revision: state.data?.revision ?? 0, enabled, periodic: enabled && periodic, entry_year: year, targets }),
     onSuccess: result => { cache.setQueryData(['notice-following'], result); if (result.enabled) check.mutate(); onSaved?.(); },
   });
-  const minimum = state.data?.targets?.length && state.data.targets.length < 3 ? 1 : 3;
-  const complete = targets.filter(t => t.school.trim() && t.department.trim()).length;
+  const minimum = 1;
+  const complete = targets.filter(t => t.school.trim()).length;
   const busy = state.isPending || save.isPending || check.isPending || !!state.data?.running;
-  const dirty = state.data && (enabled !== state.data.enabled || (enabled && periodic) !== !!state.data.periodic || year !== state.data.entry_year || JSON.stringify(targets) !== JSON.stringify((state.data.targets?.length ? state.data.targets : [blank(), blank(), blank()]).map(t => ({ school: t.school, department: t.department, source_url: t.source_url || '' }))));
+  const dirty = state.data && (enabled !== state.data.enabled || (enabled && periodic) !== !!state.data.periodic || year !== state.data.entry_year || JSON.stringify(targets) !== JSON.stringify((state.data.targets?.length ? state.data.targets : [blank()]).map(t => ({ school: t.school, department: t.department ?? '', source_url: t.source_url || '' }))));
   useLayoutEffect(() => { onDirtyChange?.(!!dirty); }, [!!dirty, onDirtyChange]);
   const [submitError, setSubmitError] = useState(false);
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }
   }, [onSubmitReady, state.isSuccess, dirty, complete, minimum, targets, year, save.mutateAsync]);
   const update = (index: number, key: keyof api.FollowTarget, value: string) => setTargets(rows => rows.map((row, i) => i === index ? { ...row, [key]: value } : row));
   return <section className="notice-following notice-search" aria-labelledby="following-title">
-    <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">输入 {minimum}–7 组学校和学院，可查找官网来源后保存。</p></div><span className="notice-following-count">{complete}/7</span></div>
+    <div className="notice-section-heading"><div><h2 id="following-title">关注高校与学院</h2><p className="notice-muted">输入 {minimum}–7 组学校，学院可选，可查找官网来源后保存。</p></div><span className="notice-following-count">{complete}/7</span></div>
     {state.isError ? <p role="alert">暂时无法读取关注设置。<button className="text-link" onClick={() => state.refetch()}>重试</button></p> : <>
       <fieldset disabled={busy}>
         <legend className="sr-only">设置关注院校</legend>
@@ -82,21 +82,21 @@ export default function FollowingPanel({ onSaved, onDirtyChange, onSubmitReady }
         <div className="notice-following-targets">{targets.map((target, index) => <div className="notice-following-row" key={index}>
           <span>{index + 1}</span>
           <label>高校<input value={target.school} maxLength={80} placeholder="例如：华东理工大学" onChange={e => update(index, 'school', e.target.value)}/></label>
-          <label>学院<input value={target.department} maxLength={80} placeholder="例如：化工学院" onChange={e => update(index, 'department', e.target.value)}/></label>
+          <label>学院（可选）<input value={target.department ?? ''} maxLength={80} placeholder="例如：化工学院" onChange={e => update(index, 'department', e.target.value)}/></label>
           <label>官网通知栏目（可选）<input type="url" value={target.source_url || ''} placeholder="https://…" onChange={e => update(index, 'source_url', e.target.value)}/></label>
-          <button type="button" className="text-link" disabled={!target.school.trim() || !target.department.trim()} onClick={() => setDiscovering(discovering === index ? null : index)}>查找官网来源</button>
-          {discovering === index && <div className="digest-school-discovery"><NoticeSearch key={target.school+' '+target.department} initial={target.school+' '+target.department+' 推免招生'} chooseSource canSave saving={false} onSave={source => { update(index, 'source_url', source.url); setDiscovering(null); }}/></div>}
+          <button type="button" className="text-link" disabled={!target.school.trim()} onClick={() => setDiscovering(discovering === index ? null : index)}>查找官网来源</button>
+          {discovering === index && <div className="digest-school-discovery"><NoticeSearch key={target.school+' '+(target.department ?? '')} initial={[target.school, target.department, '推免招生'].filter(Boolean).join(' ')} chooseSource canSave saving={false} onSave={source => { update(index, 'source_url', source.url); setDiscovering(null); }}/></div>}
           {targets.length > minimum && <button type="button" className="text-link notice-following-remove" onClick={() => setTargets(rows => rows.filter((_, i) => i !== index))}>移除</button>}
         </div>)}</div>
         <div className="notice-following-actions"><button type="button" className="text-link" disabled={targets.length >= 7} onClick={() => setTargets(rows => [...rows, blank()])}>+ 添加关注学校学院</button><button className="button button--primary" disabled={complete < minimum || complete !== targets.length || !year} onClick={() => save.mutate()}>保存关注设置</button>{!!dirty && <span className="notice-muted">尚未保存</span>}</div>
       </fieldset>
-      {submitError && <p role="alert">请补全学校和学院，或暂时跳过。</p>}{save.isSuccess && <p className="notice-success" role="status">关注设置已保存。</p>}
+      {submitError && <p role="alert">请填写高校，或暂时跳过。</p>}{save.isSuccess && <p className="notice-success" role="status">关注设置已保存。</p>}
 
       {state.data?.running && <p role="status">正在检查关注院校：已完成{state.data.checked ?? 0}/{state.data.targets?.length ?? 0}个，请稍候…</p>}
       {state.data?.last_attempt_at && <p className="notice-muted">上次检查：{date(state.data.last_attempt_at)}</p>}
       {state.data?.last_error && <p className="notice-error" role="alert">{api.message(state.data.last_error)}</p>}
       {!!state.data?.targets?.length && <ul className="notice-following-progress">{state.data.targets.map(target => <li key={target.id}>
-        <strong>{target.school} · {target.department}</strong><span>上次成功：{date(target.last_success_at)}</span>
+        <strong>{target.school}{target.department ? ' · '+target.department : ''}</strong><span>上次成功：{date(target.last_success_at)}</span>
         {target.last_error && <span className="notice-error">{api.message(target.last_error)}</span>}
         {target.last_job_id && <Link to={`?job=${target.last_job_id}`}>查看检查详情</Link>}
       </li>)}</ul>}

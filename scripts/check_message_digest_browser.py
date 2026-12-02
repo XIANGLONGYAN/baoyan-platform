@@ -89,9 +89,28 @@ with sync_playwright() as pw:
   page.get_by_role('button',name='＋ 管理关注',exact=True).click()
   page.locator('dialog[open]').get_by_text('选择你想关注的来源',exact=True).wait_for()
   dialog=page.locator('dialog[open]')
+  expect(dialog.get_by_label('高校',exact=True)).to_have_count(1)
+  college=dialog.get_by_label('学院（可选）',exact=True).first
+  college.fill('只有学院')
+  expect(dialog.get_by_role('button',name='保存关注设置',exact=True)).to_be_disabled()
+  dialog.get_by_role('button',name='完成选择',exact=True).click()
+  expect(dialog.get_by_text('请填写高校，或暂时跳过。',exact=True)).to_be_visible()
+  college.fill('')
+  dialog.get_by_label('高校',exact=True).first.fill('单校测试大学')
+  expect(dialog.get_by_role('button',name='查找官网来源',exact=True)).to_be_enabled()
+  dialog.get_by_role('button',name='完成选择',exact=True).click()
+  expect(dialog).not_to_be_visible()
+  assert school_state['targets']==[{'school':'单校测试大学','department':'','source_url':''}]
+  page.reload();page.get_by_role('button',name='＋ 管理关注',exact=True).click()
+  expect(dialog.get_by_label('高校',exact=True)).to_have_count(1)
+  expect(dialog.get_by_label('高校',exact=True).first).to_have_value('单校测试大学')
+  expect(dialog.get_by_label('学院（可选）',exact=True).first).to_have_value('')
+  expect(dialog.locator('.notice-following-progress strong')).to_have_text('单校测试大学')
+  page.screenshot(path=str(OUT/f'{width}-single-school.png'),full_page=True)
   for i in range(3):
+   if i:dialog.get_by_role('button',name='+ 添加关注学校学院',exact=True).click()
    dialog.get_by_label('高校',exact=True).nth(i).fill('学校'+str(i))
-   dialog.get_by_label('学院',exact=True).nth(i).fill('学院'+str(i))
+   dialog.get_by_label('学院（可选）',exact=True).nth(i).fill('学院'+str(i))
   account_input=dialog.get_by_label('公众号名称、文章标题或原文链接',exact=True)
   for mode,query in [('account','新公众号'),('article','示例文章标题'),('article','https://mp.weixin.qq.com/s/new')]:
    dialog.get_by_role('combobox',name=re.compile('^查找方式')).select_option(mode)
@@ -110,6 +129,28 @@ with sync_playwright() as pw:
   expect(dialog).not_to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   assert not errors,errors
+  page.reload();page.get_by_role('button',name='＋ 管理关注',exact=True).click()
+  expect(dialog.get_by_label('高校',exact=True)).to_have_count(3)
+  for i in range(3):
+   expect(dialog.get_by_label('高校',exact=True).nth(i)).to_have_value('学校'+str(i))
+   expect(dialog.get_by_label('学院（可选）',exact=True).nth(i)).to_have_value('学院'+str(i))
+  for i in range(3,7):
+   dialog.get_by_role('button',name='+ 添加关注学校学院',exact=True).click()
+   dialog.get_by_label('高校',exact=True).nth(i).fill('学校'+str(i))
+  expect(dialog.get_by_role('button',name='+ 添加关注学校学院',exact=True)).to_be_disabled()
+  expect(dialog.get_by_label('高校',exact=True)).to_have_count(7)
+  dialog.get_by_role('button',name='移除',exact=True).last.click()
+  expect(dialog.get_by_label('高校',exact=True)).to_have_count(6)
+  dialog.get_by_role('button',name='+ 添加关注学校学院',exact=True).click()
+  dialog.get_by_label('高校',exact=True).last.fill('学校6')
+  dialog.get_by_role('button',name='完成选择',exact=True).click()
+  expect(dialog).not_to_be_visible()
+  page.reload();page.get_by_role('button',name='＋ 管理关注',exact=True).click()
+  expect(dialog.get_by_label('高校',exact=True)).to_have_count(7)
+  expect(dialog.get_by_role('button',name='+ 添加关注学校学院',exact=True)).to_be_disabled()
+  assert len(school_state['targets'])==7
+  assert school_state['targets'][0]['department']=='学院0' and school_state['targets'][6]['department']==''
+  page.screenshot(path=str(OUT/f'{width}-seven-schools.png'),full_page=True)
   context.close()
  browser.close()
 print('BROWSER_PASS')
