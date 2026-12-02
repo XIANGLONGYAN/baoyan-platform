@@ -91,6 +91,26 @@ def verified_evidence_key(db, identifier, key, url, publisher):
 DAILY_SOURCE = "COALESCE(json_extract(criteria,'$.werss_biz'),json_extract(criteria,'$.publisher_id'),json_extract(criteria,'$.account'))"
 
 
+def next_batch_due(db, source, now):
+    """Project the actual Shanghai batch gate without altering historical row state."""
+    from datetime import datetime, timezone, timedelta
+    local = datetime.fromtimestamp(now, timezone(timedelta(hours=8)))
+    noon = local.replace(hour=12,minute=0,second=0,microsecond=0)
+    complete = False
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wechat_daily_batches'").fetchone():
+        complete = bool(db.execute('SELECT 1 FROM wechat_daily_batches WHERE day=? AND source=? AND complete=1',
+                                   (local.date().isoformat(),source)).fetchone())
+    if complete:
+        due = int((noon+timedelta(days=1)).timestamp())
+    else:
+        due = max(now,int(noon.timestamp()))
+    shared = db.execute("SELECT MAX(until_time) FROM follow_source_cooldowns WHERE source='werss' AND until_time>?", (now,)).fetchone()[0]
+    legacy = db.execute("""SELECT MAX(MIN(due,COALESCE(last_checked+3600,due))) FROM follows
+        WHERE platform='wechat' AND json_type(criteria,'$.werss_biz')='text'
+        AND error='WERSS_RATE_LIMITED' AND MIN(due,COALESCE(last_checked+3600,due))>?""", (now,)).fetchone()[0]
+    return max(due,shared or 0,legacy or 0)
+
+
 class Store:
     def __init__(self, path: Path):
         self.path = path
@@ -163,7 +183,9 @@ class Store:
                 FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id
                 WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, check_interval_seconds=check_interval(json.loads(row['criteria'])), updates_available=not row['baseline_ready'],
+                dict(row, due=(max(row['due'] or 0,next_batch_due(db, (json.loads(row['criteria']).get('werss_biz') or json.loads(row['criteria']).get('publisher_id') or json.loads(row['criteria']).get('account')), int(time.time())))
+                               if row['enabled'] and row['platform']=='wechat' and row['recurring_enabled'] else row['due']),
+                     check_interval_seconds=check_interval(json.loads(row['criteria'])), updates_available=not row['baseline_ready'],
                      recurring_available=row['platform'] == 'wechat' and not row['target'].startswith('topic-discovery:')
                                         and wechat_delivery.can_enable(row),
                      evidence=[dict(item) for item in db.execute(
@@ -220,7 +242,7 @@ class Store:
             return None
         identifier = uuid4().hex
         db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,1,?)',
-                   (identifier, owner, 'wechat', target, label, json.dumps(criteria), int(time.time())))
+                   (identifier, owner, 'wechat', target, label, json.dumps(criteria), next_batch_due(db,biz,int(time.time()))))
         db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier, owner))
         return identifier
 
@@ -319,7 +341,8 @@ class Store:
             if bool(found['enabled']) != enabled or use_recurring != bool(found['recurring']):
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                     error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
-                           (enabled, int(time.time()) if enabled and (use_recurring or not found['ready']) else None,
+                           (enabled, (next_batch_due(db, (json.loads(found['criteria']).get('werss_biz') or json.loads(found['criteria']).get('publisher_id') or json.loads(found['criteria']).get('account')), int(time.time()))
+                                      if use_recurring else int(time.time())) if enabled and (use_recurring or not found['ready']) else None,
                             enabled, owner, identifier))
             return True
 

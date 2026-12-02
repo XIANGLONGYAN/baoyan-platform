@@ -169,3 +169,30 @@ def test_non_wechat_cadence_still_runs_before_noon(setup,monkeypatch):
     run(now)
     assert calls==['zhihu'] and state['calls']==0
     assert store.list('carol')[0]['due']==now+86400
+
+def test_new_and_legacy_next_check_times_match_noon_policy(setup,monkeypatch):
+    store,state,run=setup
+    before=stamp('2026-12-02',2)
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:before)
+    identifier=store.add_provider('carol','ODc2NTQzMjE=','second','MP_WXS_87654321')
+    with store.database() as db:
+        assert db.execute('SELECT due FROM follows WHERE id=?',(identifier,)).fetchone()[0]==stamp('2026-12-02')
+        # A previously loaded row with a pre-noon due is truthfully projected, not mutated.
+        db.execute('UPDATE follows SET due=? WHERE id=?',(before-100,identifier))
+    assert store.list('carol')[0]['due']==stamp('2026-12-02')
+    assert store.toggle('carol',identifier,False)
+    assert store.toggle('carol',identifier,True,recurring=True)
+    assert store.list('carol')[0]['due']==stamp('2026-12-02')
+    later=stamp('2026-12-02',5)
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:later)
+    run(later)
+    run(later)
+    # The source has completed today; another owner cannot schedule a second scan.
+    same=store.add_provider('dave','ODc2NTQzMjE=','second','MP_WXS_87654321')
+    assert store.list('dave')[0]['due']==stamp('2026-12-03')
+    with store.database() as db:
+        db.execute("INSERT OR REPLACE INTO follow_source_cooldowns VALUES('werss',?)",(stamp('2026-12-04'),))
+    assert store.list('carol')[0]['due']==stamp('2026-12-04')
+    # One-check follows retain their immediate due and permission semantics.
+    old=store.add('one','wechat','biz:'+BIZ,'one',{'publisher_id':BIZ,'name':'publisher'},enabled=True)
+    assert store.list('one')[0]['due']==later
