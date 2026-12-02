@@ -47,10 +47,12 @@ async def test_selected_invitation_saved_without_scheduling(tmp_path, monkeypatc
     assert client.patch(toggle_url, headers={'user': 'one'}, json=recurring).status_code == 409
     monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["fixture01"]')
     assert client.patch(toggle_url, headers={'user': 'one'}, json=recurring).status_code == 204
-    assert store.claim(now=2**32)['id'] == target['id']
+    batch = store.claim_daily_wechat(now=1796184000)
+    assert batch['follows'][0]['id'] == target['id']
     assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': False}).status_code == 204
     assert store.claim(now=2**32) is None
     assert client.patch(toggle_url, headers={'user': 'one'}, json={'enabled': True}).status_code == 204
+    # A plain re-enable after revocation remains one-check, not a new grant.
     assert store.claim(now=2**32)['id'] == target['id']
     assert client.delete(toggle_url, headers={'user': 'one'}).status_code == 204
     invites.prepare('one', [first])

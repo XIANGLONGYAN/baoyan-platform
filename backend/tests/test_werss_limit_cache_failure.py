@@ -8,14 +8,14 @@ from baoyan.modules.information_search.follow_runner import run_due
 from baoyan.modules.information_search.follows import Store, WERSS_RATE_LIMIT_RETRY_SECONDS
 from baoyan.modules.message_sources.werss import WeRSS
 from baoyan.web_sources import WebError
-from test_werss import BIZ, MP, URL, upstream
+from test_werss import BIZ, MP, URL, upstream, NOON, DAY, daily_follow
 
 
 def test_refresh_limit_and_cache_failure_still_cools_other_owner(tmp_path, upstream, monkeypatch):
     monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
     store = Store(tmp_path / 'limit-cache.sqlite3')
     first = store.add_provider('alice', BIZ, 'publisher', MP)
-    previous = store.claim(now=100)
+    previous = daily_follow(store, NOON)
     store.finish(previous, [(json.dumps('/s/old'), 'old', 'https://mp.weixin.qq.com/s/old', 'old')], None, now=100)
     store.add_provider('bob', BIZ, 'publisher', MP)
     with store.database() as db:
@@ -30,14 +30,15 @@ def test_refresh_limit_and_cache_failure_still_cools_other_owner(tmp_path, upstr
 
     monkeypatch.setattr('baoyan.modules.message_sources.werss.httpx.Client',
                         lambda **kw: httpx._client.Client(transport=httpx.MockTransport(handle), **kw))
-    for now in (1000, 1001):
+    for now in (NOON+DAY, NOON+DAY+1):
         run_due(Store(store.path), task_store=None, xhs_enabled=False, clock=lambda: now, owner_active=lambda _: True)
     assert len(refreshes) == 1
     assert store.list('alice')[0]['error'] == 'WERSS_RATE_LIMITED'
     assert len(store.list('alice')[0]['evidence']) == 1
-    assert store.list('bob')[0]['last_checked'] is None
+    assert store.list('bob')[0]['last_checked'] == NOON+DAY
+    assert store.list('bob')[0]['error'] == 'WERSS_RATE_LIMITED'
     with store.database() as db:
-        assert db.execute("SELECT until_time FROM follow_source_cooldowns WHERE source='werss'").fetchone()[0] == 1000 + WERSS_RATE_LIMIT_RETRY_SECONDS
+        assert db.execute("SELECT until_time FROM follow_source_cooldowns WHERE source='werss'").fetchone()[0] == NOON+DAY + WERSS_RATE_LIMIT_RETRY_SECONDS
 
 
 def test_limit_preserves_valid_earlier_cache_page(upstream, monkeypatch):
