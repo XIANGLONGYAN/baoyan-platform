@@ -48,3 +48,10 @@ sudo systemctl restart yanluai-xhs-sessions yanluai-xhs-mcp
 ## 待实际验收
 
 本轮未操作服务器。CI尚待主控提交后执行；香港服务UID/内置Chrome取码、本人扫码完成、扫码后真实搜索仍需管理员部署后探针及用户验证。本地匿名成功不能等同香港修复上线；Mac官方包未加入地域补丁。
+
+
+## PR175安装失败回滚补证
+
+只读审核main eccf8280发现：多unit restart部分成功后失败或超时时，原restarted标志尚未置位，磁盘虽恢复旧binary，已启动的服务仍可能加载新binary。prepare-xhs本身也可能enable --now启动共享采集器后health失败。最小修复在任何安装异常恢复旧binary后无条件重启两个采集服务；回滚本身失败明确报固定rollback failed，并保留原安装异常cause，不输出子进程原始输出。不改变artifact、owner授权或会话目录。
+
+离线WSL对照：原安装器在部分重启失败、部分重启超时、prepare换包启服务后失败、回滚重启失败四条新测试均失败；修复后含既有artifact校验的6条stdlib unittest全部通过。所有服务命令、系统路径、UID操作均mock/重定向到临时目录，未操作服务器或真实会话。原测试的外机固定临时目录改标准TemporaryDirectory，新增路径限定三分钟CI，未修改完整应用deploy workflow。管理员原安装job状态与是否已执行需主控另外核对，本地测试不代表已部署。

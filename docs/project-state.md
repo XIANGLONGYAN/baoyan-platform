@@ -7,6 +7,12 @@
 - 本地验证：API 类型检查、含 TypeScript 的生产构建通过；1440px/375px 受控浏览器通过官网同链接、切页返回不重搜、失败保留/切页恢复/重试、延迟分页与取消响应隔离、账号切换不泄露。截图见 reports/search-retention/。接口由隔离后端与模型 fixture 提供，不代表真实官网搜索或线上验收。
 - 已提交 PR #177：https://github.com/XIANGLONGYAN/baoyan-platform/pull/177；远端 head cbc702795c5ae99b529f906cc9a5be82054a05ba，推送时间北京时间 2026-12-02 14:35，后续仅文档补记。管理员审核合入部署后，验收真实搜索结果切到导师推荐再返回及官网原文跳转。无需新配置。
 
+## 2026-12-02 PR174香港取码修复已验证
+
+- 按负责人要求合入#174，应用merge b1def47c80a86cf4f8d8c3928cad9d25204fce13。两套原head CI成功，维护侧10项artifact/诊断专项通过。main发布46820642661完整检查及安装/精确公网revision成功，但真实导师模型首次返回不完整，工作流整体FAILURE；独立补验46826472338 attempt2对同版本9项线上业务检查全通过，原失败与补验分别保留。
+- 受审artifact15569919229已通过固定SHA/receipt/部署manifest三重核对，安装46826048513在0活动任务时备份旧程序并按prepare-xhs --binary替换，个人/共享采集器重启与服务UID浏览器探针通过。实际binary SHA3be403ee91fe891336948bb544a41dd6b393b079d8f3f33aabc367491b592c39；备份/var/backups/yanluai/collector-qr/20261202T063750Z。原GitHub初始化空转任务已取消，不当作安装失败。
+- #157独立取码46826327598于9469ms成功，阶段46826467802显示request cc49d49330f06d63在qr_fetch154ms→qr_encode9466ms→response succeeded9467ms。服务器取码修复已直接验证；未使用真实用户Cookie或导出二维码，真人扫码、原任务续跑/会话复用/撤销与点点仍待本人联合验收，Issue保持开放。已请求负责人/同事扫码反馈，未要求反复无效扫码。安装器失败回滚补修#178已合入、6项回归通过，本次成功路径无需重装。
+- #158已更新为“Windows授权私有文件等待私密交接”，提供本机挂载卷0700接收目录或香港/etc/yanluai/zhihu-search.json 0600入口；当前文件尚未到位、生产/进程均未配置，未索取密钥明文或新申请/充值。详见[本轮报告](reports/pr174-production-qr-20261202.md)。
 
 ## 2026-12-02 PR161与Issue157/158生产处理
 
