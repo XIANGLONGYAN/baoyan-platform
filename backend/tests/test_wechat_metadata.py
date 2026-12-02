@@ -82,3 +82,77 @@ def test_lookup_and_follow_route_use_metadata_no_body_saved(monkeypatch,tmp_path
     assert json.loads(row['criteria'])['unlisted_publisher'] and not row['enabled']
     assert row['evidence'][0]['excerpt']==''
     assert row['evidence'][0]['title']=='标题测试'
+
+
+def test_metadata_public_urls_clean_response_cache_lease_and_seed(monkeypatch,tmp_path):
+    from contextlib import contextmanager
+    from baoyan.modules.information_search import wechat_search_cache as cache
+    private = URL+'&sn='+'a'*32+'&uin=SECRET_UIN&key=SECRET_KEY&exportkey=SECRET_EXPORT&pass_ticket=SECRET_TICKET#private'
+    clean = wechat.public_article_url(private)
+    calls=[]
+    def download(url,domains,**kwargs):
+        calls.append(url)
+        return url,'text/html',HEAD.encode()
+    monkeypatch.setattr(wechat,'download',download)
+    class Web:
+        def __init__(self,*args,**kwargs):pass
+        async def search(self,query):return [{'url':private,'title':'标题测试'}]
+    monkeypatch.setattr(wechat_search,'NativeWeb',Web)
+    monkeypatch.setattr(wechat_search.NativeSettings,'from_env',lambda:object())
+    leased=[]; original_lease=cache.lease
+    @contextmanager
+    def lease(store,owner,operation,term):
+        leased.append((operation,term))
+        with original_lease(store,owner,operation,term):yield
+    monkeypatch.setattr(cache,'lease',lease)
+    store=Store(tmp_path/'clean.db');app=FastAPI()
+    app.include_router(follow_api.create_router(store,None,lambda:'owner'))
+    # A previous namespace entry must never be replayed as a metadata lookup.
+    cache.read(store,'owner','lookup:account',clean)
+    cache.write(store,'owner','lookup:account',clean,[{'bad':'SECRET_OLD'}])
+    with TestClient(app) as client:
+        for query,mode in [(private,'account'),('标题测试','article')]:
+            response=client.post('/wechat-account-lookup',json={'query':query,'mode':mode})
+            assert response.status_code==200,response.text
+            assert response.json()[0]['url']==clean
+            assert 'SECRET' not in response.text
+        response=client.post('/wechat-article-follows',json={'url':private,'expected_publisher_id':BIZ})
+        assert response.status_code==200,response.text
+        assert client.post('/wechat-account-lookup',json={'query':private.replace('#private','&mid=2')}).status_code==422
+    assert leased[0]==('lookup:metadata-v1:account',clean)
+    assert all('SECRET' not in term for _,term in leased)
+    with store.database() as db:
+        rows=db.execute("SELECT query,body FROM wechat_active_search_cache WHERE operation LIKE 'lookup:metadata-v1:%'").fetchall()
+        assert rows and all('SECRET' not in str(tuple(row)) for row in rows)
+        evidence=db.execute('SELECT url,excerpt FROM follow_evidence').fetchall()
+        assert all(row['url']==clean and row['excerpt']=='' for row in evidence)
+    for secret in ('uin=','key=','exportkey=','pass_ticket='):
+        assert secret not in json.dumps(leased)
+
+
+def test_metadata_short_query_stripped_and_critical_duplicates_rejected():
+    assert wechat.public_article_url('https://mp.weixin.qq.com/s/short?uin=SECRET&key=SECRET#fragment')=='https://mp.weixin.qq.com/s/short'
+    for extra in ('&mid=2','&idx=2','&__biz=other001','&sn=a&sn=b'):
+        with pytest.raises(ValueError):parse(HEAD,URL+extra,metadata_only=True)
+    raw=URL+'&uin=SECRET'
+    # Full reader mode remains compatible and does not inherit metadata URL policy.
+    assert parse(HEAD+'<div id="js_content">Body</div>',raw)['url']==raw
+
+
+def test_public_reference_matching_uses_same_clean_url_as_metadata_hit(monkeypatch,tmp_path):
+    private=URL+'&uin=SECRET'
+    monkeypatch.setattr(wechat,'download',lambda url,*args,**kwargs:(url,'text/html',HEAD.encode()))
+    class Web:
+        def __init__(self,*args,**kwargs):pass
+        async def search(self,query):return []
+    monkeypatch.setattr(wechat_search,'NativeWeb',Web)
+    monkeypatch.setattr(wechat_search.NativeSettings,'from_env',lambda:object())
+    async def references(name):
+        return {private:('https://test.edu.cn/source','测试大学','化工学院')}
+    monkeypatch.setattr(follow_api,'university_article_links',references)
+    app=FastAPI();app.include_router(follow_api.create_router(Store(tmp_path/'refs.db'),None,lambda:'owner'))
+    with TestClient(app) as client:
+        result=client.post('/wechat-account-lookup',json={'query':'测试大学化工学院'})
+        assert result.status_code==200,result.text
+        assert result.json()[0]['discovery_url']=='https://test.edu.cn/source'
+        assert 'SECRET' not in result.text

@@ -6,7 +6,7 @@ import re
 import unicodedata
 from typing import Annotated, Literal
 
-from baoyan.modules.message_sources.wechat import read_article
+from baoyan.modules.message_sources.wechat import read_article, public_article_url
 from baoyan.modules.message_sources.wechat_search import (
     article_key, candidate_url, search_wechat, selected_ids, university_accounts, university_article_links, verified_identity,
 )
@@ -170,12 +170,16 @@ def create_router(store, discoveries, owner_dependency):
     async def lookup_accounts(payload: WechatAccountLookup, owner: str = Depends(owner_dependency)):
         term = payload.query.strip()
         original = candidate_url(term)
+        if original:
+            try: original = term = public_article_url(original)
+            except ValueError:
+                raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'}) from None
         name = account_name(term)
         if not original and (not 2 <= len(term) <= 96 or len(name) < 2
                              or not any(char.isalnum() for char in name)):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         from . import wechat_search_cache as cache
-        operation = 'lookup:' + payload.mode
+        operation = 'lookup:metadata-v1:' + payload.mode
         cached = cache.read(store, owner, operation, term)
         if cached is not None:
             return [WechatAccountMatch.model_validate(item) for item in cached]
@@ -227,6 +231,13 @@ def create_router(store, discoveries, owner_dependency):
                     async def check_public_links():
                         cache.guard(store)
                         references = await university_article_links(name)
+                        if not references:
+                            return [], {}
+                        public_references = {}
+                        for url, reference in references.items():
+                            try: public_references[public_article_url(url)] = reference
+                            except ValueError: continue
+                        references = public_references
                         if not references:
                             return [], {}
                         cache.guard(store)

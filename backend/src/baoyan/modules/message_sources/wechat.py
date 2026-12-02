@@ -1,6 +1,6 @@
 """Reader for explicit or search-discovered public WeChat articles."""
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urlencode
 
 from baoyan.modules.official_notices.reader import download
 from baoyan.web_sources import WebError
@@ -72,6 +72,22 @@ def link_key(url):
     return tuple(parts)
 
 
+def public_article_url(url):
+    """Drop all transport/session parameters before metadata persistence."""
+    parsed = urlsplit(article_url(url))
+    if parsed.path != '/s':
+        return 'https://mp.weixin.qq.com' + parsed.path
+    link_key(url)  # require unambiguous biz/mid/idx with existing validators
+    query = query_params(parsed.query, keep_blank_values=True)
+    fields = {}
+    for key in ('__biz', 'mid', 'idx', 'sn'):
+        values = query.get(key, [])
+        if not values: continue
+        if len(values) != 1 or not values[0]: raise ValueError('MESSAGE_ARTICLE_URL_INVALID')
+        fields[key] = values[0]
+    return 'https://mp.weixin.qq.com/s?' + urlencode(fields)
+
+
 def read_article(url, *, include_publisher=False, metadata_only=False):
     url = article_url(url)
     expected = link_key(url)
@@ -97,7 +113,7 @@ def read_article(url, *, include_publisher=False, metadata_only=False):
 
 
 def parse_article(data, url, *, include_publisher=False, metadata_only=False):
-    url = article_url(url)
+    url = public_article_url(url) if metadata_only else article_url(url)
     if len(data) > MAX_ARTICLE_BYTES:
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
     try:

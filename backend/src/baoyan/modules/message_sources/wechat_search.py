@@ -106,6 +106,7 @@ async def read_hit(hit, *, metadata_only=False):
     except ValueError:
         return '', ''
     hit._article_key = data.get('article_key')
+    if metadata_only: hit.url = data['url']
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
     hit._read_text = data['text']
