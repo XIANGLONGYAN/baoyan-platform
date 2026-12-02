@@ -2,6 +2,7 @@
 import json
 import asyncio
 import time
+import unicodedata
 from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -53,6 +54,31 @@ def create_router(store, owner_dependency):
         db.execute('''CREATE TABLE IF NOT EXISTS wechat_provider_candidates(
             id TEXT PRIMARY KEY,owner TEXT NOT NULL,body TEXT NOT NULL,expires INTEGER NOT NULL)''')
 
+    def guard():
+        now = int(time.time())
+        if store.werss_cooldown_until(now) > now:
+            raise WebError('WERSS_RATE_LIMITED')
+
+    def limited():
+        from .follows import WERSS_RATE_LIMIT_RETRY_SECONDS
+        until = int(time.time()) + WERSS_RATE_LIMIT_RETRY_SECONDS
+        with database() as db:
+            db.execute("""INSERT INTO follow_source_cooldowns VALUES ('werss',?)
+                ON CONFLICT(source) DO UPDATE SET until_time=max(until_time,excluded.until_time)""", (until,))
+
+    def tickets(owner, candidates, scope, warning):
+        result = []
+        now = int(time.time())
+        with database() as db:
+            init(db)
+            db.execute('DELETE FROM wechat_provider_candidates WHERE expires<?', (now,))
+            for candidate in candidates:
+                identifier = uuid4().hex
+                db.execute('INSERT INTO wechat_provider_candidates VALUES (?,?,?,?)',
+                           (identifier, owner, json.dumps(candidate), now + 3600))
+                result.append(dict(id=identifier, **{k: v for k,v in candidate.items() if k != 'biz'}))
+        return {'candidates': result, 'article_title_scope': scope, 'warning': warning}
+
     @router.get('/wechat-provider/status', response_model=ProviderStatus)
     def status(owner: str = Depends(owner_dependency)):
         return {'configured': configured()}
@@ -62,45 +88,63 @@ def create_router(store, owner_dependency):
         query = payload.query.strip()
         if not query:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
-        warning = None
-        scope = 'provider_library'
+        # Normalize human queries, preserving the case-sensitive URL identity.
+        key = query if query.startswith(('http:', 'https:')) else unicodedata.normalize('NFKC', ' '.join(query.split())).casefold()
+        from . import wechat_search_cache as cache
+        cached = cache.read(store, owner, 'provider', key)
+        if cached:
+            data = cached
+            return tickets(owner, data['candidates'], data['scope'], data['warning'])
         try:
-            provider = WeRSS()
-            try:
-                candidates = provider.discover(query)
-            except WebError as error:
-                if query.startswith(('http:', 'https:')):
-                    raise
-                candidates = []
-                warning = error.code
-            if not query.startswith(('http:', 'https:')):
-                from baoyan.web_sources import NativeSettings
-                from baoyan.modules.message_sources.wechat_search import search_wechat
+            with cache.lease(store, owner, 'provider', key):
+                cached = cache.read(store, owner, 'provider', key)
+                if cached is not None:
+                    return tickets(owner, cached['candidates'], cached['scope'], cached['warning'])
                 try:
-                    NativeSettings.from_env()
-                    hits = asyncio.run(search_wechat(query))
-                    scope = 'public_web_and_provider_library'
-                    for hit in hits.items:
-                        if hit.read_status == 'readable' and hit.verified_publisher_id:
-                            candidates.append(provider.candidate(hit.verified_publisher_id, hit.publisher,
-                                                                 title=hit.title, url=hit.url))
+                    guard()
                 except WebError as error:
-                    if warning and not candidates:
-                        raise WebError(warning) from None
-                    warning = error.code
-            candidates = list({c['biz']: c for c in reversed(candidates)}.values())
+                    raise HTTPException(503, detail={'code': error.code}) from None
+                warning = None
+                scope = 'provider_library'
+                try:
+                    provider = WeRSS()
+                    provider.before_request = guard
+                    provider.on_rate_limited = limited
+                    try:
+                        candidates = provider.discover(query)
+                    except WebError as error:
+                        if query.startswith(('http:', 'https:')) or error.code == 'WERSS_RATE_LIMITED':
+                            raise
+                        candidates = []
+                        warning = error.code
+                    if not query.startswith(('http:', 'https:')):
+                        from baoyan.web_sources import NativeSettings
+                        from baoyan.modules.message_sources.wechat_search import search_wechat
+                        try:
+                            guard()
+                            NativeSettings.from_env()
+                            hits = asyncio.run(search_wechat(query))
+                            scope = 'public_web_and_provider_library'
+                            for hit in hits.items:
+                                if hit.read_status == 'readable' and hit.verified_publisher_id:
+                                    candidates.append(provider.candidate(hit.verified_publisher_id, hit.publisher,
+                                                                         title=hit.title, url=hit.url))
+                        except WebError as error:
+                            if error.code == 'WERSS_RATE_LIMITED':
+                                limited()
+                                raise
+                            if warning and not candidates:
+                                raise WebError(warning) from None
+                            warning = error.code
+                    candidates = list({c['biz']: c for c in reversed(candidates)}.values())
+                except WebError as error:
+                    if error.code == 'WERSS_RATE_LIMITED':
+                        limited()
+                    raise HTTPException(503, detail={'code': error.code}) from None
+                cache.write(store, owner, 'provider', key, dict(candidates=candidates, scope=scope, warning=warning))
+                return tickets(owner, candidates, scope, warning)
         except WebError as error:
             raise HTTPException(503, detail={'code': error.code}) from None
-        result = []
-        with database() as db:
-            init(db)
-            db.execute('DELETE FROM wechat_provider_candidates WHERE expires<?', (int(time.time()),))
-            for candidate in candidates:
-                identifier = uuid4().hex
-                db.execute('INSERT INTO wechat_provider_candidates VALUES (?,?,?,?)',
-                           (identifier, owner, json.dumps(candidate), int(time.time()) + 3600))
-                result.append(dict(id=identifier, **{k: v for k,v in candidate.items() if k != 'biz'}))
-        return {'candidates': result, 'article_title_scope': scope, 'warning': warning}
 
     @router.post('/wechat-provider/confirm', response_model=ProviderCreated)
     def confirm(payload: ProviderSelection, owner: str = Depends(owner_dependency)):

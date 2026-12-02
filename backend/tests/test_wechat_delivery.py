@@ -18,6 +18,14 @@ def daily_follow(store, now):
 
 
 def test_general_account_article_title_lookup(web, monkeypatch):
+    # This identity-validation scenario changes the fixture upstream between calls.
+    # Bypass snapshots here; cache lifetime/owner/cooldown has dedicated coverage.
+    from baoyan.modules.information_search import wechat_search_cache
+    original_read = wechat_search_cache.read
+    def uncached(*args):
+        original_read(*args)
+        return None
+    monkeypatch.setattr(wechat_search_cache, 'read', uncached)
     from baoyan.modules.information_search import follow_api
     client, *_ = web
     hit = WeChatHit(title='读书方法与学习安排', publisher='日常阅读',
@@ -324,6 +332,14 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
         assert ratings('bob')==[(new_key,0,'neutral',1),(old_key,1,'helpful',2)]
 
 def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, monkeypatch):
+    # This identity-validation scenario changes the fixture upstream between calls.
+    # Bypass snapshots here; cache lifetime/owner/cooldown has dedicated coverage.
+    from baoyan.modules.information_search import wechat_search_cache
+    original_read = wechat_search_cache.read
+    def uncached(*args):
+        original_read(*args)
+        return None
+    monkeypatch.setattr(wechat_search_cache, 'read', uncached)
     from baoyan.modules.message_sources import wechat, wechat_search
 
     client, task_store, _, _, accounts, alice = web

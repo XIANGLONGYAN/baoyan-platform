@@ -160,18 +160,34 @@ def create_router(path, owner_dependency, *, follow_path=None):
         try:
             from baoyan.modules.information_search import wechat_preferences as preferences
             store = preferences.PersonalStore(follow_path if follow_path is not None else FilePath(path).with_name('information-follows.sqlite3'))
-            profile = await preferences.refresh(store, owner)
-            result = await search_wechat(profile.query(payload.query))
-            result.items.sort(key=lambda hit: profile.relevance(hit, payload.query), reverse=True)
-            matching = [hit for hit in result.items if any(term in (hit.publisher + ' ' + hit.title
-                        + ' ' + (hit.excerpt or '') + ' ' + (hit.follow_account or ''))
-                        for term in payload.query.split())]
+            from baoyan.modules.information_search import wechat_search_cache as cache
+            from baoyan.modules.information_search.follows import Store
+            scheduling = Store(store.path)
             with store.database() as db:
-                preferences.remember_articles(db, owner, result.items)
-                preferences.remember_hits(db, owner, matching, '与本次检索「' + payload.query + '」相关')
-            return result
+                row = db.execute('SELECT revision FROM wechat_profiles WHERE owner=?', (owner,)).fetchone()
+            operation = 'article:' + str(row['revision'] if row else 0)
+            cached = cache.read(scheduling, owner, operation, payload.query)
+            if cached is not None:
+                return WeChatResults.model_validate(cached)
+            with cache.lease(scheduling, owner, operation, payload.query):
+                cached = cache.read(scheduling, owner, operation, payload.query)
+                if cached is not None:
+                    return WeChatResults.model_validate(cached)
+                cache.guard(scheduling)
+                profile = await preferences.refresh(store, owner)
+                cache.guard(scheduling)
+                result = await search_wechat(profile.query(payload.query))
+                result.items.sort(key=lambda hit: profile.relevance(hit, payload.query), reverse=True)
+                matching = [hit for hit in result.items if any(term in (hit.publisher + ' ' + hit.title
+                            + ' ' + (hit.excerpt or '') + ' ' + (hit.follow_account or ''))
+                            for term in payload.query.split())]
+                with store.database() as db:
+                    preferences.remember_articles(db, owner, result.items)
+                    preferences.remember_hits(db, owner, matching, '与本次检索「' + payload.query + '」相关')
+                cache.write(scheduling, owner, operation, payload.query, result.model_dump(mode='json'))
+                return result
         except WebError as error:
-            status = 503 if error.code in {'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'MODEL_QUOTA_OR_AUTH'} else 502
+            status = 503 if error.code in {'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'MODEL_QUOTA_OR_AUTH', 'WERSS_RATE_LIMITED'} else 502
             raise HTTPException(status, detail={'code': error.code}) from None
 
     @router.get('/alerts', response_model=Alerts)

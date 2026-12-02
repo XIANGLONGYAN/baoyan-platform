@@ -62,6 +62,9 @@ class WeRSS:
             raise WebError('WERSS_NOT_CONFIGURED')
 
     def request(self, method, path, **kwargs):
+        guard = getattr(self, "before_request", None)
+        if guard is not None:
+            guard()
         phase = 'refresh' if path.startswith('/mps/update/') else 'article_list' if path == '/articles' else 'discovery'
         failure_kind = 'UpstreamResponseError'
         try:
@@ -87,6 +90,9 @@ class WeRSS:
                         raise WebError('FOLLOW_SOURCE_BUSY')
                     if ('200013' in message
                             or 'freq control' in message.lower() or 'rate limit' in message.lower()):
+                        callback = getattr(self, 'on_rate_limited', None)
+                        if callback is not None:
+                            callback()
                         raise WebError('WERSS_RATE_LIMITED')
                     if any(word in message for word in ('\u626b\u7801', '\u6388\u6743', 'Cookie', '\u767b\u5f55')):
                         raise WebError('WERSS_AUTH_REQUIRED')
@@ -132,8 +138,8 @@ class WeRSS:
             accounts = self.request('GET', '/mps/search/' + quote(query, safe=''), params={'limit': 10})
             for item in accounts.get('list', [])[:10]:
                 result.append(self.candidate(item.get('fakeid', ''), item.get('nickname', ''), item.get('signature', '')))
-        except WebError:
-            if not result:
+        except WebError as error:
+            if error.code == 'WERSS_RATE_LIMITED' or not result:
                 raise
         return list({c['biz']: c for c in reversed(result)}.values())
 

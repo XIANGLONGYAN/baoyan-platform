@@ -174,60 +174,76 @@ def create_router(store, discoveries, owner_dependency):
         if not original and (not 2 <= len(term) <= 96 or len(name) < 2
                              or not any(char.isalnum() for char in name)):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        from . import wechat_search_cache as cache
+        operation = 'lookup:' + payload.mode
+        cached = cache.read(store, owner, operation, term)
+        if cached is not None:
+            return [WechatAccountMatch.model_validate(item) for item in cached]
         try:
-            result = await asyncio.wait_for(
-                search_wechat(term if payload.mode == 'article' else f'{term} 公众号', direct_urls=(original,) if original else ()), timeout=35,
-            )
-        except TimeoutError:
-            raise HTTPException(503, detail={'code': 'FOLLOW_TEMPORARILY_UNAVAILABLE'}) from None
+            with cache.lease(store, owner, operation, term):
+                cached = cache.read(store, owner, operation, term)
+                if cached is not None:
+                    return [WechatAccountMatch.model_validate(item) for item in cached]
+                try:
+                    cache.guard(store)
+                    result = await asyncio.wait_for(
+                        search_wechat(term if payload.mode == 'article' else f'{term} 公众号', direct_urls=(original,) if original else ()), timeout=35,
+                    )
+                except TimeoutError:
+                    raise HTTPException(503, detail={'code': 'FOLLOW_TEMPORARILY_UNAVAILABLE'}) from None
+                except WebError as error:
+                    raise HTTPException(503, detail={'code': error.code}) from None
+                def collect_matches(hits, references):
+                    for hit in hits:
+                        if not verified_identity(hit):
+                            continue
+                        reference = references.get(hit.url)
+                        publisher = account_name(hit.publisher)
+                        same_name = name in publisher or name in account_name(CAMPUS_NAMES.get(hit._publisher_alias, ''))
+                        if not same_name and reference:
+                            section = account_name(reference[2])
+                            campus = re.fullmatch(r'(.{2,16}?大学)(.{3,})', name)
+                            if campus and any(re.search(r'大学(?!生)', value.replace(campus[1], ''))
+                                              for value in (section, publisher)):
+                                continue
+                            same_name = name in section or bool(
+                                campus and campus[1] in account_name(reference[1])
+                                and (campus[2] in section or campus[2] in publisher))
+                        title = account_name(hit.title)
+                        title_matches = name == title or (len(name) >= 4 and name in title)
+                        if not original and not (title_matches if payload.mode == 'article' else same_name):
+                            continue
+                        matches.setdefault(hit.verified_publisher_id, WechatAccountMatch(
+                            publisher_id=hit.verified_publisher_id, label=hit.publisher, title=hit.title,
+                            url=hit.url, official_evidence_url=hit.evidence_url,
+                            discovery_url=reference[0] if reference else None,
+                        ))
+
+                matches = {}
+                collect_matches(result.items, {})
+                if not matches and not original and payload.mode == 'account':
+                    async def check_public_links():
+                        cache.guard(store)
+                        references = await university_article_links(name)
+                        if not references:
+                            return [], {}
+                        cache.guard(store)
+                        public_links = await search_wechat('', direct_urls=references)
+                        return public_links.items, references
+
+                    try:
+                        alternatives, references = await asyncio.wait_for(check_public_links(), timeout=14)
+                    except (TimeoutError, WebError):
+                        alternatives, references = [], {}
+                    collect_matches(alternatives, references)
+                else:
+                    alternatives = []
+                if not matches and any(hit.read_status == 'verification_required' for hit in (*result.items, *alternatives)):
+                    raise HTTPException(422, detail={'code': 'VERIFICATION_REQUIRED'})
+                cache.write(store, owner, operation, term, [item.model_dump(mode='json') for item in matches.values()])
+                return list(matches.values())
         except WebError as error:
             raise HTTPException(503, detail={'code': error.code}) from None
-        def collect_matches(hits, references):
-            for hit in hits:
-                if not verified_identity(hit):
-                    continue
-                reference = references.get(hit.url)
-                publisher = account_name(hit.publisher)
-                same_name = name in publisher or name in account_name(CAMPUS_NAMES.get(hit._publisher_alias, ''))
-                if not same_name and reference:
-                    section = account_name(reference[2])
-                    campus = re.fullmatch(r'(.{2,16}?大学)(.{3,})', name)
-                    if campus and any(re.search(r'大学(?!生)', value.replace(campus[1], ''))
-                                      for value in (section, publisher)):
-                        continue
-                    same_name = name in section or bool(
-                        campus and campus[1] in account_name(reference[1])
-                        and (campus[2] in section or campus[2] in publisher))
-                title = account_name(hit.title)
-                title_matches = name == title or (len(name) >= 4 and name in title)
-                if not original and not (title_matches if payload.mode == 'article' else same_name):
-                    continue
-                matches.setdefault(hit.verified_publisher_id, WechatAccountMatch(
-                    publisher_id=hit.verified_publisher_id, label=hit.publisher, title=hit.title,
-                    url=hit.url, official_evidence_url=hit.evidence_url,
-                    discovery_url=reference[0] if reference else None,
-                ))
-
-        matches = {}
-        collect_matches(result.items, {})
-        if not matches and not original and payload.mode == 'account':
-            async def check_public_links():
-                references = await university_article_links(name)
-                if not references:
-                    return [], {}
-                public_links = await search_wechat('', direct_urls=references)
-                return public_links.items, references
-
-            try:
-                alternatives, references = await asyncio.wait_for(check_public_links(), timeout=14)
-            except (TimeoutError, WebError):
-                alternatives, references = [], {}
-            collect_matches(alternatives, references)
-        else:
-            alternatives = []
-        if not matches and any(hit.read_status == 'verification_required' for hit in (*result.items, *alternatives)):
-            raise HTTPException(422, detail={'code': 'VERIFICATION_REQUIRED'})
-        return list(matches.values())
 
     @router.post('/wechat-article-follows', response_model=Created)
     def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
