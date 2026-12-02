@@ -412,6 +412,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-desktop-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["submit_web_api_information_search_wechat_desktop_links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/wechat-desktop-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register */
+        post: operations["register_web_api_information_search_wechat_desktop_sources_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-discoveries": {
         parameters: {
             query?: never;
@@ -843,6 +877,64 @@ export interface components {
         Created: {
             /** Id */
             id: string;
+        };
+        /** DesktopBatch */
+        DesktopBatch: {
+            /** Articles */
+            articles: components["schemas"]["DesktopLink"][];
+            /** Follow Id */
+            follow_id: string;
+        };
+        /** DesktopLink */
+        DesktopLink: {
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** DesktopReceipt */
+        DesktopReceipt: {
+            /** Baseline Established */
+            baseline_established: boolean;
+            /** Evidence Added */
+            evidence_added: number;
+            /** Inbox Added */
+            inbox_added: number;
+            /**
+             * Provenance
+             * @default desktop_user_metadata
+             */
+            provenance: string;
+        };
+        /** DesktopSource */
+        DesktopSource: {
+            /** Articles */
+            articles: components["schemas"]["DesktopLink"][];
+            /**
+             * Enable
+             * @default false
+             */
+            enable: boolean;
+            /** Profile Id */
+            profile_id: string;
+            /** Publisher Name */
+            publisher_name: string;
+        };
+        /** DesktopSourceReceipt */
+        DesktopSourceReceipt: {
+            /** Baseline Established */
+            baseline_established: boolean;
+            /** Evidence Added */
+            evidence_added: number;
+            /** Id */
+            id: string;
+            /** Inbox Added */
+            inbox_added: number;
+            /**
+             * Provenance
+             * @default desktop_user_metadata
+             */
+            provenance: string;
         };
         /** DiscoveryInput */
         DiscoveryInput: {
@@ -2526,6 +2618,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_web_api_information_search_wechat_desktop_links_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesktopBatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DesktopReceipt"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_web_api_information_search_wechat_desktop_sources_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesktopSource"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DesktopSourceReceipt"];
+                };
             };
             /** @description Validation Error */
             422: {

@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 model = ["openai==3.24.0"]
+desktop-companion = ["pywinauto==0.6.9 ; sys_platform == 'win32'"]
 api = [
     "fastapi>=0.115,<1",
     "uvicorn>=0.30,<1",

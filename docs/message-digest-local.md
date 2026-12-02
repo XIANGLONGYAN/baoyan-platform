@@ -120,3 +120,17 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 最新worker固定事件为refresh/TimeoutException，worker.log修改时间12:01:03.473607；源码refresh本机HTTP等待上限15秒。来源日志最新连续片段自12:00:48.734014起，3877行开始第一页，3885行更新失败出现新的200013/freq control；来源日志修改时间12:01:05.196647。只输出固定类别/时间/行号，不输出原始URL、Cookie或日志。判断：工作台直接看到等待超时，同轮来源片段随后仍有频控返回，超时可能先于上游错误返回而遮盖该分类；片段关联无统一request id，不能宣称严格请求级因果证实，也没有本轮DNS失败证据。私有最小收据var/message-digest-local/daily-scan-first-run.json。
 
 本轮没有手动微信请求、重试、重启、改配置或代码。后续按现有日扫规则次日自然执行；当前没有真实文章获取或自然入箱正例，功能PR仍等本人本地验收。已有PR收件箱基础与新日扫/来源待验收缺口分开汇报，全部现有PR合入不能据此称来源恢复。
+
+## 2026-12-02 公众号桌面轻量通道
+
+用户明确只需公众号，不接入微信读书；同意只同步发布者、标题和公开原文链接，点击跳转微信原文。新通道不依赖WeRSS文章列表：本机已登录微信的公众号文章列表 → 受绑定身份限制的桌面助手 → 本地metadata批次接口 → 私人文章列表与增量收件箱。没有保存正文、Cookie或文章会话参数；文章身份仅由biz/mid/idx决定。此为独立实验通道，不代表WeRSS频控解除。
+
+真实核验已在用户切换到公众号页面后完成：天津大学研究生招生的本机profile为gh_5bc7a1707fc6，文章中biz与工作台原有关注身份匹配。隔离服务http://localhost:18441的真实API初次保存1条历史文章，重复提交新增0；个人文章实际返回同一标题与公开链接1份，收件箱0符合首批基线规则。1280/375网页实际登录并核验分组、标题、原文链接、无正文及刷新后只有一份，证据位于忽略目录var/wechat-desktop-pilot。没有向原用户运行库写入实验文章。
+
+接口POST /web-api/information-search/wechat-desktop-sources以已核验的profile、发布者和首批文章建立来源；POST /web-api/information-search/wechat-desktop-links接收绑定follow_id的后续批次。均检查当前用户、来源权限与全部文章biz；首批整批原子保存基线，即便之前存在WeRSS cursor也不把历史文发作新通知。新建桌面来源明确标记collector=desktop，不由WeRSS worker领取，也不被其他用户的同biz注册缓存误认为已注册上游。已有关注不自动改通道、不恢复暂停、不补授持续权限。
+
+助手脚本scripts/wechat_desktop_companion.py默认不触界面、不发送；实机驱动需显式选择scripts.wechat_desktop_companion:pywinauto_driver。Windows依赖以backend的desktop-companion extra固定pywinauto0.6.9。配置和登录文件放忽略的私有目录，配置字段为workbench_origin（仅loopback）、owner_id、login_file（owner_id/cookie）、profile_username、account_name、expected_biz、boundfollow_id；初次--register-source允许尚无boundfollow_id，成功后原子写回。用户已明确允许此助手在绑定公众号列表上进行实机取链和调试。
+
+运行示例：从仓库根目录设置PYTHONPATH为仓库绝对路径，再执行 `uv run --project backend --extra api --extra desktop-companion --frozen python scripts/wechat_desktop_companion.py --config <private-config.json> --ledger <private-ledger.json> --driver scripts.wechat_desktop_companion:pywinauto_driver --register-source --once --send`。先去掉--send试运行；--watch在北京时间12点后每天完成一轮，持久化日期、身份与去重账本。只对前台已绑定profile且用户空闲的窗口操作；日期分组只用于卡片识别，不推断发表时间。不可读文章tab选择状态时，需要本次明确核验文章tab并配置带时区article_tab_confirmed_at。
+
+限制：当前仅扫描可见卡片（visible_subset），没有滚动补全、自动切换多个公众号、后台隐藏读取或完备历史覆盖。首次未看到的旧文章以后出现，仍可能作为“新发现”进入收件箱，因此newness=unverified；不能声称严格只推新发表文章。自然新文、实际中午无人值守执行与端到端延迟仍待实机证据。用户正在使用键鼠或公众号页不在前台时助手顺延，不抢聊天输入。此边界尚不能当作工作台稳定自动推送的最终交付。
