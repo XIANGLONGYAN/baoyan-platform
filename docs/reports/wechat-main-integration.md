@@ -59,3 +59,12 @@
 - 11:10已加载dd代码，18SQLite/10私有文件备份var/message-digest-local/pre-daily-scan-20261202；本地登录204、关注200。来源安全配置实际GET确认max_page=0、gather.model=web、gather.content=False、gather.content_auto_check=False、server.enable_job=False；账号/微信授权/AKSK文件哈希不变，worker.lock由运行进程正常占用。加载收据var/message-digest-local/daily-scan-loaded.json。
 - 11:53 mode=ro复核：follow_evidence/personal_wechat_articles/wechat_inbox/wechat_delivery_cursors仍全0；最近自然检查10:38:01 WERSS_RATE_LIMITED。12点尚未到，没有今日批次，不为此次回报手动请求微信。11:44只读曾确认本地共享冷却计时结束，仅代表本地计时，不代表上游解除风控。
 - 已有PR路径：收件箱基础已在组合里验证，不能用它证明来源放行。新PR路径：本轮日扫/缓存/入口保护已本地实现仍待验收提交；真实文章获取、后续自然增量入箱、实测延迟、最新一页之外的高频来源补齐仍是未通过/未实现边界。所有既有PR合入也不能取代这些真实验收。
+
+
+### 2026-12-02 12点自然日扫真实执行与失败分类
+
+只读源SQLite确认今日批次complete=1，last_checked北京时间12:01:05、FOLLOW_TEMPORARILY_UNAVAILABLE，下次2026-12-03 12:00；证据/个人文章/inbox/cursor均0。日扫已执行，不能继续说尚未到12点或把10:38错误当最新轮记录。
+
+最新worker固定事件为refresh/TimeoutException，worker.log修改时间12:01:03.473607；源码refresh本机HTTP等待上限15秒。来源日志最新连续片段自12:00:48.734014起，3877行开始第一页，3885行更新失败出现新的200013/freq control；来源日志修改时间12:01:05.196647。只输出固定类别/时间/行号，不输出原始URL、Cookie或日志。判断：工作台直接看到等待超时，同轮来源片段随后仍有频控返回，超时可能先于上游错误返回而遮盖该分类；片段关联无统一request id，不能宣称严格请求级因果证实，也没有本轮DNS失败证据。私有最小收据var/message-digest-local/daily-scan-first-run.json。
+
+本轮没有手动微信请求、重试、重启、改配置或代码。后续按现有日扫规则次日自然执行；当前没有真实文章获取或自然入箱正例，功能PR仍等本人本地验收。已有PR收件箱基础与新日扫/来源待验收缺口分开汇报，全部现有PR合入不能据此称来源恢复。
