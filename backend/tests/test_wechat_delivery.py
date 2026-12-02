@@ -9,6 +9,13 @@ from baoyan.modules.message_sources.wechat_search import WeChatHit, WeChatResult
 from baoyan.modules.xiaohongshu.settings import Settings
 from test_web import HEADERS, web, signup
 
+NOON = 1796184000
+DAY = 86400
+
+def daily_follow(store, now):
+    batch = store.claim_daily_wechat(now=now)
+    return batch["follows"][0] if batch else None
+
 
 def test_general_account_article_title_lookup(web, monkeypatch):
     from baoyan.modules.information_search import follow_api
@@ -115,7 +122,7 @@ def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
     settings = Settings(data_dir=task_store.path.parent, api_key='x' * 32)
     store = Store(settings.data_dir/'information-follows.sqlite3')
     huey, _ = build_queue(settings)
-    task, = [t for t in huey.read_periodic(datetime(2026,11,22,10,7)) if t.name=='baoyan.information_search.follows']
+    task, = [t for t in huey.read_periodic(datetime(2026,11,22,12,0)) if t.name=='baoyan.information_search.follows']
     store_id = client.post(api+'/follows', headers=HEADERS,json={'platform':'wechat','account':'tju_yz'}).json()['id']
     assert client.patch(api+'/follows/'+store_id,headers=HEADERS,json={'enabled':True,'recurring':True}).status_code==204
     batch = []
@@ -130,11 +137,16 @@ def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
                          bucket='university',follow_account='tju_yz',evidence_url=UNIVERSITY_WECHAT_IDS['tju_yz'])
         item._article_key = ('sample',mid,'1')
         return item
+    scan_day = iter(range(30))
     def tick(items):
+        scan_now = NOON + next(scan_day)*DAY
         batch[:]=items
         with store.database() as db:
             db.execute('UPDATE follows SET due=0 WHERE id=? AND enabled=1',(store_id,))
-        task.execute()
+        from functools import partial
+        with monkeypatch.context() as tick_clock:
+            tick_clock.setattr(follow_runner, 'run_due', partial(follow_runner.run_due, clock=lambda:scan_now))
+            task.execute()
         return client.get(api+'/wechat-inbox', headers=HEADERS).json()
     old, news = article('old','01'), article('new','02')
     news.title = '2022 年已发布的历史招生简章'
@@ -190,7 +202,7 @@ def test_previous_verified_publisher_baseline_can_supply_delivery_cursor(tmp_pat
     assert store.claim(now=2**32) is None
     assert not store.toggle('bob',identifier,True,recurring=True)
     assert store.toggle(owner,identifier,True,recurring=True)
-    claim = store.claim(now=2**32)
+    claim = daily_follow(store, NOON)
     assert claim and claim['id'] == identifier
     store.finish(claim,[old,news],None,now=5)
     store.finish(claim,[old,news],None,now=6)
@@ -228,11 +240,13 @@ def test_saved_publisher_requires_original_identity_and_live_permission(tmp_path
         return url, 'text/html', html.encode()
     monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
     monkeypatch.setattr(wechat_search.wechat,'download',download)
+    scan_day = iter(range(30))
     def tick(*items):
+        scan_now = NOON + next(scan_day)*DAY
         slugs[:]=items
         with store.database() as db:
             db.execute('UPDATE follows SET due=0 WHERE id=? AND enabled=1',(identifier,))
-        follow_runner.run_due(store,task_store=None,xhs_enabled=False,owner_active=lambda _:True)
+        follow_runner.run_due(store,task_store=None,xhs_enabled=False,clock=lambda:scan_now,owner_active=lambda _:True)
     tick('wrong')
     with store.database() as db:
         assert not db.execute('SELECT 1 FROM wechat_delivery_cursors').fetchone()
@@ -265,7 +279,7 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
                     VALUES(?,?,?,?,?,?,?,?) RETURNING id""",(owner,key,'学校','通知',url,'招生',1,read)).fetchone()[0]
                 db.execute('INSERT INTO wechat_ratings VALUES(?,?,?)',(article,score,rev))
     store.toggle('alice',identifier,True,recurring=True)
-    batch=store.claim(now=2**32)
+    batch=daily_follow(store, NOON)
     with store.database() as db:
         db.execute('INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)',(identifier,old_key,'通知',url,'招生',1))
     hit=WeChatHit(title='通知',url=url,read_status='readable',bucket='university',follow_account='tju_yz')
@@ -399,14 +413,19 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
     settings = Settings(task_store.path.parent, 'x' * 32)
     store = Store(settings.data_dir/'information-follows.sqlite3')
     huey, _ = build_queue(settings)
-    task, = [item for item in huey.read_periodic(datetime(2026,12,1,10,7))
+    task, = [item for item in huey.read_periodic(datetime(2026,12,1,12,0))
              if item.name == 'baoyan.information_search.follows']
 
+    scan_day = iter(range(30))
     def tick(slugs):
+        scan_now = NOON + next(scan_day)*DAY
         search_results[:] = slugs
         with store.database() as db:
             db.execute('UPDATE follows SET due=0 WHERE id=?', (follow_id,))
-        task.execute()
+        from functools import partial
+        with monkeypatch.context() as tick_clock:
+            tick_clock.setattr(follow_runner, 'run_due', partial(follow_runner.run_due, clock=lambda:scan_now))
+            task.execute()
         return client.get(api + '/wechat-inbox', headers=HEADERS).json()
 
     assert not tick(['impostor'])

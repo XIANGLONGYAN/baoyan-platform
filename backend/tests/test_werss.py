@@ -12,6 +12,13 @@ from baoyan.web_sources import WebError
 
 BIZ = base64.b64encode(b'12345678').decode()
 MP = 'MP_WXS_12345678'
+# 2026-12-02 12:00 Asia/Shanghai; day-based fixtures match the product schedule.
+NOON = 1796184000
+DAY = 86400
+
+def daily_follow(store, now):
+    batch = store.claim_daily_wechat(now=now)
+    return batch['follows'][0] if batch else None
 URL = 'https://mp.weixin.qq.com/s/sample'
 
 @pytest.fixture
@@ -80,15 +87,15 @@ def test_worker_repeat_failure_recovery_and_lease_restart(tmp_path, upstream, mo
     store = Store(path)
     monkeypatch.setattr('baoyan.modules.information_search.follows.time.time', lambda: 100)
     identifier = store.add('a','wechat','werss:'+BIZ,'招生办',{'werss_biz':BIZ,'werss_id':MP},enabled=True)
-    stale = store.claim(now=100)
-    assert Store(path).claim(now=100+LEASE_SECONDS-1) is None
-    run_due(Store(path), task_store=None, xhs_enabled=False, clock=lambda: 100+LEASE_SECONDS, owner_active=lambda _: True)
+    stale = daily_follow(store,NOON)
+    assert Store(path).claim_daily_wechat(now=NOON+899) is None
+    run_due(Store(path), task_store=None, xhs_enabled=False, clock=lambda: NOON+900, owner_active=lambda _: True)
     assert len(Store(path).list('a')[0]['evidence']) == 1
     # Expired lease cannot overwrite latest completed result.
     store.finish(stale, [('bad','bad',URL,'bad')],None,now=999)
     assert len(store.list('a')[0]['evidence']) == 1
     upstream['fail'] = True
-    now = 100 + LEASE_SECONDS + INTERVAL_SECONDS
+    now = NOON + 900 + DAY
     run_due(Store(path),task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
     assert store.list('a')[0]['error'] == 'FOLLOW_TEMPORARILY_UNAVAILABLE'
     upstream['fail'] = False
@@ -167,31 +174,26 @@ def test_provider_rejects_explicit_conflicting_article_publisher(upstream):
     articles, error = WeRSS().collect({'werss_biz':BIZ,'werss_id':MP})
     assert error is None and len(articles) == 1 and articles[0][2] == URL
 
-def test_werss_poll_interval_and_old_daily_due_migration(tmp_path, upstream, monkeypatch):
+def test_werss_daily_policy_ignores_old_poll_config_and_due(tmp_path, upstream, monkeypatch):
     from baoyan.modules.information_search.follows import check_interval
     monkeypatch.setenv('BAOYAN_WERSS_POLL_SECONDS', '600')
-    assert check_interval({'werss_biz':BIZ}) == 600
-    assert check_interval({'account':'tju_yz'}) == INTERVAL_SECONDS
+    assert check_interval({'werss_biz': BIZ}) == DAY
     store = Store(tmp_path / 'poll.db')
-    identifier = store.add_provider('a',BIZ,'publisher',MP)
+    identifier = store.add_provider('a', BIZ, 'publisher', MP)
     with store.database() as db:
-        db.execute('UPDATE follows SET due=100 WHERE id=?',(identifier,))
-    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+        db.execute('UPDATE follows SET due=100 WHERE id=?', (identifier,))
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON-1,owner_active=lambda _:True)
+    assert store.list('a')[0]['last_checked'] is None
+    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:NOON,owner_active=lambda _:True)
     row, = store.list('a')
-    assert row['due'] == 700 and row['check_interval_seconds'] == 600
-    # Migrate already persisted daily due values without disabling the source.
-    with store.database() as db:
-        db.execute('UPDATE follows SET due=?,last_checked=100 WHERE id=?',(100+INTERVAL_SECONDS,identifier))
-    upstream['fail'] = True
-    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:700,owner_active=lambda _:True)
-    assert store.list('a')[0]['due'] == 1300
-    upstream['fail'] = False
-    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:1300,owner_active=lambda _:True)
-    assert store.list('a')[0]['error'] is None
-    monkeypatch.setenv('BAOYAN_WERSS_POLL_SECONDS', 'bad')
-    assert check_interval({'werss_biz':BIZ}) == 900
-    monkeypatch.setenv('BAOYAN_WERSS_POLL_SECONDS', '1')
-    assert check_interval({'werss_biz':BIZ}) == 300
+    assert row['due'] == NOON+DAY and row['check_interval_seconds'] == DAY
+    calls = len(upstream['calls'])
+    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:NOON+900,owner_active=lambda _:True)
+    assert len(upstream['calls']) == calls
+    for value in ('bad', '1'):
+        monkeypatch.setenv('BAOYAN_WERSS_POLL_SECONDS', value)
+        assert check_interval({'werss_biz':BIZ}) == DAY
+
 
 def test_rate_limit_is_explicit_and_persisted_content_still_available(upstream, monkeypatch):
     def handle(request):
@@ -202,20 +204,16 @@ def test_rate_limit_is_explicit_and_persisted_content_still_available(upstream, 
     articles, error = WeRSS().collect({'werss_biz':BIZ,'werss_id':MP})
     assert error == 'WERSS_RATE_LIMITED' and len(articles) == 1
 
-def test_rate_limit_waits_one_hour_without_poll_migration_shortening(tmp_path, upstream, monkeypatch):
-    from baoyan.modules.information_search.follows import WERSS_RATE_LIMIT_RETRY_SECONDS
+def test_rate_limit_cooldown_is_separate_from_next_daily_scan(tmp_path, upstream):
     store = Store(tmp_path / 'backoff.db')
-    identifier = store.add_provider('a',BIZ,'publisher',MP)
-    with store.database() as db:
-        db.execute('UPDATE follows SET due=100 WHERE id=?',(identifier,))
-    follow = store.claim(now=100)
-    store.finish(follow, [], 'WERSS_RATE_LIMITED',now=100)
-    assert store.list('a')[0]['due'] == 100 + WERSS_RATE_LIMIT_RETRY_SECONDS
-    assert Store(store.path).claim(now=100+900) is None
-    retry = Store(store.path).claim(now=100+WERSS_RATE_LIMIT_RETRY_SECONDS)
-    assert retry['id'] == identifier
-    store.finish(retry, [], None,now=100+WERSS_RATE_LIMIT_RETRY_SECONDS)
-    assert store.list('a')[0]['due'] == 100+WERSS_RATE_LIMIT_RETRY_SECONDS+900
+    store.add_provider('a', BIZ, 'publisher', MP)
+    batch = store.claim_daily_wechat(now=NOON)
+    store.finish_daily_wechat(batch, [(batch['follows'][0], [], 'WERSS_RATE_LIMITED', False)], now=NOON)
+    assert store.list('a')[0]['due'] == NOON+DAY
+    assert Store(store.path).werss_cooldown_until(NOON+3599) == NOON+3600
+    assert Store(store.path).werss_cooldown_until(NOON+3601) == 0
+    assert Store(store.path).claim_daily_wechat(now=NOON+3601) is None
+    assert Store(store.path).claim_daily_wechat(now=NOON+DAY)
 
 
 def test_shared_werss_cooldown_blocks_other_owners_and_publishers(tmp_path, upstream, monkeypatch):
@@ -236,10 +234,10 @@ def test_shared_werss_cooldown_blocks_other_owners_and_publishers(tmp_path, upst
             return httpx.Response(200,json={'code':50002,'message':'WeChat freq control ret=200013'})
         return httpx.Response(200,json={'code':0,'data':{'list':[]}})
     monkeypatch.setattr('baoyan.modules.message_sources.werss.httpx.Client', lambda **kw: httpx._client.Client(transport=httpx.MockTransport(handle), **kw))
-    for now in (100,101,1000):
+    for now in (NOON,NOON+1,NOON+900):
         run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
     assert len(refreshes) == 1
-    assert Store(store.path).claim(now=100+WERSS_RATE_LIMIT_RETRY_SECONDS-1) is None
+    assert Store(store.path).claim_daily_wechat(now=NOON+WERSS_RATE_LIMIT_RETRY_SECONDS-1) is None
     unrelated = store.add('alice','zhihu','topic','topic',{'query':'topic'},enabled=True)
     other = Store(store.path).claim(now=1000)
     assert other['id'] == unrelated
@@ -248,7 +246,7 @@ def test_shared_werss_cooldown_blocks_other_owners_and_publishers(tmp_path, upst
     public_claim = Store(store.path).claim(now=1000)
     assert public_claim['id'] == public
     store.finish(public_claim, [], None, now=1000)
-    assert Store(store.path).claim(now=100+WERSS_RATE_LIMIT_RETRY_SECONDS)['id'] in (first,second,third)
+    assert Store(store.path).claim_daily_wechat(now=NOON+WERSS_RATE_LIMIT_RETRY_SECONDS) is not None
 
 
 def test_local_refresh_gap_does_not_cool_shared_session(tmp_path, upstream, monkeypatch):
@@ -264,9 +262,9 @@ def test_local_refresh_gap_does_not_cool_shared_session(tmp_path, upstream, monk
             return httpx.Response(200,json={'code':40402,'message':'do not refresh this publisher yet'})
         return httpx.Response(200,json={'code':0,'data':{'list':[]}})
     monkeypatch.setattr('baoyan.modules.message_sources.werss.httpx.Client', lambda **kw: httpx._client.Client(transport=httpx.MockTransport(handle), **kw))
-    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
-    assert store.list('alice')[0]['error'] == 'FOLLOW_SOURCE_BUSY'
-    assert Store(store.path).claim(now=101)['id'] == second
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON,owner_active=lambda _:True)
+    assert store.werss_cooldown_until(NOON) == 0
+    assert Store(store.path).claim_daily_wechat(now=NOON+60) is not None
 
 
 def test_cooldown_failure_preserves_articles_reads_and_recovery_dedup(tmp_path, upstream, monkeypatch):
@@ -284,23 +282,23 @@ def test_cooldown_failure_preserves_articles_reads_and_recovery_dedup(tmp_path, 
         return httpx.Response(200,json={'code':0,'data':{'list':upstream['articles']}})
     monkeypatch.setattr('baoyan.modules.message_sources.werss.httpx.Client',lambda **kw:httpx._client.Client(transport=httpx.MockTransport(handle),**kw))
     with TestClient(app) as client:
-        run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+        run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON,owner_active=lambda _:True)
         article,=client.get('/wechat-articles',headers={'user':'alice'}).json()
         assert client.post('/wechat-articles/'+str(article['id'])+'/read',headers={'user':'alice'}).status_code==204
         phase['limited']=True
-        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:1000,owner_active=lambda _:True)
+        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:NOON+DAY,owner_active=lambda _:True)
         assert store.list('alice')[0]['error']=='WERSS_RATE_LIMITED'
         old,=client.get('/wechat-articles',headers={'user':'alice'}).json()
         assert old['id']==article['id'] and old['is_read']==1
         assert Store(store.path).claim(now=1000+900) is None
         phase['limited']=False
         upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
-        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:1000+WERSS_RATE_LIMIT_RETRY_SECONDS,owner_active=lambda _:True)
+        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:NOON+2*DAY,owner_active=lambda _:True)
         rows=client.get('/wechat-articles',headers={'user':'alice'}).json()
         assert len(rows)==2
         assert next(r for r in rows if r['id']==article['id'])['is_read']==1
         assert client.get('/wechat-articles',headers={'user':'bob'}).json()==[]
-        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:1000+WERSS_RATE_LIMIT_RETRY_SECONDS+900,owner_active=lambda _:True)
+        run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:NOON+3*DAY,owner_active=lambda _:True)
         assert len(client.get('/wechat-articles',headers={'user':'alice'}).json())==2
         with store.database() as db:
             assert db.execute('SELECT COUNT(*) FROM follow_evidence WHERE follow_id=?',(identifier,)).fetchone()[0]==2
@@ -318,7 +316,8 @@ def test_upgrade_seeds_shared_cooldown_from_existing_limited_follow(tmp_path, up
     assert Store(store.path).claim(now=200) is None
     with store.database() as db:
         assert db.execute("SELECT until_time FROM follow_source_cooldowns WHERE source='werss'").fetchone()[0] == 3700
-    assert Store(store.path).claim(now=3700) is not None
+    assert Store(store.path).werss_cooldown_until(3700) == 0
+    assert Store(store.path).claim_daily_wechat(now=NOON) is not None
 
 
 @pytest.mark.parametrize('failure_phase', ['refresh','refresh_timeout','article_list'])
@@ -360,16 +359,16 @@ def test_provider_combines_explicit_permission_baseline_dedup_and_revocation(tmp
     first=store.add_provider('alice',BIZ,'publisher',MP)
     assert store.add_provider('alice',BIZ,'publisher',MP)==first
     assert store.list('alice')[0]['recurring_enabled']
-    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON,owner_active=lambda _:True)
     with store.database() as db:
         assert db.execute('SELECT COUNT(*) FROM wechat_delivery_cursors').fetchone()[0]==1
         assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==0
     upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
-    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:1000,owner_active=lambda _:True)
-    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:1900,owner_active=lambda _:True)
-    stale=store.claim(now=2800)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON+DAY,owner_active=lambda _:True)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON+2*DAY,owner_active=lambda _:True)
+    stale=daily_follow(store,NOON+3*DAY)
     assert stale and store.toggle('alice',first,False)
-    store.finish(stale,[('late','late','https://mp.weixin.qq.com/s/late','late')],None,now=2801)
+    store.finish(stale,[('late','late','https://mp.weixin.qq.com/s/late','late')],None,now=NOON+3*DAY+1)
     reopened=Store(store.path)
     with reopened.database() as db:
         assert not db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE follow_id=?',(first,)).fetchone()
@@ -408,16 +407,16 @@ def test_main_one_check_upgrade_then_explicit_recurring_keeps_due(tmp_path,upstr
     assert store.add_provider('alice',BIZ,'provider',MP)==identifier
     assert not store.list('alice')[0]['recurring_enabled']
     assert store.toggle('alice',identifier,True,recurring=True)
-    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+    run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:NOON,owner_active=lambda _:True)
     row=store.list('alice')[0]
-    assert row['recurring_enabled'] and row['due']==1000 and not row['baseline_only']
+    assert row['recurring_enabled'] and row['due']==NOON+DAY and not row['baseline_only']
     with store.database() as db:
         assert db.execute('SELECT COUNT(*) FROM wechat_delivery_cursors').fetchone()[0]==1
         assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==0
     upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
-    for now in (1000,1900):
+    for now in (NOON+DAY,NOON+2*DAY):
         run_due(Store(store.path),task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
-    assert store.list('alice')[0]['due']==2800
+    assert store.list('alice')[0]['due']==NOON+3*DAY
     with store.database() as db:
         assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==1
 
@@ -433,16 +432,16 @@ def test_completed_main_baseline_upgrade_does_not_notify_same_short_link(tmp_pat
     assert store.add_provider('alice',BIZ,'provider',MP)==identifier
     assert not store.list('alice')[0]['recurring_enabled']
     store.toggle('alice',identifier,True,recurring=True)
-    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:100,owner_active=lambda _:True)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:NOON,owner_active=lambda _:True)
     with store.database() as db:
         assert db.execute('SELECT COUNT(*) FROM wechat_inbox').fetchone()[0]==0
         assert [r[0] for r in db.execute('SELECT source_key FROM follow_evidence')]==[oldkey]
     upstream['articles'].append({'mp_id':MP,'title':'new','url':'https://mp.weixin.qq.com/s/new','description':'new'})
-    for now in (1000,1900):
+    for now in (NOON+DAY,NOON+2*DAY):
         run_due(store,task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
     with store.database() as db:
         assert [r[0] for r in db.execute('SELECT url FROM wechat_inbox')]==['https://mp.weixin.qq.com/s/new']
-    assert store.list('alice')[0]['due']==2800
+    assert store.list('alice')[0]['due']==NOON+3*DAY
 
 
 def test_provider_short_key_does_not_guess_between_conflicting_verified_tuples(tmp_path):
@@ -507,7 +506,7 @@ def test_provider_tuple_upgrade_reconciles_personal_and_inbox_keys(tmp_path,monk
         iid=db.execute('''INSERT INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
             VALUES(?,?,?,?,?,?,?) RETURNING id''',('alice',old,'publisher','old',URL,'',100)).fetchone()[0]
         db.execute('INSERT INTO personal_wechat_ratings VALUES(?,?,?)',(pid,'more',7))
-    follow=store.claim(now=100)
+    follow=daily_follow(store,NOON)
     updated_url=URL+'?__biz='+BIZ+'&mid=123&idx=1' if explicit_url_identity else URL
     store.finish(follow,[(canonical,'old',updated_url,'')],None,now=101)
     with Store(store.path).database() as db:
