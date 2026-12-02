@@ -9,8 +9,9 @@ import pwd
 import shutil
 import sqlite3
 import subprocess
+import zipfile
 
-EXPECTED='3be403ee91fe891336948bb544a41dd6b393b079d8f3f33aabc367491b592c39'
+EXPECTED='9819a558d23ef6f57f64bf2964bd3686e04f15bb77e4fa1028d89dc5f4f2f581'
 COMMIT='3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9'
 CURRENT=Path('/srv/yanluai/current')
 INCOMING=Path('/srv/yanluai/incoming')
@@ -33,6 +34,21 @@ def require_artifact(binary,receipt,manifest):
     if (manifest['assets']['linux-amd64']['sha256']!=EXPECTED or digest(binary)!=EXPECTED
         or data.get('binary_sha256')!=EXPECTED or data.get('upstream_commit')!=COMMIT
         or data.get('platform')!='linux-amd64'):raise ValueError('Reviewed artifact identity mismatch')
+
+
+def unpack_artifact(archive_path, destination):
+    """Validate the selected repository artifact against the reviewed constants."""
+    with zipfile.ZipFile(archive_path) as archive:
+        names=archive.namelist()
+        if len(names)!=2 or set(names)!={'xiaohongshu-mcp-linux-amd64','receipt.json'}:
+            raise ValueError('Unexpected collector artifact members')
+        binary=archive.read('xiaohongshu-mcp-linux-amd64')
+        receipt=json.loads(archive.read('receipt.json'))
+    if (hashlib.sha256(binary).hexdigest()!=EXPECTED or receipt.get('binary_sha256')!=EXPECTED
+        or receipt.get('upstream_commit')!=COMMIT or receipt.get('platform')!='linux-amd64'):
+        raise ValueError('Reviewed artifact identity mismatch')
+    (destination/'collector-qr174').write_bytes(binary)
+    (destination/'collector-qr174-receipt.json').write_text(json.dumps(receipt))
 
 
 def main():
