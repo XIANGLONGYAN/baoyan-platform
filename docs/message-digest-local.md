@@ -189,3 +189,18 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 18项pilot SQLite一致备份后，仅重新加载18441隔离网页，未改原18180/18081/worker或微信会话。23:32实际页面200，OpenAPI school为必填、department可省略且default为空字符串；真实TJU文章网页1280/375仍通过。运行源码e640（后续文档提交不改变源码），入口http://localhost:18441/research/messages?digest=messages，收据var/wechat-desktop-pilot/school-only-loaded.json、school-only-backup.json和final-school-source-*日志。没有进行微信桌面操作。
 
 四类待办：管理员本轮无；功能PR继续等本人本地验收后新提，未合main/未部署生产；本人协助本轮不新增，仅继续等本人明确交机才恢复微信实机；后续仍需稳定公众号真实供给、自然入箱/日扫/延迟及桌面窗口生命周期和完整覆盖验证。本次单校/可选学院缺口已解决，不再列待裁决；公开备用入口及全通道发表时间策略仍沿既有专项交接。
+
+
+## 2026-12-03 真实单篇取链与隔离入库验收（2026-12-03T01:11:07.795463+08:00）
+
+本轮已通过read_thread核实本人在总控聊天明确“现在开始可以操作微信了”及今晚允许使用computer use，root为唯一桌面操作者。源码固定594dbdc937112b2b067889f80eb439e628da036c，无源码修改。仅进入公众号页面，恢复已绑定的天津大学研究生招生profile与文章tab；不处理私人聊天，不点击微信内关注或发送消息。
+
+北京时间00:15:29–00:15:32，现有pywinauto助手实机自动打开第一张卡片、取得标题和四字段规范原文链接、关闭自己新增的文章tab并返回原profile。restored=true，操作前后tab runtime集合完全一致，DPI awareness=2。只保存标题及公开biz/mid/idx/sn，没有保存正文或会话参数。此前new_tab_unknown未在本次单卡重现，不能据此断言其旧根因已查明。证据var/wechat-desktop-pilot/one-card-live-receipt.json及one-card-live-metadata.json。
+
+随后将该次实际捕获的metadata登记到专用隔离试验账号（不是本人正式账号）：首次evidence_added=1、baseline_established=true、inbox_added=0；重复登记相同follow ID且evidence/inbox均0新增。API私人文章匹配1份；对该专用账号实际登录网页的1280/375分组、标题、规范href、无正文及刷新后只有一份均通过。证据single-card-api-acceptance.json、single-card-browser-acceptance.json和single-card-browser-*截图。该篇此前已观察到，不是新发表样本；可以称“单篇真实自动取链并登记个人文章通过”，不能称“自然新文入消息箱通过”。
+
+时间头检查与有限批次尚未完成：第一篇published_at缺失；后续时间头探针在设置焦点/移动鼠标阶段报RuntimeError，堆栈落pywinauto/mouse.py:62，该分支为No active desktop。只读检查当前InputDesktop实际为Screen-saver（最终00:59复核仍如此）；这不等于已经证明Windows锁定，但活动输入桌面不可用。没有尝试解锁、退出安全桌面、更改系统安全/屏保设置或绕过限制。停止全部微信输入，最终没有one-card/header/companion进程或常驻watch。原18180/18081/worker没有重启，也没有手工刷新WeRSS受限接口。
+
+额外诊断证据desktop-interaction-state.json、publication-header-live.json。独立Agent只读四份非敏感收据核实单卡/还原/metadata/基线与去重结论，未读取凭据或数据库；其指出Screen-saver需单独诊断收据，现已补齐。原始地址、Cookie和登录文件仍只在忽略目录，本轮不提交真实采集数据。
+
+四类待办：管理员本轮无新增Issue；功能PR仍按本人本地验收后再提，本轮仅保存实机验收记录；本人协助无需此时催办，后续恢复可交互桌面并交机后才能继续；继续验证先查一篇的publish_time实际可用格式，再做连续两篇小批次及去重，最后以真正基线之后的新文章和自然日扫核验消息箱新增/不重推及延迟。单卡成功不解决桌面依赖、完整多号覆盖或服务端无人值守，全部现有PR合入也不能替代这些实机缺口。
