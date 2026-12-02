@@ -186,7 +186,7 @@ class TabLifecycle(unittest.TestCase):
         driver=Lifecycle()
         pinned=Node('Group',children=[Node('Text','置顶旧文')])
         ordinary=Node('Group',children=[Node('Text','普通文'),Node('Text','阅读 100 赞 3')])
-        doc=Node('Document',children=[Node('Group',aid='app',children=[Node('Text','置顶'),pinned,Node('Text','星期六'),ordinary])])
+        doc=Node('Document',children=[Node('Group',children=[Node('Group',aid='app',children=[Node('Text','置顶'),pinned,Node('Text','星期六'),ordinary])])])
         driver.document=doc
         cards=driver.cards(10)
         self.assertEqual([card.title for card in cards],['普通文'])

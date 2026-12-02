@@ -177,7 +177,7 @@ class PywinautoDriver:
         return Profile('WeChatAppEx.exe', 'RootWebArea', 'Document', value, doc.element_info.name)
     def cards(self, limit=10):
         if self.document is None: raise Deferred('profile_missing')
-        apps = uia_controls(self.document, 'children', control_type='Group', auto_id='app')
+        apps = uia_controls(self.document, 'descendants', control_type='Group', auto_id='app')
         if len(apps) != 1: raise Deferred('card_container_unknown')
         result = []; ordinary = False; self.card_controls = {}
         for child in apps[0].children():
