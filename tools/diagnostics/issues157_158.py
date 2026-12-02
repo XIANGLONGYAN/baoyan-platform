@@ -160,11 +160,32 @@ def office():
     shutil.rmtree(base)
 
 
+
+def probe_qr():
+    # No production account is involved. The service has explicit cleanup for
+    # this reserved deployment-only owner when the short lease closes.
+    user=pwd.getpwnam('yanluai')
+    os.environ['XHS_SESSION_SOCKET']='/run/yanluai-xhs-sessions/service.sock'
+    os.initgroups(user.pw_name,user.pw_gid);os.setgid(user.pw_gid);os.setuid(user.pw_uid)
+    import asyncio,time
+    from baoyan.modules.xiaohongshu.sessions import session_request
+    async def probe():
+        started=time.monotonic()
+        try:
+            async with session_request('deployment-health-check','qr') as value:
+                emit(synthetic_owner=True,qr_available=bool(value.get('image')),qr_payload_exported=False,
+                     elapsed_ms=int((time.monotonic()-started)*1000))
+        except Exception as error:
+            emit(synthetic_owner=True,qr_available=False,qr_payload_exported=False,
+                 error_type=type(error).__name__,elapsed_ms=int((time.monotonic()-started)*1000))
+    asyncio.run(probe())
+
+
 def main():
     if os.geteuid()!=0:raise RuntimeError('Operator required')
-    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=['inspect','restart-xhs','install-zhihu','office'])
+    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=['inspect','restart-xhs','install-zhihu','office','probe-qr'])
     operation=parser.parse_args().operation
-    {'inspect':inspect,'restart-xhs':restart_xhs,'install-zhihu':install_zhihu,'office':office}[operation]()
+    {'inspect':inspect,'restart-xhs':restart_xhs,'install-zhihu':install_zhihu,'office':office,'probe-qr':probe_qr}[operation]()
 
 
 if __name__=='__main__':main()
