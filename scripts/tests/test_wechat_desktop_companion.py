@@ -175,6 +175,16 @@ class Lifecycle(c.PywinautoDriver):
     def descendants(self,**filters):return self.tree().descendants(**filters)
 
 class TabLifecycle(unittest.TestCase):
+    def test_weekday_boundary_skips_pinned_and_uses_visible_subset(self):
+        driver=Lifecycle()
+        pinned=Node('Group',children=[Node('Text','置顶旧文')])
+        ordinary=Node('Group',children=[Node('Text','普通文'),Node('Text','阅读 100 赞 3')])
+        doc=Node('Document',children=[Node('Group',aid='app',children=[Node('Text','置顶'),pinned,Node('Text','星期六'),ordinary])])
+        driver.document=doc
+        cards=driver.cards(10)
+        self.assertEqual([card.title for card in cards],['普通文'])
+        # No publication timestamp is synthesized from the weekday label.
+        self.assertFalse(hasattr(cards[0],'published_at'))
     def test_runtime_owned_tab_only(self):
         driver=Lifecycle(); article=driver.open_article(c.Card('1','同题'))
         self.assertEqual(article.title,'同题');self.assertNotEqual(article.token,'')
