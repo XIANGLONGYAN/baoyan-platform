@@ -11,23 +11,32 @@ REPLACEMENT = '''func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (st
 }
 '''
 
+CHECK_REPLACEMENT = '''func (a *LoginAction) CheckLoginStatus(ctx context.Context) (bool, error) {
+	return a.checkRegionalLoginStatus(ctx, "https://www.xiaohongshu.com/explore", "https://www.xiaohongshu.com/ai_chat", "rednote.com")
+}
+
+'''
+
+
+def patched_login(source):
+    start = source.index(b'func (a *LoginAction) FetchQrcodeImage(')
+    end = source.index(b'func (a *LoginAction) WaitForLogin(', start)
+    result = source[:start] + REPLACEMENT.encode() + source[end:]
+    start = result.index(b'func (a *LoginAction) CheckLoginStatus(')
+    end = result.index(b'// CurrentUser ', start)
+    return result[:start] + CHECK_REPLACEMENT.encode() + result[end:]
+
+
 def apply(root: Path):
     login = root / 'xiaohongshu/login.go'
     original = login.read_bytes()
     overlay = Path(__file__).with_name('xhs-patches')
-    start = original.index(b'func (a *LoginAction) FetchQrcodeImage(')
-    end = original.index(b'func (a *LoginAction) WaitForLogin(', start)
-    target = original[:start] + REPLACEMENT.encode() + original[end:]
-    if hashlib.sha256(original).hexdigest() != LOGIN_SHA256:
-        # Idempotence requires the complete expected original and overlay, not a marker.
-        upstream = overlay / 'login-original.go.txt'
-        source = upstream.read_bytes()
-        s = source.index(b'func (a *LoginAction) FetchQrcodeImage(')
-        e = source.index(b'func (a *LoginAction) WaitForLogin(', s)
-        expected = source[:s] + REPLACEMENT.encode() + source[e:]
-        if original != expected:
-            raise ValueError('Unsupported upstream login source')
-        target = expected
+    source = (overlay / 'login-original.go.txt').read_bytes()
+    if hashlib.sha256(source).hexdigest() != LOGIN_SHA256:
+        raise ValueError('Upstream snapshot checksum mismatch')
+    target = patched_login(source)
+    if original != source and original != target:
+        raise ValueError('Unsupported upstream login source')
     for name in ('qr_navigation.go', 'qr_navigation_test.go'):
         dest = root / 'xiaohongshu' / name
         expected = (overlay / name).read_bytes()
