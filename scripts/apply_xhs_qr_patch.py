@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Apply the QR navigation overlay to the exact pinned upstream source."""
+import hashlib
+from pathlib import Path
+import argparse
+
+COMMIT = '3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9'
+LOGIN_SHA256 = 'fef57955185e9770e75a0a84bc8cab0064e56122c05d8881b342f74b49800bd8'
+REPLACEMENT = '''func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (string, bool, error) {
+	return a.fetchRegionalQrcode(ctx, "https://www.xiaohongshu.com/explore", "https://www.xiaohongshu.com/ai_chat", "rednote.com")
+}
+'''
+
+def apply(root: Path):
+    login = root / 'xiaohongshu/login.go'
+    original = login.read_bytes()
+    overlay = Path(__file__).with_name('xhs-patches')
+    start = original.index(b'func (a *LoginAction) FetchQrcodeImage(')
+    end = original.index(b'func (a *LoginAction) WaitForLogin(', start)
+    target = original[:start] + REPLACEMENT.encode() + original[end:]
+    if hashlib.sha256(original).hexdigest() != LOGIN_SHA256:
+        # Idempotence requires the complete expected original and overlay, not a marker.
+        upstream = overlay / 'login-original.go.txt'
+        source = upstream.read_bytes()
+        s = source.index(b'func (a *LoginAction) FetchQrcodeImage(')
+        e = source.index(b'func (a *LoginAction) WaitForLogin(', s)
+        expected = source[:s] + REPLACEMENT.encode() + source[e:]
+        if original != expected:
+            raise ValueError('Unsupported upstream login source')
+        target = expected
+    for name in ('qr_navigation.go', 'qr_navigation_test.go'):
+        dest = root / 'xiaohongshu' / name
+        expected = (overlay / name).read_bytes()
+        if dest.exists() and dest.read_bytes() != expected:
+            raise ValueError('Existing QR overlay differs')
+    integration = root / 'login_qrcode_integration_test.go'
+    raw = integration.read_bytes()
+    changed = raw.replace(b'TestLoginQrcodeClosesBrowserOnNavigationPanic', b'TestLoginQrcodeClosesBrowserOnNavigationError').replace(
+        b'require.Panics(t, func() { NewXiaohongshuService().GetLoginQrcode(ctx) })',
+        b'_, navigationErr := NewXiaohongshuService().GetLoginQrcode(ctx)\n\trequire.Error(t, navigationErr)')
+    if hashlib.sha256(raw).hexdigest() != '0e9f1fed84d79e6553f7b33570f0a7ab5990132bdd77742cb2346fd74d28caed':
+        source = (overlay / 'integration-original.go.txt').read_bytes()
+        expected = source.replace(b'TestLoginQrcodeClosesBrowserOnNavigationPanic', b'TestLoginQrcodeClosesBrowserOnNavigationError').replace(
+            b'require.Panics(t, func() { NewXiaohongshuService().GetLoginQrcode(ctx) })',
+            b'_, navigationErr := NewXiaohongshuService().GetLoginQrcode(ctx)\n\trequire.Error(t, navigationErr)')
+        if raw != expected:
+            raise ValueError('Unsupported upstream integration test')
+    integration.write_bytes(changed)
+    login.write_bytes(target)
+    for name in ('qr_navigation.go', 'qr_navigation_test.go'):
+        (root / 'xiaohongshu' / name).write_bytes((overlay / name).read_bytes())
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    apply(parser.parse_args().source)

@@ -68,7 +68,9 @@ ACCOUNT_MAIL_BACKEND=local
 
 已按用户确认将协作与发布入口统一为main。功能PR只做后端、前端和打包检查；main检查通过后，将同一份构建包交给独立发布job，经阿里云OIDC短期凭证和Workbench上传切换，再核对公开HTTPS revision。发布凭证不交给PR检查job，其他分支不发布。可手工重新发布main。10月29日旧内测流程首次成功约102秒，新main流程的实际验收见[项目状态](project-state.md)；配置详见[GitHub说明](../.github/README.md)。
 
-发布先备份数据，保留近3个代码版本及回退版本；新版本本机健康检查失败时切回原代码，不覆盖数据库。发布会重启网页与worker，运行中的调研可能中断；没有零停机保证。schema变更须另设计迁移，不能把代码回退当作数据回滚。
+发布先备份数据，保留近3个代码版本及回退版本；新版本本机健康检查失败时切回原代码，不覆盖数据库。
+
+每次发布最先清理 `/srv/yanluai/incoming` 里的旧上传包（保留本次和最近 3 次的安装包与部署脚本，其他文件不动）并执行 `apt-get clean`，然后检查普通账号可用的磁盘空间，不足 1.5GB 时停止发布。ext4 为 root 预留约 5%，磁盘将满时 root 仍能安装，服务账号却已无法写入，所以按普通账号可用空间判断。接着检查无界面 LibreOffice（`libreoffice-writer-nogui`、`libreoffice-impress-nogui`）、`fonts-noto-cjk` 和 `fontconfig`，缺了才用 apt 安装，供材料模板把填好的 Word/PPT 转成 PDF 和预览图。这一步失败时不解包新版本、不改线上。新版本切换前，以 yanluai 用户实际转换一份中文 Word 和一份中文 PPT，并从 PDF 读回中文，失败则不切换。LibreOffice 不作为常驻服务，由应用每次转换时单独启动。2026-12-01 起改变 r2 申请表「不装 LibreOffice」的决定；申请表仍按原格式输出。发布会重启网页与worker，运行中的调研可能中断；没有零停机保证。schema变更须另设计迁移，不能把代码回退当作数据回滚。
 
 ### 学校与学院官网浏览器验收
 

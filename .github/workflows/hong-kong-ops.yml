@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [verify-pr174-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
 
 permissions:
   contents: read
@@ -21,9 +21,9 @@ jobs:
   inspect:
     if: github.repository == 'XIANGLONGYAN/baoyan-platform' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     concurrency:
-      group: ${{ inputs.operation == 'activate-mentor-v8' && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
+      group: ${{ (inputs.operation == 'verify-pr174-live' || inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
       cancel-in-progress: false
     permissions:
       contents: read
@@ -131,6 +131,72 @@ jobs:
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_runtime.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_runtime.py
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_runtime.py /srv/yanluai/incoming/xhs_runtime.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_runtime.py'
+      - name: Inspect fresh anonymous public XHS page selectors as the service user
+        if: inputs.operation == 'diagnose-xhs-page'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_page.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_page.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_page.py /srv/yanluai/incoming/xhs_page.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_page.py'
+      - name: Run scoped issue157 and issue158 operator support
+        if: contains(fromJSON('["inspect-157-158","restart-xhs-diagnostics","install-existing-zhihu","diagnose-office","probe-xhs-qr","probe-xhs-qr-extended"]'), inputs.operation)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+          OPS_OPERATION: ${{ inputs.operation }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/issues157_158.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/issues157_158.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/issues157_158.py /srv/yanluai/incoming/issues157_158.py -i "$YANLUAI_INSTANCE_ID" --force
+          case "$OPS_OPERATION" in
+            inspect-157-158) action=inspect;;
+            restart-xhs-diagnostics) action=restart-xhs;;
+            install-existing-zhihu) action=install-zhihu;;
+            diagnose-office) action=office;;
+            probe-xhs-qr) action=probe-qr;;
+            probe-xhs-qr-extended) action=probe-qr-extended;;
+            *) exit 1;;
+          esac
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 240 -c "cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/issues157_158.py $action"
+      - name: Install exact reviewed collector artifact for PR174
+        if: inputs.operation == 'install-reviewed-qr174'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api repos/XIANGLONGYAN/baoyan-platform/actions/artifacts/15569919229/zip > /mnt/yanluai-ops/collector174.zip
+          python - <<'PYCODE'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          root=Path('/mnt/yanluai-ops')
+          with zipfile.ZipFile(root/'collector174.zip') as archive:
+              assert set(archive.namelist())=={'xiaohongshu-mcp-linux-amd64','receipt.json'}
+              binary=archive.read('xiaohongshu-mcp-linux-amd64')
+              receipt=json.loads(archive.read('receipt.json'))
+          expected='3be403ee91fe891336948bb544a41dd6b393b079d8f3f33aabc367491b592c39'
+          assert hashlib.sha256(binary).hexdigest()==expected==receipt['binary_sha256']
+          (root/'collector-qr174').write_bytes(binary)
+          (root/'collector-qr174-receipt.json').write_text(json.dumps(receipt))
+          PYCODE
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/install_qr_collector.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/install_qr_collector.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/collector-qr174 /srv/yanluai/incoming/collector-qr174 -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/collector-qr174-receipt.json /srv/yanluai/incoming/collector-qr174-receipt.json -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/install_qr_collector.py /srv/yanluai/incoming/install_qr_collector.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/install_qr_collector.py'
+      - name: Verify the exact published PR174 release after a model smoke failure
+        if: inputs.operation == 'verify-pr174-live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/pr174_live_checks.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/pr174_live_checks.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/pr174_live_checks.py /srv/yanluai/incoming/pr174_live_checks.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/pr174_live_checks.py'
       - name: Read service status and startup errors
         if: inputs.operation == 'diagnostics' || inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |

@@ -130,12 +130,16 @@ jobs:
           name: message-digest-${{ github.sha }}
           path: var/message-digest-proof
           if-no-files-found: error
+      - name: Verify personal login timeouts, offline recovery and account boundaries
+        run: backend/.venv/bin/python frontend/tests/xhs_personal_login_browser.py
       - name: Preserve platform connection screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: platform-connections-${{ github.sha }}
-          path: var/platform-connections
+          path: |
+            var/platform-connections
+            var/xhs-personal-login
           if-no-files-found: error
       - name: Verify source invitation consent and destinations in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/source_invitation_browser.py
@@ -327,7 +331,7 @@ jobs:
     needs: verify
     if: github.repository == 'XIANGLONGYAN/baoyan-platform' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -375,6 +379,13 @@ jobs:
           target.write_text(json.dumps({'current': 'ci', 'profiles': {'ci': profile}}))
           target.chmod(0o600)
           PY
+      - name: Free server disk space before uploading
+        # The upload itself needs ~150 MB. Old uploads and never-activated releases are re-creatable;
+        # data, backups and the active release are not touched.
+        run: |
+          test -n "$YANLUAI_INSTANCE_ID"
+          cleanup='df -h /; du -xsh /srv/yanluai/incoming /srv/yanluai/releases /srv/yanluai/tools /srv/yanluai/python /var/backups/yanluai /var/lib/yanluai /var/log /var/cache 2>/dev/null; find /srv/yanluai/incoming -maxdepth 1 -type f -regextype posix-extended -regex ".*/(yanluai-[0-9a-f]{40}[.]tar[.]gz|deploy-[0-9a-f]{40}[.]py)" -print -delete; current=$(readlink -f /srv/yanluai/current); for d in /srv/yanluai/releases/*; do if [ -d "$d" ] && [ ! -L "$d" ] && [ -n "$current" ] && [ "$d" != "$current" ] && [ "$d" -nt "$current" ]; then echo "remove never-activated $d"; rm -rf -- "${d:?}"; fi; done; apt-get clean; journalctl --vacuum-size=200M >/dev/null 2>&1; df -h /'
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c "$cleanup"
       - name: Upload and activate release
         env:
           YANLUAI_DEEPSEEK_API_KEY: ${{ secrets.YANLUAI_DEEPSEEK_API_KEY }}
@@ -398,7 +409,7 @@ jobs:
             workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py configure-profile-ai --file /etc/yanluai/profile-input/${GITHUB_SHA}.json"
             rm "$RUNNER_TEMP/profile-ai.json"
           fi
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py install --archive /srv/yanluai/incoming/yanluai-${GITHUB_SHA}.tar.gz --revision ${GITHUB_SHA}"
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 1500 -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py install --archive /srv/yanluai/incoming/yanluai-${GITHUB_SHA}.tar.gz --revision ${GITHUB_SHA}"
       - name: Verify public release
         run: |
           curl --fail --silent --show-error --retry 6 --retry-delay 3 https://yanluai.cn/health -o "$RUNNER_TEMP/yanluai-health.json"

@@ -53,7 +53,7 @@ def checksum(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def install() -> None:
+def install(artifact: Path | None = None) -> None:
     manifest, asset, binary = config()
     binary.parent.mkdir(parents=True, exist_ok=True)
     if binary.is_file() and checksum(binary) == asset["sha256"]:
@@ -63,7 +63,12 @@ def install() -> None:
     os.close(fd)
     temp = Path(temporary)
     try:
-        subprocess.run(["curl", "--fail", "--location", "--show-error", "--silent",
+        if artifact is not None:
+            temp.write_bytes(artifact.read_bytes())
+        elif "url" not in asset:
+            raise RuntimeError("请从本PR的Collector artifact下载构建产物，并使用install --binary指定；不会回退旧版。")
+        else:
+            subprocess.run(["curl", "--fail", "--location", "--show-error", "--silent",
                         "--max-time", "180", "--output", str(temp), asset["url"]], check=True)
         if checksum(temp) != asset["sha256"]:
             raise RuntimeError("上游二进制校验失败，未安装。")
@@ -152,12 +157,13 @@ def stop() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["install", "start", "stop", "status"])
+    parser.add_argument("--binary", type=Path, help="Reviewed collector CI artifact, verified against upstream.json")
     args = parser.parse_args()
     try:
         STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
         STATE.chmod(0o700)
         if args.command == "install":
-            install()
+            install(args.binary)
         elif args.command == "start":
             start()
         elif args.command == "stop":

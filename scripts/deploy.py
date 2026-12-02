@@ -431,7 +431,7 @@ with sync_playwright() as p:
     print(json.dumps({'official_browser': 'ready'}))
 
 
-def prepare_xhs():
+def prepare_xhs(artifact=None):
     """Install the pinned private connector without enabling public collection."""
     root_only()
     current = ROOT / 'current'
@@ -459,7 +459,7 @@ def prepare_xhs():
     install_env = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
                    'XHS_RUNTIME_DIR': str(state)}
     run(['runuser', '-u', 'yanluai', '--', interpreter,
-         current / 'scripts/xhs_service.py', 'install'], env=install_env)
+         current / 'scripts/xhs_service.py', 'install', *(['--binary', str(artifact.resolve())] if artifact else [])], env=install_env)
     unit = Path(__file__).parent / 'systemd/yanluai-xhs-mcp.service'
     target = Path('/etc/systemd/system') / unit.name
     shutil.copy2(unit, target)
@@ -574,6 +574,148 @@ def prepare_codex():
                       'login': 'not_checked', 'public_model_configuration_changed': False}))
 
 
+# Headless LibreOffice turns filled Word/PPT templates into PDF and preview images. The -nogui
+# packages leave out the desktop UI; fonts-noto-cjk gives it Chinese glyphs and fontconfig indexes them. No office process
+# runs as a service: the application starts one per conversion.
+OFFICE_PACKAGES = ('libreoffice-writer-nogui', 'libreoffice-impress-nogui', 'fonts-noto-cjk', 'fontconfig')
+OFFICE_SMOKE = r'''
+import json, subprocess, sys, tempfile
+from pathlib import Path
+from docx import Document
+from pptx import Presentation
+import pypdfium2
+
+SAMPLE = '研路模板转换自检'
+def fail(stage, result=None, **extra):
+    detail = {'stage': stage, **extra}
+    if result is not None:
+        detail.update(returncode=result.returncode, stderr=result.stderr[-1500:], stdout=result.stdout[-500:])
+    # stderr: run() keeps 3000 characters of it, but only 1000 of stdout.
+    print(json.dumps(detail, ensure_ascii=False), file=sys.stderr)
+    sys.exit(1)
+version = subprocess.run(['soffice', '--headless', '--version'], capture_output=True, text=True, timeout=120)
+fonts = subprocess.run(['fc-list', ':lang=zh', 'family'], capture_output=True, text=True).stdout
+if not fonts.strip():
+    fail('fonts')
+with tempfile.TemporaryDirectory() as work:
+    work = Path(work)
+    document = Document()
+    document.add_paragraph(SAMPLE)
+    document.save(work / 'writer.docx')
+    deck = Presentation()
+    deck.slides.add_slide(deck.slide_layouts[0]).shapes.title.text = SAMPLE
+    deck.save(work / 'impress.pptx')
+    # One file per run, so a failure names the component that failed.
+    for name in ('writer.docx', 'impress.pptx'):
+        result = subprocess.run(['soffice', '--headless', '--norestore', '--nolockcheck',
+                                 '-env:UserInstallation=' + (work / 'profile').as_uri(), '--convert-to', 'pdf',
+                                 '--outdir', str(work), str(work / name)],
+                                capture_output=True, text=True, timeout=180, cwd=work)
+        pdf_path = work / (name.rsplit('.', 1)[0] + '.pdf')
+        if result.returncode or not pdf_path.is_file():
+            fail('convert ' + name, result, version=version.stdout.strip()[-200:])
+        pdf = pypdfium2.PdfDocument(pdf_path)
+        try:
+            text = pdf[0].get_textpage().get_text_range()
+        finally:
+            pdf.close()
+        if SAMPLE not in text.replace(' ', ''):
+            fail('text ' + name)
+print(json.dumps({'stage': 'passed', 'version': version.stdout.strip()[-200:]}, ensure_ascii=False))
+'''
+
+
+def missing_packages(packages):
+    missing = []
+    for name in packages:
+        result = subprocess.run(['dpkg-query', '-W', '-f=${Status}', name], capture_output=True, text=True)
+        if result.returncode or result.stdout.strip() != 'install ok installed':
+            missing.append(name)
+    return missing
+
+
+def ensure_office():
+    """Install headless LibreOffice once. Runs before the release changes, so a failure keeps the live site."""
+    missing = missing_packages(OFFICE_PACKAGES)
+    if missing:
+        apt_env = {**os.environ, 'DEBIAN_FRONTEND': 'noninteractive', 'NEEDRESTART_MODE': 'l'}
+        wait = ['-o', 'DPkg::Lock::Timeout=300']
+        run(['apt-get', *wait, 'update', '-qq'], env=apt_env)
+        run(['apt-get', *wait, 'install', '-y', '-qq', '--no-install-recommends', *missing], env=apt_env)
+        if still := missing_packages(OFFICE_PACKAGES):
+            raise RuntimeError('Office packages are still missing: ' + ', '.join(still))
+    if not shutil.which('soffice'):
+        raise RuntimeError('LibreOffice is installed but soffice is not on PATH')
+    return missing
+
+
+# Every deploy uploads a ~150 MB archive and its deploy script to ROOT/incoming; nothing ever removed them.
+# ext4 keeps ~5% for root, so a nearly full disk still lets root deploy while the service user cannot write.
+INCOMING_KEEP = 3
+MIN_SERVICE_FREE = 1_500_000_000
+INCOMING_FILE = re.compile(r'yanluai-([0-9a-f]{40})\.tar\.gz|deploy-([0-9a-f]{40})\.py')
+
+
+def disk_free():
+    stats = os.statvfs(ROOT if ROOT.exists() else '/')
+    return {'service_user_free_bytes': stats.f_bavail * stats.f_frsize,
+            'root_free_bytes': stats.f_bfree * stats.f_frsize, 'total_bytes': stats.f_blocks * stats.f_frsize}
+
+
+def prune_incoming(revision):
+    """Keep this revision's upload and the newest few others; other files in incoming are left alone."""
+    incoming = ROOT / 'incoming'
+    if not incoming.is_dir() or incoming.is_symlink():
+        return []
+    uploads = {}
+    for path in incoming.iterdir():
+        match = INCOMING_FILE.fullmatch(path.name)
+        if match and path.is_file() and not path.is_symlink():
+            uploads.setdefault(match[1] or match[2], []).append(path)
+    others = sorted((sha for sha in uploads if sha != revision),
+                    key=lambda sha: max(p.stat().st_mtime for p in uploads[sha]), reverse=True)
+    removed = []
+    for sha in others[INCOMING_KEEP:]:
+        for path in uploads[sha]:
+            path.unlink(missing_ok=True)
+            removed.append(path.name)
+    return removed
+
+
+def free_space(revision):
+    """Remove stale uploads and the apt download cache, then refuse to deploy onto a disk the service cannot write."""
+    removed = prune_incoming(revision)
+    run(['apt-get', 'clean'])
+    free = disk_free()
+    if free['service_user_free_bytes'] < MIN_SERVICE_FREE:
+        raise RuntimeError(f"Only {free['service_user_free_bytes'] / 1e9:.2f} GB is free for the service user "
+                           f"({free['root_free_bytes'] / 1e9:.2f} GB for root); free disk space before deploying")
+    return removed, free
+
+
+def office_smoke(python):
+    """Convert a Chinese Word and PPT file as the service user, with its own writable temp and home.
+
+    The result is reported, not enforced: no live feature uses LibreOffice yet, and a broken converter must
+    not block unrelated releases. Callers that need it must check `ok`.
+    """
+    work = STATE / 'office-smoke'
+    if work.is_symlink():
+        raise ValueError('Office smoke directory cannot be a symbolic link')
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(mode=0o700, parents=True)
+    user = pwd.getpwnam('yanluai')
+    os.chown(work, user.pw_uid, user.pw_gid)
+    try:
+        output = run(['runuser', '-u', 'yanluai', '--', 'env', f'TMPDIR={work}', f'HOME={work}',
+                      f'XDG_CACHE_HOME={work / "cache"}', python, '-B', '-c', OFFICE_SMOKE])
+        return {'ok': True, 'detail': (output or '')[-500:]}
+    except RuntimeError as error:
+        return {'ok': False, 'detail': str(error)[-4000:], 'disk': disk_free()}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def check_health(revision):
     for _ in range(40):
         try:
@@ -593,6 +735,8 @@ def install(archive, revision):
     root_only()
     revision_value(revision)
     with lock('yanluai-deploy.lock'):
+        pruned, free_before = free_space(revision)
+        installed_office = ensure_office()
         releases = ROOT / 'releases'
         releases.mkdir(parents=True, exist_ok=True)
         release = releases / revision
@@ -628,6 +772,8 @@ def install(archive, revision):
         run(['chmod', '-R', 'u=rwX,go=rX', venv])
         run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
              'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
+        # Convert real Chinese Word and PPT files as the service user before this release goes live.
+        office_check = office_smoke(venv / 'bin/python')
         mentor_runtime = release / 'artifacts/mentor-runtime'
         if (mentor_runtime / 'node').is_file():
             (mentor_runtime / 'node').chmod(0o755)
@@ -685,7 +831,9 @@ def install(archive, revision):
         for path in old:
             if path not in keep:
                 shutil.rmtree(path)
-        print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot)}))
+        print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot),
+                          'office_packages_installed': installed_office, 'office_check': office_check, 'incoming_pruned': len(pruned),
+                          'disk_before': free_before, 'disk_after': disk_free()}))
 
 
 def main():
@@ -697,7 +845,8 @@ def main():
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
     commands.add_parser('enable-xhs-sessions')
-    commands.add_parser('prepare-xhs')
+    xhs = commands.add_parser('prepare-xhs')
+    xhs.add_argument('--binary', type=Path)
     commands.add_parser('prepare-official-browser')
     commands.add_parser('prepare-codex')
     profile_ai = commands.add_parser('configure-profile-ai')
@@ -717,7 +866,7 @@ def main():
     elif args.command == 'enable-xhs-sessions':
         enable_personal_sessions()
     elif args.command == 'prepare-xhs':
-        prepare_xhs()
+        prepare_xhs(args.binary)
     elif args.command == 'prepare-official-browser':
         prepare_official_browser()
     elif args.command == 'prepare-codex':
