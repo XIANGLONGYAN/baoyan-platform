@@ -303,7 +303,11 @@ def create_router(store, discoveries, owner_dependency):
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], '')
-        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=payload.enable_on_create, seed=seed, seed_publisher=publisher)
+        try:
+            identifier = store.add(owner, 'wechat', target, label, criteria, enabled=payload.enable_on_create,
+                                   recurring_on_create=payload.enable_on_create, seed=seed, seed_publisher=publisher)
+        except UpdatesUnavailable:
+            raise HTTPException(409, detail={'code': 'FOLLOW_TARGET_INVALID'}) from None
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}

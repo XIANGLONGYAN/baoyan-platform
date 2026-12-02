@@ -195,7 +195,7 @@ class Store:
                 for row in follows
             ]
 
-    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None, seed_publisher=None):
+    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None, seed_publisher=None, recurring_on_create=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
@@ -206,9 +206,18 @@ class Store:
                 count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
                 if count >= MAX_FOLLOWS:
                     return None
+                recurring = bool(recurring_on_create and enabled)
+                if recurring and not wechat_delivery.can_enable({
+                    'platform':platform,'target':target,'criteria':json.dumps(criteria),
+                }):
+                    raise UpdatesUnavailable
                 identifier = uuid4().hex
+                source = criteria.get('werss_biz') or criteria.get('publisher_id') or criteria.get('account')
+                due = next_batch_due(db,source,int(time.time())) if recurring else (int(time.time()) if enabled else None)
                 db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
-                           (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
+                           (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, due))
+                if recurring:
+                    db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier,owner))
             if seed is not None:
                 if platform == 'wechat':
                     key = verified_evidence_key(db, identifier, seed[0], seed[2], seed_publisher)

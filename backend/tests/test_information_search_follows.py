@@ -315,7 +315,11 @@ def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypat
             return [r[0] for r in db.execute('SELECT source_key FROM follow_evidence WHERE follow_id=?',(identifier,))]
         assert keys(alice) == [json.dumps(['campus001','7','1'])] and keys(bob) == [old_key]
     row, = store.list('alice')
-    assert len(row['evidence'])==1 and row['due']==2**32 + 3*INTERVAL_SECONDS and not row['baseline_ready']
+    # A newly article-followed source now opts into Shanghai noon recurring batches;
+    # a pre-existing legacy source retains its original rolling cadence.
+    expected_due = (((2**32 + 2*INTERVAL_SECONDS)//86400 + 1)*86400 + 4*3600
+                    if seed_first else 2**32 + 3*INTERVAL_SECONDS)
+    assert len(row['evidence'])==1 and row['due']==expected_due and not row['baseline_ready']
 
 
 @pytest.mark.parametrize('publisher,mids', [('other001',['7']), ('',['7']), ('campus001',['7','8'])])
