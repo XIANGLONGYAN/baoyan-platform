@@ -1,6 +1,6 @@
 """Owner-scoped scheduling state and small, deduplicated evidence history."""
 
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, nullcontext
 import json
 import os
 from pathlib import Path
@@ -14,13 +14,7 @@ from . import wechat_delivery
 
 INTERVAL_SECONDS = 24 * 60 * 60
 def check_interval(criteria):
-    if 'werss_biz' not in criteria:
-        return INTERVAL_SECONDS
-    try:
-        seconds = int(os.getenv('BAOYAN_WERSS_POLL_SECONDS', '900'))
-    except ValueError:
-        seconds = 900
-    return max(300, min(seconds, INTERVAL_SECONDS))
+    return INTERVAL_SECONDS
 
 
 WERSS_RATE_LIMIT_RETRY_SECONDS = 60 * 60
@@ -91,6 +85,9 @@ def verified_evidence_key(db, identifier, key, url, publisher):
     db.execute('UPDATE wechat_baselines SET verified_key=? WHERE follow_id=? AND verified_key=?',
                (key, identifier, old_key))
     return key
+
+
+DAILY_SOURCE = "COALESCE(json_extract(criteria,'$.werss_biz'),json_extract(criteria,'$.publisher_id'),json_extract(criteria,'$.account'))"
 
 
 class Store:
@@ -272,9 +269,13 @@ class Store:
         try:
             if subscribe(candidate) != provider_id:
                 raise WebError('WERSS_UNAVAILABLE')
-        except Exception:
+        except Exception as failure:
             with self.database() as db:
                 db.execute('DELETE FROM wechat_provider_registrations WHERE id=? AND token=?', (provider_id,token))
+                if isinstance(failure, WebError) and failure.code == 'WERSS_RATE_LIMITED':
+                    db.execute("""INSERT INTO follow_source_cooldowns VALUES('werss',?)
+                        ON CONFLICT(source) DO UPDATE SET until_time=MAX(until_time,excluded.until_time)""",
+                               (int(time.time())+WERSS_RATE_LIMIT_RETRY_SECONDS,))
             raise
         blocked = False
         cancelled = False
@@ -374,6 +375,7 @@ class Store:
                 AND (NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) OR {RECURRING})
                 AND NOT (platform='wechat' AND json_type(criteria,'$.werss_biz') IS 'text'
                     AND EXISTS (SELECT 1 FROM follow_source_cooldowns WHERE source='werss' AND until_time>?))
+                AND NOT (platform='wechat' AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING}))
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now, now)).fetchone()
             if row is None:
                 return None
@@ -381,6 +383,71 @@ class Store:
             db.execute('UPDATE follows SET lease_token=?,lease_until=? WHERE id=?',
                        (token, now + LEASE_SECONDS, row['id']))
             return dict(row, lease_token=token, criteria=json.loads(row['criteria']))
+
+    def werss_cooldown_until(self, now):
+        with self.database() as db:
+            shared = db.execute("SELECT MAX(until_time) FROM follow_source_cooldowns WHERE source='werss' AND until_time>?", (now,)).fetchone()[0]
+            legacy = db.execute("""SELECT MAX(due) FROM follows WHERE platform='wechat'
+                AND json_type(criteria,'$.werss_biz')='text' AND error='WERSS_RATE_LIMITED' AND due>?""", (now,)).fetchone()[0]
+            return max(shared or 0, legacy or 0)
+
+    def claim_daily_wechat(self, *, now):
+        from datetime import datetime, timezone, timedelta
+        local = datetime.fromtimestamp(now, timezone(timedelta(hours=8)))
+        if local.hour < 12 or self.werss_cooldown_until(now):
+            return None
+        day = local.date().isoformat()
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute("""CREATE TABLE IF NOT EXISTS wechat_daily_batches(
+                day TEXT NOT NULL, source TEXT NOT NULL, token TEXT NOT NULL,
+                lease_until INTEGER NOT NULL, complete INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY(day,source))""")
+            # One external request at a time, even when several workers are alive.
+            if db.execute('SELECT 1 FROM wechat_daily_batches WHERE complete=0 AND lease_until>?', (now,)).fetchone():
+                return None
+            row = db.execute(f"""SELECT *, {RECURRING} AS recurring FROM follows
+                WHERE enabled=1 AND platform='wechat' AND {DAILY_SOURCE} IS NOT NULL
+                AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING})
+                AND (NOT EXISTS(SELECT 1 FROM wechat_baselines WHERE follow_id=follows.id) OR {RECURRING})
+                AND NOT EXISTS(SELECT 1 FROM wechat_daily_batches b WHERE b.day=?
+                    AND b.source={DAILY_SOURCE} AND b.complete=1)
+                ORDER BY id LIMIT 1""", (day,)).fetchone()
+            if not row:
+                return None
+            criteria = json.loads(row['criteria'])
+            source = criteria.get('werss_biz') or criteria.get('publisher_id') or criteria.get('account')
+            token = uuid4().hex
+            db.execute('INSERT OR REPLACE INTO wechat_daily_batches VALUES(?,?,?,?,0)', (day,source,token,now+LEASE_SECONDS))
+            rows = db.execute(f"""SELECT *, {RECURRING} AS recurring FROM follows WHERE enabled=1
+                AND platform='wechat' AND {DAILY_SOURCE}=?
+                AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING})
+                AND (NOT EXISTS(SELECT 1 FROM wechat_baselines WHERE follow_id=follows.id) OR {RECURRING})""", (source,)).fetchall()
+            follows = []
+            for item in rows:
+                db.execute('UPDATE follows SET lease_token=?,lease_until=? WHERE id=?', (token,now+LEASE_SECONDS,item['id']))
+                follows.append(dict(item,lease_token=token,criteria=json.loads(item['criteria'])))
+            return dict(day=day,source=source,token=token,follows=follows)
+
+    def defer_daily_wechat(self, batch):
+        with self.database() as db:
+            db.execute('DELETE FROM wechat_daily_batches WHERE day=? AND source=? AND token=? AND complete=0',
+                       (batch['day'],batch['source'],batch['token']))
+            db.execute('UPDATE follows SET lease_token=NULL,lease_until=NULL WHERE lease_token=?', (batch['token'],))
+
+    def finish_daily_wechat(self, batch, results, *, now):
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if not db.execute("""UPDATE wechat_daily_batches SET complete=1 WHERE day=? AND source=?
+                AND token=? AND complete=0""", (batch['day'],batch['source'],batch['token'])).rowcount:
+                return
+            for follow,evidence,error,pause in results:
+                self.finish(follow,evidence,error,now=now,pause=pause,_db=db)
+                from datetime import datetime, timezone, timedelta
+                local = datetime.fromtimestamp(now, timezone(timedelta(hours=8)))
+                next_due = int((local.replace(hour=12,minute=0,second=0,microsecond=0)+timedelta(days=1)).timestamp())
+                db.execute('UPDATE follows SET due=? WHERE id=? AND enabled=1 AND last_checked=?',
+                           (next_due,follow['id'],now))
 
     def publisher_short_links(self, owner, follow_id):
         # A short link has no tuple in its URL. A tuple stored beside it came from the original page.
@@ -392,9 +459,10 @@ class Store:
                 ORDER BY e.found DESC,e.source_key LIMIT 48""", (owner, follow_id))
             return {row['source_key']: row['url'] for row in rows}
 
-    def finish(self, follow, evidence, error, *, now, pause=False):
-        with self.database() as db:
-            db.execute('BEGIN IMMEDIATE')
+    def finish(self, follow, evidence, error, *, now, pause=False, _db=None):
+        with (nullcontext(_db) if _db is not None else self.database()) as db:
+            if _db is None:
+                db.execute('BEGIN IMMEDIATE')
             is_wechat = follow['platform'] == 'wechat'
             one_check = is_wechat and bool(follow.get('criteria', {}).get('publisher_id')) and not follow.get('recurring', False)
             if one_check and not error and not evidence:

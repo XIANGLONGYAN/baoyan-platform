@@ -81,7 +81,7 @@ def build_queue(settings: Settings):
 
     dispatch_information_follows.__module__ = "baoyan.modules.information_search.follow_runner"
     huey.information_follow_dispatch = huey.periodic_task(
-        crontab(minute='2-59/5'), name="baoyan.information_search.follows", retries=0,
+        crontab(minute='*/5'), name="baoyan.information_search.follows", retries=0,
     )(dispatch_information_follows)
 
     def reading(job_id: str):

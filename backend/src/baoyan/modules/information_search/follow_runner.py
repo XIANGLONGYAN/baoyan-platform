@@ -180,8 +180,40 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
     return evidence, error
 
 
+def run_daily_wechat(store, *, now, owner_active):
+    batch = store.claim_daily_wechat(now=now)
+    if not batch:
+        return
+    allowed = [follow for follow in batch['follows'] if owner_active(follow['owner'])]
+    evidence, error = [], None
+    if allowed:
+        try:
+            if store.werss_cooldown_until(now):
+                store.defer_daily_wechat(batch)
+                return
+            evidence,error = asyncio.run(collect(allowed[0],task_store=None,xhs_enabled=False))
+        except WebError as failure:
+            error = failure.code
+        except (TimeoutError,OSError):
+            error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    if error in BUSY_CODES or error in {'FOLLOW_SOURCE_BUSY','ZHIHU_QUOTA_BUSY'}:
+        store.defer_daily_wechat(batch)
+        return
+    results = []
+    for follow in batch['follows']:
+        for name in ('verified_articles','original_publishers'):
+            if allowed and name in allowed[0]:
+                follow[name] = allowed[0][name]
+        active = follow in allowed and owner_active(follow['owner'])
+        failure = error if active else 'FOLLOW_OWNER_INACTIVE'
+        items = [(key,title[:500],url,excerpt[:260]) for key,title,url,excerpt in evidence] if active else []
+        results.append((follow,items,failure,failure in PAUSE))
+    store.finish_daily_wechat(batch,results,now=now)
+
+
 def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can_run_background_job,
             zhihu_searcher=None):
+    run_daily_wechat(store, now=int(clock()), owner_active=owner_active)
     follow = store.claim(now=int(clock()))
     if follow is None:
         return
