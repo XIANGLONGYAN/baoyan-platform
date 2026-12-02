@@ -19,6 +19,22 @@ PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZ
 def verify(browser, width):
     with browser.new_context(viewport={'width': width, 'height': 920}) as context:
         page = context.new_page()
+        page.add_init_script("""(() => {
+          const fetch = window.fetch;
+          window.qrAbortProof = [];
+          window.fetch = function(input, options) {
+            const url = new URL(input instanceof Request ? input.url : input, location.href);
+            if (url.pathname === '/web-api/xhs/connection/qr') {
+              const signal = options?.signal;
+              const record = {sequence: window.qrAbortProof.length + 1,
+                owner: new Headers(options?.headers).get('X-Workspace-User'),
+                signalPassed: signal instanceof AbortSignal, aborted: signal?.aborted ?? false};
+              window.qrAbortProof.push(record);
+              signal?.addEventListener('abort', () => { record.aborted = true; }, {once: true});
+            }
+            return fetch.apply(this, arguments);
+          };
+        })();""")
         owner = 'a'
         mode = 'status-stall'
         statuses, codes, held, failures = [], [], [], []
@@ -126,7 +142,13 @@ def verify(browser, width):
         get_qr.click()
         expect(dialog.get_by_role('img', name='小红书登录二维码')).to_be_visible()
         assert codes == ['a', 'a', 'a', 'a', 'b']
-        assert sum(url.endswith('/xhs/connection/qr') for url in failures) >= 3
+        abort_proof = page.evaluate('window.qrAbortProof')
+        assert [item['owner'] for item in abort_proof] == codes
+        assert [item['sequence'] for item in abort_proof] == [1, 2, 3, 4, 5]
+        assert all(item['signalPassed'] for item in abort_proof)
+        # Observe the real fetch signal, not platform-dependent network event counts.
+        # Requests 1, 3 and 4 hung until timeout, dialog close and owner change.
+        assert all(abort_proof[index - 1]['aborted'] for index in (1, 3, 4)), abort_proof
         assert dialog.evaluate('(element) => element.scrollWidth <= element.clientWidth')
         assert dialog.bounding_box()['width'] <= width
         page.screenshot(path=PROOF/f'{width}.png')
@@ -136,7 +158,9 @@ def verify(browser, width):
             except Error:
                 pass
         return dict(width=width, status_timeout=True, offline_recoverable=True, qr_timeout=True,
-                    close_and_owner_late_reply_ignored=True, request_owners=codes)
+                    close_and_owner_late_reply_ignored=True, request_owners=codes,
+                    abort_signals=abort_proof,
+                    requestfailed_count=sum(url.endswith('/xhs/connection/qr') for url in failures))
 
 
 if __name__ == '__main__':
