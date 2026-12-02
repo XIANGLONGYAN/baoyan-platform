@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import sqlite3
 import subprocess
+import zipfile
 from contextlib import ExitStack
 import unittest
 from unittest.mock import patch
@@ -13,6 +14,40 @@ spec=importlib.util.spec_from_file_location('install_qr',Path(__file__).parents[
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 class ArtifactTests(unittest.TestCase):
+    def test_selected_archive_uses_reviewed_identity_before_writing_handoff(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);archive=root/'artifact.zip'
+            binary=b'reviewed';expected=hashlib.sha256(binary).hexdigest()
+            good={'binary_sha256':expected,'upstream_commit':module.COMMIT,'platform':'linux-amd64'}
+            cases=[(b'other',good), (binary,good|{'binary_sha256':'other'}),
+                   (binary,good|{'upstream_commit':'other'}), (binary,good|{'platform':'windows-amd64'})]
+            with patch.object(module,'EXPECTED',expected):
+                for payload,receipt in cases:
+                    with self.subTest(receipt=receipt,payload=payload):
+                        with zipfile.ZipFile(archive,'w') as z:
+                            z.writestr('xiaohongshu-mcp-linux-amd64',payload)
+                            z.writestr('receipt.json',json.dumps(receipt))
+                        with self.assertRaises(ValueError):module.unpack_artifact(archive,root)
+                        self.assertFalse((root/'collector-qr174').exists())
+                with zipfile.ZipFile(archive,'w') as z:
+                    z.writestr('xiaohongshu-mcp-linux-amd64',binary)
+                    z.writestr('receipt.json',json.dumps(good|{'patch_note':'auxiliary metadata accepted'}))
+                module.unpack_artifact(archive,root)
+                manifest={'assets':{'linux-amd64':{'sha256':expected}}}
+                module.require_artifact(root/'collector-qr174',root/'collector-qr174-receipt.json',manifest)
+                self.assertEqual((root/'collector-qr174').read_bytes(),binary)
+
+    def test_selected_archive_rejects_extra_or_duplicate_members(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);archive=root/'artifact.zip'
+            for members in [('xiaohongshu-mcp-linux-amd64','receipt.json','../unexpected'),
+                            ('xiaohongshu-mcp-linux-amd64','receipt.json','receipt.json')]:
+                with self.subTest(members=members):
+                    with zipfile.ZipFile(archive,'w') as z:
+                        for name in members:z.writestr(name,b'not read')
+                    with self.assertRaises(ValueError):module.unpack_artifact(archive,root)
+                    self.assertFalse((root/'collector-qr174').exists())
+
     def test_corruption_manifest_drift_and_receipt_drift_block_install(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);binary=root/'binary';receipt=root/'receipt';binary.write_bytes(b'reviewed')
