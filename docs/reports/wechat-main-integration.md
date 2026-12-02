@@ -68,3 +68,34 @@
 最新worker固定事件为refresh/TimeoutException，worker.log修改时间12:01:03.473607；源码refresh本机HTTP等待上限15秒。来源日志最新连续片段自12:00:48.734014起，3877行开始第一页，3885行更新失败出现新的200013/freq control；来源日志修改时间12:01:05.196647。只输出固定类别/时间/行号，不输出原始URL、Cookie或日志。判断：工作台直接看到等待超时，同轮来源片段随后仍有频控返回，超时可能先于上游错误返回而遮盖该分类；片段关联无统一request id，不能宣称严格请求级因果证实，也没有本轮DNS失败证据。私有最小收据var/message-digest-local/daily-scan-first-run.json。
 
 本轮没有手动微信请求、重试、重启、改配置或代码。后续按现有日扫规则次日自然执行；当前没有真实文章获取或自然入箱正例，功能PR仍等本人本地验收。已有PR收件箱基础与新日扫/来源待验收缺口分开汇报，全部现有PR合入不能据此称来源恢复。
+
+
+## 公众号标题与链接来源探索：两路独立核验收敛
+
+核查时间：2026-12-02T14:31:00.282671+08:00。范围仅公众号名称、标题和原文链接，不读取微信文章全文、不使用微信读书。来源探索与独立验证均由GPT6.1Sol中等执行，主控核对源码/公开索引并整合。没有安装工具、读私人微信DB、使用私人会话或手工重试现有WeRSS。
+
+### 当前结论与验证
+
+尚未找到已验证、能够完整无人值守追踪任意指定公众号的新链接替代源。官网推荐微信链接有真实正例；搜狗公开索引仅源码能力成立，本机一次请求HTTP200但响应体0字节，属于无可验证响应，不判作‘无公众号/无文章’。两者不能直接替代公众号身份明确的持续订阅。
+
+| 路线 | 实际证据 | 判断 |
+|---|---|---|
+| 学校官网推荐微信链接 | [天津大学夏令营表](https://yzb.tju.edu.cn/xwzx/tkss_xw/202606/t20260624_324666.htm)公开列出2条mp短链；独立Agent本机读取官网17893bytes并提取，不访问mp目标；离线两链接差集1->重复0 | 可作‘官网推荐微信链接’独立来源。表仅学院/研究院名，缺公众号wxid/biz与微信原题，2026-06-24是官网专题日期，不证明当天新文或完整覆盖 |
+| 搜狗公开文章索引 | [wx-search-cli网络源码](https://raw.githubusercontent.com/tjx666/wx-search-cli/main/src/search.ts)search与正文content分离，结果类型缺公众号字段，解析地址也可能带搜索时效参数；主控本机仅1次公开索引GET，200/0bytes，无后续跳转或微信请求 | 仅候选/主动搜索参考；不能保证稳定身份、永久链接、完整增量。私有证明var/lightweight-source-proof/sogou-public-index.json |
+| 官方成功发布列表API | [WeChatPy源码](https://raw.githubusercontent.com/wechatpy/wechatpy/master/wechatpy/client/api/freepublish.py)batchget具有no_content=1开关；[silenceper客户端](https://raw.githubusercontent.com/silenceper/wechat/v2/officialaccount/officialaccount.go)由AppID/AppSecret建立凭据，发布列表不收任意目标号参数 | 依据SDK源码推断只服务所授权的开发账号，省正文不扩大权限；没有目标号运营授权不可当任意公众号读取API。官方文档站本轮未成功打开，未实调API |
+| 本机微信订阅消息同步 | [服务方指南](https://wechatrss.waytomaster.com/guide)和[价格页](https://wechatrss.waytomaster.com/pricing)声明需要订阅/有效套餐、申请及本机授权；未验证可公开复用实现 | 仍需工具、兼容性、仅公众号元数据权限与实际增量核验；暂不读私人数据、不购买或安装 |
+
+排除RSS/MCP同源包装：输出格式或调用协议不产生新的文章供给；仍需公众号后台会话的包装不能作为已解除200013的替代来源。
+
+### 四类待办
+
+1. 需要管理员处理：本轮无。尚无定位证明必须让管理员操作，未为凑类别创建Issue。PR174已合main b1def47c80a86cf4f8d8c3928cad9d25204fce13是平台主控来源报告；本轮未合该main、不覆盖其PlatformConnections/PersonalLogin/XHS文件，也不复用旧CI作新main组合结论。
+2. 需要合入的PR：本轮无新功能PR；本地日扫/缓存版本仍按本人验收后再提。现有PR全部合入也不会补出缺失的文章来源权限或稳定供给。
+3. 需要本人协助登录或测试：本轮无；当前没有已准备且通过来源验证的新登录流程，不要求重复扫码。公开分支推送确认仍按此前单独事项保留，本轮未公开推送。
+4. 需要继续探索或开发：指定公众号身份可核验的自动新链接来源仍缺失。官网推荐链接若接入，必须作为独立补充源，不冒充当前关注公众号动态；下一步评估本机订阅消息仅元数据接入和可验证的运营者授权来源，再做真实首轮/次轮增量及无重复通知验收。
+
+### 成果与责任
+
+来源研究原始记录：C:/Users/13910/.codex/worktrees/wechat-delivery-final-fixes/ponyfish/var/lightweight-source-research.md。独立验证记录：C:/Users/13910/.codex/worktrees/wechat-search-cache/ponyfish/var/lightweight-source-validation.md；对应official-index-metadata.json与offline-delta-check.json均为忽略的证据，不进Git。主控本段统一交接，前述二Agent本轮探索已完成，并非仍在持续运行。常规简报通知已关闭，18点统一保存确认保留。
+
+现有服务未重启、配置未变；真实日扫最后已知仍12:01超时且同轮上游出现新200013，0文章，不将一次官网历史样本或离线差集测试当作今日公众号自然新文投递成功。
