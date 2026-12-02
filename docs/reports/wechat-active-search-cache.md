@@ -9,3 +9,10 @@
 边界审计：原提供方文字发现一次可请求 `/articles`、最多 10 次 `/mps/{id}`、一次 `/mps/search/{query}`，随后再走公共模型搜索/原文读取；此前没有搜索缓存。原文查号 `/mps/by_article` 为一次请求。本补丁不改变批量采集分页，也不增加隐藏重试。follow_api 的 refresh 是偏好学习，不是 WeRSS 手动刷新；新增与 worker 调度由核心协作补丁负责。
 
 独立经验搜集模块 information_search/api.py 的 wechat_sources/build_block 仍是公共搜索/模型路径，未在线程中强行穿透其所有编排调用；不是本消息页 WeRSS 私有会话入口。导入原文及关注文章端点也保留其已有行为。未运行真实 HTTP、读写实际私人库、重启服务或生产发布；真实文章恢复和自然投递仍待现场证据。
+
+## 补修：新增来源与公共搜索返回频控
+
+`/wechat-article-follows` 在任何原文读取之前检查共享冷却；此入口当前采取最小保护，不额外缓存原文 rich dict。原 expected_publisher_id 与 article_key 核验保持。消息主动搜索、查号主请求和公共 fallback 返回真实 WERSS_RATE_LIMITED 时统一持久化共享冷却，fallback 不再吞掉该错误；本地被已有冷却拦截不会延长冷却截止时间。提供方也复用统一 mark_limited。
+
+补修测试增加：新增关注冷却零读取、远端频控首次持久化后二次零读取、消息与查号真实频控持久化。本轮依旧采用上文所述 AST 方法注入测试，需主控实际组合验证。`/imports/article` 为用户明确导入全文的独立公共阅读入口，未做该私有 WeRSS 会话冷却保护，不报告全模块任何 HTTP 均受保护。
+补修最终回归：test_wechat_provider_cache、test_wechat_delivery、test_wechat_search、test_wechat_preferences、test_werss，90 passed，22.86 秒。

@@ -25,6 +25,17 @@ def guard(store):
         raise WebError('WERSS_RATE_LIMITED')
 
 
+
+def mark_limited(store):
+    # A blocked local action must not prolong an already active cooldown.
+    if store.werss_cooldown_until(int(time.time())) > int(time.time()):
+        return
+    from .follows import WERSS_RATE_LIMIT_RETRY_SECONDS
+    until = int(time.time()) + WERSS_RATE_LIMIT_RETRY_SECONDS
+    with store.database() as db:
+        db.execute("""INSERT INTO follow_source_cooldowns VALUES ('werss',?)
+            ON CONFLICT(source) DO UPDATE SET until_time=max(until_time,excluded.until_time)""", (until,))
+
 def read(store, owner, operation, query):
     operation += ":" + scope()
     with store.database() as db:

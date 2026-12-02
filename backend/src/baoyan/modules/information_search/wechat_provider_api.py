@@ -60,11 +60,8 @@ def create_router(store, owner_dependency):
             raise WebError('WERSS_RATE_LIMITED')
 
     def limited():
-        from .follows import WERSS_RATE_LIMIT_RETRY_SECONDS
-        until = int(time.time()) + WERSS_RATE_LIMIT_RETRY_SECONDS
-        with database() as db:
-            db.execute("""INSERT INTO follow_source_cooldowns VALUES ('werss',?)
-                ON CONFLICT(source) DO UPDATE SET until_time=max(until_time,excluded.until_time)""", (until,))
+        from .wechat_search_cache import mark_limited
+        mark_limited(store)
 
     def tickets(owner, candidates, scope, warning):
         result = []

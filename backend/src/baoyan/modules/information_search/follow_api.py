@@ -192,6 +192,8 @@ def create_router(store, discoveries, owner_dependency):
                 except TimeoutError:
                     raise HTTPException(503, detail={'code': 'FOLLOW_TEMPORARILY_UNAVAILABLE'}) from None
                 except WebError as error:
+                    if error.code == 'WERSS_RATE_LIMITED':
+                        cache.mark_limited(store)
                     raise HTTPException(503, detail={'code': error.code}) from None
                 def collect_matches(hits, references):
                     for hit in hits:
@@ -233,7 +235,10 @@ def create_router(store, discoveries, owner_dependency):
 
                     try:
                         alternatives, references = await asyncio.wait_for(check_public_links(), timeout=14)
-                    except (TimeoutError, WebError):
+                    except (TimeoutError, WebError) as error:
+                        if isinstance(error, WebError) and error.code == 'WERSS_RATE_LIMITED':
+                            cache.mark_limited(store)
+                            raise
                         alternatives, references = [], {}
                     collect_matches(alternatives, references)
                 else:
@@ -247,11 +252,16 @@ def create_router(store, discoveries, owner_dependency):
 
     @router.post('/wechat-article-follows', response_model=Created)
     def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
+        from . import wechat_search_cache as cache
         try:
+            cache.guard(store)
             article = read_article(payload.url, include_publisher=True)
             publisher, alias = article['publisher_id'], article['publisher_alias']
             selected, campus = selected_ids(), university_accounts()
         except WebError as error:
+            if error.code == 'WERSS_RATE_LIMITED':
+                cache.mark_limited(store)
+                raise HTTPException(503, detail={'code': error.code}) from None
             if error.code == 'VERIFICATION_REQUIRED':
                 raise HTTPException(422, detail={'code': error.code}) from None
             raise HTTPException(422, detail={'code': 'FOLLOW_ARTICLE_UNAVAILABLE'}) from None

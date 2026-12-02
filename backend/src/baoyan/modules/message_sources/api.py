@@ -187,6 +187,8 @@ def create_router(path, owner_dependency, *, follow_path=None):
                 cache.write(scheduling, owner, operation, payload.query, result.model_dump(mode='json'))
                 return result
         except WebError as error:
+            if error.code == 'WERSS_RATE_LIMITED':
+                cache.mark_limited(scheduling)
             status = 503 if error.code in {'MODEL_NOT_CONFIGURED', 'WECHAT_SEARCH_CONFIGURATION', 'MODEL_QUOTA_OR_AUTH', 'WERSS_RATE_LIMITED'} else 502
             raise HTTPException(status, detail={'code': error.code}) from None
 
