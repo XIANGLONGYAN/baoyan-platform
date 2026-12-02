@@ -66,13 +66,17 @@ function OwnedWorkflow() {
   const preferences=useQuery({queryKey:['experience-preferences'],queryFn:()=>request<components['schemas']['ExperiencePreferences']>('/information-search/experience-preferences')});
   const capabilities=useCapabilities();
   const task=params.get('task'), turn=params.get('turn');
-  const poll=useQuery({queryKey:['search-workflow',user?.id,task,turn],enabled:Boolean(task&&turn),retry:false,
-    queryFn:({signal})=>request<View>(`${root}/tasks/${task}/turns/${turn}`,{signal}),
+  const pageOffset=display?.task_id===task&&display?.turn_id===turn?offset:0;
+  const poll=useQuery({queryKey:['search-workflow',user?.id,task,turn,pageOffset],enabled:Boolean(task&&turn),retry:false,
+    queryFn:({signal})=>request<View>(`${root}/tasks/${task}/turns/${turn}?offset=${pageOffset}`,{signal}),
     refetchInterval:q=>q.state.data && labels[q.state.data.state]?1000:false});
   function accept(view:View) {
     if(!mounted.current || selected.current!==view.task_id+':'+view.turn_id)return;
     setCurrent(view);
-    if(view.state==='completed'){setDisplay(view);setOffset(0);}
+    if(view.state==='completed'){
+      if(display?.task_id!==view.task_id||display?.turn_id!==view.turn_id)setOffset(0);
+      setDisplay(view);
+    }
     if(view.state==='awaiting_user'){
       setAnswers(Object.fromEntries(view.questions.map(q=>[q.field,q.options[0]||''])));setSkipped({});
     }

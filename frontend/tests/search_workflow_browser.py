@@ -78,6 +78,22 @@ with TemporaryDirectory() as temporary:
    page.screenshot(path=str(proof/f'{width}-default-results.png'),full_page=True)
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    original_url=page.url;before=len(f.searches)
+   # Completed-task polling must preserve the restored page instead of loading page zero.
+   region.get_by_role('button',name='查看更多结果',exact=True).click()
+   expect(region.locator('article')).to_have_count(5)
+   second_page=region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')
+   page.evaluate("history.pushState({},'', '/mentor-library');dispatchEvent(new PopStateEvent('popstate'));")
+   expect(region).to_have_count(0)
+   page.evaluate("history.pushState({},'', '/research');dispatchEvent(new PopStateEvent('popstate'));")
+   expect(region.locator('article')).to_have_count(5)
+   page.wait_for_timeout(300)
+   assert region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==second_page
+   assert len(f.searches)==before
+   (proof/f'{width}-pagination.json').write_text(json.dumps(dict(pagination_restored=True,searches_unchanged=True)),encoding='utf-8')
+   # An explicit new deep link can still load page zero.
+   page.goto(original_url+'&q=interview');expect(region.locator('article')).to_have_count(10)
+   page.get_by_label('你想了解什么？').fill('interview private question')
+
    if not following.read(notices,'alice')['targets']:
     region.get_by_role('button',name='跟踪该院系公告',exact=True).first.click()
     region.get_by_role('button',name='确认加入公告跟踪',exact=True).first.click()
