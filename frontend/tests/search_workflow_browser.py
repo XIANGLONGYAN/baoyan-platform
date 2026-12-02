@@ -40,9 +40,11 @@ with TemporaryDirectory() as temporary:
   browser=pw.chromium.launch(executable_path=os.environ.get('BAOYAN_CHROMIUM_EXECUTABLE'))
   for width in (1440,375):
    owner[0]='alice';page=browser.new_page(viewport=dict(width=width,height=1000))
-   hold_page=hold_post=hold_cancel=False;pending=[];posted=[]
+   hold_page=hold_post=hold_cancel=fail_post=False;pending=[];posted=[]
    def serve(route):
     parsed=urlsplit(route.request.url);path=parsed.path
+    if fail_post and path.endswith('/workflow/turns') and route.request.method=='POST':
+     return route.fulfill(status=503,json={'detail':'TEST_UNAVAILABLE'})
     if path.startswith('/web-api/information-search/') or path.startswith('/web-api/information-library/'):
      response=client.request(route.request.method,path+('?' + parsed.query if parsed.query else ''),content=route.request.post_data,headers={'content-type':'application/json'})
      if path.endswith('/workflow/turns') and route.request.method=='POST':posted.append(route.request.post_data_json)
@@ -81,8 +83,17 @@ with TemporaryDirectory() as temporary:
     region.get_by_role('button',name='确认加入公告跟踪',exact=True).first.click()
    expect(region.get_by_role('link',name='已关注 · 查看公告跟踪').first).to_be_visible()
    assert len(following.read(notices,'alice')['targets'])==1
-   region.get_by_role('button',name='阅读正文',exact=True).first.click();expect(page.get_by_role('dialog')).to_contain_text('2026-11-20 interview report')
-   page.get_by_role('dialog').get_by_role('button',name='关闭',exact=True).click()
+   official=region.locator('article').filter(has_text='院校官网').first
+   expect(official.get_by_role('link',name='查看原文',exact=True)).to_have_attribute('href',official.locator('h3 a').get_attribute('href'))
+   expect(official.get_by_role('link',name='查看原文',exact=True)).to_have_attribute('target','_blank')
+   links=region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')
+   page.evaluate("history.pushState({},'', '/mentor-library');dispatchEvent(new PopStateEvent('popstate'));")
+   expect(region).to_have_count(0)
+   page.evaluate("history.pushState({},'', '/research');dispatchEvent(new PopStateEvent('popstate'));")
+   expect(region.locator('article')).to_have_count(10)
+   assert region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==links
+   expect(page.get_by_label('你想了解什么？')).to_have_value('interview private question')
+   assert len(f.searches)==before
    region.locator('article').filter(has_text='院校官网').first.get_by_role('button',name='收藏',exact=True).click();saved=region.get_by_role('link',name='查看已收藏资料').first
    expect(saved).to_be_visible();saved.click();expect(page.locator('.information-detail').get_by_text('2026-11-20 interview report',exact=False).first).to_be_visible()
    assert len(f.searches)==before;page.screenshot(path=str(proof/f'{width}-saved.png'),full_page=True)
@@ -97,10 +108,24 @@ with TemporaryDirectory() as temporary:
    for route,response in pending:route.fulfill(status=response.status_code,body=response.content,content_type='application/json')
    pending.clear();page.wait_for_timeout(100)
    assert page.url==new_url and region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==new_links
+   # A failed replacement keeps the previous results, including after route navigation.
+   fail_post=True
+   page.get_by_label('你想了解什么？').fill('replacement fails')
+   page.get_by_role('button',name='开始搜索',exact=True).click()
+   expect(page.get_by_role('alert').last).to_contain_text('搜索未完成')
+   assert region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==new_links
+   page.evaluate("history.pushState({},'', '/mentor-library');dispatchEvent(new PopStateEvent('popstate'));")
+   expect(region).to_have_count(0)
+   page.evaluate("history.pushState({},'', '/research');dispatchEvent(new PopStateEvent('popstate'));")
+   expect(region.locator('article')).to_have_count(10)
+   assert region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==new_links
+   fail_post=False
+   expect(page.get_by_role('button',name='开始搜索',exact=True)).to_be_enabled()
    # Hold both old POST and cancel responses, navigate in-document to the completed task.
    hold_post=True;page.get_by_label('你想了解什么？').fill('cancel delayed task')
    page.get_by_role('button',name='开始搜索',exact=True).click();page.wait_for_timeout(100);assert pending
    expect(page.get_by_role('progressbar',name='资料检索进度')).to_be_visible()
+   assert region.locator('h3 a').evaluate_all('(links)=>links.map(link=>link.href)')==new_links
    page.screenshot(path=str(proof/f'{width}-progress.png'),full_page=True)
    hold_cancel=True;page.get_by_role('button',name='取消本次搜索',exact=True).click();page.wait_for_timeout(100);assert len(pending)==2
    page.evaluate("url=>{history.pushState({},'',url);dispatchEvent(new PopStateEvent('popstate'));}",new_url)
