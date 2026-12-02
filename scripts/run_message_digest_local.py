@@ -109,7 +109,12 @@ def main():
             upstream_env = env.copy()
             upstream_env.update(USERNAME=operator['username'], PASSWORD=operator['password'],
                                 SECRET_KEY=operator['secret'], REDIS_SERVER_ENABLED='False',
-                                REDIS_URL='', ENABLE_JOB='False')
+                                REDIS_URL='', ENABLE_JOB='False', MAX_PAGE='0')
+            # Registering a source must not launch the upstream's default five-page
+            # history crawl (and its queue retries) outside the daily worker batch.
+            # Explicit /mps/update still passes end_page=1 for incremental scans.
+            upstream_env.update({'GATHER.MODEL': 'web', 'GATHER.CONTENT': 'False',
+                                 'GATHER.CONTENT_AUTO_CHECK': 'False'})
             # Workbench Huey owns update requests; the upstream's extra jobs are disabled.
             code = ('import init_sys; init_sys.init(); '
                     'import driver.wx; from functools import partial; '
