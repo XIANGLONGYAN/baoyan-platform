@@ -111,6 +111,28 @@ class Companion(unittest.TestCase):
             with patch.object(sys,'argv',['companion','--config',str(config),'--ledger',str(Path(d)/'ledger.json')]), patch.object(c,'run_once',side_effect=RuntimeError('COOKIE_PASSWORD_PRIVATEURL_BODY')), contextlib.redirect_stdout(stream):
                 c.main()
             self.assertEqual(stream.getvalue(),'deferred error=RuntimeError count=0\n')
+    def test_biz_plus_preserved_and_duplicate_rejected(self):
+        article=c.Article('owned',f'https://mp.weixin.qq.com/s?__biz=x+y=&mid=1&idx=1&sn={"a"*32}','标题','测试号')
+        self.assertIn('x%2By%3D',c.canonical_metadata(article,'x+y=')[1]['url'])
+        with self.assertRaises(c.Deferred):c.canonical_metadata(c.Article('owned',article.url+'&mid=2','标题','测试号'),'x+y=')
+    def test_document_value_bounded_legacy_fallback(self):
+        doc=SimpleNamespace(iface_legacy_iaccessible=SimpleNamespace(CurrentValue='https://mp.weixin.qq.com/s'))
+        self.assertEqual(c.PywinautoDriver.document_value(doc),'https://mp.weixin.qq.com/s')
+        doc.iface_legacy_iaccessible.CurrentValue='x'*32769
+        with self.assertRaises(c.Deferred):c.PywinautoDriver.document_value(doc)
+    def test_click_scope_rejects_offscreen_disabled_and_outside_profile(self):
+        rect=lambda l,t,r,b:SimpleNamespace(left=l,top=t,right=r,bottom=b)
+        control=SimpleNamespace(is_visible=lambda:True,is_enabled=lambda:True,rectangle=lambda:rect(20,20,40,40))
+        driver=c.PywinautoDriver(CONFIG)
+        driver.window=SimpleNamespace(client_rect=lambda:rect(0,0,100,100),client_to_screen=lambda p:p)
+        driver.document=SimpleNamespace(rectangle=lambda:rect(10,10,80,80))
+        self.assertTrue(driver.click_scope(control,card=True))
+        control.rectangle=lambda:rect(120,120,140,140)
+        self.assertFalse(driver.click_scope(control,card=True))
+        control.rectangle=lambda:rect(0,0,4,4)
+        self.assertFalse(driver.click_scope(control,card=True))
+        control.is_visible=lambda:False
+        self.assertFalse(driver.click_scope(control))
 
 class Node:
     def __init__(self, kind, name='', aid='', rid=None, children=(), value='', action=None):
@@ -122,6 +144,8 @@ class Node:
         return self.children(**filters)+[n for child in self.nodes for n in child.descendants(**filters)]
     def click_input(self):
         if self.action:self.action()
+    def is_visible(self):return True
+    def is_enabled(self):return True
 
 class Lifecycle(c.PywinautoDriver):
     def __init__(self):
@@ -133,6 +157,7 @@ class Lifecycle(c.PywinautoDriver):
     def busy(self):return False
     def foreground(self):return 1
     def input_clock(self):return 1,20000
+    def click_scope(self,control,card=False):return True
     def profile(self):return PROFILE if self.state=='profile' else None
     def tree(self):
         tabs=[]
@@ -143,7 +168,7 @@ class Lifecycle(c.PywinautoDriver):
         if self.extra:tabs.append(Node('Pane',rid=[40]))
         nodes=[Node('Pane',aid='view_22',children=[Node('Pane',children=tabs)]),Node('Button','关闭',action=lambda:self.clicked.append('GLOBAL_CLOSE'))]
         if self.state=='article':
-            nodes.append(Node('Document',aid='RootWebArea',value=f'https://mp.weixin.qq.com/s?__biz={BIZ}&mid=1&idx=1&sn={"a"*32}&uin=SECRET',children=[Node('Heading','同题',aid='activity-name'),Node('Button','测试号',aid='js_name')]))
+            nodes.append(Node('Document',aid='RootWebArea',value=f'https://mp.weixin.qq.com/s?__biz={BIZ}&mid=1&idx=1&sn={"a"*32}&uin=SECRET',children=[Node('Text','同题',aid='activity-name'),Node('Button','测试号',aid='js_name')]))
             # A small iframe must not become the article document.
             nodes.append(Node('Document',aid='RootWebArea',value='https://iframe.invalid'))
         return Node('Window',children=nodes)

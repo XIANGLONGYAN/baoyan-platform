@@ -16,7 +16,7 @@ import re
 import sys
 import time
 from typing import Protocol
-from urllib.parse import urlsplit, parse_qs, urlencode
+from urllib.parse import urlsplit, parse_qs, urlencode, unquote
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
 CHINA = timezone(timedelta(hours=8))
@@ -102,8 +102,35 @@ class PywinautoDriver:
         return idle < 10000 and tick != self._own_input
     def foreground(self):
         import ctypes
-        return ctypes.windll.user32.GetForegroundWindow()
+        from ctypes import wintypes
+        function = ctypes.windll.user32.GetForegroundWindow
+        function.restype = wintypes.HWND
+        return function()
+    @staticmethod
+    def document_value(doc):
+        try: value = doc.iface_value.CurrentValue
+        except Exception:
+            try: value = doc.iface_legacy_iaccessible.CurrentValue
+            except Exception: raise Deferred('document_value_unavailable') from None
+        if not isinstance(value,str) or len(value)>32768: raise Deferred('document_value_invalid')
+        return value
+    def click_scope(self, control, *, card=False):
+        try:
+            if not control.is_visible() or not control.is_enabled(): return False
+            rect = control.rectangle()
+            if rect.right <= rect.left or rect.bottom <= rect.top: return False
+            x, y = (rect.left+rect.right)//2, (rect.top+rect.bottom)//2
+            client = self.window.client_rect()
+            left, top = self.window.client_to_screen((client.left,client.top))
+            right, bottom = self.window.client_to_screen((client.right,client.bottom))
+            if not (left <= x < right and top <= y < bottom): return False
+            if card:
+                content = self.document.rectangle()
+                if not (content.left <= x < content.right and content.top <= y < content.bottom): return False
+            return True
+        except Exception: return False
     def click(self, control):
+        if not self.click_scope(control): raise Deferred('click_out_of_scope')
         if self.busy() or self.foreground() != self.window.handle: raise Deferred('user_busy')
         control.click_input()
         self._own_input = self.input_clock()[0]
@@ -113,7 +140,9 @@ class PywinautoDriver:
             if self.process_name(window.element_info.process_id) != 'WeChatAppEx.exe': continue
             for doc in window.descendants(control_type='Document', auto_id='RootWebArea'):
                 # Read only document value/name, never full document text.
-                value = doc.iface_value.CurrentValue
+                if not doc.is_visible(): continue
+                try: value = self.document_value(doc)
+                except Deferred: continue
                 parsed = urlsplit(value)
                 if (parsed.scheme == 'weixin' and parsed.netloc == 'resourceid'
                     and parsed.path == '/SubscriptionProfile/profile.html'
@@ -123,6 +152,20 @@ class PywinautoDriver:
         if len(matches) != 1: return None
         window, doc, value = matches[0]
         if self.foreground() != window.handle: raise Deferred('foreground_mismatch')
+        tabs = [item for item in doc.descendants(control_type='Hyperlink')
+                if item.element_info.name == '文章' and item.is_visible()]
+        selected = None
+        if len(tabs) == 1:
+            try: selected = bool(tabs[0].is_selected())
+            except Exception: pass  # SelectionItemPattern may not be exposed.
+        if selected is False: raise Deferred('article_tab_not_selected')
+        if selected is None:
+            # The operator explicitly confirms this bound profile's article tab;
+            # no guessed click into an unverified mixed “全部” view.
+            try:
+                confirmed = datetime.fromisoformat(self.config['article_tab_confirmed_at'])
+                if confirmed.tzinfo is None: raise ValueError
+            except (KeyError, TypeError, ValueError): raise Deferred('article_tab_unconfirmed') from None
         self.window, self.document = window, doc
         return Profile('WeChatAppEx.exe', 'RootWebArea', 'Document', value, doc.element_info.name)
     def cards(self, limit=10):
@@ -134,9 +177,10 @@ class PywinautoDriver:
             if child.element_info.control_type == 'Text':
                 label = child.element_info.name
                 if label == '置顶': ordinary = False
-                elif re.fullmatch(r'今天|昨天|\d{1,2}月\d{1,2}日|\d{4}年\d{1,2}月\d{1,2}日', label): ordinary = True
+                elif re.fullmatch(r'今天|昨天|星期[一二三四五六日天]|周[一二三四五六日天]|\d{1,2}月\d{1,2}日|\d{4}年\d{1,2}月\d{1,2}日', label): ordinary = True
                 continue
             if not ordinary or child.element_info.control_type != 'Group': continue
+            if not self.click_scope(child, card=True): continue
             # Immediate text header only; do not traverse body descendants.
             texts = child.children(control_type='Text')
             if not texts: continue
@@ -172,10 +216,12 @@ class PywinautoDriver:
     def article_header(self, title):
         matches = []
         for doc in self.window.descendants(control_type='Document', auto_id='RootWebArea'):
-            value = doc.iface_value.CurrentValue
+            if not doc.is_visible(): continue
+            try: value = self.document_value(doc)
+            except Deferred: continue
             parsed = urlsplit(value)
             if parsed.scheme != 'https' or parsed.netloc != 'mp.weixin.qq.com' or parsed.path != '/s': continue
-            headings = doc.descendants(control_type='Heading', auto_id='activity-name')
+            headings = doc.descendants(auto_id='activity-name')
             publishers = doc.descendants(control_type='Button', auto_id='js_name')
             if len(headings) != 1 or len(publishers) != 1: continue
             if headings[0].element_info.name.strip() != title.strip(): continue
@@ -192,6 +238,7 @@ class PywinautoDriver:
         # Immediate title reread avoids clicking a recycled card control.
         texts = control.children(control_type='Text')
         if not texts or texts[0].element_info.name.strip() != card.title.strip(): raise Deferred('card_stale')
+        if not self.click_scope(control, card=True): raise Deferred('card_not_visible')
         self.click(control)
         deadline = time.monotonic() + 8
         while True:
@@ -235,9 +282,14 @@ def canonical_metadata(article: Article, expected_biz: str):
     p = urlsplit(article.url)
     if p.scheme != 'https' or p.netloc != 'mp.weixin.qq.com' or p.path != '/s':
         raise Deferred('article_scope')
-    query = parse_qs(p.query, keep_blank_values=True)
-    if any(len(query.get(k, [])) != 1 for k in KEYS): raise Deferred('article_identity')
-    fields = {k: query[k][0] for k in KEYS}
+    fields = {}
+    for pair in p.query.split('&'):
+        key, separator, value = pair.partition('=')
+        key, value = unquote(key), unquote(value)
+        if key not in KEYS: continue
+        if not separator or key in fields: raise Deferred('article_identity')
+        fields[key] = value
+    if set(fields) != set(KEYS): raise Deferred('article_identity')
     if fields['__biz'] != expected_biz: raise Deferred('publisher_mismatch')
     if not re.fullmatch(r'\d{1,20}', fields['mid']) or not re.fullmatch(r'\d{1,4}', fields['idx']) or not re.fullmatch(r'[a-fA-F0-9]{32}', fields['sn']):
         raise Deferred('article_identity')
@@ -427,7 +479,7 @@ def main():
         while True:
             try:
                 status, count = run_once(config, args.ledger, driver, send=args.send, scheduled=args.watch, register=args.register_source, config_path=args.config)
-                print(f'{status} count={count}', flush=True)
+                print(f'{status} count={count} coverage=visible_subset newness=unverified', flush=True)
             except Exception as error:
                 print(f'deferred error={type(error).__name__} count=0', flush=True)
             if not args.watch: break
