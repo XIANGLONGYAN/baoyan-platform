@@ -20,6 +20,7 @@ def check_interval(criteria):
 WERSS_RATE_LIMIT_RETRY_SECONDS = 60 * 60
 BUSY_RETRY_SECONDS = 5 * 60
 LEASE_SECONDS = 120
+DAILY_LEASE_SECONDS = 15 * 60
 MAX_FOLLOWS = 5
 
 # Topic discovery rows from preview builds remain stored until the discovery worker is available.
@@ -418,14 +419,14 @@ class Store:
             criteria = json.loads(row['criteria'])
             source = criteria.get('werss_biz') or criteria.get('publisher_id') or criteria.get('account')
             token = uuid4().hex
-            db.execute('INSERT OR REPLACE INTO wechat_daily_batches VALUES(?,?,?,?,0)', (day,source,token,now+LEASE_SECONDS))
+            db.execute('INSERT OR REPLACE INTO wechat_daily_batches VALUES(?,?,?,?,0)', (day,source,token,now+DAILY_LEASE_SECONDS))
             rows = db.execute(f"""SELECT *, {RECURRING} AS recurring FROM follows WHERE enabled=1
                 AND platform='wechat' AND {DAILY_SOURCE}=?
                 AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING})
                 AND (NOT EXISTS(SELECT 1 FROM wechat_baselines WHERE follow_id=follows.id) OR {RECURRING})""", (source,)).fetchall()
             follows = []
             for item in rows:
-                db.execute('UPDATE follows SET lease_token=?,lease_until=? WHERE id=?', (token,now+LEASE_SECONDS,item['id']))
+                db.execute('UPDATE follows SET lease_token=?,lease_until=? WHERE id=?', (token,now+DAILY_LEASE_SECONDS,item['id']))
                 follows.append(dict(item,lease_token=token,criteria=json.loads(item['criteria'])))
             return dict(day=day,source=source,token=token,follows=follows)
 
@@ -445,7 +446,10 @@ class Store:
                 self.finish(follow,evidence,error,now=now,pause=pause,_db=db)
                 from datetime import datetime, timezone, timedelta
                 local = datetime.fromtimestamp(now, timezone(timedelta(hours=8)))
-                next_due = int((local.replace(hour=12,minute=0,second=0,microsecond=0)+timedelta(days=1)).timestamp())
+                next_noon = local.replace(hour=12,minute=0,second=0,microsecond=0)
+                if next_noon <= local:
+                    next_noon += timedelta(days=1)
+                next_due = int(next_noon.timestamp())
                 db.execute('UPDATE follows SET due=? WHERE id=? AND enabled=1 AND last_checked=?',
                            (next_due,follow['id'],now))
 

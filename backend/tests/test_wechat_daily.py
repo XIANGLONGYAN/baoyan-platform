@@ -84,3 +84,62 @@ def test_owner_disabled_pre_and_post_collection(setup):
     assert state['calls']==0
     with store.database() as db:
         assert db.execute('SELECT count(*) FROM wechat_inbox').fetchone()[0]==0
+
+def test_global_lease_blocks_different_source_and_stale_worker_cannot_commit(setup):
+    from baoyan.modules.information_search.follows import DAILY_LEASE_SECONDS
+    store,state,run=setup
+    store.add_provider('carol','ODc2NTQzMjE=','second','MP_WXS_87654321')
+    now=stamp('2026-12-02')
+    batch=store.claim_daily_wechat(now=now)
+    assert batch
+    assert Store(store.path).claim_daily_wechat(now=now+300) is None
+    assert Store(store.path).claim_daily_wechat(now=now+DAILY_LEASE_SECONDS-1) is None
+    replacement=Store(store.path).claim_daily_wechat(now=now+DAILY_LEASE_SECONDS)
+    assert replacement and replacement['token']!=batch['token']
+    store.finish_daily_wechat(batch,[],now=now+DAILY_LEASE_SECONDS)
+    with store.database() as db:
+        assert db.execute('SELECT complete FROM wechat_daily_batches WHERE token=?',(replacement['token'],)).fetchone()[0]==0
+    store.defer_daily_wechat(replacement)
+
+
+def test_permission_owner_validity_rechecked_after_external_collection(setup):
+    store,state,run=setup
+    run(stamp('2026-12-02'))
+    state['new']=True
+    active={'alice':True,'bob':True}
+    state['hook']=lambda:active.update(alice=False)
+    run(stamp('2026-12-03'),active=lambda owner:active[owner])
+    with store.database() as db:
+        assert [r[0] for r in db.execute('SELECT owner FROM wechat_inbox')]==['bob']
+
+
+def test_legacy_recurring_publisher_uses_noon_batch(monkeypatch,tmp_path):
+    store=Store(tmp_path/'legacy-daily.db')
+    identifier=store.add('alice','wechat','biz:'+BIZ,'publisher',{'publisher_id':BIZ,'name':'publisher','unlisted_publisher':True})
+    store.toggle('alice',identifier,True,recurring=True)
+    calls=[]
+    async def collect(follow,**kwargs):
+        calls.append(follow['id'])
+        return [(json.dumps('/s/old'),'old','https://mp.weixin.qq.com/s/old','')],None
+    monkeypatch.setattr('baoyan.modules.information_search.follow_runner.collect',collect)
+    for now in (stamp('2026-12-02',3),stamp('2026-12-02'),stamp('2026-12-02',8)):
+        run_due(store,task_store=None,xhs_enabled=False,clock=lambda:now,owner_active=lambda _:True)
+    assert calls==[identifier]
+
+def test_account_status_failure_keeps_subscription_and_no_external_request(setup):
+    import sqlite3
+    store,state,run=setup
+    def unavailable(owner):raise sqlite3.OperationalError('status unavailable')
+    run(stamp('2026-12-02'),active=unavailable)
+    assert state['calls']==0
+    assert all(store.list(owner)[0]['enabled'] and store.list(owner)[0]['error']=='FOLLOW_ACCOUNT_STATUS_UNAVAILABLE'
+               for owner in ('alice','bob'))
+
+
+def test_finish_clock_after_midnight_uses_fresh_timestamp(setup):
+    store,state,run=setup
+    values=iter([stamp('2026-12-02',15,59),stamp('2026-12-03',0),stamp('2026-12-03',0)])
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:next(values),owner_active=lambda _:True)
+    row=store.list('alice')[0]
+    assert row['last_checked']==stamp('2026-12-03',0)
+    assert row['due']==stamp('2026-12-03',4)
