@@ -94,9 +94,10 @@ def university_accounts():
     return {account: official_url(url) for account, url in config.items()}
 
 
-async def read_hit(hit):
+async def read_hit(hit, *, metadata_only=False):
     try:
-        data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True)
+        options = {'metadata_only': True} if metadata_only else {}
+        data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True, **options)
     except WebError as error:
         hit._access_restricted = error.code == 'OFFICIAL_ACCESS_RESTRICTED'
         if hit._access_restricted or error.code == 'VERIFICATION_REQUIRED':
@@ -162,7 +163,7 @@ async def university_article_links(query):
 
 
 async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_links=None,
-                        allow_unlisted_publisher=False, direct_urls=()):
+                        allow_unlisted_publisher=False, direct_urls=(), metadata_only=False):
     selected = selected_ids()
     campus_accounts = university_accounts()
     if direct_urls:
@@ -199,7 +200,7 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
         if len(hits) == 6:
             break
 
-    publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
+    publisher_ids = await asyncio.gather(*(read_hit(hit, metadata_only=True) if metadata_only else read_hit(hit) for hit in hits.values()))
     if targeted and any(hit._access_restricted for hit in hits.values()):
         raise WebError('OFFICIAL_ACCESS_RESTRICTED')
     checked = []

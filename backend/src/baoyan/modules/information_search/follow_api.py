@@ -187,7 +187,7 @@ def create_router(store, discoveries, owner_dependency):
                 try:
                     cache.guard(store)
                     result = await asyncio.wait_for(
-                        search_wechat(term if payload.mode == 'article' else f'{term} 公众号', direct_urls=(original,) if original else ()), timeout=35,
+                        search_wechat(term if payload.mode == 'article' else f'{term} 公众号', direct_urls=(original,) if original else (), metadata_only=True), timeout=35,
                     )
                 except TimeoutError:
                     raise HTTPException(503, detail={'code': 'FOLLOW_TEMPORARILY_UNAVAILABLE'}) from None
@@ -230,7 +230,7 @@ def create_router(store, discoveries, owner_dependency):
                         if not references:
                             return [], {}
                         cache.guard(store)
-                        public_links = await search_wechat('', direct_urls=references)
+                        public_links = await search_wechat('', direct_urls=references, metadata_only=True)
                         return public_links.items, references
 
                     try:
@@ -255,7 +255,7 @@ def create_router(store, discoveries, owner_dependency):
         from . import wechat_search_cache as cache
         try:
             cache.guard(store)
-            article = read_article(payload.url, include_publisher=True)
+            article = read_article(payload.url, include_publisher=True, metadata_only=True)
             publisher, alias = article['publisher_id'], article['publisher_alias']
             selected, campus = selected_ids(), university_accounts()
         except WebError as error:
@@ -291,7 +291,7 @@ def create_router(store, discoveries, owner_dependency):
                     criteria['publisher_search_term'] = subject
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
-        seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
+        seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], '')
         identifier = store.add(owner, 'wechat', target, label, criteria, enabled=payload.enable_on_create, seed=seed, seed_publisher=publisher)
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})

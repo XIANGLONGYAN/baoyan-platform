@@ -72,7 +72,7 @@ def link_key(url):
     return tuple(parts)
 
 
-def read_article(url, *, include_publisher=False):
+def read_article(url, *, include_publisher=False, metadata_only=False):
     url = article_url(url)
     expected = link_key(url)
 
@@ -93,10 +93,10 @@ def read_article(url, *, include_publisher=False):
     check_target(final)
     if mime.partition(';')[0].strip().lower() not in ('text/html', 'application/xhtml+xml'):
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
-    return parse_article(content, url, include_publisher=include_publisher)
+    return parse_article(content, url, include_publisher=include_publisher, metadata_only=metadata_only)
 
 
-def parse_article(data, url, *, include_publisher=False):
+def parse_article(data, url, *, include_publisher=False, metadata_only=False):
     url = article_url(url)
     if len(data) > MAX_ARTICLE_BYTES:
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
@@ -106,7 +106,9 @@ def parse_article(data, url, *, include_publisher=False):
         raise ValueError('MESSAGE_ARTICLE_DISABLED') from None
     soup = BeautifulSoup(data.decode('utf-8', errors='replace'), 'html.parser')
     title, body = soup.select_one('#activity-name'), soup.select_one('#js_content')
-    if not title or not body or not body.get_text(strip=True):
+    if metadata_only and ((soup.title and soup.title.get_text(strip=True) in {'环境异常', '安全验证'}) or soup.select_one('#js_verify')):
+        raise WebError('VERIFICATION_REQUIRED')
+    if not title or (metadata_only and body is not None and body in title.parents) or (not metadata_only and (not body or not body.get_text(strip=True))):
         if (soup.title and soup.title.get_text(strip=True) in {'环境异常', '安全验证'}) or soup.select_one('#js_verify'):
             raise WebError('VERIFICATION_REQUIRED')
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
@@ -118,12 +120,15 @@ def parse_article(data, url, *, include_publisher=False):
             full_keys.add(canonical)
         if isinstance(requested, type(canonical)) and canonical != requested:
             raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
-    heading, article = title.get_text(strip=True), body.get_text(' ', strip=True)
+    heading = title.get_text(strip=True)
+    article = '' if metadata_only else body.get_text(' ', strip=True)
+    if metadata_only and not heading:
+        raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
     if len(article) > 200000:
         raise ValueError('MESSAGE_ARTICLE_TOO_LARGE')
     result = {'title': heading, 'text': article, 'url': url,
               'deadline_excerpts': re.findall(r'[^。！？]{0,50}(?:截止|截至)[^。！？]{0,80}', article)[:30]}
-    if include_publisher or full_keys:
+    if include_publisher or full_keys or metadata_only:
         result['publisher'], result['publisher_id'], result['publisher_alias'] = article_identity(soup, url)
         if result['publisher_id']:
             keys = set()
@@ -137,6 +142,8 @@ def parse_article(data, url, *, include_publisher=False):
                     keys.add((result['publisher_id'], mids[0], indexes[0]))
             if len(keys) == 1:
                 result['article_key'] = keys.pop()
+        if metadata_only and not (result['publisher'] and result['publisher_id'] and result.get('article_key')):
+            raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
         if full_keys and full_keys != {result.get('article_key')}:
             raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
         if not include_publisher:

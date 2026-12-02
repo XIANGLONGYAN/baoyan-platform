@@ -232,7 +232,7 @@ def test_article_follow_requires_verified_identity_and_duplicate_keeps_pause(tmp
     article = {'publisher':'精选保研','publisher_alias':'','publisher_id':'selected01'}
     article.update(url='https://mp.weixin.qq.com/s/example',title='seed article',text='example content')
     monkeypatch.setattr('baoyan.modules.information_search.follow_api.read_article',
-                        lambda url, include_publisher: article)
+                        lambda url, include_publisher, metadata_only=False: article)
     monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["selected01"]')
     monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS','{}')
     with TestClient(app) as client:
@@ -284,7 +284,7 @@ def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypat
     def download(url,*args,**kwargs):
         alias = 'wrong_alias' if url.endswith('/wrong') else 'tju_yz'
         meta = 'var mid = "7";\nvar idx = "1";' if has_tuple else ''
-        page = f'<head><script>var biz = "campus001";\nvar alias = "{alias}";\n{meta}</script></head><h1 id="activity-name">招生</h1><div id="js_content">正文</div>'
+        page = f'<head><script>var biz = "campus001";\nvar alias = "{alias}";\n{meta}</script></head><h1 id="activity-name">招生</h1><a id="js_name">校园号</a><div id="js_content">正文</div>'
         return url,'text/html',page.encode()
     async def search(self,query):
         return [{'url':url,'title':'index'} for url in ('https://mp.weixin.qq.com/s/wrong',short)]
@@ -292,7 +292,7 @@ def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypat
     monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
     def submit():
         response = client.post('/wechat-article-follows',json={'url':short})
-        assert response.is_success
+        assert response.is_success, response.text
         return response.json()['id']
     if seed_first:
         alice = submit()
@@ -306,7 +306,9 @@ def test_verified_campus_short_key_shared_by_worker_and_seed(tmp_path, monkeypat
     tick(2**32 + INTERVAL_SECONDS)
     # The same official page sometimes stops including mid/idx while still exposing its publisher ID.
     has_tuple = False
-    assert submit() == alice
+    # Public metadata registration must not guess a missing trusted article key.
+    rejected = client.post('/wechat-article-follows', json={'url': short})
+    assert rejected.status_code == 422
     tick(2**32 + 2*INTERVAL_SECONDS)
     with store.database() as db:
         def keys(identifier):
