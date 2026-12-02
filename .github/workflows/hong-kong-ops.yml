@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
 
 permissions:
   contents: read
@@ -142,7 +142,7 @@ jobs:
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_page.py /srv/yanluai/incoming/xhs_page.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_page.py'
       - name: Run scoped issue157 and issue158 operator support
-        if: contains(fromJSON('["inspect-157-158","restart-xhs-diagnostics","install-existing-zhihu","diagnose-office","probe-xhs-qr"]'), inputs.operation)
+        if: contains(fromJSON('["inspect-157-158","restart-xhs-diagnostics","install-existing-zhihu","diagnose-office","probe-xhs-qr","probe-xhs-qr-extended"]'), inputs.operation)
         env:
           GH_TOKEN: ${{ github.token }}
           OPS_REVISION: ${{ github.sha }}
@@ -157,6 +157,7 @@ jobs:
             install-existing-zhihu) action=install-zhihu;;
             diagnose-office) action=office;;
             probe-xhs-qr) action=probe-qr;;
+            probe-xhs-qr-extended) action=probe-qr-extended;;
             *) exit 1;;
           esac
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 240 -c "cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/issues157_158.py $action"
