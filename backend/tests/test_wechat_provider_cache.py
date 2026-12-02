@@ -122,6 +122,44 @@ def test_message_search_cached_during_cooldown_before_learning(tmp_path, monkeyp
     assert calls==['learning','article']
 
 
+def test_active_search_keeps_previously_delivered_and_read_article(tmp_path, monkeypatch):
+    from baoyan.modules.message_sources import api
+    from baoyan.modules.message_sources.wechat_search import WeChatResults, WeChatHit
+    from baoyan.modules.information_search import wechat_preferences as preferences
+    import json
+
+    url = 'https://mp.weixin.qq.com/s/sample'
+    store = Store(tmp_path / 'f.db')
+    with store.database() as db:
+        identifier = db.execute('''INSERT INTO wechat_inbox
+            (owner,source_key,label,title,url,excerpt,found,is_read)
+            VALUES(?,?,?,?,?,?,?,?) RETURNING id''',
+            ('alice', json.dumps('/s/sample'), 'Publisher', 'Old article', url, 'Old', 1, 1)).fetchone()[0]
+
+    async def learning(*args):
+        return preferences.Profile()
+
+    calls = []
+    async def search(query):
+        calls.append(query)
+        return WeChatResults(items=[WeChatHit(title='Old article', url=url)])
+
+    monkeypatch.setattr(preferences, 'refresh', learning)
+    monkeypatch.setattr(api, 'search_wechat', search)
+    app = FastAPI()
+    app.include_router(api.create_router(tmp_path / 'inbox.db', lambda user=Header(...): user,
+                                        follow_path=store.path))
+    with TestClient(app) as client:
+        response = client.post('/web-api/information-messages/wechat/search',
+                               json={'query': 'old article'}, headers={'user': 'alice'})
+        assert response.status_code == 200, response.text
+        assert [item['url'] for item in response.json()['items']] == [url]
+    assert calls == ['old article']
+    with store.database() as db:
+        assert [tuple(row) for row in db.execute(
+            'SELECT id,owner,url,is_read FROM wechat_inbox')] == [(identifier, 'alice', url, 1)]
+
+
 def test_search_lease_coalesces_and_releases_failure(tmp_path):
     from baoyan.modules.information_search import wechat_search_cache as cache
     import pytest
