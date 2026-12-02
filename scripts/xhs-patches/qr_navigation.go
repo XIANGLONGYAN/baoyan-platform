@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net/url"
 	"time"
+
+	"github.com/go-rod/rod"
 )
 
 // Only an observed regional redirect selects the alternative domestic entry.
@@ -13,35 +15,24 @@ func (a *LoginAction) fetchRegionalQrcode(ctx context.Context, start, fallback, 
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
 	pp := a.page.Context(ctx)
-	if err := pp.Navigate(start); err != nil {
-		return "", false, fmt.Errorf("qrcode initial navigation failed")
-	}
-	if err := pp.WaitLoad(); err != nil {
-		return "", false, fmt.Errorf("qrcode initial load failed")
-	}
-	info, err := pp.Info()
-	if err != nil {
-		return "", false, fmt.Errorf("qrcode landing inspection failed")
-	}
-	landing, err := url.Parse(info.URL)
-	if err != nil {
-		return "", false, fmt.Errorf("qrcode landing URL invalid")
-	}
-	if landing.Hostname() == regionalHost || landing.Hostname() == "www."+regionalHost {
-		if err := pp.Navigate(fallback); err != nil {
-			return "", false, fmt.Errorf("qrcode domestic navigation failed")
-		}
-		if err := pp.WaitLoad(); err != nil {
-			return "", false, fmt.Errorf("qrcode domestic load failed")
-		}
+	if err := navigateRegionalLogin(pp, start, fallback, regionalHost); err != nil {
+		return "", false, err
 	}
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
 	for {
 		state, err := pp.Eval(`() => {
-			if (document.querySelector('.main-container .user .link-wrapper .channel')) return {logged:true, src:''};
+			const visible = element => {
+				if (!element || !Array.from(element.getClientRects()).some(r => r.width > 0 && r.height > 0)) return false;
+				for (let node = element; node; node = node.parentElement) {
+					const style = getComputedStyle(node);
+					if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
+				}
+				return true;
+			};
+			if (visible(document.querySelector('.main-container .user .link-wrapper .channel'))) return {logged:true, src:''};
 			const image = document.querySelector('.login-container .qrcode-img');
-			return {logged:false, src:image ? (image.getAttribute('src') || '') : ''};
+			return {logged:false, src:visible(image) ? (image.getAttribute('src') || '') : ''};
 		}`)
 		if err != nil {
 			return "", false, fmt.Errorf("qrcode DOM inspection failed")
@@ -58,4 +49,55 @@ func (a *LoginAction) fetchRegionalQrcode(ctx context.Context, start, fallback, 
 		case <-ticker.C:
 		}
 	}
+}
+
+// The same navigation policy is used for QR extraction and fresh login checks.
+func navigateRegionalLogin(pp *rod.Page, start, fallback, regionalHost string) error {
+	if err := pp.Navigate(start); err != nil {
+		return fmt.Errorf("login initial navigation failed")
+	}
+	if err := pp.WaitLoad(); err != nil {
+		return fmt.Errorf("login initial load failed")
+	}
+	info, err := pp.Info()
+	if err != nil {
+		return fmt.Errorf("login landing inspection failed")
+	}
+	landing, err := url.Parse(info.URL)
+	if err != nil {
+		return fmt.Errorf("login landing URL invalid")
+	}
+	if landing.Hostname() == regionalHost || landing.Hostname() == "www."+regionalHost {
+		if err := pp.Navigate(fallback); err != nil {
+			return fmt.Errorf("login domestic navigation failed")
+		}
+		if err := pp.WaitLoad(); err != nil {
+			return fmt.Errorf("login domestic load failed")
+		}
+		info, err = pp.Info()
+		if err != nil {
+			return fmt.Errorf("login domestic inspection failed")
+		}
+		landing, err = url.Parse(info.URL)
+		if err != nil {
+			return fmt.Errorf("login domestic URL invalid")
+		}
+	}
+	expected, err := url.Parse(start)
+	if err != nil {
+		return fmt.Errorf("login entry URL invalid")
+	}
+	host, want := landing.Hostname(), expected.Hostname()
+	if host != want && host != "www."+want && "www."+host != want {
+		return fmt.Errorf("login domestic page unavailable")
+	}
+	return nil
+}
+
+func (a *LoginAction) checkRegionalLoginStatus(ctx context.Context, start, fallback, regionalHost string) (bool, error) {
+	_, logged, err := a.fetchRegionalQrcode(ctx, start, fallback, regionalHost)
+	if err != nil {
+		return false, fmt.Errorf("login status could not be determined")
+	}
+	return logged, nil
 }
