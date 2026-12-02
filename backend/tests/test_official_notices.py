@@ -195,9 +195,11 @@ def test_periodic_dispatch_is_a_real_huey_scheduled_task(tmp_path):
     from baoyan.jobs import build_queue
     from baoyan.modules.xiaohongshu.settings import Settings
     queue,_=build_queue(Settings(tmp_path,'synthetic-only'))
-    due=queue.read_periodic(datetime(2026,11,8,12,5))
+    due=[task for task in queue.read_periodic(datetime(2026,11,8,12,5))
+         if 'notices.dispatch' in task.name]
     assert len(due)==1 and 'notices.dispatch' in due[0].name
-    assert queue.read_periodic(datetime(2026,11,8,12,6))==[]
+    assert [task for task in queue.read_periodic(datetime(2026,11,8,12,6))
+            if 'notices.dispatch' in task.name]==[]
 
 
 
