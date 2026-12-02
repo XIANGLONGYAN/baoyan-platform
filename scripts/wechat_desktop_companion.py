@@ -510,6 +510,7 @@ def main():
                 print(f'{status} count={count} coverage=visible_subset newness=unverified', flush=True)
             except Exception as error:
                 print(f'deferred error={type(error).__name__} count=0', flush=True)
+                if not args.watch: return 1
             if not args.watch: break
             time.sleep(30)
     except Exception as error:

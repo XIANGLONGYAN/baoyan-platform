@@ -109,8 +109,16 @@ class Companion(unittest.TestCase):
             config=Path(d)/'config.json'; config.write_text(json.dumps(CONFIG))
             stream=io.StringIO()
             with patch.object(sys,'argv',['companion','--config',str(config),'--ledger',str(Path(d)/'ledger.json')]), patch.object(c,'run_once',side_effect=RuntimeError('COOKIE_PASSWORD_PRIVATEURL_BODY')), contextlib.redirect_stdout(stream):
-                c.main()
+                self.assertEqual(c.main(), 1)
             self.assertEqual(stream.getvalue(),'deferred error=RuntimeError count=0\n')
+    def test_cli_once_deferred_fails_and_success_succeeds(self):
+        with TemporaryDirectory() as d:
+            config=Path(d)/'config.json'; config.write_text(json.dumps(CONFIG))
+            arguments=['companion','--config',str(config),'--ledger',str(Path(d)/'ledger.json'),'--once']
+            for result, expected in ((c.Deferred('PRIVATE'),1),(('dry_run',2),0)):
+                with self.subTest(result=result), patch.object(sys,'argv',arguments), contextlib.redirect_stdout(io.StringIO()):
+                    options={'side_effect':result} if isinstance(result,Exception) else {'return_value':result}
+                    with patch.object(c,'run_once',**options): self.assertEqual(c.main(),expected)
     def test_biz_plus_preserved_and_duplicate_rejected(self):
         article=c.Article('owned',f'https://mp.weixin.qq.com/s?__biz=x+y=&mid=1&idx=1&sn={"a"*32}','标题','测试号')
         self.assertIn('x%2By%3D',c.canonical_metadata(article,'x+y=')[1]['url'])
