@@ -37,7 +37,7 @@ def main():
     apply(source)
     apply(source)  # Complete-source idempotence check.
     if args.browser:
-        subprocess.run(['go', 'test', './xiaohongshu', '-run', '^TestRegionalQrcode$', '-count=1'],
+        subprocess.run(['go', 'test', './xiaohongshu', '-run', '^Test(RegionalQrcode|RegionalLoginStatus|QrcodeContextDoesNotCancelBackgroundScan)$', '-count=1'],
                        cwd=source, env={**os.environ, 'XHS_TEST_BROWSER':args.browser}, check=True)
         if os.name != 'nt':
             subprocess.run(['go', 'test', '-tags=integration', '.', '-run',
@@ -50,7 +50,9 @@ def main():
     if digest != manifest['assets']['linux-amd64']['sha256']:
         raise ValueError('Built collector differs from reviewed binary checksum')
     (output/'receipt.json').write_text(json.dumps({'upstream_commit':COMMIT, 'go':version,
-        'source_sha256':SOURCE_SHA256, 'binary_sha256':digest, 'platform':'linux-amd64'}, indent=2)+'\n')
+        'source_sha256':SOURCE_SHA256, 'binary_sha256':digest, 'platform':'linux-amd64',
+        'patched_login_sha256':hashlib.sha256((source/'xiaohongshu/login.go').read_bytes()).hexdigest(),
+        'navigation_sha256':hashlib.sha256((source/'xiaohongshu/qr_navigation.go').read_bytes()).hexdigest()}, indent=2)+'\n')
     print('Verified collector artifact:', digest)
 
 if __name__ == '__main__': main()
