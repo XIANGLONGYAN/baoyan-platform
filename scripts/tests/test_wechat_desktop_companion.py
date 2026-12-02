@@ -87,6 +87,14 @@ class Companion(unittest.TestCase):
             self.assertEqual(json.loads((root/'config.json').read_text(encoding='utf-8'))['boundfollow_id'],'b'*32)
             self.assertEqual(len(http.calls),1);self.assertEqual(len(http.calls[0]),2)
             self.assertEqual(json.loads((root/'ledger.json').read_text())['binding'][1],'b'*32)
+    def test_restart_after_registration_before_ledger_save(self):
+        with TemporaryDirectory() as d:
+            ledger=Path(d)/'ledger.json';unbound={**CONFIG};unbound.pop('boundfollow_id')
+            c.save_ledger(ledger,c.load_ledger(ledger,unbound))
+            state=c.load_ledger(ledger,CONFIG)
+            self.assertEqual(state['binding'][1],CONFIG['boundfollow_id'])
+            wrong={**CONFIG,'owner_id':'other'}
+            with self.assertRaises(c.Deferred):c.load_ledger(ledger,wrong)
     def test_actual_driver_fails_before_unknown_click(self):
         driver=c.PywinautoDriver(CONFIG)
         with patch.object(c,'exact_profile'):

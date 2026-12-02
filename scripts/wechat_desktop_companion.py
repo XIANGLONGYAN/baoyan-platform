@@ -331,7 +331,14 @@ def load_ledger(path, config):
     binding = [config.get(k) for k in ('owner_id','boundfollow_id','profile_username','expected_biz')]
     if path.exists():
         ledger = json.loads(path.read_text(encoding='utf-8'))
-        if ledger['binding'] != binding: raise Deferred('ledger_binding_mismatch')
+        if ledger['binding'] != binding:
+            # Registration may commit remotely/config locally before a crash
+            # writes its ledger. Only promote an empty, not-yet-bound ledger.
+            previous = ledger['binding']
+            if (previous[1] is None and binding[1] and not ledger['baseline'] and not ledger['seen']
+                and [previous[i] for i in (0,2,3)] == [binding[i] for i in (0,2,3)]):
+                ledger['binding'] = binding
+            else: raise Deferred('ledger_binding_mismatch')
         return ledger
     return {'binding':binding, 'completed_day':None, 'seen':[], 'baseline':False}
 
@@ -385,8 +392,9 @@ def run_once(config, ledger_path, driver, transport=None, *, send=False, now=Non
         try:
             if register and not config.get('boundfollow_id'):
                 receipt = client.register(list(batch.values()))
-                config['boundfollow_id'] = receipt['id']
-                if config_path is not None: save_ledger(config_path,config)
+                updated_config = {**config, 'boundfollow_id':receipt['id']}
+                if config_path is not None: save_ledger(config_path,updated_config)
+                config.update(updated_config)
                 ledger['binding'][1] = receipt['id']
             else: client.submit(list(batch.values()))
         except Exception:
