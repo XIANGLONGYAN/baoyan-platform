@@ -69,3 +69,89 @@ def test_body_and_unknown_fields_forbidden(app_store):
     assert submit(client,identifier,[{**REAL,'body':'not accepted'}]).status_code==422
     assert submit(client,identifier,[REAL],raw_url='secret').status_code==422
     assert submit(client,identifier,[{**REAL,'title':' '*3}]).status_code==422
+
+PROFILE='gh_8bba5f4e6454'
+
+def register(client,articles,owner='alice',**changes):
+    payload={'profile_id':PROFILE,'publisher_name':'中国青年报','enable':True,'articles':articles,**changes}
+    return client.post('/wechat-desktop-sources',headers={'user':owner},json=payload)
+
+
+def test_desktop_registration_no_external_call_and_excluded_from_workers(tmp_path,monkeypatch):
+    from datetime import datetime
+    from baoyan.modules.information_search.follow_runner import run_due
+    store=Store(tmp_path/'new-desktop.db')
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    monkeypatch.setattr('baoyan.modules.message_sources.werss.WeRSS.subscribe',lambda *a:pytest.fail('no external registration'))
+    monkeypatch.setattr('baoyan.modules.message_sources.werss.WeRSS.collect',lambda *a:pytest.fail('desktop must not run through WeRSS'))
+    result=register(client,[REAL])
+    assert result.status_code==200,result.text
+    data=result.json();assert data['baseline_established'] and data['inbox_added']==0
+    identifier=data['id']
+    with store.database() as db:
+        row=db.execute('SELECT * FROM follows WHERE id=?',(identifier,)).fetchone()
+        criteria=json.loads(row['criteria'])
+        assert criteria['collector']=='desktop' and criteria['desktop_profile_id']==PROFILE
+        assert row['last_checked'] and row['due'] and row['error'] is None
+        # A distinct owner's WeRSS source with the same biz must not fan out to this desktop follow.
+    other=store.add_provider('bob',BIZ,'same','MP_WXS_2396676120')
+    noon=int(datetime.fromisoformat('2030-01-01T04:00:00+00:00').timestamp())
+    batch=store.claim_daily_wechat(now=noon)
+    assert batch and [f['id'] for f in batch['follows']]==[other]
+    store.defer_daily_wechat(batch)
+    store.toggle('bob',other,False)
+    run_due(store,task_store=None,xhs_enabled=False,clock=lambda:noon,owner_active=lambda _:True)
+    assert store.claim(now=noon) is None and store.claim_daily_wechat(now=noon) is None
+    repeat=register(client,[REAL]);assert repeat.json()['id']==identifier and repeat.json()['evidence_added']==0
+    assert register(client,[REAL,FIXTURE]).json()['inbox_added']==1
+    store.toggle('alice',identifier,False)
+    assert register(client,[REAL]).status_code==409
+    assert not store.list('alice')[0]['enabled']
+
+
+def test_registration_permission_profile_binding_and_atomic_rollback(tmp_path):
+    store=Store(tmp_path/'registration.db')
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    assert register(client,[REAL],enable=False).status_code==409
+    assert store.list('alice')==[]
+    assert register(client,[{**REAL,'title':' '}]).status_code==422
+    assert store.list('alice')==[]
+    first=register(client,[REAL]);assert first.status_code==200
+    assert register(client,[REAL],profile_id='gh_aaaaaaaaaaaa').status_code==422
+    other={**REAL,'url':REAL['url'].replace('MjM5NjY3NjEyMA%3D%3D','MTIzNDU2Nzg%3D')}
+    assert register(client,[other]).status_code==422
+    # Untrusted profile claims are isolated between owners.
+    assert register(client,[other],owner='bob').status_code==200
+    with store.database() as db:
+        assert db.execute('SELECT count(*) FROM wechat_desktop_profiles').fetchone()[0]==2
+
+
+def test_existing_werss_channel_and_paused_state_are_preserved(app_store):
+    client,store,identifier=app_store
+    first=register(client,[REAL]);assert first.status_code==200 and first.json()['id']==identifier
+    with store.database() as db:
+        assert 'collector' not in json.loads(db.execute('SELECT criteria FROM follows WHERE id=?',(identifier,)).fetchone()[0])
+    store.toggle('alice',identifier,False)
+    assert register(client,[REAL]).status_code==409
+    with store.database() as db:
+        assert not db.execute('SELECT 1 FROM wechat_delivery_permissions WHERE follow_id=?',(identifier,)).fetchone()
+
+def test_registration_limit_and_storage_failure_roll_back_source_and_permission(tmp_path):
+    from baoyan.modules.information_search.follows import MAX_FOLLOWS
+    import sqlite3
+    store=Store(tmp_path/'registration-rollback.db')
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    for i in range(MAX_FOLLOWS):store.add('full','zhihu',str(i),str(i),{'query':'fixture'})
+    limited=register(client,[REAL],owner='full')
+    assert limited.status_code==409 and limited.json()['detail']['code']=='FOLLOW_LIMIT_REACHED'
+    with store.database() as db:
+        db.execute("""CREATE TRIGGER fail_fixture BEFORE INSERT ON follow_evidence
+            WHEN NEW.title='SYNTHETIC FIXTURE SECOND ARTICLE'
+            BEGIN SELECT RAISE(ABORT,'synthetic write failure'); END""")
+    with pytest.raises(sqlite3.IntegrityError):register(client,[REAL,FIXTURE])
+    assert store.list('alice')==[]
+    with store.database() as db:
+        assert not db.execute("SELECT 1 FROM wechat_delivery_permissions WHERE owner='alice'").fetchone()
+        assert db.execute('SELECT count(*) FROM follow_evidence').fetchone()[0]==0
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_desktop_profiles'").fetchone():
+            assert not db.execute("SELECT 1 FROM wechat_desktop_profiles WHERE owner='alice'").fetchone()

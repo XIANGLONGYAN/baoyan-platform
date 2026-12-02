@@ -2,10 +2,12 @@
 import json
 import re
 import time
+from contextlib import nullcontext
+from datetime import datetime, timezone, timedelta
 from urllib.parse import urlsplit, unquote, urlencode
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from baoyan.web_sources import WebError
 from baoyan.modules.message_sources.werss import identity
 from . import wechat_delivery
@@ -28,6 +30,18 @@ class DesktopReceipt(BaseModel):
     inbox_added: int
     baseline_established: bool
     provenance: str = 'desktop_user_metadata'
+
+
+class DesktopSource(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    profile_id: str = Field(pattern=r'^gh_[0-9a-f]{12}$')
+    publisher_name: str = Field(min_length=1,max_length=100)
+    enable: StrictBool = False
+    articles: list[DesktopLink] = Field(min_length=1,max_length=50)
+
+
+class DesktopSourceReceipt(DesktopReceipt):
+    id: str
 
 
 def canonical_article(url):
@@ -54,15 +68,16 @@ def canonical_article(url):
     return fields['__biz'], key, 'https://mp.weixin.qq.com/s?' + urlencode(fields)
 
 
-def receive(store, owner, payload):
+def receive(store, owner, payload, *, _db=None):
     articles = []
     for item in payload.articles:
         publisher,key,url = canonical_article(item.url)
         if not item.title.strip():
             raise ValueError('DESKTOP_LINK_INVALID')
         articles.append((publisher,key,item.title.strip(),url))
-    with store.database() as db:
-        db.execute('BEGIN IMMEDIATE')
+    with (nullcontext(_db) if _db is not None else store.database()) as db:
+        if _db is None:
+            db.execute('BEGIN IMMEDIATE')
         row = db.execute("SELECT * FROM follows WHERE owner=? AND id=? AND platform='wechat'",
                          (owner,payload.follow_id)).fetchone()
         if not row:
@@ -109,9 +124,51 @@ def receive(store, owner, payload):
                 (owner,source_key,target,label,title,url,excerpt,found) VALUES(?,?,?,?,?,?,?,?)""",
                        (owner,key,follow['target'],follow['label'],title,url,excerpt,now))
         preferences.import_read_state(db,owner)
+        if follow['criteria'].get('collector') == 'desktop':
+            local = datetime.fromtimestamp(now,timezone(timedelta(hours=8)))
+            noon = local.replace(hour=12,minute=0,second=0,microsecond=0)
+            if noon <= local:
+                noon += timedelta(days=1)
+            db.execute('UPDATE follows SET last_checked=?,due=?,error=NULL WHERE owner=? AND id=?',
+                       (now,int(noon.timestamp()),owner,follow['id']))
         after_inbox = db.execute('SELECT count(*) FROM wechat_inbox WHERE owner=?',(owner,)).fetchone()[0]
         return dict(evidence_added=added,inbox_added=after_inbox-before_inbox,
                     baseline_established=first_desktop_batch)
+
+
+def register_source(store, owner, payload):
+    publishers = {canonical_article(item.url)[0] for item in payload.articles}
+    if len(publishers) != 1 or not payload.publisher_name.strip():
+        raise ValueError('DESKTOP_PUBLISHER_MISMATCH')
+    publisher = publishers.pop()
+    with store.database() as db:
+        db.execute('BEGIN IMMEDIATE')
+        db.execute("""CREATE TABLE IF NOT EXISTS wechat_desktop_profiles(
+            owner TEXT NOT NULL,profile_id TEXT NOT NULL,biz TEXT NOT NULL,
+            PRIMARY KEY(owner,profile_id),UNIQUE(owner,biz))""")
+        bindings = db.execute('SELECT profile_id,biz FROM wechat_desktop_profiles WHERE owner=? AND (profile_id=? OR biz=?)',
+                              (owner,payload.profile_id,publisher)).fetchall()
+        if any(row['profile_id'] != payload.profile_id or row['biz'] != publisher for row in bindings):
+            raise ValueError('DESKTOP_PROFILE_CONFLICT')
+        existing = db.execute("SELECT id FROM follows WHERE owner=? AND platform='wechat' AND target=?",
+                              (owner,'biz:'+publisher)).fetchone()
+        if existing:
+            identifier = existing['id']
+        else:
+            if not payload.enable:
+                raise PermissionError('FOLLOW_UPDATES_NOT_ENABLED')
+            identifier = store._add_provider(db,owner,publisher,payload.publisher_name.strip(),identity(publisher))
+            if not identifier:
+                raise PermissionError('FOLLOW_LIMIT_REACHED')
+            criteria = {'werss_biz':publisher,'werss_id':identity(publisher),
+                        'collector':'desktop','desktop_profile_id':payload.profile_id}
+            db.execute('UPDATE follows SET criteria=? WHERE owner=? AND id=?',
+                       (json.dumps(criteria),owner,identifier))
+        # Receive checks the existing owner's enable/permission state without restoring it.
+        result = receive(store,owner,DesktopBatch(follow_id=identifier,articles=payload.articles),_db=db)
+        db.execute('INSERT OR IGNORE INTO wechat_desktop_profiles VALUES(?,?,?)',
+                   (owner,payload.profile_id,publisher))
+        return dict(id=identifier,**result)
 
 
 def create_router(store, owner_dependency):
@@ -125,6 +182,18 @@ def create_router(store, owner_dependency):
             raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'}) from None
         except PermissionError:
             raise HTTPException(409,detail={'code':'FOLLOW_UPDATES_NOT_ENABLED'}) from None
+        except (ValueError,WebError) as error:
+            code = str(error) if not isinstance(error,WebError) else 'DESKTOP_LINK_INVALID'
+            raise HTTPException(422,detail={'code':code}) from None
+
+    @router.post('/wechat-desktop-sources', response_model=DesktopSourceReceipt)
+    def register(payload: DesktopSource, owner: str = Depends(owner_dependency)):
+        try:
+            return register_source(store,owner,payload)
+        except PermissionError as error:
+            raise HTTPException(409,detail={'code':str(error)}) from None
+        except LookupError:
+            raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'}) from None
         except (ValueError,WebError) as error:
             code = str(error) if not isinstance(error,WebError) else 'DESKTOP_LINK_INVALID'
             raise HTTPException(422,detail={'code':code}) from None

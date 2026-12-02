@@ -184,7 +184,7 @@ class Store:
                 WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
                 dict(row, due=(max(row['due'] or 0,next_batch_due(db, (json.loads(row['criteria']).get('werss_biz') or json.loads(row['criteria']).get('publisher_id') or json.loads(row['criteria']).get('account')), int(time.time())))
-                               if row['enabled'] and row['platform']=='wechat' and row['recurring_enabled'] else row['due']),
+                               if row['enabled'] and row['platform']=='wechat' and row['recurring_enabled'] and json.loads(row['criteria']).get('collector')!='desktop' else row['due']),
                      check_interval_seconds=check_interval(json.loads(row['criteria'])), updates_available=not row['baseline_ready'],
                      recurring_available=row['platform'] == 'wechat' and not row['target'].startswith('topic-discovery:')
                                         and wechat_delivery.can_enable(row),
@@ -400,6 +400,7 @@ class Store:
                 AND NOT (platform='wechat' AND json_type(criteria,'$.werss_biz') IS 'text'
                     AND EXISTS (SELECT 1 FROM follow_source_cooldowns WHERE source='werss' AND until_time>?))
                 AND NOT (platform='wechat' AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING}))
+                AND COALESCE(json_extract(criteria,'$.collector'),'')!='desktop'
                 AND (lease_until IS NULL OR lease_until<=?) ORDER BY due,id LIMIT 1""", (now, now, now)).fetchone()
             if row is None:
                 return None
@@ -432,6 +433,7 @@ class Store:
                 return None
             row = db.execute(f"""SELECT *, {RECURRING} AS recurring FROM follows
                 WHERE enabled=1 AND platform='wechat' AND {DAILY_SOURCE} IS NOT NULL
+                AND COALESCE(json_extract(criteria,'$.collector'),'')!='desktop'
                 AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING})
                 AND (NOT EXISTS(SELECT 1 FROM wechat_baselines WHERE follow_id=follows.id) OR {RECURRING})
                 AND NOT EXISTS(SELECT 1 FROM wechat_daily_batches b WHERE b.day=?
@@ -445,6 +447,7 @@ class Store:
             db.execute('INSERT OR REPLACE INTO wechat_daily_batches VALUES(?,?,?,?,0)', (day,source,token,now+DAILY_LEASE_SECONDS))
             rows = db.execute(f"""SELECT *, {RECURRING} AS recurring FROM follows WHERE enabled=1
                 AND platform='wechat' AND {DAILY_SOURCE}=?
+                AND COALESCE(json_extract(criteria,'$.collector'),'')!='desktop'
                 AND (json_type(criteria,'$.werss_biz') IS 'text' OR {RECURRING})
                 AND (NOT EXISTS(SELECT 1 FROM wechat_baselines WHERE follow_id=follows.id) OR {RECURRING})""", (source,)).fetchall()
             follows = []
