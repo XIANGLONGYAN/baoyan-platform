@@ -40,6 +40,23 @@ class HTTP:
         self.calls.append(batch); return {'baseline_established': len(self.calls)==1}
 
 class Companion(unittest.TestCase):
+    def test_publication_header_requires_explicit_date_and_time(self):
+        expected = int(NOON.timestamp())
+        for text in ('2026年12月2日 12:00', '2026-12-02 12:00:00'):
+            self.assertEqual(c.header_published_at(text), expected)
+        for text in ('今天 12:00', '星期六', '2026年12月2日', '2026年12-2日 12:00',
+                     '2026-02-30 12:00', '2026-12-02 25:00', '', None):
+            self.assertIsNone(c.header_published_at(text))
+        # Minute precision never advances into that minute or uses discovery time.
+        self.assertEqual(c.header_published_at('2026-12-02 12:00'), expected)
+    def test_publication_time_metadata_is_optional_and_strict(self):
+        article = UI().open_article(c.Card('1', '同题'))
+        self.assertNotIn('published_at', c.canonical_metadata(article, BIZ)[1])
+        timed = c.Article(article.token, article.url, article.title, article.publisher, int(NOON.timestamp()))
+        self.assertEqual(c.canonical_metadata(timed, BIZ)[1]['published_at'], int(NOON.timestamp()))
+        for invalid in (True, '1796184000', -1):
+            with self.assertRaises(c.Deferred):
+                c.canonical_metadata(c.Article(article.token, article.url, article.title, article.publisher, invalid), BIZ)
     def test_metadata_batch_dryrun_and_strip(self):
         with TemporaryDirectory() as d:
             ledger=Path(d)/'ledger.json'; ui=UI(); http=HTTP()
@@ -188,6 +205,20 @@ class Lifecycle(c.PywinautoDriver):
     def descendants(self,**filters):return self.tree().descendants(**filters)
 
 class TabLifecycle(unittest.TestCase):
+    def test_explicit_header_time_survives_owned_tab_capture(self):
+        driver=Lifecycle()
+        original=driver.tree
+        def tree():
+            root=original()
+            for doc in root.nodes:
+                if doc.element_info.control_type=='Document' and doc.iface_value.CurrentValue.startswith('https://mp.weixin.qq.com/s?'):
+                    doc.nodes.extend([Node('Text','2026年12月2日 12:00',aid='publish_time'),
+                                      Node('Text','2099年1月1日 00:00',aid='js_content')])
+            return root
+        driver.tree=tree
+        article=driver.open_article(c.Card('1','同题'))
+        self.assertEqual(article.published_at,int(NOON.timestamp()))
+        self.assertTrue(driver.close_article(article.token))
     def test_foreground_binding_works_when_enumeration_omits_window(self):
         config={**CONFIG,'article_tab_confirmed_at':'2026-12-02T12:00:00+08:00'}
         driver=c.PywinautoDriver(config)

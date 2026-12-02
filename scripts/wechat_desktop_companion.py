@@ -44,6 +44,7 @@ class Article:
     url: str
     title: str  # header activity-name only, never document/body text
     publisher: str  # header js_name only
+    published_at: int | None = None  # explicit header time only, never discovery time
 
 class UIDriver(Protocol):
     def busy(self) -> bool: ...
@@ -62,6 +63,28 @@ def uia_controls(root, method, *, control_type=None, auto_id=None):
     values = getattr(root, method)(**filters)
     if auto_id is None: return values
     return [value for value in values if value.element_info.automation_id == auto_id]
+
+
+def header_published_at(value):
+    """Parse an explicit China-time header; relative/date-only labels stay unknown.
+
+    A minute-only timestamp is its lower bound, so it cannot prove publication
+    after a baseline inside that same minute. Never substitute the current time.
+    """
+    if not isinstance(value, str) or len(value) > 64:
+        return None
+    match = None
+    for date in (r'(\d{4})年(\d{1,2})月(\d{1,2})日', r'(\d{4})-(\d{1,2})-(\d{1,2})'):
+        match = re.fullmatch(r'\s*' + date + r'\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*', value)
+        if match:
+            break
+    if not match:
+        return None
+    try:
+        year, month, day, hour, minute, second = (int(v or 0) for v in match.groups())
+        return int(datetime(year, month, day, hour, minute, second, tzinfo=CHINA).timestamp())
+    except ValueError:
+        return None
 
 def client_screen_bounds(window):
     """True client area via WinAPI; UIAWrapper has no client_rect method."""
@@ -258,7 +281,9 @@ class PywinautoDriver:
             publishers = uia_controls(doc, 'descendants', control_type='Button', auto_id='js_name')
             if len(headings) != 1 or len(publishers) != 1: continue
             if headings[0].element_info.name.strip() != title.strip(): continue
-            article = Article('', value, headings[0].element_info.name, publishers[0].element_info.name)
+            times = uia_controls(doc, 'descendants', control_type='Text', auto_id='publish_time')
+            published = header_published_at(times[0].element_info.name) if len(times) == 1 else None
+            article = Article('', value, headings[0].element_info.name, publishers[0].element_info.name, published)
             canonical_metadata(article, self.config['expected_biz'])
             if article.publisher.strip() == self.config['account_name']: matches.append(article)
         if len(matches) != 1: raise Deferred('article_document_unknown')
@@ -286,7 +311,7 @@ class PywinautoDriver:
                 else:
                     token = str(identity)
                     self._owned[token] = (identity, set(before))
-                    return Article(token, article.url, article.title, article.publisher)
+                    return Article(token, article.url, article.title, article.publisher, article.published_at)
             elif set(after) != set(before): raise Deferred('new_tab_ambiguous')
             if time.monotonic() >= deadline: raise Deferred('new_tab_unknown')
             time.sleep(.2)
@@ -331,7 +356,12 @@ def canonical_metadata(article: Article, expected_biz: str):
     url = 'https://mp.weixin.qq.com/s?' + urlencode(fields)
     # Keep identity compatible with backend; title and sn are not identities.
     identity = json.dumps([fields['__biz'], fields['mid'], fields['idx']])
-    return identity, {'title': title, 'url': url}
+    metadata = {'title': title, 'url': url}
+    if article.published_at is not None:
+        if type(article.published_at) is not int or article.published_at < 0:
+            raise Deferred('article_time_invalid')
+        metadata['published_at'] = article.published_at
+    return identity, metadata
 
 def validate_config(config, *, register=False):
     p = urlsplit(config['workbench_origin'])
