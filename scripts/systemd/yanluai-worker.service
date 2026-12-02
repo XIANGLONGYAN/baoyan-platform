@@ -11,6 +11,7 @@ Group=yanluai
 WorkingDirectory=/srv/yanluai/current
 EnvironmentFile=/etc/yanluai/workbench.env
 EnvironmentFile=-/etc/yanluai/xhs-personal.env
+Environment=BAOYAN_SOFFICE=/opt/libreoffice26.2/program/soffice
 ExecStart=/srv/yanluai/current/backend/.venv/bin/baoyan-xhs-worker
 Restart=on-failure
 RestartSec=3
