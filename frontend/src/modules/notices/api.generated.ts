@@ -639,7 +639,10 @@ export interface components {
         };
         /** FollowTarget */
         FollowTarget: {
-            /** Department */
+            /**
+             * Department
+             * @default
+             */
             department: string;
             /** School */
             school: string;
@@ -651,7 +654,10 @@ export interface components {
         };
         /** FollowTargetRead */
         FollowTargetRead: {
-            /** Department */
+            /**
+             * Department
+             * @default
+             */
             department: string;
             /**
              * Id
