@@ -261,6 +261,12 @@ export interface components {
              * @default false
              */
             in_inbox: boolean;
+            /**
+             * Platform
+             * @default wechat
+             * @enum {string}
+             */
+            platform: "official" | "wechat" | "diandian";
             /** Received */
             received: string;
             /** Source */
@@ -310,7 +316,7 @@ export interface components {
              * Channel
              * @enum {string}
              */
-            channel: "web" | "wechat" | "zhihu" | "xiaohongshu";
+            channel: "web" | "wechat" | "zhihu" | "xiaohongshu" | "diandian";
             /** Excerpt */
             excerpt: string;
             /** Received */
@@ -384,7 +390,7 @@ export interface components {
              * Channel
              * @enum {string}
              */
-            channel: "web" | "wechat" | "zhihu" | "xiaohongshu";
+            channel: "web" | "wechat" | "zhihu" | "xiaohongshu" | "diandian";
             /** Due */
             due?: number | null;
             /**
@@ -753,7 +759,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                channel: "web" | "wechat" | "zhihu" | "xiaohongshu";
+                channel: "web" | "wechat" | "zhihu" | "xiaohongshu" | "diandian";
             };
             cookie?: never;
         };

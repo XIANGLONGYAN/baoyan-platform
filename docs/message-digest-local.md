@@ -222,3 +222,12 @@ backend/.venv/Scripts/python.exe scripts/check_message_digest_live.py
 18441 的启动器为此实例的消息库和账号库同时消费关键词定时与公众号每日批次。微信公众号桌面来源按北京时间12点到期后显示等待本人桌面助手；收到匹配账号、关注及发布者的真实回执后更新下次到期。网页服务不启动微信桌面操作。绑定时使用各自本地工作台账号登录，校验本人和启用的关注。默认网页验收账号使用 scripts/bind_wechat_desktop_pilot.py --account web；昨晚的单篇实机账号使用 --account companion --follow-id 对应原ID。生成的配置位于忽略目录 var/wechat-desktop-pilot/bound-companions 下，各owner与follow使用各自的配置、授权和独立进度文件。
 
 两账号的个人文章、收件和跟进结果分别核查。昨晚单篇的同owner、同follow、同标题和规范链接已经读回，个人文章1份，真实公开阅读本次返回需要验证。同一真实文章重放在临时库得到基线1、重复0、推送0；两天增量验证使用受控UI和时间，已证明值班扫描、正式API、受绑定的同账号助手、基线、新文推送和重跑去重。正式用户新文章和自然推送仍待现场，进展收据见私有目录 noon-last-night-owner.json。12月2日18180的refresh超时、同轮上游200013属于另一实例，不能当作18441的扫描结果或归因。
+
+
+## 小红书点点每日推送
+
+在消息速递顶部「管理关注 → 管理定时关注」选择“小红书点点”，沿用本人的学校与学院，填写关键词后启用。默认每天检查，首次建立基线；后续首次匹配的可读引用出现在「公众号与消息」页的小红书点点分组。点击标题打开实际来源。普通“小红书”仍使用独立检索通道。
+
+运行每日调度的进程需设置 `XHS_DIANDIAN_ENABLED=1`，并有项目 Playwright Chromium 运行时。默认隔离目录为工作台数据目录中的 `diandian-profiles/<sha256(owner)>`，可用 `XHS_DIANDIAN_PROFILE_ROOT` 更换根目录。`XHS_SESSION_ROOT` 如已提供同一用户的受权采集器登录文件，可用于该用户的无头浏览器授权初始化。后台最多并行三个点点规则，每个任务最多等待240秒。只给了远程采集器 socket、没有同账号可用本地授权时，规则保留待授权，前端显示下次检查状态。
+
+收据位于当前工作树 `var/wechat-desktop-pilot/diandian-daily-replay.json` 和 `var/diandian-same-owner-pilot/live-receipt.json`。历史授权来源回放首轮零、次日两篇、重扫仍两篇，桌面和手机宽度已检查。2026-12-03 原18226试点同一用户的新无头现场测试被点点页面提示网络受限，基线与实际推送均为零。

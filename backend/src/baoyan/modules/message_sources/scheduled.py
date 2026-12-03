@@ -14,8 +14,8 @@ from baoyan.modules.official_notices.following import read as read_scopes
 from baoyan.web_sources import WebError
 from .inbox import database
 
-Channel = Literal['web', 'wechat', 'zhihu', 'xiaohongshu']
-CHANNELS = ('web', 'wechat', 'zhihu', 'xiaohongshu')
+Channel = Literal['web', 'wechat', 'zhihu', 'xiaohongshu', 'diandian']
+CHANNELS = ('web', 'wechat', 'zhihu', 'xiaohongshu', 'diandian')
 SECONDS = {'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800}
 Word = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
 
@@ -141,12 +141,14 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
     with connect(path) as db:
         db.execute('BEGIN IMMEDIATE')
         row = db.execute("""SELECT * FROM keyword_watches WHERE due<=? AND (lease IS NULL OR expires<=?)
-            ORDER BY due,rowid LIMIT 1""", (now, now)).fetchone()
+            AND (channel!='diandian' OR (SELECT count(*) FROM keyword_watches
+                WHERE channel='diandian' AND lease IS NOT NULL AND expires>?)<3)
+            ORDER BY due,rowid LIMIT 1""", (now, now, now)).fetchone()
         if not row:
             return
         owner, channel = row['owner'], row['channel']
         db.execute('UPDATE keyword_watches SET lease=?,expires=? WHERE owner=? AND channel=?',
-                   (token, now + 120, owner, channel))
+                   (token, now + (300 if channel == 'diandian' else 120), owner, channel))
     rule = Rule.model_validate_json(row['rule'])
     scopes = scopes_for(notices, owner)
     fingerprint = json.dumps([s.model_dump() for s in scopes], sort_keys=True)
@@ -159,7 +161,7 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
         if not pairs:
             raise WebError('SCHOOL_SCOPE_REQUIRED')
         scope, word = pairs[cursor]
-        records = asyncio.run(asyncio.wait_for(collector(owner, channel, scope, word), timeout=55))
+        records = asyncio.run(asyncio.wait_for(collector(owner, channel, scope, word), timeout=240 if channel == 'diandian' else 55))
         if not owner_active(owner):
             raise WebError('FOLLOW_OWNER_INACTIVE')
     except WebError as exc:

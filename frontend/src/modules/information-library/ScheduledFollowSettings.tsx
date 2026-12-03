@@ -7,7 +7,7 @@ import { useAuth } from '../accounts/AuthProvider';
 import type { components } from '../information-messages/api.generated';
 import './scheduled-follow.css';
 
-const labels = { web: '公开网页', wechat: '微信公众号', zhihu: '知乎', xiaohongshu: '小红书' } as const;
+const labels = { web: '公开网页', wechat: '微信公众号', zhihu: '知乎', xiaohongshu: '小红书', diandian: '小红书点点' } as const;
 type Row = components['schemas']['Status'];
 type Result = components['schemas']['State'];
 type Settings = components['schemas']['Rule'];
@@ -69,6 +69,13 @@ function SourceForm({ row, save }: { row: Row; save: (settings: Settings) => Pro
       <button type="submit" className="button button--secondary">{mutation.isPending ? '正在保存…' : '保存设置'}</button>
     </fieldset>
     {validation && <p role="alert">{validation}</p>}
+    {row.channel === 'diandian' && row.enabled && row.error && <p role="status">{
+      row.error === 'DIANDIAN_LOGIN_REQUIRED' ? '点点待授权。使用本账号连接小红书后，下一轮将重新检查。' :
+      row.error === 'DIANDIAN_VERIFICATION_REQUIRED' ? '点点需要本人完成平台验证。' :
+      row.error === 'DIANDIAN_NETWORK_RESTRICTED' ? '点点限制了当前网络，本轮未能检索。' :
+      row.error === 'DIANDIAN_NOT_CONFIGURED' ? '点点检索服务待配置。' :
+      row.error === 'DIANDIAN_BUSY' ? '点点会话占用中，等待下次检查。' : '本轮点点检索未完成。'
+    }</p>}
     {mutation.isError && <p role="alert">{(mutation.error instanceof ApiError && mutation.error.code === 'SCHOOL_SCOPE_REQUIRED' ? '请先在顶部管理关注中添加院校或学院。' : errorMessage(mutation.error))}</p>}
     {mutation.isSuccess && <p role="status">已保存</p>}
   </form>;

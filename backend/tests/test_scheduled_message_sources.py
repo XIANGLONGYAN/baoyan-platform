@@ -55,7 +55,7 @@ def test_routes_and_legacy_defaults(stores):
     client=TestClient(app)
     route='/web-api/information-messages/scheduled'
     old=client.get(route).json()
-    assert len(old['channels'])==4 and not any(c['enabled'] for c in old['channels'])
+    assert len(old['channels'])==5 and not any(c['enabled'] for c in old['channels'])
     assert old['scopes']==[{'school':'天津大学','department':''}]
     for channel in ['web','wechat','zhihu','xiaohongshu']:
         assert client.put(route+'/'+channel,json={'enabled':True,'keywords':['推免']}).status_code==200
@@ -126,3 +126,56 @@ def test_registered_keyword_task_runs_each_minute(tmp_path):
     for minute in (0, 1, 17, 59):
         names = {task.name for task in huey.read_periodic(datetime(2026,12,3,9,minute))}
         assert 'baoyan.message_sources.scheduled_keywords' in names
+
+def test_diandian_is_a_separate_daily_provider_and_delivers_into_message_feed(stores, monkeypatch):
+    from functools import partial
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from baoyan.modules.information_search import diandian
+    from baoyan.modules.message_sources import scheduled_sources
+    from baoyan.modules.message_sources.latest import latest
+    from baoyan.web_sources import WebError
+    path, notices = stores
+    school = '天津大学'
+    url = 'https://www.xiaohongshu.com/explore/' + '2'*24
+    old = {'title':'旧文','url':'https://www.xiaohongshu.com/explore/'+'1'*24,'read_text':school+'夏令营'}
+    added = {'title':'夏令营亲历','url':url+'?xsec_token=sample','read_text':school+'夏令营面经'}
+    replies = [WebError('DIANDIAN_LOGIN_REQUIRED'), {'references':[old],'reference_count':1},
+               {'references':[old,added],'reference_count':2},
+               {'references':[dict(added,url=url+'?xsec_token=another')],'reference_count':1}]
+    search = AsyncMock(side_effect=replies)
+    monkeypatch.setattr(diandian, 'search', search)
+    ordinary = AsyncMock(side_effect=AssertionError('普通小红书不应处理点点订阅'))
+    monkeypatch.setattr(scheduled_sources, 'search_xhs_in_worker', ordinary)
+    collect = partial(scheduled_sources.collect, SimpleNamespace(data_dir=path.parent))
+    save(path,'u','diandian',Rule(enabled=True,keywords=['夏令营']),100)
+    tick = lambda stamp: dispatch(path,notices,collect,clock=lambda:stamp,owner_active=lambda _:True)
+    tick(100)
+    assert state(path,notices,'u').channels[-1].error=='DIANDIAN_LOGIN_REQUIRED'
+    tick(86499)
+    assert search.await_count==1
+    tick(86500)
+    assert not state(path,notices,'u').items
+    tick(172900)
+    tick(259300)
+    events = state(path,notices,'u').items
+    assert len(events)==1 and events[0].url==added['url'] and events[0].channel=='diandian'
+    items=latest(notices,path.parent/'absent','u','wechat',message_path=path).items
+    assert len(items)==1 and items[0].source=='小红书点点' and items[0].platform=='diandian'
+    assert not latest(notices,path.parent/'absent','other','wechat',message_path=path).items
+    assert search.await_count==4 and search.call_args.args[1]=='u'
+    assert school in search.call_args.args[2] and '夏令营' in search.call_args.args[2]
+    ordinary.assert_not_awaited()
+
+
+def test_diandian_disabled_and_unlinked_accounts_do_not_launch_browser(tmp_path, monkeypatch):
+    import asyncio
+    from baoyan.modules.information_search import diandian
+    from baoyan.web_sources import WebError
+    monkeypatch.delenv('XHS_DIANDIAN_ENABLED',raising=False)
+    monkeypatch.delenv('XHS_SESSION_ROOT',raising=False)
+    for enabled,code in [(False,'DIANDIAN_NOT_CONFIGURED'),(True,'DIANDIAN_LOGIN_REQUIRED')]:
+        if enabled: monkeypatch.setenv('XHS_DIANDIAN_ENABLED','1')
+        with pytest.raises(WebError) as failure:
+            asyncio.run(diandian.search(tmp_path,'unlinked','school'))
+        assert failure.value.code==code

@@ -1,6 +1,8 @@
 """Collect keyword matches through the configured source clients."""
 import ipaddress
 import json
+import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
@@ -38,6 +40,23 @@ async def collect(settings, owner, channel, scope, keyword):
     query = ' '.join(filter(None, (scope.school, scope.department, keyword)))
     # Long school or department names still participate in result validation.
     terms = [value.casefold().replace(' ', '') for value in (scope.school, scope.department, keyword) if value]
+    if channel == 'diandian':
+        from ..information_search import diandian
+        root = Path(os.environ.get('XHS_DIANDIAN_PROFILE_ROOT') or settings.data_dir / 'diandian-profiles')
+        response = await diandian.search(root, owner, diandian.build_question(query, [query], [], ''))
+        sources = await diandian.collect_sources(response)
+        if not response.get('reference_count'):
+            raise WebError('DIANDIAN_REFERENCES_MISSING')
+        if not sources:
+            raise WebError('DIANDIAN_REFERENCES_UNREADABLE')
+        matches = []
+        for source in sources:
+            content = (source.title + source.read_text).casefold().replace(' ', '')
+            if not all(term in content for term in terms):
+                continue
+            key = urlsplit(source.url).path.rstrip('/').split('/')[-1] if diandian.is_note(source.url) else source.url
+            matches.append((key, source.title, source.url, source.excerpt))
+        return matches
     if channel == 'web':
         client = NativeWeb(NativeSettings.from_env())
         data = await client.post('search', {'query':query[:128], 'count':6, 'need_content':False})
