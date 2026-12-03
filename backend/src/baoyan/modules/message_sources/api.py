@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from baoyan.web_sources import WebError
 
-from .inbox import database, deliver, subscribe
+from .inbox import database, deliver_wechat, subscribe
 from .wechat import article_url
 from .wechat_search import WeChatResults, search_wechat
 
@@ -50,6 +50,7 @@ class WeChatQuery(Input):
 
 
 class Imported(Input):
+    reason: Literal["no_subscription", "paused", "no_match", "duplicate"] | None = None
     created: int
     title: str = ''
     text: str = ''
@@ -136,8 +137,8 @@ def create_router(path, owner_dependency, *, follow_path=None):
             raise HTTPException(422, detail={'code': 'MESSAGE_ARTICLE_URL_INVALID'}) from None
         digest = hashlib.sha256(payload.text.encode()).hexdigest()
         event = WECHAT_TEXT_EVENT_PREFIX + digest + ':' + url if url else digest
-        created = deliver('wechat', event, payload.text, owner, path=path)
-        return Imported(created=created, text=payload.text, url=url, provenance='user_text')
+        created, reason = deliver_wechat(event, payload.text, owner, path=path)
+        return Imported(created=created, reason=reason, text=payload.text, url=url, provenance='user_text')
 
     @router.post('/imports/article', response_model=Imported)
     def import_article(payload: ArticleImport, owner: str = Depends(owner_dependency)):
@@ -152,8 +153,8 @@ def create_router(path, owner_dependency, *, follow_path=None):
             raise HTTPException(422, detail={'code': str(error) if str(error).startswith('MESSAGE_') else 'MESSAGE_ARTICLE_UNREADABLE'}) from None
         except Exception:
             raise HTTPException(502, detail={'code': 'MESSAGE_ARTICLE_UNREADABLE'}) from None
-        count = deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner, path=path)
-        return Imported(created=count, provenance='article', **result)
+        count, reason = deliver_wechat(result['url'], result['title']+'\n'+result['text'], owner, path=path)
+        return Imported(created=count, reason=reason, provenance='article', **result)
 
     @router.post('/wechat/search', response_model=WeChatResults)
     async def search(payload: WeChatQuery, owner: str = Depends(owner_dependency)):

@@ -32,6 +32,9 @@ with sync_playwright() as pw:
     r=client.request(route.request.method,'/web-api'+path,json=route.request.post_data_json if route.request.method=='POST' else None,headers={'x-workspace-user':'alice'});route.fulfill(status=r.status_code,body=r.text,content_type='application/json');return
    data=[]
    if path=='/auth/me':data={'id':'11111111-1111-4111-8111-111111111111','email':'demo@example.com','display_name':'演示账号','is_verified':True}
+   elif path=='/information-messages/latest':
+    data={'day':'2026-12-03','version':'sample','items':[{'title':'示例公告','source':'示例来源','url':'https://example.edu/notice','received':'2026-12-03T12:00:00+08:00'}]}
+   elif path=='/information-messages/latest/summary':data={'text':'示例来源发布了一条公告。'}
    elif path=='/notices/records':data={'items':[],'total':0}
    elif path=='/profile-intake':data={'revisions':[]}
    elif path=='/notices/capabilities':data={'ready':False,'publish':False}
@@ -56,9 +59,9 @@ with sync_playwright() as pw:
   assert not page.get_by_text('Unexpected Application Error!',exact=True).count()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'horizontal overflow'
   page.screenshot(path=str(OUT/f'{width}-visual-stream.png'),full_page=True)
-  page.get_by_text('添加公众号与来源推荐',exact=True).first.click()
-  page.get_by_role('searchbox',name='还想关注哪个公众号？').first.fill('示例公众号')
-  page.screenshot(path=str(OUT/f'{width}-visual-tools.png'),full_page=True)
+  group=page.get_by_role('region',name='公众号动态')
+  assert group.get_by_role('link',name='示例公告').is_visible()
+  assert not page.get_by_text('添加公众号与来源推荐',exact=True).count()
   page.get_by_role('button',name='＋ 管理关注',exact=True).click()
   dialog=page.locator('dialog[open]');dialog.wait_for()
   assert dialog.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'), 'dialog overflow'
@@ -68,7 +71,8 @@ with sync_playwright() as pw:
   page.wait_for_timeout(700)
   assert not page.get_by_text('Unexpected Application Error!',exact=True).count()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'official horizontal overflow'
-  page.get_by_text('管理院校与学院关注',exact=True).click()
+  assert page.get_by_role('region',name='最新消息').get_by_role('link',name='示例公告').is_visible()
+  assert not page.get_by_text('管理院校与学院关注',exact=True).count()
   page.screenshot(path=str(OUT/f'{width}-visual-official.png'),full_page=True)
   context.close()
   print(width,'VISUAL_PASS',flush=True)

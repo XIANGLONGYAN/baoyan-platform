@@ -61,6 +61,7 @@ def check_page(browser, width, origin, client, user, database_path, result):
         expect(page.get_by_role("heading", name="消息速递")).to_be_visible()
         setup = page.get_by_role("dialog", name="选择你想关注的来源")
         setup.get_by_role("button", name="暂时跳过").click()
+        page.get_by_role("button", name="公告搜索与订阅").click()
         page.get_by_text("查找学校与学院公告", exact=True).click()
         search = page.get_by_role("region", name="搜索官方公告")
         submit = search.get_by_role("button", name="搜索公告")
@@ -153,13 +154,14 @@ def check_page(browser, width, origin, client, user, database_path, result):
         notice = page.get_by_role("region", name="通知详情")
         page.reload()
         expect(notice.get_by_role("heading", name=source["title"], exact=True)).to_be_visible()
-        expect(notice.get_by_role("link", name="核对原始官网页面")).to_have_attribute("href", source["url"])
+        expect(notice.get_by_role("link", name="查看官网原文")).to_have_attribute("href", source["url"])
         result["save"] = dict(
             status="succeeded", job_id=job_id, notice_id=notice_id, source_url=source["url"],
             source_sha256=source["sha256"], saved_screenshot=saved_screenshot,
             detail_screenshot=screenshot(notice, "reopened"),
         )
         print(f"{width}px saved and reopened {notice_id} from {source['url']}", flush=True)
+        page.get_by_role("button", name="公告搜索与订阅").click()
         page.get_by_text("管理院校与学院关注", exact=True).click()
         follows = page.get_by_role("region", name="关注高校与学院")
         periodic = follows.get_by_role("checkbox", name="启用后台每日检查")
@@ -168,8 +170,9 @@ def check_page(browser, width, origin, client, user, database_path, result):
         follows.get_by_role("checkbox", name="启用登录时自动检查").check()
         periodic.check()
         for index in range(3):
+            if index: follows.get_by_role("button", name="+ 添加关注学校学院").click()
             follows.get_by_label("高校", exact=True).nth(index).fill("合成大学")
-            follows.get_by_label("学院", exact=True).nth(index).fill(f"合成院系{index}")
+            follows.get_by_label("学院（可选）", exact=True).nth(index).fill(f"合成院系{index}")
         with page.expect_response(lambda r: r.url.endswith("/notices/following") and r.request.method == "PUT") as pending_follow:
             follows.get_by_role("button", name="保存关注设置").click()
         follow_response = pending_follow.value

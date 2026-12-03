@@ -51,7 +51,16 @@ def main():
                ACCOUNT_PUBLIC_ORIGIN=origin, ACCOUNT_REGISTRATION_MODE='closed',
                ACCOUNT_MAIL_BACKEND='disabled', XHS_APP_DATA_DIR=str(PRIVATE / 'state'),
                XHS_COLLECTION_ENABLED='0', BAOYAN_WERSS_URL='',
+               BAOYAN_MESSAGE_DB=str(PRIVATE / 'state/message-sources.sqlite3'),
                MODEL_API_KEY='', DEEPSEEK_API_KEY='', PYTHONIOENCODING='utf-8')
+    if os.name == 'nt':
+        sys.path.insert(0, str(ROOT / 'backend/examples'))
+        from local_model_credentials import load_config
+
+        model = load_config()
+        if model:
+            env.update(MODEL_PROVIDER='api', MODEL_API_BASE=model['base_url'],
+                       MODEL_NAME=model['model'], MODEL_API_KEY=model['api_key'])
     with (PRIVATE / 'web.log').open('a', encoding='utf-8') as log:
         child = subprocess.Popen([sys.executable, '-m', 'baoyan.web', 'serve', '--port', str(args.port)],
                     cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
@@ -70,8 +79,23 @@ def main():
                 else:
                     raise RuntimeError('Pilot startup timed out')
             print(origin + '/research/messages', flush=True)
-            while child.poll() is None:
-                time.sleep(1)
+            # Consume only this pilot's keyword watches.
+            command = [sys.executable, '-c',
+                       'from baoyan.modules.message_sources.scheduled_sources import run; '
+                       'from baoyan.modules.xiaohongshu.settings import Settings; run(Settings.from_env())']
+            tick = None
+            next_tick = time.monotonic()
+            try:
+                while child.poll() is None:
+                    if time.monotonic() >= next_tick and (tick is None or tick.poll() is not None):
+                        tick = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                                creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+                        next_tick = time.monotonic() + 60
+                    time.sleep(1)
+            finally:
+                if tick is not None and tick.poll() is None:
+                    tick.terminate()
+                    tick.wait(timeout=10)
         finally:
             if child.poll() is None:
                 child.terminate()

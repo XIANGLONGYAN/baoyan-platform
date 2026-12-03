@@ -47,6 +47,7 @@ with sync_playwright() as pw:
    elif path=='/information-search/wechat-articles':
     article_reads.append(1)
     data=[{'id':1,'target':'biz:demo','label':'示例学院','title':'2027年夏令营报名通知','url':'https://mp.weixin.qq.com/s/digest-e2e-'+str(width),'excerpt':'示例：招生报名机会，请核对原文。','found':1795500000,'is_read':False,'rating':None},{'id':2,'target':'biz:demo','label':'示例学院','title':'校园活动回顾','url':'https://mp.weixin.qq.com/s/news','excerpt':'普通资讯','found':1795500000,'is_read':False,'rating':None}]
+   elif path=='/information-messages/latest':data={'items':[],'day':'2026-12-03','version':'fixture'}
    elif path=='/information-messages/sources':data={'subscriptions':[],'sources':[],'available':[]}
    elif path=='/information-messages/alerts':data={'items':[],'total':0,'offset':0,'limit':20}
    elif path=='/notices/platform':data={'items':[],'total':0,'unread':0}
@@ -54,7 +55,7 @@ with sync_playwright() as pw:
    elif path=='/information-search/follows':data={'accounts':[],'follows':[]}
    route.fulfill(json=data)
   page.route('**/web-api/**',handle)
-  page.goto(f'http://127.0.0.1:{server.server_port}/research/messages');page.wait_for_timeout(1500)
+  page.goto(f'http://127.0.0.1:{server.server_port}/research/messages?digest=messages&tools=wechat');page.wait_for_timeout(1500)
   print(width,errors)
   page.wait_for_timeout(15500)
   assert len(article_reads)>=2, 'articles did not refresh while page stayed open'

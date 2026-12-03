@@ -11,12 +11,13 @@ BASE = '/web-api/information-messages'
 def test_cookie_identity_text_subscription_and_reads_survive_relogin(web, monkeypatch):
     client, _, _, _, accounts, user = web
     monkeypatch.setenv('BAOYAN_MESSAGE_USER','unrelated-stdio-owner')
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'夏令营'}).json()['reason'] == 'no_subscription'
     assert client.put(BASE+'/subscriptions',headers=HEADERS,json={'source':'wechat','keywords':['夏令营','报名']}).status_code == 200
     # Not all keywords match. No alert and no automatic retrospective matching.
-    assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'夏令营消息'}).json()['created'] == 0
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json={'text':'夏令营消息'}).json()['reason'] == 'no_match'
     body={'text':'【合成转入】夏令营报名截至六月，请本人核对。'}
     assert client.post(BASE+'/imports/text',headers=HEADERS,json=body).json()['created'] == 1
-    assert client.post(BASE+'/imports/text',headers=HEADERS,json=body).json()['created'] == 0
+    assert client.post(BASE+'/imports/text',headers=HEADERS,json=body).json()['reason'] == 'duplicate'
     alerts=client.get(BASE+'/alerts',headers=HEADERS).json()
     assert alerts['unread']==1 and alerts['total']==1
     identifier=alerts['items'][0]['id']

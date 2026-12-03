@@ -4,13 +4,15 @@ import OpportunityImport from './OpportunityImport';
 import CaptureButton from './CaptureButton';
 import { LinkBookmark, MessageBookmark } from './Organization';
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, request } from '../../shared/http';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
 import WechatSearch from './WechatSearch';
-import FollowPanel from '../information-search/FollowPanel';
+import LatestMessages from './LatestMessages';
+import { useAuth } from '../accounts/AuthProvider';
+import ScheduledFollowSettings from './ScheduledFollowSettings';
 import type { components } from '../information-messages/api.generated';
 import type { components as SearchComponents } from '../information-search/api.generated';
 import './library.css';
@@ -30,6 +32,23 @@ const date = (value: string) =>
   formatDate(value.includes('T') ? value : value.replace(' ', 'T') + 'Z');
 
 export default function MessagesPage() {
+  const { user } = useAuth();
+  const [params] = useSearchParams();
+  const { hash, pathname, search } = useLocation();
+  const navigate = useNavigate();
+
+  if (params.has('alert') || params.get('tools') === 'wechat') {
+    return <MessageArchive />;
+  }
+  return <>
+    <LatestMessages owner={user?.id ?? ''} channel="wechat" />
+    {hash === '#source-follows' && <Dialog open title="管理定时关注" onClose={() => navigate(pathname + search, { replace: true })}>
+      <ScheduledFollowSettings />
+    </Dialog>}
+  </>;
+}
+
+function MessageArchive() {
   const cache = useQueryClient();
   const [params] = useSearchParams();
   const alertId = params.get('alert');
@@ -240,11 +259,11 @@ export default function MessagesPage() {
       )}
       <WechatSearch />
       <div className="message-shortcuts" id="source-follows">
-        {legacyFollowLink && <button type="button" onClick={()=>setTool('follow')}>管理定时关注</button>}
+        <button type="button" onClick={()=>setTool('follow')}>管理定时关注</button>
         <button type="button" onClick={()=>setTool('import')}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
       </div>
       <Dialog open={tool==='follow'} onClose={()=>setTool(null)} title="管理定时关注">
-        {tool==='follow' && <FollowPanel discovery="" candidates={[]} embedded/>}
+        {tool==='follow' && <ScheduledFollowSettings />}
       </Dialog>
       <Dialog open={tool==='import'} onClose={()=>setTool(null)} title="导入微信消息">
         <div className="message-import-modes" aria-label="微信消息操作">
@@ -363,8 +382,9 @@ export default function MessagesPage() {
         {preview && (
           <div role="status">
             <p>
-              {preview.provenance === 'article' ? '公众号文章直读' : '微信手工转入'} · 新增{preview.created}
-              条提醒。未命中、未订阅或重复导入时不新增；不会自动重新处理旧内容。
+              {preview.created > 0 ? '已新增 ' + preview.created + ' 条提醒。' : preview.reason
+                ? {no_subscription:'尚未设置收件关键词。',paused:'收件订阅已暂停。',no_match:'本次内容未命中全部收件关键词。',duplicate:'这条消息已在收件箱中。'}[preview.reason]
+                : '本次未新增提醒。'}
             </p>
             {preview.url && (
               <a href={preview.url} target="_blank" rel="noreferrer">
@@ -427,7 +447,7 @@ export default function MessagesPage() {
       </div>
       {loading && <p role="status">正在读取消息…</p>}
       {!loading && !failure && !rows.length && (
-        <p role="status">{filter === 'all' && !unread ? '暂无消息。' : '没有符合当前筛选条件的消息。'}</p>
+        <p role="status" className="messages-empty">{filter === 'all' && !unread ? '暂无消息。' : '没有符合当前筛选条件的消息。'}</p>
       )}
       {failure && (
         <p role="alert">

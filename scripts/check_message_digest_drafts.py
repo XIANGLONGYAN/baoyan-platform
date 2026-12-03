@@ -41,6 +41,7 @@ with sync_playwright() as p:
      r=client.request(route.request.method,'/web-api'+path,json=route.request.post_data_json if route.request.method in ('POST','PUT') else None,headers={'x-workspace-user':who});route.fulfill(status=r.status_code,body=r.text,content_type='application/json');return
     data=[]
     if path=='/auth/me':data={'id':who,'email':'demo@example.com','display_name':'演示账号','is_verified':True}
+    elif path=='/information-messages/latest':data={'items':[],'day':'2026-12-03','version':'fixture'}
     elif path=='/auth/config':data={'registration_open':False}
     elif path=='/information-search/wechat-suggestions':data=[{'target':'tju_yz','label':'天津大学研究生招生','reason':'示例','title':'示例文章','url':'https://mp.weixin.qq.com/s/demo'}]
     elif path=='/information-search/follows':data={'accounts':[],'follows':[]}
@@ -51,8 +52,9 @@ with sync_playwright() as p:
    if mode=='plus':page.get_by_role('button',name='＋ 管理关注',exact=True).click()
    dialog=page.locator('dialog[open]');dialog.wait_for()
    for i in range(3):
+    if i:dialog.get_by_role('button',name='+ 添加关注学校学院',exact=True).click()
     dialog.get_by_label('高校',exact=True).nth(i).fill('学校'+str(i))
-    dialog.get_by_label('学院',exact=True).nth(i).fill('学院'+str(i))
+    dialog.get_by_label('学院（可选）',exact=True).nth(i).fill('学院'+str(i))
    assert dialog.get_by_text('尚未保存', exact=True).is_visible()
    dialog.get_by_role('button',name='关注公众号',exact=True).click()
    page.wait_for_timeout(700)

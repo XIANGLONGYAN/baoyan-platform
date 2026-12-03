@@ -8,6 +8,7 @@ import FollowingPanel from '../notices/FollowingPanel';
 import * as notices from '../notices/api';
 import NoticesPage from '../notices/NoticesPage';
 import MessagesPage from './MessagesPage';
+import LatestMessages from './LatestMessages';
 import WechatSearch from './WechatSearch';
 import './message-digest.css';
 
@@ -40,7 +41,8 @@ function Digest({ owner }: { owner: string }) {
   });
   const following = useQuery({ queryKey: ['notice-following'], queryFn: notices.following });
   const deepLink = !!hash || ['notice', 'job', 'alert', 'q'].some(key => params.has(key));
-  const official = params.has('notice') || params.has('job') || params.get('digest') === 'official'
+  const management = params.get('tools') === 'notices' || params.has('q') || hash === '#following-title';
+  const official = management || params.has('notice') || params.has('job') || params.get('digest') === 'official'
     || (pathname === '/notices' && !params.has('alert') && params.get('digest') !== 'messages');
 
   const emptySourceSetup = following.isSuccess && accounts.isSuccess
@@ -82,7 +84,7 @@ function Digest({ owner }: { owner: string }) {
   function select(tab: 'official' | 'messages') {
     const next = new URLSearchParams(params);
     next.set('digest', tab);
-    for (const key of ['notice', 'job', 'alert', 'q']) next.delete(key);
+    for (const key of ['notice', 'job', 'alert', 'q', 'tools']) next.delete(key);
     setParams(next);
   }
 
@@ -103,15 +105,16 @@ function Digest({ owner }: { owner: string }) {
       <div><h1 id="digest-title">消息速递</h1>
         {following.isSuccess && accounts.isSuccess && <p>{count} 个关注来源</p>}
       </div>
-      <button type="button" className="button" onClick={openSetup}>＋ 管理关注</button>
+      <div className="information-actions"><button type="button" className="text-link" onClick={() => setParams({ digest: 'official', tools: 'notices' })}>公告搜索与订阅</button><button type="button" className="button" onClick={openSetup}>＋ 管理关注</button></div>
     </header>
     <nav className="digest-tabs" aria-label="消息来源">
       <button type="button" aria-pressed={official} onClick={() => select('official')}>学校与学院公告</button>
       <button type="button" aria-pressed={!official} onClick={() => select('messages')}>公众号与消息</button>
     </nav>
-    <div className="digest-content">{official ? <NoticesPage compact /> : <MessagesPage />}</div>
+    <div className="digest-content">{official ? <NoticesPage compact tools={management} latest={!management && <LatestMessages owner={owner} channel="official" />} /> : <MessagesPage />}</div>
     <Dialog open={editing} onClose={closeSetup} title="选择你想关注的来源">
       {editing && <>
+        <div className="information-actions"><a href="/research/messages#source-follows">管理定时关注</a><a href="/research/messages?digest=messages&tools=wechat">消息记录与导入</a></div>
         <FollowingPanel onSubmitReady={registerSchool} onDirtyChange={markSchoolDirty}
           onSaved={() => { if (!wechatDirty.current) closeSetup(); }} />
         <WechatSearch managementOpen onDirtyChange={markWechatDirty}

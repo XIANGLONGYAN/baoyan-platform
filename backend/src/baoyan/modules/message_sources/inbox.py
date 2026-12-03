@@ -49,16 +49,23 @@ def deliver(source, event, content, owner=None, *, path=None):
         return 0
     if not owner:
         raise ValueError("微信导入需要绑定用户")
-    delivered = 0
+    created, _ = deliver_wechat(event, content, owner, path=path)
+    return created
+
+
+def deliver_wechat(event, content, owner, *, path=None):
     with database(path) as db:
         db.execute("BEGIN IMMEDIATE")
-        rows = db.execute("""SELECT s.owner, s.keywords FROM subscriptions s
+        subscription = db.execute("""SELECT s.keywords,p.owner IS NOT NULL AS paused FROM subscriptions s
             LEFT JOIN paused_subscriptions p ON p.owner=s.owner AND p.source=s.source
-            WHERE s.source=? AND (? IS NULL OR s.owner=?) AND p.owner IS NULL""", (source, owner, owner))
-        for row in rows:
-            if all(
-                word in content.casefold() for word in json.loads(row["keywords"])
-            ):
-                delivered += db.execute("""INSERT OR IGNORE INTO alerts(owner, source, event, content)
-                    VALUES (?, ?, ?, ?)""", (row["owner"], source, event, content)).rowcount
-    return delivered
+            WHERE s.owner=? AND s.source='wechat'""", (owner,)).fetchone()
+        if not subscription:
+            return 0, "no_subscription"
+        if subscription["paused"]:
+            return 0, "paused"
+        text = content.casefold()
+        if not all(word in text for word in json.loads(subscription["keywords"])):
+            return 0, "no_match"
+        created = db.execute("""INSERT OR IGNORE INTO alerts(owner,source,event,content)
+            VALUES (?,'wechat',?,?)""", (owner,event,content)).rowcount
+        return created, None if created else "duplicate"
