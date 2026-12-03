@@ -804,7 +804,7 @@ export function EventsPanel({ record }: { record: api.Project }) {
                 checked={confirmed}
                 onChange={(e) => setConfirmed(e.target.checked)}
               />
-              我已核对对象、事实和依据，材料准备完成不代表已经发送或提交
+              我已核对对象、事实和依据
             </label>
             <div className="application-inline">
               <button

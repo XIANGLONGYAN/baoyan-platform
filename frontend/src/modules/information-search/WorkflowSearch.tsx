@@ -114,8 +114,7 @@ function OwnedWorkflow() {
     </form>
     {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
     {busy&&<button type="button" className="text-link" onClick={()=>void cancel()}>取消本次搜索</button>}
-    {current?.state==='failed'&&!pendingRecovery&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
-    {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
+    {((current?.state==='failed'&&!pendingRecovery)||submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
     <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
     {followOpen&&<section className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
     <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library">收藏夹</Link></div>

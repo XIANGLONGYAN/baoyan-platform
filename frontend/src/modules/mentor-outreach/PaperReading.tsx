@@ -23,7 +23,7 @@ export function PaperReading({ jobId, paper, articleUrl }: { jobId: string; pape
     <button type="button" className="button button--secondary" disabled={busy || !note.data} onClick={() => save.mutate()}>保存阅读体会</button>
     <label>上传这篇论文（PDF、DOCX或TXT）<input type="file" accept=".pdf,.docx,.txt" disabled={busy} onChange={event => { const file = event.target.files?.[0]; if (file) upload.mutate(file); event.target.value = ''; }} /></label>
     {fileId && <><label className="outreach-check"><input type="checkbox" checked={confirmed} disabled={busy} onChange={event => setConfirmed(event.target.checked)} />确认上传文件对应这篇论文</label><button type="button" className="button button--secondary" disabled={busy || !confirmed || !note.data} onClick={() => summarize.mutate()}>{summarize.isPending ? '正在阅读文件并生成总结…' : '让模型生成阅读参考'}</button></>}
-    {note.data?.model_summary && <div><h4>模型阅读参考</h4><p style={{ whiteSpace: 'pre-wrap' }}>{note.data.model_summary}</p><p className="muted">基于上传文件提取的文字生成，请核对。{note.data.text_truncated && '文件较长，本次仅阅读前段提取文本。'}这不代表你已通读全文。</p></div>}
+    {note.data?.model_summary && <div><h4>模型阅读参考</h4><p style={{ whiteSpace: 'pre-wrap' }}>{note.data.model_summary}</p>{note.data.text_truncated && <p className="muted">文件较长，本次仅阅读前段提取文本。</p>}</div>}
     {notice && <p role="status">{notice}</p>}{[note.error, save.error, upload.error, summarize.error].filter(Boolean).map((error, index) => <p role="alert" key={index}>{api.message(error)}</p>)}
     {(save.isError || summarize.isError) && <button type="button" className="text-link" onClick={async () => { const result = await note.refetch(); if (result.data) setBase(result.data.revision); }}>刷新笔记版本（保留当前输入）</button>}
   </section>;

@@ -245,7 +245,7 @@ function ResearchForm({ storageKey }: { storageKey: string }) {
       {!legacyXhs && <p className="muted">调研模型和读取篇数用于小红书调研。</p>}
       {legacyXhs && capability.isError && <div className="inline-notice">暂时无法确认采集服务是否启用。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
       {legacyXhs && capability.isPending && <p className="muted" role="status">正在读取功能状态…</p>}
-      {create.isError && <div className="inline-notice xhs-error" role="alert"><p>{errorMessage(create.error)}</p><p>如果刚才连接中断，直接重试即可，同一份需求不会重复创建。</p></div>}
+      {create.isError && <div className="inline-notice xhs-error" role="alert"><p>{errorMessage(create.error)}</p></div>}
       <div className="xhs-form-footer"><p>{legacyXhs ? '资料将保存为调研记录。图片中的文字暂未识别。' : '可在结果中收藏资料。'}</p>
         <button type="submit" className="button button--primary" disabled={legacyXhs ? !collectionReady || create.isPending || (usesModel && !canSubmitModel) : !federated.ready || federated.pending}>
           {create.isPending ? <LoaderCircle className="xhs-spin" size={17} aria-hidden="true" /> : <Search size={17} aria-hidden="true" />}{create.isPending ? '正在创建…' : federated.pending ? '正在搜索…' : '开始搜索'}
@@ -381,6 +381,7 @@ function TaskDetail({ id }: { id: string }) {
   if (!task) return <><RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} /><Link className="button button--secondary" to="/research">新建调研</Link></>;
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
+  const coverage = (result.coverage || '').replace('仅展示本次搜索范围内的资料，不代表平台全部相关信息。', '').replace('仅本次关键词搜索的有限结果；', '').replace('，不代表平台全部相关信息。', '。').trim();
   const sources = result.sources ?? [];
   const filteredSources = sources.filter(source => (!readOnly || (source.detail_read && source.text?.trim())) && (source.title + '\n' + (source.detail_read ? source.text || '' : '')).toLocaleLowerCase().includes(sourceQuery.trim().toLocaleLowerCase()));
   const counts = result.counts;
@@ -430,7 +431,7 @@ function TaskDetail({ id }: { id: string }) {
       {sources.length ? filteredSources.length ? <ol>{filteredSources.map(source => <SourceItem key={source.note_id} source={source} index={sources.indexOf(source)} taskId={id} />)}</ol> : <p>当前筛选没有匹配资料，可以清除关键词或取消已读筛选。</p>
         : <div className="xhs-source-empty"><BookOpen size={28} strokeWidth={1.3} aria-hidden="true" /><p>{active ? '找到的资料会陆续显示在这里。' : '这次没有保存到来源资料。'}</p>{!active && <Link to="/research" className="xhs-text-link">换个关键词再试试</Link>}</div>}
     </section>
-    <p className="xhs-coverage">{result.coverage || '仅展示本次搜索范围内的资料，不代表平台全部相关信息。'}</p>
+    {coverage && <p className="xhs-coverage">{coverage}</p>}
   </article>;
 }
 
