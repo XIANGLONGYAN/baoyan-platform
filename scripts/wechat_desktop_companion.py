@@ -377,10 +377,17 @@ def canonical_metadata(article: Article, expected_biz: str):
         metadata['published_at'] = article.published_at
     return identity, metadata
 
-def validate_config(config, *, register=False):
-    p = urlsplit(config['workbench_origin'])
+def canonical_origin(value):
+    p = urlsplit(value)
     if p.scheme != 'http' or p.hostname not in ('127.0.0.1', 'localhost', '::1') or p.username or p.password or p.path not in ('', '/') or p.query or p.fragment:
         raise Deferred('origin_invalid')
+    try: port = p.port if p.port is not None else 80
+    except ValueError: raise Deferred('origin_invalid') from None
+    host = '['+p.hostname+']' if p.hostname == '::1' else p.hostname
+    return f'{p.scheme}://{host}:{port}'
+
+def validate_config(config, *, register=False):
+    canonical_origin(config['workbench_origin'])
     if not (register and not config.get('boundfollow_id')) and not re.fullmatch(r'[a-f0-9]{32}', config.get('boundfollow_id','')): raise Deferred('follow_invalid')
     if not re.fullmatch(r'gh_[0-9a-f]{12}', config['profile_username']): raise Deferred('profile_invalid')
     if not config.get('expected_biz') or not config.get('owner_id') or not config.get('account_name'):
@@ -457,9 +464,14 @@ class Workbench:
         return receipt
 
 def load_ledger(path, config):
+    origin = canonical_origin(config['workbench_origin'])
     binding = [config.get(k) for k in ('owner_id','boundfollow_id','profile_username','expected_biz')]
     if path.exists():
         ledger = json.loads(path.read_text(encoding='utf-8'))
+        # An identical owner/follow may exist in a copied database on another
+        # loopback port. Do not transfer baseline or completed-day assumptions.
+        if ledger.get('origin') != origin:
+            raise Deferred('ledger_origin_mismatch')
         if ledger['binding'] != binding:
             # Registration may commit remotely/config locally before a crash
             # writes its ledger. Only promote an empty, not-yet-bound ledger.
@@ -469,7 +481,7 @@ def load_ledger(path, config):
                 ledger['binding'] = binding
             else: raise Deferred('ledger_binding_mismatch')
         return ledger
-    return {'binding':binding, 'completed_day':None, 'seen':[], 'baseline':False}
+    return {'origin':origin, 'binding':binding, 'completed_day':None, 'seen':[], 'baseline':False}
 
 def save_ledger(path, ledger):
     path.parent.mkdir(parents=True, exist_ok=True)

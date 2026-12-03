@@ -40,6 +40,29 @@ class HTTP:
         self.calls.append(batch); return {'baseline_established': len(self.calls)==1}
 
 class Companion(unittest.TestCase):
+    def test_ledger_never_reuses_baseline_across_origin_or_unbound_legacy(self):
+        with TemporaryDirectory() as d:
+            path=Path(d)/'ledger.json';state=c.load_ledger(path,CONFIG)
+            c.save_ledger(path,state)
+            with self.assertRaises(c.Deferred):c.load_ledger(path,{**CONFIG,'workbench_origin':'http://127.0.0.1:18441'})
+            state.pop('origin');c.save_ledger(path,state)
+            with self.assertRaises(c.Deferred):c.load_ledger(path,CONFIG)
+    def test_origin_equivalence_is_scheme_host_port_not_dns_equivalence(self):
+        self.assertEqual(c.canonical_origin('http://LOCALHOST/'),'http://localhost:80')
+        self.assertEqual(c.canonical_origin('http://localhost:80'),'http://localhost:80')
+        self.assertEqual(c.canonical_origin(CONFIG['workbench_origin']+'/'),c.canonical_origin(CONFIG['workbench_origin']))
+        self.assertNotEqual(c.canonical_origin('http://localhost:18180'),c.canonical_origin('http://127.0.0.1:18180'))
+        self.assertEqual(c.canonical_origin('http://[::1]:18441/'),'http://[::1]:18441')
+    def test_busy_defers_without_delivery_and_resumes_only_after_scope_restored(self):
+        with TemporaryDirectory() as d:
+            path=Path(d)/'ledger.json';ui=UI();http=HTTP();ui.blocked=True
+            with self.assertRaises(c.Deferred):c.run_once(CONFIG,path,ui,http,send=True,now=NOON)
+            self.assertEqual(http.calls,[]);self.assertFalse(path.exists())
+            ui.blocked=False;ui.current=None
+            with self.assertRaises(c.Deferred):c.run_once(CONFIG,path,ui,http,send=True,now=NOON)
+            self.assertEqual(http.calls,[])
+            ui.current=PROFILE
+            self.assertEqual(c.run_once(CONFIG,path,ui,http,send=True,now=NOON),('submitted',2))
     def test_publication_header_requires_explicit_date_and_time(self):
         expected = int(NOON.timestamp())
         for text in ('2026年12月2日 12:00', '2026-12-02 12:00:00'):
@@ -205,6 +228,19 @@ class Lifecycle(c.PywinautoDriver):
     def descendants(self,**filters):return self.tree().descendants(**filters)
 
 class TabLifecycle(unittest.TestCase):
+    def test_two_owned_tab_cycles_never_close_original_or_global_tab(self):
+        driver=Lifecycle()
+        for _ in range(2):
+            article=driver.open_article(c.Card('1','同题'))
+            self.assertTrue(driver.close_article(article.token))
+            self.assertEqual(driver.profile(),PROFILE)
+        self.assertEqual(driver.clicked,['card','new_close','card','new_close'])
+    def test_screensaver_foreground_does_not_read_or_restore_focus(self):
+        driver=c.PywinautoDriver(CONFIG)
+        window=SimpleNamespace(element_info=SimpleNamespace(process_id=1),descendants=lambda **kwargs:self.fail('screensaver docs must not be read'))
+        desktop=SimpleNamespace(window=lambda **kwargs:SimpleNamespace(wrapper_object=lambda:window))
+        with patch.object(driver,'foreground',return_value=99),patch.object(driver,'desktop',return_value=desktop),patch.object(driver,'process_name',return_value='ScreenSaver.exe'):
+            with self.assertRaises(c.Deferred):driver.profile()
     def test_explicit_header_time_survives_owned_tab_capture(self):
         driver=Lifecycle()
         original=driver.tree
