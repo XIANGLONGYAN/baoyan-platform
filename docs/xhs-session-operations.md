@@ -1,5 +1,7 @@
 # 个人小红书会话运维
 
+Issue157获负责人提供账号别名后，可用`inspect-157-owner`检查当前固定目标。程序仅查询账号身份列，别名Guo须唯一匹配显示名中的完整词或邮箱本地部分；零匹配/多匹配只输出数量并停止，不扫描Cookie目录。唯一匹配后仅对该owner读取Cookie和confirmed-login的存在/大小/mtime元数据、对应采集进程PID/启动时间及最多12条任务状态/时间/允许错误码，再通过状态专用租约做一次有界登录检查。输出不含邮箱、用户ID、会话路径、Cookie、令牌、任务问题或正文；未知历史阶段明确为未知。不取二维码、不清会话、不续跑或发起搜索、不重启服务；状态专用租约在需要时可能由既有供应服务启动该owner采集进程。本入口不等于真人扫码、搜索或任务恢复验收。
+
 在 GitHub Actions 的 **Hong Kong service diagnostics** 中选择 main 并手动运行：
 
 - `diagnose-xhs-sessions`：只读检查个人供应服务、socket 元数据及权限、Web/worker 实际进程加载的 `XHS_SESSION_SOCKET`。只输出布尔值；环境不可读时有独立的 `*_environment_inspected=false`，不能当作已经证明未配置。不会启动采集器、签发二维码、发起任务、重启服务或修改应用配置。
