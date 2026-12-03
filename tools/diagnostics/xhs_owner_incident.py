@@ -1,4 +1,4 @@
-"""Fixed Guo incident inspection; never emit account identifiers or session data."""
+"""Fixed incident owner inspection; never emit account identifiers or session data."""
 import asyncio
 from contextlib import closing
 from datetime import datetime, timezone
@@ -15,6 +15,8 @@ import uuid
 
 CURRENT = Path('/srv/yanluai/current')
 CONFIG = Path('/etc/yanluai/workbench.env')
+# Exact account confirmed privately by the project owner; no plaintext identity.
+TARGET_EMAIL_SHA256 = '38fc7fad76c90ee84a0bd503de3d8d54ea660af364c4a79b9b40c745a73052bd'
 STATUS = {'queued', 'running', 'succeeded', 'partial', 'failed', 'cancelled', 'interrupted'}
 ERRORS = {'LOGIN_REQUIRED', 'VERIFICATION_REQUIRED', 'CONNECTION_FAILED', 'TASK_LIMIT_REACHED',
           'INVALID_UPSTREAM_RESPONSE', 'UPSTREAM_ERROR', 'TIMEOUT'}
@@ -33,13 +35,12 @@ def readonly(path):
 
 
 def resolve_owner(database):
-    # The project owner supplied the alias Guo. Only account identity fields are
+    # Only the exact privately confirmed email fingerprint can match. Identity fields
     # consulted; no password, access token, student profile or Cookie is read.
     with closing(readonly(database)) as db:
         candidates = []
-        for identifier, name, email in db.execute('SELECT id, display_name, email FROM "user"'):
-            if ('guo' in re.findall(r'[a-z]+', str(name).casefold())
-                    or 'guo' in str(email).split('@', 1)[0].casefold()):
+        for identifier, email in db.execute('SELECT id, email FROM "user"'):
+            if hashlib.sha256(str(email).strip().casefold().encode()).hexdigest() == TARGET_EMAIL_SHA256:
                 candidates.append(str(uuid.UUID(str(identifier))))
     return candidates[0] if len(candidates) == 1 else None, len(candidates)
 
