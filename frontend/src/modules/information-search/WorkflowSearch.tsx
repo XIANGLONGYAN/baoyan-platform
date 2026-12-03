@@ -125,7 +125,7 @@ function OwnedWorkflow() {
     <h2>先确认搜索范围</h2>
     {current.questions.map(q=><fieldset key={q.field} disabled={confirm.isPending}><legend>{q.question}</legend>
       {q.source_url&&<a href={q.source_url} target="_blank" rel="noreferrer">查看官方依据</a>}
-      {!!q.options.length&&<div className="experience-followup-options">{q.options.map(option=><button key={option} type="button" className="button button--secondary" onClick={()=>{setAnswers({...answers,[q.field]:option});setSkipped({...skipped,[q.field]:false});}}>{option}</button>)}</div>}
+      {!!q.options.length&&<div className="experience-followup-options">{q.options.map(option=><button key={option} type="button" aria-pressed={!skipped[q.field] && answers[q.field] === option} className={!skipped[q.field] && answers[q.field] === option ? "button button--primary" : "button button--secondary"} onClick={()=>{setAnswers({...answers,[q.field]:option});setSkipped({...skipped,[q.field]:false});}}>{option}</button>)}</div>}
       <label>你的补充<input aria-label={q.question} maxLength={1000} disabled={!!skipped[q.field]} value={answers[q.field]||''} onChange={e=>setAnswers({...answers,[q.field]:e.target.value})}/></label>
       {q.can_skip&&<label><input type="checkbox" checked={!!skipped[q.field]} onChange={e=>setSkipped({...skipped,[q.field]:e.target.checked})}/>暂时跳过这一项</label>}
     </fieldset>)}
