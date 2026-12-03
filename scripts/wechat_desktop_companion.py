@@ -86,6 +86,21 @@ def header_published_at(value):
     except ValueError:
         return None
 
+def document_published_at(doc):
+    """Read the named publication header, including its UIA text children."""
+    headers = [node for node in uia_controls(doc, 'descendants', auto_id='publish_time')
+               if node.is_visible()]
+    if len(headers) != 1:
+        return None
+    header = headers[0]
+    names = [header.element_info.name]
+    if header.element_info.control_type != 'Text':
+        names.extend(child.element_info.name for child in
+                     uia_controls(header, 'children', control_type='Text') if child.is_visible())
+    times = {value for name in names if (value := header_published_at(name)) is not None}
+    return times.pop() if len(times) == 1 else None
+
+
 def client_screen_bounds(window):
     """True client area via WinAPI; UIAWrapper has no client_rect method."""
     import ctypes
@@ -281,8 +296,7 @@ class PywinautoDriver:
             publishers = uia_controls(doc, 'descendants', control_type='Button', auto_id='js_name')
             if len(headings) != 1 or len(publishers) != 1: continue
             if headings[0].element_info.name.strip() != title.strip(): continue
-            times = uia_controls(doc, 'descendants', control_type='Text', auto_id='publish_time')
-            published = header_published_at(times[0].element_info.name) if len(times) == 1 else None
+            published = document_published_at(doc)
             article = Article('', value, headings[0].element_info.name, publishers[0].element_info.name, published)
             canonical_metadata(article, self.config['expected_biz'])
             if article.publisher.strip() == self.config['account_name']: matches.append(article)

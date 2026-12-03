@@ -219,6 +219,16 @@ class TabLifecycle(unittest.TestCase):
         article=driver.open_article(c.Card('1','同题'))
         self.assertEqual(article.published_at,int(NOON.timestamp()))
         self.assertTrue(driver.close_article(article.token))
+    def test_group_publication_header_and_ambiguous_or_missing_time(self):
+        stamp='2026年12月2日 12:00'
+        header=Node('Group',aid='publish_time',children=[Node('Text',stamp)])
+        doc=Node('Document',children=[header,Node('Text','2099年1月1日 00:00',aid='js_content')])
+        self.assertEqual(c.document_published_at(doc),int(NOON.timestamp()))
+        header.nodes.append(Node('Text','2026年12月3日 12:00'))
+        self.assertIsNone(c.document_published_at(doc))
+        header.nodes.clear()
+        self.assertIsNone(c.document_published_at(doc))
+
     def test_foreground_binding_works_when_enumeration_omits_window(self):
         config={**CONFIG,'article_tab_confirmed_at':'2026-12-02T12:00:00+08:00'}
         driver=c.PywinautoDriver(config)
