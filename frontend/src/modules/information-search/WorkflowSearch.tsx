@@ -27,21 +27,38 @@ export default function WorkflowSearch() {
 function OwnedWorkflow() {
   const {user}=useAuth();
   const [params,setParams]=useSearchParams();
-  const [question,setQuestion]=useState(params.has('task')?'':params.get('q')||'');
+  const stateKey='baoyan.workflow-search.'+user?.id;
+  const [restored]=useState<{question:string;model:string;current:View|null;display:View|null;offset:number;saved:Record<string,string>}|null>(()=>{
+    if(params.has('q'))return null;
+    try {
+      const value=JSON.parse(sessionStorage.getItem(stateKey)||'null');
+      if(params.has('task')&&(value?.current?.task_id!==params.get('task')||value?.current?.turn_id!==params.get('turn')))return null;
+      return value;
+    } catch {return null;}
+  });
+  const [question,setQuestion]=useState(restored?.question??(params.has('task')?'':params.get('q')||''));
   const [followup,setFollowup]=useState('');
   const [followOpen,setFollowOpen]=useState(false);
-  const [model,setModel]=useState('deepseek-flash');
-  const [current,setCurrent]=useState<View|null>(null);
-  const [display,setDisplay]=useState<View|null>(null);
+  const [model,setModel]=useState(restored?.model??'deepseek-flash');
+  const [current,setCurrent]=useState<View|null>(restored?.current??null);
+  const [display,setDisplay]=useState<View|null>(restored?.display??null);
   const [answers,setAnswers]=useState<Record<string,string>>({});
   const [skipped,setSkipped]=useState<Record<string,boolean>>({});
   const [reading,setReading]=useState<Card|null>(null);
   const [inline,setInline]=useState(false);
-  const [offset,setOffset]=useState(0);
-  const [saved,setSaved]=useState<Record<string,string>>({});
+  const [offset,setOffset]=useState(restored?.offset??0);
+  const [saved,setSaved]=useState<Record<string,string>>(restored?.saved??{});
   const cache=useQueryClient();
   const mounted=useRef(true);
   const selected=useRef(taskKey(params));
+  useEffect(()=>{
+    if(!params.has('task')&&!params.has('q')&&restored?.current){
+      setParams({task:restored.current.task_id,turn:restored.current.turn_id},{replace:true});
+    }
+  },[]);
+  useEffect(()=>{
+    try {sessionStorage.setItem(stateKey,JSON.stringify({question,model,current,display,offset,saved}));} catch { /* Storage may be unavailable. */ }
+  },[stateKey,question,model,current,display,offset,saved]);
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
   useEffect(()=>{selected.current=taskKey(params);},[params.get('task'),params.get('turn')]);
   const lock=useRef(false);
@@ -49,19 +66,28 @@ function OwnedWorkflow() {
   const preferences=useQuery({queryKey:['experience-preferences'],queryFn:()=>request<components['schemas']['ExperiencePreferences']>('/information-search/experience-preferences')});
   const capabilities=useCapabilities();
   const task=params.get('task'), turn=params.get('turn');
-  const poll=useQuery({queryKey:['search-workflow',user?.id,task,turn],enabled:Boolean(task&&turn),retry:false,
-    queryFn:({signal})=>request<View>(`${root}/tasks/${task}/turns/${turn}`,{signal}),
+  const pageOffset=display?.task_id===task&&display?.turn_id===turn?offset:0;
+  const poll=useQuery({queryKey:['search-workflow',user?.id,task,turn,pageOffset],enabled:Boolean(task&&turn),retry:false,
+    queryFn:({signal})=>request<View>(`${root}/tasks/${task}/turns/${turn}?offset=${pageOffset}`,{signal}),
     refetchInterval:q=>q.state.data && labels[q.state.data.state]?1000:false});
   function accept(view:View) {
     if(!mounted.current || selected.current!==view.task_id+':'+view.turn_id)return;
     setCurrent(view);
-    if(view.state==='completed'){setDisplay(view);setOffset(0);}
+    if(view.state==='completed'){
+      if(display?.task_id!==view.task_id||display?.turn_id!==view.turn_id)setOffset(0);
+      setDisplay(view);
+    }
     if(view.state==='awaiting_user'){
       setAnswers(Object.fromEntries(view.questions.map(q=>[q.field,q.options[0]||''])));setSkipped({});
     }
   }
   useEffect(()=>{if(poll.data)accept(poll.data);},[poll.data]);
-  const submit=useMutation({mutationFn:async(body:object)=>request<View>(root+'/turns',{method:'POST',body:JSON.stringify(body)}),onSuccess:accept});
+  const submit=useMutation({mutationFn:async(body:object)=>request<View>(root+'/turns',{method:'POST',body:JSON.stringify(body)}),onSuccess:accept,
+    onError:(_error,body)=>{
+      const ids=body as {task_id:string;turn_id:string};
+      if(mounted.current&&selected.current===ids.task_id+':'+ids.turn_id)
+        setCurrent(old=>old?{...old,state:'failed'}:old);
+    }});
   const bookmark=useMutation({mutationFn:({view,card}:{view:View;card:Card})=>request<library.Item>(`${root}/tasks/${view.task_id}/turns/${view.turn_id}/cards/${card.doc_id}`,{method:'POST'}),
     onSuccess:(item,{card})=>{if(mounted.current){setSaved(old=>({...old,[card.doc_id]:item.id}));void cache.invalidateQueries({queryKey:library.key});}}});
   const confirm=useMutation({mutationFn:async()=>{
@@ -128,7 +154,7 @@ function OwnedWorkflow() {
         <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>
         {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
         {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
-        <div className="information-actions result-bookmark"><button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>
+        <div className="information-actions result-bookmark">{card.platform==='official'?<a className="text-link" href={card.url} target="_blank" rel="noreferrer">查看原文</a>:<button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>}{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>
       </article>)}</div>
       {bookmark.isError&&<p role="alert">{errorMessage(bookmark.error)}</p>}
       {display.has_more&&<button className="button" onClick={async()=>{const next=offset+10;const view=await request<View>(`${root}/tasks/${display.task_id}/turns/${display.turn_id}?offset=${next}`);if(mounted.current&&selected.current===view.task_id+':'+view.turn_id){setDisplay(view);setOffset(next);}}}>查看更多结果</button>}
