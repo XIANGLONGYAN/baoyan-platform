@@ -5,16 +5,19 @@ still required. Default invocation defers without touching any window.
 from __future__ import annotations
 import argparse
 import base64
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 import importlib
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import sys
 import time
+import tempfile
+import sqlite3
 from typing import Protocol
 from urllib.parse import urlsplit, parse_qs, urlencode, unquote
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
@@ -483,6 +486,96 @@ def load_ledger(path, config):
         return ledger
     return {'origin':origin, 'binding':binding, 'completed_day':None, 'seen':[], 'baseline':False}
 
+def atomic_migration_write(path, data):
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name+'.migration-', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data); stream.flush(); os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None and temporary.exists(): temporary.unlink()
+
+def snapshot_evidence(path, expected_hash, binding):
+    """Read an explicit hash-bound SQLite backup without writing to it."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
+        raise Deferred('migration_snapshot_mismatch')
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute('PRAGMA query_only=ON')
+        owner, follow, profile, biz = binding
+        account = db.execute('SELECT 1 FROM follows WHERE id=? AND owner=? AND platform=? AND target=?',
+                             (follow,owner,'wechat','biz:'+biz)).fetchone()
+        native = db.execute('SELECT 1 FROM wechat_desktop_profiles WHERE owner=? AND profile_id=? AND biz=?',
+                            (owner,profile,biz)).fetchone()
+        baseline = db.execute('SELECT 1 FROM wechat_desktop_baselines WHERE owner=? AND follow_id=?',
+                              (owner,follow)).fetchone()
+        if account is None or native is None or baseline is None:
+            raise Deferred('migration_snapshot_binding_mismatch')
+        return [dict(row) for row in db.execute('SELECT title,url FROM follow_evidence WHERE follow_id=?',(follow,))]
+
+
+def migrate_legacy_ledger(config, path, proof_path, backup, transport=None, snapshot=None):
+    """Explicit read-only-server migration; receipt must predate this operation.
+
+    A receipt proves original origin; current owner and publisher are rechecked.
+    A hash-bound read-only snapshot supplies history beyond the API preview.
+    """
+    validate_config(config)
+    origin = canonical_origin(config['workbench_origin'])
+    binding = [config[k] for k in ('owner_id','boundfollow_id','profile_username','expected_biz')]
+    if path.resolve() in (backup.resolve(), proof_path.resolve()) or backup.resolve()==proof_path.resolve():
+        raise Deferred('migration_path_conflict')
+    if snapshot is not None and snapshot.resolve() in (path.resolve(), backup.resolve(), proof_path.resolve()):
+        raise Deferred('migration_path_conflict')
+    with exclusive(path):
+        original = path.read_bytes(); ledger = json.loads(original)
+        proof_bytes = proof_path.read_bytes(); proof = json.loads(proof_bytes)
+        if ledger.get('binding') != binding: raise Deferred('ledger_binding_mismatch')
+        request, response = proof.get('request',{}), proof.get('response',{})
+        if (canonical_origin(request.get('origin','')) != origin
+            or [request.get(k) for k in ('owner_id','follow_id','profile_id','biz')] != binding
+            or response.get('id') != binding[1] or response.get('baseline_established') is not True
+            or response.get('provenance') != 'desktop_user_metadata' or response.get('inbox_added') != 0):
+            raise Deferred('migration_proof_mismatch')
+        seen = ledger.get('seen')
+        if ledger.get('baseline') is not True or not isinstance(seen,list) or not len(seen) or len(set(seen)) != len(seen):
+            raise Deferred('migration_evidence_unverifiable')
+        client = transport if transport is not None else Workbench(config)
+        client.verify_owner()
+        follows = client.request('/information-search/follows').get('follows',[])
+        matched = [row for row in follows if row.get('id')==binding[1] and row.get('platform')=='wechat']
+        accounts = [row for row in client.request('/information-search/wechat-accounts') if row.get('id')==binding[1]]
+        if len(matched)!=1 or len(accounts)!=1 or accounts[0].get('target') != 'biz:'+binding[3]:
+            raise Deferred('migration_follow_mismatch')
+        evidence = (snapshot_evidence(snapshot,proof.get('snapshot_sha256'),binding)
+                    if snapshot is not None else matched[0].get('evidence',[]))
+        keys=set()
+        for row in evidence:
+            key,_=canonical_metadata(Article('',row['url'],row['title'],''),binding[3])
+            keys.add(key)
+        if not set(seen).issubset(keys) or (snapshot is None and keys != set(seen)):
+            raise Deferred('migration_evidence_mismatch')
+        digest = hashlib.sha256(original).hexdigest()
+        proof_digest = hashlib.sha256(proof_bytes).hexdigest()
+        if 'origin' in ledger:
+            audit=ledger.get('origin_migration',{})
+            if (ledger['origin'] != origin or audit.get('proof_sha256') != proof_digest
+                or not backup.is_file() or hashlib.sha256(backup.read_bytes()).hexdigest() != audit.get('original_sha256')):
+                raise Deferred('migration_existing_conflict')
+            return False
+        if 'origin_migration' in ledger: raise Deferred('migration_audit_conflict')
+        if backup.exists():
+            if backup.read_bytes()!=original: raise Deferred('migration_backup_conflict')
+        else:
+            with backup.open('xb') as stream:
+                stream.write(original);stream.flush();os.fsync(stream.fileno())
+        ledger['origin']=origin
+        ledger['origin_migration']={'original_sha256':digest,'proof_sha256':proof_digest,
+                                    'verified_evidence_count':len(keys),'method':'explicit-read-only-receipt-v1'}
+        atomic_migration_write(path,json.dumps(ledger,ensure_ascii=False).encode('utf-8'))
+        return True
+
 def save_ledger(path, ledger):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix('.tmp')
@@ -557,10 +650,20 @@ def main():
     modes = parser.add_mutually_exclusive_group(); modes.add_argument('--once', action='store_true'); modes.add_argument('--watch', action='store_true')
     parser.add_argument('--send', action='store_true', help='Explicitly submit to loopback workbench; default dry-run')
     parser.add_argument('--register-source', action='store_true', help='Register captured initial batch and persist returned follow id; never resumes paused follows')
+    parser.add_argument('--migrate-legacy-ledger', action='store_true', help='Explicit migration; GET proofs only, no UI or delivery')
+    parser.add_argument('--migration-proof',type=Path)
+    parser.add_argument('--ledger-backup',type=Path)
+    parser.add_argument('--migration-snapshot',type=Path, help='Read-only SQLite backup, hash bound in proof')
     args = parser.parse_args()
     if args.send and not (args.once or args.watch): parser.error('--send requires --once or --watch')
+    if args.migrate_legacy_ledger and (not args.migration_proof or not args.ledger_backup or args.send or args.watch or args.driver or args.register_source):
+        parser.error('migration requires proof/backup and excludes delivery, driver and watch')
     try:
         config = validate_config(json.loads(args.config.read_text(encoding='utf-8')), register=args.register_source)
+        if args.migrate_legacy_ledger:
+            changed=migrate_legacy_ledger(config,args.ledger,args.migration_proof,args.ledger_backup,snapshot=args.migration_snapshot)
+            print(f'migrated count={int(changed)}',flush=True)
+            return 0
         if args.driver:
             module, factory = args.driver.split(':', 1)
             driver = getattr(importlib.import_module(module), factory)(config)
