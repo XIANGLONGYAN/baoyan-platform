@@ -12,9 +12,10 @@ from baoyan.modules.profile_intake.context import profile_facts
 from .importer import canonical, digest, normalize
 from .repository import Library, LibraryError
 from .terms import contains_term
+from .vocabulary import questionnaire_catalog
 
 
-RULE_VERSION = 'confirmed-interest-all-scope-v3'
+RULE_VERSION = 'confirmed-interest-topic-scope-v4'
 ACTIVE = {'queued', 'running'}
 
 
@@ -27,9 +28,14 @@ def interest_terms(profile):
     facts = [f for f in facts if f in interests or (f.field_path or '').startswith(
         ('student_profile.methods.', 'student_profile.experience.'))]
     terms = []
+    field_names = {field['name'] for field in questionnaire_catalog()['fields']}
     for fact in interests:
         # Preserve phrases. Broad field labels are not an acquired skill or a research topic.
-        for value in re.split(r'[;；、\n/]', fact.text):
+        text = fact.text
+        prefix, separator, topic = text.partition('/')
+        if separator and prefix.strip() in field_names:
+            text = topic
+        for value in re.split(r'[;；、\n/]', text):
             value = normalize(value)
             if len(value) >= 2 and value not in {'未提供', '计算机与软件', '自定义', '尚不确定'}:
                 terms.append((value, fact.id))

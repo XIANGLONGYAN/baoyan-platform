@@ -8,6 +8,70 @@ from baoyan.modules.mentor_matching.library.vocabulary import ROOT, load_keyword
 from baoyan.modules.mentor_matching.library.terms import contains_term
 
 
+def test_both_questionnaire_catalogs_are_pinned_and_all_labels_resolve():
+    import runpy
+    from pathlib import Path
+    from baoyan.modules.mentor_matching.library.vocabulary import questionnaire_catalog, normalized
+    sync = runpy.run_path(str(Path(__file__).parents[2] / 'scripts/mentor_knowledge_base/sync_questionnaire_vocabulary.py'))
+    catalog = questionnaire_catalog()
+    assert catalog == sync['snapshot']()
+    aliases = {normalized(label): item for item in load_keywords()
+               for label in [item['canonical_name'], *item['aliases']]}
+    assert len(catalog['fields']) == 56
+    for field in catalog['fields']:
+        for label in [field['name'], *field['topics'], *field['supplementary_topics']]:
+            item = aliases[normalized(label)]
+            assert field['id'] in item['questionnaire_field_ids']
+            assert set(field['discipline_codes']) <= set(item['discipline_codes'])
+    assert aliases[normalized('数据库')]['keyword_id'] == aliases[normalized('数据库系统')]['keyword_id']
+    assert aliases[normalized('数据库与数据管理')]['keyword_id'] != aliases[normalized('数据库')]['keyword_id']
+    assert aliases[normalized('催化与反应工程')]['keyword_id'] != aliases[normalized('催化')]['keyword_id']
+    assert aliases[normalized('电化学与储能')]['keyword_id'] != aliases[normalized('电化学工程')]['keyword_id']
+    assert aliases[normalized('微观经济')]['keyword_id'] == aliases[normalized('微观经济学')]['keyword_id']
+
+
+def test_questionnaire_field_prefix_does_not_become_positive_research_evidence():
+    from types import SimpleNamespace
+    from test_profile_intake import sample
+    from baoyan.modules.profile_intake.schemas import StudentProfile
+    from baoyan.modules.mentor_matching.library.recommendations import interest_terms
+    raw = sample()
+    raw['interests'] = {'clarity': '已有明确想法', 'accepted_topics': [
+        '化学工程与技术 / 分离工程', '计算机与软件 / 数据库与数据管理', '哲学 / 伦理学'],
+        'custom_topic': '计算机与软件可靠性'}
+    _, terms = interest_terms(SimpleNamespace(student_profile=StudentProfile.model_validate(raw), original_profile=None,
+                                            basic=None, resume_records=[]))
+    assert {term for term, _ in terms} == {'分离工程', '数据库与数据管理', '伦理学', '计算机与软件可靠性'}
+
+
+def test_new_questionnaire_topic_retrieves_from_rebuilt_library(delivery, tmp_path):
+    from types import SimpleNamespace
+    from test_profile_intake import sample
+    from test_mentor_library import checksum
+    from baoyan.modules.profile_intake.schemas import StudentProfile
+    from baoyan.modules.mentor_matching.library.importer import FILES, build, activate, canonical
+    from baoyan.modules.mentor_matching.library.repository import Library
+    from baoyan.modules.mentor_matching.library.recommendations import rank
+    for key in ('mentors', 'details'):
+        path = delivery / FILES[key]
+        rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
+        rows[0]['directions'] = '分离工程与膜过程'
+        rows[1]['directions'] = '化学工程与技术领域的燃烧研究'
+        path.write_text('\n'.join(canonical(row) for row in rows), encoding='utf-8')
+    checksum(delivery)
+    root = tmp_path / 'questionnaire-library'
+    build(delivery, root, 'new-topics')
+    activate(root, 'new-topics')
+    raw = sample()
+    raw['interests'] = {'clarity': '已有明确想法', 'accepted_topics': ['化学工程与技术 / 分离工程']}
+    profile = SimpleNamespace(student_profile=StudentProfile.model_validate(raw), original_profile=None,
+                              basic=None, resume_records=[])
+    candidates, pending, _, _ = rank(Library(root), 'new-topics', profile,
+                                      SimpleNamespace(institutions=[], cities=[], top_k=10))
+    assert [row['mentor']['id'] for row in candidates + pending] == ['M1']
+    assert '分离工程' in (candidates + pending)[0]['matched_terms']
+
+
 def test_taxonomy_reproduction_rejects_unpinned_pdf_before_parsing(tmp_path, monkeypatch):
     import importlib.util
     from pathlib import Path
