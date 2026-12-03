@@ -39,7 +39,7 @@ def resolve_owner(database):
         candidates = []
         for identifier, name, email in db.execute('SELECT id, display_name, email FROM "user"'):
             if ('guo' in re.findall(r'[a-z]+', str(name).casefold())
-                    or str(email).split('@', 1)[0].casefold() == 'guo'):
+                    or 'guo' in str(email).split('@', 1)[0].casefold()):
                 candidates.append(str(uuid.UUID(str(identifier))))
     return candidates[0] if len(candidates) == 1 else None, len(candidates)
 

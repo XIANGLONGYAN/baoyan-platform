@@ -37,7 +37,7 @@ class OwnerIncidentTests(unittest.TestCase):
             with sqlite3.connect(database) as db:
                 db.execute('CREATE TABLE user (id TEXT, display_name TEXT, email TEXT, hashed_password TEXT)')
                 db.executemany('INSERT INTO user VALUES (?,?,?,?)', [
-                    (identifier.hex, 'Guo', 'private@example.invalid', 'never-fetch'),
+                    (identifier.hex, 'Stephen', 'stephenguo30@example.invalid', 'never-fetch'),
                     (uuid.uuid4().hex, 'Someone', 'someone@example.invalid', 'never-fetch')])
             self.assertEqual(incident.resolve_owner(database), (str(identifier), 1))
             with incident.readonly(database) as db:
