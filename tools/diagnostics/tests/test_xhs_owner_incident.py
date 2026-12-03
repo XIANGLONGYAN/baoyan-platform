@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 import sqlite3
+import hashlib
 import unittest
 from unittest.mock import patch
 import tempfile
@@ -12,7 +13,7 @@ spec.loader.exec_module(incident)
 
 
 class OwnerIncidentTests(unittest.TestCase):
-    def test_ambiguous_alias_stops_before_cookie_or_process_inspection(self):
+    def test_duplicate_exact_identity_stops_before_cookie_or_process_inspection(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             config = root / 'env'
@@ -21,8 +22,9 @@ class OwnerIncidentTests(unittest.TestCase):
                 db.execute('CREATE TABLE user (id TEXT, display_name TEXT, email TEXT)')
                 db.executemany('INSERT INTO user VALUES (?,?,?)', [
                     (str(uuid.uuid4()), 'Guo', 'private@example.invalid'),
-                    (str(uuid.uuid4()), 'Stephen Guo', 'other@example.invalid')])
-            with patch.object(incident, 'CONFIG', config), patch.object(incident.os, 'geteuid', return_value=0), \
+                    (str(uuid.uuid4()), 'Stephen Guo', 'PRIVATE@example.invalid')])
+            with patch.object(incident, 'TARGET_EMAIL_SHA256', hashlib.sha256(b'private@example.invalid').hexdigest()), \
+                    patch.object(incident, 'CONFIG', config), patch.object(incident.os, 'geteuid', return_value=0), \
                     patch.object(incident, 'emit') as emit, \
                     patch.object(incident, 'cookie_metadata', side_effect=AssertionError('must not inspect')), \
                     patch.object(incident.subprocess, 'run', side_effect=AssertionError('must not probe')):
@@ -39,7 +41,10 @@ class OwnerIncidentTests(unittest.TestCase):
                 db.executemany('INSERT INTO user VALUES (?,?,?,?)', [
                     (identifier.hex, 'Stephen', 'stephenguo30@example.invalid', 'never-fetch'),
                     (uuid.uuid4().hex, 'Someone', 'someone@example.invalid', 'never-fetch')])
-            self.assertEqual(incident.resolve_owner(database), (str(identifier), 1))
+            with patch.object(incident, 'TARGET_EMAIL_SHA256', hashlib.sha256(b'stephenguo30@example.invalid').hexdigest()):
+                self.assertEqual(incident.resolve_owner(database), (str(identifier), 1))
+            with patch.object(incident, 'TARGET_EMAIL_SHA256', hashlib.sha256(b'other@example.invalid').hexdigest()):
+                self.assertEqual(incident.resolve_owner(database), (None, 0))
             with incident.readonly(database) as db:
                 with self.assertRaises(sqlite3.OperationalError):
                     db.execute('DELETE FROM user')
