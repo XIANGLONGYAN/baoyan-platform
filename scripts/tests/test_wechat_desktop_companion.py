@@ -39,6 +39,68 @@ class HTTP:
         if self.fail: raise RuntimeError('PRIVATEURL_COOKIE_BODY')
         self.calls.append(batch); return {'baseline_established': len(self.calls)==1}
 
+class MigrationHTTP(HTTP):
+    def __init__(self):
+        super().__init__(); self.owner_ok=True;self.target='biz:'+BIZ;self.follow_id=CONFIG['boundfollow_id']
+        self.evidence=[c.canonical_metadata(UI().open_article(c.Card(str(i),'同题')),BIZ)[1] for i in (1,2)]
+        self.gets=[]
+    def verify_owner(self):
+        if not self.owner_ok:raise c.Deferred('owner_mismatch')
+    def request(self,path):
+        self.gets.append(path)
+        if path.endswith('/follows'):return {'follows':[{'id':self.follow_id,'platform':'wechat','evidence':self.evidence,'enabled':False}]}
+        if path.endswith('/wechat-accounts'):return [{'id':self.follow_id,'target':self.target}]
+        raise AssertionError('unexpected request')
+    def register(self,*args):raise AssertionError('migration must never register')
+    def submit(self,batch):self.calls.append(batch);return {'baseline_established':False,'evidence_added':0,'inbox_added':0}
+
+class Migration(unittest.TestCase):
+    def prepare(self,root):
+        legacy=c.load_ledger(root/'unused',CONFIG);legacy.pop('origin')
+        legacy.update(baseline=True,completed_day=NOON.date().isoformat(),retry_after=42,extension={'keep':['x']},
+            seen=[c.canonical_metadata(UI().open_article(c.Card(str(i),'同题')),BIZ)[0] for i in (1,2)])
+        path=root/'ledger.json';path.write_bytes((json.dumps(legacy,ensure_ascii=False,indent=3)+'\n').encode())
+        proof=root/'proof.json';proof.write_text(json.dumps({'request':{'origin':CONFIG['workbench_origin'],
+            'owner_id':CONFIG['owner_id'],'follow_id':CONFIG['boundfollow_id'],'profile_id':CONFIG['profile_username'],'biz':BIZ},
+            'response':{'id':CONFIG['boundfollow_id'],'baseline_established':True,'provenance':'desktop_user_metadata','inbox_added':0}}),encoding='utf-8')
+        return path,proof,root/'backup.bin',legacy
+    def test_exact_preservation_idempotence_and_scheduled_resume(self):
+        with TemporaryDirectory() as d:
+            path,proof,backup,old=self.prepare(Path(d));raw=path.read_bytes();http=MigrationHTTP()
+            self.assertTrue(c.migrate_legacy_ledger(CONFIG,path,proof,backup,http))
+            migrated=json.loads(path.read_bytes());self.assertEqual(backup.read_bytes(),raw)
+            self.assertEqual({k:v for k,v in migrated.items() if k not in ('origin','origin_migration')},old)
+            again=path.read_bytes();self.assertFalse(c.migrate_legacy_ledger(CONFIG,path,proof,backup,http));self.assertEqual(path.read_bytes(),again)
+            self.assertEqual(c.run_once(CONFIG,path,UI(),http,send=True,scheduled=True,now=NOON),('not_due',0))
+            self.assertEqual(http.calls,[])
+            c.run_once(CONFIG,path,UI(),http,send=True,scheduled=True,now=NOON+timedelta(days=1))
+            self.assertEqual(len(http.calls),1) # server idempotent batch, no baseline rebuild
+    def test_wrong_owner_follow_origin_evidence_and_backup_rejected(self):
+        for case in ('owner','follow','origin','evidence','backup','missing-proof'):
+            with self.subTest(case=case),TemporaryDirectory() as d:
+                path,proof,backup,_=self.prepare(Path(d));raw=path.read_bytes();http=MigrationHTTP();config=dict(CONFIG)
+                if case=='owner':http.owner_ok=False
+                if case=='follow':http.follow_id='c'*32
+                if case=='origin':config['workbench_origin']='http://localhost:18441'
+                if case=='evidence':http.evidence=[]
+                if case=='backup':backup.write_bytes(b'conflict')
+                if case=='missing-proof':proof.unlink()
+                with self.assertRaises((c.Deferred,FileNotFoundError)):c.migrate_legacy_ledger(config,path,proof,backup,http)
+                self.assertEqual(path.read_bytes(),raw);self.assertEqual(http.calls,[])
+    def test_interrupted_before_or_after_replace_recovers_without_reset(self):
+        for after in (False,True):
+            with self.subTest(after=after),TemporaryDirectory() as d:
+                path,proof,backup,old=self.prepare(Path(d));raw=path.read_bytes();http=MigrationHTTP()
+                real=c.atomic_migration_write
+                def crash(path,data):
+                    if after:real(path,data)
+                    raise OSError('simulated interruption')
+                with patch.object(c,'atomic_migration_write',side_effect=crash):
+                    with self.assertRaises(OSError):c.migrate_legacy_ledger(CONFIG,path,proof,backup,http)
+                self.assertEqual(backup.read_bytes(),raw)
+                self.assertEqual(c.migrate_legacy_ledger(CONFIG,path,proof,backup,http),not after)
+                self.assertEqual(c.load_ledger(path,CONFIG)['seen'],old['seen'])
+
 class Companion(unittest.TestCase):
     def test_ledger_never_reuses_baseline_across_origin_or_unbound_legacy(self):
         with TemporaryDirectory() as d:

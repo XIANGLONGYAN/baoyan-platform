@@ -1,6 +1,80 @@
 from test_scheduled_message_sources import stores
 from baoyan.modules.message_sources.scheduled import Rule, save, dispatch, connect
 from baoyan.web_sources import WebError
+import pytest
+
+
+@pytest.mark.parametrize('change',['pause','scopes','lease','inactive'])
+def test_retry_cannot_deliver_after_scope_or_permission_changes(stores,change):
+    path,notices=stores
+    from baoyan.modules.official_notices.following import FollowWrite,save as scopes
+    rule=Rule(enabled=True,keywords=['word'])
+    save(path,'u','diandian',rule,100)
+    async def fail(*args):raise OSError()
+    dispatch(path,notices,fail,clock=lambda:100,owner_active=lambda _:True)
+    active=[True]
+    async def stale(*args):
+        if change=='pause':save(path,'u','diandian',Rule(),400)
+        elif change=='scopes':scopes(notices,'u',FollowWrite(expected_revision=1,entry_year=2027,targets=[{'school':'新学校'}]))
+        elif change=='lease':
+            with connect(path) as db:db.execute("UPDATE keyword_watches SET lease='replaced'")
+        else:active[0]=False
+        return [('stale','stale','https://example.org/stale','')]
+    dispatch(path,notices,stale,clock=lambda:400,owner_active=lambda _:active[0])
+    with connect(path) as db:
+        assert db.execute('SELECT count(*) FROM keyword_deliveries').fetchone()[0]==0
+        assert db.execute('SELECT count(*) FROM keyword_seen').fetchone()[0]==0
+        if change in ('pause','scopes','inactive'):
+            assert db.execute('SELECT count(*) FROM keyword_retry_pairs').fetchone()[0]==0
+
+
+def test_permanent_first_failure_never_restarts_healthy_cycle_early(stores):
+    path,notices=stores
+    save(path,'u','diandian',Rule(enabled=True,keywords=['bad','good'],interval_unit='minute'),100)
+    calls=[]
+    healthy=[0]
+    async def scan(owner,channel,scope,word):
+        calls.append(word)
+        if word=='bad': raise TimeoutError()
+        healthy[0]+=1
+        records=[('old','old','https://example.org/old','')]
+        return records if healthy[0]==1 else records+[('new','new','https://example.org/new','')]
+    for stamp in (100,101,159,160):
+        dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    assert calls==['bad','good','bad']
+    with connect(path) as db:
+        assert db.execute('SELECT normal_due FROM keyword_retry_schedule').fetchone()[0]==161
+        row=db.execute('SELECT * FROM keyword_watches').fetchone()
+        assert row['checked'] is None and row['error']=='FOLLOW_TEMPORARILY_UNAVAILABLE'
+    for stamp in (161,162,220,221,222,223):
+        dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    assert calls==['bad','good','bad','bad','good','bad','bad','good']
+    with connect(path) as db:
+        assert db.execute('SELECT count(*) FROM keyword_deliveries').fetchone()[0]==1
+        assert db.execute('SELECT count(*) FROM keyword_retry_pairs').fetchone()[0]==1
+        assert db.execute('SELECT error FROM keyword_watches').fetchone()[0]=='FOLLOW_TEMPORARILY_UNAVAILABLE'
+
+
+def test_retry_survives_restart_then_recovers_without_duplicate(stores):
+    path,notices=stores
+    save(path,'u','diandian',Rule(enabled=True,keywords=['bad','good']),100)
+    fail=[False]
+    async def scan(owner,channel,scope,word):
+        if word=='bad' and fail[0]: raise OSError()
+        return [(word,word,'https://example.org/'+word,'')]
+    for stamp in (100,101):dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    fail[0]=True
+    # Next cycle: establish pending bad, yet good still completes.
+    for stamp in (86501,86502):dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    with connect(path) as db:
+        assert db.execute('SELECT count(*) FROM keyword_retry_pairs').fetchone()[0]==1
+    fail[0]=False
+    dispatch(path,notices,scan,clock=lambda:86801,owner_active=lambda _:True)
+    dispatch(path,notices,scan,clock=lambda:86802,owner_active=lambda _:True)
+    with connect(path) as db:
+        assert db.execute('SELECT count(*) FROM keyword_retry_pairs').fetchone()[0]==0
+        assert db.execute('SELECT count(*) FROM keyword_deliveries').fetchone()[0]==0
+        assert db.execute('SELECT error FROM keyword_watches').fetchone()[0] is None
 
 def test_source_failure_preserves_pair_and_retries_bounded(stores):
     path,notices=stores
@@ -14,9 +88,10 @@ def test_source_failure_preserves_pair_and_retries_bounded(stores):
     dispatch(path,notices,scan,clock=lambda:101,owner_active=lambda _:True)
     with connect(path) as db:
         row=db.execute('SELECT * FROM keyword_watches').fetchone()
-        assert row['cursor']==1
+        assert row['cursor']==0
         assert row['checked'] is None
         assert row['due']==401
+        assert db.execute('SELECT count(*) FROM keyword_retry_pairs').fetchone()[0]==1
     dispatch(path,notices,scan,clock=lambda:401,owner_active=lambda _:True)
     assert calls==['first','second','second']
     with connect(path) as db:
