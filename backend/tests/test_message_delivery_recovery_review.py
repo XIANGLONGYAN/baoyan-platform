@@ -167,3 +167,37 @@ def test_failed_rule_does_not_starve_other_channel(stores):
         return []
     for stamp in (100,101,102):dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
     assert calls==['diandian','web']
+
+
+@pytest.mark.parametrize('channel',['web','wechat','zhihu','xiaohongshu','diandian'])
+def test_cross_cycle_failure_recovery_is_durable_and_channel_scoped(stores,channel):
+    """Same rule remains healthy while one pair fails across a normal cycle."""
+    path,notices=stores
+    save(path,'u',channel,Rule(enabled=True,keywords=['bad','good'],interval_unit='minute'),100)
+    failing=[False];fresh=[False];calls=[]
+    async def scan(owner,source,scope,word):
+        calls.append((source,word))
+        if failing[0] and word=='bad':raise TimeoutError()
+        old=[(word,word,'https://example.org/'+word,'')]
+        return old+([(word+'-new',word+'-new','https://example.org/'+word+'-new','')] if fresh[0] else [])
+    def tick(stamp):
+        # dispatch opens fresh connections on every call (no in-memory cursor).
+        dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    tick(100);tick(101)
+    failing[0]=fresh[0]=True
+    for stamp in (161,162,221,222,223):tick(stamp)
+    assert [word for _,word in calls]==['bad','good','bad','good','bad','bad','good']
+    with connect(path) as db:
+        assert db.execute('SELECT count(*) FROM keyword_deliveries').fetchone()[0]==1
+        assert db.execute('SELECT normal_due FROM keyword_retry_schedule').fetchone()[0]==283
+    failing[0]=False
+    tick(282)
+    with connect(path) as db:
+        assert db.execute('SELECT normal_due FROM keyword_retry_schedule').fetchone()[0]==283
+        assert db.execute('SELECT count(*) FROM keyword_retry_pairs').fetchone()[0]==0
+    for stamp in (283,284,344,345):tick(stamp)
+    with connect(path) as db:
+        rows=db.execute('SELECT owner,channel,key FROM keyword_deliveries ORDER BY key').fetchall()
+        assert [tuple(row) for row in rows]==[('u',channel,'bad-new'),('u',channel,'good-new')]
+    from baoyan.modules.message_sources.scheduled import state
+    assert state(path,notices,'foreign-owner').items==[]
