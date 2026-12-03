@@ -79,6 +79,12 @@ def connect(path):
             owner TEXT,channel TEXT,scope_key TEXT,PRIMARY KEY(owner,channel,scope_key))""")
         db.execute("""CREATE TABLE IF NOT EXISTS keyword_seen(
             owner TEXT,channel TEXT,key TEXT,PRIMARY KEY(owner,channel,key))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS keyword_retry_pairs(
+            owner TEXT,channel TEXT,pair TEXT,next_at INTEGER NOT NULL,error TEXT NOT NULL,
+            PRIMARY KEY(owner,channel,pair))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS keyword_retry_schedule(
+            owner TEXT,channel TEXT,normal_due INTEGER,retry_turn INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY(owner,channel))""")
         yield db
 
 
@@ -110,6 +116,8 @@ def save(path, owner, channel, rule, now):
             previous = Rule.model_validate_json(row['rule'])
             if previous.keywords != rule.keywords or previous.enabled != rule.enabled:
                 db.execute('DELETE FROM keyword_baselines WHERE owner=? AND channel=?', (owner,channel))
+        db.execute('DELETE FROM keyword_retry_pairs WHERE owner=? AND channel=?',(owner,channel))
+        db.execute('DELETE FROM keyword_retry_schedule WHERE owner=? AND channel=?',(owner,channel))
         due = None
         if rule.enabled:
             due = max(now, row['checked'] + rule.seconds) if row and row['checked'] is not None else now
@@ -154,13 +162,22 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
     fingerprint = json.dumps([s.model_dump() for s in scopes], sort_keys=True)
     pairs = [(s, word) for s in scopes for word in rule.keywords]
     cursor = row['cursor'] if row['scopes'] == fingerprint and row['cursor'] < len(pairs) else 0
+    pair_keys = [json.dumps([s.school,s.department,w],ensure_ascii=False) for s,w in pairs]
+    with connect(path) as db:
+        timing = db.execute('SELECT * FROM keyword_retry_schedule WHERE owner=? AND channel=?',(owner,channel)).fetchone()
+        normal_due = timing['normal_due'] if timing else row['due']
+        retry_turn = timing['retry_turn'] if timing else 0
+        retry = db.execute('SELECT * FROM keyword_retry_pairs WHERE owner=? AND channel=? AND next_at<=? ORDER BY next_at,pair LIMIT 1',
+                           (owner,channel,now)).fetchone() if row['scopes']==fingerprint else None
+    is_retry = bool(retry and retry['pair'] in pair_keys and (normal_due > now or retry_turn))
+    selected = pair_keys.index(retry['pair']) if is_retry else cursor
     records, error = [], None
     try:
         if not owner_active(owner):
             raise WebError('FOLLOW_OWNER_INACTIVE')
         if not pairs:
             raise WebError('SCHOOL_SCOPE_REQUIRED')
-        scope, word = pairs[cursor]
+        scope, word = pairs[selected]
         records = asyncio.run(asyncio.wait_for(collector(owner, channel, scope, word), timeout=240 if channel == 'diandian' else 55))
         if not owner_active(owner):
             raise WebError('FOLLOW_OWNER_INACTIVE')
@@ -178,6 +195,12 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
             records, error, cursor = [], None, -1
         if row['scopes'] != fingerprint:
             db.execute('DELETE FROM keyword_baselines WHERE owner=? AND channel=?', (owner,channel))
+            db.execute('DELETE FROM keyword_retry_pairs WHERE owner=? AND channel=?',(owner,channel))
+            normal_due = now
+        if cursor == -1:
+            db.execute('DELETE FROM keyword_retry_pairs WHERE owner=? AND channel=?',(owner,channel))
+            normal_due = now
+            is_retry = False
         baseline_ready = False
         if pairs and cursor >= 0 and not error:
             group = json.dumps([scope.school, scope.department, word], ensure_ascii=False)
@@ -189,17 +212,33 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
                 continue
             db.execute('INSERT OR IGNORE INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)',
                        (owner, channel, key, title[:500], url, excerpt[:500], now))
-        if error == 'FOLLOW_TEMPORARILY_UNAVAILABLE':
-            # A failed pair has not completed. Retry that pair after a bounded
-            # pause rather than skipping it for the entire configured cycle.
-            db.execute("""UPDATE keyword_watches SET lease=NULL,expires=NULL,error=?,due=?,cursor=?,scopes=?
-                WHERE owner=? AND channel=?""",
-                (error, now + min(rule.seconds, 300), cursor, fingerprint, owner, channel))
-            return
-        complete = error == 'FOLLOW_OWNER_INACTIVE' or cursor + 1 >= len(pairs)
+        if pairs and cursor >= 0:
+            pair = pair_keys[selected]
+            if error == 'FOLLOW_TEMPORARILY_UNAVAILABLE':
+                db.execute("""INSERT INTO keyword_retry_pairs VALUES(?,?,?,?,?)
+                    ON CONFLICT(owner,channel,pair) DO UPDATE SET next_at=excluded.next_at,error=excluded.error""",
+                    (owner,channel,pair,now+min(rule.seconds,300),error))
+            else:
+                db.execute('DELETE FROM keyword_retry_pairs WHERE owner=? AND channel=? AND pair=?',(owner,channel,pair))
+        if not is_retry:
+            complete = error == 'FOLLOW_OWNER_INACTIVE' or cursor + 1 >= len(pairs)
+            normal_due = now + rule.seconds if complete else now
+            next_cursor = 0 if complete else cursor + 1
+        else:
+            complete = False
+            next_cursor = cursor
+        pending = db.execute('SELECT MIN(next_at) AS due FROM keyword_retry_pairs WHERE owner=? AND channel=?',(owner,channel)).fetchone()['due']
+        if error == 'FOLLOW_OWNER_INACTIVE':
+            db.execute('DELETE FROM keyword_retry_pairs WHERE owner=? AND channel=?',(owner,channel))
+            pending = None
+            normal_due = now + rule.seconds
         previous_error = row['error'] if row['error'] != 'FOLLOW_TEMPORARILY_UNAVAILABLE' else None
-        cycle_error = error or (previous_error if cursor > 0 else None)
+        cycle_error = error or ('FOLLOW_TEMPORARILY_UNAVAILABLE' if pending is not None else (previous_error if cursor > 0 else None))
+        checked = now if not cycle_error and pending is None and (complete or (is_retry and cursor == 0)) else row['checked']
+        due = min(normal_due,pending) if pending is not None else normal_due
+        db.execute("""INSERT INTO keyword_retry_schedule VALUES(?,?,?,?)
+            ON CONFLICT(owner,channel) DO UPDATE SET normal_due=excluded.normal_due,retry_turn=excluded.retry_turn""",
+            (owner,channel,normal_due,0 if is_retry else 1))
         db.execute("""UPDATE keyword_watches SET lease=NULL,expires=NULL,error=?,checked=?,due=?,cursor=?,scopes=?
             WHERE owner=? AND channel=?""",
-            (cycle_error, now if complete else row['checked'], now + rule.seconds if complete else now,
-             0 if complete else cursor + 1, fingerprint, owner, channel))
+            (cycle_error, checked, due, next_cursor, fingerprint, owner, channel))
