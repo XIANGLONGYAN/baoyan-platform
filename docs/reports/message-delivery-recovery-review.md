@@ -25,3 +25,11 @@ scheduled.dispatch在临时错误后仍推进cursor，最后pair失败则checked
 - 本轮未补做真实receipt后进程崩溃再实机启动。客户端登记后ledger落盘前崩溃已有helper单测；其服务端重复提交以身份幂等，但完整桌面常驻自然运行仍待真实证据。
 
 提交前组合：wechat_daily、pilot_noon、desktop_links、message_delivery_recovery_review、scheduled_message_sources、latest_message_digest，最终结果见交付消息。源码路径明确PYTHONPATH指向本独立候选树，解释器复用root项目虚拟环境，未导入root业务代码。
+
+## 双lane整合复核
+
+在06c993ed恢复分支上新建codex/message-delivery-two-lane-integration，普通cherry-pick 3d2a652b5c92d53b1ef10124ef8fed1e2f47aa55为a9f598e259；未引入MIT实验。完整复核两提交组合没有发现新增P1/P2。
+
+ledger绑定canonical loopback origin（scheme、hostname、port），同一端口的localhost与127.0.0.1仍视为不同origin；尾斜线和显式默认80端口可等价。不同origin不能继承completed_day或baseline。旧ledger缺origin同样Deferred暂停，不自动迁移或猜测绑定；应由主控核身份、服务和既有基线后安排明确迁移/独立ledger。此限制不能描述为旧配置无缝继续运行。
+
+固定代码a9f598e259组合：后端六文件60 passed（7.81秒），helper29 passed。包含manual入箱标注/归属、due/pending、timestamp门槛、重复去重、临时错误游标恢复、origin隔离及screensaver不读取/不抢焦点、两轮owned tab关闭安全假UI。仅临时fixtures，无GUI/真实网络/数据库；没有合入root或建立PR。
