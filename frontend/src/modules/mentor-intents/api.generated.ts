@@ -36,6 +36,23 @@ export interface paths {
         patch: operations["edit_web_api_mentor_intents__identifier__patch"];
         trace?: never;
     };
+    "/web-api/mentor-intents/{identifier}/homepage-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Homepage Draft */
+        post: operations["homepage_draft_web_api_mentor_intents__identifier__homepage_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/mentor-intents/{identifier}/preparations": {
         parameters: {
             query?: never;
@@ -227,7 +244,7 @@ export interface components {
         Coverage: {
             /**
              * Note
-             * @default 仅统计本账号已保存的意向及来源；不代表院校全量师资、身份已核验或当年招生覆盖。未启动批量采集。
+             * @default 按院校整理已收藏导师和保存的官网资料。
              */
             note: string;
             /** Saved Targets */
@@ -314,6 +331,23 @@ export interface components {
             format: "json" | "csv";
             /** Ids */
             ids: string[];
+        };
+        /** HomepageDraft */
+        HomepageDraft: {
+            info: components["schemas"]["PersonalInfo"];
+            source: components["schemas"]["SourceSnapshot"];
+        };
+        /** HomepageRead */
+        HomepageRead: {
+            /** Custom Fields */
+            custom_fields?: string[];
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Homepage
+             * @default
+             */
+            homepage: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -834,6 +868,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Intent"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    homepage_draft_web_api_mentor_intents__identifier__homepage_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomepageRead"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomepageDraft"];
                 };
             };
             /** @description Validation Error */

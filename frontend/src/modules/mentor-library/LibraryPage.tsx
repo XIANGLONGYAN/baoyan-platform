@@ -51,9 +51,11 @@ export default function LibraryPage() {
   const searchParams = new URLSearchParams(params);
   searchParams.set('scope', 'all');
   const submitted = params.has('name');
+  const libraryStatus = useQuery({ queryKey: ['mentor-library-status'], queryFn: api.status, enabled: !mentorId, retry: false });
+  const mentorCount = libraryStatus.data?.counts?.mentors;
   const results = useQuery({ queryKey: ['mentor-library-search', searchParams.toString()], queryFn: () => api.search(searchParams), enabled: submitted && !mentorId, retry: false });
   return <div className="ml-page">{mentorId ? <Detail key={mentorId} id={mentorId} version={params.get('dataset_version') || ''} /> : <>
-    <header><p className="ml-eyebrow">导师知识库</p><h1>从一个名字开始了解</h1><p>默认检索全部入库机构，不按国内／境外筛选。遇到同名，请结合学校和院系确认身份。</p></header>
+    <header><p className="ml-eyebrow">导师知识库</p><h1>从一个名字开始了解</h1><p>{typeof mentorCount === 'number' ? `当前数据库涵盖${mentorCount}位导师，导师越多，选择越多。` : libraryStatus.isPending ? '正在读取导师数量…' : '导师越多，选择越多。'}{libraryStatus.isError && <button type="button" className="text-link" onClick={() => libraryStatus.refetch()}>重新读取导师数量</button>}</p></header>
     <form className="ml-card ml-form" onSubmit={event => { event.preventDefault(); setParams({ name: name.trim(), institution: institution.trim(), page: '1' }); }}>
       <label>导师姓名<SearchHistory field="mentor-library.name" value={name} select={setName}><input required minLength={2} maxLength={150} value={name} onChange={e => setName(e.target.value)} placeholder="请输入导师姓名" /></SearchHistory></label>
       <label>学院或学校<SearchHistory field="mentor-library.institution" value={institution} select={setInstitution}><input maxLength={500} value={institution} onChange={e => setInstitution(e.target.value)} placeholder="选填，支持部分名称，如化学、交通大学" /></SearchHistory></label>
