@@ -110,7 +110,7 @@ func TestScanJournalBoundsIdentityPermissions(t *testing.T) {
 			t.Fatal("identity")
 		}
 	}
-	emitScan("", "checked", "error")
+	emitScan(scanAtCheckStart(), "checked", "error")
 	j = readScan(t)
 	if j.Events[31].Code != "error" {
 		t.Fatal("error mapping")
@@ -131,7 +131,7 @@ func TestScanAnchorSurvivesPolling(t *testing.T) {
 	id := randomScanID()
 	emitScan(id, "waiting", "wait_started")
 	for i := 0; i < 40; i++ {
-		emitScan("", "checked", "not_logged_in")
+		emitScan(scanAtCheckStart(), "checked", "not_logged_in")
 	}
 	emitScan(id, "saved", "save_succeeded")
 	j := readScan(t)
@@ -141,7 +141,7 @@ func TestScanAnchorSurvivesPolling(t *testing.T) {
 	next := randomScanID()
 	emitScan(next, "waiting", "wait_started")
 	for i := 0; i < 40; i++ {
-		emitScan("", "checked", "logged_in")
+		emitScan(scanAtCheckStart(), "checked", "logged_in")
 	}
 	j = readScan(t)
 	if j.Events[0].Scan != next || j.Events[0].Stage != "waiting" {
@@ -167,5 +167,34 @@ func TestScanInvalidInstanceAndSymlink(t *testing.T) {
 	items, _ := os.ReadDir(target)
 	if len(items) != 0 {
 		t.Fatal("symlink followed")
+	}
+}
+
+func TestScanFailureSurvivesLaterPolls(t *testing.T) {
+	resetScan(t)
+	id := randomScanID()
+	emitScan(id, "waiting", "wait_started")
+	emitScan(id, "save_failed", "save_failed")
+	for i := 0; i < 64; i++ {
+		emitScan(scanAtCheckStart(), "checked", "not_logged_in")
+	}
+	events := readScan(t).Events
+	if len(events) != 32 || events[0].Scan != id || events[0].Stage != "waiting" || events[1].Scan != id || events[1].Stage != "save_failed" {
+		t.Fatal(events)
+	}
+}
+
+func TestScanCheckKeepsItsStartingScan(t *testing.T) {
+	resetScan(t)
+	beforeQR := scanAtCheckStart()
+	first, second := randomScanID(), randomScanID()
+	emitScan(first, "waiting", "wait_started")
+	started := scanAtCheckStart()
+	emitScan(second, "waiting", "wait_started")
+	emitScan(started, "checked", "not_logged_in")
+	emitScan(beforeQR, "checked", "error")
+	events := readScan(t).Events
+	if events[2].Scan != first || events[3].Scan != strings.Repeat("0", 32) || scanAtCheckStart() != second {
+		t.Fatal(events)
 	}
 }

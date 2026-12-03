@@ -36,7 +36,9 @@ def patch_service(root, overlay):
     start=snapshot.index(b'func (s *XiaohongshuService) waitScanInBackground(')
     end=snapshot.index(b'// PublishContent ',start)
     target=snapshot[:start]+(overlay/'wait_scan.go.txt').read_bytes()+snapshot[end:]
-    target=target.replace(b'isLoggedIn, err := loginAction.CheckLoginStatus(ctx)', b'isLoggedIn, err := loginAction.CheckLoginStatus(ctx)\n\tif err != nil { emitScan("", "checked", "error") } else if isLoggedIn { emitScan("", "checked", "logged_in") } else { emitScan("", "checked", "not_logged_in") }')
+    entry = b'func (s *XiaohongshuService) CheckLoginStatus(ctx context.Context) (*LoginStatusResponse, error) {'
+    target = target.replace(entry, entry + b'\n\tscanID := scanAtCheckStart()')
+    target=target.replace(b'isLoggedIn, err := loginAction.CheckLoginStatus(ctx)', b'isLoggedIn, err := loginAction.CheckLoginStatus(ctx)\n\tif err != nil { emitScan(scanID, "checked", "error") } else if isLoggedIn { emitScan(scanID, "checked", "logged_in") } else { emitScan(scanID, "checked", "not_logged_in") }')
     path=root/'service.go'
     if path.read_bytes() not in (snapshot,target):raise ValueError('Unsupported upstream service source')
     path.write_bytes(target)

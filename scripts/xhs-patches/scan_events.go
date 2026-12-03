@@ -54,6 +54,15 @@ func scanInstance() string {
 	scanEvents.instance = id
 	return id
 }
+func scanAtCheckStart() string {
+	scanEvents.Lock()
+	defer scanEvents.Unlock()
+	if scanEvents.current == "" {
+		return "00000000000000000000000000000000"
+	}
+	return scanEvents.current
+}
+
 func emitScan(scan, stage, code string) {
 	scanEvents.Lock()
 	defer scanEvents.Unlock()
@@ -66,10 +75,7 @@ func emitScan(scan, stage, code string) {
 		if code != "logged_in" && code != "not_logged_in" && code != "unknown" && code != "error" {
 			return
 		}
-		scan = scanEvents.current
-		if scan == "" {
-			scan = "00000000000000000000000000000000"
-		}
+
 	} else if expected, ok := allowed[stage]; !ok || expected != code {
 		return
 	}
@@ -82,15 +88,22 @@ func emitScan(scan, stage, code string) {
 	event := scanEvent{instance, scan, stage, time.Now().UTC().Format(time.RFC3339Nano), code}
 	scanEvents.events = append(scanEvents.events, event)
 	if len(scanEvents.events) > 32 {
-		anchor := -1
+		// Keep the current wait and its latest lifecycle outcome even when
+		// status polls fill the rest of the journal.
+		wait, outcome := -1, -1
 		for i, item := range scanEvents.events {
+			if item.Scan != scanEvents.current {
+				continue
+			}
 			if item.Stage == "waiting" {
-				anchor = i
+				wait = i
+			} else if item.Stage != "checked" {
+				outcome = i
 			}
 		}
 		drop := 0
-		if anchor == 0 {
-			drop = 1
+		for drop == wait || drop == outcome {
+			drop++
 		}
 		scanEvents.events = append(scanEvents.events[:drop], scanEvents.events[drop+1:]...)
 	}
