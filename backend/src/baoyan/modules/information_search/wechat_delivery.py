@@ -2,6 +2,8 @@
 from importlib.util import find_spec
 import json
 import re
+import time
+from typing import Literal
 from urllib.parse import parse_qs, urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -23,6 +25,12 @@ class WechatInboxItem(BaseModel):
     excerpt: str
     found: int
     is_read: bool
+    delivery: Literal['automatic', 'manual'] = 'automatic'
+    collected_at: int | None = None
+
+
+class CollectResult(BaseModel):
+    added: bool
 
 
 def init(db):
@@ -30,6 +38,9 @@ def init(db):
         id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
         label TEXT NOT NULL,title TEXT NOT NULL,url TEXT NOT NULL,excerpt TEXT NOT NULL,
         found INTEGER NOT NULL,is_read INTEGER NOT NULL DEFAULT 0,UNIQUE(owner,source_key))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS wechat_inbox_backfills(
+        inbox_id INTEGER PRIMARY KEY REFERENCES wechat_inbox(id) ON DELETE CASCADE,
+        collected_at INTEGER NOT NULL)""")
     db.execute("""CREATE TABLE IF NOT EXISTS wechat_delivery_cursors(
         follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE)""")
 
@@ -257,11 +268,33 @@ def create_router(store, owner_dependency):
             raise HTTPException(409, detail={'code':'FOLLOW_LIMIT_REACHED'})
         return {'id':identifier}
 
+    @router.post('/wechat-articles/{identifier}/inbox', response_model=CollectResult)
+    def collect_article(identifier: int, owner: str = Depends(owner_dependency)):
+        with store.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            article = None
+            if personal_articles_exist(db):
+                article = db.execute('SELECT * FROM personal_wechat_articles WHERE owner=? AND id=?',
+                                     (owner, identifier)).fetchone()
+            if article is None:
+                raise HTTPException(404, detail={'code': 'FOLLOW_NOT_FOUND'})
+            cursor = db.execute("""INSERT OR IGNORE INTO wechat_inbox
+                (owner,source_key,label,title,url,excerpt,found,is_read)
+                SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS (
+                    SELECT 1 FROM wechat_inbox WHERE owner=? AND url=?)""",
+                (owner, article['source_key'], article['label'], article['title'], article['url'],
+                 article['excerpt'], int(time.time()), article['is_read'], owner, article['url']))
+            if cursor.rowcount:
+                db.execute('INSERT INTO wechat_inbox_backfills VALUES(?,?)', (cursor.lastrowid, article['found']))
+            return CollectResult(added=bool(cursor.rowcount))
+
     @router.get('/wechat-inbox', response_model=list[WechatInboxItem])
     def inbox(unread: bool = False, owner: str = Depends(owner_dependency)):
         with store.database() as db:
-            return [dict(row) for row in db.execute("""SELECT * FROM wechat_inbox WHERE owner=?
-                AND (?=0 OR is_read=0) ORDER BY found DESC,id DESC LIMIT 50""", (owner,unread))]
+            return [dict(row) for row in db.execute("""SELECT i.*, b.collected_at,
+                CASE WHEN b.inbox_id IS NULL THEN 'automatic' ELSE 'manual' END AS delivery
+                FROM wechat_inbox i LEFT JOIN wechat_inbox_backfills b ON b.inbox_id=i.id
+                WHERE i.owner=? AND (?=0 OR i.is_read=0) ORDER BY i.found DESC,i.id DESC LIMIT 50""", (owner,unread))]
 
     @router.post('/wechat-inbox/{identifier}/read', status_code=204)
     def read(identifier: int, owner: str = Depends(owner_dependency)):

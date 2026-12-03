@@ -378,6 +378,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/wechat-articles/{identifier}/inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Collect Article */
+        post: operations["collect_article_web_api_information_search_wechat_articles__identifier__inbox_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/wechat-articles/{identifier}/rating": {
         parameters: {
             query?: never;
@@ -842,6 +859,11 @@ export interface components {
              * @default
              */
             url: string;
+        };
+        /** CollectResult */
+        CollectResult: {
+            /** Added */
+            added: boolean;
         };
         /** Confirmation */
         Confirmation: {
@@ -1746,6 +1768,14 @@ export interface components {
         };
         /** WechatInboxItem */
         WechatInboxItem: {
+            /** Collected At */
+            collected_at?: number | null;
+            /**
+             * Delivery
+             * @default automatic
+             * @enum {string}
+             */
+            delivery: "automatic" | "manual";
             /** Excerpt */
             excerpt: string;
             /** Found */
@@ -2569,6 +2599,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Article"][];
+                };
+            };
+        };
+    };
+    collect_article_web_api_information_search_wechat_articles__identifier__inbox_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CollectResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

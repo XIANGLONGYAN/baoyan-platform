@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 import pytest
 from baoyan.modules.information_search.follows import Store
 from baoyan.modules.information_search.wechat_desktop_links import create_router
-from baoyan.modules.information_search import wechat_preferences
+from baoyan.modules.information_search import wechat_preferences, wechat_delivery
 
 BIZ='MjM5NjY3NjEyMA=='
 REAL={'title':'“巴菲特每天喝5罐可乐”上热搜！三甲医生这样说','url':'https://mp.weixin.qq.com/s?__biz=MjM5NjY3NjEyMA%3D%3D&mid=2653594382&idx=1&sn=2fb158fb285cdfad5bc82de2929579c0'}
@@ -16,6 +16,7 @@ def app_store(tmp_path):
     store=Store(tmp_path/'desktop.db')
     identifier=store.add_provider('alice',BIZ,'中国青年报','MP_WXS_2396676120')
     app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user))
+    app.include_router(wechat_delivery.create_router(store,lambda user=Header(...):user))
     return TestClient(app),store,identifier
 
 def submit(client,identifier,articles,owner='alice',**extra):
@@ -83,7 +84,8 @@ def test_desktop_registration_no_external_call_and_excluded_from_workers(tmp_pat
     from datetime import datetime
     from baoyan.modules.information_search.follow_runner import run_due
     store=Store(tmp_path/'new-desktop.db')
-    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user))
+    app.include_router(wechat_delivery.create_router(store,lambda user=Header(...):user));client=TestClient(app)
     monkeypatch.setattr('baoyan.modules.message_sources.werss.WeRSS.subscribe',lambda *a:pytest.fail('no external registration'))
     monkeypatch.setattr('baoyan.modules.message_sources.werss.WeRSS.collect',lambda *a:pytest.fail('desktop must not run through WeRSS'))
     monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
@@ -115,7 +117,8 @@ def test_desktop_registration_no_external_call_and_excluded_from_workers(tmp_pat
 
 def test_registration_permission_profile_binding_and_atomic_rollback(tmp_path):
     store=Store(tmp_path/'registration.db')
-    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user))
+    app.include_router(wechat_delivery.create_router(store,lambda user=Header(...):user));client=TestClient(app)
     assert register(client,[REAL],enable=False).status_code==409
     assert store.list('alice')==[]
     assert register(client,[{**REAL,'title':' '}]).status_code==422
@@ -144,7 +147,8 @@ def test_registration_limit_and_storage_failure_roll_back_source_and_permission(
     from baoyan.modules.information_search.follows import MAX_FOLLOWS
     import sqlite3
     store=Store(tmp_path/'registration-rollback.db')
-    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user))
+    app.include_router(wechat_delivery.create_router(store,lambda user=Header(...):user));client=TestClient(app)
     for i in range(MAX_FOLLOWS):store.add('full','zhihu',str(i),str(i),{'query':'fixture'})
     limited=register(client,[REAL],owner='full')
     assert limited.status_code==409 and limited.json()['detail']['code']=='FOLLOW_LIMIT_REACHED'
@@ -162,7 +166,8 @@ def test_registration_limit_and_storage_failure_roll_back_source_and_permission(
 
 def test_local_desktop_source_is_not_proof_of_upstream_werss_registration(tmp_path):
     store=Store(tmp_path/'separate-channels.db')
-    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user))
+    app.include_router(wechat_delivery.create_router(store,lambda user=Header(...):user));client=TestClient(app)
     assert register(client,[REAL]).status_code==200
     calls=[]
     def upstream(candidate):
@@ -241,10 +246,32 @@ def test_mixed_unknown_and_known_time_for_same_article_is_conservatively_silent(
 
 def test_future_first_source_batch_does_not_leave_registration(tmp_path,monkeypatch):
     store=Store(tmp_path/'future-register.db')
-    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user));client=TestClient(app)
+    app=FastAPI();app.include_router(create_router(store,lambda user=Header(...):user))
+    app.include_router(wechat_delivery.create_router(store,lambda user=Header(...):user));client=TestClient(app)
     monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time',lambda:100)
     assert register(client,[REAL,{**FIXTURE,'published_at':101}]).status_code==422
     assert store.list('alice')==[]
     with store.database() as db:
         assert not db.execute("SELECT 1 FROM wechat_delivery_permissions WHERE owner='alice'").fetchone()
         assert db.execute('SELECT count(*) FROM follow_evidence').fetchone()[0]==0
+
+
+def test_backfill_existing_article_is_private_idempotent_and_does_not_change_baseline(app_store, monkeypatch):
+    client, store, follow = app_store
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_desktop_links.time.time', lambda: 100)
+    assert submit(client, follow, [REAL]).json()['inbox_added'] == 0
+    with store.database() as db:
+        article = db.execute('SELECT id FROM personal_wechat_articles WHERE owner=?', ('alice',)).fetchone()[0]
+    route = f'/wechat-articles/{article}/inbox'
+    own = {'user': 'alice'}
+    other = {'user': 'bob'}
+    assert client.post(route, headers=other).status_code == 404
+    monkeypatch.setattr('baoyan.modules.information_search.wechat_delivery.time.time', lambda: 200)
+    assert client.post(route, headers=own).json() == {'added': True}
+    assert client.post(route, headers=own).json() == {'added': False}
+    rows = client.get('/wechat-inbox',headers=own).json()
+    assert len(rows) == 1 and rows[0]['title'] == REAL['title'] and rows[0]['delivery'] == 'manual'
+    assert rows[0]['found'] == 200 and rows[0]['collected_at'] == 100
+    assert client.get('/wechat-inbox',headers=other).json() == []
+    assert submit(client,follow,[REAL,{**FIXTURE,'published_at':150}]).json()['inbox_added'] == 1
+    assert [r['delivery'] for r in client.get('/wechat-inbox',headers=own).json()] == ['automatic','manual']

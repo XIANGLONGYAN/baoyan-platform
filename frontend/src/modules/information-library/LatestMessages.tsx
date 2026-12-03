@@ -1,11 +1,21 @@
-import { useQuery } from '@tanstack/react-query';
-import { request, ApiError } from '../../shared/http';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { request, ApiError, errorMessage } from '../../shared/http';
 import type { components } from '../information-messages/api.generated';
 
 type Latest = components['schemas']['Latest'];
 type Summary = components['schemas']['Summary'];
 
 export default function LatestMessages({ owner, channel }: { owner: string; channel: 'official' | 'wechat' }) {
+  const cache = useQueryClient();
+  const collect = useMutation({
+    mutationFn: (id: number) => request<{added: boolean}>(`/information-search/wechat-articles/${id}/inbox`, {method: 'POST', expectedUser: owner}),
+    onSuccess: async () => {
+      await Promise.all([
+        cache.invalidateQueries({queryKey: ['latest-messages', owner, 'wechat']}),
+        cache.invalidateQueries({queryKey: ['information-messages', 'wechat-inbox']}),
+      ]);
+    },
+  });
   const feed = useQuery({
     queryKey: ['latest-messages', owner, channel],
     queryFn: () => request<Latest>('/information-messages/latest?channel=' + channel),
@@ -41,6 +51,11 @@ export default function LatestMessages({ owner, channel }: { owner: string; chan
         {Array.from(groups, ([source, items]) => <div key={source}>{wechat && <h3>{source}</h3>}<ul>{items.map(item => <li key={JSON.stringify([item.url,item.source,item.title])}>
           {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : <span>{item.title}</span>}
           <small>{wechat ? item.received.slice(0, 10) + ' 收录' : item.source}</small>
-        </li>)}</ul></div>)}</>}
+          {wechat && item.article_id != null && (item.in_inbox ? <small>已在收件箱</small>
+            : <button type="button" className="text-link" disabled={collect.isPending}
+                onClick={() => collect.mutate(item.article_id!)}>收进收件箱</button>)}
+        </li>)}</ul></div>)}
+        {collect.isError && <p role="alert">{errorMessage(collect.error)}</p>}
+      </>}
   </section>;
 }

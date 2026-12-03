@@ -254,6 +254,13 @@ export interface components {
         };
         /** DigestItem */
         DigestItem: {
+            /** Article Id */
+            article_id?: number | null;
+            /**
+             * In Inbox
+             * @default false
+             */
+            in_inbox: boolean;
             /** Received */
             received: string;
             /** Source */

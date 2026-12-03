@@ -23,6 +23,8 @@ class DigestItem(BaseModel):
     source: str
     url: str
     received: str
+    article_id: int | None = None
+    in_inbox: bool = False
 
 class Latest(BaseModel):
     day: str
@@ -37,6 +39,8 @@ def latest(notices, follow_path, owner, channel, now=None):
     start = (now or datetime.now(SHANGHAI)).astimezone(SHANGHAI).replace(hour=0, minute=0, second=0, microsecond=0)
     bounds = int(start.timestamp()), int((start + timedelta(days=1)).timestamp())
     entries = []
+    article_ids = {}
+    inbox_urls = set()
     if channel == "official":
         with notices.db() as db:
             for row in db.execute("""SELECT n.body,e.school,e.department,unixepoch(e.detected_at) AS received
@@ -48,7 +52,20 @@ def latest(notices, follow_path, owner, channel, now=None):
         with closing(sqlite3.connect(follow_path)) as db:
             for table in ('personal_wechat_articles', 'wechat_inbox'):
                 if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
-                    entries.extend(db.execute(f'SELECT found,title,label,url FROM {table} WHERE owner=? ORDER BY found DESC,id DESC LIMIT 50', (owner,)))
+                    if table == 'wechat_inbox' and db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox_backfills' AND type='table'").fetchone():
+                        rows = db.execute('''SELECT i.id,COALESCE(b.collected_at,i.found) AS collected,i.title,i.label,i.url
+                            FROM wechat_inbox i LEFT JOIN wechat_inbox_backfills b ON b.inbox_id=i.id
+                            WHERE i.owner=? ORDER BY collected DESC,i.id DESC LIMIT 50''', (owner,))
+                    else:
+                        rows = db.execute(f'SELECT id,found,title,label,url FROM {table} WHERE owner=? ORDER BY found DESC,id DESC LIMIT 50', (owner,))
+                    for identifier, stamp, title, label, url in rows:
+                        entries.append((stamp, title, label, url))
+                        if table == 'personal_wechat_articles':
+                            article_ids.setdefault(url, identifier)
+            if article_ids and db.execute("SELECT 1 FROM sqlite_master WHERE name='wechat_inbox' AND type='table'").fetchone():
+                placeholders = ','.join('?' for _ in article_ids)
+                inbox_urls = {url for url, in db.execute(
+                    f'SELECT url FROM wechat_inbox WHERE owner=? AND url IN ({placeholders})', (owner,*article_ids))}
     seen = set()
     items = []
     for stamp, title, source, url in sorted(entries, key=lambda entry: entry[0], reverse=True):
@@ -57,9 +74,9 @@ def latest(notices, follow_path, owner, channel, now=None):
         key = url or (title,source)
         if key in seen: continue
         seen.add(key)
-        items.append(DigestItem(title=title,source=source,url=url,received=datetime.fromtimestamp(stamp,SHANGHAI).isoformat()))
+        items.append(DigestItem(title=title,source=source,url=url,article_id=article_ids.get(url),in_inbox=url in inbox_urls,received=datetime.fromtimestamp(stamp,SHANGHAI).isoformat()))
         if channel == "wechat" and len(items) == 50: break
-    fingerprint = hashlib.sha256(json.dumps(["source-summary-v2", channel, [i.model_dump() for i in items]], ensure_ascii=False).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps(["source-summary-v2", channel, [i.model_dump(exclude={'article_id','in_inbox'}) for i in items]], ensure_ascii=False).encode()).hexdigest()
     return Latest(day=start.date().isoformat(),version=fingerprint,items=items)
 
 

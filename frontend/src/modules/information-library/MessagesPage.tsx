@@ -171,6 +171,8 @@ function MessageArchive() {
     at: string;
     read: boolean;
     path: string;
+    backfilled?: boolean;
+    collectedAt?: number | null;
     sourceUrl?: string;
     noticeRevision?: number;
     provenance?: components['schemas']['Alert']['provenance'];
@@ -178,7 +180,7 @@ function MessageArchive() {
   };
   const rows: FeedRow[] = [
     ...(wechatInbox.data ?? []).map(row=>({kind:'wechat-follow' as const,id:String(row.id),sourceUrl:row.url,title:row.title,
-      content:row.excerpt,at:new Date(row.found*1000).toISOString(),read:row.is_read,path:'',label:row.label})),
+      backfilled:row.delivery==='manual',collectedAt:row.collected_at,content:row.excerpt,at:new Date(row.found*1000).toISOString(),read:row.is_read,path:'',label:row.label})),
     ...(alerts.data?.items || []).map((row) => ({
       kind: 'message' as const,
       id: String(row.id),
@@ -459,7 +461,7 @@ function MessageArchive() {
           {rows.map((row) => (
             <li key={row.kind + row.id}>
               <p className="information-muted">
-                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {row.kind === 'wechat-follow' && '新发现 · 发现时间 '}{date(row.at)} · {row.read ? '已读' : '未读'}
+                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {row.kind === 'wechat-follow' && (row.backfilled ? '手动补收 · 入箱时间 ' : '新发现 · 发现时间 ')}{date(row.at)}{row.backfilled && row.collectedAt && ' · 首次收录 ' + date(new Date(row.collectedAt * 1000).toISOString())} · {row.read ? '已读' : '未读'}
               </p>
               <h2>{row.title}</h2>{row.provenance==='article' && row.sourceUrl && <OpportunityImport title={row.title} url={row.sourceUrl} excerpt={row.content}/> }
               <details>
