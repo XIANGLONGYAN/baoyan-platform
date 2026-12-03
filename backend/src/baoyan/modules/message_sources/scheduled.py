@@ -189,8 +189,16 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
                 continue
             db.execute('INSERT OR IGNORE INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)',
                        (owner, channel, key, title[:500], url, excerpt[:500], now))
+        if error == 'FOLLOW_TEMPORARILY_UNAVAILABLE':
+            # A failed pair has not completed. Retry that pair after a bounded
+            # pause rather than skipping it for the entire configured cycle.
+            db.execute("""UPDATE keyword_watches SET lease=NULL,expires=NULL,error=?,due=?,cursor=?,scopes=?
+                WHERE owner=? AND channel=?""",
+                (error, now + min(rule.seconds, 300), cursor, fingerprint, owner, channel))
+            return
         complete = error == 'FOLLOW_OWNER_INACTIVE' or cursor + 1 >= len(pairs)
-        cycle_error = error or (row['error'] if cursor > 0 else None)
+        previous_error = row['error'] if row['error'] != 'FOLLOW_TEMPORARILY_UNAVAILABLE' else None
+        cycle_error = error or (previous_error if cursor > 0 else None)
         db.execute("""UPDATE keyword_watches SET lease=NULL,expires=NULL,error=?,checked=?,due=?,cursor=?,scopes=?
             WHERE owner=? AND channel=?""",
             (cycle_error, now if complete else row['checked'], now + rule.seconds if complete else now,

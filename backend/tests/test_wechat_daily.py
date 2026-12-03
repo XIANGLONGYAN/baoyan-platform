@@ -136,10 +136,12 @@ def test_account_status_failure_keeps_subscription_and_no_external_request(setup
                for owner in ('alice','bob'))
 
 
-def test_finish_clock_after_midnight_uses_fresh_timestamp(setup):
+def test_finish_clock_after_midnight_uses_fresh_timestamp(setup,monkeypatch):
     store,state,run=setup
     values=iter([stamp('2026-12-02',15,59),stamp('2026-12-03',0),stamp('2026-12-03',0)])
     run_due(store,task_store=None,xhs_enabled=False,clock=lambda:next(values),owner_active=lambda _:True)
+    # The API due projection must observe the same fake completion clock.
+    monkeypatch.setattr('baoyan.modules.information_search.follows.time.time',lambda:stamp('2026-12-03',0))
     row=store.list('alice')[0]
     assert row['last_checked']==stamp('2026-12-03',0)
     assert row['due']==stamp('2026-12-03',4)
