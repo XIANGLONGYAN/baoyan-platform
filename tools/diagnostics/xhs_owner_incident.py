@@ -96,6 +96,37 @@ def collector_metadata(state, binary):
     return matches
 
 
+def incident_window():
+    """Fixed reported interval, service-wide; no owner correlation is implied."""
+    output = subprocess.run(['journalctl', '-u', 'yanluai-xhs-sessions',
+        '--since', '2026-12-03 05:30:00 UTC', '--until', '2026-12-03 06:00:00 UTC',
+        '--no-pager', '-o', 'json', '-n', '2000'], capture_output=True, text=True, timeout=15)
+    events = []
+    phases = {'request', 'acquire', 'collector_ready', 'qr_lock', 'qr_cache', 'mcp_connect',
+              'qr_fetch', 'qr_encode', 'lease_binding', 'response', 'lease_release'}
+    outcomes = {'started', 'succeeded', 'failed', 'busy', 'collector_exited'}
+    errors = {'ConnectorError', 'TimeoutError', 'OSError', 'KeyError', 'ValueError', 'TypeError', 'OtherError'}
+    for line in output.stdout.splitlines():
+        try:
+            journal = json.loads(line)
+            event = json.loads(journal['MESSAGE'])
+            timestamp = datetime.fromtimestamp(int(journal['__REALTIME_TIMESTAMP']) / 1_000_000, timezone.utc).isoformat()
+            if (event.get('event') != 'xhs_session'
+                    or not re.fullmatch('[a-f0-9]{16}', str(event.get('request_id', '')))
+                    or event.get('phase') not in phases or event.get('outcome') not in outcomes
+                    or type(event.get('elapsed_ms')) is not int or not 0 <= event['elapsed_ms'] <= 86400000):
+                continue
+            safe = {key: event[key] for key in ('request_id', 'phase', 'outcome', 'elapsed_ms')}
+            safe['at'] = timestamp
+            if event.get('error_type') in errors:
+                safe['error_type'] = event['error_type']
+            events.append(safe)
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError, OSError):
+            continue
+    return {'inspected': output.returncode == 0, 'owner_correlated': False,
+            'since': '2026-12-03T05:30:00Z', 'until': '2026-12-03T06:00:00Z', 'events': events}
+
+
 async def login_status(owner):
     from baoyan.modules.xiaohongshu.sessions import owner_client
     try:
@@ -138,6 +169,7 @@ def main():
          tasks=task_metadata(Path(values.get('XHS_APP_DATA_DIR', '/var/lib/yanluai/xhs-app')) / 'tasks.sqlite3', owner),
          historical_scan_confirmation='unknown', historical_state_checks='unknown',
          historical_search_http_request='unknown', child_logs_available=False)
+    emit(service_incident_window=incident_window())
     # Status-only lease; never issue a QR, recover a task, or touch confirmed-login.
     os.environ['XHS_SESSION_SOCKET'] = process_env[b'XHS_SESSION_SOCKET'].decode()
     user = pwd.getpwnam('yanluai')
