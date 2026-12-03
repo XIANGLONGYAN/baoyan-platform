@@ -19,6 +19,7 @@ function warningMessage(code: string) {
     WERSS_RATE_LIMITED: wechatRateLimitMessage,
     WERSS_AUTH_REQUIRED: '公众号服务需要重新扫码授权，请联系管理员。',
     WERSS_UNAVAILABLE: '公众号服务暂时无法连接，请稍后重试。',
+    FOLLOW_DESKTOP_SYNC_REQUIRED: '已到每日同步时间，正在等待绑定此账号的桌面助手提交公众号列表。',
     FOLLOW_TEMPORARILY_UNAVAILABLE: '上次检查未完成，服务恢复后会再次检查。',
   };
   return messages[code] ?? '部分来源本次未能完成检索，可稍后重试。';

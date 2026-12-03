@@ -36,7 +36,23 @@ async def provision(origin, login):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=18441)
+    parser.add_argument('--tick', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.tick:
+        from baoyan.accounts import can_run_background_job
+        from baoyan.modules.information_search.follow_runner import run_daily_wechat
+        from baoyan.modules.information_search.follows import Store
+        from baoyan.modules.message_sources.scheduled_sources import run
+        from baoyan.modules.xiaohongshu.settings import Settings
+        expected = {'XHS_APP_DATA_DIR':PRIVATE/'state', 'ACCOUNT_DATA_DIR':PRIVATE/'accounts',
+                    'BAOYAN_MESSAGE_DB':PRIVATE/'state/message-sources.sqlite3'}
+        if any(Path(os.environ.get(name,'')).resolve()!=target.resolve() for name,target in expected.items()):
+            raise RuntimeError('Pilot scheduler requires the matching isolated web/account/database paths')
+        settings = Settings.from_env()
+        run_daily_wechat(Store(settings.data_dir / 'information-follows.sqlite3'),
+                         now=int(time.time()), owner_active=can_run_background_job, clock=time.time)
+        run(settings)
+        return
     PRIVATE.mkdir(mode=0o700, parents=True, exist_ok=True)
     login_file = PRIVATE / 'login.json'
     if not login_file.exists():
@@ -79,10 +95,8 @@ def main():
                 else:
                     raise RuntimeError('Pilot startup timed out')
             print(origin + '/research/messages', flush=True)
-            # Consume only this pilot's keyword watches.
-            command = [sys.executable, '-c',
-                       'from baoyan.modules.message_sources.scheduled_sources import run; '
-                       'from baoyan.modules.xiaohongshu.settings import Settings; run(Settings.from_env())']
+            # Both schedules use the same isolated account/state paths as the web process.
+            command = [sys.executable, str(Path(__file__).resolve()), '--tick']
             tick = None
             next_tick = time.monotonic()
             try:

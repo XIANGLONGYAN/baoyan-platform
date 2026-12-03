@@ -429,7 +429,16 @@ class Store:
     def claim_daily_wechat(self, *, now):
         from datetime import datetime, timezone, timedelta
         local = datetime.fromtimestamp(now, timezone(timedelta(hours=8)))
-        if local.hour < 12 or self.werss_cooldown_until(now):
+        if local.hour < 12:
+            return None
+        # A desktop follow is fulfilled by its owner's companion. Keep it due
+        # until receive() commits a matching receipt, including after a restart.
+        with self.database() as db:
+            db.execute(f"""UPDATE follows SET error='FOLLOW_DESKTOP_SYNC_REQUIRED'
+                WHERE enabled=1 AND platform='wechat' AND due<=?
+                AND json_extract(criteria,'$.collector')='desktop' AND {RECURRING}
+                AND (error IS NULL OR error='FOLLOW_TEMPORARILY_UNAVAILABLE')""", (now,))
+        if self.werss_cooldown_until(now):
             return None
         day = local.date().isoformat()
         with self.database() as db:
