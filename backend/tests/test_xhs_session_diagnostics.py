@@ -40,7 +40,7 @@ def records(caplog):
     assert PRIVATE not in caplog.text
     assert len({event['request_id'] for event in events}) == 1
     for event in events:
-        assert set(event) <= {'event', 'request_id', 'phase', 'outcome', 'elapsed_ms', 'error_type'}
+        assert set(event) <= {'event', 'request_id', 'phase', 'outcome', 'elapsed_ms', 'error_type', 'owner_ref', 'instance_id', 'scan_id'}
         assert isinstance(event['elapsed_ms'], int) and event['elapsed_ms'] >= 0
     return events
 
