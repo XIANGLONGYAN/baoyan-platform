@@ -2,6 +2,8 @@ import importlib.util
 from pathlib import Path
 import sqlite3
 import hashlib
+import json
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import tempfile
@@ -13,6 +15,21 @@ spec.loader.exec_module(incident)
 
 
 class OwnerIncidentTests(unittest.TestCase):
+    def test_fixed_window_filters_private_fields_and_does_not_claim_owner_correlation(self):
+        event = {'event': 'xhs_session', 'request_id': 'a' * 16, 'phase': 'qr_fetch',
+                 'outcome': 'failed', 'elapsed_ms': 25000, 'error_type': 'TimeoutError',
+                 'cookie': 'PRIVATE', 'owner': 'PRIVATE'}
+        raw = '\n'.join(json.dumps({'MESSAGE': json.dumps(value), '__REALTIME_TIMESTAMP': '1796276700000000'})
+                        for value in [event, event | {'request_id': 'PRIVATE'}, event | {'phase': 'PRIVATE'}])
+        with patch.object(incident.subprocess, 'run', return_value=SimpleNamespace(stdout=raw, returncode=0)) as run:
+            result = incident.incident_window()
+        self.assertTrue(result['inspected'])
+        self.assertFalse(result['owner_correlated'])
+        self.assertEqual(len(result['events']), 1)
+        self.assertNotIn('PRIVATE', str(result))
+        self.assertIn('2026-12-03 05:30:00 UTC', run.call_args.args[0])
+        self.assertIn('2026-12-03 06:00:00 UTC', run.call_args.args[0])
+
     def test_duplicate_exact_identity_stops_before_cookie_or_process_inspection(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
