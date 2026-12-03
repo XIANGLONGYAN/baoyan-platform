@@ -1,5 +1,10 @@
 # 当前项目状态与下一步
 
+## 2026-12-04 本地v10仅保存新词库，暂不重建关联
+
+- 用户要求新术语导入本地`mentor-review-import/var/body-library`的`reviews-cas-normalized-20261128-v10`，随后明确暂不重建导师匹配关联。原进程在新要求到达前已提交重建；按新要求从完整备份恢复原`mentor_keywords`，仅保留895概念/1270条规范名及别名记录（375个额外别名）。关联元数据标记`pending_rebuild`并记录旧词典哈希，禁止将新词保存等同关联重建完成。
+- 版本名称与current指针保持v10；本地备份位于主工作区忽略目录`var/mentor-v10-vocabulary-backup-20261204`，最终结果见其中`dictionary-only-report.json`。恢复后435条关联与备份逐行一致；导师、records、附件和身份别名表哈希保持原样，完整性与外键通过。未部署生产。
+
 ## 2026-12-04 问卷方向并入术语库与分领域套磁提示词（本地）
 
 - 独立工作树`var/worktrees/vocabulary-outreach-focus`、分支`feat/vocabulary-outreach-focus`，基于本地`origin/main 4645d35fc5`。词库升级`discipline-vocabulary-20261204-v2`：两份问卷目录的领域和方向均接入，新增长386概念/14别名，合计895概念/375别名，534概念具有问卷来源；旧ID保留，简称合并、组合主题不强并。固定后端快照与同步脚本记录来源和归属，详见[词库说明](discipline-vocabulary.md)。
