@@ -496,11 +496,36 @@ def atomic_migration_write(path, data):
     finally:
         if temporary is not None and temporary.exists(): temporary.unlink()
 
+def atomic_migration_backup(path, data):
+    """Publish only complete bytes, without replacing any existing backup."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name+'.migration-backup-', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data); stream.flush(); os.fsync(stream.fileno())
+        try:
+            os.link(temporary, path)
+        except FileExistsError:
+            if path.read_bytes() != data:
+                raise Deferred('migration_backup_conflict') from None
+    finally:
+        if temporary is not None and temporary.exists(): temporary.unlink()
+
+
 def snapshot_evidence(path, expected_hash, binding):
     """Read an explicit hash-bound SQLite backup without writing to it."""
-    if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
-        raise Deferred('migration_snapshot_mismatch')
-    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)) as db:
+    def verify_clean():
+        if any(Path(str(path)+suffix).exists() for suffix in ('-wal','-shm','-journal')):
+            raise Deferred('migration_snapshot_dirty')
+        data = path.read_bytes()
+        # A standalone backup must use rollback-journal format; accepting a WAL
+        # header could silently omit uncheckpointed history copied separately.
+        if data[:16] != b'SQLite format 3\x00' or data[18:20] != b'\x01\x01':
+            raise Deferred('migration_snapshot_dirty')
+        if hashlib.sha256(data).hexdigest() != expected_hash:
+            raise Deferred('migration_snapshot_mismatch')
+    verify_clean()
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1', uri=True)) as db:
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA query_only=ON')
         owner, follow, profile, biz = binding
@@ -512,13 +537,16 @@ def snapshot_evidence(path, expected_hash, binding):
                               (owner,follow)).fetchone()
         if account is None or native is None or baseline is None:
             raise Deferred('migration_snapshot_binding_mismatch')
-        return [dict(row) for row in db.execute('SELECT title,url FROM follow_evidence WHERE follow_id=?',(follow,))]
+        evidence = [dict(row) for row in db.execute('SELECT title,url FROM follow_evidence WHERE follow_id=?',(follow,))]
+    verify_clean()
+    return evidence
 
 
 def migrate_legacy_ledger(config, path, proof_path, backup, transport=None, snapshot=None):
     """Explicit read-only-server migration; receipt must predate this operation.
 
-    A receipt proves original origin; current owner and publisher are rechecked.
+    Caller must supply a trusted, previously retained receipt; matching fields
+    alone do not authenticate its origin. Current owner/publisher are rechecked.
     A hash-bound read-only snapshot supplies history beyond the API preview.
     """
     validate_config(config)
@@ -568,8 +596,7 @@ def migrate_legacy_ledger(config, path, proof_path, backup, transport=None, snap
         if backup.exists():
             if backup.read_bytes()!=original: raise Deferred('migration_backup_conflict')
         else:
-            with backup.open('xb') as stream:
-                stream.write(original);stream.flush();os.fsync(stream.fileno())
+            atomic_migration_backup(backup, original)
         ledger['origin']=origin
         ledger['origin_migration']={'original_sha256':digest,'proof_sha256':proof_digest,
                                     'verified_evidence_count':len(keys),'method':'explicit-read-only-receipt-v1'}

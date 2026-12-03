@@ -78,7 +78,7 @@ class Migration(unittest.TestCase):
     def test_snapshot_preserves_long_history_and_rejects_foreign_or_incomplete_proof(self):
         import sqlite3
         import hashlib
-        for failure in (None,'owner','native','baseline','history','hash'):
+        for failure in (None,'owner','native','baseline','history','hash','wal','shm','journal'):
             with self.subTest(failure=failure),TemporaryDirectory() as d:
                 root=Path(d);path,proof,backup,old=self.prepare(root)
                 http=MigrationHTTP()
@@ -97,6 +97,9 @@ class Migration(unittest.TestCase):
                 snapshot_bytes=snapshot.read_bytes()
                 data=json.loads(proof.read_text());data['snapshot_sha256']='wrong' if failure=='hash' else hashlib.sha256(snapshot_bytes).hexdigest()
                 proof.write_text(json.dumps(data))
+                if failure in ('wal','shm','journal'):
+                    Path(str(snapshot)+'-'+failure).write_bytes(b'dirty input')
+                sidecars_before={item.name:item.read_bytes() for item in root.glob('snapshot.sqlite-*')}
                 if failure:
                     with self.assertRaises(c.Deferred): c.migrate_legacy_ledger(CONFIG,path,proof,backup,http,snapshot=snapshot)
                     self.assertEqual(path.read_bytes(),original);self.assertFalse(backup.exists())
@@ -107,7 +110,70 @@ class Migration(unittest.TestCase):
                     self.assertEqual(backup.read_bytes(),original)
                     self.assertFalse(c.migrate_legacy_ledger(CONFIG,path,proof,backup,http,snapshot=snapshot))
                 self.assertEqual(snapshot.read_bytes(),snapshot_bytes)
+                self.assertEqual({item.name:item.read_bytes() for item in root.glob('snapshot.sqlite-*')},sidecars_before)
                 self.assertEqual(http.calls,[])
+
+    def test_snapshot_rejects_wal_history_and_sidecars_without_creating_any(self):
+        import sqlite3
+        import hashlib
+        with TemporaryDirectory() as d:
+            path=Path(d)/'snapshot.sqlite'
+            db=sqlite3.connect(path)
+            try:
+                db.execute('CREATE TABLE history(value)');db.commit()
+                db.execute('PRAGMA journal_mode=WAL')
+                db.execute('PRAGMA wal_autocheckpoint=0')
+                db.execute('INSERT INTO history VALUES(42)');db.commit()
+                before={item.name:item.read_bytes() for item in Path(d).iterdir()}
+                with self.assertRaisesRegex(c.Deferred,'migration_snapshot_dirty'):
+                    c.snapshot_evidence(path,hashlib.sha256(path.read_bytes()).hexdigest(),[])
+                self.assertEqual({item.name:item.read_bytes() for item in Path(d).iterdir()},before)
+                # A copied main file without its WAL must also be refused, not
+                # mistaken for complete history merely because no sidecar exists.
+                copied=Path(d)/'incomplete.sqlite';copied.write_bytes(path.read_bytes())
+                before=set(Path(d).iterdir())
+                with self.assertRaisesRegex(c.Deferred,'migration_snapshot_dirty'):
+                    c.snapshot_evidence(copied,hashlib.sha256(copied.read_bytes()).hexdigest(),[])
+                self.assertEqual(set(Path(d).iterdir()),before)
+            finally: db.close()
+
+    def test_backup_creation_interrupt_and_publish_recover_without_partial_final(self):
+        for fault in ('flush','publish-after','abandoned-temp'):
+            with self.subTest(fault=fault),TemporaryDirectory() as d:
+                path,proof,backup,old=self.prepare(Path(d));raw=path.read_bytes();http=MigrationHTTP()
+                if fault=='flush':
+                    with patch.object(c.os,'fsync',side_effect=OSError('backup flush interruption')):
+                        with self.assertRaises(OSError):c.migrate_legacy_ledger(CONFIG,path,proof,backup,http)
+                    self.assertFalse(backup.exists())
+                elif fault=='publish-after':
+                    real=c.os.link
+                    def publish(source,target):
+                        real(source,target)
+                        raise OSError('after atomic backup publication')
+                    with patch.object(c.os,'link',side_effect=publish):
+                        with self.assertRaises(OSError):c.migrate_legacy_ledger(CONFIG,path,proof,backup,http)
+                    self.assertEqual(backup.read_bytes(),raw)
+                else:
+                    abandoned=backup.with_name(backup.name+'.migration-backup-interrupted')
+                    abandoned.write_bytes(raw[:9])
+                self.assertEqual(path.read_bytes(),raw)
+                self.assertTrue(c.migrate_legacy_ledger(CONFIG,path,proof,backup,http))
+                self.assertEqual(backup.read_bytes(),raw)
+                self.assertEqual(c.load_ledger(path,CONFIG)['seen'],old['seen'])
+                if fault=='abandoned-temp':self.assertEqual(abandoned.read_bytes(),raw[:9])
+                self.assertEqual(http.calls,[])
+
+    def test_atomic_backup_never_overwrites_racing_conflicting_backup(self):
+        with TemporaryDirectory() as d:
+            path,proof,backup,_=self.prepare(Path(d));raw=path.read_bytes();real=c.os.link
+            def conflict(source,target):
+                target.write_bytes(b'unknown historical backup')
+                return real(source,target)
+            with patch.object(c.os,'link',side_effect=conflict):
+                with self.assertRaisesRegex(c.Deferred,'migration_backup_conflict'):
+                    c.migrate_legacy_ledger(CONFIG,path,proof,backup,MigrationHTTP())
+            self.assertEqual(backup.read_bytes(),b'unknown historical backup')
+            self.assertEqual(path.read_bytes(),raw)
 
     def test_wrong_owner_follow_origin_evidence_and_backup_rejected(self):
         for case in ('owner','follow','origin','evidence','backup','missing-proof'):
