@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [verify-pr174-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [inspect-157-owner, verify-pr174-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
       collector_artifact_id:
         description: Reviewed collector artifact ID from this repository (required only for install-reviewed-qr174)
         type: string
@@ -145,6 +145,16 @@ jobs:
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_page.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_page.py
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_page.py /srv/yanluai/incoming/xhs_page.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_page.py'
+      - name: Inspect the single authorized issue157 owner without exporting identity or Cookie data
+        if: inputs.operation == 'inspect-157-owner'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_REVISION: ${{ github.sha }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/xhs_owner_incident.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/xhs_owner_incident.py
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/xhs_owner_incident.py /srv/yanluai/incoming/xhs_owner_incident.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 100 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/xhs_owner_incident.py'
       - name: Run scoped issue157 and issue158 operator support
         if: contains(fromJSON('["inspect-157-158","restart-xhs-diagnostics","install-existing-zhihu","diagnose-office","probe-xhs-qr","probe-xhs-qr-extended"]'), inputs.operation)
         env:
