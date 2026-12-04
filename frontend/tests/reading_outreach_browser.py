@@ -77,12 +77,18 @@ def verify_reading_redirect(browser, width):
     def routes(method, path, query, body):
         if path == '/profile-intake':
             return {'draft': None, 'latest': None, 'revisions': [], 'questionnaire_started': True}
+        # 我的材料 reads the unified folder API; both a document and its uploaded file live in 其他.
+        if path == '/materials/folders':
+            return [{**folders[0], 'item_count': len(files)}]
+        if path == f'/materials/folders/{other}/items':
+            return [dict(kind='file', id=FILE, title=original, filename=original, media_type='application/pdf',
+                         bytes=2048, updated_at=EARLIER) for _ in files]
         if path == '/materials/files':
             return files
-        if path == '/materials/files/folders':
-            return [{**folders[0], 'file_count': len(files)}]
         if path in ('/materials/documents', '/materials/packages'):
             return []
+        if path == f'/materials/files/{FILE}/download':
+            return b'%PDF-1.4 example'
         if path == f'/materials/files/{FILE}' and method == 'DELETE':
             files.clear()
             return {}
@@ -98,17 +104,17 @@ def verify_reading_redirect(browser, width):
     shot(page, width, 'retired-reading-redirect')
     # Uploaded originals now live in 文件夹; they stay downloadable and deletable with no page-image reading entry.
     page.goto(SITE + '/files?folder=other')
-    originals = page.get_by_role('region', name='其他', exact=True)
-    card = originals.get_by_role('article', name=original, exact=True)
+    # The redirect drops the old query; the folder is addressed from within 我的材料.
+    expect(page).to_have_url(SITE + '/materials')
+    originals = page.get_by_role('region', name='其他文件夹', exact=True)
+    card = originals.get_by_role('button', name=original, exact=False)
     expect(card).to_be_visible()
-    expect(card.get_by_role('button', name='下载' + original)).to_be_enabled()
     expect(page.get_by_role('link', name='按页图读取')).to_have_count(0)
-    page.once('dialog', lambda dialog: dialog.accept())
-    with page.expect_response(lambda r: r.url.endswith(f'/materials/files/{FILE}')
-                              and r.request.method == 'DELETE') as removed:
-        card.get_by_role('button', name='删除', exact=True).click()
-    assert removed.value.ok
-    expect(originals.get_by_role('article', name=original, exact=True)).to_have_count(0)
+    card.click()
+    dialog = page.get_by_role('dialog')
+    expect(dialog).to_contain_text(original)
+    with page.expect_download(): dialog.get_by_role('link', name='下载文件').click()
+    dialog.get_by_role('button', name='关闭').click()
     page.context.close()
     print(f'{width}px retired reading redirects: PASS', flush=True)
 

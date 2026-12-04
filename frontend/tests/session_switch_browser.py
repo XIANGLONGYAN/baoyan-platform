@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend/tests"))
 import test_web
 
-PROOF = ROOT / "var/session-switch-proof"
+PROOF = Path(os.getenv("BAOYAN_UI_PROOF_ROOT", str(ROOT/"var"))) / "session-switch-proof"
 DRAFT = "甲同学尚未保存的姓名草稿"
 # The other tab's sign-in cannot reach this tab (e.g. storage is blocked or full).
 BLOCK_NOTIFICATION = """(() => {
@@ -169,8 +169,40 @@ def verify(context, origin, gate, first, second, recheck):
     return dict(recheck=recheck, save_status=saved.value.status, both_accounts_unchanged=True, remounted_as_second=True)
 
 
+def verify_folder_upload(context, origin, first, second):
+    """A delayed upload from the unified page stays pinned to its original account."""
+    page, other = context.pages[0], context.new_page()
+    assert other.goto(origin + '/login').ok and other.evaluate(LOGIN, [first['email'], test_web.PASSWORD]) == 204
+    page.goto(origin + '/materials')
+    expect(page.locator('.account-chip')).to_have_attribute('aria-label', f"账号：{first['name']}")
+    before = materials(second), materials(first)
+    held = []
+    def hold(route):
+        if route.request.method == 'POST': held.append(route)
+        else: route.continue_()
+    page.route('**/web-api/materials/files', hold)
+    page.get_by_label('上传材料文件').set_input_files({'name': 'private.txt', 'mimeType': 'text/plain', 'buffer': b'private account file'})
+    for _ in range(100):
+        if held: break
+        page.wait_for_timeout(50)
+    assert held and held[0].request.headers['x-workspace-user'] == first['id']
+    assert other.evaluate(LOGIN, [second['email'], test_web.PASSWORD]) == 204
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+    expect(page.locator('.account-chip')).to_have_attribute('aria-label', f"账号：{second['name']}")
+    for route in held:
+        try: route.continue_()
+        except Exception: pass  # The identity boundary may already have aborted the fetch.
+    page.unroute('**/web-api/materials/files', hold)
+    page.wait_for_timeout(500)
+    assert (materials(second), materials(first)) == before
+    assert 'private.txt' not in shown(page)
+    other.close()
+    return dict(resume_path='files', upload_pinned_to_original_owner=True, both_accounts_unchanged=True)
+
+
 def verify_resume(context, origin, first, second, path):
     """A resume chosen by the first account must not reach the second when this tab switches while the file is hashed."""
+    if path == "files": return verify_folder_upload(context, origin, first, second)
     page = context.pages[0]
     other = context.new_page()
     assert other.goto(origin + "/login").ok and other.evaluate(LOGIN, [first["email"], test_web.PASSWORD]) == 204
