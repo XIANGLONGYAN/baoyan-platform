@@ -19,6 +19,30 @@ FIELDS = set(Goal.model_fields)-{'goal_id'}
 PUBLIC = ('official','wechat','xiaohongshu','zhihu')
 
 
+def combine_keyword_queries(queries, verified_links, diandian):
+    """Fit complementary model-proposed keywords in one call per goal and source."""
+    result, indices = [], {}
+    for query in queries:
+        key = (query.goal_id, query.platform)
+        if query.source_url or query.query in verified_links or (diandian and query.platform == 'xiaohongshu'):
+            result.append(query)
+        elif key not in indices:
+            indices[key] = len(result)
+            result.append(query)
+        else:
+            index = indices[key]
+            previous = result[index]
+            if previous.post_filters != query.post_filters:
+                raise ValueError('Use one query per goal and platform with consistent post_filters')
+            left, right = previous.query.split(), query.query.split()
+            common = 0
+            while common < min(len(left), len(right)) and left[common] == right[common]:
+                common += 1
+            combined = ' '.join(left + right[common:])
+            result[index] = Query(**{**previous.model_dump(), 'query': combined})
+    return result
+
+
 def field_path(field):
     match = re.fullmatch(r'goals\.(g[0-9]+)\.([a-z_]+)',field)
     if not match or match[2] not in FIELDS:
@@ -719,9 +743,9 @@ class Workflow:
                         if pair in pairs and (query.source_url or query.query) not in links:
                             if query.platform=='xiaohongshu' and data.get('xhs_search_mode')=='diandian':
                                 data.setdefault('diandian_query_variants',{}).setdefault(query.goal_id,[]).append(query.query)
-                            else:
-                                raise ValueError('Repeated keyword plan')
+
                         pairs.add(pair)
+                    part.queries = combine_keyword_queries(part.queries, links, data.get('xhs_search_mode') == 'diandian')
                     if data.get('xhs_search_mode')=='diandian':
                         seen_diandian=set()
                         unique=[]
