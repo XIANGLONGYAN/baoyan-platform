@@ -153,8 +153,9 @@ def add_routes(router, store, owner_dependency):
             if row['system_key'] == 'documents':
                 raise HTTPException(422, detail={'code': 'FOLDER_PROTECTED'})
             target = destination(db, owner, None)
-            db.execute("UPDATE files SET body=json_set(body,'$.folder_id',?,'$.category','other','$.updated_at',?) WHERE owner=? AND json_extract(body,'$.folder_id')=?",
-                       (target['id'], now(), owner, str(identifier)))
-            db.execute("UPDATE documents SET body=json_set(body,'$.folder_id',?) WHERE owner=? AND json_extract(body,'$.folder_id')=?",
-                       (target['id'], owner, str(identifier)))
+            moved_at = now()
+            db.execute("UPDATE files SET body=json_set(body,'$.folder_id',?,'$.updated_at',?) WHERE owner=? AND json_extract(body,'$.folder_id')=?",
+                       (target['id'], moved_at, owner, str(identifier)))
+            db.execute("UPDATE documents SET body=json_set(body,'$.folder_id',?,'$.updated_at',?) WHERE owner=? AND json_extract(body,'$.folder_id')=?",
+                       (target['id'], moved_at, owner, str(identifier)))
             db.execute('DELETE FROM file_folders WHERE owner=? AND id=?', (owner, str(identifier)))

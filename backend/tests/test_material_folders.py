@@ -1,5 +1,6 @@
 """Unified material folders: real owner-scoped SQLite migration and API behavior."""
 from uuid import uuid4
+import sqlite3
 
 from test_web import web, HEADERS
 from baoyan.modules.materials.store import MaterialStore
@@ -23,9 +24,12 @@ def test_documents_folder_is_only_default_and_is_protected(web):
 
 def test_legacy_folders_survive_migration_even_with_reserved_name(tmp_path):
     store = MaterialStore(tmp_path / 'materials')
-    store.init()
+    store.root.mkdir()
     identifier = str(uuid4())
-    with store.connection() as db:
+    with sqlite3.connect(store.path) as db:
+        db.row_factory = sqlite3.Row
+        db.execute('CREATE TABLE file_folders(id TEXT PRIMARY KEY, owner TEXT NOT NULL, name TEXT NOT NULL COLLATE NOCASE, kind TEXT NOT NULL, system_key TEXT, sort_order INTEGER NOT NULL, created_at TEXT NOT NULL, request_id TEXT, UNIQUE(owner,name), UNIQUE(owner,system_key))')
+        db.execute('CREATE TABLE file_folder_owners(owner TEXT PRIMARY KEY)')
         db.execute('INSERT INTO file_folder_owners VALUES(?)', ('old',))
         db.execute('INSERT INTO file_folders VALUES(?,?,?,?,?,?,?,?)',
                    (identifier, 'old', '做好的材料', 'custom', None, 7, '2026-01-01', None))
@@ -102,3 +106,43 @@ def test_unified_folder_owner_boundaries(web):
     assert client.patch(BASE + '/documents/' + own['id'], headers=HEADERS,
                         json={'expected_revision': 1, 'folder_id': foreign}).status_code == 404
     assert client.get(BASE + '/documents/' + own['id'], headers=HEADERS).json()['revision'] == 1
+
+
+def test_generation_default_explicit_folder_and_missing_folder(web, monkeypatch):
+    from baoyan.modules.materials import service
+    from baoyan.modules.materials.schemas import Generated
+    client, *_ = web
+    default = client.get(BASE + '/folders', headers=HEADERS).json()[0]
+    custom = client.post(BASE + '/folders', headers=HEADERS, json={'name': '生成目标'}).json()
+    calls = []
+    async def model(*args):
+        calls.append(True)
+        return Generated(title='联系意向', body='希望了解研究方向。', evidence_ids=['T1'], missing_information=[]), {}, 'stub'
+    monkeypatch.setattr(service, 'call_model', model)
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-no-network')
+    payload = {'kind': 'outreach', 'requirements': '联系意向'}
+    for folder_id in (None, custom['id']):
+        request = dict(payload, request_id=str(uuid4()))
+        if folder_id:
+            request['folder_id'] = folder_id
+        response = client.post(BASE + '/generate', headers=HEADERS, json=request)
+        assert response.status_code == 200, response.text
+        assert response.json()['folder_id'] == (folder_id or default['id'])
+        assert client.post(BASE + '/generate', headers=HEADERS, json=request).json() == response.json()
+    assert len(calls) == 2
+    response = client.post(BASE + '/generate', headers=HEADERS,
+                           json=dict(payload, request_id=str(uuid4()), folder_id=str(uuid4())))
+    assert response.status_code == 404 and len(calls) == 2
+
+
+def test_folder_move_preserves_review_but_content_edit_requires_review_again(web):
+    client, *_ = web
+    record = client.post(BASE + '/documents', headers=HEADERS,
+                          json={'kind': 'custom', 'title': '已核对材料', 'body': '原内容'}).json()
+    path = BASE + '/documents/' + record['id']
+    response = client.patch(path, headers=HEADERS, json={'expected_revision': 1, 'reviewed': True})
+    assert response.json()['reviewed']
+    response = client.patch(path, headers=HEADERS, json={'expected_revision': 2, 'folder_id': None})
+    assert response.json()['reviewed'] and response.json()['body'] == '原内容'
+    response = client.patch(path, headers=HEADERS, json={'expected_revision': 3, 'body': '本人改动'})
+    assert response.status_code == 200 and not response.json()['reviewed']

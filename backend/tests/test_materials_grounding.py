@@ -95,6 +95,14 @@ def test_editorial_notes_move_out_but_factual_qualifiers_stay():
                                           '讲述提示：请补充本人贡献。', '核对日期']
 
 
+@pytest.mark.parametrize('annotation', ['讲述提示：请核对贡献。', '**讲述提示：**请核对贡献。',
+                                       '**讲述提示**：请核对贡献。', '（非已掌握领域）'])
+def test_inline_editorial_annotations_are_also_separated(annotation):
+    notes = []
+    assert clean_generated_text('研究兴趣为机器学习。' + annotation, [], notes=notes) == '研究兴趣为机器学习。'
+    assert len(notes) == 1
+
+
 @pytest.mark.parametrize('text', ['已获得推免资格。', '已完成问卷调查。', '已经掌握编程与算法。',
                                   '获得《虚构奖项》。', '在清华大学学习。', '发表论文《虚构论文》。'])
 def test_note_removal_never_authorizes_fabrication(demo, text):

@@ -117,7 +117,7 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
             from .smart import grounded_problem
             if any(grounded_problem(text, evidence, language=payload.language, requirements=payload.requirements)
                    for text in (result.title, result.body)):
-                raise MaterialError('MATERIAL_UNSUPPORTED_FACT', 422)
+                raise MaterialError('SMART_UNSUPPORTED_FACT', 422)
         if mentor_context is not None:
             has_mentor_evidence = (
                 any(i.startswith('MP') for i in result.evidence_ids)

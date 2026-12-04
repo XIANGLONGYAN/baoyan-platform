@@ -12,8 +12,8 @@ def separate_writing_notes(text):
     def remove(match):
         notes.append(match[0].strip('（）() \t\n-*'))
         return ''
-    text = re.sub(r'[（(](?:不代表学历或学位情况|自述为[^（）()\n]{0,100}非已掌握领域)[）)]', remove, text)
-    text = re.sub(r'(?m)^[ \t]*(?:[-*+>]\s*)?(?:\*\*)?讲述提示(?:\*\*)?[：:][^\n]*(?:\n|$)', remove, text)
+    text = re.sub(r'[（(](?:不代表学历或学位情况|(?:自述为[^（）()\n]{0,100})?非已掌握领域)[）)]', remove, text)
+    text = re.sub(r'(?m)(?:^[ \t]*(?:[-*+>]\s*)?)?(?:\*\*)?讲述提示(?:\*\*)?[：:](?:\*\*)?[^\n]*(?:\n|$)', remove, text)
     return text, notes
 
 

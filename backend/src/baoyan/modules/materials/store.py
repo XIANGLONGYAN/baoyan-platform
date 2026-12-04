@@ -93,7 +93,7 @@ class MaterialStore:
                 db.execute('BEGIN IMMEDIATE')
                 from .folders import destination
                 folder = destination(db, owner, folder_id, category)
-                record.folder_id, record.category = UUID(folder['id']), (record.category if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
+                record.folder_id, record.category = UUID(folder['id']), ((category or record.category) if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
                 old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
@@ -162,7 +162,7 @@ class MaterialStore:
             if folder_id is not None or category is not None:
                 from .folders import destination
                 folder = destination(db, owner, folder_id, category or record.category)
-                record.folder_id, record.category = UUID(folder['id']), (record.category if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
+                record.folder_id, record.category = UUID(folder['id']), ((category or record.category) if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
             if filename is not None:
                 record.filename = filename
             record.updated_at = now()
@@ -286,8 +286,10 @@ class MaterialStore:
             folder_id = (UUID(destination(db, owner, payload.folder_id)['id'])
                          if 'folder_id' in payload.model_fields_set else record.folder_id)
             body = record.body if payload.body is None else payload.body
-            record = record.model_copy(update=dict(title=payload.title or record.title, body=body,
-                                                   reviewed=record.reviewed if payload.reviewed is None else payload.reviewed,
+            reviewed = payload.reviewed
+            if reviewed is None:
+                reviewed = False if payload.title is not None or payload.body is not None else record.reviewed
+            record = record.model_copy(update=dict(title=payload.title or record.title, body=body, reviewed=reviewed,
                                                    folder_id=folder_id, revision=record.revision + 1, updated_at=now(),
                                                    **self._keep_structure(record, body)))
             self._update(db, owner, record)
@@ -380,6 +382,8 @@ class MaterialStore:
                 record=DocumentRead.model_validate(data)
                 self._update(db,owner,record)
             else:
+                metadata = dict(metadata or {})
+                metadata.setdefault('folder_id', payload.folder_id)
                 record=DocumentRead(id=uuid5(NAMESPACE_URL,'material-commit:'+owner+':'+str(request_id)),kind=payload.kind,title=payload.title,body=payload.body,revision=1,created_at=now(),updated_at=now(),reviewed=False,**(metadata or {}));self._insert(db,owner,record)
             db.execute('INSERT INTO material_commits VALUES(?,?,?,?,?)',(owner,str(request_id),fingerprint,str(record.id),record.revision))
         return record
