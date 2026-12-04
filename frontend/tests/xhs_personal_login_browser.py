@@ -106,7 +106,7 @@ def verify(browser, width):
         get_qr = dialog.get_by_role('button', name='获取小红书二维码', exact=True)
         get_qr.click()
         expect(get_qr).to_be_disabled()
-        expect(dialog.get_by_text('取码未完成，请重新检查登录状态。')).to_be_visible(timeout=50000)
+        expect(dialog.get_by_text('取码未完成，请重试。')).to_be_visible(timeout=50000)
         expect(get_qr).to_be_enabled()
         assert codes == ['a']
         mode = 'ready'
