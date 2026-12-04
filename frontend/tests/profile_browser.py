@@ -525,7 +525,7 @@ def portfolio_journey(browser, origin, width, client):
         assert recognized.value.request.post_data_json['image_consent'] is True
         assert recognized.value.request.headers['x-workspace-user'] == owner
         expect(image_consent).to_be_hidden()
-        expect(preview.get_by_role('status')).to_have_text('识别出 2 条新记录，去个人画像确认')
+        expect(preview.get_by_role('status').filter(has_text='识别出')).to_have_text('识别出 2 条新记录，去个人画像确认')
         assert len(model_calls) == before_calls + 1
         assert {record['id'] for record in status(client)['latest']['resume_records']} == before_ids
         no_overflow(page); shot(page, 'recognition-result', width, full=False)
@@ -554,12 +554,12 @@ def portfolio_journey(browser, origin, width, client):
         expect(preview.get_by_role('img')).to_be_visible()
         # Recover still-unconfirmed suggestions after reload; viewing them never calls the model.
         preview.get_by_role('button', name='查看识别记录').click()
-        expect(preview.get_by_role('status')).to_have_text('识别出 1 条新记录，去个人画像确认')
+        expect(preview.get_by_role('status').filter(has_text='识别出')).to_have_text('识别出 1 条新记录，去个人画像确认')
         assert len(model_calls) == before_calls + 1
         page.reload()
         documents.get_by_role('button', name=re.compile('^' + re.escape(recognized_file['filename']))).click()
         preview.get_by_role('button', name='查看识别记录').click()
-        expect(preview.get_by_role('status')).to_contain_text('识别出 1 条新记录')
+        expect(preview.get_by_role('status').filter(has_text='识别出')).to_contain_text('识别出 1 条新记录')
         preview.get_by_role('link', name='去个人画像确认', exact=True).click()
         expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
         assert len(model_calls) == before_calls + 1
