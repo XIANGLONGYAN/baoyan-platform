@@ -132,8 +132,9 @@ def add_routes(router, store, profiles, applications, owner_dependency):
             profile = profiles.status(owner).latest
             if profile is None:
                 raise ModelError('PROFILE_NOT_FOUND', 404)
-            content, facts, model, usage = await service.generate(payload, profile, application)
-            return ppt_store.generated(store, owner, payload, content, profile, facts, model, usage)
+            missing = []
+            content, facts, model, usage = await service.generate(payload, profile, application, missing_information=missing)
+            return ppt_store.generated(store, owner, payload, content, profile, facts, model, usage, missing_information=missing)
         except BaseException as error:
             code = error.code if isinstance(error, ModelError) else str(error) if isinstance(error, ValueError) else 'PPT_AI_INTERRUPTED'
             ppt_store.finish(store, owner, payload.request_id, error=code)
@@ -157,13 +158,14 @@ def add_routes(router, store, profiles, applications, owner_dependency):
         except (Conflict, GenerationState) as error:
             raise api_error(error) from None
         try:
-            slide = await service.revise(payload, profiles.status(owner).latest)
+            missing = []
+            slide = await service.revise(payload, profiles.status(owner).latest, missing_information=missing)
             content = payload.content.model_copy(deep=True)
             content.slides = [slide if s.id == slide.id else s for s in content.slides]
             # Either template remains exportable after adoption.
             for template in TEMPLATES:
                 validate_layout(content, template)
-            result = PptAssisted(slide=slide)
+            result = PptAssisted(slide=slide, missing_information=list(dict.fromkeys(missing))[:25])
             ppt_store.finish(store, owner, payload.request_id, result.model_dump(mode='json'))
             return result
         except BaseException as error:

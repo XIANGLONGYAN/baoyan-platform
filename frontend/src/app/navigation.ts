@@ -33,12 +33,11 @@ const featureGroups = [
       },
       {
         path: "/materials",
-        title: "材料制作",
+        title: "我的材料",
         description: "起草、编辑和导出申请材料。",
         icon: Files,
         help: "上传原文件或新建材料。智能起草会使用你的个人画像，核对后再保存和导出。",
       },
-      { path: "/files", title: "文件夹", description: "管理上传文件和做好的材料。", icon: Files, help: "上传、分类和下载文件，证书识别后去个人画像确认。" },
     ],
   },
   {
@@ -142,8 +141,7 @@ export const featureSections = [
   [
     { path: "/application-profile", title: "入门问卷" },
     { path: "/profile", title: "个人画像" },
-    { path: "/materials", title: "材料制作" },
-    { path: "/files", title: "文件夹" },
+    { path: "/materials", title: "我的材料" },
   ],
   [
     { path: "/research", title: "经验搜集" },
@@ -171,6 +169,7 @@ export const navigationGroups = featureGroups.map((group) => ({
     .concat(group.title === "面试准备" ? [videoFeature] : []),
 }));
 export function sectionFor(pathname: string) {
+  if (pathname === "/files" || pathname.startsWith("/files/")) pathname = "/materials";
   return featureSections.find((section) =>
     section.some(
       (item) => pathname === item.path || pathname.startsWith(item.path + "/"),

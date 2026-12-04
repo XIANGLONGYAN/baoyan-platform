@@ -98,7 +98,7 @@ def _finish(db, owner, request_id, result=None, error=None):
                 error, owner, str(request_id)))
 
 
-def generated(store, owner, payload, content, profile, evidence, model, usage):
+def generated(store, owner, payload, content, profile, evidence, model, usage, *, missing_information=None):
     """Insert the revision and mark its AI request completed in the same transaction."""
     from ..schemas import DocumentRead
     from ..store import now
@@ -107,7 +107,7 @@ def generated(store, owner, payload, content, profile, evidence, model, usage):
                           template=payload.template, ppt_content=content,
                           application_id=payload.application_id,
                           profile_revision=profile.profile_revision, profile_hash=profile.profile_hash,
-                          evidence=evidence, model=model, usage=usage, generation_version='ppt.profile.v1')
+                          evidence=evidence, missing_information=missing_information or [], model=model, usage=usage, generation_version='ppt.profile.v1')
     with store.connection() as db:
         store._insert(db, owner, record)
         _finish(db, owner, payload.request_id, dict(document_id=str(record.id), revision=record.revision))

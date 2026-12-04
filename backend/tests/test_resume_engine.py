@@ -323,7 +323,7 @@ OLD_FIELDS = {'id', 'kind', 'title', 'body', 'revision', 'created_at', 'updated_
               'file_origin', 'revision_context', 'copy_context', 'generation_version', 'usage'}
 
 
-def test_old_database_migrates_idempotently_and_stays_readable_by_old_code(tmp_path):
+def test_old_database_migrates_idempotently_with_document_folder_metadata(tmp_path):
     root = tmp_path / 'materials'
     root.mkdir(mode=0o700)
     identifier, owner = str(uuid4()), 'synthetic-owner'
@@ -352,8 +352,10 @@ def test_old_database_migrates_idempotently_and_stays_readable_by_old_code(tmp_p
         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         rows = [json.loads(r[0]) for r in db.execute('SELECT body FROM documents UNION ALL SELECT body FROM versions')]
     assert {'resume_contents', 'resume_extractions'} <= tables
-    # Code from before this change parses document JSON with extra='forbid': no new keys may appear.
-    assert all(set(row) <= OLD_FIELDS for row in rows)
+    # The unified-folder contract deliberately adds exactly folder_id to document JSON.
+    # Resume structure still stays out of the legacy body, and old content remains readable.
+    assert all(set(row) <= OLD_FIELDS | {'folder_id'} for row in rows)
+    assert {row['folder_id'] for row in rows} == {str(record.folder_id)}
     assert rows[0]['body'].startswith('# 林知远')
 
 

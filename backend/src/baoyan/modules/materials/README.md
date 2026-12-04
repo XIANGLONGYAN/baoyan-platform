@@ -124,13 +124,13 @@ files 新增 category、width/height（旧行启动幂等补分类），5类为�
 智能材料和 PPT 首稿先清理本次 evidence 的正文编号，再检查；事实或联系信息检查被拒时，通过 `private_completion` 携带脱敏原因和问题句重写一次，两次均失败仍返回原来的 `SMART_UNSUPPORTED_FACT` / `PPT_UNSUPPORTED_FACT`（422）。两次用量合并记录，沿用原请求指纹和持久回执，成功或失败重放均不再调用模型。对话修改/审阅不增加重写。无新接口、路由、依赖或数据库迁移；回归与逐条样本结果见 [G 交付报告](../../../../../docs/reports/r3d-G.md)。
 
 
-## 用户自建文件夹（R3c D，2026-11-29，本地待整合）
+## 我的材料文件夹（2026-12-04，本地待整合）
 
-新增 `GET/POST /web-api/materials/files/folders` 和 `PATCH/DELETE /web-api/materials/files/folders/{id}`。名称去除首尾空白后 1～40 字，同账号不重名（ASCII 大小写不敏感）；创建必须带 request_id，持久回执保证重放不重复创建。任何文件夹都可删除（负责人 2026-11-30 确认，没有受保护的文件夹）：删除与文件转移在同一 SQLite 写事务完成，文件移到系统「其他」；删除「其他」本身时文件进入自动重建的「其他」，全部删光后上传同样重建「其他」，文件 ID、字节、当前简历指针和履历关联保持不变。
+统一文件与材料归属：复用现有文件夹表，新增受保护的「做好的材料」系统行，新账号只预置这一项；旧文件夹与已删除示例的状态保留。材料 `folder_id` 存 JSON，公共存储插入覆盖各类专用创建流程。删除其他文件夹原子转移当前文件及材料，不删除内容。
 
-启动时幂等创建 `file_folders`、`file_folder_owners`、`file_folder_requests`，为已有文件账号建立五个示例文件夹并补入 JSON 元数据 folder_id。初始化标记独立保存，已删除示例不会被重新创建。新账号首次列表读取（或首次上传）惰性初始化。没有为「做好的材料」建表行。
+新增 `/folders` 管理和 `/folders/{id}/items` 混排接口，原 `/files/folders` 继续兼容。通用创建和生成支持自选 `folder_id`，文档 PATCH 可只移动并保留正文及结构；文件改名/移动记录更新时间。正文生成提示与定向清理把解释括注和「讲述提示」移到待核对信息，事实检查仍拦截无据事实及状态升级。
 
-文件上传与 PATCH 新增可选 folder_id，响应 FileRead 增加 folder_id；原 category 继续兼容。指定 folder_id 优先：系统文件夹沿用 system_key，自建文件夹使用 other；自动分类只找仍存在的示例，缺失时转入系统 other，重命名不会改变系统语义。申请表的 `category == 'other'` 证件照查找继续可用。所有列表和写入按 owner 校验，跨账号 folder_id 返回 `FOLDER_NOT_FOUND`。无新依赖；旧 packages 接口与数据不变。迁移与兼容测试见 `backend/tests/test_file_folders.py`，报告见 [D 交付报告](../../../../../docs/reports/r3c-D.md)。
+完整字段、错误码、旧同名文件夹迁移决策和验证边界见 [当前后端合约](../../../../../docs/materials-folders-api.md)。这取代下面历史报告中的默认五目录、全部可删、移到「其他」等旧约定：[R3c D 历史报告](../../../../../docs/reports/r3c-D.md)。本轮不表示前端已整合或服务已上线。
 
 ## 文件模板
 
