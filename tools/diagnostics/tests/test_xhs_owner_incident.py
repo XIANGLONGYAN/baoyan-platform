@@ -15,6 +15,24 @@ spec.loader.exec_module(incident)
 
 
 class OwnerIncidentTests(unittest.TestCase):
+    def test_scan_events_require_unique_live_instance_and_use_strict_runtime_schema(self):
+        from baoyan.modules.xiaohongshu import session_service
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder)
+            with patch.object(session_service, 'read_scan_events') as read:
+                self.assertFalse(incident.current_scan_events(state, [])['inspected'])
+                self.assertFalse(incident.current_scan_events(state, [{'instance_id': 'PRIVATE'}])['inspected'])
+                read.assert_not_called()
+                read.return_value = [{'stage': 'checked', 'code': 'not_logged_in'}]
+                result = incident.current_scan_events(state, [{'instance_id': 'a' * 32}])
+                self.assertTrue(result['inspected'])
+                self.assertTrue(result['owner_correlated'])
+                read.assert_called_once_with(state, 'a' * 32)
+                read.side_effect = ValueError('PRIVATE_COOKIE')
+                result = incident.current_scan_events(state, [{'instance_id': 'a' * 32}])
+                self.assertFalse(result['inspected'])
+                self.assertNotIn('PRIVATE', str(result))
+
     def test_fixed_window_filters_private_fields_and_does_not_claim_owner_correlation(self):
         event = {'event': 'xhs_session', 'request_id': 'a' * 16, 'phase': 'qr_fetch',
                  'outcome': 'failed', 'elapsed_ms': 25000, 'error_type': 'TimeoutError',

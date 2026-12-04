@@ -3,9 +3,12 @@ import asyncio
 import base64
 from dataclasses import dataclass, field
 import hashlib
+import hmac
 import json
 import logging
 import os
+import re
+import stat
 from pathlib import Path
 import secrets
 import signal
@@ -18,6 +21,50 @@ from .connector.client import ConnectorError, XiaohongshuClient
 
 logger = logging.getLogger(__name__)
 
+SCAN_CODES = {
+    'waiting': {'wait_started'}, 'detected': {'login_observed'}, 'saving': {'save_started'}, 'saved': {'save_succeeded'},
+    'save_failed': {'save_failed'}, 'detection_failed': {'detection_failed'},
+    'timed_out': {'wait_timeout'}, 'replaced': {'replaced'},
+    'checked': {'logged_in', 'not_logged_in', 'unknown', 'error'},
+}
+
+
+def read_scan_events(state, instance_id):
+    """Only the bounded private schema crosses into the service journal."""
+    directory = state / '.xhs-scan-events'
+    path = directory / 'events.json'
+    if directory.is_symlink() or path.is_symlink():
+        raise ValueError('Unsafe diagnostic file')
+    if os.name == 'posix' and stat.S_IMODE(directory.stat().st_mode) != 0o700:
+        raise ValueError('Unsafe diagnostic directory')
+    fd = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0))
+    try:
+        metadata = os.fstat(fd)
+        if (not stat.S_ISREG(metadata.st_mode) or metadata.st_size > 32768
+                or os.name == 'posix' and stat.S_IMODE(metadata.st_mode) != 0o600):
+            raise ValueError('Invalid diagnostic size')
+        with os.fdopen(fd, 'rb', closefd=False) as stream:
+            raw = stream.read(32769)
+        if len(raw) > 32768:
+            raise ValueError('Invalid diagnostic size')
+        data = json.loads(raw)
+    finally:
+        os.close(fd)
+    if (not isinstance(data, dict) or set(data) != {'version', 'events'} or type(data['version']) is not int
+            or data['version'] != 1 or not isinstance(data['events'], list) or len(data['events']) > 32):
+        raise ValueError('Invalid diagnostic schema')
+    for event in data['events']:
+        if not isinstance(event, dict) or set(event) != {'instance_id', 'scan_id', 'stage', 'timestamp', 'code'}:
+            raise ValueError('Invalid diagnostic fields')
+        if not all(isinstance(value, str) for value in event.values()):
+            raise ValueError('Invalid diagnostic values')
+        if (not re.fullmatch('[0-9a-f]{32}', event['instance_id'])
+                or not re.fullmatch('[0-9a-f]{32}', event['scan_id'])
+                or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z', event['timestamp'])
+                or event['code'] not in SCAN_CODES.get(event['stage'], set())):
+            raise ValueError('Invalid diagnostic enum')
+    return [event for event in data['events'] if event['instance_id'] == instance_id]
+
 
 class SessionDiagnostics:
     """Service-local correlation only; never serialize request or exception data."""
@@ -25,6 +72,7 @@ class SessionDiagnostics:
         self.request_id = secrets.token_hex(8)
         self.started = time.monotonic()
         self.phase = 'request'
+        self.correlation = {}
 
     def stage(self, phase):
         self.phase = phase
@@ -34,6 +82,7 @@ class SessionDiagnostics:
         event = {'event': 'xhs_session', 'request_id': self.request_id,
                  'phase': self.phase, 'outcome': outcome,
                  'elapsed_ms': int((time.monotonic() - self.started) * 1000)}
+        event.update(self.correlation)
         if error is not None:
             event['error_type'] = next((kind.__name__ for kind in (
                 ConnectorError, TimeoutError, OSError, KeyError, ValueError, TypeError
@@ -53,6 +102,11 @@ class Instance:
     qr_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     qr: dict = field(default_factory=dict)
     status_only: bool = False
+    instance_id: str = field(default_factory=lambda: secrets.token_hex(16))
+    scan_id: str = ''
+    seen_events: set = field(default_factory=set)
+    known_scans: list = field(default_factory=list)
+    diagnostic_failed: bool = False
 
     async def get_qr(self, replace_qr=None, *, diagnostic=None):
         if diagnostic:
@@ -83,9 +137,43 @@ class Pool:
         self.binary = binary
         self.limit = limit
         self.instances = {}
+        self.diagnostic_key = secrets.token_bytes(32)
+
+    def collect_events(self, owner, item):
+        owner_ref = hmac.new(self.diagnostic_key, owner.encode(), hashlib.sha256).hexdigest()[:32]
+        try:
+            events = read_scan_events(item.state, item.instance_id)
+        except FileNotFoundError:
+            return
+        except (OSError, ValueError, TypeError):
+            if not item.diagnostic_failed:
+                logger.warning(json.dumps({'event': 'xhs_scan_diagnostics', 'outcome': 'diagnostics_unavailable',
+                    'owner_ref': owner_ref, 'instance_id': item.instance_id}))
+            item.diagnostic_failed = True
+            return
+        item.diagnostic_failed = False
+        fresh = [(json.dumps(event, sort_keys=True), event) for event in events]
+        fresh = [(key, event) for key, event in fresh if key not in item.seen_events]
+        waiting = [event for _, event in fresh if event['stage'] == 'waiting']
+        if waiting:
+            item.scan_id = waiting[-1]['scan_id']
+        for event in waiting:
+            if event['scan_id'] not in item.known_scans:
+                item.known_scans.append(event['scan_id'])
+        item.known_scans = item.known_scans[-32:]
+        item.seen_events = {json.dumps(event, sort_keys=True) for event in events}
+        for key, event in fresh:
+            current = event['scan_id'] == item.scan_id
+            historical_terminal = event['scan_id'] in item.known_scans and event['stage'] in {
+                'replaced', 'timed_out', 'saved', 'save_failed', 'detection_failed'}
+            if not current and not historical_terminal and not (
+                    not item.scan_id and event['stage'] == 'checked' and event['scan_id'] == '0'*32):
+                continue
+            logger.info(json.dumps({'event': 'xhs_scan', 'owner_ref': owner_ref, 'current': current, **event}))
 
     def reap(self):
         for owner, item in list(self.instances.items()):
+            self.collect_events(owner, item)
             if item.process.poll() is not None or (
                 not item.leases and time.monotonic() - item.idle_since > 250
             ):
@@ -124,12 +212,14 @@ class Pool:
                 reservation.bind(("127.0.0.1", 0))
                 port = reservation.getsockname()[1]
             token = secrets.token_urlsafe(48)
+            instance_id = secrets.token_hex(16)
             env = dict(os.environ, AUTH_TOKEN=token, COOKIES_PATH=str(state / "cookies.json"),
-                       HOME=str(state))
+                       HOME=str(state), XHS_SCAN_INSTANCE_ID=instance_id)
             process = subprocess.Popen([self.binary, "-port", f"127.0.0.1:{port}"],
                 cwd=state, env=env, start_new_session=True, stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             item = self.instances[owner] = Instance(process, port, token, state)
+            item.instance_id = instance_id
             item.status_only = purpose == "probe"
         elif purpose != "probe":
             item.status_only = False
@@ -150,6 +240,8 @@ class Pool:
             diagnostic.stage('acquire')
             item = self.acquire(owner, purpose=action)
             if item:
+                diagnostic.correlation = {'instance_id': item.instance_id,
+                    'owner_ref': hmac.new(self.diagnostic_key, owner.encode(), hashlib.sha256).hexdigest()[:32]}
                 diagnostic.stage('collector_ready')
                 async with asyncio.timeout(8):
                     while item.process.poll() is None:
@@ -165,6 +257,9 @@ class Pool:
                         return
                 if action == "qr":
                     binding = await item.get_qr(request.get("replace_qr"), diagnostic=diagnostic)
+                    self.collect_events(owner, item)
+                    if item.scan_id:
+                        diagnostic.correlation['scan_id'] = item.scan_id
                 else:
                     diagnostic.stage('lease_binding')
                     if action == "recovered_lease":
@@ -187,6 +282,7 @@ class Pool:
             diagnostic.report('failed', error)
         finally:
             if item:
+                self.collect_events(owner, item)
                 item.leases -= 1
                 item.idle_since = time.monotonic()
                 if owner == "deployment-health-check" and not item.leases and self.instances.get(owner) is item:
@@ -215,7 +311,7 @@ async def main():
     async with server:
         try:
             while True:
-                await asyncio.sleep(30)
+                await asyncio.sleep(1)
                 pool.reap()
         finally:
             for owner in list(pool.instances):
