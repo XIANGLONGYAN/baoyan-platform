@@ -97,6 +97,10 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
     if existing:
         return store.read(owner, existing)
     try:
+        with store.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            from .folders import destination
+            destination(db, owner, payload.folder_id)
         config = ModelConfig.from_env()
         result, usage, model = await call_model(config, payload, evidence)
         if not result.evidence_ids or not set(result.evidence_ids) <= {entry.id for entry in evidence}:
@@ -109,7 +113,7 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
             has_profile_evidence = profile is None or any(i.startswith('P') for i in result.evidence_ids)
             if not has_mentor_evidence or not has_profile_evidence:
                 raise MaterialError('MODEL_INVALID_RESULT')
-        return store.generated(owner, payload.request_id, DocumentWrite(kind=payload.kind, title=result.title, body=result.body),
+        return store.generated(owner, payload.request_id, DocumentWrite(kind=payload.kind, title=result.title, body=result.body, folder_id=payload.folder_id),
                                profile_revision=profile.profile_revision if profile else None, profile_hash=profile.profile_hash if profile else None,
                                requirements=payload.requirements, language=payload.language, evidence=evidence,
                                evidence_ids=result.evidence_ids, missing_information=result.missing_information,

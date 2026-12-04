@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException
 
 from .file_library import FolderCreate, FolderRead, FolderWrite
 from .store import GenerationState, now
+from .folder_items import FolderItem, items_for
 
 
 def ensure_defaults(db, owner):
@@ -65,14 +66,33 @@ def migrate(db):
             value['folder_id'] = folder['id']
             db.execute('UPDATE files SET body=? WHERE id=? AND owner=?', (json.dumps(value, ensure_ascii=False), row['id'], row['owner']))
 
+    for table in ('documents', 'versions'):
+        for row in db.execute(f'SELECT id,owner,body FROM {table}').fetchall():
+            value = json.loads(row['body'])
+            if not value.get('folder_id'):
+                folder = destination(db, row['owner'], None)
+                # Version rows share an id; update only bodies that still lack a folder.
+                db.execute(f"UPDATE {table} SET body=json_set(body,'$.folder_id',?) WHERE id=? AND owner=? AND json_extract(body,'$.folder_id') IS NULL",
+                           (folder['id'], row['id'], row['owner']))
+
 
 def read(db, row):
     count = db.execute("SELECT COUNT(*) FROM files WHERE owner=? AND json_extract(body,'$.folder_id')=?",
                        (row['owner'], row['id'])).fetchone()[0]
-    return FolderRead(**{key: row[key] for key in ('id', 'name', 'kind', 'system_key', 'sort_order', 'created_at')}, file_count=count)
+    documents = db.execute("SELECT COUNT(*) FROM documents WHERE owner=? AND json_extract(body,'$.folder_id')=?",
+                           (row['owner'], row['id'])).fetchone()[0]
+    return FolderRead(**{key: row[key] for key in ('id', 'name', 'kind', 'system_key', 'sort_order', 'created_at')}, file_count=count, item_count=count + documents)
 
 
 def add_routes(router, store, owner_dependency):
+    @router.get('/folders/{identifier}/items', response_model=list[FolderItem])
+    def items(identifier: UUID, owner: str = Depends(owner_dependency)):
+        with store.connection() as db:
+            if not db.execute('SELECT 1 FROM file_folders WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
+                raise HTTPException(404, detail={'code': 'FOLDER_NOT_FOUND'})
+            return items_for(db, owner, str(identifier))
+
+    @router.get('/folders', response_model=list[FolderRead])
     @router.get('/files/folders', response_model=list[FolderRead])
     def folders(owner: str = Depends(owner_dependency)):
         with store.connection() as db:
@@ -80,6 +100,7 @@ def add_routes(router, store, owner_dependency):
             ensure_defaults(db, owner)
             return [read(db, row) for row in db.execute('SELECT * FROM file_folders WHERE owner=? ORDER BY sort_order,id', (owner,)).fetchall()]
 
+    @router.post('/folders', response_model=FolderRead, status_code=201)
     @router.post('/files/folders', response_model=FolderRead, status_code=201)
     def create_folder(payload: FolderCreate, owner: str = Depends(owner_dependency)):
         with store.connection() as db:
@@ -103,6 +124,7 @@ def add_routes(router, store, owner_dependency):
             db.execute('INSERT INTO file_folder_requests VALUES(?,?,?,?)', (owner, str(payload.request_id), payload.name, result.model_dump_json()))
             return result
 
+    @router.patch('/folders/{identifier}', response_model=FolderRead)
     @router.patch('/files/folders/{identifier}', response_model=FolderRead)
     def rename_folder(identifier: UUID, payload: FolderWrite, owner: str = Depends(owner_dependency)):
         with store.connection() as db:
@@ -120,6 +142,7 @@ def add_routes(router, store, owner_dependency):
                 raise HTTPException(409, detail={'code': 'FOLDER_NAME_EXISTS'}) from None
             return read(db, db.execute('SELECT * FROM file_folders WHERE owner=? AND id=?', (owner, str(identifier))).fetchone())
 
+    @router.delete('/folders/{identifier}', status_code=204)
     @router.delete('/files/folders/{identifier}', status_code=204)
     def delete_folder(identifier: UUID, owner: str = Depends(owner_dependency)):
         with store.connection() as db:
@@ -130,8 +153,8 @@ def add_routes(router, store, owner_dependency):
             if row['system_key'] == 'documents':
                 raise HTTPException(422, detail={'code': 'FOLDER_PROTECTED'})
             target = destination(db, owner, None)
-            db.execute("UPDATE files SET body=json_set(body,'$.folder_id',?,'$.category','other') WHERE owner=? AND json_extract(body,'$.folder_id')=?",
-                       (target['id'], owner, str(identifier)))
+            db.execute("UPDATE files SET body=json_set(body,'$.folder_id',?,'$.category','other','$.updated_at',?) WHERE owner=? AND json_extract(body,'$.folder_id')=?",
+                       (target['id'], now(), owner, str(identifier)))
             db.execute("UPDATE documents SET body=json_set(body,'$.folder_id',?) WHERE owner=? AND json_extract(body,'$.folder_id')=?",
                        (target['id'], owner, str(identifier)))
             db.execute('DELETE FROM file_folders WHERE owner=? AND id=?', (owner, str(identifier)))

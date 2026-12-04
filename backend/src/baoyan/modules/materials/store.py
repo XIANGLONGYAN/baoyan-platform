@@ -165,6 +165,7 @@ class MaterialStore:
                 record.folder_id, record.category = UUID(folder['id']), (record.category if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
             if filename is not None:
                 record.filename = filename
+            record.updated_at = now()
             db.execute('UPDATE files SET body=? WHERE owner=? AND id=?', (record.model_dump_json(exclude={'current_resume'}), owner, str(identifier)))
             return self._flag(db, owner, record)
 
@@ -185,6 +186,7 @@ class MaterialStore:
         return True
 
     def create(self, owner, payload: DocumentWrite, **metadata):
+        metadata.setdefault('folder_id', payload.folder_id)
         record = DocumentRead(id=uuid4(), kind=payload.kind, title=payload.title, body=payload.body,
                               revision=1, created_at=now(), updated_at=now(), reviewed=False, **metadata)
         with self.connection() as db:
@@ -202,6 +204,10 @@ class MaterialStore:
         return record.model_dump_json(exclude=excluded)
 
     def _insert(self, db, owner, record):
+        from .folders import destination
+        if not db.in_transaction:
+            db.execute('BEGIN IMMEDIATE')
+        record.folder_id = UUID(destination(db, owner, record.folder_id)['id'])
         db.execute('INSERT INTO documents VALUES(?,?,?,?)', (str(record.id), owner, record.revision, self._json(record)))
         self._version(db, owner, record)
 
@@ -276,9 +282,14 @@ class MaterialStore:
                 return None
             if payload.expected_revision != record.revision:
                 raise Conflict()
-            record = record.model_copy(update=dict(title=payload.title, body=payload.body, reviewed=payload.reviewed,
-                                                   revision=record.revision + 1, updated_at=now(),
-                                                   **self._keep_structure(record, payload.body)))
+            from .folders import destination
+            folder_id = (UUID(destination(db, owner, payload.folder_id)['id'])
+                         if 'folder_id' in payload.model_fields_set else record.folder_id)
+            body = record.body if payload.body is None else payload.body
+            record = record.model_copy(update=dict(title=payload.title or record.title, body=body,
+                                                   reviewed=record.reviewed if payload.reviewed is None else payload.reviewed,
+                                                   folder_id=folder_id, revision=record.revision + 1, updated_at=now(),
+                                                   **self._keep_structure(record, body)))
             self._update(db, owner, record)
         return record
 
@@ -327,6 +338,7 @@ class MaterialStore:
         return None
 
     def generated(self, owner, request_id, payload, **metadata):
+        metadata.setdefault('folder_id', payload.folder_id)
         record = DocumentRead(id=uuid4(), kind=payload.kind, title=payload.title, body=payload.body,
                               revision=1, created_at=now(), updated_at=now(), reviewed=False, **metadata)
         with self.connection() as db:
