@@ -19,8 +19,8 @@ type Message = { id: string; role: 'user' | 'assistant'; text: string; dropped?:
 
 export function MaterialWorkspace({ record, onConverted }: { record: api.Material; onConverted: (record: api.Material) => void }) {
   const { user } = useAuth(); const owner = user!.id;
-  const plan = useQuery({ queryKey: ['materials', owner, 'submission-plan', record.id], queryFn: () => request<hub.Plan>(`/materials/submission/plans/${record.submission_plan_id}`, { expectedUser: owner }), enabled: !!record.submission_plan_id, staleTime: Infinity, refetchOnWindowFocus: false });
-  if (record.kind === 'submission_package' && !plan.data) return <div className="materials-page"><Link className="back-link" to="/materials">← 我的材料</Link>{plan.isError ? <p role="alert">文件计划读取失败。<button type="button" onClick={() => void plan.refetch()}>重试</button></p> : <p role="status">正在读取文件计划…</p>}</div>;
+  const plan = useQuery({ queryKey: ['materials', owner, 'submission-plan', record.submission_plan_id], queryFn: () => request<hub.Plan>(`/materials/submission/plans/${record.submission_plan_id}`, { expectedUser: owner }), enabled: !!record.submission_plan_id, staleTime: Infinity, refetchOnWindowFocus: false });
+  if (record.submission_plan_id && !plan.data) return <div className="materials-page"><Link className="back-link" to="/materials">← 我的材料</Link>{plan.isError ? <p role="alert">文件计划读取失败。<button type="button" onClick={() => void plan.refetch()}>重试</button></p> : <p role="status">正在读取文件计划…</p>}</div>;
   return <Editor key={`${owner}:${record.id}`} record={record} plan={plan.data || null} owner={owner} onConverted={onConverted} />;
 }
 function Editor({ record, owner, plan, onConverted }: { record: api.Material; owner: string; plan: hub.Plan | null; onConverted: (record: api.Material) => void }) {
@@ -34,7 +34,7 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const alive = useRef(true);
-  useEffect(() => () => { alive.current = false; }, []);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const current = useRef(draft); current.current = draft;
   const post = <T,>(path: string, body: unknown) => request<T>(`/materials/${path}`, { method: 'POST', body: JSON.stringify(body), expectedUser: owner });
   const update = (next: Draft) => { current.current = next; change(next); };

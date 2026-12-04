@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import { ChevronDown, FileText, Folder, Presentation, Package, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
+import { fileHash } from '../profile/resume';
 import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import { MaterialsHub } from './MaterialsHub';
@@ -41,7 +42,7 @@ function FolderSection({ folder, owner, legacy, highlight, upload, manage, previ
   }, [highlighted, highlight, open]);
   return <section className="material-folder" aria-label={`${folder.name}文件夹`}>
     <div className="material-folder-head"><button className="material-folder-toggle" aria-expanded={open} onClick={() => setOpen(value => !value)}><ChevronDown size={18} className={open ? '' : 'closed'} /><Folder size={24} /><h3>{folder.name}</h3><span>{items.data?.length ?? folder.item_count ?? '—'}</span></button>
-      <div className="material-folder-actions"><button className="text-button" aria-label={`上传到${folder.name}`} onClick={() => upload(folder)}><Upload size={16} />上传</button>{folder.system_key !== 'documents' && folder.kind !== 'system' && <><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => manage('rename', folder)}>改名</button><button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => manage('delete', folder)}>删除</button></>}</div>
+      <div className="material-folder-actions"><button className="text-button" aria-label={`上传到${folder.name}`} onClick={() => upload(folder)}><Upload size={16} />上传</button>{folder.system_key !== 'documents' && <><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => manage('rename', folder)}>改名</button><button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => manage('delete', folder)}>删除</button></>}</div>
     </div>
     {open && <div className="material-folder-content">
       {items.isPending && <p role="status">正在读取材料…</p>}
@@ -63,11 +64,13 @@ export function MaterialsHome() {
   const defaultFolder = folders.data?.folders.find(f => f.system_key === 'documents');
   const folderId = folders.data?.folders.find(f => f.id === destination)?.id || defaultFolder?.id;
   const highlight = params.get('created') || '';
+  const [generating, setGenerating] = useState(false);
   const [preview, setPreview] = useState<FolderItem | null>(null);
   const [dialog, setDialog] = useState<{ action: 'create' | 'rename' | 'delete'; folder?: MaterialFolder } | null>(null);
   const [name, setName] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false);
   const pending = useRef(false), alive = useRef(true), input = useRef<HTMLInputElement>(null), uploadFolder = useRef<string | undefined>(undefined);
   const createId = useRef<{ name: string; id: string } | null>(null);
+  const uploadIds = useRef(new Map<string, string>());
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   async function refresh() {
     const queryKey = ['materials', owner];
@@ -87,15 +90,20 @@ export function MaterialsHome() {
     } catch (value) { if (alive.current) setError(folderError(value)); }
     finally { pending.current = false; if (alive.current) setBusy(false); }
   }
-  function upload(folder?: MaterialFolder) { uploadFolder.current = folder?.id || defaultFolder?.id || undefined; input.current?.click(); }
+  function upload(folder?: MaterialFolder) { if (pending.current) return; uploadFolder.current = folder?.id || defaultFolder?.id || undefined; input.current?.click(); }
   async function uploadFiles(files: File[]) {
     if (pending.current || !files.length) return;
+    const targetFolder = uploadFolder.current;
     pending.current = true; setBusy(true); setError('');
     try {
       for (const file of files) {
         if (!alive.current) return;
-        const body = new FormData(); body.append('file', file); body.append('request_id', crypto.randomUUID());
-        if (uploadFolder.current) body.append('folder_id', uploadFolder.current);
+        const hash = await fileHash(file);
+        if (!alive.current) return;
+        const key = `${targetFolder || ''}:${file.name}:${hash}`;
+        if (!uploadIds.current.has(key)) uploadIds.current.set(key, crypto.randomUUID());
+        const body = new FormData(); body.append('file', file); body.append('request_id', uploadIds.current.get(key)!);
+        if (targetFolder) body.append('folder_id', targetFolder);
         await request('/materials/files', { method: 'POST', expectedUser: owner, body });
       }
     } catch (value) { if (alive.current) setError(materialError(value)); }
@@ -112,8 +120,8 @@ export function MaterialsHome() {
   return <div className="materials-page materials-home">
     <div className="page-head"><h1>我的材料<span className="sub">制作材料，整理文件。</span></h1><button className="button button--secondary" disabled={busy} onClick={() => upload()}>上传材料</button></div>
     <input ref={input} type="file" multiple hidden aria-label="上传材料文件" onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; void uploadFiles(files); }} />
-    <div className="material-home-entries"><Link className="button button--secondary" to={`/materials/templates${context.size ? '?' + context : ''}`}>模板库</Link><button className="button button--primary" aria-expanded={creating} onClick={() => setCreating(value => !value)}>开始制作</button></div>
-    {creating && <div className="material-create-panel"><label className="material-destination">保存到<select aria-label="保存到" value={folderId || ''} onChange={e => setDestination(e.target.value)}>{folders.data?.folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label><MaterialsHub folderId={folderId || undefined} onOpened={record => void created(record)} /></div>}
+    <div className="material-home-entries"><Link aria-disabled={generating} onClick={event => { if (generating) event.preventDefault(); }} className="button button--secondary" to={`/materials/templates${context.size ? '?' + context : ''}`}>模板库</Link><button className="button button--primary" aria-expanded={creating} disabled={generating} onClick={() => setCreating(value => !value)}>开始制作</button></div>
+    {creating && <div className="material-create-panel"><label className="material-destination">保存到<select aria-label="保存到" value={folderId || ''} disabled={generating} onChange={e => setDestination(e.target.value)}>{folders.data?.folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>{folders.isPending ? <p role="status">正在读取文件夹…</p> : <MaterialsHub onBusy={setGenerating} folderId={folderId || undefined} onOpened={record => void created(record)} />}</div>}
     {error && !dialog && <p role="alert">{error}</p>}{busy && !dialog && <p role="status">正在上传…</p>}
     <section className="material-folders" aria-label="材料文件夹"><div className="page-section-head"><h2>文件夹</h2><button className="text-button" disabled={busy} onClick={() => manage('create')}>新建文件夹</button></div>
       {folders.isPending && <p role="status">正在读取文件夹…</p>}{folders.isError && <p role="alert">{materialError(folders.error)}<button className="text-button" onClick={() => void folders.refetch()}>重试</button></p>}

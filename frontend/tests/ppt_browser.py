@@ -15,7 +15,7 @@ from materials_editor_browser import Api as MaterialsApi, DIST, SITE, NOW, APPLI
 from baoyan.modules.materials.ppt.model import PptContent
 from baoyan.modules.materials.ppt.render import sample, render_pdf, render_pptx, page_image, template_preview
 
-PROOF = DIST.parents[1] / 'var' / 'ppt-proof'
+PROOF = Path(os.getenv('BAOYAN_UI_PROOF_ROOT', str(DIST.parents[1] / 'var'))) / 'ppt-proof'
 CONTENT = sample().model_dump(mode='json')
 
 
@@ -102,7 +102,7 @@ def verify(browser,width):
     expect(main.get_by_role('button',name='PPT',exact=True)).to_have_attribute('aria-pressed','true')
     main.get_by_label('用途',exact=True).select_option('科研汇报');main.get_by_label('时长',exact=True).select_option('8')
     main.get_by_label('有什么要求？',exact=True).fill('讲清楚研究问题')
-    main.get_by_role('button',name='3. 开始制作').click()
+    main.get_by_role('button',name='生成草稿',exact=True).click(); main.locator('.material-highlight a').click()
     expect(main.get_by_role('img',name='第 1 页预览')).to_be_visible();saved()
     assert api.sent('/materials/ppt/from-profile')[-1]['duration']==8
     assert api.sent('/materials/ppt/from-profile')[-1]['requirements']=='讲清楚研究问题'

@@ -169,6 +169,7 @@ export const navigationGroups = featureGroups.map((group) => ({
     .concat(group.title === "面试准备" ? [videoFeature] : []),
 }));
 export function sectionFor(pathname: string) {
+  if (pathname === "/files" || pathname.startsWith("/files/")) pathname = "/materials";
   return featureSections.find((section) =>
     section.some(
       (item) => pathname === item.path || pathname.startsWith(item.path + "/"),

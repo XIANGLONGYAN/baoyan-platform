@@ -34,7 +34,7 @@ export function useRequestId() {
 }
 export const choices = [['resume', '简历'], ['presentation', 'PPT'], ['submission_package', '提交文件包'], ['custom', '其他']] as const;
 
-export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Material) => void; folderId?: string }) {
+export function MaterialsHub({ onOpened, folderId, onBusy }: { onOpened: (record: api.Material) => void; folderId?: string; onBusy: (busy: boolean) => void }) {
   const { user } = useAuth();
   const owner = user!.id;
   const library = useTemplateLibrary();
@@ -79,15 +79,20 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
   const defaultTemplate = kind === 'presentation' ? 'ppt-academic-blue' : 'resume-cn-classic';
   const template = (templateChoice && (kind === 'resume' ? isTemplate(templateChoice) : kind === 'presentation' && ppt.isTemplate(templateChoice)) ? templateChoice : null) || (templates.some(t => t.id === defaultTemplate) ? defaultTemplate : templates[0]?.id) || (kind === 'presentation' ? 'ppt-classic' : 'classic');
   const selectedTemplate = templates.find(t => t.id === template);
+  const unavailableTemplate = !!templateChoice && !(kind === 'resume' ? isTemplate(templateChoice) : kind === 'presentation' && ppt.isTemplate(templateChoice));
   const picker = useRef<HTMLDivElement>(null);
   const attachment = useRef<api.SourceFile | null>(null);
-  useEffect(() => { draft.current = null; requestIds.current.clear(); requirementsApplied.current = false; attachment.current = null; }, [kind, template, requirements, file, useProfile, basedOnResume, purpose, duration]);
+  const fingerprint = useRef('');
+  const running = useRef(false);
   const run = async (blank = false) => {
-    if (busy) return;
-    setBusy(true); setError('');
+    if (running.current) return;
+    const key = JSON.stringify([blank, kind, template, requirements, custom, file && [file.name, file.size, file.lastModified], profileChoice, basedOnResume, purpose, duration, folderId]);
+    if (fingerprint.current !== key) { draft.current = null; requestIds.current.clear(); requirementsApplied.current = false; attachment.current = null; fingerprint.current = key; }
+    running.current = true; setBusy(true); onBusy(true); setError('');
     try {
       // The button stays available while the default checkbox value is loading.
       const referenceProfile = showProfileChoice && !blank && (profileChoice ?? (profile.isPending ? !!(await profile.refetch()).data?.latest : !!profile.data?.latest));
+      if (!blank && file && ['custom', 'presentation'].includes(kind) && !referenceProfile) throw new Error('attachment-profile');
       let made = draft.current;
       if (file && !blank && !attachment.current) {
         const body = new FormData(); body.append('file', file); body.append('request_id', take('attachment'));
@@ -95,7 +100,11 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
         attachment.current = await request<api.SourceFile>('/materials/files', { method: 'POST', body, expectedUser: owner });
       }
       const source = attachment.current || (basedOnResume ? currentResume.data : null);
-      const contextRequirements = [requirements, attachment.current?.text ? `附件 ${attachment.current.filename}：${attachment.current.text}` : ''].filter(Boolean).join('\n').slice(0, 2000);
+      const contextRequirements = [requirements, attachment.current?.text ? `附件 ${attachment.current.filename}：${attachment.current.text}` : ''].filter(Boolean).join('\n');
+      if (kind === 'presentation' && attachment.current) {
+        if (!attachment.current.text?.trim()) throw new ApiError('FILE_TEXT_UNAVAILABLE', 422);
+        if (contextRequirements.length > 2000) throw new Error('attachment-length');
+      }
       const post = <T,>(path: string, body: unknown) => request<T>(`/materials/${path}`, { method: 'POST', expectedUser: owner, body: JSON.stringify(body) });
       if (!made) {
         if (kind === 'resume') {
@@ -108,7 +117,7 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
           made = blank || !referenceProfile ? await ppt.create({ title: purpose, request_id: take(blank ? 'blank-draft' : 'draft'), template: ppt.isTemplate(template) ? template : 'ppt-classic', application_id: application, item_id: item }, owner) : await ppt.generate({ request_id: take(blank ? 'blank-draft' : 'draft'), title: purpose, template: ppt.isTemplate(template) ? template : 'ppt-classic', purpose, duration, requirements: contextRequirements, application_id: application, item_id: item }, owner);
         } else if (kind === 'submission_package') {
           const plan = await post<hub.Plan>('submission/plans', { request_id: take('plan'), requirements, application_id: application });
-          made = await post<api.Material>('submission/documents', { request_id: take(blank ? 'blank-draft' : 'draft'), plan_id: plan.id });
+          made = await post<api.Material>('submission/documents', { request_id: take('draft'), plan_id: plan.id });
         } else if (attachment.current && !blank) {
           const latestProfile = referenceProfile ? await getIntake(undefined, owner) : null;
           made = await post<api.Material>('generate', { request_id: take('draft'), kind: 'custom', language: 'zh', requirements: `${custom}。${requirements}`.slice(0, 2000), attachment_ids: [attachment.current.id], profile_revision: latestProfile?.latest?.profile_revision, folder_id: folderId });
@@ -117,10 +126,6 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
           const selected = choices.find(c => c[0] === kind)?.[1] || '申请材料';
           made = await hub.smart({ request_id: take(blank ? 'blank-draft' : 'draft'), profile_revision: latestProfile?.latest?.profile_revision, use_profile: referenceProfile && !blank, blank, language: 'zh', kind: kind === 'smart' ? 'custom' : kind as hub.SmartInput['kind'], prompt: `${kind === 'custom' ? custom : selected}。${requirements}`.slice(0, 2000), application_id: application, item_id: item }, owner);
         }
-        draft.current = made;
-      }
-      if (folderId) {
-        made = await request<api.Material>(`/materials/documents/${made.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: folderId, expected_revision: made.revision, title: made.title, body: made.body, reviewed: made.reviewed }) });
         draft.current = made;
       }
       if (!blank && referenceProfile && kind === 'resume' && requirements.trim() && made.content && !requirementsApplied.current) {
@@ -140,16 +145,17 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
       if (application) await hub.link({ request_id: take('link'), application_id: application, item_id: item, document_id: made.id, revision: made.revision }, owner);
       if (alive.current) onOpened(made);
     } catch (value) {
-      if (alive.current) setError(forms.formError(value));
+      if (alive.current) setError(value instanceof Error && value.message === 'attachment-profile' ? '使用附件生成这类材料需先完善并勾选个人画像，也可以手动新建。' : value instanceof Error && value.message === 'attachment-length' ? 'PPT 的附件文字与要求合计不能超过 2000 字，请精简附件或要求。' : forms.formError(value));
       // Keep IDs after uncertain transport failures; terminal failures can be retried explicitly.
       if (value instanceof ApiError && !['REQUEST_FAILED', 'INTERNAL_ERROR', 'SUBMISSION_IN_PROGRESS', 'GENERATION_IN_PROGRESS', 'PPT_AI_IN_PROGRESS', 'MODEL_REQUEST_RUNNING'].includes(value.code)) {
         for (const key of ['draft', 'blank-draft', 'plan', 'requirements', 'form-output', 'link']) requestIds.current.delete(key);
       }
-    } finally { if (alive.current) setBusy(false); }
+    } finally { running.current = false; if (alive.current) { setBusy(false); onBusy(false); } }
   };
   return <div className="materials-hub">
     <section className="page-section material-start-section"><div className="page-section-head"><h2>开始制作</h2></div>
       {templateKind && selectedTemplate && <div className="material-selected-template"><TemplateImage id={selectedTemplate.id} label={selectedTemplate.name + '缩略图'} /><span>已选模板：{selectedTemplate.name}</span><button className="text-button" type="button" disabled={busy} onClick={() => picker.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>更换</button><button className="text-button" type="button" disabled={busy} onClick={() => setTemplateChoice(null)}>取消</button></div>}
+      {unavailableTemplate && <p role="alert">选中的模板暂不可用，请重新选择或<button type="button" className="text-button" onClick={() => setTemplateChoice(null)}>取消模板选择</button>。</p>}
       {error && <p role="alert" className="material-error">{error}</p>}
       {busy && <p role="status">正在生成草稿…</p>}
       <form className="material-start-form" onSubmit={e => { e.preventDefault(); void run(); }}>
@@ -164,7 +170,8 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
           <label>附件（可选）<input type="file" accept=".pdf,.docx,.pptx,.txt,.md" onChange={e => setFile(e.target.files?.[0] || null)} /></label>
           {file && <p>已选附件：{file.name}。生成时上传并读取，手动新建不使用附件。</p>}
           {project.isError && <p role="alert">申请读取失败。<button type="button" className="text-button" onClick={() => void project.refetch()}>重试</button></p>}
-          <div className="form-actions"><button type="submit" className="button button--primary" disabled={!!application && (project.isError || project.isPending) || kind === 'custom' && !custom.trim()}>生成草稿</button><button type="button" className="button button--secondary" disabled={!!application && (project.isError || project.isPending)} onClick={() => void run(true)}>手动新建</button></div>
+          <div className="form-actions"><button type="submit" className="button button--primary" disabled={unavailableTemplate || !!templateKind && library.isPending || !!application && (project.isError || project.isPending) || kind === 'custom' && !custom.trim()}>生成草稿</button><button type="button" className="button button--secondary" disabled={unavailableTemplate || kind === 'submission_package' || !!templateKind && library.isPending || !!application && (project.isError || project.isPending)} onClick={() => void run(true)}>手动新建</button></div>
+          {kind === 'submission_package' && <p className="muted">文件包需先生成文件清单，再手动调整内容与顺序。</p>}
         </fieldset>
       </form>
     </section>
