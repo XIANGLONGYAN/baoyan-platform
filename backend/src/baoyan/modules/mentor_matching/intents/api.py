@@ -10,7 +10,7 @@ from baoyan.web_sources import official_url
 from ..discovery import CandidateRead, SourceSnapshot
 from ..outreach.schemas import Start, Job
 from ..outreach.store import Conflict as OutreachConflict
-from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, Export, Coverage, CoverageSchool, Reorder
+from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, Export, Coverage, CoverageSchool, Reorder, HomepageRead, HomepageDraft
 from .store import Conflict
 
 
@@ -171,6 +171,21 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
             return store.public(result)
         except Conflict as error:
             raise conflict(error) from None
+
+    @router.post('/{identifier}/homepage-draft', response_model=HomepageDraft)
+    async def homepage_draft(identifier: UUID, payload: HomepageRead, owner: str = Depends(owner_dependency)):
+        from .homepage import read_homepage
+        from baoyan.web_sources import WebError
+        row = require(owner, identifier)
+        if row['revision'] != payload.expected_revision:
+            raise conflict(Conflict('INTENT_REVISION_CONFLICT'))
+        try:
+            draft = await read_homepage(row, payload)
+        except WebError as error:
+            raise HTTPException(502, detail={'code': error.code}) from None
+        if require(owner, identifier)['revision'] != payload.expected_revision:
+            raise conflict(Conflict('INTENT_REVISION_CONFLICT'))
+        return draft
 
     @router.get('/{identifier}/versions', response_model=list[Intent])
     def versions(identifier: UUID, owner: str = Depends(owner_dependency)):

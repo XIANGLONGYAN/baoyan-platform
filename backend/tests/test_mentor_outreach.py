@@ -99,7 +99,8 @@ def test_draft_without_papers_uses_only_available_mentor_evidence(prepared, monk
 def test_generated_material_and_draft_contact_are_version_pinned_and_replayable(prepared,monkeypatch):
     client,_,_,job,*_=prepared;row=finish(client,job)
     r,body=generate(client,row,monkeypatch);assert r.status_code==200,r.text
-    doc=r.json();assert doc['mentor_context']['preparation_id']==job['id'] and doc['profile_revision']==1 and doc['generation_version']=='outreach.v1'
+    from baoyan.modules.materials.outreach_prompt import VERSION
+    doc=r.json();assert doc['mentor_context']['preparation_id']==job['id'] and doc['profile_revision']==1 and doc['generation_version']==VERSION
     assert client.post(BASE+'/jobs/'+job['id']+'/drafts',json=body,headers=HEADERS).json()['id']==doc['id']
     assert client.get(BASE+'/jobs/'+job['id']+'/drafts',headers=HEADERS).json()[0]['id']==doc['id']
     edited=client.patch('/web-api/materials/documents/'+doc['id'],json={'expected_revision':1,'title':doc['title'],'body':doc['body']+'\n本人新增核对说明','reviewed':True},headers=HEADERS);assert edited.status_code==200
