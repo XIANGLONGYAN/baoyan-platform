@@ -199,3 +199,25 @@ def test_fixed_clock_rule_uses_personal_scope_and_does_not_drift(stores):
     assert due() == noon+4*3600
     dispatch(path, notices, scan, clock=lambda: noon+4*3600+12, owner_active=lambda _: True)
     assert due() == noon+4*3600+2*86400
+
+
+def test_default_digest_lists_all_watched_sources_and_coalesces_one_note(stores):
+    from baoyan.modules.message_sources.latest import create_router as latest_router
+    from baoyan.modules.message_sources.scheduled import connect
+    path, notices = stores
+    shared_note = 'https://www.xiaohongshu.com/explore/' + '1' * 24
+    zhihu = 'https://www.zhihu.com/question/1234'
+    note = 'https://www.xiaohongshu.com/explore/' + '2' * 24
+    with connect(path) as db:
+        entries = [('u','diandian','p','重复来源',shared_note+'?xsec_token=a','',1),
+                   ('u','xiaohongshu','same','共享笔记',shared_note+'?xsec_token=b','',2),
+                   ('u','diandian','new','点点新笔记',note,'',3),
+                   ('u','zhihu','q','知乎新文章',zhihu,'',4),
+                   ('else','zhihu','q','其他用户',zhihu,'',5)]
+        db.executemany('INSERT INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)', entries)
+    app = FastAPI()
+    app.include_router(latest_router(notices,path.parent/'absent',path,lambda:'u'))
+    response = TestClient(app).get('/web-api/information-messages/latest',params={'channel':'wechat'})
+    assert response.status_code == 200
+    assert [(item['platform'],item['url']) for item in response.json()['items']] == [
+        ('zhihu',zhihu), ('diandian',note), ('xiaohongshu',shared_note+'?xsec_token=b')]

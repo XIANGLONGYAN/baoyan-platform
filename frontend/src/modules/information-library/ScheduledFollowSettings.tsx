@@ -101,7 +101,6 @@ export default function ScheduledFollowSettings() {
   const query = useQuery({ queryKey: key, queryFn: () => request<Result>(endpoint,{expectedUser:user?.id}) });
   const items = query.data?.items.filter(item => item.channel === channel) ?? [];
   return <section className="scheduled-manager">
-    <h2>关键词定时推送</h2>
     {query.isPending ? <p role="status">正在读取定时关注…</p>
       : query.isError ? <p role="alert">{errorMessage(query.error)} <button type="button" onClick={() => void query.refetch()}>重试</button></p>
       : <>

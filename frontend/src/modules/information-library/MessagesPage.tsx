@@ -1,4 +1,3 @@
-import ScheduledFollowSettings from './ScheduledFollowSettings';
 import { Bell, FileInput } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
 import OpportunityImport from './OpportunityImport';
@@ -244,7 +243,7 @@ export default function MessagesPage() {
         <button type="button" onClick={()=>setTool('import')}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
       </div>
       <Dialog open={tool==='follow'} onClose={()=>setTool(null)} title="管理定时关注">
-        {tool==='follow' && <><ScheduledFollowSettings/><FollowPanel discovery="" candidates={[]} embedded/></>}
+        {tool==='follow' && <FollowPanel discovery="" candidates={[]} embedded/>}
       </Dialog>
       <Dialog open={tool==='import'} onClose={()=>setTool(null)} title="导入微信消息">
         <div className="message-import-modes" aria-label="微信消息操作">

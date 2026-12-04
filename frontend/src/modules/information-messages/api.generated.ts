@@ -259,7 +259,7 @@ export interface components {
              * @default wechat
              * @enum {string}
              */
-            platform: "official" | "wechat" | "diandian";
+            platform: "official" | "wechat" | "diandian" | "zhihu" | "xiaohongshu";
             /** Received */
             received: string;
             /** Source */
