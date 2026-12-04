@@ -115,6 +115,9 @@ def create_router(
     async def personal_qr(request, owner, replace_qr):
         try:
             async with session_request(owner, "qr", replace_qr=replace_qr) as payload:
+                if payload.get("qr_unavailable") == "stale":
+                    raise HTTPException(503, detail={"code": "LOGIN_QR_STALE",
+                        "message": "小红书暂未返回新的有效二维码，请稍后点击重新获取。"})
                 qr = LoginDemoQr.model_validate(payload)
         except ConnectorError:
             raise HTTPException(503, detail={"code": "LOGIN_QR_UNAVAILABLE",

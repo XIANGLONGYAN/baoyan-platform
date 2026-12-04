@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { ApiError, request } from '../../shared/http';
+import { ApiError, errorMessage, request } from '../../shared/http';
 import { Dialog } from '../../shared/Dialog';
 import { getLoginDemoQr, isActive, type LoginDemoQr, type Task } from '../xiaohongshu/api';
 
@@ -183,7 +183,8 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
           onLoad={() => setLoadedQr(currentQr)} onError={() => setBrokenQr(currentQr)} />}
         {qrAllowed && expired && <p role="status">二维码已过期。</p>}
         {qrAllowed && (qr.isError || (qr.isSuccess && (!hasImage || code === brokenQr))) &&
-          <p role="status">暂未取得可用二维码。</p>}
+          <p role="status">{qr.error instanceof ApiError && qr.error.code === 'LOGIN_QR_STALE'
+            ? errorMessage(qr.error) : '暂未取得可用二维码。'}</p>}
         {notice && <p role="status">{notice}</p>}
         {qrAllowed && <button type="button" className="button button--secondary"
           disabled={mode === 'manual' || qr.isPending} onClick={() => qr.mutate(lastQrId.current)}>刷新二维码</button>}

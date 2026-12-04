@@ -65,6 +65,7 @@ export async function request<T>(path: string, options: RequestInit & { response
 
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiError) {
+    if (error.code === 'LOGIN_QR_STALE') return '小红书暂未返回新的有效二维码，请稍后点击重新获取。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '智能整理尚未启用，可以先使用关键词采集。';
     if (error.code === 'TASK_NOT_FOUND' || error.status === 404) return '没有找到这条调研记录，可以返回创建新的调研。';
     if (error.status === 401) return '登录已过期，请重新登录后继续。';

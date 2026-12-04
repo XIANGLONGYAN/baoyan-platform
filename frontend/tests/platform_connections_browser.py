@@ -1,5 +1,6 @@
 """Check the built switchboard with isolated browser sessions and controlled provider responses."""
 import os
+import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -19,6 +20,7 @@ def verify(browser, width):
     personal_session = False
     logged = False
     issued = []
+    qr_requests = []
     status_calls = []
     probe_failure = None
     qq_requests = []
@@ -78,13 +80,17 @@ def verify(browser, width):
             data = {'status':'logged_in' if logged else ('unknown' if null_qr else 'not_logged_in')}
         elif path == '/xhs/connection/qr':
             assert route.request.method == 'POST'
+            qr_requests.append(url.query)
+            if width == 1440 and len(qr_requests) == 2:
+                return route.fulfill(status=503,json={'detail':{'code':'LOGIN_QR_STALE'}})
             if null_qr:
                 logged=True
                 return route.fulfill(json=dict(qr_id=None,image=None,expires_at=None))
             if url.query:
                 assert url.query == 'replace_qr=qr' + str(len(issued))
             issued.append(url.query)
-            data = dict(qr_id='qr'+str(len(issued)),image=PNG,expires_at=4102444800)
+            expires = time.time()+1.5 if width == 1440 and len(issued)==1 else 4102444800
+            data = dict(qr_id='qr'+str(len(issued)),image=PNG,expires_at=expires)
         elif path.endswith('/xhs/capabilities'):
             data = dict(collection_enabled=True, model_configured=True)
         elif path == '/notices/following/feed':
@@ -191,9 +197,28 @@ def verify(browser, width):
         trigger.click()
         dialog.get_by_role('button',name='获取小红书二维码').click()
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
-        dialog.get_by_role('button',name='更换二维码').click()
+        if width == 1440:
+            replace = dialog.get_by_role('button',name='获取新二维码')
+            expect(replace).to_be_visible(timeout=4500)
+            expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
+            replace.evaluate("(button) => {button.click();button.click()}")
+            expect(dialog.get_by_role('alert')).to_have_text('小红书暂未返回新的有效二维码，请稍后点击重新获取。')
+            dialog.screenshot(path=PROOF/'stale-qr-retry.png')
+            assert qr_requests == ['', 'replace_qr=qr1']
+            replace.click()
+            expect(dialog.get_by_role('alert')).to_have_count(0)
+            assert qr_requests == ['', 'replace_qr=qr1', 'replace_qr=qr1']
+        else:
+            page.evaluate("""() => {window.falseExpiry=false;
+              new MutationObserver(records => {
+                for (const record of records) for (const node of record.addedNodes)
+                  if(node.textContent?.includes('当前二维码已失效')) window.falseExpiry=true;
+              }).observe(document, {subtree:true,childList:true})}""")
+            dialog.get_by_role('button',name='更换二维码').click()
         page.wait_for_function("document.querySelector('img.platform-qr') !== null")
-        probe_failure, message = ((429, 'LOGIN_PROBE_BUSY'), '登录检查过于频繁，稍后再试。') if width == 1440 else (
+        if width != 1440:
+            assert not page.evaluate("window.falseExpiry"), "replacement of a valid code reported expiry"
+        probe_failure, message = ((429, 'LOGIN_PROBE_BUSY'), '正在等待上一轮检查完成…') if width == 1440 else (
             (503, 'LOGIN_CHECK_UNAVAILABLE'), '暂时无法确认本人登录状态。')
         expect(dialog.get_by_text(message)).to_be_visible(timeout=6000)
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
