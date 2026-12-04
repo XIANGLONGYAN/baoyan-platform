@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
-from . import workflow_diandian, workflow_synthesis_sources
+from . import mentor_answer, workflow_diandian, workflow_synthesis_sources
 from . import workflow_model as model
 from .workflow_models import (Assessment, Assessments, Card, Composition, Goal, Interpretation,
     Question, Query, QueryPlan, TurnRequest, TurnView, Value)
@@ -604,7 +604,7 @@ class Workflow:
             save('composing')
             try:
                 composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],platform=d['platform'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
-                    coverage_summary={'instructions':'综合各来源有依据的信息并附原文。'},platform_status={},budget_status={}),'deepseek-flash' if len({d['platform'] for d,_ in approved})>1 else request.model_choice,Composition,budget,self.runner)
+                    coverage_summary={'instructions':'综合各来源有依据的信息并附原文。'+mentor_answer.instructions(request.question)},platform_status={},budget_status={}),'deepseek-flash' if mentor_answer.instructions(request.question) or len({d['platform'] for d,_ in approved})>1 else request.model_choice,Composition,budget,self.runner)
             except HTTPException as error:
                 if not model.is_budget_stop(error):raise
                 data['synthesis_budget_stopped']=True
