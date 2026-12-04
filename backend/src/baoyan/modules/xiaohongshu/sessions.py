@@ -19,7 +19,10 @@ async def session_request(owner, action, *, replace_qr=None):
         try:
             async with asyncio.timeout(35 if action == "qr" else 10):
                 reader, writer = await asyncio.open_unix_connection(path, limit=800_000)
-                writer.write(json.dumps({"owner": owner, "action": action, "replace_qr": replace_qr}).encode() + b"\n")
+                payload = {"owner": owner, "action": action, "replace_qr": replace_qr}
+                if action == "qr":
+                    payload["qr_error_details"] = True
+                writer.write(json.dumps(payload).encode() + b"\n")
                 await writer.drain()
                 binding = json.loads(await reader.readline())
                 if binding.get("busy"):

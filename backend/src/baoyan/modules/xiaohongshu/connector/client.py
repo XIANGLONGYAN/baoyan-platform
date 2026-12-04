@@ -10,6 +10,7 @@ import base64
 import asyncio
 from contextlib import AsyncExitStack
 from dataclasses import dataclass, field
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -437,13 +438,12 @@ class XiaohongshuClient:
                  if k.lower() not in {"xsec_token", "access_token", "auth_token"}]
         return self._safe_text(urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), "")), 3000)
 
-    async def login_qr_image(self) -> bytes | None:
-        """Return the operator-only PNG, or None when the collector is logged in."""
+    async def _login_qr(self) -> tuple[bytes | None, str]:
         result = await self._request("get_login_qrcode", {})
         images = [block for block in result.content if block.type == "image" and block.mime_type == "image/png"]
         if not images:
             if "已处于登录状态" in self._texts(result):
-                return None
+                return None, ""
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "未取得可用的登录二维码。")
         if len(images[0].data) > 750_000:
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "登录二维码图片过大。")
@@ -453,7 +453,26 @@ class XiaohongshuClient:
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "登录二维码格式无效。") from None
         if not binary.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ConnectorError("INVALID_UPSTREAM_RESPONSE", "登录二维码不是PNG图片。")
-        return binary
+        return binary, self._texts(result)
+
+    async def login_qr_image(self) -> bytes | None:
+        """Operator-only image access does not depend on the collector's timezone."""
+        image, _ = await self._login_qr()
+        return image
+
+    async def local_login_qr_challenge(self) -> tuple[bytes | None, int | None]:
+        """The personal collector is a local child process with the same timezone."""
+        image, text = await self._login_qr()
+        if image is None:
+            return None, 0
+        match = re.search(r"请用小红书 App 在 (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) 前扫码登录", text)
+        if match:
+            try:
+                return image, int(datetime.strptime(match[1], "%Y-%m-%d %H:%M:%S").timestamp())
+            except (ValueError, OverflowError, OSError):
+                pass
+        # Older MCP builds may return a PNG without a deadline.
+        return image, None
 
     async def login_qr(self, output: Path) -> dict:
         """Operator-only helper. Never included in model tool definitions."""

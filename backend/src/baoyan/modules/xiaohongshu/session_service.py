@@ -101,6 +101,7 @@ class Instance:
     idle_since: float = 0
     qr_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     qr: dict = field(default_factory=dict)
+    last_qr_digest: bytes | None = None
     status_only: bool = False
     instance_id: str = field(default_factory=lambda: secrets.token_hex(16))
     scan_id: str = ''
@@ -118,16 +119,24 @@ class Instance:
                 return self.qr
             # Issuing a replacement can invalidate the previous challenge even if the reply is lost.
             self.qr = {}
+            started = int(time.time())
             async with asyncio.timeout(25):
                 if diagnostic:
                     diagnostic.stage('mcp_connect')
                 async with XiaohongshuClient(f"http://127.0.0.1:{self.port}/mcp", token=self.token) as client:
                     if diagnostic:
                         diagnostic.stage('qr_fetch')
-                    image = await client.login_qr_image()
+                    image, deadline = await client.local_login_qr_challenge()
             if diagnostic:
                 diagnostic.stage('qr_encode')
-            self.qr = {"qr_id": secrets.token_hex(16), "image": base64.b64encode(image).decode(), "expires_at": int(time.time()) + 230} if image else {}
+            if image:
+                digest = hashlib.sha256(image).digest()
+                now = int(time.time())
+                expires_at = min(deadline, now + 230) if deadline is not None else started + 60
+                if expires_at <= now or digest == self.last_qr_digest:
+                    raise ConnectorError("LOGIN_QR_STALE", "采集器未返回新的有效二维码。")
+                self.last_qr_digest = digest
+                self.qr = {"qr_id": secrets.token_hex(16), "image": base64.b64encode(image).decode(), "expires_at": expires_at}
             return self.qr
 
 
@@ -256,7 +265,15 @@ class Pool:
                         diagnostic.report('collector_exited')
                         return
                 if action == "qr":
-                    binding = await item.get_qr(request.get("replace_qr"), diagnostic=diagnostic)
+                    try:
+                        binding = await item.get_qr(request.get("replace_qr"), diagnostic=diagnostic)
+                    except ConnectorError as error:
+                        if error.code != "LOGIN_QR_STALE" or request.get("qr_error_details") is not True:
+                            raise
+                        diagnostic.report('failed', error)
+                        writer.write(b'{"qr_unavailable":"stale"}\n')
+                        await writer.drain()
+                        return
                     self.collect_events(owner, item)
                     if item.scan_id:
                         diagnostic.correlation['scan_id'] = item.scan_id

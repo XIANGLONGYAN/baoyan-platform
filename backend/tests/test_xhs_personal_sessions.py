@@ -49,6 +49,10 @@ def get_login_qrcode() -> CallToolResult:
     if Path("lose-qr-response").exists():
         raise RuntimeError("synthetic lost QR response")
     data = base64.b64encode(b"\\x89PNG\\r\\n\\x1a\\n" + os.urandom(8)).decode()
+    if Path("repeat-image").exists():
+        data = Path("last-test-image").read_text()
+    else:
+        Path("last-test-image").write_text(data)
     return CallToolResult(content=[ImageContent(type="image", mime_type="image/png", data=data)])
 app = server.streamable_http_app(stateless_http=True, json_response=True)
 async def authorized(scope, receive, send):
@@ -200,7 +204,14 @@ def test_personal_sessions_through_web_and_worker(web, tmp_path, monkeypatch):
         failure.unlink()
         expired = submit(client)
         assert client.get(expired, headers=HEADERS).json()["login_demo_qr_available"]
-        assert client.post(expired + "/demo-login-qr", headers=HEADERS).json()["image"]
+        original = client.post(expired + "/demo-login-qr", headers=HEADERS).json()
+        assert original["image"]
+        (first / "repeat-image").touch()
+        stale = client.post(qr_path, headers=HEADERS, params={"replace_qr": original["qr_id"]})
+        assert stale.status_code == 503 and stale.json()["detail"]["code"] == "LOGIN_QR_STALE"
+        (first / "repeat-image").unlink()
+        next_qr = client.post(qr_path, headers=HEADERS).json()
+        assert next_qr["image"] != original["image"] and next_qr["qr_id"] != original["qr_id"]
         (first / "cookies.json").write_text("synthetic renewed")
         assert client.post(expired + "/retry-login", headers=HEADERS).status_code == 202
         assert expired.endswith(queued[0])
