@@ -78,7 +78,7 @@ def test_failed_stage_is_visible_without_private_payload(tmp_path, monkeypatch, 
         async def __aexit__(self, *args):
             pass
 
-        async def login_qr_image(self):
+        async def local_login_qr_challenge(self):
             raise service.ConnectorError(PRIVATE, PRIVATE)
 
     monkeypatch.setattr(pool, 'acquire', acquire)
@@ -111,9 +111,9 @@ def test_success_and_cache_keep_same_qr_without_logging_it(tmp_path, monkeypatch
         async def __aexit__(self, *args):
             pass
 
-        async def login_qr_image(self):
+        async def local_login_qr_challenge(self):
             calls.append('fetch')
-            return PRIVATE.encode()
+            return PRIVATE.encode(), int(service.time.time()) + 240
 
     monkeypatch.setattr(service, 'XiaohongshuClient', Client)
     item = service.Instance(None, 12345, PRIVATE, tmp_path)
@@ -148,3 +148,93 @@ def test_broker_success_response_is_unchanged(tmp_path, monkeypatch, caplog):
     events = records(caplog)
     assert any(event['phase'] == 'qr_cache' for event in events)
     assert any(event['phase'] == 'response' and event['outcome'] == 'succeeded' for event in events)
+
+def test_personal_qr_deadline_and_repeated_image(tmp_path, monkeypatch):
+    import base64
+    from datetime import datetime
+    now = 1800000000
+    monkeypatch.setattr(service.time, 'time', lambda: now)
+    png = b'\x89PNG\r\n\x1a\n'
+    future = datetime.fromtimestamp(now+18).strftime('%Y-%m-%d %H:%M:%S')
+    past = datetime.fromtimestamp(now-5).strftime('%Y-%m-%d %H:%M:%S')
+    replies = iter([(b'a',future),(b'a',future),(b'a',future),(b'b',past),(b'c',None)])
+    async def request(self,tool,args):
+        suffix,deadline=next(replies)
+        blocks=[SimpleNamespace(type='image',mime_type='image/png',data=base64.b64encode(png+suffix).decode())]
+        if deadline:
+            blocks.insert(0,SimpleNamespace(type='text',text=f'请用小红书 App 在 {deadline} 前扫码登录 👇'))
+        return SimpleNamespace(content=blocks)
+    async def enter(self): return self
+    async def exit_client(self,*_): pass
+    monkeypatch.setattr(service.XiaohongshuClient,'_request',request)
+    monkeypatch.setattr(service.XiaohongshuClient,'__aenter__',enter)
+    monkeypatch.setattr(service.XiaohongshuClient,'__aexit__',exit_client)
+    item=service.Instance(None,12345,PRIVATE,tmp_path)
+    async def exercise():
+        first=await item.get_qr()
+        assert first['expires_at']==now+18 and await item.get_qr()==first
+        for old in (first['qr_id'],None,None):
+            with pytest.raises(service.ConnectorError):
+                await item.get_qr(old)
+            assert not item.qr
+        legacy=await item.get_qr()
+        assert legacy['qr_id']!=first['qr_id'] and legacy['expires_at']==now+60
+    asyncio.run(exercise())
+
+def test_concurrent_replacement_of_same_qr_fetches_once(tmp_path, monkeypatch):
+    calls = []
+
+    class Collector:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def local_login_qr_challenge(self):
+            calls.append(True)
+            await asyncio.sleep(0)
+            return bytes([len(calls)]), int(service.time.time()) + 45
+
+    monkeypatch.setattr(service, 'XiaohongshuClient', Collector)
+    item = service.Instance(None, 12345, PRIVATE, tmp_path)
+
+    async def run():
+        original = await item.get_qr()
+        a, b = await asyncio.gather(item.get_qr(original['qr_id']), item.get_qr(original['qr_id']))
+        assert a == b and a['qr_id'] != original['qr_id']
+        assert len(calls) == 2
+
+    asyncio.run(run())
+
+@pytest.mark.parametrize('expects_details', [False, True])
+def test_stale_challenge_reports_only_negotiated_error(tmp_path, monkeypatch, expects_details):
+    pool = service.Pool(tmp_path, 'unused', 1)
+    item = service.Instance(SimpleNamespace(poll=lambda: None), 12345, PRIVATE, tmp_path, leases=1)
+    monkeypatch.setattr(pool, 'acquire', lambda *_args, **_kwargs: item)
+
+    async def stale(*args, **kwargs):
+        raise service.ConnectorError('LOGIN_QR_STALE', 'private test text')
+
+    async def connect(*args):
+        return None, SimpleNamespace(close=lambda: None)
+
+    class Request(Reader):
+        async def readline(self):
+            payload = {'owner': PRIVATE, 'action': 'qr'}
+            if expects_details:
+                payload['qr_error_details'] = True
+            return json.dumps(payload).encode()
+
+    monkeypatch.setattr(item, 'get_qr', stale)
+    monkeypatch.setattr(service.asyncio, 'open_connection', connect)
+    writer = Writer()
+    asyncio.run(pool.handle(Request(), writer))
+    assert writer.closed and item.leases == 0
+    if expects_details:
+        assert json.loads(writer.data) == {'qr_unavailable': 'stale'}
+    else:
+        assert writer.data == b''

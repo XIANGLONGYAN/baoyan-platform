@@ -282,7 +282,7 @@ function SourceItem({ source, index, taskId }: { source: Source; index: number; 
 function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolean, onRecovered: (task: Task) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [remaining, setRemaining] = useState(0);
+  const [expiredCode, setExpiredCode] = useState<string | null>(null);
   const [pollError, setPollError] = useState('');
   const lastQrId = useRef<string | undefined>(undefined);
   const qr = useMutation({
@@ -291,6 +291,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     onSuccess: data => { lastQrId.current = data.qr_id ?? undefined; },
   });
   const expiresAt = qr.data?.expires_at ?? 0;
+  const expired = Boolean(qr.data?.qr_id && (expiredCode === qr.data.qr_id || Date.now() >= expiresAt * 1000));
   const openedInitially = useRef(false);
   const loadQr = qr.mutate;
 
@@ -306,9 +307,8 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     if (!open || !qr.isSuccess || disabled) return;
     let stopped = false;
     let probeTimer: number;
-    const updateClock = () => setRemaining(Math.max(0, expiresAt - Math.floor(Date.now() / 1000)));
-    updateClock();
-    const clock = window.setInterval(updateClock, 1000);
+    const codeId = qr.data?.qr_id;
+    const clock = codeId ? window.setTimeout(() => setExpiredCode(codeId), Math.max(0, expiresAt * 1000 - Date.now())) : undefined;
     async function probe() {
       try {
         const task = await retryTaskAfterLogin(id);
@@ -326,9 +326,9 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     return () => {
       stopped = true;
       window.clearTimeout(probeTimer);
-      window.clearInterval(clock);
+      window.clearTimeout(clock);
     };
-  }, [id, qr.isSuccess, qr.data?.image, disabled, expiresAt, onRecovered, open]);
+  }, [id, qr.isSuccess, qr.data?.image, qr.data?.qr_id, disabled, expiresAt, onRecovered, open]);
 
   function show() {
     dialog.current?.showModal();
@@ -344,12 +344,12 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     <button className="button button--secondary" type="button"
       disabled={disabled || qr.isPending}
       onClick={() => qr.mutate(lastQrId.current)}>{qr.isPending ? '正在获取登录二维码…' : '获取新二维码'}</button>
-    {qr.isSuccess && qr.data?.image && remaining > 0 && <>
+    {qr.isSuccess && qr.data?.image && !expired && <>
       <img width={224} height={224} style={{ display: 'block', maxWidth: '100%', objectFit: 'contain' }}
         src={`data:image/png;base64,${qr.data.image}`} alt="使用小红书 App 扫描的登录二维码" />
       <p>如果小红书提示二维码已过期，可立即获取新二维码。</p>
     </>}
-    {qr.isSuccess && qr.data?.image && remaining === 0 && <p>二维码已过期，可获取新二维码。</p>}
+    {qr.isSuccess && qr.data?.image && expired && <p>二维码已过期，可获取新二维码。</p>}
     {qr.isError && <p role="alert">{errorMessage(qr.error)}</p>}
     {pollError && <p role="alert">{pollError}</p>}
     <form method="dialog"><button className="button button--secondary">关闭</button></form>

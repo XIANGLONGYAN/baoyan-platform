@@ -13,7 +13,7 @@ class Input(BaseModel):
 class Start(Input):
     request_id:UUID
     discovery_id:UUID|None=None
-    candidate_index:int|None=Field(default=None,ge=0,le=5)
+    candidate_index:int|None=Field(default=None,ge=0)
     intent_id:UUID|None=None
     profile_revision:int|None=Field(default=None,ge=1)
     paper_urls:list[str]=Field(default_factory=list,max_length=3)

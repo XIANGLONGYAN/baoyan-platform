@@ -6,6 +6,7 @@ from .schemas import Evidence, Generated, GenerateWrite, DocumentWrite, KINDS
 from .store import MaterialStore, GenerationState
 from .claims import preference_conflicts
 from .grounding import FORMAL_CONTENT, clean_material
+from .outreach_prompt import instructions as outreach_instructions, VERSION as OUTREACH_PROMPT_VERSION
 from ..profile_intake.store import canonical
 from ..profile_intake.context import profile_facts, SEMANTICS
 
@@ -51,6 +52,7 @@ async def call_model(config, payload, evidence):
                     f'输出语言为{"中文" if payload.language == "zh" else "英文"}。'
                     '不附其他内容。' + FORMAL_CONTENT)
     if payload.kind == 'outreach':
+        instructions += outreach_instructions()
         if payload.profile_revision is None:
             instructions += '本次不使用个人画像，只根据目标导师、所选论文、用户明确选择的附件及写作要求起草。没有本人经历依据时写简短的联系意向与具体问题，姓名用【姓名待补充】，不得补造学校、成绩、技能、研究经历、申请年份或已经阅读论文的经历。'
         if not payload.attachment_ids:
@@ -130,7 +132,8 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
                                profile_revision=profile.profile_revision if profile else None, profile_hash=profile.profile_hash if profile else None,
                                requirements=payload.requirements, language=payload.language, evidence=evidence,
                                evidence_ids=result.evidence_ids, missing_information=result.missing_information,
-                               model=model, usage=usage, mentor_context=mentor_context, generation_version='outreach.v1' if mentor_context else 'materials.v1.1')
+                               model=model, usage=usage, mentor_context=mentor_context,
+                               generation_version=OUTREACH_PROMPT_VERSION if payload.kind == 'outreach' else 'materials.v1.1')
     except BaseException as error:
         store.failed(owner, payload.request_id, error.code if isinstance(error, MaterialError) else 'GENERATION_INTERRUPTED')
         raise

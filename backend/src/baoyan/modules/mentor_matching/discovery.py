@@ -16,6 +16,28 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def research_directions(profile):
+    """Count explicit future domains, never methods or inferred past experience."""
+    interests = (profile or {}).get('student_profile', {}).get('interests', {})
+    domains = interests.get('future_goal', {}).get('priority_domains') or interests.get('accepted_topics') or []
+    if not isinstance(domains, list):
+        domains = []
+    result = []
+    for value in domains:
+        if not isinstance(value, str):
+            continue
+        value = value.strip()
+        if value and value not in ('其他', '其他领域', '尚不确定', '不确定') and value not in result:
+            result.append(value)
+    if not result and isinstance(interests.get('custom_topic'), str) and interests['custom_topic'].strip():
+        result.append(interests['custom_topic'].strip())
+    return result
+
+
+def model_budget(job):
+    return max(5, len(research_directions(job.get('_profile'))) + 3)
+
+
 class DiscoveryRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     profile_revision: int | None = Field(default=None, ge=1)
@@ -196,7 +218,7 @@ class DiscoveryStore:
             if not row: return None
             job = json.loads(row[0])
             if resume:
-                if job['status'] not in ('failed', 'interrupted') or job['result']['usage']['model_requests'] >= 5:
+                if job['status'] not in ('failed', 'interrupted') or job['result']['usage']['model_requests'] >= model_budget(job):
                     raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
                 active = [json.loads(row[0]) for row in db.execute('SELECT body FROM discovery_jobs')
                           if json.loads(row[0])['status'] in ('queued', 'running')]
@@ -230,4 +252,4 @@ def public_job(job):
     result = json.loads(json.dumps(job['result']))
     for source in result.get('sources', []): source.pop('text', None)
     return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields if k in job and k not in ('result', 'can_resume')},
-                        result=result, can_resume=job['status'] in ('failed', 'interrupted') and job['result']['usage']['model_requests'] < 5)
+                        result=result, can_resume=job['status'] in ('failed', 'interrupted') and job['result']['usage']['model_requests'] < model_budget(job))

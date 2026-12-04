@@ -15,8 +15,13 @@ PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZ
 SECOND_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC"
 
 
-def check(browser, width, exhausted=False):
+def check(browser, width, exhausted=False, initially_expired=False):
     page = browser.new_page(viewport={"width": width, "height": 850})
+    page.add_init_script("""window.falseExpiry = false;
+      new MutationObserver(records => {
+        for (const record of records) for (const node of record.addedNodes)
+          if (node.textContent?.includes('二维码已过期，可获取新二维码。')) window.falseExpiry = true;
+      }).observe(document, {subtree:true, childList:true});""")
     path = "/research/owner-task"
     task = dict(id="owner-task", status="failed", request={"mode": "collect", "keywords": ["导师评价"]},
                 result={}, error={"code": "LOGIN_REQUIRED"}, created_at="2026-11-24T00:00:00Z",
@@ -34,7 +39,8 @@ def check(browser, width, exhausted=False):
             if width == 390 and len(qr_calls) == 2:
                 route.fulfill(status=503, json={"detail": {"code": "LOGIN_QR_UNAVAILABLE", "message": "换码失败"}})
                 return
-            payload = {"image": PNG if len(qr_calls) == 1 else SECOND_PNG, "qr_id": str(len(qr_calls)), "expires_at": int(time.time()) + 194}
+            lifetime = -1 if initially_expired and len(qr_calls) == 1 else 194
+            payload = {"image": PNG if len(qr_calls) == 1 else SECOND_PNG, "qr_id": str(len(qr_calls)), "expires_at": int(time.time()) + lifetime}
         elif url.endswith("/retry-login"):
             retried.append(url)
             task.update(status="succeeded", error=None, login_retry_available=False, login_demo_qr_available=False)
@@ -59,7 +65,12 @@ def check(browser, width, exhausted=False):
             assert not qr_calls and not retried
         else:
             dialog = page.locator("dialog[open]")
-            expect(dialog.locator("img")).to_be_visible()
+            if initially_expired:
+                expect(dialog.get_by_text("二维码已过期，可获取新二维码。")).to_be_visible()
+                expect(dialog.locator("img")).to_have_count(0)
+            else:
+                expect(dialog.locator("img")).to_be_visible()
+                assert not page.evaluate("window.falseExpiry"), "valid QR briefly shown as expired"
             assert dialog.bounding_box()["width"] <= width
             dialog.get_by_role("button", name="获取新二维码").click()
             if width == 390:
@@ -84,6 +95,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         with pw.chromium.launch(channel=os.environ.get("XHS_QA_BROWSER", "chromium")) as browser:
             check(browser, 1280)
+            check(browser, 1280, initially_expired=True)
             check(browser, 390)
             check(browser, 390, exhausted=True)
             print("Desktop/mobile inline QR, original task recovery and exhausted state passed.")
