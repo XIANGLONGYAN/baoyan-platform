@@ -11,7 +11,7 @@ import sqlite3
 import subprocess
 import zipfile
 
-EXPECTED='cc294d99039d510696b71d6f34d88c860ec9abf6df541d175893b546c2e07375'
+EXPECTED='1063b41b73a4da38413b8005e7ae7ddf31ce97d33bfbc8b5fbfbf382ec2a0d1a'
 COMMIT='3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9'
 CURRENT=Path('/srv/yanluai/current')
 INCOMING=Path('/srv/yanluai/incoming')

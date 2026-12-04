@@ -21,19 +21,7 @@ func (a *LoginAction) fetchRegionalQrcode(ctx context.Context, start, fallback, 
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
 	for {
-		state, err := pp.Eval(`() => {
-			const visible = element => {
-				if (!element || !Array.from(element.getClientRects()).some(r => r.width > 0 && r.height > 0)) return false;
-				for (let node = element; node; node = node.parentElement) {
-					const style = getComputedStyle(node);
-					if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
-				}
-				return true;
-			};
-			if (visible(document.querySelector('.main-container .user .link-wrapper .channel'))) return {logged:true, src:''};
-			const image = document.querySelector('.login-container .qrcode-img');
-			return {logged:false, src:visible(image) ? (image.getAttribute('src') || '') : ''};
-		}`)
+		state, err := pp.Eval(loginDOM)
 		if err != nil {
 			return "", false, fmt.Errorf("qrcode DOM inspection failed")
 		}
@@ -100,4 +88,73 @@ func (a *LoginAction) checkRegionalLoginStatus(ctx context.Context, start, fallb
 		return false, fmt.Errorf("login status could not be determined")
 	}
 	return logged, nil
+}
+
+const loginDOM = `() => {
+			const visible = element => {
+				if (!element || !Array.from(element.getClientRects()).some(r => r.width > 0 && r.height > 0)) return false;
+				for (let node = element; node; node = node.parentElement) {
+					const style = getComputedStyle(node);
+					if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
+				}
+				return true;
+			};
+			if (visible(document.querySelector('.main-container .user .link-wrapper .channel'))) return {logged:true, src:''};
+			const image = document.querySelector('.login-container .qrcode-img');
+			return {logged:false, src:visible(image) ? (image.getAttribute('src') || '') : ''};
+		}`
+
+func (a *LoginAction) WaitForLoginResult(ctx context.Context) string {
+	pp := a.page.Context(ctx)
+	ticker := time.NewTicker(100 * time.Millisecond)
+	defer ticker.Stop()
+	var stable time.Time
+	returned := false
+	for {
+		if ctx.Err() != nil {
+			return "timed_out"
+		}
+		info, err := pp.Info()
+		if err != nil {
+			if ctx.Err() != nil {
+				return "timed_out"
+			}
+			return "detection_failed"
+		}
+		u, err := url.Parse(info.URL)
+		if err != nil {
+			return "detection_failed"
+		}
+		if u.Hostname() == "rednote.com" || u.Hostname() == "www.rednote.com" {
+			if returned {
+				return "detection_failed"
+			}
+			returned = true
+			if err := navigateRegionalLogin(pp, "https://www.xiaohongshu.com/ai_chat", "https://www.xiaohongshu.com/ai_chat", "rednote.com"); err != nil {
+				if ctx.Err() != nil {
+					return "timed_out"
+				}
+				return "detection_failed"
+			}
+			stable = time.Time{}
+		} else if u.Hostname() != "www.xiaohongshu.com" && u.Hostname() != "xiaohongshu.com" {
+			return "detection_failed"
+		}
+		state, err := pp.Eval(loginDOM)
+		if err == nil && state.Value.Get("logged").Bool() {
+			if stable.IsZero() {
+				stable = time.Now()
+			}
+			if time.Since(stable) >= 500*time.Millisecond {
+				return "detected"
+			}
+		} else {
+			stable = time.Time{}
+		}
+		select {
+		case <-ctx.Done():
+			return "timed_out"
+		case <-ticker.C:
+		}
+	}
 }

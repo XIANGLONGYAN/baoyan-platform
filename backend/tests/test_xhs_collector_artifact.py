@@ -39,6 +39,7 @@ def test_patch_is_complete_and_rejects_drift(tmp_path):
     patch=importlib.util.module_from_spec(spec);spec.loader.exec_module(patch)
     fixtures=root/'scripts/xhs-patches'
     (tmp_path/'xiaohongshu').mkdir()
+    (tmp_path/'service.go').write_bytes((fixtures/'service-original.go.txt').read_bytes())
     login=tmp_path/'xiaohongshu/login.go'
     login.write_bytes((fixtures/'login-original.go.txt').read_bytes())
     (tmp_path/'login_qrcode_integration_test.go').write_bytes((fixtures/'integration-original.go.txt').read_bytes())

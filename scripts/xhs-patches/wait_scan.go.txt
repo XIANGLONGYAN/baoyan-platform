@@ -1,0 +1,14 @@
+func (s *XiaohongshuService) waitScanInBackground(
+ loginAction *xiaohongshu.LoginAction, page *rod.Page, closeBrowser func(), timeout time.Duration,
+) {
+ ctxTimeout,cancel:=context.WithTimeout(context.Background(),timeout)
+ scan:=randomScanID()
+ scanStart.Lock()
+ seq:=s.logins.start(cancel)
+ emitScan(scan,"waiting","wait_started")
+ scanStart.Unlock()
+ go func(){
+  defer closeBrowser();defer cancel();defer s.logins.finish(seq)
+  s.observeScan(ctxTimeout,seq,scan,loginAction.WaitForLoginResult,func()error{return saveCookies(page)})
+ }()
+}

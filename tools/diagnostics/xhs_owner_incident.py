@@ -90,10 +90,30 @@ def collector_metadata(state, binary):
                 continue
             started = subprocess.run(['ps', '-p', directory.name, '-o', 'lstart='],
                                      capture_output=True, text=True, timeout=5, check=True).stdout.strip()
-            matches.append({'pid': int(directory.name), 'started': started})
+            row = {'pid': int(directory.name), 'started': started}
+            environment = dict(value.split(b'=', 1) for value in
+                (directory / 'environ').read_bytes().split(b'\0') if b'=' in value)
+            instance_id = environment.get(b'XHS_SCAN_INSTANCE_ID', b'').decode('ascii', errors='ignore')
+            if re.fullmatch('[a-f0-9]{32}', instance_id):
+                row['instance_id'] = instance_id
+            matches.append(row)
         except (OSError, RuntimeError, subprocess.SubprocessError):
             continue
     return matches
+
+
+def current_scan_events(state, collectors):
+    """Read only validated diagnostics for this owner's single live instance."""
+    if len(collectors) != 1 or not re.fullmatch('[a-f0-9]{32}', collectors[0].get('instance_id', '')):
+        return {'inspected': False, 'reason': 'unique_live_instance_unavailable'}
+    from baoyan.modules.xiaohongshu.session_service import read_scan_events
+    try:
+        rows = read_scan_events(state, collectors[0]['instance_id'])
+    except FileNotFoundError:
+        return {'inspected': False, 'reason': 'no_event_file'}
+    except (OSError, ValueError, TypeError):
+        return {'inspected': False, 'reason': 'diagnostics_unavailable'}
+    return {'inspected': True, 'events': rows, 'owner_correlated': True}
 
 
 def incident_window():
@@ -176,7 +196,10 @@ def main():
     os.initgroups(user.pw_name, user.pw_gid)
     os.setgid(user.pw_gid)
     os.setuid(user.pw_uid)
-    emit(check=asyncio.run(login_status(owner)), after=cookie_metadata(state),
+    check = asyncio.run(login_status(owner))
+    collectors = collector_metadata(state, binary)
+    emit(check=check, after=cookie_metadata(state), collectors_after=collectors,
+         current_scan_events=current_scan_events(state, collectors),
          qr_requested=False, session_reset=False, search_requested=False)
 
 
