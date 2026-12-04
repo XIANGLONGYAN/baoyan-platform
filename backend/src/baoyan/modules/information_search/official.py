@@ -292,6 +292,32 @@ NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落�
 PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
 
 
+def faculty_excerpt(site_title, text, school, department):
+    """Recognize an institution's faculty template, not mentions in a CV or related links."""
+    if not school or not re.search(r'[-—|｜]\s*' + re.escape(school) + r'(?:教师|师资|学者)?个人主页\s*$', site_title):
+        return ''
+    field = re.search(r'(?m)^[ \t]*(?:所在单位|单位|所属学院|所在学院|所在院系)\s*[:：]?\s*\[?([㐀-鿿]{2,40}(?:学院|学部|系))\]?(?:\([^\n)]*\))?[ \t]*$', text)
+    if not field:
+        return ''
+    unit = field[1].removeprefix(school)
+    if department and department != unit:
+        return ''
+    section = re.search(r'(?m)^\s*研究方向[ \t：:]*\n((?:[·•▪][^\n]+\n?){1,8})', text[field.end():])
+    if not section:
+        return ''
+    return (unit + ' · 研究方向：' + '；'.join(line.lstrip('·•▪').strip() for line in section[1].splitlines()))[:260]
+
+
+def faculty_bio(title, text, school, department):
+    if not school or not department or not re.search(r'个人简介|教师简介|导师简介|个人介绍', title):
+        return None
+    intro = text.strip()[:650]
+    name = re.match(r'([㐀-鿿]{2,4}?)(?:副教授|教授|研究员)[，、,。]', intro)
+    if not name or not re.search(re.escape(school + department) + r'(?:副教授|教授|研究员)', intro[:220]):
+        return None
+    return name[1], intro[:260]
+
+
 async def search_official(owner, query, *, notices_only=False):
     """Share public search while retaining the owner-bound adapter interface."""
     deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
@@ -319,6 +345,55 @@ async def search_official(owner, query, *, notices_only=False):
             hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
         except TimeoutError as error:
             raise WebError('OFFICIAL_SEARCH_TIMEOUT') from error
+    faculty_search = bool(school and not notices_only and re.search(r'导师|师资|教师|研究方向|个人主页', question))
+    async def read_hits(items):
+        return await _read_hits(items, school, department, topic, requested_years, notice_terms,
+                                notices_only, explicit_urls, faculty_search, deadline)
+    if faculty_search and not explicit_urls:
+        first_error = None
+        try:
+            result = await read_hits(hits)
+            if result:
+                return result
+        except WebError as error:
+            if error.code != 'OFFICIAL_CONTENT_UNAVAILABLE':
+                raise
+            first_error = error
+        # Search for alternative faculty pages rather than retrying a blocked page.
+        subject = re.sub(r'教师主页|个人主页|研究方向|导师|师资|教师|介绍|简介|推荐|名单|教授', ' ', remaining).strip()
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining > 1:
+            prior_urls = {official_url(item['url'], DOMAINS) for item in hits}
+            try:
+                faculty_host = None
+                if department:
+                    sites = await asyncio.wait_for(web.search(f'{school} {department} 学院官网'[:128]), min(6, remaining))
+                    faculty_host = next((urlsplit(hit['url']).hostname for hit in sites
+                        if official_url(hit['url'], DOMAINS) and school + department in hit['title']), None)
+                detail_query = ' '.join(filter(None, (school, department, subject, '教授 研究方向',
+                    'site:' + faculty_host if faculty_host else '博士生导师 个人简介')))
+                remaining = deadline - asyncio.get_running_loop().time()
+                if remaining <= 0:
+                    raise TimeoutError
+                alternatives = await asyncio.wait_for(web.search(detail_query[:128]), min(8, remaining))
+                alternative_hits = [item for item in alternatives if official_url(item['url'], DOMAINS) not in prior_urls]
+                remaining = deadline - asyncio.get_running_loop().time()
+                if alternative_hits and remaining > 0:
+                    alternative_hits.sort(key=lambda item: not bool(re.search(
+                        r'教师|师资|导师|教授|个人简介|团队成员|研究人员', item['title'])))
+                    result = await asyncio.wait_for(read_hits(alternative_hits[:MAX_PAGES]), remaining)
+                    if result:
+                        return result
+            except TimeoutError:
+                raise WebError('OFFICIAL_READ_TIMEOUT') from None
+        if first_error:
+            raise first_error
+        return []
+    return await read_hits(hits)
+
+
+async def _read_hits(hits, school, department, topic, requested_years, notice_terms,
+                     notices_only, explicit_urls, faculty_search, deadline):
     candidates = {}
     for hit in hits:
         url = official_url(hit['url'], DOMAINS)
@@ -380,7 +455,14 @@ async def search_official(owner, query, *, notices_only=False):
                 continue
             if not all(term.search(title) or term.search(text) for term in notice_terms):
                 continue
-        excerpt = excerpt_from(
+        excerpt = ''
+        if faculty_search:
+            excerpt = faculty_excerpt(site_title, text, school, department)
+            bio = faculty_bio(title, text, school, department)
+            if bio:
+                name, excerpt = bio
+                title = name + ' · ' + department
+        excerpt = excerpt or excerpt_from(
             {**page, 'title': title, 'site_labels': site_labels, 'text': text},
             school, department, topic, allow_title_evidence=notices_only,
         )

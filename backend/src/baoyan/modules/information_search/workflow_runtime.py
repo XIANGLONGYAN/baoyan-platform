@@ -26,6 +26,18 @@ def field_path(field):
     return match[1],match[2]
 
 
+def platform_selection(value):
+    from .api import source_plan
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    if text in ('全部', '都可以', '全部渠道', '全部平台', '不限', '不限平台', '不限渠道'):
+        return list(PUBLIC)
+    for key, label in zip(PUBLIC, ('官网', '微信公众号', '小红书', '知乎')):
+        text = re.sub(r'\b' + key + r'\b', label, text, flags=re.I)
+    return list(source_plan(text, defaults=())) or value
+
+
 def apply_patch(scope, patch, turn, confirmations, official):
     goals = {g['goal_id']:Goal.model_validate(g) for g in scope.get('goals',[])}
     for path, value in sorted(patch.items(),key=lambda item:not item[0].endswith('.school')):
@@ -35,7 +47,11 @@ def apply_patch(scope, patch, turn, confirmations, official):
                 raise HTTPException(502,detail={'code':'SEARCH_PATCH_SOURCE_INVALID'})
         if value.status == 'official_verified' and path not in official:
             raise HTTPException(502,detail={'code':'SEARCH_OFFICIAL_EVIDENCE_REQUIRED'})
-        if value.status=='confirmed' and not any(c['field']==path and not c['skipped'] and c['value']==value.value and value.source=='confirmation:'+c['id'] for c in confirmations):
+        if key=='platforms':
+            value = value.model_copy(update={'value': platform_selection(value.value)})
+        if value.status=='confirmed' and not any(c['field']==path and not c['skipped']
+                and (platform_selection(c['value']) if key=='platforms' else c['value']) == value.value
+                and value.source=='confirmation:'+c['id'] for c in confirmations):
             raise HTTPException(502,detail={'code':'SEARCH_CONFIRMATION_EVIDENCE_REQUIRED'})
         if value.status=='official_verified' and (key not in ('school','department') or value.value!=official[path].get(key)):
             raise HTTPException(502,detail={'code':'SEARCH_OFFICIAL_VALUE_MISMATCH'})
@@ -383,6 +399,10 @@ class Workflow:
         from .topic import identity
         platforms=experience_platforms('',[r['question'] for r in self.store.recent(owner,row['task'])]+[request.question])
         goals=scope['goals']
+        for goal in goals:
+            selection = goal.get('platforms', {})
+            if isinstance(selection.get('value'), str):
+                selection['value'] = platform_selection(selection['value'])
         ids={g['goal_id'] for g in goals}
         constrained=[p for g in goals for p in (g.get('platforms',{}).get('value') or []) if p in PUBLIC]
         if constrained and all(g.get('platforms',{}).get('value') for g in goals): platforms=tuple(dict.fromkeys(constrained))

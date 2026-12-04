@@ -316,3 +316,17 @@ async def test_composer_does_not_receive_source_failure_diagnostics(tmp_path):
         data=json.loads(runtime.store.turn('alice',request['task_id'],request['turn_id'])['data'])
         assert data['platform_status']['wechat']=='unavailable'
         assert response.json()['answer_blocks']
+
+@pytest.mark.parametrize(('label','expected'),[
+    ('学校官网',['official']),('都可以',['official','wechat','xiaohongshu','zhihu']),
+    ('官网、微信公众号、小红书、知乎',['official','wechat','xiaohongshu','zhihu']),
+    ('仅查知乎',['zhihu']),
+])
+def test_platform_confirmation_preserves_user_source_scope(label,expected):
+    from baoyan.modules.information_search.workflow_models import Value
+    from baoyan.modules.information_search.workflow_runtime import apply_patch
+    field='goals.g1.platforms'
+    value=Value(value=label,status='confirmed',source='confirmation:c')
+    confirmation=dict(id='c',field=field,skipped=False,value=label)
+    scope=apply_patch({'goals':[]},{field:value},'t',[confirmation],{})
+    assert set(scope['goals'][0]['platforms']['value'])==set(expected)

@@ -467,3 +467,36 @@ async def test_workflow_reads_fourth_official_candidate_with_legacy_default_unch
         found=await official.search_official('owner','天津大学计算机学院夏令营')
     finally:official.WORKFLOW_READ_ALL.reset(token)
     assert len(visits)==4 and [row['url'] for row in found]==[ROOT+'/3.html']
+
+@pytest.mark.asyncio
+async def test_faculty_template_uses_labelled_unit_and_skips_old_candidates(monkeypatch):
+    scope = '示例大学 材料学院 教师个人主页 AI 研究方向'
+    root = 'https://faculty.example.edu.cn/'
+    unavailable, wrong, valid = (root+part for part in ('absent','other','profile'))
+    hits=[{'title':'教师个人主页','url':unavailable}]
+    searched=[];read=[]
+    async def search(_self,query):
+        searched.append(query)
+        return hits if len(searched)==1 else [*hits,{'title':'甲的个人主页','url':wrong},{'title':'乙的个人主页','url':valid}]
+    async def page(url):
+        read.append(url)
+        if url==unavailable:raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
+        name='示例乙' if url==valid else '示例甲'
+        unit='材料学院' if url==valid else '化学学院'
+        text=f'{name}\n教授\n友情链接：示例大学材料学院\n单位\n[{unit}](#)\n研究方向\n· 先进材料制备'
+        return dict(url=url,title=f'{name}的个人主页-示例大学个人主页',text=text),'browser'
+    monkeypatch.setattr(official.NativeSettings,'from_env',lambda:object())
+    monkeypatch.setattr(official.NativeWeb,'search',search)
+    monkeypatch.setattr(official,'read_candidate',page)
+    result=await official.search_official('owner',scope)
+    assert [r['url'] for r in result]==[valid]
+    assert '先进材料制备' in result[0]['excerpt']
+    assert read.count(unavailable)==1 and len(searched)==3
+    assert 'AI' in searched[-1]
+    assert not official.faculty_excerpt('示例乙的个人主页-别校大学个人主页', '单位\n材料学院\n研究方向\n· 先进材料制备', '示例大学','材料学院')
+
+def test_faculty_bio_requires_current_full_affiliation_and_profile_heading():
+    bio='王小明教授、博士生导师、示例大学材料学院教授。目前主要研究磁性材料。'
+    assert official.faculty_bio('个人简介',bio,'示例大学','材料学院')==('王小明',bio)
+    assert official.faculty_bio('会议新闻',bio,'示例大学','材料学院') is None
+    assert official.faculty_bio('个人简介',bio,'示例大学','化学学院') is None
