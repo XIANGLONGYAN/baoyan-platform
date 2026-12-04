@@ -3,7 +3,7 @@ import { featureSections, navigationGroups } from "./navigation.ts";
 // Top navigation is derived from the existing route metadata, so a page added to a
 // group or a section in navigation.ts appears here without a second list to maintain.
 // Every area name is four characters, matching 我的资料.
-// 我的资料的四个标签及顺序来自 navigation.ts 的同一区段。
+// 我的资料的三个标签及顺序来自 navigation.ts 的同一区段。
 const areaTitles: Record<string, string> = { 申请与进度: "申请进度" };
 
 export type AreaTab = { path: string; title: string };
@@ -26,6 +26,7 @@ const matches = (pathname: string, path: string) => pathname === path || pathnam
 
 /** The area and tab that own a path; the longest matching tab path wins. */
 export function locate(pathname: string) {
+  if (pathname === "/files" || pathname.startsWith("/files/")) pathname = "/materials";
   let found: { area: Area; tab: AreaTab } | undefined;
   for (const area of areas)
     for (const tab of area.tabs)

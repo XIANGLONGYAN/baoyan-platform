@@ -6,7 +6,7 @@ export type MaterialSummary = components['schemas']['DocumentSummary'];
 export type SourceFile = components['schemas']['FileRead'];
 export type Kind = components['schemas']['DocumentWrite']['kind'];
 export type GenerateInput = components['schemas']['GenerateWrite'];
-export const kinds: Record<Kind, string> = { resume: '学术简历', statement: '个人陈述', introduction: '自我介绍', research_plan: '研究计划', outreach: '套磁邮件', recommender_brief: '推荐人事实提纲', presentation: '介绍与答辩提纲', custom: '智能材料', application_form: '申请表', submission_package: '提交文件包' };
+export const kinds: Record<Kind, string> = { resume: '简历', statement: '个人陈述', introduction: '自我介绍', research_plan: '研究计划', outreach: '套磁邮件', recommender_brief: '推荐人事实提纲', presentation: 'PPT', custom: '其他', application_form: '申请表', submission_package: '提交文件包' };
 export const capabilities = () => request<components['schemas']['Capabilities']>('/materials/capabilities');
 export const files = () => request<SourceFile[]>('/materials/files');
 export const materials = () => request<MaterialSummary[]>('/materials/documents');

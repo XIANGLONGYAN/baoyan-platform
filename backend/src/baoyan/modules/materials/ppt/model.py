@@ -109,7 +109,9 @@ class PptRevise(Model):
 
 class PptAssisted(Model):
     slide: Slide
+    missing_information: list[str] = Field(default_factory=list, max_length=25)
 
 
 class GeneratedSlides(Model):
+    missing_information: list[str] = Field(default_factory=list, max_length=25)
     slides: list[SlideText] = Field(min_length=1, max_length=24)

@@ -100,12 +100,12 @@ def main():
                         assert result.status_code == 200,result.text
                         with browser.new_context(viewport={'width':width,'height':950},accept_downloads=True) as context:
                             context.add_cookies([dict(name=c.name,value=c.value,domain='127.0.0.1',path='/') for c in client.cookies.jar])
-                            page = context.new_page(); page.goto(origin+'/materials?view=new&kind=application_form')
+                            uploaded=client.post('/web-api/materials/forms/upload',headers=headers,files={'file':('【示例】旧报名表.docx',upload_path.read_bytes(),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')},data={'request_id':str(uuid4())})
+                            assert uploaded.status_code==201,uploaded.text
+                            created=client.post('/web-api/materials/forms/analyze',headers=headers,json={'request_id':str(uuid4()),'file_id':uploaded.json()['id']})
+                            assert created.status_code==201,created.text
+                            page = context.new_page(); page.goto(origin+'/materials?document='+created.json()['id'])
                             main = page.locator('#main-content')
-                            expect(main.get_by_role('button',name='申请表',exact=True)).to_have_attribute('aria-pressed','true')
-                            main.get_by_label('上传学校表格（Word 或可填写的 PDF）',exact=True).set_input_files(upload_path)
-                            main.get_by_role('button',name='3. 开始制作',exact=True).click()
-                            expect(page).to_have_url(__import__('re').compile(r'[?&]document='))
                             check_workspace(page,PROOF,'form-chat')
                             main.get_by_role('button',name='手动修改',exact=True).click()
                             table = main.locator('.form-review')
@@ -165,9 +165,7 @@ def main():
                             main.get_by_role('button',name='手动修改',exact=True).click()
                             expect(main.get_by_label('姓名',exact=True)).to_have_value('【示例】核对后姓名')
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                            page.goto(origin+'/materials?view=new&kind=application_form')
-                            main.get_by_label('从文件库选择报名表',exact=True).select_option(saved_document['form']['template_file_id'])
-                            main.get_by_role('button',name='3. 开始制作',exact=True).click()
+                            page.goto(origin+'/materials?document='+saved_document['id'])
                             main.get_by_role('button',name='手动修改',exact=True).click()
                             expect(main.get_by_label('姓名',exact=True)).to_have_value('【示例】核对后姓名')
                             expect(main.get_by_label('籍贯',exact=True)).to_have_value('【示例】某地')

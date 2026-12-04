@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../accounts/AuthProvider';
 import * as api from './api';
-import { MaterialsHub } from './MaterialsHub';
+import { MaterialsHome } from './MaterialsHome';
 import { MaterialTemplates, useTemplateLibrary } from './templateLibrary';
 import { MaterialWorkspace } from './MaterialWorkspace';
 import './materials.css';
@@ -34,8 +34,8 @@ function Workspace() {
   const template = params.get('template');
   if (library.isPending && template && !['classic', 'modern', 'ppt-classic', 'ppt-modern'].includes(template)) return <p role="status">正在读取模板…</p>;
   if (location.pathname === '/materials/templates') return <MaterialTemplates />;
-  if (!selected) return <MaterialsHub onOpened={opened} />;
+  if (!selected) return <MaterialsHome />;
   if (current.isPending) return <p role="status">正在读取材料…</p>;
-  if (current.isError || !current.data) return <div className="materials-page"><Link className="back-link" to="/materials">← 材料制作</Link><p role="alert">{api.materialError(current.error)}</p><button className="button button--secondary" onClick={() => void current.refetch()}>重新读取</button></div>;
+  if (current.isError || !current.data) return <div className="materials-page"><Link className="back-link" to="/materials">← 我的材料</Link><p role="alert">{api.materialError(current.error)}</p><button className="button button--secondary" onClick={() => void current.refetch()}>重新读取</button></div>;
   return <MaterialWorkspace record={current.data} onConverted={opened} />;
 }
