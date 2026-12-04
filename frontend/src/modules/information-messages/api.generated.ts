@@ -85,6 +85,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-messages/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_web_api_information_messages_latest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/latest/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Summary */
+        post: operations["summary_web_api_information_messages_latest_summary_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-messages/sources": {
         parameters: {
             query?: never;
@@ -184,6 +218,23 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** DigestItem */
+        DigestItem: {
+            /**
+             * Platform
+             * @default wechat
+             * @enum {string}
+             */
+            platform: "official" | "wechat" | "diandian";
+            /** Received */
+            received: string;
+            /** Source */
+            source: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -216,6 +267,15 @@ export interface components {
              */
             url: string;
         };
+        /** Latest */
+        Latest: {
+            /** Day */
+            day: string;
+            /** Items */
+            items: components["schemas"]["DigestItem"][];
+            /** Version */
+            version: string;
+        };
         /** Sources */
         Sources: {
             /** Article Available */
@@ -243,6 +303,11 @@ export interface components {
             keywords: string[];
             /** Source */
             source: string;
+        };
+        /** Summary */
+        Summary: {
+            /** Text */
+            text: string;
         };
         /** TextImport */
         TextImport: {
@@ -462,6 +527,69 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Imported"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_information_messages_latest_get: {
+        parameters: {
+            query: {
+                channel: "official" | "wechat";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Latest"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summary_web_api_information_messages_latest_summary_post: {
+        parameters: {
+            query: {
+                channel: "official" | "wechat";
+                version: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Summary"];
                 };
             };
             /** @description Validation Error */

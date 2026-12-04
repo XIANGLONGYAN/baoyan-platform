@@ -356,6 +356,11 @@ def verify_shared_read(browser, width, origin, primary, other, store):
         context.route("https://mp.weixin.qq.com/**", lambda route: route.fulfill(body="fixture"))
         page = context.new_page()
         page.goto(origin + "/research/messages")
+        digest = page.locator(".digest-latest")
+        for title in titles:
+            expect(digest.get_by_role("link",name=title,exact=True)).to_be_visible()
+        page.get_by_role("button",name="＋ 管理关注").click()
+        page.get_by_role("link",name="消息记录与导入").click()
         personal = page.get_by_role("region", name="公众号动态")
         def heading(count):
             return personal.get_by_role("heading", name=f"{label} · {count} 篇未读")
