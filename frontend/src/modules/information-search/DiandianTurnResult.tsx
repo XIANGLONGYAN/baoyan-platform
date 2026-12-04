@@ -35,6 +35,7 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
     queryFn:({signal})=>request<Pick<Report,'authorization_url'>>(path,{expectedUser:owner,signal}),retry:false,
   });
   const loginPath=login?.authorization_url||recover.data?.authorization_url;
+  const lacksLoginEntry=login?.reason==='DIANDIAN_LOGIN_REQUIRED'&&recover.isSuccess&&!loginPath;
   const authorize=useMutation({
     mutationFn:()=>request(loginPath!.slice('/web-api'.length),{method:'POST',expectedUser:owner}),retry:false,
   });
@@ -54,7 +55,8 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
   return <section className="experience-dian-recovery" aria-label="小红书点点连接">
     <strong>小红书点点</strong><p role="status">{reasons[(login||reports.find(r=>r.reason==='DIANDIAN_ACCOUNT_RESTRICTED'))?.reason||'']}</p>
     {login&&loginPath?.startsWith('/web-api/')&&<button type="button" className="button" disabled={authorize.isPending} onClick={()=>authorize.mutate()}>登录点点</button>}
-    {(login||restricted)&&<button type="button" className="button" disabled={retry.isPending||queued} onClick={resume}>{queued?'已记录，将在本轮继续':retry.isPending?'正在更新综合结果…':login?'已登录，继续搜索':'重试本轮'}</button>}
+    {lacksLoginEntry&&<p>当前工作台未提供点点登录入口。</p>}
+    {(login||restricted)&&<button type="button" className="button" disabled={retry.isPending||queued} onClick={resume}>{queued?'已记录，将在本轮继续':retry.isPending?'正在更新综合结果…':login&&!lacksLoginEntry?'已登录，继续搜索':'重试本轮'}</button>}
     {authorize.isError&&<p role="alert">登录窗口未能打开。</p>}
     {retry.isError&&<p role="alert">本轮更新失败，请重试。</p>}
   </section>;
