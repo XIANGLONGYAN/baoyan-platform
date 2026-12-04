@@ -1,5 +1,9 @@
 # 微信消息订阅与历史提醒
 
+消息速递的官网页展示北京时间当天记录的公告。公众号页按收录或投递时间展示本人最近的公众号文章和已有点点消息，最多 50 条，链接指向原文。两页使用已有标题和来源生成概览，摘要暂时无法生成时仍可浏览列表。没有记录时显示空状态。
+
+`GET /web-api/information-messages/latest?channel=official|wechat` 返回列表和内容版本。用相同的渠道和版本请求 `POST /web-api/information-messages/latest/summary` 获取概览。工作台按用户、渠道、日期和内容版本复用已生成的摘要。关注管理、原消息记录与公告搜索仍可从“管理关注”打开。
+
 在 backend 目录执行 `uv sync --frozen --extra message-sources`。网页与 stdio 共用 BAOYAN_MESSAGE_DB 指向的私有 SQLite 文件。可信宿主启动 `uv run --no-sync python -m baoyan.modules.message_sources.server` 时按当前账号设置 BAOYAN_MESSAGE_USER。
 
 消息速递支持微信关键词订阅、文本与文章导入、历史收件箱和已读。QQ 群事件、绑定、监控、消息访问及搜索已退役。原 SQLite 文件、历史群消息、授权和收藏记录保留。旧群消息和相关原文入口不再提供内容。

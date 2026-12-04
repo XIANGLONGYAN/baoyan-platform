@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { request } from '../../shared/http';
@@ -7,6 +7,7 @@ import { useAuth } from '../accounts/AuthProvider';
 import FollowingPanel from '../notices/FollowingPanel';
 import * as notices from '../notices/api';
 import NoticesPage from '../notices/NoticesPage';
+import LatestMessages from './LatestMessages';
 import MessagesPage from './MessagesPage';
 import WechatSearch from './WechatSearch';
 import './message-digest.css';
@@ -19,10 +20,6 @@ export default function MessageDigestPage() {
 function Digest({ owner }: { owner: string }) {
   const { pathname, hash } = useLocation();
   const [params, setParams] = useSearchParams();
-  const setupKey = `digest-setup:${owner}`;
-  const [setupHandled, setSetupHandled] = useState(() => {
-    try { return localStorage.getItem(setupKey) === 'done'; } catch { return false; }
-  });
   const [editing, setEditing] = useState(false);
   const schoolDirty = useRef(false);
   const wechatDirty = useRef(false);
@@ -39,50 +36,31 @@ function Digest({ owner }: { owner: string }) {
     queryFn: () => request<unknown[]>('/information-search/wechat-accounts'),
   });
   const following = useQuery({ queryKey: ['notice-following'], queryFn: notices.following });
-  const deepLink = !!hash || ['notice', 'job', 'alert', 'q'].some(key => params.has(key));
-  const official = params.has('notice') || params.has('job') || params.get('digest') === 'official'
+  const management = params.get('tools') === 'notices' || params.has('q') || hash === '#following-title';
+  const official = management || params.has('notice') || params.has('job') || params.get('digest') === 'official'
     || (pathname === '/notices' && !params.has('alert') && params.get('digest') !== 'messages');
 
-  const emptySourceSetup = following.isSuccess && accounts.isSuccess
-    && !following.data.targets?.length && !accounts.data.length;
-  const existingFollows = useQuery({
-    queryKey: ['information-follows', 'management'],
-    queryFn: () => request<{ follows: unknown[] }>('/information-search/follows'),
-    enabled: !setupHandled && !deepLink && emptySourceSetup,
-  });
-
-  useEffect(() => {
-    if (setupHandled || deepLink || !following.isSuccess || !accounts.isSuccess) return;
-    if (emptySourceSetup && !existingFollows.isSuccess) return;
-    setSetupHandled(true);
-    if (emptySourceSetup && !existingFollows.data?.follows?.length) {
-      setEditing(true);
-    } else {
-      try { localStorage.setItem(setupKey, 'done'); } catch { /* Storage can be unavailable. */ }
-    }
-  }, [setupHandled, deepLink, following.isSuccess, accounts.isSuccess, emptySourceSetup,
-    existingFollows.isSuccess, existingFollows.data, setupKey]);
+  const showNoticeTools = official && (management || params.has('notice') || params.has('job'));
+  const showMessageTools = !official && (params.has('alert') || hash === '#source-follows' || params.get('tools') === 'wechat');
 
   function openSetup() {
     setupSession.current += 1;
     schoolSubmit.current = null;
     schoolDirty.current = false;
     wechatDirty.current = false;
-    setSetupHandled(true);
     setEditing(true);
   }
 
   function closeSetup() {
     setupSession.current += 1;
     setSaving(false);
-    try { localStorage.setItem(setupKey, 'done'); } catch { /* Storage can be unavailable. */ }
     setEditing(false);
   }
 
   function select(tab: 'official' | 'messages') {
     const next = new URLSearchParams(params);
     next.set('digest', tab);
-    for (const key of ['notice', 'job', 'alert', 'q']) next.delete(key);
+    for (const key of ['notice', 'job', 'alert', 'q', 'tools']) next.delete(key);
     setParams(next);
   }
 
@@ -109,9 +87,13 @@ function Digest({ owner }: { owner: string }) {
       <button type="button" aria-pressed={official} onClick={() => select('official')}>学校与学院公告</button>
       <button type="button" aria-pressed={!official} onClick={() => select('messages')}>公众号与消息</button>
     </nav>
-    <div className="digest-content">{official ? <NoticesPage compact /> : <MessagesPage />}</div>
+    <div className="digest-content">
+      {showNoticeTools ? <NoticesPage compact /> : showMessageTools ? <MessagesPage /> :
+        <LatestMessages owner={owner} channel={official ? 'official' : 'wechat'} />}
+    </div>
     <Dialog open={editing} onClose={closeSetup} title="选择你想关注的来源">
       {editing && <>
+        <div className="information-actions"><a href="/research/messages?digest=official&tools=notices">公告搜索与订阅</a><a href="/research/messages#source-follows">管理定时关注</a><a href="/research/messages?digest=messages&tools=wechat">消息记录与导入</a></div>
         <FollowingPanel onSubmitReady={registerSchool} onDirtyChange={markSchoolDirty}
           onSaved={() => { if (!wechatDirty.current) closeSetup(); }} />
         <WechatSearch managementOpen onDirtyChange={markWechatDirty}

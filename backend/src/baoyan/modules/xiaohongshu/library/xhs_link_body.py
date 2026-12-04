@@ -14,22 +14,37 @@ NOTE_HOSTS = {"www.xiaohongshu.com", "xiaohongshu.com", "www.rednote.com", "redn
 DEADLINE_SECONDS = 35
 
 
-async def _detail(note_id, token, owner, *, recovery_hint=None):
+async def _detail(note_id, token, owner, *, refresh_expired=False, recovery_hint=None):
     candidate_title = ""
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
             async with owner_client(owner) as client:
-                detail = None
+                detail = expired_error = None
                 if token:
-                    detail = await client.read_shared_note(note_id, token)
+                    try:
+                        detail = await client.read_shared_note(note_id, token)
+                    except ConnectorError as error:
+                        if (error.code != "NOTE_SHARE_EXPIRED" or not refresh_expired
+                                or (await client.check_login())["status"] != "logged_in"):
+                            raise
+                        expired_error = error
                 if detail is None:
-                    hint = await asyncio.to_thread(recovery_hint, note_id) if recovery_hint else ''
+                    hint = ''
+                    if recovery_hint:
+                        if expired_error is None:
+                            hint = await asyncio.to_thread(recovery_hint, note_id)
+                        else:
+                            hint = await asyncio.to_thread(recovery_hint, note_id, expired=True)
                     results = await client.search(SearchInput(keyword=hint or note_id, limit=20 if hint else 8))
                     card = next((row for row in results["notes"] if row["note_id"] == note_id), None)
                     if not card:
+                        if expired_error is not None:
+                            raise expired_error
                         return None
                     candidate_title = card["title"].strip()
                     ref = card.get("note_ref")
+                    if expired_error is not None and (not ref or not client.is_fresh_note_reference(ref, note_id, token)):
+                        raise expired_error
                     if not ref:
                         return (candidate_title, "") if candidate_title else None
                     detail = await client.read_note(ReadNoteInput(note_ref=ref))
@@ -59,7 +74,8 @@ async def _detail(note_id, token, owner, *, recovery_hint=None):
 
 async def read_xhs_link(url: str, *, owner: str | None = None, recovery_hint=None) -> tuple[str, str] | None:
     """Read in the collection worker; pass the resolved URL for a short share."""
-    bound_owner = None if personal_sessions() else isolated_demo_owner()
+    personal = personal_sessions()
+    bound_owner = None if personal else isolated_demo_owner()
     if bound_owner is not None and (not bound_owner or owner != bound_owner):
         return None
     try:
@@ -71,6 +87,7 @@ async def read_xhs_link(url: str, *, owner: str | None = None, recovery_hint=Non
         if len(tokens) > 1:
             return None
         return await _detail(note_id, tokens[0] if tokens else None, owner,
+                             refresh_expired=bool(owner and (personal or bound_owner)),
                              recovery_hint=recovery_hint)
     except (TimeoutError, OSError, ValueError):
         return None

@@ -262,24 +262,6 @@ def test_automatic_title_does_not_discard_an_inflight_complete_body(tmp_path, mo
         assert reopened["snapshot"]["text"] == "complete platform body"
 
 
-@pytest.mark.parametrize("case", ["authorized_expired", "other_owner_expired", "other_owner_canonical"])
-def test_isolated_share_access_and_expired_fallback(monkeypatch, upstream, case):
-    endpoint = "http://127.0.0.1:18189/mcp"
-    monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", "alice")
-    monkeypatch.setenv("XHS_RECOVERY_DEMO_MCP_URL", endpoint)
-    monkeypatch.setenv("XHS_MCP_URL", endpoint)
-    calls, responses = upstream
-    responses["get_feed_detail"] = ConnectorError("NOTE_SHARE_EXPIRED", "upstream")
-    owner = "alice" if case == "authorized_expired" else "bob"
-    url = URL if case == "other_owner_canonical" else URL + "?xsec_token=old"
-    if owner == "alice":
-        with pytest.raises(ConnectorError) as error:
-            asyncio.run(reader.read_xhs_link(url, owner=owner))
-        assert error.value.code == "NOTE_SHARE_EXPIRED"
-    else:
-        assert asyncio.run(reader.read_xhs_link(url, owner=owner)) is None
-    assert [name for name, _ in calls] == (["get_feed_detail"] if owner == "alice" else [])
-
 def test_missing_token_search_uses_owner_hint_and_exact_note(monkeypatch, upstream):
     calls, responses = upstream
     result = asyncio.run(reader.read_xhs_link(URL, owner='alice', recovery_hint=lambda note: 'verified platform title'))
@@ -303,3 +285,228 @@ def test_hint_uses_only_same_owner_verified_snapshot(tmp_path):
     assert owned_note_search_hint(tasks,'alice',NOTE)=='verified title'
     assert owned_note_search_hint(tasks,'bob',NOTE)==''
     assert owned_note_search_hint(tasks,'carol',NOTE)==''
+
+
+@pytest.mark.parametrize("case, calls, expected", [
+    ("success", ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"], ("detail title", "full body")),
+    ("own_hint", ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"], ("detail title", "full body")),
+    ("second_blocked", ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"], "VERIFICATION_REQUIRED"),
+    ("unchanged", ["get_feed_detail", "check_login_status", "search_feeds"], "NOTE_SHARE_EXPIRED"),
+    ("wrong_result", ["get_feed_detail", "check_login_status", "search_feeds"], "NOTE_SHARE_EXPIRED"),
+    ("wrong_owner", [], None),
+    ("wrong_owner_no_token", [], None),
+    ("shared", ["get_feed_detail"], "NOTE_SHARE_EXPIRED"),
+    ("logout", ["get_feed_detail", "check_login_status"], "NOTE_SHARE_EXPIRED"),
+    ("deleted", ["get_feed_detail"], "NOTE_NOT_FOUND"),
+    ("verification", ["get_feed_detail"], "VERIFICATION_REQUIRED"),
+    ("ambiguous", ["get_feed_detail"], "NOTE_UNAVAILABLE"),
+])
+def test_expired_share_can_only_refresh_once_in_current_owners_isolated_session(monkeypatch, case, calls, expected):
+    endpoint = "http://127.0.0.1:18189/mcp"
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", "alice")
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_MCP_URL", endpoint)
+    monkeypatch.setenv("XHS_MCP_URL", "http://127.0.0.1:18060/mcp" if case == "shared" else endpoint)
+    seen = []
+    instances = []
+
+    async def enter(client):
+        instances.append(client)
+        return client
+
+    async def request(client, name, args):
+        assert instances == [client]
+        seen.append(name)
+        if name == "check_login_status":
+            text = "❌ 未登录" if case == "logout" else "✅ 已登录"
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)])
+        if name == "search_feeds":
+            assert args["keyword"] == ("保研 夏令营 面试经验" if case == "own_hint" else NOTE)
+            return SimpleNamespace(structured_content={"feeds": [
+                {"id": OTHER if case == "wrong_result" else NOTE,
+                 "noteCard": {"displayTitle": "search title"},
+                 "xsecToken": "old" if case == "unchanged" else "updated"},
+            ]})
+        assert args["feed_id"] == NOTE
+        if args["xsec_token"] == "old":
+            signals = {"deleted": "NOTE_NOT_FOUND", "verification": "VERIFICATION_REQUIRED",
+                       "ambiguous": "NOTE_UNAVAILABLE"}
+            raise ConnectorError(signals.get(case, "NOTE_SHARE_EXPIRED"), "upstream")
+        assert args["xsec_token"] == "updated"
+        if case == "second_blocked":
+            raise ConnectorError("VERIFICATION_REQUIRED", "upstream")
+        return SimpleNamespace(structured_content={"data": {
+            "note": {"noteId": NOTE, "title": "detail title", "desc": "full body"},
+        }})
+
+    monkeypatch.setattr(XiaohongshuClient, "__aenter__", enter)
+    monkeypatch.setattr(XiaohongshuClient, "_request", request)
+    link = URL if case == "wrong_owner_no_token" else URL + "?xsec_token=old"
+    def hint(note_id, *, expired=False):
+        assert note_id == NOTE and case == "own_hint" and expired
+        return "保研 夏令营 面试经验"
+
+    owner = "bob" if case.startswith("wrong_owner") else "alice"
+    async def read_link():
+        return await reader.read_xhs_link(link, owner=owner, recovery_hint=hint if case == "own_hint" else None)
+
+    if isinstance(expected, str):
+        with pytest.raises(ConnectorError) as failure:
+            asyncio.run(read_link())
+        assert failure.value.code == expected
+        title = "search title" if case in {"unchanged", "second_blocked"} else ""
+        assert getattr(failure.value, "verified_title", "") == title
+    else:
+        assert asyncio.run(read_link()) == expected
+    if case.startswith("wrong_owner"):
+        assert not instances
+    assert seen == calls
+
+
+def test_recovery_hint_uses_only_same_owner_exact_note_and_original_collection_keyword(tmp_path):
+    from baoyan.modules.xiaohongshu.library.service import owned_note_search_hint
+    from baoyan.modules.xiaohongshu.schemas import ResearchRequest, ResearchResult, SourceRecord
+    from baoyan.modules.xiaohongshu.store import TaskStore
+
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+
+    def remember(owner, keywords, note_id, *, internal=False):
+        task, _ = store.create(ResearchRequest(mode="collect", keywords=keywords), owner, evidence_only=internal)
+        assert store.claim(task.id)
+        source = SourceRecord(note_id=note_id, title="card title",
+                              source_url=URL.replace(NOTE, note_id), fetched_at="2026-11-24T00:00:00Z")
+        store.finish(task.id, "succeeded", ResearchResult(sources=[source]))
+
+    remember("alice", ["保研    夏令营 面试经验"], NOTE)
+    remember("alice", ["irrelevant"], OTHER)
+    remember("alice", ["mixed first", "mixed second"], NOTE)
+    remember("alice", ["internal"], NOTE, internal=True)
+    remember("bob", ["other account"], NOTE)
+    assert owned_note_search_hint(store, "alice", NOTE, expired=True) == "保研 夏令营 面试经验"
+    assert owned_note_search_hint(store, "bob", NOTE, expired=True) == "other account"
+    assert owned_note_search_hint(store, "carol", NOTE, expired=True) == ""
+
+@pytest.mark.parametrize('failure', ['NOTE_SHARE_EXPIRED', 'VERIFICATION_REQUIRED', 'NOTE_NOT_FOUND'])
+def test_expired_recovery_uses_personal_owner_lease(monkeypatch, failure):
+    from contextlib import asynccontextmanager
+    events = []
+    class Personal:
+        async def read_shared_note(self, note, token):
+            events.append(('initial', note))
+            raise ConnectorError(failure, 'controlled')
+        async def check_login(self):
+            events.append(('login',))
+            return {'status':'logged_in'}
+        async def search(self, args):
+            events.append(('search', args.keyword))
+            return {'notes':[{'note_id':NOTE,'title':'same note','note_ref':'new-ref'}]}
+        def is_fresh_note_reference(self, ref, note, old):
+            return ref == 'new-ref' and note == NOTE and old == 'old'
+        async def read_note(self, args):
+            events.append(('read', args.note_ref))
+            return {'note_id':NOTE,'title':'verified title','text':'verified body','text_truncated':False}
+    @asynccontextmanager
+    async def lease(owner):
+        assert owner == 'alice'
+        yield Personal()
+    monkeypatch.setenv('XHS_SESSION_SOCKET','/synthetic/personal.sock')
+    monkeypatch.setattr(reader,'owner_client',lease)
+    def hint(note_id, *, expired=False):
+        assert note_id == NOTE and expired
+        return 'own prior query'
+
+    async def read_link():
+        return await reader.read_xhs_link(URL + '?xsec_token=old', owner='alice', recovery_hint=hint)
+
+    if failure == 'NOTE_SHARE_EXPIRED':
+        assert asyncio.run(read_link()) == ('verified title','verified body')
+        assert events == [('initial',NOTE),('login',),('search','own prior query'),('read','new-ref')]
+    else:
+        with pytest.raises(ConnectorError) as blocked:
+            asyncio.run(read_link())
+        assert blocked.value.code == failure
+        assert events == [('initial',NOTE)]
+
+@pytest.mark.parametrize("platform_signal, expected_error", [
+    ("获取Feed详情失败: 分享链接已过期", None),
+    ("获取Feed详情失败: 笔记不可访问: 已失效", "NOTE_UNAVAILABLE"),
+])
+def test_saved_share_refresh_classifies_platform_signal_in_the_real_queue(tmp_path, monkeypatch, platform_signal, expected_error):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from baoyan.modules.information_search.xhs_queue import read_queued_xhs_link
+    from baoyan.modules.xiaohongshu.library.api import create_router
+    from baoyan.modules.xiaohongshu.library.store import LibraryStore
+    from baoyan.modules.xiaohongshu.schemas import ResearchRequest, ResearchResult, SourceRecord
+    from baoyan.modules.xiaohongshu.store import TaskStore
+    from baoyan.modules.xiaohongshu.worker import execute_task_async
+
+    endpoint = "http://127.0.0.1:18189/mcp"
+    monkeypatch.delenv("XHS_SESSION_SOCKET", raising=False)
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_OWNER_ID", "alice")
+    monkeypatch.setenv("XHS_RECOVERY_DEMO_MCP_URL", endpoint)
+    monkeypatch.setenv("XHS_MCP_URL", endpoint)
+    monkeypatch.setattr(reader, "read_public_xhs", lambda url: None)
+    calls = []
+
+    async def call_tool(name, args, **kwargs):
+        calls.append(name)
+        if name == "check_login_status":
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text="✅ 已登录")])
+        if name == "search_feeds":
+            assert args["keyword"] == "本人旧关键词"
+            return SimpleNamespace(structured_content={"feeds": [
+                {"id": OTHER, "noteCard": {"displayTitle": "same title"}, "xsecToken": "other-note"},
+                {"id": NOTE, "noteCard": {"displayTitle": "same title"}, "xsecToken": "fresh-token"},
+            ]})
+        assert name == "get_feed_detail" and args["feed_id"] == NOTE
+        if args["xsec_token"] == "original-token":
+            return SimpleNamespace(is_error=True, content=[SimpleNamespace(type="text", text=platform_signal)])
+        assert args["xsec_token"] == "fresh-token"
+        return SimpleNamespace(structured_content={"data": {
+            "note": {"noteId": NOTE, "title": "fresh title", "desc": "same-note full body"},
+        }})
+
+    async def enter(client):
+        client._session = SimpleNamespace(call_tool=call_tool)
+        return client
+
+    monkeypatch.setattr(XiaohongshuClient, "__aenter__", enter)
+    tasks = TaskStore(tmp_path / "tasks.sqlite3")
+    previous, _ = tasks.create(ResearchRequest(mode="collect", keywords=["本人旧关键词"]), "alice")
+    assert tasks.claim(previous.id)
+    source = SourceRecord(note_id=NOTE, title="historical title", source_url=URL, fetched_at="2026-11-24T00:00:00Z")
+    tasks.finish(previous.id, "succeeded", ResearchResult(sources=[source]))
+    library = LibraryStore(tmp_path / "information-library.sqlite3")
+    library.init()
+    owner = ["alice"]
+
+    async def queued_read(identity, url, *, disconnected):
+        workers = []
+        def enqueue(task_id):
+            workers.append(asyncio.create_task(execute_task_async(task_id, tasks)))
+        try:
+            return await read_queued_xhs_link(tasks, enqueue, identity, url, disconnected=disconnected)
+        finally:
+            await asyncio.gather(*workers)
+
+    app = FastAPI()
+    app.include_router(create_router(library, tasks, None, lambda: owner[0], xhs_link_reader=queued_read))
+    base = "/web-api/information-library"
+    pasted = URL + "?xsec_token=original-token"
+    with TestClient(app) as client:
+        response = client.post(base + "/links", json={"url": pasted})
+        if expected_error:
+            assert response.status_code == 409 and response.json()["detail"]["code"] == expected_error
+            identifier = response.json()["detail"]["saved_item_id"]
+            assert calls == ["get_feed_detail"]
+        else:
+            assert response.status_code == 200
+            identifier = response.json()["id"]
+            assert calls == ["get_feed_detail", "check_login_status", "search_feeds", "get_feed_detail"]
+        item_path = base + "/items/" + identifier
+        saved = client.get(item_path).json()
+        assert saved["url"] == pasted
+        assert saved["snapshot"]["text"] == ("" if expected_error else "same-note full body")
+        owner[0] = "bob"
+        assert client.get(item_path).status_code == 404

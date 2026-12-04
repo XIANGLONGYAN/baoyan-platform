@@ -961,7 +961,7 @@ async def check_list_states(browser, width):
 
         released.clear()
         fail = True
-        await page.goto(ORIGIN + "/research/messages")
+        await page.goto(ORIGIN + "/research/messages?digest=messages&tools=wechat")
         await expect(page.get_by_text("正在读取消息…", exact=True)).to_be_visible()
         await expect(page.get_by_text("暂无消息。", exact=True)).to_have_count(0)
         released.set()
