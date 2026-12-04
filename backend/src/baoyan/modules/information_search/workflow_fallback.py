@@ -1,5 +1,4 @@
 """Two bounded official-web attempts after a confirmed search has no deliverable material."""
-import asyncio
 import hashlib
 import re
 
@@ -84,22 +83,23 @@ def quoted_passages(parts, goal):
     return selected
 
 
-async def supplement(runtime, owner, row, request, scope, data, save, failure=None):
+async def supplement(runtime, owner, row, request, scope, data, save, failure=None, *, budget=None):
     from .official import WORKFLOW_READ_ALL, DOMAINS
     from .workflow_runtime import paragraphs
     goals = eligible(scope, data.get('selected_platforms', []))
     if not runtime.fallback_search or not goals or re.search(r'第(?:[一二三四五六七八九十]|\d+)篇', request.question):
         return False
     original = runtime.store.initial_question(owner, row['task'])
-    seen = set()
+    excluded = set()
     if request.question.strip() == '再找一些':
-        seen.update(c['url'] for history in runtime.store.completed(owner,row['task']) for c in history.get('cards', []))
+        excluded.update(c['url'] for history in runtime.store.completed(owner,row['task']) for c in history.get('cards', []))
     cards, docs, materials = [], [], []
+    seen = set()
     snapshots = set()
     attempts = data['web_fallback_attempts'] = []
     if failure:
         data['primary_error_code'] = failure
-    assessment_budget = model.Budget(active_seconds=45)
+    budget = budget or model.Budget()
     complete_goals = set()
     for original_mode in (False, True):
         before = len(docs)
@@ -110,14 +110,14 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
             if goal['goal_id'] in complete_goals:
                 continue
             query = original if original_mode else refined(goal)
-            if not query:
+            if not query or budget.remaining() <= 0:
                 continue
             if query not in by_query:
                 token = WORKFLOW_READ_ALL.set(True)
                 receipt = dict(stage=stage, query=query, readable=0)
                 attempts.append(receipt)
                 try:
-                    rows = await asyncio.wait_for(runtime.fallback_search(owner, query, original_query=original_mode), 32)
+                    rows = await budget.wait(runtime.fallback_search(owner, query, original_query=original_mode), timeout=32)
                 except (WebError, TimeoutError, OSError) as error:
                     rows = []
                     receipt['error'] = getattr(error, 'code', type(error).__name__)
@@ -129,7 +129,7 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
                 url = official_url(source.get('url', ''), DOMAINS)
                 body = source.get('read_text', '').strip()
                 title = source.get('title', '')
-                if not url or source.get('platform') != 'official' or source.get('read_status') != 'readable' or not body or url in seen:
+                if not url or source.get('platform') != 'official' or source.get('read_status') != 'readable' or not body or url in excluded or (goal['goal_id'],url) in seen:
                     continue
                 if re.search(r'导师|师资|教授|教师', term(goal,'content')):
                     name = re.split(r'[-–—|｜]', title, maxsplit=1)[0].strip()
@@ -144,11 +144,11 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
                 if original_mode and any(value and value not in original and value not in title + body
                                          for value in (term(goal, 'school'), term(goal, 'department'))):
                     continue
-                snapshot = (title,re.sub(r'\s+', '', body))
+                snapshot = (goal['goal_id'],title,re.sub(r'\s+', '', body))
                 if snapshot in snapshots:
                     continue
                 snapshots.add(snapshot)
-                seen.add(url)
+                seen.add((goal['goal_id'],url))
                 gid = goal['goal_id']
                 doc_id = 'd' + hashlib.sha256((gid + url).encode()).hexdigest()[:20]
                 parts = paragraphs(body)
@@ -167,7 +167,7 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
             for goal in goals:
                 batch = [d for d in docs[before:] if d['goal_id']==goal['goal_id']]
                 try:
-                    assessed = await runtime._assess_documents(request, goal, batch, assessment_budget)
+                    assessed = await runtime._assess_documents(request, goal, batch, budget)
                 except (HTTPException, HTTPError, ModelProtocolError, ValueError, TimeoutError, OSError):
                     continue
                 for doc, assessment in assessed:
@@ -190,7 +190,7 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
     try:
         composed = await model.call('compose',dict(goals=goals,approved_materials=materials[:10],
             coverage_summary={'limitations':'仅据引文汇总已知信息，未核实的推荐条件须标明。'},platform_status={},budget_status={}),
-            'deepseek-flash',Composition,model.Budget(active_seconds=25),runtime.runner)
+            'deepseek-flash',Composition,budget,runtime.runner)
         for block in composed.answer_blocks:
             valid = all(c.doc_id in citations and citations[c.doc_id][0]==block.goal_id and c.evidence_id in citations[c.doc_id][1] for c in block.citations)
             if valid:

@@ -301,7 +301,7 @@ class Workflow:
             await workflow_diandian.integrate(self,request,data)
             if not data.get('cards') and not data.get('answer_blocks'):
                 recovered = await supplement(self,owner,row,request,scope,data,save,
-                    'SEARCH_MODEL_RESPONSE_INVALID' if planning_failure else None)
+                    'SEARCH_MODEL_RESPONSE_INVALID' if planning_failure else None, budget=budget)
                 if planning_failure and not recovered and not pending_reports:
                     raise planning_failure
             save('completed')
