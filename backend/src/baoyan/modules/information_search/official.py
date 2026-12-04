@@ -382,18 +382,22 @@ async def search_official(owner, query, *, notices_only=False):
                                 notices_only, explicit_urls, faculty_search, deadline)
     if faculty_search and not explicit_urls:
         first_error = None
+        primary = []
+        context = FACULTY_SCOPE.get()
+        direction = context[2] if context and context[:2] == (school, department) else ''
         try:
-            result = await read_hits(hits)
-            if result:
-                return result
+            primary = await read_hits(hits)
+            if primary and (not direction or any(
+                term.casefold() in item.get('excerpt', '').casefold()
+                for item in primary for term in direction_terms(direction)
+            )):
+                return primary
         except WebError as error:
             if error.code != 'OFFICIAL_CONTENT_UNAVAILABLE':
                 raise
             first_error = error
         # A school-wide programme directory can carry department-specific staff and research fields.
-        context = FACULTY_SCOPE.get()
-        if context and context[:2] == (school, department):
-            direction = context[2]
+        if direction:
             query_parts = [school, department, direction, '导师名单 研究方向']
             if '人工智能' in direction_terms(direction) and '人工智能' not in direction:
                 query_parts.append('人工智能')
@@ -406,12 +410,15 @@ async def search_official(owner, query, *, notices_only=False):
                     if directory_hits and seconds > 1:
                         result = await asyncio.wait_for(read_hits(directory_hits[:MAX_PAGES]), seconds)
                         if result:
-                            return result
+                            urls = {item['url'] for item in result}
+                            return result + [item for item in primary if item['url'] not in urls]
                 except TimeoutError:
                     pass
                 except WebError as error:
                     if error.code in BLOCKED:
                         raise
+        if primary:
+            return primary
         # Search for alternative faculty pages rather than retrying a blocked page.
         subject = re.sub(r'教师主页|个人主页|研究方向|导师|师资|教师|介绍|简介|推荐|名单|教授', ' ', remaining).strip()
         remaining = deadline - asyncio.get_running_loop().time()

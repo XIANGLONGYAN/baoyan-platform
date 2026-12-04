@@ -514,3 +514,30 @@ def test_directory_requires_institution_and_field_on_same_row():
     assert not directory_excerpt('学校新闻汇总', text, dept, 'AI for Science')
     assert faculty_direction({'focus': {'value': '某老师评价；AI for Science 相关导师补充'}}) == 'AI for Science'
     assert faculty_direction({'direction': {'value': '催化'}, 'focus': {'value': '历史评价'}}) == '催化'
+
+
+@pytest.mark.asyncio
+async def test_first_generic_professor_does_not_suppress_specific_directory(monkeypatch):
+    school, department, field = '天津大学', '化工学院', '生物催化'
+    generic = {'url': 'https://tju.edu.cn/old', 'title': '教授主页', 'excerpt': '阻燃功能材料'}
+    directory = {'url': 'https://tju.edu.cn/new', 'title': '导师及方向一览', 'excerpt': '化工学院 生物催化'}
+    queries = []
+    async def search(self, query):
+        queries.append(query)
+        return [directory] if '导师名单' in query else [generic]
+    async def read(rows, *args):
+        return rows
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(official, '_read_hits', read)
+    context = official.FACULTY_SCOPE.set((school, department, field, {'tju.edu.cn'}))
+    try:
+        results = await official.search_official('qa', '天津大学 化工学院 教授研究方向')
+        assert [r['url'] for r in results] == [directory['url'], generic['url']]
+        assert len(queries) == 2 and field in queries[1]
+        generic['excerpt'] = '主要研究生物催化'
+        queries.clear()
+        assert await official.search_official('qa', '天津大学 化工学院 教授研究方向') == [generic]
+        assert len(queries) == 1
+    finally:
+        official.FACULTY_SCOPE.reset(context)
