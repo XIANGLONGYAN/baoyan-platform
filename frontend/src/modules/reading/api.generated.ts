@@ -301,6 +301,8 @@ export interface components {
             sha256: string;
             /** Text */
             text: string;
+            /** Updated At */
+            updated_at?: string | null;
             /** Width */
             width?: number | null;
         };

@@ -377,6 +377,8 @@ export interface components {
             /** Evidence Ids */
             evidence_ids?: string[];
             file_origin?: components["schemas"]["FileOrigin"] | null;
+            /** Folder Id */
+            folder_id?: string | null;
             form?: components["schemas"]["FormContent"] | null;
             /**
              * Generation Version
@@ -435,6 +437,8 @@ export interface components {
         DocumentSummary: {
             /** Application Id */
             application_id?: string | null;
+            /** Folder Id */
+            folder_id?: string | null;
             /**
              * Id
              * Format: uuid
