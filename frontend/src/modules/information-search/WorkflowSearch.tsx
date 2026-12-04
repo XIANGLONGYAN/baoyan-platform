@@ -207,11 +207,9 @@ function OwnedWorkflow() {
     {display&&<section aria-label="已核对的搜索结果">{display.answer_blocks.map((block,i)=>{
       const [first,...rest]=block.text.trim().split(/\n+/);
       const profile=rest.some(line=>line.startsWith('研究方向：'));
-      const links=Array.from(new Map(block.citations.map(c=>[c.url,c])).values());
       const direction=rest.find(line=>line.startsWith('研究方向：'))?.slice(5);
       const body=<>
         {(profile?rest:[first,...rest]).map((line,n)=><p key={n}>{line}</p>)}
-        <div className="information-actions">{links.map(c=><a key={c.url} href={c.url} target="_blank" rel="noreferrer">{c.label||'查看原文'}</a>)}</div>
       </>;
       return profile?<details className="experience-answer experience-mentor" key={i}><summary><strong>{first}</strong>
         {direction&&<span>{direction}</span>}</summary>{body}</details>:<div className="experience-answer" key={i}>{body}</div>;

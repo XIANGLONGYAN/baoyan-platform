@@ -199,13 +199,14 @@ with TemporaryDirectory() as temporary:
    page.reload()
    expect(source).to_be_visible()
    assert len(retried)==1
-   view['answer_blocks']=[dict(goal_id='g1',text='综合后的导师方向',citations=[])]
+   view['answer_blocks']=[dict(goal_id='g1',text='综合后的导师方向',citations=[dict(doc_id='d',evidence_id='e',url='https://example.org/source',label='来源原文')])]
    page.reload()
    expect(page.get_by_text('综合后的导师方向',exact=True)).to_be_visible()
    expect(page.get_by_text('材料计算研究',exact=True)).to_have_count(0)
    expect(page.get_by_text('查看点点回答',exact=True)).to_have_count(0)
    expect(page.get_by_role('heading',name='小红书点点')).to_have_count(0)
    expect(source).to_have_attribute('href','https://example.org/source')
+   expect(page.get_by_role('region',name='已核对的搜索结果').locator('a[href="https://example.org/source"]')).to_have_count(1)
    view['answer_blocks']=[]
    report.update(status='unavailable',reason='DIANDIAN_ACCOUNT_RESTRICTED',answer='',references=[])
    page.reload()
