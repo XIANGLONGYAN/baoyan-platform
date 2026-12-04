@@ -292,7 +292,7 @@ NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落�
 PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
 
 
-async def search_official(owner, query, *, notices_only=False):
+async def search_official(owner, query, *, notices_only=False, original_query=False):
     """Share public search while retaining the owner-bound adapter interface."""
     deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
     explicit_urls = URL_PATTERN.findall(query)
@@ -316,7 +316,10 @@ async def search_official(owner, query, *, notices_only=False):
     else:
         web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
         try:
-            hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
+            if original_query:
+                hits = await asyncio.wait_for(web.search(query, original_query=True), timeout=14)
+            else:
+                hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
         except TimeoutError as error:
             raise WebError('OFFICIAL_SEARCH_TIMEOUT') from error
     candidates = {}

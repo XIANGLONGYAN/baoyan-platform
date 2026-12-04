@@ -31,7 +31,9 @@ class RecoveryRequest(BaseModel):
 
 def install(router, path, owner_dependency, execute, cached_plan=None, preference_reader=None, tasks=None, library=None, feedback_reader=None):
     from .workflow_api import install as install_workflow
-    install_workflow(router,path,owner_dependency,execute,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,feedback_reader=feedback_reader,library=library)
+    from .official import search_official
+    workflow = install_workflow(router,path,owner_dependency,execute,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,feedback_reader=feedback_reader,library=library)
+    workflow.fallback_search = search_official
     from .api import Source
     from .search_memory import install as install_memory, read_memory, apply_memory
     install_memory(router, path, owner_dependency)
