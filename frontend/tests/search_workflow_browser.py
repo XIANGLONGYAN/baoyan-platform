@@ -199,5 +199,8 @@ with TemporaryDirectory() as temporary:
    view['state']='completed'
    expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible(timeout=8000)
    assert len(retried)==2
+   page.unroute('**/workflow/tasks/**',diandian_route)
+   from workflow_repeat_search import check_retries
+   check_retries(page,'http://localhost:5173/research')
    page.close();print(width,'PASS')
   browser.close()
