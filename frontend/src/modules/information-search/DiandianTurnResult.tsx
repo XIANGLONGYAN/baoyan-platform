@@ -6,6 +6,11 @@ import type { components } from './api.generated';
 type Report = components['schemas']['DiandianReport'] & Pick<components['schemas']['Result'],'authorization_url'>;
 
 const reasons: Record<string,string> = {
+  DIANDIAN_NOT_CONFIGURED: '当前工作台尚未启用点点连接。',
+  DIANDIAN_BROWSER_UNAVAILABLE: '点点浏览器暂时不可用，本轮未取得回答。',
+  DIANDIAN_COMPOSER_UNAVAILABLE: '点点输入框暂时不可用，本轮问题未发送。',
+  DIANDIAN_SUBMIT_FAILED: '本轮问题未能提交给点点。',
+  DIANDIAN_REFERENCES_MISSING: '点点返回的回答缺少可核对的原文链接。',
   DIANDIAN_LOGIN_REQUIRED: '点点需要本人登录。',
   DIANDIAN_ACCOUNT_RESTRICTED: '点点提示当前账号受限（300011）。请稍后重试本轮。',
   DIANDIAN_AUTHORIZATION_ERROR: '点点官网返回授权错误，本轮未取得回答。',

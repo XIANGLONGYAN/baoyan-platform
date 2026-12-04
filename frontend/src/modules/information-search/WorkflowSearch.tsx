@@ -217,7 +217,7 @@ function OwnedWorkflow() {
         {direction&&<span>{direction}</span>}</summary>{body}</details>:<div className="experience-answer" key={i}>{body}</div>;
     })}
       {display.xhs_search_mode==='diandian'&&!!display.diandian_reports?.length&&<DiandianTurnResult reports={display.diandian_reports} embedded={display.answer_blocks.map(block=>block.text)}/>}
-      {!display.cards.length&&!display.answer_blocks.length&&!display.diandian_reports?.some(r=>r.status==='ready'&&r.references?.length)&&!pendingRecovery&&!busy&&display.turn_id===current?.turn_id&&<p role="status">本次没有找到符合要求的可读资料。</p>}
+      {!display.cards.length&&!display.answer_blocks.length&&!(display.xhs_search_mode==='diandian'&&display.diandian_reports?.length)&&!pendingRecovery&&!busy&&display.turn_id===current?.turn_id&&<p role="status">本次没有找到符合要求的可读资料。</p>}
       <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}>
         <p>{sourceLabel(display,card.platform)}{card.publisher?' · '+card.publisher:''}</p>
         <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>

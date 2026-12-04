@@ -173,8 +173,16 @@ with TemporaryDirectory() as temporary:
      view.update(platform_status={'xiaohongshu':'completed'})
     route.fulfill(json=view)
    page.route('**/workflow/tasks/**',diandian_route)
+   for reason,message in [('DIANDIAN_NOT_CONFIGURED','当前工作台尚未启用点点连接。'),('DIANDIAN_BROWSER_UNAVAILABLE','点点浏览器暂时不可用，本轮未取得回答。')]:
+    report['reason']=reason
+    page.goto(original_url)
+    expect(page.get_by_text(message,exact=True)).to_be_visible()
+    expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
+    expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   report['reason']='DIANDIAN_LOGIN_REQUIRED'
    page.goto(original_url)
    expect(page.get_by_role('button',name='登录点点')).to_be_visible()
+   expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
    page.get_by_role('button',name='已登录，继续搜索').click()
    expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible()
    source=page.get_by_role('navigation',name='本轮原文').get_by_role('link',name='来源原文')
