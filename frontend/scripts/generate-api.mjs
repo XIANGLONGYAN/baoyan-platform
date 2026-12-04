@@ -43,6 +43,8 @@ from fastapi import FastAPI
 from baoyan.modules.message_sources.api import create_router
 app = FastAPI()
 app.include_router(create_router(Path('unused.sqlite3'), lambda: 'schema-only'))
+from baoyan.modules.message_sources.latest import create_router as latest_router
+app.include_router(latest_router(None, Path('unused.sqlite3'), Path('unused.sqlite3'), lambda: 'schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'information-library': `
 import json
