@@ -567,6 +567,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/diandian": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect */
+        get: operations["inspect_web_api_information_search_workflow_tasks__task__turns__turn__diandian_get"];
+        put?: never;
+        /** Search */
+        post: operations["search_web_api_information_search_workflow_tasks__task__turns__turn__diandian_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/diandian/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Main */
+        post: operations["retry_main_web_api_information_search_workflow_tasks__task__turns__turn__diandian_retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/recover": {
         parameters: {
             query?: never;
@@ -792,6 +827,45 @@ export interface components {
         Created: {
             /** Id */
             id: string;
+        };
+        /** DiandianReport */
+        DiandianReport: {
+            /**
+             * Answer
+             * @default
+             */
+            answer: string;
+            /** Authorization Url */
+            authorization_url?: string | null;
+            /** Goal Id */
+            goal_id: string;
+            /** Question */
+            question: string;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /** References */
+            references?: components["schemas"]["DiandianSourceReference"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ready" | "unavailable" | "running";
+        };
+        /** DiandianSourceReference */
+        DiandianSourceReference: {
+            /**
+             * Read Status
+             * @default source_link
+             * @enum {string}
+             */
+            read_status: "readable" | "source_link";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
         };
         /** DiscoveryInput */
         DiscoveryInput: {
@@ -1191,6 +1265,48 @@ export interface components {
             /** Task Id */
             task_id: string;
         };
+        /** Reference */
+        Reference: {
+            /**
+             * Read Status
+             * @default source_link
+             * @enum {string}
+             */
+            read_status: "source_link" | "readable";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** Result */
+        Result: {
+            /**
+             * Answer
+             * @default
+             */
+            answer: string;
+            /** Authorization Url */
+            authorization_url?: string | null;
+            /**
+             * Auto Search
+             * @default false
+             */
+            auto_search: boolean;
+            /** Question */
+            question: string;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /** References */
+            references?: components["schemas"]["Reference"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "not_started" | "running" | "ready" | "unavailable";
+        };
         /** RoundRequest */
         RoundRequest: {
             /**
@@ -1482,10 +1598,21 @@ export interface components {
             /** Cards */
             cards?: components["schemas"]["Card"][];
             /**
+             * Diandian Available
+             * @default false
+             */
+            diandian_available: boolean;
+            /** Diandian Reports */
+            diandian_reports?: components["schemas"]["DiandianReport"][];
+            /**
              * Has More
              * @default false
              */
             has_more: boolean;
+            /** Platform Reasons */
+            platform_reasons?: {
+                [key: string]: string;
+            };
             /** Platform Status */
             platform_status?: {
                 [key: string]: string;
@@ -1502,6 +1629,12 @@ export interface components {
             task_id: string;
             /** Turn Id */
             turn_id: string;
+            /**
+             * Xhs Search Mode
+             * @default notes
+             * @enum {string}
+             */
+            xhs_search_mode: "notes" | "diandian";
         };
         /** ValidationError */
         ValidationError: {
@@ -2751,6 +2884,104 @@ export interface operations {
                 "application/json": components["schemas"]["ConfirmRequest"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    inspect_web_api_information_search_workflow_tasks__task__turns__turn__diandian_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Result"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_web_api_information_search_workflow_tasks__task__turns__turn__diandian_post: {
+        parameters: {
+            query?: {
+                retry?: boolean;
+            };
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Result"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_main_web_api_information_search_workflow_tasks__task__turns__turn__diandian_retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

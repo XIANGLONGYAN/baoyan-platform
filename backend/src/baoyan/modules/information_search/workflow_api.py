@@ -40,4 +40,6 @@ def install(router,path,owner_dependency,execute,*,runner=None,verify=None,tasks
     @router.post('/workflow/tasks/{task}/turns/{turn}/cards/{identifier}',response_model=Item)
     def save_card(task:UUID,turn:UUID,identifier:str,owner:str=Depends(owner_dependency)):
         return runtime.save_card(owner,task,turn,identifier)
+    from . import diandian_turn
+    diandian_turn.install(router,runtime.store,owner_dependency,runtime.retry_diandian)
     return runtime

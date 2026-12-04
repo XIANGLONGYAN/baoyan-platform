@@ -168,7 +168,27 @@ class Card(Contract):
     text_truncated: bool = False
 
 
+class DiandianSourceReference(Contract):
+    read_status: Literal["readable","source_link"] = "source_link"
+    title: str
+    url: str
+
+
+class DiandianReport(Contract):
+    goal_id: str
+    question: str
+    status: Literal['ready','unavailable','running']
+    answer: str = ''
+    references: list[DiandianSourceReference] = Field(default_factory=list)
+    authorization_url: str | None = None
+    reason: str = ''
+
+
 class TurnView(Contract):
+    xhs_search_mode: Literal['notes','diandian'] = 'notes'
+    diandian_reports: list[DiandianReport] = Field(default_factory=list)
+    diandian_available: bool = False
+    platform_reasons: dict[str,str] = Field(default_factory=dict)
     task_id: str
     turn_id: str
     scope_version: int

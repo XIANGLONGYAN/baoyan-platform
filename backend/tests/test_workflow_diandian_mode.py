@@ -1,0 +1,128 @@
+import asyncio
+import httpx
+import pytest
+from test_search_workflow import Fixture, body, setup
+from baoyan.modules.information_search import diandian_turn
+
+
+@pytest.mark.asyncio
+async def test_mode_is_pinned_notes_never_called_and_retry_keeps_other_sources(tmp_path,monkeypatch):
+    fixture=Fixture()
+    fixture.ask=True
+    owner,app,runtime=setup(tmp_path,fixture)
+    calls=[]
+    async def query(owner,task,turn,question,*,store,retry=False):
+        calls.append((owner,question,retry))
+        if not retry:
+            return dict(status='unavailable', reason='DIANDIAN_LOGIN_REQUIRED')
+        return dict(status='ready', answer='该校学生建议先了解各实验室项目。',
+                    references=[{'title':'已列参考笔记','url':'https://www.xiaohongshu.com/explore/example','read_status':'source_link'}])
+    monkeypatch.setattr(diandian_turn,'query_for_workflow',query)
+    monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE','diandian')
+    req=body(question='original')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        v=(await c.post('/w/workflow/turns',json=req)).json()
+        assert v['xhs_search_mode']=='diandian'
+        monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE','notes')
+        url=f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
+        v=(await c.post(url+'/confirm',json={'confirmations':[{'field':q['field'],'value':'','skipped':True} for q in v['questions']]})).json()
+        assert v['state']=='completed' and len(calls)==1
+        assert 'original' in calls[0][1] and 'public interview' in calls[0][1]
+        assert all('xiaohongshu' not in sources for _,_,sources in fixture.searches)
+        assert v['platform_reasons']['xiaohongshu']=='DIANDIAN_LOGIN_REQUIRED'
+        original_cards=v['cards']
+        owner[0]='other'
+        assert (await c.post(url+'/diandian/retry')).status_code==404
+        owner[0]='alice'
+        v=(await c.post(url+'/diandian/retry')).json()
+        assert v['cards']==original_cards and v['platform_status']['xiaohongshu']=='completed'
+        assert len(calls)==2 and calls[-1][2]
+        assert any(c['url'].endswith('/example') for b in v['answer_blocks'] for c in b['citations'])
+        assert v['diandian_reports'][0]['references'][0]['read_status']=='source_link'
+        assert (await c.get(url)).json()['diandian_reports']==v['diandian_reports']
+        await c.post(url+'/diandian/retry')
+        assert len(calls)==2
+
+
+@pytest.mark.asyncio
+async def test_cancel_running_diandian_query(tmp_path,monkeypatch):
+    fixture=Fixture()
+    owner,app,runtime=setup(tmp_path,fixture)
+    started,stopped=asyncio.Event(),asyncio.Event()
+    async def query(*args,**kwargs):
+        started.set()
+        try:
+            await asyncio.sleep(30)
+        finally:
+            stopped.set()
+    monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE','diandian')
+    monkeypatch.setattr(diandian_turn,'query_for_workflow',query)
+    req=body()
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        running=asyncio.create_task(c.post('/w/workflow/turns',json=req))
+        await asyncio.wait_for(started.wait(),5)
+        url=f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
+        assert (await c.delete(url)).status_code==204
+        assert (await asyncio.wait_for(running,5)).json()['state']=='cancelled'
+        assert stopped.is_set()
+        assert (await c.get(url)).json()['diandian_reports']==[]
+
+@pytest.mark.asyncio
+async def test_ready_report_is_composed_with_the_other_sources(tmp_path,monkeypatch):
+    fixture=Fixture()
+    _,app,runtime=setup(tmp_path,fixture)
+    called=[]
+    async def query(owner,task,turn,question,*,store,retry=False):
+        called.append(question)
+        return dict(status='ready',answer='点点答复',references=[{'url':'https://www.xiaohongshu.com/explore/verified','title':'平台列出的笔记'}])
+    async def model(stage,data,choice,schema):
+        if stage=='compose' and 'existing_cited_answers' in data:
+            official=data['existing_cited_answers'][0]['citations']
+            reference=data['approved_materials'][0]['references'][0]
+            return {'answer_blocks':[{'goal_id':'g1','text':'官网与点点回答的综合结果。','citations':[ *official,reference]}]}
+        return await fixture.model(stage,data,choice,schema)
+    runtime.runner=model
+    monkeypatch.setattr(diandian_turn,'query_for_workflow',query)
+    monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE','diandian')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        v=(await c.post('/w/workflow/turns',json=body())).json()
+        assert v['state']=='completed' and len(called)==1
+        assert len(v['answer_blocks'])==1
+        b=v['answer_blocks'][0]
+        assert b['text']=='官网与点点回答的综合结果。'
+        assert any(c['url'].endswith('/verified') for c in b['citations'])
+        assert all('xiaohongshu' not in sources for _,_,sources in fixture.searches)
+
+@pytest.mark.asyncio
+async def test_authorization_receipt_is_visible_while_other_source_is_still_searching(tmp_path,monkeypatch):
+    fixture = Fixture()
+    release=asyncio.Event()
+    entered=asyncio.Event()
+    ordinary=fixture.execute
+    async def slow_source(payload,owner,**kwargs):
+        entered.set()
+        await release.wait()
+        return await ordinary(payload,owner,**kwargs)
+    fixture.execute=slow_source
+    _,app,_=setup(tmp_path,fixture)
+    async def login(*args,**kwargs):
+        return dict(status='unavailable',reason='DIANDIAN_LOGIN_REQUIRED',authorization_url='/auth/diandian')
+    monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE','diandian')
+    monkeypatch.setattr(diandian_turn,'query_for_workflow',login)
+    req=body(question='请结合官网和小红书检索')
+    path=f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
+        pending=asyncio.create_task(c.post('/w/workflow/turns',json=req))
+        try:
+            await asyncio.wait_for(entered.wait(),3)
+            async with asyncio.timeout(3):
+                while True:
+                    v=(await c.get(path)).json()
+                    if v['diandian_reports']:break
+                    await asyncio.sleep(.02)
+            assert not pending.done() and v['state']=='searching'
+            assert v['diandian_reports'][0]['authorization_url']=='/auth/diandian'
+            assert v['platform_reasons']['xiaohongshu']=='DIANDIAN_LOGIN_REQUIRED'
+        finally:
+            release.set()
+            await pending

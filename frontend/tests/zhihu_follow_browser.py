@@ -59,7 +59,7 @@ def check_page(browser, origin, client, width, tick, report):
         expect(follow.get_by_text("知乎索引线索 · 已启用", exact=True)).to_be_visible()
         follow.screenshot(path=PROOF / f"{width}-enabled.png")
         tick(2)
-        page.goto(origin + "/research/messages")
+        page.goto(origin + "/research/messages?digest=messages&tools=wechat")
         page.get_by_label("消息类型").select_option("zhihu")
         row = page.locator("li").filter(has=page.get_by_role("heading", name=TITLE, exact=True))
         expect(row.get_by_role("link", name="打开知乎原文")).to_have_attribute("href", URL)
@@ -80,7 +80,7 @@ def check_page(browser, origin, client, width, tick, report):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         follow.screenshot(path=PROOF / f"{width}-paused.png")
 
-        page.goto(origin + "/research/messages")
+        page.goto(origin + "/research/messages?digest=messages&tools=wechat")
         expect(row.get_by_role("button", name="已读", exact=True)).to_be_disabled()
         page.goto(origin + "/research/unified?source=")
         page.get_by_text("定时关注与近期来源", exact=True).click()
@@ -93,7 +93,7 @@ def check_page(browser, origin, client, width, tick, report):
         expect(empty).to_be_visible()
         empty.locator("..").screenshot(path=PROOF / f"{width}-removed.png")
         with page.expect_response(lambda r: "/information-search/zhihu-inbox?" in r.url) as inbox:
-            page.goto(origin + "/research/messages")
+            page.goto(origin + "/research/messages?digest=messages&tools=wechat")
         assert inbox.value.ok and inbox.value.json()["items"] == []
         expect(page.get_by_label("消息类型")).to_be_visible()
         expect(row).to_have_count(0)
