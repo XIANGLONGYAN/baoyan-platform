@@ -107,3 +107,44 @@ def test_funded_project_grounding_survives_broad_research_heading():
     goal={'content':{'value':'推荐实际使用机器学习研究界面的教师','status':'explicit'}}
     quotes=quoted_passages(paragraphs(body),goal)
     assert any('机器学习的固体界面建模' in q for q in quotes.values())
+
+@pytest.mark.asyncio
+async def test_empty_initial_search_retries_official_source_through_turn_route(tmp_path):
+    import httpx
+    from test_search_workflow import Fixture, body, setup
+
+    fixture = Fixture()
+    fixture.empty = True
+    ordinary_model = fixture.model
+
+    async def scoped_model(stage, payload, choice, schema):
+        result = await ordinary_model(stage, payload, choice, schema)
+        if stage == 'interpret':
+            result['scope_patch']['goals.g1.school'] = {
+                'value': '天津大学', 'status': 'explicit', 'source': 'turn:' + payload['turn_id']
+            }
+        return result
+
+    fixture.model = scoped_model
+    _, app, runtime = setup(tmp_path, fixture)
+    calls = []
+    question = '天津大学 面试经验'
+    url = 'https://cs.tju.edu.cn/info/123.htm'
+
+    async def official(owner, query, original_query):
+        calls.append((owner, query, original_query))
+        if not original_query:
+            return []
+        return [dict(platform='official', title='天津大学面试安排', url=url,
+                     read_status='readable', read_text='学院本次面试包含个人陈述和综合问答。')]
+
+    runtime.fallback_search = official
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        turn = body(question=question)
+        response = await client.post('/w/workflow/turns', json=turn)
+        view = response.json()
+        assert view['state'] == 'completed', view
+        assert calls == [('alice', '天津大学', False), ('alice', question, True)]
+        assert view['cards'][0]['url'] == view['answer_blocks'][0]['citations'][0]['url'] == url
+        stored = await client.get(f"/w/workflow/tasks/{turn['task_id']}/turns/{turn['turn_id']}")
+        assert stored.json()['answer_blocks'] == view['answer_blocks']
