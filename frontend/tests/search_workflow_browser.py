@@ -199,6 +199,14 @@ with TemporaryDirectory() as temporary:
    page.reload()
    expect(source).to_be_visible()
    assert len(retried)==1
+   view['answer_blocks']=[dict(goal_id='g1',text='综合后的导师方向',citations=[])]
+   page.reload()
+   expect(page.get_by_text('综合后的导师方向',exact=True)).to_be_visible()
+   expect(page.get_by_text('材料计算研究',exact=True)).to_have_count(0)
+   expect(page.get_by_text('查看点点回答',exact=True)).to_have_count(0)
+   expect(page.get_by_role('heading',name='小红书点点')).to_have_count(0)
+   expect(source).to_have_attribute('href','https://example.org/source')
+   view['answer_blocks']=[]
    report.update(status='unavailable',reason='DIANDIAN_ACCOUNT_RESTRICTED',answer='',references=[])
    page.reload()
    expect(page.get_by_text('点点提示当前账号受限（300011）。请稍后重试本轮。')).to_be_visible()

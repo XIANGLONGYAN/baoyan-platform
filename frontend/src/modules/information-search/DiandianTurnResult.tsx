@@ -62,21 +62,18 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
   </section>;
 }
 
-export default function DiandianTurnResult({reports,embedded}:{reports:Report[];embedded:string[]}) {
+export default function DiandianTurnResult({reports,hasAnswer}:{reports:Report[];hasAnswer:boolean}) {
   const results=reports.filter(r=>!['DIANDIAN_LOGIN_REQUIRED','DIANDIAN_AUTH_WINDOW_OPEN','DIANDIAN_BUSY','DIANDIAN_ACCOUNT_RESTRICTED'].includes(r.reason||''));
-  if(!results.length)return null;
-  return <section aria-label="小红书点点"><h3>小红书点点</h3>
+  const shown=new Set<string>();
+  return <>
     {results.map(report=>{
       const refs=(report.references||[]).filter(link=>/^https?:\/\//i.test(link.url));
-      const verified=report.status==='ready'&&report.answer?.trim()&&refs.length>0;
-      return <div key={report.goal_id}>{reports.length>1&&<h4>{report.question}</h4>}
-        {verified ? <>{!embedded.some(text=>text.includes(report.answer!.trim()))&&
-          (embedded.length?<details><summary>查看点点回答</summary><p style={{whiteSpace:'pre-wrap'}}>{report.answer}</p></details>:
-            <p style={{whiteSpace:'pre-wrap'}}>{report.answer}</p>)}
-          <ul>{refs.map(link=><li key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.title||'查看原文'}</a>
-            {link.read_status==='source_link'?' · 正文待核':link.read_status==='readable'?' · 已读正文':''}</li>)}</ul></> :
-          <p role="status">{reasons[report.reason||'']||'本轮未取得带原文来源的点点回答。'}</p>}
-      </div>;
+      const answer=report.status==='ready'&&refs.length ? report.answer?.trim() : '';
+      if(report.status==='running'||(hasAnswer&&report.reason!=='DIANDIAN_VERIFICATION_REQUIRED'))return null;
+      const text=answer||reasons[report.reason||'']||'本轮未取得带原文来源的点点回答。';
+      if(shown.has(text))return null;
+      shown.add(text);
+      return answer?<p key={report.goal_id} style={{whiteSpace:'pre-wrap'}}>{text}</p>:<p key={report.goal_id} role="status">{text}</p>;
     })}
-  </section>;
+  </>;
 }
