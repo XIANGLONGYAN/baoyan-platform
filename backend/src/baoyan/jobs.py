@@ -65,6 +65,11 @@ def build_queue(settings: Settings):
     dispatch_notices.__module__ = "baoyan.modules.official_notices.service"
     huey.notice_dispatch = huey.periodic_task(crontab(minute='*/5'), name="baoyan.notices.dispatch", retries=0)(dispatch_notices)
 
+    @huey.periodic_task(crontab(), name="baoyan.message_sources.scheduled_keywords", retries=0)
+    def dispatch_keyword_watches():
+        from .modules.message_sources.scheduled_sources import run
+        run(settings)
+
     def dispatch_information_follows():
         from .modules.information_search.follow_runner import run_due
         from .modules.information_search.follows import Store

@@ -443,6 +443,8 @@ def create_web_app(
     ))
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
+    from baoyan.modules.message_sources.scheduled import create_router as scheduled_router
+    app.include_router(scheduled_router(notices, message_path, owner))
     from baoyan.modules.message_sources.latest import create_router as latest_router
     app.include_router(latest_router(notices, follow_path, message_path, owner))
 
