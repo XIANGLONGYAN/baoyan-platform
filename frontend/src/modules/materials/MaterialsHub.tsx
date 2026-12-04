@@ -70,7 +70,6 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
   const requestIds = useRef(new Map<string, string>());
   const take = (key: string) => { if (!requestIds.current.has(key)) requestIds.current.set(key, crypto.randomUUID()); return requestIds.current.get(key)!; };
   const draft = useRef<api.Material | null>(null);
-  const uploaded = useRef<string | null>(null);
   const requirementsApplied = useRef(false);
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
@@ -78,7 +77,7 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
   const templateKind = kind === 'resume' ? 'resume_docx' : kind === 'presentation' ? 'ppt' : null;
   const templates = (library.data || []).filter(t => t.kind === templateKind);
   const defaultTemplate = kind === 'presentation' ? 'ppt-academic-blue' : 'resume-cn-classic';
-  const template = templates.find(t => t.id === templateChoice)?.id || (templates.some(t => t.id === defaultTemplate) ? defaultTemplate : templates[0]?.id) || (kind === 'presentation' ? 'ppt-classic' : 'classic');
+  const template = (templateChoice && (kind === 'resume' ? isTemplate(templateChoice) : kind === 'presentation' && ppt.isTemplate(templateChoice)) ? templateChoice : null) || (templates.some(t => t.id === defaultTemplate) ? defaultTemplate : templates[0]?.id) || (kind === 'presentation' ? 'ppt-classic' : 'classic');
   const selectedTemplate = templates.find(t => t.id === template);
   const picker = useRef<HTMLDivElement>(null);
   const attachment = useRef<api.SourceFile | null>(null);
@@ -120,7 +119,10 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
         }
         draft.current = made;
       }
-      if (folderId) await request(`/materials/documents/${made.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: folderId }) });
+      if (folderId) {
+        made = await request<api.Material>(`/materials/documents/${made.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: folderId, expected_revision: made.revision, title: made.title, body: made.body, reviewed: made.reviewed }) });
+        draft.current = made;
+      }
       if (!blank && referenceProfile && kind === 'resume' && requirements.trim() && made.content && !requirementsApplied.current) {
         const result = await post<components['schemas']['AssistRead']>('resume/revise', { request_id: take('requirements'), document_id: made.id, content: made.content, instruction: requirements.slice(0, 1000) });
         made = await request<api.Material>(`/materials/resume/${made.id}`, { method: 'PUT', expectedUser: owner, body: JSON.stringify({ expected_revision: made.revision, title: made.title, template: made.template, content: normalize(result.content), reviewed: false }) });
@@ -131,7 +133,10 @@ export function MaterialsHub({ onOpened, folderId }: { onOpened: (record: api.Ma
         made = await forms.save(made.id, { request_id: take('form-output'), expected_revision: made.revision, expected_profile_revision: profile.latest?.profile_revision || 0, title: made.title, photo_file_id: made.form.photo_file_id, ai_field_ids: made.form.fields.filter(f => f.source === 'ai').map(f => f.id), values: made.form.fields.map(f => ({ id: f.id, value: f.value || '' })) }, owner);
         draft.current = made;
       }
-      if (folderId) await request(`/materials/documents/${made.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: folderId }) });
+      if (folderId) {
+        made = await request<api.Material>(`/materials/documents/${made.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: folderId, expected_revision: made.revision, title: made.title, body: made.body, reviewed: made.reviewed }) });
+        draft.current = made;
+      }
       if (application) await hub.link({ request_id: take('link'), application_id: application, item_id: item, document_id: made.id, revision: made.revision }, owner);
       if (alive.current) onOpened(made);
     } catch (value) {
