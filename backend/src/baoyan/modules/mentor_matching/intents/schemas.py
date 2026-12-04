@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-from ..discovery import CandidateRead, Source
+from ..discovery import CandidateRead, Source, SourceSnapshot
 from ...profile_intake.context import Evidence
 from baoyan.web_sources import official_url
 
@@ -56,7 +56,7 @@ class Preferences(Input):
     personal_info: PersonalInfo = Field(default_factory=PersonalInfo)
     note: str = Field(default='', max_length=4000)
     tags: list[str] = Field(default_factory=list, max_length=12)
-    priority: int = Field(default=0, ge=0, le=5, strict=True)
+    priority: int = Field(default=0, ge=0, strict=True)
     position: int = Field(default=0, ge=0, le=9999, strict=True)
     archived: bool = False
 
@@ -92,7 +92,7 @@ class ManualTarget(Input):
 class Create(Input):
     request_id: UUID
     discovery_id: UUID | None = None
-    candidate_index: int | None = Field(default=None, ge=0, le=5)
+    candidate_index: int | None = Field(default=None, ge=0)
     manual: ManualTarget | None = None
     library_id: str | None = Field(default=None, min_length=1, max_length=200)
     dataset_version: str | None = Field(default=None, min_length=1, max_length=200)
@@ -114,6 +114,24 @@ class Edit(Input):
     request_id: UUID
     expected_revision: int = Field(ge=1, strict=True)
     preferences: Preferences
+
+
+class HomepageRead(Input):
+    expected_revision: int = Field(ge=1, strict=True)
+    homepage: str = Field(default='', max_length=2000)
+    custom_fields: list[str] = Field(default_factory=list, max_length=30)
+
+    @field_validator('custom_fields')
+    @classmethod
+    def custom_names(cls, values):
+        if any(not v.strip() or len(v) > 100 for v in values):
+            raise ValueError('信息名称1至100字')
+        return list(dict.fromkeys(v.strip() for v in values))
+
+
+class HomepageDraft(Input):
+    info: PersonalInfo
+    source: SourceSnapshot
 
 
 class Reorder(Input):
@@ -185,4 +203,4 @@ class Coverage(Input):
     schools: list[CoverageSchool]
     saved_targets: int
     source_pages: int
-    note: str = '仅统计本账号已保存的意向及来源；不代表院校全量师资、身份已核验或当年招生覆盖。未启动批量采集。'
+    note: str = '按院校整理已收藏导师和保存的官网资料。'
