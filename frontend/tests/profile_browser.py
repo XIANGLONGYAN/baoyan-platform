@@ -37,7 +37,7 @@ import test_web
 
 PROOF = ROOT / "var/profile-proof"
 AREAS = ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]
-TABS = ["入门问卷", "个人画像", "材料制作", "文件夹"]
+TABS = ["入门问卷", "个人画像", "我的材料"]
 STUDENT = {
     "application": {"progress": ["正在准备材料", "已联系导师"]},
     "path": {"accepted_paths": ["学术型硕士", "直接攻读博士"], "primary": "学术型硕士", "after_master": "倾向继续读博"},
