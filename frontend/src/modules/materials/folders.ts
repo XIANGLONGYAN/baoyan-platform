@@ -4,7 +4,7 @@ import type { FileFolder } from '../profile/portfolio';
 
 // Integration contract from BRIEF-common. Replace these additive types with generated
 // schemas when the backend change lands; never edit api.generated.ts by hand.
-export type MaterialFolder = Omit<FileFolder, 'system_key' | 'file_count'> & { system_key?: string | null; item_count?: number };
+export type MaterialFolder = Omit<FileFolder, 'system_key' | 'file_count' | 'item_count'> & { system_key?: string | null; item_count?: number };
 export type FolderItem = { kind: 'document' | 'file'; id: string; title: string; material_kind?: MaterialSummary['kind']; filename?: string; media_type?: string; bytes?: number; revision?: number; reviewed?: boolean; updated_at: string };
 export const materialFoldersKey = (owner: string) => ['materials', owner, 'folders'] as const;
 export const folderItemsKey = (owner: string, id: string) => ['materials', owner, 'folder-items', id] as const;
