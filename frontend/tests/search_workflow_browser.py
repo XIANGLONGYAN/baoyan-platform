@@ -158,5 +158,49 @@ with TemporaryDirectory() as temporary:
    (proof/f'{width}-races.json').write_text(json.dumps(dict(pagination_late_response_ignored=True,cancel_late_response_keeps_current_task=True,followup_sent_to_current_task=True)),encoding='utf-8')
    owner[0]='bob';page.goto(original_url+'&q=alice-secret');expect(page.get_by_label('你想了解什么？')).to_have_value('')
    expect(page.get_by_role('region',name='已核对的搜索结果')).to_have_count(0)
+   # A retrieved Diandian answer can be the only evidence in a turn.
+   view=dict(persisted,task_id=ids['task'][0],turn_id=ids['turn'][0],cards=[],answer_blocks=[],
+             xhs_search_mode='diandian',platform_status={'xiaohongshu':'unavailable'})
+   report=dict(goal_id='g1',question='材料导师推荐',status='unavailable',reason='DIANDIAN_LOGIN_REQUIRED',
+               authorization_url='/web-api/test/authorize',answer='',references=[])
+   view['diandian_reports']=[report]
+   retried=[]
+   def diandian_route(route):
+    if route.request.method=='POST':
+     assert route.request.url.endswith('/diandian/retry')
+     retried.append(True)
+     report.update(status='ready',reason=None,answer='材料计算研究',references=[dict(title='来源原文',url='https://example.org/source',read_status='source_link')])
+     view.update(platform_status={'xiaohongshu':'completed'})
+    route.fulfill(json=view)
+   page.route('**/workflow/tasks/**',diandian_route)
+   page.goto(original_url)
+   expect(page.get_by_role('button',name='登录点点')).to_be_visible()
+   page.get_by_role('button',name='已登录，继续搜索').click()
+   expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible()
+   source=page.get_by_role('navigation',name='本轮原文').get_by_role('link',name='来源原文')
+   expect(source).to_have_attribute('href','https://example.org/source')
+   expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
+   page.reload()
+   expect(source).to_be_visible()
+   assert len(retried)==1
+   report.update(status='unavailable',reason='DIANDIAN_ACCOUNT_RESTRICTED',answer='',references=[])
+   page.reload()
+   expect(page.get_by_text('点点提示当前账号受限（300011）。请稍后重试本轮。')).to_be_visible()
+   expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   expect(page.get_by_role('button',name='重试本轮',exact=True)).to_be_visible()
+   assert len(retried)==1
+   view['state']='searching'
+   report['reason']='DIANDIAN_LOGIN_REQUIRED'
+   page.reload()
+   expect(page.get_by_role('progressbar')).to_be_visible()
+   page.get_by_role('button',name='已登录，继续搜索').click()
+   expect(page.get_by_role('button',name='已记录，将在本轮继续')).to_be_disabled()
+   assert len(retried)==1
+   view['state']='completed'
+   expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible(timeout=8000)
+   assert len(retried)==2
+   page.unroute('**/workflow/tasks/**',diandian_route)
+   from workflow_repeat_search import check_retries
+   check_retries(page,'http://localhost:5173/research')
    page.close();print(width,'PASS')
   browser.close()

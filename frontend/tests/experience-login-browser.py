@@ -81,6 +81,16 @@ def verify_workflow_recovery(browser, width, mode):
     verification = mode in ('verification-failed', 'verification-partial')
     incomplete = mode in ('poll-verify', 'poll-error')
 
+    def expect_source_links(card, timeout=5000):
+        title, url = card['title'], card['url']
+        sources = page.get_by_role('navigation', name='本轮原文')
+        cards = page.locator('.experience-card-grid')
+        for section in (sources, cards):
+            link = section.get_by_role('link', name=title, exact=True)
+            expect(link).to_be_visible(timeout=timeout)
+            expect(link).to_have_attribute('href', url)
+            expect(link).to_have_attribute('target', '_blank')
+
     def serve(route):
         path = urlsplit(route.request.url).path
         if path.endswith('/auth/me'):
@@ -179,7 +189,7 @@ def verify_workflow_recovery(browser, width, mode):
             assert len(task_checks) == 2 and len(qr_requests) == 1 and not retry_requests
             assert page.url == start_url
         elif mode == 'ready':
-            expect(page.get_by_role('link', name=resumed['title'])).to_be_visible()
+            expect_source_links(resumed)
             assert recovered == [source_task] and not qr_requests and not retry_requests
         elif mode == 'partial-error':
             button = page.get_by_role('button', name='重新检查登录状态')
@@ -198,7 +208,7 @@ def verify_workflow_recovery(browser, width, mode):
             button = page.get_by_role('button', name='检查授权并继续')
             expect(button).to_be_visible()
             expect(page.get_by_text('请联系管理员', exact=False)).to_have_count(0)
-            expect(page.get_by_role('link', name=other['title'])).to_be_visible()
+            expect_source_links(other)
             button.click()
             expect(page.get_by_text('暂未检测到可用登录', exact=False)).to_be_visible()
             expect(button).to_be_enabled()
@@ -224,16 +234,16 @@ def verify_workflow_recovery(browser, width, mode):
                 expect(dialog.get_by_text('请完成小红书的安全验证后再检查登录状态。')).to_be_visible()
             assert len(retry_requests) == 1 and not recovered
             dialog.get_by_role('button', name='先看其他来源').click()
-            expect(page.get_by_role('link', name=other['title'])).to_be_visible()
+            expect_source_links(other)
         else:
             expect(dialog.get_by_role('img', name='小红书官方登录二维码')).to_be_visible()
             expect(dialog.get_by_text('请用小红书 App', exact=False)).to_be_visible()
             expect(dialog.get_by_text('授权已确认，正在继续本次搜索。', exact=True)).to_be_visible()
             dialog.get_by_role('button', name='先看其他来源').click()
             expect(page.get_by_role('dialog')).not_to_be_visible()
-            expect(page.get_by_role('link', name=other['title'])).to_be_visible()
+            expect_source_links(other)
             expect(page.get_by_text('本次没有找到符合要求的可读资料。', exact=True)).to_have_count(0)
-            expect(page.get_by_role('link', name=resumed['title'])).to_be_visible(timeout=12000)
+            expect_source_links(resumed, timeout=12000)
             assert len(retry_requests) == 1 and recovered == [source_task]
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     finally:
