@@ -374,7 +374,7 @@ class Workflow:
             def payload_for(window):
                 # Fit the entire serialized input, including indexes and goal metadata.
                 windows=[{**view,'unread_segments':list(view['unread_segments'])} for view in window]
-                payload=dict(goal=goal,documents_with_paragraph_ids=windows,
+                payload=dict(question=request.question,goal=goal,documents_with_paragraph_ids=windows,
                     body_read_status={view['doc_id']:'truncated' if view.get('text_truncated') else 'partial' if view['has_unread'] else 'readable' for view in windows})
                 while len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):
                     largest=max(windows,key=lambda view:len(view['unread_segments']))
