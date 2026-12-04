@@ -5,7 +5,7 @@ from pathlib import PurePosixPath
 from PIL import Image, ImageOps
 from pydantic import Field
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 from pydantic import StringConstraints
 
 from .schemas import Input
@@ -30,17 +30,18 @@ class FolderWrite(Input):
 
 
 class FolderCreate(FolderWrite):
-    request_id: UUID
+    request_id: UUID = Field(default_factory=uuid4)
 
 
 class FolderRead(Input):
     id: UUID
     name: str
     kind: Literal['system', 'custom']
-    system_key: FileCategory | None = None
+    system_key: Literal['documents', 'award_certificate', 'transcript', 'language_score', 'resume', 'other'] | None = None
     sort_order: int
     created_at: str
     file_count: int = 0
+    item_count: int = 0
 
 
 def auto_category(name, current_resume=False):

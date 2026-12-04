@@ -92,8 +92,8 @@ class MaterialStore:
             with self.connection() as db:
                 db.execute('BEGIN IMMEDIATE')
                 from .folders import destination
-                folder = destination(db, owner, folder_id, record.category)
-                record.folder_id, record.category = UUID(folder['id']), folder['system_key'] or 'other'
+                folder = destination(db, owner, folder_id, category)
+                record.folder_id, record.category = UUID(folder['id']), (record.category if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
                 old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
@@ -162,7 +162,7 @@ class MaterialStore:
             if folder_id is not None or category is not None:
                 from .folders import destination
                 folder = destination(db, owner, folder_id, category or record.category)
-                record.folder_id, record.category = UUID(folder['id']), folder['system_key'] or 'other'
+                record.folder_id, record.category = UUID(folder['id']), (record.category if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
             if filename is not None:
                 record.filename = filename
             db.execute('UPDATE files SET body=? WHERE owner=? AND id=?', (record.model_dump_json(exclude={'current_resume'}), owner, str(identifier)))
