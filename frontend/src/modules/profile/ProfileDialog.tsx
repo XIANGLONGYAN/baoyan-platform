@@ -14,7 +14,9 @@ export function Dialog({ open, onClose, title, children, className = '' }: {
     return () => { if (dialog.open) dialog.close(); document.body.style.overflow = previous; };
   }, [open]);
   return <dialog ref={ref} className={`dialog ${className}`} aria-labelledby={titleId}
-    onCancel={event => { event.preventDefault(); onClose(); }}
+    // A nested dialog must not dismiss its containing file preview through React event bubbling.
+    onClose={event => event.stopPropagation()}
+    onCancel={event => { event.stopPropagation(); event.preventDefault(); onClose(); }}
     onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="dialog-content"><div className="dialog-heading"><h2 id={titleId}>{title}</h2>
       <button className="icon-button" type="button" aria-label="关闭" onClick={onClose}><X size={20} aria-hidden="true" /></button>

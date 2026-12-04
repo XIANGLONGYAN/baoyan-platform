@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import { ChevronDown, FileText, Folder, Presentation, Package, Upload } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
 import { fileHash } from '../profile/resume';
+import { CertificateRecognition } from '../profile/EvidenceLibrary';
 import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import { MaterialsHub } from './MaterialsHub';
@@ -29,6 +30,7 @@ function FilePreview({ item, owner, close }: { item: FolderItem; owner: string; 
     {data.isPending && <p role="status">正在读取文件…</p>}
     {data.isError && <p role="alert">{materialError(data.error)}<button className="text-button" onClick={() => void data.refetch()}>重试</button></p>}
     {url && <><div className="material-file-preview">{item.media_type?.startsWith('image/') ? <img src={url} alt={item.title} /> : item.media_type === 'application/pdf' ? <object data={url} type="application/pdf" aria-label={item.title}><p>请下载后查看 PDF。</p></object> : item.media_type?.startsWith('text/') ? <pre>{text}</pre> : <p>此格式请下载后查看。</p>}</div><a className="button button--primary" href={url} download={item.filename || item.title}>下载文件</a></>}
+    {item.media_type?.startsWith('image/') && <CertificateRecognition file={item} owner={owner} />}
   </Dialog>;
 }
 
