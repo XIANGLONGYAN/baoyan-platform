@@ -11,7 +11,7 @@ export const create = (body: Input) => request<Job>('/mentor-discovery/jobs', { 
 export const action = (id: string, action: 'cancel' | 'resume') => request<Job>(`/mentor-discovery/jobs/${encodeURIComponent(id)}/${action}`, { method: 'POST' });
 export const source = (id: string, ref: string) => request<components['schemas']['SourceSnapshot']>(`/mentor-discovery/jobs/${encodeURIComponent(id)}/sources/${encodeURIComponent(ref)}`);
 export const active = (item?: Job) => item?.status === 'queued' || item?.status === 'running';
-export const status: Record<Job['status'], string> = { queued: '排队中', running: '正在查找', succeeded: '已完成', partial: '已结束 · 依据不足', failed: '未完成', interrupted: '已中断', cancelled: '已取消' };
+export const status: Record<Job['status'], string> = { queued: '排队中', running: '正在查找', succeeded: '已完成', partial: '本轮查找完成 · 信息待补充', failed: '未完成', interrupted: '已中断', cancelled: '已取消' };
 export const stages: Record<string, string> = { queued: '等待后台开始', planning: '制定检索关键词', searching: '搜索高校与科研院所官网', reading: '阅读官网正文', researching: '整理已读信息', matching: '对照画像与研究依据', complete: '结果已保存', stopped: '任务已停止', interrupted: '任务已中断', failed: '任务未完成', cancelled: '任务已取消' };
 export function message(error: unknown): string {
   const code = error instanceof ApiError ? error.code : typeof error === 'string' ? error : '';

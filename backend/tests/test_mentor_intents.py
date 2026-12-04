@@ -11,6 +11,74 @@ from baoyan.modules.mentor_matching.intents.store import IntentStore
 BASE = '/web-api/mentor-intents'
 
 
+@pytest.mark.parametrize('homepage', ['', 'https://synthetic.edu.cn/manual'])
+def test_homepage_extracts_only_cited_facts_into_draft_without_saving(prepared, monkeypatch, homepage, tmp_path):
+    from types import SimpleNamespace
+    from baoyan.modules.mentor_matching.intents import homepage as service
+    client, _, discovery, *_ = prepared
+    item, _ = add(client, discovery)
+    calls = []
+    async def read(self, url):
+        calls.append(url)
+        return {'url': url, 'title': '合成大学 张老师', 'text': '合成大学 张老师，教授，邮箱 zhang@synthetic.edu.cn。招生方向：催化。',
+                'sha256': 'b' * 64, 'fetched_at': '2026-12-04T00:00:00Z', 'text_truncated': False}
+    async def model(*args, **kwargs):
+        fields = {'title': {'value': '教授', 'quote': '张老师，教授'},
+                  'email': {'value': 'zhang@synthetic.edu.cn', 'quote': '邮箱 zhang@synthetic.edu.cn'},
+                  'phone': {'value': '12345', 'quote': '不存在的电话12345'},
+                  'research': {'value': '机器学习', 'quote': '招生方向：催化'},
+                  '招生方向': {'value': '催化', 'quote': '招生方向：催化'},
+                  'contact_status': {'value': '已联系', 'quote': '合成大学 张老师'}}
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps({'fields': fields})))])
+    monkeypatch.setattr(service.NativeWeb, 'read', read)
+    monkeypatch.setattr(service, 'model_response', model)
+    result = client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': item['revision'], 'homepage': homepage, 'custom_fields': ['招生方向']}, headers=HEADERS)
+    assert result.status_code == 200, result.text
+    draft = result.json()
+    assert draft['info']['title'] == '教授' and draft['info']['email'] == 'zhang@synthetic.edu.cn'
+    assert draft['info']['phone'] == draft['info']['research'] == draft['info']['contact_status'] == ''
+    assert draft['info']['custom_fields'] == {'招生方向': '催化'}
+    assert calls == [homepage or item['homepage']]
+    assert client.get(f'{BASE}/{item["id"]}', headers=HEADERS).json() == item
+    assert client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': 999}, headers=HEADERS).status_code == 409
+    assert client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': 1, 'homepage': 'http://127.0.0.1/private'}, headers=HEADERS).status_code == 502
+    assert len(calls) == 1
+    client.cookies.clear()
+    signup(client, tmp_path/'accounts', 'other-homepage@example.com')
+    assert client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': 1}, headers=HEADERS).status_code == 404
+    assert len(calls) == 1
+
+
+def test_homepage_rejects_different_teacher_before_model_call(prepared, monkeypatch):
+    from baoyan.modules.mentor_matching.intents import homepage as service
+    client, _, discovery, *_ = prepared
+    item, _ = add(client, discovery)
+    async def read(self, url):
+        return {'url': url, 'title': '另一位老师', 'text': '其他大学 李老师'}
+    async def model(*args, **kwargs):
+        pytest.fail('Wrong identity must not invoke model')
+    monkeypatch.setattr(service.NativeWeb, 'read', read)
+    monkeypatch.setattr(service, 'model_response', model)
+    result = client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': 1}, headers=HEADERS)
+    assert result.status_code == 502 and result.json()['detail']['code'] == 'INTENT_HOMEPAGE_IDENTITY'
+
+
+def test_homepage_draft_rejects_concurrent_saved_update(prepared, monkeypatch):
+    from baoyan.modules.mentor_matching.intents import homepage as service
+    from baoyan.modules.mentor_matching.intents.schemas import HomepageDraft
+    client, user, discovery, *_ = prepared
+    item, _ = add(client, discovery)
+    async def read(row, payload):
+        from baoyan.modules.mentor_matching.intents.schemas import Edit
+        client.app.state.intents.edit(user['id'], item['id'], Edit(request_id=uuid4(), expected_revision=1,
+            preferences={**item['preferences'], 'note': '另一页更新'}))
+        return HomepageDraft(info={'title': '教授'}, source=discovery['result']['sources'][0])
+    monkeypatch.setattr(service, 'read_homepage', read)
+    result = client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': 1}, headers=HEADERS)
+    assert result.status_code == 409
+    assert client.get(f'{BASE}/{item["id"]}', headers=HEADERS).json()['preferences']['note'] == '另一页更新'
+
+
 def add(client, discovery, **fields):
     body = {'request_id': str(uuid4()), 'discovery_id': discovery['id'], 'candidate_index': 0, **fields}
     result = client.post(BASE, json=body, headers=HEADERS)

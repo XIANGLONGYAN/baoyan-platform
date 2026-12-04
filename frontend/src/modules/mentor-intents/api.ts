@@ -14,6 +14,7 @@ export const coverage = () => request<components['schemas']['Coverage']>(`${base
 export const get = (id: string) => request<Intent>(`${base}/${id}`);
 export const create = (body: Create) => request<Intent>(base, { method: 'POST', body: JSON.stringify(body) });
 export const edit = (id: string, body: Edit) => request<Intent>(`${base}/${id}`, { method: 'PATCH', body: JSON.stringify(body) });
+export const homepageDraft = (id: string, body: components['schemas']['HomepageRead']) => request<components['schemas']['HomepageDraft']>(`${base}/${id}/homepage-draft`, { method: 'POST', body: JSON.stringify(body) });
 export const related = (id: string) => request<Related>(`${base}/${id}/related`);
 export const versions = (id: string) => request<Intent[]>(`${base}/${id}/versions`);
 export const source = (id: string, ref: string) => request<SourceSnapshot>(`${base}/${id}/sources/${encodeURIComponent(ref)}`);
@@ -28,6 +29,12 @@ export async function download(ids: string[], format: 'csv' | 'json') {
 export function message(error: unknown) {
   if (error instanceof ApiError) {
     const text: Record<string, string> = {
+      INTENT_HOMEPAGE_REQUIRED: '请填写高校或科研院所的导师个人主页链接。',
+      INTENT_HOMEPAGE_IDENTITY: '此页面未找到该导师的姓名和院校信息，请检查主页链接。',
+      MODEL_INVALID_RESULT: '本次官网信息未能整理完成，请稍后重试。',
+      MODEL_UNAVAILABLE: '模型暂时繁忙，请稍后重试。',
+      MODEL_NOT_CONFIGURED: '官网补全服务尚未配置，请联系管理员。',
+      WEB_PAGE_UNAVAILABLE: '主页暂时无法读取，请检查链接或稍后重试。',
       INTENT_REVISION_CONFLICT: '这条意向已在其他页面修改。请先保留尚未保存的文字，再重新读取。',
       INTENT_REQUEST_CONFLICT: '请求编号已用于其他内容，请重新读取后保存。',
       INTENT_LIMIT_REACHED: '意向记录已达1000条上限。',

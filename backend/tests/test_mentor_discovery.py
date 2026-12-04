@@ -18,6 +18,70 @@ from baoyan.modules.profile_intake.store import record_profile
 BASE = '/web-api/mentor-discovery'
 
 
+def test_direction_count_uses_explicit_domains_not_methods():
+    from baoyan.modules.mentor_matching.discovery import research_directions
+    profile = {'student_profile': {'interests': {'accepted_topics': ['催化', ' 分离 ', '催化', '其他领域']},
+                                   'methods': {'accepted_methods': ['计算', '实验']}}}
+    assert research_directions(profile) == ['催化', '分离']
+    profile['student_profile']['interests']['future_goal'] = {'priority_domains': ['能源', '材料']}
+    assert research_directions(profile) == ['能源', '材料']
+    assert research_directions(None) == []
+
+
+def test_large_direction_sets_are_not_limited_to_six_and_identity_spacing_does_not_inflate_count():
+    import copy
+    raw = report()
+    for i in range(7):
+        candidate = copy.deepcopy(raw['candidates'][0])
+        candidate['name'] = f'老师{i}'
+        raw['candidates'].append(candidate)
+    assert len(engine.Report.model_validate(raw).candidates) == 8
+    raw = report()
+    duplicate = copy.deepcopy(raw['candidates'][0])
+    duplicate['name'] = '张 老师'
+    raw['candidates'].append(duplicate)
+    checked = engine.verified_report(engine.Report.model_validate(raw), [{'id': 'S1', 'text': '合成大学 张老师'}], [])
+    assert len(checked['candidates']) == 1
+
+
+@pytest.mark.parametrize('supplement', [True, False])
+def test_multiple_directions_search_each_and_enforce_distinct_candidate_target(tmp_path, monkeypatch, supplement):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, job = setup_job(tmp_path)
+    job['_profile']['student_profile']['interests']['accepted_topics'] = ['催化', '分离']
+    store.save(job)
+    web = FakeWeb()
+    original_read = web.read
+    async def read(url):
+        source = await original_read(url)
+        source['text'] += '合成大学 李老师。研究催化与分离。'
+        return source
+    web.read = read
+    reports = []
+    async def model(settings, messages, *, tools=None):
+        if tools:
+            if not web.reads:
+                return response(tools=[call('read_page', {'ref': 'r1'})])
+            return response('done')
+        raw = report()
+        if reports and supplement:
+            import copy
+            second = copy.deepcopy(raw['candidates'][0])
+            second.update(name='李老师', identity_evidence=[{'source_id': 'S1', 'quote': '合成大学 李老师'}])
+            raw['candidates'].extend([second, second])
+        reports.append(raw)
+        return response(json.dumps(raw, ensure_ascii=False))
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
+    saved = store.get(job['id'])
+    assert len(web.searches) == 2
+    assert '催化' in web.searches[0] and '分离' in web.searches[1]
+    assert len(reports) == 2
+    assert len(saved['result']['candidates']) == (2 if supplement else 1)
+    assert saved['status'] == ('succeeded' if supplement else 'partial')
+    if not supplement:
+        assert any('至少2位' in text for text in saved['result']['clarifications'])
+
+
 def setup_job(tmp_path):
     store = DiscoveryStore(tmp_path / 'discovery.sqlite3'); store.init()
     profile = record_profile(StudentProfile.model_validate(sample()), str(uuid4()), 1)
