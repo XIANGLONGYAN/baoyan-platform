@@ -164,7 +164,10 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
             raise HTTPException(422, detail={'code': 'SUBMISSION_PLAN_REQUIRED'})
         if payload.kind == 'application_form':
             raise HTTPException(422, detail={'code': 'FORM_TEMPLATE_REQUIRED'})
-        return store.create(owner, payload)
+        try:
+            return store.create(owner, payload)
+        except GenerationState as error:
+            raise HTTPException(404, detail={'code': error.code}) from None
 
     @router.post('/generate', response_model=DocumentRead)
     async def generate(payload: GenerateWrite, owner: str = Depends(owner_dependency)):
@@ -173,7 +176,7 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         except Conflict:
             raise HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'}) from None
         except GenerationState as error:
-            raise HTTPException(409, detail={'code': error.code}) from None
+            raise HTTPException(404 if error.code == 'FOLDER_NOT_FOUND' else 409, detail={'code': error.code}) from None
         except service.MaterialError as error:
             raise HTTPException(error.status, detail={'code': error.code}) from None
 
@@ -225,12 +228,15 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
 
     @router.patch('/documents/{identifier}', response_model=DocumentRead)
     def edit(identifier: UUID, payload: EditWrite, owner: str = Depends(owner_dependency)):
-        if require_document(owner, identifier).kind == 'application_form':
+        if require_document(owner, identifier).kind == 'application_form' and any(
+                getattr(payload, key) is not None for key in ('title', 'body', 'reviewed')):
             raise HTTPException(422, detail={'code': 'FORM_EDITOR_REQUIRED'})
         try:
             result = store.edit(owner, identifier, payload)
         except Conflict:
             raise HTTPException(409, detail={'code': 'DOCUMENT_REVISION_CONFLICT'}) from None
+        except GenerationState as error:
+            raise HTTPException(404, detail={'code': error.code}) from None
         if result is None:
             raise HTTPException(404, detail={'code': 'DOCUMENT_NOT_FOUND'})
         return result

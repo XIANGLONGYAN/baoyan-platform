@@ -20,7 +20,6 @@ function LegacySearchRoute() {
 }
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
-const FilesPage = lazy(() => import("../modules/profile/FilesPage"));
 const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
 const MessageDigestPage = lazy(() => import('../modules/information-library/MessageDigestPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
@@ -97,7 +96,7 @@ function Workbench() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/files" element={<FilesPage />} />
+              <Route path="/files" element={<Navigate replace to="/materials" />} />
               <Route path="/files/materials/:materialId" element={<MaterialPreviewPage />} />
               <Route path="/application-profile" element={<IntakePage />} />
               <Route path="/mentor-intents" element={<IntentsPage />} />

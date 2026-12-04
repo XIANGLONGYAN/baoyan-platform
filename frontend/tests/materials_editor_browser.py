@@ -17,7 +17,7 @@ from playwright.sync_api import expect, sync_playwright
 from material_workspace_layout import check_workspace
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
-PROOF = DIST.parents[1] / 'var' / 'materials-editor-proof'
+PROOF = Path(os.getenv('BAOYAN_UI_PROOF_ROOT', str(DIST.parents[1] / 'var'))) / 'materials-editor-proof'
 SITE = 'http://127.0.0.1:5173'
 NOW = '2026-11-24T08:00:00+00:00'
 APPLICATION = '6f1c2b8e-0000-4000-8000-0000000a0001'
@@ -111,6 +111,10 @@ class Api:
             if path == '/profile-intake':
                 return 200, {'latest': {'profile_revision': 1, 'profile_hash': 'fixture', 'created_at': NOW, 'student_profile': {}},
                              'draft': None, 'revisions': [{'profile_revision': 1, 'created_at': NOW}], 'questionnaire_started': True}
+            if path == '/materials/folders':
+                return 200, [dict(id='finished', name='做好的材料', kind='system', system_key='documents', sort_order=0, created_at=NOW, item_count=len(self.documents))]
+            if path == '/materials/folders/finished/items':
+                return 200, [dict(kind='document', id=d['id'], title=d['title'], material_kind=d['kind'], revision=d['revision'], reviewed=d['reviewed'], updated_at=d['updated_at']) for d in self.documents.values()]
             if path == '/materials/capabilities':
                 return 200, {'generation_ready': True, 'kinds': {}, 'upload_limit_bytes': 5242880, 'file_formats': [], 'export_formats': []}
             if path == '/materials/template-library':
@@ -139,6 +143,8 @@ class Api:
             self.project['material_refs'] = [{'item_id':body['item_id'],'material_id':body['document_id'],'revision':body['revision'],'title':'简历'}]
             self.project['revision'] += 1
             return 200,self.project
+        if path.startswith('/materials/documents/') and method == 'PATCH':
+            return 200, self.documents[path.rsplit('/', 1)[1]]
         if path == '/materials/resume/render':
             pages = 2 if sum(len(s['entries']) for s in body['content']['sections']) > ENTRIES else 1
             page = min(body['page'], pages)
@@ -252,8 +258,10 @@ def verify(browser, width):
     def chat(): main.get_by_role('button',name='对话',exact=True).click()
     def saved(): expect(main.get_by_label('保存状态')).to_have_text('已保存')
     page.goto(SITE+'/resume-review'); expect(page).to_have_url(SITE+'/materials')
-    expect(main.get_by_role('heading',name='开始制作',exact=True)).to_be_visible()
-    main.get_by_role('button',name='3. 开始制作').click()
+    expect(main.get_by_role('heading',name=re.compile('^我的材料'))).to_be_visible()
+    main.get_by_role('button',name='开始制作',exact=True).click()
+    main.get_by_role('button',name='生成草稿',exact=True).click()
+    main.locator('.material-highlight a').click()
     expect(page).to_have_url(OPENED)
     expect(main.get_by_role('button',name='对话',exact=True)).to_have_attribute('aria-pressed','true')
     expect(main.get_by_role('img',name='简历预览，第 1 页')).to_be_visible()
@@ -320,19 +328,19 @@ def verify(browser, width):
     saved(); assert api.documents[record['id']]['template']=='resume-fixture-modern'
     page.goto(SITE+f'/materials?view=new&kind=resume&application={APPLICATION}&item={ITEM_RESUME}')
     expect(main.get_by_role('button',name='简历',exact=True)).to_have_attribute('aria-pressed','true')
-    main.get_by_role('link',name='全部模板',exact=True).click()
+    main.get_by_role('link',name='模板库',exact=True).click()
     main.get_by_role('button',name='现代测试简历',exact=True).click()
     page.get_by_role('dialog').get_by_role('link',name='用这个模板做').click()
     assert f'application={APPLICATION}' in page.url and f'item={ITEM_RESUME}' in page.url
     main.get_by_label('基于当前简历',exact=True).check()
-    main.get_by_role('button',name='3. 开始制作').click();expect(page).to_have_url(OPENED)
+    main.get_by_role('button',name='生成草稿',exact=True).click(); main.locator('.material-highlight a').click(); expect(page).to_have_url(OPENED)
     saved()
     assert api.sent('/materials/resume/extract')[-1]['file_id']==FILE_ID
     assert api.sent('/materials/submission/links')[-1]['item_id']==ITEM_RESUME
     assert api.project['data']['checklist'][1]['done']
     manual(); main.get_by_label('材料标题',exact=True).fill('【示例】离开前保存')
-    main.get_by_role('link',name='← 材料制作',exact=True).click()
-    expect(main.get_by_role('heading',name='开始制作',exact=True)).to_be_visible()
+    main.get_by_role('link',name='← 我的材料',exact=True).click()
+    expect(main.get_by_role('heading',name=re.compile('^我的材料'))).to_be_visible()
     assert list(api.documents.values())[-1]['title']=='【示例】离开前保存'
     assert all(owner=='fixture' for path,owner in headers if path.startswith('/materials/') and path not in ('/materials/templates',))
     assert not errors,errors
