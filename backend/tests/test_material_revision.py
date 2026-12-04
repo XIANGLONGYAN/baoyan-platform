@@ -26,6 +26,20 @@ async def model(config,job):
     return Analysis(suggestions=[Proposal(block_id=4,replacement='- 参与基线实验；整理数据并核对结果。',reason='分清本人行动，保留参与边界。',basis=[Basis(evidence_id='B4',quote='参与基线实验，整理数据并核对结果')],questions=[])],questions=['是否有可核对的实验规模或记录？未提供时不添加数字。']),{'total_tokens':40},'synthetic-model'
 
 
+def test_revision_keeps_editorial_notes_in_questions(review):
+    client, _, _, row, *_ = review
+    async def annotated(config, job):
+        result, usage, name = await model(config, job)
+        result.suggestions[0].replacement += '（不代表学历或学位情况）\n讲述提示：核对本人贡献。'
+        return result, usage, name
+    row = finish(client, row, annotated)
+    assert len(row['suggestions']) == 1
+    assert '不代表学历' not in row['suggestions'][0]['replacement']
+    assert '讲述提示' not in row['suggestions'][0]['replacement']
+    assert any('不代表学历' in q for q in row['questions'])
+    assert any('讲述提示' in q for q in row['questions'])
+
+
 def finish(client,job,model_fn=model):
     service.execute(job['id'],client.app.state.revisions,engine=lambda j,s:service.run(j,s,model=model_fn))
     response=client.get(BASE+'/jobs/'+job['id'],headers=HEADERS);assert response.status_code==200,response.text

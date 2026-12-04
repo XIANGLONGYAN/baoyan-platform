@@ -15,6 +15,18 @@ def folders(client):
     return response.json()
 
 
+def legacy_defaults(client):
+    """Model an existing account; new accounts no longer get example folders."""
+    from baoyan.modules.materials.file_library import FILE_CATEGORIES
+    owner = client.get('/web-api/auth/me', headers=HEADERS).json()['id']
+    folders(client)
+    with client.app.state.materials.connection() as db:
+        for order, (key, name) in enumerate(FILE_CATEGORIES.items()):
+            db.execute('INSERT INTO file_folders VALUES(?,?,?,?,?,?,?,?)',
+                       (str(uuid4()), owner, name, 'system', key, order, '2026-01-01', None))
+    return {f['system_key']: f for f in folders(client)}
+
+
 def create(client, name='申请附件', token=None):
     return client.post(BASE + '/folders', headers=HEADERS, json={'name': name, 'request_id': token or str(uuid4())})
 
@@ -27,8 +39,8 @@ def upload(client, name='证书.txt', **data):
 
 def test_folder_lifecycle_replay_names_protection_and_semantics(web):
     client, *_ = web
-    defaults = {f['system_key']: f for f in folders(client)}
-    assert len(defaults) == 5 and all(f['kind'] == 'system' and f['file_count'] == 0 for f in defaults.values())
+    defaults = legacy_defaults(client)
+    assert len(defaults) == 6 and all(f['kind'] == 'system' and f['file_count'] == 0 for f in defaults.values())
     token = str(uuid4())
     custom = create(client, '  申请附件  ', token).json()
     assert custom['name'] == '申请附件' and custom['kind'] == 'custom'
@@ -64,58 +76,40 @@ def test_folder_lifecycle_replay_names_protection_and_semantics(web):
     assert create(client, '申请附件', token).json() == custom
     assert not any(f['kind'] == 'custom' for f in folders(client))
     saved = next(f for f in client.get(BASE, headers=HEADERS).json() if f['id'] == photo['id'])
-    assert saved['folder_id'] == defaults['other']['id'] and saved['category'] == 'other'
+    assert saved['folder_id'] == defaults['documents']['id'] and saved['category'] == 'other'
     for key in ('resume', 'other'):
         assert client.patch(BASE + '/folders/' + defaults[key]['id'], headers=HEADERS, json={'name': '重命名' + key}).status_code == 200
 
 
-def test_every_folder_can_be_deleted_without_losing_files(web):
+def test_legacy_examples_can_be_deleted_without_losing_files(web):
     client, *_ = web
-    defaults = {f['system_key']: f for f in folders(client)}
+    defaults = legacy_defaults(client)
     resume = upload(client, '我的简历.txt', request_id=str(uuid4()))
     other = upload(client, '杂项.txt', request_id=str(uuid4()))
-    assert resume['folder_id'] == defaults['resume']['id'] and other['folder_id'] == defaults['other']['id']
+    # Default uploads go to 做好的材料 even for existing accounts.
+    assert resume['folder_id'] == other['folder_id'] == defaults['documents']['id']
+    client.patch(BASE + '/' + resume['id'], headers=HEADERS, json={'folder_id': defaults['resume']['id']})
     client.put('/web-api/materials/current-resume', headers=HEADERS, json={'file_id': resume['id']})
-    # Contract: no folder is protected, every example folder deletes with 204 (never FOLDER_PROTECTED).
-    for key in ('award_certificate', 'transcript', 'language_score'):
-        response = client.delete(BASE + '/folders/' + defaults[key]['id'], headers=HEADERS)
-        assert response.status_code == 204 and 'FOLDER_PROTECTED' not in response.text
-    # 简历 can be deleted; its files go to 其他 and the current resume mark survives.
-    assert client.delete(BASE + '/folders/' + defaults['resume']['id'], headers=HEADERS).status_code == 204
-    moved = {f['id']: f for f in client.get(BASE, headers=HEADERS).json()}
-    assert moved[resume['id']]['folder_id'] == defaults['other']['id']
-    assert client.get('/web-api/materials/current-resume', headers=HEADERS).json()['id'] == resume['id']
-    # 其他 can be deleted too: its files land in a recreated 其他, nothing is lost.
-    assert client.delete(BASE + '/folders/' + defaults['other']['id'], headers=HEADERS).status_code == 204
+    for key in ('award_certificate', 'transcript', 'language_score', 'resume', 'other'):
+        assert client.delete(BASE + '/folders/' + defaults[key]['id'], headers=HEADERS).status_code == 204
     remaining = folders(client)
-    fallback = [f for f in remaining if f['system_key'] == 'other']
-    assert len(fallback) == 1 and fallback[0]['id'] != defaults['other']['id'] and fallback[0]['name'] == '其他'
-    files = {f['id']: f for f in client.get(BASE, headers=HEADERS).json()}
-    assert {files[resume['id']]['folder_id'], files[other['id']]['folder_id']} == {fallback[0]['id']}
-    # Deleting every folder keeps files: a 其他 holding them is recreated, never an orphan file.
-    for folder in folders(client):
-        assert client.delete(BASE + '/folders/' + folder['id'], headers=HEADERS).status_code == 204
-    left = folders(client)
-    assert [f['system_key'] for f in left] == ['other'] and left[0]['file_count'] == 2
-    # With no folder left at all, the next upload recreates 其他 instead of failing.
-    for f in client.get(BASE, headers=HEADERS).json():
-        if f['id'] != resume['id']:
-            assert client.delete(BASE + '/' + f['id'], headers=HEADERS).status_code == 204
-    client.put('/web-api/materials/current-resume', headers=HEADERS, json={'file_id': resume['id']})
-    assert client.delete(BASE + '/folders/' + left[0]['id'], headers=HEADERS).status_code == 204
-    late = upload(client, '最后上传.txt', request_id=str(uuid4()))
-    assert next(f for f in folders(client) if f['id'] == late['folder_id'])['system_key'] == 'other'
+    assert len(remaining) == 1 and remaining[0]['system_key'] == 'documents'
+    assert remaining[0]['file_count'] == 2
+    assert client.delete(BASE + '/folders/' + remaining[0]['id'], headers=HEADERS).status_code == 422
     client.app.state.materials.init()
-    stored = client.get(BASE, headers=HEADERS).json()
-    assert {f['id'] for f in stored} >= {resume['id'], late['id']}
-    assert all(any(f['folder_id'] == g['id'] for g in folders(client)) for f in stored)
+    assert folders(client) == remaining
+    files = client.get(BASE, headers=HEADERS).json()
+    assert {f['folder_id'] for f in files} == {remaining[0]['id']}
+    assert {f['id'] for f in files} == {resume['id'], other['id']}
+    assert client.get('/web-api/materials/current-resume', headers=HEADERS).json()['id'] == resume['id']
 
 
 def test_deleted_examples_fallback_upload_compatibility_and_links(web):
     client, *_ = web
-    defaults = {f['system_key']: f for f in folders(client)}
+    defaults = legacy_defaults(client)
     f = upload(client)
-    assert f['folder_id'] == defaults['award_certificate']['id']
+    assert f['folder_id'] == defaults['documents']['id']
+    client.patch(BASE + '/' + f['id'], headers=HEADERS, json={'folder_id': defaults['award_certificate']['id']})
     # A profile link and current resume pointer survive folder deletion/movement.
     from test_profile_portfolio import put, version
     record = dict(id=str(uuid4()), category='honor', name='获奖记录', file_ids=[f['id']])
@@ -124,12 +118,12 @@ def test_deleted_examples_fallback_upload_compatibility_and_links(web):
     for key in ('award_certificate', 'transcript', 'language_score'):
         assert client.delete(BASE + '/folders/' + defaults[key]['id'], headers=HEADERS).status_code == 204
     client.app.state.materials.init()
-    assert len(folders(client)) == 2
+    assert len(folders(client)) == 3
     for name, data in [('证书.txt', {}), ('成绩单.txt', {}), ('雅思.txt', {}), ('附件.txt', {'category': 'transcript'})]:
         fallback = upload(client, name, **data)
-        assert fallback['folder_id'] == defaults['other']['id'] and fallback['category'] == 'other'
+        assert fallback['folder_id'] == defaults['documents']['id']
     current = client.get('/web-api/materials/current-resume', headers=HEADERS).json()
-    assert current['id'] == f['id'] and current['current_resume'] and current['category'] == 'other'
+    assert current['id'] == f['id'] and current['current_resume'] and current['category'] == 'award_certificate'
     assert client.delete(BASE + '/' + f['id'], headers=HEADERS).status_code == 409
     # Explicit folder wins over the compatible category hint.
     resume = upload(client, '证书.txt', category='other', folder_id=defaults['resume']['id'], request_id=str(uuid4()))
@@ -143,7 +137,7 @@ def test_folder_owner_boundary(web):
     client.post('/web-api/auth/logout', headers=HEADERS)
     signup(client, account_dir, 'folder-b@example.org')
     b = folders(client)
-    assert len(b) == 5 and a['id'] not in {x['id'] for x in b}
+    assert len(b) == 1 and a['id'] not in {x['id'] for x in b}
     for method, payload in [('PATCH', {'name': '窃取'}), ('DELETE', None)]:
         assert client.request(method, BASE + '/folders/' + a['id'], headers=HEADERS, json=payload).status_code == 404
     assert client.post(BASE, headers=HEADERS, data={'folder_id': a['id']}, files={'file': ('a.txt', b'a', 'text/plain')}).status_code == 404
@@ -168,12 +162,13 @@ def test_old_database_migration_is_idempotent_preserves_bytes_ids_and_meanings(t
     files = store.files('old-owner')
     with store.connection() as db:
         rows = db.execute('SELECT * FROM file_folders WHERE owner=?', ('old-owner',)).fetchall()
-        assert len(rows) == 5
+        assert len(rows) == 1
         by_id = {r['id']: r['system_key'] for r in rows}
         assert db.execute('SELECT COUNT(*) FROM file_folder_owners').fetchone()[0] == 1
     for f in files:
         previous = next(r for r in old if r['id'] == str(f.id))
-        assert f.category == by_id[str(f.folder_id)] == previous['category']
+        assert by_id[str(f.folder_id)] == 'documents'
+        assert f.category == previous['category']
         assert (root / 'files' / str(f.id)).read_bytes() == previous['category'].encode()
         assert f.text == previous['text'] and f.filename == previous['filename']
 

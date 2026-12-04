@@ -115,6 +115,7 @@ def with_profile(browser, origin, client, latest, project, width):
             # the controlled response completes before inspecting the request and its side effects.
             with page.expect_response(lambda r: r.request.method == "POST" and r.url.split("?")[0].endswith("/web-api" + ENDPOINTS[name])):
                 button.click()
+            # 生成草稿 drafts from the latest confirmed profile by default; there is no version picker.
             if name == "materials": assert sent[name]["use_profile"] is True
             assert sent[name]["profile_revision"] == latest, (name, width, sent[name])
             result[name] = sent[name]["profile_revision"]
@@ -124,8 +125,10 @@ def with_profile(browser, origin, client, latest, project, width):
         expect(page.get_by_role("alert").filter(has_text="后台暂时无法开始")).to_be_visible()
         settled(page, "interview", width)
 
-        page.goto(origin + "/materials?view=new&kind=statement")
-        start("materials", page.get_by_role("button", name="3. 开始制作"))
+        # 个人陈述 is no longer offered; 其他 is the kind that drafts through /materials/smart with a profile revision.
+        page.goto(origin + "/materials?view=new&kind=custom")
+        page.get_by_label("材料名称", exact=True).fill("【示例】申请材料")
+        start("materials", page.get_by_role("button", name="生成草稿", exact=True))
 
         # 简历修改 is now AI 审阅 inside the resume editor; its old address opens 申请材料.
         page.goto(origin + "/resume-review")
@@ -173,8 +176,8 @@ def with_profile(browser, origin, client, latest, project, width):
 
 
 def without_profile(browser, origin, client, width):
-    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=statement", "3. 开始制作"),
-             ("resume", "/materials?view=new", "3. 开始制作")]
+    pages = [("interview", "/interview", "开始练习"), ("materials", "/materials?view=new&kind=custom", "生成草稿"),
+             ("resume", "/materials?view=new", "生成草稿")]
     with browser_context(browser, client, width) as context:
         page = context.new_page()
         for name, path, button in pages:
@@ -183,6 +186,7 @@ def without_profile(browser, origin, client, width):
             if name in ('materials', 'resume'):
                 # Making materials no longer requires a profile: the checkbox starts unchecked and the button stays enabled.
                 expect(prompt).to_have_count(0)
+                if name == 'materials': page.get_by_label('材料名称', exact=True).fill('【示例】申请材料')
                 expect(page.get_by_role('checkbox', name='参考我的个人画像')).not_to_be_checked()
                 expect(page.get_by_role('link', name='去完善')).to_have_attribute('href', '/profile')
                 expect(page.get_by_role('button', name=button)).to_be_enabled()

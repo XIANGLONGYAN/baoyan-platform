@@ -25,6 +25,56 @@ export function portfolioError(error: unknown) {
   return '操作没有成功，请稍后重试。';
 }
 
+/** Shared by the evidence library and the unified materials file preview. */
+export function CertificateRecognition({ file, owner, disabled = false }: { file: Pick<FileRecord, 'id'>; owner: string; disabled?: boolean }) {
+  const cache = useQueryClient();
+  const [open, setOpen] = useState(false), [consent, setConsent] = useState(false);
+  const [pending, setPending] = useState(false), [error, setError] = useState('');
+  const [count, setCount] = useState<number | null>(null);
+  const alive = useRef(true), busy = useRef(false), requestId = useRef<string | null>(null);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  async function read(recognize: boolean) {
+    if (busy.current || recognize && !consent) return;
+    busy.current = true; setPending(true); setError('');
+    try {
+      let results: Recognition[];
+      if (recognize) {
+        requestId.current ??= crypto.randomUUID();
+        results = [await request<Recognition>(`/materials/files/${file.id}/recognize`, {
+          method: 'POST', expectedUser: owner,
+          body: JSON.stringify({ request_id: requestId.current, image_consent: true }),
+        })];
+      } else results = await request<Recognition[]>(`/materials/files/${file.id}/recognitions`, { expectedUser: owner });
+      if (!alive.current) return;
+      setCount(results.reduce((total, result) => total + result.items.filter(item => !item.confirmed).length, 0));
+      setOpen(false);
+      if (recognize) {
+        const queryKey = ['materials', owner, 'recognitions'];
+        await cache.cancelQueries({ queryKey }); await cache.invalidateQueries({ queryKey });
+      }
+    } catch (problem) { if (alive.current) setError(portfolioError(problem)); }
+    finally { busy.current = false; if (alive.current) setPending(false); }
+  }
+  return <div className="certificate-recognition">
+    <div className="page-actions">
+      <button className="text-button" disabled={disabled || pending} onClick={() => { setError(''); setConsent(false); setOpen(true); }}>识别证书</button>
+      <button className="text-button" disabled={disabled || pending} onClick={() => void read(false)}>查看识别记录</button>
+    </div>
+    {count !== null && <p role="status" className="pb-library-notice">{count ? <>识别出 {count} 条新记录，<Link className="text-link" to="/profile">去个人画像确认</Link></> : '未识别出新记录。'}</p>}
+    {pending && !open && <p role="status">正在读取证书记录…</p>}
+    {error && !open && <p className="pb-error" role="alert">{error}</p>}
+    <Dialog open={open} onClose={() => { if (!pending) setOpen(false); }} title="识别证书">
+      <p>这张图片会发给 AI 识别。请先确认图片里没有身份证号、手机号等个人信息，或已遮挡。</p>
+      <label className="certificate-consent"><input type="checkbox" checked={consent} disabled={pending} onChange={event => setConsent(event.target.checked)} /><span>我已确认图片中没有上述个人信息，或已遮挡。</span></label>
+      {error && <p className="pb-error" role="alert">{error}</p>}
+      <div className="page-actions">
+        <button className="button button--primary" disabled={pending || !consent} onClick={() => void read(true)}>{pending ? '正在识别…' : '确认识别'}</button>
+        <button className="button button--secondary" disabled={pending} onClick={() => setOpen(false)}>取消</button>
+      </div>
+    </Dialog>
+  </div>;
+}
+
 export function FileThumbnail({ file, owner }: { file: FileRecord; owner: string }) {
   const [url, setUrl] = useState('');
   useEffect(() => {
@@ -58,7 +108,6 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
   const [pending, setPending] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [drag, setDrag] = useState(false), [suggestions, setSuggestions] = useState<Suggestion[]>([]), [confirming, setConfirming] = useState(false);
   const [rename, setRename] = useState<FileRecord | null>(null);
-  const [recognizing, setRecognizing] = useState<FileRecord | null>(null);
   const input = useRef<HTMLInputElement>(null), resumeInput = useRef<HTMLInputElement>(null);
   const alive = useRef(true), busy = useRef(false), known = useRef(new Map<string, string>());
   const requests = useRef(new Map<string, string>());
@@ -98,9 +147,6 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
         start_month: /^\d{4}-\d{2}/.test(item.time) ? item.time.slice(0, 7) : '', description: item.time ? [`颁发时间：${item.time}`] : [], file_ids: [recognition.file_id] },
     }]));
     dialogRevision.current = revision(); setSuggestions(next); setNotice(next.length ? `识别出 ${next.length} 条新记录，` : '未识别出新记录。');
-  }
-  async function recognize(file: FileRecord): Promise<Recognition> {
-    return request<Recognition>(`/materials/files/${file.id}/recognize`, { method: 'POST', body: JSON.stringify({ request_id: idFor(`recognize:${file.id}`), image_consent: true }), expectedUser: owner });
   }
   async function upload(selected: FileList | File[], resume: boolean, category = uploadCategory) {
     const batch = Array.from(selected);
@@ -203,23 +249,12 @@ export function EvidenceLibrary({ owner, files, revision, onConfirmed, mode = 'f
       <label className="pb-file-classify">移到<select aria-label={`移到${file.filename}`} value={file.folder_id ?? ''} disabled={pending} onChange={e => void run(async () => { await request(`/materials/files/${file.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ folder_id: e.target.value }) }); await refresh(); })}>{availableFolders.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <div className="pb-file-actions">
         {file.current_resume ? <button className="text-button" disabled={pending} onClick={() => resumeInput.current?.click()}>替换</button> : file.category === 'resume' && <button className="text-button" disabled={pending} onClick={() => void run(async () => { await markCurrentResume(file.id, owner); await refresh(); })}>设为当前简历</button>}
-        {file.media_type.startsWith('image/') && <>
-          <button className="text-button" disabled={pending} onClick={() => setRecognizing(file)}>识别证书</button>
-          <button className="text-button" disabled={pending} onClick={() => void run(async () => { const results = await request<Recognition[]>(`/materials/files/${file.id}/recognitions`, { expectedUser: owner }); if (alive.current) showSuggestions(results); })}>查看识别记录</button>
-        </>}
+        {file.media_type.startsWith('image/') && <CertificateRecognition file={file} owner={owner} disabled={pending} />}
         <button className="text-button" disabled={pending} onClick={() => setRename(file)}>重命名</button>
         <button className="text-button" disabled={pending} onClick={() => { if (window.confirm('删除这份文件？')) void run(async () => { await request(`/materials/files/${file.id}`, { method: 'DELETE', expectedUser: owner }); await refresh(); }); }}>删除</button>
       </div>
     </article>)}</div></section>)}
     </>}
-    <Dialog open={!!recognizing} onClose={() => { if (!pending) setRecognizing(null); }} title="识别证书" className="pb">
-      <p>这张图片会发给 AI 识别。请先确认图片里没有身份证号、手机号等个人信息，或已遮挡。</p>
-      {error && <p className="pb-error" role="alert">{error}</p>}
-      <div className="page-actions">
-        <button className="button button--primary" disabled={pending} onClick={() => { const file = recognizing; if (file) void run(async () => { const result = await recognize(file); if (alive.current) { setRecognizing(null); showSuggestions([result]); } }); }}>{pending ? '正在识别…' : '确认识别'}</button>
-        <button className="button button--secondary" disabled={pending} onClick={() => setRecognizing(null)}>取消</button>
-      </div>
-    </Dialog>
     <Dialog open={!!rename} onClose={() => setRename(null)} title="文件重命名" className="pb">
       {error && <p className="pb-error" role="alert">{error}</p>}
       {rename && <form onSubmit={e => { e.preventDefault(); const value = rename; void run(async () => { await request(`/materials/files/${value.id}`, { method: 'PATCH', expectedUser: owner, body: JSON.stringify({ filename: value.filename }) }); if (alive.current) setRename(null); await refresh(); }); }}>

@@ -26,6 +26,7 @@ class FileRead(Input):
     bytes: int
     sha256: str
     created_at: str
+    updated_at: str | None = None
     text: str
     parse_warning: str | None = None
     category: Literal['award_certificate', 'transcript', 'language_score', 'resume', 'other'] = 'other'
@@ -43,17 +44,20 @@ class DocumentWrite(Input):
     kind: Kind
     title: Short
     body: Body = ''
+    folder_id: UUID | None = None
 
 
 class EditWrite(Input):
     expected_revision: int = Field(ge=1)
-    title: Short
-    body: Body
-    reviewed: bool = False
+    title: Short | None = None
+    body: Body | None = None
+    reviewed: bool | None = None
+    folder_id: UUID | None = None
 
 
 class GenerateWrite(Input):
     kind: Kind
+    folder_id: UUID | None = None
     profile_revision: int | None = Field(default=None, ge=1)
     request_id: UUID
     attachment_ids: list[UUID] = Field(default_factory=list, max_length=3)
@@ -121,6 +125,7 @@ class CopyContext(Input):
 
 class DocumentRead(Input):
     id: UUID
+    folder_id: UUID | None = None
     kind: Kind
     title: str
     body: str
@@ -154,6 +159,7 @@ class DocumentRead(Input):
 
 class DocumentSummary(Input):
     id: UUID
+    folder_id: UUID | None = None
     kind: Kind
     title: str
     revision: int

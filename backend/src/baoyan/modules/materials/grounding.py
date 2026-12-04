@@ -1,6 +1,29 @@
 """Presentation-only normalization; never turn writing instructions into student facts."""
 import re
 
+FORMAL_CONTENT = ('正文只写正式材料内容，不插入解释性括注、写作规则或“讲述提示”。'
+                  '例如“不代表学历或学位情况”“自述为有大致兴趣，非已掌握领域”等解释只放待核对信息区。'
+                  '保留正式内容中的尚未确认、拟、计划、兴趣等真实状态，不将意向改为能力或将计划改为完成。')
+
+
+def separate_writing_notes(text):
+    """Move a narrow set of editorial annotations, never strip factual qualifiers."""
+    notes = []
+    def remove(match):
+        notes.append(match[0].strip('（）() \t\n-*'))
+        return ''
+    text = re.sub(r'[（(](?:不代表学历或学位情况|(?:自述为[^（）()\n]{0,100})?非已掌握领域)[）)]', remove, text)
+    text = re.sub(r'(?m)(?:^[ \t]*(?:[-*+>]\s*)?)?(?:\*\*)?讲述提示(?:\*\*)?[：:](?:\*\*)?[^\n]*(?:\n|$)', remove, text)
+    return text, notes
+
+
+def clean_material(result, evidence):
+    notes = []
+    result.title = clean_generated_text(result.title, evidence, notes=notes).strip()
+    result.body = clean_generated_text(result.body, evidence, notes=notes).strip()
+    result.missing_information = list(dict.fromkeys([*notes, *result.missing_information]))[:25]
+    return result
+
 
 def strip_evidence_ids(text, evidence):
     ids = {item.id for item in evidence}
@@ -14,7 +37,10 @@ def strip_evidence_ids(text, evidence):
     return text
 
 
-def clean_generated_text(text, evidence):
+def clean_generated_text(text, evidence, *, notes=None):
+    text, removed = separate_writing_notes(text)
+    if notes is not None:
+        notes.extend(removed)
     text = strip_evidence_ids(text, evidence)
     # Internal semantic field names (target_time, accepted_methods...) never belong in a material.
     field = r'[a-z]+(?:_[a-z]+)+'
