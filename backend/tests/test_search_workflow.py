@@ -316,3 +316,62 @@ async def test_composer_does_not_receive_source_failure_diagnostics(tmp_path):
         data=json.loads(runtime.store.turn('alice',request['task_id'],request['turn_id'])['data'])
         assert data['platform_status']['wechat']=='unavailable'
         assert response.json()['answer_blocks']
+
+
+@pytest.mark.asyncio
+async def test_progress_visible_before_slow_source_returns(tmp_path):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    fixture.two = True
+    wechat_calls = 0
+    started, release = asyncio.Event(), asyncio.Event()
+    normal_execute = fixture.execute
+
+    async def gated_execute(payload, owner, **kwargs):
+        nonlocal wechat_calls
+        if payload.sources == ['wechat']:
+            wechat_calls += 1
+            if wechat_calls == 2:
+                started.set()
+                await release.wait()
+        return await normal_execute(payload, owner, **kwargs)
+
+    fixture.execute = gated_execute
+    _, app, _ = setup(tmp_path, fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        request = body()
+        url = f"/w/workflow/tasks/{request['task_id']}/turns/{request['turn_id']}"
+        task = asyncio.create_task(client.post('/w/workflow/turns', json=request))
+        try:
+            await asyncio.wait_for(started.wait(), 5)
+            async with asyncio.timeout(5):
+                while True:
+                    view = (await client.get(url)).json()
+                    if view['platform_status'].get('official') == 'completed':
+                        break
+                    await asyncio.sleep(.01)
+            assert view['state'] == 'searching'
+            assert view['platform_status']['wechat'] == 'searching'
+        finally:
+            release.set()
+            response = await task
+        assert response.json()['platform_status']['wechat'] == 'completed'
+
+
+@pytest.mark.asyncio
+async def test_readable_and_blocked_results_from_one_source_show_partial(tmp_path):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    normal_execute = fixture.execute
+
+    async def mixed_execute(payload, owner, **kwargs):
+        response = await normal_execute(payload, owner, **kwargs)
+        for block in response.blocks:
+            block.blocked_sources.append(payload.sources[0])
+        return response
+
+    fixture.execute = mixed_execute
+    _, app, _ = setup(tmp_path, fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        result = (await client.post('/w/workflow/turns', json=body())).json()
+    assert result['cards'] and set(result['platform_status'].values()) == {'partial'}

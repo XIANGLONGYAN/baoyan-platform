@@ -200,6 +200,33 @@ with TemporaryDirectory() as temporary:
    expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible(timeout=8000)
    assert len(retried)==2
    page.unroute('**/workflow/tasks/**',diandian_route)
+   view.update(state='awaiting_user',questions=[{'field':'goals.g1.content','question':'希望了解哪方面？','options':['研究方向','招生要求'],'can_skip':True}],platform_status={},diandian_reports=[])
+   held_confirm=[]
+   def progress_route(route):
+    if route.request.url.endswith('/confirm'):
+     held_confirm.append(route)
+    else:route.fulfill(json=view)
+   page.route('**/workflow/tasks/**',progress_route)
+   page.reload()
+   option=page.get_by_role('button',name='招生要求',exact=True)
+   option.click()
+   expect(option).to_have_attribute('aria-pressed','true')
+   expect(page.get_by_role('button',name='研究方向',exact=True)).to_have_attribute('aria-pressed','false')
+   expect(option).to_have_css('background-color','rgb(39, 78, 57)')
+   page.get_by_role('dialog').screenshot(path=str(proof/f'{width}-selected.png'))
+   page.get_by_role('button',name='确认并搜索').click()
+   view.update(state='searching',questions=[],platform_status={'official':'completed','wechat':'searching','xiaohongshu':'searching','zhihu':'partial'})
+   progress=page.get_by_role('list',name='各来源进度')
+   expect(progress).to_be_visible(timeout=8000)
+   assert held_confirm and progress.get_by_role('listitem').count()==4
+   expect(progress.get_by_text('院校官网 · 已检索')).to_be_visible()
+   expect(progress.get_by_text('微信公众号 · 正在检索')).to_be_visible()
+   progress.screenshot(path=str(proof/f'{width}-sources.png'))
+   view.update(state='completed')
+   held_confirm[0].fulfill(json=view)
+   expect(progress).to_have_count(0)
+   page.unroute('**/workflow/tasks/**',progress_route)
+
    from workflow_repeat_search import check_retries
    check_retries(page,'http://localhost:5173/research')
    page.close();print(width,'PASS')
