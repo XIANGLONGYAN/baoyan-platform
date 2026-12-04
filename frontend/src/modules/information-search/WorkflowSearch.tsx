@@ -185,11 +185,11 @@ function OwnedWorkflow() {
       <div className="experience-actions"><label>调研模型<select value={model} onChange={e=>setModel(e.target.value)} disabled={busy}>{(capabilities.data?.model_options?.length?capabilities.data.model_options:['deepseek-flash']).map(value=><option key={value} value={value}>{value==='configured'?'工作台默认':value}</option>)}</select></label>
         <div className="experience-search-buttons"><button type="button" className="button button--secondary" disabled={!display||busy} onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div></div>
     </form>
-    {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
     {busy&&current&&Object.keys(current.platform_status||{}).length>0&&<ul aria-label="各来源进度" className="experience-source-progress">
       {Object.entries(current.platform_status).filter(([key,value])=>platform[key]&&sourceStates[value]).map(([key,value])=>
         <li key={key}>{sourceLabel(current,key)} · {sourceStates[value]}</li>)}
     </ul>}
+    {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
     {current?.xhs_search_mode==='diandian' && !!current.diandian_reports?.length && user?.id &&
         <DiandianRecovery key={current.turn_id} owner={user.id} task={current.task_id} turn={current.turn_id}
           reports={current.diandian_reports} completed={current.state==='completed'}
