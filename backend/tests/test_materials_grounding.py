@@ -9,7 +9,7 @@ import pytest
 from test_web import HEADERS, web
 from test_profile_intake import submission
 from baoyan.modules.materials import smart
-from baoyan.modules.materials.grounding import clean_generated_text
+from baoyan.modules.materials.grounding import clean_generated_text, clean_material
 from baoyan.modules.materials.ppt import service as ppt
 from baoyan.modules.materials.ppt.model import GeneratedSlides, SlideText
 from baoyan.modules.materials.resume.assist import Facts
@@ -82,6 +82,60 @@ def test_real_fabrications_remain_blocked(demo, text):
     assert Facts(ResumeContent(), evidence).problem(text), text
     with pytest.raises(ppt.ModelError, match='PPT_UNSUPPORTED_FACT'):
         ppt.check(SlideText(title='本人情况', notes=text), Facts(ResumeContent(), evidence, allow_intent=True))
+
+
+def test_editorial_notes_move_out_but_factual_qualifiers_stay():
+    result = clean_material(Generated(title='研究兴趣', body=(
+        '推免资格尚未确认（不代表学历或学位情况）。\n'
+        '兴趣是机器学习（自述为有大致兴趣，非已掌握领域）。\n'
+        '讲述提示：请补充本人贡献。\n'
+        '计划开展问卷调查（尚未完成）。'), evidence_ids=[], missing_information=['核对日期']), [])
+    assert result.body == '推免资格尚未确认。\n兴趣是机器学习。\n计划开展问卷调查（尚未完成）。'
+    assert result.missing_information == ['不代表学历或学位情况', '自述为有大致兴趣，非已掌握领域',
+                                          '讲述提示：请补充本人贡献。', '核对日期']
+
+
+@pytest.mark.parametrize('text', ['已获得推免资格。', '已完成问卷调查。', '已经掌握编程与算法。',
+                                  '获得《虚构奖项》。', '在清华大学学习。', '发表论文《虚构论文》。'])
+def test_note_removal_never_authorizes_fabrication(demo, text):
+    _, profile = demo
+    evidence = profile_facts(profile) + [fact('计划开展问卷调查', id='plan')]
+    cleaned = clean_generated_text(text + '（自述为有大致兴趣，非已掌握领域）', evidence)
+    assert smart.grounded_problem(cleaned, evidence)
+    with pytest.raises(ppt.ModelError):
+        ppt.check(ppt.clean_slide(SlideText(notes=text + '（不代表学历或学位情况）'), evidence),
+                  Facts(ResumeContent(), evidence, allow_intent=True))
+
+
+@pytest.mark.parametrize('kind', ['smart', 'ppt', 'generic'])
+def test_saved_generation_contains_only_formal_content(demo, monkeypatch, kind):
+    from baoyan.modules.materials import service
+    client, profile = demo
+    async def completion(config, instruction, context, schema, **kwargs):
+        assert '讲述提示' in instruction and '待核对' in instruction
+        body = '本人负责合成数据整理与基线实验。（不代表学历或学位情况）\n讲述提示：请核对本人贡献。'
+        if schema is Generated:
+            return Generated(title='个人陈述', body=body, evidence_ids=['P4'], missing_information=[]), {}, 'stub'
+        return GeneratedSlides(slides=[SlideText(title='研究经历', notes=body)]), {}, 'stub'
+    monkeypatch.setenv('MODEL_API_KEY', 'synthetic-no-network')
+    monkeypatch.setattr({'smart': smart, 'ppt': ppt, 'generic': service}[kind], 'json_completion', completion)
+    payload = {'request_id': str(uuid4())}
+    if kind == 'smart':
+        path = '/smart'
+        payload['prompt'] = '写一段自我介绍'
+    elif kind == 'ppt':
+        path = '/ppt/from-profile'
+        payload['duration'] = 3
+    else:
+        path = '/generate'
+        payload.update(kind='introduction', profile_revision=profile.profile_revision)
+    response = client.post(BASE + path, headers=HEADERS, json=payload)
+    assert response.status_code in (200, 201), response.text
+    record = response.json()
+    assert '讲述提示' not in record['body'] and '不代表学历' not in record['body']
+    assert any('讲述提示' in note for note in record['missing_information'])
+    assert any('不代表学历' in note for note in record['missing_information'])
+    assert client.get(BASE + '/documents/' + record['id'], headers=HEADERS).json()['body'] == record['body']
 
 
 @pytest.mark.parametrize('text', ['2024年7月至9月', '2024.7–9', '2024/07-09', '2024-07至09', '2024年7月到9月'])

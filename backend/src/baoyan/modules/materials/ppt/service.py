@@ -6,7 +6,7 @@ from ...profile_intake.context import SEMANTICS, profile_facts
 from ...profile_intake.store import canonical
 from ..resume.assist import Facts
 from ..resume.model import ResumeContent
-from ..grounding import clean_generated_text, merge_usage, REWRITE
+from ..grounding import clean_generated_text, FORMAL_CONTENT, merge_usage, REWRITE
 from .model import GeneratedSlides, PptContent, Slide, SlideText
 from .render import validate_layout
 
@@ -72,15 +72,15 @@ def check(slide, facts):
         raise error
 
 
-def clean_slide(slide, facts):
+def clean_slide(slide, facts, notes=None):
     return slide.model_copy(update={
-        'title': clean_generated_text(slide.title, facts).strip(),
-        'bullets': [clean_generated_text(b, facts).strip() for b in slide.bullets],
-        'notes': clean_generated_text(slide.notes, facts).strip(),
+        'title': clean_generated_text(slide.title, facts, notes=notes).strip(),
+        'bullets': [clean_generated_text(b, facts, notes=notes).strip() for b in slide.bullets],
+        'notes': clean_generated_text(slide.notes, facts, notes=notes).strip(),
     })
 
 
-async def generate(payload, profile, target=None):
+async def generate(payload, profile, target=None, *, missing_information=None):
     facts = evidence(profile)
     context = sanitize({'purpose': payload.purpose, 'duration_minutes': payload.duration, 'requirements': payload.requirements,
                         'suggested_slide_count': {3: 6, 5: 8, 8: 11}[payload.duration],
@@ -90,14 +90,15 @@ async def generate(payload, profile, target=None):
         '第一页用cover封面；总页数不少于8页时第二页可用agenda目录，页数少时不用目录；封面和结束页之外的页面都要讲具体内容；section用于章节过渡；bullets用于普通要点；two_column用于两组对照内容；timeline用于经历时间线，每条以资料里已有的年月开头，没有日期不写；最后一页用closing结束页。每页要点简洁，标题不超过30字，要点每条不超过70字。'
         '仅以profile_facts为事实来源，不编造学校、经历、成果、成绩、数字、能力或论文。'
         '没有的事实直接省略；申请是写作场景，不是学生经历。讲稿也必须核对事实。'
-        '不要页码或时长数字进入正文，不输出联系方式或内部证据编号，不在页面或讲稿里解释写作规则。' + SEMANTICS)
+        '不要页码或时长数字进入正文，不输出联系方式或内部证据编号，不在页面或讲稿里解释写作规则。' + SEMANTICS + FORMAL_CONTENT)
     guard = Facts(ResumeContent(), facts, requirements=context['requirements'], allow_intent=True)
     usage = {}
     for attempt in range(2):
         result, more, model = await json_completion(ModelConfig.from_env(), guide if attempt == 0 else guide + REWRITE,
                                                     context, GeneratedSlides, max_tokens=11000)
         usage = merge_usage(usage, more)
-        result.slides = [clean_slide(slide, facts) for slide in result.slides]
+        notes = []
+        result.slides = [clean_slide(slide, facts, notes) for slide in result.slides]
         rejected = []
         for slide in result.slides:
             try:
@@ -110,12 +111,14 @@ async def generate(payload, profile, target=None):
             raise ModelError('PPT_UNSUPPORTED_FACT', 422)
         context = sanitize({**context, 'rejected': rejected}, private_values(profile))
         context_limit(context)
+    if missing_information is not None:
+        missing_information.extend(list(dict.fromkeys([*notes, *result.missing_information]))[:25])
     content = PptContent(slides=[Slide(**slide.model_dump()) for slide in result.slides])
     validate_layout(content, payload.template)
     return content, facts, model, usage
 
 
-async def revise(payload, profile):
+async def revise(payload, profile, *, missing_information=None):
     base = next(slide for slide in payload.content.slides if slide.id == payload.slide_id)
     secrets = private_values(profile)
     facts = evidence(profile)
@@ -127,12 +130,12 @@ async def revise(payload, profile):
         '只修改选中的这一页PPT，返回layout、title、bullets、notes。保留原意，语言简练。'
         '指令只控制表达，不授权补造事实；只能引用原页和profile_facts中的事实。'
         '版式可用cover封面、agenda目录、section章节、bullets要点、two_column双栏、timeline时间线、closing结束页。时间线只使用资料已有年月。'
-        '不添加联系方式；保留否定和计划时态。' + SEMANTICS,
+        '不添加联系方式；保留否定和计划时态。' + SEMANTICS + FORMAL_CONTENT,
         context, SlideText, max_tokens=4500)
     # The instruction is never a factual source. Only this page and confirmed profile facts are.
     from ...profile_intake.context import Evidence
     guard = Facts(ResumeContent(), [*facts, Evidence(id='current-slide', source='当前页', confirmed=True,
                                                     role='self_report', text='\n'.join([local['title'], *local['bullets'], local['notes']]))], allow_intent=True)
-    result = clean_slide(result, facts)
+    result = clean_slide(result, facts, missing_information)
     check(result, guard)
     return Slide(id=base.id, **result.model_dump())
