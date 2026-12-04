@@ -11,7 +11,45 @@ import unicodedata
 
 
 ROOT = Path(__file__).parent
-VERSION = 'discipline-vocabulary-20261124-v1'
+VERSION = 'discipline-vocabulary-20261204-v2'
+
+
+def questionnaire_catalog():
+    return json.loads((ROOT / 'questionnaire-directions.json').read_text(encoding='utf-8'))
+
+
+def add_questionnaire_terms(result, nodes):
+    """Merge exact names/curated variants, preserving IDs and each catalog origin."""
+    catalog = questionnaire_catalog()
+    by_name = {normalized(name): item for item in result
+               for name in [item['canonical_name'], *item['aliases']]}
+    merges = catalog['merges']
+    for field in catalog['fields']:
+        codes = field['discipline_codes']
+        if not codes or any(code not in nodes or nodes[code]['kind'] == 'discipline_group' for code in codes):
+            raise ValueError(f"Invalid questionnaire discipline mapping: {field['id']}")
+        for source, names in [('questionnaire-primary', [field['name'], *field['topics']]),
+                              ('questionnaire-supplementary', [field['name'], *field['supplementary_topics']])]:
+            for name in names:
+                canonical_name = merges.get(name, name)
+                item = by_name.get(normalized(canonical_name))
+                if item is None:
+                    item = dict(keyword_id='topic-' + hashlib.sha256(canonical_name.encode()).hexdigest()[:16],
+                                canonical_name=canonical_name, category='问卷领域或研究方向', aliases=[],
+                                discipline_codes=[], kind='research_concept', source_ids=[],
+                                review_status='project_curated', broader_ids=[], related_ids=[])
+                    result.append(item)
+                    by_name[normalized(canonical_name)] = item
+                if normalized(name) != normalized(item['canonical_name']) and name not in item['aliases']:
+                    item['aliases'].append(name)
+                by_name[normalized(name)] = item
+                for code in codes:
+                    if code not in item['discipline_codes']:
+                        item['discipline_codes'].append(code)
+                if source not in item['source_ids']:
+                    item['source_ids'].append(source)
+                if field['id'] not in item.setdefault('questionnaire_field_ids', []):
+                    item['questionnaire_field_ids'].append(field['id'])
 
 
 def normalized(value):
@@ -62,6 +100,7 @@ def load_keywords():
                     broader_ids=[], related_ids=[])
         result.append(item)
         by_name[normalized(name)] = item
+    add_questionnaire_terms(result, nodes)
     # Explicit subset / association records; not alias equivalence, never auto-expanded.
     relations = {'全氟辛酸': ('全氟和多氟烷基物质', 'broader_ids'),
                  '全氟辛烷磺酸': ('全氟和多氟烷基物质', 'broader_ids'),
@@ -104,6 +143,8 @@ def report():
                 taxonomy_counts=dict(Counter(n['kind'] for n in taxonomy['nodes'])),
                 research_concepts=sum(i['kind'] == 'research_concept' for i in items),
                 review_status=dict(Counter(i['review_status'] for i in items)),
+                questionnaire_fields=len(questionnaire_catalog()['fields']),
+                questionnaire_concepts=sum(bool(i.get('questionnaire_field_ids')) for i in items),
                 source_url=taxonomy['source_url'])
 
 
