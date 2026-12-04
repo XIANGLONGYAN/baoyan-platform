@@ -185,6 +185,8 @@ with TemporaryDirectory() as temporary:
    expect(page.get_by_text('当前工作台未提供点点登录入口。')).to_be_visible()
    expect(page.get_by_role('button',name='重试本轮',exact=True)).to_be_visible()
    expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   if width==1440:
+    page.get_by_role('region',name='小红书点点连接').screenshot(path=str(proof/'diandian-login-entry.png'))
    report['authorization_url']='/web-api/test/authorize'
    page.goto(original_url)
    expect(page.get_by_role('button',name='登录点点')).to_be_visible()
