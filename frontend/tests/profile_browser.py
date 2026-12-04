@@ -571,11 +571,15 @@ def portfolio_journey(browser, origin, width, client):
         # Current resume replacement/deduplication uses the profile's existing name card.
         page.get_by_label('上传或替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
         expect(current).to_contain_text('【示例】简历一.txt')
+        expect(page.get_by_label('上传或替换当前简历', exact=True)).to_be_enabled()
         with page.expect_file_chooser() as chooser:
             current.get_by_role('button', name='替换', exact=True).click()
         chooser.value.set_files(resume_file('【示例】简历二.txt', '【示例】另一份简历'))
         expect(current).to_contain_text('【示例】简历二.txt')
-        page.get_by_label('上传或替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
+        # The input is disabled while an upload is in flight; setting files on it would be dropped silently.
+        upload = page.get_by_label('上传或替换当前简历', exact=True)
+        expect(upload).to_be_enabled()
+        upload.set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
         expect(current).to_contain_text('【示例】简历一.txt')
         expect(current.get_by_role('button', name='替换', exact=True)).to_be_enabled()
         resumes = [file for file in call(client, 'GET', '/materials/files') if file['category'] == 'resume']

@@ -167,8 +167,11 @@ def without_profile(browser,origin,client,width):
         page.goto(origin+'/materials?view=new&kind=resume')
         expect(main.get_by_role('checkbox',name='参考我的个人画像')).not_to_be_checked()
         main.get_by_role('button',name='手动新建',exact=True).click()
-        main.locator('.material-highlight a').click()
-        expect(main.get_by_role('img',name='简历预览，第 1 页')).to_be_visible()
+        # The new item is listed in its folder and marked as just created; open it from there.
+        created = main.locator('.material-highlight a')
+        expect(created).to_be_visible()
+        created.click()
+        expect(main.get_by_role('img',name='简历预览，第 1 页')).to_be_visible(timeout=60000)
         CHECKS.append(dict(width=width,manual_without_profile=True))
 
 

@@ -135,3 +135,10 @@
 .material-template-choice img { width:100%; height:104px; object-fit:contain; }
 .material-template-choice[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); }
 .materials-hub .form-actions { display:flex; flex-wrap:wrap; gap:12px; }
+
+/* The chooser scrolls sideways on wide screens; on a phone it wraps instead of widening the page. */
+@media (max-width: 900px) {
+  .material-template-choices { flex-wrap: wrap; overflow-x: visible; }
+  .material-template-choice { flex: 1 1 100px; min-width: 0; }
+  .material-template-choice img { height: 84px; }
+}
