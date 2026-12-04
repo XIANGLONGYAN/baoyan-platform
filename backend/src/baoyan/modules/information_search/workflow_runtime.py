@@ -274,7 +274,8 @@ class Workflow:
                 except HTTPException as error:
                     raise ValueError(error.detail['code'] + ': omit unchanged inherited fields. Use source_turn_ref for new explicit conditions and only actual confirmation IDs.') from error
 
-            interpretation=await model.call('interpret',dict(mode='followup' if version else 'new',question=request.question,source_turn_ref='turn:'+turn,
+            interpretation=await model.call('interpret',dict(mode='followup' if version or data.get('steering_context') else 'new',
+                **({'steering_context': data['steering_context']} if 'steering_context' in data else {}),question=request.question,source_turn_ref='turn:'+turn,
                 turn_id=turn,scope_state=scope,recent_relevant_turns=recent,
                 term_memories=self.store.memories(owner,request.question),preference_candidates=preferences,confirmation_events=confirmations,
                 official_evidence=official,skipped_fields=[c['field'] for c in confirmations if c['skipped']]),request.model_choice,Interpretation,budget,self.runner,validate_interpretation)
