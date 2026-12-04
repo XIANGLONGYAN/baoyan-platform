@@ -39,6 +39,8 @@ def main():
     if args.browser:
         subprocess.run(['go', 'test', './xiaohongshu', '-run', '^Test(RegionalQrcode|RegionalLoginStatus|QrcodeContextDoesNotCancelBackgroundScan)$', '-count=1'],
                        cwd=source, env={**os.environ, 'XHS_TEST_BROWSER':args.browser}, check=True)
+        subprocess.run(['go', 'test', '.', '-run', '^TestScan', '-count=1'],
+                       cwd=source, env={**os.environ, 'XHS_TEST_BROWSER':args.browser}, check=True)
         if os.name != 'nt':
             subprocess.run(['go', 'test', '-tags=integration', '.', '-run',
                             '^TestLoginQrcodeClosesBrowserOnNavigationError$', '-count=1'], cwd=source, check=True)
@@ -52,7 +54,9 @@ def main():
     (output/'receipt.json').write_text(json.dumps({'upstream_commit':COMMIT, 'go':version,
         'source_sha256':SOURCE_SHA256, 'binary_sha256':digest, 'platform':'linux-amd64',
         'patched_login_sha256':hashlib.sha256((source/'xiaohongshu/login.go').read_bytes()).hexdigest(),
-        'navigation_sha256':hashlib.sha256((source/'xiaohongshu/qr_navigation.go').read_bytes()).hexdigest()}, indent=2)+'\n')
+        'navigation_sha256':hashlib.sha256((source/'xiaohongshu/qr_navigation.go').read_bytes()).hexdigest(),
+        'scan_overlay_sha256':{name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in
+            ('service.go','scan_events.go','scan_observe.go','scan_events_test.go','scan_browser_test.go')}}, indent=2)+'\n')
     print('Verified collector artifact:', digest)
 
 if __name__ == '__main__': main()
