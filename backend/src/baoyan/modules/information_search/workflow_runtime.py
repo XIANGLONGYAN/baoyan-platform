@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from . import workflow_diandian, workflow_synthesis_sources
 from . import workflow_model as model
 from .workflow_models import (Assessment, Assessments, Card, Composition, Goal, Interpretation,
     Question, Query, QueryPlan, TurnRequest, TurnView, Value)
@@ -175,6 +176,8 @@ class Workflow:
         return TurnView(task_id=row['task'],turn_id=row['id'],scope_version=data.get('scope_version',json.loads(row['request'])['expected_scope_version']),
             state=row['state'],questions=data.get('questions',[]),cards=all_cards[offset:offset+10] if row['state']=='completed' else [],
             answer_blocks=data.get('answer_blocks',[]) if row['state']=='completed' else [],platform_status=data.get('platform_status',{}),
+            xhs_search_mode=data.get("xhs_search_mode","notes"),diandian_reports=data.get("diandian_reports",[]),
+            platform_reasons=data.get("platform_reasons",{}),diandian_available=bool(data.get("diandian_reports")),
             has_more=offset+10<len(all_cards),can_continue=data.get('can_continue',False),recovery_tasks=data.get('recovery_tasks',[]))
 
     async def start(self,owner,payload):
@@ -206,6 +209,8 @@ class Workflow:
         request=TurnRequest.model_validate_json(row['request'])
         task,turn,claim=row['task'],row['id'],row['claim']
         data=json.loads(row['data'])
+        data.setdefault('xhs_search_mode',workflow_diandian.configured_mode())
+        pending_reports = {}
         budget=model.Budget(data.get('budget'))
         def save(state):
             data['budget']=budget.record()
@@ -280,7 +285,18 @@ class Workflow:
             data['scope_version']=self.store.commit_confirmed_scope(owner,task,turn,claim,request.expected_scope_version,scope,memories)
             data.update(scope=scope,questions=[],official_evidence=official,raw_question=request.question)
             save('planning')
-            await self._search(owner,row,request,scope,data,budget,save)
+            try:
+                await self._search(owner,row,request,scope,data,budget,save,pending_reports)
+            except HTTPException as exc:
+                code=exc.detail.get('code') if isinstance(exc.detail,dict) else None
+                if model.is_budget_stop(exc):
+                    raise
+                if code!='SEARCH_MODEL_RESPONSE_INVALID' or not pending_reports:
+                    raise
+            if pending_reports:
+                await asyncio.gather(*pending_reports.values())
+                workflow_diandian.set_status(data)
+            await workflow_diandian.integrate(self,request,data)
             save('completed')
             return self.view(self.store.turn(owner,task,turn))
         except BaseException as error:
@@ -291,7 +307,14 @@ class Workflow:
             if isinstance(error,asyncio.CancelledError): raise
             return self.view(self.store.turn(owner,task,turn))
 
-    async def _assess_documents(self,request,goal,documents,budget,save=None):
+        finally:
+            for pending in pending_reports.values():
+                if not pending.done():
+                    pending.cancel()
+            if pending_reports:
+                await asyncio.gather(*pending_reports.values(), return_exceptions=True)
+
+    async def _assess_documents(self,request,goal,documents,budget,save=None,accepted=None):
         same=list(documents)
         approved=[]
         # Each assessment sees a bounded body window; acquired snapshots stay intact.
@@ -348,10 +371,13 @@ class Workflow:
                     assessment=revised.items[0];view=payload['documents_with_paragraph_ids'][0]
                 original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
                 for evidence in assessment.evidence:evidence.paragraph_id=original_ids[evidence.paragraph_id]
-                if validate_assessment(assessment,doc,goal):approved.append((doc,assessment))
+                if validate_assessment(assessment,doc,goal):
+                    approved.append((doc,assessment))
+                    if accepted:
+                        accepted(doc,assessment)
         return approved
 
-    async def _search(self,owner,row,request,scope,data,budget,save):
+    async def _search(self,owner,row,request,scope,data,budget,save,pending_reports):
         from .api import InformationQuery
         from .experience_sessions import experience_platforms
         from .topic import identity
@@ -375,11 +401,16 @@ class Workflow:
                 reference=self.store.reference(owner,row['task'],index)
             if reference is None: raise HTTPException(422,detail={'code':'SEARCH_REFERENCE_NOT_FOUND'})
         cached_batch=[]
+        diandian_mode = data.get('xhs_search_mode') == 'diandian'
+        if diandian_mode and reference and reference['platform'] == 'xiaohongshu':
+            reference = None
         history=self.store.completed(owner,row['task'])
+
         continuing=request.question.strip()=='再找一些'
         if history and not continuing and not reference:
             for old in history:
                 for doc in old.get('documents',[]):
+                    if diandian_mode and doc['platform']=='xiaohongshu': continue
                     goal=next((g for g in goals if g['goal_id']==doc['goal_id']),None)
                     if goal and doc['platform'] in platforms and (not goal.get('platforms',{}).get('value') or doc['platform'] in goal['platforms']['value']):cached_batch.append(doc)
             cached_batch=list({d['doc_id']:d for d in cached_batch}.values())
@@ -388,6 +419,7 @@ class Workflow:
             for old in history:
                 queries.extend(q for q in old.get('queries',[]) if q not in queries)
                 for doc in old.get('documents',[]):
+                    if diandian_mode and doc['platform']=='xiaohongshu': continue
                     seen.add((doc['goal_id'],identity(doc['platform'],doc['url'])))
                     goal=next((g for g in goals if g['goal_id']==doc['goal_id']),None)
                     if doc['doc_id'] not in exposed and goal and (not goal.get('platforms',{}).get('value') or doc['platform'] in goal['platforms']['value']):
@@ -395,15 +427,18 @@ class Workflow:
             cached_batch=list({d['doc_id']:d for d in cached_batch}.values())
         if self.cached_plan and not reference and not continuing:
             save('reading')
-            plan=await asyncio.to_thread(self.cached_plan,InformationQuery(query=request.question,sources=list(platforms)),owner)
-            for hit in plan.cached:
+            cache_platforms = [p for p in platforms if p!='xiaohongshu' or not diandian_mode]
+            plan = (await asyncio.to_thread(self.cached_plan,InformationQuery(query=request.question,sources=cache_platforms),owner)) if cache_platforms else None
+            for hit in (plan.cached if plan else []):
                 s=hit.source
+                if diandian_mode and s.platform=='xiaohongshu': continue
                 if hit.user_supplied_text or s.read_status!='readable' or not s.read_text.strip() or s.platform not in platforms: continue
                 for goal in goals:
                     if goal.get('platforms',{}).get('value') and s.platform not in goal['platforms']['value']: continue
                     did='d'+sha256((goal['goal_id']+str(identity(s.platform,s.url))).encode()).hexdigest()[:20]
                     cached_batch.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,text_truncated=s.text_truncated,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
         rounds=range(1) if reference else ([-1,0,1] if cached_batch else [0,1])
+        profile_lock=asyncio.Lock()
         for expansion in rounds:
             if reference:
                 planned=[]
@@ -421,10 +456,35 @@ class Workflow:
                 except HTTPException as error:
                     if approved and model.is_budget_stop(error):break
                     raise
+            if diandian_mode:
+                done_goals = set(pending_reports) | {r['goal_id'] for r in data.get('diandian_reports',[])}
+                planned = [q for q in planned if q.platform != 'xiaohongshu' or q.goal_id not in done_goals]
+                if 'xiaohongshu' in platforms and expansion == 0 and not reference:
+                    xhs_goals = {q.goal_id for q in planned if q.platform=='xiaohongshu'} | done_goals
+                    for goal in goals:
+                        selected = goal.get('platforms',{}).get('value') or platforms
+                        if 'xiaohongshu' in selected and goal['goal_id'] not in xhs_goals:
+                            planned.append(Query(goal_id=goal['goal_id'],platform='xiaohongshu',query='请依据本轮已确认条件检索并给出引用。'))
             if not planned and not batch: break
             queries.extend(q.model_dump() for q in planned)
             save('searching' if planned else 'reading')
             async def search(q):
+                if diandian_mode and q.platform == 'xiaohongshu':
+                    goal = next(g for g in goals if g['goal_id']==q.goal_id)
+                    alternatives = data.get('diandian_query_variants',{}).get(q.goal_id,[])
+                    question = workflow_diandian.question_for(request,goal,'；'.join(dict.fromkeys([q.query,*alternatives])),data)
+                    async def ask():
+                        async with profile_lock:
+                            await workflow_diandian.collect(self,row,owner,q.goal_id,question,data)
+                            workflow_diandian.set_status(data)
+                            # The main coroutine may already be reading or composing other sources.
+                            # Publish this receipt without changing its current stage or reviving an old turn.
+                            current=self.store.turn(owner,row['task'],row['id'])
+                            if current['claim']==row['claim'] and current['state'] not in ('completed','failed','cancelled'):
+                                save(current['state'])
+                    if q.goal_id not in pending_reports:
+                        pending_reports[q.goal_id] = asyncio.create_task(ask())
+                    return q,None
                 from .official import WORKFLOW_READ_ALL
                 token=WORKFLOW_READ_ALL.set(True)
                 try:
@@ -458,7 +518,8 @@ class Workflow:
             for goal in goals:
                 same=[d for d in batch if d['goal_id']==goal['goal_id']]
                 try:
-                    approved.extend(await self._assess_documents(request,goal,same,budget,save))
+                    approved.extend(await self._assess_documents(request,goal,same,budget,save,
+                        accepted=lambda doc,assessment: workflow_synthesis_sources.capture(data,[(doc,assessment)])))
                 except HTTPException as error:
                     if approved and model.is_budget_stop(error):break
                     raise
@@ -476,13 +537,14 @@ class Workflow:
         cards=[Card(doc_id=doc['doc_id'],goal_id=doc['goal_id'],title=doc['title'],url=doc['url'],platform=doc['platform'],publisher=doc['publisher'],invitation=doc.get('invitation'),wechat_invitation=doc.get('wechat_invitation'),
                     summary=' '.join(c.text for c in assessment.contributions)[:800],read_text=doc['body'],text_truncated=bool(doc.get('text_truncated'))).model_dump() for doc,assessment in approved]
         blocks=[]
-        if (len(goals)>1 or reference) and approved:
+        if approved:
             save('composing')
             try:
-                composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
-                    coverage_summary={},platform_status={},budget_status={}),request.model_choice,Composition,budget,self.runner)
+                composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],platform=d['platform'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
+                    coverage_summary={'instructions':'综合各来源有依据的信息并附原文。'},platform_status={},budget_status={}),'deepseek-flash' if len({d['platform'] for d,_ in approved})>1 else request.model_choice,Composition,budget,self.runner)
             except HTTPException as error:
                 if not model.is_budget_stop(error):raise
+                data['synthesis_budget_stopped']=True
                 composed=None
             for block in (composed.answer_blocks if composed else []):
                 doc_goals={d['doc_id']:d['goal_id'] for d,_ in approved}
@@ -503,6 +565,24 @@ class Workflow:
         data.update(cards=cards,answer_blocks=blocks,displayed_doc_ids=[c['doc_id'] for c in cards[:10]],
             exposed_doc_ids=[c['doc_id'] for c in cards[:10]],queries=queries,assessments=[a.model_dump() for _,a in approved],documents=documents,
             platform_status=status,recovery_tasks=recoveries,recovery_contexts=recovery_contexts,can_continue=bool(cards))
+
+    async def retry_diandian(self,owner,task,turn):
+        row = self.store.turn(owner,task,turn)
+        data = json.loads(row['data'])
+        if data.get('xhs_search_mode') != 'diandian' or not data.get('diandian_reports') or row['state'] != 'completed':
+            raise HTTPException(409,detail={'code':'DIANDIAN_TURN_NOT_ELIGIBLE'})
+        pending = [r for r in data['diandian_reports'] if r['status']!='ready']
+        if not pending:
+            return self.view(row)
+        row = self.store.claim_recovery(owner,task,turn)
+        try:
+            for report in pending:
+                await workflow_diandian.collect(self,row,owner,report['goal_id'],report['question'],data,retry=True)
+            workflow_diandian.set_status(data)
+            await workflow_diandian.integrate(self, TurnRequest.model_validate_json(row['request']), data)
+        finally:
+            self.store.write(owner,task,turn,row['claim'],'completed',data)
+        return self.view(self.store.turn(owner,task,turn))
 
     async def recover(self,owner,task,turn,identifier):
         from .api import InformationQuery
@@ -565,12 +645,15 @@ class Workflow:
             accepted=False
             if docs:
                 accepted_docs=await self._assess_documents(request,goal,docs,budget,save_recovery)
+                workflow_synthesis_sources.capture(data,accepted_docs)
                 for d,a in accepted_docs:
                     accepted=True
                     card=Card(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],url=d['url'],platform=d['platform'],publisher=d['publisher'],summary=visible_text(' '.join(c.text for c in a.contributions)),read_text=d['body'],text_truncated=bool(d.get('text_truncated'))).model_dump()
                     data['cards']=[c for c in data.get('cards',[]) if c['doc_id']!=d['doc_id']]+[card]
                     data['documents']=[old for old in data.get('documents',[]) if old['doc_id']!=d['doc_id']]+[d]
             data['recovery_tasks']=[i for i in data['recovery_tasks'] if i!=identifier]
+            if accepted:
+                await workflow_diandian.integrate(self,request,data)
             if accepted and not data['recovery_tasks']:data.get('platform_status',{}).pop('xiaohongshu',None)
             data.setdefault('recovered_tasks',[]).append(identifier)
             data['displayed_doc_ids']=[c['doc_id'] for c in data.get('cards',[])[:10]]
@@ -614,14 +697,26 @@ class Workflow:
                         if query.source_url and (query.platform!='official' or query.source_url not in links):
                             raise ValueError('Unverified source URL')
                         if pair in pairs and (query.source_url or query.query) not in links:
-                            raise ValueError('Repeated keyword plan')
+                            if query.platform=='xiaohongshu' and data.get('xhs_search_mode')=='diandian':
+                                data.setdefault('diandian_query_variants',{}).setdefault(query.goal_id,[]).append(query.query)
+                            else:
+                                raise ValueError('Repeated keyword plan')
                         pairs.add(pair)
+                    if data.get('xhs_search_mode')=='diandian':
+                        seen_diandian=set()
+                        unique=[]
+                        for q in part.queries:
+                            if q.platform=='xiaohongshu':
+                                if q.goal_id in seen_diandian:continue
+                                seen_diandian.add(q.goal_id)
+                            unique.append(q)
+                        part.queries=unique
                     if any(url not in links for url in part.follow_link_candidates):
                         raise ValueError('Unverified directory link')
                 try:
                     part=await model.call('queries',dict(original_question=request.question,goals=group_goals,
                         personal_wechat_feedback=feedback if group==['wechat'] else {},available_platforms=group,verified_directory_links=sorted(links) if 'official' in group else [],
-                        platform_capabilities={p:{'boolean_syntax':False,'pagination':'adapter_defined'} for p in group},
+                        platform_capabilities={p:({'interaction':'点点对话问题，请完整表达本轮关注点'} if p=='xiaohongshu' and data.get('xhs_search_mode')=='diandian' else {'boolean_syntax':False,'pagination':'adapter_defined'}) for p in group},
                         verified_aliases=data.get('official_evidence',{}),previous_queries=[q for q in queries if q['platform'] in group],
                         failure_summary={p:status[p] for p in group if p in status},
                         budget_remaining={'may_expand':expansion==0}),request.model_choice,QueryPlan,budget,self.runner,validator=validate_group)
