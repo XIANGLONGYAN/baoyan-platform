@@ -500,3 +500,17 @@ def test_faculty_bio_requires_current_full_affiliation_and_profile_heading():
     assert official.faculty_bio('个人简介',bio,'示例大学','材料学院')==('王小明',bio)
     assert official.faculty_bio('会议新闻',bio,'示例大学','材料学院') is None
     assert official.faculty_bio('个人简介',bio,'示例大学','化学学院') is None
+
+
+def test_directory_requires_institution_and_field_on_same_row():
+    from baoyan.modules.information_search.official import directory_excerpt, faculty_direction
+
+    title = '高端材料项目校内导师名单'
+    dept = '材料学院'
+    text = '甲 计算机学院 人工智能\n乙 材料学院 聚合物\n丙 材料学院 机器学习辅助材料设计'
+    assert directory_excerpt(title, text, dept, 'AI for Science').startswith('丙')
+    assert not directory_excerpt(title, text, '化工学院', 'AI for Science')
+    assert not directory_excerpt(title, text, dept, '纤维素')
+    assert not directory_excerpt('学校新闻汇总', text, dept, 'AI for Science')
+    assert faculty_direction({'focus': {'value': '某老师评价；AI for Science 相关导师补充'}}) == 'AI for Science'
+    assert faculty_direction({'direction': {'value': '催化'}, 'focus': {'value': '历史评价'}}) == '催化'

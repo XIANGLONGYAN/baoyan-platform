@@ -268,10 +268,16 @@ class Workflow:
                 if c['field'].startswith('goals.'):
                     gid,key=field_path(c['field'])
                     scope=apply_patch(scope,{c['field']:Value(value=c['value'],status='skipped' if c['skipped'] else 'confirmed',source='confirmation:'+c['id'])},turn,confirmations,official)
+            def validate_interpretation(result):
+                try:
+                    apply_patch(scope, result.scope_patch, turn, confirmations, official)
+                except HTTPException as error:
+                    raise ValueError(error.detail['code'] + ': omit unchanged inherited fields. Use source_turn_ref for new explicit conditions and only actual confirmation IDs.') from error
+
             interpretation=await model.call('interpret',dict(mode='followup' if version else 'new',question=request.question,source_turn_ref='turn:'+turn,
                 turn_id=turn,scope_state=scope,recent_relevant_turns=recent,
                 term_memories=self.store.memories(owner,request.question),preference_candidates=preferences,confirmation_events=confirmations,
-                official_evidence=official,skipped_fields=[c['field'] for c in confirmations if c['skipped']]),request.model_choice,Interpretation,budget,self.runner)
+                official_evidence=official,skipped_fields=[c['field'] for c in confirmations if c['skipped']]),request.model_choice,Interpretation,budget,self.runner,validate_interpretation)
             for question in interpretation.questions:
                 question.source_url=''  # Only the verified reader below may label an official source.
             if interpretation.action=='verify_official':
@@ -529,7 +535,19 @@ class Workflow:
                     if q.goal_id not in pending_reports:
                         pending_reports[q.goal_id] = asyncio.create_task(ask())
                     return q,None
-                from .official import WORKFLOW_READ_ALL
+                from .official import FACULTY_SCOPE, WORKFLOW_READ_ALL, faculty_direction, institution_domain
+                goal = next(g for g in goals if g['goal_id'] == q.goal_id)
+                faculty_scope = (goal.get('school', {}).get('value'), goal.get('department', {}).get('value'), faculty_direction(goal))
+                confirmed_domains = set()
+                use_directory = q.platform == 'official' and all(isinstance(x, str) and x.strip() for x in faculty_scope)
+                if use_directory:
+                    for old in history:
+                        old_ids = {g['goal_id'] for g in old.get('scope', {}).get('goals', [])
+                                   if g.get('school', {}).get('value') == faculty_scope[0]
+                                   and g.get('department', {}).get('value') == faculty_scope[1]}
+                        confirmed_domains.update(institution_domain(c['url']) for c in old.get('cards', [])
+                                                 if c.get('platform') == 'official' and c.get('goal_id') in old_ids)
+                direction_token = FACULTY_SCOPE.set((*faculty_scope, confirmed_domains) if use_directory else None)
                 token=WORKFLOW_READ_ALL.set(True)
                 try:
                     response=await budget.wait(self.execute(InformationQuery(query=q.source_url or q.query,sources=[q.platform]),owner,authoritative=True),timeout=45)
@@ -538,6 +556,7 @@ class Workflow:
                     status[q.platform]='unavailable'
                     return q,None
                 finally:
+                    FACULTY_SCOPE.reset(direction_token)
                     WORKFLOW_READ_ALL.reset(token)
             results=await asyncio.gather(*(search(q) for q in planned))
             save('reading')

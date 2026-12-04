@@ -292,6 +292,37 @@ NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落�
 PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
 
 
+FACULTY_SCOPE = ContextVar("workflow_faculty_direction", default=None)
+
+
+def faculty_direction(goal):
+    direction = goal.get('direction', {}).get('value')
+    if isinstance(direction, str) and direction.strip():
+        return direction.strip()
+    focus = goal.get('focus', {}).get('value')
+    for clause in re.split(r'[；;,，。]', focus if isinstance(focus, str) else ''):
+        match = re.search(r'([A-Za-z][A-Za-z0-9 +/.-]{1,55}|[\u4e00-\u9fff]{2,18})(?:相关|方向)', clause.strip())
+        if match:
+            return match[1].strip()
+    return ''
+
+
+def direction_terms(direction):
+    terms = [direction]
+    if re.search(r'\bAI\b|人工智能', direction, re.I):
+        terms += ['人工智能', '机器学习']
+    return list(dict.fromkeys(terms))
+
+
+def directory_excerpt(title, text, department, direction):
+    if not department or not direction or not re.search(r'导师|师资|教师', title):
+        return ''
+    for row in text.splitlines():
+        if department in row and any(term.casefold() in row.casefold() for term in direction_terms(direction)):
+            return row.strip()[:260]
+    return ''
+
+
 def faculty_excerpt(site_title, text, school, department):
     """Recognize an institution's faculty template, not mentions in a CV or related links."""
     if not school or not re.search(r'[-—|｜]\s*' + re.escape(school) + r'(?:教师|师资|学者)?个人主页\s*$', site_title):
@@ -359,6 +390,28 @@ async def search_official(owner, query, *, notices_only=False):
             if error.code != 'OFFICIAL_CONTENT_UNAVAILABLE':
                 raise
             first_error = error
+        # A school-wide programme directory can carry department-specific staff and research fields.
+        context = FACULTY_SCOPE.get()
+        if context and context[:2] == (school, department):
+            direction = context[2]
+            query_parts = [school, department, direction, '导师名单 研究方向']
+            if '人工智能' in direction_terms(direction) and '人工智能' not in direction:
+                query_parts.append('人工智能')
+            seconds = deadline - asyncio.get_running_loop().time()
+            if seconds > 1:
+                try:
+                    directory_hits = await asyncio.wait_for(web.search(' '.join(query_parts)[:128]), min(8, seconds))
+                    directory_hits = [hit for hit in directory_hits if re.search(r'一览|名单|名录|导师库|师资队伍', hit['title'])]
+                    seconds = deadline - asyncio.get_running_loop().time()
+                    if directory_hits and seconds > 1:
+                        result = await asyncio.wait_for(read_hits(directory_hits[:MAX_PAGES]), seconds)
+                        if result:
+                            return result
+                except TimeoutError:
+                    pass
+                except WebError as error:
+                    if error.code in BLOCKED:
+                        raise
         # Search for alternative faculty pages rather than retrying a blocked page.
         subject = re.sub(r'教师主页|个人主页|研究方向|导师|师资|教师|介绍|简介|推荐|名单|教授', ' ', remaining).strip()
         remaining = deadline - asyncio.get_running_loop().time()
@@ -457,7 +510,10 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
                 continue
         excerpt = ''
         if faculty_search:
-            excerpt = faculty_excerpt(site_title, text, school, department)
+            context = FACULTY_SCOPE.get()
+            if context and context[:2] == (school, department) and (school_owns_page(page, school) or (school in title and institution_domain(url) in context[3])):
+                excerpt = directory_excerpt(title, text, department, context[2])
+            excerpt = excerpt or faculty_excerpt(site_title, text, school, department)
             bio = faculty_bio(title, text, school, department)
             if bio:
                 name, excerpt = bio
