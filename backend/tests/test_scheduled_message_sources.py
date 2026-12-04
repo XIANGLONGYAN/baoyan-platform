@@ -151,7 +151,7 @@ def test_diandian_is_a_separate_daily_provider_and_delivers_into_message_feed(st
     events = state(path,notices,'u').items
     assert len(events)==1 and events[0].url==added['url'] and events[0].channel=='diandian'
     items=latest(notices,path.parent/'absent','u','wechat',message_path=path).items
-    assert len(items)==1 and items[0].source=='小红书点点' and items[0].platform=='diandian'
+    assert len(items)==1 and items[0].source=='小红书' and items[0].platform=='diandian'
     assert not latest(notices,path.parent/'absent','other','wechat',message_path=path).items
     assert search.await_count==4 and search.call_args.args[1]=='u'
     assert school in search.call_args.args[2] and '夏令营' in search.call_args.args[2]
