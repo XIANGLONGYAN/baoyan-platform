@@ -56,6 +56,12 @@ class WorkflowStore:
             data=json.loads(row['data']);data['error_code']='SEARCH_PROCESS_INTERRUPTED'
             db.execute("UPDATE search_turns SET state='failed',claim=?,data=? WHERE owner=? AND task=? AND id=?",(uuid4().hex,json.dumps(data),owner,str(task),row['id']))
 
+    def initial_question(self, owner, task):
+        with self.db() as db:
+            first = db.execute('SELECT request FROM search_turns WHERE owner=? AND task=? ORDER BY rowid LIMIT 1',
+                               (owner, str(task))).fetchone()
+        return json.loads(first['request'])['question']
+
     def completed(self,owner,task):
         with self.db() as db:
             rows=db.execute("SELECT data FROM search_turns WHERE owner=? AND task=? AND state='completed' ORDER BY started",(owner,str(task))).fetchall()

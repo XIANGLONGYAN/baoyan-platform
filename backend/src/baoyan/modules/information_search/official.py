@@ -13,6 +13,7 @@ DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
 # Workflow owns a wall-clock budget; legacy endpoints retain their page default.
 WORKFLOW_READ_ALL = ContextVar("workflow_read_all_official", default=False)
+WORKFLOW_ORIGINAL_QUERY = ContextVar("workflow_original_official_query", default=False)
 # The source router allows 48s. Leave time for cancellation, filtering and serialization.
 NOTICE_TOTAL_SECONDS = 40
 NOTICE_PAGE_SECONDS = 18
@@ -316,7 +317,10 @@ async def search_official(owner, query, *, notices_only=False):
     else:
         web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
         try:
-            hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
+            if WORKFLOW_ORIGINAL_QUERY.get():
+                hits = await asyncio.wait_for(web.search(query, original_query=True), timeout=14)
+            else:
+                hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
         except TimeoutError as error:
             raise WebError('OFFICIAL_SEARCH_TIMEOUT') from error
     candidates = {}
@@ -401,3 +405,11 @@ async def search_official(owner, query, *, notices_only=False):
     if blocked and not results:
         raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
     return results
+
+
+async def search_official_fallback(owner, query, *, original_query):
+    token = WORKFLOW_ORIGINAL_QUERY.set(original_query)
+    try:
+        return await search_official(owner, query)
+    finally:
+        WORKFLOW_ORIGINAL_QUERY.reset(token)
