@@ -13,6 +13,7 @@ DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
 # Workflow owns a wall-clock budget; legacy endpoints retain their page default.
 WORKFLOW_READ_ALL = ContextVar("workflow_read_all_official", default=False)
+WORKFLOW_ORIGINAL_QUERY = ContextVar("workflow_original_official_query", default=False)
 # The source router allows 48s. Leave time for cancellation, filtering and serialization.
 NOTICE_TOTAL_SECONDS = 40
 NOTICE_PAGE_SECONDS = 18
@@ -292,7 +293,7 @@ NEWS_TITLE = re.compile(r'(?:顺利|成功|圆满)?(?:召开|举行|举办|落�
 PROFILE_TITLE = re.compile(r'个人主页|教师主页|教师简介|导师简介|师资介绍')
 
 
-async def search_official(owner, query, *, notices_only=False, original_query=False):
+async def search_official(owner, query, *, notices_only=False):
     """Share public search while retaining the owner-bound adapter interface."""
     deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
     explicit_urls = URL_PATTERN.findall(query)
@@ -316,7 +317,7 @@ async def search_official(owner, query, *, notices_only=False, original_query=Fa
     else:
         web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
         try:
-            if original_query:
+            if WORKFLOW_ORIGINAL_QUERY.get():
                 hits = await asyncio.wait_for(web.search(query, original_query=True), timeout=14)
             else:
                 hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
@@ -404,3 +405,11 @@ async def search_official(owner, query, *, notices_only=False, original_query=Fa
     if blocked and not results:
         raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
     return results
+
+
+async def search_official_fallback(owner, query, *, original_query):
+    token = WORKFLOW_ORIGINAL_QUERY.set(original_query)
+    try:
+        return await search_official(owner, query)
+    finally:
+        WORKFLOW_ORIGINAL_QUERY.reset(token)
