@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from fastapi import HTTPException
 
-from . import workflow_model as model
+from . import mentor_answer, workflow_model as model
 from .workflow_models import Composition
 
 
@@ -139,7 +139,7 @@ async def integrate(runtime, request, data):
             refs.append(c)
         materials.append(dict(goal_id=r['goal_id'], doc_id=did, title='小红书点点回答', platform='xiaohongshu',
                               answer=r['answer'][:3500], references=refs))
-        appended.append(dict(goal_id=r['goal_id'], text=('小红书点点：'+r['answer'])[:2000], citations=refs))
+        appended.append(dict(goal_id=r['goal_id'], text=('本轮整理暂未完成，可查看原文。' if mentor_answer.instructions(request.question) else ('小红书点点：'+r['answer'])[:2000]), citations=refs))
     materials.extend(facts)
     for m in materials:
         platforms[(m['goal_id'],m['doc_id'])]=m['platform']
@@ -159,7 +159,7 @@ async def integrate(runtime, request, data):
             raise ValueError('Synthesis omitted independently supported information from a selected source. Include a concrete fact and an exact valid citation for each goal and available source.')
     try:
         result = await model.call('compose', dict(goals=data['scope']['goals'], approved_materials=materials,
-            existing_cited_answers=base, coverage_summary={'instructions':'整合每个有可用材料的来源，写出各自独有的事实、准备建议或经验及对应原文引用。只有候选标题、验证页或登录失败的来源不能补写内容。点点提供的是转述与引用索引，不能假称已阅读这些链接或已独立核验；区分官网事实与经验。保留各已列来源，按原始doc_id/evidence_id引用。'},
+            existing_cited_answers=base, coverage_summary={'instructions':'整合每个有可用材料的来源，写出各自独有的事实、准备建议或经验及对应原文引用。只有候选标题、验证页或登录失败的来源不能补写内容。点点提供的是转述与引用索引，不能假称已阅读这些链接或已独立核验；区分官网事实与经验。保留各已列来源，按原始doc_id/evidence_id引用。'+mentor_answer.instructions(request.question)},
             platform_status={}, budget_status={}),'deepseek-flash',Composition,
             model.Budget(active_seconds=22),runtime.runner,validate)
     except Exception:

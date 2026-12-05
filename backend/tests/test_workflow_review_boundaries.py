@@ -255,3 +255,26 @@ async def test_original_wechat_adapter_preserves_tail_for_workflow_and_marks_leg
         assert full.sources[0].read_text.endswith(tail) and not full.sources[0].text_truncated
         assert reads==[url,url]  # One normal article read per request, no special tail request.
     finally:WORKFLOW_READ_ALL.reset(token)
+
+
+def test_complementary_plans_keep_one_query_without_losing_second_intent():
+    from baoyan.modules.information_search.workflow_models import Query
+    from baoyan.modules.information_search.workflow_runtime import combine_keyword_queries
+
+    def query(text, platform='official', **kwargs):
+        return Query(goal_id='g1', platform=platform, query=text, **kwargs)
+
+    first = query('浙江大学 化工学院 徐文彬')
+    second = query('浙江大学 化工学院 AI for Science 导师')
+    url = 'https://example.edu.cn/faculty'
+    direct = query('主页', source_url=url)
+    zhihu = query('徐文彬 评价', 'zhihu')
+    result = combine_keyword_queries([first, second, direct, zhihu], {url}, False)
+    assert [item.query for item in result] == ['浙江大学 化工学院 徐文彬 AI for Science 导师', '主页', '徐文彬 评价']
+    assert result[1].source_url == url
+    assert [item.platform for item in result] == ['official', 'official', 'zhihu']
+    import pytest
+    with pytest.raises(ValueError):
+        combine_keyword_queries([first, query('导师', post_filters=['2027'])], set(), False)
+    with pytest.raises(ValueError):
+        combine_keyword_queries([query('甲' * 60), query('乙' * 60)], set(), False)

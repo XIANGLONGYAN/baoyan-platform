@@ -6,6 +6,11 @@ import type { components } from './api.generated';
 type Report = components['schemas']['DiandianReport'] & Pick<components['schemas']['Result'],'authorization_url'>;
 
 const reasons: Record<string,string> = {
+  DIANDIAN_NOT_CONFIGURED: '当前工作台尚未启用点点连接。',
+  DIANDIAN_BROWSER_UNAVAILABLE: '点点浏览器暂时不可用，本轮未取得回答。',
+  DIANDIAN_COMPOSER_UNAVAILABLE: '点点输入框暂时不可用，本轮问题未发送。',
+  DIANDIAN_SUBMIT_FAILED: '本轮问题未能提交给点点。',
+  DIANDIAN_REFERENCES_MISSING: '点点返回的回答缺少可核对的原文链接。',
   DIANDIAN_LOGIN_REQUIRED: '点点需要本人登录。',
   DIANDIAN_ACCOUNT_RESTRICTED: '点点提示当前账号受限（300011）。请稍后重试本轮。',
   DIANDIAN_AUTHORIZATION_ERROR: '点点官网返回授权错误，本轮未取得回答。',
@@ -30,6 +35,7 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
     queryFn:({signal})=>request<Pick<Report,'authorization_url'>>(path,{expectedUser:owner,signal}),retry:false,
   });
   const loginPath=login?.authorization_url||recover.data?.authorization_url;
+  const lacksLoginEntry=login?.reason==='DIANDIAN_LOGIN_REQUIRED'&&recover.isSuccess&&!loginPath;
   const authorize=useMutation({
     mutationFn:()=>request(loginPath!.slice('/web-api'.length),{method:'POST',expectedUser:owner}),retry:false,
   });
@@ -49,27 +55,25 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
   return <section className="experience-dian-recovery" aria-label="小红书点点连接">
     <strong>小红书点点</strong><p role="status">{reasons[(login||reports.find(r=>r.reason==='DIANDIAN_ACCOUNT_RESTRICTED'))?.reason||'']}</p>
     {login&&loginPath?.startsWith('/web-api/')&&<button type="button" className="button" disabled={authorize.isPending} onClick={()=>authorize.mutate()}>登录点点</button>}
-    {(login||restricted)&&<button type="button" className="button" disabled={retry.isPending||queued} onClick={resume}>{queued?'已记录，将在本轮继续':retry.isPending?'正在更新综合结果…':login?'已登录，继续搜索':'重试本轮'}</button>}
+    {lacksLoginEntry&&<p>当前工作台未提供点点登录入口。</p>}
+    {(login||restricted)&&<button type="button" className="button" disabled={retry.isPending||queued} onClick={resume}>{queued?'已记录，将在本轮继续':retry.isPending?'正在更新综合结果…':login&&!lacksLoginEntry?'已登录，继续搜索':'重试本轮'}</button>}
     {authorize.isError&&<p role="alert">登录窗口未能打开。</p>}
     {retry.isError&&<p role="alert">本轮更新失败，请重试。</p>}
   </section>;
 }
 
-export default function DiandianTurnResult({reports,embedded}:{reports:Report[];embedded:string[]}) {
+export default function DiandianTurnResult({reports,hasAnswer}:{reports:Report[];hasAnswer:boolean}) {
   const results=reports.filter(r=>!['DIANDIAN_LOGIN_REQUIRED','DIANDIAN_AUTH_WINDOW_OPEN','DIANDIAN_BUSY','DIANDIAN_ACCOUNT_RESTRICTED'].includes(r.reason||''));
-  if(!results.length)return null;
-  return <section aria-label="小红书点点"><h3>小红书点点</h3>
+  const shown=new Set<string>();
+  return <>
     {results.map(report=>{
       const refs=(report.references||[]).filter(link=>/^https?:\/\//i.test(link.url));
-      const verified=report.status==='ready'&&report.answer?.trim()&&refs.length>0;
-      return <div key={report.goal_id}>{reports.length>1&&<h4>{report.question}</h4>}
-        {verified ? <>{!embedded.some(text=>text.includes(report.answer!.trim()))&&
-          (embedded.length?<details><summary>查看点点回答</summary><p style={{whiteSpace:'pre-wrap'}}>{report.answer}</p></details>:
-            <p style={{whiteSpace:'pre-wrap'}}>{report.answer}</p>)}
-          <ul>{refs.map(link=><li key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.title||'查看原文'}</a>
-            {link.read_status==='source_link'?' · 正文待核':link.read_status==='readable'?' · 已读正文':''}</li>)}</ul></> :
-          <p role="status">{reasons[report.reason||'']||'本轮未取得带原文来源的点点回答。'}</p>}
-      </div>;
+      const answer=report.status==='ready'&&refs.length ? report.answer?.trim() : '';
+      if(report.status==='running'||(hasAnswer&&report.reason!=='DIANDIAN_VERIFICATION_REQUIRED'))return null;
+      const text=answer||reasons[report.reason||'']||'本轮未取得带原文来源的点点回答。';
+      if(shown.has(text))return null;
+      shown.add(text);
+      return answer?<p key={report.goal_id} style={{whiteSpace:'pre-wrap'}}>{text}</p>:<p key={report.goal_id} role="status">{text}</p>;
     })}
-  </section>;
+  </>;
 }

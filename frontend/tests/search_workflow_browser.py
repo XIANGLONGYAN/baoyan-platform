@@ -173,8 +173,24 @@ with TemporaryDirectory() as temporary:
      view.update(platform_status={'xiaohongshu':'completed'})
     route.fulfill(json=view)
    page.route('**/workflow/tasks/**',diandian_route)
+   for reason,message in [('DIANDIAN_NOT_CONFIGURED','当前工作台尚未启用点点连接。'),('DIANDIAN_BROWSER_UNAVAILABLE','点点浏览器暂时不可用，本轮未取得回答。')]:
+    report['reason']=reason
+    page.goto(original_url)
+    expect(page.get_by_text(message,exact=True)).to_be_visible()
+    expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
+    expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   report['reason']='DIANDIAN_LOGIN_REQUIRED'
+   report['authorization_url']=None
+   page.goto(original_url)
+   expect(page.get_by_text('当前工作台未提供点点登录入口。')).to_be_visible()
+   expect(page.get_by_role('button',name='重试本轮',exact=True)).to_be_visible()
+   expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   if width==1440:
+    page.get_by_role('region',name='小红书点点连接').screenshot(path=str(proof/'diandian-login-entry.png'))
+   report['authorization_url']='/web-api/test/authorize'
    page.goto(original_url)
    expect(page.get_by_role('button',name='登录点点')).to_be_visible()
+   expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
    page.get_by_role('button',name='已登录，继续搜索').click()
    expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible()
    source=page.get_by_role('navigation',name='本轮原文').get_by_role('link',name='来源原文')
@@ -183,6 +199,15 @@ with TemporaryDirectory() as temporary:
    page.reload()
    expect(source).to_be_visible()
    assert len(retried)==1
+   view['answer_blocks']=[dict(goal_id='g1',text='综合后的导师方向',citations=[dict(doc_id='d',evidence_id='e',url='https://example.org/source',label='来源原文')])]
+   page.reload()
+   expect(page.get_by_text('综合后的导师方向',exact=True)).to_be_visible()
+   expect(page.get_by_text('材料计算研究',exact=True)).to_have_count(0)
+   expect(page.get_by_text('查看点点回答',exact=True)).to_have_count(0)
+   expect(page.get_by_role('heading',name='小红书点点')).to_have_count(0)
+   expect(source).to_have_attribute('href','https://example.org/source')
+   expect(page.get_by_role('region',name='已核对的搜索结果').locator('a[href="https://example.org/source"]')).to_have_count(1)
+   view['answer_blocks']=[]
    report.update(status='unavailable',reason='DIANDIAN_ACCOUNT_RESTRICTED',answer='',references=[])
    page.reload()
    expect(page.get_by_text('点点提示当前账号受限（300011）。请稍后重试本轮。')).to_be_visible()
@@ -200,6 +225,33 @@ with TemporaryDirectory() as temporary:
    expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible(timeout=8000)
    assert len(retried)==2
    page.unroute('**/workflow/tasks/**',diandian_route)
+   view.update(state='awaiting_user',questions=[{'field':'goals.g1.content','question':'希望了解哪方面？','options':['研究方向','招生要求'],'can_skip':True}],platform_status={},diandian_reports=[])
+   held_confirm=[]
+   def progress_route(route):
+    if route.request.url.endswith('/confirm'):
+     held_confirm.append(route)
+    else:route.fulfill(json=view)
+   page.route('**/workflow/tasks/**',progress_route)
+   page.reload()
+   option=page.get_by_role('button',name='招生要求',exact=True)
+   option.click()
+   expect(option).to_have_attribute('aria-pressed','true')
+   expect(page.get_by_role('button',name='研究方向',exact=True)).to_have_attribute('aria-pressed','false')
+   expect(option).to_have_css('background-color','rgb(39, 78, 57)')
+   page.get_by_role('dialog').screenshot(path=str(proof/f'{width}-selected.png'))
+   page.get_by_role('button',name='确认并搜索').click()
+   view.update(state='searching',questions=[],platform_status={'official':'completed','wechat':'searching','xiaohongshu':'searching','zhihu':'partial'})
+   progress=page.get_by_role('list',name='各来源进度')
+   expect(progress).to_be_visible(timeout=8000)
+   assert held_confirm and progress.get_by_role('listitem').count()==4
+   expect(progress.get_by_text('院校官网 · 已检索')).to_be_visible()
+   expect(progress.get_by_text('微信公众号 · 正在检索')).to_be_visible()
+   progress.screenshot(path=str(proof/f'{width}-sources.png'))
+   view.update(state='completed')
+   held_confirm[0].fulfill(json=view)
+   expect(progress).to_have_count(0)
+   page.unroute('**/workflow/tasks/**',progress_route)
+
    from workflow_repeat_search import check_retries
    check_retries(page,'http://localhost:5173/research')
    page.close();print(width,'PASS')
