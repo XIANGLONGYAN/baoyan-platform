@@ -170,3 +170,5 @@
 }
 
 .application-library li > a > span.application-deadline { color: var(--fawn-700); }
+.application-overview { grid-template-rows: max-content 1fr; align-items: start; }
+@media (max-width: 760px) { .application-overview { grid-template-rows: none; } }
