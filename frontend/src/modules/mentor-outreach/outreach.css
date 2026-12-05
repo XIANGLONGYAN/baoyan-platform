@@ -99,3 +99,6 @@
   .outreach-page .shared-page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .outreach-page .shared-page-head .page-actions { justify-content: flex-start; }
 }
+
+.outreach-page select { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.outreach-page select:not([multiple]):not([size]), .outreach-page select[size="1"] { appearance: none; }

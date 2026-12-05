@@ -50,3 +50,6 @@
   .ml-detail-aside { grid-row: 1; }
   .ml-detail-main { grid-row: 2; }
 }
+
+.ml-page select { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.ml-page select:not([multiple]):not([size]), .ml-page select[size="1"] { appearance: none; }

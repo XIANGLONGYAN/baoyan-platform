@@ -82,3 +82,6 @@
 }
 
 @media (max-width: 760px) { .discovery-layout.has-job .discovery-workspace { grid-row: 1; } .discovery-layout.has-job .discovery-controls { grid-row: 2; } }
+
+.discovery-page select { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.discovery-page select:not([multiple]):not([size]), .discovery-page select[size="1"] { appearance: none; }

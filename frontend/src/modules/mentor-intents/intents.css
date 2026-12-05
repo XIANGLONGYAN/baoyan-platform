@@ -80,3 +80,6 @@
   .intents-page .shared-page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .intents-page .shared-page-head .page-actions { justify-content: flex-start; }
 }
+
+.intents-page select { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.intents-page select:not([multiple]):not([size]), .intents-page select[size="1"] { appearance: none; }
