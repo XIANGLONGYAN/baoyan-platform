@@ -1,4 +1,5 @@
 import { PageHead } from '../../shared/PageHead';
+import { ErrorState } from '../../shared/ErrorState';
 import { Loading } from '../../shared/Loading';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -31,7 +32,7 @@ function PreviewPage({ owner, id }: { owner: string; id: string }) {
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const back = <Link className="back-link" to="/materials">← 做好的材料</Link>;
   if (current.isPending || (record?.submission_plan_id && plan.isPending)) return <div className="materials-page material-preview-page">{back}<Loading active label="正在读取材料…" /></div>;
-  if (current.isError || !record || (record.submission_plan_id && plan.isError)) return <div className="materials-page material-preview-page">{back}<Loading active={false} label="正在读取材料…" /><p role="alert">{materialError(current.error || plan.error)}</p><button className="button button--secondary" onClick={() => { void current.refetch(); if (record?.submission_plan_id) void plan.refetch(); }}>重新读取</button></div>;
+  if (current.isError || !record || (record.submission_plan_id && plan.isError)) return <div className="materials-page material-preview-page">{back}<Loading active={false} label="正在读取材料…" /><ErrorState title={materialError(current.error || plan.error)} description="" action={<button className="button button--secondary" onClick={() => { void current.refetch(); if (record?.submission_plan_id) void plan.refetch(); }}>重新读取</button>} /></div>;
   const draft = draftOf(record, plan.data || null);
   const exportFile = async (format: string) => {
     if (busy) return;
