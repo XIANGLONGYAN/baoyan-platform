@@ -1,3 +1,4 @@
+import { Card } from '../../shared/Card';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { request } from '../../shared/http';
@@ -9,10 +10,10 @@ const endpoint = '/applications/calendar/subscription';
 const queryKey = ['application-calendar-subscription'];
 
 export default function CalendarSubscription() {
-  return <section className="page-section calendar-subscription" aria-labelledby="calendar-subscription-title">
+  return <Card className="page-section calendar-subscription" aria-labelledby="calendar-subscription-title">
     <div className="page-section-head"><h2 id="calendar-subscription-title">订阅到苹果日历</h2></div>
     <Settings />
-  </section>;
+  </Card>;
 }
 
 function Settings() {
