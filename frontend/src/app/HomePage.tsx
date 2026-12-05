@@ -164,7 +164,7 @@ export default function HomePage() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
           <h1 id="home-title">
-            {greeting(now)}
+            <span className="home-greeting-word">{greeting(now)}</span>
             {name && `，${name}`}
             <span className="sub">
               {nearest ? (

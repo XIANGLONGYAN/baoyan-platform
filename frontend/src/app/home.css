@@ -11,10 +11,10 @@
 .home .page-section-head { align-items: center; margin-bottom: var(--space-3); gap: var(--space-2); }
 .home .text-link, .home .text-button { font-size: var(--font-sm); flex-shrink: 0; }
 .home-hero h1 { margin: 0; font-size: var(--font-3xl); line-height: var(--leading-heading); font-weight: var(--weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-wrap: nowrap; }
-.home-hero h1 .sub { display: block; margin-top: var(--space-2); color: var(--muted); font-size: var(--font-md); font-weight: var(--weight-regular); overflow: hidden; text-overflow: ellipsis; }
+.home-hero h1 .sub { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--font-md); font-weight: var(--weight-regular); overflow: hidden; text-overflow: ellipsis; }
 .home-hero h1 em { margin-left: var(--space-2); font-style: normal; }
 .home [data-near] { color: var(--fawn-700); }
-.home-search { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-3); margin-top: var(--space-2); }
+.home-search { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-3); margin-top: var(--space-1); }
 .home-search-field { grid-column: 2; grid-row: 2; position: relative; display: flex; align-items: center; gap: var(--space-3); padding-left: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .home-search-label { grid-column: 2; color: var(--muted); font-size: var(--font-sm); }
 .home-search-field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -144,3 +144,10 @@
 .home-checkin .checkin-empty { padding-block: var(--space-1); }
 .home-checkin .checkin-date { margin-block: var(--space-1); }
 .home button:focus-visible:active { transform: none; }
+
+.home-greeting-word { font-family: "Yanlu Display", var(--font); }
+@media (max-width: 900px) { .home-greeting { height: calc(var(--space-16) * 4 + var(--space-8)); } }
+@supports (appearance: base-select) {
+  .home-project-select select::picker(select) { max-inline-size: calc(100vw - var(--space-16)); }
+  .home-project-select option { overflow: hidden; text-overflow: ellipsis; }
+}

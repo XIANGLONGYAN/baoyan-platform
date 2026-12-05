@@ -35,7 +35,7 @@ export function HomeCard({ className, children }: { className: string; children:
   }
   return <m.div className={`home-card-shell ${className}`} onPointerMove={move} onPointerLeave={reset}
     onPointerCancel={reset} onFocusCapture={event => { if (event.target.matches(':focus-visible')) focus(); }} data-tilt-enabled={enabled}>
-    <m.div className="home-card" style={{ rotateX: enabled ? rotateX : 0, rotateY: enabled ? rotateY : 0, transformPerspective: 900 }}>
+    <m.div className="home-card" style={{ rotateX: enabled ? rotateX : 0, rotateY: enabled ? rotateY : 0, transformPerspective: enabled ? 900 : undefined }}>
       <div className="home-card-content">{children}</div>
       {enabled && <m.div className="home-card-light" aria-hidden="true" style={{ '--mx': mx, '--my': my } as MotionStyle} />}
     </m.div>
