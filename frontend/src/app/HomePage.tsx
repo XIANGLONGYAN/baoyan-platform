@@ -70,8 +70,14 @@ export default function HomePage() {
   const completeIntro = useCallback(() => {
     const played = document.documentElement.dataset.homeIntro === 'played';
     delete document.documentElement.dataset.homeIntro;
-    if (played && reducedMotion === false) setEnterCards(true);
+    if (played && reducedMotion === false && !matchMedia('(prefers-reduced-motion: reduce)').matches) setEnterCards(true);
   }, [reducedMotion]);
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const cancelEntry = () => { if (media.matches) setEnterCards(false); };
+    media.addEventListener('change', cancelEntry);
+    return () => media.removeEventListener('change', cancelEntry);
+  }, []);
   const navigate = useNavigate();
   const cache = useQueryClient();
   const auth = useAuth();
@@ -158,7 +164,9 @@ export default function HomePage() {
   const name = auth.user?.display_name?.trim();
   const nearest = reminders.find((item) => !item.dismissed && daysUntil(item.due_at, now) >= 0);
   return (
-    <div className={`home layout-grid${enterCards && reducedMotion === false ? " home--intro-enter" : ""}`}>
+    <div className={`home layout-grid${enterCards && reducedMotion === false ? " home--intro-enter" : ""}`} onAnimationEnd={event => {
+      if (event.animationName === 'home-card-enter' && event.target instanceof HTMLElement && event.target.classList.contains('home-checkin')) setEnterCards(false);
+    }}>
       <HomeIntro onComplete={completeIntro} />
       <HomeCard className="home-greeting">
       <section className="home-hero" aria-labelledby="home-title">
