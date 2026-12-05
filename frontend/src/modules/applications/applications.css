@@ -37,7 +37,7 @@
 .application-library li strong { font-size: var(--font-lg); font-weight: var(--weight-semibold); line-height: var(--leading-ui); min-width: 0; }
 .application-stage { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-sm); white-space: nowrap; color: var(--muted); }
 .application-stage svg { flex-shrink: 0; }
-.application-library li > a > span:last-child { grid-column: 1 / -1; color: var(--fawn-700); font-size: var(--font-sm); }
+.application-library li > a > span:last-child { grid-column: 1 / -1; color: var(--muted); font-size: var(--font-sm); }
 .application-library .application-check { margin: 0 var(--space-6) var(--space-3); color: var(--muted); }
 .application-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-4); font-size: var(--font-sm); color: var(--muted); }
 .application-main { min-width: 0; scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
@@ -168,3 +168,5 @@
 @media (max-width: 760px) {
   .application-overview .application-sidebar, .application-overview .application-library, .application-overview > .application-reminders { grid-column: 1 / -1; grid-row: auto; }
 }
+
+.application-library li > a > span.application-deadline { color: var(--fawn-700); }
