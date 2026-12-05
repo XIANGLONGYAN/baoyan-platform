@@ -260,3 +260,6 @@
 .pb-detail-layout:has(.pb-detail-proof) .pb-detail-files { grid-column:span 4; }
 .pb-detail-files .pb-detail-proof { margin-inline:0; }
 @media(max-width:900px) { .pb-detail-layout:has(.pb-detail-proof) .pb-detail-body,.pb-detail-layout:has(.pb-detail-proof) .pb-detail-files { grid-column:span 12; } }
+@media(min-width:1280px) {
+ .pb-columns .pb-featured-grid,.pb-columns .pb-record-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
