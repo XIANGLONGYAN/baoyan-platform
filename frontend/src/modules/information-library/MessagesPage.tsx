@@ -1,3 +1,4 @@
+import { Skeleton } from '../../shared/Skeleton';
 import { Bell, FileInput } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
 import OpportunityImport from './OpportunityImport';
@@ -217,7 +218,7 @@ export default function MessagesPage() {
     <section className="information-page messages-page">
       <header className="information-header">
         <div>
-          <h1>关注与消息</h1>
+          <h2>关注与消息</h2>
         </div>
         <div className="information-actions">
           <Link to="/research/library">收藏与笔记</Link>
@@ -237,7 +238,7 @@ export default function MessagesPage() {
           </>}
         </article>
       )}
-      <WechatSearch />
+      <div className="message-workspace"><aside className="message-tool-controls"><WechatSearch />
       <div className="message-shortcuts" id="source-follows">
         <button type="button" onClick={()=>setTool('follow')}><Bell size={18} aria-hidden="true"/><span><strong>管理定时关注</strong></span></button>
         <button type="button" onClick={()=>setTool('import')}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
@@ -424,7 +425,8 @@ export default function MessagesPage() {
           刷新消息
         </button>
       </div>
-      {loading && <p role="status">正在读取消息…</p>}
+      </aside><div className="message-stream">
+      {loading && <div role="status"><p>正在读取消息…</p><Skeleton height="var(--space-16)" /><Skeleton height="var(--space-16)" /></div>}
       {!loading && !failure && !rows.length && (
         <p role="status">{filter === 'all' && !unread ? '暂无消息。' : '没有符合当前筛选条件的消息。'}</p>
       )}
@@ -486,6 +488,7 @@ export default function MessagesPage() {
             </button>
           </div>
         )}
+      </div></div>
     </section>
   );
 }
