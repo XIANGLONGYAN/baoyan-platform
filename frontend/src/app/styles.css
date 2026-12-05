@@ -331,3 +331,21 @@ input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 16
 @media (prefers-reduced-motion: reduce) {
   button:not(:disabled):active, .button:not([aria-disabled="true"]):active { transform: none; }
 }
+
+/* Native selects remain native for keyboard, assistive technology and select_option. */
+select:not([multiple]):not([size]), select[size="1"] {
+  height: 40px; min-height: 40px; border-radius: var(--radius); border: 1px solid var(--gray-300);
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
+  font-size: var(--font-md); line-height: var(--leading-ui); background-color: var(--surface); color: var(--ink);
+  appearance: none; background-repeat: no-repeat; background-position: right var(--space-3) center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2355616b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@supports (appearance: base-select) {
+  select:not([multiple]):not([size]), select[size="1"] { appearance: base-select; }
+  select::picker(select) { appearance: base-select; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-1); box-shadow: var(--shadow); }
+  select::picker-icon { display: none; }
+  select option { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--font-md); }
+  select option:checked { background: var(--accent-soft); color: var(--accent); }
+}
+@media (pointer: coarse) { select:not([multiple]):not([size]), select[size="1"] { height: 44px; min-height: 44px; } }
