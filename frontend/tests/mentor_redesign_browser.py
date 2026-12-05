@@ -5,7 +5,8 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 from reading_outreach_browser import fixture, SITE, NOW, PAPERS, SOURCE, outreach_job
 
-PROOF = Path(os.environ.get('BAOYAN_UI_PROOF_ROOT', os.environ['TMPDIR']))
+# Both arguments are only read when a proof directory is needed; CI sets the root explicitly and has no TMPDIR.
+PROOF = Path(os.environ.get('BAOYAN_UI_PROOF_ROOT') or os.environ.get('TMPDIR') or 'var/mentor-redesign-proof')
 NAMES = ['【示例】陈老师', '【示例】林老师', '【示例】周老师']
 
 
