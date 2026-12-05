@@ -23,7 +23,7 @@ export default function LatestMessages({ owner, channel }: { owner: string; chan
     else void summary.refetch();
   };
   const wechat = channel === 'wechat';
-  const hasKeywordPush = data?.items.some(item => ['diandian','xiaohongshu','zhihu'].includes(item.platform));
+  const hasKeywordPush = data?.items.some(item => ['diandian','xiaohongshu','zhihu','web'].includes(item.platform));
   const groups = new Map<string, Latest['items']>();
   for (const item of data?.items ?? []) {
     const key = wechat ? item.source : '';

@@ -1,10 +1,11 @@
 """Collect keyword matches through the configured source clients."""
+import ipaddress
 import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from baoyan.web_sources import WebError
+from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
 from ..information_search.api import source_url
 from ..information_search.topic import identity
 from ..information_search.xhs import XhsSearchUnavailable
@@ -13,6 +14,26 @@ from ..official_notices.store import NoticeStore
 from ..xiaohongshu.store import TaskStore
 from ..zhihu.connector import ZhihuSearch, ZhihuSearchError
 from .scheduled import dispatch
+
+
+def public_web(value):
+    try:
+        parts = urlsplit(value)
+        host = parts.hostname
+        if not host or '.' not in host or parts.username or parts.password or parts.scheme not in ('http', 'https'):
+            return False
+        if parts.port not in (None, 80, 443):
+            return False
+        excluded = (*DEFAULT_DOMAINS,'edu','edu.hk','edu.tw','ac.uk','ac.jp','mp.weixin.qq.com','xiaohongshu.com','xhslink.com','xhslink.cn','zhihu.com','localhost','local','internal','test','invalid')
+        if official_url(value, excluded):
+            return False
+        try:
+            ipaddress.ip_address(host)
+            return False
+        except ValueError:
+            return True
+    except (ValueError, TypeError):
+        return False
 
 
 async def collect(settings, owner, channel, scope, keyword):
@@ -36,7 +57,14 @@ async def collect(settings, owner, channel, scope, keyword):
             key = urlsplit(source.url).path.rstrip('/').split('/')[-1] if diandian.is_note(source.url) else source.url
             matches.append((key, source.title, source.url, source.excerpt))
         return matches
-    if channel == 'zhihu':
+    if channel == 'web':
+        client = NativeWeb(NativeSettings.from_env())
+        data = await client.post('search', {'query':query[:128], 'count':6, 'need_content':False})
+        hits = data.get('results') if isinstance(data,dict) else None
+        if not isinstance(hits, list):
+            raise WebError('WEB_INVALID_RESPONSE')
+        rows = [(h.get('title'),h.get('url'),h.get('snippet')) for h in hits if isinstance(h,dict) and public_web(h.get('url'))]
+    elif channel == 'zhihu':
         try:
             client = ZhihuSearch.from_environment(quota_lock=settings.data_dir / 'zhihu-quota.sqlite3')
             if client is None:
@@ -59,7 +87,7 @@ async def collect(settings, owner, channel, scope, keyword):
     for title,url,excerpt in rows:
         if not isinstance(title,str) or not title or not isinstance(url,str):
             continue
-        if not source_url(channel,url):
+        if channel != 'web' and not source_url(channel,url):
             continue
         excerpt = excerpt if isinstance(excerpt,str) else ''
         text = (title + excerpt).casefold().replace(' ','')

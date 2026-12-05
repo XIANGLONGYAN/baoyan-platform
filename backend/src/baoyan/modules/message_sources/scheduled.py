@@ -15,8 +15,8 @@ from baoyan.modules.official_notices.following import read as read_scopes
 from baoyan.web_sources import WebError
 from .inbox import database
 
-Channel = Literal['zhihu', 'xiaohongshu', 'diandian']
-CHANNELS = ('zhihu', 'xiaohongshu', 'diandian')
+Channel = Literal['web', 'zhihu', 'xiaohongshu', 'diandian']
+CHANNELS = ('web', 'zhihu', 'xiaohongshu', 'diandian')
 SECONDS = {'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800}
 Word = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
 
@@ -101,7 +101,7 @@ def state(path, notices, owner):
             channels.append(Status(channel=channel, **(json.loads(row['rule']) if row else {}),
                                    due=row['due'] if row else None, last_checked=row['checked'] if row else None,
                                    error=row['error'] if row else None))
-        items = db.execute("SELECT * FROM keyword_deliveries WHERE owner=? AND channel IN ('zhihu','xiaohongshu','diandian') ORDER BY received DESC,rowid DESC LIMIT 100", (owner,))
+        items = db.execute("SELECT * FROM keyword_deliveries WHERE owner=? AND channel IN ('web','zhihu','xiaohongshu','diandian') ORDER BY received DESC,rowid DESC LIMIT 100", (owner,))
         return State(scopes=scopes_for(notices, owner), channels=channels, items=[Item(**dict(r)) for r in items])
 
 
@@ -153,6 +153,26 @@ def create_router(notices, path, owner_dependency):
             raise HTTPException(422, detail={'code':'SCHOOL_SCOPE_REQUIRED'})
         save(path, owner, channel, rule, int(time.time()))
         return state(path, notices, owner)
+    from .scheduled_instruction import Instruction, plan
+    @router.post('/instruction', response_model=State)
+    async def from_instruction(body: Instruction, owner: str = Depends(owner_dependency)):
+        with connect(path) as db:
+            old = dict(db.execute('SELECT channel,rule FROM keyword_watches WHERE owner=?', (owner,)))
+        previous = {channel: Rule.model_validate_json(payload) for channel,payload in old.items() if channel in CHANNELS}
+        rules = await plan(body, previous, scopes_for(notices, owner))
+        if any(rule.scopes is None for rule in rules.values()) and not scopes_for(notices, owner):
+            raise HTTPException(422, detail={'code':'SCHOOL_SCOPE_REQUIRED'})
+        now = int(time.time())
+        with connect(path) as db:
+            db.execute('BEGIN IMMEDIATE')
+            for channel in rules:
+                current = db.execute('SELECT rule FROM keyword_watches WHERE owner=? AND channel=?',(owner,channel)).fetchone()
+                if (current[0] if current else None) != old.get(channel):
+                    raise HTTPException(409,detail={'code':'WATCH_RULE_CHANGED'})
+            for channel, rule in rules.items():
+                write_rule(db, owner, channel, rule, now)
+        return state(path, notices, owner)
+
     return router
 
 
@@ -163,7 +183,7 @@ def dispatch(path, notices, collector, *, clock=time.time, owner_active=can_run_
     with connect(path) as db:
         db.execute('BEGIN IMMEDIATE')
         row = db.execute("""SELECT *,EXISTS(SELECT 1 FROM keyword_preparations p WHERE p.owner=w.owner AND p.channel=w.channel) AS preparing
-            FROM keyword_watches w WHERE channel IN ('zhihu','xiaohongshu','diandian') AND (due<=? OR EXISTS(SELECT 1 FROM keyword_preparations p WHERE p.owner=w.owner AND p.channel=w.channel))
+            FROM keyword_watches w WHERE channel IN ('web','zhihu','xiaohongshu','diandian') AND (due<=? OR EXISTS(SELECT 1 FROM keyword_preparations p WHERE p.owner=w.owner AND p.channel=w.channel))
             AND (lease IS NULL OR expires<=?)
             AND (channel!='diandian' OR (SELECT count(*) FROM keyword_watches
                 WHERE channel='diandian' AND lease IS NOT NULL AND expires>?)<3)

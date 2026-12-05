@@ -35,7 +35,7 @@ def test_durable_interval_delivery_and_owner(stores,value,unit,seconds):
         dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
     assert calls == [('u','zhihu','天津大学','夏令营')]*2
     result=state(path,notices,'u')
-    assert result.channels[0].due == 1000 + 2*seconds
+    assert next(c.due for c in result.channels if c.channel=='zhihu') == 1000 + 2*seconds
     assert len(result.items)==1
     assert not state(path,notices,'other').items
 
@@ -58,7 +58,7 @@ def test_routes_and_legacy_defaults(stores):
     client=TestClient(app)
     route='/web-api/information-messages/scheduled'
     old=client.get(route).json()
-    assert len(old['channels'])==3 and not any(c['enabled'] for c in old['channels'])
+    assert len(old['channels'])==4 and not any(c['enabled'] for c in old['channels'])
     assert old['scopes']==[{'school':'天津大学','department':'化学系'}]
     for channel in ['zhihu','xiaohongshu','diandian']:
         assert client.put(route+'/'+channel,json={'enabled':True,'keywords':['推免']}).status_code==200
@@ -221,3 +221,56 @@ def test_default_digest_lists_all_watched_sources_and_coalesces_one_note(stores)
     assert response.status_code == 200
     assert [(item['platform'],item['url']) for item in response.json()['items']] == [
         ('zhihu',zhihu), ('diandian',note), ('xiaohongshu',shared_note+'?xsec_token=b')]
+
+
+def test_natural_language_update_keeps_scope_keyword_and_is_atomic(stores,monkeypatch):
+    from baoyan.modules.message_sources import scheduled_instruction as instruction
+    from types import SimpleNamespace
+    from contextlib import asynccontextmanager
+    import json
+    path,notices=stores
+    async def model(*args, **kwargs):
+        return SimpleNamespace(status='completed', answer=json.dumps(output))
+    @asynccontextmanager
+    async def client(*args, **kwargs):
+        yield object()
+    monkeypatch.setattr(instruction, 'create_model_client', client)
+    monkeypatch.setattr(instruction, 'run_model', model)
+    monkeypatch.setattr(instruction.ModelSettings,'for_choice',lambda *_:SimpleNamespace(model='test',thinking_mode=None,uses_responses=False))
+    api=FastAPI(); api.include_router(create_router(notices,path,lambda:'u'))
+    endpoint='/web-api/information-messages/scheduled'
+    with TestClient(api) as browser:
+        output={'channels':['web'],'scopes':[{'school':'北京大学'}],'keywords':['推免'],'time_of_day':'15:30'}
+        assert browser.post(endpoint+'/instruction',json={'instruction':'创建北大推免任务'}).status_code==200
+        output={'channels':['web'],'time_of_day':'16:10','interval_value':12,'interval_unit':'hour'}
+        assert browser.post(endpoint+'/instruction',json={'instruction':'改成16:10，每半天一次'}).status_code==200
+        output={'channels':['web','zhihu'],'time_of_day':'18:30'}
+        assert browser.post(endpoint+'/instruction',json={'instruction':'两类来源均修改为18:30'}).status_code==422
+    with TestClient(api) as reopened:
+        rule=next(c for c in reopened.get(endpoint).json()['channels'] if c['channel']=='web')
+        assert (rule['time_of_day'],rule['interval_unit'],rule['interval_value']) == ('16:10','hour',12)
+        assert rule['keywords']==['推免'] and rule['scopes'][0]['school']=='北京大学'
+    calls=[]
+    async def collector(owner,channel,scope,word):
+        calls.append((owner,channel,scope.school,word))
+        return [('old','旧文','https://news.example.org/old','')] if len(calls)==1 else [('new','新文','https://news.example.org/new','')]
+    dispatch(path,notices,collector,clock=lambda:rule['due']-1,owner_active=lambda _:True)
+    dispatch(path,notices,collector,clock=lambda:rule['due'],owner_active=lambda _:True)
+    assert calls==[('u','web','北京大学','推免')]*2
+    assert [i.url for i in state(path,notices,'u').items]==['https://news.example.org/new']
+    with TestClient(api) as browser:
+        paused = {key:rule[key] for key in ('keywords','scopes','time_of_day','interval_unit','interval_value')}
+        assert browser.put(endpoint+'/web',json={**paused,'enabled':False}).status_code==200
+        output={'channels':['web'],'time_of_day':'19:00'}
+        result=browser.post(endpoint+'/instruction',json={'instruction':'把网页推送改成晚上七点'})
+        item=next(c for c in result.json()['channels'] if c['channel']=='web')
+        assert not item['enabled'] and item['due'] is None and item['time_of_day']=='19:00'
+
+
+def test_public_web_filters_out_education_platforms_and_numeric_official_mirrors():
+    from baoyan.modules.message_sources.scheduled_sources import public_web
+    assert public_web('https://news.example.org/article')
+    for link in ('https://cs.pku.edu.cn/notice','https://www.ac.cn/news','https://mp.weixin.qq.com/s/a',
+                 'https://www.zhihu.com/question/123','https://www.xiaohongshu.com/explore/a',
+                 'http://115.27.245.35/info/1022/5820.htm','http://127.0.0.1/hidden','file:///tmp/a'):
+        assert not public_web(link)

@@ -6,7 +6,7 @@ import { useAuth } from '../accounts/AuthProvider';
 import type { components } from '../information-messages/api.generated';
 import './scheduled-follow.css';
 
-const labels = { zhihu: '知乎', xiaohongshu: '小红书', diandian: '小红书点点' } as const;
+const labels = { web: '公开网页', zhihu: '知乎', xiaohongshu: '小红书', diandian: '小红书点点' } as const;
 type Row = components['schemas']['Status'];
 type Result = Omit<components['schemas']['State'],'channels'> & {channels:Row[]};
 type Settings = components['schemas']['Rule'];
@@ -98,9 +98,34 @@ export default function ScheduledFollowSettings() {
   const key = ['scheduled-follow', user?.id];
   const cache = useQueryClient();
   const [channel, setChannel] = useState<Channel>('zhihu');
+  const [instruction,setInstruction]=useState('');
+  const create=useMutation({
+    mutationFn:(text:string)=>request<Result>(endpoint+'/instruction',{method:'POST',expectedUser:user?.id,body:JSON.stringify({instruction:text,selected_channel:channel})}),
+    onSuccess:async state=>{
+      await cache.cancelQueries({queryKey:key,exact:true});
+      cache.setQueryData(key,state);
+      const updated=state.channels.find(row=>row.enabled&&JSON.stringify(row)!==JSON.stringify(query.data?.channels.find(old=>old.channel===row.channel)));
+      if(updated)setChannel(updated.channel);
+      setInstruction('');
+    },
+    retry:false,
+  });
   const query = useQuery({ queryKey: key, queryFn: () => request<Result>(endpoint,{expectedUser:user?.id}) });
   const items = query.data?.items.filter(item => item.channel === channel) ?? [];
   return <section className="scheduled-manager">
+    <form className="wechat-live-form" onSubmit={e=>{e.preventDefault();if(instruction.trim()&&!create.isPending)create.mutate(instruction.trim());}}>
+      <label>用一句话设置定时任务<input value={instruction} disabled={create.isPending} onChange={e=>{create.reset();setInstruction(e.target.value);}}
+        placeholder="例如：每天中午推送复旦大学研究生院的推免通知"/></label>
+      <button className="button button--primary" disabled={create.isPending||!instruction.trim()}>{create.isPending?'正在设置…':'创建或更新任务'}</button>
+      <small>新任务默认在北京时间12:00推送。未指定来源时使用当前选中的来源。</small>
+            {create.isError&&<p role="alert">{create.error instanceof ApiError && create.error.code==='WATCH_RULE_CHANGED'
+        ? '这项规则刚被修改，请刷新后重试。'
+        : create.error instanceof ApiError && create.error.code==='SCHOOL_SCOPE_REQUIRED'
+          ? '请在指令中填写学校，或先关注院校。'
+          : create.error instanceof ApiError && ['WATCH_INSTRUCTION_INVALID','WATCH_INSTRUCTION_UNSUPPORTED'].includes(create.error.code??'')
+            ? '请说明关注主题，并使用固定的时间间隔。' : errorMessage(create.error)}</p>}
+      {create.isSuccess&&<p role="status">定时任务已保存。</p>}
+    </form>
     {query.isPending ? <p role="status">正在读取定时关注…</p>
       : query.isError ? <p role="alert">{errorMessage(query.error)} <button type="button" onClick={() => void query.refetch()}>重试</button></p>
       : <>

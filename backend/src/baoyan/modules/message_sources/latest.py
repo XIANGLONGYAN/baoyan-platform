@@ -26,7 +26,7 @@ class DigestItem(BaseModel):
     source: str
     url: str
     received: str
-    platform: Literal["official", "wechat", "diandian", "zhihu", "xiaohongshu"] = "wechat"
+    platform: Literal["official", "wechat", "diandian", "zhihu", "xiaohongshu", "web"] = "wechat"
 
 class Latest(BaseModel):
     day: str
@@ -94,9 +94,9 @@ def latest(notices, follow_path, owner, channel, now=None, *, message_path=None)
                         count += 1
                         if count >= 50: break
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='keyword_deliveries' AND type='table'").fetchone():
-                labels = {'diandian': '小红书', 'xiaohongshu': '小红书', 'zhihu': '知乎'}
+                labels = {'web': '公开网页', 'diandian': '小红书', 'xiaohongshu': '小红书', 'zhihu': '知乎'}
                 rows = db.execute("""SELECT received,title,url,channel FROM keyword_deliveries
-                    WHERE owner=? AND channel IN ('diandian','xiaohongshu','zhihu')
+                    WHERE owner=? AND channel IN ('diandian','xiaohongshu','zhihu','web')
                     ORDER BY received DESC,rowid DESC LIMIT 50""", (owner,))
                 entries.extend((stamp,title,labels[source],url,source) for stamp,title,url,source in rows)
     seen = set()
