@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
@@ -24,6 +24,7 @@ import {
   stageIndex,
 } from "./journey";
 import "./home.css";
+import { useReducedMotion } from "motion/react";
 import { HomeIntro } from "../shared/HomeIntro";
 import { Skeleton } from "../shared/Skeleton";
 import { HomeCard } from "./HomeCards";
@@ -51,7 +52,7 @@ async function allProjects() {
   return result;
 }
 function HomeSkeleton({ label }: { label: string }) {
-  return <div className="home-skeleton" role="status"><span className="sr-only">{label}</span><Skeleton height="var(--space-6)" /><Skeleton height="var(--space-6)" /><Skeleton height="var(--space-6)" /></div>;
+  return <div className="home-skeleton" role="status"><span className="sr-only">{label}</span><Skeleton height="var(--space-4)" /><Skeleton height="var(--space-4)" /><Skeleton height="var(--space-4)" /></div>;
 }
 function ReadError({ title, retry }: { title: string; retry: () => unknown }) {
   return (
@@ -64,6 +65,13 @@ function ReadError({ title, retry }: { title: string; retry: () => unknown }) {
   );
 }
 export default function HomePage() {
+  const reducedMotion = useReducedMotion();
+  const [enterCards, setEnterCards] = useState(false);
+  const completeIntro = useCallback(() => {
+    const played = document.documentElement.dataset.homeIntro === 'played';
+    delete document.documentElement.dataset.homeIntro;
+    if (played && reducedMotion === false) setEnterCards(true);
+  }, [reducedMotion]);
   const navigate = useNavigate();
   const cache = useQueryClient();
   const auth = useAuth();
@@ -150,8 +158,8 @@ export default function HomePage() {
   const name = auth.user?.display_name?.trim();
   const nearest = reminders.find((item) => !item.dismissed && daysUntil(item.due_at, now) >= 0);
   return (
-    <div className="home layout-grid">
-      <HomeIntro onComplete={() => { delete document.documentElement.dataset.homeIntro; }} />
+    <div className={`home layout-grid${enterCards && reducedMotion === false ? " home--intro-enter" : ""}`}>
+      <HomeIntro onComplete={completeIntro} />
       <HomeCard className="home-greeting">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
@@ -171,11 +179,9 @@ export default function HomePage() {
             </span>
           </h1>
           <form className="home-search" onSubmit={search} role="search">
+            <label className="home-search-label" htmlFor="home-search">搜索内容</label>
             <div className="home-search-field">
               <Search size={20} aria-hidden="true" />
-              <label className="home-search-label" htmlFor="home-search">
-                搜索内容
-              </label>
               <input
                 id="home-search"
                 required
@@ -311,7 +317,7 @@ export default function HomePage() {
               管理
             </Link>
           </div>
-          <p className="todo-feedback" role="status">{notice}</p>
+          <p className="todo-feedback" role="status">{mark.isPending || checklist.isPending ? "正在保存事项…" : notice}</p>
           {(mark.isError || checklist.isError) && (
             <p role="alert" className="todo-error">
               {applications.message(mark.error || checklist.error)}
@@ -327,13 +333,13 @@ export default function HomePage() {
               <ul className="todo-list">
                 {reminders.map((item) => (
                   <li key={item.id} className={item.dismissed ? "is-done" : ""}>
-                    <input
+                    <label className="home-todo-check"><input
                       type="checkbox"
                       aria-label={`${item.title} ${applications.reminderKinds[item.kind]}提醒已完成`}
                       checked={item.dismissed}
                       disabled={mark.isPending}
                       onChange={() => mark.mutate(item)}
-                    />
+                    /></label>
                     <div>
                       <Link to={`/applications?project=${item.project_id}`}>
                         {item.title}
@@ -359,13 +365,13 @@ export default function HomePage() {
               <ul className="todo-list">
                 {current.data.checklist!.map((item) => (
                   <li key={item.id} className={item.done ? "is-done" : ""}>
-                    <input
+                    <label className="home-todo-check"><input
                       type="checkbox"
                       aria-label={`${item.title}已完成`}
                       checked={item.done}
                       disabled={checklist.isPending}
                       onChange={() => checklist.mutate(item)}
-                    />
+                    /></label>
                     <div>
                       <span className="todo-title">{item.title}</span>
                     </div>
@@ -402,7 +408,7 @@ export default function HomePage() {
             <ReadError title="调研记录" retry={recent.refetch} />
           ) : recent.data?.length ? (
             <ul className="row-list">
-              {recent.data.slice(0, 4).map((task) => (
+              {recent.data.slice(0, 3).map((task) => (
                 <li key={task.id}>
                   <Link to={`/research/${task.id}`}>
                     <span className="home-row-text">
@@ -435,14 +441,15 @@ export default function HomePage() {
             <ul className="row-list">
               {[...documents.data]
                 .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
-                .slice(0, 4)
+                .slice(0, 3)
                 .map((doc) => (
                   <li key={doc.id}>
-                    <Link to={`/materials?document=${doc.id}`}>
+                    <Link to={`/materials?document=${doc.id}`} title={doc.title}>
                       <FileText className="home-row-icon" size={18} aria-hidden="true" />
                       <span className="home-row-text">
                         <strong>{doc.title}</strong>
                       </span>
+                      <span className="status-badge" data-status={doc.reviewed ? "succeeded" : undefined}>{doc.reviewed ? "已核对" : "待核对"}</span>
                       <time>{formatDate(doc.updated_at)}</time>
                     </Link>
                   </li>
