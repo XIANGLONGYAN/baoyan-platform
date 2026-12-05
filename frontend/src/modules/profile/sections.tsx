@@ -1,5 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
-import { Checks, Choice, Chips, Line, Lines, Repeat, Tags, Text } from './controls';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { Checks, Choice, Chips, FieldError, Line, Lines, Repeat, Tags, Text } from './controls';
 import { disciplineGroups, disciplines } from './disciplines';
 import { figures, list, num, obj, options, primaryOf, put, rows, scaleMaximum, sec, str, timeline, type Profile, type Section } from './model';
 
@@ -26,22 +26,23 @@ export type Editing = {
 };
 
 export function EditForm({ ctx, onSubmit, children, className = '' }: { ctx: Editing; onSubmit: () => void; children: ReactNode; className?: string }) {
+  const errorId = useId();
   const submit = (event: FormEvent) => { event.preventDefault(); onSubmit(); };
   // Inputs bubble change; add/remove buttons count as edits too (not 取消).
-  return <form className={`pb-form ${className}`} onSubmit={submit} onChange={ctx.touch}
+  return <FieldError.Provider value={{ id: errorId, message: ctx.error }}><form className={`pb-form ${className}`} onSubmit={submit} onChange={ctx.touch}
     onClickCapture={event => { if ((event.target as Element).closest('button[type="button"]:not([data-cancel])')) ctx.touch(); }}>
     {/* Locked while saving: what is sent is what was on screen when 保存 was pressed. */}
-    <fieldset className="pb-lock" disabled={ctx.saving}>
+    <fieldset className="pb-lock" disabled={ctx.saving} aria-describedby={ctx.error ? errorId : undefined}>
       <div className="pb-form-grid">{children}</div>
       {ctx.needsConsent && <label className="pb-consent"><input type="checkbox" required checked={ctx.consent} onChange={event => ctx.setConsent(event.target.checked)} />
         <span>同意保存我的个人画像并用于智能功能。</span></label>}
     </fieldset>
-    {ctx.error && <p className="pb-error" role="alert">{ctx.error}</p>}
+    {ctx.error && <p id={errorId} className="pb-error" role="alert">{ctx.error}</p>}
     <div className="form-actions">
       <button className="button button--primary" type="submit" disabled={ctx.saving}>{ctx.saving ? '正在保存…' : '保存'}</button>
       <button className="button button--secondary" type="button" data-cancel disabled={ctx.saving} onClick={ctx.cancel}>取消</button>
     </div>
-  </form>;
+  </form></FieldError.Provider>;
 }
 
 const join = (items: string[], separator = '、') => items.filter(Boolean).join(separator);
