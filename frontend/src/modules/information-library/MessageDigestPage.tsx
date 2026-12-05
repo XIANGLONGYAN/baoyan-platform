@@ -87,7 +87,7 @@ function Digest({ owner }: { owner: string }) {
       {showNoticeTools ? <NoticesPage compact /> : showMessageTools ? <MessagesPage /> :
         <LatestMessages owner={owner} channel={official ? 'official' : 'wechat'} />}
     </div>
-    {!showNoticeTools && !showMessageTools && <aside className="digest-tools-panel" aria-label="消息工具">
+    {!editing && !showNoticeTools && !showMessageTools && <aside className="digest-tools-panel" aria-label="消息工具">
       <h2>管理关注</h2>
       <a href="/research/messages?digest=official&tools=notices">公告搜索与订阅</a>
       <a href="/research/messages#source-follows">管理定时关注</a>

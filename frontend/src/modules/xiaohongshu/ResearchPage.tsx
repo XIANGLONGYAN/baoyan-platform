@@ -381,8 +381,8 @@ function TaskDetail({ id, history }: { id: string; history?: ReactNode }) {
   useEffect(() => {
     if (task && !isActive(task)) void queryClient.invalidateQueries({ queryKey: keys.tasks });
   }, [task?.status, queryClient]);
-  if (taskQuery.isPending) return <><Loading label="正在打开调研记录…" /></>;
-  if (!task) return <><Loading active={false} label="正在打开调研记录…" /><RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} /><Link className="button button--secondary" to="/research">新建调研</Link></>;
+  if (taskQuery.isPending) return <><Loading label="正在打开调研记录…" />{history}</>;
+  if (!task) return <><Loading active={false} label="正在打开调研记录…" /><RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} /><Link className="button button--secondary" to="/research">新建调研</Link>{history}</>;
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
