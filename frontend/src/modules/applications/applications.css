@@ -161,3 +161,10 @@
 .application-overdue { display: block; color: var(--danger-600); font-size: var(--font-sm); }
 .application-comparison thead a { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 760px) { .applications-page .page-head { flex-direction: column; align-items: stretch; } .applications-page .page-head .page-actions { justify-content: flex-start; } .applications-page .page-head h1 { max-width: 100%; } }
+/* Keep visual and keyboard order aligned: filters, projects, then reminders. */
+.application-overview .application-sidebar { grid-row: 1; align-self: start; }
+.application-overview .application-library { grid-column: 5 / -1; grid-row: 1 / span 2; }
+.application-overview > .application-reminders { grid-column: 1 / 5; grid-row: 2; align-self: start; }
+@media (max-width: 760px) {
+  .application-overview .application-sidebar, .application-overview .application-library, .application-overview > .application-reminders { grid-column: 1 / -1; grid-row: auto; }
+}
