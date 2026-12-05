@@ -1,6 +1,7 @@
 """Build the modified OFL font from the official v2.0.1 zip (fonttools[woff]).
 Usage: python scripts/subset-brand-font.py /path/to/smiley-sans-v2.0.1.zip
-Only fixed logo glyphs belong here; dynamic names must use the system font.
+Only fixed brand glyphs belong here: the 研路 wordmark and the 不迷路 intro tagline.
+Dynamic names must use the system font.
 """
 from pathlib import Path
 from io import BytesIO
@@ -22,7 +23,7 @@ options = subset.Options()
 options.flavor = "woff2"
 options.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14, 16, 17]
 subsetter = subset.Subsetter(options=options)
-subsetter.populate(text="研路")
+subsetter.populate(text="研路不迷路")
 subsetter.subset(font)
 font.flavor = "woff2"
 output = Path(__file__).resolve().parents[1] / "src/assets/fonts/yanlu-display.woff2"
