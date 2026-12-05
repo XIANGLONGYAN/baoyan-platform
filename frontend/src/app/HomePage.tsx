@@ -179,7 +179,7 @@ export default function HomePage() {
             </span>
           </h1>
           <form className="home-search" onSubmit={search} role="search">
-            <label className="home-search-label" htmlFor="home-search">搜索内容</label>
+            <div className="home-search-label"><label htmlFor="home-search">搜索内容</label>{!query.trim() && <span id="home-search-help">输入后可搜索</span>}</div>
             <div className="home-search-field">
               <Search size={20} aria-hidden="true" />
               <input
@@ -190,7 +190,7 @@ export default function HomePage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={source === "notices" ? "输入院校或学科，查找招生公告" : "搜索院校、导师、夏令营或面试经验"}
               />
-              <button className="button button--primary" type="submit" disabled={!query.trim()}>
+              <button className="button button--primary" type="submit" disabled={!query.trim()} aria-describedby={!query.trim() ? "home-search-help" : undefined}>
                 搜索
               </button>
             </div>
@@ -306,7 +306,7 @@ export default function HomePage() {
               <span>{applications.reminderKinds[item.kind]} · <time>{formatDate(item.due_at)}</time></span>
               <strong data-near={daysUntil(item.due_at, now) <= 7 || undefined}>{countdown(item.due_at, now)}</strong>
             </li>)}</ul>
-          ) : <div className="home-empty"><p>暂无待办。</p><Link className="text-link" to="/applications">管理</Link></div>}
+          ) : <div className="home-empty"><p>暂无待办。</p><Link className="text-link" to={current ? `/applications?project=${current.id}` : "/applications?project=new"}>{current ? "更新进度" : "添加申请"}</Link></div>}
         </section>
       </HomeCard>
       <HomeCard className="home-todos">
@@ -384,7 +384,7 @@ export default function HomePage() {
             !upcoming.isError &&
             !reminders.length &&
             !current?.data.checklist?.length && (
-              <div className="home-empty"><p>暂无待办。</p><Link className="text-link" to="/applications">管理</Link></div>
+              <div className="home-empty"><p>暂无待办。</p><Link className="text-link" to={current ? `/applications?project=${current.id}` : "/applications?project=new"}>{current ? "更新进度" : "添加申请"}</Link></div>
             )}
           </div>
         </section>
@@ -422,7 +422,7 @@ export default function HomePage() {
               ))}
             </ul>
           ) : (
-            <div className="home-empty"><p>还没有调研记录。</p><Link className="text-link" to="/research">全部 <ArrowRight size={15} aria-hidden="true" /></Link></div>
+            <div className="home-empty"><p>还没有调研记录。</p><Link className="text-link" to="/research">开始调研 <ArrowRight size={15} aria-hidden="true" /></Link></div>
           )}
         </section>
 

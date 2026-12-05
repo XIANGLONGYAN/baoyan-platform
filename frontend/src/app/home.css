@@ -16,7 +16,7 @@
 .home [data-near] { color: var(--fawn-700); }
 .home-search { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-3); margin-top: var(--space-1); }
 .home-search-field { grid-column: 2; grid-row: 2; position: relative; display: flex; align-items: center; gap: var(--space-3); padding-left: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); }
-.home-search-label { grid-column: 2; color: var(--muted); font-size: var(--font-sm); }
+.home-search-label { display: flex; justify-content: space-between; gap: var(--space-2); grid-column: 2; color: var(--muted); font-size: var(--font-sm); }
 .home-search-field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .home-search-field > svg { color: var(--muted); flex-shrink: 0; }
 .home-search-field input { flex: 1; min-width: 0; padding: var(--space-2) 0; border: 0; background: transparent; font-size: var(--font-md); }
@@ -150,4 +150,7 @@
 @supports (appearance: base-select) {
   .home-project-select select::picker(select) { max-inline-size: calc(100vw - var(--space-16)); }
   .home-project-select option { overflow: hidden; text-overflow: ellipsis; }
+}
+@media (pointer: coarse) {
+  .home-search-field input, .home-project-select option { min-height: var(--touch-target); }
 }
