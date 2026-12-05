@@ -1,5 +1,4 @@
-import bumiluImage from "../assets/bumilu.png";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
@@ -25,6 +24,10 @@ import {
   stageIndex,
 } from "./journey";
 import "./home.css";
+import { useReducedMotion } from "motion/react";
+import { HomeIntro } from "../shared/HomeIntro";
+import { Skeleton } from "../shared/Skeleton";
+import { HomeCard } from "./HomeCards";
 import DailyCheckinCard from '../modules/daily-checkin/DailyCheckinCard';
 
 const shortcuts = [
@@ -48,6 +51,9 @@ async function allProjects() {
   } while (page.items.length > 0 && result.length < page.total);
   return result;
 }
+function HomeSkeleton({ label }: { label: string }) {
+  return <div className="home-skeleton" role="status"><span className="sr-only">{label}</span><Skeleton height="var(--space-4)" /><Skeleton height="var(--space-4)" /><Skeleton height="var(--space-4)" /></div>;
+}
 function ReadError({ title, retry }: { title: string; retry: () => unknown }) {
   return (
     <div className="home-empty" role="alert">
@@ -59,10 +65,24 @@ function ReadError({ title, retry }: { title: string; retry: () => unknown }) {
   );
 }
 export default function HomePage() {
+  const reducedMotion = useReducedMotion();
+  const [enterCards, setEnterCards] = useState(false);
+  const completeIntro = useCallback(() => {
+    const played = document.documentElement.dataset.homeIntro === 'played';
+    delete document.documentElement.dataset.homeIntro;
+    if (played && reducedMotion === false && !matchMedia('(prefers-reduced-motion: reduce)').matches) setEnterCards(true);
+  }, [reducedMotion]);
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const cancelEntry = () => { if (media.matches) setEnterCards(false); };
+    media.addEventListener('change', cancelEntry);
+    return () => media.removeEventListener('change', cancelEntry);
+  }, []);
   const navigate = useNavigate();
   const cache = useQueryClient();
   const auth = useAuth();
   const [query, setQuery] = useState("");
+  const [resumeView, setResumeView] = useState("research");
   const [source, setSource] = useState("research");
   const [params, setParams] = useSearchParams();
   const selected = params.get("project") || "";
@@ -144,11 +164,15 @@ export default function HomePage() {
   const name = auth.user?.display_name?.trim();
   const nearest = reminders.find((item) => !item.dismissed && daysUntil(item.due_at, now) >= 0);
   return (
-    <div className="home">
+    <div className={`home layout-grid${enterCards && reducedMotion === false ? " home--intro-enter" : ""}`} onAnimationEnd={event => {
+      if (event.animationName === 'home-card-enter' && event.target instanceof HTMLElement && event.target.classList.contains('home-checkin')) setEnterCards(false);
+    }}>
+      <HomeIntro onComplete={completeIntro} />
+      <HomeCard className="home-greeting">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
           <h1 id="home-title">
-            {greeting(now)}
+            <span className="home-greeting-word">{greeting(now)}</span>
             {name && `，${name}`}
             <span className="sub">
               {nearest ? (
@@ -163,11 +187,9 @@ export default function HomePage() {
             </span>
           </h1>
           <form className="home-search" onSubmit={search} role="search">
+            <div className="home-search-label"><label htmlFor="home-search">搜索内容</label>{!query.trim() && <span id="home-search-help">输入后可搜索</span>}</div>
             <div className="home-search-field">
               <Search size={20} aria-hidden="true" />
-              <label className="sr-only" htmlFor="home-search">
-                搜索内容
-              </label>
               <input
                 id="home-search"
                 required
@@ -176,7 +198,7 @@ export default function HomePage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={source === "notices" ? "输入院校或学科，查找招生公告" : "搜索院校、导师、夏令营或面试经验"}
               />
-              <button className="button button--primary" type="submit" disabled={!query.trim()}>
+              <button className="button button--primary" type="submit" disabled={!query.trim()} aria-describedby={!query.trim() ? "home-search-help" : undefined}>
                 搜索
               </button>
             </div>
@@ -189,26 +211,31 @@ export default function HomePage() {
                   院校公告
                 </button>
               </div>
+
+            </div>
+          </form>
+        </div>
+      </section>
+      </HomeCard>
+      <HomeCard className="home-functions">
+        <h2>常用功能</h2>
               <nav className="home-shortcuts" aria-label="常用功能">
                 {shortcuts.map((item) => (
                   <Link key={item.to} to={item.to}>
-                    <item.icon size={15} aria-hidden="true" />
+                    <item.icon size={20} aria-hidden="true" />
                     {item.title}
                   </Link>
                 ))}
               </nav>
-            </div>
-          </form>
-        </div>
-        <img className="home-hero-art" src={bumiluImage} alt="" />
-      </section>
+      </HomeCard>
 
+      <HomeCard className="home-journey">
       <section className="page-section" aria-labelledby="journey-title">
         <div className="page-section-head">
           <h2 id="journey-title">申请进度</h2>
           {rows.length > 0 && (
             <label className="home-project-select">
-              <span className="sr-only">查看申请目标</span>
+              <span>查看申请目标</span>
               <select
                 value={current?.id || ""}
                 onChange={(e) => {
@@ -225,9 +252,10 @@ export default function HomePage() {
               </select>
             </label>
           )}
+          {current && <Link className="text-link" to={`/applications?project=${current.id}`}>更新进度 <ArrowRight size={15} aria-hidden="true" /></Link>}
         </div>
         {projects.isPending ? (
-          <p className="home-status" role="status">正在读取申请进度…</p>
+          <HomeSkeleton label="正在读取申请进度…" />
         ) : projects.isError ? (
           <ReadError title="申请进度" retry={projects.refetch} />
         ) : current ? (
@@ -264,11 +292,7 @@ export default function HomePage() {
                 );
               })}
             </ol>
-            <p className="home-stepper-foot">
-              <Link className="text-link" to={`/applications?project=${current.id}`}>
-                更新进度 <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </p>
+
           </>
         ) : (
           <div className="home-empty home-empty-row">
@@ -280,7 +304,20 @@ export default function HomePage() {
         )}
       </section>
 
-      <div className="home-columns">
+      </HomeCard>
+      <HomeCard className="home-deadlines">
+        <section aria-labelledby="deadlines-title">
+          <div className="page-section-head"><h2 id="deadlines-title">最近截止</h2><Link className="text-link" to="/applications">管理</Link></div>
+          {upcoming.isPending ? <HomeSkeleton label="正在读取事项…" /> : upcoming.isError ? <ReadError title="提醒事项" retry={upcoming.refetch} /> : reminders.some(item => !item.dismissed) ? (
+            <ul className="home-deadline-list">{reminders.filter(item => !item.dismissed).slice(0, 2).map(item => <li key={item.id}>
+              <Link to={`/applications?project=${item.project_id}`} title={item.title}>{item.title}</Link>
+              <span>{applications.reminderKinds[item.kind]} · <time>{formatDate(item.due_at)}</time></span>
+              <strong data-near={daysUntil(item.due_at, now) <= 7 || undefined}>{countdown(item.due_at, now)}</strong>
+            </li>)}</ul>
+          ) : <div className="home-empty"><p>暂无待办。</p><Link className="text-link" to={current ? `/applications?project=${current.id}` : "/applications?project=new"}>{current ? "更新进度" : "添加申请"}</Link></div>}
+        </section>
+      </HomeCard>
+      <HomeCard className="home-todos">
         <section className="page-section" aria-labelledby="todos-title">
           <div className="page-section-head">
             <h2 id="todos-title">待办与提醒</h2>
@@ -288,14 +325,15 @@ export default function HomePage() {
               管理
             </Link>
           </div>
-          <p className="todo-feedback" role="status">{notice}</p>
+          <p className="todo-feedback" role="status">{mark.isPending || checklist.isPending ? "正在保存事项…" : notice}</p>
           {(mark.isError || checklist.isError) && (
             <p role="alert" className="todo-error">
               {applications.message(mark.error || checklist.error)}
             </p>
           )}
+          <div className="home-card-scroll">
           {upcoming.isPending ? (
-            <p className="home-status" role="status">正在读取事项…</p>
+            <HomeSkeleton label="正在读取事项…" />
           ) : upcoming.isError ? (
             <ReadError title="提醒事项" retry={upcoming.refetch} />
           ) : (
@@ -303,13 +341,13 @@ export default function HomePage() {
               <ul className="todo-list">
                 {reminders.map((item) => (
                   <li key={item.id} className={item.dismissed ? "is-done" : ""}>
-                    <input
+                    <label className="home-todo-check"><input
                       type="checkbox"
                       aria-label={`${item.title} ${applications.reminderKinds[item.kind]}提醒已完成`}
                       checked={item.dismissed}
                       disabled={mark.isPending}
                       onChange={() => mark.mutate(item)}
-                    />
+                    /></label>
                     <div>
                       <Link to={`/applications?project=${item.project_id}`}>
                         {item.title}
@@ -335,13 +373,13 @@ export default function HomePage() {
               <ul className="todo-list">
                 {current.data.checklist!.map((item) => (
                   <li key={item.id} className={item.done ? "is-done" : ""}>
-                    <input
+                    <label className="home-todo-check"><input
                       type="checkbox"
                       aria-label={`${item.title}已完成`}
                       checked={item.done}
                       disabled={checklist.isPending}
                       onChange={() => checklist.mutate(item)}
-                    />
+                    /></label>
                     <div>
                       <span className="todo-title">{item.title}</span>
                     </div>
@@ -354,18 +392,18 @@ export default function HomePage() {
             !upcoming.isError &&
             !reminders.length &&
             !current?.data.checklist?.length && (
-              <p className="home-empty">
-                暂无待办。
-              </p>
+              <div className="home-empty"><p>暂无待办。</p><Link className="text-link" to={current ? `/applications?project=${current.id}` : "/applications?project=new"}>{current ? "更新进度" : "添加申请"}</Link></div>
             )}
+          </div>
         </section>
-        <div className="page-section home-checkin">
-          <DailyCheckinCard />
+      </HomeCard>
+      <HomeCard className="home-resume">
+        <h2>继续上次</h2>
+        <div className="segmented home-resume-switch" role="group" aria-label="继续上次">
+          <button type="button" aria-pressed={resumeView === "research"} aria-controls="home-recent-research" onClick={() => setResumeView("research")}>最近调研</button>
+          <button type="button" aria-pressed={resumeView === "materials"} aria-controls="home-recent-materials" onClick={() => setResumeView("materials")}>最近材料</button>
         </div>
-      </div>
-
-      <div className="home-columns">
-        <section className="page-section" aria-labelledby="research-title">
+        <section id="home-recent-research" className="page-section home-recent-panel" hidden={resumeView !== "research"} aria-labelledby="research-title">
           <div className="page-section-head">
             <h2 id="research-title">最近调研</h2>
             <Link className="text-link" to="/research">
@@ -373,12 +411,12 @@ export default function HomePage() {
             </Link>
           </div>
           {recent.isPending ? (
-            <p className="home-status" role="status">正在读取调研记录…</p>
+            <HomeSkeleton label="正在读取调研记录…" />
           ) : recent.isError ? (
             <ReadError title="调研记录" retry={recent.refetch} />
           ) : recent.data?.length ? (
             <ul className="row-list">
-              {recent.data.slice(0, 4).map((task) => (
+              {recent.data.slice(0, 3).map((task) => (
                 <li key={task.id}>
                   <Link to={`/research/${task.id}`}>
                     <span className="home-row-text">
@@ -392,11 +430,11 @@ export default function HomePage() {
               ))}
             </ul>
           ) : (
-            <p className="home-empty">还没有调研记录。</p>
+            <div className="home-empty"><p>还没有调研记录。</p><Link className="text-link" to="/research">开始调研 <ArrowRight size={15} aria-hidden="true" /></Link></div>
           )}
         </section>
 
-        <section className="page-section" aria-labelledby="materials-title">
+        <section id="home-recent-materials" className="page-section home-recent-panel" hidden={resumeView !== "materials"} aria-labelledby="materials-title">
           <div className="page-section-head">
             <h2 id="materials-title">最近材料</h2>
             <Link className="text-link" to="/materials">
@@ -404,21 +442,22 @@ export default function HomePage() {
             </Link>
           </div>
           {documents.isPending ? (
-            <p className="home-status" role="status">正在读取材料…</p>
+            <HomeSkeleton label="正在读取材料…" />
           ) : documents.isError ? (
             <ReadError title="材料" retry={documents.refetch} />
           ) : documents.data?.length ? (
             <ul className="row-list">
               {[...documents.data]
                 .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
-                .slice(0, 4)
+                .slice(0, 3)
                 .map((doc) => (
                   <li key={doc.id}>
-                    <Link to={`/materials?document=${doc.id}`}>
+                    <Link to={`/materials?document=${doc.id}`} title={doc.title}>
                       <FileText className="home-row-icon" size={18} aria-hidden="true" />
                       <span className="home-row-text">
                         <strong>{doc.title}</strong>
                       </span>
+                      <span className="status-badge" data-status={doc.reviewed ? "succeeded" : undefined}>{doc.reviewed ? "已核对" : "待核对"}</span>
                       <time>{formatDate(doc.updated_at)}</time>
                     </Link>
                   </li>
@@ -433,7 +472,8 @@ export default function HomePage() {
             </div>
           )}
         </section>
-      </div>
+      </HomeCard>
+      <HomeCard className="home-checkin"><DailyCheckinCard /></HomeCard>
     </div>
   );
 }
