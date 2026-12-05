@@ -489,6 +489,8 @@ class Workflow:
                     cached_batch.append(dict(doc_id=did,goal_id=goal['goal_id'],title=s.title,url=s.url,platform=s.platform,publisher=s.publisher,invitation=s.invitation.model_dump() if s.invitation else None,wechat_invitation=s.wechat_invitation.model_dump() if s.wechat_invitation else None,body=s.read_text,text_truncated=s.text_truncated,paragraphs=paragraphs(s.read_text),created_at=s.created_at))
         rounds=range(1) if reference else ([-1,0,1] if cached_batch else [0,1])
         profile_lock=asyncio.Lock()
+        progress = data.setdefault("platform_status", {})
+        failed_sources, readable_sources = set(), set()
         for expansion in rounds:
             if reference:
                 planned=[]
@@ -517,16 +519,22 @@ class Workflow:
                             planned.append(Query(goal_id=goal['goal_id'],platform='xiaohongshu',query='请依据本轮已确认条件检索并给出引用。'))
             if not planned and not batch: break
             queries.extend(q.model_dump() for q in planned)
+            remaining = {}
+            for query in planned:
+                remaining[query.platform] = remaining.get(query.platform, 0) + 1
+                progress[query.platform] = 'searching'
             save('searching' if planned else 'reading')
             async def search(q):
                 if diandian_mode and q.platform == 'xiaohongshu':
                     goal = next(g for g in goals if g['goal_id']==q.goal_id)
                     alternatives = data.get('diandian_query_variants',{}).get(q.goal_id,[])
                     question = workflow_diandian.question_for(request,goal,'；'.join(dict.fromkeys([q.query,*alternatives])),data)
-                    async def ask():
+                    async def ask(remaining=remaining):
                         async with profile_lock:
                             await workflow_diandian.collect(self,row,owner,q.goal_id,question,data)
-                            workflow_diandian.set_status(data)
+                            remaining['xiaohongshu'] -= 1
+                            if not remaining['xiaohongshu']:
+                                workflow_diandian.set_status(data)
                             # The main coroutine may already be reading or composing other sources.
                             # Publish this receipt without changing its current stage or reviving an old turn.
                             current=self.store.turn(owner,row['task'],row['id'])
@@ -551,13 +559,23 @@ class Workflow:
                 token=WORKFLOW_READ_ALL.set(True)
                 try:
                     response=await budget.wait(self.execute(InformationQuery(query=q.source_url or q.query,sources=[q.platform]),owner,authoritative=True),timeout=45)
-                    return q,response
                 except Exception:
                     status[q.platform]='unavailable'
-                    return q,None
+                    response = None
                 finally:
                     FACULTY_SCOPE.reset(direction_token)
                     WORKFLOW_READ_ALL.reset(token)
+                if response is None or any(q.platform in [*block.blocked_sources, *block.busy_sources] for block in response.blocks):
+                    failed_sources.add(q.platform)
+                if response and any(source.platform == q.platform and source.read_status == 'readable' and source.read_text.strip()
+                                    for block in response.blocks for source in block.sources):
+                    readable_sources.add(q.platform)
+                remaining[q.platform] -= 1
+                if not remaining[q.platform]:
+                    progress[q.platform] = ('completed' if q.platform not in failed_sources else
+                                            'partial' if q.platform in readable_sources else 'unavailable')
+                    save('searching')
+                return q,response
             results=await asyncio.gather(*(search(q) for q in planned))
             save('reading')
             for q,response in results:
@@ -627,7 +645,7 @@ class Workflow:
         data.pop('owner_for_links',None)
         data.update(cards=cards,answer_blocks=blocks,displayed_doc_ids=[c['doc_id'] for c in cards[:10]],
             exposed_doc_ids=[c['doc_id'] for c in cards[:10]],queries=queries,assessments=[a.model_dump() for _,a in approved],documents=documents,
-            platform_status=status,recovery_tasks=recoveries,recovery_contexts=recovery_contexts,can_continue=bool(cards))
+            platform_status={**status, **progress},recovery_tasks=recoveries,recovery_contexts=recovery_contexts,can_continue=bool(cards))
 
     async def retry_diandian(self,owner,task,turn):
         row = self.store.turn(owner,task,turn)
