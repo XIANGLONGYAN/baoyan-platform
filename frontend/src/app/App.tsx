@@ -11,6 +11,7 @@ import { withLoadingDelay } from "../shared/loadingTiming";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
 import AppHeader, { DrawerNavigation } from "./AppHeader";
+import { SiteFooter } from "./SiteFooter";
 import { currentFeature } from "./navigation";
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
@@ -137,6 +138,7 @@ function Workbench() {
             </Routes>
           </Suspense>
       </main>
+      <SiteFooter onOpenHelp={() => setHelpOpen(true)} />
       <Bumilu hidden={petHidden} onHide={() => setPetHidden(true)} />
       <Dialog
         open={menuOpen}

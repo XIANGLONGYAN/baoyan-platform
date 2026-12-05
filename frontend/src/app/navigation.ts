@@ -145,8 +145,8 @@ export const featureSections = [
   ],
   [
     { path: "/research", title: "经验搜集" },
-    { path: "/research/library", title: "收藏夹" },
     { path: "/research/messages", title: "消息速递" },
+    { path: "/research/library", title: "收藏夹" },
   ],
   [
     { path: "/applications", title: "申请管理" },

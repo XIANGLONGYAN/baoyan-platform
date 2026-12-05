@@ -1,4 +1,5 @@
 import bumiluImage from '../../assets/bumilu.png';
+import { BrandIdentity } from '../../shared/BrandIdentity';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
@@ -92,7 +93,7 @@ export default function AuthPage() {
 
   return <div className="auth-page">
     <a className="skip-link" href="#auth-content">跳到主要内容</a>
-    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><span className="brand-mark"><img src={bumiluImage} alt="" /></span><span>研路 AI</span></Link></header>
+    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><BrandIdentity /></Link></header>
     <div className="auth-layout">
       <aside className="auth-introduction" aria-label="不迷鹿"><img className="auth-mascot" src={bumiluImage} alt="不迷鹿" /></aside>
       <main className="auth-panel" id="auth-content" tabIndex={-1}>

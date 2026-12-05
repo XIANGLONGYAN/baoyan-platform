@@ -1,4 +1,4 @@
-import bumiluImage from '../../assets/bumilu.png';
+import { BrandIdentity } from '../../shared/BrandIdentity';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Navigate, useLocation } from 'react-router';
@@ -143,7 +143,7 @@ export function SessionStatus() {
     <header className="app-header">
       <div className="app-header-bar">
         <span className="icon-button mobile-menu-trigger" aria-hidden="true" />
-        <span className="brand"><span className="brand-mark"><img src={bumiluImage} alt="" /></span><span>研路 AI</span></span>
+        <span className="brand"><BrandIdentity /></span>
       </div>
     </header>
     <div className="main-content">
