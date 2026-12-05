@@ -1,3 +1,4 @@
+import { GripVertical } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -43,7 +44,7 @@ export default function SortableIntents({ items, selected, params, ids, toggle }
         }}
         onPointerUp={() => { const current = drag.current; drag.current = null; setTarget(''); if (current?.moved) move(current.id, current.target); }}
         onPointerCancel={() => { drag.current = null; setTarget(''); }}
-        onKeyDown={e => { if (!['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault(); const next = rows[index + (e.key === 'ArrowUp' ? -1 : 1)]; if (next) move(item.id, next.id); }}>⠿</button>
+        onKeyDown={e => { if (!['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault(); const next = rows[index + (e.key === 'ArrowUp' ? -1 : 1)]; if (next) move(item.id, next.id); }}><GripVertical size={16} aria-hidden="true" /></button>
       <label className="intent-checkbox"><input type="checkbox" aria-label={`比较${item.target.name}（${item.target.school}）`} checked={ids.includes(item.id)} disabled={!ids.includes(item.id) && ids.length >= 4} onChange={() => toggle(item.id)} /></label>
       <div><Link className="intent-name" to={`?${new URLSearchParams({ ...Object.fromEntries(params), id: item.id })}`}>{item.preferences.personal_info?.name || item.target.name}</Link>
         <p>{item.preferences.personal_info?.school || item.target.school} · {item.preferences.personal_info?.department || item.target.department}</p>

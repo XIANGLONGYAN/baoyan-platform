@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import {useId,useState} from 'react';
 import type {Intent} from '../mentor-intents/api';
 
@@ -12,7 +13,7 @@ export function IntentPicker({items,value,onChange,loading}:{items:Intent[];valu
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setOpen(true);setActive(n=>matches.length?Math.max(0,Math.min(matches.length-1,n+(e.key==='ArrowDown'?1:-1))):-1);}
  if(e.key==='Enter'&&open&&active>=0&&matches[active]){e.preventDefault();choose(matches[active]);}
  if(e.key==='Escape'){setOpen(false);setQuery('');setActive(-1);}
- }}/><span aria-hidden="true">⌄</span></div>
+ }}/><span aria-hidden="true"><ChevronDown size={16} /></span></div>
  {open&&<div className="outreach-picker-menu"><ul id={`${id}-options`} role="listbox" aria-label="意向导师收藏夹">{matches.map((item,index)=><li key={item.id} id={`${id}-option-${index}`} role="option" aria-selected={value===item.id} className={active===index?'is-active':''} onMouseDown={e=>e.preventDefault()} onClick={()=>choose(item)}>{label(item)}</li>)}</ul>{!matches.length&&<p role="status">{loading?'正在读取收藏夹…':items.length?'没有匹配的意向导师':'收藏夹暂无意向导师，请先收藏导师。'}</p>}</div>}
  </div>;
 }
