@@ -164,7 +164,7 @@ function PreferenceEditor({ initial }: { initial: api.Preference }) {
     },
   });
   return (
-    <section className="application-progress-panel">
+    <section className="application-progress-panel application-preferences">
       <h2>优先级与选择理由</h2>
       <form
         onSubmit={(e) => {
@@ -357,7 +357,7 @@ export function TasksPanel({ projectId }: { projectId?: string }) {
       {target.isError && selected && (
         <p role="alert">{api.message(target.error)}</p>
       )}
-      {form && (
+      <div className="application-record-columns">{form && (
         <form
           className="application-progress-form"
           onSubmit={(e) => {
@@ -579,7 +579,7 @@ export function TasksPanel({ projectId }: { projectId?: string }) {
           )}
           <Pager offset={offset} total={list.data.total} move={setOffset} />
         </>
-      )}
+      )}</div>
     </section>
   );
 }
@@ -654,7 +654,7 @@ export function EventsPanel({ record }: { record: api.Project }) {
           刷新依据记录
         </button>
       </div>
-      {form && (
+      <div className="application-record-columns">{form && (
         <form
           className="application-progress-form"
           onSubmit={(e) => {
@@ -897,7 +897,7 @@ export function EventsPanel({ record }: { record: api.Project }) {
           )}
           <Pager offset={offset} total={list.data.total} move={setOffset} />
         </>
-      )}
+      )}</div>
     </section>
   );
 }
