@@ -12,7 +12,7 @@ import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
 import AppHeader, { DrawerNavigation } from "./AppHeader";
 import { SiteFooter } from "./SiteFooter";
-import { currentFeature } from "./navigation";
+import { pageTitle as resolvePageTitle } from "./pageTitle";
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
 
@@ -64,9 +64,7 @@ function Workbench() {
     });
     return () => { current = false; };
   }, [auth.status, auth.user?.id, cache]);
-  const pageTitle =
-    currentFeature(location.pathname)?.title ||
-    (location.pathname === "/" ? "首页" : "页面未找到");
+  const pageTitle = resolvePageTitle(location.pathname);
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
