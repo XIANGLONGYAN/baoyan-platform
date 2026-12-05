@@ -24,7 +24,7 @@ from baoyan.accounts import AccountSettings
 from baoyan.modules.xiaohongshu.settings import Settings
 
 CATALOG_ONLY=os.getenv('BAOYAN_TEMPLATE_BROWSER_CATALOG_ONLY')=='1'
-PROOF=ROOT/'var/template-library-proof' / ('catalog' if CATALOG_ONLY else '')
+PROOF=Path(os.getenv('BAOYAN_UI_PROOF_ROOT', str(ROOT/'var')))/'template-library-proof' / ('catalog' if CATALOG_ONLY else '')
 
 
 def verify(browser,origin,client,width):
@@ -39,12 +39,18 @@ def verify(browser,origin,client,width):
         page.goto(origin+'/materials/templates')
         expect(main.get_by_role('heading',name=re.compile('^模板库'))).to_be_visible()
         expect(main.get_by_role('button',name='中文测试简历',exact=True)).to_be_visible()
-        main.get_by_role('group',name='模板标签').get_by_role('button',name='英文',exact=True).click()
-        expect(main.get_by_role('button',name='中文测试简历',exact=True)).to_have_count(0)
+        expect(main.get_by_role('group',name='模板标签')).to_have_count(0)
+        expect(main.get_by_role('group',name='模板类型').get_by_role('button')).to_have_count(3)
         main.get_by_role('button',name='English CV',exact=True).click()
         dialog=page.get_by_role('dialog');expect(dialog).to_be_visible()
+        expect(dialog.get_by_role('button',name='下一页')).to_be_enabled()
+        loaded = []
+        page.on('request', lambda r: loaded.append(r.url) if '/images/preview-' in r.url else None)
         dialog.get_by_role('button',name='下一页').click()
         expect(dialog.get_by_role('img',name='English CV，第 2 页')).to_be_visible()
+        assert not loaded, loaded
+        assert dialog.locator('.template-library-large img').evaluate('(img) => img.complete && img.naturalWidth > 0')
+        expect(dialog.get_by_role('status')).to_have_count(0)
         shot('word-detail')
         with page.expect_response(lambda r:'/template-library/resume-fixture-en/download' in r.url) as response, page.expect_download() as download:
             dialog.get_by_role('button',name='下载',exact=True).click()
@@ -60,6 +66,8 @@ def verify(browser,origin,client,width):
         dialog.get_by_role('button',name='关闭',exact=True).click()
         for label,name,identifier,kind,extension in [('简历（Word）','中文测试简历','resume-fixture-cn','resume','docx'),('PPT','蓝色测试演示','ppt-fixture-blue','presentation','pptx')]:
             main.get_by_role('group',name='模板类型').get_by_role('button',name=label,exact=True).click()
+            expect(main.get_by_role('group',name='模板类型').get_by_role('button',name=label,exact=True)).to_have_attribute('aria-pressed','true')
+            expect(main.get_by_role('img',name=name+'示例')).to_be_visible()
             shot(kind+'-grid')
             main.get_by_role('button',name=name,exact=True).click()
             expect(dialog.get_by_role('img',name=name+'，第 1 页')).to_be_visible()
@@ -72,14 +80,15 @@ def verify(browser,origin,client,width):
             dialog.get_by_role('link',name='用这个模板做').click()
             assert 'template='+identifier in page.url
             expect(main.get_by_role('button',name='简历' if kind=='resume' else 'PPT',exact=True)).to_have_attribute('aria-pressed','true')
-            expect(main).to_contain_text(name+' · 已选模板')
+            expect(main).to_contain_text('已选模板：'+name)
             if CATALOG_ONLY:
                 shot(kind+'-selected')
                 page.goto(origin+'/materials/templates')
                 continue
             with page.expect_response(lambda r:r.url.endswith('/materials/'+('resume' if kind=='resume' else 'ppt')) and r.request.method=='POST') as created:
-                main.get_by_role('button',name='3. 开始制作').click()
+                main.get_by_role('button',name='手动新建',exact=True).click()
             assert created.value.ok and created.value.request.post_data_json['template']==identifier
+            main.locator('.material-highlight a').click()
             expect(main.get_by_role('img',name='简历预览，第 1 页' if kind=='resume' else '第 1 页预览')).to_be_visible()
             expect(main).to_contain_text('近似效果，以下载的文件为准')
             shot(kind+'-workspace')
@@ -90,7 +99,7 @@ def verify(browser,origin,client,width):
                 assert raw.startswith(b'%PDF' if format=='pdf' else b'PK')
             page.goto(origin+'/materials/templates')
         assert not errors,errors
-        return dict(width=width,filters=True,pagination=True,authenticated_download=True,selected_template=True,native_exports=not CATALOG_ONLY,no_overflow=True)
+        return dict(width=width,three_tabs_no_filters=True,pagination=True,authenticated_download=True,selected_template=True,native_exports=not CATALOG_ONLY,no_overflow=True)
 
 
 def main():

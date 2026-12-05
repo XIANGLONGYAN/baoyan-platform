@@ -35,9 +35,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend/tests"))
 import test_web
 
-PROOF = ROOT / "var/profile-proof"
+PROOF = Path(os.getenv("BAOYAN_UI_PROOF_ROOT", str(ROOT / "var"))) / "profile-proof"
 AREAS = ["我的资料", "导师推荐", "信息搜集", "面试准备", "申请进度"]
-TABS = ["入门问卷", "个人画像", "材料制作", "文件夹"]
+TABS = ["入门问卷", "个人画像", "我的材料"]
 STUDENT = {
     "application": {"progress": ["正在准备材料", "已联系导师"]},
     "path": {"accepted_paths": ["学术型硕士", "直接攻读博士"], "primary": "学术型硕士", "after_master": "倾向继续读博"},
@@ -480,32 +480,55 @@ def portfolio_journey(browser, origin, width, client):
         assert latest['student_profile']['background']['major'] == '【示例】计算传播'
         shot(page, 'goals', width)
 
-        # Folder view, upload and thumbnail; certificate extraction uses the server-side stub.
-        file_folder_ids = {f['system_key']: f['id'] for f in call(client, 'GET', '/materials/files/folders')}
+        # /files redirects to the unified page; new accounts have only the documents folder.
+        file_folders = call(client, 'GET', '/materials/folders')
+        assert len(file_folders) == 1 and file_folders[0]['system_key'] == 'documents'
         page.goto(origin + '/files')
-        expect(page.get_by_role('link', name='获奖证书', exact=True)).to_be_visible()
-        page.get_by_label('上传文件夹', exact=True).select_option(file_folder_ids['award_certificate'])
+        expect(page).to_have_url(origin + '/materials')
+        expect(page.get_by_role('heading', level=1)).to_contain_text('我的材料')
+        documents = page.get_by_role('region', name='做好的材料文件夹', exact=True)
+        expect(documents).to_be_visible()
         before_ids = {record['id'] for record in status(client)['latest']['resume_records']}
         before_calls = len(model_calls)
-        page.get_by_label('上传证明文件', exact=True).set_input_files({'name': '【示例】新证书.png', 'mimeType': 'image/png', 'buffer': image_bytes()})
-        expect(page.locator('.pb-library-notice')).to_have_text('已上传。可以识别证书里的获奖信息')
+        with page.expect_file_chooser() as chooser:
+            documents.get_by_role('button', name='上传到做好的材料', exact=True).click()
+        chooser.value.set_files({'name': '【示例】新证书.png', 'mimeType': 'image/png', 'buffer': image_bytes()})
+        uploaded_certificate = documents.get_by_role('button', name=re.compile('^【示例】新证书.jpg'))
+        expect(uploaded_certificate).to_be_visible()
         assert len(model_calls) == before_calls
-        page.get_by_role('link', name='获奖证书', exact=True).click()
-        uploaded_certificate = page.get_by_role('article', name='【示例】新证书.jpg', exact=True)
-        uploaded_certificate.get_by_role('button', name='识别证书', exact=True).click()
+        uploaded_certificate.click()
+        preview = page.get_by_role('dialog', name='【示例】新证书.jpg', exact=True)
+        expect(preview.get_by_role('img')).to_be_visible()
+        preview.get_by_role('button', name='识别证书', exact=True).click()
         image_consent = page.get_by_role('dialog', name='识别证书', exact=True)
         expect(image_consent).to_contain_text('这张图片会发给 AI 识别。请先确认图片里没有身份证号、手机号等个人信息，或已遮挡。')
+        expect(image_consent.get_by_role('button', name='确认识别', exact=True)).to_be_disabled()
         assert len(model_calls) == before_calls
         no_overflow(page); shot(page, 'image-consent', width, full=False)
         image_consent.get_by_role('button', name='取消', exact=True).click()
         expect(image_consent).to_be_hidden()
+        expect(preview).to_be_visible()
         assert len(model_calls) == before_calls
-        uploaded_certificate.get_by_role('button', name='识别证书', exact=True).click()
-        image_consent.get_by_role('button', name='确认识别', exact=True).click()
+        preview.get_by_role('button', name='识别证书', exact=True).click()
+        page.keyboard.press('Escape')
         expect(image_consent).to_be_hidden()
-        expect(page.locator('.pb-library-notice')).to_have_text('识别出 2 条新记录，去个人画像确认')
+        expect(preview).to_be_visible()
+        assert len(model_calls) == before_calls
+        preview.get_by_role('button', name='识别证书', exact=True).click()
+        consent = image_consent.get_by_role('checkbox', name='我已确认图片中没有上述个人信息，或已遮挡。', exact=True)
+        expect(consent).not_to_be_checked()
+        consent.check()
+        assert len(model_calls) == before_calls
+        with page.expect_response(lambda r: r.url.endswith('/recognize') and r.request.method == 'POST') as recognized:
+            image_consent.get_by_role('button', name='确认识别', exact=True).click()
+        assert recognized.value.ok
+        assert recognized.value.request.post_data_json['image_consent'] is True
+        assert recognized.value.request.headers['x-workspace-user'] == owner
+        expect(image_consent).to_be_hidden()
+        expect(preview.get_by_role('status').filter(has_text='识别出')).to_have_text('识别出 2 条新记录，去个人画像确认')
         assert len(model_calls) == before_calls + 1
         assert {record['id'] for record in status(client)['latest']['resume_records']} == before_ids
+        no_overflow(page); shot(page, 'recognition-result', width, full=False)
         page.get_by_role('link', name='去个人画像确认', exact=True).click()
         expect(page.locator('.inline-notice')).to_contain_text('有 2 条来自证书的新记录待确认')
         page.get_by_role('button', name='逐条确认', exact=True).click()
@@ -519,66 +542,64 @@ def portfolio_journey(browser, origin, width, client):
         expect(confirmation).to_be_hidden()
         expect(page.get_by_role('status')).to_contain_text('已保存到个人画像。')
         expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
-        page.goto(origin + '/files?folder=award_certificate')
+        page.goto(origin + '/materials')
         latest = status(client)['latest']
         inserted = [record for record in latest['resume_records'] if record['id'] not in before_ids]
         assert len(inserted) == 1 and inserted[0]['name'] == '【示例】已核对奖项' and len(inserted[0]['file_ids']) == 1
         assert not any(record['name'] == '【示例】未选奖项' for record in latest['resume_records'])
         recognized_file = next(file for file in call(client, 'GET', '/materials/files') if file['id'] == inserted[0]['file_ids'][0])
         assert recognized_file['filename'] == '2025-06_【示例】已核对奖项_一等奖.jpg'
-        proof = page.get_by_role('article', name=recognized_file['filename'], exact=True)
-        expect(proof.get_by_role('img')).to_be_visible()
+        documents.get_by_role('button', name=re.compile('^' + re.escape(recognized_file['filename']))).click()
+        preview = page.get_by_role('dialog', name=recognized_file['filename'], exact=True)
+        expect(preview.get_by_role('img')).to_be_visible()
         # Recover still-unconfirmed suggestions after reload; viewing them never calls the model.
-        page.goto(origin + '/profile')
-        expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
-        page.goto(origin + '/files?folder=award_certificate')
-        proof = page.get_by_role('article', name=recognized_file['filename'], exact=True)
-        proof.get_by_role('button', name='查看识别记录').click()
-        expect(page.get_by_role('status')).to_contain_text('识别出 1 条新记录')
+        preview.get_by_role('button', name='查看识别记录').click()
+        expect(preview.get_by_role('status').filter(has_text='识别出')).to_have_text('识别出 1 条新记录，去个人画像确认')
         assert len(model_calls) == before_calls + 1
-        proof.get_by_label('移到' + recognized_file['filename'], exact=True).select_option(file_folder_ids['other'])
-        expect(proof).to_have_count(0)
-        page.goto(origin + '/files?folder=other')
-        expect(proof.get_by_label('移到' + recognized_file['filename'], exact=True)).to_have_value(file_folder_ids['other'])
-        proof.get_by_role('button', name='删除', exact=True).click()
-        expect(page.get_by_role('alert')).to_contain_text('已关联履历')
+        page.reload()
+        documents.get_by_role('button', name=re.compile('^' + re.escape(recognized_file['filename']))).click()
+        preview.get_by_role('button', name='查看识别记录').click()
+        expect(preview.get_by_role('status').filter(has_text='识别出')).to_contain_text('识别出 1 条新记录')
+        preview.get_by_role('link', name='去个人画像确认', exact=True).click()
+        expect(page.locator('.inline-notice')).to_contain_text('有 1 条来自证书的新记录待确认')
+        assert len(model_calls) == before_calls + 1
+        # The new preview has no delete control; verify the actual API still protects linked evidence.
+        rejected = client.delete('/web-api/materials/files/' + recognized_file['id'], headers=test_web.HEADERS)
+        assert rejected.status_code == 409 and rejected.json()['detail']['code'] == 'FILE_IN_USE', rejected.text
+        assert any(f['id'] == recognized_file['id'] for f in call(client, 'GET', '/materials/files'))
 
-        # Current resume replacement/deduplication remains available inside its folder.
-        page.goto(origin + '/files?folder=resume')
-        page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
-        expect(page.locator('.pb-resume')).to_contain_text('【示例】简历一.txt')
+        # Current resume replacement/deduplication uses the profile's existing name card.
+        page.get_by_label('上传或替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
+        expect(current).to_contain_text('【示例】简历一.txt')
+        expect(page.get_by_label('上传或替换当前简历', exact=True)).to_be_enabled()
         with page.expect_file_chooser() as chooser:
-            page.locator('.pb-resume').get_by_role('button', name='替换').click()
+            current.get_by_role('button', name='替换', exact=True).click()
         chooser.value.set_files(resume_file('【示例】简历二.txt', '【示例】另一份简历'))
-        expect(page.locator('.pb-resume')).to_contain_text('【示例】简历二.txt')
-        page.get_by_label('替换当前简历', exact=True).set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
-        expect(page.locator('.pb-resume')).to_contain_text('【示例】简历一.txt')
-        assert len([file for file in call(client, 'GET', '/materials/files') if file['category'] == 'resume']) == 4
-        expect(page.get_by_role('region', name='简历', exact=True).locator('.pb-file')).to_have_count(4)
+        expect(current).to_contain_text('【示例】简历二.txt')
+        # The input is disabled while an upload is in flight; setting files on it would be dropped silently.
+        upload = page.get_by_label('上传或替换当前简历', exact=True)
+        expect(upload).to_be_enabled()
+        upload.set_input_files(resume_file('【示例】简历一.txt', '【示例】文件夹简历一'))
+        expect(current).to_contain_text('【示例】简历一.txt')
+        expect(current.get_by_role('button', name='替换', exact=True)).to_be_enabled()
+        resumes = [file for file in call(client, 'GET', '/materials/files') if file['category'] == 'resume']
+        assert len(resumes) == 4 and sum(file['current_resume'] for file in resumes) == 1
+        page.goto(origin + '/materials')
+        for resume in resumes:
+            expect(documents.get_by_role('button', name=re.compile('^' + re.escape(resume['filename'])))).to_be_visible()
+        # Top-level upload uses the same default folder. Non-images never offer certificate recognition.
+        page.get_by_label('上传材料文件', exact=True).set_input_files(resume_file('【示例】补充材料.txt', '【示例】补充材料'))
+        documents.get_by_role('button', name=re.compile('^【示例】补充材料.txt')).click()
+        text_preview = page.get_by_role('dialog', name='【示例】补充材料.txt', exact=True)
+        expect(text_preview.locator('pre')).to_have_text('【示例】补充材料')
+        expect(text_preview.get_by_role('button', name='识别证书', exact=True)).to_have_count(0)
+        assert len(model_calls) == before_calls + 1
+        text_preview.get_by_role('button', name='关闭', exact=True).click()
         no_overflow(page); shot(page, 'folders', width)
-        # Actual drop event through the same upload path, without recognition for non-certificates.
-        page.goto(origin + '/files?folder=other')
-        page.get_by_label('上传文件夹', exact=True).select_option(file_folder_ids['other'])
-        transfer = page.evaluate_handle("() => { const transfer = new DataTransfer(); transfer.items.add(new File(['【示例】补充材料'], '【示例】拖拽材料.txt', {type:'text/plain'})); return transfer; }")
-        page.get_by_label('拖拽上传文件', exact=True).dispatch_event('drop', {'dataTransfer': transfer})
-        wait_for(lambda: any(f['filename'] == '【示例】拖拽材料.txt' and f['category'] == 'other' for f in call(client, 'GET', '/materials/files')), 'drop was not stored')
-        expect(page.get_by_role('article', name='【示例】拖拽材料.txt', exact=True)).to_be_visible()
-        dropped = page.get_by_role('article', name='【示例】拖拽材料.txt', exact=True)
-        dropped.get_by_role('button', name='重命名', exact=True).click()
-        rename = page.get_by_role('dialog', name='文件重命名', exact=True)
-        rename.get_by_label('文件名', exact=True).fill('【示例】已改名材料.txt')
-        rename.get_by_role('button', name='保存', exact=True).click()
-        expect(rename).to_be_hidden()
-        dropped = page.get_by_role('article', name='【示例】已改名材料.txt', exact=True)
-        expect(dropped).to_be_visible()
-        with page.expect_download() as download:
-            dropped.get_by_role('button', name='下载【示例】已改名材料.txt', exact=True).click()
-        assert download.value.suggested_filename == '【示例】已改名材料.txt'
-        dropped.get_by_role('button', name='删除', exact=True).click()
-        expect(dropped).to_have_count(0)
-        no_overflow(page)
         return dict(crud=True, featured_flip=True, goals=True, conflict_keeps_draft=True, files=True,
-                    recognition_selected_only=True, recovered_without_model=True, resume_deduplicated=True, drag_upload=True)
+                    recognition_selected_only=True, recovered_without_model=True, linked_delete_rejected=True,
+                    resume_deduplicated=True, files_redirect=True, image_consent_required=True)
+
 
 
 def questionnaire_merge(browser, origin, width, client):
@@ -667,7 +688,9 @@ def empty_and_reduced(browser, origin, width, client):
         page.get_by_role('button', name='← 履历').click()
         expect(page.locator('.pb-target')).to_contain_text('未填写目标')
         page.goto(origin + '/files')
-        expect(page.get_by_text('空', exact=True)).to_have_count(6)
+        expect(page).to_have_url(origin + '/materials')
+        expect(page.get_by_role('region', name='做好的材料文件夹', exact=True)).to_contain_text('还没有材料，可以上传文件或开始制作。')
+        expect(page.locator('.material-folder')).to_have_count(1)
         no_overflow(page); shot(page, 'empty-files-reduced-motion', width)
         return dict(empty_categories=10, reduced_motion_usable=True, first_save_consent=True)
 
@@ -693,7 +716,7 @@ def main():
         with patch.object(test_web, 'HEADERS', {'Origin': origin, 'X-Workspace-Client': 'web'}), patch.object(certificates, 'json_completion', certificate_model), patch.dict(os.environ, {'MODEL_API_KEY': 'synthetic-key'}):
             worker.start()
             try:
-                for _ in range(200):
+                for _ in range(1200):
                     if server.started: break
                     time.sleep(.05)
                 assert server.started

@@ -448,3 +448,33 @@
   .favorites-page .information-layout.has-detail > .information-list { display: none; }
   .favorites-content { height: auto; min-height: 0; }
 }
+
+/* Keep the saved items and editing controls within reach on shorter screens. */
+.favorites-page { font-size: 14px; line-height: 1.45; }
+.favorites-page .information-header { margin-bottom: 12px; }
+.favorites-page .information-header h1 { font-size: 22px; }
+.favorites-content { gap: 10px 16px; }
+.favorites-filters { gap: 8px; padding-bottom: 8px; }
+.favorites-summary { padding: 8px 12px; }
+.favorites-page .information-list li { padding: 8px 12px; margin-bottom: 6px; }
+.favorites-page .information-list h2 { margin: 3px 0; font-size: 16px; line-height: 1.35; }
+.favorites-page .information-excerpt { font-size: 14px; line-height: 1.45; margin: 3px 0; }
+.favorites-page .information-pick { display: inline-flex !important; margin: 0 12px 0 0; }
+.favorites-page .information-pick, .favorites-page .information-muted,
+.favorites-page .information-detail-heading { font-size: 13px; }
+.favorites-page .information-detail h2 { font-size: 18px; margin: 5px 0; }
+.favorites-page .information-detail form { gap: 8px; margin: 10px 0; }
+.favorites-page .information-detail p { margin-block: 6px; }
+.favorites-page label { gap: 3px; }
+.favorites-page .library-tools, .favorites-folders { gap: 5px; }
+.favorites-folders { margin-bottom: 3px; }
+.favorites-folders button { padding: 5px 8px; min-height: 34px; }
+@media (min-width: 1000px) {
+  .favorites-content { grid-template-columns: 174px minmax(0, 1fr); }
+  .favorites-content > section:first-child,
+  .favorites-page .information-list,
+  .favorites-page .information-layout.has-detail > div:last-child { padding: 10px; }
+  .favorites-content > .information-layout.has-detail { gap: 12px; }
+  .favorites-page .information-list,
+  .favorites-page .information-layout.has-detail > div:last-child { gap: 5px; }
+}

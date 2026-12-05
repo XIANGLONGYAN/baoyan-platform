@@ -32,7 +32,7 @@ from profile_browser import call, open_page, no_overflow, test_web
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'backend/tests'))
 from test_application_forms import sample_docx
-PROOF = ROOT / 'var/material-preview-proof'
+PROOF = Path(os.getenv('BAOYAN_UI_PROOF_ROOT', str(ROOT/'var'))) / 'material-preview-proof'
 REPORT = {'status': 'failed', 'checks': [], 'scope': 'Fictional materials; real APIs/SQLite/renderers/exports; stubbed models.'}
 
 
@@ -70,11 +70,7 @@ def journey(browser, origin, client, other, width):
     errors = []; page.on('pageerror', lambda value: errors.append(str(value)))
     with context:
         for record in records:
-            page.goto(origin + '/files?folder=materials')
-            link = page.get_by_role('link', name=re.compile('^' + re.escape(record['title'])))
-            expect(link).to_have_attribute('href', '/files/materials/' + record['id'])
-            link.click()
-            expect(page).to_have_url(origin + '/files/materials/' + record['id'])
+            page.goto(origin + '/files/materials/' + record['id'])
             # A direct refresh also goes through the backend SPA route.
             page.reload()
             main = page.locator('#main-content')
@@ -134,11 +130,10 @@ def journey(browser, origin, client, other, width):
                     main.get_by_label('文件 1', exact=True).fill('【示例】已更新清单')
                 record = saved.value.json()
                 expect(main.get_by_label('保存状态')).to_have_text('已保存')
-                page.get_by_role('link', name='文件夹', exact=True).click()
-                page.get_by_role('link', name='做好的材料', exact=True).click()
+                page.goto(origin + '/materials')
                 held = []
                 page.route('**/web-api/materials/submission/plans/' + record['submission_plan_id'], lambda route: held.append(route))
-                page.get_by_role('link', name=re.compile('^' + re.escape(record['title']))).click()
+                page.goto(origin + '/files/materials/' + record['id'])
                 expect(main.get_by_role('status').filter(has_text='正在读取材料')).to_be_visible()
                 expect(main.get_by_role('heading', name='文件清单', exact=True)).to_have_count(0)
                 until(page, lambda: bool(held), 'new submission plan requested')
@@ -148,7 +143,7 @@ def journey(browser, origin, client, other, width):
             else:
                 page.goto(origin + '/files/materials/' + record['id'])
             page.get_by_role('link', name='← 做好的材料', exact=True).click()
-            expect(page).to_have_url(origin + '/files?folder=materials')
+            expect(page).to_have_url(origin + '/materials')
             # Another authenticated account receives no document, plan or exported bytes.
             response = other.get('/web-api/materials/documents/' + record['id'], headers=test_web.HEADERS)
             assert response.status_code == 404
