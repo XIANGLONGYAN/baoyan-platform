@@ -76,8 +76,26 @@ export default function OutreachPage(){
  const [intentId,setIntentId]=useState(params.get('intent')||''),[urls,setUrls]=useState(''),[maxSearches,setMaxSearches]=useState(2),[maxPages,setMaxPages]=useState(4);
  const pending=useRef<{signature:string;id:string}|null>(null);const resultRef=useRef<HTMLElement>(null);
  const caps=useQuery({queryKey:['outreach-capabilities'],queryFn:api.capabilities});
- const favorites=useQuery({queryKey:['outreach-intents'],queryFn:()=>intents.list(new URLSearchParams({state:'active',limit:'1000'}))});
+ const favorites=useQuery({queryKey:['outreach-intents'],queryFn:()=>intents.list(new URLSearchParams({state:'all',limit:'1000'}))});
+ const discoveryId=params.get('discovery')||'';
+ const candidateParam=params.get('candidate');
+ const candidateIndex=candidateParam!==null&&/^\d+$/.test(candidateParam)?Number(candidateParam):-1;
+ const handoff=!selected&&!params.get('intent')&&!!discoveryId&&Number.isSafeInteger(candidateIndex)&&candidateIndex>=0;
+ const handoffRequest=useRef<{signature:string;id:string}|null>(null);
+ const selectIntent=(item:intents.Intent)=>{setIntentId(item.id);setParams({intent:item.id},{replace:true});};
+ useEffect(()=>{setIntentId(params.get('intent')||'');},[params.get('intent')]);
+ useEffect(()=>{
+  if(!handoff||!favorites.data)return;
+  const item=favorites.data.items.find(row=>row.discovery_id===discoveryId&&row.candidate_index===candidateIndex);
+  if(item)selectIntent(item);
+ },[handoff,discoveryId,candidateIndex,favorites.data]);
+ const addTarget=useMutation({mutationFn:()=>{
+  const signature=JSON.stringify([discoveryId,candidateIndex]);
+  if(handoffRequest.current?.signature!==signature)handoffRequest.current={signature,id:crypto.randomUUID()};
+  return intents.create({request_id:handoffRequest.current.id,discovery_id:discoveryId,candidate_index:candidateIndex});
+ },retry:false,onSuccess:item=>{selectIntent(item);void cache.invalidateQueries({queryKey:['outreach-intents']});void cache.invalidateQueries({queryKey:['mentor-intents']});}});
  const target=favorites.data?.items.find(item=>item.id===intentId);
+ const restoreTarget=useMutation({mutationFn:()=>intents.edit(target!.id,{request_id:crypto.randomUUID(),expected_revision:target!.revision,preferences:{...target!.preferences,archived:false}}),retry:false,onSuccess:()=>{void cache.invalidateQueries({queryKey:['outreach-intents']});void cache.invalidateQueries({queryKey:['mentor-intents']});}});
  const history=useQuery({queryKey:['outreach-jobs'],queryFn:api.jobs});
  const current=useQuery({queryKey:['outreach-job',selected],queryFn:()=>api.job(selected),enabled:!!selected,retry:false,refetchInterval:q=>api.active(q.state.data)?3000:false});
  useEffect(()=>{if(current.data)requestAnimationFrame(()=>{resultRef.current?.focus({preventScroll:true});resultRef.current?.scrollIntoView({block:'start'});});},[current.data?.id]);
@@ -87,7 +105,9 @@ export default function OutreachPage(){
  useEffect(()=>{if(current.data&&!api.active(current.data))void history.refetch();},[current.data?.status,current.data?.id]);
  return <div className="outreach-page">{!selected?<div className="page-narrow">
   <div className="page-head"><div><h1>导师联系前准备<span className="sub">核对导师的论文，写一封有依据的联系邮件。</span></h1></div><div className="page-actions"><Link className="button button--secondary" to="/mentor-library">发现导师</Link><Link className="button button--secondary" to="/mentor-intents">意向导师</Link></div></div>
-  <div className="outreach-setup"><IntentPicker items={favorites.data?.items||[]} value={intentId} onChange={setIntentId} loading={favorites.isPending}/><p className="muted">先查找所选导师的公开论文，无需填写个人画像。生成邮件草稿时可选择是否使用个人画像。</p>
+  <div className="outreach-setup">{handoff&&favorites.data&&!favorites.data.items.some(row=>row.discovery_id===discoveryId&&row.candidate_index===candidateIndex)&&<div className="outreach-handoff"><p>这位导师还没有加入意向导师</p><button type="button" className="button button--secondary" disabled={addTarget.isPending} onClick={()=>addTarget.mutate()}>加入意向导师并选中</button>{addTarget.isError&&<p role="alert">{intents.message(addTarget.error)}</p>}</div>}
+   {target?.preferences.archived&&<div className="outreach-handoff"><p>这位导师已归档，请先恢复到意向名单。</p><button type="button" className="button button--secondary" disabled={restoreTarget.isPending} onClick={()=>restoreTarget.mutate()}>恢复到意向名单</button>{restoreTarget.isError&&<p role="alert">{intents.message(restoreTarget.error)}</p>}</div>}
+   <IntentPicker items={favorites.data?.items.filter(item=>!item.preferences.archived||item.id===intentId)||[]} value={intentId} onChange={setIntentId} loading={favorites.isPending}/><p className="muted">先查找所选导师的公开论文，无需填写个人画像。生成邮件草稿时可选择是否使用个人画像。</p>
    <label>公开论文链接（可选）<textarea name="paper-urls" autoComplete="off" spellCheck={false} rows={3} value={urls} maxLength={4000} onChange={e=>setUrls(e.target.value)} placeholder="每行一个院校、论文发布页或学术索引链接，最多3条…"/></label>
    <details><summary>本次检索范围</summary><div className="outreach-grid"><label>自动搜索次数<select name="outreach-searches" value={maxSearches} onChange={e=>setMaxSearches(Number(e.target.value))}>{[0,1,2].map(n=><option key={n}>{n}</option>)}</select></label><label>最多新读取网页<select name="outreach-pages" value={maxPages} onChange={e=>setMaxPages(Number(e.target.value))}>{[1,2,3,4].map(n=><option key={n}>{n}</option>)}</select></label></div></details>
    <div className="outreach-row"><button className="button button--primary" type="button" disabled={create.isPending||!caps.data?.ready||!target||target.preferences.archived} onClick={()=>create.mutate()}><Search size={16} aria-hidden="true"/>{create.isPending?'正在提交…':'查找论文并准备依据'}</button></div>
