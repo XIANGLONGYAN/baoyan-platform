@@ -1,7 +1,7 @@
-.platform-trigger,.platform-guide button,.platform-list button { color: var(--accent, #375e48); cursor: pointer; }
-.platform-trigger { font: inherit; font-weight: 600; white-space: nowrap; background: transparent; border: 1px solid currentColor; padding: .3rem .55rem; border-radius: .5rem; }
-.platform-guide { position: absolute; z-index: 5; top: 100%; right: 1rem; max-width: min(28rem, 90vw); background: white; padding: .6rem .9rem; border: 1px solid #bccabe; border-radius: .5rem; }
-.platform-guide button,.platform-list button { margin: .25rem; }
-.platform-list section { padding: .6rem 0; border-top: 1px solid #dae1dc; }
-.platform-list h3,.platform-list p { margin: .35rem 0; }
+.platform-trigger,.platform-guide button,.platform-list button { color: var(--accent); cursor: pointer; }
+.platform-trigger { font: inherit; font-weight:var(--weight-semibold); white-space: nowrap; background: transparent; border: 1px solid currentColor; padding:var(--space-1) var(--space-2); border-radius:var(--radius); }
+.platform-guide { position: absolute; z-index: 5; top: 100%; right: 1rem; max-width: min(28rem, 90vw); background: var(--surface); padding:var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius:var(--radius); }
+.platform-guide button,.platform-list button { margin:var(--space-1); }
+.platform-list section { padding:var(--space-2) 0; border-top: 1px solid var(--border); }
+.platform-list h3,.platform-list p { margin:var(--space-1) 0; }
 .platform-qr { display: block; width: 11rem; max-width: 100%; }

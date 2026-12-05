@@ -1,3 +1,5 @@
+import { Loading } from '../../shared/Loading';
+import type { ReactNode } from 'react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -40,12 +42,12 @@ function ResultSources({view}:{view:View}) {
     {items.length>3&&<details><summary>其余 {items.length-3} 条</summary>{items.slice(3)}</details>}</nav> : null;
 }
 
-export default function WorkflowSearch() {
+export default function WorkflowSearch({ history }: { history?: ReactNode }) {
   const {user}=useAuth();
-  return <OwnedWorkflow key={user?.id||'guest'}/>;
+  return <OwnedWorkflow key={user?.id||'guest'} history={history}/>;
 }
 
-function OwnedWorkflow() {
+function OwnedWorkflow({ history }: { history?: ReactNode }) {
   const {user}=useAuth();
   const [params,setParams]=useSearchParams();
   const stateKey='baoyan.workflow-search.'+user?.id;
@@ -181,16 +183,19 @@ function OwnedWorkflow() {
   </form>:null;
   return <div className="experience-desk">
     {preferences.data&&<details className="experience-preferences"><summary>检索偏好</summary><Preferences settings={preferences.data} className="experience-preference-fields"/></details>}
-    <form className="experience-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
-      <label className="field-label" htmlFor="workflow-question">你想了解什么？</label><textarea id="workflow-question" value={question} rows={2} maxLength={1000} onChange={e=>setQuestion(e.target.value)} disabled={busy}/>
+    <aside className="experience-controls"><form className="experience-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
+      <label className="field-label" htmlFor="workflow-question">你想了解什么？</label><textarea id="workflow-question" value={question} rows={5} maxLength={1000} onChange={e=>setQuestion(e.target.value)} disabled={busy}/>
       <div className="experience-actions"><label>调研模型<select value={model} onChange={e=>setModel(e.target.value)} disabled={busy}>{(capabilities.data?.model_options?.length?capabilities.data.model_options:['deepseek-flash']).map(value=><option key={value} value={value}>{value==='configured'?'工作台默认':value}</option>)}</select></label>
-        <div className="experience-search-buttons"><button type="button" className="button button--secondary" disabled={!display||busy} onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div></div>
+        <div className="experience-search-buttons"><button type="button" className="button button--secondary" disabled={!display||busy} aria-expanded={followOpen} aria-controls="workflow-followup" onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div></div>
     </form>
+    {history}</aside>
+    <div className="experience-results">
     {busy&&current&&Object.keys(current.platform_status||{}).length>0&&<ul aria-label="各来源进度" className="experience-source-progress">
       {Object.entries(current.platform_status).filter(([key,value])=>platform[key]&&sourceStates[value]).map(([key,value])=>
         <li key={key}>{sourceLabel(current,key)} · {sourceStates[value]}</li>)}
     </ul>}
-    {busy&&<div className="experience-progress"><div className="experience-progress-label" role="status"><strong>{labels[current?.state||'']||'正在整理结果…'}{display?' 正在更新，下面仍是上轮结果。':''}</strong></div><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
+    <Loading active={busy} label={(labels[current?.state||'']||'正在整理结果…')+(display?' 正在更新，下面仍是上轮结果。':'')} />
+    {busy&&<div className="experience-progress"><div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i/></div></div>}
     {current?.xhs_search_mode==='diandian' && !!current.diandian_reports?.length && user?.id &&
         <DiandianRecovery key={current.turn_id} owner={user.id} task={current.task_id} turn={current.turn_id}
           reports={current.diandian_reports} completed={current.state==='completed'}
@@ -207,7 +212,7 @@ function OwnedWorkflow() {
     {current?.state==='failed'&&!pendingRecovery&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
     {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
     <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
-    {followOpen&&<section className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
+    {followOpen&&<section id="workflow-followup" className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
     <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library">收藏夹</Link></div>
     {current?.recovery_tasks?.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{accept(await request<View>(`${root}/tasks/${current.task_id}/turns/${current.turn_id}/recover`,{method:'POST',body:JSON.stringify({task_id:id})}));}}/>)}
     {!task&&!turn&&!display&&!busy&&!questions&&<p role="status">输入问题后，在这里查看有正文依据的资料。</p>}
@@ -236,6 +241,7 @@ function OwnedWorkflow() {
       {display.can_continue&&<button className="button" disabled={busy} onClick={()=>{setFollowOpen(true);setFollowup('再找一些');void start(true,'再找一些');}}>继续寻找</button>}
     </section>}
     <Dialog open={!!reading} title={reading?.title||'原文'} onClose={()=>setReading(null)}><div style={{whiteSpace:'pre-wrap'}}>{reading?.read_text}</div>{reading&&<a href={reading.url} target="_blank" rel="noreferrer">打开原文</a>}</Dialog>
+    </div>
   </div>;
 }
 

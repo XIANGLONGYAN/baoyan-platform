@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import XhsSearchRecovery from './XhsSearchRecovery';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, useLocation, Link } from 'react-router';
@@ -34,7 +35,7 @@ function SearchProgress({ session, round, hasMoreResults }: { session: string; r
     <div className="experience-progress-track" role="progressbar" aria-label="资料检索进度"><i /></div>
   </div>;
 }
-export default function LegacyExperienceSearch() {
+export default function LegacyExperienceSearch({ history }: { history?: ReactNode }) {
   const location = useLocation();
   const previous = useRef(location.key);
   const instance = useRef(location.key);
@@ -46,10 +47,10 @@ export default function LegacyExperienceSearch() {
     ownNavigation.current = null;
     previous.current = location.key;
   }
-  return <ExperienceSession key={instance.current} onOwnNavigation={search => { ownNavigation.current = search; }} />;
+  return <ExperienceSession history={history} key={instance.current} onOwnNavigation={search => { ownNavigation.current = search; }} />;
 }
 
-function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: string) => void }) {
+function ExperienceSession({ onOwnNavigation, history }: { onOwnNavigation: (search: string) => void; history?: ReactNode }) {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.has('session') ? '' : params.get('q') ?? '');
   const [model, setModel] = useState(params.has('session') ? '' : params.get('model') ?? '');
@@ -126,7 +127,7 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
   const saved = useQuery({queryKey:['experience-saved', query, params.get('folder')], enabled:privateSearch && Boolean(query.trim()),
     queryFn:({signal})=>request<Page>('/information-library/items?'+new URLSearchParams({query:query.trim().slice(0,200),limit:'20',folder:params.get('folder')??''}),{signal})});
   return <div className="experience-desk">
-    <form className="experience-compose" onSubmit={event => {
+    <aside className="experience-controls"><form className="experience-compose" onSubmit={event => {
       event.preventDefault();
       if (!privateSearch) { setRounds([]); setFollowup(''); setFollowOpen(false); setClarify(null); setConfirmQuestion(query.trim()); }
     }}>
@@ -149,6 +150,8 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
         </div>
       </div>
     </form>
+    {history}</aside>
+    <div className="experience-results">
     {confirmQuestion!==null && <p role="status">正在准备新搜索：{confirmQuestion}</p>}
     {confirmQuestion!==null && <SearchClarifier question={confirmQuestion} model={selectedModel} onReady={preparedQuery=>{setQuery(preparedQuery);setConfirmQuestion(null);mutation.mutate({more:false,preparedQuery});}} onCancel={()=>setConfirmQuestion(null)}/>}
     {!privateSearch && followOpen && <section id="experience-followup" className="experience-followup" aria-label="继续当前搜索">
@@ -193,5 +196,6 @@ function ExperienceSession({ onOwnNavigation }: { onOwnNavigation: (search: stri
     {rounds.at(-1)?.exhausted && <p role="status">当前条件下没有更多结果，可在追问区修改要求继续。</p>}
     {rounds.length>0 && <button className="button button--secondary" disabled={continueDisabled || rounds.at(-1)?.exhausted} onClick={()=>mutation.mutate({more:true})}>{rounds.at(-1)?.pending_count ? '查看更多结果' : '继续寻找更多'}</button>}
   </>}
+    </div>
   </div>;
 }

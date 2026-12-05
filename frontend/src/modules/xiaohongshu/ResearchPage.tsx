@@ -1,3 +1,7 @@
+import type { ReactNode } from 'react';
+import { PageHead } from '../../shared/PageHead';
+import { Loading } from '../../shared/Loading';
+import { Skeleton } from '../../shared/Skeleton';
 import ExperienceSearch from '../information-search/ExperienceSearch';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -85,7 +89,7 @@ function RetryNotice({ error, onRetry }: { error: unknown; onRetry: () => void }
   </div>;
 }
 
-function ResearchForm({ storageKey }: { storageKey: string }) {
+function ResearchForm({ storageKey, history }: { storageKey: string; history?: ReactNode }) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scoped = params.has('discovery') || params.has('candidate');
@@ -182,7 +186,7 @@ function ResearchForm({ storageKey }: { storageKey: string }) {
     finally { submitRef.current = false; }
   }
 
-  return <div className="xhs-compose">
+  return <div className="xhs-compose"><aside className="xhs-compose-controls">
     <div className="xhs-intro">
       <span className="xhs-intro-icon"><Search size={25} strokeWidth={1.6} aria-hidden="true" /></span>
       <div><h2>从一个具体的问题开始</h2><p>按问题查找招生通知、导师信息与保研经验，结果附来源。</p></div>
@@ -252,7 +256,7 @@ function ResearchForm({ storageKey }: { storageKey: string }) {
         </button></div>
       </fieldset>
     </form>
-    {federated.output}
+    {history}</aside><div className="xhs-compose-results">{federated.output}</div>
   </div>;
 }
 
@@ -357,7 +361,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
   </>;
 }
 
-function TaskDetail({ id }: { id: string }) {
+function TaskDetail({ id, history }: { id: string; history?: ReactNode }) {
   const taskQuery = useTask(id);
   const queryClient = useQueryClient();
   const task = taskQuery.data;
@@ -377,8 +381,8 @@ function TaskDetail({ id }: { id: string }) {
   useEffect(() => {
     if (task && !isActive(task)) void queryClient.invalidateQueries({ queryKey: keys.tasks });
   }, [task?.status, queryClient]);
-  if (taskQuery.isPending) return <div className="xhs-loading" role="status"><LoaderCircle size={21} className="xhs-spin" aria-hidden="true" />正在打开调研记录…</div>;
-  if (!task) return <><RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} /><Link className="button button--secondary" to="/research">新建调研</Link></>;
+  if (taskQuery.isPending) return <><Loading label="正在打开调研记录…" /></>;
+  if (!task) return <><Loading active={false} label="正在打开调研记录…" /><RetryNotice error={taskQuery.error} onRetry={() => void taskQuery.refetch()} /><Link className="button button--secondary" to="/research">新建调研</Link></>;
   const active = isActive(task);
   const result: NonNullable<typeof task.result> = task.result ?? { coverage: '' };
   const sources = result.sources ?? [];
@@ -390,8 +394,8 @@ function TaskDetail({ id }: { id: string }) {
   const taskNotice = task.error && (hasSearchClues && sourceAccessBlocked
     ? '已保留本次搜索的候选线索与原链接，正文暂未读取。' : issueText(task.error.code));
   const warnings = [...new Set((result.warnings ?? []).map(warning => issueText(warning.code)))].filter(message => message !== (task.error ? issueText(task.error.code) : ''));
-  return <article className="xhs-task" aria-labelledby="task-title">
-    <div className="xhs-task-topline"><span className="status-badge" data-status={task.status}>{active ? <LoaderCircle size={13} className="xhs-spin" aria-hidden="true" /> : task.status === 'succeeded' ? <Check size={13} aria-hidden="true" /> : null}{status}</span><span>{formatDate(task.created_at)} 创建</span></div>
+  return <><Loading active={false} label="正在打开调研记录…" /><article className="xhs-task" aria-labelledby="task-title">
+    <aside className="xhs-task-controls"><div className="xhs-task-topline"><span className="status-badge" data-status={task.status}>{active ? <LoaderCircle size={13} className="xhs-spin" aria-hidden="true" /> : task.status === 'succeeded' ? <Check size={13} aria-hidden="true" /> : null}{status}</span><span>{formatDate(task.created_at)} 创建</span></div>
     <h2 id="task-title">{taskTitle(task)}</h2>
     <p className="xhs-task-mode">{task.request.mode === 'research' ? '智能调研' : task.request.summarize ? '关键词采集与总结' : '关键词采集'}{task.request.model_choice && <> · {modelLabels[task.request.model_choice]}</>} · 最多读取 {task.request.limits?.max_notes ?? 5} 篇</p>
     <div className="xhs-task-progress">
@@ -413,6 +417,7 @@ function TaskDetail({ id }: { id: string }) {
       {recovery.isError && <p role="alert">{errorMessage(recovery.error)}</p>}
     </div>}
     {warnings.length > 0 && <details className="xhs-warnings"><summary aria-live="polite">本次资料说明（{warnings.length} 项）</summary><ul>{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></details>}
+    {history}</aside><div className="xhs-task-results">
     {result.answer && <section className="xhs-answer" aria-labelledby="answer-heading"><h3 id="answer-heading">调研整理</h3><div className="xhs-markdown"><ReactMarkdown skipHtml components={{
       img: () => null,
       h1: ({ children }) => <h4>{children}</h4>,
@@ -430,8 +435,8 @@ function TaskDetail({ id }: { id: string }) {
       {sources.length ? filteredSources.length ? <ol>{filteredSources.map(source => <SourceItem key={source.note_id} source={source} index={sources.indexOf(source)} taskId={id} />)}</ol> : <p>当前筛选没有匹配资料，可以清除关键词或取消已读筛选。</p>
         : <div className="xhs-source-empty"><BookOpen size={28} strokeWidth={1.3} aria-hidden="true" /><p>{active ? '找到的资料会陆续显示在这里。' : '这次没有保存到来源资料。'}</p>{!active && <Link to="/research" className="xhs-text-link">换个关键词再试试</Link>}</div>}
     </section>
-    <p className="xhs-coverage">{result.coverage || '仅展示本次搜索范围内的资料，不代表平台全部相关信息。'}</p>
-  </article>;
+    <p className="xhs-coverage">{result.coverage || '仅展示本次搜索范围内的资料，不代表平台全部相关信息。'}</p></div>
+  </article></>;
 }
 
 function History({ selectedId }: { selectedId?: string }) {
@@ -440,7 +445,7 @@ function History({ selectedId }: { selectedId?: string }) {
   const rows = history.data ?? [];
   return <details className="xhs-history">
     <summary><Clock3 size={15} aria-hidden="true" />调研记录</summary>
-    {history.isPending && <p role="status">正在读取记录…</p>}
+    {history.isPending && <div role="status"><p>正在读取记录…</p><Skeleton /><Skeleton /></div>}
     {history.isError && <RetryNotice error={history.error} onRetry={() => void history.refetch()} />}
     {history.data?.length === 0 && <p>暂无调研记录。</p>}
     {rows.length > 0 && <ul>{(showAll ? rows : rows.slice(0, 3)).map(task => <li key={task.id}>
@@ -463,12 +468,9 @@ export default function ResearchPage() {
   const context = ['q', 'discovery', 'candidate'].flatMap(name => params.getAll(name).map(value => [name, value]));
   const storageKey = context.length ? draftKey + JSON.stringify(context) : draftKey;
   return <section className="xhs-page">
-    <header className="xhs-page-heading">
-      <h1>{taskId ? "调研详情" : "经验搜集"}</h1>
-      {taskId
-        ? <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>
-        : <Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link>}
-    </header>
-    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} /> : params.has('discovery') || params.has('candidate') || params.has('mode') || params.has('source') ? <ResearchForm key={storageKey} storageKey={storageKey} /> : <ExperienceSearch />}</div><History selectedId={taskId} /></div>
+    <div className="xhs-page-heading"><PageHead title={taskId ? "调研详情" : "经验搜集"} actions={taskId
+      ? <Link to="/research" className="button button--primary"><Plus size={17} aria-hidden="true" />搜索资料</Link>
+      : <Link className="xhs-back" to="/"><ArrowLeft size={14} aria-hidden="true" />返回首页</Link>} /></div>
+    <div className="xhs-workspace"><div className="xhs-main">{taskId ? <TaskDetail key={taskId} id={taskId} history={<History selectedId={taskId} />} /> : params.has('discovery') || params.has('candidate') || params.has('mode') || params.has('source') ? <ResearchForm key={storageKey} storageKey={storageKey} history={<History />} /> : <ExperienceSearch history={<History />} />}</div></div>
   </section>;
 }
