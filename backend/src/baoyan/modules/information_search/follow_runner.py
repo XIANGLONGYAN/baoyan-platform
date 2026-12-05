@@ -102,9 +102,6 @@ async def search_unlisted_publisher(criteria, options):
         return result
 
     async def read_public_links():
-        if not criteria.get('publisher_search_term') and not any(
-                label in criteria['name'] for label in ('大学', '学校', '学院', '招生', '研究生')):
-            return None
         references = await university_article_links(criteria.get('publisher_search_term') or criteria['name'])
         if references:
             return await search_wechat('', direct_urls=references, allow_unlisted_publisher=True, **options)
