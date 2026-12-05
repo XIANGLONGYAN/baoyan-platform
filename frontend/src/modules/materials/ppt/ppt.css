@@ -1,38 +1,38 @@
-.ppt-form, .ppt-form fieldset { display: grid; gap: 20px; min-width: 0; }
-.ppt-new fieldset, .ppt-editor fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.ppt-form label { display: grid; gap: 7px; min-width: 0; }
+.ppt-form, .ppt-form fieldset { display: grid; gap:var(--space-4); min-width: 0; }
+.ppt-new fieldset, .ppt-editor fieldset { border: 0; padding:0; margin:0; min-width: 0; }
+.ppt-form label { display: grid; gap:var(--space-2); min-width: 0; }
 .ppt-form input, .ppt-form select, .ppt-form textarea { width: 100%; min-width: 0; }
 .ppt-form textarea { resize: vertical; }
-.ppt-form h2, .ppt-form h3 { margin: 0; }
-.ppt-fields, .ppt-templates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ppt-form h2, .ppt-form h3 { margin:0; }
+.ppt-fields, .ppt-templates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:var(--space-4); }
 .ppt-templates { align-items: start; }
-.ppt-template { display: grid; gap: 10px; border: 0; background: none; padding: 0; text-align: left; color: var(--ink); }
+.ppt-template { display: grid; gap:var(--space-2); border: 0; background: none; padding:0; text-align: left; color: var(--ink); }
 .ppt-template-image { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--line-strong); width: 100%; overflow: hidden; }
 .ppt-template-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .ppt-template[aria-pressed=true] { color: var(--accent); }
 .ppt-template[aria-pressed=true] .ppt-template-image { outline: 2px solid var(--accent); outline-offset: -2px; }
-.ppt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ppt-actions { display: flex; flex-wrap: wrap; align-items: center; gap:var(--space-2); }
 .ppt-editor .page-head h1 { overflow-wrap: anywhere; }
 .ppt-editor .page-head .page-actions { flex-wrap: wrap; }
-.ppt-tabs { margin-bottom: 24px; }
-.ppt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+.ppt-tabs { margin-bottom:var(--space-6); }
+.ppt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:var(--space-12); align-items: start; }
 .ppt-input-side, .ppt-preview-side { min-width: 0; }
 .ppt-preview-side { position: sticky; top: 150px; }
 .ppt-stage { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); overflow: hidden; }
 .ppt-stage img { width: 100%; height: 100%; display: block; object-fit: contain; }
-.ppt-preview-side > .ppt-actions { margin-top: 16px; }
-.ppt-slide-list { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--line); }
+.ppt-preview-side > .ppt-actions { margin-top:var(--space-4); }
+.ppt-slide-list { list-style: none; margin:0 0 var(--space-4); padding:0; border-top: 1px solid var(--line); }
 .ppt-slide-list li { border-bottom: 1px solid var(--line); }
-.ppt-slide-list button { display: block; width: 100%; text-align: left; background: none; color: var(--ink); border: 0; padding: 12px 8px; overflow-wrap: anywhere; }
+.ppt-slide-list button { display: block; width: 100%; text-align: left; background: none; color: var(--ink); border: 0; padding:var(--space-3) var(--space-2); overflow-wrap: anywhere; }
 .ppt-slide-list button[aria-current=step] { background: var(--accent-soft); color: var(--accent); }
-.ppt-bullet { display: flex; gap: 12px; align-items: center; }
+.ppt-bullet { display: flex; gap:var(--space-3); align-items: center; }
 .ppt-bullet > label { flex: 1; }
-.ppt-suggestion { border-left: 2px solid var(--accent); padding-left: 16px; overflow-wrap: anywhere; }
+.ppt-suggestion { border-top:1px solid var(--line); padding-left:var(--space-4); overflow-wrap: anywhere; }
 .ppt-suggestion p { white-space: pre-wrap; }
 .ppt-phone { display: none; }
 .ppt-editor [hidden] { display: none !important; }
 @media (max-width: 900px) {
-  .ppt-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ppt-grid { grid-template-columns: minmax(0, 1fr); gap:var(--space-6); }
   .ppt-preview-side { position: static; }
   .ppt-phone { display: inline-flex; }
   .ppt-editor:not([data-tab=preview]) .ppt-preview-side { display: none; }
@@ -40,5 +40,5 @@
 }
 @media (max-width: 560px) {
   .ppt-fields { grid-template-columns: minmax(0, 1fr); }
-  .ppt-templates { gap: 16px; }
+  .ppt-templates { gap:var(--space-4); }
 }

@@ -12,6 +12,7 @@ import { kinds, materialError, type Material } from './api';
 import { folderError, folderItemsKey, materialFoldersKey, readFolders, readItems, type FolderItem, type MaterialFolder } from './folders';
 import { PageHead } from '../../shared/PageHead';
 import { Skeleton } from '../../shared/Skeleton';
+import { Card } from '../../shared/Card';
 import './materialsHome.css';
 
 const label = (item: FolderItem) => item.kind === 'file' ? '文件' : item.material_kind === 'resume' ? '简历' : item.material_kind === 'presentation' ? 'PPT' : item.material_kind === 'submission_package' ? '文件包' : kinds[item.material_kind || 'custom'];
@@ -43,7 +44,7 @@ function FolderSection({ folder, owner, legacy, highlight, upload, manage, previ
   useEffect(() => {
     if (highlighted && open) document.getElementById(`material-${highlight}`)?.scrollIntoView({ behavior: 'instant', block: 'center' });
   }, [highlighted, highlight, open]);
-  return <section id={`folder-${folder.id}`} className="material-folder" aria-label={`${folder.name}文件夹`}>
+  return <Card role="region" id={`folder-${folder.id}`} className="material-folder" aria-label={`${folder.name}文件夹`}>
     <div className="material-folder-head"><button className="material-folder-toggle" aria-expanded={open} aria-controls={`folder-content-${folder.id}`} onClick={() => setOpen(value => !value)}><ChevronDown size={18} aria-hidden="true" className={open ? '' : 'closed'} /><Folder size={24} aria-hidden="true" /><h3>{folder.name}</h3><span>{items.data?.length ?? folder.item_count ?? '—'}</span></button>
       <div className="material-folder-actions"><button className="text-button" aria-label={`上传到${folder.name}`} onClick={() => upload(folder)}><Upload size={16} aria-hidden="true" />上传</button>{folder.system_key !== 'documents' && <><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => manage('rename', folder)}>改名</button><button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => manage('delete', folder)}>删除</button></>}</div>
     </div>
@@ -55,7 +56,7 @@ function FolderSection({ folder, owner, legacy, highlight, upload, manage, previ
         {item.kind === 'document' ? <Link className="material-item" to={`/materials?document=${item.id}`}><ItemIcon item={item} /><strong>{item.title}</strong><span className="material-item-type">{label(item)}</span>{highlight === item.id && <span>刚刚创建</span>}<time dateTime={item.updated_at}>{item.updated_at ? new Date(item.updated_at).toLocaleDateString('zh-CN') : ''}</time></Link> : <button className="material-item" onClick={() => preview(item)}><ItemIcon item={item} /><strong>{item.title}</strong><span className="material-item-type">文件</span><span>{item.bytes == null ? '' : `${Math.max(1, Math.round(item.bytes / 1024))} KB`}</span><time dateTime={item.updated_at}>{item.updated_at ? new Date(item.updated_at).toLocaleDateString('zh-CN') : ''}</time></button>}
       </li>)}</ul>}
     </div>}
-  </section>;
+  </Card>;
 }
 
 export function MaterialsHome() {

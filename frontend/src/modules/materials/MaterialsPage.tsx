@@ -1,3 +1,4 @@
+import { Loading } from '../../shared/Loading';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../accounts/AuthProvider';
@@ -32,10 +33,11 @@ function Workspace() {
     setParams({ document: record.id }, { replace: true });
   };
   const template = params.get('template');
-  if (library.isPending && template && !['classic', 'modern', 'ppt-classic', 'ppt-modern'].includes(template)) return <p role="status">正在读取模板…</p>;
-  if (location.pathname === '/materials/templates') return <MaterialTemplates />;
-  if (!selected) return <MaterialsHome />;
-  if (current.isPending) return <p role="status">正在读取材料…</p>;
-  if (current.isError || !current.data) return <div className="materials-page"><Link className="back-link" to="/materials">← 我的材料</Link><p role="alert">{api.materialError(current.error)}</p><button className="button button--secondary" onClick={() => void current.refetch()}>重新读取</button></div>;
-  return <MaterialWorkspace record={current.data} onConverted={opened} />;
+  const readingTemplate = library.isPending && !!template && !['classic', 'modern', 'ppt-classic', 'ppt-modern'].includes(template);
+  return <><Loading active={readingTemplate || !!selected && current.isPending} label={readingTemplate ? '正在读取模板…' : '正在读取材料…'} />{
+    readingTemplate ? null : location.pathname === '/materials/templates' ? <MaterialTemplates /> : !selected ? <MaterialsHome /> : current.isPending ? null :
+    current.isError || !current.data ? <div className="materials-page"><Link className="back-link" to="/materials">← 我的材料</Link><p role="alert">{api.materialError(current.error)}</p><button className="button button--secondary" onClick={() => void current.refetch()}>重新读取</button></div> :
+    <MaterialWorkspace record={current.data} onConverted={opened} />
+  }</>;
+
 }
