@@ -121,7 +121,7 @@ def test_mixed_wechat_and_diandian_deliveries_keep_owner_and_source_separate(tmp
         db.commit()
     feed = latest(None,follows,'a','wechat',message_path=messages)
     assert [(i.platform,i.title,i.source) for i in feed.items] == [
-        ('diandian','note','小红书点点'),('wechat','article','account')]
+        ('diandian','note','小红书'),('wechat','article','account')]
     assert [i.title for i in latest(None,follows,'b','wechat',message_path=messages).items] == ['other account']
     with closing(sqlite3.connect(messages)) as db:
         db.execute('DROP TABLE keyword_deliveries')

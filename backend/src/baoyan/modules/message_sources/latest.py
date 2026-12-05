@@ -26,7 +26,7 @@ class DigestItem(BaseModel):
     source: str
     url: str
     received: str
-    platform: Literal["official", "wechat", "diandian"] = "wechat"
+    platform: Literal["official", "wechat", "diandian", "zhihu", "xiaohongshu"] = "wechat"
 
 class Latest(BaseModel):
     day: str
@@ -94,13 +94,20 @@ def latest(notices, follow_path, owner, channel, now=None, *, message_path=None)
                         count += 1
                         if count >= 50: break
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='keyword_deliveries' AND type='table'").fetchone():
-                entries.extend((stamp,title,'小红书点点',url,'diandian') for stamp,title,url in db.execute(
-                    "SELECT received,title,url FROM keyword_deliveries WHERE owner=? AND channel='diandian' ORDER BY received DESC,rowid DESC LIMIT 50", (owner,)))
+                labels = {'diandian': '小红书', 'xiaohongshu': '小红书', 'zhihu': '知乎'}
+                rows = db.execute("""SELECT received,title,url,channel FROM keyword_deliveries
+                    WHERE owner=? AND channel IN ('diandian','xiaohongshu','zhihu')
+                    ORDER BY received DESC,rowid DESC LIMIT 50""", (owner,))
+                entries.extend((stamp,title,labels[source],url,source) for stamp,title,url,source in rows)
     seen = set()
     items = []
     for stamp, title, source, url, platform in sorted(entries, key=lambda entry: entry[0], reverse=True):
         url = original_link(url)
         key = ('wechat', article_key(url)) if url and urlsplit(url).hostname=='mp.weixin.qq.com' else (url or (title,source))
+        if platform in ('xiaohongshu', 'diandian') and url:
+            from baoyan.modules.information_search.diandian import is_note
+            if is_note(url):
+                key = ('xiaohongshu', urlsplit(url).path.rstrip('/').rsplit('/', 1)[-1])
         if key in seen: continue
         seen.add(key)
         items.append(DigestItem(title=title,source=source,url=url,platform=platform,received=datetime.fromtimestamp(stamp,SHANGHAI).isoformat()))
