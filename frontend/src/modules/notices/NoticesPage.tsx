@@ -75,7 +75,7 @@ export default function NoticesPage({ compact = false }: { compact?: boolean } =
  const loadCriteria=(c:api.Criteria)=>{setAdvanced(true);setSourceUrls((c.source_urls||[]).join('\n'));setSchools((c.schools||[]).join('、'));setTopic(c.topic||'');setYear(c.entry_year);setProfile(c.profile_revision||0);setSearches(c.max_searches||2);setPages(c.max_pages||4);window.scrollTo({top:0});};
  const editWatch=(watch:api.Watch)=>{setEditing(watch);setWatchName(watch.name);setHours(watch.interval_hours);setEnabled(watch.enabled);loadCriteria(watch.criteria);};
  const run=currentJob.data;
- return <div className="notices-page"><NewsTicker/><div className="welcome-heading"><div><h1>官方公告雷达</h1></div><Link to="/applications" className="button button--secondary">查看申请工作台</Link></div>
+ return <div className="notices-page"><NewsTicker/><div className="welcome-heading"><div>{compact ? <h2>官方公告雷达</h2> : <h1>官方公告雷达</h1>}</div><Link to="/applications" className="button button--secondary">查看申请工作台</Link></div>
  <PlatformNotices/>
  {compact ? <details className="digest-tools" open={hash==='#following-title' || undefined}><summary>管理院校与学院关注</summary><FollowingPanel/></details> : <FollowingPanel/>}
  <details className="digest-tools" open={(!compact || params.has('q')) || undefined}><summary>查找学校与学院公告</summary><NoticeSearch initial={params.get('q') || ''} canSave={capabilities.data?.ready === true} saving={begin.isPending}

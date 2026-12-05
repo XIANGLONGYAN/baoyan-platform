@@ -217,7 +217,7 @@ export default function MessagesPage() {
     <section className="information-page messages-page">
       <header className="information-header">
         <div>
-          <h1>关注与消息</h1>
+          <h2>关注与消息</h2>
         </div>
         <div className="information-actions">
           <Link to="/research/library">收藏与笔记</Link>
