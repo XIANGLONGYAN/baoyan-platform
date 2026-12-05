@@ -232,3 +232,7 @@
 
 .main-content:has(.material-workspace,.material-preview-page) { flex-direction:column; }
 .materials-page button:focus-visible:active { transform:none; }
+@media(max-width:560px) {
+ .materials-page .shared-page-head > div:first-child { flex:1 0 100%; }
+ .materials-page .shared-page-head .page-actions { justify-content:flex-start; }
+}
