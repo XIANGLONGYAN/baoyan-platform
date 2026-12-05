@@ -173,8 +173,24 @@ with TemporaryDirectory() as temporary:
      view.update(platform_status={'xiaohongshu':'completed'})
     route.fulfill(json=view)
    page.route('**/workflow/tasks/**',diandian_route)
+   for reason,message in [('DIANDIAN_NOT_CONFIGURED','当前工作台尚未启用点点连接。'),('DIANDIAN_BROWSER_UNAVAILABLE','点点浏览器暂时不可用，本轮未取得回答。')]:
+    report['reason']=reason
+    page.goto(original_url)
+    expect(page.get_by_text(message,exact=True)).to_be_visible()
+    expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
+    expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   report['reason']='DIANDIAN_LOGIN_REQUIRED'
+   report['authorization_url']=None
+   page.goto(original_url)
+   expect(page.get_by_text('当前工作台未提供点点登录入口。')).to_be_visible()
+   expect(page.get_by_role('button',name='重试本轮',exact=True)).to_be_visible()
+   expect(page.get_by_role('button',name='登录点点')).to_have_count(0)
+   if width==1440:
+    page.get_by_role('region',name='小红书点点连接').screenshot(path=str(proof/'diandian-login-entry.png'))
+   report['authorization_url']='/web-api/test/authorize'
    page.goto(original_url)
    expect(page.get_by_role('button',name='登录点点')).to_be_visible()
+   expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
    page.get_by_role('button',name='已登录，继续搜索').click()
    expect(page.get_by_text('材料计算研究',exact=True)).to_be_visible()
    source=page.get_by_role('navigation',name='本轮原文').get_by_role('link',name='来源原文')
@@ -183,6 +199,15 @@ with TemporaryDirectory() as temporary:
    page.reload()
    expect(source).to_be_visible()
    assert len(retried)==1
+   view['answer_blocks']=[dict(goal_id='g1',text='综合后的导师方向',citations=[dict(doc_id='d',evidence_id='e',url='https://example.org/source',label='来源原文')])]
+   page.reload()
+   expect(page.get_by_text('综合后的导师方向',exact=True)).to_be_visible()
+   expect(page.get_by_text('材料计算研究',exact=True)).to_have_count(0)
+   expect(page.get_by_text('查看点点回答',exact=True)).to_have_count(0)
+   expect(page.get_by_role('heading',name='小红书点点')).to_have_count(0)
+   expect(source).to_have_attribute('href','https://example.org/source')
+   expect(page.get_by_role('region',name='已核对的搜索结果').locator('a[href="https://example.org/source"]')).to_have_count(1)
+   view['answer_blocks']=[]
    report.update(status='unavailable',reason='DIANDIAN_ACCOUNT_RESTRICTED',answer='',references=[])
    page.reload()
    expect(page.get_by_text('点点提示当前账号受限（300011）。请稍后重试本轮。')).to_be_visible()

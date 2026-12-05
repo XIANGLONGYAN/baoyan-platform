@@ -467,3 +467,77 @@ async def test_workflow_reads_fourth_official_candidate_with_legacy_default_unch
         found=await official.search_official('owner','天津大学计算机学院夏令营')
     finally:official.WORKFLOW_READ_ALL.reset(token)
     assert len(visits)==4 and [row['url'] for row in found]==[ROOT+'/3.html']
+
+@pytest.mark.asyncio
+async def test_faculty_template_uses_labelled_unit_and_skips_old_candidates(monkeypatch):
+    scope = '示例大学 材料学院 教师个人主页 AI 研究方向'
+    root = 'https://faculty.example.edu.cn/'
+    unavailable, wrong, valid = (root+part for part in ('absent','other','profile'))
+    hits=[{'title':'教师个人主页','url':unavailable}]
+    searched=[];read=[]
+    async def search(_self,query):
+        searched.append(query)
+        return hits if len(searched)==1 else [*hits,{'title':'甲的个人主页','url':wrong},{'title':'乙的个人主页','url':valid}]
+    async def page(url):
+        read.append(url)
+        if url==unavailable:raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
+        name='示例乙' if url==valid else '示例甲'
+        unit='材料学院' if url==valid else '化学学院'
+        text=f'{name}\n教授\n友情链接：示例大学材料学院\n单位\n[{unit}](#)\n研究方向\n· 先进材料制备'
+        return dict(url=url,title=f'{name}的个人主页-示例大学个人主页',text=text),'browser'
+    monkeypatch.setattr(official.NativeSettings,'from_env',lambda:object())
+    monkeypatch.setattr(official.NativeWeb,'search',search)
+    monkeypatch.setattr(official,'read_candidate',page)
+    result=await official.search_official('owner',scope)
+    assert [r['url'] for r in result]==[valid]
+    assert '先进材料制备' in result[0]['excerpt']
+    assert read.count(unavailable)==1 and len(searched)==3
+    assert 'AI' in searched[-1]
+    assert not official.faculty_excerpt('示例乙的个人主页-别校大学个人主页', '单位\n材料学院\n研究方向\n· 先进材料制备', '示例大学','材料学院')
+
+def test_faculty_bio_requires_current_full_affiliation_and_profile_heading():
+    bio='王小明教授、博士生导师、示例大学材料学院教授。目前主要研究磁性材料。'
+    assert official.faculty_bio('个人简介',bio,'示例大学','材料学院')==('王小明',bio)
+    assert official.faculty_bio('会议新闻',bio,'示例大学','材料学院') is None
+    assert official.faculty_bio('个人简介',bio,'示例大学','化学学院') is None
+
+
+def test_directory_requires_institution_and_field_on_same_row():
+    from baoyan.modules.information_search.official import directory_excerpt, faculty_direction
+
+    title = '高端材料项目校内导师名单'
+    dept = '材料学院'
+    text = '甲 计算机学院 人工智能\n乙 材料学院 聚合物\n丙 材料学院 机器学习辅助材料设计'
+    assert directory_excerpt(title, text, dept, 'AI for Science').startswith('丙')
+    assert not directory_excerpt(title, text, '化工学院', 'AI for Science')
+    assert not directory_excerpt(title, text, dept, '纤维素')
+    assert not directory_excerpt('学校新闻汇总', text, dept, 'AI for Science')
+    assert faculty_direction({'focus': {'value': '某老师评价；AI for Science 相关导师补充'}}) == 'AI for Science'
+    assert faculty_direction({'direction': {'value': '催化'}, 'focus': {'value': '历史评价'}}) == '催化'
+
+
+@pytest.mark.asyncio
+async def test_first_generic_professor_does_not_suppress_specific_directory(monkeypatch):
+    school, department, field = '天津大学', '化工学院', '生物催化'
+    generic = {'url': 'https://tju.edu.cn/old', 'title': '教授主页', 'excerpt': '阻燃功能材料'}
+    directory = {'url': 'https://tju.edu.cn/new', 'title': '导师及方向一览', 'excerpt': '化工学院 生物催化'}
+    queries = []
+    async def search(self, query):
+        queries.append(query)
+        return [directory] if '导师名单' in query else [generic]
+    async def read(rows, *args):
+        return rows
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(official, '_read_hits', read)
+    context = official.FACULTY_SCOPE.set((school, department, field, {'tju.edu.cn'}))
+    try:
+        results = await official.search_official('qa', '天津大学 化工学院 教授研究方向')
+        assert [r['url'] for r in results] == [directory['url'], generic['url']]
+        assert len(queries) == 2 and field in queries[1]
+        generic['excerpt'] = '主要研究生物催化'
+        queries.clear()
+        assert await official.search_official('qa', '天津大学 化工学院 教授研究方向') == [generic]
+        assert len(queries) == 1
+    finally:
+        official.FACULTY_SCOPE.reset(context)

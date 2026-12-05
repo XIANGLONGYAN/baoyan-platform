@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
-from . import workflow_diandian, workflow_synthesis_sources
+from . import mentor_answer, workflow_diandian, workflow_synthesis_sources
 from . import workflow_model as model
 from .workflow_models import (Assessment, Assessments, Card, Composition, Goal, Interpretation,
     Question, Query, QueryPlan, TurnRequest, TurnView, Value)
@@ -19,11 +19,47 @@ FIELDS = set(Goal.model_fields)-{'goal_id'}
 PUBLIC = ('official','wechat','xiaohongshu','zhihu')
 
 
+def combine_keyword_queries(queries, verified_links, diandian):
+    """Fit complementary model-proposed keywords in one call per goal and source."""
+    result, indices = [], {}
+    for query in queries:
+        key = (query.goal_id, query.platform)
+        if query.source_url or query.query in verified_links or (diandian and query.platform == 'xiaohongshu'):
+            result.append(query)
+        elif key not in indices:
+            indices[key] = len(result)
+            result.append(query)
+        else:
+            index = indices[key]
+            previous = result[index]
+            if previous.post_filters != query.post_filters:
+                raise ValueError('Use one query per goal and platform with consistent post_filters')
+            left, right = previous.query.split(), query.query.split()
+            common = 0
+            while common < min(len(left), len(right)) and left[common] == right[common]:
+                common += 1
+            combined = ' '.join(left + right[common:])
+            result[index] = Query(**{**previous.model_dump(), 'query': combined})
+    return result
+
+
 def field_path(field):
     match = re.fullmatch(r'goals\.(g[0-9]+)\.([a-z_]+)',field)
     if not match or match[2] not in FIELDS:
         raise HTTPException(502,detail={'code':'SEARCH_SCOPE_PATCH_INVALID'})
     return match[1],match[2]
+
+
+def platform_selection(value):
+    from .api import source_plan
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    if text in ('全部', '都可以', '全部渠道', '全部平台', '不限', '不限平台', '不限渠道'):
+        return list(PUBLIC)
+    for key, label in zip(PUBLIC, ('官网', '微信公众号', '小红书', '知乎')):
+        text = re.sub(r'\b' + key + r'\b', label, text, flags=re.I)
+    return list(source_plan(text, defaults=())) or value
 
 
 def apply_patch(scope, patch, turn, confirmations, official):
@@ -35,7 +71,11 @@ def apply_patch(scope, patch, turn, confirmations, official):
                 raise HTTPException(502,detail={'code':'SEARCH_PATCH_SOURCE_INVALID'})
         if value.status == 'official_verified' and path not in official:
             raise HTTPException(502,detail={'code':'SEARCH_OFFICIAL_EVIDENCE_REQUIRED'})
-        if value.status=='confirmed' and not any(c['field']==path and not c['skipped'] and c['value']==value.value and value.source=='confirmation:'+c['id'] for c in confirmations):
+        if key=='platforms':
+            value = value.model_copy(update={'value': platform_selection(value.value)})
+        if value.status=='confirmed' and not any(c['field']==path and not c['skipped']
+                and (platform_selection(c['value']) if key=='platforms' else c['value']) == value.value
+                and value.source=='confirmation:'+c['id'] for c in confirmations):
             raise HTTPException(502,detail={'code':'SEARCH_CONFIRMATION_EVIDENCE_REQUIRED'})
         if value.status=='official_verified' and (key not in ('school','department') or value.value!=official[path].get(key)):
             raise HTTPException(502,detail={'code':'SEARCH_OFFICIAL_VALUE_MISMATCH'})
@@ -228,10 +268,16 @@ class Workflow:
                 if c['field'].startswith('goals.'):
                     gid,key=field_path(c['field'])
                     scope=apply_patch(scope,{c['field']:Value(value=c['value'],status='skipped' if c['skipped'] else 'confirmed',source='confirmation:'+c['id'])},turn,confirmations,official)
+            def validate_interpretation(result):
+                try:
+                    apply_patch(scope, result.scope_patch, turn, confirmations, official)
+                except HTTPException as error:
+                    raise ValueError(error.detail['code'] + ': omit unchanged inherited fields. Use source_turn_ref for new explicit conditions and only actual confirmation IDs.') from error
+
             interpretation=await model.call('interpret',dict(mode='followup' if version else 'new',question=request.question,source_turn_ref='turn:'+turn,
                 turn_id=turn,scope_state=scope,recent_relevant_turns=recent,
                 term_memories=self.store.memories(owner,request.question),preference_candidates=preferences,confirmation_events=confirmations,
-                official_evidence=official,skipped_fields=[c['field'] for c in confirmations if c['skipped']]),request.model_choice,Interpretation,budget,self.runner)
+                official_evidence=official,skipped_fields=[c['field'] for c in confirmations if c['skipped']]),request.model_choice,Interpretation,budget,self.runner,validate_interpretation)
             for question in interpretation.questions:
                 question.source_url=''  # Only the verified reader below may label an official source.
             if interpretation.action=='verify_official':
@@ -328,7 +374,7 @@ class Workflow:
             def payload_for(window):
                 # Fit the entire serialized input, including indexes and goal metadata.
                 windows=[{**view,'unread_segments':list(view['unread_segments'])} for view in window]
-                payload=dict(goal=goal,documents_with_paragraph_ids=windows,
+                payload=dict(question=request.question,goal=goal,documents_with_paragraph_ids=windows,
                     body_read_status={view['doc_id']:'truncated' if view.get('text_truncated') else 'partial' if view['has_unread'] else 'readable' for view in windows})
                 while len(json.dumps(payload,ensure_ascii=False))>model.context_limit('assess',budget):
                     largest=max(windows,key=lambda view:len(view['unread_segments']))
@@ -383,6 +429,10 @@ class Workflow:
         from .topic import identity
         platforms=experience_platforms('',[r['question'] for r in self.store.recent(owner,row['task'])]+[request.question])
         goals=scope['goals']
+        for goal in goals:
+            selection = goal.get('platforms', {})
+            if isinstance(selection.get('value'), str):
+                selection['value'] = platform_selection(selection['value'])
         ids={g['goal_id'] for g in goals}
         constrained=[p for g in goals for p in (g.get('platforms',{}).get('value') or []) if p in PUBLIC]
         if constrained and all(g.get('platforms',{}).get('value') for g in goals): platforms=tuple(dict.fromkeys(constrained))
@@ -485,7 +535,19 @@ class Workflow:
                     if q.goal_id not in pending_reports:
                         pending_reports[q.goal_id] = asyncio.create_task(ask())
                     return q,None
-                from .official import WORKFLOW_READ_ALL
+                from .official import FACULTY_SCOPE, WORKFLOW_READ_ALL, faculty_direction, institution_domain
+                goal = next(g for g in goals if g['goal_id'] == q.goal_id)
+                faculty_scope = (goal.get('school', {}).get('value'), goal.get('department', {}).get('value'), faculty_direction(goal))
+                confirmed_domains = set()
+                use_directory = q.platform == 'official' and all(isinstance(x, str) and x.strip() for x in faculty_scope)
+                if use_directory:
+                    for old in history:
+                        old_ids = {g['goal_id'] for g in old.get('scope', {}).get('goals', [])
+                                   if g.get('school', {}).get('value') == faculty_scope[0]
+                                   and g.get('department', {}).get('value') == faculty_scope[1]}
+                        confirmed_domains.update(institution_domain(c['url']) for c in old.get('cards', [])
+                                                 if c.get('platform') == 'official' and c.get('goal_id') in old_ids)
+                direction_token = FACULTY_SCOPE.set((*faculty_scope, confirmed_domains) if use_directory else None)
                 token=WORKFLOW_READ_ALL.set(True)
                 try:
                     response=await budget.wait(self.execute(InformationQuery(query=q.source_url or q.query,sources=[q.platform]),owner,authoritative=True),timeout=45)
@@ -494,6 +556,7 @@ class Workflow:
                     status[q.platform]='unavailable'
                     return q,None
                 finally:
+                    FACULTY_SCOPE.reset(direction_token)
                     WORKFLOW_READ_ALL.reset(token)
             results=await asyncio.gather(*(search(q) for q in planned))
             save('reading')
@@ -541,7 +604,7 @@ class Workflow:
             save('composing')
             try:
                 composed=await model.call('compose',dict(goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],platform=d['platform'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
-                    coverage_summary={'instructions':'综合各来源有依据的信息并附原文。'},platform_status={},budget_status={}),'deepseek-flash' if len({d['platform'] for d,_ in approved})>1 else request.model_choice,Composition,budget,self.runner)
+                    coverage_summary={'instructions':'综合各来源有依据的信息并附原文。'+mentor_answer.instructions(request.question)},platform_status={},budget_status={}),'deepseek-flash' if mentor_answer.instructions(request.question) or len({d['platform'] for d,_ in approved})>1 else request.model_choice,Composition,budget,self.runner)
             except HTTPException as error:
                 if not model.is_budget_stop(error):raise
                 data['synthesis_budget_stopped']=True
@@ -699,9 +762,9 @@ class Workflow:
                         if pair in pairs and (query.source_url or query.query) not in links:
                             if query.platform=='xiaohongshu' and data.get('xhs_search_mode')=='diandian':
                                 data.setdefault('diandian_query_variants',{}).setdefault(query.goal_id,[]).append(query.query)
-                            else:
-                                raise ValueError('Repeated keyword plan')
+
                         pairs.add(pair)
+                    part.queries = combine_keyword_queries(part.queries, links, data.get('xhs_search_mode') == 'diandian')
                     if data.get('xhs_search_mode')=='diandian':
                         seen_diandian=set()
                         unique=[]
