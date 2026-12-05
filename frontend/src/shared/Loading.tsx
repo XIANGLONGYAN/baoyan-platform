@@ -13,14 +13,18 @@ export function Loading({ active = true, label = '正在加载', className = '',
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (active && shownAt.current === null) {
-      timer = setTimeout(() => { shownAt.current = performance.now(); setVisible(true); }, LOADING_DELAY);
+      timer = setTimeout(() => setVisible(true), LOADING_DELAY);
     } else if (!active && shownAt.current !== null) {
       timer = setTimeout(() => { shownAt.current = null; setVisible(false); },
         Math.max(0, LOADING_MIN_DURATION - (performance.now() - shownAt.current)));
     }
     return () => clearTimeout(timer);
-  }, [active]);
-  useLayoutEffect(() => { onVisibilityChange?.(visible); }, [visible, onVisibilityChange]);
+  }, [active, visible]);
+  useLayoutEffect(() => {
+    // Start the minimum when React commits visible DOM, not when its timer fires.
+    if (visible && shownAt.current === null) shownAt.current = performance.now();
+    onVisibilityChange?.(visible);
+  }, [visible, onVisibilityChange]);
   return visible ? <div className={`loading ${className}`} role="status">
     <DeerSprite pose="run" /><span>{label}</span>
   </div> : null;
