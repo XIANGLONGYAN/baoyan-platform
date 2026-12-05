@@ -307,7 +307,8 @@ input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 16
 }
 @media (max-width: 560px) {
   :root { --gutter: var(--space-4); }
-  .main-content { padding-top: var(--space-6); }
+  .main-content { padding-top: var(--space-6); padding-inline: var(--space-8); }
+  .site-footer { padding-inline: var(--space-8); }
   .welcome-heading { margin-bottom: var(--space-6); }
   .welcome-heading h1, .page-title, .page-head h1 { font-size: var(--font-2xl); }
   .page-head { margin-bottom: var(--space-6); }

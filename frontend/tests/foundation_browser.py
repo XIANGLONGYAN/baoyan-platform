@@ -63,8 +63,11 @@ with sync_playwright() as p:
             expect(page.get_by_text('加载完成', exact=True)).to_be_visible()
             # Pressed controls never scale with reduced motion.
             button = page.get_by_role('button', name='快加载', exact=True)
-            button.dispatch_event('pointerdown')
-            if reduced == 'reduce': assert button.evaluate('(el) => getComputedStyle(el).transform') == 'none'
+            button.hover(); page.mouse.down()
+            try:
+                if reduced == 'reduce': assert button.evaluate('(el) => getComputedStyle(el).transform') == 'none'
+            finally:
+                page.mouse.up()
             page.screenshot(path=PROOF / f'primitives-{width}-{reduced}.png', full_page=True)
             assert not errors, errors
             results.append({'width': width, 'reduced_motion': reduced, 'loading_delay_ms': round(times[0][1] - start), 'loading_visible_ms': round(times[1][1] - times[0][1]), 'status': 'passed'})

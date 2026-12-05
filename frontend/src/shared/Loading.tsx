@@ -16,7 +16,7 @@ export function Loading({ active = true, label = '正在加载', className = '',
       timer = setTimeout(() => setVisible(true), LOADING_DELAY);
     } else if (!active && shownAt.current !== null) {
       timer = setTimeout(() => { shownAt.current = null; setVisible(false); },
-        Math.max(0, LOADING_MIN_DURATION - (performance.now() - shownAt.current)));
+        Math.max(0, Math.ceil(LOADING_MIN_DURATION - (performance.now() - shownAt.current))));
     }
     return () => clearTimeout(timer);
   }, [active, visible]);

@@ -22,7 +22,7 @@ Menu用portal挂到body，固定定位，超出底边时向上展开；Esc和选
 
 全局令牌在`app/styles.css`：`--font-xs/sm/md/lg/xl/2xl/3xl`、`--weight-*`、`--leading-*`、`--space-1/2/3/4/6/8/12/16`、`--radius-sm/默认/lg/xl`、`--duration-*`、`--ease-out/in-out`。松绿色阶共享OKLCH色相与色度。旧模块颜色变量保留为兼容别名，页面内硬编码由下一批处理。
 
-栅格：`.layout-grid`提供12列、24px列距；子项默认跨12列，通过模块CSS指定`grid-column: span N`。外壳最大内容1280px，桌面边距32px，≤560px边距16px。顶栏主行60px，标签行40px；若连接失败，另加状态行避免窄屏挤出。滚动padding为60px，正文焦点另留标签行的余量。
+栅格：`.layout-grid`提供12列、24px列距；子项默认跨12列，通过模块CSS指定`grid-column: span N`。正文最大内容1280px，两侧边距至少32px；≤560px时顶栏和标签行使用16px边距以容纳控件，正文和页脚仍保留32px。顶栏主行60px，标签行40px；若连接失败，另加状态行避免窄屏挤出。滚动padding为60px，正文焦点另留标签行的余量。
 
 `assets/fonts/README.md`记录展示字的来源、改名、许可和复现命令。得意黑子集仅含固定字标「研路」，不用于动态用户名或普通标题。
 
