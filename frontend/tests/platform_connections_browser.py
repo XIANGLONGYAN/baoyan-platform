@@ -54,7 +54,7 @@ def verify(browser, width):
             saved_xhs = dict(id='x',label='保留的小红书导师关注',platform='xiaohongshu',updates_available=False,evidence=[])
             data=dict(follows=[*saved_wechat, saved_xhs],accounts=[])
         elif path == '/information-search/wechat-article-follows':
-            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=False,expected_publisher_id='sample01')
+            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=True,recurring_on_create=True,expected_publisher_id='sample01')
             lookup_saved = True
             lookup_saves.append(owner)
             data = dict(id='g')
