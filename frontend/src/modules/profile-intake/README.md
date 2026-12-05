@@ -47,3 +47,5 @@
 - 后端定向 23 项通过；新增三组半填测试在增加“有效年份保留”断言后再跑通过。完整后端为 **985 passed / 6 failed**，6 项均为 brief 预先注明的 `test_information_search_browser.py` 本机环境失败。
 
 questionnaire_browser.py 的识别调用使用服务器桩，不调用真实模型；未推送、未建 PR、未部署。现有 CI 截图上传规则不变。
+
+2026-12-05第二批展示层改版（本地，未整合）：外层统一PageHead；iframe通过`original-document.ts`复制底座CSS变量，`original/workspace.css`提供桌面3/9、窄屏顶部章节与单列题目布局。原题、选项值、脚本加载顺序和消息桥不变。高度测量扣除页脚，保留题目独立滚动与底部操作；回访状态改为8/4内容与操作。无题目或保存逻辑变更。

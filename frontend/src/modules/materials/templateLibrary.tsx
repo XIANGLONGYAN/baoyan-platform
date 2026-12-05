@@ -6,6 +6,8 @@ import { request } from '../../shared/http';
 import { Dialog } from '../../shared/Dialog';
 import { download, materialError } from './api';
 import type { components } from './api.generated';
+import { PageHead } from '../../shared/PageHead';
+import { Skeleton } from '../../shared/Skeleton';
 import './templateLibrary.css';
 
 export type FileTemplate = components['schemas']['TemplateMeta'];
@@ -86,17 +88,17 @@ export function MaterialTemplates() {
   };
   return <div className="materials-page material-template-library">
     <Link className="back-link" to="/materials">← 我的材料</Link>
-    <div className="page-head"><div><h1>模板库<span className="sub">选择模板，下载或开始制作。</span></h1></div></div>
+    <PageHead title="模板库" description="选择模板，下载或开始制作。" />
     <div className="segmented" role="group" aria-label="模板类型">{([['resume_docx', '简历（Word）'], ['resume_latex', '简历（LaTeX）'], ['ppt', 'PPT']] as const).map(([key, label]) => <button key={key} type="button" aria-pressed={kind === key} onClick={() => { setKind(key); }}>{label}</button>)}</div>
 
-    {library.isPending && <p role="status">正在读取模板…</p>}
+    {library.isPending && <div role="status">正在读取模板…<Skeleton height="var(--space-16)" /></div>}
     {library.isError && <p role="alert">{materialError(library.error)}</p>}
     {library.isSuccess && !items.length && <p>暂无模板。</p>}
     <div className="template-library-grid">{items.map(item => <button type="button" className="template-library-card" aria-label={item.name} key={item.id} onClick={() => { setSelected(item); setError(''); }}><span className="template-library-thumb" data-kind={item.kind}><TemplateImage id={item.id} label={item.name + '示例'} /></span><span>{item.name}</span></button>)}</div>
     <Dialog open={!!selected} title={selected?.name || '模板预览'} onClose={() => setSelected(null)} className="template-library-dialog">{selected && <>
-      <TemplatePages key={selected.id} template={selected} />
+      <div className="template-preview-canvas"><TemplatePages key={selected.id} template={selected} /></div><div className="template-preview-tools"><p>{selected.name}</p>
       {error && <p role="alert">{error}</p>}
-      <div className="form-actions"><button className={`button ${selected.kind === 'resume_latex' ? 'button--primary' : 'button--secondary'}`} disabled={busy} onClick={() => void downloadFile()}>下载</button>{selected.kind !== 'resume_latex' && <Link className="button button--primary" to={usePath(selected)}>用这个模板做</Link>}</div>
+      <div className="form-actions"><button className={`button ${selected.kind === 'resume_latex' ? 'button--primary' : 'button--secondary'}`} disabled={busy} onClick={() => void downloadFile()}>下载</button>{selected.kind !== 'resume_latex' && <Link className="button button--primary" to={usePath(selected)}>用这个模板做</Link>}</div></div>
     </>}</Dialog>
   </div>;
 }

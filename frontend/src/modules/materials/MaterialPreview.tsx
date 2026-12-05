@@ -1,3 +1,4 @@
+import { Skeleton } from '../../shared/Skeleton';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import type { Draft } from './useMaterialSave';
@@ -20,12 +21,12 @@ function Pages({ page, count, setPage }: { page: number; count: number; setPage:
 function ResumePreview({ draft, page, setPage }: { draft: Draft; page: number; setPage: (page: number) => void }) {
   const preview = usePreview(normalize(draft.content), draft.template || 'classic', page, 1240);
   useEffect(() => { if (preview.result && preview.result.page !== page) setPage(preview.result.page); }, [preview.result]);
-  return <>{draft.template && !['classic', 'modern'].includes(draft.template) && <p>近似效果，以下载的文件为准</p>}<Pages page={page} count={preview.result?.page_count || 1} setPage={setPage} />{preview.error && <p role="alert">{preview.error}</p>}{!!preview.result?.missing_glyphs.length && <p role="alert">这些字符无法导出：{preview.result.missing_glyphs.join(' ')}</p>}<div className="material-a4-image" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`简历预览，第 ${preview.result.page} 页`} /> : <p role="status">正在生成预览…</p>}</div></>;
+  return <>{draft.template && !['classic', 'modern'].includes(draft.template) && <p>近似效果，以下载的文件为准</p>}<Pages page={page} count={preview.result?.page_count || 1} setPage={setPage} />{preview.error && <p role="alert">{preview.error}</p>}{!!preview.result?.missing_glyphs.length && <p role="alert">这些字符无法导出：{preview.result.missing_glyphs.join(' ')}</p>}<div className="material-a4-image" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`简历预览，第 ${preview.result.page} 页`} /> : <div role="status">正在生成预览…<Skeleton height="var(--space-16)" /></div>}</div></>;
 }
 function PptPreview({ draft, page, setPage, owner }: { draft: Draft; page: number; setPage: (page: number) => void; owner: string }) {
   const content = ppt.normalize(draft.ppt_content as ppt.Content);
   const preview = usePptPreview(content, draft.template || 'ppt-classic', page, owner);
-  return <>{draft.template && !['ppt-classic', 'ppt-modern'].includes(draft.template) && <p>近似效果，以下载的文件为准</p>}<Pages page={page} count={content.slides.length} setPage={setPage} /><div className="material-slide-paper" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`第 ${preview.result.page} 页预览`} /> : <p role="status">正在生成预览…</p>}</div>{preview.error && <p role="alert">{preview.error}</p>}</>;
+  return <>{draft.template && !['ppt-classic', 'ppt-modern'].includes(draft.template) && <p>近似效果，以下载的文件为准</p>}<Pages page={page} count={content.slides.length} setPage={setPage} /><div className="material-slide-paper" aria-busy={preview.pending}>{preview.result ? <img src={preview.result.image} alt={`第 ${preview.result.page} 页预览`} /> : <div role="status">正在生成预览…<Skeleton height="var(--space-16)" /></div>}</div>{preview.error && <p role="alert">{preview.error}</p>}</>;
 }
 
 /** CSS columns paginate the same Markdown blocks at the current A4 size, including after resizing. */
@@ -35,8 +36,9 @@ function TextPreview({ draft, page, setPage }: { draft: Draft; page: number; set
   useLayoutEffect(() => {
     const node = flow.current!;
     const measure = () => {
-      const step = node.clientWidth + 32;
-      const count = Math.max(1, Math.round((node.scrollWidth + 32) / step));
+      const gap = parseFloat(getComputedStyle(node).columnGap);
+      const step = node.clientWidth + gap;
+      const count = Math.max(1, Math.round((node.scrollWidth + gap) / step));
       setLayout(previous => previous.count === count && previous.step === step ? previous : { count, step });
     };
     const observer = new ResizeObserver(measure); observer.observe(node); measure();

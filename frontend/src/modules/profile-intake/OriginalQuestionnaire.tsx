@@ -9,6 +9,8 @@ import { ApiError, request } from '../../shared/http';
 import { getIntake, intakeError, profileStatusQuery, recordVisit, type ProfileRecord, type ProfileStatus } from './api';
 import type { components } from './api.generated';
 import { originalDocument } from './original-document';
+import { PageHead } from '../../shared/PageHead';
+import { Loading } from '../../shared/Loading';
 import './intake.css';
 
 type Json = Record<string, unknown>;
@@ -26,7 +28,7 @@ function errorText(error: unknown) {
 }
 
 function Head({ children }: { children?: ReactNode }) {
-  return <div className="page-head"><div><h1>入门问卷<span className="sub">没有头绪？这份问卷帮你一步步理清。</span></h1></div>{children && <div className="page-actions">{children}</div>}</div>;
+  return <PageHead title="入门问卷" description="没有头绪？这份问卷帮你一步步理清。" actions={children} />;
 }
 
 function QuestionnaireSession({ initial, owner, currentResume }: { initial: OriginalState; owner: string; currentResume: ResumeFile | null }) {
@@ -62,7 +64,7 @@ function QuestionnaireSession({ initial, owner, currentResume }: { initial: Orig
   useLayoutEffect(() => {
     const node = frame.current;
     if (!node || !editing) return;
-    const fit = () => { node.style.height = `${Math.max(0, window.innerHeight - node.getBoundingClientRect().top - 8)}px`; };
+    const fit = () => { node.style.height = `${Math.max(0, window.innerHeight - node.getBoundingClientRect().top - (window.document.querySelector<HTMLElement>('.site-footer')?.offsetHeight ?? 0) - 8)}px`; };
     const observer = new ResizeObserver(fit);
     if (node.parentElement) observer.observe(node.parentElement);
     window.addEventListener('resize', fit); window.visualViewport?.addEventListener('resize', fit); fit();
@@ -157,7 +159,7 @@ function QuestionnaireSession({ initial, owner, currentResume }: { initial: Orig
   if (!editing) return <><Head /><section className="page-narrow questionnaire-status"><h2>{initial.questionnaire_complete ? '问卷已填完' : '问卷还没填完'}</h2><p>上次保存：{new Date(initial.last_saved_at!).toLocaleDateString('zh-CN')}</p><div className="intake-actions">{initial.questionnaire_complete ? <Link className="button button--primary" to="/profile">去个人画像修改</Link> : <button className="button button--primary" onClick={() => setEditing(true)}>继续填写</button>}<button className="button button--secondary" onClick={() => setClear(true)}>重新填一遍</button></div></section><Dialog open={clear} onClose={() => setClear(false)} title="重新填一遍？"><p>清空问卷里的答案？已保存到个人画像的内容不受影响。</p><div className="intake-actions"><button className="button button--secondary" onClick={() => setClear(false)}>取消</button><button className="button button--primary" onClick={() => { setClear(false); resetOnLoad.current = true; setEditing(true); }}>重新填写</button></div></Dialog></>;
 
   return <>
-    <Head><button className="button button--primary" type="button" disabled={busy || !snapshotReady} onClick={() => command('save')}><Save size={16} />{busy ? '处理中…' : '保存'}</button><button className="button button--secondary" type="button" onClick={() => command('download')}><Download size={16} />下载</button><button className="button button--secondary" type="button" disabled={busy} onClick={() => setClear(true)}><Trash2 size={16} />清空</button></Head>
+    <Head><button className="button button--primary" type="button" disabled={busy || !snapshotReady} onClick={() => command('save')}><Save size={16} aria-hidden="true" />{busy ? '处理中…' : '保存'}</button><button className="button button--secondary" type="button" onClick={() => command('download')}><Download size={16} aria-hidden="true" />下载</button><button className="button button--secondary" type="button" disabled={busy} onClick={() => setClear(true)}><Trash2 size={16} aria-hidden="true" />清空</button></Head>
     {notice && <p className="intake-notice" role="status">{notice}</p>}{error && <p className="intake-error" role="alert">{error}</p>}
     <iframe ref={frame} className="original-questionnaire-frame" title="入门问卷" srcDoc={document} inert={busy} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals" onLoad={() => { if (resetOnLoad.current) { resetOnLoad.current = false; command('clear'); } }} />
     <Dialog open={clear} onClose={() => setClear(false)} title="清空问卷？"><p>清空问卷里的答案？已保存到个人画像的内容不受影响。</p><div className="intake-actions"><button className="button button--secondary" onClick={() => setClear(false)}>取消</button><button className="button button--primary" onClick={() => { setClear(false); command('clear'); }}>清空</button></div></Dialog>
@@ -177,5 +179,5 @@ export default function OriginalQuestionnaire() {
         void cache.invalidateQueries({ queryKey: profileStatusQuery.queryKey });
     }).catch(() => { /* Retried on the next visit. */ });
   }, [cache]);
-  return <div className="intake-page intake-original-page">{original.isPending || resume.isPending ? <><Head /><div className="page-loading" role="status">正在读取问卷…</div></> : original.data && auth.user && !resume.isError ? <QuestionnaireSession key={auth.user.id} owner={auth.user.id} initial={original.data} currentResume={resume.data ?? null} /> : <><Head /><div className="intake-error" role="alert">{errorText(original.error || resume.error)}<button className="button button--secondary" type="button" onClick={() => { void original.refetch(); void resume.refetch(); }}>重新读取</button></div></>}</div>;
+  return <div className="intake-page intake-original-page"><Loading active={original.isPending || resume.isPending} label="正在读取问卷…" />{original.isPending || resume.isPending ? <><Head /></> : original.data && auth.user && !resume.isError ? <QuestionnaireSession key={auth.user.id} owner={auth.user.id} initial={original.data} currentResume={resume.data ?? null} /> : <><Head /><div className="intake-error" role="alert">{errorText(original.error || resume.error)}<button className="button button--secondary" type="button" onClick={() => { void original.refetch(); void resume.refetch(); }}>重新读取</button></div></>}</div>;
 }
