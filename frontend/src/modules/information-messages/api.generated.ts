@@ -119,6 +119,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-messages/scheduled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get */
+        get: operations["get_web_api_information_messages_scheduled_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/scheduled/{channel}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put */
+        put: operations["put_web_api_information_messages_scheduled__channel__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-messages/scheduled/instruction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** From Instruction */
+        post: operations["from_instruction_web_api_information_messages_scheduled_instruction_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-messages/sources": {
         parameters: {
             query?: never;
@@ -225,7 +276,7 @@ export interface components {
              * @default wechat
              * @enum {string}
              */
-            platform: "official" | "wechat" | "diandian";
+            platform: "official" | "wechat" | "diandian" | "zhihu" | "xiaohongshu" | "web";
             /** Received */
             received: string;
             /** Source */
@@ -267,6 +318,33 @@ export interface components {
              */
             url: string;
         };
+        /** Instruction */
+        Instruction: {
+            /** Instruction */
+            instruction: string;
+            /**
+             * Selected Channel
+             * @default web
+             * @enum {string}
+             */
+            selected_channel: "web" | "zhihu" | "xiaohongshu" | "diandian";
+        };
+        /** Item */
+        Item: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "web" | "zhihu" | "xiaohongshu" | "diandian";
+            /** Excerpt */
+            excerpt: string;
+            /** Received */
+            received: number;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** Latest */
         Latest: {
             /** Day */
@@ -276,6 +354,41 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** Rule */
+        Rule: {
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Interval Unit
+             * @default day
+             * @enum {string}
+             */
+            interval_unit: "minute" | "hour" | "day" | "week";
+            /**
+             * Interval Value
+             * @default 1
+             */
+            interval_value: number;
+            /** Keywords */
+            keywords?: string[];
+            /** Scopes */
+            scopes?: components["schemas"]["Scope"][] | null;
+            /** Time Of Day */
+            time_of_day?: string | null;
+        };
+        /** Scope */
+        Scope: {
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /** School */
+            school: string;
+        };
         /** Sources */
         Sources: {
             /** Article Available */
@@ -284,6 +397,51 @@ export interface components {
             available: string[];
             /** Subscriptions */
             subscriptions: components["schemas"]["SubscriptionStatus"][];
+        };
+        /** State */
+        State: {
+            /** Channels */
+            channels: components["schemas"]["Status"][];
+            /** Items */
+            items: components["schemas"]["Item"][];
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+        };
+        /** Status */
+        Status: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "web" | "zhihu" | "xiaohongshu" | "diandian";
+            /** Due */
+            due?: number | null;
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /** Error */
+            error?: string | null;
+            /**
+             * Interval Unit
+             * @default day
+             * @enum {string}
+             */
+            interval_unit: "minute" | "hour" | "day" | "week";
+            /**
+             * Interval Value
+             * @default 1
+             */
+            interval_value: number;
+            /** Keywords */
+            keywords?: string[];
+            /** Last Checked */
+            last_checked?: number | null;
+            /** Scopes */
+            scopes?: components["schemas"]["Scope"][] | null;
+            /** Time Of Day */
+            time_of_day?: string | null;
         };
         /** Subscription */
         Subscription: {
@@ -590,6 +748,94 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Summary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_web_api_information_messages_scheduled_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["State"];
+                };
+            };
+        };
+    };
+    put_web_api_information_messages_scheduled__channel__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                channel: "web" | "zhihu" | "xiaohongshu" | "diandian";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Rule"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["State"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    from_instruction_web_api_information_messages_scheduled_instruction_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Instruction"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["State"];
                 };
             };
             /** @description Validation Error */

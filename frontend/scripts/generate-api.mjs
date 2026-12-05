@@ -45,6 +45,8 @@ app = FastAPI()
 app.include_router(create_router(Path('unused.sqlite3'), lambda: 'schema-only'))
 from baoyan.modules.message_sources.latest import create_router as latest_router
 app.include_router(latest_router(None, Path('unused.sqlite3'), Path('unused.sqlite3'), lambda: 'schema-only'))
+from baoyan.modules.message_sources.scheduled import create_router as scheduled_router
+app.include_router(scheduled_router(None, Path('unused.sqlite3'), lambda: 'schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, 'information-library': `
 import json

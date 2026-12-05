@@ -1,0 +1,12 @@
+.scheduled-manager { display: grid; gap: 14px; min-width: 0; }
+.scheduled-scopes, .scheduled-source h3 { margin: 0; }
+.scheduled-tabs, .scheduled-source fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.scheduled-tabs [aria-pressed=true] { border-color: currentColor; font-weight: 700; }
+.scheduled-source { display: grid; gap: 10px; }
+.scheduled-source fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+.scheduled-source label { display: grid; gap: 4px; min-width: 0; }
+.scheduled-source label:first-child { flex: 1 1 100%; }
+.scheduled-source label.scheduled-enable { display: flex; align-items: center; }
+.scheduled-mentors { justify-self: start; border: 1px solid currentColor; }
+.messages-empty { padding: 16px; border: 1px solid #d8dfd5; border-radius: 10px; }
+.scheduled-results { padding: 12px; border: 1px solid #d8dfd5; border-radius: 10px; overflow-wrap: anywhere; }

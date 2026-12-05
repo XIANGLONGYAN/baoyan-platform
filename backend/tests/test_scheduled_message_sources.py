@@ -1,0 +1,276 @@
+from types import SimpleNamespace
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from baoyan.modules.message_sources.scheduled import Rule, create_router, dispatch, save, state
+from baoyan.modules.message_sources.scheduled_sources import collect
+from baoyan.modules.official_notices.following import FollowWrite, save as save_scopes
+from baoyan.modules.official_notices.store import NoticeStore
+
+
+@pytest.fixture
+def stores(tmp_path):
+    notices = NoticeStore(tmp_path/'notices')
+    notices.init()
+    from baoyan.modules.official_notices.following import empty, save_db
+    with notices.db() as db:
+        save_db(db, 'u', {**empty(), 'entry_year': 2020, 'targets':[{'school':'天津大学','department':'化学系','source_url':''}]})
+    save_scopes(notices, 'u', FollowWrite(expected_revision=0,entry_year=2027,targets=[{'school':'天津大学','department':'化学系'}]))
+    return tmp_path/'messages', notices
+
+
+@pytest.mark.parametrize(('value','unit','seconds'), [(12,'hour',43200),(1,'day',86400),(1,'week',604800),(3,'minute',180)])
+def test_durable_interval_delivery_and_owner(stores,value,unit,seconds):
+    path,notices = stores
+    rule = Rule(enabled=True,keywords=['夏令营'],interval_value=value,interval_unit=unit)
+    save(path,'u','zhihu',rule,1000)
+    calls = []
+    async def scan(owner, channel, scope, word):
+        calls.append((owner,channel,scope.school,word))
+        old = [('stable','旧夏令营','https://example.org/news','通知')]
+        return old if len(calls)==1 else old+[('new','新夏令营','https://example.org/new','新通知')]
+    for stamp in [1000,1001,1000+seconds-1,1000+seconds]:
+        dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    assert calls == [('u','zhihu','天津大学','夏令营')]*2
+    result=state(path,notices,'u')
+    assert next(c.due for c in result.channels if c.channel=='zhihu') == 1000 + 2*seconds
+    assert len(result.items)==1
+    assert not state(path,notices,'other').items
+
+
+def test_cancel_during_collection(stores):
+    path,notices = stores
+    save(path,'u','zhihu',Rule(enabled=True,keywords=['推免']),1)
+    async def cancel(*_):
+        save(path,'u','zhihu',Rule(),2)
+        return [('key','旧结果','https://www.zhihu.com/question/3','')]
+    dispatch(path,notices,cancel,clock=lambda:2,owner_active=lambda _:True)
+    assert not state(path,notices,'u').items
+    assert state(path,notices,'u').channels[0].due is None
+
+
+def test_routes_and_legacy_defaults(stores):
+    path,notices=stores
+    app=FastAPI()
+    app.include_router(create_router(notices,path,lambda:'u'))
+    client=TestClient(app)
+    route='/web-api/information-messages/scheduled'
+    old=client.get(route).json()
+    assert len(old['channels'])==4 and not any(c['enabled'] for c in old['channels'])
+    assert old['scopes']==[{'school':'天津大学','department':'化学系'}]
+    for channel in ['zhihu','xiaohongshu','diandian']:
+        assert client.put(route+'/'+channel,json={'enabled':True,'keywords':['推免']}).status_code==200
+    assert client.put(route+'/zhihu',json={'interval_value':53,'interval_unit':'week'}).status_code==422
+
+
+def test_all_scopes_and_keywords_baseline_after_changes(stores):
+    path, notices = stores
+    save_scopes(notices,'u',FollowWrite(expected_revision=1,entry_year=2027,targets=[
+        {'school':'天津大学','department':'化学系'},{'school':'复旦大学','department':'化学系'}]))
+    rule=Rule(enabled=True,keywords=['推免','夏令营'],interval_unit='minute')
+    save(path,'u','zhihu',rule,100)
+    seen=[]
+    async def scan(owner,channel,scope,word):
+        key=scope.school+scope.department+word
+        seen.append(key)
+        return [(key,key,'https://example.org/'+key,'')]
+    for stamp in range(100,104):
+        dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    assert seen == ['天津大学化学系推免','天津大学化学系夏令营','复旦大学化学系推免','复旦大学化学系夏令营']
+    assert not state(path,notices,'u').items
+    save(path,'u','zhihu',rule.model_copy(update={'keywords':['导师']}),105)
+    for stamp in (163,164):
+        dispatch(path,notices,scan,clock=lambda:stamp,owner_active=lambda _:True)
+    assert seen[-2:]==['天津大学化学系导师','复旦大学化学系导师']
+    assert not state(path,notices,'u').items
+
+
+@pytest.mark.parametrize('channel',['zhihu','xiaohongshu'])
+def test_adapter_filters_scope_and_delivers_verified_link(stores,channel,monkeypatch):
+    from unittest.mock import AsyncMock
+    import asyncio
+    from baoyan.modules.message_sources import scheduled_sources as src
+    from baoyan.modules.message_sources.scheduled import Scope
+    path,_=stores
+    title='天津大学化学系夏令营'
+    scope=Scope(school='天津大学',department='化学系')
+    urls={'zhihu':'https://www.zhihu.com/question/123','xiaohongshu':'https://www.xiaohongshu.com/explore/123'}
+    url=urls[channel]
+    settings=SimpleNamespace(data_dir=path.parent,collection_enabled=True,database=path)
+    if channel=='zhihu':
+        client=SimpleNamespace(search=AsyncMock(return_value=[SimpleNamespace(title=title,url=url,excerpt='')]))
+        monkeypatch.setattr(src.ZhihuSearch,'from_environment',lambda **kwargs:client)
+    else:
+        monkeypatch.setattr(src,'search_xhs_in_worker',AsyncMock(return_value=[{'title':title,'url':url}]))
+    found=asyncio.run(collect(settings,'u',channel,scope,'夏令营'))
+    assert len(found)==1 and found[0][1:3]==(title,url)
+
+def test_registered_keyword_task_runs_each_minute(tmp_path):
+    from datetime import datetime
+    from baoyan.jobs import build_queue
+    from baoyan.modules.xiaohongshu.settings import Settings
+
+    huey, _ = build_queue(Settings(tmp_path, 'x' * 32))
+    for minute in (0, 1, 17, 59):
+        names = {task.name for task in huey.read_periodic(datetime(2026,12,3,9,minute))}
+        assert 'baoyan.message_sources.scheduled_keywords' in names
+
+def test_diandian_is_a_separate_daily_provider_and_delivers_into_message_feed(stores, monkeypatch):
+    from functools import partial
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from baoyan.modules.information_search import diandian
+    from baoyan.modules.message_sources import scheduled_sources
+    from baoyan.modules.message_sources.latest import latest
+    from baoyan.web_sources import WebError
+    path, notices = stores
+    school = '天津大学'
+    url = 'https://www.xiaohongshu.com/explore/' + '2'*24
+    old = {'title':'旧文','url':'https://www.xiaohongshu.com/explore/'+'1'*24,'read_text':school+'化学系夏令营'}
+    added = {'title':'夏令营亲历','url':url+'?xsec_token=sample','read_text':school+'化学系夏令营面经'}
+    replies = [WebError('DIANDIAN_LOGIN_REQUIRED'), {'references':[old],'reference_count':1},
+               {'references':[old,added],'reference_count':2},
+               {'references':[dict(added,url=url+'?xsec_token=another')],'reference_count':1}]
+    search = AsyncMock(side_effect=replies)
+    monkeypatch.setattr(diandian, 'search', search)
+    ordinary = AsyncMock(side_effect=AssertionError('普通小红书不应处理点点订阅'))
+    monkeypatch.setattr(scheduled_sources, 'search_xhs_in_worker', ordinary)
+    collect = partial(scheduled_sources.collect, SimpleNamespace(data_dir=path.parent))
+    save(path,'u','diandian',Rule(enabled=True,keywords=['夏令营']),100)
+    tick = lambda stamp: dispatch(path,notices,collect,clock=lambda:stamp,owner_active=lambda _:True)
+    tick(100)
+    assert state(path,notices,'u').channels[-1].error=='DIANDIAN_LOGIN_REQUIRED'
+    tick(86499)
+    assert search.await_count==1
+    tick(86500)
+    assert not state(path,notices,'u').items
+    tick(172900)
+    tick(259300)
+    events = state(path,notices,'u').items
+    assert len(events)==1 and events[0].url==added['url'] and events[0].channel=='diandian'
+    items=latest(notices,path.parent/'absent','u','wechat',message_path=path).items
+    assert len(items)==1 and items[0].source=='小红书' and items[0].platform=='diandian'
+    assert not latest(notices,path.parent/'absent','other','wechat',message_path=path).items
+    assert search.await_count==4 and search.call_args.args[1]=='u'
+    assert school in search.call_args.args[2] and '夏令营' in search.call_args.args[2]
+    ordinary.assert_not_awaited()
+
+
+def test_diandian_disabled_and_unlinked_accounts_do_not_launch_browser(tmp_path, monkeypatch):
+    import asyncio
+    from baoyan.modules.information_search import diandian
+    from baoyan.web_sources import WebError
+    monkeypatch.delenv('XHS_DIANDIAN_ENABLED',raising=False)
+    monkeypatch.delenv('XHS_SESSION_ROOT',raising=False)
+    for enabled,code in [(False,'DIANDIAN_NOT_CONFIGURED'),(True,'DIANDIAN_LOGIN_REQUIRED')]:
+        if enabled: monkeypatch.setenv('XHS_DIANDIAN_ENABLED','1')
+        with pytest.raises(WebError) as failure:
+            asyncio.run(diandian.search(tmp_path,'unlinked','school'))
+        assert failure.value.code==code
+
+def test_fixed_clock_rule_uses_personal_scope_and_does_not_drift(stores):
+    from datetime import datetime, timezone, timedelta
+    from baoyan.modules.message_sources.scheduled import Scope
+    path, notices = stores
+    zone = timezone(timedelta(hours=8))
+    start = int(datetime(2026, 12, 4, 11, 59, tzinfo=zone).timestamp())
+    noon = start + 60
+    rule = Rule(enabled=True, keywords=['推免'], time_of_day='12:00', scopes=[Scope(school='复旦大学')])
+    save(path, 'u', 'zhihu', rule, start)
+    calls = []
+    async def scan(owner, channel, scope, word):
+        calls.append((owner, channel, scope.school, word))
+        return [('old','旧文','https://example.org/old','')] if len(calls)==1 else [('fresh','新文','https://example.org/new','')]
+    def due():
+        return next(c.due for c in state(path, notices, 'u').channels if c.channel=='zhihu')
+    assert due() == noon
+    dispatch(path, notices, scan, clock=lambda: noon-1, owner_active=lambda _: True)
+    assert len(calls) == 1 and not state(path, notices, 'u').items
+    assert due() == noon
+    dispatch(path, notices, scan, clock=lambda: noon+105, owner_active=lambda _: True)
+    assert calls == [('u', 'zhihu', '复旦大学', '推免')]*2
+    assert [i.title for i in state(path, notices, 'u').items] == ['新文']
+    assert due() == noon+86400
+    save(path,'u','zhihu',rule,noon+200)
+    assert due() == noon+86400
+    save(path,'u','zhihu',rule.model_copy(update={'time_of_day':'16:00','interval_value':2}),noon+200)
+    assert due() == noon+4*3600
+    dispatch(path, notices, scan, clock=lambda: noon+4*3600+12, owner_active=lambda _: True)
+    assert due() == noon+4*3600+2*86400
+
+
+def test_default_digest_lists_all_watched_sources_and_coalesces_one_note(stores):
+    from baoyan.modules.message_sources.latest import create_router as latest_router
+    from baoyan.modules.message_sources.scheduled import connect
+    path, notices = stores
+    shared_note = 'https://www.xiaohongshu.com/explore/' + '1' * 24
+    zhihu = 'https://www.zhihu.com/question/1234'
+    note = 'https://www.xiaohongshu.com/explore/' + '2' * 24
+    with connect(path) as db:
+        entries = [('u','diandian','p','重复来源',shared_note+'?xsec_token=a','',1),
+                   ('u','xiaohongshu','same','共享笔记',shared_note+'?xsec_token=b','',2),
+                   ('u','diandian','new','点点新笔记',note,'',3),
+                   ('u','zhihu','q','知乎新文章',zhihu,'',4),
+                   ('else','zhihu','q','其他用户',zhihu,'',5)]
+        db.executemany('INSERT INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)', entries)
+    app = FastAPI()
+    app.include_router(latest_router(notices,path.parent/'absent',path,lambda:'u'))
+    response = TestClient(app).get('/web-api/information-messages/latest',params={'channel':'wechat'})
+    assert response.status_code == 200
+    assert [(item['platform'],item['url']) for item in response.json()['items']] == [
+        ('zhihu',zhihu), ('diandian',note), ('xiaohongshu',shared_note+'?xsec_token=b')]
+
+
+def test_natural_language_update_keeps_scope_keyword_and_is_atomic(stores,monkeypatch):
+    from baoyan.modules.message_sources import scheduled_instruction as instruction
+    from types import SimpleNamespace
+    from contextlib import asynccontextmanager
+    import json
+    path,notices=stores
+    async def model(*args, **kwargs):
+        return SimpleNamespace(status='completed', answer=json.dumps(output))
+    @asynccontextmanager
+    async def client(*args, **kwargs):
+        yield object()
+    monkeypatch.setattr(instruction, 'create_model_client', client)
+    monkeypatch.setattr(instruction, 'run_model', model)
+    monkeypatch.setattr(instruction.ModelSettings,'for_choice',lambda *_:SimpleNamespace(model='test',thinking_mode=None,uses_responses=False))
+    api=FastAPI(); api.include_router(create_router(notices,path,lambda:'u'))
+    endpoint='/web-api/information-messages/scheduled'
+    with TestClient(api) as browser:
+        output={'channels':['web'],'scopes':[{'school':'北京大学'}],'keywords':['推免'],'time_of_day':'15:30'}
+        assert browser.post(endpoint+'/instruction',json={'instruction':'创建北大推免任务'}).status_code==200
+        output={'channels':['web'],'time_of_day':'16:10','interval_value':12,'interval_unit':'hour'}
+        assert browser.post(endpoint+'/instruction',json={'instruction':'改成16:10，每半天一次'}).status_code==200
+        output={'channels':['web','zhihu'],'time_of_day':'18:30'}
+        assert browser.post(endpoint+'/instruction',json={'instruction':'两类来源均修改为18:30'}).status_code==422
+    with TestClient(api) as reopened:
+        rule=next(c for c in reopened.get(endpoint).json()['channels'] if c['channel']=='web')
+        assert (rule['time_of_day'],rule['interval_unit'],rule['interval_value']) == ('16:10','hour',12)
+        assert rule['keywords']==['推免'] and rule['scopes'][0]['school']=='北京大学'
+    calls=[]
+    async def collector(owner,channel,scope,word):
+        calls.append((owner,channel,scope.school,word))
+        return [('old','旧文','https://news.example.org/old','')] if len(calls)==1 else [('new','新文','https://news.example.org/new','')]
+    dispatch(path,notices,collector,clock=lambda:rule['due']-1,owner_active=lambda _:True)
+    dispatch(path,notices,collector,clock=lambda:rule['due'],owner_active=lambda _:True)
+    assert calls==[('u','web','北京大学','推免')]*2
+    assert [i.url for i in state(path,notices,'u').items]==['https://news.example.org/new']
+    with TestClient(api) as browser:
+        paused = {key:rule[key] for key in ('keywords','scopes','time_of_day','interval_unit','interval_value')}
+        assert browser.put(endpoint+'/web',json={**paused,'enabled':False}).status_code==200
+        output={'channels':['web'],'time_of_day':'19:00'}
+        result=browser.post(endpoint+'/instruction',json={'instruction':'把网页推送改成晚上七点'})
+        item=next(c for c in result.json()['channels'] if c['channel']=='web')
+        assert not item['enabled'] and item['due'] is None and item['time_of_day']=='19:00'
+
+
+def test_public_web_filters_out_education_platforms_and_numeric_official_mirrors():
+    from baoyan.modules.message_sources.scheduled_sources import public_web
+    assert public_web('https://news.example.org/article')
+    for link in ('https://cs.pku.edu.cn/notice','https://www.ac.cn/news','https://mp.weixin.qq.com/s/a',
+                 'https://www.zhihu.com/question/123','https://www.xiaohongshu.com/explore/a',
+                 'http://115.27.245.35/info/1022/5820.htm','http://127.0.0.1/hidden','file:///tmp/a'):
+        assert not public_web(link)

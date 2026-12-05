@@ -8,6 +8,7 @@ import FollowingPanel from '../notices/FollowingPanel';
 import * as notices from '../notices/api';
 import NoticesPage from '../notices/NoticesPage';
 import LatestMessages from './LatestMessages';
+import ScheduledFollowSettings from './ScheduledFollowSettings';
 import MessagesPage from './MessagesPage';
 import WechatSearch from './WechatSearch';
 import './message-digest.css';
@@ -21,6 +22,7 @@ function Digest({ owner }: { owner: string }) {
   const { pathname, hash } = useLocation();
   const [params, setParams] = useSearchParams();
   const [editing, setEditing] = useState(false);
+  const [scheduling, setScheduling] = useState(false);
   const schoolDirty = useRef(false);
   const wechatDirty = useRef(false);
   const markSchoolDirty = useCallback((value: boolean) => { schoolDirty.current = value; }, []);
@@ -81,6 +83,7 @@ function Digest({ owner }: { owner: string }) {
       <div><h1 id="digest-title">消息速递</h1>
         {following.isSuccess && accounts.isSuccess && <p>{count} 个关注来源</p>}
       </div>
+      <button type="button" className="button" onClick={()=>setScheduling(true)}>关键词定时推送</button>
       <button type="button" className="button" onClick={openSetup}>＋ 管理关注</button>
     </header>
     <nav className="digest-tabs" aria-label="消息来源">
@@ -91,6 +94,7 @@ function Digest({ owner }: { owner: string }) {
       {showNoticeTools ? <NoticesPage compact /> : showMessageTools ? <MessagesPage /> :
         <LatestMessages owner={owner} channel={official ? 'official' : 'wechat'} />}
     </div>
+    <Dialog open={scheduling} onClose={()=>setScheduling(false)} title="关键词定时推送">{scheduling && <ScheduledFollowSettings/>}</Dialog>
     <Dialog open={editing} onClose={closeSetup} title="选择你想关注的来源">
       {editing && <>
         <div className="information-actions"><a href="/research/messages?digest=official&tools=notices">公告搜索与订阅</a><a href="/research/messages#source-follows">管理定时关注</a><a href="/research/messages?digest=messages&tools=wechat">消息记录与导入</a></div>
