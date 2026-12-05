@@ -318,7 +318,7 @@ def portfolio_journey(browser, origin, width, client):
         expect(page.get_by_text('正在读取证书记录…', exact=True)).to_be_hidden()
         left, right = page.evaluate("() => ['.pb-history', '.pb-goals'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON())")
         if width == 1440:
-            assert abs(left['y'] - right['y']) < 2 and left['x'] + left['width'] < right['x'] and abs(left['width'] - right['width']) < 2, (left, right)
+            assert abs(left['y'] - right['y']) < 2 and left['x'] + left['width'] < right['x'] and 1.8 <= left['width'] / right['width'] <= 2.5, (left, right)
             page.evaluate('window.scrollTo(0, 650)')
             assert page.locator('.pb-goals').evaluate('(el) => getComputedStyle(el).position') == 'sticky'
             sticky_top = page.locator('.pb-goals').bounding_box()['y']

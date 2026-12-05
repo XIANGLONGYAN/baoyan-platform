@@ -1,27 +1,33 @@
-import { useId, useState, type ReactNode } from 'react';
+import { createContext, useContext, useId, useState, type ReactNode } from 'react';
 import { Plus, X } from 'lucide-react';
 import { exclusive } from './model';
+
+export const FieldError = createContext<{ id: string; message: string } | null>(null);
 
 export function Text({ label, value, onChange, wide, multiline, type = 'text', ...rest }: {
   label: string; value: string; onChange: (value: string) => void; wide?: boolean; multiline?: boolean; type?: string;
   placeholder?: string; min?: number; max?: number; step?: number | 'any'; inputMode?: 'numeric' | 'decimal' | 'tel' | 'email'; maxLength?: number; required?: boolean;
 }) {
   const id = useId();
+  const error = useContext(FieldError);
+  const invalid = !!error?.message.includes(label);
   return <div className={`pb-field${wide ? ' wide' : ''}`}>
     <label htmlFor={id}>{label}</label>
     {multiline
-      ? <textarea id={id} rows={3} value={value} maxLength={rest.maxLength ?? 6000} placeholder={rest.placeholder} onChange={event => onChange(event.target.value)} />
-      : <input id={id} type={type} value={value} maxLength={type === 'text' ? rest.maxLength ?? 300 : undefined} {...rest} onChange={event => onChange(event.target.value)} />}
+      ? <textarea aria-invalid={invalid} aria-describedby={invalid ? error?.id : undefined} id={id} rows={3} value={value} maxLength={rest.maxLength ?? 6000} placeholder={rest.placeholder} onChange={event => onChange(event.target.value)} />
+      : <input aria-invalid={invalid} aria-describedby={invalid ? error?.id : undefined} id={id} type={type} value={value} maxLength={type === 'text' ? rest.maxLength ?? 300 : undefined} {...rest} onChange={event => onChange(event.target.value)} />}
   </div>;
 }
 
 /** Single choice; a stored value outside the known options stays selectable. */
 export function Choice({ label, value, options, onChange, wide, labels }: { label: string; value: string; options: string[]; onChange: (value: string) => void; wide?: boolean; labels?: Record<string, string> }) {
   const id = useId();
+  const error = useContext(FieldError);
+  const invalid = !!error?.message.includes(label);
   const all = value && !options.includes(value) ? [...options, value] : options;
   return <div className={`pb-field${wide ? ' wide' : ''}`}>
     <label htmlFor={id}>{label}</label>
-    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
+    <select aria-invalid={invalid} aria-describedby={invalid ? error?.id : undefined} id={id} value={value} onChange={event => onChange(event.target.value)}>
       <option value="">未选择</option>
       {all.map(option => <option key={option} value={option}>{labels?.[option] ?? option}</option>)}
     </select>

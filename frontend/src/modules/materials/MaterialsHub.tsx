@@ -1,3 +1,4 @@
+import { Loading } from '../../shared/Loading';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
@@ -154,17 +155,17 @@ export function MaterialsHub({ onOpened, folderId, onBusy }: { onOpened: (record
   };
   return <div className="materials-hub">
     <section className="page-section material-start-section"><div className="page-section-head"><h2>开始制作</h2></div>
-      {templateKind && selectedTemplate && <div className="material-selected-template"><TemplateImage id={selectedTemplate.id} label={selectedTemplate.name + '缩略图'} /><span>已选模板：{selectedTemplate.name}</span><button className="text-button" type="button" disabled={busy} onClick={() => picker.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>更换</button><button className="text-button" type="button" disabled={busy} onClick={() => setTemplateChoice(null)}>取消</button></div>}
+      {templateKind && selectedTemplate && <div className="material-selected-template"><TemplateImage id={selectedTemplate.id} label={selectedTemplate.name + '缩略图'} /><span>已选模板：{selectedTemplate.name}</span><button className="text-button" type="button" disabled={busy} onClick={() => picker.current?.scrollIntoView({ behavior: 'instant', block: 'center' })}>更换</button><button className="text-button" type="button" disabled={busy} onClick={() => setTemplateChoice(null)}>取消</button></div>}
       {unavailableTemplate && <p role="alert">选中的模板暂不可用，请重新选择或<button type="button" className="text-button" onClick={() => setTemplateChoice(null)}>取消模板选择</button>。</p>}
-      {error && <p role="alert" className="material-error">{error}</p>}
-      {busy && <p role="status">正在生成草稿…</p>}
+      {error && <p id="material-start-error" role="alert" className="material-error">{error}</p>}
+      <Loading active={busy} label="正在生成草稿…" />
       <form className="material-start-form" onSubmit={e => { e.preventDefault(); void run(); }}>
-        <fieldset disabled={busy || (!!application && project.isPending)}>
+        <fieldset disabled={busy || (!!application && project.isPending)} aria-describedby={error ? "material-start-error" : undefined}>
           <legend>1. 要制作什么材料？</legend>
           <div className="material-kind-options">{choices.map(([value, label]) => <button className="button button--secondary" aria-pressed={kind === value} type="button" key={value} onClick={() => { setChosen(value); setTemplateChoice(null); }}>{label}</button>)}</div>
           {templateKind && <div ref={picker}><div className="material-template-choices" role="group" aria-label="选择模板">{templates.map(t => <button className="material-template-choice" aria-pressed={template === t.id} type="button" key={t.id} onClick={() => setTemplateChoice(t.id)}><TemplateImage id={t.id} label={t.name + '缩略图'} /><span>{t.name}</span></button>)}</div>{library.isError && <p role="alert">模板读取失败。<button className="text-button" type="button" onClick={() => void library.refetch()}>重试</button></p>}</div>}
           {kind === 'custom' && <label>材料名称<input required maxLength={200} value={custom} onChange={e => setCustom(e.target.value)} /></label>}
-          <div className="material-requirement-head"><label htmlFor="material-requirements">2. 有什么要求？</label>{showProfileChoice && <div className="material-profile-choice"><label className="material-inline-choice"><input type="checkbox" checked={useProfile} onChange={e => setProfileChoice(e.target.checked)} />参考我的个人画像</label>{profile.isSuccess && !profile.data?.latest && <Link className="text-link" to="/profile">去完善</Link>}</div>}</div><textarea id="material-requirements" aria-label="有什么要求？" rows={2} maxLength={kind === 'submission_package' ? 12000 : 2000} placeholder={kind === 'submission_package' ? '粘贴学校通知' : '填写用途、篇幅或学校要求'} value={requirements} onChange={e => setRequirement(e.target.value)} />
+          <div className="material-requirements-group"><div className="material-requirement-head"><label htmlFor="material-requirements">2. 有什么要求？</label>{showProfileChoice && <div className="material-profile-choice"><label className="material-inline-choice"><input type="checkbox" checked={useProfile} onChange={e => setProfileChoice(e.target.checked)} />参考我的个人画像</label>{profile.isSuccess && !profile.data?.latest && <Link className="text-link" to="/profile">去完善</Link>}</div>}</div><textarea id="material-requirements" aria-label="有什么要求？" rows={2} maxLength={kind === 'submission_package' ? 12000 : 2000} placeholder={kind === 'submission_package' ? '粘贴学校通知' : '填写用途、篇幅或学校要求'} value={requirements} onChange={e => setRequirement(e.target.value)} /></div>
           {kind === 'resume' && useProfile && currentResume.data && <label className="material-inline-choice"><input type="checkbox" checked={basedOnResume} onChange={e => setBasedOnResume(e.target.checked)} />基于当前简历</label>}
           {kind === 'presentation' && <div className="material-ppt-purpose"><label>用途<select aria-label="用途" value={purpose} onChange={e => setPurpose(e.target.value as typeof purpose)}>{['面试自我介绍', '科研汇报', '其他'].map(v => <option key={v}>{v}</option>)}</select></label><label>时长<select aria-label="时长" value={duration} onChange={e => setDuration(Number(e.target.value) as typeof duration)}>{[3, 5, 8].map(v => <option value={v} key={v}>{v} 分钟</option>)}</select></label></div>}
           <label>附件（可选）<input type="file" accept=".pdf,.docx,.pptx,.txt,.md" onChange={e => setFile(e.target.files?.[0] || null)} /></label>
