@@ -15,7 +15,7 @@
 }
 .information-header p,
 .information-muted {
-  color: var(--accent);
+  color: var(--muted);
   font-size:var(--font-sm);
 }
 .information-tabs {
@@ -72,7 +72,7 @@
   line-height:var(--leading-body);
 }
 .information-page small {
-  color: var(--accent);
+  color: var(--muted);
   font-size:var(--font-sm);
 }
 .information-layout.has-detail {
@@ -135,7 +135,7 @@
   display: flex;
   justify-content: space-between;
   gap:var(--space-3);
-  color: var(--accent);
+  color: var(--muted);
   font-size:var(--font-sm);
 }
 .information-detail h2 {
@@ -378,3 +378,6 @@
 @media (hover:hover) and (pointer:fine) { .favorites-folders button:hover { background:var(--surface-sunken); } .favorites-page .information-list li:hover { border-color:var(--gray-300); } }
 @media (max-width:1100px) { .favorites-page .information-layout.has-detail { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:760px) { .favorites-content { grid-template-columns:minmax(0,1fr); } .favorites-folders { display:flex; flex-wrap:wrap; } .favorites-folders button { width:auto; max-width:100%; } .favorites-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .favorites-page .information-layout.has-detail > .information-list { display:none; } }
+
+.favorites-page [role=status],.information-pagination,.notice-pagination { font-variant-numeric:tabular-nums; }
+.favorites-page .information-list h2 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }

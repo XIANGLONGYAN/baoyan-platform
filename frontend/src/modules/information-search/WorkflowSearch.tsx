@@ -224,14 +224,14 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
         {(profile?rest:[first,...rest]).map((line,n)=><p key={n}>{line}</p>)}
       </>;
       return profile?<details className="experience-answer experience-mentor" key={i}><summary><strong>{first}</strong>
-        {direction&&<span>{direction}</span>}</summary>{body}</details>:<div className="experience-answer" key={i}>{body}</div>;
+        {direction&&<span>{direction}</span>}</summary>{body}</details>:<details className="experience-answer" key={i} open><summary>回答摘要</summary>{body}</details>;
     })}
       {display.xhs_search_mode==='diandian'&&!!display.diandian_reports?.length&&<DiandianTurnResult reports={display.diandian_reports} hasAnswer={display.answer_blocks.length>0}/>}
       <ResultSources view={display}/>
       {!display.cards.length&&!display.answer_blocks.length&&!(display.xhs_search_mode==='diandian'&&display.diandian_reports?.length)&&!pendingRecovery&&!busy&&display.turn_id===current?.turn_id&&<p role="status">本次没有找到符合要求的可读资料。</p>}
       <div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}>
         <p>{sourceLabel(display,card.platform)}{card.publisher?' · '+card.publisher:''}</p>
-        <h3><a href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>
+        <h3><a title={card.title} href={card.url} target="_blank" rel="noreferrer">{card.title}</a></h3><p>{card.summary}</p>
         {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
         {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
         <div className="information-actions result-bookmark">{card.platform==='official'?<a className="text-link" href={card.url} target="_blank" rel="noreferrer">查看原文</a>:<button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>}{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>

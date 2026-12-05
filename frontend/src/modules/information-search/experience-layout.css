@@ -68,3 +68,6 @@
 @media (max-width:1000px) { .experience-desk { grid-template-columns:minmax(0,1fr); } .experience-compose textarea { min-height:6rem; } .experience-actions { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; } }
 @media (max-width:760px) { .experience-preference-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } .experience-card-grid { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:480px) { .experience-compose,.experience-preferences { padding:var(--space-4); } .experience-followup-entry { flex-wrap:wrap; } .experience-followup-entry textarea { flex-basis:100%; } }
+.experience-answer > summary { cursor:pointer; font-size:var(--font-lg); font-weight:var(--weight-medium); margin-bottom:var(--space-3); }
+.experience-card-grid .wechat-result :is(h3,h4) { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+@media (max-width:600px) { .experience-compose textarea { height:calc(var(--space-16) + var(--space-8)); } }

@@ -1,3 +1,4 @@
+import { Loading } from '../../shared/Loading';
 import type { ReactNode } from 'react';
 import XhsSearchRecovery from './XhsSearchRecovery';
 import { useEffect, useRef, useState } from 'react';
@@ -151,7 +152,7 @@ function ExperienceSession({ onOwnNavigation, history }: { onOwnNavigation: (sea
       </div>
     </form>
     {history}</aside>
-    <div className="experience-results">
+    <div className="experience-results"><Loading active={mutation.isPending} label="正在寻找…" />
     {confirmQuestion!==null && <p role="status">正在准备新搜索：{confirmQuestion}</p>}
     {confirmQuestion!==null && <SearchClarifier question={confirmQuestion} model={selectedModel} onReady={preparedQuery=>{setQuery(preparedQuery);setConfirmQuestion(null);mutation.mutate({more:false,preparedQuery});}} onCancel={()=>setConfirmQuestion(null)}/>}
     {!privateSearch && followOpen && <section id="experience-followup" className="experience-followup" aria-label="继续当前搜索">
@@ -163,7 +164,7 @@ function ExperienceSession({ onOwnNavigation, history }: { onOwnNavigation: (sea
         <input id="experience-clarification" value={clarifyText} onChange={event=>setClarifyText(event.target.value)} placeholder="选择上方选项，或输入其他内容" maxLength={800}/>
         <div className="experience-followup-options"><button type="button" className="button button--secondary" onClick={()=>setClarify(null)}>返回</button><button className="button button--primary" disabled={!clarifyText.trim() || continueDisabled}>确认并继续</button></div>
       </form> : <form onSubmit={event=>{event.preventDefault();sendFollowup(followup);}}>
-        <label className="sr-only" htmlFor="experience-followup-text">追问内容</label>
+        <label htmlFor="experience-followup-text">追问内容</label>
         <div className="experience-followup-entry"><textarea id="experience-followup-text" rows={2} value={followup} onChange={event=>setFollowup(event.target.value)} maxLength={1000} disabled={mutation.isPending} placeholder="例如：只看近两年，重点找英语面试的亲历内容"/><button className="button button--primary" disabled={!followup.trim() || continueDisabled}>{mutation.isPending?'正在搜索…':'发送追问'}</button></div>
         <div className="experience-followup-options">{['再找一些','只看近两年','换个专业方向看看'].map(value=><button key={value} type="button" className="button button--secondary" disabled={mutation.isPending} onClick={()=>setFollowup(value)}>{value}</button>)}</div>
       </form>}

@@ -78,7 +78,7 @@
 .xhs-login-dialog::backdrop { background:var(--scrim); }
 .xhs-login-dialog img { display:block; max-width:100%; margin:var(--space-4) auto; }
 .xhs-login-dialog form { margin-top:var(--space-4); }
-.xhs-spin { animation:xhs-rotate 1s linear infinite; }
+.xhs-spin { animation:xhs-rotate calc(var(--duration-overlay) * 5) linear infinite; }
 @keyframes xhs-rotate { to { transform:rotate(360deg); } }
 @media (hover:hover) and (pointer:fine) { .xhs-source:hover { border-color:var(--gray-300); } .xhs-back:hover,.xhs-history li a:hover { color:var(--accent); } .xhs-examples button:hover { background:var(--surface-sunken); } }
 @media (max-width:1000px) { .xhs-compose,.xhs-task { grid-template-columns:minmax(0,1fr); } }

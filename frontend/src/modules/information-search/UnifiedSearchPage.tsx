@@ -1,3 +1,4 @@
+import { Loading } from '../../shared/Loading';
 import { QRCodeSVG } from 'qrcode.react';
 import { Dialog } from '../../shared/Dialog';
 import { xhsCandidateTitle } from '../xiaohongshu/CandidateClue';
@@ -258,7 +259,7 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
         : <p role="alert">无法核对这份推荐名单，请回到导师报告重新选择。</p>}
       <Link to="/mentor-library">返回导师发现</Link>
     </section>}
-    {search.isPending && <p role="status">{searching.length ? `正在搜索：${searching.map(channel => platform[channel]).join('、')}…` : '正在搜索…'}</p>}
+    <Loading active={search.isPending} label={searching.length ? `正在搜索：${searching.map(channel => platform[channel]).join('、')}…` : '正在搜索…'} />
     {!!cached.length && <section aria-label="已存资料"><h2>已存资料</h2>{cached.filter(c=>c.user_supplied_text || !partial.blocks.some(b=>b.sources.some(s=>sourceKey(s)===sourceKey(c.source)))).map(c=>
       <article key={c.source.url}><span>取得于 {sourceDate(c.fetched_at)}</span>
         <SourceCard source={c.source} savedId={c.saved_item_id} userSuppliedText={c.user_supplied_text ?? false}/>

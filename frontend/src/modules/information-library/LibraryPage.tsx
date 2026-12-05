@@ -443,6 +443,7 @@ function SavedLibrary() {
                   </span>
                   <h2>
                     <Link
+                      title={row.title}
                       to={`?${new URLSearchParams({ ...Object.fromEntries(params), item: row.id })}`}
                     >
                       {row.title}
