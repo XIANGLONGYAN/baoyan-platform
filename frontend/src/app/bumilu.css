@@ -1,4 +1,4 @@
-.bumilu { position: fixed; z-index: 25; width: 60px; height: 60px; }
+.bumilu { position: fixed; z-index: var(--layer-pet); width: 60px; height: 60px; }
 .bumilu-character { position: relative; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: var(--fawn-50); box-shadow: 0 0 0 3px var(--surface), var(--shadow); cursor: grab; touch-action: none; user-select: none; }
 .bumilu-character:active { cursor: grabbing; }
 .bumilu-character:hover { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--brand-200), var(--shadow); }
@@ -29,3 +29,5 @@
 .bumilu-panel footer button:hover { color: var(--ink); }
 .bumilu-bubble { overflow-wrap: anywhere; padding: 14px 36px 14px 16px; font-size: 15px; line-height: 1.7; }
 .bumilu-bubble button { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; color: var(--muted); padding: 5px; }
+
+@media (prefers-reduced-motion: reduce) { .bumilu-character:hover img { transform: none; } }
