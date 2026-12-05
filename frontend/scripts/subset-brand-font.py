@@ -23,7 +23,7 @@ options = subset.Options()
 options.flavor = "woff2"
 options.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14, 16, 17]
 subsetter = subset.Subsetter(options=options)
-subsetter.populate(text="研路不迷路")
+subsetter.populate(text="研路不迷路夜深了早上好中午下午晚")
 subsetter.subset(font)
 font.flavor = "woff2"
 output = Path(__file__).resolve().parents[1] / "src/assets/fonts/yanlu-display.woff2"

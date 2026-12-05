@@ -41,7 +41,7 @@
 .application-library .application-check { margin: 0 var(--space-6) var(--space-3); color: var(--muted); }
 .application-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-4); font-size: var(--font-sm); color: var(--muted); }
 .application-main { min-width: 0; scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
-.application-main:focus-visible { outline: 2px solid var(--focus); outline-offset: var(--space-1); }
+.application-main:focus { outline: none; }
 .application-project-tabs { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin: 0 0 var(--space-6); border-bottom: 1px solid var(--line); }
 .application-project-tabs a { padding: var(--space-2) 0 var(--space-3); color: var(--muted); text-decoration: none; font-size: var(--font-md); border-bottom: 2px solid transparent; }
 .application-project-tabs a[aria-current] { color: var(--accent); border-color: var(--accent); font-weight: var(--weight-medium); }
