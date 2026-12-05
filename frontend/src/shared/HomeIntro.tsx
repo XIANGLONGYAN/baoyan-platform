@@ -227,49 +227,58 @@ export function HomeIntro({ onComplete }: HomeIntroProps) {
     const roadPath = scope.querySelector<SVGPathElement>("[data-intro-road]");
     const travel = Math.max(0, road.clientWidth - deerSize);
 
+    // A round linecap paints a dot at a stroke's start the moment its offset
+    // leaves the hidden range, so a branch may not start before the stroke it
+    // grows from has reached the fork. Measured along the mark: stroke 1 and 3
+    // leave the trunk's end (100% of stroke 0), stroke 2 leaves stroke 1 at 55%
+    // and stroke 4 mirrors it on stroke 3. Times below follow those fractions.
+    const strokeTiming = [
+      { at: 0, duration: 0.3 },
+      { at: 0.27, duration: 0.28 },
+      { at: 0.46, duration: 0.2 },
+      { at: 0.28, duration: 0.28 },
+      { at: 0.47, duration: 0.2 },
+    ];
     const sequence: AnimationSequence = [];
     strokes.forEach((path, index) => {
+      const timing = strokeTiming[index] ?? { at: index * 0.085, duration: 0.3 };
       sequence.push([
         path,
         { strokeDashoffset: [1.1, 0] },
-        {
-          at: index * 0.085,
-          duration: 0.46,
-          ease: "easeInOut",
-        },
+        { at: timing.at, duration: timing.duration, ease: "easeInOut" },
       ]);
     });
     if (dot) {
       sequence.push([
         dot,
         { opacity: [0, 1], scale: [0.5, 1] },
-        { at: 0.5, duration: 0.3, ease: "easeOut" },
+        { at: 0.68, duration: 0.3, ease: "easeOut" },
       ]);
     }
     words.forEach((word, index) => {
       sequence.push([
         word,
         { opacity: [0, 1], y: [10, 0] },
-        { at: 0.55 + index * 0.06, duration: 0.34, ease: "easeOut" },
+        { at: 0.7 + index * 0.06, duration: 0.34, ease: "easeOut" },
       ]);
     });
     if (roadPath) {
       sequence.push([
         roadPath,
         { strokeDashoffset: [1.1, 0] },
-        { at: 0.86, duration: 0.52, ease: "easeInOut" },
+        { at: 0.94, duration: 0.52, ease: "easeInOut" },
       ]);
     }
     sequence.push([
       deer,
       { x: [-deerSize, travel] },
-      { at: 0.86, duration: 0.52, ease: "easeInOut" },
+      { at: 0.94, duration: 0.52, ease: "easeInOut" },
     ]);
     tagline.forEach((char, index) => {
       sequence.push([
         char,
         { opacity: [0, 1], y: [8, 0] },
-        { at: 1.34 + index * 0.06, duration: 0.34, ease: "easeOut" },
+        { at: 1.38 + index * 0.06, duration: 0.34, ease: "easeOut" },
       ]);
     });
     sequence.push([
