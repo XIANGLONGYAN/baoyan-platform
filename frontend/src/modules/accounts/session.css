@@ -1,5 +1,5 @@
 /* The app frame shown while this tab confirms who is signed in. */
 .session-frame .mobile-menu-trigger { visibility: hidden; }
-.session-error { max-width: 420px; margin: 12vh auto 0; text-align: center; }
-.session-error h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
-.session-error p { margin: 0 0 24px; color: var(--muted); }
+.session-error { max-width: calc(var(--space-16) * 7); margin: var(--space-12) auto 0; padding: var(--space-6); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.session-error h1 { margin: 0 0 var(--space-2); font-size: var(--font-2xl); font-weight: var(--weight-semibold); text-wrap: balance; }
+.session-error p { margin: 0 0 var(--space-6); color: var(--muted); }
