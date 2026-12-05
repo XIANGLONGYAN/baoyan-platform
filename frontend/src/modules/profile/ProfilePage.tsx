@@ -13,7 +13,9 @@ import { EvidenceLibrary, FileThumbnail, downloadEvidence, portfolioError } from
 import { categories, deleteRecord, emptyBasic, filesKey, getFiles, newRecord, period, recordPoints, saveBasic, saveRecord, type FileRecord, type ResumeRecord } from './portfolio';
 import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadError } from './resume';
 import { PageHead } from '../../shared/PageHead';
-import { Skeleton } from '../../shared/Skeleton';
+import { Loading } from '../../shared/Loading';
+import { Card } from '../../shared/Card';
+import { EmptyState } from '../../shared/EmptyState';
 import './profile.css';
 
 function Count({ value }: { value: string }) {
@@ -135,16 +137,17 @@ export default function ProfilePage() {
   const featured = records.filter(record => record.featured).sort((a, b) => a.featured_order - b.featured_order).slice(0, 4);
   const target = [list(sec(profile, 'path').accepted_paths).join('、'), str(sec(profile, 'path').after_master), list(interests.accepted_topics).join('、'),
     (list(sec(profile, 'location').preferred_regions).length ? list(sec(profile, 'location').preferred_regions) : list(sec(profile, 'location').preferred)).join('、')].filter(Boolean).join(' · ');
-  if (status.isPending) return <div role="status">正在读取个人画像…<Skeleton height="var(--space-16)" /><Skeleton height="var(--space-16)" /></div>;
-  if (status.isError) return <p className="pb-error" role="alert">个人画像暂时读不出来。<button className="text-button" onClick={() => void status.refetch()}>重新读取</button></p>;
+  if (status.isPending) return <div className="pb"><Loading active label="正在读取个人画像…" /></div>;
+  if (status.isError) return <div className="pb"><Loading active={false} label="正在读取个人画像…" /><p className="pb-error" role="alert">个人画像暂时读不出来。<button className="text-button" onClick={() => void status.refetch()}>重新读取</button></p></div>;
   const renderCard = (record: ResumeRecord, isFeatured = false) => <RecordCard key={record.id} record={record} featured={isFeatured} files={allFiles} owner={owner}
     onOpen={() => transitionDetail(record)} onEdit={() => open({ kind: 'record', record, existing: true })} />;
   return <div className="pb">
+    <Loading active={false} label="正在读取个人画像…" />
     {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人画像。 <Link to="/materials">去材料制作</Link></p>}
     {files.isError && <p role="alert" className="pb-error">文件暂时读不出来。<button className="text-button" onClick={() => void files.refetch()}>重新读取</button></p>}
     <PageHead title={name} actions={<section aria-label="基本情况"><button className="button button--secondary" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>} />
     <div className="pb-layout layout-grid">
-    <aside className="pb-summary">
+    <Card className="pb-summary" role="complementary">
     <header className="pb-head">
       <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h2>{name}</h2><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人画像'}</p>{directions && <p className="pb-direction">{directions}</p>}
         <div className="pb-current-resume" aria-label="当前简历">
@@ -155,24 +158,24 @@ export default function ProfilePage() {
       </div></div>
     </header>
     {stats.length > 0 && <dl className="pb-key-numbers">{stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd aria-label={`${stat.label}：${stat.value || '未填写'}${stat.unit || ''}`}><Count value={stat.value} />{stat.unit && <span className="pb-number-unit">{stat.unit}</span>}</dd></div>)}</dl>}
-    <div className="pb-completion"><label htmlFor="profile-completion">履历完成度</label><progress id="profile-completion" max={Object.keys(categories).length} value={Object.keys(categories).length - emptyCategories.length} /><span>{Object.keys(categories).length - emptyCategories.length}/{Object.keys(categories).length} 类履历</span></div>
+    <div className="pb-completion"><label htmlFor="profile-completion">履历完成度</label><progress id="profile-completion" max={Object.keys(categories).length} value={Object.keys(categories).length - emptyCategories.length} /><span>{Object.keys(categories).length - emptyCategories.length}/{Object.keys(categories).length}类履历</span></div>
     <nav className="pb-section-nav" aria-label="个人画像分区"><a href="#profile-history">履历</a><a href="#profile-goals">目标</a>{(['研究兴趣', '升学目标', '择校偏好']).map((title, index) => <a key={title} href={`#profile-goal-${index}`}>{title}</a>)}</nav>
     <EvidenceLibrary mode="suggestions" owner={owner} files={allFiles} revision={revision} onConfirmed={accept} />
-    </aside>
+    </Card>
     <div className="pb-content">
     {notice && <p role="status" className="pb-saved">{notice}</p>}
     {resumeError && <p className="pb-error" role="alert">{resumeError}</p>}
     <div className={detail ? '' : 'pb-columns'}>
       <div id="profile-history" className="pb-history" aria-label="履历">{!detail && <h2>履历</h2>}
       {detail ? <section className="pb-detail page-narrow" >
-        <button className="text-button" onClick={() => transitionDetail(null)}>← 履历</button><div className="page-section-head"><h2>{detail.name}</h2><button className="tile-edit" onClick={() => { open({ kind: 'record', record: detail, existing: true }); setDetail(null); }}>编辑</button></div>
+        <button className="text-button" onClick={() => transitionDetail(null)}>← 履历</button><div className="pb-detail-layout"><div className="pb-detail-body"><div className="page-section-head"><h2>{detail.name}</h2><button className="tile-edit" onClick={() => { open({ kind: 'record', record: detail, existing: true }); setDetail(null); }}>编辑</button></div>
         <p>{[categories[detail.category], detail.level, detail.organization, detail.role, period(detail)].filter(Boolean).join(' · ')}</p>
         {recordPoints(detail).map((line, index) => <p className="pb-prose" key={index}>{line}</p>)}
         <dl className="pb-lines">{Object.entries({ grade_value: '成绩', grade_scale: '计分制', rank: '排名', cohort: '总人数', rank_basis: '排名口径', status: '状态', scale: '计分制', venue: '刊物', authorship: '署名', period: '时间', date: '时间' }).map(([key, label]) => str(obj(detail.details)[key]) && <div key={key}><dt>{label}</dt><dd>{str(obj(detail.details)[key])}</dd></div>)}</dl>
         {rows(obj(detail.details).outcomes).map((outcome, index) => <div className="page-section" key={index}><h3>{str(outcome.name) || str(outcome.type) || '成果'}</h3><p>{[str(outcome.type), str(outcome.award), str(outcome.status), str(outcome.date)].filter(Boolean).join(' · ')}</p>{str(outcome.contribution) && <p className="pb-prose">{str(outcome.contribution)}</p>}</div>)}
-        <h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button pb-detail-proof" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}><FileThumbnail file={file} owner={owner} /><span>{file.filename}</span></button>)}{!detail.file_ids?.length && <p className="muted">未关联</p>}
+        </div><aside className="pb-detail-files"><h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button pb-detail-proof" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}><FileThumbnail file={file} owner={owner} /><span>{file.filename}</span></button>)}{!detail.file_ids?.length && <p className="muted">未关联</p>}</aside></div>
       </section> : <>
-        {!records.length && <div className="pb-empty-profile"><h2>开始记录你的履历</h2><div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><Link className="button button--secondary" to="/files">去文件夹</Link></div></div>}
+        {!records.length && <div className="pb-empty-profile"><EmptyState title="开始记录你的履历" description="" action={<div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><Link className="button button--secondary" to="/files">去文件夹</Link></div>} /></div>}
         {featured.length > 0 && <section className="pb-featured" aria-label="精选"><div className="page-section-head"><h2>精选</h2></div><div className="pb-featured-grid">{featured.map(record => renderCard(record, true))}</div></section>}
         {Object.entries(categories).map(([key, title]) => { const items = records.filter(record => record.category === key); if (!items.length) return null; return <section className="page-section pb-category" key={key} aria-label={title}>
           <div className="page-section-head"><h2>{title}</h2>{items.length > 0 && <button className="tile-edit" aria-label={`新增${title}`} onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}><Plus size={18} aria-hidden="true" /></button>}</div>
