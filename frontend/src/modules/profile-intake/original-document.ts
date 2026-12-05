@@ -1,6 +1,7 @@
 import markup from './original/index.html?raw';
 import style from './original/style.css?raw';
 import product from './original/product.css?raw';
+import workspaceStyle from './original/workspace.css?raw';
 import catalog from './original/field-catalog.js?raw';
 import fields from './original/fields.txt?raw';
 import zip from './original/jszip.min.js?raw';
@@ -22,6 +23,9 @@ function script(source: string) { return `<script>${source.replace(/<\/script/gi
 /** Original questionnaire runs in its own document to preserve its CSS/global state.
  * This is a trusted UI module, not a security sandbox for untrusted code. */
 export function originalDocument(options: { channel: string; owner: string; state: unknown; ai: unknown; currentResume: unknown; profileRevision: number; origin: string }) {
+  const theme = getComputedStyle(document.documentElement);
+  const tokenNames = Array.from(theme).filter(name => name.startsWith('--'));
+  const tokens = `:root{${tokenNames.map(name => `${name}:${theme.getPropertyValue(name)}`).join(';')}}`;
   const assets = Object.fromEntries(Object.entries(pdfAssets).map(([name, url]) => [name.replace('./original/', ''), new URL(url, options.origin).href]));
   const bootstrap = `window.__workspace=${json({ ...options, assets })};window.SURVEY_FIELDS_TEXT=${json(fields)};
   (()=>{const channel=window.__workspace.channel,pending=new Map(),attempts=new Map();window.__workspaceCall=(action,body)=>new Promise((resolve,reject)=>{const id=crypto.randomUUID();pending.set(id,{resolve,reject});parent.postMessage({type:'yanlu-original-request',channel,id,action,body},window.__workspace.origin);});
@@ -41,6 +45,6 @@ export function originalDocument(options: { channel: string; owner: string; stat
   const scripts = [bootstrap, catalog, zip, docx, appSource, personalize, portrait, presentation, direction, collection,
     contract.replace(/\bexport /g, ''), intakeSource, adapter];
   return markup.replace(/<link rel="stylesheet"[^>]*>/g, '').replace(/<script[^>]*>[\s\S]*?<\/script>/g, '')
-    .replace('</head>', `<style>${style}\n${product}</style></head>`)
+    .replace('</head>', `<style>${style}\n${product}\n${tokens}\n${workspaceStyle}</style></head>`)
     .replace('</body>', scripts.map(script).join('\n') + '</body>');
 }
