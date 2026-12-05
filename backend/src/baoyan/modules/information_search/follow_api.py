@@ -62,7 +62,20 @@ class ZhihuInbox(BaseModel):
     items: list[InboxItem]
 
 
+class PublisherSchedule(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    interval_minutes: int = Field(ge=1, le=525600, strict=True)
+    time_of_day: str = Field(pattern=r'^(?:[01][0-9]|2[0-3]):[0-5][0-9]$')
+
+
+class PublisherTopics(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    topics: list[Annotated[str, Field(min_length=1,max_length=32,pattern=r'\S')]] = Field(max_length=6)
+
+
 class Follow(BaseModel):
+    publisher_topics: list[str] = Field(default_factory=list)
+    schedule: PublisherSchedule | None = None
     baseline_only: bool
     baseline_ready: bool
     updates_available: bool
@@ -81,6 +94,7 @@ class Follow(BaseModel):
 class ArticleInput(BaseModel):
     url: str = Field(max_length=2000)
     enable_on_create: bool = True
+    recurring_on_create: bool = False
     expected_publisher_id: str | None = Field(default=None, max_length=80)
 
 
@@ -226,12 +240,23 @@ def create_router(store, discoveries, owner_dependency):
             alternatives = []
         if not matches and any(hit.read_status == 'verification_required' for hit in (*result.items, *alternatives)):
             raise HTTPException(422, detail={'code': 'VERIFICATION_REQUIRED'})
+        receipts = []
+        for hit in (*result.items, *alternatives):
+            match = matches.get(hit.verified_publisher_id)
+            if match and match.url == hit.url and verified_identity(hit) and hit._article_key:
+                receipts.append(dict(url=hit.url, title=hit.title, text=hit.excerpt or '', publisher=hit.publisher,
+                                     publisher_id=hit.verified_publisher_id, publisher_alias=hit._publisher_alias,
+                                     article_key=hit._article_key))
+        if receipts:
+            store.save_lookup_receipts(owner, receipts)
         return list(matches.values())
 
     @router.post('/wechat-article-follows', response_model=Created)
     def follow_article(payload: ArticleInput, owner: str = Depends(owner_dependency)):
         try:
-            article = read_article(payload.url, include_publisher=True)
+            article = store.lookup_receipt(owner, payload.url, payload.expected_publisher_id)
+            if article is None:
+                article = read_article(payload.url, include_publisher=True)
             publisher, alias = article['publisher_id'], article['publisher_alias']
             selected, campus = selected_ids(), university_accounts()
         except WebError as error:
@@ -265,7 +290,11 @@ def create_router(store, discoveries, owner_dependency):
         else:
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         seed = (json.dumps(article.get('article_key') or article_key(article['url'])), article['title'], article['url'], article['text'][:260])
-        identifier = store.add(owner, 'wechat', target, label, criteria, enabled=payload.enable_on_create, seed=seed, seed_publisher=publisher)
+        try:
+            identifier = store.add(owner, 'wechat', target, label, criteria, enabled=payload.enable_on_create,
+                                   seed=seed, seed_publisher=publisher, recurring_on_create=payload.recurring_on_create)
+        except UpdatesUnavailable:
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'}) from None
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}
@@ -384,6 +413,27 @@ def create_router(store, discoveries, owner_dependency):
         if not identifier:
             raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
         return {'id': identifier}
+
+    @router.put('/follows/{identifier}/topics',status_code=204)
+    def change_topics(identifier:str,payload:PublisherTopics,owner:str=Depends(owner_dependency)):
+        topics=list(dict.fromkeys(term.strip() for term in payload.topics))
+        with store.database() as db:
+            changed=db.execute("""UPDATE follows SET criteria=json_set(criteria,'$.publisher_topics',json(?))
+                WHERE owner=? AND id=? AND platform='wechat' AND json_extract(criteria,'$.collector') IS NOT 'desktop'
+                AND json_extract(criteria,'$.werss_biz') IS NULL
+                AND (json_type(criteria,'$.publisher_id')='text' OR json_type(criteria,'$.account')='text')""",
+                (json.dumps(topics,ensure_ascii=False),owner,identifier)).rowcount
+        if not changed:
+            raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
+
+    @router.put('/follows/{identifier}/schedule', status_code=204)
+    def change_schedule(identifier: str, payload: PublisherSchedule, owner: str = Depends(owner_dependency)):
+        try:
+            found=store.set_schedule(owner,identifier,payload.model_dump())
+        except UpdatesUnavailable:
+            raise HTTPException(409,detail={'code':'FOLLOW_TARGET_INVALID'}) from None
+        if not found:
+            raise HTTPException(404,detail={'code':'FOLLOW_NOT_FOUND'})
 
     @router.patch('/follows/{identifier}', status_code=204)
     def toggle(identifier: str, payload: Toggle, owner: str = Depends(owner_dependency)):

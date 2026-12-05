@@ -191,6 +191,40 @@ export interface paths {
         patch: operations["toggle_web_api_information_search_follows__identifier__patch"];
         trace?: never;
     };
+    "/web-api/information-search/follows/{identifier}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Schedule */
+        put: operations["change_schedule_web_api_information_search_follows__identifier__schedule_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/follows/{identifier}/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Topics */
+        put: operations["change_topics_web_api_information_search_follows__identifier__topics_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/platform-capabilities": {
         parameters: {
             query?: never;
@@ -725,6 +759,11 @@ export interface components {
             enable_on_create: boolean;
             /** Expected Publisher Id */
             expected_publisher_id?: string | null;
+            /**
+             * Recurring On Create
+             * @default false
+             */
+            recurring_on_create: boolean;
             /** Url */
             url: string;
         };
@@ -1051,10 +1090,13 @@ export interface components {
              * @enum {string}
              */
             platform: "wechat" | "xiaohongshu" | "zhihu";
+            /** Publisher Topics */
+            publisher_topics?: string[];
             /** Recurring Available */
             recurring_available: boolean;
             /** Recurring Enabled */
             recurring_enabled: boolean;
+            schedule?: components["schemas"]["PublisherSchedule"] | null;
             /** Updates Available */
             updates_available: boolean;
         };
@@ -1225,6 +1267,18 @@ export interface components {
             name: string;
             /** School */
             school: string;
+        };
+        /** PublisherSchedule */
+        PublisherSchedule: {
+            /** Interval Minutes */
+            interval_minutes: number;
+            /** Time Of Day */
+            time_of_day: string;
+        };
+        /** PublisherTopics */
+        PublisherTopics: {
+            /** Topics */
+            topics: string[];
         };
         /** Question */
         Question: {
@@ -2163,6 +2217,72 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Toggle"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_schedule_web_api_information_search_follows__identifier__schedule_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublisherSchedule"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_topics_web_api_information_search_follows__identifier__topics_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublisherTopics"];
             };
         };
         responses: {
