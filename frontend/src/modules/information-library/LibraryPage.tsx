@@ -1,3 +1,5 @@
+import { PageHead } from '../../shared/PageHead';
+import { Skeleton } from '../../shared/Skeleton';
 import { Dialog } from '../../shared/Dialog';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
@@ -228,16 +230,7 @@ export default function LibraryPage() {
     return <Navigate replace to={'/research?' + target} />;
   }
   return <section className="information-page favorites-page">
-      <header className="information-header">
-        <div>
-          <h1><Bookmark size={26} aria-hidden="true" /> 收藏夹</h1>
-        </div>
-        <div className="information-actions">
-          <Link className="button button--secondary" to="/research">
-            去经验搜集
-          </Link>
-        </div>
-      </header>
+      <div className="information-header"><PageHead title={<><Bookmark size={26} aria-hidden="true" /> 收藏夹</>} actions={<Link className="button button--secondary" to="/research">去经验搜集</Link>} /></div>
     <SavedLibrary />
   </section>;
 }
@@ -333,7 +326,7 @@ function SavedLibrary() {
   };
   return (
     <section className="favorites-content">
-      <FolderTools
+      <aside className="favorites-sidebar"><FolderTools
         action={action} setAction={setAction} folder={folder}
         choose={folder => update({ folder, item: '', summary: '' })}
         ids={active.map(p => p.id)} clear={() => setPicked([])}
@@ -377,6 +370,7 @@ function SavedLibrary() {
           </select>
         </label>
       </div>
+      </aside><div className="favorites-main">
       <details className="favorites-summary" open={!!params.get('summary') || active.length > 0}>
         <summary>整理与笔记{active.length > 0 ? ' · 已选 ' + active.length + ' 条' : ''}</summary>
         <SummaryPanel selected={active} clear={() => setPicked([])} />
@@ -395,7 +389,7 @@ function SavedLibrary() {
       )}
       <div className={`information-layout${selected ? ' has-detail' : ''}`}>
         <div className="information-list">
-          {list.isPending && <p role="status">正在读取资料…</p>}
+          {list.isPending && <div role="status"><p>正在读取资料…</p><Skeleton height="var(--space-16)" /><Skeleton height="var(--space-16)" /></div>}
           {currentPage && <p role="status">共{currentPage.total}条收藏记录</p>}
           {currentPage?.total === 0 && (
             <div className="information-empty">
@@ -490,7 +484,7 @@ function SavedLibrary() {
         {selected && (
           <div><button type="button" className="text-link favorites-close" onClick={()=>update({item:''})}>返回收藏列表</button>
             {detail.isPending ? (
-              <p role="status">正在读取收藏…</p>
+              <div role="status"><p>正在读取收藏…</p><Skeleton height="var(--space-16)" /></div>
             ) : detail.isError ? (
               <p role="alert">
                 {api.message(detail.error)}{' '}
@@ -509,6 +503,7 @@ function SavedLibrary() {
             )}
           </div>
         )}
+      </div>
       </div>
     </section>
   );
