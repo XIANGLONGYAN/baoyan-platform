@@ -68,7 +68,13 @@ export function Menu({ label, trigger = label, items, className = '', align = 'e
         const controls = Array.from(panel.current!.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])'));
         const index = controls.indexOf(document.activeElement as HTMLElement);
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
-        else if (event.key === 'Tab') { event.preventDefault(); close(); }
+        else if (event.key === 'Tab') {
+          event.preventDefault();
+          const outside = Array.from(document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex="0"]'))
+            .filter(element => !panel.current?.contains(element) && !element.matches(':disabled') && element.getClientRects().length > 0);
+          const next = outside[outside.indexOf(button.current!) + (event.shiftKey ? -1 : 1)];
+          close(false); (next || button.current)?.focus();
+        }
         else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
           event.preventDefault(); focusItem(event.key === 'Home' ? 0 : event.key === 'End' ? -1 : index + (event.key === 'ArrowDown' ? 1 : -1));
         } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {

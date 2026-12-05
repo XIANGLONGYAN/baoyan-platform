@@ -138,7 +138,7 @@ export default function Bumilu({
   useEffect(() => {
     if (!message) return;
     const timer = window.setTimeout(() => setMessage(""), 8000);
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setMessage(""); };
+    const escape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") setMessage(""); };
     document.addEventListener("keydown", escape);
     return () => { window.clearTimeout(timer); document.removeEventListener("keydown", escape); };
   }, [message]);

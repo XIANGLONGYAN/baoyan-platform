@@ -1,13 +1,12 @@
 import { useArticleReader } from '../modules/information-library/articleReader';
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { CircleHelp } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
 import { checkFollowing, followingFeed } from "../modules/notices/api";
 import { Dialog } from "../shared/Dialog";
-import { Loading } from "../shared/Loading";
-import { withLoadingDelay } from "../shared/loadingTiming";
+import { LoadingBoundary } from "../shared/LoadingBoundary";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
 import AppHeader, { DrawerNavigation } from "./AppHeader";
@@ -21,26 +20,26 @@ function LegacySearchRoute() {
   return <Navigate replace to={{ pathname: '/research', search, hash }} />;
 }
 
-const AuthPage = lazy(() => withLoadingDelay(() => import("../modules/accounts/AuthPage")));
-const ProfilePage = lazy(() => withLoadingDelay(() => import("../modules/profile/ProfilePage")));
-const MessageDigestPage = lazy(() => withLoadingDelay(() => import('../modules/information-library/MessageDigestPage')));
-const LibraryPage = lazy(() => withLoadingDelay(() => import('../modules/information-library/LibraryPage')));
-const ResearchPage = lazy(() => withLoadingDelay(() => import("../modules/xiaohongshu/ResearchPage")));
-const IntakePage = lazy(() => withLoadingDelay(() => import("../modules/profile-intake/IntakePage")));
-const DiscoveryPage = lazy(() => withLoadingDelay(() => import("../modules/mentor-discovery/DiscoveryPage")));
-const IntentsPage = lazy(() => withLoadingDelay(() => import("../modules/mentor-intents/IntentsPage")));
-const MentorLibraryPage = lazy(() => withLoadingDelay(() => import("../modules/mentor-library/LibraryPage")));
+const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
+const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
+const MessageDigestPage = lazy(() => import('../modules/information-library/MessageDigestPage'));
+const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
+const ResearchPage = lazy(() => import("../modules/xiaohongshu/ResearchPage"));
+const IntakePage = lazy(() => import("../modules/profile-intake/IntakePage"));
+const DiscoveryPage = lazy(() => import("../modules/mentor-discovery/DiscoveryPage"));
+const IntentsPage = lazy(() => import("../modules/mentor-intents/IntentsPage"));
+const MentorLibraryPage = lazy(() => import("../modules/mentor-library/LibraryPage"));
 const OutreachPage = lazy(
-  () => withLoadingDelay(() => import("../modules/mentor-outreach/OutreachPage")),
+  () => import("../modules/mentor-outreach/OutreachPage"),
 );
-const CalendarPage = lazy(() => withLoadingDelay(() => import("../modules/applications/CalendarPage")));
+const CalendarPage = lazy(() => import("../modules/applications/CalendarPage"));
 const ApplicationsPage = lazy(
-  () => withLoadingDelay(() => import("../modules/applications/ApplicationsPage")),
+  () => import("../modules/applications/ApplicationsPage"),
 );
-const VideoInterview = lazy(() => withLoadingDelay(() => import("../modules/interview/VideoInterview")));
-const InterviewPage = lazy(() => withLoadingDelay(() => import("../modules/interview/InterviewPage")));
-const MaterialPreviewPage = lazy(() => withLoadingDelay(() => import("../modules/materials/MaterialPreviewPage")));
-const MaterialsPage = lazy(() => withLoadingDelay(() => import("../modules/materials/MaterialsPage")));
+const VideoInterview = lazy(() => import("../modules/interview/VideoInterview"));
+const InterviewPage = lazy(() => import("../modules/interview/InterviewPage"));
+const MaterialPreviewPage = lazy(() => import("../modules/materials/MaterialPreviewPage"));
+const MaterialsPage = lazy(() => import("../modules/materials/MaterialsPage"));
 
 function Workbench() {
   const auth = useAuth();
@@ -92,7 +91,7 @@ function Workbench() {
         onOpenHelp={() => setHelpOpen(true)}
       />
       <main className="main-content" id="main-content" tabIndex={-1}>
-          <Suspense fallback={<Loading />}>
+          <LoadingBoundary>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
@@ -134,7 +133,7 @@ function Workbench() {
                 }
               />
             </Routes>
-          </Suspense>
+          </LoadingBoundary>
       </main>
       <SiteFooter onOpenHelp={() => setHelpOpen(true)} />
       <Bumilu hidden={petHidden} onHide={() => setPetHidden(true)} />
@@ -186,7 +185,7 @@ function Workbench() {
 
 export default function App() {
   return (
-    <Suspense fallback={<Loading />}>
+    <LoadingBoundary>
       <Routes>
         {[
           "login",
@@ -210,6 +209,6 @@ export default function App() {
           }
         />
       </Routes>
-    </Suspense>
+    </LoadingBoundary>
   );
 }

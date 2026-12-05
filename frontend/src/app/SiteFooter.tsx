@@ -8,6 +8,6 @@ export function SiteFooter({ onOpenHelp }: { onOpenHelp: () => void }) {
       {areas.map(area => <Link key={area.path} to={area.path}>{area.title}</Link>)}
       <button type="button" className="text-button" onClick={onOpenHelp}>使用说明</button>
     </nav>
-    <p>© {new Date().getFullYear()} 研路AI</p>
+    <p>©{new Date().getFullYear()}研路AI</p>
   </footer>;
 }
