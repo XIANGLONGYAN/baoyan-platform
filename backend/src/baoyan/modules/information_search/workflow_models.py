@@ -146,6 +146,12 @@ class TurnRequest(Contract):
     displayed_doc_ids: list[str] = Field(default_factory=list, max_length=10)
 
 
+class SteerRequest(Contract):
+    turn_id: UUID
+    question: str = Field(min_length=1, max_length=1000, pattern=r'\S')
+    model_choice: Literal['configured', 'deepseek-flash', 'gpt-6.2-sol'] = 'configured'
+
+
 class ConfirmRequest(Contract):
     confirmations: list[Confirmation] = Field(min_length=1, max_length=12)
 

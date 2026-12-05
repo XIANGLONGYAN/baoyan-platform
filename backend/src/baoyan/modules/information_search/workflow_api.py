@@ -1,6 +1,6 @@
 from uuid import UUID
-from fastapi import Depends, Query
-from .workflow_models import TurnRequest, ConfirmRequest, TurnView, WorkflowRecovery
+from fastapi import BackgroundTasks, Depends, Query
+from .workflow_models import TurnRequest, SteerRequest, ConfirmRequest, TurnView, WorkflowRecovery
 from .workflow_runtime import Workflow
 
 
@@ -10,6 +10,13 @@ def install(router,path,owner_dependency,execute,*,runner=None,verify=None,tasks
     @router.post('/workflow/turns',response_model=TurnView)
     async def turn(payload:TurnRequest,owner:str=Depends(owner_dependency)):
         return await runtime.start(owner,payload)
+
+    @router.post('/workflow/tasks/{task}/turns/{turn}/steer',response_model=TurnView)
+    async def steer(task:UUID, turn:UUID, payload:SteerRequest, background:BackgroundTasks, owner:str=Depends(owner_dependency)):
+        row, created = runtime.store.steer(owner, task, turn, payload)
+        if created:
+            background.add_task(runtime._process, owner, row)
+        return runtime.view(row)
 
     @router.get('/workflow/tasks/{task}/turns/{turn}',response_model=TurnView)
     def read(task:UUID,turn:UUID,offset:int=Query(0,ge=0),owner:str=Depends(owner_dependency)):

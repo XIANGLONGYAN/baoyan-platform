@@ -49,6 +49,53 @@ class WorkflowStore:
                 (owner,task,turn,fingerprint,raw,'interpreting',claim,time.time(),'{}'))
         return self.turn(owner,task,turn), True
 
+    def steer(self, owner, task, previous, payload):
+        from .workflow_models import TurnRequest
+
+        task, previous, turn = str(task), str(previous), str(payload.turn_id)
+        fingerprint = sha256((previous + payload.model_dump_json()).encode()).hexdigest()
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            self.expire(db, owner, task)
+            def find(identifier):
+                return db.execute('SELECT * FROM search_turns WHERE owner=? AND task=? AND id=?',
+                                  (owner, task, identifier)).fetchone()
+
+            source = find(previous)
+            if not source:
+                raise HTTPException(404, detail={'code': 'SEARCH_TURN_NOT_FOUND'})
+            existing = find(turn)
+            if existing:
+                if existing['fingerprint'] != fingerprint:
+                    raise HTTPException(409, detail={'code': 'SEARCH_TURN_CHANGED'})
+                return dict(existing), False
+            if source['state'] in ('completed', 'failed', 'cancelled'):
+                raise HTTPException(409, detail={'code': 'SEARCH_TURN_NOT_ACTIVE'})
+            version = db.execute('SELECT version FROM search_tasks WHERE owner=? AND id=?',
+                                 (owner, task)).fetchone()[0]
+            prior_data = json.loads(source['data'])
+            old_question = json.loads(source['request'])['question']
+            prior_context = prior_data.get('steering_context', {})
+            context = {
+                'parent_turn_id': previous,
+                'original_question': prior_context.get('original_question', old_question),
+                'recent_supplements': (prior_context.get('recent_supplements', []) + [old_question])[-4:] if prior_context else [],
+                'pending_confirmations': prior_data.get('confirmations', []),
+            }
+            data = {'steering_context': context}
+            if prior_data.get('scope') or prior_data.get('draft_scope'):
+                data['draft_scope'] = prior_data.get('scope') or prior_data['draft_scope']
+            if prior_data.get('official_evidence'):
+                data['official_evidence'] = prior_data['official_evidence']
+            request = TurnRequest(task_id=task, turn_id=turn, question=payload.question,
+                                  model_choice=payload.model_choice, expected_scope_version=version)
+            db.execute("UPDATE search_turns SET state='cancelled',claim=? WHERE owner=? AND task=? AND id=?",
+                       (uuid4().hex, owner, task, previous))
+            db.execute('INSERT INTO search_turns VALUES(?,?,?,?,?,?,?,?,?)',
+                       (owner, task, turn, fingerprint, request.model_dump_json(), 'interpreting',
+                        uuid4().hex, time.time(), json.dumps(data, ensure_ascii=False)))
+            return dict(find(turn)), True
+
     @staticmethod
     def expire(db,owner,task):
         rows=db.execute("SELECT id,data FROM search_turns WHERE owner=? AND task=? AND started<? AND state NOT IN ('completed','failed','cancelled','awaiting_user')",(owner,str(task),time.time()-180)).fetchall()

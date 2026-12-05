@@ -619,6 +619,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/steer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Steer */
+        post: operations["steer_web_api_information_search_workflow_tasks__task__turns__turn__steer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/workflow/turns": {
         parameters: {
             query?: never;
@@ -1505,6 +1522,22 @@ export interface components {
             /** Url */
             url: string;
             wechat_invitation?: components["schemas"]["WechatInvitation"] | null;
+        };
+        /** SteerRequest */
+        SteerRequest: {
+            /**
+             * Model Choice
+             * @default configured
+             * @enum {string}
+             */
+            model_choice: "configured" | "deepseek-flash" | "gpt-6.2-sol";
+            /** Question */
+            question: string;
+            /**
+             * Turn Id
+             * Format: uuid
+             */
+            turn_id: string;
         };
         /** Suggestion */
         Suggestion: {
@@ -3016,6 +3049,42 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["WorkflowRecovery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    steer_web_api_information_search_workflow_tasks__task__turns__turn__steer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SteerRequest"];
             };
         };
         responses: {
