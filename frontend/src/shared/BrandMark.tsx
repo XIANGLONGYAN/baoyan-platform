@@ -1,42 +1,32 @@
-export const BRAND_MARK_STROKES = [
-  "M9.5 28.5c4.2-.8 6.5-3.4 6.5-7.2V14",
-  "M16 14c-3.4-2.2-6-5.6-7.2-10",
-  "M12.2 8.5c-1.5-2-2.4-4-2.6-6.2",
-  "M16 14c3.4-2.2 6-5.6 7.2-10",
-  "M19.8 8.5c1.5-2 2.4-4 2.6-6.2",
-];
-export const BRAND_MARK_DOT = { cx: 11.6, cy: 24.6, r: 1.5 };
+import { fawnFrames } from "./fawnArt";
+import { PixelFrame } from "./PixelGrid";
+
+const HEAD = fawnFrames("head");
 
 export interface BrandMarkProps {
   size?: number;
   className?: string;
 }
-/** 研路 mark: a deer path folded into an antler-shaped 研. */
+
+/**
+ * 研路 mark: the mascot's face, drawn from the same pixel artwork the desktop
+ * pet uses. Rendering it as an SVG grid (rather than shipping a PNG) keeps the
+ * edges sharp at every size and lets the art live in review like code.
+ *
+ * The head grid is 40 units wide but the drawing sits inside columns 0..39 and
+ * rows 0..39, so no cropping is needed; the box is the art.
+ */
 export function BrandMark({ size = 24, className }: BrandMarkProps) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 40 40"
       width={size}
       height={size}
       className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
-      {BRAND_MARK_STROKES.map((d) => (
-        <path key={d} d={d} />
-      ))}
-      <circle
-        cx={BRAND_MARK_DOT.cx}
-        cy={BRAND_MARK_DOT.cy}
-        r={BRAND_MARK_DOT.r}
-        fill="currentColor"
-        stroke="none"
-      />
+      <PixelFrame frame={HEAD[0]} />
     </svg>
   );
 }

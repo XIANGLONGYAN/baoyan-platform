@@ -14,7 +14,8 @@ import {
   type AnimationSequence,
   type Timeline,
 } from "motion/react";
-import { BRAND_MARK_DOT, BRAND_MARK_STROKES } from "./BrandMark";
+import { fawnFrames } from "./fawnArt";
+import { PixelFrame } from "./PixelGrid";
 import { DeerSprite } from "./DeerSprite";
 import displayFont from "../assets/fonts/yanlu-display.woff2";
 
@@ -31,6 +32,7 @@ export interface HomeIntroProps {
 let introClaimed = false;
 
 const deerSize = 54;
+const HEAD = fawnFrames("head")[0];
 const wordChars = [
   { text: "研", ai: false },
   { text: "路", ai: false },
@@ -214,54 +216,41 @@ export function HomeIntro({ onComplete }: HomeIntroProps) {
     window.addEventListener("keydown", onAnyKey, true);
     window.addEventListener("wheel", onAnyWheel, { passive: true });
 
-    const strokes = Array.from(
-      scope.querySelectorAll<SVGPathElement>("[data-intro-stroke]"),
-    );
     const words = Array.from(
       scope.querySelectorAll<HTMLElement>("[data-intro-word]"),
     );
     const tagline = Array.from(
       scope.querySelectorAll<HTMLElement>("[data-intro-tagline]"),
     );
-    const dot = scope.querySelector<SVGCircleElement>("[data-intro-dot]");
+    const markHead = scope.querySelector<SVGGElement>(".home-intro-mark-head");
+    const markGlow = scope.querySelector<SVGRectElement>("[data-intro-mark-glow]");
     const roadPath = scope.querySelector<SVGPathElement>("[data-intro-road]");
     const travel = Math.max(0, road.clientWidth - deerSize);
 
-    // A round linecap paints a dot at a stroke's start the moment its offset
-    // leaves the hidden range, so a branch may not start before the stroke it
-    // grows from has reached the fork. Measured along the mark: stroke 1 and 3
-    // leave the trunk's end (100% of stroke 0), stroke 2 leaves stroke 1 at 55%
-    // and stroke 4 mirrors it on stroke 3. Times below follow those fractions.
-    const strokeTiming = [
-      { at: 0, duration: 0.3 },
-      { at: 0.27, duration: 0.28 },
-      { at: 0.46, duration: 0.2 },
-      { at: 0.28, duration: 0.28 },
-      { at: 0.47, duration: 0.2 },
-    ];
+    // The mark is a pixel face, so it lands as a whole: a quick scale-and-fade
+    // pop rather than the drawn-stroke intro the old line mark used.
     const sequence: AnimationSequence = [];
-    strokes.forEach((path, index) => {
-      const timing = strokeTiming[index] ?? { at: index * 0.085, duration: 0.3 };
+    if (markHead) {
       sequence.push([
-        path,
-        { strokeDashoffset: [1.1, 0] },
-        { at: timing.at, duration: timing.duration, ease: "easeInOut" },
-      ]);
-    });
-    if (dot) {
-      sequence.push([
-        dot,
-        { opacity: [0, 1], scale: [0.5, 1] },
-        { at: 0.68, duration: 0.3, ease: "easeOut" },
+        markHead,
+        { opacity: [0, 1], scale: [0.86, 1] },
+        { at: 0, duration: 0.46, ease: "easeOut" },
       ]);
     }
     words.forEach((word, index) => {
       sequence.push([
         word,
         { opacity: [0, 1], y: [10, 0] },
-        { at: 0.7 + index * 0.06, duration: 0.34, ease: "easeOut" },
+        { at: 0.14 + index * 0.06, duration: 0.34, ease: "easeOut" },
       ]);
     });
+    if (markGlow) {
+      sequence.push([
+        markGlow,
+        { opacity: [0, 1, 0], scale: [0.94, 1.06, 1.16] },
+        { at: 0.1, duration: 0.62, ease: "easeOut" },
+      ]);
+    }
     if (roadPath) {
       sequence.push([
         roadPath,
@@ -319,32 +308,19 @@ export function HomeIntro({ onComplete }: HomeIntroProps) {
         跳过
       </button>
       <div aria-hidden="true" className="home-intro-stack">
-        <div className="home-intro-mark">
-          <svg
-            viewBox="0 0 32 32"
-            width="100%"
-            fill="none"
-            stroke="var(--brand-700)"
-            strokeWidth={2.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {BRAND_MARK_STROKES.map((d) => (
-              <path
-                key={d}
-                d={d}
-                data-intro-stroke
-                pathLength={1}
-                style={{ strokeDasharray: "1 1.2", strokeDashoffset: 1.1 }}
-              />
-            ))}
-            <circle
-              data-intro-dot
-              cx={BRAND_MARK_DOT.cx}
-              cy={BRAND_MARK_DOT.cy}
-              r={BRAND_MARK_DOT.r}
-              fill="var(--brand-700)"
-              stroke="none"
+        <div className="home-intro-mark" data-intro-mark>
+          <svg viewBox="0 0 40 40" width="100%" aria-hidden="true" focusable="false">
+            <g className="home-intro-mark-head"><PixelFrame frame={HEAD} /></g>
+            <rect
+              data-intro-mark-glow
+              x="0"
+              y="0"
+              width="40"
+              height="40"
+              rx="9"
+              fill="none"
+              stroke="var(--brand-500)"
+              strokeWidth="1.4"
               style={{ opacity: 0 }}
             />
           </svg>
