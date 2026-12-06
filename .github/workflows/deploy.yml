@@ -254,6 +254,19 @@ jobs:
           name: mentor-handoff-${{ github.sha }}
           path: var/mentor-handoff-proof
           if-no-files-found: error
+      - name: Verify the pixel brand mark, mascot and home intro in desktop and narrow Chromium
+        id: brand_mascot
+        shell: bash
+        run: |
+          mkdir -p var/brand-mascot-proof
+          BAOYAN_UI_PROOF_ROOT=var/brand-mascot-proof backend/.venv/bin/python frontend/tests/brand_mascot_browser.py 2>&1 | tee var/brand-mascot-proof/run.log
+      - name: Preserve brand and mascot browser evidence
+        if: ${{ !cancelled() && (steps.brand_mascot.outcome == 'success' || steps.brand_mascot.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: brand-mascot-${{ github.sha }}
+          path: var/brand-mascot-proof
+          if-no-files-found: error
       - name: Verify structured PPT in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/ppt_browser.py
       - name: Preserve PPT browser evidence
