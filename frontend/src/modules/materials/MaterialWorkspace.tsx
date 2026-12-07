@@ -1,3 +1,4 @@
+import { PageHead } from '../../shared/PageHead';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
@@ -99,9 +100,9 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
   // Undo is a stack: only the newest applied change can be reverted, so an older undo never discards later edits silently.
   const undoable = [...messages].reverse().find(m => m.applied && !m.undone)?.id;
   const canReview = !!draft.content || (!draft.form && !draft.plan && !draft.ppt_content);
-  return <div className="materials-page material-workspace">
-    <div className="page-head"><Link className="back-link" to="/materials">← 我的材料</Link><h1>{draft.title || '材料制作'}</h1><div className="page-actions"><span role="status" aria-label="保存状态">{save.error ? '保存失败' : save.saving || save.dirty ? '正在保存…' : '已保存'}</span></div></div>
-    {(error || save.error) && <p role="alert" className="material-error">{error || save.error}</p>}
+  return <div className={`materials-page material-workspace${draft.form ? ' material-workspace--form' : ''}`}>
+    <Link className="back-link" to="/materials">← 我的材料</Link><PageHead title={draft.title || '材料制作'} actions={<span role="status" aria-label="保存状态">{save.error ? '保存失败' : save.saving || save.dirty ? '正在保存…' : '已保存'}</span>} />
+    {(error || save.error) && <p id="material-work-error" role="alert" className="material-error">{error || save.error}</p>}
     {save.conflict ? <button type="button" className="button button--secondary" disabled={save.saving} onClick={() => { void save.reload().then(() => { setMessages([]); setError(''); }).catch(e => setError(api.materialError(e))); }}>读取最新版本</button> : save.error && <button type="button" className="text-button" onClick={save.retry}>重试保存</button>}
     <div className="material-work-grid">
       <section aria-label="材料修改" className="material-edit-side">
@@ -110,7 +111,7 @@ function Editor({ record, owner, plan, onConverted }: { record: api.Material; ow
           <div className="material-chat" aria-label="对话记录" aria-live="polite">{!messages.length && <div className="material-chat-empty"><p>告诉 AI 想怎么改，改动会直接应用到右边，不满意可以撤销。</p><div className="material-chat-examples" aria-label="示例指令">{examples.map(text => <button key={text} type="button" className="material-chat-example" disabled={busy || save.conflict} onClick={() => setAsk(text)}>{text}</button>)}</div></div>}{messages.map(m => <article key={m.id} className={`material-chat-${m.role}`}><p>{m.text}</p>{!!m.dropped?.length && <ul aria-label="未应用的修改">{m.dropped.map((v, i) => <li key={i}>{v}</li>)}</ul>}{m.role === 'assistant' && (m.proposal || m.applied) && <div className="material-actions">{m.proposal && <button className="text-button" type="button" disabled={busy || save.conflict} onClick={() => apply(m)}>应用</button>}{m.applied && <button className="text-button" type="button" disabled={busy || save.conflict || m.undone || m.id !== undoable} onClick={() => undo(m)}>{m.undone ? '已撤销' : '撤销'}</button>}</div>}</article>)}</div>
           <form className="material-chat-form" onSubmit={e => { e.preventDefault(); void ai(); }}><fieldset disabled={busy || save.conflict}>
             {draft.form && <label>要修改的格子<select aria-label="要修改的格子" value={field} onChange={e => setField(e.target.value)}><option value="">请选择</option>{draft.form.fields.filter(f => f.kind === 'long' && !f.manual && !f.profile_field).map(f => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>}
-            <label>告诉 AI 怎么改<textarea rows={2} maxLength={1000} placeholder={draft.plan ? '例如：简历放在最前面' : draft.ppt_content ? '例如：精简当前页的要点' : '例如：缩短开头，突出我负责的工作'} value={ask} onChange={e => setAsk(e.target.value)} /></label>
+            <label>告诉 AI 怎么改<textarea aria-invalid={!!error} aria-describedby={error ? "material-work-error" : undefined} rows={2} maxLength={1000} placeholder={draft.plan ? '例如：简历放在最前面' : draft.ppt_content ? '例如：精简当前页的要点' : '例如：缩短开头，突出我负责的工作'} value={ask} onChange={e => setAsk(e.target.value)} /></label>
             <div className="material-actions"><button type="submit" className="button button--primary" disabled={!ask.trim() || !!draft.form && !field}>{busy ? '处理中…' : '发送'}</button>{canReview && <button className="button button--secondary" type="button" onClick={() => void ai(true)}>审阅</button>}</div>
           </fieldset></form>
         </div>

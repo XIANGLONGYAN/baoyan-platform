@@ -1,11 +1,12 @@
-import bumiluImage from '../assets/bumilu.png';
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
   type PointerEvent,
   type KeyboardEvent,
 } from "react";
+import { animate, m, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 import { Link, useLocation } from "react-router";
 import { ArrowRight, EyeOff, Minus, X } from "lucide-react";
 import {
@@ -15,12 +16,16 @@ import {
   useTasks,
 } from "../modules/xiaohongshu/api";
 import { currentFeature, homeHelp } from "./navigation";
+import { DeerSprite, type DeerPose } from "../shared/DeerSprite";
 import "./bumilu.css";
 
 const positionKey = "yanlu.bumilu.position";
 const preferenceKey = "yanlu.bumilu.hidden";
 const width = 60;
 const height = 60;
+const idleAfter = 120_000;
+const mapDuration = 2_600;
+const jumpDuration = 800;
 type Position = { x: number; y: number };
 function clamp(position: Position): Position {
   return {
@@ -48,6 +53,15 @@ export function initialPetHidden() {
     return false;
   }
 }
+function isTypingTarget(): boolean {
+  const target = document.activeElement;
+  return (
+    target instanceof HTMLElement &&
+    (target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA" ||
+      target.isContentEditable)
+  );
+}
 
 export default function Bumilu({
   hidden,
@@ -57,9 +71,21 @@ export default function Bumilu({
   onHide: () => void;
 }) {
   const [position, setPosition] = useState(initialPosition);
+  const positionRef = useRef(position);
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [view, setView] = useState<"help" | "tasks">("help");
+  const [pose, setPose] = useState<DeerPose>("idle");
+  const [facing, setFacing] = useState<"left" | "right">("left");
+  const [narrow, setNarrow] = useState(
+    () => window.matchMedia("(max-width: 720px)").matches,
+  );
+  const [tabHidden, setTabHidden] = useState(
+    () => document.visibilityState === "hidden",
+  );
+  const [outOfView, setOutOfView] = useState(false);
+  const [typing, setTyping] = useState(isTypingTarget);
+  const reduced = Boolean(useReducedMotion());
   const location = useLocation();
   const feature = currentFeature(location.pathname) || homeHelp;
   const tasks = useTasks(10);
@@ -74,6 +100,73 @@ export default function Bumilu({
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const walkX = useMotionValue(0);
+  const walking = useRef(false);
+  const walkControls = useRef<AnimationPlaybackControls | null>(null);
+  const lastActivity = useRef(Date.now());
+  const jumpTimer = useRef<number | undefined>(undefined);
+  const canWander =
+    !hidden &&
+    !open &&
+    !reduced &&
+    !narrow &&
+    !typing &&
+    !tabHidden &&
+    !outOfView &&
+    pose === "idle";
+  const canWanderRef = useRef(canWander);
+  canWanderRef.current = canWander;
+
+  const moveTo = useCallback((next: Position) => {
+    const placed = clamp(next);
+    positionRef.current = placed;
+    setPosition(placed);
+  }, []);
+
+  const finishWalk = useCallback(
+    (commit = true) => {
+      if (!walking.current) return;
+      walking.current = false;
+      const controls = walkControls.current;
+      walkControls.current = null;
+      controls?.stop();
+      const travelled = walkX.get();
+      walkX.set(0);
+      if (commit && Math.abs(travelled) > 0.5) {
+        moveTo({
+          x: positionRef.current.x + travelled,
+          y: positionRef.current.y,
+        });
+      }
+      setPose((value) => (value === "walk" ? "idle" : value));
+    },
+    [moveTo, walkX],
+  );
+
+  const startWalk = useCallback(() => {
+    if (walking.current || !canWanderRef.current) return;
+    const spaceRight = window.innerWidth - 8 - positionRef.current.x - width;
+    const spaceLeft = positionRef.current.x - 8;
+    let direction: 1 | -1 = Math.random() < 0.5 ? -1 : 1;
+    if (direction === 1 && spaceRight < 40) direction = -1;
+    if (direction === -1 && spaceLeft < 40) direction = 1;
+    const available = direction === 1 ? spaceRight : spaceLeft;
+    if (available < 40) return;
+    const distance = Math.min(available, 40 + Math.random() * 100) * direction;
+    const speed = 38 * (0.7 + Math.random() * 0.6);
+    setFacing(direction === 1 ? "right" : "left");
+    setPose("walk");
+    walking.current = true;
+    walkX.set(0);
+    walkControls.current = animate(walkX, distance, {
+      duration: Math.abs(distance) / speed,
+      ease: "linear",
+      onComplete: () => finishWalk(true),
+    });
+  }, [finishWalk, walkX]);
+  const startWalkRef = useRef(startWalk);
+  startWalkRef.current = startWalk;
+
   const close = () => {
     setOpen(false);
     trigger.current?.focus();
@@ -85,8 +178,11 @@ export default function Bumilu({
     } catch {
       /* Optional preference. */
     }
-    if (hidden) setOpen(false);
-  }, [hidden]);
+    if (hidden) {
+      finishWalk(false);
+      setOpen(false);
+    }
+  }, [hidden, finishWalk]);
   useEffect(() => {
     try {
       localStorage.setItem(positionKey, JSON.stringify(position));
@@ -95,10 +191,10 @@ export default function Bumilu({
     }
   }, [position]);
   useEffect(() => {
-    const resize = () => setPosition((value) => clamp(value));
+    const resize = () => moveTo(positionRef.current);
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
-  }, []);
+  }, [moveTo]);
   useEffect(() => {
     setView("help");
     setOpen(false);
@@ -130,25 +226,133 @@ export default function Bumilu({
       );
   }, [tasks.data]);
   useEffect(() => {
-    const saved = () =>
-      setMessage("材料已保存。");
+    const saved = () => setMessage("材料已保存。");
     window.addEventListener("yanlu:material-saved", saved);
     return () => window.removeEventListener("yanlu:material-saved", saved);
   }, []);
   useEffect(() => {
     if (!message) return;
     const timer = window.setTimeout(() => setMessage(""), 8000);
-    return () => window.clearTimeout(timer);
+    const escape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setMessage("");
+    };
+    document.addEventListener("keydown", escape);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("keydown", escape);
+    };
   }, [message]);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 720px)");
+    const update = () => setNarrow(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    const update = () => {
+      setTabHidden(document.visibilityState === "hidden");
+      lastActivity.current = Date.now();
+    };
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+  useEffect(() => {
+    if (hidden) return;
+    const node = root.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setOutOfView(!entry.isIntersecting);
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hidden]);
+  useEffect(() => {
+    const wake = () => {
+      lastActivity.current = Date.now();
+      setPose((value) => (value === "sleep" ? "idle" : value));
+    };
+    window.addEventListener("pointerdown", wake, { passive: true });
+    window.addEventListener("pointermove", wake, { passive: true });
+    window.addEventListener("keydown", wake, { passive: true });
+    window.addEventListener("wheel", wake, { passive: true });
+    window.addEventListener("focusin", wake, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", wake);
+      window.removeEventListener("pointermove", wake);
+      window.removeEventListener("keydown", wake);
+      window.removeEventListener("wheel", wake);
+      window.removeEventListener("focusin", wake);
+    };
+  }, []);
+  useEffect(() => {
+    const update = () => setTyping(isTypingTarget());
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", update);
+    return () => {
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!canWander) return;
+    const timer = window.setTimeout(() => {
+      if (!canWanderRef.current) return;
+      if (Math.random() < 0.28) setPose("map");
+      else startWalkRef.current();
+    }, 9_000 + Math.random() * 15_000);
+    return () => window.clearTimeout(timer);
+  }, [canWander]);
+  useEffect(() => {
+    if (pose !== "map") return;
+    const timer = window.setTimeout(
+      () => setPose((value) => (value === "map" ? "idle" : value)),
+      mapDuration,
+    );
+    return () => window.clearTimeout(timer);
+  }, [pose]);
+  useEffect(() => {
+    // A hidden tab or an off-screen pet keeps whatever pose it has; waking up
+    // is driven by the visibility and pointer listeners above.
+    if (hidden || tabHidden || outOfView) return;
+    const timer = window.setInterval(() => {
+      if (Date.now() - lastActivity.current < idleAfter) return;
+      if (open || walking.current) return;
+      setPose((value) => (value === "idle" ? "sleep" : value));
+    }, 5_000);
+    return () => window.clearInterval(timer);
+  }, [hidden, open, tabHidden, outOfView]);
+  useEffect(() => {
+    if (!(open || typing || tabHidden || narrow || reduced || outOfView || hidden))
+      return;
+    finishWalk();
+    setPose((value) => (value === "map" ? "idle" : value));
+  }, [open, typing, tabHidden, narrow, reduced, outOfView, hidden, finishWalk]);
+  useEffect(
+    () => () => {
+      finishWalk(false);
+      window.clearTimeout(jumpTimer.current);
+    },
+    [finishWalk],
+  );
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
     if (event.button !== 0) return;
+    finishWalk();
+    window.clearTimeout(jumpTimer.current);
+    setPose((value) => (value === "jump" || value === "sleep" ? "idle" : value));
+    lastActivity.current = Date.now();
     moved.current = false;
     drag.current = {
       id: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      origin: position,
+      origin: positionRef.current,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -159,9 +363,7 @@ export default function Bumilu({
     const dy = event.clientY - gesture.startY;
     if (Math.hypot(dx, dy) > 5) moved.current = true;
     if (moved.current)
-      setPosition(
-        clamp({ x: gesture.origin.x + dx, y: gesture.origin.y + dy }),
-      );
+      moveTo({ x: gesture.origin.x + dx, y: gesture.origin.y + dy });
   }
   function endDrag(event: PointerEvent<HTMLButtonElement>) {
     if (drag.current?.id !== event.pointerId) return;
@@ -180,10 +382,23 @@ export default function Bumilu({
     const direction = directions[event.key];
     if (!direction) return;
     event.preventDefault();
-    setPosition((value) =>
-      clamp({ x: value.x + direction.x, y: value.y + direction.y }),
-    );
+    finishWalk();
+    moveTo({
+      x: positionRef.current.x + direction.x,
+      y: positionRef.current.y + direction.y,
+    });
   }
+  function toggle() {
+    finishWalk();
+    setPose("jump");
+    window.clearTimeout(jumpTimer.current);
+    jumpTimer.current = window.setTimeout(
+      () => setPose((value) => (value === "jump" ? "idle" : value)),
+      jumpDuration,
+    );
+    setOpen((value) => !value);
+  }
+
   if (hidden) return null;
   const panelWidth = Math.min(310, window.innerWidth - 24);
   const panelLeft = Math.max(
@@ -198,10 +413,11 @@ export default function Bumilu({
   const below = spaceBelow > spaceAbove;
   const panelMaxHeight = Math.max(60, (below ? spaceBelow : spaceAbove) - 8);
   return (
-    <div
+    <m.div
       ref={root}
       className="bumilu"
-      style={{ left: position.x, top: position.y }}
+      data-narrow={narrow ? "true" : undefined}
+      style={{ left: position.x, top: position.y, x: walkX }}
     >
       {message && !open && (
         <div
@@ -328,11 +544,16 @@ export default function Bumilu({
         onPointerCancel={endDrag}
         onKeyDown={keyboard}
         onClick={() => {
-          if (!moved.current) setOpen((value) => !value);
+          if (!moved.current) toggle();
         }}
       >
-        <img src={bumiluImage} alt="" draggable={false} />
+        <DeerSprite
+          pose={pose}
+          facing={facing}
+          paused={tabHidden || outOfView}
+          size={74}
+        />
       </button>
-    </div>
+    </m.div>
   );
 }

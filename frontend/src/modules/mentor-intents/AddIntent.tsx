@@ -1,3 +1,4 @@
+import { Star } from 'lucide-react';
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,5 +14,5 @@ export function AddIntent({ discoveryId, index }: { discoveryId: string; index: 
     ? api.edit(item.id, { request_id: crypto.randomUUID(), expected_revision: item.revision, preferences: { ...item.preferences, archived: active } })
     : api.create({ request_id: request.current, discovery_id: discoveryId, candidate_index: index }),
     retry: false, onSuccess: result => { request.current = crypto.randomUUID(); cache.setQueryData(['mentor-intent', result.id], result); void cache.invalidateQueries({ queryKey: ['mentor-intents'] }); } });
-  return <div className="intent-add"><button className="button button--secondary" type="button" aria-pressed={active} disabled={!records.data || records.isFetching || add.isPending} onClick={() => add.mutate()}>{add.isPending ? '正在保存…' : active ? '取消收藏' : '收藏'}</button>{active && <Link className="text-link" to={`/mentor-intents?id=${item.id}`}>查看意向导师</Link>}{records.isError && <button type="button" onClick={() => records.refetch()}>重试读取收藏</button>}{add.isError && <p role="alert">{api.message(add.error)}</p>}</div>;
+  return <div className="intent-add"><button className="button button--secondary" type="button" aria-pressed={active} disabled={!records.data || records.isFetching || add.isPending} onClick={() => add.mutate()}><Star size={16} aria-hidden="true" fill={active ? 'currentColor' : 'none'} />{add.isPending ? '正在保存…' : active ? '取消收藏' : '收藏'}</button>{active && <Link className="text-link" to={`/mentor-intents?id=${item.id}`}>查看意向导师</Link>}{records.isError && <button type="button" onClick={() => records.refetch()}>重试读取收藏</button>}{add.isError && <p role="alert">{api.message(add.error)}</p>}</div>;
 }

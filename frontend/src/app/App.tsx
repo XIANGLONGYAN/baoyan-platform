@@ -1,16 +1,17 @@
 import { useArticleReader } from '../modules/information-library/articleReader';
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 import { CircleHelp } from "lucide-react";
 import { useCapabilities } from "../modules/xiaohongshu/api";
 import { checkFollowing, followingFeed } from "../modules/notices/api";
 import { Dialog } from "../shared/Dialog";
-import { Spinner } from "../shared/Spinner";
+import { LoadingBoundary } from "../shared/LoadingBoundary";
 import HomePage from "./HomePage";
 import Bumilu, { initialPetHidden } from "./Bumilu";
 import AppHeader, { DrawerNavigation } from "./AppHeader";
-import { currentFeature } from "./navigation";
+import { SiteFooter } from "./SiteFooter";
+import { pageTitle as resolvePageTitle } from "./pageTitle";
 import { AuthBoundary, useAuth } from "../modules/accounts/AuthProvider";
 import "../modules/accounts/accounts.css";
 
@@ -62,9 +63,7 @@ function Workbench() {
     });
     return () => { current = false; };
   }, [auth.status, auth.user?.id, cache]);
-  const pageTitle =
-    currentFeature(location.pathname)?.title ||
-    (location.pathname === "/" ? "首页" : "页面未找到");
+  const pageTitle = resolvePageTitle(location.pathname);
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
@@ -92,7 +91,7 @@ function Workbench() {
         onOpenHelp={() => setHelpOpen(true)}
       />
       <main className="main-content" id="main-content" tabIndex={-1}>
-          <Suspense fallback={<Spinner delay={350} />}>
+          <LoadingBoundary>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
@@ -134,8 +133,9 @@ function Workbench() {
                 }
               />
             </Routes>
-          </Suspense>
+          </LoadingBoundary>
       </main>
+      <SiteFooter onOpenHelp={() => setHelpOpen(true)} />
       <Bumilu hidden={petHidden} onHide={() => setPetHidden(true)} />
       <Dialog
         open={menuOpen}
@@ -185,7 +185,7 @@ function Workbench() {
 
 export default function App() {
   return (
-    <Suspense fallback={<Spinner delay={350} />}>
+    <LoadingBoundary>
       <Routes>
         {[
           "login",
@@ -209,6 +209,6 @@ export default function App() {
           }
         />
       </Routes>
-    </Suspense>
+    </LoadingBoundary>
   );
 }

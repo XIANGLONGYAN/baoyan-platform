@@ -1,8 +1,12 @@
+import { PageHead } from '../../shared/PageHead';
+import { Card } from '../../shared/Card';
+import { EmptyState } from '../../shared/EmptyState';
+import { Skeleton } from '../../shared/Skeleton';
 import { SearchHistory } from '../../shared/SearchHistory';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Compass, ExternalLink, Search } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import { getIntake } from '../profile-intake/api';
 import { formatDate } from '../../shared/format';
 import * as api from './api';
@@ -60,25 +64,32 @@ function Result({ job }: { job: api.Job }) {
       return <p key={first}><Link className="button button--secondary" to={searchCandidates(indices)}>查找{label}的招生与评价</Link></p>;
     })}
     {!result.candidates.length && !api.active(job) && <p className="discovery-muted">这份任务尚未形成有充分官网身份依据的导师名单。可查看已读来源，或把目标院校、学科和研究问题写得更具体后重新查找。</p>}
-    {compared.length > 1 && <section aria-label="候选导师对比"><h2>候选导师对比</h2>
-      {compared.map(({ candidate, index }) => <article key={index}><h3>{candidate.name} · {candidate.school}</h3><p>{candidate.fit_reason}</p><p>{candidate.preparation}</p></article>)}
-    </section>}
-    <div className="discovery-candidates">{ranked.map(({ candidate, index, entry, datasetVersion }, rank) => <article key={index} className="discovery-candidate"><header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {rank + 1}</span></header>
-      {reportComplete && <AddIntent discoveryId={job.id} index={index} />}
-      {entry && <Link to={`/mentor-library/mentors/${encodeURIComponent(entry.id)}?${new URLSearchParams({ dataset_version: datasetVersion || '' })}`}>已入库 · 查看档案和评价</Link>}
-      {reportComplete && result.candidates.length > 1 && <label><input type="checkbox" checked={comparison.includes(index)}
-        disabled={!comparison.includes(index) && comparison.length >= 3}
-        onChange={event => setComparison(event.target.checked ? [...comparison, index] : comparison.filter(id => id !== index))} /> 加入比较（最多三位）</label>}
-      {!entry && <><p>{candidate.fit_reason}</p>{Array.from(new Set(candidate.identity_evidence.map(e => sources.get(e.source_id)?.url).filter((url): url is string => !!url))).map(url => <p key={url}><a href={url} target="_blank" rel="noopener noreferrer">查看官网 ↗</a></p>)}<p className="discovery-muted">{libraryMatches[index].isPending ? '正在核对导师库身份…' : libraryMatches[index].isError ? '导师库核对暂不可用' : '尚未核对到唯一的库内身份'}</p></>}
-      <details open={entry ? true : undefined}><summary>查看官网依据与后续准备</summary>      <h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
-      {!api.active(job) && <Link className="button button--secondary" to={`/mentor-outreach?discovery=${job.id}&candidate=${index}`}>核对论文并准备联系草稿</Link>}
-      {reportComplete && <Link className="button button--secondary" to={searchCandidates([index])}>查找招生与评价线索</Link>}
-
-      <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
-      {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}
-      <details><summary>本次参考了哪些本人资料</summary><ul>{candidate.profile_fact_ids.map(id => { const fact = result.profile_facts.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong>：{fact.text}</li> : null; })}</ul></details>
-      <div className="discovery-unknowns"><strong>仍需核实</strong><p>当年是否招生、推免接收要求和名额尚未核实。</p>{(candidate.unknowns?.length || 0) > 0 && <ul>{candidate.unknowns?.map((item, i) => <li key={i}>{item}</li>)}</ul>}</div>
-</details>
+    {compared.length > 1 && <Card className="discovery-comparison" role="region" aria-label="候选导师对比"><h2>候选导师对比</h2><div className="discovery-table-scroll" tabIndex={0} role="region" aria-label="可横向滚动的候选导师对比"><table><caption>已选候选的身份、契合与准备依据</caption><thead><tr><th scope="col">比较项</th>{compared.map(({candidate,index}) => <th scope="col" key={index}>{candidate.name}</th>)}</tr></thead><tbody>
+      {([
+        ['学校 / 院系', (c: (typeof result.candidates)[number]) => `${c.school} · ${c.department}`],
+        ['研究契合分析', (c: (typeof result.candidates)[number]) => c.fit_reason],
+        ['联系前的准备', (c: (typeof result.candidates)[number]) => c.preparation],
+        ['官网所见邮箱', (c: (typeof result.candidates)[number]) => c.email || '未取得'],
+      ] as const).map(([label,value]) => <tr key={label}><th scope="row">{label}</th>{compared.map(({candidate,index}) => <td key={index}>{value(candidate)}</td>)}</tr>)}
+      <tr><th scope="row">官网依据</th>{compared.map(({candidate,index}) => <td key={index}>{candidate.identity_evidence.map((quote,i) => <p key={i}>{quote.quote}{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">核对官网原文</a>}</p>)}</td>)}</tr>
+    </tbody></table></div></Card>}
+    <div className="discovery-candidates">{ranked.map(({ candidate, index, entry, datasetVersion }, rank) => <article key={index} className="card discovery-candidate">
+      <header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {rank + 1}</span></header>
+      <div className="discovery-keypoints"><h3>研究契合分析</h3><p className="discovery-fit">{candidate.fit_reason}</p><h3>联系前的准备</h3><p className="discovery-preparation">{candidate.preparation}</p></div>
+      {!entry && <div className="discovery-identity">{Array.from(new Set(candidate.identity_evidence.map(e => sources.get(e.source_id)?.url).filter((url): url is string => !!url))).map(url => <a key={url} href={url} target="_blank" rel="noopener noreferrer">查看官网 ↗</a>)}<p className="discovery-muted">{libraryMatches[index].isPending ? '正在核对导师库身份…' : libraryMatches[index].isError ? '导师库核对暂不可用' : '尚未核对到唯一的库内身份'}</p></div>}
+      <details><summary>查看官网依据与后续准备</summary><h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
+        <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
+        {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}
+        <details><summary>本次参考了哪些本人资料</summary><ul>{candidate.profile_fact_ids.map(id => { const fact = result.profile_facts.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong>：{fact.text}</li> : null; })}</ul></details>
+        <div className="discovery-unknowns"><strong>仍需核实</strong><p>当年是否招生、推免接收要求和名额尚未核实。</p>{(candidate.unknowns?.length || 0) > 0 && <ul>{candidate.unknowns?.map((item, i) => <li key={i}>{item}</li>)}</ul>}</div>
+      </details>
+      <div className="discovery-candidate-actions">
+        <div className="discovery-save-row">{reportComplete && <AddIntent discoveryId={job.id} index={index} />}
+        {reportComplete && result.candidates.length > 1 && <label className="discovery-compare-check"><input type="checkbox" checked={comparison.includes(index)} disabled={!comparison.includes(index) && comparison.length >= 3} onChange={event => setComparison(event.target.checked ? [...comparison, index] : comparison.filter(id => id !== index))} /> 加入比较（最多三位）</label>}</div>
+        {entry && <Link to={`/mentor-library/mentors/${encodeURIComponent(entry.id)}?${new URLSearchParams({ dataset_version: datasetVersion || '' })}`}>已入库 · 查看档案和评价</Link>}
+        {!api.active(job) && <Link className="button button--secondary" to={`/mentor-outreach?discovery=${job.id}&candidate=${index}`}>核对论文并准备联系草稿</Link>}
+        {reportComplete && <Link className="text-link" to={searchCandidates([index])}>查找招生与评价线索</Link>}
+      </div>
     </article>)}</div>
     {!!result.clarifications.length && <section className="discovery-clarifications"><h2>接下来这样做</h2><ul><li>{result.candidates.length ? '收藏感兴趣的导师，结合近期论文进一步比较研究方向。' : '细化目标院校或研究主题，开启新一轮匹配。'}</li>{job.request.profile_revision && <li>完善研究方向、地区偏好和申请计划，让推荐更贴近您的目标。</li>}</ul>{job.request.profile_revision && <Link to="/application-profile">完善我的画像</Link>}</section>}
     {!!result.sources.length && <section className="discovery-sources"><h2>本次已读官网</h2><ul>{result.sources.map(source => <SourceText key={`${job.id}-${source.id}`} jobId={job.id} source={source} />)}</ul></section>}
@@ -110,8 +121,8 @@ export default function DiscoveryPage() {
     if (pending.current?.signature !== signature) pending.current = { signature, requestId: crypto.randomUUID() };
     create.mutate({ ...body, request_id: pending.current.requestId });
   };
-  return <div className="discovery-page"><div className="welcome-heading"><div><h1>匹配比较</h1><p>结合您的个性化定制画像或直接描述需求，系统自动为您匹配多位合适的候选导师</p></div><Link className="button button--secondary" to="/mentor-intents">意向导师</Link></div>
-    <div className="discovery-layout"><aside className="discovery-controls"><form className="discovery-form" onSubmit={event => { event.preventDefault(); start(); }}><h2>这次想找谁</h2>
+  return <div className="discovery-page"><PageHead title="匹配比较" description="结合您的个性化定制画像或直接描述需求，系统自动为您匹配多位合适的候选导师" actions={<Link className="button button--secondary" to="/mentor-intents">意向导师</Link>} />
+    <div className={`discovery-layout ${selected ? 'has-job' : ''}`}><aside className="discovery-controls"><form className="card discovery-form" onSubmit={event => { event.preventDefault(); start(); }}><h2>这次想找谁</h2>
       <label>查找方式<select value={useProfile ? 'profile' : 'question'} onChange={event => setUseProfile(event.target.value === 'profile')}><option value="profile">使用研究画像联网查找</option><option value="question">直接描述需求（不使用画像）</option></select></label>
       {useProfile && (profiles.isPending ? <p role="status">正在读取研究画像…</p> : profiles.isError ? <p role="alert">画像读取失败。<button type="button" className="text-link" onClick={() => profiles.refetch()}>重新读取</button></p> : !profiles.data.latest ? <p>先确认一版<Link to="/application-profile">研究画像</Link>，或切换为直接描述需求。</p> : <label>研究画像<select name="profile-revision" value={revision || profiles.data.latest.profile_revision} onChange={event => setRevision(Number(event.target.value))}>{profiles.data.revisions.map(item => <option value={item.profile_revision} key={item.profile_revision}>画像 v{item.profile_revision}</option>)}</select></label>)}
       <label>目标院校、学科或研究问题<SearchHistory field="mentor-discovery.question" value={question} select={setQuestion}><textarea name="research-goal" autoComplete="off" rows={5} value={question} maxLength={2000} onChange={event => setQuestion(event.target.value)} placeholder="例如：寻找长三角高校研究数字劳动、平台治理的社会学导师…" /></SearchHistory></label>
@@ -120,7 +131,7 @@ export default function DiscoveryPage() {
       <button className="button button--primary" disabled={create.isPending || (useProfile ? !profiles.data?.latest : !question.trim()) || !capabilities.data?.ready} type="submit"><Search size={16} aria-hidden="true" />{create.isPending ? '正在提交…' : '开始查找导师'}</button>
       {capabilities.isError && <p className="discovery-error" role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => capabilities.refetch()}>重试</button></p>}{capabilities.data?.ready === false && <p className="discovery-muted">联网搜索尚未配置，请联系管理员。</p>}{create.isError && <p className="discovery-error" role="alert">{api.message(create.error)}</p>}
       <p className="discovery-muted">提交后在后台进行，可离开页面，稍后从记录中查看。</p></form>
-      <section className="discovery-history"><div className="discovery-history-heading"><h2>查找记录</h2><button type="button" className="text-link" onClick={() => history.refetch()}>刷新</button></div>{history.isPending ? <p role="status">正在读取…</p> : history.isError ? <p role="alert">{api.message(history.error)}</p> : history.data.length ? <ul>{history.data.map(item => <li key={item.id}><Link to={`?job=${item.id}`} aria-current={selected === item.id ? 'page' : undefined}><strong>{item.request.question || '按研究画像探索'}</strong><span>{selected === item.id && current.data ? api.status[current.data.status] : api.status[item.status]} · {item.request.profile_revision ? `画像 v${item.request.profile_revision}` : '不使用画像'}</span><time>{formatDate(item.created_at)}</time></Link></li>)}</ul> : <p className="discovery-muted">第一份查找结果会保存在这里。</p>}</section>
-    </aside><section className="discovery-workspace" aria-label="导师查找结果">{!selected ? <div className="discovery-empty"><Compass size={34} aria-hidden="true" /><h2>先从一个研究问题出发</h2><p>写下想了解的方向，或选择已有画像开始。这里会呈现官网依据、匹配分析和联系前需要准备的事项。</p></div> : current.isPending ? <p role="status">正在读取查找进度…</p> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><div className="discovery-result-heading"><h2>{current.data.request.question || '按研究画像探索'}</h2><div>{api.active(current.data) && <button className="button button--secondary" type="button" disabled={action.isPending || current.data.cancel_requested} onClick={() => action.mutate('cancel')}>取消查找</button>}{current.data.can_resume && <button className="button button--secondary" type="button" disabled={action.isPending} onClick={() => action.mutate('resume')}>继续这次查找</button>}</div></div>{current.data.can_resume && <p className="discovery-muted">继续会复用已读来源，尚未完成的外部调用可能重新计费。</p>}{action.isError && <p role="alert" className="discovery-error">{api.message(action.error)}</p>}<Result key={current.data.id} job={current.data} /></>}</section></div>
+      <section className="card discovery-history"><div className="discovery-history-heading"><h2>查找记录</h2><button type="button" className="text-link" onClick={() => history.refetch()}>刷新</button></div>{history.isPending ? <p role="status">正在读取…</p> : history.isError ? <p role="alert">{api.message(history.error)}</p> : history.data.length ? <ul>{history.data.map(item => <li key={item.id}><Link to={`?job=${item.id}`} aria-current={selected === item.id ? 'page' : undefined}><strong>{item.request.question || '按研究画像探索'}</strong><span>{selected === item.id && current.data ? api.status[current.data.status] : api.status[item.status]} · {item.request.profile_revision ? `画像 v${item.request.profile_revision}` : '不使用画像'}</span><time>{formatDate(item.created_at)}</time></Link></li>)}</ul> : <p className="discovery-muted">第一份查找结果会保存在这里。</p>}</section>
+    </aside><section className="discovery-workspace" aria-label="导师查找结果">{!selected ? <Card className="discovery-empty"><EmptyState title="先从一个研究问题出发" description="写下想了解的方向，或选择已有画像开始。这里会呈现官网依据、匹配分析和联系前需要准备的事项。" action={<Link className="button button--secondary" to="/mentor-library">发现导师</Link>} /></Card> : current.isPending ? <div role="status"><p>正在读取查找进度…</p><Skeleton height="var(--space-16)" /></div> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><div className="discovery-result-heading"><h2>{current.data.request.question || '按研究画像探索'}</h2><div>{api.active(current.data) && <button className="button button--secondary" type="button" disabled={action.isPending || current.data.cancel_requested} onClick={() => action.mutate('cancel')}>取消查找</button>}{current.data.can_resume && <button className="button button--secondary" type="button" disabled={action.isPending} onClick={() => action.mutate('resume')}>继续这次查找</button>}</div></div>{current.data.can_resume && <p className="discovery-muted">继续会复用已读来源，尚未完成的外部调用可能重新计费。</p>}{action.isError && <p role="alert" className="discovery-error">{api.message(action.error)}</p>}<Result key={current.data.id} job={current.data} /></>}</section></div>
   </div>;
 }

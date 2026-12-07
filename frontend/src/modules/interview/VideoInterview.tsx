@@ -1,3 +1,5 @@
+import { Loading } from '../../shared/Loading';
+import { PageHead } from '../../shared/PageHead';
 import { useEffect, useRef, useState } from 'react';
 import { Camera, Mic, Volume2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
@@ -217,22 +219,22 @@ export default function VideoInterview() {
     else await requestNext(history);
   }
 
-  return <section className="vi-page"><header className="vi-heading"><h1>视频面试</h1>
-    {phase !== 'setup' && phase !== 'done' && <button className="text-link" onClick={()=>{
+  return <section className="vi-page"><PageHead title="视频面试" actions={phase !== 'setup' && phase !== 'done' && <button className="text-link" onClick={()=>{
       if(window.confirm('退出本次练习并关闭摄像头和麦克风？')) { release(); setPhase('setup'); }
-    }}>退出练习</button>}</header>
+    }}>退出练习</button>} /><Loading active={phase === 'submitting'} label={pendingTurns ? '老师正在根据你的回答组织追问。' : '正在收尾转写…'} />
     {phase === 'setup' ? <div className="vi-setup"><img src={idleImage} alt="女教授面试画面"/>
       <form onSubmit={e=>{e.preventDefault();if(model.data || model.isError) start(model.data?.ready === false);}}><h2>准备三轮口语练习</h2>
       <label>面试方向<select value={track} onChange={e=>setTrack(e.target.value as Track)}>{Object.entries(tracks).map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
       <label>想重点练什么（选填）<input maxLength={300} value={focus} onChange={e=>setFocus(e.target.value)} placeholder="例如：科研项目中的数据处理"/></label>
       <p>摄像头画面仅在本机预览。中文回答在本机实时转写；英文使用浏览器的语音服务。点击「回答完毕」后，前两轮的问答文字会发给陪练模型生成追问。</p>
+      {model.isError && <p role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => model.refetch()}>重试</button></p>}
       {model.data?.ready === false && <p role="status">DeepSeek 尚未连接。可以先练固定题，或连接后使用回答追问。</p>}
       <button className="button button--primary" disabled={model.isPending}>{model.isPending?'正在检查面试服务…':model.data?.ready===false?'开始固定题练习':'开始面试'}</button></form></div>
     : phase === 'done' ? <div className="vi-summary"><h2>已完成三轮面试</h2><ol>{turns.map((t,i)=><li key={i}><h3>{t.question}</h3><p>{t.answer}</p></li>)}</ol>
       <button className="button button--primary" onClick={()=>setPhase('setup')}>再练一次</button></div>
-    : <><div className="vi-round"><strong>{tracks[track]}</strong><span>第 {turns.length+1} / 3 轮</span></div>
+    : <div className="vi-room"><div className="vi-round"><strong>{tracks[track]}</strong><span>第 {turns.length+1} / 3 轮</span></div>
       <div className="vi-stage"><figure><video poster={idleImage} aria-label="面试官" ref={teacher} muted playsInline loop preload="auto" src={talkingVideo}/><figcaption>模拟面试 · {speaking?'正在提问':phase==='submitting'?'准备下一步':'倾听中'}</figcaption></figure>
-      <figure><video ref={self} className="vi-self" autoPlay muted playsInline/>{!camera && <div className="vi-camera-note"><Camera/><span>{cameraNote || '摄像头未开启'}</span>{!cameraNote.startsWith('等待') && <button type="button" onClick={enableCamera}>开启摄像头</button>}</div>}<figcaption>我的画面</figcaption></figure></div>
+      <figure><video ref={self} className="vi-self" autoPlay muted playsInline/>{!camera && <div className="vi-camera-note"><Camera aria-hidden="true"/><span>{cameraNote || '摄像头未开启'}</span>{!cameraNote.startsWith('等待') && <button type="button" onClick={enableCamera}>开启摄像头</button>}</div>}<figcaption>我的画面</figcaption></figure></div>
       {phase==='submitting' ? <section className="vi-answer vi-between" aria-live="polite">
         <h2>{pendingTurns ? (error ? '本轮回答已保留' : '正在准备第 '+(pendingTurns.length+1)+' 题…') : '正在收尾转写…'}</h2>
         {pendingTurns && <><p>{error || '老师正在根据你的回答组织追问。'}</p>
@@ -243,10 +245,10 @@ export default function VideoInterview() {
       {phase==='asking' && <button className="button button--secondary" onClick={takeTurn}>跳过朗读，开始回答</button>}
       {phase==='answering' && <div className="vi-answer"><label>我的回答<textarea maxLength={4000} rows={3} value={text} onChange={e=>{stopInput();setListening(false);write(e.target.value);}} placeholder="回答会转写在这里，也可以直接输入。"/></label>
       <div className="vi-actions"><button className="button button--primary" disabled={!text.trim()&&!listening} onClick={finishAnswer}>回答完毕</button>
-      <button className="text-link" onClick={()=>{if(listening){input.current?.stop();}else listen();}}><Mic size={16}/>{listening?'暂停收音':'继续收音'}</button>
+      <button className="text-link" onClick={()=>{if(listening){input.current?.stop();}else listen();}}><Mic size={16} aria-hidden="true"/>{listening?'暂停收音':'继续收音'}</button>
       <button className="text-link" onClick={()=>ask(question)}>重听题目</button></div></div>}
       {phase==='answering' && voiceNote && <p role="status">{voiceNote}</p>}
-    </>}
+    </div>}
 
   </section>;
 }

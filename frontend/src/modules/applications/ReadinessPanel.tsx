@@ -1,3 +1,5 @@
+import { Card } from '../../shared/Card';
+import { CheckCircle, Circle } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
@@ -32,14 +34,14 @@ export default function ReadinessPanel({ record }: { record: api.Project }) {
         <div className="application-inline"><button type="button" className="button button--secondary" onClick={() => downloadText(`application-${record.id}-v${data.project.revision}.md`, data.markdown, 'text/markdown')}>下载这份清单</button><button type="button" className="text-link" onClick={() => downloadText(`application-${record.id}-v${data.project.revision}.json`, JSON.stringify(data, null, 2), 'application/json')}>导出检查JSON</button></div>
       </div>
       <ul className="application-check-notes">{data.notes.map(note => <li key={note}>{note}</li>)}</ul>
-      <h3>材料与固定版本</h3>
+      <div className="application-readiness-grid"><Card><h3>材料与固定版本</h3>
       {!data.items.length ? <p>这版尚未列出材料。</p> : <ul className="application-check-items">{data.items.map(item => <li key={item.item_id}>
-        <strong>{item.title}</strong><span>{item.done ? '本人已标记准备完成' : '本人尚未标记完成'}</span>
+        <strong className="application-check-title">{item.done ? <CheckCircle size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />}{item.title}</strong><span>{item.done ? '本人已标记准备完成' : '本人尚未标记完成'}</span>
         <p>{item.material_title || '未关联材料标题'}{item.material_revision ? ` · v${item.material_revision}` : ''}</p>
         {item.notes.length ? <ul>{item.notes.map(note => <li key={note}>{note}</li>)}</ul> : null}
       </li>)}</ul>}
-      <h3>时间待核对</h3><ul className="application-check-items">{data.times.map(item => <li key={item.kind}><strong>{item.label} · {api.date(item.at)}</strong><p>{item.note}</p></li>)}</ul>
-      <Link className="text-link" to={`?project=${record.id}`}>返回项目编辑</Link>
+      </Card><Card><h3>时间待核对</h3><ul className="application-check-items">{data.times.map(item => <li key={item.kind}><strong>{item.label} · {api.date(item.at)}</strong><p>{item.note}</p></li>)}</ul>
+      </Card></div><Link className="text-link" to={`?project=${record.id}`}>返回项目编辑</Link>
     </>}
   </section>;
 }

@@ -228,6 +228,45 @@ jobs:
           if-no-files-found: error
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
+      - name: Verify mentor redesign in desktop and narrow Chromium
+        id: mentor_redesign
+        shell: bash
+        run: |
+          mkdir -p var/mentor-redesign-proof
+          BAOYAN_UI_PROOF_ROOT=var/mentor-redesign-proof backend/.venv/bin/python frontend/tests/mentor_redesign_browser.py 2>&1 | tee var/mentor-redesign-proof/run.log
+      - name: Preserve mentor redesign browser evidence
+        if: ${{ !cancelled() && (steps.mentor_redesign.outcome == 'success' || steps.mentor_redesign.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mentor-redesign-${{ github.sha }}
+          path: var/mentor-redesign-proof
+          if-no-files-found: error
+      - name: Verify the discovery-to-outreach handoff in Chromium
+        id: mentor_handoff
+        shell: bash
+        run: |
+          mkdir -p var/mentor-handoff-proof
+          BAOYAN_UI_PROOF_ROOT=var/mentor-handoff-proof backend/.venv/bin/python frontend/tests/mentor_outreach_handoff_browser.py 2>&1 | tee var/mentor-handoff-proof/run.log
+      - name: Preserve mentor handoff browser evidence
+        if: ${{ !cancelled() && (steps.mentor_handoff.outcome == 'success' || steps.mentor_handoff.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mentor-handoff-${{ github.sha }}
+          path: var/mentor-handoff-proof
+          if-no-files-found: error
+      - name: Verify the pixel brand mark, mascot and home intro in desktop and narrow Chromium
+        id: brand_mascot
+        shell: bash
+        run: |
+          mkdir -p var/brand-mascot-proof
+          BAOYAN_UI_PROOF_ROOT=var/brand-mascot-proof backend/.venv/bin/python frontend/tests/brand_mascot_browser.py 2>&1 | tee var/brand-mascot-proof/run.log
+      - name: Preserve brand and mascot browser evidence
+        if: ${{ !cancelled() && (steps.brand_mascot.outcome == 'success' || steps.brand_mascot.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: brand-mascot-${{ github.sha }}
+          path: var/brand-mascot-proof
+          if-no-files-found: error
       - name: Verify structured PPT in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/ppt_browser.py
       - name: Preserve PPT browser evidence

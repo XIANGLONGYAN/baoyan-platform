@@ -1,5 +1,5 @@
 import PlatformConnections from '../modules/information-search/PlatformConnections';
-import bumiluImage from "../assets/bumilu.png";
+import { BrandIdentity } from "../shared/BrandIdentity";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -65,10 +65,7 @@ function AccountMenu({ accountName }: { accountName: string }) {
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link className="brand" to="/" aria-label="研路 AI首页" onClick={onNavigate}>
-      <span className="brand-mark">
-        <img src={bumiluImage} alt="" />
-      </span>
-      <span className="brand-name">研路 AI</span>
+      <BrandIdentity />
     </Link>
   );
 }
@@ -131,7 +128,7 @@ export default function AppHeader({
     <header className="app-header">
       <div className="app-header-bar">
         <button className="icon-button mobile-menu-trigger" type="button" aria-label="打开导航" onClick={onOpenMenu}>
-          <Menu size={21} aria-hidden="true" />
+          <Menu size={20} aria-hidden="true" />
         </button>
         <Brand />
         <nav aria-label="主要导航" className="primary-nav">
@@ -144,16 +141,9 @@ export default function AppHeader({
         </nav>
         <div className="header-actions">
           <PlatformConnections key={pathname} />
-          {connectionFailed && (
-            <div className="connection" role="status">
-              <WifiOff size={16} aria-hidden="true" />
-              <span>连接失败</span>
-              <button onClick={onRetry} type="button">重试</button>
-            </div>
-          )}
           {unread > 0 && (
             <Link to="/notices" className="header-notice" aria-label={`关注通知，${unread}条未读`}>
-              <Bell size={15} aria-hidden="true" />
+              <Bell size={18} aria-hidden="true" />
               <span>新通知 {unread}</span>
             </Link>
           )}
@@ -168,6 +158,13 @@ export default function AppHeader({
           <AccountMenu accountName={accountName} />
         </div>
       </div>
+      {connectionFailed && (
+        <div className="connection" role="status">
+          <WifiOff size={18} aria-hidden="true" />
+          <span>连接失败</span>
+          <button onClick={onRetry} type="button">重试</button>
+        </div>
+      )}
       {tabs && (
         <nav className="section-tabs" aria-label={`${located!.area.title}内的功能`}>
           <div className="section-tabs-inner" ref={tabRow}>
