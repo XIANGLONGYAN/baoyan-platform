@@ -25,7 +25,7 @@
 .new-search .discovery-form { padding: 0; border: 0; background: transparent; }
 .new-search .discovery-form h2 { margin-bottom: 0; }
 .new-search .discovery-form .button { justify-self: start; }
-.new-search .discovery-history { padding: var(--space-4) var(--space-6); background: var(--surface); border-top: 2px solid var(--brand-600); border-radius: 0; }
+.new-search .discovery-history { padding: var(--space-4) var(--space-6); background: var(--surface-sunken); border:0; border-top: 1px solid var(--ink); border-radius: 0; }
 .discovery-history .discovery-muted { margin-bottom: 0; }
 .discovery-result-heading { padding-bottom: var(--space-4); }
 .discovery-result-heading h2 { overflow-wrap: anywhere; }
@@ -37,17 +37,17 @@
 .discovery-candidates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
 .discovery-candidate { display: flex; flex-direction: column; gap: var(--space-4); }
 .discovery-candidate header > div { min-width: 0; }
-.discovery-candidate h2 { font-family: var(--font-editorial); font-size: var(--font-xl); margin-bottom: var(--space-2); color: var(--brand-600); }
+.discovery-candidate h2 { font-family: var(--font-editorial); font-size: var(--font-xl); margin-bottom: var(--space-2); color: var(--ink); }
 .discovery-candidate > header { padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
 .discovery-candidate header p { color: var(--muted); margin: 0; font-size: var(--font-sm); }
-.discovery-ordinal { white-space: nowrap; font-variant-numeric: tabular-nums; padding: 0 var(--space-2); background: var(--brand-50); color: var(--accent); border-radius: var(--radius-sm); }
+.discovery-ordinal { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--paper-stamp); }
 .discovery-keypoints h3:first-child { margin-top: 0; }
 .discovery-keypoints p { font-size: var(--font-sm); margin: 0; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .discovery-fit { -webkit-line-clamp: 3; }
 .discovery-preparation { -webkit-line-clamp: 2; }
 .discovery-identity { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--font-sm); }
 .discovery-identity p { flex-basis: 100%; margin: 0; }
-.discovery-candidate blockquote { margin: var(--space-3) 0; padding: var(--space-3); background: var(--surface-sunken); }
+.discovery-candidate blockquote { margin: var(--space-3) 0; padding: var(--space-2) var(--space-4); border-left:2px solid var(--line-strong); background: var(--surface-sunken); }
 .discovery-candidate blockquote p { margin: 0 0 var(--space-2); }
 .discovery-candidate details p { white-space: pre-wrap; }
 .discovery-unknowns { padding-top: var(--space-4); margin-top: var(--space-4); border-top: 1px solid var(--line); }

@@ -2,15 +2,15 @@
 :root { font-family:var(--font); font-size:var(--font-md); text-autospace:normal; accent-color:var(--accent); }
 html,body { background:var(--bg); color:var(--ink); font-size:var(--font-md); line-height:var(--leading-body); }
 .layout { grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-6); }
-aside { grid-column:span 3; padding:var(--space-4); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); }
-main { grid-column:span 9; padding:var(--space-4); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); }
+aside { grid-column:span 3; padding:var(--space-4); background:var(--surface-sunken); border:0; border-top:1px solid var(--ink); border-radius:0; }
+main { grid-column:span 9; padding:var(--space-6); background:var(--surface); border:1px solid var(--line); border-top:2px solid var(--ink); border-radius:0; }
 #stages { gap:var(--space-1); }
 #stages button { font-size:var(--font-md); padding:var(--space-3); min-height:var(--touch-target); border-radius:var(--radius); color:var(--muted); }
 #stages button:before,#stages button:after { display:none; }
 #stages button.active { background:var(--accent-soft); color:var(--accent); box-shadow:inset 3px 0 var(--accent); font-weight:var(--weight-semibold); }
 #question { padding:0 var(--space-2) var(--space-3) 0; }
 h1,h2,h3 { text-wrap:balance; font-weight:var(--weight-semibold); line-height:var(--leading-heading); }
-#question h2 { color:var(--accent); font-family:var(--font-editorial); font-size:var(--font-xl); margin-bottom:var(--space-3); }
+#question h2 { color:var(--ink); font-family:var(--font-editorial); font-size:var(--font-xl); margin-bottom:var(--space-3); }
 #question h3 { font-size:var(--font-lg); margin-block:var(--space-2); }
 .progress,.hint,.note,.small,.service-status { color:var(--muted); font-size:var(--font-sm); }
 #question .hint,#question .note,#question .small { line-height:var(--leading-body); }

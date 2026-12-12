@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Link, useBlocker } from 'react-router';
+import { Link, useBlocker, useHref } from 'react-router';
 import { useAuth } from '../../accounts/AuthProvider';
 import { Dialog } from '../../../shared/Dialog';
 import { ApiError, request } from '../../../shared/http';
@@ -39,6 +39,7 @@ export function usePptPreview(content: api.Content, template: api.TemplateId, pa
 }
 
 export function PptEditor({ record, listHref }: { record: Material; listHref: string }) {
+  const materialListUrl = useHref(listHref);
   const { user } = useAuth();
   const owner = user!.id;
   const cache = useQueryClient();
@@ -253,7 +254,7 @@ export function PptEditor({ record, listHref }: { record: Material; listHref: st
       await request(`/materials/documents/${record.id}`, { method: 'DELETE', expectedUser: owner });
       if (!alive.current) return;
       leaving.current = true; setDeleteOpen(false); void cache.invalidateQueries({ queryKey: ['materials', owner] });
-      window.location.assign(listHref);
+      window.location.assign(materialListUrl);
     })}>确认删除</button></Dialog>
   </div>;
 }

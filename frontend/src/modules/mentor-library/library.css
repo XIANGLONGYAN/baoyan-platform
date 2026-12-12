@@ -4,7 +4,7 @@
 .ml-page .layout-grid { align-items: start; margin-top: var(--space-6); }
 .ml-search-layout { margin-top: var(--space-6); }
 .ml-search-results { margin-top: var(--space-8); min-width: 0; }
-.ml-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-4); align-items: end; padding: var(--space-6); background: var(--brand-50); border-block: 1px solid var(--line); }
+.ml-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-4); align-items: end; padding: var(--space-4) 0 var(--space-6); border-bottom: 1px solid var(--line); }
 .ml-form label { display: grid; gap: var(--space-2); min-width: 0; font-size: var(--font-sm); }
 .ml-form input { width: 100%; min-width: 0; font-size: var(--font-md); }
 .ml-form .button { min-height: var(--touch-target); }
@@ -15,12 +15,12 @@
 .ml-alternate { border-bottom: 1px solid var(--line); padding-bottom: var(--space-6); }
 .ml-alternate p { color: var(--muted); margin: var(--space-2) 0 0; }
 .ml-alternate a { display: inline-flex; align-items: center; gap: var(--space-2); }
-.ml-register { border-top: 2px solid var(--brand-600); }
+.ml-register { border-top: 2px solid var(--ink); }
 .ml-register-head, .ml-result { display: grid; grid-template-columns: minmax(7em, 1fr) minmax(0, 1.4fr) minmax(0, 2.1fr) minmax(6em, .6fr); align-items: center; gap: var(--space-6); padding: var(--space-4); border-bottom: 1px solid var(--line); }
-.ml-register-head { color: var(--muted); font-size: var(--font-sm); padding-block: var(--space-3); }
+.ml-register-head { color: var(--muted); background:var(--surface-sunken); font-size: var(--font-sm); padding-block: var(--space-3); }
 .ml-result { background: var(--surface); }
 .ml-result > .ml-favorite { justify-self: end; }
-.ml-result h3 { font-size: var(--font-lg); margin: 0; }
+.ml-result h3 { font:700 var(--font-xl)/var(--leading-heading) var(--font-editorial); margin: 0; }
 .ml-result h3 a { text-decoration: none; }
 .ml-result h3 a:hover { text-decoration: underline; }
 .ml-affiliation { display: grid; gap: var(--space-1); }

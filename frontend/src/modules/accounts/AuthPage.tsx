@@ -51,7 +51,7 @@ export default function AuthPage() {
     document.title = `${headings[page]} · 研路 AI`;
     if (location.hash) {
       // Tokens stay in memory for the form; remove them from the visible URL/history.
-      window.history.replaceState(window.history.state, '', location.pathname + location.search);
+      window.history.replaceState(window.history.state, '', window.location.pathname + location.search);
     }
   }, [page, location.hash, location.pathname, location.search]);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
@@ -104,6 +104,10 @@ export default function AuthPage() {
       <Link className="account-home" to="/"><ArrowLeft size={15} aria-hidden="true" />返回首页</Link>
     </div></header>
     <div className="auth-layout">
+      <figure className="account-campus">
+        <img src={import.meta.env.BASE_URL + "assets/paper/old-library.webp"} alt="" />
+        <figcaption><a href={import.meta.env.BASE_URL + "assets/licenses/old-library.txt"}>摄影 Nxzhang17 · CC BY-SA 4.0</a></figcaption>
+      </figure>
       <FormFeedback><main className="auth-panel" id="auth-content" tabIndex={-1}>
         <h1>{headings[page]}</h1>
         {page === 'login' && <p className="account-destination">登录后进入「{pageTitle(destination.split('?')[0])}」</p>}

@@ -6,19 +6,19 @@
 .digest-tabs > button { display:flex; align-items:center; gap:8px; min-height:44px; padding:var(--space-3) var(--space-2); border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--muted); font:inherit; cursor:pointer; }
 .digest-tabs > button[aria-pressed=true] { color:var(--accent); border-bottom-color:var(--accent); font-weight:var(--weight-semibold); }
 .digest-content { min-width:0; }
-.digest-edition { display:flex; align-items:baseline; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line-strong); }
-.digest-edition h2 { margin:0; font-size:var(--font-xl); color:var(--ink); }
+.digest-edition { display:flex; align-items:baseline; gap:12px; padding-bottom:12px; border-bottom:2px solid var(--ink); }
+.digest-edition h2 { margin:0; font:700 var(--font-xl)/var(--leading-heading) var(--font-editorial); color:var(--ink); }
 .digest-latest p { margin:0; white-space:pre-line; line-height:var(--leading-body); }
 .digest-reading { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:6%; align-items:start; padding-top:18px; }
 .digest-headlines h3 { margin:12px 0 0; color:var(--accent); font-size:var(--font-sm); }
 .digest-headlines ul { list-style:none; padding:0; margin:0 0 18px; }
 .digest-headlines li { padding:15px 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
-.digest-headlines li > :is(a,span) { font-size:18px; line-height:1.6; color:var(--ink); font-weight:550; }
+.digest-headlines li > :is(a,span) { font:600 var(--font-lg)/1.6 var(--font-editorial); color:var(--ink); }
 .digest-headlines a:hover { color:var(--accent); text-underline-offset:3px; }
 .digest-headlines a svg { margin-left:6px; color:var(--muted); vertical-align:baseline; }
 .digest-byline { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:5px; color:var(--muted); font-size:var(--font-sm); }
 .digest-latest :is(small,time) { color:var(--muted); font-size:var(--font-sm); font-variant-numeric:tabular-nums; }
-.digest-overview { padding:16px 20px; border-left:2px solid var(--brand-200); background:var(--accent-soft); }
+.digest-overview { padding:16px 20px; border-top:1px solid var(--paper-stamp); background:var(--surface-sunken); }
 .digest-overview h3 { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:15px; color:var(--accent); }
 .digest-overview p { font-size:15px; line-height:1.8; overflow-wrap:anywhere; }
 .digest-empty { padding:var(--space-6); border:1px dashed var(--border); border-radius:var(--radius-lg); background:var(--surface); color:var(--muted); }

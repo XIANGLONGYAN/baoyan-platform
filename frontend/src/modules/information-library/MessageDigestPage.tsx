@@ -1,6 +1,6 @@
 import { PageHead } from '../../shared/PageHead';
 import { useCallback, useRef, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Building2, MessagesSquare } from 'lucide-react';
 import { request } from '../../shared/http';
@@ -90,7 +90,7 @@ function Digest({ owner }: { owner: string }) {
     </div>
     <Dialog open={editing} onClose={closeSetup} title="选择你想关注的来源">
       {editing && <>
-        <div className="information-actions"><a href="/research/messages?digest=official&tools=notices">公告搜索与订阅</a><a href="/research/messages#source-follows">管理定时关注</a><a href="/research/messages?digest=messages&tools=wechat">消息记录与导入</a></div>
+        <div className="information-actions"><Link to="/research/messages?digest=official&tools=notices">公告搜索与订阅</Link><Link to="/research/messages#source-follows">管理定时关注</Link><Link to="/research/messages?digest=messages&tools=wechat">消息记录与导入</Link></div>
         <FollowingPanel onSubmitReady={registerSchool} onDirtyChange={markSchoolDirty}
           onSaved={() => { if (!wechatDirty.current) closeSetup(); }} />
         <WechatSearch managementOpen onDirtyChange={markWechatDirty}

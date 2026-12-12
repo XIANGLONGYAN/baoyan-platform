@@ -4,7 +4,7 @@
 .material-template-link { margin-inline-end: var(--space-2); min-height: var(--touch-target); text-decoration: none; }
 .material-library-layout, .material-create-panel { margin-top: var(--space-6); }
 .material-library-tools { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); margin-bottom:var(--space-4); }
-.material-library-tools h2 { margin:0; font-size:var(--font-xl); }
+.material-library-tools h2 { margin:0; font:700 var(--font-xl)/var(--leading-heading) var(--font-editorial); }
 .material-filter { position:relative; display:flex; align-items:center; min-width:0; }
 .material-filter svg { position:absolute; left:var(--space-3); color:var(--muted); pointer-events:none; }
 .material-filter input { width:100%; min-width:0; padding-left:var(--space-8); }
@@ -13,25 +13,25 @@
 .material-destination select { width:auto; max-width:100%; }
 .material-library-layout { align-items:start; }
 .material-folder-nav { grid-column:span 3; min-width:0; position:sticky; top:calc(var(--header-h) + var(--tabs-h) + var(--space-6)); }
-.material-folder-nav h2 { font-size:var(--font-lg); margin-bottom:var(--space-3); }
+.material-folder-nav h2 { font:600 var(--font-lg)/var(--leading-heading) var(--font-editorial); margin-bottom:var(--space-3); }
 .material-folder-nav nav { display:grid; gap:var(--space-1); margin-bottom:var(--space-3); }
 .material-folder-nav a { display:flex; align-items:center; gap:var(--space-2); padding:var(--space-3); text-decoration:none; border-radius:var(--radius); }
 .material-folder-nav span { min-width:0; overflow-wrap:anywhere; }
 .material-folder-nav small { margin-inline-start:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
 .material-folder-nav svg { flex-shrink:0; color:var(--muted); }
 .material-folders { grid-column:span 9; min-width:0; }
-.materials-home .material-folder { padding:0; margin-bottom:var(--space-6); border:0; border-block:1px solid var(--line); border-radius:0; background:var(--surface); scroll-margin-top:calc(var(--header-h) + var(--tabs-h) + var(--space-6)); }
+.materials-home .material-folder { padding:0; margin-bottom:var(--space-8); border:0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); border-radius:0; background:var(--surface); scroll-margin-top:calc(var(--header-h) + var(--tabs-h) + var(--space-6)); }
 .material-folder-head { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); padding:var(--space-4); flex-wrap:wrap; }
 .materials-home .material-folder-toggle { flex:1; display:flex; align-items:center; gap:var(--space-2); border:0; background:none; padding:0; min-width:0; text-align:left; }
 .material-folder-toggle h3 { font-size:var(--font-lg); margin:0; overflow-wrap:anywhere; }
-.material-folder-head h3 { color:var(--brand-600); }
+.material-folder-head h3 { color:var(--ink); font-family:var(--font-editorial); }
 .material-folder-toggle svg { flex-shrink:0; color:var(--muted); }
 .material-folder-toggle span { font-size:var(--font-sm); color:var(--muted); font-variant-numeric:tabular-nums; }
 .material-folder-toggle .closed { transform:rotate(-90deg); }
 .material-folder-actions { display:flex; gap:var(--space-3); flex-wrap:wrap; }
 .material-folder-actions button { display:inline-flex; align-items:center; gap:var(--space-1); }
 .material-folder-actions button[aria-label^="删除"] { color:var(--danger-600); }
-.material-folder-head { background:var(--brand-50); }
+.material-folder-head { background:var(--surface-sunken); border-bottom:1px solid var(--line); }
 .materials-home .material-folder-toggle:disabled { opacity:1; cursor:default; }
 .material-folder-content { padding:0 var(--space-4) var(--space-3); }
 .material-folder-content ul { padding:0; list-style:none; margin:0; }
@@ -70,6 +70,12 @@
  .materials-home button,.material-folder-nav a { min-height:var(--touch-target); }
 }
 .material-create-panel { position:relative; }
+@media(min-width:901px) {
+ .material-folder-nav { padding-right:var(--space-6); border-right:1px solid var(--line); }
+ .material-folder-nav nav { gap:0; border-block:1px solid var(--line); }
+ .material-folder-nav a { border-radius:0; }
+ .material-folder-nav a + a { border-top:1px solid var(--line); }
+}
 .material-create-panel > .material-destination { position:absolute; top:var(--space-6); right:var(--space-6); display:flex; max-width:45%; gap:var(--space-3); }
 .material-create-panel .material-start-section > .page-section-head { min-height:var(--control-h); padding-right:50%; }
 @media(max-width:900px) {

@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, CalendarClock, Check, ClipboardCheck, Inbox, Undo2 } from "lucide-react";
+import { Check, Inbox, Undo2 } from "lucide-react";
 import { Link } from "react-router";
 import * as api from "../../modules/applications/api";
 import { Skeleton } from "../../shared/Skeleton";
@@ -8,7 +8,6 @@ import { countdown } from "../journey";
 import { dueTime, inboxMessages, type InboxMessage } from "./inbox";
 
 const filters = ["全部", "截止", "待办", "提醒"] as const;
-const groupIcons = { 截止: CalendarClock, 待办: ClipboardCheck, 提醒: Bell };
 const batch = 6;
 
 async function readPages<T>(signal: AbortSignal, read: (offset: number) => Promise<{ items: T[]; total: number }>) {
@@ -39,14 +38,13 @@ async function toggleMessage(row: InboxMessage) {
   });
 }
 
-const monthFormat = new Intl.DateTimeFormat("zh-CN", { month: "long", timeZone: "Asia/Shanghai" });
+const monthFormat = new Intl.DateTimeFormat("zh-CN", { month: "numeric", timeZone: "Asia/Shanghai" });
 const dayFormat = new Intl.DateTimeFormat("en", { day: "2-digit", timeZone: "Asia/Shanghai" });
 const clockFormat = new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Shanghai" });
 
 function MessageRow({ row, firstDue, disabled, onToggle }: {
   row: InboxMessage; firstDue: boolean; disabled: boolean; onToggle: () => void;
 }) {
-  const Icon = groupIcons[row.group];
   const metaId = useId();
   const label = row.action.kind === "reminder" ? api.reminderKinds[row.action.reminder.kind] : "";
   const time = row.when ? dueTime(row.when) : undefined;
@@ -55,7 +53,7 @@ function MessageRow({ row, firstDue, disabled, onToggle }: {
   return <li className="workspace-message" data-completed={row.done || undefined} data-first-due={firstDue || undefined}>
     {dated && row.when ? <time className="workspace-message-date" dateTime={row.when} aria-label={api.date(new Date(time).toISOString())}>
       <span>{monthFormat.format(time)}</span><b>{dayFormat.format(time)}</b>
-    </time> : <span className="workspace-message-icon"><Icon size={20} aria-hidden="true" /></span>}
+    </time> : <span className="workspace-message-icon">{row.group}</span>}
     <div className="workspace-message-copy">
       <Link to={row.href} aria-describedby={metaId}>{row.title}</Link>
       <div id={metaId} className="workspace-message-meta">

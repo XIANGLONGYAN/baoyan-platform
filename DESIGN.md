@@ -1,34 +1,35 @@
 ---
 name: 研路 AI
-description: 松绿校园。公共首页演示保研准备流程，登录后的工作台用于搜索、处理事项和打卡。
+description: 纸页研习。校园手册介绍保研准备流程，工作台提供检索、消息处理和每日签。
 colors:
-  bg: "#f6f8f3"
-  surface: "#ffffff"
-  surface-sunken: "#f6f8f3"
-  ink: "#152e26"
-  ink-2: "#152e26"
-  muted: "#51675d"
-  subtle: "#607368"
-  line: "#dce3d9"
-  line-strong: "#cfd9cf"
-  accent: "#174c3b"
-  accent-hover: "#103e30"
-  accent-soft: "#eef4ec"
-  focus: "#22644c"
-  campus-sun: "#e4eeb1"
-  brand-50: "#eef4ec"
-  brand-100: "#dfeadb"
-  brand-200: "#adc8b5"
-  brand-500: "#22644c"
-  brand-600: "#174c3b"
-  brand-700: "#103e30"
-  brand-800: "#0b3025"
-  fawn-50: "#f7f2ed"
-  fawn-100: "#eee2d8"
-  fawn-600: "#94623e"
-  fawn-700: "#795035"
-  danger-50: "#fcf1ef"
-  danger-600: "#ac352b"
+  bg: "#faf9f4"
+  surface: "#fffef9"
+  surface-sunken: "#f3f1e8"
+  ink: "#262922"
+  ink-2: "#262922"
+  muted: "#606159"
+  subtle: "#68695e"
+  line: "#d9d7c9"
+  line-strong: "#bab8a7"
+  accent: "#214d3e"
+  accent-hover: "#193f32"
+  accent-soft: "#edf1e8"
+  focus: "#35694e"
+  paper-stamp: "#a44331"
+  campus-sun: "#f0e8d5"
+  brand-50: "#edf1e8"
+  brand-100: "#dde5d9"
+  brand-200: "#acbfae"
+  brand-500: "#35694e"
+  brand-600: "#214d3e"
+  brand-700: "#193f32"
+  brand-800: "#173328"
+  fawn-50: "#f9f1e8"
+  fawn-100: "#f4e6d8"
+  fawn-600: "#925533"
+  fawn-700: "#7b432a"
+  danger-50: "#faeee8"
+  danger-600: "#ac302d"
 typography:
   display:
     fontFamily: "var(--font-editorial)"
@@ -54,10 +55,10 @@ typography:
     fontSize: "14px"
     fontWeight: 500
 rounded:
-  sm: "4px"
-  md: "6px"
-  lg: "8px"
-  xl: "12px"
+  sm: "2px"
+  md: "3px"
+  lg: "4px"
+  xl: "6px"
 spacing:
   content: "1280px"
   public-content: "1200px"
@@ -92,15 +93,15 @@ components:
     textColor: "{colors.danger-600}"
 ---
 
-# 研路 AI · 松绿校园
+# 研路 AI · 纸页研习
 
-公共首页帮助第一次来访的学生判断哪个功能有用。工作台帮助已经开始准备的学生处理手头事项。两个入口沿用同一个松绿字标、像素鹿、宋体标题和中文界面控件，密度随任务变化。共享颜色、字体、间距以及控件状态以 [styles.css](frontend/src/app/styles.css) 与 [foundation.css](frontend/src/shared/foundation.css) 为准。
+公共首页以大学图书馆摄影、宋体标题和砖红印记介绍五个模块。进入工作台后，学生可以检索、处理消息或打卡。业务页以纸色底、墨色标题和细线组织信息；长正文、日期、表单使用易于扫读的无衬线字。共享颜色、字体、间距以及控件状态以 [styles.css](frontend/src/app/styles.css) 与 [foundation.css](frontend/src/shared/foundation.css) 为准。
 
 ## 两个入口
 
 | 入口 | 首屏与内容 | 导航 |
 | --- | --- | --- |
-| 公共首页 `/` | 标题「保研有问题，来问问研路 AI」配松绿底和流动校名。用同一段示例科研经历展示画像、简历、面试追问与申请材料之间的关系，再呈现五个模块的短演示。 | 首屏主操作「进入工作台」，次操作「看功能演示」。五个模块的锚点能直接跳到演示，每个模块另有真实业务入口。访客和已登录用户看同一页。 |
+| 公共首页 `/` | 标题「保研有问题，来问问研路 AI」配老图书馆摄影与校名带。以个人画像为第一段演示，串起简历、面试和申请清单，之后逐章呈现其他模块。 | 首屏链接「看模块演示」和「进入工作台」。五个模块的锚点可直接跳到对应演示，各章提供业务入口。访客和已登录用户看同一页。 |
 | 工作台 `/workspace` | 「今天，把眼前的一件事做好。」之后紧接搜索，支持「经验与信息」和「院校公告」。消息中心与每日打卡并排，下面是常用功能。在窄屏上依次显示。 | 品牌链接回公共首页。工作台和五个业务区可从主导航进入，小屏使用菜单。直接登录后进工作台；从受保护页面登录后返回原目标。 |
 
 公共首页只展示已标明的示例。每个模块有一句负责人确认的价值文案，直接在场景数据中维护。动画呈现同一个对象的前后变化，例如把已经确认的科研经历放进简历，或把夏令营申请关联的材料带到日历节点。[首页与演示](frontend/src/app/landing/PublicHome.tsx) · [正式文案与步骤](frontend/src/app/landing/scenes.ts)
@@ -110,10 +111,10 @@ components:
 ## 配色与排版
 
 - 页面使用纸白的浅底 `--bg`，表单、编辑面和弹层使用白色 `--surface`。正文用 `--ink`，来源、日期、副标题用 `--muted`。
-- 松绿 `--accent` 用于主要按钮、链接、当前导航和区块顶部横线。浅绿用于选中行，浅栗色用于截止和需要关注的状态。错误信息使用 `--danger-600`，同时给出能读懂的反馈。首页主按钮和签印可以使用浅黄绿 `--campus-sun`。
+- 松绿 `--accent` 用于主要按钮、链接和选中状态。砖红 `--paper-stamp` 用于签章、来源提示和日历中的当天标记。截止状态搭配日期文字，错误信息使用 `--danger-600` 和具体反馈。
 - 首屏、工作台鼓励语和业务页标题用 `--font-editorial`。输入框、按钮、长正文、表格和日期用 `--font`。接口返回的长院系名、论文标题和文件名允许换行；日期使用等宽数字。
 - 工作台标题在桌面为 44px，在手机降至 32px 或 28px。通用业务页标题在桌面为 36px，小屏为 28px。正文和表单 16px，次级操作和日期多用 14px。12px 用于短来源和计数，长正文和重要操作保留常规字号。
-- 页面基于任务选择分栏比例。工作台让消息区占较大宽度；导师比较保留对齐的字段，材料编辑器优先保证正文阅读宽度。用分隔线建立连续的阅读顺序，使用卡片承载独立材料、结果或工具。
+- 页面基于任务选择分栏比例。导师名录对齐姓名、单位和方向；材料使用左侧目录与按文件夹排列的清单，文稿保留较宽行距。消息速递按标题、来源与日期排列。细线分隔条目，单独的编辑面用较亮的纸色区分。
 
 ## 业务页面
 

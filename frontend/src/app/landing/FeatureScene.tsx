@@ -118,35 +118,37 @@ export function FeatureScene({ feature, reducedMotion }: { feature: Feature; red
   const ToggleIcon = phase === "playing" ? Pause : phase === "finished" ? RotateCcw : Play;
   const controlLabel = phase === "playing" ? "暂停演示" : phase === "finished" ? "重播演示" : phase === "paused" ? "继续演示" : "播放演示";
   return <section className="campus-feature" id={id} aria-labelledby={id + "-title"}>
-    <div className="campus-width campus-feature-inner">
-      <div className="campus-feature-copy">
-        <h2 id={id + "-title"}><Icon aria-hidden="true" />{name}</h2>
-        <p className="campus-promise">{copy}</p>
+    <div className="campus-width">
+      <div className="campus-chapter-heading">
+        <h2 id={id + "-title"}>{name}</h2>
         <div className="campus-entries">
           <Link to={entry}>{action}<ArrowUpRight aria-hidden="true" /></Link>
           {id === "interview" && <Link to="/interview/video">视频面试<ArrowUpRight aria-hidden="true" /></Link>}
         </div>
       </div>
-      <div ref={ref} className="campus-demo">
-        <div className="campus-demo-head">
-          <span><Icon size={16} aria-hidden="true" />{name}演示</span>
-          <small>示例学生</small>
-        </div>
-        <div className="campus-demo-steps" role="group" aria-label={name + "演示步骤"}>
-          {steps.map((title, i) => <button className="campus-step" type="button" key={title}
-            onClick={() => selectStep(i)} aria-pressed={step === i}>{title}</button>)}
-        </div>
-        <div className="campus-stage">
-          <div className="campus-scene-content" key={step} aria-live={phase === "playing" ? "off" : "polite"}>
-            <SceneContent id={id} step={step} draft={draft} onEdit={value => { setDraft(value); setSavedDraft(false); }} />
+      <div className="campus-feature-inner">
+        <p className="campus-promise">{copy}</p>
+        <div ref={ref} className="campus-demo">
+          <div className="campus-demo-head">
+            <span><Icon size={16} aria-hidden="true" />{name}演示</span>
+            <small>示例学生</small>
           </div>
-          <div className="campus-controls">
-            {step < 2 && <button className="campus-command" type="button" onClick={() => selectStep(step + 1)}>{commands[id][step]}<ArrowRight size={15} aria-hidden="true" /></button>}
-            {step === 2 && id === "profile" && <button className="campus-command" type="button" onClick={() => setSavedDraft(true)}><Check size={15} aria-hidden="true" />{savedDraft ? "已暂存示例" : "保存示例修改"}</button>}
-            {!reducedMotion && <button className="campus-play" type="button" onClick={toggle} aria-label={name + "：" + controlLabel}><ToggleIcon size={15} aria-hidden="true" />{controlLabel}</button>}
+          <div className="campus-demo-steps" role="group" aria-label={name + "演示步骤"}>
+            {steps.map((title, i) => <button className="campus-step" type="button" key={title}
+              onClick={() => selectStep(i)} aria-pressed={step === i}>{title}</button>)}
           </div>
+          <div className="campus-stage">
+            <div className="campus-scene-content" key={step} aria-live={phase === "playing" ? "off" : "polite"}>
+              <SceneContent id={id} step={step} draft={draft} onEdit={value => { setDraft(value); setSavedDraft(false); }} />
+            </div>
+            <div className="campus-controls">
+              {step < 2 && <button className="campus-command" type="button" onClick={() => selectStep(step + 1)}>{commands[id][step]}<ArrowRight size={15} aria-hidden="true" /></button>}
+              {step === 2 && id === "profile" && <button className="campus-command" type="button" onClick={() => setSavedDraft(true)}><Check size={15} aria-hidden="true" />{savedDraft ? "已暂存示例" : "保存示例修改"}</button>}
+              {!reducedMotion && <button className="campus-play" type="button" onClick={toggle} aria-label={name + "：" + controlLabel}><ToggleIcon size={15} aria-hidden="true" />{controlLabel}</button>}
+            </div>
+          </div>
+          {reducedMotion && <p className="campus-static"><StageIcon size={15} aria-hidden="true" />{summaries.join(" → ")}</p>}
         </div>
-        {reducedMotion && <p className="campus-static"><StageIcon size={15} aria-hidden="true" />{summaries.join(" → ")}</p>}
       </div>
     </div>
   </section>;

@@ -177,7 +177,7 @@
 .application-overview.layout-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(15rem, 1fr); grid-template-rows: auto; align-items: start; }
 .application-overview .application-library, .application-overview > .application-reminders { grid-column: auto; grid-row: auto; }
 .project-collection-head, .project-overview header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.project-collection-head h2 { display: flex; align-items: baseline; gap: .6rem; margin: 0; }
+.project-collection-head h2 { display: flex; align-items: baseline; gap: .6rem; margin: 0; font:700 var(--font-xl)/var(--leading-heading) var(--font-editorial); }
 .project-collection-head small { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .applications-page .application-project-search { display: flex; align-items: center; gap: .4rem; padding-inline: .65rem; border-bottom: 1px solid var(--line-strong); }
 .application-project-search input[type=search] { background: transparent; border: 0; min-height: 40px; max-width: 14rem; }
@@ -186,7 +186,10 @@
 .project-collection-filters summary span { color: var(--muted); font-size: .82rem; }
 .project-collection-filters > div { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0 0 .8rem; }
 .project-collection-filters label { min-width: 9rem; }
+.application-library ul { border-top: 2px solid var(--ink); }
 .application-library .project-name { display: grid; gap: .3rem; }
+.application-library .project-name strong { font:700 var(--font-xl)/var(--leading-ui) var(--font-editorial); }
+.application-overview > .application-reminders { border:0; border-top:1px solid var(--paper-stamp); border-radius:0; background:var(--surface-sunken); }
 .application-library .project-name span { font-size: .9rem; color: var(--muted); }
 .application-library li > a { grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .7rem 1rem; }
 .application-library .project-material-count { font-size: .83rem; font-variant-numeric: tabular-nums; color: var(--muted); text-align: end; }

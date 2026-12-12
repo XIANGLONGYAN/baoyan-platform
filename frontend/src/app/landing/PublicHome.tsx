@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { ArrowDown, ArrowRight, ClipboardCheck, FileText, ListChecks, MessagesSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ClipboardCheck, FileText, ListChecks, MessagesSquare } from "lucide-react";
 import { Link } from "react-router";
 import { BrandIdentity } from "../../shared/BrandIdentity";
-import { CampusMap } from "./CampusMap";
+import { SchoolRibbon } from "./SchoolRibbon";
 import { FeatureScene } from "./FeatureScene";
 import { experience, features } from "./scenes";
 import "./landing.css";
@@ -34,25 +34,28 @@ export default function PublicHome() {
     <header className="campus-header">
       <div className="campus-width campus-bar">
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
-        <nav aria-label="主导航"><Link to="/" aria-current="page">首页</Link><Link to="/workspace">工作台<ArrowRight size={15} aria-hidden="true" /></Link></nav>
+        <nav aria-label="主导航"><Link to="/" aria-current="page">首页</Link><a href="#profile">模块演示</a><Link to="/workspace">工作台<ArrowUpRight size={15} aria-hidden="true" /></Link></nav>
       </div>
     </header>
     <main id="main-content" tabIndex={-1}>
-      <section className="campus-hero" aria-labelledby="campus-title">
-        <CampusMap reducedMotion={reducedMotion} />
-        <div className="campus-width campus-hero-inner">
-          <h1 id="campus-title"><span>保研有问题，</span><span>来问问研路 AI</span></h1>
-          <p>从梳理第一段科研经历，到提交最后一份申请。</p>
-          <div className="campus-actions">
-            <Link to="/workspace" className="campus-primary">进入工作台<ArrowRight aria-hidden="true" size={17} /></Link>
-            <a href="#journey" className="campus-secondary">看功能演示<ArrowDown aria-hidden="true" size={17} /></a>
+      <div className="campus-width">
+        <section className="campus-hero" aria-labelledby="campus-title">
+          <img className="campus-photo" src={import.meta.env.BASE_URL + "assets/paper/old-library.webp"} alt="" width="1177" height="757" fetchPriority="high" />
+          <div className="campus-hero-inner">
+            <p className="campus-kicker">保研工作手册</p>
+            <h1 id="campus-title"><span>保研有问题，</span><span>来问问研路 <em>AI</em></span></h1>
+            <p className="campus-lead">从梳理第一段科研经历，到提交最后一份申请。</p>
+            <div className="campus-actions">
+              <a href="#profile" className="campus-primary">看模块演示<ArrowRight aria-hidden="true" size={17} /></a>
+              <Link to="/workspace" className="campus-secondary">进入工作台<ArrowUpRight aria-hidden="true" size={16} /></Link>
+            </div>
           </div>
-        </div>
-      </section>
-      <nav className="campus-module-nav" aria-label="首页模块">
-        <div className="campus-width">{features.map(({ id, icon: Icon, name }) =>
-          <a key={id} href={"#" + id}><Icon size={17} aria-hidden="true" />{name}</a>)}</div>
-      </nav>
+          <span className="campus-seal" aria-hidden="true">研<br />路</span>
+          <a className="campus-photo-caption" href="#photo-credit">清华大学老图书馆</a>
+        </section>
+        <SchoolRibbon reducedMotion={reducedMotion} />
+      </div>
+      <FeatureScene feature={features[0]} reducedMotion={reducedMotion} />
       <section className="campus-story" id="journey" aria-labelledby="journey-title">
         <div className="campus-width">
           <div className="campus-story-intro">
@@ -63,13 +66,17 @@ export default function PublicHome() {
             <li key={name}><a href={"#" + target}><Icon size={19} aria-hidden="true" /><span><strong>{name}</strong><small>{line}</small></span></a></li>)}</ol>
         </div>
       </section>
-      {features.map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
+      <nav className="campus-module-nav campus-width" aria-label="首页模块">
+        {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
+      </nav>
+      {features.slice(1).map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
     </main>
     <footer className="campus-footer">
       <div className="campus-width">
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
         <nav aria-label="页脚导航"><a href="#campus-title">返回顶部</a><Link to="/workspace">进入工作台<ArrowRight size={15} aria-hidden="true" /></Link></nav>
         <small>© {new Date().getFullYear()} 研路 AI</small>
+        <small className="campus-credits" id="photo-credit">老图书馆摄影 <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Old_Library.jpg">Nxzhang17</a> · 双色改编，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
       </div>
     </footer>
   </div>;
