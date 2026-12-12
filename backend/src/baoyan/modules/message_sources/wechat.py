@@ -126,6 +126,10 @@ def parse_article(data, url, *, include_publisher=False):
     if include_publisher or full_keys:
         result['publisher'], result['publisher_id'], result['publisher_alias'] = article_identity(soup, url)
         if result['publisher_id']:
+            timestamps = {int(value) for script in soup.select('head script, body > script[nonce][reportloaderror]')
+                          for value in re.findall(r'''(?m)^\s*(?:var|let|const)\s+(?:ct|create_time)\s*=\s*["']?(\d{10})["']?\s*;''', script.get_text())}
+            if len(timestamps)==1:
+                result['published_at']=timestamps.pop()
             keys = set()
             for script in soup.select('head script, body > script[nonce][reportloaderror]'):
                 code = script.get_text()

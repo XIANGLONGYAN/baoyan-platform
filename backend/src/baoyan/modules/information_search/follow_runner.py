@@ -39,6 +39,8 @@ def wechat_check_error(items):
 
 
 def wechat_evidence(follow, hits):
+    if follow.get('recurring') and ('publisher_id' in follow['criteria'] or 'account' in follow['criteria']):
+        follow['public_publication_check'] = True
     follow['original_publishers'] = {hit.url: hit._publisher_id for hit in hits}
     follow['verified_articles'] = {
         (json.dumps(hit.source_key()), hit.url): hit for hit in hits if hit._article_key and hit.verified_publisher_id
@@ -70,8 +72,24 @@ async def collect_zhihu(query, searcher):
     return evidence, None
 
 
+def publisher_terms(criteria):
+    fields = ('school', 'department', 'topic', 'publisher_topics', 'keywords')
+    terms=[]
+    for key in fields:
+        value=criteria.get(key)
+        for term in (value if isinstance(value,list) else [value]):
+            if isinstance(term,str) and term.strip() and term.strip() not in terms:
+                terms.append(term.strip())
+    return terms
+
+
+def publisher_query(name, criteria):
+    terms=publisher_terms(criteria)
+    return ' '.join([name,*terms,'公众号 最新文章'])[:105]
+
+
 async def search_unlisted_publisher(criteria, options):
-    query = criteria['name'] + ' 推免 夏令营 最新通知'
+    query = publisher_query(criteria['name'], criteria)
     result = None
     search_error = None
     try:
@@ -130,7 +148,7 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
             unlisted = criteria.get('unlisted_publisher') is True
             options = {'publisher_id': publisher, 'short_links': follow.get('short_links')}
             result = (await search_unlisted_publisher(criteria, options) if unlisted else
-                      await search_wechat(criteria['name'] + ' 推免 夏令营 最新通知', **options))
+                      await search_wechat(publisher_query(criteria['name'], criteria), **options))
             if selected_only and (not selected_publisher(publisher) or any(
                 hit.read_status == 'readable' and (hit.bucket != 'selected' or hit.follow_account != 'biz:' + publisher)
                 for hit in result.items
@@ -150,7 +168,7 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None):
         evidence_url = UNIVERSITY_WECHAT_IDS.get(account)
         if not evidence_url or account not in CAMPUS_NAMES:
             raise WebError('FOLLOW_TARGET_INVALID')
-        result = await search_wechat(f'{CAMPUS_NAMES[account]} 推免 夏令营 最新通知', campus_alias=account)
+        result = await search_wechat(publisher_query(CAMPUS_NAMES[account], criteria), campus_alias=account)
         hits = [hit for hit in result.items if hit.read_status == 'readable'
                 and hit.evidence_url == evidence_url and source_url('wechat', hit.url)]
         return wechat_evidence(follow, hits), wechat_check_error(result.items)
@@ -205,6 +223,16 @@ def run_due(store, *, task_store, xhs_enabled, clock=time.time, owner_active=can
         return
     if error and error not in PAUSE | {'FOLLOW_ACCOUNT_STATUS_UNAVAILABLE', 'ZHIHU_FREE_QUOTA_UNAVAILABLE'}:
         error = 'FOLLOW_TEMPORARILY_UNAVAILABLE'
+    checked = int(clock())
+    if evidence and follow.get('public_publication_check'):
+        dated = []
+        for item in evidence:
+            hit = follow['verified_articles'].get((item[0], item[2]))
+            if hit and type(hit._published_at) is int and 0 < hit._published_at <= checked:
+                dated.append(item)
+        if not dated and not error:
+            error = 'FOLLOW_PUBLICATION_TIME_UNAVAILABLE'
+        evidence = dated
     store.finish(follow, [(key, title[:500], url, excerpt[:260])
                           for key, title, url, excerpt in evidence],
-                 error, now=int(clock()), pause=error in PAUSE)
+                 error, now=checked, pause=error in PAUSE)

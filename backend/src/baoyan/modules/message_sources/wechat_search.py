@@ -33,6 +33,7 @@ class WeChatHit(BaseModel):
     _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
     _access_restricted: bool = PrivateAttr(default=False)
 
+    _published_at: int | None = PrivateAttr(default=None)
     _publisher_id: str = PrivateAttr(default='')
     _publisher_alias: str = PrivateAttr(default='')
 
@@ -105,6 +106,7 @@ async def read_hit(hit):
     except ValueError:
         return '', ''
     hit._article_key = data.get('article_key')
+    hit._published_at = data.get('published_at')
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
     hit._read_text = data['text']

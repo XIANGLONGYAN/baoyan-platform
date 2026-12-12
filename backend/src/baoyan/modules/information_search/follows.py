@@ -1,6 +1,7 @@
 """Owner-scoped scheduling state and small, deduplicated evidence history."""
 
 from contextlib import closing, contextmanager
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,17 @@ class UpdatesUnavailable(Exception):
 
 
 PUBLISHER_BASELINE = "(platform='wechat' AND json_type(criteria,'$.publisher_id')='text')"
+
+
+def next_custom_due(criteria, now):
+    schedule = criteria['schedule']
+    local = datetime.fromtimestamp(now, timezone(timedelta(hours=8)))
+    hours, minutes = map(int, schedule['time_of_day'].split(':'))
+    anchor = int(local.replace(hour=hours, minute=minutes, second=0, microsecond=0).timestamp())
+    if anchor > now:
+        return anchor
+    interval = check_interval(criteria)
+    return anchor + ((now - anchor) // interval + 1) * interval
 
 
 def same_original(parsed, path, identity):
@@ -128,7 +140,25 @@ class Store:
                 db.execute(f'DELETE FROM wechat_baselines WHERE follow_id IN ({invalid})')
                 db.commit()
             wechat_delivery.init(db)
+            db.execute("""CREATE TABLE IF NOT EXISTS wechat_publisher_lookup_receipts(
+                owner TEXT NOT NULL, url TEXT NOT NULL, publisher TEXT NOT NULL, expires INTEGER NOT NULL,
+                article TEXT NOT NULL, PRIMARY KEY(owner,url,publisher))""")
             yield db
+
+    def save_lookup_receipts(self, owner, articles):
+        now = int(time.time())
+        with self.database() as db:
+            db.execute('DELETE FROM wechat_publisher_lookup_receipts WHERE expires<=?', (now,))
+            db.executemany('INSERT OR REPLACE INTO wechat_publisher_lookup_receipts VALUES(?,?,?,?,?)',
+                           [(owner, a['url'], a['publisher_id'], now + 600, json.dumps(a, ensure_ascii=False)) for a in articles])
+
+    def lookup_receipt(self, owner, url, publisher):
+        if not publisher:
+            return None
+        with self.database() as db:
+            row = db.execute("""SELECT article FROM wechat_publisher_lookup_receipts
+                WHERE owner=? AND url=? AND publisher=? AND expires>?""", (owner,url,publisher,int(time.time()))).fetchone()
+        return json.loads(row[0]) if row else None
 
     def list(self, owner):
         with self.database() as db:
@@ -140,7 +170,8 @@ class Store:
                 FROM follows LEFT JOIN wechat_baselines b ON b.follow_id=follows.id
                 WHERE owner=? AND {ACTIVE_SCOPE} ORDER BY label,id""", (owner,)).fetchall()
             return [
-                dict(row, updates_available=not row['baseline_ready'],
+                dict(row, publisher_topics=json.loads(row['criteria']).get('publisher_topics', []),
+                     schedule=json.loads(row['criteria']).get('schedule'), updates_available=not row['baseline_ready'],
                      recurring_available=row['platform'] == 'wechat' and not row['target'].startswith('topic-discovery:')
                                         and wechat_delivery.can_enable(row),
                      evidence=[dict(item) for item in db.execute(
@@ -150,7 +181,7 @@ class Store:
                 for row in follows
             ]
 
-    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None, seed_publisher=None):
+    def add(self, owner, platform, target, label, criteria, *, enabled=False, seed=None, seed_publisher=None, recurring_on_create=False):
         with self.database() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT id FROM follows WHERE owner=? AND platform=? AND target=?',
@@ -158,12 +189,19 @@ class Store:
             if existing:
                 identifier = existing['id']
             else:
+                if recurring_on_create and not (enabled and wechat_delivery.can_enable(
+                        {'platform': platform, 'target': target, 'criteria': json.dumps(criteria)})):
+                    raise UpdatesUnavailable
                 count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
                 if count >= MAX_FOLLOWS:
                     return None
                 identifier = uuid4().hex
+                if platform == 'wechat' and ('publisher_id' in criteria or 'account' in criteria):
+                    criteria = {**criteria, 'follow_started_at': int(time.time())}
                 db.execute('INSERT INTO follows(id,owner,platform,target,label,criteria,enabled,due) VALUES (?,?,?,?,?,?,?,?)',
                            (identifier, owner, platform, target, label, json.dumps(criteria, ensure_ascii=False), enabled, int(time.time()) if enabled else None))
+                if recurring_on_create:
+                    db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier, owner))
             if seed is not None:
                 if platform == 'wechat':
                     key = verified_evidence_key(db, identifier, seed[0], seed[2], seed_publisher)
@@ -194,11 +232,31 @@ class Store:
                     db.execute('INSERT INTO wechat_delivery_permissions VALUES(?,?)', (identifier, owner))
                 else:
                     db.execute('DELETE FROM wechat_delivery_permissions WHERE follow_id=? AND owner=?', (identifier, owner))
+            criteria = json.loads(found['criteria'])
+            now = int(time.time())
+            start = next_custom_due(criteria, now) if use_recurring and 'schedule' in criteria else now
             if bool(found['enabled']) != enabled or use_recurring != bool(found['recurring']):
                 db.execute("""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                     error=CASE WHEN ? THEN NULL ELSE error END WHERE owner=? AND id=?""",
-                           (enabled, int(time.time()) if enabled and (use_recurring or not found['ready']) else None,
+                           (enabled, start if enabled and (use_recurring or not found['ready']) else None,
                             enabled, owner, identifier))
+            return True
+
+    def set_schedule(self, owner, identifier, schedule):
+        with self.database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute(f"SELECT *,{RECURRING} AS recurring FROM follows WHERE owner=? AND id=? AND platform='wechat'",(owner,identifier)).fetchone()
+            if not row:
+                return False
+            if not wechat_delivery.can_enable(row):
+                raise UpdatesUnavailable
+            criteria=json.loads(row['criteria'])
+            if criteria.get('schedule') == schedule:
+                return True
+            criteria['schedule']=schedule
+            due=next_custom_due(criteria,int(time.time())) if row['enabled'] and row['recurring'] else row['due']
+            db.execute('UPDATE follows SET criteria=?,due=?,lease_until=NULL,lease_token=NULL WHERE owner=? AND id=?',
+                       (json.dumps(criteria,ensure_ascii=False),due,owner,identifier))
             return True
 
     def remove(self, owner, identifier):
@@ -265,10 +323,15 @@ class Store:
             if one_check and not error and not evidence:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'
             completed = one_check and bool(evidence) and not error
+            next_due = now + INTERVAL_SECONDS
+            if follow.get('recurring') and 'schedule' in follow['criteria']:
+                seconds = follow['criteria']['schedule']['interval_minutes'] * 60
+                due = follow['due']
+                next_due = due + (max(0, now - due) // seconds + 1) * seconds
             changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
                 last_checked=?,error=? WHERE id=? AND enabled=1 AND lease_token=? AND {ACTIVE_SCOPE}
                 AND (NOT EXISTS (SELECT 1 FROM wechat_baselines b WHERE b.follow_id=follows.id) OR {RECURRING})""",
-                                 (not pause, None if pause or completed else now + INTERVAL_SECONDS, now,
+                                 (not pause, None if pause or completed else next_due, now,
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return

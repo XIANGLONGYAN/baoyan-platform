@@ -170,8 +170,28 @@ def record(db, follow, evidence, error, now):
         ready = has_prior_baseline(db, identifier)
         if ready or (evidence and not error):
             db.execute('INSERT INTO wechat_delivery_cursors VALUES(?)', (identifier,))
+    cutoff=None
+    current_topics=[]
+    if follow.get('public_publication_check'):
+        saved=db.execute('SELECT criteria FROM follows WHERE owner=? AND id=?',(follow['owner'],identifier)).fetchone()
+        if not saved:
+            return
+        current_topics=json.loads(saved['criteria']).get('publisher_topics',[])
+        cutoff=follow['criteria'].get('follow_started_at')
+        if not cutoff:
+            # Legacy publisher subscriptions normally have a verified seed recorded at enrollment.
+            cutoff=db.execute('SELECT MIN(found) FROM follow_evidence WHERE follow_id=?',(identifier,)).fetchone()[0]
+        if cutoff is not None and evidence:
+            ready=True
     for key,title,url,excerpt in evidence:
         normalize_key(db, follow, key, url)
+        if follow.get('public_publication_check'):
+            hit=follow.get('verified_articles',{}).get((key,url))
+            if cutoff is None or hit is None or not hit._published_at or not cutoff < hit._published_at <= now:
+                continue
+            content=''.join((hit.title+' '+hit._read_text).casefold().split())
+            if any(''.join(topic.casefold().split()) not in content for topic in current_topics):
+                continue
         if ready:
             db.execute("""INSERT OR IGNORE INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
                 SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (

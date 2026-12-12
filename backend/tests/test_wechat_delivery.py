@@ -1,5 +1,6 @@
 """Exercise personal delivery through the registered periodic task and authenticated API."""
 from datetime import datetime
+from functools import partial
 import json
 
 from baoyan.jobs import build_queue
@@ -109,6 +110,8 @@ def test_topic_inbox_migration_preserves_personal_source_and_owner_boundaries(tm
 
 
 def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
+    monkeypatch.setattr('time.time', lambda: 1_780_000_000)
+    monkeypatch.setattr(follow_runner, 'run_due', partial(follow_runner.run_due, clock=lambda: 1_780_000_020))
     client, task_store, _, _, account_dir, alice = web
     monkeypatch.setenv('ACCOUNT_DATA_DIR', str(account_dir))
     api = '/web-api/information-search'
@@ -129,6 +132,8 @@ def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
         item = WeChatHit(title=slug,url='https://mp.weixin.qq.com/s/'+slug,read_status='readable',
                          bucket='university',follow_account='tju_yz',evidence_url=UNIVERSITY_WECHAT_IDS['tju_yz'])
         item._article_key = ('sample',mid,'1')
+        item._publisher_id = 'sample'
+        item._published_at = 1_779_999_999 if slug=='old' else 1_780_000_005
         return item
     def tick(items):
         batch[:]=items
@@ -137,7 +142,7 @@ def test_personal_delivery_through_huey_and_inbox(web, monkeypatch):
         task.execute()
         return client.get(api+'/wechat-inbox', headers=HEADERS).json()
     old, news = article('old','01'), article('new','02')
-    news.title = '2022 年已发布的历史招生简章'
+    news.title = '招生简章：回顾2022年的情况'
     assert not tick([]) and not tick([old])
     assert not tick([old])
     row, = tick([old,news])
@@ -201,6 +206,8 @@ def test_previous_verified_publisher_baseline_can_supply_delivery_cursor(tmp_pat
 def test_saved_publisher_requires_original_identity_and_live_permission(tmp_path, monkeypatch):
     from baoyan.modules.message_sources import wechat_search
 
+    monkeypatch.setattr('time.time', lambda: 1_780_000_000)
+    monkeypatch.setattr(follow_runner, 'run_due', partial(follow_runner.run_due, clock=lambda: 1_780_000_020))
     store = Store(tmp_path/'publisher.sqlite3')
     target = 'fixture01'
     identifier = store.add('alice', 'wechat', 'biz:'+target, '同名号',
@@ -223,7 +230,9 @@ def test_saved_publisher_requires_original_identity_and_live_permission(tmp_path
         real_id = 'other0001' if slug=='wrong' else 'fixture01'
         if revoke:
             monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS','["other0001"]')
-        html = f'<head><script>var biz = "{real_id}";</script></head><h1 id="activity-name">{slug}</h1><a id="js_name">同名号</a><div id="js_content">夏令营 <script>var biz = "fixture01";</script></div>'
+        mid = {'baseline':1,'new':2,'wrong':3,'revoked':4}[slug]
+        stamp = 1_779_999_999 if slug=='baseline' else 1_780_000_005
+        html = f'<head><script>var biz = "{real_id}";\nvar mid = "{mid}";\nvar idx = "1";\nvar ct = "{stamp}";</script></head><h1 id="activity-name">{slug}</h1><a id="js_name">同名号</a><div id="js_content">夏令营 <script>var biz = "fixture01";</script></div>'
         check_redirect(url)
         return url, 'text/html', html.encode()
     monkeypatch.setattr(wechat_search.NativeWeb,'search',search)
@@ -311,6 +320,8 @@ def test_merge_legacy_inbox_keys_preserves_latest_rating_for_later_migration(tmp
 
 def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, monkeypatch):
     from baoyan.modules.message_sources import wechat, wechat_search
+    monkeypatch.setattr('time.time', lambda: 1_780_000_000)
+    monkeypatch.setattr(follow_runner, 'run_due', partial(follow_runner.run_due, clock=lambda: 1_780_000_020))
 
     client, task_store, _, _, accounts, alice = web
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic')
@@ -345,7 +356,8 @@ def test_unlisted_public_publisher_lookup_confirm_and_recurring_delivery(web, mo
     def download(url, domains, **options):
         assert domains == ('mp.weixin.qq.com',)
         account, mid, name = sources[url.removeprefix(articles)]
-        identity = f'var biz = "{account}";\nvar mid = "{mid}";\nvar idx = "1";' if account else ''
+        stamp=1_779_999_999 if mid=='1' else 1_780_000_005
+        identity = f'var biz = "{account}";\nvar mid = "{mid}";\nvar idx = "1";\nvar ct = "{stamp}";' if account else ''
         return url, 'text/html', (f'<head><script>{identity}</script></head>'
             f'<h1 id="activity-name">{publisher} 招生公告 {mid}</h1>'
             f'<a id="js_name">{name}</a><div id="js_content">可核实的测试原文</div>').encode()
