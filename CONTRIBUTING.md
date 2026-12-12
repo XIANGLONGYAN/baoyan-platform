@@ -2,7 +2,49 @@
 
 先读 [README](README.md) 和 [当前状态](docs/project-state.md)，再按任务阅读所属模块说明。代码集中在一个主仓库；个人电脑、派生仓库和主仓库中的分支不会自动同步。
 
-## 本次仓库核对
+## 日常开发与合入
+
+从 2026-12-12 起，仓库统一使用 **Pull Request + Rebase and merge**。每个功能或修复用独立分支提交 PR。`main` 要求通过 PR 合入，保持线性历史，禁止强推。合并前由负责人审查完整差异，等待本次触发的检查通过。
+
+### 新任务
+
+在干净的工作区从最新主线开分支。以下示例假设 `origin` 是主仓库，使用派生仓库时请从主仓库的 `upstream/main` 开分支，推到自己的 `origin`。
+
+```bash
+git fetch origin
+git switch --no-track -c feat/example origin/main
+# 完成开发，按下文验证并提交后
+git push -u origin HEAD
+```
+
+在 GitHub 上向 `main` 提 PR。每个提交都会进入主线，提交说明应写清改动。GitHub 可以直接 rebase 且检查通过时，已有 PR 可以原地合入，无需重开或手动改写提交。
+
+### 需要同步主线时
+
+先确认处在自己的功能分支、工作区干净，并核对远端分支没有别人新增的提交。若 PR 目标是另一个分支，以下命令中的 `origin/main` 换成实际目标。
+
+```bash
+git status -sb
+git fetch origin
+git rebase origin/main
+```
+
+有冲突时逐个解决，用 `git add <已解决的文件>` 标记，再运行 `git rebase --continue`。需要回到操作前时用 `git rebase --abort`。完成后复查差异并重跑相关测试。
+
+只在**你独占且已推送过的功能分支**被 rebase 改写时，执行 `git push --force-with-lease origin HEAD` 更新原 PR。若推送被拒绝，先核对远端的新提交。多人共用的分支先与协作者协调，避免覆盖别人提交。不要用 `git merge main` 同步功能分支。
+
+### 合入与发布
+
+在 GitHub 选择 **Rebase and merge**，命令行可使用 `gh pr merge <PR编号> --rebase`。按 [发布工作流](.github/workflows/deploy.yml) 的路径规则，业务改动合入后会再次检查并自动发布，纯文档改动一般不会触发部署。上线核对使用合入后 `main` 的新提交号，GitHub rebase 会生成新的 SHA。
+
+合入后在本地更新主线，再开新分支继续下一项工作。
+
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+## 2026-11-01 仓库核对记录
 
 2026-11-01 已从 GitHub 拉取并核对，以下是整理前的快照：
 
@@ -18,22 +60,6 @@
 当时主仓库最新推送仍为10月29日；[最新发布检查](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40842264215)通过，公开 `/health` 返回c84bf80。上述结果是有日期的记录，后续以实时Git与Actions为准。用户已表示同事可能尚未推送，本次整理不等待这部分。
 
 整理结果：PR #2已合并到main，两个远端旧分支和五个本机旧分支在核对集成关系、验证Git bundle备份后清理。代码历史保留，后续统一从main建立功能分支；实际发布验收见project-state。
-
-## 提交一个功能
-
-一个功能使用一个短期分支和一个PR，代码、必要验证、模块说明放在同一次改动中。用户已确认将完整版本通过PR #2收进main，统一后续协作与发布入口；当前整合结果见该PR和project-state。
-
-main保存已经集成的版本。后续从main建立功能分支，经PR检查后合并main，再自动发布；[工作流](.github/workflows/deploy.yml)将检查与发布分为不同job，PR没有云端发布凭证。可以手工重新发布main，其他分支不会发布。仅顶层说明文档变化不触发发布。
-
-```bash
-git switch main
-git pull --ff-only origin main
-git switch -c feat/你的功能名
-```
-
-这套工作流不等于已配置GitHub强制分支保护；目前采用团队协作约定。不要直接往main推送未经检查的功能。
-
-同事已有本地代码时，先提交到自己的分支，推送主仓库或派生仓库，再提供PR。保留原提交以便核对；遇到分叉先比较差异，不用强制推送覆盖别人的历史。旧分支先确认合并或补丁等价关系再清理。
 
 ## 代码放哪里
 
