@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [inspect-157-owner, verify-pr174-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [inspect-157-owner, verify-pr174-live, verify-pr206-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
       collector_artifact_id:
         description: Reviewed collector artifact ID from this repository (required only for install-reviewed-qr174)
         type: string
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
-      group: ${{ (inputs.operation == 'verify-pr174-live' || inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
+      group: ${{ (inputs.operation == 'verify-pr174-live' || inputs.operation == 'verify-pr206-live' || inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
       cancel-in-progress: false
     permissions:
       contents: read
@@ -208,6 +208,24 @@ jobs:
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/pr174_live_checks.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/pr174_live_checks.py
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/pr174_live_checks.py /srv/yanluai/incoming/pr174_live_checks.py -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/pr174_live_checks.py'
+      - name: Verify the eight skipped business checks on the exact PR206 release
+        if: inputs.operation == 'verify-pr206-live'
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c '
+            set -eu
+            release=/srv/yanluai/releases/c53d7c87c54bfbffc3b98d0730c46e2a905a55b6
+            cd "$release"
+            failed=0
+            for check in materials mentor_discovery interview applications notices reading mentor_outreach resume_review; do
+              test "$(readlink -f /srv/yanluai/current)" = "$release"
+              result=0
+              backend/.venv/bin/python -B "scripts/check_$check.py" >/dev/null 2>&1 || result=$?
+              printf "%s exit=%d\n" "$check" "$result"
+              if [ "$result" -ne 0 ]; then failed=1; fi
+            done
+            exit "$failed"
+          '
       - name: Read service status and startup errors
         if: inputs.operation == 'diagnostics' || inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
