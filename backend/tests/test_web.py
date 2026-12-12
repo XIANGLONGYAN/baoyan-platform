@@ -350,7 +350,7 @@ def test_spa_routes_assets_and_private_files(web, tmp_path):
     pages = ("/", "/research", "/research/synthetic-task-id", "/research/library", "/research/messages", "/research/unified",
              "/profile", "/files", "/application-profile", "/materials", "/resume-review", "/mentor-discovery",
              "/mentor-matching", "/mentor-intents", "/mentor-outreach", "/notices", "/reading",
-             "/interview", "/interview/video", "/applications", "/calendar")
+             "/interview", "/interview/video", "/applications", "/calendar", "/workspace")
     for route in pages + ("/login", "/register", "/verify-email", "/forgot-password", "/reset-password"):
         response = client.get(route)
         assert response.status_code == 200 and "synthetic workspace" in response.text

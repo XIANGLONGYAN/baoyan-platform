@@ -1,12 +1,12 @@
 # 研路 AI 工作台前端
 
-React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示信息调研与研究画像。画像在 `feat/profile-intake` 完整接入原版材料辅助、18题分支、学科目录、细分字段与五项DeepSeek能力，并保留账号草稿及确认版本；导师匹配另行接入，实际发布状态见project-state。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港关键词采集已通过真实验收，11月4日DeepSeek总结与自主调研真实HTTPS验收通过，最新范围见project-state。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
+React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。公开首页介绍五个模块的功能及资料如何复用，工作台呈现个人事项。画像在 `feat/profile-intake` 完整接入原版材料辅助、18题分支、学科目录、细分字段与五项DeepSeek能力，并保留账号草稿及确认版本；导师匹配另行接入，实际发布状态见project-state。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港关键词采集已通过真实验收，11月4日DeepSeek总结与自主调研真实HTTPS验收通过，最新范围见project-state。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
 
 个人资料第二轮使用履历卡片、目标与证明材料文件夹，交互、数据约束与浏览器验收见 [资料页说明](src/modules/profile/README.md)。当前分支的实现及验证不代表已上线。
 
 ## 页面与代码
 
-每日打卡已在本地首页右侧接入（窄屏在申请进度下方），实现位于 `src/modules/daily-checkin/`。使用实际后端生成类型，公共请求封装自动添加 `/web-api` 前缀；查询、点击打卡分别调用 `/daily-checkin/today` 与 `/daily-checkin`。失败可重试，切换账号清理私有缓存，零点和窗口恢复后刷新。服务端规则及发布验证边界见[模块说明](../backend/src/baoyan/modules/daily_checkin/README.md)。上线必须同步部署前后端并重启后端；只更新前端会导致新接口404。2026-11-22已本地查看桌面与375px窄屏，线上交互仍需发布后独立验收。
+每日打卡位于登录后的工作台（窄屏在合并消息区下方），实现位于 `src/modules/daily-checkin/`。使用实际后端生成类型，公共请求封装自动添加 `/web-api` 前缀；查询、点击打卡分别调用 `/daily-checkin/today` 与 `/daily-checkin`。失败可重试，切换账号清理私有缓存，零点和窗口恢复后刷新。服务端规则及发布验证边界见[模块说明](../backend/src/baoyan/modules/daily_checkin/README.md)。上线必须同步部署前后端并重启后端；只更新前端会导致新接口404。2026-11-22已本地查看桌面与375px窄屏，线上交互仍需发布后独立验收。
 
 ```text
 src/
@@ -19,7 +19,7 @@ src/
 └── main.tsx                   # React、路由和查询缓存入口
 ```
 
-路由：`/login`、`/register`、`/verify-email`、`/forgot-password`、`/reset-password` 为账号流程；登录后 `/` 首页，`/profile` 个人资料，`/research` 新建调研，`/research/:taskId` 进度与结果。桌面侧栏和窄屏导航共用入口；新建需求暂存到当前浏览器标签页的 `sessionStorage`，任务结果保存在后端。登录使用 HttpOnly Cookie；浏览器代码不读取会话令牌，不保存模型密钥、MCP Cookie 或内部 API 令牌。退出、身份变化及会话失效会取消私有请求并清除查询缓存和草稿。个人资料保存到后端，不依赖浏览器存储。
+路由：`/login`、`/register`、`/verify-email`、`/forgot-password`、`/reset-password` 为账号流程；`/` 公共介绍页、登录后 `/workspace` 工作台，`/profile` 个人资料，`/research` 新建调研，`/research/:taskId` 进度与结果。桌面顶栏和窄屏导航共用入口；新建需求暂存到当前浏览器标签页的 `sessionStorage`，任务结果保存在后端。登录使用 HttpOnly Cookie；浏览器代码不读取会话令牌，不保存模型密钥、MCP Cookie 或内部 API 令牌。退出、身份变化及会话失效会取消私有请求并清除查询缓存和草稿。个人资料保存到后端，不依赖浏览器存储。
 
 页面通过 TanStack Query 管理服务端状态；活动任务轮询，结束后保留结果。`GET capabilities` 返回采集启用开关及模型配置格式检查，不代表模型可用性、MCP登录或worker健康。`collection_enabled=false` 时禁用采集与智能调研，首页和表单均提示未启用；后端同样拒绝新任务。采集启用但缺少模型时，仅允许不总结的关键词采集。
 

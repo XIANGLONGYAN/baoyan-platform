@@ -361,6 +361,7 @@ def verify_shared_read(browser, width, origin, primary, other, store):
             expect(digest.get_by_role("link",name=title,exact=True)).to_be_visible()
         page.get_by_role("button",name="＋ 管理关注").click()
         page.get_by_role("link",name="消息记录与导入").click()
+        expect(page.get_by_role("dialog", name="选择你想关注的来源")).to_be_hidden()
         personal = page.get_by_role("region", name="公众号动态")
         def heading(count):
             return personal.get_by_role("heading", name=f"{label} · {count} 篇未读")

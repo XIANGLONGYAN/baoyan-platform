@@ -7,15 +7,15 @@
 .pb-head .sub { font-size:var(--font-lg); margin-top:var(--space-2); overflow-wrap:anywhere; }
 .pb-years { white-space:nowrap; }
 .pb-direction { margin:var(--space-2) 0 0; color:var(--ink-2); overflow-wrap:anywhere; max-width:800px; }
-.pb-avatar { display:grid; place-items:center; width:96px; height:96px; border-radius:50%; background:var(--ink); color:var(--gray-0); font-size:var(--font-3xl); flex-shrink:0; }
+.pb-avatar { display:grid; place-items:center; width:96px; height:96px; border:4px double var(--paper-stamp); border-radius:var(--radius-sm); background:var(--surface); color:var(--paper-stamp); font:700 var(--font-3xl)/1 var(--font-editorial); flex-shrink:0; }
 .tile-edit { display:inline-flex; align-items:center; gap:var(--space-1); border:0; padding:var(--space-1) var(--space-2); border-radius:var(--radius); background:transparent; color:var(--muted); font-size:var(--font-sm); white-space:nowrap; }
 .pb-key-numbers { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:var(--space-6); margin:var(--space-8) 0 var(--space-8); padding:var(--space-6) 0; border-block:1px solid var(--line); }
 .pb-key-numbers dt { color:var(--muted); font-size:var(--font-sm); }
-.pb-key-numbers dd { margin:var(--space-2) 0 0; font-size:var(--font-3xl); font-weight:var(--weight-semibold); font-variant-numeric:tabular-nums;  overflow-wrap:anywhere; }
+.pb-key-numbers dd { margin:var(--space-2) 0 0; font:600 var(--font-3xl)/1.3 var(--font-editorial); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .pb-number-unit { display:inline-block; color:var(--subtle); font-size:var(--font-sm); font-weight:var(--weight-regular); margin-left:var(--space-1);  }
 .pb-featured-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4); }
 .pb-record-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--space-4); }
-.pb-record { grid-column:span 2; min-width:0; border:1px solid var(--line); border-radius:var(--radius-xl); background:var(--surface); padding:var(--space-6) var(--space-6);  }
+.pb-record { grid-column:span 2; min-width:0; border:1px solid var(--line); border-top:2px solid var(--ink); background:var(--surface); padding:var(--space-6); }
 .pb-record:nth-child(3n+1) { grid-column:span 4; }
 .pb-record.is-featured { padding:var(--space-6) var(--space-8); min-height:280px; grid-column:auto; }
 .pb-record-top { display:flex; gap:var(--space-3); align-items:center; justify-content:space-between; margin-bottom:var(--space-4); color:var(--muted); font-size:var(--font-sm); }
@@ -179,7 +179,7 @@
 .pb-content { grid-column:span 9; min-width:0; }
 .pb-head { display:block; padding:0; margin:0; }
 .pb-identity { display:block; }
-.pb-avatar { width:var(--space-12); height:var(--space-12); margin-bottom:var(--space-4); font-size:var(--font-xl); background:var(--surface-sunken); color:var(--ink); border-radius:var(--radius-lg); }
+.pb-avatar { width:var(--space-12); height:var(--space-12); margin-bottom:var(--space-4); font:700 var(--font-xl)/1 var(--font-editorial); background:var(--brand-600); color:var(--campus-sun); border-radius:50%; }
 .pb-head h2 { margin:0; font-size:var(--font-lg); }
 .pb-head .sub { font-size:var(--font-sm); margin-top:var(--space-2); line-height:var(--leading-body); }
 .pb-direction { margin-top:var(--space-3); font-size:var(--font-sm); }
@@ -187,7 +187,7 @@
 .pb-current-resume { gap:var(--space-2); margin-top:var(--space-4); }
 .pb-key-numbers { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-3); margin:var(--space-6) 0; padding:var(--space-4) 0; }
 .pb-key-numbers > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--space-2); }
-.pb-key-numbers dd { margin:0; font-size:var(--font-lg); }
+.pb-key-numbers dd { margin:0; font-size:var(--font-lg); color:var(--accent); }
 .pb-number-unit { font-size:var(--font-sm); color:var(--muted); }
 .pb-completion { display:grid; gap:var(--space-2); font-size:var(--font-sm); color:var(--muted); margin-block:var(--space-4); }
 .pb-completion progress { width:100%; height:var(--space-2); accent-color:var(--accent); }

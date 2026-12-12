@@ -154,7 +154,7 @@ def new_user_and_questionnaire(browser, origin, width, client, email):
     """New user: 我的资料 → 入门问卷, visit flips it to 个人资料; resume hook; direct questionnaire saves and three-way merge; account menu."""
     context, page = open_page(browser, client, width)
     with context:
-        page.goto(origin + "/")
+        page.goto(origin + "/workspace")
         # CSS locator: below 900px the top nav is hidden (drawer instead) but its link target must still follow the flag.
         mine = page.locator('.primary-nav a:text-is("我的资料")')
         expect(mine).to_have_attribute("href", "/application-profile")

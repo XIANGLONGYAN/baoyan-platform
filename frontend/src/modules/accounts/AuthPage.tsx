@@ -2,7 +2,8 @@ import { BrandIdentity } from '../../shared/BrandIdentity';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, BookOpen, Check, Compass, LoaderCircle, Mail } from 'lucide-react';
+import { ArrowLeft, Check, LoaderCircle, Mail } from 'lucide-react';
+import { pageTitle } from '../../app/pageTitle';
 import { ApiError } from '../../shared/http';
 import { accountError, authConfig, forgotPassword, login, register, resetPassword, sendVerification, verifyEmail, type AuthConfig } from './api';
 import { safeReturnPath, useAuth } from './AuthProvider';
@@ -50,7 +51,7 @@ export default function AuthPage() {
     document.title = `${headings[page]} · 研路 AI`;
     if (location.hash) {
       // Tokens stay in memory for the form; remove them from the visible URL/history.
-      window.history.replaceState(window.history.state, '', location.pathname + location.search);
+      window.history.replaceState(window.history.state, '', window.location.pathname + location.search);
     }
   }, [page, location.hash, location.pathname, location.search]);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
@@ -98,10 +99,18 @@ export default function AuthPage() {
 
   return <div className="auth-page">
     <a className="skip-link" href="#auth-content">跳到主要内容</a>
-    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><BrandIdentity /></Link></header>
+    <header className="auth-header"><div>
+      <Link className="brand" to="/" aria-label="研路 AI首页"><BrandIdentity /></Link>
+      <Link className="account-home" to="/"><ArrowLeft size={15} aria-hidden="true" />返回首页</Link>
+    </div></header>
     <div className="auth-layout">
+      <figure className="account-campus">
+        <img src={import.meta.env.BASE_URL + "assets/paper/old-library.webp"} alt="" />
+        <figcaption><a href={import.meta.env.BASE_URL + "assets/licenses/old-library.txt"}>摄影 Nxzhang17 · CC BY-SA 4.0</a></figcaption>
+      </figure>
       <FormFeedback><main className="auth-panel" id="auth-content" tabIndex={-1}>
         <h1>{headings[page]}</h1>
+        {page === 'login' && <p className="account-destination">登录后进入「{pageTitle(destination.split('?')[0])}」</p>}
         {Boolean(error) && <div id="account-error" className="account-error" role="alert" ref={errorRef} tabIndex={-1}>{accountError(error)}</div>}
         {auth.status === 'error' && page === 'login' && <div className="account-error" role="alert">暂时无法确认登录状态。<button className="account-text-button" type="button" onClick={() => void auth.refresh()}>重新检查</button></div>}
         {canLogin ? <div className="account-complete"><span className="account-check"><Check size={26} aria-hidden="true" /></span><h2>{page === 'reset-password' ? '密码已更新' : '邮箱已验证'}</h2>{page === 'reset-password' && <p>请使用新密码重新登录。</p>}<Link className="button button--primary" to="/login">前往登录</Link></div>

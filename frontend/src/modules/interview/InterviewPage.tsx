@@ -2,7 +2,7 @@ import { FormFeedback } from '../accounts/FormFeedback';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Play, Send } from 'lucide-react';
+import { ChevronDown, Play, Send } from 'lucide-react';
 import { getIntake } from '../profile-intake/api';
 import { materials, versions as materialVersions } from '../materials/api';
 import { useAuth } from '../accounts/AuthProvider';
@@ -93,16 +93,27 @@ export default function InterviewPage() {
   if (params.get('view') === 'preparation') return <FormFeedback><div className="interview-page"><QuestionBank tabs={<InterviewTabs preparation />} /></div></FormFeedback>;
   return <FormFeedback><div className="interview-page">{!selected ? <div className="interview-dashboard layout-grid"><InterviewTabs /><PageHead title="模拟面试" description="按你的个人画像出题，逐题追问，结束后给复盘。" /><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
     {(seedId || parentId) && <div className="interview-selection"><strong>{seedId ? '选题练习' : '关联重练'}</strong>{seed.isPending && seedId || parent.isPending && parentId ? <p role="status">正在读取练习依据…</p> : null}{seed.isError || parent.isError ? <p role="alert">练习依据读取失败，请取消选择后重试。</p> : null}{seed.data && <p>{seed.data.prompt}</p>}{parent.data && <p>原练习：{formatDate(parent.data.created_at)}{params.has('round') ? ` · 第${params.get('round')}题` : ' · 复盘项'}</p>}<button className="text-link" type="button" onClick={clearSelection}>取消选择</button></div>}
-    <div className="interview-fields">
-    <label>练习模式<select value={mode} disabled={!!seedId || params.has('round')} onChange={e => { const next = e.target.value as 'quick' | 'structured'; setMode(next); setMaxQuestions(next === 'structured' ? 6 : 5); }}><option value="quick">快速专项练习</option><option value="structured">完整环节面试</option></select></label>
-    <label>练习方向<select name="track" value={track} onChange={e => setTrack(e.target.value as api.Track)}>{Object.entries(api.tracks).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
+    <fieldset className="practice-directions"><legend>选择练习方向</legend>
+      {Object.entries(api.tracks).map(([value, label]) => <label key={value}>
+        <input type="radio" name="track" value={value} checked={track === value} onChange={() => setTrack(value as api.Track)} />
+        <span>{label}</span>
+      </label>)}
+    </fieldset>
     {profiles.isPending ? <p role="status">正在读取个人画像…</p> : profiles.isError ? <p role="alert">个人画像读取失败。<button className="text-link" type="button" onClick={() => profiles.refetch()}>重试</button></p> : !profiles.data.latest && <p>先完善<Link to="/profile">个人画像</Link>。</p>}
+    <div className="practice-launch"><div className="interview-start-row"><button type="submit" className="button button--primary" disabled={start.isPending || !profiles.data?.latest || !capabilities.data?.ready || (!!seedId && !seed.data) || (!!parentId && !parent.data) || (!!material && (materialHistory.isPending || materialHistory.isError))}><Play size={16} aria-hidden="true" />{start.isPending ? '正在创建练习…' : '开始练习'}</button></div>
+      <span>{mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {maxQuestions} 题</span>
+    </div>
+    <details className="practice-options" key={seedId || parentId || 'general'} open={seedId || parentId ? true : undefined}>
+      <summary>调整练习设置<ChevronDown size={16} aria-hidden="true" /></summary>
+      <div className="interview-fields">
+    <label>练习模式<select value={mode} disabled={!!seedId || params.has('round')} onChange={e => { const next = e.target.value as 'quick' | 'structured'; setMode(next); setMaxQuestions(next === 'structured' ? 6 : 5); }}><option value="quick">快速专项练习</option><option value="structured">完整环节面试</option></select></label>
     <label>预计题数<select name="question-count" value={maxQuestions} onChange={e => setMaxQuestions(Number(e.target.value))}>{(mode === 'structured' ? [6, 8, 10] : [2, 3, 5, 8, 10]).map(n => <option key={n} value={n}>{n} 题</option>)}</select></label>
     <label>结合已有材料（可选）<select name="material" value={material} onChange={e => { setMaterial(e.target.value); setMaterialRevision(0); }}><option value="">仅使用个人画像</option>{documents.data?.map(item => <option key={item.id} value={item.id}>{item.title} · v{item.revision}</option>)}</select></label>
     {material && <label>材料版本<select value={materialRevision} disabled={materialHistory.isPending || materialHistory.isError} onChange={e => setMaterialRevision(Number(e.target.value))}><option value={0}>开始时的最新版</option>{materialHistory.data?.map(item => <option key={item.revision} value={item.revision}>v{item.revision} · {formatDate(item.updated_at)}</option>)}</select>{materialHistory.isError && <span role="alert">版本读取失败。<button type="button" onClick={() => materialHistory.refetch()}>重试</button></span>}</label>}
     </div>{documents.isError && <p className="interview-muted">材料列表暂时无法读取。仍可仅按个人画像练习。<button type="button" className="text-link" onClick={() => documents.refetch()}>重试</button></p>}
-    <Loading active={start.isPending} label="正在创建练习…" /><label htmlFor="interview-target">这次想重点练什么<textarea id="interview-target" name="interview-target" autoComplete="off" rows={4} value={target} maxLength={2000} onChange={e => setTarget(e.target.value)} placeholder="例如：说明自己的研究贡献，应对方法选择与局限的追问…" /></label>
-    <div className="interview-start-row"><button type="submit" className="button button--primary" disabled={start.isPending || !profiles.data?.latest || !capabilities.data?.ready || (!!seedId && !seed.data) || (!!parentId && !parent.data) || (!!material && (materialHistory.isPending || materialHistory.isError))}><Play size={16} aria-hidden="true" />{start.isPending ? '正在创建练习…' : '开始练习'}</button></div>
+    <label htmlFor="interview-target">这次想重点练什么<textarea id="interview-target" name="interview-target" autoComplete="off" rows={2} value={target} maxLength={2000} onChange={e => setTarget(e.target.value)} placeholder="例如：说明自己的研究贡献，应对方法选择与局限的追问…" /></label>
+    </details>
+    <Loading active={start.isPending} label="正在创建练习…" />
     {capabilities.isError && <p role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => capabilities.refetch()}>重试</button></p>}{capabilities.data?.ready === false && <p className="interview-muted">陪练模型尚未配置，请联系管理员。</p>}{start.isError && <p role="alert" className="interview-error">{api.bankMessage(start.error)}</p>}
     </form><Card className="interview-history page-section"><div className="page-section-head"><h2>练习记录</h2><button type="button" className="text-link" onClick={() => history.refetch()}>刷新</button></div>{history.isPending ? <div role="status"><span className="sr-only">正在读取…</span><Skeleton height="var(--space-16)" /></div> : history.isError ? <p role="alert">{api.message(history.error)}</p> : history.data.length ? <ul>{history.data.map(item => <li key={item.id}><Link to={`?session=${item.id}`} aria-current={selected === item.id ? 'page' : undefined}><strong>{api.tracks[item.request.track || 'comprehensive']}</strong><span>{selected === item.id && record ? api.states[record.status] : api.states[item.status as api.Session['status']] || item.status}</span><time>{formatDate(item.created_at)}</time></Link></li>)}</ul> : <p className="interview-muted">还没有练习记录。</p>}{(historyOffset > 0 || (history.data?.length || 0) >= 50) && <div className="bank-pagination"><button type="button" disabled={!historyOffset} onClick={() => setHistoryOffset(Math.max(0, historyOffset - 50))}>较新记录</button><button type="button" disabled={!history.data || history.data.length < 50} onClick={() => setHistoryOffset(historyOffset + 50)}>更早记录</button></div>}</Card></div> : <div className="interview-session"><InterviewTabs /><Link className="back-link" to="/interview">← 全部练习</Link>
     <section className="interview-workspace" aria-label="面试练习">{current.isPending ? <div role="status"><span className="sr-only">正在读取练习…</span><Skeleton height="var(--space-16)" /></div> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : record && <>

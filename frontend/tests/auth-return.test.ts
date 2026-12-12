@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { safeReturnPath } from '../src/modules/accounts/safeReturnPath.ts';
+
+test('direct sign-in opens the workspace and scoped workspace links retain their project', () => {
+  assert.equal(safeReturnPath(null), '/workspace');
+  assert.equal(safeReturnPath('/workspace?project=example'), '/workspace?project=example');
+  assert.equal(safeReturnPath('/workspace-extra'), '/');
+});
 test('mentor library login preserves implemented paths and queries', () => {
   for (const path of ['/mentor-library', '/mentor-library/matching?job=job-1', '/mentor-library/mentors/M1?dataset_version=v1']) assert.equal(safeReturnPath(path), path);
 });

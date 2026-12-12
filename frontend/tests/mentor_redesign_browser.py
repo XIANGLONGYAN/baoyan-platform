@@ -112,13 +112,16 @@ def verify(browser, width):
     expect(page.locator('.ml-result')).to_have_count(3)
     keyboard_check(page.get_by_label('导师姓名',exact=True))
     shot('library-search')
-    page.goto(SITE+'/mentor-library/mentors/M0?dataset_version=example-v1')
+    page.locator('.ml-result').first.get_by_role('link', name=NAMES[0]).click()
     expect(page.get_by_role('heading',name='导师档案',exact=True)).to_be_visible()
     if width == 390:
         expect(page.locator('.ml-detail-aside')).to_be_visible()
         assert page.locator('.ml-detail-aside').bounding_box()['y'] < page.locator('.ml-detail-main').bounding_box()['y']
     keyboard_check(page.get_by_role('link',name='← 返回导师查询',exact=True))
     shot('library-detail')
+    page.get_by_role('link',name='← 返回导师查询',exact=True).click()
+    expect(page.get_by_label('导师姓名', exact=True)).to_have_value('示例')
+    expect(page.locator('.ml-result')).to_have_count(3)
     page.goto(SITE+'/mentor-discovery?job=example-discovery')
     expect(page.locator('.discovery-candidate')).to_have_count(3)
     page.get_by_role('combobox',name='查找方式').select_option('question')

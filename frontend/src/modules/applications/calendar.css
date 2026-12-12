@@ -9,12 +9,12 @@
 .calendar-sidebar .page-section { margin: 0; padding: var(--space-4); }
 .calendar-toolbar { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
 .calendar-month-controls, .calendar-month-actions { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
-.calendar-month-controls h2 { font-size: var(--font-xl); }
+.calendar-month-controls h2 { font-family: var(--font-editorial); font-size: var(--font-2xl); color: var(--ink); }
 .calendar-month-actions { align-items: end; }
 .calendar-month-actions label { display: grid; gap: var(--space-1); color: var(--muted); font-size: var(--font-sm); }
 .calendar-month-actions input { width: calc(var(--space-16) * 3); max-width: 100%; font-size: var(--font-md); }
 .calendar-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
-.calendar-weekday { padding: var(--space-2); border-bottom: 1px solid var(--line); font-size: var(--font-sm); color: var(--muted); }
+.calendar-weekday { padding: var(--space-2); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--surface-sunken); font-size: var(--font-sm); color: var(--muted); }
 .calendar-day, .calendar-padding { min-width: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .calendar-grid > :nth-child(7n+8) { border-left: 1px solid var(--line); }
 .calendar-padding { background: var(--gray-25); }
@@ -23,7 +23,7 @@
 .calendar-day:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .calendar-date { display: flex; align-items: center; gap: var(--space-1); font-size: var(--font-sm); font-weight: var(--weight-medium); }
 .calendar-date > span { display: inline-grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-sm); }
-.is-today .calendar-date > span { background: var(--ink); color: var(--surface); }
+.is-today .calendar-date > span { background: var(--paper-stamp); color: var(--surface); border-radius: var(--radius-sm); }
 .calendar-date small { font-size: var(--font-sm); }
 .calendar-chips { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; min-width: 0; overflow: hidden; }
 .calendar-chip { display: block; padding-inline: var(--space-1); border-radius: var(--radius-sm); background: var(--gray-50); color: var(--ink); font-size: var(--font-sm); line-height: var(--leading-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }

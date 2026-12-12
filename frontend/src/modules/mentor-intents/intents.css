@@ -17,7 +17,7 @@
 .intent-list li { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: var(--space-2); align-items: start; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
 .intent-list li:last-child { border: 0; }
 .intent-list li.is-selected { background: var(--accent-soft); }
-.intent-name { font-size: var(--font-lg); font-weight: var(--weight-semibold); }
+.intent-name { font:700 var(--font-lg)/var(--leading-ui) var(--font-editorial); }
 .intent-list li p { margin: var(--space-1) 0; font-size: var(--font-sm); }
 .intent-checkbox { display: inline-flex; min-width: var(--space-6); min-height: var(--space-8); align-items: center; }
 .intent-checkbox input { width: var(--space-4); height: var(--space-4); }
@@ -49,7 +49,9 @@
 .intent-table-scroll table { width: 100%; border-collapse: collapse; min-width: 40rem; font-size: var(--font-sm); }
 .intent-table-scroll caption { text-align: left; margin-block: var(--space-2); }
 .intent-table-scroll th, .intent-table-scroll td { padding: var(--space-3); border: 1px solid var(--line); vertical-align: top; text-align: left; min-width: 10rem; max-width: 22rem; }
-.intent-table-scroll th { background: var(--surface-sunken); }
+.intent-table-scroll th { background: var(--brand-50); color: var(--brand-600); }
+.intent-table-scroll tbody tr:nth-child(even) td { background: var(--gray-25); }
+.intent-table-scroll tbody th { position: sticky; left: 0; z-index: 1; }
 .intent-back { display: none; }
 .intents-page summary { cursor: pointer; min-height: var(--space-6); }
 .intent-add { margin-block: var(--space-3); }

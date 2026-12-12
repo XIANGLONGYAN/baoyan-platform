@@ -77,6 +77,7 @@ export function DrawerNavigation({ onNavigate }: { onNavigate: () => void }) {
   return (
     <nav aria-label="主要导航" className="drawer-nav">
       <NavLink to="/" end onClick={onNavigate}>首页</NavLink>
+      <NavLink to="/workspace" end onClick={onNavigate}>工作台</NavLink>
       {areas.map((area) => (
         <div className="drawer-group" key={area.title}>
           <h3>{area.title}</h3>
@@ -111,6 +112,7 @@ export default function AppHeader({
 }) {
   const { pathname } = useLocation();
   const auth = useAuth();
+  const [guideHost, setGuideHost] = useState<HTMLDivElement | null>(null);
   const profile = useQuery(profileStatusQuery);
   const accountName = profile.data?.latest?.basic?.name || auth.user?.email?.split('@')[0] || '我';
   const located = locate(pathname);
@@ -125,14 +127,14 @@ export default function AppHeader({
     row.scrollLeft += tab.left - box.left - (box.width - tab.width) / 2;
   }, [pathname]);
   return (
-    <header className="app-header">
+    <><header className="app-header">
       <div className="app-header-bar">
         <button className="icon-button mobile-menu-trigger" type="button" aria-label="打开导航" onClick={onOpenMenu}>
           <Menu size={20} aria-hidden="true" />
         </button>
         <Brand />
         <nav aria-label="主要导航" className="primary-nav">
-          <NavLink to="/" end>首页</NavLink>
+          <NavLink to="/workspace" end>工作台</NavLink>
           {areas.map((area) => (
             <Link key={area.title} to={areaPath(area)} aria-current={located?.area === area ? "true" : undefined}>
               {area.title}
@@ -140,7 +142,7 @@ export default function AppHeader({
           ))}
         </nav>
         <div className="header-actions">
-          <PlatformConnections key={pathname} />
+          <PlatformConnections key={pathname} guideHost={guideHost} />
           {unread > 0 && (
             <Link to="/notices" className="header-notice" aria-label={`关注通知，${unread}条未读`}>
               <Bell size={18} aria-hidden="true" />
@@ -177,6 +179,6 @@ export default function AppHeader({
           </div>
         </nav>
       )}
-    </header>
+    </header><div className="platform-guide-host" ref={setGuideHost} /></>
   );
 }

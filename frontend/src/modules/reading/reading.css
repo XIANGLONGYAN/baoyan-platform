@@ -31,21 +31,21 @@
 .reading-main { min-width: 0; scroll-margin-top: 180px; }
 .reading-main:focus { outline: none; }
 .reading-record-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
-.reading-record-head h2 { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -.02em; }
+.reading-record-head h2 { margin: 0; font:700 var(--font-2xl)/var(--leading-heading) var(--font-editorial); }
 .reading-status { display: grid; gap: 4px; margin-top: 20px; padding: 14px 16px; border-radius: var(--radius); background: var(--gray-50); font-size: 15px; }
 .reading-status span { font-size: 14px; color: var(--muted); }
 .reading-main > .reading-actions { margin: 16px 0; }
 .reading-main > .reading-error, .reading-main > .reading-success { margin-bottom: 16px; }
 .reading-unit { padding: 20px 0 4px; border-top: 1px solid var(--line); }
 .reading-unit + .reading-unit { margin-top: 20px; }
-.reading-unit > summary { font-size: 18px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.reading-unit > summary { font-size: var(--font-lg); font-weight: var(--weight-semibold); line-height: 1.6; color: var(--brand-600); }
 .reading-unit-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 16px; }
 .reading-preview { min-width: 0; }
 .reading-preview figure { margin: 0; }
 .reading-preview img { display: block; width: 100%; height: auto; max-height: 860px; object-fit: contain; border: 1px solid var(--line); border-radius: var(--radius); background: var(--gray-50); }
 .reading-transcript { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .reading-transcript h3 { margin: 0; }
-.reading-transcript pre { margin: 0; max-height: 400px; overflow: auto; padding: 14px 16px; border-radius: var(--radius); background: var(--gray-50); font: inherit; font-size: 15px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reading-transcript pre { margin: 0; max-height: 400px; overflow: auto; padding: var(--space-4); border-inline-start: 2px solid var(--brand-200); background: var(--surface); font: inherit; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reading-uncertainties { color: var(--ink-2); }
 .reading-page .reading-check { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 400; }
 .reading-organize { display: grid; gap: 16px; }

@@ -7,7 +7,9 @@ import { AuthProvider } from './modules/accounts/AuthProvider';
 import './app/styles.css';
 import { MotionProvider } from './shared/MotionProvider';
 
-const router = createBrowserRouter([{ path: '*', element: <AuthProvider><App /></AuthProvider> }]);
+const router = createBrowserRouter([{ path: '*', element: <AuthProvider><App /></AuthProvider> }], {
+  basename: import.meta.env.BASE_URL,
+});
 const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
