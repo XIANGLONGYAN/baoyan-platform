@@ -1,0 +1,88 @@
+.campus-home main {
+  --cover-height: clamp(425px, 62svh, 650px);
+  --cover-hold: 0px;
+}
+
+/* The type rides with the first page; the printed plate can stay on screen
+   for the depth of the second track while the next sheet crosses it. */
+.campus-hero.campus-cover {
+  display: grid;
+  grid-template-rows: minmax(var(--cover-height), auto) var(--cover-hold);
+  align-items: stretch;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+
+.campus-cover-plate {
+  position: relative;
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: start;
+  height: var(--cover-height);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.campus-cover .campus-photo {
+  width: 79%;
+  height: 100%;
+  animation: none;
+  object-position: 53% 56%;
+}
+
+.campus-cover-ink {
+  position: relative;
+  grid-area: 1 / 1 / 2 / 2;
+  display: flex;
+  align-items: center;
+}
+
+.campus-leaves {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--cover-hold));
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .campus-home main { --cover-hold: clamp(180px, 40svh, 380px); }
+  .campus-cover-plate { position: sticky; top: 0; }
+  .campus-leaves > .campus-width:first-child { position: relative; }
+  .campus-leaves > .campus-width:first-child::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 14px;
+    background: linear-gradient(to top, rgb(25 38 24 / .2), transparent);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .campus-home main { --cover-height: clamp(450px, 65svh, 620px); }
+  .campus-cover-ink { align-items: start; }
+  .campus-cover .campus-photo { width: 100%; height: 100%; mask-image: none; object-position: 48% 55%; }
+  .campus-cover .campus-hero-inner {
+    width: 100%;
+    padding-top: 18px;
+    background: var(--paper);
+  }
+  .campus-cover .campus-hero-inner::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 42px;
+    background: linear-gradient(to bottom, var(--paper), transparent);
+    pointer-events: none;
+  }
+}
+
+@media (max-height: 479px) {
+  .campus-home main { --cover-height: 290px; }
+  .campus-cover .campus-hero-inner { padding-block: 15px; }
+}
+
+@media (max-height: 479px) and (max-width: 680px) {
+  .campus-home main { --cover-height: 365px; }
+}

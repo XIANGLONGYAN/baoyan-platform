@@ -105,9 +105,42 @@ def verify(browser, width):
     print(f"{width}px workspace actions, search, fortune, partial failure and recovery: PASS", flush=True)
 
 
+def verify_paginated_inbox(browser):
+    page = browser.new_page(reduced_motion="reduce")
+    records = {
+        "/applications/projects": [{"id": f"p{i}", "data": {"school": f"示例院校{i}"}} for i in range(101)],
+        "/applications/tasks": [{"id": f"t{i}", "data": {"title": f"事项{i}", "state": "open"}} for i in range(101)],
+    }
+    records["/applications/tasks"][-1]["data"].update(project_id="p100", due_day="2026-12-15")
+    offsets = {path: [] for path in records}
+
+    def routes(method, path, query, body):
+        if path in records:
+            offset, limit = int(query["offset"][0]), int(query["limit"][0])
+            offsets[path].append(offset)
+            items = records[path]
+            return {"items": items[offset:offset + limit], "total": len(items)}
+        if path == "/applications/reminders":
+            return {"items": []}
+        if path == "/daily-checkin/today":
+            return {"date": "2026-12-12", "next_reset_at": "2099-12-12T16:00:00Z", "card": None,
+                    "total_days": 0, "streak_days": 0}
+        return None
+
+    fixture(page, routes)
+    page.goto(SITE + "/workspace")
+    inbox = page.locator(".workspace-inbox")
+    expect(inbox.get_by_text("101 条待处理")).to_be_visible()
+    expect(inbox.get_by_role("listitem").first).to_contain_text("事项100")
+    expect(inbox.get_by_role("listitem").first).to_contain_text("示例院校100")
+    assert all(values == [0, 100] for values in offsets.values()), offsets
+    page.context.close()
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("BAOYAN_CHROMIUM_EXECUTABLE"), args=["--no-sandbox"])
         for width in (1440, 390):
             verify(browser, width)
+        verify_paginated_inbox(browser)
         browser.close()

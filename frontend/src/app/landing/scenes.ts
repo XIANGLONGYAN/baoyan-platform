@@ -5,7 +5,7 @@ export const experience = "清洗校园出行问卷，分析通勤方式与碳�
 export const features = [
   {
     id: "profile", name: "我的资料", icon: BookOpen,
-    copy: "从建立个人画像到打磨申请资料，研路AI帮你处理每份文件",
+    copy: "一份个人画像，帮你准备不同学校的申请材料。",
     steps: ["入门问卷", "个人画像", "申请材料"],
     summaries: ["填写一段科研经历", "确认内容并存入画像", "在简历草稿中编辑这段经历"],
     entry: "/application-profile", action: "填写入门问卷",
@@ -26,14 +26,14 @@ export const features = [
   },
   {
     id: "interview", name: "面试准备", icon: MessagesSquare,
-    copy: "文字+视频面试",
+    copy: "从文字练习到视频模拟，提前练一遍面试现场。",
     steps: ["根据材料提问", "回答问题", "查看追问"],
     summaries: ["从简历中的校园出行项目开始", "回答如何处理缺失值", "收到针对处理方法的追问"],
     entry: "/interview", action: "文字面试",
   },
   {
     id: "application", name: "申请进度", icon: CalendarDays,
-    copy: "时刻掌握你的申请进度",
+    copy: "把每所学校的截止日期、材料和待办放在一起。",
     steps: ["设置日期", "关联材料", "跟进待办"],
     summaries: ["记录夏令营报名截止时间", "将申请简历关联到清单", "在日历查看截止与下一项待办"],
     entry: "/applications", action: "进入申请管理",

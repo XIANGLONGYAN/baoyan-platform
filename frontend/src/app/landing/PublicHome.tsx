@@ -1,11 +1,13 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { ArrowRight, ArrowUpRight, ClipboardCheck, FileText, ListChecks, MessagesSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { BrandIdentity } from "../../shared/BrandIdentity";
 import { SchoolRibbon } from "./SchoolRibbon";
 import { FeatureScene } from "./FeatureScene";
-import { experience, features } from "./scenes";
+import { features } from "./scenes";
+import { useChapterPaging } from "./useChapterPaging";
 import "./landing.css";
+import "./cover-motion.css";
 
 const reduceQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(change: () => void) {
@@ -14,22 +16,25 @@ function subscribeMotion(change: () => void) {
   return () => query.removeEventListener("change", change);
 }
 
-const handoffs = [
-  { icon: ClipboardCheck, name: "确认个人画像", line: "从问卷保存科研经历", target: "profile" },
-  { icon: FileText, name: "准备申请简历", line: "将这段经历写进项目栏", target: "profile" },
-  { icon: MessagesSquare, name: "练习面试追问", line: "结合简历解释样本和方法", target: "interview" },
-  { icon: ListChecks, name: "关联申请清单", line: "把简历放入夏令营材料清单", target: "application" },
-];
-
 export default function PublicHome() {
+  const home = useChapterPaging();
   const reducedMotion = useSyncExternalStore(subscribeMotion, () => window.matchMedia(reduceQuery).matches, () => true);
   useEffect(() => {
     document.title = "研路 AI · 保研有问题，来问问研路 AI";
-    const anchor = document.getElementById(window.location.hash.slice(1));
-    if (anchor) anchor.scrollIntoView();
-    else window.scrollTo(0, 0);
+    const hash = window.location.hash;
+    const anchor = document.getElementById(hash.slice(1));
+    if (!anchor) { window.scrollTo(0, 0); return; }
+    // The route can mount while LoadingBoundary still hides it. Wait for layout.
+    const observer = new ResizeObserver(() => {
+      if (window.location.hash !== hash) { observer.disconnect(); return; }
+      if (!anchor.getClientRects().length) return;
+      observer.disconnect();
+      anchor.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    observer.observe(anchor);
+    return () => observer.disconnect();
   }, []);
-  return <div className="campus-home">
+  return <div ref={home} className="campus-home">
     <a className="skip-link" href="#main-content">跳到主要内容</a>
     <header className="campus-header">
       <div className="campus-width campus-bar">
@@ -38,9 +43,11 @@ export default function PublicHome() {
       </div>
     </header>
     <main id="main-content" tabIndex={-1}>
-      <div className="campus-width">
-        <section className="campus-hero" aria-labelledby="campus-title">
+      <section className="campus-hero campus-cover campus-width" aria-labelledby="campus-title">
+        <div className="campus-cover-plate">
           <img className="campus-photo" src={import.meta.env.BASE_URL + "assets/paper/old-library.webp"} alt="" width="1177" height="757" fetchPriority="high" />
+        </div>
+        <div className="campus-cover-ink">
           <div className="campus-hero-inner">
             <p className="campus-kicker">保研工作手册</p>
             <h1 id="campus-title"><span>保研有问题，</span><span>来问问研路 <em>AI</em></span></h1>
@@ -52,26 +59,17 @@ export default function PublicHome() {
           </div>
           <span className="campus-seal" aria-hidden="true">研<br />路</span>
           <a className="campus-photo-caption" href="#photo-credit">清华大学老图书馆</a>
-        </section>
-        <SchoolRibbon reducedMotion={reducedMotion} />
-      </div>
-      <FeatureScene feature={features[0]} reducedMotion={reducedMotion} />
-      <section className="campus-story" id="journey" aria-labelledby="journey-title">
-        <div className="campus-width">
-          <div className="campus-story-intro">
-            <div><p className="campus-kicker">示例学生 · 校园出行研究</p><h2 id="journey-title">一段经历，四次用到。</h2></div>
-            <blockquote>{experience}</blockquote>
-          </div>
-          <ol className="campus-flow">{handoffs.map(({ icon: Icon, name, line, target }) =>
-            <li key={name}><a href={"#" + target}><Icon size={19} aria-hidden="true" /><span><strong>{name}</strong><small>{line}</small></span></a></li>)}</ol>
         </div>
       </section>
-      <nav className="campus-module-nav campus-width" aria-label="首页模块">
-        {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
-      </nav>
-      {features.slice(1).map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
+      <div className="campus-leaves">
+        <div className="campus-width"><SchoolRibbon reducedMotion={reducedMotion} /></div>
+        <nav className="campus-module-nav campus-width" aria-label="首页模块">
+          {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
+        </nav>
+        {features.map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
+      </div>
     </main>
-    <footer className="campus-footer">
+    <footer tabIndex={-1} className="campus-footer">
       <div className="campus-width">
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
         <nav aria-label="页脚导航"><a href="#campus-title">返回顶部</a><Link to="/workspace">进入工作台<ArrowRight size={15} aria-hidden="true" /></Link></nav>

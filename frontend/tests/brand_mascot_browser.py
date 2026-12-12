@@ -19,7 +19,8 @@ def routes(method, path, query, body):
     if path == '/applications/reminders':
         return {'items': [], 'total': 0}
     if path == '/daily-checkin/today':
-        return {'checked_in': False, 'card': None, 'streak_days': 0, 'total_days': 0}
+        return {'date': '2026-12-12', 'next_reset_at': '2099-12-12T16:00:00Z',
+                'checked_in': False, 'card': None, 'streak_days': 0, 'total_days': 0}
     if path == '/mentor-library/mentors':
         return {'items': [], 'total': 0}
     if path == '/xhs/tasks':
@@ -67,16 +68,37 @@ def verify(browser, width, height, reduced):
     page.goto(SITE + '/')
     expect(page.locator('h1')).to_have_text('保研有问题，来问问研路 AI')
     expect(page.locator('.campus-promise')).to_have_text([
-        '从建立个人画像到打磨申请资料，研路AI帮你处理每份文件',
+        '一份个人画像，帮你准备不同学校的申请材料。',
         '从检索导师到匹配研究兴趣，让研路AI帮你了解一位导师，可以更简单',
-        '从信息检索到消息速递，研路AI帮你打破保研信息差', '文字+视频面试', '时刻掌握你的申请进度'])
+        '从信息检索到消息速递，研路AI帮你打破保研信息差',
+        '从文字练习到视频模拟，提前练一遍面试现场。',
+        '把每所学校的截止日期、材料和待办放在一起。'])
     pixel_svg(page, '.campus-header .brand-mark svg', 28 if width < 560 else 32)
     favicon(page)
     assert not seen['gets'], seen['gets']
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=PROOF / f'public-home-{width}-{reduced}.png')
 
-    section = page.locator('#profile')
+    # The profile demo follows the same chapter clock as the other four demos.
+    profile = page.locator('#profile')
+    profile_steps = profile.locator('.campus-step')
+    profile.evaluate("section => section.scrollIntoView({block: 'center', behavior: 'instant'})")
+    if reduced != 'reduce':
+        expect(profile_steps.last).to_have_attribute('aria-pressed', 'true', timeout=11000)
+    profile_steps.last.click()
+    expect(profile.get_by_role('textbox')).to_be_visible()
+    profile_steps.first.click()
+    expect(profile_steps.first).to_have_attribute('aria-pressed', 'true')
+
+    section = page.locator('#mentor')
+    # One small wheel gesture and its momentum should land on the adjacent page only.
+    profile.evaluate("el => el.scrollIntoView({block:'start', behavior:'instant'})")
+    page.mouse.move(12, height // 2)
+    page.mouse.wheel(0, 6)
+    page.mouse.wheel(0, 80)
+    page.wait_for_function("Math.abs(document.getElementById('mentor').getBoundingClientRect().top) < 3")
+    page.mouse.wheel(0, -6)
+    page.wait_for_function("Math.abs(document.getElementById('profile').getBoundingClientRect().top) < 3")
     section.locator('.campus-demo').scroll_into_view_if_needed()
     steps = section.locator('.campus-step')
     if reduced == 'reduce':

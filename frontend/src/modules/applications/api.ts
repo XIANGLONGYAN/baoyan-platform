@@ -18,7 +18,8 @@ export const stages: Record<NonNullable<Data['stage']>, string> = { planning: '�
 export const decisions = { pending: '待决定', accepted: '已记录接受', declined: '已记录放弃' };
 export const contactKinds = { draft: '准备联系', sent: '已联系', reply: '收到回复', note: '补充记录' };
 export const reminderKinds = { application: '申请截止', interview: '面试时间', offer: 'Offer确认', follow_up: '联系跟进' };
-export const projects = (scope: string, query: string, offset: number, order = 'recent') => request<components['schemas']['ProjectPage']>(`/applications/projects?${new URLSearchParams({ scope, query, offset: String(offset), limit: '30', order })}`);
+export const projects = (scope: string, query: string, offset: number, order = 'recent', limit = 30, signal?: AbortSignal) =>
+  request<components['schemas']['ProjectPage']>(`/applications/projects?${new URLSearchParams({ scope, query, offset: String(offset), limit: String(limit), order })}`, { signal });
 export const project = (id: string) => request<Project>(`/applications/projects/${id}`);
 export const create = (payload: components['schemas']['Create']) => request<Project>('/applications/projects', { method: 'POST', body: JSON.stringify(payload) });
 export const edit = (id: string, payload: components['schemas']['Edit']) => request<Project>(`/applications/projects/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
@@ -67,10 +68,10 @@ export const eventCategories = {
 };
 export const preferences = (id: string) => request<Preference>(`/applications/projects/${id}/preferences`);
 export const savePreferences = (id: string, body: components['schemas']['PreferenceWrite']) => request<Preference>(`/applications/projects/${id}/preferences`, { method: 'PUT', body: JSON.stringify(body) });
-export const progressTasks = (projectId: string | undefined, state: string, offset: number, archived = false) => {
-  const query = new URLSearchParams({ state, offset: String(offset), limit: '50', include_archived: String(archived) });
+export const progressTasks = (projectId: string | undefined, state: string, offset: number, archived = false, limit = 50, signal?: AbortSignal) => {
+  const query = new URLSearchParams({ state, offset: String(offset), limit: String(limit), include_archived: String(archived) });
   if (projectId) query.set('project_id', projectId);
-  return request<components['schemas']['TaskPage']>(`/applications/tasks?${query}`);
+  return request<components['schemas']['TaskPage']>(`/applications/tasks?${query}`, { signal });
 };
 export const progressTask = (id: string) => request<ProgressTask>(`/applications/tasks/${id}`);
 export const saveTask = (data: TaskData, requestId: string, old?: ProgressTask | null) => old

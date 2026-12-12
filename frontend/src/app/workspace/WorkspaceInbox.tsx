@@ -75,18 +75,20 @@ export default function WorkspaceInbox() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("全部");
   const [visible, setVisible] = useState(batch);
   const [notice, setNotice] = useState("");
-  const shared = { retry: false, refetchInterval: 60_000 } as const;
+  // Only the time-sensitive reminders need polling. Refresh lists on writes, focus and return.
+  const shared = { retry: false, staleTime: 30_000 } as const;
   const projects = useQuery({
     queryKey: ["applications", "workspace"], ...shared,
-    queryFn: ({ signal }) => readPages(signal, offset => api.projects("active", "", offset)),
+    queryFn: ({ signal }) => readPages(signal, offset => api.projects("active", "", offset, "recent", 100, signal)),
   });
   const reminders = useQuery({
     queryKey: ["application-reminders", 365, true], ...shared,
+    refetchInterval: 60_000,
     queryFn: () => api.reminders(365, true),
   });
   const tasks = useQuery({
     queryKey: ["application-progress", "workspace-tasks"], ...shared,
-    queryFn: ({ signal }) => readPages(signal, offset => api.progressTasks(undefined, "all", offset)),
+    queryFn: ({ signal }) => readPages(signal, offset => api.progressTasks(undefined, "all", offset, false, 100, signal)),
   });
   const rows = useMemo(() => inboxMessages(projects.data || [], reminders.data?.items || [], tasks.data || []),
     [projects.data, reminders.data, tasks.data]);
