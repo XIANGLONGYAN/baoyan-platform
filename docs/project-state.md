@@ -1,5 +1,9 @@
 # 当前项目状态与下一步
 
+## 2026-12-12 协作方式
+
+GitHub 已将合入方式统一为 Rebase and merge，`main` 启用[分支规则](https://github.com/XIANGLONGYAN/baoyan-platform/rules/29355308)，要求经 PR 合入、线性历史并禁止强推。维护者合入前核对本次触发的检查，发布按合入后的主线 SHA 验收。操作见[协作指南](../CONTRIBUTING.md)。
+
 ## 2026-12-12 纸页研习已切换至香港内测站
 
 [PR #206](https://github.com/XIANGLONGYAN/baoyan-platform/pull/206) 以 `c53d7c87c54bfbffc3b98d0730c46e2a905a55b6` 发布。PR 和主分支的构建与浏览器检查通过，公网健康接口版本一致，390px、1440px 的访客首页、演示、登录回跳和原申请链接已验。发布后 [业务检查](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/48935369426) 两次在旧的 `/mentor-matching/start` 处失败；前置画像保存和模型调用通过，合成账号已清理。[只读巡检](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/48939048556) 记录网页、后台任务、导师进程和代理运行中。现有前端的“匹配比较”使用 `/mentor-discovery/jobs`。剩余八项可通过香港运维的 `verify-pr206-live` 在此应用版本上单独补验。
