@@ -56,8 +56,8 @@ class NativeWeb:
         except WebError: raise
         except Exception: raise WebError('WEB_UNAVAILABLE') from None
 
-    async def search(self, query):
-        if not isinstance(query, str) or not 1 <= len(query.strip()) <= 128:
+    async def search(self, query, *, original_query=False):
+        if not isinstance(query, str) or not 1 <= len(query.strip()) <= (1000 if original_query else 128):
             raise WebError('SEARCH_QUERY_INVALID')
         data = await self.post('search', {'query': query, 'count': 6, 'need_content': False})
         if not isinstance(data.get('results'), list): raise WebError('WEB_INVALID_RESPONSE')

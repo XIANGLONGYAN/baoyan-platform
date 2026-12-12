@@ -203,6 +203,7 @@ class Workflow:
         self.store=WorkflowStore(path)
         self.execute=execute
         self.runner=runner
+        self.fallback_search=None
         self.verify=verify
         self.tasks=tasks
         self.cached_plan=cached_plan
@@ -331,18 +332,24 @@ class Workflow:
             data['scope_version']=self.store.commit_confirmed_scope(owner,task,turn,claim,request.expected_scope_version,scope,memories)
             data.update(scope=scope,questions=[],official_evidence=official,raw_question=request.question)
             save('planning')
+            from .workflow_fallback import supplement
+            planning_failure = None
             try:
                 await self._search(owner,row,request,scope,data,budget,save,pending_reports)
             except HTTPException as exc:
-                code=exc.detail.get('code') if isinstance(exc.detail,dict) else None
-                if model.is_budget_stop(exc):
+                code = exc.detail.get('code') if isinstance(exc.detail, dict) else None
+                if code != 'SEARCH_MODEL_RESPONSE_INVALID':
                     raise
-                if code!='SEARCH_MODEL_RESPONSE_INVALID' or not pending_reports:
-                    raise
+                planning_failure = exc
             if pending_reports:
                 await asyncio.gather(*pending_reports.values())
                 workflow_diandian.set_status(data)
             await workflow_diandian.integrate(self,request,data)
+            if not data.get('cards') and not data.get('answer_blocks'):
+                recovered = await supplement(self,owner,row,request,scope,data,save,
+                    'SEARCH_MODEL_RESPONSE_INVALID' if planning_failure else None, budget=budget)
+                if planning_failure and not recovered and not pending_reports:
+                    raise planning_failure
             save('completed')
             return self.view(self.store.turn(owner,task,turn))
         except BaseException as error:
@@ -436,6 +443,7 @@ class Workflow:
         ids={g['goal_id'] for g in goals}
         constrained=[p for g in goals for p in (g.get('platforms',{}).get('value') or []) if p in PUBLIC]
         if constrained and all(g.get('platforms',{}).get('value') for g in goals): platforms=tuple(dict.fromkeys(constrained))
+        data['selected_platforms'] = list(platforms)
         queries=[];seen=set();documents=[];approved=[];status={};recoveries=[];recovery_contexts={}
         reference=None
         if match:=re.search(r'第([一二三四五六七八九十]|\d+)篇',request.question):
