@@ -12,9 +12,36 @@ import {
   currentFeature,
 } from "../src/app/navigation.ts";
 import { areas, locate } from "../src/app/areas.ts";
-import type { Data, Project } from "../src/modules/applications/api.ts";
+import type { Data, ProgressTask, Project, Reminder } from "../src/modules/applications/api.ts";
+import { dueTime, inboxMessages } from "../src/app/workspace/inbox.ts";
 const now = Date.parse("2026-11-16T15:30:00Z");
 const record = (data: Partial<Data>) => ({ data }) as Project;
+
+test("workspace unifies overlapping deadline reminders and keeps checklist identity across projects", () => {
+  const projects = ["p1", "p2"].map(id => ({
+    id, data: { school: id, checklist: [{ id: "item", title: "成绩单", done: false }] },
+  }) as Project);
+  const reminder = { id: "server-event", project_id: "p1", kind: "application", due_at: "2026-12-03T02:00:00Z", dismissed: false } as Reminder;
+  const rows = inboxMessages(projects, [reminder, reminder], []);
+  assert.deepEqual(rows.map(row => row.key), ["reminder:server-event", "checklist:p1:item", "checklist:p2:item"]);
+  assert.deepEqual(rows.map(row => row.href), [
+    "/applications?project=p1&view=overview",
+    "/applications?project=p1&section=materials",
+    "/applications?project=p2&section=materials",
+  ]);
+});
+
+test("workspace orders timed work in Shanghai and keeps completed work restorable", () => {
+  const task = (id: string, state: "open" | "cancelled" | "done", day: string) =>
+    ({ id, data: { state, due_day: day, title: id } }) as ProgressTask;
+  const reminder = { id: "interview", project_id: "project", title: "学院", kind: "interview", due_at: "2026-12-03T14:00:00Z", dismissed: false } as Reminder;
+  const rows = inboxMessages([], [reminder], [task("done", "done", "2026-09-01"), task("today", "open", "2026-12-03"), task("drop", "cancelled", "2026-11-01")]);
+  assert.deepEqual(rows.map(row => row.key), ["reminder:interview", "task:today", "task:done"]);
+  assert.equal(rows[0].group, "提醒");
+  assert.equal(rows[1].href, "/applications?view=tasks&task=today");
+  assert.equal(rows[2].done, true);
+  assert.equal(dueTime("2026-12-03"), Date.parse("2026-12-03T15:59:59.999Z"));
+});
 
 test("countdown uses Shanghai calendar days and preserves overdue state", () => {
   assert.equal(daysUntil("2026-11-16T16:30:00Z", now), 1);

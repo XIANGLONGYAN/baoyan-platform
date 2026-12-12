@@ -10,7 +10,9 @@
   margin-bottom:var(--space-6);
 }
 .information-header h1 {
-  font-size:var(--font-2xl);
+  font-family:var(--font-editorial);
+  font-size:var(--font-3xl);
+  color:var(--brand-600);
   margin:0 0 var(--space-2);
 }
 .information-header p,
@@ -91,7 +93,8 @@
   overflow-wrap: anywhere;
 }
 .information-list li.is-selected {
-  background: var(--surface-sunken);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 var(--accent);
 }
 .information-list h2 {
   font-size:var(--font-lg);

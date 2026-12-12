@@ -7,10 +7,10 @@ main { grid-column:span 9; padding:var(--space-4); background:var(--surface); bo
 #stages { gap:var(--space-1); }
 #stages button { font-size:var(--font-md); padding:var(--space-3); min-height:var(--touch-target); border-radius:var(--radius); color:var(--muted); }
 #stages button:before,#stages button:after { display:none; }
-#stages button.active { background:var(--accent-soft); color:var(--accent); }
+#stages button.active { background:var(--accent-soft); color:var(--accent); box-shadow:inset 3px 0 var(--accent); font-weight:var(--weight-semibold); }
 #question { padding:0 var(--space-2) var(--space-3) 0; }
 h1,h2,h3 { text-wrap:balance; font-weight:var(--weight-semibold); line-height:var(--leading-heading); }
-#question h2 { font-size:var(--font-xl); margin-bottom:var(--space-3); }
+#question h2 { color:var(--accent); font-family:var(--font-editorial); font-size:var(--font-xl); margin-bottom:var(--space-3); }
 #question h3 { font-size:var(--font-lg); margin-block:var(--space-2); }
 .progress,.hint,.note,.small,.service-status { color:var(--muted); font-size:var(--font-sm); }
 #question .hint,#question .note,#question .small { line-height:var(--leading-body); }
@@ -22,7 +22,7 @@ h1,h2,h3 { text-wrap:balance; font-weight:var(--weight-semibold); line-height:va
 #question input::placeholder,#question textarea::placeholder { color:var(--subtle); }
 #question .detail,#question details { background:transparent; border:0; border-radius:0; padding:var(--space-2) 0; margin-block:var(--space-3); }
 #question button,#actions button { min-height:var(--touch-target); padding:var(--space-2) var(--space-4); border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--surface); color:var(--ink); }
-#question .primary,#actions .primary { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+#question .primary,#actions .primary { background:var(--accent); color:var(--surface); border-color:var(--accent); }
 #actions { background:var(--surface); padding:var(--space-3) 0 0; border-top:1px solid var(--line); gap:var(--space-3); }
 #question .prefill { padding-block:var(--space-3); }
 #question .toolbar { margin-block:var(--space-3); gap:var(--space-2); }

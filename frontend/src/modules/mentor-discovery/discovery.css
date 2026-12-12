@@ -21,7 +21,12 @@
 .discovery-history a[aria-current] { background: var(--accent-soft); }
 .discovery-history strong { font-size: var(--font-md); font-weight: var(--weight-medium); }
 .discovery-history span, .discovery-history time { color: var(--muted); font-size: var(--font-sm); font-variant-numeric: tabular-nums; }
-.discovery-empty .shared-state { align-items: start; text-align: left; }
+.new-search .discovery-controls { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr); align-items: start; }
+.new-search .discovery-form { padding: 0; border: 0; background: transparent; }
+.new-search .discovery-form h2 { margin-bottom: 0; }
+.new-search .discovery-form .button { justify-self: start; }
+.new-search .discovery-history { padding: var(--space-4) var(--space-6); background: var(--surface); border-top: 2px solid var(--brand-600); border-radius: 0; }
+.discovery-history .discovery-muted { margin-bottom: 0; }
 .discovery-result-heading { padding-bottom: var(--space-4); }
 .discovery-result-heading h2 { overflow-wrap: anywhere; }
 .discovery-result-heading > * { min-width: 0; }
@@ -32,9 +37,10 @@
 .discovery-candidates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); align-items: start; }
 .discovery-candidate { display: flex; flex-direction: column; gap: var(--space-4); }
 .discovery-candidate header > div { min-width: 0; }
-.discovery-candidate h2 { font-size: var(--font-lg); margin-bottom: var(--space-2); }
+.discovery-candidate h2 { font-family: var(--font-editorial); font-size: var(--font-xl); margin-bottom: var(--space-2); color: var(--brand-600); }
+.discovery-candidate > header { padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
 .discovery-candidate header p { color: var(--muted); margin: 0; font-size: var(--font-sm); }
-.discovery-ordinal { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.discovery-ordinal { white-space: nowrap; font-variant-numeric: tabular-nums; padding: 0 var(--space-2); background: var(--brand-50); color: var(--accent); border-radius: var(--radius-sm); }
 .discovery-keypoints h3:first-child { margin-top: 0; }
 .discovery-keypoints p { font-size: var(--font-sm); margin: 0; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .discovery-fit { -webkit-line-clamp: 3; }
@@ -49,12 +55,14 @@
 .discovery-save-row { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
 .discovery-save-row .intent-add { margin: 0; display: grid; gap: var(--space-2); }
 .discovery-compare-check { display: flex; align-items: center; min-height: var(--space-8); gap: var(--space-2); font-size: var(--font-sm); }
-.discovery-comparison { margin-block: var(--space-6); }
+.discovery-comparison { margin-block: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4)); }
 .discovery-table-scroll { overflow-x: auto; }
 .discovery-table-scroll table { width: 100%; min-width: 36rem; border-collapse: collapse; table-layout: fixed; font-size: var(--font-sm); }
 .discovery-table-scroll caption { text-align: left; margin-bottom: var(--space-3); }
 .discovery-table-scroll :is(th, td) { border: 1px solid var(--line); padding: var(--space-3); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
 .discovery-table-scroll th { background: var(--surface-sunken); }
+.discovery-table-scroll thead th { color: var(--brand-600); }
+.discovery-table-scroll th:first-child { position: sticky; left: 0; }
 .discovery-table-scroll :is(th, td):first-child { width: 7em; }
 .discovery-sources, .discovery-clarifications { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .discovery-sources > ul { list-style: none; padding: 0; }
@@ -67,6 +75,7 @@
 @media (hover: hover) and (pointer: fine) { .discovery-history a:hover { background: var(--surface-sunken); } .discovery-candidate:hover { border-color: var(--line-strong); } }
 @media (max-width: 1150px) { .discovery-candidates { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
+  .new-search .discovery-controls { grid-template-columns: minmax(0, 1fr); }
   .discovery-controls, .discovery-workspace { grid-column: 1 / -1; }
   .discovery-history ul { max-height: 14rem; }
   .discovery-page .card { padding: var(--space-4); }

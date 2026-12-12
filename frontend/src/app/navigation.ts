@@ -189,6 +189,6 @@ export const currentFeature = (pathname: string) =>
     );
 export const homeHelp = {
   title: "工作台",
-  help: "从常用功能开始，也可以继续最近的材料和调研。临近事项来自你在申请工作台填写的时间。",
+  help: "搜索院校和经验，查看申请截止、待办与提醒，或从常用功能继续准备。",
   icon: BookOpen,
 };

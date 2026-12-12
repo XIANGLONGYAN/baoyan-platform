@@ -179,7 +179,7 @@
 .pb-content { grid-column:span 9; min-width:0; }
 .pb-head { display:block; padding:0; margin:0; }
 .pb-identity { display:block; }
-.pb-avatar { width:var(--space-12); height:var(--space-12); margin-bottom:var(--space-4); font-size:var(--font-xl); background:var(--surface-sunken); color:var(--ink); border-radius:var(--radius-lg); }
+.pb-avatar { width:var(--space-12); height:var(--space-12); margin-bottom:var(--space-4); font:700 var(--font-xl)/1 var(--font-editorial); background:var(--brand-600); color:var(--campus-sun); border-radius:50%; }
 .pb-head h2 { margin:0; font-size:var(--font-lg); }
 .pb-head .sub { font-size:var(--font-sm); margin-top:var(--space-2); line-height:var(--leading-body); }
 .pb-direction { margin-top:var(--space-3); font-size:var(--font-sm); }
@@ -187,7 +187,7 @@
 .pb-current-resume { gap:var(--space-2); margin-top:var(--space-4); }
 .pb-key-numbers { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-3); margin:var(--space-6) 0; padding:var(--space-4) 0; }
 .pb-key-numbers > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--space-2); }
-.pb-key-numbers dd { margin:0; font-size:var(--font-lg); }
+.pb-key-numbers dd { margin:0; font-size:var(--font-lg); color:var(--accent); }
 .pb-number-unit { font-size:var(--font-sm); color:var(--muted); }
 .pb-completion { display:grid; gap:var(--space-2); font-size:var(--font-sm); color:var(--muted); margin-block:var(--space-4); }
 .pb-completion progress { width:100%; height:var(--space-2); accent-color:var(--accent); }

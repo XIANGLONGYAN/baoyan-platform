@@ -49,7 +49,9 @@
 .intent-table-scroll table { width: 100%; border-collapse: collapse; min-width: 40rem; font-size: var(--font-sm); }
 .intent-table-scroll caption { text-align: left; margin-block: var(--space-2); }
 .intent-table-scroll th, .intent-table-scroll td { padding: var(--space-3); border: 1px solid var(--line); vertical-align: top; text-align: left; min-width: 10rem; max-width: 22rem; }
-.intent-table-scroll th { background: var(--surface-sunken); }
+.intent-table-scroll th { background: var(--brand-50); color: var(--brand-600); }
+.intent-table-scroll tbody tr:nth-child(even) td { background: var(--gray-25); }
+.intent-table-scroll tbody th { position: sticky; left: 0; z-index: 1; }
 .intent-back { display: none; }
 .intents-page summary { cursor: pointer; min-height: var(--space-6); }
 .intent-add { margin-block: var(--space-3); }

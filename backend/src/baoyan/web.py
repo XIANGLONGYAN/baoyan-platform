@@ -503,6 +503,7 @@ def create_web_app(
         return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
     @app.get("/", include_in_schema=False)
+    @app.get("/workspace", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
     @app.get("/research/messages", include_in_schema=False)
     @app.get("/research/unified", include_in_schema=False)

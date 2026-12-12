@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
-import { ChevronDown, FileText, Folder, Presentation, Package, Upload } from 'lucide-react';
+import { ChevronDown, FileText, Folder, Presentation, Package, Upload, FolderPlus, Layers, Plus, Search } from 'lucide-react';
 import { useAuth } from '../accounts/AuthProvider';
 import { fileHash } from '../profile/resume';
 import { CertificateRecognition } from '../profile/EvidenceLibrary';
@@ -36,23 +36,26 @@ function FilePreview({ item, owner, close }: { item: FolderItem; owner: string; 
   </Dialog>;
 }
 
-function FolderSection({ folder, owner, legacy, highlight, upload, manage, preview }: { folder: MaterialFolder; owner: string; legacy: boolean; highlight: string; upload: (folder: MaterialFolder) => void; manage: (action: 'rename' | 'delete', folder: MaterialFolder) => void; preview: (item: FolderItem) => void }) {
+function FolderSection({ folder, owner, legacy, filter, highlight, upload, manage, preview }: { folder: MaterialFolder; owner: string; legacy: boolean; filter: string; highlight: string; upload: (folder: MaterialFolder) => void; manage: (action: 'rename' | 'delete', folder: MaterialFolder) => void; preview: (item: FolderItem) => void }) {
   const [open, setOpen] = useState(true);
   const items = useQuery({ queryKey: folderItemsKey(owner, folder.id), queryFn: ({ signal }) => readItems(owner, folder, legacy, signal) });
+  const matching = (items.data ?? []).filter(item => item.title.toLocaleLowerCase().includes(filter.toLocaleLowerCase())).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  const expanded = open || !!filter;
   const highlighted = items.data?.some(item => item.id === highlight);
   useEffect(() => { if (highlighted) setOpen(true); }, [highlighted, highlight]);
   useEffect(() => {
     if (highlighted && open) document.getElementById(`material-${highlight}`)?.scrollIntoView({ behavior: 'instant', block: 'center' });
   }, [highlighted, highlight, open]);
   return <Card role="region" id={`folder-${folder.id}`} className="material-folder" aria-label={`${folder.name}文件夹`}>
-    <div className="material-folder-head"><button className="material-folder-toggle" aria-expanded={open} aria-controls={`folder-content-${folder.id}`} onClick={() => setOpen(value => !value)}><ChevronDown size={18} aria-hidden="true" className={open ? '' : 'closed'} /><Folder size={24} aria-hidden="true" /><h3>{folder.name}</h3><span>{items.data?.length ?? folder.item_count ?? '—'}</span></button>
+    <div className="material-folder-head"><button className="material-folder-toggle" aria-expanded={expanded} disabled={!!filter} aria-controls={`folder-content-${folder.id}`} onClick={() => setOpen(value => !value)}><ChevronDown size={18} aria-hidden="true" className={expanded ? '' : 'closed'} /><Folder size={24} aria-hidden="true" /><h3>{folder.name}</h3><span>{items.data?.length ?? folder.item_count ?? '—'}</span></button>
       <div className="material-folder-actions"><button className="text-button" aria-label={`上传到${folder.name}`} onClick={() => upload(folder)}><Upload size={16} aria-hidden="true" />上传</button>{folder.system_key !== 'documents' && <><button className="text-button" aria-label={`重命名${folder.name}文件夹`} onClick={() => manage('rename', folder)}>改名</button><button className="text-button" aria-label={`删除${folder.name}文件夹`} onClick={() => manage('delete', folder)}>删除</button></>}</div>
     </div>
-    {open && <div id={`folder-content-${folder.id}`} className="material-folder-content">
+    {expanded && <div id={`folder-content-${folder.id}`} className="material-folder-content">
       {items.isPending && <div role="status">正在读取材料…<Skeleton height="var(--space-12)" /></div>}
       {items.isError && <p role="alert">{materialError(items.error)}<button className="text-button" onClick={() => void items.refetch()}>重试</button></p>}
       {items.isSuccess && !items.data.length && <p className="muted">还没有材料，可以上传文件或开始制作。</p>}
-      {!!items.data?.length && <ul>{[...items.data].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(item => <li key={`${item.kind}:${item.id}`} id={`material-${item.id}`} className={highlight === item.id ? 'material-highlight' : ''}>
+      {filter && !!items.data?.length && !matching.length && <p className="muted">没有名称包含“{filter}”的材料。</p>}
+      {!!matching.length && <ul>{matching.map(item => <li key={`${item.kind}:${item.id}`} id={`material-${item.id}`} className={highlight === item.id ? 'material-highlight' : ''}>
         {item.kind === 'document' ? <Link className="material-item" to={`/materials?document=${item.id}`}><ItemIcon item={item} /><strong>{item.title}</strong><span className="material-item-type">{label(item)}</span>{highlight === item.id && <span>刚刚创建</span>}<time dateTime={item.updated_at}>{item.updated_at ? new Date(item.updated_at).toLocaleDateString('zh-CN') : ''}</time></Link> : <button className="material-item" onClick={() => preview(item)}><ItemIcon item={item} /><strong>{item.title}</strong><span className="material-item-type">文件</span><span>{item.bytes == null ? '' : `${Math.max(1, Math.round(item.bytes / 1024))} KB`}</span><time dateTime={item.updated_at}>{item.updated_at ? new Date(item.updated_at).toLocaleDateString('zh-CN') : ''}</time></button>}
       </li>)}</ul>}
     </div>}
@@ -69,6 +72,7 @@ export function MaterialsHome() {
   const folderId = folders.data?.folders.find(f => f.id === destination)?.id || defaultFolder?.id;
   const highlight = params.get('created') || '';
   const [generating, setGenerating] = useState(false);
+  const [filter, setFilter] = useState('');
   const [preview, setPreview] = useState<FolderItem | null>(null);
   const [dialog, setDialog] = useState<{ action: 'create' | 'rename' | 'delete'; folder?: MaterialFolder } | null>(null);
   const [name, setName] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false);
@@ -116,21 +120,27 @@ export function MaterialsHome() {
   async function created(record: Material) {
     if (!alive.current) return;
     setCreating(false);
+    setFilter('');
     await refresh();
     if (alive.current) setParams({ created: record.id, ...(folderId ? { folder: folderId } : {}) }, { replace: true });
   }
   const context = new URLSearchParams();
   for (const key of ['application', 'item']) if (params.get(key)) context.set(key, params.get(key)!);
+  const sortedFolders = folders.data?.folders.slice().sort((a, b) => a.system_key === 'documents' ? -1 : b.system_key === 'documents' ? 1 : a.sort_order - b.sort_order) ?? [];
   return <div className="materials-page materials-home">
-    <PageHead title="我的材料" description="制作材料，整理文件。" actions={<button className="button button--secondary" disabled={busy} onClick={() => upload()}>上传材料</button>} />
+    <PageHead title="我的材料" actions={<>
+      <Link aria-disabled={generating} onClick={event => { if (generating) event.preventDefault(); }} className="material-template-link" to={`/materials/templates${context.size ? '?' + context : ''}`}><Layers size={16} aria-hidden="true" />模板库</Link>
+      <button className="button button--secondary" disabled={busy} onClick={() => upload()}><Upload size={16} aria-hidden="true" />上传材料</button>
+      <button className="button button--primary" aria-expanded={creating} aria-controls="material-create-panel" disabled={generating} onClick={() => setCreating(value => !value)}><Plus size={16} aria-hidden="true" />{creating ? '收起制作面板' : '开始制作'}</button>
+    </>} />
     <input ref={input} type="file" multiple hidden aria-label="上传材料文件" onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; void uploadFiles(files); }} />
-    <div className="material-home-entries"><Link aria-disabled={generating} onClick={event => { if (generating) event.preventDefault(); }} className="button button--secondary" to={`/materials/templates${context.size ? '?' + context : ''}`}>模板库</Link><button className="button button--primary" aria-expanded={creating} aria-controls="material-create-panel" disabled={generating} onClick={() => setCreating(value => !value)}>开始制作</button></div>
     {creating && <div id="material-create-panel" className="material-create-panel"><label className="material-destination">保存到<select aria-label="保存到" value={folderId || ''} disabled={generating} onChange={e => setDestination(e.target.value)}>{folders.data?.folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>{folders.isPending ? <div role="status">正在读取文件夹…<Skeleton height="var(--space-12)" /></div> : <MaterialsHub onBusy={setGenerating} folderId={folderId || undefined} onOpened={record => void created(record)} />}</div>}
     {error && !dialog && <p role="alert">{error}</p>}{busy && !dialog && <p role="status">正在上传…</p>}
-    <div className="material-library-layout layout-grid"><aside className="material-folder-nav"><h2>文件夹</h2><nav aria-label="文件夹导航">{folders.data?.folders.slice().sort((a, b) => a.system_key === 'documents' ? -1 : b.system_key === 'documents' ? 1 : a.sort_order - b.sort_order).map(folder => <a href={`#folder-${folder.id}`} key={folder.id}><Folder size={18} aria-hidden="true" /><span>{folder.name}</span></a>)}</nav><button className="text-button" disabled={busy} onClick={() => manage('create')}>新建文件夹</button></aside>
+    <div className="material-library-layout layout-grid"><aside className="material-folder-nav"><h2>文件夹</h2><nav aria-label="文件夹导航">{sortedFolders.map(folder => <a href={`#folder-${folder.id}`} key={folder.id}><Folder size={18} aria-hidden="true" /><span>{folder.name}</span><small>{folder.item_count ?? '—'}</small></a>)}</nav><button className="text-button" disabled={busy} onClick={() => manage('create')}><FolderPlus size={16} aria-hidden="true" />新建文件夹</button></aside>
     <section className="material-folders" aria-label="材料文件夹">
+      <div className="material-library-tools"><h2>全部材料</h2><label className="material-filter"><Search size={16} aria-hidden="true" /><input type="search" aria-label="按名称筛选材料" placeholder="按名称筛选材料" value={filter} onChange={event => setFilter(event.target.value)} /></label></div>
       {folders.isPending && <div role="status">正在读取文件夹…<Skeleton height="var(--space-12)" /></div>}{folders.isError && <p role="alert">{materialError(folders.error)}<button className="text-button" onClick={() => void folders.refetch()}>重试</button></p>}
-      {folders.data?.folders.slice().sort((a, b) => a.system_key === 'documents' ? -1 : b.system_key === 'documents' ? 1 : a.sort_order - b.sort_order).map(folder => <FolderSection key={folder.id} folder={folder} owner={owner} legacy={folders.data.legacy} highlight={highlight} upload={upload} manage={manage} preview={setPreview} />)}
+      {sortedFolders.map(folder => <FolderSection key={folder.id} folder={folder} owner={owner} legacy={!!folders.data?.legacy} filter={filter.trim()} highlight={highlight} upload={upload} manage={manage} preview={setPreview} />)}
     </section></div>
     <Dialog open={!!dialog} onClose={() => { if (!busy) setDialog(null); }} title={dialog?.action === 'delete' ? '删除文件夹' : dialog?.action === 'rename' ? '重命名文件夹' : '新建文件夹'}>
       {error && <p id="material-folder-error" role="alert">{error}</p>}

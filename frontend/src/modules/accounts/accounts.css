@@ -1,13 +1,16 @@
-/* The five account flows share one quiet, centered form card. */
+/* Account flows use the same width and navigation as the public and private entries. */
 .form-feedback { display: contents; }
 .field-validation-error { margin: var(--space-2) 0 0; color: var(--danger-600); font-size: var(--font-sm); line-height: var(--leading-body); overflow-wrap: anywhere; }
 .form-feedback [aria-invalid=true] { border-color: var(--danger-600); }
 .auth-page { min-height: 100dvh; display: flex; flex-direction: column; }
-.auth-header { width: 100%; margin: 0 auto; padding: var(--space-8); text-align: center; }
+.auth-header { width: 100%; border-bottom: 1px solid var(--line); background: var(--surface); }
+.auth-header > div { width: min(100%, calc(var(--content) + 2 * var(--gutter))); margin: 0 auto; padding: 0 var(--gutter); min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
 .auth-header .brand { display: inline-flex; }
-.auth-layout { width: min(calc(var(--space-16) * 8),100%); margin: auto; padding: var(--space-6) var(--space-8) var(--space-16); }
-.auth-page .auth-panel { width: 100%; max-width: none; min-width: 0; padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: none; background: var(--surface); }
-.auth-panel h1 { margin: 0; font-size: var(--font-2xl); font-weight: var(--weight-semibold); line-height: var(--leading-heading); text-wrap: balance; }
+.account-home { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-target); color: var(--muted); font-size: var(--font-sm); text-decoration: none; }
+.auth-layout { width: min(29rem, 100%); margin: var(--space-16) auto auto; padding: var(--space-6) var(--gutter) var(--space-16); }
+.auth-page .auth-panel { width: 100%; max-width: none; min-width: 0; padding: var(--space-6) 0 0; border: 0; border-top: 2px solid var(--accent); border-radius: 0; box-shadow: none; background: transparent; }
+.auth-panel h1 { margin: 0; color: var(--ink); font: 600 var(--font-3xl)/var(--leading-heading) var(--font-editorial); text-wrap: balance; }
+.account-destination { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--font-sm); }
 .auth-panel > .inline-notice { margin-top: var(--space-6); }
 .account-form { display: flex; flex-direction: column; }
 .auth-panel .account-form { margin-top: var(--space-6); }
@@ -20,7 +23,8 @@
 .account-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
 .account-label-row > a { margin-bottom: var(--space-2); font-size: var(--font-sm); font-weight: var(--weight-medium); color: var(--accent); text-decoration: none; }
 .account-submit { width: 100%; min-height: var(--touch-target); margin-top: var(--space-2); }
-.account-switch { margin: var(--space-6) 0 0; font-size: var(--font-sm); color: var(--muted); }
+.account-switch { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: var(--font-sm); color: var(--muted); }
+.account-switch:empty { display: none; }
 .account-switch a { font-weight: var(--weight-medium); color: var(--accent); text-decoration: none; }
 .account-error { margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--danger-50); color: var(--danger-600); font-size: var(--font-sm); overflow-wrap: anywhere; }
 .account-error .button { display: flex; width: max-content; margin-top: var(--space-3); }
@@ -47,14 +51,14 @@
 /* Submit feedback uses the existing status text; no decorative loop. */
 .account-spin { animation: none; }
 @media (hover: hover) and (pointer: fine) {
-  .account-label-row > a:hover, .account-switch a:hover, .account-text-button:hover, .account-return:hover { color: var(--accent-hover); text-decoration: underline; }
+  .account-home:hover, .account-label-row > a:hover, .account-switch a:hover, .account-text-button:hover, .account-return:hover { color: var(--accent-hover); text-decoration: underline; }
   .sidebar-account:hover { color: var(--accent); }
   .account-menu-logout:hover { background: var(--gray-50); }
 }
 @media (max-width: 760px) {
-  .auth-header { padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-8) 0; }
-  .auth-layout { padding: var(--space-8) var(--space-8) var(--space-12); margin: 0 auto; }
-  .auth-page .auth-panel { padding: var(--space-6); }
+  .auth-header { padding-top: env(safe-area-inset-top); }
+  .auth-layout { padding: var(--space-8) var(--gutter) var(--space-12); margin: 0 auto; }
+  .auth-page .auth-panel { padding: var(--space-6) 0 0; }
   .auth-page :is(button,.button,.account-return,.account-switch a,.account-label-row a) { min-height: var(--touch-target); }
   .account-switch a, .account-label-row a { display: inline-flex; align-items: center; }
 }

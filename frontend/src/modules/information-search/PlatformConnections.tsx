@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Dialog } from '../../shared/Dialog';
@@ -29,7 +30,7 @@ function Contents({owner}: {owner:string}) {
   </div>;
 }
 
-export default function PlatformConnections() {
+export default function PlatformConnections({guideHost}: {guideHost: HTMLDivElement | null}) {
   const auth = useAuth();
   const {pathname} = useLocation();
   const owner = auth.user?.id;
@@ -41,7 +42,7 @@ export default function PlatformConnections() {
   const guide = !dismissed && ['/research','/research/unified'].includes(pathname);
   return <div className="platform-entry">
     <button type="button" className="platform-trigger" onClick={() => {if (guide) dismiss(); setOpen(true);}}>平台连接</button>
-    {guide && <aside className="platform-guide" aria-label="首次检索提示"><span>在「平台连接」管理小红书登录、公众号关注和知乎登录。</span><button type="button" onClick={dismiss}>知道了</button></aside>}
+    {guide && guideHost && createPortal(<aside className="platform-guide" aria-label="首次检索提示"><span>小红书、公众号和知乎的连接可在「平台连接」管理。</span><button type="button" onClick={dismiss}>知道了</button></aside>, guideHost)}
     <Dialog open={open} title="平台连接" onClose={() => setOpen(false)}>
       {open && <Contents owner={owner} />}
     </Dialog>

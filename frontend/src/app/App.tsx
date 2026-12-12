@@ -21,6 +21,15 @@ function LegacySearchRoute() {
 }
 
 const AuthPage = lazy(() => import("../modules/accounts/AuthPage"));
+const PublicHome = lazy(() => import("./landing/PublicHome"));
+
+function HomeRoute() {
+  const { search, hash } = useLocation();
+  if (new URLSearchParams(search).has('project')) {
+    return <Navigate replace to={{ pathname: '/applications', search, hash }} />;
+  }
+  return <PublicHome />;
+}
 const ProfilePage = lazy(() => import("../modules/profile/ProfilePage"));
 const MessageDigestPage = lazy(() => import('../modules/information-library/MessageDigestPage'));
 const LibraryPage = lazy(() => import('../modules/information-library/LibraryPage'));
@@ -93,7 +102,7 @@ function Workbench() {
       <main className="main-content" id="main-content" tabIndex={-1}>
           <LoadingBoundary>
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/workspace" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/files" element={<Navigate replace to="/materials" />} />
               <Route path="/files/materials/:materialId" element={<MaterialPreviewPage />} />
@@ -187,6 +196,7 @@ export default function App() {
   return (
     <LoadingBoundary>
       <Routes>
+        <Route path="/" element={<HomeRoute />} />
         {[
           "login",
           "register",

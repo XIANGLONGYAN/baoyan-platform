@@ -2,6 +2,7 @@ import { PageHead } from '../../shared/PageHead';
 import { useCallback, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
+import { Building2, MessagesSquare } from 'lucide-react';
 import { request } from '../../shared/http';
 import { Dialog } from '../../shared/Dialog';
 import { useAuth } from '../accounts/AuthProvider';
@@ -80,19 +81,13 @@ function Digest({ owner }: { owner: string }) {
   return <section className="message-digest" aria-labelledby="digest-title">
     <div className="digest-heading"><PageHead title={<span id="digest-title">消息速递</span>} description={following.isSuccess && accounts.isSuccess ? `${count} 个关注来源` : undefined} actions={<button type="button" className="button" onClick={openSetup}>＋ 管理关注</button>} /></div>
     <nav className="digest-tabs" aria-label="消息来源">
-      <button type="button" aria-pressed={official} onClick={() => select('official')}>学校与学院公告</button>
-      <button type="button" aria-pressed={!official} onClick={() => select('messages')}>公众号与消息</button>
+      <button type="button" aria-pressed={official} onClick={() => select('official')}><Building2 size={16} aria-hidden="true" />学校与学院公告</button>
+      <button type="button" aria-pressed={!official} onClick={() => select('messages')}><MessagesSquare size={16} aria-hidden="true" />公众号与消息</button>
     </nav>
-    <div className={`digest-workspace${showNoticeTools || showMessageTools ? ' has-tools' : ''}`}><div className="digest-content">
+    <div className="digest-content">
       {showNoticeTools ? <NoticesPage compact /> : showMessageTools ? <MessagesPage /> :
-        <LatestMessages owner={owner} channel={official ? 'official' : 'wechat'} />}
+        <LatestMessages owner={owner} channel={official ? 'official' : 'wechat'} onManage={openSetup} />}
     </div>
-    {!editing && !showNoticeTools && !showMessageTools && <aside className="digest-tools-panel" aria-label="消息工具">
-      <h2>管理关注</h2>
-      <a href="/research/messages?digest=official&tools=notices">公告搜索与订阅</a>
-      <a href="/research/messages#source-follows">管理定时关注</a>
-      <a href="/research/messages?digest=messages&tools=wechat">消息记录与导入</a>
-    </aside>}</div>
     <Dialog open={editing} onClose={closeSetup} title="选择你想关注的来源">
       {editing && <>
         <div className="information-actions"><a href="/research/messages?digest=official&tools=notices">公告搜索与订阅</a><a href="/research/messages#source-follows">管理定时关注</a><a href="/research/messages?digest=messages&tools=wechat">消息记录与导入</a></div>

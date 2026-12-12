@@ -9,7 +9,7 @@
 .files-folder:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .files-folder-title { display:flex; gap:12px; align-items:center; min-width:0; }
 .files-folder-title h2 { font-size:18px; font-weight:600; margin:0; }
-.files-folder-title > svg { flex-shrink:0; color:var(--muted); }
+.files-folder-title > svg { flex-shrink:0; color:var(--brand-500); }
 .files-folder-count { margin-left:auto; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
 .files-folder-preview { display:grid; align-content:start; gap:8px; min-width:0; }
 .files-preview-item { display:flex; align-items:center; gap:8px; min-width:0; height:26px; font-size:14px; color:var(--muted); }
@@ -80,7 +80,7 @@
 .files-tile-menu-list { position:absolute; top:36px; right:0; z-index:5; display:grid; min-width:120px; padding:6px; border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:0 8px 24px rgb(0 0 0 / .08); }
 .files-tile-menu-list button { padding:8px 12px; border:0; border-radius:6px; background:none; text-align:left; font-size:14px; color:var(--ink); cursor:pointer; }
 .files-tile-menu-list button:hover { background:var(--gray-50); }
-.files-tile-menu-list .files-tile-danger { color:#b42318; }
+.files-tile-menu-list .files-tile-danger { color:var(--danger-600); }
 /* The ⋯ menu sits top-right on user folders; keep the count clear of it and drop the old bottom action strip spacing. */
 .files-folder-shell .files-folder-count { margin-right:34px; }
 .files-folder-shell .files-folder { padding-bottom:22px; }

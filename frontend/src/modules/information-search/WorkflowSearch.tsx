@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ArrowUpLeft, BookMarked, ChevronDown, Mail, MessageSquarePlus, Search, Settings2 } from 'lucide-react';
 import { errorMessage, request } from '../../shared/http';
 import { Dialog } from '../../shared/Dialog';
 import { useAuth } from '../accounts/AuthProvider';
@@ -25,6 +26,11 @@ const root='/information-search/workflow';
 const labels: Record<string,string>={interpreting:'正在理解问题…',verifying:'正在核对官网…',planning:'正在准备检索…',searching:'正在检索…',reading:'正在读取正文…',assessing:'正在核对内容…',composing:'正在整理结果…'};
 const sourceStates: Record<string,string>={searching:'正在检索',completed:'已检索',partial:'部分完成',unavailable:'暂时不可用'};
 const platform: Record<string,string>={official:'院校官网',wechat:'微信公众号',zhihu:'知乎',xiaohongshu:'小红书笔记'};
+const sampleQuestions = [
+  '计算机学院夏令营通常需要哪些申请材料？',
+  '新闻传播专业的预推免面试会问什么？',
+  '保研研究计划怎样介绍自己的科研经历？',
+];
 
 function sourceLabel(view:View,key:string) {
   return key==='xiaohongshu' && view.xhs_search_mode==='diandian' ? '小红书' : platform[key];
@@ -71,6 +77,11 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
   const [inline,setInline]=useState(false);
   const [offset,setOffset]=useState(restored?.offset??0);
   const [saved,setSaved]=useState<Record<string,string>>(restored?.saved??{});
+  const composer = useRef<HTMLTextAreaElement>(null);
+  const followupField = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (followOpen) followupField.current?.focus();
+  }, [followOpen]);
   const cache=useQueryClient();
   const mounted=useRef(true);
   const selected=useRef(taskKey(params));
@@ -181,14 +192,35 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
     </fieldset>)}
     <div className="information-actions"><button type="button" className="button" onClick={()=>void cancel()}>返回修改</button><button className="button button--primary" disabled={confirm.isPending||current.questions.some(q=>!skipped[q.field]&&!answers[q.field]?.trim())}>{confirm.isPending?'正在确认…':'确认并搜索'}</button></div>
   </form>:null;
-  return <div className="experience-desk">
-    {preferences.data&&<details className="experience-preferences"><summary>检索偏好</summary><Preferences settings={preferences.data} className="experience-preference-fields"/></details>}
-    <aside className="experience-controls"><form className="experience-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
-      <label className="field-label" htmlFor="workflow-question">你想了解什么？</label><textarea id="workflow-question" value={question} rows={5} maxLength={1000} onChange={e=>setQuestion(e.target.value)} disabled={busy}/>
-      <div className="experience-actions"><label>调研模型<select value={model} onChange={e=>setModel(e.target.value)} disabled={busy}>{(capabilities.data?.model_options?.length?capabilities.data.model_options:['deepseek-flash']).map(value=><option key={value} value={value}>{value==='configured'?'工作台默认':value}</option>)}</select></label>
-        <div className="experience-search-buttons"><button type="button" className="button button--secondary" disabled={!display||busy} aria-expanded={followOpen} aria-controls="workflow-followup" onClick={()=>setFollowOpen(!followOpen)}>我想追问</button><button className="button button--primary" disabled={!question.trim()||busy}>开始搜索</button></div></div>
-    </form>
-    {history}</aside>
+  const starting = !task && !turn && !current && !display;
+  return <div className={'workflow-desk' + (starting ? ' is-starting' : '')}>
+    <div className="workflow-launch">
+      <div className="workflow-input-area">
+        <form className="workflow-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
+          <label htmlFor="workflow-question"><Search size={24} aria-hidden="true" />你想了解什么？</label>
+          <div className="workflow-input">
+            <textarea id="workflow-question" ref={composer} value={question} rows={2} maxLength={1000}
+              placeholder="输入院校、专业，或一个具体的问题…" onChange={e=>setQuestion(e.target.value)} disabled={busy}/>
+            <button className="button button--primary" disabled={!question.trim()||busy}><Search size={15} aria-hidden="true" />开始搜索</button>
+          </div>
+        </form>
+        <div className="workflow-utilities">
+          <details className="experience-preferences">
+            <summary><Settings2 size={15} aria-hidden="true" />检索偏好<ChevronDown size={13} aria-hidden="true" /></summary>
+            <label className="workflow-model">调研模型<select value={model} onChange={e=>setModel(e.target.value)} disabled={busy}>{(capabilities.data?.model_options?.length?capabilities.data.model_options:['deepseek-flash']).map(value=><option key={value} value={value}>{value==='configured'?'工作台默认':value}</option>)}</select></label>
+            {preferences.data&&<Preferences settings={preferences.data} className="experience-preference-fields"/>}
+          </details>
+          {history}
+        </div>
+      </div>
+      {starting && <aside className="workflow-examples" aria-labelledby="sample-searches">
+        <h2 id="sample-searches">问题示例</h2>
+        {sampleQuestions.map(sample => <button key={sample} type="button" onClick={() => {
+          setQuestion(sample);
+          composer.current?.focus();
+        }}>{sample}<ArrowUpLeft size={15} aria-hidden="true" /></button>)}
+      </aside>}
+    </div>
     <div className="experience-results">
     {busy&&current&&Object.keys(current.platform_status||{}).length>0&&<ul aria-label="各来源进度" className="experience-source-progress">
       {Object.entries(current.platform_status).filter(([key,value])=>platform[key]&&sourceStates[value]).map(([key,value])=>
@@ -212,10 +244,16 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
     {current?.state==='failed'&&!pendingRecovery&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
     {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
     <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
-    {followOpen&&<section id="workflow-followup" className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
-    <div className="experience-results-title"><h2>搜索结果</h2><Link to="/research/library">收藏夹</Link></div>
+    {!starting && <div className="experience-results-title"><h2>搜索结果</h2><div className="workflow-result-actions">
+      {display && <button type="button" className="text-link" disabled={busy} aria-expanded={followOpen} aria-controls="workflow-followup" onClick={()=>setFollowOpen(!followOpen)}><MessageSquarePlus size={16} aria-hidden="true" />我想追问</button>}
+      <Link to="/research/library"><BookMarked size={16} aria-hidden="true" />收藏夹</Link>
+    </div></div>}
+    {followOpen&&<section id="workflow-followup" className="experience-followup" aria-label="继续当前搜索"><h2>继续当前搜索</h2><form onSubmit={e=>{e.preventDefault();void start(true);}}><label>追问内容<textarea ref={followupField} value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000} disabled={busy}/></label><div className="information-actions"><button className="button button--primary" disabled={!followup.trim()||busy}>发送追问</button><button type="button" className="button" disabled={busy} onClick={()=>{setFollowup('再找一些');void start(true,'再找一些');}}>再找一些</button></div></form>{inline&&questions}</section>}
     {current?.recovery_tasks?.map(id=><XhsSearchRecovery key={id} id={id} onRecovered={async()=>{accept(await request<View>(`${root}/tasks/${current.task_id}/turns/${current.turn_id}/recover`,{method:'POST',body:JSON.stringify({task_id:id})}));}}/>)}
-    {!task&&!turn&&!display&&!busy&&!questions&&<p role="status">输入问题后，在这里查看有正文依据的资料。</p>}
+    {starting && <nav className="workflow-shelf" aria-label="继续浏览资料">
+      <Link to="/research/library"><BookMarked size={18} aria-hidden="true" />查看收藏的资料</Link>
+      <Link to="/research/messages"><Mail size={18} aria-hidden="true" />阅读消息速递</Link>
+    </nav>}
     {display&&<section aria-label="已核对的搜索结果">{display.answer_blocks.map((block,i)=>{
       const [first,...rest]=block.text.trim().split(/\n+/);
       const profile=rest.some(line=>line.startsWith('研究方向：'));

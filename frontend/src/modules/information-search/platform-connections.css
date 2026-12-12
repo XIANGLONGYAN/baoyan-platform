@@ -1,6 +1,9 @@
 .platform-trigger,.platform-guide button,.platform-list button { color: var(--accent); cursor: pointer; }
 .platform-trigger { font: inherit; font-weight:var(--weight-semibold); white-space: nowrap; background: transparent; border: 1px solid currentColor; padding:var(--space-1) var(--space-2); border-radius:var(--radius); }
-.platform-guide { position: absolute; z-index: 5; top: 100%; right: 1rem; max-width: min(28rem, 90vw); background: var(--surface); padding:var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius:var(--radius); }
+.platform-guide-host:empty { display: none; }
+.platform-guide-host { background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+.platform-guide { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); max-width: var(--content); margin: auto; padding: .3rem var(--gutter); color: var(--ink); font-size: var(--font-sm); }
+.platform-guide button { flex: none; min-height: 40px; }
 .platform-guide button,.platform-list button { margin:var(--space-1); }
 .platform-list section { padding:var(--space-2) 0; border-top: 1px solid var(--border); }
 .platform-list h3,.platform-list p { margin:var(--space-1) 0; }
