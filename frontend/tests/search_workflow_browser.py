@@ -156,6 +156,48 @@ with TemporaryDirectory() as temporary:
    from urllib.parse import parse_qs
    assert posted[-1]['task_id']==parse_qs(urlsplit(new_url).query)['task'][0]
    (proof/f'{width}-races.json').write_text(json.dumps(dict(pagination_late_response_ignored=True,cancel_late_response_keeps_current_task=True,followup_sent_to_current_task=True)),encoding='utf-8')
+   page.goto(original_url)
+   expect(region.locator('article').first).to_be_visible()
+   previous_title=region.locator('article h3').first.inner_text()
+   held,steering=[],[]
+   active={}
+   def steer_route(route):
+    method=route.request.method
+    if method=='POST' and route.request.url.endswith('/steer'):
+     steering.append(route);return
+    if method=='POST' and route.request.url.endswith('/turns'):
+     req=route.request.post_data_json
+     active.update(persisted,task_id=req['task_id'],turn_id=req['turn_id'],state='searching',cards=[],answer_blocks=[],questions=[])
+     held.append(route);return
+    if method=='GET' and active and active['turn_id'] in route.request.url:
+     route.fulfill(json=active);return
+    route.fallback()
+   page.route('**/workflow/**',steer_route)
+   page.get_by_label('你想了解什么？').fill('original with in-flight change')
+   page.get_by_role('button',name='开始搜索',exact=True).click()
+   field=page.get_by_role('textbox',name='补充搜索要求',exact=True)
+   field.fill('只看学院官网')
+   send=page.get_by_role('button',name='发送引导')
+   send.evaluate('(b)=>{b.click();b.click()}')
+   expect(page.get_by_role('button',name='正在发送…')).to_be_disabled()
+   assert len(steering)==1
+   old=dict(active);first=steering.pop()
+   active.update(turn_id=first.request.post_data_json['turn_id'])
+   first.fulfill(json=active)
+   expect(page.get_by_text('已发送引导：只看学院官网')).to_be_visible()
+   expect(region.locator('article h3').first).to_have_text(previous_title)
+   held.pop().fulfill(json={**old,'state':'cancelled'})
+   field.fill('限材料方向')
+   page.get_by_role('button',name='发送引导').click()
+   expect(page.get_by_role('button',name='正在发送…')).to_be_disabled()
+   second=steering.pop();assert active['turn_id'] in second.request.url
+   active.update(turn_id=second.request.post_data_json['turn_id'])
+   second.fulfill(json=active)
+   expect(page.get_by_text('已发送引导：限材料方向')).to_be_visible()
+   assert active['turn_id'] in page.url
+   expect(region.locator('article h3').first).to_have_text(previous_title)
+   page.get_by_role('form',name='补充搜索要求').screenshot(path=str(proof/f'{width}-guidance.png'))
+   page.unroute('**/workflow/**',steer_route)
    owner[0]='bob';page.goto(original_url+'&q=alice-secret');expect(page.get_by_label('你想了解什么？')).to_have_value('')
    expect(page.get_by_role('region',name='已核对的搜索结果')).to_have_count(0)
    # A retrieved Diandian answer can be the only evidence in a turn.

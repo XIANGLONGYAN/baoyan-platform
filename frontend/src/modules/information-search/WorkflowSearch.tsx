@@ -75,6 +75,12 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
   const [skipped,setSkipped]=useState<Record<string,boolean>>({});
   const [reading,setReading]=useState<Card|null>(null);
   const [inline,setInline]=useState(false);
+  const [guidance,setGuidance]=useState('');
+  const [guidanceError,setGuidanceError]=useState('');
+  const [sentGuidance,setSentGuidance]=useState('');
+  const [sendingGuidance,setSendingGuidance]=useState(false);
+  const guidanceLock=useRef(false);
+  const guidanceAttempt=useRef<{parent:string;text:string;id:string}|null>(null);
   const [offset,setOffset]=useState(restored?.offset??0);
   const [saved,setSaved]=useState<Record<string,string>>(restored?.saved??{});
   const composer = useRef<HTMLTextAreaElement>(null);
@@ -97,6 +103,7 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
   useEffect(()=>{selected.current=taskKey(params);},[params.get('task'),params.get('turn')]);
   const lock=useRef(false);
   const confirming=useRef(false);
+  const submissionSequence=useRef(0);
   const attempt=useRef<{signature:string;body:{task_id:string;turn_id:string;expected_scope_version:number;question:string;model_choice:string;displayed_turn_id?:string|null;displayed_doc_ids:string[]}}|null>(null);
   const preferences=useQuery({queryKey:['experience-preferences'],queryFn:()=>request<components['schemas']['ExperiencePreferences']>('/information-search/experience-preferences')});
   const capabilities=useCapabilities();
@@ -143,10 +150,12 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
   const pendingRecovery=Boolean(current?.recovery_tasks?.length);
   async function start(more:boolean,text?:string) {
     if(lock.current||busy)return;
+    const sequence=++submissionSequence.current;
     lock.current=true;
     try {
       const input=(text??(more?followup:question)).trim();if(!input)return;
       confirm.reset();
+      setSentGuidance('');setGuidanceError('');setGuidance('');
       setInline(more);
       const task_id=more?current?.task_id:undefined;
       const signature=JSON.stringify([task_id,input,model,more]);
@@ -175,7 +184,42 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
       setCurrent({task_id:body.task_id,turn_id:body.turn_id,scope_version:body.expected_scope_version,state:'interpreting',questions:[],cards:[],answer_blocks:[],platform_status:{},has_more:false,can_continue:false,recovery_tasks:[]});
       const next=new URLSearchParams({task:body.task_id,turn:body.turn_id});setParams(next,{replace:true});
       await submit.mutateAsync(body).catch(()=>undefined);
-    } finally {lock.current=false;}
+    } finally {if(submissionSequence.current===sequence)lock.current=false;}
+  }
+  async function guide() {
+    const text=guidance.trim();
+    if (!current || !text || guidanceLock.current) return;
+    const parent=current.task_id+':'+current.turn_id;
+    if (selected.current!==parent) return;
+    if (guidanceAttempt.current?.parent!==parent || guidanceAttempt.current.text!==text) {
+      guidanceAttempt.current={parent,text,id:crypto.randomUUID()};
+    }
+    guidanceLock.current=true;
+    setSendingGuidance(true);
+    setGuidanceError('');
+    try {
+      const next=await request<View>(`${root}/tasks/${current.task_id}/turns/${current.turn_id}/steer`,{
+        method:'POST',body:JSON.stringify({turn_id:guidanceAttempt.current.id,question:text,model_choice:model})
+      });
+      if (!mounted.current || selected.current!==parent) return;
+      submissionSequence.current++;
+      lock.current=false;
+      selected.current=next.task_id+':'+next.turn_id;
+      submit.reset();
+      confirm.reset();
+      setParams(new URLSearchParams({task:next.task_id,turn:next.turn_id}),{replace:true});
+      setInline(false);
+      accept(next);
+      setSentGuidance(text);
+
+      setGuidance(value=>value.trim()===text?'':value);
+      guidanceAttempt.current=null;
+    } catch (error) {
+      if (mounted.current && selected.current===parent) setGuidanceError(errorMessage(error));
+    } finally {
+      guidanceLock.current=false;
+      if (mounted.current) setSendingGuidance(false);
+    }
   }
   async function cancel(){
     if(!current)return;
@@ -243,6 +287,12 @@ function OwnedWorkflow({ history }: { history?: ReactNode }) {
     {busy&&<button type="button" className="text-link" onClick={()=>void cancel()}>取消本次搜索</button>}
     {current?.state==='failed'&&!pendingRecovery&&<p role="alert">本轮未完成。{display?'下面保留的是上轮结果。':'请调整问题后重试。'}</p>}
     {(submit.isError||confirm.isError)&&<p role="alert">搜索未完成，请重试。</p>}
+    {busy&&current&&labels[current.state]&&<form className="experience-followup" aria-label="补充搜索要求" onSubmit={e=>{e.preventDefault();void guide();}}>
+      <label>补充搜索要求<textarea value={guidance} onChange={e=>setGuidance(e.target.value)} maxLength={1000}/></label>
+      <button className="button button--primary" disabled={!guidance.trim()||sendingGuidance}>{sendingGuidance?'正在发送…':'发送引导'}</button>
+      {guidanceError&&<p role="alert">{guidanceError}</p>}
+    </form>}
+    {sentGuidance&&<p role="status">已发送引导：{sentGuidance}</p>}
     <Dialog open={!!questions&&!inline} title="确认搜索范围" onClose={()=>void cancel()}>{!inline&&questions}</Dialog>
     {!starting && <div className="experience-results-title"><h2>搜索结果</h2><div className="workflow-result-actions">
       {display && <button type="button" className="text-link" disabled={busy} aria-expanded={followOpen} aria-controls="workflow-followup" onClick={()=>setFollowOpen(!followOpen)}><MessageSquarePlus size={16} aria-hidden="true" />我想追问</button>}
