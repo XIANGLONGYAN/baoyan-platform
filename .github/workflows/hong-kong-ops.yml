@@ -230,7 +230,48 @@ jobs:
         if: inputs.operation == 'diagnostics' || inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
           test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
-          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c 'id -un; findmnt -T /srv/yanluai; findmnt -T /var/lib/yanluai; readlink -f /srv/yanluai/current; systemctl show yanluai-web yanluai-worker yanluai-mentor caddy --property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus; journalctl -u yanluai-web -u yanluai-worker -u yanluai-mentor --since "2026-11-24 09:45:00 UTC" --no-pager -n 100 | grep -E "Traceback|Error|error|failed|Failed|File |ModuleNotFound|Permission|Start request|status=|Exception|No such|Cannot|cannot|unable" | sed -E "s/((key|token|secret|password)[=:])[[:graph:]]+/\1[redacted]/Ig"'
+          # Keep recent application frames and error categories, never raw messages.
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 45 -c '
+            set -eu
+            readlink -f /srv/yanluai/current
+            findmnt -T /srv/yanluai -o TARGET,FSTYPE
+            findmnt -T /var/lib/yanluai -o TARGET,FSTYPE
+            systemctl show yanluai-web yanluai-worker yanluai-mentor caddy --property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus
+            python3 -B - <<"PY"
+          import json, re, subprocess
+          from datetime import datetime, timezone
+          from collections import deque
+          for unit in ("yanluai-web", "yanluai-worker", "yanluai-mentor"):
+              log = subprocess.check_output(["journalctl", "-u", unit, "--no-pager", "--since", "24 hours ago", "-o", "json", "--output-fields=MESSAGE"], text=True, errors="replace")
+              frames = deque(maxlen=6)
+              failures = []
+              revision = ""
+              for record in log.splitlines():
+                  event = json.loads(record)
+                  message = event.get("MESSAGE")
+                  if not isinstance(message, str):
+                      continue
+                  for line in message.splitlines():
+                      if "Traceback (most recent call last)" in line:
+                          frames.clear()
+                          revision = ""
+                      release = re.search(r"/srv/yanluai/releases/([0-9a-f]{40})/", line)
+                      if release:
+                          revision = release[1][:12]
+                      frame = re.search(r"/baoyan/([a-zA-Z0-9_/]+\.py)\x22, line (\d+)", line)
+                      if frame:
+                          frames.append(":".join(frame.groups()))
+                      failure = re.match(r"^([a-zA-Z0-9_.]{0,60}(?:Error|Exception)):", line)
+                      if failure and frames:
+                          info = next((label for label in ("no such column", "no such table", "duplicate column", "database is locked", "readonly database", "permission denied", "no space left", "no module named", "no such file", "cannot import name") if label in line.lower()), "")
+                          when = datetime.fromtimestamp(int(event["__REALTIME_TIMESTAMP"])/1e6, timezone.utc)
+                          failures.append((when.isoformat(), revision, failure[1], info, tuple(frames)))
+                          frames.clear()
+              print(unit, "recent failures", len(failures))
+              for failure in failures[-5:]:
+                  print(*failure)
+          PY
+          '
       - name: Repair readability of the current application runtime
         if: inputs.operation == 'repair-runtime-permissions'
         run: |
@@ -238,7 +279,7 @@ jobs:
       - name: Reset failed services and restart the current release
         if: inputs.operation == 'restart-services' || inputs.operation == 'repair-runtime-permissions'
         run: |
-          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'systemctl reset-failed yanluai-web yanluai-worker yanluai-mentor && systemctl restart yanluai-mentor yanluai-web yanluai-worker && systemctl is-active yanluai-web yanluai-worker yanluai-mentor caddy && curl -fsS -H "Host: yanluai.cn" http://127.0.0.1:18080/health'
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 90 -c 'systemctl reset-failed yanluai-web yanluai-worker yanluai-mentor && systemctl restart yanluai-mentor yanluai-web yanluai-worker && systemctl is-active yanluai-web yanluai-worker yanluai-mentor caddy && curl -fsS --retry-connrefused --retry 15 --retry-delay 2 --max-time 3 -H "Host: yanluai.cn" http://127.0.0.1:18080/health'
       - name: Check public health
         if: always()
         run: curl --fail --silent --show-error --max-time 20 https://yanluai.cn/health
