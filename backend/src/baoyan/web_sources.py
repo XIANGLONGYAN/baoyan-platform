@@ -12,7 +12,13 @@ class WebError(ValueError):
     status_code = None
     short_rate_limit = False
 
-    def __init__(self, code): self.code = code
+    def __init__(self, code, *, status=None, request_id=None, retry_after=None, transient=False):
+        super().__init__(code)
+        self.code = code
+        self.status = status
+        self.request_id = request_id
+        self.retry_after = retry_after
+        self.transient = transient
 
 
 @dataclass(frozen=True)
@@ -62,11 +68,29 @@ class NativeWeb:
                         body = response.json()
                     except (ValueError, TypeError, AttributeError):
                         body = getattr(response, 'text', '')
-                raise provider_status(WebError(code), status, getattr(response, 'headers', None), body)
-            if response.status_code != 200: raise WebError('WEB_PAGE_UNAVAILABLE')
-            return response.json()
-        except WebError: raise
-        except Exception: raise WebError('WEB_UNAVAILABLE') from None
+                headers = getattr(response, 'headers', None) or {}
+                error = WebError(code, status=status, request_id=headers.get('x-request-id'),
+                                 retry_after=headers.get('retry-after'), transient=status == 429)
+                raise provider_status(error, status, headers, body)
+            if response.status_code != 200:
+                status = response.status_code
+                code = {402: 'MODEL_INSUFFICIENT_BALANCE', 401: 'MODEL_QUOTA_OR_AUTH',
+                        429: 'MODEL_QUOTA_OR_AUTH'}.get(status, 'WEB_PAGE_UNAVAILABLE')
+                raise WebError(code, status=status, request_id=response.headers.get('x-request-id'),
+                               retry_after=response.headers.get('retry-after'),
+                               transient=status in (408, 429) or 500 <= status < 600)
+            data = response.json()
+            if not isinstance(data, dict):
+                raise WebError('WEB_INVALID_RESPONSE')
+            return data
+        except WebError:
+            raise
+        except (httpx2.TimeoutException, httpx2.NetworkError):
+            raise WebError('WEB_UNAVAILABLE', transient=True) from None
+        except ValueError:
+            raise WebError('WEB_INVALID_RESPONSE') from None
+        except httpx2.RequestError:
+            raise WebError('WEB_UNAVAILABLE') from None
 
     async def search(self, query, *, original_query=False):
         if not isinstance(query, str) or not 1 <= len(query.strip()) <= (1000 if original_query else 128):

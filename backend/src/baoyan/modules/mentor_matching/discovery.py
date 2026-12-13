@@ -109,6 +109,7 @@ class DiscoveryResult(BaseModel):
     usage: Usage = Field(default_factory=Usage)
     summary: str = ''
     clarifications: list[str] = Field(default_factory=list)
+    uncovered_directions: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     profile_facts: list[Evidence] = Field(default_factory=list)
     scope: str = '有限官网检索；研究契合为模型分析，当年招生情况待核实。'

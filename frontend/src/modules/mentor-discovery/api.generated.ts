@@ -245,6 +245,8 @@ export interface components {
             summary: string;
             /** Trace */
             trace?: components["schemas"]["Trace"][];
+            /** Uncovered Directions */
+            uncovered_directions?: string[];
             usage?: components["schemas"]["Usage"];
             /** Warnings */
             warnings?: string[];

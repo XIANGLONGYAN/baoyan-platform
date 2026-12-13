@@ -60,8 +60,14 @@ async def run(with_model, discipline):
                 assert confirmed.status_code == 200
                 if with_model:
                     assert caps.json()['ready'], 'Native provider not configured'
-                    goal = '寻找国内大学研究数字劳动或劳动社会学的导师，优先具体教师官网。' if discipline == 'sociology' else '寻找清华大学或北京大学研究机器学习的导师，读取具体教师官网。'
-                    body = {'profile_revision': 1, 'request_id': str(uuid4()), 'question': goal, 'max_searches': 4, 'max_pages': 6}
+                    goals = {
+                        'sociology': '寻找国内大学研究数字劳动或劳动社会学的导师，优先具体教师官网。',
+                        'cs': '寻找清华大学或北京大学研究机器学习的导师，读取具体教师官网。',
+                        'tianjin': '天津大学化工学院',
+                    }
+                    body = {'profile_revision': None if discipline == 'tianjin' else 1,
+                            'request_id': str(uuid4()), 'question': goals[discipline],
+                            'max_searches': 4, 'max_pages': 6}
                     started = await client.post(BASE + '/jobs', json=body)
                     assert started.status_code == 202, f'Discovery create HTTP{started.status_code}'
                     identifier = started.json()['id']
@@ -74,11 +80,18 @@ async def run(with_model, discipline):
                         result = read.json()
                         if result['status'] not in ('queued', 'running'): break
                         await asyncio.sleep(3)
-                    assert result['status'] == 'succeeded' and result['result']['candidates'], 'Real discovery did not produce verified candidates: ' + str(result.get('error') or result['status'])
+                    assert result is not None, 'Timed out waiting for mentor discovery'
+                    assert result['status'] in ('succeeded', 'partial') and result['result']['candidates'], (
+                        'Real discovery did not produce verified candidates: ' + str(result.get('error') or result['status']))
+                    assert result['request']['profile_revision'] == body['profile_revision']
+                    if discipline == 'tianjin':
+                        assert all(candidate['school'] == '天津大学' and candidate['department'] == '化工学院'
+                                   for candidate in result['result']['candidates'])
                     for source in result['result']['sources']:
                         snapshot = await client.get(f"{BASE}/jobs/{identifier}/sources/{source['id']}")
                         assert snapshot.status_code == 403 and snapshot.json()['detail']['code'] == 'ADMIN_REQUIRED'
-                    assert result['result']['usage']['search_requests'] > 0 and result['result']['usage']['fetch_requests'] > 0
+                    usage = result['result']['usage']
+                    assert all(usage[name] > 0 for name in ('model_requests', 'search_requests', 'fetch_requests'))
                 else:
                     # No enqueue: validate private routes without spending on provider calls.
                     request = DiscoveryRequest(profile_revision=1, request_id=uuid4(), question='合成隔离验收，不调用模型')
@@ -93,7 +106,13 @@ async def run(with_model, discipline):
                 assert (await client.post(f'{BASE}/jobs/{identifier}/cancel')).status_code == 404
                 client.cookies.clear()
                 assert (await client.get(BASE + '/jobs')).status_code == 401
-                print(json.dumps({'mentor_discovery_cloud_smoke': 'passed', 'synthetic_only': True, 'account_isolation': True, 'discipline': discipline, 'real_model': with_model, 'job': result}, ensure_ascii=False))
+                print(json.dumps({
+                    'mentor_discovery_cloud_smoke': 'passed', 'account_isolation': True,
+                    'discipline': discipline, 'real_model': with_model,
+                    'status': result['status'] if result else 'isolation_only',
+                    'usage': result['result']['usage'] if result else {},
+                    'candidate_count': len(result['result']['candidates']) if result else 0,
+                }, ensure_ascii=False))
         finally:
             # Cancel only this run's synthetic jobs, then allow an in-flight request to stop.
             for owner in owners:
@@ -122,6 +141,6 @@ async def run(with_model, discipline):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', action='store_true')
-    parser.add_argument('--discipline', choices=['sociology', 'cs'], default='sociology')
+    parser.add_argument('--discipline', choices=['sociology', 'cs', 'tianjin'], default='sociology')
     args = parser.parse_args()
     asyncio.run(run(args.model, args.discipline))
