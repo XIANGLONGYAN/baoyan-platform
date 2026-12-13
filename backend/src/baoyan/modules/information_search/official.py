@@ -1075,7 +1075,17 @@ async def search_official(owner, query, *, notices_only=False, notice_store=None
     if discovery_error:
         raise discovery_error
     if not recommendation_interview:
-        return await read_hits(hits, index_query)
+        rows = await read_hits(hits, index_query)
+        if (not rows and WORKFLOW_READ_ALL.get() and not (explicit_urls or notices_only)
+                and department and CAMPUS_NOTICE_OFFICES.get(school) == department
+                and len(requested_years) == 1 and deadline > asyncio.get_running_loop().time() + 1):
+            from .official_direct import directory_pages
+            pages, unit = await directory_pages(
+                school, department, question, requested_years, False, '', deadline, owner=owner)
+            if pages:
+                prepared = {page['url']: (page, 'official_reader') for page in pages}
+                return await read_hits(pages, prepared=prepared, unit=unit)
+        return rows
     token = ADMISSION_HTML.set((school, department))
     try:
         rows = await read_hits(hits, index_query)
