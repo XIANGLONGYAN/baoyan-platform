@@ -318,6 +318,7 @@ def create_web_app(
     notice_enqueue: Callable[[str], object] | None = None,
     reading_enqueue: Callable[[str], object] | None = None,
     outreach_enqueue: Callable[[str], object] | None = None,
+    network_enqueue: Callable[[str], object] | None = None,
     revision_enqueue: Callable[[str], object] | None = None,
     mentor_library_enqueue: Callable[[str], object] | None = None,
     frontend_dir: Path | None = None,
@@ -363,6 +364,11 @@ def create_web_app(
             from baoyan.jobs import build_queue
             queue, _ = build_queue(settings)
             queue.outreach_enqueue(identifier)
+    if network_enqueue is None:
+        def network_enqueue(identifier):
+            from baoyan.jobs import build_queue
+            queue, _ = build_queue(settings)
+            queue.collaboration_enqueue(identifier)
     if revision_enqueue is None:
         def revision_enqueue(identifier):
             from baoyan.jobs import build_queue
@@ -479,7 +485,7 @@ def create_web_app(
     app.include_router(create_outreach_router(outreach, discoveries, profiles, materials, applications, owner, outreach_enqueue, intents=intents))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
-    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue, library=mentor_library))
+    app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue, library=mentor_library, network_enqueue=network_enqueue))
     app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      commit_guard=accounts.session_commit_guard,

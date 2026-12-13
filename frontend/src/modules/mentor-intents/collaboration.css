@@ -1,0 +1,15 @@
+.collaboration-panel{display:grid;gap:var(--space-4,1rem)}
+.collaboration-controls{display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
+.collaboration-controls label{display:grid;gap:.4rem;min-width:7rem;flex:1 1 8rem}
+.collaboration-controls input,.collaboration-controls select{max-width:100%;width:100%}
+.collaboration-snapshot{display:grid;gap:.8rem;min-width:0}
+.collaboration-graph{width:100%;max-width:760px;display:block;margin:auto;font-size:14px;overflow:visible}
+.collaboration-edge{stroke:var(--color-border,#ccd5ce);opacity:.8}
+.collaboration-node{cursor:pointer;outline-offset:4px}
+.collaboration-node circle{fill:var(--color-surface,#f4f5ed);stroke:var(--color-primary,#214f3f);stroke-width:1.5}
+.collaboration-node text,.collaboration-center text{fill:var(--color-text,#23362c)}
+.collaboration-node.is-selected circle{fill:var(--color-accent,#dbe9df);stroke-width:3}
+.collaboration-center circle{fill:var(--color-surface,#f4f5ed);stroke:var(--color-primary,#214f3f);stroke-width:2}
+.collaboration-source{max-height:32rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}
+.collaboration-snapshot li{overflow-wrap:anywhere;margin-block:.5rem}
+@media(max-width:540px){.collaboration-graph{font-size:18px}.collaboration-controls label{flex-basis:40%}.collaboration-controls .button{width:100%}}

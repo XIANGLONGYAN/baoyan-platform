@@ -10,6 +10,7 @@ import * as api from './api';
 import './intents.css';
 import SortableIntents from './SortableIntents';
 import PersonalInfoEditor from './PersonalInfoEditor';
+import CollaborationNetwork from './CollaborationNetwork';
 import { EvidenceLinks } from '../mentor-discovery/EvidenceLinks';
 
 function ErrorBox({ error, retry, id }: { error: unknown; retry?: () => unknown; id?: string }) {
@@ -76,6 +77,7 @@ function Detail({ item, saved }: { item: api.Intent; saved: (item: api.Intent) =
     <section><h3>继续联系准备</h3><p>先检索论文，再选择是否结合个人资料生成邮件。</p><div className="intent-actions">{!item.preferences.archived?<Link className="button button--primary" to={`/mentor-outreach?intent=${item.id}`}>准备联系</Link>:<p>请先恢复收藏，再创建联系准备。</p>}{item.discovery_id && item.candidate_index != null && <Link className="button button--secondary" to={`/research?${new URLSearchParams({ discovery: item.discovery_id, candidate: String(item.candidate_index) })}`}>查找招生与评价线索</Link>}</div></section>
     </Card><div className="intent-detail-columns"><Card><dl className="intent-summary"><div><dt>姓名</dt><dd>{target.name}</dd></div><div><dt>学校或机构</dt><dd>{target.school}</dd></div><div><dt>院系</dt><dd>{target.department || '院系待补充'}</dd></div><div><dt>研究方向</dt><dd>{item.preferences.personal_info?.research || '待补充'}</dd></div></dl><details><summary>维护导师信息</summary><PersonalInfoEditor key={item.id + ":info"} item={item} saved={saved} /></details></Card>
     <Card><Preferences key={item.id} item={item} saved={saved} /></Card></div>
+    <CollaborationNetwork key={item.id} item={item} />
     <Card><Related id={item.id} /></Card>
     <details><summary>保存时参考的本人资料</summary>{(item.profile_facts || []).length ? <ul>{(item.profile_facts || []).map(f => <li key={f.id}><strong>{f.source}</strong>：{f.text}</li>)}</ul> : <p>未保存本人事实条目。</p>}</details>
     {item.target.research_evidence.length > 0 && <Card><section><h3>保存时的研究原文</h3><EvidenceLinks

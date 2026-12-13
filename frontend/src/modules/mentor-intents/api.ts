@@ -29,6 +29,19 @@ export async function download(ids: string[], format: 'csv' | 'json') {
 export function message(error: unknown) {
   if (error instanceof ApiError) {
     const text: Record<string, string> = {
+      NETWORK_ALREADY_RUNNING: '这位导师的合作网络正在核查，请等待当前任务完成。',
+      NETWORK_LIMIT_REACHED: '合作网络核查任务较多，请稍后再试。',
+      NETWORK_HISTORY_LIMIT: '合作网络历史已达到本账号上限。',
+      NETWORK_METADATA_AUTH: '学术索引暂时无法访问，已保留完成的核查步骤。',
+      NETWORK_METADATA_LIMIT: '学术索引暂时限流，请稍后继续。',
+      NETWORK_METADATA_UNAVAILABLE: '学术索引暂时不可用，已保留完成的核查步骤。',
+      NETWORK_RETRY_LIMIT: '本次核查已达到重试上限，可完善资料后新建核查。',
+      NETWORK_METADATA_BUDGET: '本次核查已达到读取预算，已读记录仍然保留。',
+      NETWORK_TIMEOUT: '本轮核查已暂停，可继续已保存的进度。',
+      NETWORK_QUEUE_UNAVAILABLE: '后台任务暂时无法入队，请稍后继续。',
+      NETWORK_FAILED: '合作网络核查未完成，可稍后继续。',
+      NETWORK_NOT_RESUMABLE: '当前任务无法继续，请刷新记录。',
+      NETWORK_REQUEST_CONFLICT: '请求编号已用于其他核查，请刷新后重试。',
       INTENT_HOMEPAGE_REQUIRED: '请填写高校或科研院所的导师个人主页链接。',
       INTENT_HOMEPAGE_IDENTITY: '此页面未找到该导师的姓名和院校信息，请检查主页链接。',
       MODEL_INVALID_RESULT: '本次官网信息未能整理完成，请稍后重试。',
@@ -50,3 +63,10 @@ export function message(error: unknown) {
   }
   return '暂时无法完成操作。已保存的记录仍保留，可以重试。';
 }
+
+export type NetworkJob = components['schemas']['NetworkJob'];
+export type Collaborator = components['schemas']['Collaborator'];
+export const networks = (id: string) => request<NetworkJob[]>(`${base}/${id}/collaboration-network`);
+export const createNetwork = (id: string, body: components['schemas']['NetworkStart']) => request<NetworkJob>(`${base}/${id}/collaboration-network`, { method: 'POST', body: JSON.stringify(body) });
+export const networkAction = (id: string, job: string, action: 'resume' | 'cancel') => request<NetworkJob>(`${base}/${id}/collaboration-network/${job}/${action}`, { method: 'POST' });
+export const networkSource = (id: string, job: string, source: string) => request<SourceSnapshot>(`${base}/${id}/collaboration-network/${job}/sources/${source}`);

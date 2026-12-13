@@ -121,6 +121,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/mentor-intents/{intent_id}/collaboration-network": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing */
+        get: operations["listing_web_api_mentor_intents__intent_id__collaboration_network_get"];
+        put?: never;
+        /** Create */
+        post: operations["create_web_api_mentor_intents__intent_id__collaboration_network_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-intents/{intent_id}/collaboration-network/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_web_api_mentor_intents__intent_id__collaboration_network__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-intents/{intent_id}/collaboration-network/{job_id}/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Action */
+        post: operations["action_web_api_mentor_intents__intent_id__collaboration_network__job_id___action__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/mentor-intents/{intent_id}/collaboration-network/{job_id}/sources/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Source */
+        get: operations["source_web_api_mentor_intents__intent_id__collaboration_network__job_id__sources__source_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/mentor-intents/compare": {
         parameters: {
             query?: never;
@@ -241,6 +310,26 @@ export interface components {
             school: string;
             /** Unknowns */
             unknowns?: string[];
+        };
+        /** Collaborator */
+        Collaborator: {
+            /**
+             * Affiliation Relation
+             * @enum {string}
+             */
+            affiliation_relation: "same_institution" | "different_institution" | "mixed" | "unknown";
+            /** Id */
+            id: string;
+            /** Institutions */
+            institutions: string[];
+            /** Name */
+            name: string;
+            /** Paper Ids */
+            paper_ids: string[];
+            /** Shared Papers */
+            shared_papers: number;
+            /** Url */
+            url: string;
         };
         /** Coverage */
         Coverage: {
@@ -489,6 +578,140 @@ export interface components {
             research: string;
             /** School */
             school: string;
+        };
+        /** NetworkIdentity */
+        NetworkIdentity: {
+            /** Author Id */
+            author_id: string;
+            /** Evidence */
+            evidence: {
+                [key: string]: string;
+            }[];
+            /** Name */
+            name: string;
+            /** Orcid */
+            orcid?: string | null;
+            /** Url */
+            url: string;
+        };
+        /** NetworkJob */
+        NetworkJob: {
+            /**
+             * Can Resume
+             * @default false
+             */
+            can_resume: boolean;
+            /**
+             * Cancel Requested
+             * @default false
+             */
+            cancel_requested: boolean;
+            /** Created At */
+            created_at: string;
+            /** Error */
+            error?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Intent Id
+             * Format: uuid
+             */
+            intent_id: string;
+            /** Intent Revision */
+            intent_revision: number;
+            request: components["schemas"]["NetworkStart"];
+            result: components["schemas"]["NetworkResult"];
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+            /** Stage */
+            stage: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "succeeded" | "partial" | "failed" | "interrupted" | "cancelled";
+            /** Target */
+            target: {
+                [key: string]: string;
+            };
+            /** Updated At */
+            updated_at: string;
+            /** Usage */
+            usage: {
+                [key: string]: number;
+            };
+        };
+        /** NetworkPaper */
+        NetworkPaper: {
+            /** Author Count */
+            author_count: number;
+            /**
+             * Authors Truncated
+             * @default false
+             */
+            authors_truncated: boolean;
+            /** Doi */
+            doi?: string | null;
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Year */
+            year?: number | null;
+        };
+        /** NetworkResult */
+        NetworkResult: {
+            /** Collaborators */
+            collaborators?: components["schemas"]["Collaborator"][];
+            /**
+             * Collaborators Total
+             * @default 0
+             */
+            collaborators_total: number;
+            /**
+             * Has More
+             * @default false
+             */
+            has_more: boolean;
+            identity?: components["schemas"]["NetworkIdentity"] | null;
+            /**
+             * Indexed Works
+             * @default 0
+             */
+            indexed_works: number;
+            /** Papers */
+            papers?: components["schemas"]["NetworkPaper"][];
+            /**
+             * Sampled Works
+             * @default 0
+             */
+            sampled_works: number;
+            /** Warnings */
+            warnings?: string[];
+        };
+        /** NetworkStart */
+        NetworkStart: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Max Works
+             * @default 50
+             */
+            max_works: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Year End */
+            year_end?: number;
+            /** Year Start */
+            year_start?: number;
         };
         /** Paper */
         Paper: {
@@ -1034,6 +1257,170 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Intent"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listing_web_api_mentor_intents__intent_id__collaboration_network_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkJob"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_web_api_mentor_intents__intent_id__collaboration_network_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetworkStart"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkJob"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_web_api_mentor_intents__intent_id__collaboration_network__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkJob"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    action_web_api_mentor_intents__intent_id__collaboration_network__job_id___action__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                action: string;
+                intent_id: string;
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkJob"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    source_web_api_mentor_intents__intent_id__collaboration_network__job_id__sources__source_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+                job_id: string;
+                source_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceSnapshot"];
                 };
             };
             /** @description Validation Error */
