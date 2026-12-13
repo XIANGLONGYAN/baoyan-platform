@@ -156,7 +156,15 @@ def main():
             from ..mentor_matching.library.recommendations import Recommendations
             recommendations = Recommendations(settings.data_dir / 'mentor-recommendations.sqlite3')
             recommendations.recover()
+            from ..mentor_matching.intents.store import IntentStore
+            from ..mentor_matching.intents.collaboration_store import NetworkStore
+            intents = IntentStore(settings.data_dir / 'mentor-intents.sqlite3')
+            intents.init()
+            networks = NetworkStore(intents)
+            networks.recover()
             huey, enqueue = build_queue(settings)
+            for identifier in networks.queued_ids():
+                huey.collaboration_enqueue(identifier)
             for identifier in recommendations.queued_ids():
                 huey.mentor_library_enqueue(identifier)
             for identifier in revisions.queued_ids():

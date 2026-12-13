@@ -15,8 +15,11 @@ from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, E
 from .store import Conflict
 
 
-def create_router(store, discoveries, outreach, materials, applications, owner_dependency, enqueue, library=None):
+def create_router(store, discoveries, outreach, materials, applications, owner_dependency, enqueue, library=None, network_enqueue=None):
     router = APIRouter(prefix='/web-api/mentor-intents', tags=['mentor-intents'])
+    from .collaboration_store import NetworkStore
+    from .collaboration_api import create_router as network_router
+    router.include_router(network_router(NetworkStore(store), store, owner_dependency, network_enqueue or (lambda _: None)))
 
     def require(owner, identifier):
         row = store.get(owner, identifier)

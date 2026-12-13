@@ -142,6 +142,17 @@ def build_queue(settings: Settings):
     outreach.__module__ = "baoyan.modules.mentor_matching.outreach.service"
     huey.outreach_enqueue = huey.task(name="baoyan.mentor_outreach.execute", retries=0)(outreach)
 
+    def collaboration(job_id: str):
+        from .modules.mentor_matching.intents.store import IntentStore
+        from .modules.mentor_matching.intents.collaboration_store import NetworkStore
+        from .modules.mentor_matching.intents.collaboration import execute
+        intents = IntentStore(settings.data_dir / 'mentor-intents.sqlite3')
+        intents.init()
+        execute(job_id, NetworkStore(intents))
+
+    collaboration.__module__ = "baoyan.modules.mentor_matching.intents.collaboration"
+    huey.collaboration_enqueue = huey.task(name="baoyan.mentor_collaboration.execute", retries=0)(collaboration)
+
     def revision(job_id: str):
         from .modules.materials.revision.store import RevisionStore
         from .modules.materials.revision.service import execute

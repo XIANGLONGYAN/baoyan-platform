@@ -1,0 +1,89 @@
+"""Network snapshots share the existing private intent database."""
+import hashlib
+import json
+from uuid import uuid4
+from ..discovery import now
+from .schemas import Intent
+from .collaboration_schemas import NetworkJob
+from .store import Conflict, dump
+
+class NetworkStore:
+    def __init__(self,intents):self.intents=intents
+    def get(self,identifier,owner=None):
+        with self.intents.db() as db:
+            row=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE id=?'+(' AND owner=?' if owner else ''),
+                           (str(identifier),owner) if owner else (str(identifier),)).fetchone()
+        return json.loads(row[0]) if row else None
+    def listing(self,owner,intent):
+        with self.intents.db() as db:
+            return [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_collaboration_jobs WHERE owner=? AND intent_id=? ORDER BY rowid DESC LIMIT 8',(owner,str(intent)))]
+    def create(self,owner,intent_id,payload):
+        fingerprint=hashlib.sha256(dump([str(intent_id),payload.model_dump(mode='json')]).encode()).hexdigest()
+        with self.intents.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            old=db.execute('SELECT * FROM mentor_collaboration_jobs WHERE owner=? AND request_id=?',(owner,str(payload.request_id))).fetchone()
+            if old:
+                if old['fingerprint']!=fingerprint:raise Conflict('NETWORK_REQUEST_CONFLICT')
+                return json.loads(old['body']),True
+            record=db.execute('SELECT body FROM mentor_intents WHERE owner=? AND id=?',(owner,str(intent_id))).fetchone()
+            if not record:return None,False
+            intent=json.loads(record[0])
+            if intent['revision']!=payload.expected_revision:raise Conflict('INTENT_REVISION_CONFLICT')
+            if intent['preferences']['archived']:raise Conflict('INTENT_ARCHIVED')
+            active=db.execute("SELECT owner,intent_id FROM mentor_collaboration_jobs WHERE status IN ('queued','running')").fetchall()
+            if any(r['owner']==owner and r['intent_id']==str(intent_id) for r in active):raise Conflict('NETWORK_ALREADY_RUNNING')
+            if len(active)>=20 or sum(r['owner']==owner for r in active)>=2:raise Conflict('NETWORK_LIMIT_REACHED')
+            if db.execute('SELECT count(*) FROM mentor_collaboration_jobs WHERE owner=?',(owner,)).fetchone()[0]>=200:raise Conflict('NETWORK_HISTORY_LIMIT')
+            personal=intent['preferences'].get('personal_info') or {}
+            target={k:str(personal.get(k) or intent['target'].get(k) or '') for k in ('name','school','department')}
+            target['homepage']=str(personal.get('homepage') or intent.get('homepage') or '')
+            job=dict(id=str(uuid4()),intent_id=str(intent_id),intent_revision=intent['revision'],_owner=owner,
+                     request=payload.model_dump(mode='json'),target=target,status='queued',stage='queued',created_at=now(),updated_at=now(),
+                     sources=intent.get('sources',[]),result={'identity':None,'papers':[],'collaborators':[],'indexed_works':0,'sampled_works':0,'has_more':False,'warnings':[]},
+                     usage={'search_requests':0,'fetch_requests':0,'metadata_requests':0,'model_requests':0},
+                     _state={'searches':{},'reads':{},'metadata':{},'model':{}},error=None,cancel_requested=False)
+            db.execute('INSERT INTO mentor_collaboration_jobs VALUES(?,?,?,?,?,?,?)',
+                (job['id'],owner,str(intent_id),str(payload.request_id),fingerprint,'queued',dump(job)))
+            return job,False
+    def save(self,job):
+        with self.intents.db() as db:
+            old=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE id=?',(job['id'],)).fetchone()
+            if old and json.loads(old[0]).get('cancel_requested'):job['cancel_requested']=True
+            job['updated_at']=now()
+            db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']))
+    def claim(self,identifier):
+        with self.intents.db() as db:
+            db.execute('BEGIN IMMEDIATE');row=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE id=?',(str(identifier),)).fetchone()
+            job=json.loads(row[0]) if row else None
+            if not job or job['status']!='queued' or job['cancel_requested']:return None
+            job.update(status='running',stage='identity');db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',('running',dump(job),job['id']));return job
+    def action(self,owner,identifier,resume=False):
+        with self.intents.db() as db:
+            db.execute('BEGIN IMMEDIATE');record=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
+            if not record:return None
+            job=json.loads(record[0])
+            if resume:
+                if job['status'] not in ('failed','interrupted'):raise Conflict('NETWORK_NOT_RESUMABLE')
+                row=db.execute('SELECT body FROM mentor_intents WHERE id=? AND owner=?',(job['intent_id'],owner)).fetchone()
+                if not row or json.loads(row[0])['preferences']['archived']:raise Conflict('INTENT_ARCHIVED')
+                active=db.execute("SELECT owner FROM mentor_collaboration_jobs WHERE status IN ('queued','running')").fetchall()
+                if len(active)>=20 or sum(r[0]==owner for r in active)>=2:raise Conflict('NETWORK_LIMIT_REACHED')
+                job.update(status='queued',stage='queued',error=None,cancel_requested=False)
+            elif job['status'] in ('queued','running'):
+                job['cancel_requested']=True
+                if job['status']=='queued':job.update(status='cancelled',stage='cancelled')
+            db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']));return job
+    def recover(self):
+        with self.intents.db() as db:
+            rows=db.execute("SELECT body FROM mentor_collaboration_jobs WHERE status='running'").fetchall()
+            for r in rows:
+                job=json.loads(r[0]);job.update(status='interrupted',stage='interrupted',error='NETWORK_INTERRUPTED')
+                db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']))
+            return len(rows)
+    def queued_ids(self):
+        with self.intents.db() as db:return [r[0] for r in db.execute("SELECT id FROM mentor_collaboration_jobs WHERE status='queued'")]
+    @staticmethod
+    def public(job):
+        return NetworkJob(**{k:v for k,v in job.items() if not k.startswith('_') and k!='sources'},
+                          sources=[{k:v for k,v in s.items() if k!='text'} for s in job['sources']],
+                          can_resume=job['status'] in ('failed','interrupted') and job.get('error') not in {'NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET'})

@@ -32,6 +32,10 @@ class IntentStore:
         with self.db() as db:
             db.executescript('''
                 PRAGMA journal_mode=WAL;
+                CREATE TABLE IF NOT EXISTS mentor_collaboration_jobs(
+                    id TEXT PRIMARY KEY,owner TEXT NOT NULL,intent_id TEXT NOT NULL,request_id TEXT NOT NULL,
+                    fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,UNIQUE(owner,request_id));
+                CREATE INDEX IF NOT EXISTS mentor_collaboration_owner ON mentor_collaboration_jobs(owner,intent_id);
                 CREATE TABLE IF NOT EXISTS mentor_intents(
                     id TEXT PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
                     body TEXT NOT NULL, UNIQUE(owner,source_key));
