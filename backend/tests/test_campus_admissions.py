@@ -91,6 +91,28 @@ def test_no_guessed_urls_or_offices():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('mismatch', ['', 'degree', 'year'])
+async def test_empty_index_still_reads_scoped_campus_brochure(monkeypatch, mismatch):
+    title = {'degree': CHARTER.replace('硕士', '博士'), 'year': CHARTER.replace('2027', '2026')}.get(mismatch, CHARTER)
+    calls = local(monkeypatch, {MASTERS: listing((ROOT + 'info/1200/1111.htm', CENTRE), (SECTION, '招生简章')),
+                                SECTION: listing((DOC, CHARTER)), DOC: detail(title)})
+
+    class Empty:
+        async def search(self, *args, **kwargs):
+            return []
+
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    monkeypatch.setattr(official, 'NativeWeb', lambda *args, **kwargs: Empty())
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        rows = await official.search_official('one', '厦门大学 2027年硕士研究生招生简章')
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+    assert calls == [MASTERS, SECTION, DOC]
+    assert [r['url'] for r in rows] == ([] if mismatch else [DOC])
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize('mismatch', ['', 'office', 'degree', 'year', 'special', 'moved', 'hidden'])
 async def test_brochure_requires_verified_live_link_and_matching_detail(monkeypatch, mismatch):
     title = {'degree': CHARTER.replace('硕士', '博士'), 'year': CHARTER.replace('2027', '2026'),

@@ -1,5 +1,9 @@
 # 当前项目状态与下一步
 
+## 2026-12-12 协作方式
+
+GitHub 已将合入方式统一为 Rebase and merge，`main` 启用[分支规则](https://github.com/XIANGLONGYAN/baoyan-platform/rules/29355308)，要求经 PR 合入、线性历史并禁止强推。维护者合入前核对本次触发的检查，发布按合入后的主线 SHA 验收。操作见[协作指南](../CONTRIBUTING.md)。
+
 ## 2026-12-13 信息搜集与消息速递整合候选
 
 以 12 月 12 日纸页研习主线为基础，合并原 #200 至 #204 的功能范围及后续本地修复。请只审核整合版本，避免重复合入旧分支。此处记录候选行为，实际发布以合入后的主线与部署记录为准。
@@ -13,10 +17,6 @@
 部署核对：官网仅标题提醒需网页与任务进程同步启用 `OFFICIAL_NOTICE_TITLE_ALERTS=1`。公众号公开栏目按 [来源页说明](wechat-public-source-pages.md) 配置 `BAOYAN_WECHAT_PUBLIC_SOURCE_PAGES`。按名称订阅只对能核实的来源生效，不导入个人微信通讯录。知乎经验排序按 [接入说明](../backend/src/baoyan/modules/zhihu/README.md) 选择启用 `BAOYAN_ZHIHU_EXPERIENCE_ZHIDA=1`，只对有可用候选的对应问题重排。
 
 本地已跑前端接口、类型、构建和桌面与窄屏模拟检查。真实模型在上交大三轮问答中可引用官网和公众号。四个来源同时可用、外部账号操作及自然发文投递仍需实际环境验收。以下旧记录仅描述各自日期。
-
-## 2026-12-12 协作方式
-
-GitHub 已将合入方式统一为 Rebase and merge，`main` 启用[分支规则](https://github.com/XIANGLONGYAN/baoyan-platform/rules/29355308)，要求经 PR 合入、线性历史并禁止强推。维护者合入前核对本次触发的检查，发布按合入后的主线 SHA 验收。操作见[协作指南](../CONTRIBUTING.md)。
 
 ## 2026-12-12 纸页研习已切换至香港内测站
 
