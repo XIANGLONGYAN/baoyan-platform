@@ -41,9 +41,11 @@ export default function PracticeStart({application}:{application:string}) {
       <p>面试时间（北京） {date(app.data.data.interview_at)}</p></section>}
     <div className="practice-goals">{([['resume','针对简历练 3 题','从一段简历经历出发，练清个人贡献、方法和依据。'],['full','完整模拟一场','6 道题，依次练习自我介绍、科研、专业基础、研究设计、反思和反问。']] as const).map(([id,title,description])=>
       <button type="button" key={id} disabled={create.isPending} aria-pressed={goal===id} onClick={()=>setGoal(id)}><strong>{title}</strong><span>{description}</span></button>)}</div>
-    {goal && <fieldset className="practice-options" disabled={create.isPending}><legend>选择练习方式</legend>
-      <label><input type="radio" name="medium" checked={medium==='text'} onChange={()=>setMedium('text')}/>文字面试</label>
-      <label><input type="radio" name="medium" checked={medium==='video'} onChange={()=>setMedium('video')}/>视频面试</label>
+    {goal && <fieldset className="guided-options" disabled={create.isPending}><legend>选择练习方式</legend>
+      <div className="guided-media">
+        <label><input type="radio" name="medium" checked={medium==='text'} onChange={()=>setMedium('text')}/>文字面试</label>
+        <label><input type="radio" name="medium" checked={medium==='video'} onChange={()=>setMedium('video')}/>视频面试</label>
+      </div>
       {docs.isError?<button onClick={()=>docs.refetch()}>重新读取简历</button>:docs.isPending?<p>正在读取简历…</p>:!resumes.length?<p>材料工作台里还没有学术简历。<Link to="/materials">准备简历</Link></p>:<>
         <label>使用的简历<select value={available ? selected : ''} onChange={e=>{setChoice(e.target.value);setRevision(0);}}>
           <option value="" disabled>请选择简历</option>

@@ -35,14 +35,52 @@ def verify(origin):
         page.get_by_label('密码',exact=True).fill(test_web.PASSWORD)
         page.get_by_role('button',name='登录工作台').click()
         expect(page.get_by_role('link',name='练这场面试').first).to_be_visible(timeout=15000)
+        practice = page.get_by_role('link', name='练这场面试').first.get_attribute('href')
+        page.goto(origin + '/interview')
+        expect(page.locator('.interview-setup')).to_be_visible()
+        expect(page.locator('.practice-start')).to_have_count(0)
+        expect(page.get_by_role('link', name='题库与专项练习').first).to_be_visible()
+
+        def no_binding(route):
+            response = route.fetch()
+            route.fulfill(response=response, json={**response.json(), 'material_refs': []})
+
+        def old_version_missing(route):
+            response = route.fetch()
+            route.fulfill(response=response, json=[v for v in response.json() if v['revision'] != 1])
+
+        for path, handler in [('**/web-api/applications/projects/*', no_binding),
+                              ('**/web-api/materials/documents/*/versions', old_version_missing)]:
+            page.route(path, handler)
+            page.goto(origin + practice)
+            page.get_by_role('button', name='针对简历练 3 题').click()
+            start = page.get_by_role('button', name='确认简历，开始练习')
+            if handler == no_binding:
+                expect(page.get_by_label('使用的简历')).to_have_value('')
+                expect(start).to_be_disabled()
+                page.get_by_label('使用的简历').select_option(index=1)
+            else:
+                expect(page.get_by_text('之前选定的版本不可用，请重新选择。')).to_be_visible()
+                expect(page.get_by_label('简历版本')).to_have_value('')
+                expect(start).to_be_disabled()
+                page.get_by_label('简历版本').select_option('2')
+            expect(start).to_be_enabled()
+            page.unroute(path, handler)
+
         for video in (False,True):
             page.goto(origin+'/applications')
+            if video:
+                page.locator('.application-library a:has(.project-name)').first.click()
+                expect(page.get_by_role('link',name='项目概览')).to_be_visible()
             page.get_by_role('link',name='练这场面试').first.click()
             page.get_by_role('button',name='完整模拟一场' if video else '针对简历练 3 题').click()
             page.get_by_role('radio',name='视频面试' if video else '文字面试').check()
             expect(page.get_by_label('简历版本')).to_have_value('1')
             expect(page.get_by_text('面试时间（北京）',exact=False)).to_contain_text('09:30')
-            page.screenshot(path=proof/'setup.jpg')
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for control in page.locator('.guided-options input, .guided-options select').all():
+                assert control.evaluate("el => el.getBoundingClientRect().right <= innerWidth")
+            page.screenshot(path=proof/('setup-mobile.jpg' if video else 'setup.jpg'), full_page=True)
             page.get_by_role('button',name='确认简历，开始练习').click()
             n=6 if video else 3
             for i in range(n):
