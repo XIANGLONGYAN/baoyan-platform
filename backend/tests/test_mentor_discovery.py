@@ -18,6 +18,17 @@ from baoyan.modules.profile_intake.store import record_profile
 BASE = '/web-api/mentor-discovery'
 
 
+@pytest.fixture(autouse=True)
+def reviewed_fixtures(request, monkeypatch):
+    if request.node.name.startswith('test_real_audit'):
+        return
+
+    async def review(call, *, kind, goal, items):
+        return {item['id'] for item in items}
+
+    monkeypatch.setattr(engine, 'review_batch', review)
+
+
 def test_direction_count_uses_explicit_domains_not_methods():
     from baoyan.modules.mentor_matching.discovery import research_directions
     profile = {'student_profile': {'interests': {'accepted_topics': ['催化', ' 分离 ', '催化', '其他领域']},
@@ -340,7 +351,7 @@ def test_provider_retries_and_errors_are_bounded(tmp_path, monkeypatch, status, 
     assert saved['error'] == error
 
 
-def test_department_returns_directory_without_chat(tmp_path, monkeypatch):
+def test_department_returns_directory_without_matching_generation(tmp_path, monkeypatch):
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
     store, _ = setup_job(tmp_path)
     job, _ = store.create('owner-one', DiscoveryRequest(request_id=uuid4(), question='北大化学院'), None)
@@ -355,7 +366,7 @@ def test_department_returns_directory_without_chat(tmp_path, monkeypatch):
                     sha256='a' * 64, fetched_at='2026-12-13T00:00:00+00:00')
 
     async def model(*args, **kwargs):
-        pytest.fail('a director-only query must not call the matching model')
+        pytest.fail('a directory-only query does not generate research recommendations')
 
     web = SimpleNamespace(search=search, read=read)
     engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
@@ -490,6 +501,11 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
     assert [(person.name, person.url) for person in response_job.result.college.faculty] == list(zip(names, pages))
     assert public_job(first, include_faculty=False).result.college.faculty == []
     assert fetched == [directory]
+    newer = store.get(start('天津大学化工学院', 2))
+    newer['_state']['college'] = {**first['_state']['college'], 'reviewed_roster': {}}
+    newer['result']['sources'] = first['result']['sources']
+    newer['status'] = 'partial'
+    store.save(newer)
     new_id = start('天津大学化工学院研究反应器开发的老师', 2)
     partial = execute(new_id)
     assert partial['status'] == 'partial'
@@ -571,3 +587,138 @@ def test_legacy_tianjin_navigation_is_removed_and_job_can_resume(tmp_path):
     resumed = store.action('test-owner', task['id'], resume=True)
     assert resumed['_state']['college']['directory_queue'] == ['http://scet.tju.edu.cn/szdw/qb.htm']
     assert resumed['result']['usage']['fetch_requests'] == 0
+
+
+
+def test_real_audit_blocks_unreviewed_roster_and_rejects_navigation(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store = DiscoveryStore(tmp_path / 'gate.sqlite3')
+    store.init()
+    job, _ = store.create('owner', DiscoveryRequest(request_id=uuid4(), question='北大化学院'), None)
+    directory_url = 'https://www.chem.pku.edu.cn/szll/zzjs/index.htm'
+    labels = '[张明](org/zhang.htm)\n[科研动态](org/column.htm)'
+    async def source(url):
+        assert url == directory_url
+        return dict(url=url, title='北京大学化学与分子工程学院在职教师',
+                    text='北京大学化学与分子工程学院\n' + labels,
+                    sha256='a' * 64, fetched_at='2026-12-13T00:00:00+00:00')
+
+    async def model(settings, messages, *, tools=None):
+        assert '独立终审' in messages[0]['content'] and tools is None
+        inputs = json.loads(messages[1]['content'])
+        assert {item['name'] for item in inputs['items']} == {'张明', '科研动态'}
+        running = public_job(store.get(job['id']))
+        assert running.result.college.faculty == []
+        assert running.result.college.faculty_pending_review == 2
+        accepted = next(item['id'] for item in inputs['items'] if item['name'] == '张明')
+        return response(json.dumps({'approved': [accepted]}))
+
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(
+        j, s, web=SimpleNamespace(read=source), model=model))
+    final = public_job(store.get(job['id']))
+    assert final.status == 'succeeded'
+    assert [item.name for item in final.result.college.faculty] == ['张明']
+    assert final.result.college.faculty_rejected == 1
+    assert final.result.usage.audit_requests == 1
+
+
+def test_real_audit_rejects_unknown_ids_and_resumes_private_candidate(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, job = setup_job(tmp_path)
+    job['_state']['phase'] = 'match'
+    job['_state']['messages'] = [{'role': 'system', 'content': 'preloaded official snapshot'}]
+    job['result']['sources'] = [{'id': 'S1', **asyncio.run(FakeWeb().read('https://synthetic.edu.cn/teacher'))}]
+    store.save(job)
+    bad = True
+    async def model(settings, messages, *, tools=None):
+        if '独立终审' not in messages[0]['content']:
+            return response(json.dumps(report(), ensure_ascii=False))
+        current = store.get(job['id'], 'owner-one')
+        assert current['result']['candidates'] == [] and current['_state']['pending_candidates']
+        return response(json.dumps({'approved': ['not-a-real-id' if bad else 'C0']}))
+
+    def run():
+        engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(
+            j, s, web=FakeWeb(), model=model))
+        return public_job(store.get(job['id']))
+
+    failed = run()
+    assert failed.error == 'DISCOVERY_AUDIT_INVALID' and failed.can_resume
+    assert failed.result.candidates == []
+    bad = False
+    store.action('owner-one', job['id'], resume=True)
+    verified = run()
+    assert verified.status == 'succeeded' and verified.result.candidates[0].name == '张老师'
+    assert verified.result.usage.audit_requests == 2
+    assert verified.result.usage.model_requests == 3
+
+
+def test_model_plans_a_second_official_directory_query(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store = DiscoveryStore(tmp_path / 'planner.sqlite3')
+    store.init()
+    job, _ = store.create('owner', DiscoveryRequest(request_id=uuid4(), question='合成大学材料学院'), None)
+    queries = []
+    url = 'https://synthetic.edu.cn/faculty/roster.htm'
+    async def search(query):
+        queries.append(query)
+        if len(queries) == 1:
+            return []
+        return [{'url': url, 'title': '合成大学材料学院专任教师'}]
+
+    async def read(target):
+        assert target == url
+        return dict(url=url, title='合成大学材料学院专任教师',
+                    text='合成大学材料学院\n[张明](zhang.htm)',
+                    sha256='a' * 64, fetched_at='2026-12-13T00:00:00+00:00')
+
+    async def model(settings, messages, *, tools=None):
+        assert '补查院系官网' in messages[0]['content']
+        return response(json.dumps({'query': '师资名录 课题组', 'lead_ids': []}))
+
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(
+        j, s, web=SimpleNamespace(search=search, read=read), model=model))
+    final = public_job(store.get(job['id']))
+    assert '师资名录 课题组' in queries[1]
+    assert [p.name for p in final.result.college.faculty] == ['张明']
+
+
+
+def test_college_model_follows_up_on_missing_research_from_same_teacher(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store = DiscoveryStore(tmp_path / 'research-follow-up.sqlite3')
+    store.init()
+    root = 'http://scet.tju.edu.cn'
+    directory, profile, second = (root + path for path in ('/szdw/qb.htm', '/info/1152/20.htm', '/info/1152/21.htm'))
+    job, _ = store.create('owner', DiscoveryRequest(
+        request_id=uuid4(), question='天津大学化工学院研究催化的老师', max_searches=1, max_pages=3), None)
+
+    async def read(url):
+        pages = {
+            directory: ('天津大学化工学院师资力量', f'天津大学化工学院\n[张明]({profile})'),
+            profile: ('张明', '张明是天津大学化工学院教师。'),
+            second: ('张明课题组', '张明的研究方向为低温催化与反应工程。'),
+        }
+        title, text = pages[url]
+        return dict(url=url, title=title, text=text, sha256='a' * 64, fetched_at='2026-12-13T00:00:00+00:00')
+
+    async def search(query):
+        assert all(fragment in query for fragment in ('张明', '课题组研究', 'site:tju.edu.cn'))
+        return [{'url': second, 'title': '张明课题组'}]
+
+    async def model(settings, messages, *, tools=None):
+        person = json.loads(messages[1]['content'])['profiles'][0]
+        if '催化' in person['excerpt']:
+            return response(json.dumps({'matches': [{'source_id': person['id'], 'quote': '低温催化与反应工程',
+                                                      'fit_reason': '公开研究方向包括低温催化。'}]}, ensure_ascii=False))
+        return response(json.dumps({'matches': [], 'follow_up': [
+            {'source_id': person['id'], 'query': '课题组研究'}]}, ensure_ascii=False))
+
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(
+        j, s, web=SimpleNamespace(search=search, read=read), model=model))
+    saved = public_job(store.get(job['id']))
+    assert saved.status == 'succeeded'
+    assert saved.result.usage.search_requests == 1 and saved.result.usage.fetch_requests == 3
+    assert len(saved.result.candidates) == 1
+    evidence = saved.result.candidates[0].research_evidence[0]
+    assert next(item for item in saved.result.sources if item.id == evidence.source_id).url == second

@@ -63,7 +63,7 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
   };
   const candidateGroups = Array.from({ length: Math.ceil(ranked.length / 3) }, (_, group) =>
     ranked.slice(group * 3, group * 3 + 3).map(item => item.index));
-  return <><div className="discovery-progress" role="status" data-searching={api.active(job)}>{api.active(job) && <div className="discovery-run"><DeerSprite pose="run" size={76} /></div>}<strong>{api.status[job.status]}</strong><span>{api.stages[job.stage] || '正在处理'}</span>{canRead && <span>{job.request.profile_revision ? `画像 v${job.request.profile_revision}` : '不使用画像'} · {result.usage.search_requests} 次搜索 · {result.usage.fetch_requests} 次网页读取 · {result.usage.model_requests} 次模型调用</span>}{job.cancel_requested && api.active(job) && <span>已请求取消，正在等待当前调用结束。</span>}</div>
+  return <><div className="discovery-progress" role="status" data-searching={api.active(job)}>{api.active(job) && <div className="discovery-run"><DeerSprite pose="run" size={76} /></div>}<strong>{api.status[job.status]}</strong><span>{api.stages[job.stage] || '正在处理'}</span>{canRead && <span>{job.request.profile_revision ? `画像 v${job.request.profile_revision}` : '不使用画像'} · {result.usage.search_requests} 次搜索 · {result.usage.fetch_requests} 次网页读取 · {result.usage.model_requests} 次模型调用{result.usage.audit_requests ? `（审核 ${result.usage.audit_requests} 次）` : ''}</span>{job.cancel_requested && api.active(job) && <span>已请求取消，正在等待当前调用结束。</span>}</div>
     {job.error && <p className="discovery-error" role="alert">{api.message(job.error)}</p>}
     {job.official_college_homepage && <p className="discovery-summary"><a href={job.official_college_homepage} target="_blank" rel="noopener noreferrer">
       打开学院官网 <ExternalLink size={13} aria-hidden="true" />
@@ -73,10 +73,12 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
       <h3>{college.school}{college.department}官网师资</h3>
       <ul>{directory.map(source => <li key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title || '查看官网师资目录'} <ExternalLink size={13} aria-hidden="true" /></a></li>)}</ul>
       {college.history_job_id && <p className="discovery-muted"><Link to={`?job=${college.history_job_id}`}>查看本次复用的查找记录</Link></p>}
-      {college.discovered_profiles > 0 && <p className="discovery-muted">已发现 {college.discovered_profiles} 个导师主页链接。{college.topic
+      {college.discovered_profiles > 0 && <p className="discovery-muted">{college.discovered_profiles} 个导师主页已通过审核。{college.topic
         ? `已读取 ${college.profiles_read} 位，已按「${college.topic}」核对 ${college.profiles_checked} 位。`
         : `按研究方向筛选这些主页预计至少需要 ${college.remaining_pages} 次网页读取。`}</p>}
-      {college.discovered_profiles === 0 && <p className="discovery-muted">这个目录暂未识别出可以逐位读取的导师主页链接。</p>}
+      {!!college.faculty_pending_review && <p className="discovery-muted">另有 {college.faculty_pending_review} 条官网线索等待审核。</p>}
+      {!!college.faculty_rejected && <p className="discovery-muted">{college.faculty_rejected} 条线索未通过教师身份审核。</p>}
+      {college.discovered_profiles === 0 && !college.faculty_pending_review && <p className="discovery-muted">本轮尚无通过审核的导师主页。</p>}
       {faculty.length > 0 && (college.topic
         ? <details><summary>查看官网目录里的全部名单（{faculty.length}）</summary>{facultyLinks}</details>
         : <section aria-label="官网导师名单"><h4>官网导师名单（{faculty.length}）</h4>{facultyLinks}</section>)}

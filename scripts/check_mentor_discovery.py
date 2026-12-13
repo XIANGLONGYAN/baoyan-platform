@@ -63,7 +63,7 @@ async def run(with_model, discipline):
                     goals = {
                         'sociology': '寻找国内大学研究数字劳动或劳动社会学的导师，优先具体教师官网。',
                         'cs': '寻找清华大学或北京大学研究机器学习的导师，读取具体教师官网。',
-                        'tianjin': '天津大学化工学院研究化学工程的老师',
+                        'tianjin': '天津大学化工学院研究分离工程的老师',
                     }
                     body = {'profile_revision': None if discipline == 'tianjin' else 1,
                             'request_id': str(uuid4()), 'question': goals[discipline],
@@ -91,7 +91,12 @@ async def run(with_model, discipline):
                         snapshot = await client.get(f"{BASE}/jobs/{identifier}/sources/{source['id']}")
                         assert snapshot.status_code == 403 and snapshot.json()['detail']['code'] == 'ADMIN_REQUIRED'
                     usage = result['result']['usage']
-                    assert all(usage[name] > 0 for name in ('model_requests', 'search_requests', 'fetch_requests'))
+                    assert all(usage[name] > 0 for name in ('model_requests', 'audit_requests', 'fetch_requests'))
+                    if discipline == 'tianjin':
+                        college = result['result']['college']
+                        assert college['directory_source_ids'] and college['profiles_checked'] > 0
+                    else:
+                        assert usage['search_requests'] > 0
                 else:
                     # No enqueue: validate private routes without spending on provider calls.
                     request = DiscoveryRequest(profile_revision=1, request_id=uuid4(), question='合成隔离验收，不调用模型')

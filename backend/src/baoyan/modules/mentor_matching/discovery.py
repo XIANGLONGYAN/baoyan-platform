@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
 from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, ROSTER_VERSION, parse_college, repair_legacy_roster
+from .discovery_audit import AUDIT_VERSION, MAX_AUDIT_CALLS, ensure_audit
 
 
 def now():
@@ -40,13 +41,22 @@ def model_budget(job):
     scope = parse_college(job['request']['question'])
     if scope and scope.topic:
         return max(5, (job['request']['max_pages'] + MATCH_BATCH - 1) // MATCH_BATCH + 5)
-    return max(5, len(research_directions(job.get('_profile'))) + 3)
+    extra = 2 if job['_state'].get('audit_research_retry') else 0
+    return max(5, len(research_directions(job.get('_profile'))) + 3) + extra
 
 
 def can_resume_job(job):
     if job['status'] in ('failed', 'interrupted'):
         progress = job['result'].get('college') or {}
-        return (job['result']['usage']['model_requests'] < model_budget(job)
+        usage = job['result']['usage']
+        audit_calls = usage.get('audit_requests', 0)
+        state = job['_state']
+        checkpoint = state.get('college', {})
+        needs_audit = (state.get('phase') == 'audit' or state.get('pending_candidates')
+                       or checkpoint.get('pending_match')
+                       or checkpoint.get('people', {}).keys() - checkpoint.get('reviewed_roster', {}).keys())
+        return ((needs_audit and audit_calls < MAX_AUDIT_CALLS)
+                or usage['model_requests'] - audit_calls < model_budget(job)
                 or (progress.get('read_limit_reached', False) and job['request']['max_pages'] < PAGE_LIMIT))
     return (job['status'] == 'partial' and bool((job['result'].get('college') or {}).get('read_limit_reached'))
             and job['request']['max_pages'] < PAGE_LIMIT)
@@ -104,6 +114,7 @@ class CandidateRead(BaseModel):
 
 class Usage(BaseModel):
     model_requests: int = 0
+    audit_requests: int = 0
     search_requests: int = 0
     fetch_requests: int = 0
     total_tokens: int = 0
@@ -125,6 +136,8 @@ class OfficialFacultyLink(BaseModel):
 
 class CollegeProgress(BaseModel):
     faculty: list[OfficialFacultyLink] = Field(default_factory=list)
+    faculty_pending_review: int = 0
+    faculty_rejected: int = 0
     school: str
     department: str
     topic: str
@@ -223,7 +236,7 @@ class DiscoveryStore:
             active = [r for r in rows if r['status'] in ('queued', 'running')]
             if len(active) >= 20 or sum(r['_owner'] == owner for r in active) >= 2:
                 raise DiscoveryConflict('DISCOVERY_LIMIT_REACHED')
-            job = {'id': str(uuid4()), '_owner': owner, '_profile': profile, '_state': {},
+            job = {'id': str(uuid4()), '_owner': owner, '_profile': profile, '_state': {'audit_version': AUDIT_VERSION},
                    'request': raw, 'status': 'queued', 'stage': 'queued', 'created_at': now(), 'updated_at': now(),
                    'result': {'sources': [], 'candidates': [], 'trace': [], 'usage': {'model_requests': 0, 'search_requests': 0, 'fetch_requests': 0}},
                    'error': None, 'cancel_requested': False}
@@ -234,7 +247,12 @@ class DiscoveryStore:
         with self.db() as db:
             row = db.execute('SELECT body FROM discovery_jobs WHERE id=?' + (' AND owner=?' if owner else ''),
                              (str(identifier), owner) if owner else (str(identifier),)).fetchone()
-        return json.loads(row[0]) if row else None
+        if not row:
+            return None
+        job = json.loads(row[0])
+        if owner is not None:
+            ensure_audit(job)
+        return job
 
     def list(self, owner):
         with self.db() as db:
@@ -266,6 +284,7 @@ class DiscoveryStore:
             job = json.loads(row[0])
             if resume:
                 repair_legacy_roster(job)
+                ensure_audit(job)
                 if not can_resume_job(job):
                     raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
                 old_limit = job['request']['max_pages']
@@ -306,17 +325,27 @@ class DiscoveryStore:
 
 def public_job(job, *, include_faculty=True):
     checkpoint = job['_state'].get('college')
-    if checkpoint and checkpoint.get('roster_version') != ROSTER_VERSION:
+    legacy_roster = checkpoint and checkpoint.get('roster_version') != ROSTER_VERSION
+    legacy_audit = job['_state'].get('audit_version') != AUDIT_VERSION
+    if legacy_roster or legacy_audit:
         job = deepcopy(job)
         repair_legacy_roster(job)
+        ensure_audit(job)
     result = json.loads(json.dumps(job['result']))
     for source in result.get('sources', []):
         source.pop('text', None)
     scope = parse_college(job['request']['question'])
     college = result.get('college')
-    if include_faculty and college:
-        people = job['_state'].get('college', {}).get('people', {})
-        college['faculty'] = [{'name': profile['name'], 'url': url} for url, profile in people.items()]
+    if college:
+        checkpoint = job['_state'].get('college', {})
+        people = checkpoint.get('people', {})
+        reviewed = checkpoint.get('reviewed_roster', {})
+        accepted = {url: profile for url, profile in people.items() if reviewed.get(url)}
+        college['discovered_profiles'] = len(accepted)
+        college['faculty_pending_review'] = len(people.keys() - reviewed.keys())
+        college['faculty_rejected'] = sum(reviewed.get(url) is False for url in people)
+        if include_faculty:
+            college['faculty'] = [{'name': profile['name'], 'url': url} for url, profile in accepted.items()]
     return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields
                            if k in job and k not in ('result', 'can_resume', 'official_college_homepage')},
                         result=result, can_resume=can_resume_job(job),

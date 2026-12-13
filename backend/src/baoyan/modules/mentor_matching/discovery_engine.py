@@ -14,7 +14,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..profile_intake.context import profile_facts, SEMANTICS
 from ..profile_intake.schemas import ProfileRead
-from .college_discovery import discover_college, fetch_college_page, parse_college
+from .college_discovery import discover_college, fetch_college_page, parse_college, repair_legacy_roster
+from .discovery_audit import CANDIDATE_BATCH, MAX_AUDIT_CALLS, audit_goal, candidate_rows, ensure_audit, review_batch
 from .discovery import DiscoveryStore, now, research_directions, model_budget
 
 
@@ -189,6 +190,8 @@ async def discover(job, store, *, web=None, model=model_response):
     settings = NativeSettings.from_env()
     use_direct_college_read = web is None
     web = web or NativeWeb(settings)
+    repair_legacy_roster(job)
+    ensure_audit(job)
     state, result = job['_state'], job['result']
     state.setdefault('refs', {})
     profile = ProfileRead.model_validate(job['_profile']) if job.get('_profile') else None
@@ -199,7 +202,7 @@ async def discover(job, store, *, web=None, model=model_response):
     target = max(1, len(directions))
     search_limit = max(job['request']['max_searches'], len(directions))
     page_limit = max(min(job['request']['max_pages'], 10), 2 * len(directions))
-    rounds = max(3, len(directions) + 1)
+    rounds = max(3, len(directions) + 1) + int(state.get('audit_research_retry', False))
     coverage = (f'本次明确研究方向为{json.dumps(directions, ensure_ascii=False)}。逐项检索这些方向，'
                 f'至少寻找{target}位不同导师，每个方向尽量有独立候选；同一导师不能重复计数。'
                 '严格遵守用户院校等范围要求，不以已有经历或方法偏好替代未来目标。') if directions else ''
@@ -285,16 +288,43 @@ async def discover(job, store, *, web=None, model=model_response):
                 await asyncio.sleep(delay)
                 persist(stage)
 
-    async def call(messages, tools=None):
-        if result['usage']['model_requests'] >= model_budget(job): raise DiscoveryError('MODEL_BUDGET_REACHED')
-        result['usage']['model_requests'] += 1
-        stage = 'planning' if tools else 'matching'
+    def matching_budget_left():
+        usage = result['usage']
+        return usage['model_requests'] - usage.get('audit_requests', 0) < model_budget(job)
+
+    async def call(messages, tools=None, *, auditing=False):
+        usage = result['usage']
+        if auditing:
+            if usage.get('audit_requests', 0) >= MAX_AUDIT_CALLS:
+                raise DiscoveryError('MODEL_BUDGET_REACHED')
+            usage['audit_requests'] = usage.get('audit_requests', 0) + 1
+        elif not matching_budget_left():
+            raise DiscoveryError('MODEL_BUDGET_REACHED')
+        usage['model_requests'] += 1
+        stage = 'auditing' if auditing else 'planning' if tools else 'matching'
         persist(stage)
         response = await provider_call('chat', stage, lambda: model(settings, messages, tools=tools))
         if response.usage:
             result['usage']['total_tokens'] = result['usage'].get('total_tokens', 0) + int(response.usage.total_tokens or 0)
         if not response.choices: raise DiscoveryError('MODEL_INVALID_RESULT')
         return response.choices[0].message
+
+    async def review(kind, goal, items):
+        async def audit_call(messages):
+            return await call(messages, auditing=True)
+        return await review_batch(audit_call, kind=kind, goal=goal, items=items)
+
+    async def audit_candidates(proposed):
+        needs_research = bool(directions or re.search(r'研究|从事|方向|课题', job['request']['question']))
+        proposed = [candidate for candidate in proposed if candidate.get('identity_evidence')
+                    and (not needs_research or candidate.get('research_evidence'))]
+        accepted = []
+        for start in range(0, len(proposed), CANDIDATE_BATCH):
+            candidates = proposed[start:start + CANDIDATE_BATCH]
+            goals = {'question': audit_goal(job), 'requested_directions': directions}
+            decisions = await review('candidate', goals, candidate_rows(candidates, result['sources']))
+            accepted.extend(candidate for index, candidate in enumerate(candidates) if f'C{index}' in decisions)
+        return accepted
 
     if college:
         async def college_read(url, *, directory):
@@ -306,7 +336,7 @@ async def discover(job, store, *, web=None, model=model_response):
             return await native_read(url)
 
         await discover_college(
-            job, store, college, persist=persist, call=call, read=college_read,
+            job, store, college, persist=persist, call=call, read=college_read, review=review, audit_candidates=audit_candidates,
             search=lambda query: provider_call('search', 'searching', lambda: web.search(query)),
         )
         return
@@ -387,12 +417,12 @@ async def discover(job, store, *, web=None, model=model_response):
         '避免“不代表”“不等同”“不能据此推断”等表述；用“查看近期论文”“了解招生安排”“完善申请计划”等直接建议，未知事实仍保持未知。'
         '输出符合以下schema的JSON：' + json.dumps(Report.model_json_schema(), ensure_ascii=False)},
         {'role': 'user', 'content': json.dumps({'current_time': now(), 'goal': job['request']['question'], 'profile_facts': [f.model_dump() for f in facts], 'sources': source_data}, ensure_ascii=False)}]
-    if state['phase'] != 'supplement':
+    if state['phase'] not in ('supplement', 'audit'):
         message = await call(report_messages)
         try:
             report = Report.model_validate_json(message.content)
         except ValidationError as error:
-            if result['usage']['model_requests'] >= model_budget(job):
+            if not matching_budget_left():
                 raise DiscoveryError('MODEL_INVALID_RESULT') from None
             message = await call(report_messages + [
                 {'role': 'assistant', 'content': message.content or ''},
@@ -401,19 +431,23 @@ async def discover(job, store, *, web=None, model=model_response):
                 report = Report.model_validate_json(message.content)
             except (ValidationError, TypeError):
                 raise DiscoveryError('MODEL_INVALID_RESULT') from None
-        result.update(verified_report(report, result['sources'], facts))
+        checked = verified_report(report, result['sources'], facts)
+        state['pending_candidates'] = checked.pop('candidates')
+        checked['summary'] = ''
+        checked['clarifications'] = []
+        result.update(checked)
         state['phase'] = 'supplement'
         persist('matching')
-    uncovered = missing_directions(result['candidates'], directions)
-    if ((len(result['candidates']) < target or uncovered)
-            and result['usage']['model_requests'] < model_budget(job)):
+    proposed = state.get('pending_candidates', [])
+    uncovered = missing_directions(proposed, directions)
+    if state['phase'] == 'supplement' and (len(proposed) < target or uncovered) and matching_budget_left():
         try:
             message = await call(report_messages + [
-                {'role': 'assistant', 'content': json.dumps({'candidates': result['candidates']}, ensure_ascii=False)},
-                {'role': 'user', 'content': f'官网校验后保留{len(result["candidates"])}位，目标至少{target}位。'
+                {'role': 'assistant', 'content': json.dumps({'candidates': proposed}, ensure_ascii=False)},
+                {'role': 'user', 'content': f'初步校验后保留{len(proposed)}位，目标至少{target}位。'
                  f'待补研究方向：{"、".join(uncovered)}。请核对已读官网正文，保留已有可靠候选。'}])
             supplemented = verified_report(Report.model_validate_json(message.content), result['sources'], facts)
-            existing = {candidate_key(c): c for c in result['candidates']}
+            existing = {candidate_key(c): c for c in proposed}
             for candidate in supplemented['candidates']:
                 key = candidate_key(candidate)
                 if key not in existing:
@@ -426,13 +460,29 @@ async def discover(job, store, *, web=None, model=model_response):
                 research = previous['research_evidence']
                 research.extend(item for item in candidate['research_evidence'] if item not in research)
                 del research[5:]
-            result['candidates'] = list(existing.values())
+            proposed = list(existing.values())
         except (ValidationError, TypeError):
             result.setdefault('warnings', []).append('MODEL_INVALID_RESULT')
         except DiscoveryError as error:
-            if error.code == 'CANCELLED' or not result['candidates']:
+            if error.code == 'CANCELLED' or not proposed:
                 raise
             result.setdefault('warnings', []).append(error.code)
+    state['pending_candidates'] = proposed
+    state['phase'] = 'audit'
+    persist('auditing')
+    result['candidates'] = await audit_candidates(proposed)
+    state.pop('pending_candidates', None)
+    usage = result['usage']
+    if (proposed and not result['candidates'] and state.get('messages')
+            and not state.get('audit_research_retry') and usage['search_requests'] < search_limit
+            and usage['fetch_requests'] < page_limit and state.get('research_rounds', 0) <= rounds):
+        state['audit_research_retry'] = True
+        state['phase'] = 'research'
+        state['messages'].append({'role': 'user', 'content': '上一批候选未通过独立官网证据审核。'
+             '主动补查教师个人主页、任职单位和本人研究原文，尝试目标方向的同义词；请优先使用剩余搜索与读取额度。'})
+        persist('researching')
+        await discover(job, store, web=web, model=model)
+        return
     uncovered = missing_directions(result['candidates'], directions)
     result['uncovered_directions'] = uncovered
     if len(result['candidates']) < target:
@@ -440,6 +490,8 @@ async def discover(job, store, *, web=None, model=model_response):
                                                      f'距至少{target}位候选的目标还需补充检索。')
     if result['candidates']:
         result['summary'] = f'本轮已核验{len(result["candidates"])}位候选导师。' + (f'仍需补充检索，以达到至少{target}位不同导师的查找目标。' if len(result['candidates']) < target else '请结合研究方向与个人意向比较选择。')
+    elif proposed:
+        result['summary'] = '本轮候选均未通过官网证据审核。'
     state['phase'] = 'done'
     persist('complete')
 
