@@ -160,10 +160,11 @@ export default function DiscoveryPage() {
   const action = useMutation({ mutationFn: ({ name, pages }: { name: 'cancel' | 'resume'; pages?: number }) => api.action(selected, name, pages), retry: false, onSuccess: item => { setResumePages(null); cache.setQueryData(['mentor-discovery-job', item.id], item); void cache.invalidateQueries({ queryKey: ['mentor-discovery-jobs'] }); } });
   useEffect(() => setResumePages(null), [selected]);
   const pageCap = capabilities.data?.max_pages ?? 300;
-  const formPageCap = /^(?:北大|清华|.+?大学)\s*.+?(?:学院|学部|研究院|系)/.test(question.trim()) ? pageCap : 10;
+  const formPageCap = pageCap;
   useEffect(() => setMaxPages(value => Math.min(value, formPageCap)), [formPageCap]);
   const college = current.data?.result?.college;
-  const atPageLimit = !!college?.read_limit_reached;
+  const atPageLimit = !!college?.read_limit_reached || !!(current.data?.status === 'partial'
+    && (current.data.result?.usage?.fetch_requests ?? 0) >= current.data.request.max_pages);
   const refine = (school: string, department: string) => {
     setUseProfile(false);
     setQuestion(`${school}${department}研究`);
@@ -233,15 +234,15 @@ export default function DiscoveryPage() {
       {capabilities.isError && <p className="discovery-error" role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => capabilities.refetch()}>重试</button></p>}{capabilities.data?.ready === false && <p className="discovery-muted">联网搜索尚未配置，请联系管理员。</p>}{create.isError && <p className="discovery-error" role="alert">{api.message(create.error)}</p>}
       </form>
 
-    {selected && <section ref={results} className="discovery-workspace" aria-label="导师查找结果">{current.isPending ? <div role="status"><p>正在读取查找进度…</p><Skeleton height="var(--space-16)" /></div> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><div className="discovery-result-heading"><h2>{current.data.request.question || '按研究画像探索'}</h2><div>{api.active(current.data) && <button className="button button--secondary" type="button" disabled={action.isPending || current.data.cancel_requested} onClick={() => action.mutate('cancel')}>取消查找</button>}{current.data.can_resume && <button className="button button--secondary" type="button" disabled={action.isPending} onClick={() => action.mutate('resume')}>继续这次查找</button>}</div></div>{atPageLimit && !api.active(current.data) && college && <Card>
+    {selected && <section ref={results} className="discovery-workspace" aria-label="导师查找结果">{current.isPending ? <div role="status"><p>正在读取查找进度…</p><Skeleton height="var(--space-16)" /></div> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><div className="discovery-result-heading"><h2>{current.data.request.question || '按研究画像探索'}</h2><div>{api.active(current.data) && <button className="button button--secondary" type="button" disabled={action.isPending || current.data.cancel_requested} onClick={() => action.mutate({ name: 'cancel' })}>取消查找</button>}{current.data.can_resume && (!atPageLimit || current.data.status !== 'partial') && <button className="button button--secondary" type="button" disabled={action.isPending} onClick={() => action.mutate({ name: 'resume' })}>继续这次查找</button>}</div></div>{atPageLimit && !api.active(current.data) && <Card>
       <h3>已达到基础网页读取上限</h3>
-      <p>当前上限 {current.data.request.max_pages} 次，已知还有 {college.remaining_pages} 页待读。覆盖当前发现的链接至少需要把本次上限提高到 {college.minimum_page_limit} 次。</p>
+      <p>当前上限 {current.data.request.max_pages} 次。{college ? `已知还有 ${college.remaining_pages} 页待读，覆盖已发现链接至少需要 ${college.minimum_page_limit} 次。` : '可以提高读取上限，继续核对已发现的官网线索。'}</p>
       {current.data.can_resume ? <form onSubmit={event => {
         event.preventDefault();
         if (resumePages) action.mutate({ name: 'resume', pages: resumePages });
       }}>
         <label>提高本次基础网页读取上限 <input type="number" required min={current.data.request.max_pages + 1} max={pageCap} step={1}
-          value={resumePages ?? ''} placeholder={String(Math.min(pageCap, college.minimum_page_limit))}
+          value={resumePages ?? ''} placeholder={String(Math.min(pageCap, college?.minimum_page_limit ?? current.data.request.max_pages + 6))}
           onChange={event => setResumePages(event.target.value ? Number(event.target.value) : null)} /></label>
         <button className="button button--secondary" type="submit" disabled={action.isPending || resumePages === null}>提高上限并继续</button>
       </form> : <p>本次已达到可设上限 {pageCap} 次，已读结果仍可查看。</p>}

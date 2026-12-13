@@ -39,6 +39,8 @@ def research_directions(profile):
 
 
 def model_budget(job):
+    if job['_state'].get('research_version') == 2:
+        return min(40, job['request']['max_pages'] + job['request']['max_searches'] + 7)
     scope = parse_college(job['request']['question'])
     if scope and scope.topic:
         return max(5, (job['request']['max_pages'] + MATCH_BATCH - 1) // MATCH_BATCH + 5)
@@ -57,6 +59,11 @@ def needs_individual_search(job):
 
 
 def can_resume_job(job):
+    if job['_state'].get('research_version') == 2:
+        usage = job['result']['usage']
+        return job['status'] in ('failed','interrupted','partial') and (
+            usage.get('research_model_requests',0) < model_budget(job)
+            and usage.get('audit_requests',0) < MAX_AUDIT_CALLS)
     if job['status'] in ('failed', 'interrupted'):
         progress = job['result'].get('college') or {}
         usage = job['result']['usage']
@@ -87,8 +94,6 @@ class DiscoveryRequest(BaseModel):
     def require_goal(self):
         if self.profile_revision is None and not self.question.strip():
             raise ValueError('A research question is required without a profile')
-        if self.max_pages > 10 and not parse_college(self.question):
-            raise ValueError('A page limit above 10 requires an explicit college query')
         return self
 
 
@@ -250,7 +255,7 @@ class DiscoveryStore:
             active = [r for r in rows if r['status'] in ('queued', 'running')]
             if len(active) >= 20 or sum(r['_owner'] == owner for r in active) >= 2:
                 raise DiscoveryConflict('DISCOVERY_LIMIT_REACHED')
-            job = {'id': str(uuid4()), '_owner': owner, '_profile': profile, '_state': {'audit_version': AUDIT_VERSION},
+            job = {'id': str(uuid4()), '_owner': owner, '_profile': profile, '_state': {'audit_version': AUDIT_VERSION, 'research_version': 2},
                    'request': raw, 'status': 'queued', 'stage': 'queued', 'created_at': now(), 'updated_at': now(),
                    'result': {'sources': [], 'candidates': [], 'trace': [], 'usage': {'model_requests': 0, 'search_requests': 0, 'fetch_requests': 0}},
                    'error': None, 'cancel_requested': False}
@@ -306,15 +311,21 @@ class DiscoveryStore:
                 if needs_increase and (max_pages is None or max_pages <= old_limit):
                     raise DiscoveryConflict('DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED')
                 if max_pages is not None:
-                    if max_pages <= old_limit or not parse_college(job['request']['question']):
+                    if max_pages <= old_limit or (job['_state'].get('research_version') != 2 and not parse_college(job['request']['question'])):
                         raise DiscoveryConflict('DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED')
                     job['request']['max_pages'] = max_pages
                 active = [json.loads(row[0]) for row in db.execute('SELECT body FROM discovery_jobs')
                           if json.loads(row[0])['status'] in ('queued', 'running')]
                 if len(active) >= 20 or sum(row['_owner'] == owner for row in active) >= 2:
                     raise DiscoveryConflict('DISCOVERY_LIMIT_REACHED')
-                if needs_individual_search(job):
-                    job['_state']['college_agent'] = True
+                if job['_state'].get('research_version') != 2:
+                    # Keep the old checkpoint and publication snapshot for traceability.
+                    # Explicit continuation uses the new model-led engine with the same source evidence.
+                    job['_state'] = {'research_version':2,'audit_version':AUDIT_VERSION,
+                                     'legacy_checkpoint':deepcopy(job['_state']),
+                                     'legacy_result':deepcopy(job['result'])}
+                    job['result'].pop('college',None)
+                    job['result']['candidates'] = []
                 job.update(status='queued', stage='queued', error=None, cancel_requested=False)
             elif job['status'] in ('queued', 'running'):
                 job['cancel_requested'] = True

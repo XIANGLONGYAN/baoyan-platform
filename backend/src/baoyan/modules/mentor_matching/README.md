@@ -58,3 +58,6 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 
 
 2026-12-13本地修复：匹配比较及意向导师分别显示个人主页与逐条引文。目录识别支持导师分类和WebPlus个人页，主题搜索优先读取命中人员；目录失败保留预算进入模型补查。真实华理验证和未覆盖范围见 [修复记录](../../../../../docs/reports/mentor-discovery-repair-2026-12-13.md)，尚未发布。
+
+
+2026-12-13模型研究架构：新任务走`research_engine.py`，模型选择任务类型、查询、阅读及补查，程序负责ref、官网安全、原文存在性、预算、隔离与恢复；结果仍须独立模型复核。`list_links`分页保留陌生链接，`record_findings`分批暂存长名单。旧任务在继续时升级并保留历史快照。实现和真实验收范围见[架构记录](../../../../../docs/reports/mentor-model-led-architecture-2026-12-13.md)，尚未发布。

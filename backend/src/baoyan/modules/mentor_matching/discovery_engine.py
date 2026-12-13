@@ -189,6 +189,9 @@ async def model_response(settings, messages, *, tools=None):
 
 
 async def discover(job, store, *, web=None, model=model_response):
+    if job['_state'].get('research_version') == 2:
+        from .research_engine import research
+        return await research(job, store, web=web, model=model)
     settings = NativeSettings.from_env()
     use_direct_college_read = web is None
     web = web or NativeWeb(settings)
@@ -532,6 +535,8 @@ def execute_discovery(identifier, store: DiscoveryStore, *, engine=discover):
         directions = research_directions(job.get('_profile'))
         candidates = job['result'].get('candidates', [])
         complete = len(candidates) >= max(1, len(directions)) and not missing_directions(candidates, directions)
+        if job['_state'].get('research_version') == 2:
+            complete = bool(job['_state'].get('research',{}).get('complete'))
         college = job['result'].get('college')
         if college and not job['_state'].get('college_agent'):
             complete = bool(college['directory_source_ids']) and not college['directory_incomplete']
