@@ -14,6 +14,7 @@ import './discovery.css';
 import { AddIntent } from '../mentor-intents/AddIntent';
 import { search as searchLibrary } from '../mentor-library/api';
 
+import { EvidenceLinks } from './EvidenceLinks';
 import { candidateSchool } from './identity';
 
 function SourceText({ jobId, source, canRead }: { jobId: string; source: api.Source; canRead: boolean }) {
@@ -100,13 +101,20 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
         ['联系前的准备', (c: (typeof result.candidates)[number]) => c.preparation],
         ['官网所见邮箱', (c: (typeof result.candidates)[number]) => c.email || '未取得'],
       ] as const).map(([label,value]) => <tr key={label}><th scope="row">{label}</th>{compared.map(({candidate,index}) => <td key={index}>{value(candidate)}</td>)}</tr>)}
-      <tr><th scope="row">官网依据</th>{compared.map(({candidate,index}) => <td key={index}>{candidate.identity_evidence.map((quote,i) => <p key={i}>{quote.quote}{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">核对官网原文</a>}</p>)}</td>)}</tr>
+      <tr><th scope="row">导师个人主页</th>{compared.map(({candidate,index}) => <td key={index}>{candidate.official_profile ? <a href={candidate.official_profile} target="_blank" rel="noopener noreferrer">打开个人主页</a> : '尚未核实'}</td>)}</tr>
+      <tr><th scope="row">研究依据</th>{compared.map(({candidate,index}) => <td key={index}><EvidenceLinks quotes={candidate.research_evidence} sources={sources} label="核对研究原文" /></td>)}</tr>
+      <tr><th scope="row">身份依据</th>{compared.map(({candidate,index}) => <td key={index}><EvidenceLinks quotes={candidate.identity_evidence} sources={sources} label="查看身份来源" /></td>)}</tr>
     </tbody></table></div></Card>}
     <div className="discovery-candidates">{ranked.map(({ candidate, index, entry, datasetVersion }, rank) => <article key={index} className="card discovery-candidate">
       <header><div><h2>{candidate.name}</h2><p>{candidate.school} · {candidate.department}</p></div><span className="discovery-ordinal">候选 {rank + 1}</span></header>
       <div className="discovery-keypoints"><h3>研究契合分析</h3><p className="discovery-fit">{candidate.fit_reason}</p><h3>联系前的准备</h3><p className="discovery-preparation">{candidate.preparation}</p></div>
-      {!entry && <div className="discovery-identity">{Array.from(new Set(candidate.identity_evidence.map(e => sources.get(e.source_id)?.url).filter((url): url is string => !!url))).map(url => <a key={url} href={url} target="_blank" rel="noopener noreferrer">查看官网 ↗</a>)}<p className="discovery-muted">{libraryMatches[index].isPending ? '正在核对导师库身份…' : libraryMatches[index].isError ? '导师库核对暂不可用' : '尚未核对到唯一的库内身份'}</p></div>}
-      <details><summary>查看官网依据与后续准备</summary><h3>官网依据</h3>{[...candidate.identity_evidence, ...candidate.research_evidence].map((quote, i) => <blockquote key={i}><p>{quote.quote}</p>{sources.get(quote.source_id) && <a href={sources.get(quote.source_id)!.url} target="_blank" rel="noopener noreferrer">{quote.source_id} · 核对官网原文</a>}</blockquote>)}
+      <div className="discovery-identity">
+        {candidate.official_profile && <a href={candidate.official_profile} target="_blank" rel="noopener noreferrer">导师个人主页 ↗</a>}
+        {!entry && <p className="discovery-muted">{libraryMatches[index].isPending ? '正在核对导师库身份…' : libraryMatches[index].isError ? '导师库核对暂不可用' : '尚未核对到唯一的库内身份'}</p>}
+      </div>
+      <details><summary>查看官网依据与后续准备</summary>
+        <h3>研究依据</h3><EvidenceLinks quotes={candidate.research_evidence} sources={sources} label="核对研究原文" />
+        <h3>身份依据</h3><EvidenceLinks quotes={candidate.identity_evidence} sources={sources} label="查看身份来源" />
         <h3>研究契合分析</h3><p>{candidate.fit_reason}</p><h3>联系前的准备</h3><p>{candidate.preparation}</p>
         {candidate.email && <p>官网所见邮箱：<span className="discovery-email">{candidate.email}</span></p>}
         <details><summary>本次参考了哪些本人资料</summary><ul>{candidate.profile_fact_ids.map(id => { const fact = result.profile_facts.find(f => f.id === id); return fact ? <li key={id}><strong>{fact.source}</strong>：{fact.text}</li> : null; })}</ul></details>

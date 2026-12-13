@@ -174,7 +174,7 @@ def test_filter_sort_compare_export_and_same_name_different_schools(prepared):
     assert client.get(BASE+'/compare', params=[('ids', one['id'])]*2, headers=HEADERS).status_code == 422
     export = client.post(BASE+'/export', json={'ids': ids, 'format': 'json'}, headers=HEADERS)
     assert export.status_code == 200 and export.json()['items'][0]['preferences']['note'].startswith('=')
-    assert '_profile' not in export.text and '"text":' not in export.text and export.headers['cache-control'] == 'no-store'
+    assert '"_profile"' not in export.text and '"text":' not in export.text and export.headers['cache-control'] == 'no-store'
     csv = client.post(BASE+'/export', json={'ids': ids, 'format': 'csv'}, headers=HEADERS)
     assert csv.status_code == 200 and "'=HYPERLINK" in csv.text
     assert client.post(BASE+'/'+two['id']+'/preparations', json={'request_id': str(uuid4())}, headers=HEADERS).status_code == 409

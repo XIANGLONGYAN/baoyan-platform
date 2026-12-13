@@ -10,6 +10,7 @@ import * as api from './api';
 import './intents.css';
 import SortableIntents from './SortableIntents';
 import PersonalInfoEditor from './PersonalInfoEditor';
+import { EvidenceLinks } from '../mentor-discovery/EvidenceLinks';
 
 function ErrorBox({ error, retry, id }: { error: unknown; retry?: () => unknown; id?: string }) {
   return <p id={id} className="intent-error" role="alert">{api.message(error)} {retry && <button type="button" className="text-link" onClick={retry}>重新读取</button>}</p>;
@@ -77,7 +78,10 @@ function Detail({ item, saved }: { item: api.Intent; saved: (item: api.Intent) =
     <Card><Preferences key={item.id} item={item} saved={saved} /></Card></div>
     <Card><Related id={item.id} /></Card>
     <details><summary>保存时参考的本人资料</summary>{(item.profile_facts || []).length ? <ul>{(item.profile_facts || []).map(f => <li key={f.id}><strong>{f.source}</strong>：{f.text}</li>)}</ul> : <p>未保存本人事实条目。</p>}</details>
-    <Card><section><h3>保存时的来源</h3>{(item.sources || []).length ? <ul className="intent-sources">{(item.sources || []).map(s => <SourceView key={s.id} item={item} source={s} />)}</ul> : <p className="intent-muted">尚无读取快照；手工链接未自动读取。</p>}</section></Card>
+    {item.target.research_evidence.length > 0 && <Card><section><h3>保存时的研究原文</h3><EvidenceLinks
+      quotes={item.target.research_evidence} sources={new Map((item.sources || []).map(source => [source.id, source]))} label="核对研究原文" />
+    </section></Card>}
+    <Card><section><h3>保存时的身份和研究来源</h3>{(item.sources || []).length ? <ul className="intent-sources">{(item.sources || []).map(s => <SourceView key={s.id} item={item} source={s} />)}</ul> : <p className="intent-muted">尚无读取快照；手工链接未自动读取。</p>}</section></Card>
     <button className="text-link" type="button" aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>查看选择历史</button>{showHistory && (history.isPending ? <p role="status">正在读取历史…</p> : history.isError ? <ErrorBox error={history.error} retry={() => history.refetch()} /> : <ol>{history.data.map(v => <li key={v.revision}>v{v.revision} · {formatDate(v.updated_at)} · {v.preferences.archived ? '归档' : '意向中'}<p className="intent-prose">{v.preferences.note || '无备注'}{v.preferences.tags?.length ? ` · ${v.preferences.tags.join('、')}` : ''}</p></li>)}</ol>)}
   </article>;
 }
@@ -91,7 +95,7 @@ function Comparison({ ids }: { ids: string[] }) {
     { title: '准备建议', value: i => i.target.preparation },
     { title: '私人备注', value: i => `${i.preferences.note || '无备注'}` },
   ];
-  return <section className="intent-comparison"><h2>并排比较 · {ids.length}位</h2><p className="intent-muted">按各自保存时的资料比较，画像版本和读取时间可能不同。可前往<Link to="/mentor-discovery">匹配比较</Link>联网查找候选。</p><div className="intent-table-scroll" tabIndex={0} role="region" aria-label="可横向滚动的导师比较表"><table><caption>已选意向导师的依据与本人选择</caption><thead><tr><th scope="col">比较项</th>{query.data.map(i => <th key={i.id} scope="col"><Link to={`?id=${i.id}`}>{i.preferences.personal_info?.name || i.target.name}</Link></th>)}</tr></thead><tbody>{rows.map(r => <tr key={r.title}><th scope="row">{r.title}</th>{query.data.map(i => <td key={i.id}>{r.value(i)}</td>)}</tr>)}<tr><th scope="row">来源与读取时间</th>{query.data.map(i => <td key={i.id}>{(i.sources || []).map(s => <p key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a><br />{formatDate(s.fetched_at)}</p>)}{!(i.sources || []).length && '无已读来源'}</td>)}</tr></tbody></table></div></section>;
+  return <section className="intent-comparison"><h2>并排比较 · {ids.length}位</h2><p className="intent-muted">按各自保存时的资料比较，画像版本和读取时间可能不同。可前往<Link to="/mentor-discovery">匹配比较</Link>联网查找候选。</p><div className="intent-table-scroll" tabIndex={0} role="region" aria-label="可横向滚动的导师比较表"><table><caption>已选意向导师的依据与本人选择</caption><thead><tr><th scope="col">比较项</th>{query.data.map(i => <th key={i.id} scope="col"><Link to={`?id=${i.id}`}>{i.preferences.personal_info?.name || i.target.name}</Link></th>)}</tr></thead><tbody>{rows.map(r => <tr key={r.title}><th scope="row">{r.title}</th>{query.data.map(i => <td key={i.id}>{r.value(i)}</td>)}</tr>)}<tr><th scope="row">导师个人主页</th>{query.data.map(i => <td key={i.id}><OfficialHomepage item={i} /></td>)}</tr><tr><th scope="row">研究依据</th>{query.data.map(i => <td key={i.id}><EvidenceLinks quotes={i.target.research_evidence} sources={new Map((i.sources || []).map(source => [source.id, source]))} label="核对研究原文" /></td>)}</tr><tr><th scope="row">保存时的来源</th>{query.data.map(i => <td key={i.id}>{(i.sources || []).map(s => <p key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a><br />{formatDate(s.fetched_at)}</p>)}{!(i.sources || []).length && '无已读来源'}</td>)}</tr></tbody></table></div></section>;
 }
 
 export default function IntentsPage() {

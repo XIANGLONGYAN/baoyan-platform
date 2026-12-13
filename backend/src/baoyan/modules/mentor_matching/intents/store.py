@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 from ..discovery import now
+from ..provenance import repair_intent_homepage
 from .schemas import Intent
 
 
@@ -170,4 +171,4 @@ class IntentStore:
 
     @staticmethod
     def public(row):
-        return Intent(**{k: v for k, v in row.items() if not k.startswith('_')})
+        return Intent(**{k: v for k, v in repair_intent_homepage(row).items() if not k.startswith('_')})

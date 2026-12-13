@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
 from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, ROSTER_VERSION, parse_college, repair_legacy_roster
 from .discovery_audit import AUDIT_VERSION, MAX_AUDIT_CALLS, ensure_audit
+from .provenance import personal_homepage
 
 
 def now():
@@ -45,6 +46,16 @@ def model_budget(job):
     return max(5, len(research_directions(job.get('_profile'))) + 3) + extra
 
 
+def needs_individual_search(job):
+    scope = parse_college(job['request']['question'])
+    progress = job['result'].get('college') or {}
+    usage = job['result']['usage']
+    return bool(scope and scope.topic and progress and not progress.get('directory_source_ids')
+                and not job['_state'].get('college_agent')
+                and usage['search_requests'] < job['request']['max_searches']
+                and usage['fetch_requests'] < job['request']['max_pages'])
+
+
 def can_resume_job(job):
     if job['status'] in ('failed', 'interrupted'):
         progress = job['result'].get('college') or {}
@@ -58,8 +69,10 @@ def can_resume_job(job):
         return ((needs_audit and audit_calls < MAX_AUDIT_CALLS)
                 or usage['model_requests'] - audit_calls < model_budget(job)
                 or (progress.get('read_limit_reached', False) and job['request']['max_pages'] < PAGE_LIMIT))
-    return (job['status'] == 'partial' and bool((job['result'].get('college') or {}).get('read_limit_reached'))
-            and job['request']['max_pages'] < PAGE_LIMIT)
+    return job['status'] == 'partial' and (
+        needs_individual_search(job)
+        or (bool((job['result'].get('college') or {}).get('read_limit_reached')) and job['request']['max_pages'] < PAGE_LIMIT)
+    )
 
 
 class DiscoveryRequest(BaseModel):
@@ -107,6 +120,7 @@ class CandidateRead(BaseModel):
     preparation: str
     profile_fact_ids: list[str]
     email: str | None = None
+    official_profile: str | None = None
     unknowns: list[str] = Field(default_factory=list)
     citation_check: str = 'excerpt_presence_only'
     annual_admissions_verified: bool = False
@@ -299,6 +313,8 @@ class DiscoveryStore:
                           if json.loads(row[0])['status'] in ('queued', 'running')]
                 if len(active) >= 20 or sum(row['_owner'] == owner for row in active) >= 2:
                     raise DiscoveryConflict('DISCOVERY_LIMIT_REACHED')
+                if needs_individual_search(job):
+                    job['_state']['college_agent'] = True
                 job.update(status='queued', stage='queued', error=None, cancel_requested=False)
             elif job['status'] in ('queued', 'running'):
                 job['cancel_requested'] = True
@@ -332,6 +348,8 @@ def public_job(job, *, include_faculty=True):
         repair_legacy_roster(job)
         ensure_audit(job)
     result = json.loads(json.dumps(job['result']))
+    for candidate in result['candidates']:
+        candidate['official_profile'] = personal_homepage(candidate, result.get('sources', ())) or None
     for source in result.get('sources', []):
         source.pop('text', None)
     scope = parse_college(job['request']['question'])

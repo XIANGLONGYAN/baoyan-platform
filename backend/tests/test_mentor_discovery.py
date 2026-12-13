@@ -513,7 +513,8 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
     assert partial['result']['college']['minimum_page_limit'] == 3
     assert partial['result']['college']['remaining_pages'] == 1
     assert public_job(partial).can_resume
-    assert not searches and fetched == [directory, *pages[:2]]
+    assert len(searches) == 1 and '反应器开发' in searches[0]
+    assert fetched == [directory, *pages[:2]]
     with pytest.raises(DiscoveryConflict, match='DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED'):
         store.action('owner-one', new_id, resume=True)
     assert store.action('owner-two', new_id, resume=True, max_pages=3) is None
@@ -525,7 +526,7 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
     assert finished['result']['college']['profiles_checked'] == 3
     other = execute(start('天津大学化工学院研究反应器开发的老师', 1, 'owner-two'))
     assert other['result']['college']['history_job_id'] is None
-    assert not searches
+    assert len(searches) == 2
 
 
 
@@ -722,3 +723,61 @@ def test_college_model_follows_up_on_missing_research_from_same_teacher(tmp_path
     assert len(saved.result.candidates) == 1
     evidence = saved.result.candidates[0].research_evidence[0]
     assert next(item for item in saved.result.sources if item.id == evidence.source_id).url == second
+
+
+def test_nested_faculty_directory_and_webplus_profiles():
+    from baoyan.modules.mentor_matching.college_discovery import page_links, is_directory, parse_college
+    root = 'https://hgxy.ecust.edu.cn'
+    landing = dict(id='S1', url=root+'/1177/list.htm', title='院士',
+                   text='化工学院\n[师资队伍](/1177/list.htm)\n[博导名录](/bdml/list.htm)\n[专任教师](/zrjs2/list.htm)')
+    people, links = page_links(landing, 'ecust.edu.cn')
+    assert not people and root+'/bdml/list.htm' in links and root+'/zrjs2/list.htm' in links
+    profile = root+'/2026/0302/c1270a188065/page.htm'
+    directory = dict(id='S2', url=root+'/bdml/list.htm', title='博导名录',
+                     text='华东理工大学化工学院\n[徐孙杰]('+profile+')\n[新闻中心](/news/list.htm)')
+    people, _ = page_links(directory, 'ecust.edu.cn')
+    assert list(people) == [profile]
+    assert is_directory(directory, parse_college('华东理工大学化工学院'), people)
+
+
+def test_personal_homepage_never_uses_directory_for_research_link():
+    from baoyan.modules.mentor_matching.provenance import personal_homepage, repair_intent_homepage
+    directory = 'https://scet.tju.edu.cn/szdw/qb.htm'
+    profile = 'https://scet.tju.edu.cn/info/1152/123.htm'
+    candidate = dict(name='蔡旺锋', identity_evidence=[dict(source_id='S1', quote='蔡旺锋')],
+                     research_evidence=[dict(source_id='S2', quote='分离工程')])
+    sources = [dict(id='S1', url=directory, title='师资队伍'), dict(id='S2', url=profile, title='蔡旺锋-天津大学')]
+    assert personal_homepage(candidate, sources) == profile
+    row = dict(origin='discovery', target=candidate, sources=sources, homepage=directory,
+               preferences=dict(personal_info=dict(homepage=directory), note='保留笔记'))
+    fixed = repair_intent_homepage(row)
+    assert fixed['homepage'] == fixed['preferences']['personal_info']['homepage'] == profile
+    assert fixed['preferences']['note'] == '保留笔记' and row['homepage'] == directory
+    assert personal_homepage(candidate, sources[:1]) == ''
+
+
+def test_missing_directory_continues_with_model_search(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store = DiscoveryStore(tmp_path/'fallback.sqlite3'); store.init()
+    job, _ = store.create('owner', DiscoveryRequest(request_id=uuid4(),
+                         question='合成大学材料学院研究半导体的老师', max_searches=4, max_pages=6), None)
+    queries = []
+    async def search(query):
+        queries.append(query)
+        return []
+    async def read(url):
+        pytest.fail('No invented URL may be read')
+    async def model(settings, messages, *, tools=None):
+        if tools:
+            return response(tools=[call('search_web', {'query':'合成大学 材料学院 半导体 教师'})]) if len(queries)<3 else response('done')
+        return response(json.dumps({'query':'专任教师 师资名录', 'lead_ids':[]}))
+    engine.execute_discovery(job['id'], store, engine=lambda j,s: engine.discover(
+        j,s,web=SimpleNamespace(search=search,read=read),model=model))
+    final = store.get(job['id'])
+    assert final['_state']['college_agent'] and len(queries) == 3
+    assert '半导体' in queries[-1] and not final['result']['candidates']
+
+
+def test_webplus_profile_aliases_have_the_same_identity():
+    from baoyan.modules.mentor_matching.college_discovery import profile_page_key
+    assert profile_page_key('https://hgxy.ecust.edu.cn/_s24/2016/0419/c1270a10085/page.psp#1') == profile_page_key('http://hgxy.ecust.edu.cn/2016/0419/c1270a10085/page.htm')
