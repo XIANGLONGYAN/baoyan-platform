@@ -104,9 +104,6 @@ html:has(.campus-home) { scroll-padding-block: 0; }
   background-size: 9px 9px;
 }
 #profile .campus-demo-stage { padding: 0; }
-#research .campus-demo-stage { background-color: #eee7d9; }
-#interview .campus-demo-stage { background-color: #e5e9e4; }
-#application .campus-demo-stage { background-color: #ebe7dc; }
 .campus-sheet {
   position: relative;
   min-width: 0;
@@ -199,7 +196,9 @@ html:has(.campus-home) { scroll-padding-block: 0; }
   .campus-demo-steps { gap: 0 10px; }
   .campus-demo .campus-step { font-size: 13px; }
   .campus-home .campus-play { padding-inline: 0; font-size: 12px; }
-  .campus-module-nav { justify-content: start; gap: 0 16px; }
+  .campus-module-nav { flex-wrap: nowrap; gap: 0; }
+  .campus-module-nav a { font-size: 13px; }
+  .campus-module-nav svg { display: none; }
   .campus-footer .campus-width { gap: 4px 10px; }
 }
 @media (max-width: 559px) {

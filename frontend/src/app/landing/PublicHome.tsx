@@ -1,8 +1,9 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { BrandIdentity } from "../../shared/BrandIdentity";
 import { SchoolRibbon } from "./SchoolRibbon";
+import { Ridge } from "./Ridge";
 import { FeatureScene } from "./FeatureScene";
 import { features } from "./scenes";
 import { useChapterPaging } from "./useChapterPaging";
@@ -18,6 +19,7 @@ function subscribeMotion(change: () => void) {
 
 export default function PublicHome() {
   const home = useChapterPaging();
+  const [paused, setPaused] = useState(false);
   const reducedMotion = useSyncExternalStore(subscribeMotion, () => window.matchMedia(reduceQuery).matches, () => true);
   useEffect(() => {
     document.title = "研路 AI · 保研有问题，来问问研路 AI";
@@ -43,11 +45,11 @@ export default function PublicHome() {
       </div>
     </header>
     <main id="main-content" tabIndex={-1}>
-      <section className="campus-hero campus-cover campus-width" aria-labelledby="campus-title">
+      <section className="campus-hero campus-cover" aria-labelledby="campus-title">
         <div className="campus-cover-plate">
-          <img className="campus-photo" src={import.meta.env.BASE_URL + "assets/paper/old-library.webp"} alt="" width="1177" height="757" fetchPriority="high" />
+          <Ridge paused={paused || reducedMotion} />
         </div>
-        <div className="campus-cover-ink">
+        <div className="campus-cover-ink campus-width">
           <div className="campus-hero-inner">
             <p className="campus-kicker">保研工作手册</p>
             <h1 id="campus-title"><span>保研有问题，</span><span>来问问研路 <em>AI</em></span></h1>
@@ -57,12 +59,10 @@ export default function PublicHome() {
               <Link to="/workspace" className="campus-secondary">进入工作台<ArrowUpRight aria-hidden="true" size={16} /></Link>
             </div>
           </div>
-          <span className="campus-seal" aria-hidden="true">研<br />路</span>
-          <a className="campus-photo-caption" href="#photo-credit">清华大学老图书馆</a>
         </div>
       </section>
       <div className="campus-leaves">
-        <div className="campus-width"><SchoolRibbon reducedMotion={reducedMotion} /></div>
+        <SchoolRibbon reducedMotion={reducedMotion} paused={paused} onToggle={() => setPaused(value => !value)} />
         <nav className="campus-module-nav campus-width" aria-label="首页模块">
           {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
         </nav>
@@ -74,7 +74,6 @@ export default function PublicHome() {
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
         <nav aria-label="页脚导航"><a href="#campus-title">返回顶部</a><Link to="/workspace">进入工作台<ArrowRight size={15} aria-hidden="true" /></Link></nav>
         <small>© {new Date().getFullYear()} 研路 AI</small>
-        <small className="campus-credits" id="photo-credit">老图书馆摄影 <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Old_Library.jpg">Nxzhang17</a> · 双色改编，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
       </div>
     </footer>
   </div>;

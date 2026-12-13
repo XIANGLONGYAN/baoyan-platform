@@ -1,0 +1,13 @@
+.qinglan { transform-origin: 50% 94%; }
+[data-pose=sleep] .qinglan { transform: rotate(-4deg) scale(.94); }
+[data-pose=map] .qinglan { transform: rotate(6deg); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-pose=idle] .qinglan { animation: qinglan-breathe 3.5s ease-in-out infinite alternate; }
+  [data-pose=walk] .qinglan, [data-pose=run] .qinglan { animation: qinglan-stride .6s ease-in-out infinite; }
+  [data-pose=run] .qinglan { animation-duration: .38s; }
+  [data-pose=jump] .qinglan { animation: qinglan-hop .6s ease-out; }
+  [data-paused] .qinglan { animation-play-state: paused; }
+}
+@keyframes qinglan-breathe { to { transform: scaleY(.975); } }
+@keyframes qinglan-stride { 50% { transform: translateY(-16px) rotate(-3deg); } }
+@keyframes qinglan-hop { 40% { transform: translateY(-36px) rotate(-5deg); } }

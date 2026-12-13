@@ -1,7 +1,8 @@
-"""Public module demos, private routes and the pixel mascot, using isolated API fixtures."""
+"""Public module demos, private routes and the jade deer, using isolated API fixtures."""
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlencode
 from playwright.sync_api import expect, sync_playwright
 from reading_outreach_browser import DIST, fixture, SITE
 
@@ -10,12 +11,16 @@ PROOF = Path(os.environ.get('BAOYAN_UI_PROOF_ROOT') or os.environ.get('TMPDIR') 
 
 
 def routes(method, path, query, body):
+    if path == '/information-messages/latest':
+        return {'day': '2026-12-12', 'version': 'empty', 'items': []}
+    if path == '/applications/calendar':
+        return {'events': [], 'marks': [], 'tasks': [], 'timezone': 'Asia/Shanghai'}
     if path == '/profile-intake':
         return {'draft': None, 'latest': None, 'revisions': [], 'questionnaire_started': False}
     if path == '/materials/documents':
         return []
     if path in ('/applications/projects', '/applications/tasks'):
-        return {'items': [], 'total': 0}
+        return {'items': [], 'total': 0, 'limit': int(query['limit'][0]), 'offset': int(query['offset'][0])}
     if path == '/applications/reminders':
         return {'items': [], 'total': 0}
     if path == '/daily-checkin/today':
@@ -28,29 +33,42 @@ def routes(method, path, query, body):
     return None
 
 
-def pixel_svg(page, selector, expected_box):
-    """The mark and the pet are pixel art: one path per colour, no text, a 40-unit grid."""
-    svg = page.locator(selector)
-    expect(svg).to_have_count(1)
-    assert svg.get_attribute('viewBox') == '0 0 40 40'
-    assert svg.get_attribute('aria-hidden') == 'true'
-    assert svg.locator('text').count() == 0
-    assert svg.locator('path').count() >= 5, svg.locator('path').count()
-    # The pet sits inside an animated wrapper, so assert its own layout size
-    # rather than a bounding box that carries ancestor transforms.
-    expect(svg).to_have_css('width', f'{expected_box}px')
-    expect(svg).to_have_css('height', f'{expected_box}px')
-
-
 def favicon(page):
     """The icon is a static asset: the page must link it, and the build must ship it."""
     assert page.locator('link[rel="icon"]').get_attribute('href') == '/favicon.svg'
     body = (DIST / 'favicon.svg').read_text()
-    assert 'viewBox="0 0 40 40"' in body, body[:200]
+    assert 'viewBox="0 0 112 112"' in body, body[:200]
     assert '<text' not in body
-    assert body.count('<path') >= 5, body.count('<path')
+    assert body.count('<path') >= 2, body.count('<path')
     touch = (DIST / 'apple-touch-icon.png').read_bytes()
     assert touch[:8] == b'\x89PNG\r\n\x1a\n', touch[:8]
+
+
+def verify_feature_links(browser):
+    """Use the built router and a fresh visitor session for each landing-page link."""
+    destinations = {
+        '填写入门问卷': '/application-profile', '我的材料': '/materials',
+        '发现导师': '/mentor-library', '匹配比较': '/mentor-discovery',
+        '开始信息搜集': '/research', '消息速递': '/research/messages',
+        '文字面试': '/interview', '视频面试': '/interview/video',
+        '进入申请管理': '/applications', '申请日历': '/calendar',
+    }
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+    fixture(page, routes)
+    for label, path in destinations.items():
+        page.route('**/web-api/auth/me', guest)
+        page.goto(SITE + '/')
+        page.locator('.campus-entries').get_by_role('link', name=label, exact=True).click()
+        expect(page).to_have_url(SITE + '/login?' + urlencode({'next': path}))
+        page.unroute('**/web-api/auth/me', guest)
+        page.reload()
+        expect(page).to_have_url(SITE + path)
+        expect(page.locator('.app-header')).to_be_visible()
+    page.close()
+
+
+def guest(route):
+    route.fulfill(status=401, json={'detail': 'UNAUTHENTICATED'})
 
 
 def verify(browser, width, height, reduced):
@@ -58,13 +76,7 @@ def verify(browser, width, height, reduced):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     seen = fixture(page, routes)
-    session = {'signed_in': False}
-    def identity(route):
-        if session['signed_in']:
-            route.fallback()
-        else:
-            route.fulfill(status=401, json={'detail': 'UNAUTHENTICATED'})
-    page.route('**/web-api/auth/me', identity)
+    page.route('**/web-api/auth/me', guest)
     page.goto(SITE + '/')
     expect(page.locator('h1')).to_have_text('保研有问题，来问问研路 AI')
     expect(page.locator('.campus-promise')).to_have_text([
@@ -73,7 +85,17 @@ def verify(browser, width, height, reduced):
         '从信息检索到消息速递，研路AI帮你打破保研信息差',
         '从文字练习到视频模拟，提前练一遍面试现场。',
         '把每所学校的截止日期、材料和待办放在一起。'])
-    pixel_svg(page, '.campus-header .brand-mark svg', 28 if width < 560 else 32)
+    logo = page.locator('.campus-header .yanlu-lockup')
+    expect(logo).to_have_attribute('alt', '研路 AI')
+    expect(logo).to_have_css('width', '86px' if width < 560 else '110px')
+    page.locator('.campus-cover img, .campus-header img').evaluate_all('images => Promise.all(images.map(img => img.decode()))')
+    if reduced == 'reduce':
+        expect(page.locator('.ridge')).to_have_attribute('data-paused', 'true')
+    else:
+        page.get_by_role('button', name='暂停山景与校名').click()
+        expect(page.locator('.school-belt')).to_have_css('animation-play-state', 'paused')
+        expect(page.locator('.ridge')).to_have_attribute('data-paused', 'true')
+        page.get_by_role('button', name='播放山景与校名').click()
     favicon(page)
     assert not seen['gets'], seen['gets']
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -120,14 +142,21 @@ def verify(browser, width, height, reduced):
 
     page.locator('#mentor a[href="/mentor-library"]').click()
     expect(page).to_have_url(SITE + '/login?next=%2Fmentor-library')
-    session['signed_in'] = True
+    page.unroute('**/web-api/auth/me', guest)
     page.reload()
     expect(page).to_have_url(SITE + '/mentor-library')
     page.goto(SITE + '/login')
     expect(page).to_have_url(SITE + '/workspace')
     expect(page.locator('h1')).to_have_text('今天，把眼前的一件事做好。')
     expect(page.locator('.bumilu')).to_be_visible()
-    pixel_svg(page, '.bumilu-character svg', 74)
+    pet = page.locator('.bumilu-character')
+    expect(pet.locator('svg')).to_have_css('width', '74px')
+    expect(pet.locator('image.qinglan')).to_be_visible()
+    pet.focus()
+    pet.press('Enter')
+    expect(pet).to_have_attribute('aria-expanded', 'true')
+    pet.press('Enter')
+    expect(pet).to_have_attribute('aria-expanded', 'false')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=PROOF / f'workspace-{width}-{reduced}.png', full_page=True)
     assert not errors, errors
@@ -142,6 +171,7 @@ def main():
         for reduced in ('no-preference', 'reduce'):
             for width, height in ((1440, 900), (390, 844)):
                 results.append(verify(browser, width, height, reduced))
+        verify_feature_links(browser)
         browser.close()
     (PROOF / 'brand-mascot-report.json').write_text(json.dumps(results, ensure_ascii=False, indent=2))
     print(json.dumps(results, ensure_ascii=False, indent=2))
