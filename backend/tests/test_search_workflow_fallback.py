@@ -8,7 +8,7 @@ from baoyan.modules.information_search.workflow_runtime import Workflow
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('reject', ['refined', 'original', 'both', 'timeout'])
+@pytest.mark.parametrize('reject', ['refined', 'original', 'both', 'timeout', 'network'])
 async def test_discarded_pages_stay_readable_but_cannot_enter_synthesis(tmp_path, reject):
     from test_search_workflow import Fixture
     fixture = Fixture()
@@ -30,6 +30,9 @@ async def test_discarded_pages_stay_readable_but_cannot_enter_synthesis(tmp_path
             assessed.append(title)
             if reject == 'timeout':
                 raise TimeoutError
+            if reject == 'network':
+                from httpx2 import ConnectError
+                raise ConnectError('offline fixture')
             result = await fixture.model(stage, data, choice, schema)
             if reject in (title, 'both'):
                 result['items'][0]['hard_match']['school'] = 'conflict'
@@ -41,7 +44,7 @@ async def test_discarded_pages_stay_readable_but_cannot_enter_synthesis(tmp_path
     data = {'selected_platforms': ['official']}
     assert await supplement(runtime, 'viewer', row, request, {'goals': [goal]}, data, lambda _: None)
     assert [card['title'] for card in data['cards']] == ['refined', 'original']
-    expected = [] if reject in ('both','timeout') else ['refined' if reject=='original' else 'original']
+    expected = [] if reject in ('both','timeout','network') else ['refined' if reject=='original' else 'original']
     assert composed == expected
     assert {m['title'] for m in data.get('synthesis_materials', {}).values()} == set(expected)
     assert bool(data['answer_blocks']) == bool(expected)
