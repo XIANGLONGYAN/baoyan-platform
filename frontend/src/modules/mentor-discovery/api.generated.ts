@@ -152,6 +152,16 @@ export interface components {
             discovered_profiles: number;
             /** Faculty */
             faculty?: components["schemas"]["OfficialFacultyLink"][];
+            /**
+             * Faculty Pending Review
+             * @default 0
+             */
+            faculty_pending_review: number;
+            /**
+             * Faculty Rejected
+             * @default 0
+             */
+            faculty_rejected: number;
             /** History Job Id */
             history_job_id?: string | null;
             /** Minimum Page Limit */
@@ -383,6 +393,11 @@ export interface components {
         };
         /** Usage */
         Usage: {
+            /**
+             * Audit Requests
+             * @default 0
+             */
+            audit_requests: number;
             /**
              * Fetch Requests
              * @default 0
