@@ -1,17 +1,18 @@
 import { followStatus } from '../information-search/followStatus';
+import { fetchSourceFollows, sourceFollowsKey, fetchPersonalWechat, personalWechatKey } from '../information-search/FollowPanel';
+import { useAuth } from '../accounts/AuthProvider';
 import OpportunityImport from './OpportunityImport';
 import { LinkBookmark } from './Organization';
 import { useId, useLayoutEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, errorMessage, request } from '../../shared/http';
+import { immediateWrite, offlineWrite } from '../information-search/immediateWrite';
 import type { paths } from '../information-messages/api.generated';
 
 import type { components } from '../information-search/api.generated';
 type Article = components['schemas']['Article'];
 type Suggestion = components['schemas']['Suggestion'];
-type FollowedAccount = components['schemas']['FollowedAccount'];
 import { following } from '../notices/api';
-type FollowList = components['schemas']['FollowList'];
 type Search = paths['/web-api/information-messages/wechat/search']['post'];
 type Results = Search['responses'][200]['content']['application/json'];
 type Bucket = Results['items'][number]['bucket'];
@@ -22,6 +23,7 @@ const groups: Record<Bucket, string> = {
 };
 
 function searchError(error: unknown) {
+  if (error === offlineWrite) return offlineWrite.message;
   if (error instanceof ApiError) {
     if (error.code === 'VERIFICATION_REQUIRED') return '微信要求验证，请在微信中打开原文查看。';
     if (error.code === 'FOLLOW_ARTICLE_UNAVAILABLE') return '暂时无法读取并核验这篇原文。';
@@ -33,7 +35,12 @@ function searchError(error: unknown) {
   return errorMessage(error);
 }
 
-export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen = false }: { managementOpen?: boolean; onFollowed?: () => void; onDirtyChange?: (dirty: boolean) => void } = {}) {
+export default function WechatSearch({ onFollowed, onDirtyChange, onOpenVerification, managementOpen = false }: {
+  managementOpen?: boolean;
+  onFollowed?: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  onOpenVerification?: () => void;
+} = {}) {
   const heading = useId();
   const base = '/information-search';
   const cache = useQueryClient();
@@ -41,13 +48,14 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const [name, setName] = useState('');
   const [finding, setFinding] = useState('');
   const articles = useQuery({queryKey: [...key,'articles'], queryFn: () => request<Article[]>(base+'/wechat-articles'), refetchInterval: 15000});
-  const follows = useQuery({queryKey: [...key,'follows'], queryFn: () => request<FollowedAccount[]>(base+'/wechat-accounts'), refetchInterval: 15000});
+  const follows = useQuery({queryKey: personalWechatKey, queryFn: fetchPersonalWechat, retry:false, refetchInterval: 15000});
   const suggested = useQuery({queryKey: [...key,'suggestions'], queryFn: () => request<Suggestion[]>(base+'/wechat-suggestions')});
   const matches = useQuery({queryKey: [...key,'matches',finding], enabled: !!finding,
     queryFn: () => request<Suggestion[]>(base+'/wechat-account-search?q='+encodeURIComponent(finding))});
   const action = useMutation({
+    ...immediateWrite,
     mutationFn: ({url,method,body}: {url:string; method:string; body?:object}) =>
-      request(base+url,{method,body:body && JSON.stringify(body)}),
+      request(base+url,{method,expectedUser:owner,body:body && JSON.stringify(body)}),
     onSuccess: async (_, {url}) => {
       const confirmed = url === '/wechat-suggestions/confirm';
       const updates = [cache.invalidateQueries({queryKey: confirmed ? ['information-follows'] : key})];
@@ -74,20 +82,22 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
   const accounts = follows.data ?? [];
   const otherArticles = articles.data?.filter(a=>!accounts.some(f=>f.target===a.target)) ?? [];
   const already = (id:string) => accounts.some(f=>f.target===id);
-  const tracking = useQuery({queryKey: ['information-follows','management'], queryFn: () => request<FollowList>(base+'/follows'), refetchInterval:60000});
+  const owner = useAuth().user?.id;
+  const tracking = useQuery({queryKey: sourceFollowsKey, queryFn: ({signal}) => fetchSourceFollows(signal,owner), refetchInterval:60000});
   const schools = useQuery({queryKey:['notice-following'],queryFn:following,enabled:!!name.trim()});
   const schoolMatch = (label:string) => schools.data?.targets?.some(t=>t.school && label.includes(t.school));
   const campusMatches = (tracking.data?.accounts ?? []).filter(a=>name.trim() && (a.label+a.id).toLowerCase().includes(name.trim().toLowerCase()))
     .sort((a,b)=>Number(Boolean(schoolMatch(b.label)))-Number(Boolean(schoolMatch(a.label))));
   const update = useMutation({
+    ...immediateWrite,
     mutationFn: async (action: {account: string} | {url: string} | {id: string; enabled?: boolean}) => {
       if ('id' in action) {
-        await request(base + '/follows/' + action.id, action.enabled === undefined ? {method:'DELETE'} :
-          {method:'PATCH', body: JSON.stringify({enabled: action.enabled})});
+        await request(base + '/follows/' + action.id, action.enabled === undefined ? {method:'DELETE',expectedUser:owner} :
+          {method:'PATCH', expectedUser:owner, body: JSON.stringify({enabled: action.enabled})});
         return action.id;
       }
       const result = await request<{id:string}>(base + ('url' in action ? '/wechat-article-follows' : '/follows'), {
-        method:'POST', body:JSON.stringify('url' in action ? action : {platform:'wechat',account:action.account,enable_on_create:true})
+        method:'POST', expectedUser:owner, body:JSON.stringify('url' in action ? action : {platform:'wechat',account:action.account,enable_on_create:true})
       });
       return result.id;
     },
@@ -122,9 +132,16 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         const state=tracking.data?.follows.find(row=>row.id===f.id);
         return <section className="digest-publisher" key={f.id} id={'wechat-follow-'+f.id} tabIndex={-1}><h3>{f.label} · {rows.filter(a=>!a.is_read).length} 篇未读</h3>
           {state && <div className="digest-follow-controls">
-            <span>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
-            {!state.baseline_ready && <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{followStatus(state).action}</button>}
+            {state.verification ? <>
+              <span>{state.verification.rechecking ? '已安排重新查新'
+                : state.error === 'FOLLOW_TEMPORARILY_UNAVAILABLE' ? '查新中断' : '等待微信验证'}</span>
+              {onOpenVerification && <button className="button button--secondary" type="button" onClick={onOpenVerification}>查看查新状态</button>}
+            </> : <>
+              <span>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
+              {!state.baseline_ready && <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{followStatus(state).action}</button>}
+            </>}
             <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id})}>解除关注</button>
+            {update.isError && 'id' in update.variables && update.variables.id === f.id && <p role="alert">{searchError(update.error)}</p>}
           </div>}
           {rows.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
             <p>{a.excerpt}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</section>;
@@ -135,7 +152,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         <button disabled={!name.trim()||lookup.isPending}>查找公众号</button></form>
       {campusMatches.map(m=><p key={m.id}>{m.label} {schoolMatch(m.label) && <small>已关注院校</small>} <button disabled={already(m.id)||update.isPending}
         onClick={()=>update.mutate({account:m.id})}>{already(m.id)?'已关注':'关注'}</button></p>)}
-      {(tracking.isError || update.isError) && <p role="alert">{searchError(tracking.error || update.error)}</p>}
+      {(tracking.isError || (update.isError && !('id' in update.variables))) && <p role="alert">{searchError(tracking.error || update.error)}</p>}
       {finding===name.trim() && matches.data?.filter(m=>!campusMatches.some(a=>a.id===m.target)).map(m=><p key={m.target}>{m.label} <button disabled={already(m.target)||action.isPending}
         onClick={()=>confirm(m.target)}>{already(m.target)?'已关注':'关注'}</button></p>)}
       {lookup.isSuccess && finding===name.trim() && matches.isSuccess && !matches.data.length && !campusMatches.length && <p>暂未找到可核验的匹配公众号。</p>}
@@ -144,8 +161,9 @@ export default function WechatSearch({ onFollowed, onDirtyChange, managementOpen
         <div className="information-actions"><button disabled={action.isPending} onClick={()=>confirm(m.target)}>关注公众号</button>
         <button disabled={action.isPending} onClick={()=>action.mutate({url:'/wechat-suggestions?target='+encodeURIComponent(m.target),method:'DELETE'})}>暂不关注</button></div></article>)}
       </details>
-      {(action.isError||lookup.isError||articles.isError||follows.isError||suggested.isError||matches.isError) &&
-        <p role="alert">{errorMessage(action.error||lookup.error||articles.error||follows.error||suggested.error||matches.error)}</p>}
+      {follows.isError&&<p role="alert">公众号列表读取失败。<button type="button" disabled={follows.isFetching} onClick={()=>void follows.refetch()}>重试</button></p>}
+      {(action.isError||lookup.isError||articles.isError||suggested.isError||matches.isError) &&
+        <p role="alert">{action.error===offlineWrite?offlineWrite.message:errorMessage(action.error||lookup.error||articles.error||suggested.error||matches.error)}</p>}
       {!managementOpen && otherArticles.length>0 && <details><summary>我读到的其他公众号文章</summary>
         {otherArticles.map(a=><article key={a.id}><a href={a.url} target="_blank" rel="noreferrer" onClick={()=>read(a)}>{a.title}</a>
           <p>{a.label}</p>{ratings(a)}<OpportunityImport title={a.title} url={a.url} excerpt={a.excerpt}/></article>)}</details>}

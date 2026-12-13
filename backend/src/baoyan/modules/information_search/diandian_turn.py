@@ -41,6 +41,7 @@ def eligible_turn(state, data):
 
 def question_for(data):
     from . import diandian
+    from .public_terms import public_terms
     terms = []
     for goal in data.get('scope', {}).get('goals', []):
         for key in ('school', 'department', 'direction', 'stage', 'content', 'focus', 'time_range', 'exclusions'):
@@ -48,7 +49,8 @@ def question_for(data):
             value = field.get('value')
             if isinstance(value, str) and value and field.get('status') in ('explicit', 'confirmed', 'official_verified'):
                 terms.append(value)
-    return diandian.build_question(data['raw_question'], list(dict.fromkeys(terms)), [], '')
+    return diandian.build_question(public_terms(data['raw_question']),
+                                   list(dict.fromkeys(map(public_terms, terms))), [], '')
 
 
 
@@ -125,7 +127,10 @@ async def query_for_workflow(owner,task,turn,question,*,store,retry=False):
                    (*identity,question,token,time.time(),result.model_dump_json()))
     try:
         async with asyncio.timeout(150):
-            marker=diandian.USE_AUTH_WINDOW.set(retry)
+            # A manual search from the authenticated local preview can use a
+            # confirmed window. Scheduled collection still runs independently.
+            use_window = retry or bool(authorization_url and await diandian.authorization_state(root, owner))
+            marker=diandian.USE_AUTH_WINDOW.set(use_window)
             try:
                 record=await diandian.search(root,owner,question)
             finally:

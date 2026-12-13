@@ -1,10 +1,13 @@
 """Bounded discovery and source verification for public WeChat articles."""
 import asyncio
+import hashlib
 import json
 import os
 import re
+import unicodedata
+from itertools import zip_longest
 from typing import Literal
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 
 from pydantic import BaseModel, PrivateAttr
 
@@ -32,7 +35,11 @@ class WeChatHit(BaseModel):
     _read_text: str = PrivateAttr(default="")
     _article_key: tuple[str, str, str] | None = PrivateAttr(default=None)
     _access_restricted: bool = PrivateAttr(default=False)
+    _read_interrupted: bool = PrivateAttr(default=False)
+    # Only the worker can resume these bounded, unexamined candidates.
+    _pending_urls: tuple[str, ...] = PrivateAttr(default=())
 
+    _published_at: int | None = PrivateAttr(default=None)
     _publisher_id: str = PrivateAttr(default='')
     _publisher_alias: str = PrivateAttr(default='')
 
@@ -46,6 +53,7 @@ class WeChatHit(BaseModel):
 
 class WeChatResults(BaseModel):
     items: list[WeChatHit]
+    _matched_history: bool = PrivateAttr(default=False)
 
 
 def candidate_url(value):
@@ -99,12 +107,19 @@ async def read_hit(hit):
         data = await asyncio.to_thread(wechat.read_article, hit.url, include_publisher=True)
     except WebError as error:
         hit._access_restricted = error.code == 'OFFICIAL_ACCESS_RESTRICTED'
+        hit._read_interrupted = error.code in ('OFFICIAL_DNS_FAILED', 'OFFICIAL_CONNECTION_FAILED',
+                                               'WEB_UNAVAILABLE', 'WEB_PAGE_UNAVAILABLE')
         if hit._access_restricted or error.code == 'VERIFICATION_REQUIRED':
             hit.read_status = 'verification_required'
         return '', ''
     except ValueError:
         return '', ''
+    return _apply_read_result(hit, data)
+
+
+def _apply_read_result(hit, data):
     hit._article_key = data.get('article_key')
+    hit._published_at = data.get('published_at')
     hit.title = data['title'][:500]
     hit.publisher = data['publisher']
     hit._read_text = data['text']
@@ -119,11 +134,234 @@ def verified_identity(hit):
                 and identity and identity[0] == hit.verified_publisher_id)
 
 
-def public_article_links(page_url):
+def publisher_public_pages():
+    """Optional reviewed pages; never promote account affiliation or bypass article identity."""
+    import soupsieve
+
+    try:
+        config = json.loads(os.environ.get('BAOYAN_WECHAT_PUBLIC_SOURCE_PAGES', '{}'))
+        if not isinstance(config, dict):
+            raise ValueError
+        for publisher, pages in config.items():
+            if (not re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}', publisher)
+                    or not isinstance(pages, list) or not 1 <= len(pages) <= 4):
+                raise ValueError
+            for page in pages:
+                if (not isinstance(page, dict) or set(page) - {'url', 'body_selector', 'detail_selector', 'public_only', 'publisher_name'}
+                        or not isinstance(page.get('url'), str) or not official_url(page['url'])):
+                    raise ValueError
+                if 'public_only' in page and (type(page['public_only']) is not bool
+                                              or (page['public_only'] and not page.get('body_selector'))):
+                    raise ValueError
+                if 'publisher_name' in page:
+                    name = page['publisher_name']
+                    if (page.get('public_only') is not True or not isinstance(name, str)
+                            or not 2 <= len(name) <= 96 or not name.isprintable()
+                            or name != name.strip() or not any(c.isalnum() for c in name)):
+                        raise ValueError
+                if 'detail_selector' in page and not page.get('body_selector'):
+                    raise ValueError
+                for name in ('body_selector', 'detail_selector'):
+                    selector = page.get(name)
+                    if (selector is not None or (name == 'detail_selector' and name in page)) and (not isinstance(selector, str) or not selector.strip() or len(selector) > 200):
+                        raise ValueError
+                    if selector is not None:
+                        soupsieve.compile(selector)
+            if len({unicodedata.normalize('NFC', p['publisher_name']) for p in pages if 'publisher_name' in p}) > 1:
+                raise ValueError
+    except (ValueError, TypeError, soupsieve.SelectorSyntaxError):
+        raise WebError('WECHAT_SEARCH_CONFIGURATION') from None
+    return config
+
+
+def named_public_pages(term):
+    name = unicodedata.normalize('NFC', term)
+    targets = {}
+    for publisher, pages in publisher_public_pages().items():
+        for page in pages:
+            if 'publisher_name' in page and unicodedata.normalize('NFC', page['publisher_name']) == name:
+                targets.setdefault(publisher, []).append(page)
+    return targets
+
+
+def reviewed_public_column(pages):
+    return bool(pages) and all(page.get('public_only') is True for page in pages)
+
+
+def _same_public_host(url, host):
+    if not official_url(url) or urlsplit(url).hostname != host:
+        raise WebError('OFFICIAL_REDIRECT_BLOCKED')
+
+
+def _column_urls(page, cap):
+    """Expand only explicitly selected same-host article anchors, never recurse."""
+    from bs4 import BeautifulSoup
+
+    host = urlsplit(page['url']).hostname
+    try:
+        final, media, html = download(page['url'], DEFAULT_DOMAINS, max_bytes=2 * 1024 * 1024,
+            check_redirect=lambda url: _same_public_host(url, host))
+        _same_public_host(final, host)
+    except WebError:
+        return []
+    if 'html' not in media.partition(';')[0].lower():
+        return []
+    urls = []
+    for anchor in BeautifulSoup(html, 'html.parser').select(page['detail_selector']):
+        if anchor.name != 'a' or not anchor.get('href'):
+            continue
+        try:
+            detail = urlsplit(urljoin(final, anchor['href']))._replace(fragment='')
+            url = detail.geturl()
+        except ValueError:
+            continue
+        if (detail.hostname == host and official_url(url)
+                and url != final and url not in urls):
+            urls.append(url)
+            if len(urls) >= cap:
+                break
+    return urls
+
+
+def _detail_slice(pages, urls, limit, progress):
+    if len(urls) <= limit:
+        return urls
+    # Keep the top item when capacity allows. Refresh the first batch on
+    # change, but resume by stable URL if a new headline appears every day.
+    head = int(limit > 1)
+    signature = hashlib.sha256(json.dumps([pages, urls], sort_keys=True).encode()).hexdigest()
+    previous = progress.get('previous')
+    if not isinstance(previous, dict):
+        previous = {}
+    scope = hashlib.sha256(json.dumps(pages, sort_keys=True).encode()).hexdigest()
+    changed = previous.get('scope') == scope and previous.get('key') != signature
+    position = head
+    if previous.get('key') == signature:
+        position = previous.get('position')
+    elif changed and previous.get('changed'):
+        position = next((i for i, u in enumerate(urls) if publication_retry_key(u) == previous.get('resume')), head)
+    if type(position) is not int or not head <= position < len(urls):
+        position = head
+    end = position + limit - head
+    next_position = end if end < len(urls) else head
+    progress['next'] = dict(key=signature, scope=scope, position=next_position, changed=changed,
+                            resume=publication_retry_key(urls[next_position]))
+    return urls[:head] + urls[position:end]
+
+
+def public_column_details(page, limit=4, *, progress=None):
+    if limit <= 0:
+        return []
+    if progress is None:
+        return _column_urls(page, min(4, limit))
+    return _detail_slice([page], _column_urls(page, 96), min(4, limit), progress)
+
+
+def _reviewed_details(pages, progress, seen):
+    # One download per approved listing, then interleave its same-host
+    # anchors. The metadata budget never changes the four-detail cap.
+    columns = [p for p in pages if 'detail_selector' in p]
+    by_url = {}
+    rows = [_column_urls(p, 96) for p in columns]
+    for group in zip_longest(*rows):
+        for page, url in zip(columns, group, strict=True):
+            if url and url not in seen:
+                by_url.setdefault(url, page)
+                if len(by_url) >= 96:
+                    break
+        if len(by_url) >= 96:
+            break
+    for url in _detail_slice(pages, list(by_url), 4 - len(seen), progress):
+        yield by_url[url], [url]
+
+
+def _detail_groups(pages, progress, seen):
+    for page in sorted(pages, key=lambda entry: 'detail_selector' in entry):
+        if 'detail_selector' not in page:
+            yield page, [page['url']]
+        elif progress is None:
+            yield page, public_column_details(page, 4 - len(seen))
+        else:
+            yield from _reviewed_details(pages, progress, seen)
+            return
+
+
+def _article_batch(links, limit, skip_keys):
+    """A live page can repeatedly list the same old originals before new ones."""
+    if not skip_keys:
+        return dict(list(links.items())[:limit])
+    fresh, history = {}, {}
+    for url, evidence in links.items():
+        try:
+            key = wechat.link_key(url)
+        except ValueError:
+            continue
+        batch = history if json.dumps(key) in skip_keys else fresh
+        batch.setdefault(key, (url, evidence))
+        if len(fresh) >= limit:
+            break
+    # Known originals fill unused slots so history-only pages remain distinct
+    # from missing or unreadable pages. The reader will not fetch them again.
+    return dict([*fresh.values(), *history.values()][:limit])
+
+
+def publication_retry_key(url):
+    # Scheduling hint only. Never interpreted as delivery history or a known publisher.
+    return hashlib.sha256(url.encode()).hexdigest()[:24]
+
+
+def public_source_article_links(pages, *, skip_keys=(), progress=None, deferred=(), strict_host=False):
+    """At most four details per check; fixed detail configurations retain their meaning."""
+    links, columns, seen = {}, {}, set()
+    for page, details in _detail_groups(pages, progress, seen):
+        column = 'detail_selector' in page
+        for url in details:
+            if url in seen:
+                continue
+            seen.add(url)
+            found = public_article_links(url, body_selector=page.get('body_selector'),
+                expected_host=urlsplit(page['url']).hostname if column or strict_host else None,
+                **({'inspection': progress} if column and progress is not None else {}),
+                **({'skip_keys': skip_keys} if skip_keys else {}), **({'deferred': deferred} if deferred else {}))
+            if progress is not None and 'next' in progress:
+                if not found and url not in progress.get('unlinked', ()):
+                    progress.pop('next')
+                else:
+                    progress.setdefault('required', set()).update(json.dumps(article_key(u)) for u in found)
+            for original, evidence in found.items():
+                if original not in links:
+                    (columns if column else links).setdefault(original, evidence)
+        if len(seen) >= 4:
+            break
+    # Do not let a long fixed-page history raise the four-article column cap.
+    bound = max(4, len(links))
+    if deferred:
+        columns = _retry_last(columns, deferred)
+    links.update(_article_batch(columns, 4, skip_keys))
+    if deferred:
+        links = _retry_last(links, deferred)
+    return _article_batch(links, bound, skip_keys)
+
+
+def _retry_last(links, deferred):
+    # Still read undated originals when there is capacity, oldest attempt first.
+    rank = {key: i for i, key in enumerate(deferred)}
+    return dict(sorted(links.items(), key=lambda item: rank.get(publication_retry_key(item[0]), -1)))
+
+
+def _lookup_text(value):
+    return ''.join(c for c in unicodedata.normalize('NFKC', value).casefold() if c.isalnum())
+
+
+def public_article_links(page_url, *, body_selector=None, expected_host=None, skip_keys=(), deferred=(),
+                         inspection=None, preferred_name=''):
     from bs4 import BeautifulSoup
 
     try:
-        final_url, media, html = download(page_url, DEFAULT_DOMAINS, max_bytes=2 * 1024 * 1024)
+        options = {'check_redirect': lambda url: _same_public_host(url, expected_host)} if expected_host else {}
+        final_url, media, html = download(page_url, DEFAULT_DOMAINS, max_bytes=2 * 1024 * 1024, **options)
+        if expected_host:
+            _same_public_host(final_url, expected_host)
     except WebError:
         return {}
     if 'html' not in media.partition(';')[0].lower():
@@ -132,20 +370,37 @@ def public_article_links(page_url):
     for hidden in document.select('script, style, template, noscript'):
         hidden.decompose()
     headings = ' '.join(' '.join(node.stripped_strings) for node in document.select('title, h1, h2')[:4])
+    scope = document
+    if body_selector is not None:
+        bodies = document.select(body_selector)
+        if len(bodies) != 1:
+            return {}
+        scope = bodies[0]
     candidates = {}
-    for anchor in document.select('a[href]'):
+    for anchor in scope.select('a[href]'):
         url = candidate_url(anchor.get('href'))
         if url:
             row = anchor.find_parent(['tr', 'li', 'p']) or anchor
             candidates.setdefault(url, row.get_text(' ', strip=True)[:500])
     # Some official notices publish the original address as table text, without an anchor.
-    for text in document.find_all(string=re.compile(r'https?://mp\.weixin\.qq\.com/s')):
+    for text in scope.find_all(string=re.compile(r'https?://mp\.weixin\.qq\.com/s')):
         row = text.find_parent(['tr', 'li', 'p']) or text.parent
         for address in re.findall(r'https?://mp\.weixin\.qq\.com/s(?:/[A-Za-z0-9_-]+|\?[^\s<>”"。]+)', text):
             url = candidate_url(address)
             if url:
                 candidates.setdefault(url, row.get_text(' ', strip=True)[:500])
-    return {url: (final_url, headings[:800], context) for url, context in list(candidates.items())[:6]}
+    if (inspection is not None and body_selector and not candidates and scope.get_text(strip=True)
+            and WECHAT_DOMAIN not in str(scope)):
+        # A valid notice may have no WeChat links. A failed fetch, missing
+        # body, or an unrecognized WeChat link must not count as inspected.
+        inspection.setdefault('unlinked', set()).add(page_url)
+    if preferred_name:
+        # Nearby text affects the read order only. The WeChat original still
+        # has to supply the account name, publisher identity and article key.
+        candidates = dict(sorted(candidates.items(), key=lambda row: preferred_name not in _lookup_text(row[1])))
+    if deferred:
+        candidates = _retry_last(candidates, deferred)
+    return {url: (final_url, headings[:800], context) for url, context in _article_batch(candidates, 6, skip_keys).items()}
 
 
 async def university_article_links(query):
@@ -153,16 +408,23 @@ async def university_article_links(query):
     settings = NativeSettings.from_env()
     web = NativeWeb(settings, domains=DEFAULT_DOMAINS)
     rows = await web.search(query + ' 夏令营 公众号 site:edu.cn')
-    found = await asyncio.gather(*(asyncio.to_thread(public_article_links, row['url']) for row in rows[:3]))
+    name = _lookup_text(query)
+    pages = list(dict.fromkeys(row['url'] for row in rows))[:3]
+    found = await asyncio.gather(*(asyncio.to_thread(public_article_links, url, preferred_name=name) for url in pages))
+    # Share the six original reads across school pages. Otherwise one page
+    # with six unrelated links can even hide a second same-name publisher.
     references = {}
-    for links in found:
-        for url, evidence in links.items():
-            references.setdefault(url, evidence)
-    return dict(list(references.items())[:6])
+    for group in zip_longest(*(links.items() for links in found)):
+        for entry in group:
+            if entry:
+                references.setdefault(*entry)
+    chosen = list(references.items())[:6]
+    return dict(sorted(chosen, key=lambda row: name not in _lookup_text(row[1][2])))
 
 
 async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_links=None,
-                        allow_unlisted_publisher=False, direct_urls=()):
+                        allow_unlisted_publisher=False, direct_urls=(), skip_keys=(), verified_retry_article=None,
+                        check_pending=None):
     selected = selected_ids()
     campus_accounts = university_accounts()
     if direct_urls:
@@ -172,7 +434,10 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
         rows = await search_web.search(query + ' site:' + WECHAT_DOMAIN)
     hits = {}
     expected_by_url = {}
+    original_urls = {}
+    publisher_hints = set()
     rejected_identity = False
+    matched_history = False
     targeted = campus_alias is not None or publisher_id is not None
     for row in rows:
         url = candidate_url(row['url'])
@@ -186,24 +451,67 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
                 continue
         else:
             key = article_key(url)
-        if publisher_id and isinstance(key, tuple) and key[0] != publisher_id:
-            rejected_identity = True
+        if publisher_id:
+            # A short share URL can also carry __biz. Reject conflicts before
+            # asking the user to verify an unrelated publisher. A matching hint
+            # only determines read order; the page must still prove its identity.
+            hints = wechat.query_params(urlsplit(url).query, keep_blank_values=True).get('__biz', [])
+            if hints and hints != [publisher_id]:
+                rejected_identity = True
+                continue
+            if hints:
+                publisher_hints.add(url)
+        if skip_keys and json.dumps(key) in skip_keys:
+            matched_history = True
             continue
         if publisher_id and isinstance(key, tuple) and short_links:
             original = short_links.get(json.dumps(key))
             if original and candidate_url(original) == original and urlsplit(original).path.startswith('/s/'):
                 expected_by_url[original] = key
+                original_urls[original] = url
                 url = original
                 key = article_key(original)
         hits.setdefault(key, WeChatHit(title=row['title'], url=url, excerpt=row.get('snippet') or None))
         if len(hits) == 6:
             break
 
-    publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in hits.values()))
+    candidates = list(hits.values())
+    if targeted:
+        if publisher_id and not direct_urls:
+            candidates.sort(key=lambda hit: original_urls.get(hit.url, hit.url) not in publisher_hints)
+        publisher_ids = []
+        remaining, candidates = candidates, []
+        while remaining:
+            hit = remaining.pop(0)
+            candidates.append(hit)
+            if (verified_retry_article and publisher_id and direct_urls == (hit.url,)
+                    and verified_retry_article['url'] == hit.url
+                    and verified_retry_article['publisher_id'] == verified_retry_article['article_key'][0] == publisher_id):
+                publisher_ids.append(_apply_read_result(hit, verified_retry_article))
+            else:
+                # A user can pause, remove or restart the subscription during a slow original read.
+                if check_pending is not None and not check_pending():
+                    raise WebError('FOLLOW_ACCOUNT_STATUS_UNAVAILABLE')
+                publisher_ids.append(await read_hit(hit))
+            if hit.read_status == 'verification_required':
+                hit._pending_urls = tuple(original_urls.get(other.url, other.url) for other in remaining)
+                break
+            # A short link can resolve to a later long URL. Challenging that
+            # duplicate would stop the batch, then be hidden by result dedup.
+            publisher, alias = publisher_ids[-1]
+            key = hit._article_key
+            if (hit.read_status == 'readable' and hit.publisher and publisher and key
+                    and key[0] == publisher and expected_by_url.get(hit.url, key) == key
+                    and (publisher_id is None or publisher == publisher_id)
+                    and (campus_alias is None or alias == campus_alias)):
+                remaining = [other for other in remaining
+                             if article_key(original_urls.get(other.url, other.url)) != key]
+    else:
+        publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in candidates))
     if targeted and any(hit._access_restricted for hit in hits.values()):
         raise WebError('OFFICIAL_ACCESS_RESTRICTED')
     checked = []
-    for hit, (publisher, alias) in zip(hits.values(), publisher_ids, strict=True):
+    for hit, (publisher, alias) in zip(candidates, publisher_ids, strict=True):
         expected = expected_by_url.get(hit.url)
         if expected and hit.read_status == 'readable' and (hit._article_key != expected or publisher != expected[0]):
             rejected_identity = True
@@ -232,7 +540,7 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
             rejected_identity = True
             continue
         checked.append(hit)
-    if publisher_id and not checked and rejected_identity:
+    if publisher_id and not checked and rejected_identity and not matched_history:
         # An explicitly targeted follow retries when every candidate fails identity checks.
         raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
     unique = {}
@@ -241,4 +549,6 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
         previous = unique.get(key)
         if previous is None or (previous.read_status != 'readable' and hit.read_status == 'readable'):
             unique[key] = hit
-    return WeChatResults(items=list(unique.values()))
+    result = WeChatResults(items=list(unique.values()))
+    result._matched_history = matched_history
+    return result

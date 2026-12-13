@@ -28,6 +28,30 @@ def test_shanghai_midnight_and_owner(tmp_path):
     assert [item.title for item in result.items] == ['today']
 
 
+def test_official_digest_uses_the_last_delivered_revision(tmp_path):
+    store = NoticeStore(tmp_path/'notices.db')
+    store.init()
+    received = datetime(2026,12,3,12,tzinfo=SHANGHAI)
+    insert_notice(store, 'a', 'notice', received.isoformat())
+    url = 'https://example.edu/notice'
+
+    def body(title):
+        return json.dumps({'data': {'title': title}, 'source': {'url': url}})
+
+    with store.db() as db:
+        db.executemany('INSERT INTO notice_versions VALUES(?,?,?,?)', [
+            ('notice', 'a', 1, body('first delivery')),
+            ('notice', 'a', 2, body('second delivery')),
+            ('notice', 'a', 3, body('manual edit')),
+        ])
+        db.execute('UPDATE notices SET revision=3,body=? WHERE id=?', (body('manual edit'), 'notice'))
+        db.execute('INSERT INTO notice_follow_news VALUES(?,?,?,?,?,?,?,?)',
+                   ('second', 'a', 'notice', 2, '大学', '学院', 'updated', received.isoformat()))
+
+    result = latest(store,tmp_path/'follows.db','a','official',received)
+    assert [(item.title, item.url) for item in result.items] == [('second delivery', url)]
+
+
 def test_summary_cache_failure_and_empty(tmp_path, monkeypatch):
     store = NoticeStore(tmp_path/'notices.db')
     store.init()
@@ -44,6 +68,14 @@ def test_summary_cache_failure_and_empty(tmp_path, monkeypatch):
     insert_notice(store,'a','published',datetime.now(SHANGHAI).isoformat())
     assert summarize(empty['version']).status_code == 409
     result = get()
+    async def arrives_during_summary(items):
+        insert_notice(store,'a','second',datetime.now(SHANGHAI).isoformat())
+        return '过时的单条摘要'
+    monkeypatch.setattr(digest_model,'summarize',arrives_during_summary)
+    stale = summarize(result['version'])
+    assert stale.status_code == 409 and stale.json()['detail']['code'] == 'DIGEST_CHANGED'
+    result = get()
+    assert len(result['items']) == 2
     async def fail(items):
         raise ValueError()
     monkeypatch.setattr(digest_model,'summarize',fail)
@@ -73,6 +105,70 @@ def test_wechat_history_survives_empty_inbox_and_remains_private(tmp_path):
         db.execute("INSERT INTO wechat_inbox VALUES(1,'a',100,'历史文章','甲公众号','https://example.com/old')")
         db.commit()
     assert latest(None,follow_path,'a','wechat').version == initial.version
+
+
+def test_wechat_digest_joins_verified_short_and_long_links_without_merging_siblings(tmp_path):
+    from contextlib import closing
+    import sqlite3
+
+    path = tmp_path/'follows.db'
+    first = json.dumps(['publisher01', '123', '1'])
+    sibling = json.dumps(['publisher01', '123', '2'])
+    other = json.dumps(['publisher02', '123', '1'])
+    long = 'https://mp.weixin.qq.com/s?__biz=publisher01&mid=123&idx=1'
+    short = 'https://mp.weixin.qq.com/s/first'
+    with closing(sqlite3.connect(path)) as db:
+        for table in ('personal_wechat_articles', 'wechat_inbox'):
+            db.execute(f'CREATE TABLE {table}(id INTEGER PRIMARY KEY,owner TEXT,found INTEGER,title TEXT,label TEXT,url TEXT,source_key TEXT)')
+        db.execute('CREATE TABLE wechat_inbox_backfills(inbox_id INTEGER PRIMARY KEY, collected_at INTEGER)')
+        db.execute("INSERT INTO wechat_inbox_backfills VALUES(1,300)")
+        db.executemany("INSERT INTO personal_wechat_articles VALUES(?,?,?,'通知','同名公众号',?,?)", [
+            (1, 'a', 200, long, first),
+            (2, 'a', 205, 'https://mp.weixin.qq.com/s/second', sibling),
+            (3, 'a', 215, 'https://mp.weixin.qq.com/s/third', other),
+            (4, 'b', 400, long, first),
+        ])
+        db.executemany("INSERT INTO wechat_inbox VALUES(?,'a',?,'通知','同名公众号',?,?)", [
+            (1, 100, short, first),
+            (2, 110, 'https://mp.weixin.qq.com/s/second', sibling),
+            (3, 120, 'https://mp.weixin.qq.com/s/third?scene=1', other),
+        ])
+        db.commit()
+    assert [item.url for item in latest(None,path,'a','wechat').items] == [
+        short, 'https://mp.weixin.qq.com/s/third', 'https://mp.weixin.qq.com/s/second',
+    ]
+    assert [item.url for item in latest(None,path,'b','wechat').items] == [long]
+
+
+def test_wechat_digest_prefers_verified_identity_over_conflicting_or_legacy_links(tmp_path):
+    from contextlib import closing
+    import sqlite3
+
+    path = tmp_path/'follows.db'
+    first = json.dumps(['publisher01', '123', '1'])
+    other = json.dumps(['publisher02', '123', '1'])
+    short = 'https://mp.weixin.qq.com/s/first'
+    query = '?__biz=publisher01&mid=123&idx=1'
+    long = 'https://mp.weixin.qq.com/s' + query
+    with closing(sqlite3.connect(path)) as db:
+        db.execute('CREATE TABLE personal_wechat_articles(id INTEGER PRIMARY KEY,owner TEXT,found INTEGER,title TEXT,label TEXT,url TEXT,source_key TEXT)')
+        db.execute('CREATE TABLE wechat_inbox(id INTEGER PRIMARY KEY,owner TEXT,found INTEGER,title TEXT,label TEXT,url TEXT)')
+        db.executemany("INSERT INTO personal_wechat_articles VALUES(?,'a',?,?,'公众号',?,?)", [
+            (1, 100, 'first verified', short, first),
+            (2, 110, 'other verified', 'https://mp.weixin.qq.com/s/other', other),
+            (3, 210, 'conflicting long', long, other),
+            (4, 220, 'conflicting short', short + query, other),
+            (5, 230, 'different short', 'https://mp.weixin.qq.com/s/different' + query, 'invalid json'),
+            (6, 240, 'unbound', 'https://mp.weixin.qq.com/s/unknown', '["publisher01",123,1]'),
+        ])
+        db.executemany("INSERT INTO wechat_inbox VALUES(?,'a',?,'legacy','公众号',?)", [
+            (1, 300, long + '&scene=2'), (2, 310, short + '?scene=3'),
+        ])
+        db.commit()
+    assert [item.title for item in latest(None,path,'a','wechat').items] == [
+        'unbound', 'different short', 'other verified', 'first verified',
+    ]
+
 
 def test_existing_article_imports_but_not_pasted_text_are_visible_without_follow_database(tmp_path):
     from baoyan.modules.message_sources.inbox import database
@@ -121,7 +217,7 @@ def test_mixed_wechat_and_diandian_deliveries_keep_owner_and_source_separate(tmp
         db.commit()
     feed = latest(None,follows,'a','wechat',message_path=messages)
     assert [(i.platform,i.title,i.source) for i in feed.items] == [
-        ('diandian','note','小红书点点'),('wechat','article','account')]
+        ('diandian','note','小红书'),('wechat','article','account')]
     assert [i.title for i in latest(None,follows,'b','wechat',message_path=messages).items] == ['other account']
     with closing(sqlite3.connect(messages)) as db:
         db.execute('DROP TABLE keyword_deliveries')

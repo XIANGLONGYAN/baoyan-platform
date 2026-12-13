@@ -72,7 +72,19 @@
 .experience-card-grid .wechat-result :is(h3,h4) { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 @media (max-width:600px) { .experience-compose textarea { height:calc(var(--space-16) + var(--space-8)); } }
 
-.workflow-desk { min-width:0; }
+.experience-excerpt { color:var(--muted); font-size:.94rem; line-height:1.6; overflow-wrap:anywhere; }
+.experience-excerpt p { margin:0; }
+.experience-excerpt p + p { margin-top:.55rem; }
+.experience-excerpt .excerpt-full p { white-space:pre-line; }
+.experience-excerpt .text-link { font-size:.875rem; margin-top:.3rem; }
+.experience-excerpt .excerpt-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.workflow-desk { min-width:0; container-type:inline-size; }
 .workflow-launch { padding:3px 0 20px; border-bottom:1px solid var(--line-strong); }
 .workflow-desk.is-starting .workflow-launch { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr); align-items:start; gap:5%; }
 .workflow-input-area { min-width:0; }
@@ -115,4 +127,84 @@
   .workflow-input { flex-wrap:wrap; }
   .workflow-input textarea { flex-basis:100%; }
   .workflow-input .button { margin-left:auto; }
+}
+.experience-source-progress li { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:14px; }
+.experience-source-progress li::before { content:""; width:7px; height:7px; background:var(--paper-stamp); border-radius:50%; }
+.experience-source-progress li:is([data-state=completed],[data-state=reused])::before { background:var(--accent); }
+.experience-source-progress li[data-state=searching]::before { background:var(--surface); border:2px solid var(--accent); }
+.experience-source-links > span { min-width:0; }
+.experience-source-links > span a { display:inline-block; vertical-align:bottom; max-width:min(32ch,72cqw); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.experience-source-links summary { color:var(--accent); cursor:pointer; }
+.experience-source-links details[open] { width:100%; }
+.experience-wechat-recovery {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px;
+  padding:var(--space-3) var(--space-4); border-block:1px solid var(--border);
+  margin:8px 0; font-size:14px;
+}
+.experience-wechat-recovery .button { font-size:14px; min-height:36px; padding:6px 12px; }
+.workflow-desk .experience-reading { display:flex; flex-wrap:wrap; gap:4px 12px; max-width:100%; font-size:14px; }
+.experience-reading-result { flex-basis:100%; min-width:0; overflow-wrap:anywhere; padding:10px 12px;
+  border-left:3px solid var(--accent); background:var(--surface-sunken); border-radius:4px; }
+.experience-reading-result p { margin:4px 0; white-space:pre-line; }
+.experience-reading-result summary { color:var(--accent); cursor:pointer; }
+.experience-reading-result blockquote { margin:6px 0; color:var(--muted); }
+
+.workflow-new-question {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 12px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.workflow-new-question button {
+  max-width: 100%;
+  height: auto;
+  gap: 8px;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.workflow-new-question svg { flex-shrink: 0; }
+.workflow-connections {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 490px),1fr));
+  gap: 8px;
+}
+.workflow-connections:not(:empty) { margin-top: 10px; }
+.workflow-connections > section { margin: 0; min-width: 0; }
+.workflow-connections .button { gap: 0; }
+.workflow-connections > section > .button:last-of-type { margin-left: auto; }
+.workflow-connections > section:has(.experience-reading-result, .experience-reading details[open]) { grid-column: 1 / -1; }
+.workflow-desk :is(.experience-results-title, .experience-answer, .workflow-compose, .experience-followup, .wechat-result, .workflow-leads) {
+  scroll-margin-top: calc(var(--header-h, 60px) + 64px);
+}
+.workflow-results { min-width: 0; overflow-wrap: anywhere; }
+.workflow-results .experience-answer p { margin: .5rem 0; line-height: 1.8; }
+.workflow-results .experience-answer:last-of-type { margin-bottom: 14px; }
+.workflow-materials { display: grid; gap: 16px; margin-top: 14px; align-items: start; }
+.workflow-materials:empty { display: none; }
+.workflow-materials > * { min-width: 0; }
+.workflow-leads h3 { margin: 0 0 6px; font-size: 15px; }
+.workflow-leads ul { margin: 0; padding: 0; list-style: none; }
+.workflow-leads li { font-size: 14px; margin-bottom: 8px; }
+.workflow-leads a { text-underline-offset: 3px; }
+.workflow-leads .experience-reading { margin-top: 2px; }
+.workflow-results > .button { margin: 12px 10px 0 0; }
+@container (min-width: 850px) {
+  .workflow-materials:has(.experience-card-grid > :only-child):has(.workflow-leads) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .workflow-materials:has(.experience-card-grid > :only-child) .workflow-leads {
+    grid-column: 2; padding-left: 18px; border-left: 1px solid var(--border);
+  }
+}
+@container (max-width: 680px) {
+  .workflow-connections > section { padding: 8px 10px; gap: 6px 10px; }
+  .workflow-connections .button { padding: 6px 9px; }
+  .workflow-connections .workflow-retry-prefix { display: none; }
+}
+@container (max-width: 335px) {
+  .workflow-connections > section { font-size: 13px; gap: 6px; padding-inline: 8px; }
+  .workflow-connections .button { font-size: 13px; padding-inline: 6px; }
 }

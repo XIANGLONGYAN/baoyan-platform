@@ -166,6 +166,33 @@ def read_public_link(snapshot):
         return snapshot
 
 
+def _owner_link(store, owner, payload):
+    """Match only a supported Zhihu document, including pre-existing shared links."""
+    source = link_data(payload)
+    if source.kind != "zhihu":
+        return source
+    from baoyan.modules.zhihu.connector import canonical_content_url
+
+    url = canonical_content_url(source.url)
+    if not url:
+        return source
+    normalized = link_data(payload.model_copy(update={"url": url}))
+    # New entries use the canonical address. Preserve old keys and revisions
+    # without migrating, reassigning or combining anyone's existing notes.
+    bare = url.replace("https://www.zhihu.com/", "https://zhihu.com/")
+    with store.db() as db:
+        row = db.execute("""
+            SELECT source_key FROM (
+                SELECT source_key, active, json_extract(snapshot, '$.url') AS address
+                FROM information_items WHERE owner=? AND kind='zhihu' AND source_key GLOB 'link:*'
+            ) WHERE substr(address, 1, instr(address || '?', '?') - 1) IN (?, ?, ?, ?)
+            ORDER BY active DESC, source_key=? DESC, source_key=? DESC, source_key LIMIT 1
+        """, (owner, url, url + "/", bare, bare + "/", source.key, normalized.key)).fetchone()
+    if row and row["source_key"] != normalized.key:
+        return freeze({**normalized.model_dump(exclude={"sha256"}), "key": row["source_key"]})
+    return normalized
+
+
 def same_browser_article(snapshot, reported_url):
     reported = link_data(LinkInput(url=reported_url))
     if snapshot.kind != reported.kind:
@@ -283,7 +310,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
         url: str = Query(min_length=1, max_length=2048),
         owner: str = Depends(owner_dependency),
     ):
-        item = store.by_key(owner, link_data(LinkInput(url=url)).key)
+        item = store.by_key(owner, _owner_link(store, owner, LinkInput(url=url)).key)
         return Entry(**item.model_dump(exclude={"snapshot"})) if item else None
 
     reads = {}
@@ -301,7 +328,9 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
         return with_xhs_read(source, body)
 
     def shared_fetch(owner, source):
-        key = (owner, source.url)
+        # Previously saved variants can have the same normalized URL but
+        # must still fill their own frozen snapshot.
+        key = (owner, source.url, source.key)
         with reads_lock:
             pending = reads.get(key)
             if pending is None:
@@ -322,7 +351,7 @@ def add_routes(router, store, owner_dependency, message_path, tasks, xhs_link_re
     @router.post("/links", response_model=Item)
     async def save_link(payload: LinkInput, request: Request, owner: str = Depends(owner_dependency)):
         try:
-            source = link_data(payload)
+            source = _owner_link(store, owner, payload)
             existing = store.by_key(owner, source.key)
             expected_revision = None
             if not payload.text and not (existing and existing.snapshot.text):

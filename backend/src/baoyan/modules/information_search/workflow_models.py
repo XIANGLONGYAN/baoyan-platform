@@ -1,7 +1,7 @@
 """Validated contracts for the four-stage search workflow."""
 from typing import Literal, Annotated
 from uuid import UUID
-from .api import Invitation, WechatInvitation
+from .api import Invitation, RetrievalMethod, WechatInvitation
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Platform = Literal['official', 'wechat', 'xiaohongshu', 'zhihu']
@@ -146,6 +146,12 @@ class TurnRequest(Contract):
     displayed_doc_ids: list[str] = Field(default_factory=list, max_length=10)
 
 
+class SteerRequest(Contract):
+    turn_id: UUID
+    question: str = Field(min_length=1, max_length=1000, pattern=r'\S')
+    model_choice: Literal['configured', 'deepseek-flash', 'gpt-6.2-sol'] = 'configured'
+
+
 class ConfirmRequest(Contract):
     confirmations: list[Confirmation] = Field(min_length=1, max_length=12)
 
@@ -155,6 +161,7 @@ class WorkflowRecovery(Contract):
 
 
 class Card(Contract):
+    retrieval_method: RetrievalMethod | None = None
     doc_id: str
     goal_id: str
     title: str
@@ -184,7 +191,44 @@ class DiandianReport(Contract):
     reason: str = ''
 
 
+class UnreadCandidate(Contract):
+    index_excerpt: str | None = Field(default=None, max_length=160, exclude_if=lambda value: value is None)
+    title: str
+    url: str
+    read_status: Literal['excerpt_only'] = 'excerpt_only'
+
+
+class CheckedSourceLink(Contract):
+    title: str
+    url: str
+    retrieval_method: RetrievalMethod | None = None
+
+
+class WechatRetry(Contract):
+    token: str = Field(pattern=r'^[0-9a-f]{32}$')
+
+
+class WechatVerification(WechatRetry):
+    url: str
+
+
+class ReadingSelection(Contract):
+    item_id: UUID
+    expected_revision: int = Field(ge=1)
+    snapshot_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
+
+
+class ReadingSupplement(Contract):
+    text: str = ''
+    quotes: list[str] = Field(default_factory=list)
+
+
 class TurnView(Contract):
+    initial_question: str = ''
+    wechat_verification: WechatVerification | None = None
+    checked_source_links: list[CheckedSourceLink] = Field(default_factory=list)
+    zhihu_candidates: list[UnreadCandidate] = Field(default_factory=list)
+    xiaohongshu_candidates: list[UnreadCandidate] = Field(default_factory=list)
     xhs_search_mode: Literal['notes','diandian'] = 'notes'
     diandian_reports: list[DiandianReport] = Field(default_factory=list)
     diandian_available: bool = False

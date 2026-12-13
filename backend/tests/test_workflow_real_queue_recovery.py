@@ -32,7 +32,11 @@ def test_workflow_cookie_huey_recovery_reuses_original_task(tmp_path,monkeypatch
  monkeypatch.setattr(workflow_model,'model_json',recover_model)
  settings=Settings(tmp_path/'data','synthetic-key');settings.data_dir.mkdir()
  store=TaskStore(settings.database);huey,_=build_queue(settings)
- async def blocked(owner,query):raise XhsSearchUnavailable('LOGIN_REQUIRED',[])
+ note_url='https://www.xiaohongshu.com/explore/'+'a'*24
+ candidate=dict(platform='xiaohongshu', title='public interview', url=note_url,
+                read_status='excerpt_only', excerpt='')
+ async def blocked(owner,query):
+  raise XhsSearchUnavailable('LOGIN_REQUIRED',[candidate])
  async def terms(*args,**kwargs):return '面试'
  class Probe:
   async def __aenter__(self):return self
@@ -60,6 +64,7 @@ def test_workflow_cookie_huey_recovery_reuses_original_task(tmp_path,monkeypatch
    task=str(uuid4());turn=str(uuid4());route=f'/web-api/information-search/workflow/tasks/{task}/turns/{turn}'
    response=client.post('/web-api/information-search/workflow/turns',headers=HEADERS,json=dict(task_id=task,turn_id=turn,expected_scope_version=0,question='只查小红书 interview',model_choice='deepseek-flash'))
    assert response.status_code==200,response.text
+   assert [item['url'] for item in response.json()['xiaohongshu_candidates']]==[note_url]
    identifier,=response.json()['recovery_tasks'];path='/web-api/xhs/tasks/'+identifier
    assert executed==[identifier]
    assert TaskStore(store.path).get(identifier,owner['id']).error.code=='LOGIN_REQUIRED'
@@ -91,6 +96,7 @@ def test_workflow_cookie_huey_recovery_reuses_original_task(tmp_path,monkeypatch
     return
    assert restored.status_code==200,restored.text
    assert restored.json()['cards'][0]['read_text']==recovered_text
+   assert restored.json()['xiaohongshu_candidates']==[]
    assert restored.json()['recovery_tasks']==[]
    assert 'xiaohongshu' not in restored.json()['platform_status']
    assert client.post(route+'/recover',headers=HEADERS,json=payload).json()==restored.json()

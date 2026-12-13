@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import { request } from '../../shared/http';
 import * as api from './api';
-import { queueArticle, resumeArticle, useReaderStatus } from './articleReader';
+import { queueArticle, resumeArticle, stopArticle, useReaderState, useReaderStatus } from './articleReader';
 
 type Folder = { id: string; name: string };
 export const sourceNames = {
@@ -166,7 +166,8 @@ export function CompleteBody({
   onComplete: (updated: api.Item) => void;
 }) {
   const [text, setText] = useState('');
-  const reading = useReaderStatus(entry.id);
+  const progress = useReaderState(entry.id);
+  const reading = progress?.message ?? '';
   useEffect(() => { queueArticle(entry); }, [entry.id, entry.revision]);
   const cache = useQueryClient();
   const save = useMutation({
@@ -184,8 +185,14 @@ export function CompleteBody({
   return (
     <div>
       {reading && <p role="status">{reading}</p>}
-      {entry.kind === 'zhihu' && reading.includes('确认原文可读') && <button type="button" onClick={() => resumeArticle(entry.id)}>已在官方页面确认可读，继续补读</button>}
-      {reading.includes('连接本机阅读器') && <details>
+      {progress?.action === 'confirm' &&
+        <button type="button" onClick={() => resumeArticle(entry.id)}>已在官方页面确认可读，继续补读</button>}
+      {(progress?.action === 'confirm' || progress?.action === 'verify') &&
+        <button type="button" onClick={() => stopArticle(entry.id)}>停止本次补读</button>}
+      {entry.active && (progress?.action === 'retry' || progress?.action === 'pair') &&
+        <button type="button" disabled={save.isPending || !!text.trim()}
+          onClick={() => queueArticle(entry, true)}>重新补读</button>}
+      {progress?.action === 'pair' && <details>
         <summary>连接本机阅读器（桌面 Chrome 或 Edge）</summary>
         <p><a href="/assets/local-article-reader.zip" download>下载阅读器</a>并解压，在浏览器扩展管理页开启开发者模式，选择“加载已解压的扩展程序”。返回已登录的工作台，点击一次阅读器图标绑定当前账号。</p>
         <p>阅读器在后台读取当前浏览器可访问的文章。需要平台验证时，收藏会保留原链接，可在下方补充正文。</p>

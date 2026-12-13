@@ -57,32 +57,73 @@ def build_queue(settings: Settings):
     def dispatch_notices():
         from .modules.official_notices.store import NoticeStore
         from .modules.official_notices.service import dispatch_due
-        from .modules.official_notices.following import dispatch_due as dispatch_due_follows
         store = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
         dispatch_due(store, huey.notice_enqueue)
-        dispatch_due_follows(store, huey.notice_enqueue)
 
     dispatch_notices.__module__ = "baoyan.modules.official_notices.service"
     huey.notice_dispatch = huey.periodic_task(crontab(minute='*/5'), name="baoyan.notices.dispatch", retries=0)(dispatch_notices)
 
-    def dispatch_information_follows():
+    def dispatch_colleges():
+        from .modules.official_notices.store import NoticeStore
+        from .modules.official_notices.following import dispatch_due
+        store = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
+        dispatch_due(store, huey.notice_enqueue, batch_limit=5)
+
+    dispatch_colleges.__module__ = "baoyan.modules.official_notices.following"
+    huey.college_dispatch = huey.periodic_task(
+        crontab(), name="baoyan.notices.colleges", retries=0)(dispatch_colleges)
+
+    wechat_dispatch = None
+
+    @huey.on_shutdown()
+    def stop_wechat_dispatch():
+        nonlocal wechat_dispatch
+        if wechat_dispatch is not None:
+            wechat_dispatch.close()
+            wechat_dispatch = None
+
+    def dispatch_information_follows(verification=None):
+        nonlocal wechat_dispatch
+        from .modules.information_search.follow_dispatch import WechatDispatch
         from .modules.information_search.follow_runner import run_due
         from .modules.information_search.follows import Store
         from .modules.xiaohongshu.store import TaskStore
         from .modules.zhihu.connector import ZhihuSearch
 
+        if wechat_dispatch is None:
+            wechat_dispatch = WechatDispatch()
+        store = Store(settings.data_dir / 'information-follows.sqlite3')
+        checks = wechat_dispatch.dispatch(store, verification)
+        if verification:
+            return checks
+
+        # Browser-backed searches retain the existing single-worker execution.
         try:
             zhihu = ZhihuSearch.from_environment(quota_lock=settings.data_dir / 'zhihu-quota.sqlite3')
         except ValueError:
             zhihu = None
-        run_due(Store(settings.data_dir / 'information-follows.sqlite3'),
+        run_due(store,
                 task_store=TaskStore(settings.database), xhs_enabled=settings.collection_enabled,
-                zhihu_searcher=zhihu)
+                zhihu_searcher=zhihu, wechat_only=False)
+        return checks
 
     dispatch_information_follows.__module__ = "baoyan.modules.information_search.follow_runner"
     huey.information_follow_dispatch = huey.periodic_task(
-        crontab(minute='2-59/5'), name="baoyan.information_search.follows", retries=0,
+        crontab(), name="baoyan.information_search.follows", retries=0,
     )(dispatch_information_follows)
+
+    @huey.task(name="baoyan.information_search.wechat_verification", retries=0)
+    def verification_enqueue(owner: str, identifier: str, token: str):
+        return dispatch_information_follows((owner, identifier, token))
+
+    huey.verification_enqueue = verification_enqueue
+
+    # The shared worker runs equal-priority jobs in registration order. Submit
+    # publisher checks to their pool before a potentially slow keyword lookup.
+    @huey.periodic_task(crontab(), name="baoyan.message_sources.scheduled_keywords", retries=0)
+    def dispatch_keyword_watches():
+        from .modules.message_sources.scheduled_sources import run
+        run(settings)
 
     def reading(job_id: str):
         from .modules.reading.store import ReadingStore

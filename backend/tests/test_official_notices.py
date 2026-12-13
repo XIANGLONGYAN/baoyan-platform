@@ -44,6 +44,96 @@ def setup(tmp_path):
     return store,job,payload
 
 
+@pytest.mark.parametrize('follow,topic,expand', [
+    (True, '合成院系 推免 夏令营 招生通知', True),
+    (True, '合成院系 仅推免', False),
+    (False, '合成院系 推免 夏令营 招生通知', False),
+    (False, '仅关注推免', False),
+])
+def test_only_automatic_college_follow_uses_broad_admissions_scope(monkeypatch, follow, topic, expand):
+    criteria = {'topic': topic, 'entry_year': 2027}
+    if follow:
+        criteria['follow_target'] = {'school': '合成大学', 'department': '合成院系'}
+
+    async def capture(config, instructions, payload, schema, **kwargs):
+        assert payload['criteria']['entry_year'] == 2027
+        if expand:
+            assert '研究生招生' in payload['criteria']['topic']
+            assert '增量计划' in instructions and '非招生计划' in instructions
+        else:
+            assert payload['criteria']['topic'] == topic
+            assert '增量计划' not in instructions
+            assert '限定' in instructions
+        return PageExtraction(notice=None, follow_refs=[]), {}, 'test'
+
+    monkeypatch.setattr(service, 'json_completion', capture)
+    asyncio.run(service.extract(None, criteria, source(), [], []))
+    assert criteria['topic'] == topic
+
+
+@pytest.mark.parametrize('title', ['科技计划项目验收公示', '研究生兼职辅导员评选通知', '博士后招聘计划'])
+def test_non_admission_announcements_cannot_be_saved_from_matching_college(title):
+    raw = PageExtraction(notice=data(), follow_refs=[])
+    quoted = '合成大学合成院系' + title
+    raw.notice.title = quoted
+    raw.notice.identity_evidence = [quoted]
+    checked, warnings = service.validate(raw, source(quoted), [], expected_school='合成大学')
+    assert checked is None and warnings == ['IDENTITY_EVIDENCE_INSUFFICIENT']
+
+
+@pytest.mark.parametrize('cached', [False, True])
+def test_recommendations_only_never_receives_general_exam_plan(tmp_path, monkeypatch, cached):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, _, _ = setup(tmp_path)
+    title = '合成大学硕士研究生统考招生计划（不含推免生）'
+    notice = data()
+    notice.title = title
+    notice.identity_evidence = [title]
+    if cached:
+        store.upsert('one', source(title), notice, [], None)
+
+    async def too_broad(*args):
+        return PageExtraction(notice=notice, follow_refs=[]), {}, 'synthetic'
+
+    criteria = Criteria(entry_year=2027, topic='合成院系 仅关注推免', max_pages=1, max_searches=1)
+    job, _ = store.create('one', Start(request_id=uuid4(), criteria=criteria))
+    service.execute(job['id'], store, engine=lambda j, s: service.run(j, s, web=Web(title), model=too_broad))
+    saved = store.get(job['id'])
+    assert not saved['notice_ids']
+    assert 'TARGET_TOPIC_MISMATCH' in saved['warnings']
+    assert saved['usage']['model_requests'] == (0 if cached else 1)
+    assert not service.outside_recommendation_scope(criteria.model_dump(), data().model_dump())
+    assert not service.outside_recommendation_scope({'topic': '不只推免'}, notice.model_dump())
+
+
+@pytest.mark.parametrize('errors,expected', [
+    (['MODEL_INVALID_RESULT'], 'succeeded'),
+    (['MODEL_INVALID_RESULT'] * 2, 'partial'),
+    (['MODEL_QUOTA'], 'failed'),
+])
+def test_college_follow_retries_invalid_extraction_once_on_same_publication(tmp_path, monkeypatch, errors, expected):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, job, _ = setup(tmp_path)
+    job['_follow'] = {'school': '合成大学', 'department': '合成院系'}
+    store.save(job)
+    web = Web(TEXT + '\n合成院系')
+    calls = []
+
+    async def sometimes_invalid(*args):
+        calls.append(args[2]['sha256'])
+        if len(calls) <= len(errors):
+            raise service.ModelError(errors[len(calls) - 1])
+        return await model(*args)
+
+    service.execute(job['id'], store, engine=lambda j, s: service.run(j, s, web=web, model=sometimes_invalid))
+    saved = store.get(job['id'])
+    assert saved['status'] == expected and web.calls == ['search', 'read']
+    assert saved['usage']['model_requests'] == len(calls) == (1 if expected == 'failed' else 2)
+    assert len(set(calls)) == 1
+    assert len(saved['notice_ids']) == (1 if expected == 'succeeded' else 0)
+    assert ('MODEL_INVALID_RESULT' in saved['warnings']) == (expected == 'partial')
+
+
 def test_search_read_extract_cache_and_changed_notice_preserve_old_source(tmp_path,monkeypatch):
     monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
     store,job,payload=setup(tmp_path);web=Web()
@@ -195,9 +285,12 @@ def test_periodic_dispatch_is_a_real_huey_scheduled_task(tmp_path):
     from baoyan.jobs import build_queue
     from baoyan.modules.xiaohongshu.settings import Settings
     queue,_=build_queue(Settings(tmp_path,'synthetic-only'))
-    due=queue.read_periodic(datetime(2026,11,8,12,5))
-    assert len(due)==1 and 'notices.dispatch' in due[0].name
-    assert queue.read_periodic(datetime(2026,11,8,12,6))==[]
+    due = {task.name for task in queue.read_periodic(datetime(2026, 11, 8, 12, 5))}
+    every_minute = {'baoyan.message_sources.scheduled_keywords', 'baoyan.information_search.follows',
+                    'baoyan.notices.colleges'}
+    assert due == {'baoyan.notices.dispatch', *every_minute}
+    next_minute = {task.name for task in queue.read_periodic(datetime(2026, 11, 8, 12, 6))}
+    assert next_minute == every_minute
 
 
 
@@ -224,3 +317,87 @@ def test_follow_school_with_department_requires_both_names_in_actual_source():
     assert checked and checked.school=='合成大学'
     assert service.validate(raw,page,[])[0] is None
     assert service.validate(raw,source('合成院系推荐免试研究生通知'),[],expected_school='合成大学')[0] is None
+
+
+@pytest.mark.parametrize('phrase,clock', [
+    ('请于2026年9月25日12：00前登录网址', '12:00'),
+    ('请于2026年9月25日21：00前登录研究生报名系统', '21:00'),
+    ('请申请人于2026年9月25日20点前点击下方链接进行报名', '20:00'),
+    ('请于 2026 年 9 月 25 日 8 时 30 分前提交申请', '08:30'),
+])
+def test_explicit_before_action_cutoff(phrase, clock):
+    raw = PageExtraction(notice=data(), follow_refs=[])
+    raw.notice.deadline_quote, raw.notice.deadline_time = phrase, clock
+    checked, warnings = service.validate(raw, source(TEXT + '\n' + phrase), [])
+    assert str(checked.deadline_date) == '2026-09-25'
+    assert checked.deadline_time == clock and not warnings
+
+
+@pytest.mark.parametrize('phrase', [
+    '请于2026年9月25日17:00前往学院报到',
+    '请于2026年9月25日17:00前后登录网站查看结果',
+    '不得于2026年9月25日17:00前提交申请',
+    '请于2026年9月25日17:00开始登录网站报名',
+    '请于2026年9月25日17:00开通系统，2026年9月26日20点前点击链接报名',
+])
+def test_only_deadline_date_has_the_cutoff_marker(phrase):
+    raw = PageExtraction(notice=data(), follow_refs=[])
+    raw.notice.deadline_quote = phrase
+    checked, warnings = service.validate(raw, source(TEXT + '\n' + phrase), [])
+    assert checked.deadline_date is None and checked.deadline_time is None
+
+
+def test_opening_time_is_not_copied_to_before_action_deadline():
+    raw = PageExtraction(notice=data(), follow_refs=[])
+    phrase = '2026年9月23日17:00开通系统，请于2026年9月25日20点前登录完成申请'
+    raw.notice.deadline_quote = phrase
+    checked, warnings = service.validate(raw, source(TEXT + '\n' + phrase), [])
+    assert str(checked.deadline_date) == '2026-09-25'
+    assert checked.deadline_time is None and 'DEADLINE_TIME_UNVERIFIED' in warnings
+
+
+@pytest.mark.parametrize('phrase,expected', [
+    ('请于2026年9月25日12：00前登录网址', '12:00'),
+    ('请申请人于 2026 年 9 月 25 日 20 点前点击下方链接报名', '20:00'),
+    ('请于2026年9月31日12：00前登录网址', None),
+    ('请于2026年9月25日12：00前往学校', None),
+    ('请于2026年9月25日12：00前登录，2026年9月26日12：00前报名', None),
+    ('不得请于2026年9月25日12：00前登录网址', None),
+    ('请于2026年9月25日24：99前登录网址', None),
+])
+def test_cached_cutoff_is_recovered_only_from_exact_archived_quote(tmp_path, phrase, expected):
+    store, _, _ = setup(tmp_path)
+    old = data()
+    old.deadline_date = old.deadline_time = None
+    old.deadline_quote = phrase
+    warnings = ['DEADLINE_DATE_REQUIRES_REVIEW', 'SOURCE_TEXT_TRUNCATED']
+    record, _ = store.upsert('one', source(TEXT + '\n' + phrase), old, warnings, None)
+    store.read_notice('one', record['id'])
+    item = store.list('one').items[0]
+    assert item.data.deadline_time == expected
+    assert (str(item.data.deadline_date) if item.data.deadline_date else None) == ('2026-09-25' if expected else None)
+    assert item.warnings == (['SOURCE_TEXT_TRUNCATED'] if expected else warnings)
+    assert item.revision == 1 and not item.unread
+    assert not store.list('other').items
+    assert public_notice(dict(record, source=source())).data.deadline_date is None
+    assert public_notice(dict(record, warnings=[])).data.deadline_date is None
+    assert store.notice('one', record['id'])['data']['deadline_date'] is None
+    assert record['warnings'] == warnings
+
+
+@pytest.mark.parametrize('term,expected', [
+    ('于2026年9月25日前（含9月25日，以寄出邮局邮戳或凭证为准）寄送到招生办公室', True),
+    ('请在 2026 年 9 月 25 日前（含当日）递交申请', True),
+    ('在2026年9月25日前(含09月25日,以快递签收时间为准)提交材料', True),
+    ('在2026年9月25日前（含9月26日）寄送材料', False),
+    ('在2026年9月25日前（含当日，以后续通知为准）寄送材料', False),
+    ('无需在2026年9月25日前（含当日）寄送材料', False),
+    ('在2026年9月25日前（含9月25日）公布名单', False),
+    ('在2026年9月25日前（含当日，以9月30日为准）寄送材料', False),
+])
+def test_inclusive_mailing_deadline_needs_unambiguous_date_and_action(term, expected):
+    raw = PageExtraction(notice=data(), follow_refs=[])
+    raw.notice.deadline_quote = term
+    checked, _ = service.validate(raw, source(TEXT + '\n' + term), [])
+    assert bool(checked.deadline_date) is expected
+    assert checked.deadline_time is None

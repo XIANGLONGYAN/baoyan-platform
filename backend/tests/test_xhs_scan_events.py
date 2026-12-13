@@ -110,3 +110,67 @@ def test_diagnostic_failure_reported_once_then_recovers(tmp_path,caplog):
     assert len(caplog.records)==1 and item.diagnostic_failed
     write(item,[event(item.instance_id)]);pool.collect_events('owner',item)
     assert not item.diagnostic_failed and logs(caplog)[0]['stage']=='waiting'
+
+
+@pytest.mark.parametrize(('stage', 'code', 'retired'), [
+    ('timed_out', 'wait_timeout', True), ('replaced', 'replaced', True),
+    ('saved', 'save_succeeded', True), ('save_failed', 'save_failed', True),
+    ('detection_failed', 'detection_failed', True), ('checked', 'not_logged_in', False),
+])
+def test_cached_qr_tracks_only_its_own_scan(tmp_path, stage, code, retired):
+    from datetime import datetime, timedelta, timezone
+    item = instance(tmp_path)
+    pool = service.Pool(tmp_path, 'unused', 1)
+    moment = datetime.now(timezone.utc)
+    item.qr = {'qr_id': 'synthetic'}
+    item.qr_issued_during = (moment - timedelta(seconds=1), moment + timedelta(seconds=1))
+    prior = event(item.instance_id, '1' * 32)
+    current = event(item.instance_id, '2' * 32)
+    current['timestamp'] = moment.isoformat().replace('+00:00', 'Z')
+    events = [prior, event(item.instance_id, '1' * 32, 'saved', 'save_succeeded')]
+    write(item, events)
+    pool.collect_events('owner', item)
+    assert item.qr
+    events.extend([current, event(item.instance_id, '1' * 32, 'replaced', 'replaced')])
+    write(item, events)
+    pool.collect_events('owner', item)
+    assert item.qr
+    events.append(event(item.instance_id, '2' * 32, stage, code))
+    write(item, events)
+    pool.collect_events('owner', item)
+    assert (not item.qr) == retired
+    assert not (tmp_path / 'confirmed-login').exists()
+
+
+@pytest.mark.asyncio
+async def test_qr_ends_while_collector_is_returning_it(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from unittest.mock import AsyncMock, Mock
+    pool = service.Pool(tmp_path, 'unused', 1)
+    item = instance(tmp_path)
+    item.process = SimpleNamespace(poll=lambda: None)
+    item.leases = 1
+    monkeypatch.setattr(pool, 'acquire', lambda *a, **kw: item)
+    monkeypatch.setattr(service.asyncio, 'open_connection',
+                        AsyncMock(return_value=(None, SimpleNamespace(close=Mock()))))
+
+    class Collector:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            pass
+
+        async def local_login_qr_challenge(self):
+            waiting = event(item.instance_id)
+            waiting['timestamp'] = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+            write(item, [waiting, event(item.instance_id, stage='timed_out', code='wait_timeout')])
+            return b'synthetic', None
+
+    monkeypatch.setattr(service, 'XiaohongshuClient', lambda *a, **kw: Collector())
+    request = b'{"owner":"owner","action":"qr","qr_error_details":true}\n'
+    reader = SimpleNamespace(readline=AsyncMock(return_value=request), read=AsyncMock(return_value=b''))
+    writer = SimpleNamespace(write=Mock(), drain=AsyncMock(), close=Mock())
+    await pool.handle(reader, writer)
+    assert json.loads(writer.write.call_args.args[0]) == {'qr_unavailable': 'stale'}
+    assert not item.qr and not item.leases

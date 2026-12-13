@@ -59,14 +59,20 @@ class CodexChatClient:
         if process.returncode is not None:
             return
         try:
-            os.killpg(process.pid, signal.SIGTERM)
+            if os.name == "nt":
+                process.terminate()
+            else:
+                os.killpg(process.pid, signal.SIGTERM)
         except ProcessLookupError:
             return
         try:
             await asyncio.wait_for(process.wait(), 3)
         except asyncio.TimeoutError:
             try:
-                os.killpg(process.pid, signal.SIGKILL)
+                if os.name == "nt":
+                    process.kill()
+                else:
+                    os.killpg(process.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
             await process.wait()

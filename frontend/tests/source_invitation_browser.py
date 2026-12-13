@@ -143,14 +143,14 @@ def verify(browser, width, origin, primary, other, gate):
         expect(section.get_by_label("高校", exact=True)).to_have_value("上海交通大学")
         expect(section.get_by_label("学院", exact=True)).to_have_count(1)
         expect(section.get_by_label("学院", exact=True)).to_have_value("机械与动力工程学院")
-        section.get_by_role("checkbox", name="启用后台每日检查").uncheck()
+        section.get_by_role("checkbox", name="定时检查官网").uncheck()
         with page.expect_response(lambda r: r.url.endswith("/notices/following") and r.request.method == "PUT") as saved:
             section.get_by_role("button", name="保存关注设置").click()
         assert saved.value.status == 200
         page.reload()
         expect(section.get_by_label("学院", exact=True)).to_have_count(1)
         expect(section.get_by_label("学院", exact=True)).to_have_value("机械与动力工程学院")
-        expect(section.get_by_role("checkbox", name="启用后台每日检查")).not_to_be_checked()
+        expect(section.get_by_role("checkbox", name="定时检查官网")).not_to_be_checked()
         section.screenshot(path=PROOF/f"notice-{width}.png")
 
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

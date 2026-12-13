@@ -181,6 +181,38 @@ def test_personal_qr_deadline_and_repeated_image(tmp_path, monkeypatch):
         assert legacy['qr_id']!=first['qr_id'] and legacy['expires_at']==now+60
     asyncio.run(exercise())
 
+@pytest.mark.parametrize('replacement_lifetime', [90, 1])
+def test_personal_qr_leaves_time_to_scan(tmp_path, monkeypatch, replacement_lifetime):
+    now = 1800000000
+    monkeypatch.setattr(service.time, 'time', lambda: now)
+
+    class Collector:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def local_login_qr_challenge(self):
+            return b'replacement', now + replacement_lifetime
+
+    monkeypatch.setattr(service, 'XiaohongshuClient', Collector)
+    cached = {'qr_id': PRIVATE, 'image': PRIVATE, 'expires_at': now + 1}
+    item = service.Instance(None, 12345, PRIVATE, tmp_path, qr=cached)
+
+    if replacement_lifetime == 1:
+        with pytest.raises(service.ConnectorError, match='有效二维码'):
+            asyncio.run(item.get_qr())
+        assert not item.qr
+    else:
+        received = asyncio.run(item.get_qr())
+        assert received['qr_id'] != cached['qr_id']
+        assert received['expires_at'] == now + replacement_lifetime
+
+
 def test_concurrent_replacement_of_same_qr_fetches_once(tmp_path, monkeypatch):
     calls = []
 

@@ -69,6 +69,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/notices/following/official-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Official Options */
+        get: operations["official_options_web_api_notices_following_official_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/notices/jobs": {
         parameters: {
             query?: never;
@@ -619,6 +636,13 @@ export interface components {
             last_attempt_at?: string | null;
             /** Last Error */
             last_error?: string | null;
+            /** Next Check At */
+            next_check_at?: string | null;
+            /**
+             * Official Only
+             * @default false
+             */
+            official_only: boolean;
             /**
              * Periodic
              * @default false
@@ -634,6 +658,7 @@ export interface components {
              * @default false
              */
             running: boolean;
+            schedule?: components["schemas"]["NoticeSchedule"] | null;
             /** Targets */
             targets?: components["schemas"]["FollowTargetRead"][];
         };
@@ -684,10 +709,16 @@ export interface components {
             /** Expected Revision */
             expected_revision: number;
             /**
+             * Official Only
+             * @default false
+             */
+            official_only: boolean;
+            /**
              * Periodic
              * @default false
              */
             periodic: boolean;
+            schedule?: components["schemas"]["NoticeSchedule"] | null;
             /** Targets */
             targets: components["schemas"]["FollowTarget"][];
         };
@@ -793,6 +824,19 @@ export interface components {
             offset: number;
             /** Total */
             total: number;
+        };
+        /** NoticeSchedule */
+        NoticeSchedule: {
+            /**
+             * Interval Minutes
+             * @default 1440
+             */
+            interval_minutes: number;
+            /**
+             * Time Of Day
+             * @default 12:00
+             */
+            time_of_day: string;
         };
         /** Offer */
         Offer: {
@@ -1149,6 +1193,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FollowFeed"];
+                };
+            };
+        };
+    };
+    official_options_web_api_notices_following_official_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowTarget"][];
                 };
             };
         };

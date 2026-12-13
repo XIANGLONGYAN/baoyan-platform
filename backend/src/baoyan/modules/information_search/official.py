@@ -2,17 +2,25 @@ from contextvars import ContextVar
 """Read a bounded set of candidate university pages for cross-source search."""
 import asyncio
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
-from baoyan.modules.official_notices.discovery import SECTION, inspect_text, pdf_target
+from baoyan.modules.official_notices.discovery import SECTION, Tree, inspect_text, pdf_target
 from baoyan.modules.official_notices.service import CUE
-from baoyan.modules.official_notices.reader import direct_read
+from baoyan.modules.official_notices.reader import direct_read, download
 from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
+from .admission_documents import (publication_listing, read_publication, safe_publication_hits,
+                                  safe_publication_text)
+from .campus_admissions import OFFICES as CAMPUS_NOTICE_OFFICES, campus_matches, campus_scope
 
 DOMAINS = DEFAULT_DOMAINS
 MAX_PAGES = 3
 # Workflow owns a wall-clock budget; legacy endpoints retain their page default.
+# A caller that already observed a billing failure must not retry any paid discovery.
+WORKFLOW_DIRECT_ONLY = ContextVar("workflow_direct_only", default=False)
+WORKFLOW_SEEN_URLS = ContextVar("workflow_seen_official_urls", default=frozenset())
 WORKFLOW_READ_ALL = ContextVar("workflow_read_all_official", default=False)
+WORKFLOW_ORIGINAL_QUERY = ContextVar("workflow_original_official_query", default=False)
+ADMISSION_HTML = ContextVar("workflow_admission_html", default=None)
 # The source router allows 48s. Leave time for cancellation, filtering and serialization.
 NOTICE_TOTAL_SECONDS = 40
 NOTICE_PAGE_SECONDS = 18
@@ -29,18 +37,45 @@ TOPICS = (
     (r'预推免|推免|推荐免试', r'预推免|推免|推荐免试|免试攻读'),
     (r'招生|简章|名额', r'招生|招收|录取|接收.*研究生|名额'),
     (r'面试|面经|复试|笔试', r'面试|复试|笔试|考核'),
-    (r'导师|师资|教师|课题组|主页', r'导师|师资|教师|课题组|研究方向|个人主页'),
+    (r'导师|师资|教师|课题组|主页|研究方向|研发方向', r'导师|师资|教师|课题组|研究方向|研发方向|研究领域|研究兴趣|主要从事|个人主页'),
 )
-DETAIL_TERMS = re.compile(r'报名|申请|时间|截止|截至|条件|流程|要求|方式|安排|研究方向|招生')
-LIST_PATH = re.compile(r'/search(?:[/.]|$)|/(?:list\d*|more|p\d+)\.(?:html?|aspx?)$', re.I)
+DETAIL_TERMS = re.compile(r'报名|申请|时间|截止|截至|条件|流程|要求|方式|安排|研究方向|研发方向|招生')
+LIST_PATH = re.compile(r'/listm?\d*\.psp$|/search(?:[/.]|$)|/(?:list\d*|more|p\d+)\.(?:html?|aspx?)$', re.I)
 INDEX_PATH = re.compile(r'/index(?:_\d+)?\.(?:html?|aspx?)$', re.I)
 REPOST = re.compile(r'转载|转发|转自|摘自')
 BLOCKED = {'OFFICIAL_ADDRESS_BLOCKED', 'OFFICIAL_REDIRECT_BLOCKED', 'OFFICIAL_URL_REQUIRED'}
+FINAL_PAGE_ERRORS = BLOCKED | {'OFFICIAL_TLS_INVALID', 'OFFICIAL_ACCESS_RESTRICTED'}
+UNREADABLE_BROWSER_ERRORS = {'OFFICIAL_CONTENT_UNAVAILABLE', 'OFFICIAL_PAGE_UNREADABLE'}
+SHARED_DOWNLOAD_ERRORS = {'OFFICIAL_DNS_FAILED', 'OFFICIAL_CONNECTION_FAILED', 'OFFICIAL_HTTP_ERROR', 'OFFICIAL_REDIRECT_LIMIT'}
 # Confirmed institutional domains from the universities' own sites.
 SCHOOL_DOMAINS = {
     '天津大学': 'tju.edu.cn',
     '上海交通大学': 'sjtu.edu.cn',
     '华东理工大学': 'ecust.edu.cn',
+    '南京大学': 'nju.edu.cn',
+    '北京邮电大学': 'bupt.edu.cn',
+    '中南大学': 'csu.edu.cn',
+    '浙江大学': 'zju.edu.cn',
+    '复旦大学': 'fudan.edu.cn',
+}
+
+
+# Public faculty directories verified against the issuing department, not keyword results.
+FACULTY_DIRECTORIES = {
+    ('中山大学', '材料学院'): (
+        'https://materials.sysu.edu.cn/faculty/associate-professor',
+        'https://materials.sysu.edu.cn/faculty/associate-professor?page=1',
+    ),
+    ('厦门大学', '能源学院'): ('https://energy.xmu.edu.cn/szll/jsdw.htm',),
+}
+# Name-only rosters lack research descriptions. These paths bound the AI-topic
+# branch and still have to appear in the live roster and pass the profile read.
+FACULTY_TOPIC_SEEDS = {
+    'https://energy.xmu.edu.cn/szll/jsdw.htm': frozenset({'/info/1509/17399.htm', '/info/1529/15559.htm'}),
+}
+DISCOVERY_UNAVAILABLE = {
+    'MODEL_NOT_CONFIGURED', 'WEB_UNAVAILABLE', 'WEB_PAGE_UNAVAILABLE', 'WEB_INVALID_RESPONSE',
+    'OFFICIAL_SEARCH_TIMEOUT', 'MODEL_INSUFFICIENT_BALANCE', 'MODEL_QUOTA_OR_AUTH',
 }
 
 
@@ -51,6 +86,8 @@ def query_scope(query, *, explicit=False):
     if school:
         query_after_school = re.sub(r'^(?:的|下设的)\s*', '', cleaned[school.end():].strip())
         department = DEPARTMENT.match(query_after_school)
+        if not department and (office := CAMPUS_NOTICE_OFFICES.get(school.group())):
+            department = re.match(re.escape(office), query_after_school)
         tail = query_after_school[department.end():] if department else cleaned[school.end():]
         remaining = cleaned[:school.start()] + ' ' + tail
     else:
@@ -64,7 +101,8 @@ def query_scope(query, *, explicit=False):
         topic_patterns = [r'公告|通知|招生|推免|夏令营|教师|科研|研究方向']
     return (
         school.group() if school else '',
-        department.group() if department else '',
+        department.group() if department else (campus_scope(school.group(), remaining)
+                                                if school and not explicit else ''),
         re.compile('|'.join(topic_patterns)), remaining,
     )
 
@@ -86,6 +124,22 @@ def section_heading(title):
         r'(?:(?:面向学生的|培养|招生|学院|学生|教务|新闻|研究生|本科生|重要|最新)?'
         r'(?:通知|通告|公告|公示){1,2}(?:栏目|列表|栏)?|招生信息)', heading
     ))
+
+
+ADMISSION_SECTIONS = {'夏令营公示', '预推免公示', '推免公示'}
+ADMISSION_SECTION_LINKS = {'招生管理办法公示', '入营名单公示', '结果公示'}
+
+
+def navigation_only_admissions_section(title, text):
+    heading = re.split(r'\s*(?:[|｜]| - | — )\s*', title.strip(), maxsplit=1)[0]
+    if (heading not in ADMISSION_SECTIONS or '快速链接' not in text
+            or sum(label in text for label in ADMISSION_SECTION_LINKS) < 2):
+        return False
+    # Direct-reader output retains link URLs and both desktop and mobile menus.
+    # Count distinct visible lines so those menus do not turn into article text.
+    stripped = re.sub(r'\[([^\[\]]*)\]\([^\n)]*\)', lambda m: m[1].strip(), text)
+    lines = {line.strip() for line in stripped.splitlines() if line.strip()}
+    return sum(map(len, lines)) <= 600
 
 
 async def read_notice_candidates(urls, topic, deadline):
@@ -112,13 +166,18 @@ async def read_notice_candidates(urls, topic, deadline):
             continue
         discovery = page.get('_discovery') or {}
         heading = page.get('article_heading') or ''
-        if (discovery.get('kind') in ('home', 'section') or
+        admission_navigation = navigation_only_admissions_section(page['title'], page['text'])
+        if (discovery.get('kind') in ('home', 'section') or admission_navigation or
                 (section_heading(page['title']) and (not heading or is_site_label(heading, page.get('site_name')) or section_heading(heading)))):
             links = [(link['label'], official_url(link['url'], DOMAINS)) for link in
                      (page.get('links') or discovery.get('links', []))]
             observed = [href for label, href in sorted(links, key=lambda pair: not bool(topic.search(pair[0])))
                         if href and urlsplit(href).netloc == urlsplit(page['url']).netloc
-                        and NOTICE_TITLE.search(label) and not section_heading(label) and not portal(href, label)]
+                        and NOTICE_TITLE.search(label) and not section_heading(label) and not portal(href, label)
+                        and (not admission_navigation or (
+                            re.search(r'夏令营|推免|推荐免试', label)
+                            and label not in ADMISSION_SECTIONS | ADMISSION_SECTION_LINKS
+                        ))]
             if discovery.get('kind') == 'section' or section_heading(page['title']):
                 for href in observed:
                     sections[href] = page['url']
@@ -180,6 +239,11 @@ def notice_invitation(page, labels, school, department):
                     source_url=page.get('verified_section',''))
 
 
+PUBLISHER_PREFIX = (r'(?:(?:版权所有|Copyright)\s*[：:]?\s*'
+                    r'(?:©\s*)?(?:(?:19|20)\d{2}(?:\s*[-—]\s*(?:19|20)\d{2})?\s*)?'
+                    r'|(?:网站主办|主办单位|主办方|主办)\s*[：:]?\s*)')
+
+
 def school_owns_page(page, school):
     if not school:
         return True
@@ -199,10 +263,44 @@ def school_owns_page(page, school):
     # A footer or header counts only when it identifies its issuing institution.
     # A reference in article text or a school listed among partner links does not.
     publisher = page.get('publisher_text') or ''
-    return bool(re.search(r'(?:版权所有|网站主办|主办单位|主办方|主办)\s*[：:]?\s*' + re.escape(school), publisher))
+    return bool(re.search(PUBLISHER_PREFIX + re.escape(school), publisher, re.I))
+
+
+def _signed_department_alias(page, department, school):
+    """Only an internal reader can supply this tuple. Never trust a title alone."""
+    sections = {'浙江大学': ('https://mse.zju.edu.cn/ssszs/listm.htm', 'https://mse.zju.edu.cn/yjszs/list.htm'),
+                '中南大学': ('https://mse.csu.edu.cn/index/tzgg.htm',)}
+    url = official_url(page.get('url', ''))
+    if (not url or school not in sections or department != '材料科学与工程学院'
+            or page['_verified_department_alias'] != (school, department, '材料学院')
+            or page.get('site_name') != school + department or page.get('text_truncated')
+            or page.get('verified_section') not in sections[school]
+            or not url.startswith('https://' + urlsplit(page['verified_section']).netloc + '/')):
+        return False
+    title = re.sub(r'\s+', '', page['title']).removesuffix('-' + department + '门户网站')
+    if school == '浙江大学' and page['verified_section'] == sections[school][1]:
+        if (not re.fullmatch(r'浙江大学材料学院20\d\d年博士(?:研究)?生招生简章', title)
+                or '浙江大学材料科学与工程学院（以下简称材料学院）' not in re.sub(r'\s+', '', page['text'][:260])):
+            return False
+        title = title.removeprefix(school)
+    if not title.startswith('材料学院') or re.search('学院|学系|学部|研究院|研究所|大学(?!生)', title[4:]):
+        return False
+    # The Zhejiang HTML uses a stand-alone signature. The CSU PDF may have no line breaks.
+    ending = r'20\d\d年\d{1,2}月(?:\d{1,2}日)?\Z'
+    if school == '中南大学':
+        return bool(re.search(re.escape(school + department) + ending, re.sub(r'\s+', '', page['text'])))
+    return bool(re.search(r'\n\s*' + re.escape(department) + r'\s*\n\s*' + ending, page['text'].rstrip()))
 
 
 def department_owns_page(page, department, school):
+    if '_verified_interview' in page:
+        from .admission_zju_assessment import owns
+        return owns(page, department, school)
+    if '_verified_external_intake' in page:
+        from .admission_zju_mse import owns
+        return owns(page, department, school)
+    if '_verified_department_alias' in page:
+        return _signed_department_alias(page, department, school)
     if not department:
         return True
     title = page['title']
@@ -219,7 +317,7 @@ def department_owns_page(page, department, school):
         return True
     publisher = page.get('publisher_text') or ''
     registered_school = (r'(?:' + re.escape(school) + r'\s*)?') if school else ''
-    if re.search(r'(?:版权所有|网站主办|主办单位|主办方|主办)\s*[：:]?\s*' + registered_school + name, publisher):
+    if re.search(PUBLISHER_PREFIX + registered_school + name, publisher, re.I):
         return True
     text = page['text']
     # A contact-table row does not establish who published or hosts the event.
@@ -253,13 +351,61 @@ def excerpt_from(page, school, department, topic, *, allow_title_evidence=False)
     return text.strip()[:260] if allow_title_evidence and topic.search(title) else ''
 
 
+def static_admission_page(url, school, department):
+    """Read static campus notices with an issuer outside the article body."""
+    document = download(url, DOMAINS)
+    final, mime, raw = document
+    if 'html' not in mime.casefold() or not official_url(final, DOMAINS):
+        return None
+    tree = Tree()
+    tree.feed(raw.decode('utf8', errors='replace'))
+    publisher = []
+    for node in tree.nodes:
+        if not (node.tag == 'footer' or node.attrs.get('role') == 'contentinfo' or
+                (node.tag == 'div' and ('copyright' in node.attrs.get('class','').split()
+                                        or node.attrs.get('id') == 'copyright'))):
+            continue
+        ancestor = node.parent
+        while ancestor:
+            if (ancestor.tag in ('article','main','blockquote','aside','nav')
+                    or ancestor.attrs.get('role') == 'main'
+                    or re.search(r'wp_articlecontent|v_news_content|article[-_](body|content)',
+                                 ancestor.attrs.get('class',''), re.I)):
+                break
+            ancestor = ancestor.parent
+        else:
+            publisher.append(node.text().strip()[:500])
+    title = next((node.text() for node in tree.nodes if node.tag == 'title'), '')
+    _, labels = split_site_labels(title, None)
+    if not publisher and not labels:
+        return None
+    page = direct_read(final, DOMAINS, downloaded=document)
+    page['publisher_text'] = ' '.join(publisher)[:1000]
+    page['site_labels'] = labels
+    if not school_owns_page(page, school) or not department_owns_page(page, department, school):
+        return None
+    return page
+
+
 async def read_candidate(url):
     from .browser import is_unavailable_page, read_in_browser
 
     document_url = pdf_target(url) or url
     if not official_url(document_url, DOMAINS):
         raise WebError('OFFICIAL_REDIRECT_BLOCKED')
+    browser_error = None
     if not urlsplit(document_url).path.lower().endswith('.pdf'):
+        scope = ADMISSION_HTML.get()
+        if scope:
+            try:
+                static = await asyncio.wait_for(asyncio.to_thread(static_admission_page, document_url, *scope), timeout=7)
+                if static and not is_unavailable_page(static['title'], static['text']):
+                    return static, 'official_reader'
+            except WebError as error:
+                if error.code in FINAL_PAGE_ERRORS:
+                    raise
+            except TimeoutError:
+                pass
         try:
             page = await asyncio.wait_for(read_in_browser(url), timeout=18)
             if is_unavailable_page(page['title'], page['text']) or len(page['text'].strip()) < 25:
@@ -269,19 +415,81 @@ async def read_candidate(url):
                 raise WebError('OFFICIAL_REDIRECT_BLOCKED')
             return {**page, 'url': final_url}, 'browser'
         except WebError as error:
-            if error.code in BLOCKED:
+            if error.code in FINAL_PAGE_ERRORS or error.code in SHARED_DOWNLOAD_ERRORS:
                 raise
+            browser_error = error
         except TimeoutError:
             pass
     try:
+        downloaded = getattr(browser_error, 'downloaded', None)
+        options = {'downloaded': downloaded} if downloaded is not None else {}
         page = await asyncio.wait_for(
-            asyncio.to_thread(direct_read, document_url, DOMAINS), timeout=12,
+            asyncio.to_thread(direct_read, document_url, DOMAINS, **options), timeout=12,
         )
         if is_unavailable_page(page['title'], page['text']):
             raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
         return page, 'official_reader'
     except TimeoutError as error:
+        if browser_error and browser_error.code in UNREADABLE_BROWSER_ERRORS:
+            raise browser_error from None
         raise WebError('OFFICIAL_CONNECTION_FAILED') from error
+    except WebError as error:
+        if error.code == 'OFFICIAL_CONNECTION_FAILED' and browser_error and browser_error.code in UNREADABLE_BROWSER_ERRORS:
+            raise browser_error from None
+        raise
+
+
+def unsupported_browser_title(title):
+    return bool(re.search(r'浏览器版本(?:过于)?老旧|浏览器版本过低', title))
+
+
+async def read_indexed_candidates(web, query, urls, deadline, faculty_scope=None):
+    """Recover only indexed article bodies tied to the exact discovered public URL."""
+    from .browser import is_unavailable_page
+
+    attachment_path = re.compile(r'\.(?:pdf|docx?|xlsx?|zip)$|/download\.jsp$', re.I)
+    eligible = {
+        url for url in urls
+        if urlsplit(url).scheme == 'https' and not pdf_target(url)
+        and not attachment_path.search(urlsplit(url).path)
+    }
+    remaining = deadline - asyncio.get_running_loop().time()
+    if not eligible or remaining <= 1:
+        return {}
+    try:
+        data = await asyncio.wait_for(
+            web.post('search', {'query': query, 'count': 6, 'need_content': True}), min(7, remaining),
+        )
+    except (TimeoutError, WebError):
+        return {}
+    rows = data.get('results') if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return {}
+    pages = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        url = official_url(row.get('url'), DOMAINS)
+        title, text = row.get('title'), row.get('content')
+        if url not in eligible or not isinstance(title, str) or not isinstance(text, str):
+            continue
+        title, text = title.strip()[:500], text.strip()
+        if (not title or len(text) < 120 or text in (row.get('snippet'), row.get('summary'))
+                or is_unavailable_page(title, text) or section_heading(title)
+                or (portal(url, title) and not (
+                    faculty_scope and listed_profile(url, title, text, *faculty_scope)))
+                or unsupported_browser_title(title) or navigation_only_admissions_section(title, text)):
+            continue
+        discovery = inspect_text(url, title, text[:18000])
+        if discovery['kind'] in ('home', 'section'):
+            continue
+        site_name = row.get('site_name')
+        pages.setdefault(url, ({
+            'url': url, 'title': title, 'text': text[:18000], 'text_truncated': len(text) > 18000,
+            'site_name': site_name.strip()[:150] if isinstance(site_name, str) else '',
+            '_discovery': discovery,
+        }, 'official_index'))
+    return pages
 
 
 NOTICE_TITLE = re.compile(
@@ -307,18 +515,120 @@ def faculty_direction(goal):
     return ''
 
 
+def joint_direction(text):
+    """Keep an explicit cross-field expression distinct from its broad first term."""
+    # Colloquial “AI 加电化学” is a research intersection. Preserve normal
+    # verbs such as “AI 加速筛选” and never split ordinary words at 加.
+    text = re.sub(
+        r'(?<![A-Za-z0-9])(AI|人工智能|机器学习|深度学习)\s*加(?!\s*[速持强工油入热密快深大载权成])',
+        r'\1+', text, flags=re.I)
+    match = re.search(
+        r'(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9-]{1,12}|人工智能|机器学习|深度学习)\s*[+＋]\s*'
+        r'([㐀-鿿]{2,16}?|[A-Za-z0-9-]{2,20})(?=相关|方向|方面|领域|的|导师|教师|老师|交叉|结合|[?？！，。；、,;\s]|$)',
+        text)
+    return match.groups() if match else ()
+
+
+_AI_DIRECTION = re.compile(r'(?<![a-z])ai(?:4s)?(?![a-z])|人工智能|科学智能', re.I)
+
+
 def direction_terms(direction):
     terms = [direction]
-    if re.search(r'\bAI\b|人工智能', direction, re.I):
-        terms += ['人工智能', '机器学习']
+    if _AI_DIRECTION.search(direction):
+        terms += ['AI for Science', 'AI4S', '科学智能', '人工智能', '机器学习', '深度学习']
+    terms.extend(joint_direction(direction))
     return list(dict.fromkeys(terms))
 
 
-def directory_excerpt(title, text, department, direction):
+def mentions_term(text, term):
+    if re.fullmatch(r'[A-Za-z]{2,12}', term):
+        # AI is not the "ai" in an email address, "training", or a surname.
+        return bool(re.search(r'(?<![a-z])' + re.escape(term) + r'(?![a-z])', text, re.I))
+    return term.casefold() in text.casefold()
+
+
+def direction_matches(text, direction):
+    pair = joint_direction(direction)
+    if pair:
+        return (mentions_term(text, pair[1])
+                and any(mentions_term(text, term) for term in direction_terms(pair[0])))
+    return any(mentions_term(text, term) for term in direction_terms(direction))
+
+
+def faculty_directory_hits(directory, terms):
+    host = urlsplit(directory).hostname
+    final, mime, raw = download(directory, (host,), max_bytes=500_000)
+    if urlsplit(final).hostname != host or 'html' not in mime.casefold():
+        return []
+    tree = Tree()
+    tree.feed(raw.decode('utf-8', errors='replace'))
+    hits = {}
+    seed_paths = faculty_topic_paths(directory, terms)
+    for node in tree.nodes:
+        if node.tag != 'a' or not node.attrs.get('href'):
+            continue
+        url = official_url(urljoin(final, node.attrs['href']), (host,))
+        if not url or urlsplit(url).hostname != host:
+            continue
+        path = urlsplit(url).path
+        if path in seed_paths:
+            hits.setdefault(url, (1, node.text().strip()))
+            continue
+        if not re.fullmatch(r'/teacher/\d+', path):
+            continue
+        card = node.parent
+        for _ in range(4):
+            if card is None:
+                break
+            text = card.text()
+            if len(text) > 800:
+                break
+            if '研究方向' in text:
+                heading = next((child.text().strip() for child in card.children
+                                if hasattr(child, 'tag') and child.tag in ('h3','h4')), '')
+                score = sum(mentions_term(text, term) for term in terms)
+                if terms and joint_direction(terms[0]) and direction_matches(text, terms[0]):
+                    score += len(terms)
+                if score and score > hits.get(url, (0, ''))[0]:
+                    hits[url] = score, heading
+                break
+            card = card.parent
+    return [(score, {'url': url, 'title': title}) for url, (score, title) in hits.items()]
+
+
+def faculty_topic_paths(directory, terms):
+    if any(_AI_DIRECTION.search(term) or re.search('机器学习|深度学习', term) for term in terms):
+        return FACULTY_TOPIC_SEEDS.get(directory, ())
+    return ()
+
+
+_FACULTY_UNIT = re.compile(r'(?m)^[ \t]*(?:所在单位|单位|所属学院|所在学院|所在院系)\s*[:：]?\s*\[?([㐀-鿿]{2,40}(?:学院|学部|系))\]?(?:\([^\n)]*\))?[ \t]*$')
+
+
+def _unit_mentioned(value, school, department):
+    # A suffix such as 材料学院 in 新材料学院 is not an exact affiliation.
+    value = re.sub(r'大学[ \t·]+', '大学', value)
+    prefix = '(?:' + re.escape(school) + ')?' if school else ''
+    return bool(re.search(r'(?<![㐀-鿿])' + prefix + re.escape(department), value))
+
+
+def _conflicting_faculty(page, school, department):
+    if not department:
+        return False
+    field = _FACULTY_UNIT.search(page['text'])
+    if field:
+        return field[1].removeprefix(school) != department
+    for label in (page.get('site_name'), page.get('title'), page.get('article_heading')):
+        if label and department in label and not _unit_mentioned(label, school, department):
+            return True
+    return False
+
+
+def directory_excerpt(title, text, department, direction, school=''):
     if not department or not direction or not re.search(r'导师|师资|教师', title):
         return ''
     for row in text.splitlines():
-        if department in row and any(term.casefold() in row.casefold() for term in direction_terms(direction)):
+        if _unit_mentioned(row, school, department) and direction_matches(row, direction):
             return row.strip()[:260]
     return ''
 
@@ -327,7 +637,7 @@ def faculty_excerpt(site_title, text, school, department):
     """Recognize an institution's faculty template, not mentions in a CV or related links."""
     if not school or not re.search(r'[-—|｜]\s*' + re.escape(school) + r'(?:教师|师资|学者)?个人主页\s*$', site_title):
         return ''
-    field = re.search(r'(?m)^[ \t]*(?:所在单位|单位|所属学院|所在学院|所在院系)\s*[:：]?\s*\[?([㐀-鿿]{2,40}(?:学院|学部|系))\]?(?:\([^\n)]*\))?[ \t]*$', text)
+    field = _FACULTY_UNIT.search(text)
     if not field:
         return ''
     unit = field[1].removeprefix(school)
@@ -349,13 +659,139 @@ def faculty_bio(title, text, school, department):
     return name[1], intro[:260]
 
 
-async def search_official(owner, query, *, notices_only=False):
+def listed_name(url, title):
+    """Some university CMS profile pages are named list.htm, just like directories."""
+    if not re.search(r'/list\.html?$', urlsplit(url).path, re.I):
+        return ''
+    name, _ = split_site_labels(title, None)
+    if (re.fullmatch(r'[㐀-鿿]{2,4}', name)
+            and not re.search(r'学院|大学|招生|方向|导师|个人|师资|研究|教师|教授|成员|名单|简介|团队|通知|公告', name)):
+        return name
+    return ''
+
+
+def listed_profile(url, title, text, school, department):
+    """Require a current, named affiliation and research field, never directory links alone."""
+    name = listed_name(url, title)
+    if not name or not school or not department:
+        return ''
+    from .browser import is_unavailable_page
+
+    if is_unavailable_page(title, text):
+        return ''
+    unit = re.escape(school + department)
+    intro = re.search(
+        r'(?m)^[ \t]*' + re.escape(name) + r'[，,：:\s]+(?:现任|现为)?' + unit
+        + r'(?:特聘|长聘|副|助理)?(?:教授|研究员|讲师)(?=[\s，。；,;、]|$)', text[:1600])
+    if not intro:
+        return ''
+    body = text[intro.start():intro.end() + 1300]
+    # Do not attach the next teacher's research field to a short personal entry.
+    if re.search(r'(?m)^\s*[㐀-鿿]{2,4}[，,：:\s]+(?:现任|现为)?[㐀-鿿]{2,45}(?:教授|研究员|讲师)', body[intro.end()-intro.start():]):
+        return ''
+    direction = re.search(r'(?:研究方向|主要从事|研究领域)[：:\s]*([^。\n]{5,180})', body)
+    if not direction or re.match(r'^(?:暂无|待定|待补充|详见|点击|参见|请查看|https?://)', direction[1].strip()):
+        return ''
+    return intro[0].strip() + ' · ' + direction[0].strip()
+
+
+def profile_heading(site_title, article_heading, site_name=None):
+    """A CV section heading must not displace the profile's actual title."""
+    if article_heading.strip() not in {'个人履历', '个人简介', '个人简历', '教师简介', '导师简介',
+                                       '个人介绍', '教育背景', '研究方向', '基本信息', '工作经历'}:
+        return ''
+    candidate, labels = split_site_labels(site_title, site_name)
+    if (labels and re.fullmatch(r'[㐀-鿿]{2,4}', candidate)
+            and not re.search(r'简介|介绍|研究|履历|简历|师资|教师|导师|教授|主页|学院|大学|团队|概况|信息|历程|方向|队伍', candidate)):
+        return candidate
+    return ''
+
+
+ADMISSION_STAGE = re.compile(r'夏令营|预推免|推荐免试|推免|复试')
+EXPERIENCE_TERMS = re.compile(r'面试经验|面试|面经|项目经历|经验分享|经验')
+ADMISSION_YEAR = re.compile(r'(?<![\d])20\d{2}(?:年|届)?(?![\d])')
+
+
+def empty_admission_query(question, school, department):
+    """Retry discovery for narrowly scoped admission questions framed as experience."""
+    if not school or not department:
+        return None
+    prefix = re.match(r'\s*' + re.escape(school) + r'\s*(?:的\s*)?' + re.escape(department), question)
+    if prefix is None:
+        return None
+    tail = question[prefix.end():]
+    stages = list(dict.fromkeys(ADMISSION_STAGE.findall(tail)))
+    years = ADMISSION_YEAR.findall(tail)
+    if (set(stages) in ({'推免', '复试'}, {'推荐免试', '复试'}) and len(years) <= 1):
+        # 推免复试 denotes one admission pathway. Keep both requirements on
+        # retry. Never broaden a date range, an exclusion, or a second stage.
+        remaining = ADMISSION_STAGE.sub('', ADMISSION_YEAR.sub('', tail))
+        remaining = re.sub(r'面试经验|面试|面经|项目经历|经验分享|经验|英语|英文|外语|科研项目|考核|通知', '', remaining)
+        if not re.sub(r'[\s，、,。！？?]+', '', remaining):
+            focus = list(dict.fromkeys(re.findall(r'英语|英文|外语|科研项目|项目经历', tail)))
+            retry = ' '.join([school, department, *years, '推荐免试', '复试', *focus, '实施方案'])
+            return retry if retry != question else None
+    if len(stages) != 1 or len(years) > 1 or not EXPERIENCE_TERMS.search(tail):
+        return None
+    unknown = EXPERIENCE_TERMS.sub('', ADMISSION_STAGE.sub('', ADMISSION_YEAR.sub('', tail)))
+    # Reject remaining qualifiers, including exclusions, extra entities, site scopes and date ranges.
+    if re.sub(r'[\s，、,。！？?]+', '', unknown):
+        return None
+    return ' '.join([school, department, *years, stages[0], '通知'])
+
+
+def admission_index(url, title):
+    path = urlsplit(url).path
+    heading, _ = split_site_labels(title, None)
+    return bool(LIST_PATH.search(path)
+                or (re.fullmatch(r'/(?:[\w-]+/)*(?:graduate-admission|graduate|announcement)/?', path)
+                    and SECTION.fullmatch(heading.strip())))
+
+
+async def admission_section_hits(hits, school, department, deadline):
+    """Follow one verified college index to actual recommendation notices."""
+    for hit in hits:
+        url = official_url(hit['url'], DOMAINS)
+        if not url or not admission_index(url, hit['title']) or competing_school(hit['title'], school):
+            continue
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining <= 1:
+            return []
+        try:
+            page, _ = await asyncio.wait_for(read_candidate(url), min(remaining, 9))
+        except (WebError, TimeoutError):
+            return []
+        heading, labels = split_site_labels(page['title'], page.get('site_name'))
+        page = dict(page, site_labels=labels)
+        if (urlsplit(page['url']).netloc != urlsplit(url).netloc
+                or not (section_heading(heading) or SECTION.fullmatch(heading))
+                or not school_owns_page(page, school) or not department_owns_page(page, department, school)):
+            return []
+        links = page.get('links') or page.get('_discovery', {}).get('links', [])
+        found = {}
+        for link in links:
+            target = official_url(link['url'], DOMAINS)
+            label = link.get('label', '')
+            if (not target or urlsplit(target).netloc != urlsplit(url).netloc or portal(target, label)
+                    or not re.search(r'推免|推荐免试|免试攻读', label) or not re.search('复试|面试', label)):
+                continue
+            found.setdefault(target, {'url':target, 'title':label})
+        return sorted(found.values(), key=lambda row: not bool(re.search(
+            r'实施|安排|办法|方案|细则', row['title'])))[:MAX_PAGES]
+    return []
+
+
+async def search_official(owner, query, *, notices_only=False, notice_store=None):
     """Share public search while retaining the owner-bound adapter interface."""
     deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
     explicit_urls = URL_PATTERN.findall(query)
     question = URL_PATTERN.sub(' ', query)
     school, department, topic, remaining = query_scope(question, explicit=bool(explicit_urls))
     requested_years = set(YEAR.findall(question))
+    recommendation_interview = bool(
+        WORKFLOW_READ_ALL.get() and not notices_only and not explicit_urls and school and department
+        and re.search(r'推免|推荐免试', question) and '复试' in question
+        and not re.search(r'统考|考研|夏令营|对比|比较|排除|不要', question))
     notice_terms = []
     if notices_only:
         remaining = YEAR.sub(' ', remaining)
@@ -365,37 +801,149 @@ async def search_official(owner, query, *, notices_only=False):
             pattern = re.sub(r'(?<!预)(?:推荐免试|推免)', '(?:推荐免试|推免)', re.escape(term))
             notice_terms.append(re.compile(pattern))
         topic = re.compile('|'.join(term.pattern for term in notice_terms)) if notice_terms else NOTICE_TITLE
+    index_query = None
+    directory_urls = FACULTY_DIRECTORIES.get((school, department), ())
+    faculty_search = bool(school and not notices_only and re.search(r'导师|师资|教师|研究方向|个人主页', question))
+    context = FACULTY_SCOPE.get()
+    directory_direction = context[2] if context and context[:2] == (school, department) else ''
+    if not directory_direction:
+        match = re.search(r'(?<![A-Za-z])AI\s*(?:for\s*Science|4S)(?![A-Za-z])|人工智能|机器学习|深度学习', remaining, re.I)
+        directory_direction = '+'.join(joint_direction(remaining)) or (match[0] if match else '')
+    from .workflow_fallback import named_mentor
+
+    use_directory = directory_urls and faculty_search and directory_direction and not named_mentor({}, question)
+
+    async def read_directory():
+        terms = tuple(term.casefold() for term in direction_terms(directory_direction))
+        seconds = min(7, deadline - asyncio.get_running_loop().time())
+        if seconds <= 0:
+            return []
+        try:
+            rows = await asyncio.wait_for(asyncio.gather(
+                *(asyncio.to_thread(faculty_directory_hits, url, terms) for url in directory_urls),
+                return_exceptions=True,
+            ), seconds)
+        except TimeoutError:
+            return []
+        ranked = sorted((row for group in rows if isinstance(group, list) for row in group),
+                        key=lambda row: -row[0])
+        # A roster often mentions only one of two requested disciplines. Read
+        # one extra bounded batch from the same roster for explicit combinations.
+        limit = MAX_PAGES * 2 if WORKFLOW_READ_ALL.get() and joint_direction(directory_direction) else MAX_PAGES
+        candidates = list({hit['url']: hit for _, hit in ranked}.values())[:limit]
+        if not candidates:
+            return []
+        seconds = deadline - asyncio.get_running_loop().time()
+        if seconds <= 0:
+            return []
+        try:
+            records = await asyncio.wait_for(read_hits(candidates), timeout=seconds)
+        except TimeoutError:
+            return []
+        except WebError as error:
+            if error.code != 'OFFICIAL_CONTENT_UNAVAILABLE':
+                raise
+            return []
+        related = [record for record in records if any(mentions_term(record['match_text'], term) for term in terms)]
+        return sorted(related, key=lambda record: not direction_matches(record['match_text'], directory_direction))
+
+    discovery_error = None
     if explicit_urls:
         hits = [
             {'url': url.rstrip('.,!?;)]}'), 'title': ''}
             for url in explicit_urls
         ]
     else:
-        web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
         try:
-            hits = await asyncio.wait_for(web.search((query[:120] + ' 官方公告') if notices_only else query[:128]), timeout=14)
-        except TimeoutError as error:
-            raise WebError('OFFICIAL_SEARCH_TIMEOUT') from error
-    faculty_search = bool(school and not notices_only and re.search(r'导师|师资|教师|研究方向|个人主页', question))
-    async def read_hits(items):
-        return await _read_hits(items, school, department, topic, requested_years, notice_terms,
-                                notices_only, explicit_urls, faculty_search, deadline)
+            if WORKFLOW_DIRECT_ONLY.get():
+                raise WebError('WEB_UNAVAILABLE')
+            web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
+            original_query = WORKFLOW_ORIGINAL_QUERY.get()
+            search_query = query if original_query else query[:128]
+            if not original_query and notices_only:
+                search_query = query[:120] + ' 官方公告'
+            if original_query:
+                hits = await asyncio.wait_for(web.search(search_query, original_query=True), timeout=14)
+            else:
+                hits = await asyncio.wait_for(web.search(search_query), timeout=14)
+            if not hits and WORKFLOW_READ_ALL.get() and not (notices_only or original_query):
+                retry_query = empty_admission_query(question, school, department)
+                remaining_seconds = deadline - asyncio.get_running_loop().time()
+                if retry_query and remaining_seconds > 1:
+                    hits = await asyncio.wait_for(web.search(retry_query), timeout=min(6, remaining_seconds))
+                    search_query = retry_query
+            if not notices_only:
+                index_query = search_query
+        except TimeoutError:
+            discovery_error = WebError('OFFICIAL_SEARCH_TIMEOUT')
+        except WebError as error:
+            if error.code not in DISCOVERY_UNAVAILABLE:
+                raise
+            discovery_error = error
+        if discovery_error:
+            hits = []
+    async def read_hits(items, index_query=None, *, prepared=None, unit=department, observed=None):
+        async def indexed_search(urls):
+            if faculty_search and department:
+                return await read_indexed_candidates(web, index_query, urls, deadline, (school, department))
+            return await read_indexed_candidates(web, index_query, urls, deadline)
+
+        return await _read_hits(items, school, unit, topic, requested_years, notice_terms,
+                                notices_only, explicit_urls, faculty_search, deadline,
+                                campus_request=(question if unit and CAMPUS_NOTICE_OFFICES.get(school) == unit
+                                                and not (notices_only or faculty_search or explicit_urls) else ''),
+                                prepared=prepared, observed=observed,
+                                recommendation_interview=recommendation_interview,
+                                indexed_search=indexed_search if index_query else None)
+    if discovery_error:
+        from .admission_documents import BULLETINS
+        from .admission_preselection import SECTIONS, eligible
+        from .official_direct import directory_pages
+
+        # The two document readers below know how to validate the original
+        # posting and attachments without a search provider. Never broaden a
+        # failed document check to an unrelated file in the same directory.
+        key = school, department
+        if school and not notices_only and re.search('老师|教授', question):
+            faculty_search = True
+        dedicated = not (faculty_search or notices_only) and (
+            (key in SECTIONS and eligible(question)) or
+            (key in BULLETINS and publication_listing(
+                school, department, question, requested_years, [], SCHOOL_DOMAINS.get(school))))
+        if not dedicated:
+            if use_directory and not WORKFLOW_DIRECT_ONLY.get() and discovery_error.code == 'WEB_UNAVAILABLE':
+                result = await read_directory()
+                if result:
+                    return result
+                raise discovery_error
+            pages, unit = await directory_pages(
+                school, department, question, requested_years, faculty_search, directory_direction, deadline,
+                owner=owner, notice_store=notice_store if WORKFLOW_DIRECT_ONLY.get() else None)
+            if pages:
+                prepared = {page['url']: (page, 'official_reader') for page in pages}
+                result = await read_hits(pages, prepared=prepared, unit=unit)
+                if result:
+                    return result
+            raise discovery_error
     if faculty_search and not explicit_urls:
         first_error = None
         primary = []
+        observed = {}
         context = FACULTY_SCOPE.get()
         direction = context[2] if context and context[:2] == (school, department) else ''
         try:
-            primary = await read_hits(hits)
-            if primary and (not direction or any(
-                term.casefold() in item.get('excerpt', '').casefold()
-                for item in primary for term in direction_terms(direction)
-            )):
+            primary = await read_hits(hits, index_query, observed=observed)
+            if primary and (not direction or any(direction_matches(item.get('excerpt', ''), direction)
+                                                  for item in primary)):
                 return primary
         except WebError as error:
             if error.code != 'OFFICIAL_CONTENT_UNAVAILABLE':
                 raise
             first_error = error
+        if use_directory and not primary:
+            verified = await read_directory()
+            if verified:
+                return verified
         # A school-wide programme directory can carry department-specific staff and research fields.
         if direction:
             query_parts = [school, department, direction, '导师名单 研究方向']
@@ -404,11 +952,12 @@ async def search_official(owner, query, *, notices_only=False):
             seconds = deadline - asyncio.get_running_loop().time()
             if seconds > 1:
                 try:
-                    directory_hits = await asyncio.wait_for(web.search(' '.join(query_parts)[:128]), min(8, seconds))
+                    directory_query = ' '.join(query_parts)[:128]
+                    directory_hits = await asyncio.wait_for(web.search(directory_query), min(8, seconds))
                     directory_hits = [hit for hit in directory_hits if re.search(r'一览|名单|名录|导师库|师资队伍', hit['title'])]
                     seconds = deadline - asyncio.get_running_loop().time()
                     if directory_hits and seconds > 1:
-                        result = await asyncio.wait_for(read_hits(directory_hits[:MAX_PAGES]), seconds)
+                        result = await asyncio.wait_for(read_hits(directory_hits[:MAX_PAGES], directory_query), seconds)
                         if result:
                             urls = {item['url'] for item in result}
                             return result + [item for item in primary if item['url'] not in urls]
@@ -419,6 +968,28 @@ async def search_official(owner, query, *, notices_only=False):
                         raise
         if primary:
             return primary
+        if (WORKFLOW_READ_ALL.get() and school in SCHOOL_DOMAINS and department
+                and not directory_urls and not named_mentor({}, question)):
+            # The school may call a department by a short name in ordinary use.
+            # Keep the user's scope, and resolve the name for this lookup only.
+            from .faculty_discovery import campus_pages
+
+            focus = re.search(
+                r'(?:机器学习|人工智能|深度学习|AI)\s*(?:用于|应用于|做|[+＋])\s*[㐀-鿿]{1,12}?'
+                r'(?=相关|方向|的(?:老师|导师)|\s|[？?，,。]|$)', question, re.I)
+            aim = direction or (focus[0] if focus else directory_direction)
+            if not aim and '机器学习' in question:
+                aim = '机器学习'
+            prior = {official_url(hit['url'], DOMAINS) for hit in hits}
+            pages, unit = await campus_pages(
+                web, school, department, aim, min(deadline, asyncio.get_running_loop().time() + 15),
+                prior, list(observed.values()),
+            )
+            if pages:
+                prepared = {page['url']: (page, method) for page, method in pages}
+                records = await read_hits([p for p, _ in pages], prepared=prepared, unit=unit)
+                if records:
+                    return records
         # Search for alternative faculty pages rather than retrying a blocked page.
         subject = re.sub(r'教师主页|个人主页|研究方向|导师|师资|教师|介绍|简介|推荐|名单|教授', ' ', remaining).strip()
         remaining = deadline - asyncio.get_running_loop().time()
@@ -441,7 +1012,7 @@ async def search_official(owner, query, *, notices_only=False):
                 if alternative_hits and remaining > 0:
                     alternative_hits.sort(key=lambda item: not bool(re.search(
                         r'教师|师资|导师|教授|个人简介|团队成员|研究人员', item['title'])))
-                    result = await asyncio.wait_for(read_hits(alternative_hits[:MAX_PAGES]), remaining)
+                    result = await asyncio.wait_for(read_hits(alternative_hits[:MAX_PAGES], detail_query[:128]), remaining)
                     if result:
                         return result
             except TimeoutError:
@@ -449,18 +1020,119 @@ async def search_official(owner, query, *, notices_only=False):
         if first_error:
             raise first_error
         return []
-    return await read_hits(hits)
+    if (WORKFLOW_READ_ALL.get() or discovery_error) and not (explicit_urls or notices_only):
+        from .admission_preselection import eligible, preselection, safe_fallback
+
+        if department and school in SCHOOL_DOMAINS and eligible(question):
+            seconds = min(10, deadline - asyncio.get_running_loop().time())
+            if seconds > 1:
+                try:
+                    selected = await asyncio.wait_for(asyncio.to_thread(
+                        preselection, hits, school, department, SCHOOL_DOMAINS[school],
+                        question, requested_years, seconds), seconds)
+                    if selected:
+                        page, cohort, historic, excerpt = selected
+                        rows = await _read_hits([page], school, department, topic, {cohort}, notice_terms,
+                                                False, [], False, deadline,
+                                                prepared={page['url']: (page, 'official_reader')})
+                        if rows:
+                            if excerpt and excerpt in rows[0]['read_text']:
+                                rows[0]['excerpt'] = excerpt
+                            if historic:
+                                rows[0]['title'] += '（历史通知）'
+                            return rows
+                except (OSError, ValueError, RecursionError):
+                    pass
+            hits = safe_fallback(hits)
+        listing = publication_listing(school, department, question, requested_years, hits,
+                                      SCHOOL_DOMAINS.get(school))
+        if listing:
+            year = next(iter(requested_years))
+            seconds = min(12, deadline - asyncio.get_running_loop().time())
+            if seconds <= 1:
+                raise WebError('OFFICIAL_READ_TIMEOUT')
+            try:
+                page = await asyncio.wait_for(asyncio.to_thread(
+                    read_publication, listing, school, department, year, timeout=seconds - 0.3,
+                ), seconds)
+                if page:
+                    # Feed the verified article back through the normal scope and relevance checks.
+                    rows = await read_hits([page], prepared={page['url']: (page, 'official_reader')})
+                    if rows:
+                        return rows
+            except WebError as error:
+                if error.code in FINAL_PAGE_ERRORS or error.code == 'OFFICIAL_PUBLICATION_AMENDED':
+                    raise WebError('OFFICIAL_CONTENT_UNAVAILABLE') from None
+            except TimeoutError:
+                pass
+            # Do not reopen the stale viewer, unrelated attachments or candidate
+            # lists after the publishing college supplied a different document.
+            if discovery_error:
+                raise discovery_error
+            permitted = safe_publication_hits(hits, school, department, year)
+            rows = await read_hits(permitted) if permitted else []
+            return [row for row in rows if safe_publication_text(row['read_text'])]
+    if discovery_error:
+        raise discovery_error
+    if not recommendation_interview:
+        return await read_hits(hits, index_query)
+    token = ADMISSION_HTML.set((school, department))
+    try:
+        rows = await read_hits(hits, index_query)
+        if rows and (re.search('成绩|双选|双向选择|拟录取|名单|分数线', question)
+                     or not all(re.search('成绩|双选|双向选择|拟录取|名单|分数线', row['title']) for row in rows)):
+            return rows
+        # Result notices often outrank the interview plan in the index. If
+        # they are all we found, check one verified listing within the same
+        # deadline. Never lose the originals if this optional read fails.
+        if rows:
+            deadline = min(deadline, asyncio.get_running_loop().time() + 9)
+        linked = await admission_section_hits(hits, school, department, deadline)
+        if rows:
+            seen = {row['url'] for row in rows}
+            linked = [hit for hit in linked if hit['url'] not in seen and
+                      re.search('方案|实施|安排|办法|细则|考核内容',hit['title'])][:1]
+        seconds = deadline - asyncio.get_running_loop().time()
+        if linked and seconds > 1:
+            try:
+                extra = await asyncio.wait_for(read_hits(linked), seconds)
+            except TimeoutError:
+                return rows
+            except WebError:
+                if not rows:
+                    raise
+                return rows
+            additions = [item for item in extra if item['url'] not in {row['url'] for row in rows}]
+            return [*additions, *rows]
+        return rows
+    finally:
+        ADMISSION_HTML.reset(token)
 
 
 async def _read_hits(hits, school, department, topic, requested_years, notice_terms,
-                     notices_only, explicit_urls, faculty_search, deadline):
+                     notices_only, explicit_urls, faculty_search, deadline, *, indexed_search=None,
+                     recommendation_interview=False, prepared=None, observed=None, campus_request=''):
     candidates = {}
+    listed_urls = {}
+    scope_directories = FACULTY_DIRECTORIES.get((school, department)) if faculty_search and not explicit_urls else None
+    faculty_host = urlsplit(scope_directories[0]).hostname if scope_directories else None
     for hit in hits:
         url = official_url(hit['url'], DOMAINS)
         title = hit['title']
-        if not url or (not explicit_urls and portal(url, title) and not (notices_only and section_heading(title))) or competing_school(title, school):
+        if recommendation_interview and url and admission_index(url,title):
             continue
+        if not url or competing_school(title, school):
+            continue
+        if campus_request and title and not campus_matches(title, campus_request):
+            continue
+        if not explicit_urls and portal(url, title) and not (notices_only and section_heading(title)):
+            name = listed_name(url, title) if faculty_search and department else ''
+            if not name:
+                continue
+            listed_urls[url] = name
         if school in SCHOOL_DOMAINS and institution_domain(url) != SCHOOL_DOMAINS[school]:
+            continue
+        if faculty_host and urlsplit(url).hostname != faculty_host:
             continue
         score = 2 * bool(topic.search(title)) + 2 * bool(requested_years.intersection(YEAR.findall(title)))
         score += sum(bool(name and name in title) for name in (school, department))
@@ -475,12 +1147,24 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
     if not WORKFLOW_READ_ALL.get(): selected = selected[:MAX_PAGES]
     if explicit_urls and not selected:
         raise WebError('OFFICIAL_URL_REQUIRED')
-    if notices_only:
+    if prepared is not None:
+        pages = [prepared[url] for url in selected]
+    elif notices_only:
         pages = await read_notice_candidates(selected, topic, deadline)
     else:
         pages = await asyncio.gather(*(read_candidate(url) for url in selected), return_exceptions=True)
+        for index, (requested, item) in enumerate(zip(selected, pages)):
+            if (requested in listed_urls and not isinstance(item, BaseException)
+                    and item[0].get('url') != requested):
+                pages[index] = WebError('OFFICIAL_REDIRECT_BLOCKED')
+        failed_urls = [url for url, page in zip(selected, pages)
+                       if isinstance(page, WebError) and page.code == 'OFFICIAL_CONNECTION_FAILED']
+        if indexed_search and failed_urls:
+            indexed_pages = await indexed_search(failed_urls)
+            pages = [indexed_pages.get(url, page) for url, page in zip(selected, pages)]
     results = []
     seen = set()
+    published_pages = set()
     blocked = False
     for item in pages:
         if isinstance(item, WebError):
@@ -489,14 +1173,22 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
         if isinstance(item, BaseException):
             raise item
         page, method = item
+        if (observed is not None and method != 'official_index'
+                and page['url'] in selected and institution_domain(page['url']) == SCHOOL_DOMAINS.get(school)):
+            observed[page['url']] = (page, method)
         site_title, text = page['title'], page['text']
         title = page.get('article_heading') or site_title
         cleaned_title, site_labels = split_site_labels(site_title, page.get('site_name'))
+        profile = profile_heading(site_title, title, page.get('site_name')) if not notices_only else ''
         if notices_only:
             if not page.get('article_heading') or is_site_label(title, page.get('site_name')):
                 title = cleaned_title
+        elif profile:
+            title = profile
         elif (topic.search(site_title) and not topic.search(title)) or (YEAR.search(site_title) and not YEAR.search(title)):
             title = site_title
+        if campus_request and not campus_matches(title, campus_request):
+            continue
         if requested_years:
             article_years = set(YEAR.findall(title)) or set(YEAR.findall(text[:1200]))
             if requested_years.isdisjoint(article_years):
@@ -505,21 +1197,46 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
             if heading.strip():
                 text = text.removeprefix(heading.strip() + '\n')
         url = official_url(page['url'], DOMAINS)
-        if not url or url in seen or portal(url, title):
+        if not url or url in seen or (faculty_host and urlsplit(url).hostname != faculty_host):
             continue
+        listed = ''
+        if portal(url, title):
+            if not faculty_search or url not in listed_urls or competing_school(site_title, school):
+                continue
+            listed = listed_profile(url, site_title, text, school, department)
+            if not listed or listed_urls[url] != listed_name(url, site_title):
+                continue
+            title = listed_urls[url]
         kind = (page.get('_discovery') or inspect_text(url, title, text)).get('kind')
-        if kind in ('home', 'section'):
+        if kind in ('home', 'section') or navigation_only_admissions_section(site_title, text):
+            continue
+        if recommendation_interview and (
+                not re.search(r'推免|推荐免试|免试攻读', title + text[:1200])
+                or not re.search(r'复试|面试|考核', title + text[:1200])
+                or (re.search(r'统考|博士研究生招生', title) and not re.search(r'推免|推荐免试', title))):
             continue
         if notices_only:
             if not NOTICE_TITLE.search(title) or PROFILE_TITLE.search(title) or (NEWS_TITLE.search(title) and not re.search(r'报名(?:即将|即刻|即日|将于[0-9一二三四五六七八九十年月日号时分点：:./ -]{0,30})?结束$', title)):
                 continue
             if not all(term.search(title) or term.search(text) for term in notice_terms):
                 continue
-        excerpt = ''
-        if faculty_search:
+        excerpt = listed
+        if faculty_search and not listed:
+            if _conflicting_faculty(page, school, department):
+                continue
+            if prepared is not None:
+                from .faculty_discovery import identified_profile
+
+                identity = identified_profile(page, school)
+                if identity and identity[1] == department:
+                    title, excerpt = identity[0], identity[2][:260]
+                    text = site_title + '\n' + text.lstrip()
+                elif (school in site_title and re.search(r'导师.{0,10}一览表', site_title)
+                      and department in text and institution_domain(url) == SCHOOL_DOMAINS.get(school)):
+                    excerpt = next((line for line in text.splitlines() if department in line), '')[:260]
             context = FACULTY_SCOPE.get()
-            if context and context[:2] == (school, department) and (school_owns_page(page, school) or (school in title and institution_domain(url) in context[3])):
-                excerpt = directory_excerpt(title, text, department, context[2])
+            if not excerpt and context and context[:2] == (school, department) and (school_owns_page(page, school) or (school in title and institution_domain(url) in context[3])):
+                excerpt = directory_excerpt(title, text, department, context[2], school)
             excerpt = excerpt or faculty_excerpt(site_title, text, school, department)
             bio = faculty_bio(title, text, school, department)
             if bio:
@@ -530,6 +1247,14 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
             school, department, topic, allow_title_evidence=notices_only,
         )
         if excerpt:
+            if profile and not text.lstrip().startswith(site_title + '\n'):
+                text = site_title + '\n' + text.lstrip()
+            is_pdf = urlsplit(url).path.casefold().endswith('.pdf') or pdf_target(url)
+            if not explicit_urls and method != 'official_index' and not is_pdf and not page.get('text_truncated'):
+                same_page = (urlsplit(url).hostname, title, text)
+                if same_page in published_pages:
+                    continue
+                published_pages.add(same_page)
             seen.add(url)
             results.append({
                 'platform': 'official',
@@ -544,5 +1269,15 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
                 'invitation': notice_invitation(page, site_labels, school, department),
             })
     if blocked and not results:
+        if explicit_urls and len(pages) == 1 and isinstance(pages[0], WebError):
+            raise pages[0]
         raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
     return results
+
+
+async def search_official_fallback(owner, query, *, original_query, notice_store=None):
+    token = WORKFLOW_ORIGINAL_QUERY.set(original_query)
+    try:
+        return await search_official(owner, query, notice_store=notice_store)
+    finally:
+        WORKFLOW_ORIGINAL_QUERY.reset(token)

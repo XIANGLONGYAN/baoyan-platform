@@ -9,6 +9,9 @@ import httpx2
 def now(): return datetime.now(timezone.utc).isoformat()
 
 class WebError(ValueError):
+    status_code = None
+    short_rate_limit = False
+
     def __init__(self, code): self.code = code
 
 
@@ -49,15 +52,24 @@ class NativeWeb:
             async with httpx2.AsyncClient(timeout=35, trust_env=False) as client:
                 response = await client.post('https://api.deepseek.com/v1/tools/' + endpoint,
                     headers={'Authorization': 'Bearer ' + self.settings.key}, json=payload)
-            if response.status_code == 402: raise WebError('MODEL_INSUFFICIENT_BALANCE')
-            if response.status_code in (401, 429): raise WebError('MODEL_QUOTA_OR_AUTH')
+            if response.status_code in (401, 402, 403, 429):
+                from .model_api import provider_status
+                status = response.status_code
+                code = {402: 'MODEL_INSUFFICIENT_BALANCE', 403: 'WEB_PAGE_UNAVAILABLE'}.get(status, 'MODEL_QUOTA_OR_AUTH')
+                body = None
+                if status == 429:
+                    try:
+                        body = response.json()
+                    except (ValueError, TypeError, AttributeError):
+                        body = getattr(response, 'text', '')
+                raise provider_status(WebError(code), status, getattr(response, 'headers', None), body)
             if response.status_code != 200: raise WebError('WEB_PAGE_UNAVAILABLE')
             return response.json()
         except WebError: raise
         except Exception: raise WebError('WEB_UNAVAILABLE') from None
 
-    async def search(self, query):
-        if not isinstance(query, str) or not 1 <= len(query.strip()) <= 128:
+    async def search(self, query, *, original_query=False):
+        if not isinstance(query, str) or not 1 <= len(query.strip()) <= (1000 if original_query else 128):
             raise WebError('SEARCH_QUERY_INVALID')
         data = await self.post('search', {'query': query, 'count': 6, 'need_content': False})
         if not isinstance(data.get('results'), list): raise WebError('WEB_INVALID_RESPONSE')

@@ -1,6 +1,8 @@
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import json
+import multiprocessing
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -104,11 +106,74 @@ def test_engine_exception_is_redacted(tmp_path):
 def test_worker_lock_excludes_second_process(tmp_path):
     with worker_lock(tmp_path):
         code = "from pathlib import Path; from baoyan.modules.xiaohongshu.worker import worker_lock\nwith worker_lock(Path(__import__('sys').argv[1])): pass"
-        result = subprocess.run([sys.executable, "-c", code, str(tmp_path)], capture_output=True, text=True)
+        result = subprocess.run([sys.executable, "-X", "utf8", "-c", code, str(tmp_path)],
+                                capture_output=True, encoding="utf-8", timeout=45)
         assert result.returncode != 0
         assert "已有worker" in result.stderr
     with worker_lock(tmp_path):
         pass
+
+
+def _race_consumer(directory, task_id, start, reports, crash):
+    start.wait(timeout=45)
+    try:
+        with worker_lock(directory):
+            store = TaskStore(directory / "tasks.sqlite3")
+            assert store.claim(task_id) is not None
+            reports.put(("owner", os.getpid()))
+            assert crash.wait(timeout=45)
+            os._exit(23)  # Intentionally bypass finally to exercise OS lock release.
+    except RuntimeError as exc:
+        if "已有worker" not in str(exc):
+            raise
+        reports.put(("busy", os.getpid()))
+
+
+def test_concurrent_worker_start_crash_and_recovery(tmp_path):
+    store = TaskStore(tmp_path / "tasks.sqlite3")
+    active, _ = store.create(ResearchRequest(mode="collect", keywords=["合成"]), "internal")
+    pending, _ = store.create(ResearchRequest(mode="collect", keywords=["待处理"]), "internal")
+    ctx = multiprocessing.get_context("spawn")
+    start, reports, crash = ctx.Barrier(2), ctx.Queue(), ctx.Event()
+    contenders = [ctx.Process(target=_race_consumer, args=(tmp_path, active.id, start, reports, crash))
+                  for _ in range(2)]
+    try:
+        for process in contenders:
+            process.start()
+        outcomes = dict(reports.get(timeout=60) for _ in contenders)
+        assert set(outcomes) == {"busy", "owner"}
+        assert (tmp_path / "worker.lock").read_text() == str(outcomes["owner"])
+        assert store.get(active.id).status == "running"
+        assert store.queued_ids() == [pending.id]
+        crash.set()
+        for process in contenders:
+            process.join(timeout=15)
+            assert process.exitcode == (23 if process.pid == outcomes["owner"] else 0)
+    finally:
+        for process in contenders:
+            if process.is_alive():
+                process.kill()
+                process.join(timeout=15)
+        reports.close()
+    with worker_lock(tmp_path):
+        assert store.recover_interrupted() == 1
+        assert store.get(active.id).status == "interrupted"
+        assert store.recover_interrupted() == 0
+        assert store.queued_ids() == [pending.id]
+
+
+def test_worker_lock_replaces_stale_pid_and_releases_on_exception(tmp_path):
+    path = tmp_path / "worker.lock"
+    path.write_text("9999999999999")
+    with pytest.raises(ValueError, match="offline test"):
+        with worker_lock(tmp_path):
+            assert path.read_text() == str(os.getpid())
+            raise ValueError("offline test")
+    with worker_lock(tmp_path):
+        other = tmp_path / "other"
+        other.mkdir()
+        with worker_lock(other):
+            assert (other / "worker.lock").read_text() == str(os.getpid())
 
 
 def test_generated_token_persists_and_is_not_in_repr(tmp_path, monkeypatch):

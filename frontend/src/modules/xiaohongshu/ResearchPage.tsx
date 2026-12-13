@@ -294,8 +294,8 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     onMutate: () => setPollError(''),
     onSuccess: data => { lastQrId.current = data.qr_id ?? undefined; },
   });
-  const expiresAt = qr.data?.expires_at ?? 0;
-  const expired = Boolean(qr.data?.qr_id && (expiredCode === qr.data.qr_id || Date.now() >= expiresAt * 1000));
+  const deadline = qr.data?.deadline ?? 0;
+  const expired = Boolean(qr.data?.qr_id && (expiredCode === qr.data.qr_id || performance.now() >= deadline));
   const openedInitially = useRef(false);
   const loadQr = qr.mutate;
 
@@ -312,7 +312,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
     let stopped = false;
     let probeTimer: number;
     const codeId = qr.data?.qr_id;
-    const clock = codeId ? window.setTimeout(() => setExpiredCode(codeId), Math.max(0, expiresAt * 1000 - Date.now())) : undefined;
+    const clock = codeId ? window.setTimeout(() => setExpiredCode(codeId), Math.max(0, deadline - performance.now())) : undefined;
     async function probe() {
       try {
         const task = await retryTaskAfterLogin(id);
@@ -320,7 +320,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
       } catch (error) {
         if (stopped) return;
         if (error instanceof ApiError && ['LOGIN_NOT_READY', 'LOGIN_CHECK_UNAVAILABLE', 'LOGIN_PROBE_BUSY'].includes(error.code)) {
-          if (Date.now() < expiresAt * 1000) probeTimer = window.setTimeout(probe, 8000);
+          if (performance.now() < deadline) probeTimer = window.setTimeout(probe, 8000);
         } else {
           setPollError(errorMessage(error));
         }
@@ -332,7 +332,7 @@ function DemoLogin({ id, disabled, onRecovered }: { id: string, disabled: boolea
       window.clearTimeout(probeTimer);
       window.clearTimeout(clock);
     };
-  }, [id, qr.isSuccess, qr.data?.image, qr.data?.qr_id, disabled, expiresAt, onRecovered, open]);
+  }, [id, qr.isSuccess, qr.data?.image, qr.data?.qr_id, disabled, deadline, onRecovered, open]);
 
   function show() {
     dialog.current?.showModal();

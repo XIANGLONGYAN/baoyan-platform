@@ -12,6 +12,7 @@ from contextlib import asynccontextmanager
 from contextvars import ContextVar
 import re
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import urlsplit, urljoin
 
 from baoyan.web_sources import WebError
@@ -124,22 +125,95 @@ def visible_profile_in_use(directory):
     return (b' '+profile_arg+b' ' in b' '+args+b' ' and b' --headless' not in b' '+args)
 
 
+class _LoginWindow(NamedTuple):
+    driver: object
+    context: object
+    opening_revision: str = ''
+
+
 # Local interactive authorization and the user's explicit retry may share a live context.
 # The key includes the private root as well as the account.
-_visible_contexts = {}
+_visible_contexts: dict[Path, _LoginWindow] = {}
 _visible_lock = asyncio.Lock()
+
+
+def authorization_window_open(root, owner):
+    """An open login window only signals whether the caller should keep polling."""
+    directory = owner_directory(root, owner)
+    window = _visible_contexts.get(directory)
+    if window:
+        return any(not page.is_closed() for page in window.context.pages)
+    return visible_profile_in_use(directory)
+
+
+async def authorization_state(root, owner):
+    """Only inspect the workbench's already opened, account-specific login tab."""
+    from playwright.async_api import Error
+    directory = owner_directory(root, owner)
+    window = _visible_contexts.get(directory)
+    if not window or not window.context.pages:
+        return False
+    page = window.context.pages[0]
+    try:
+        async with asyncio.timeout(2):
+            if urlsplit(page.url).netloc != 'www.xiaohongshu.com' or not page.url.startswith('https://'):
+                return False
+            await check_page(page)
+            # The editor alone can also be rendered for a signed-out visitor.
+            if not await page.locator('.main-container .user a[href^="/user/profile/"]').first.is_visible():
+                return False
+            await check_page(page)
+            if page.is_closed() or _visible_contexts.get(directory) is not window:
+                return False
+            if not page.url.startswith('https://www.xiaohongshu.com/'):
+                return False
+            # Record confirmation now, even if the user closes the window
+            # before searching. Never supersede a scan made after it opened.
+            previous = window.opening_revision
+            if previous and _confirmed_revision(directory) != previous:
+                try:
+                    if session_revision(owner)[1] == previous:
+                        (directory / '.workbench-session-revision').write_text(previous, encoding='ascii')
+                except OSError:
+                    pass  # A read-only volume does not invalidate the live confirmation.
+            return True
+    except (DiandianError, Error, TimeoutError, OSError, ValueError):
+        return False
+
+
+def session_revision(owner):
+    collector = os.environ.get('XHS_SESSION_ROOT')
+    if not collector:
+        return None, ''
+    seed = owner_directory(collector, owner) / 'cookies.json'
+    try:
+        stat = seed.stat()
+    except FileNotFoundError:
+        return None, ''
+    return seed, f'{stat.st_mtime_ns}-{stat.st_size}-{stat.st_ino}'
+
+
+def _confirmed_revision(directory):
+    try:
+        return (directory / '.workbench-session-revision').read_text(encoding='ascii')
+    except (OSError, UnicodeError):
+        return ''
 
 
 async def open_authorization(root, owner):
     from playwright.async_api import async_playwright, Error
     directory=owner_directory(root,owner)
     async with _visible_lock:
-        pair=_visible_contexts.get(directory)
-        if pair and pair[1].pages:
+        window = _visible_contexts.get(directory)
+        if window and window.context.pages:
             return 'opened'
         if visible_profile_in_use(directory):
             return 'opened'  # Existing native window may still be scanning.
         directory.mkdir(mode=0o700,parents=True,exist_ok=True)
+        try:
+            _, opening_revision = session_revision(owner)
+        except OSError:
+            opening_revision = ''
         driver=await async_playwright().start()
         context=None
         try:
@@ -151,9 +225,10 @@ async def open_authorization(root, owner):
                     if name in os.environ})
             page=(context.pages or [await context.new_page()])[0]
             await page.goto('https://www.xiaohongshu.com/ai_chat',wait_until='domcontentloaded')
-            _visible_contexts[directory]=(driver,context)
+            window = _LoginWindow(driver, context, opening_revision)
+            _visible_contexts[directory] = window
             def closed(*_):
-                if _visible_contexts.get(directory)==(driver,context):
+                if _visible_contexts.get(directory) is window:
                     _visible_contexts.pop(directory,None)
                 async def stop_driver():
                     await asyncio.sleep(0.2)  # Let Chromium finish the context.close reply.
@@ -176,19 +251,21 @@ async def scheduled_context(root, owner):
     from playwright.async_api import Error, async_playwright
     if not enabled():
         raise WebError('DIANDIAN_NOT_CONFIGURED')
-    key = hashlib.sha256(owner.encode()).hexdigest()
     directory = owner_directory(root,owner)
     active = _visible_contexts.get(directory)
-    if active and active[1].pages:
+    if active and active.context.pages:
         if not USE_AUTH_WINDOW.get():
             raise WebError('DIANDIAN_AUTH_WINDOW_OPEN')
-        await check_page(active[1].pages[0])
-        yield active[1]
+        await check_page(active.context.pages[0])
+        yield active.context
+        # A manual retry can finish before the frontend polls the window.
+        if (active.opening_revision and _visible_contexts.get(directory) is active
+                and _confirmed_revision(directory) != active.opening_revision):
+            await authorization_state(root, owner)
         return
     if visible_profile_in_use(directory):
         raise WebError('DIANDIAN_AUTH_WINDOW_OPEN')
-    collector = os.environ.get('XHS_SESSION_ROOT')
-    seed = Path(collector) / key / 'cookies.json' if collector else None
+    seed, revision = session_revision(owner)
     if not directory.is_dir() and not (seed and seed.is_file()):
         raise WebError('DIANDIAN_LOGIN_REQUIRED')
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -201,8 +278,11 @@ async def scheduled_context(root, owner):
             code = 'DIANDIAN_BUSY' if any(word in str(exc) for word in ('SingletonLock','ProcessSingleton','profile in use')) else 'DIANDIAN_BROWSER_UNAVAILABLE'
             raise WebError(code) from None
         try:
-            if seed and seed.is_file():
+            if seed and seed.is_file() and _confirmed_revision(directory) != revision:
                 cookies = json.loads(seed.read_text(encoding='utf8'))
+                # The collector stores newer sessions in an envelope; older ones are bare lists.
+                if isinstance(cookies, dict):
+                    cookies = cookies.get('cookies')
                 allowed = []
                 for row in cookies if isinstance(cookies,list) else []:
                     if not isinstance(row,dict):
@@ -279,12 +359,14 @@ async def ask(context, page, question):
         await page.wait_for_timeout(1500)
         await check_page(page)
         messages = page.locator('.ai-message')
-        if not await messages.count():
+        count = await messages.count()
+        if count <= before:
+            stable = 0
             continue
-        message = messages.last
+        if count != before + 1:
+            raise DiandianError('DIANDIAN_TURN_CHANGED')
+        message = messages.nth(before)
         current = await answer_text(message)
-        if await messages.count() <= before and current == before_text:
-            continue
         stable = stable + 1 if current and current == last else 0
         last = current
         # Do not treat a brief pause in a still streaming answer as completion.
@@ -294,7 +376,15 @@ async def ask(context, page, question):
             break
     if not answer:
         raise DiandianError('DIANDIAN_ANSWER_TIMEOUT')
-    header = messages.last.locator('.xhs-spark-source-header')
+    # An edited/restored older chat is not an answer to the current question.
+    async def current_header():
+        if (await messages.count() != before + 1
+                or (before and await answer_text(messages.nth(before - 1)) != before_text)
+                or await answer_text(message) != answer):
+            raise DiandianError('DIANDIAN_TURN_CHANGED')
+        return message.locator('.xhs-spark-source-header')
+
+    header = await current_header()
     if not await header.count():
         raise DiandianError('DIANDIAN_REFERENCES_MISSING')
     await header.click()
@@ -324,7 +414,7 @@ async def ask(context, page, question):
         if page.url != 'https://www.xiaohongshu.com/ai_chat' and not await drawer.is_visible():
             # Navigation can close the panel; use real back navigation to restore it.
             await page.go_back(wait_until='domcontentloaded')
-            header = page.locator('.ai-message').last.locator('.xhs-spark-source-header')
+            header = await current_header()
             if await header.count() and not await drawer.is_visible():
                 await header.click()
         await page.wait_for_timeout(600)

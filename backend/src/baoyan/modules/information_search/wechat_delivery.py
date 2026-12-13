@@ -2,11 +2,12 @@
 from importlib.util import find_spec
 import json
 import re
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from baoyan.modules.message_sources.wechat import query_params
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, candidate_url, selected_ids, university_accounts
 from baoyan.web_sources import WebError
 
@@ -97,7 +98,7 @@ def carry_legacy_rating(db, owner, old_key, canonical_key):
 def same_short_url(stored, current, identity):
     if not candidate_url(stored) or urlsplit(stored).scheme != 'https' or urlsplit(stored).path != urlsplit(current).path:
         return False
-    query = parse_qs(urlsplit(stored).query, keep_blank_values=True)
+    query = query_params(urlsplit(stored).query, keep_blank_values=True)
     return all(name not in query or query[name] == [part]
                for name, part in zip(('__biz','mid','idx'), identity, strict=True))
 
@@ -168,10 +169,32 @@ def record(db, follow, evidence, error, now):
     ready = db.execute('SELECT 1 FROM wechat_delivery_cursors WHERE follow_id=?', (identifier,)).fetchone()
     if not ready:
         ready = has_prior_baseline(db, identifier)
-        if ready or (evidence and not error):
+        # An exact match in this subscription's verified history establishes
+        # the cursor without re-reading (or re-delivering) the original.
+        if ready or ((evidence or follow.get('matched_publisher_history')) and not error):
             db.execute('INSERT INTO wechat_delivery_cursors VALUES(?)', (identifier,))
+    cutoff=None
+    current_topics=[]
+    if follow.get('public_publication_check'):
+        saved=db.execute('SELECT criteria FROM follows WHERE owner=? AND id=?',(follow['owner'],identifier)).fetchone()
+        if not saved:
+            return
+        current_topics=json.loads(saved['criteria']).get('publisher_topics',[])
+        cutoff=follow['criteria'].get('follow_started_at')
+        if not cutoff:
+            # Legacy publisher subscriptions normally have a verified seed recorded at enrollment.
+            cutoff=db.execute('SELECT MIN(found) FROM follow_evidence WHERE follow_id=?',(identifier,)).fetchone()[0]
+        if cutoff is not None and evidence:
+            ready=True
     for key,title,url,excerpt in evidence:
         normalize_key(db, follow, key, url)
+        if follow.get('public_publication_check'):
+            hit=follow.get('verified_articles',{}).get((key,url))
+            if cutoff is None or hit is None or not hit._published_at or not cutoff < hit._published_at <= now:
+                continue
+            content=''.join((hit.title+' '+hit._read_text).casefold().split())
+            if any(''.join(topic.casefold().split()) not in content for topic in current_topics):
+                continue
         if ready:
             db.execute("""INSERT OR IGNORE INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
                 SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (

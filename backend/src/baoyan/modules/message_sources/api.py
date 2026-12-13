@@ -152,8 +152,10 @@ def create_router(path, owner_dependency, *, follow_path=None):
             raise HTTPException(422, detail={'code': str(error) if str(error).startswith('MESSAGE_') else 'MESSAGE_ARTICLE_UNREADABLE'}) from None
         except Exception:
             raise HTTPException(502, detail={'code': 'MESSAGE_ARTICLE_UNREADABLE'}) from None
-        count = deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner, path=path)
-        return Imported(created=count, provenance='article', **result)
+        imported = Imported(created=0, provenance='article', **result)
+        imported.created = deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner,
+                                   path=path, article=result)
+        return imported
 
     @router.post('/wechat/search', response_model=WeChatResults)
     async def search(payload: WeChatQuery, owner: str = Depends(owner_dependency)):

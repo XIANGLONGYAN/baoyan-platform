@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from contextlib import contextmanager
+import errno
 from functools import partial
 import os
 from pathlib import Path
@@ -17,21 +18,36 @@ from .store import TaskStore
 
 @contextmanager
 def worker_lock(directory: Path):
-    """Only one consumer may use this account/state directory (macOS/Linux v0.1)."""
-    import fcntl
+    """Hold a nonblocking OS lock for the lifetime of this directory's consumer."""
     path = directory / "worker.lock"
-    descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
-    with os.fdopen(descriptor, "w") as handle:
+    descriptor = os.open(path, os.O_RDWR | os.O_CREAT | getattr(os, "O_BINARY", 0), 0o600)
+    with os.fdopen(descriptor, "r+b") as handle:
         try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            if os.name == "nt":
+                import msvcrt
+                # Windows byte locks are mandatory. Lock past the PID so that
+                # status readers can still read it, even on a new empty file.
+                handle.seek(64)
+                msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            if exc.errno not in (errno.EACCES, errno.EAGAIN):
+                raise
             raise RuntimeError("此数据目录已有worker运行；单账号初版只允许一个worker。") from None
         try:
-            handle.write(str(os.getpid()))
+            handle.seek(0)
+            handle.write(str(os.getpid()).encode("ascii"))
+            handle.truncate()
             handle.flush()
             yield
         finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
+            if os.name == "nt":
+                handle.seek(64)
+                msvcrt.locking(descriptor, msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(descriptor, fcntl.LOCK_UN)
 
 
 class RequestedCancellation(Exception):

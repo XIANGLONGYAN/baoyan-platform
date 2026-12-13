@@ -243,10 +243,16 @@ async def test_budget_stops_preserve_cards_across_chunks_goals_and_composition(t
         response=await client.post('/w/workflow/turns',json=body())
         result=response.json()
         if mode=='invalid_composition':
-            assert result['state']=='failed' and result['cards']==[]
+            assert result['state']=='completed' and len(result['cards'])==2
+            assert result['answer_blocks']
+            assert all(cite['doc_id']!='not-provided'
+                       for block in result['answer_blocks'] for cite in block['citations'])
         else:
             assert result['state']=='completed' and len(result['cards'])==(2 if mode=='compose' else 1)
-            assert result['answer_blocks']==[]
+            assert result['answer_blocks']
+            assert {cite['url'] for block in result['answer_blocks'] for cite in block['citations']} <= {
+                card['url'] for card in result['cards']
+            }
             assert not any(stage=='compose' for stage,_ in f.calls)
 
 

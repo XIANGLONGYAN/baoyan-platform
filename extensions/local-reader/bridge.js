@@ -1,14 +1,12 @@
 (() => {
   const channel = "yanlu-local-reader-v2";
-  if (
-    ![
-      "https://yanluai.cn",
-      "http://localhost:5173",
-      "http://127.0.0.1:5173",
-    ].includes(location.origin) ||
-    window.top !== window
-  )
-    return;
+  const origins = /* workbench-origins */ [
+    "https://yanluai.cn",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:18476",
+  ];
+  if (!origins.includes(location.origin) || window.top !== window) return;
   if (globalThis.yanluReaderBridgeActive) return;
   globalThis.yanluReaderBridgeActive = true;
   const markedUser = () => document.documentElement?.dataset.yanluReaderUser;
@@ -50,7 +48,7 @@
       event.source !== window ||
       !reply ||
       job?.channel !== channel ||
-      !["ping", "read"].includes(job.action) ||
+      !["ping", "read", "zhihu-status"].includes(job.action) ||
       typeof job.requestId !== "string"
     )
       return;
@@ -70,7 +68,7 @@
     }
     async function allowed() {
       if (!(await account(job.userId))) return false;
-      if (job.action === "ping") return true;
+      if (job.action === "ping" || job.action === "zhihu-status") return true;
       if (typeof job.itemId !== "string" || job.itemId.length > 64)
         return false;
       const item = await get(
@@ -111,14 +109,19 @@
       });
       service = chrome.runtime.connect({ name: channel });
       service.onDisconnect.addListener(() => end({ status: "cancelled" }));
+      let latestState = 0;
       service.onMessage.addListener(async (value) => {
         if (ended) return;
         if (["reading", "login_required"].includes(value.status))
           return send(value);
         try {
-          if (value.status === "ok" && !(await allowed()))
+          // The account check for a previous tab state may finish last.
+          const state = job.action === "zhihu-status" ? ++latestState : 0;
+          if ((value.status === "ok" || job.action === "zhihu-status") && !(await allowed()))
             return end({ status: "cancelled" });
-          end(value);
+          if (ended || state !== latestState) return;
+          if (job.action === "zhihu-status" && value.status === "zhihu-state") send(value);
+          else end(value);
         } catch {
           end({ status: "cancelled" });
         }
