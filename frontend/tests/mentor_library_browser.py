@@ -30,6 +30,12 @@ def verify(browser, width, operation):
         elif path.endswith('/profile-intake'): data={'revisions':[]}
         elif path == '/web-api/mentor-discovery/capabilities':
             data={'ready': True}
+        elif path == '/web-api/mentor-library/mentors' and query.get('department') == ['化工学院']:
+            assert query.get('institution') == ['天津大学']
+            data = {'dataset_version': 'v1', 'total': 2, 'items': [
+                {'id': 'M1', 'name': '合成化工导师', 'institution': '天津大学', 'department': '化工学院'},
+                {'id': 'M2', 'name': '其他院系导师', 'institution': '天津大学', 'department': '机械学院'},
+            ]}
         elif path == '/web-api/mentor-discovery/jobs':
             data=history if owner[0]=='first' else [job('OTHER')]
         elif path.startswith('/web-api/mentor-discovery/jobs/'):
@@ -91,6 +97,16 @@ def verify(browser, width, operation):
     links.first.click()
     expect(result.get_by_role('heading', name='查找 A')).to_be_visible()
     expect(result.get_by_role('button', name=button, exact=True)).to_have_count(0)
+    states['DEPT'] = job('DEPT', 'failed')
+    states['DEPT'].update(request={'question': '天津大学化工学院', 'profile_revision': None},
+                          stage='stopped', error='MODEL_RATE_LIMITED', can_resume=True)
+    page.goto(SITE+'/mentor-discovery?job=DEPT')
+    expect(result.get_by_role('alert')).to_contain_text('暂时限流')
+    expect(result.get_by_role('link', name='合成化工导师')).to_have_attribute(
+        'href', '/mentor-library/mentors/M1?dataset_version=v1')
+    expect(result.get_by_role('link', name='其他院系导师')).to_have_count(0)
+    expect(result.get_by_role('button', name='继续这次查找')).to_be_visible()
+    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
     owner[0]='second'
     page.goto(SITE+'/mentor-discovery')
     history_toggle.click()

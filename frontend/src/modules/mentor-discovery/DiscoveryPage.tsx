@@ -23,12 +23,22 @@ function SourceText({ jobId, source, canRead }: { jobId: string; source: api.Sou
 }
 
 function Result({ job, canRead }: { job: api.Job; canRead: boolean }) {
-  const result = { sources: [], candidates: [], trace: [], profile_facts: [], clarifications: [], warnings: [], summary: '', scope: '', ...job.result,
+  const result = { sources: [], candidates: [], trace: [], profile_facts: [], clarifications: [], uncovered_directions: [], warnings: [], summary: '', scope: '', ...job.result,
     usage: { model_requests: 0, search_requests: 0, fetch_requests: 0, ...job.result?.usage } };
   const sources = new Map(result.sources.map(s => [s.id, s]));
   const reportComplete = job.stage === 'complete' && (job.status === 'succeeded' || job.status === 'partial');
   const [comparison, setComparison] = useState<number[]>([]);
   const normalizeIdentity = (value: string) => value.normalize('NFKC').replace(/\s+/g, '');
+  const departmentScope = /^([\u4e00-\u9fff]{2,16}?大学)\s*([\u4e00-\u9fff]{2,20}(?:学院|学部|研究院|系))$/.exec(job.request.question.trim());
+  const [institution, department] = departmentScope?.slice(1) ?? ['', ''];
+  const departmentLibrary = useQuery({
+    queryKey: ['mentor-discovery-department', institution, department],
+    queryFn: () => searchLibrary(new URLSearchParams({ institution, department, page_size: '10' })),
+    enabled: !!institution && !result.candidates.length,
+    retry: false,
+  });
+  const departmentMentors = departmentLibrary.data?.items.filter(item =>
+    normalizeIdentity(item.institution) === institution && normalizeIdentity(item.department) === department) ?? [];
   const libraryMatches = useQueries({ queries: result.candidates.map(candidate => ({
     queryKey: ['mentor-discovery-library-match', candidate.name, candidateSchool(candidate)],
     queryFn: () => searchLibrary(new URLSearchParams({ name: candidate.name, institution: candidateSchool(candidate), page_size: '100' })),
@@ -57,13 +67,22 @@ function Result({ job, canRead }: { job: api.Job; canRead: boolean }) {
   return <><div className="discovery-progress" role="status" data-searching={api.active(job)}>{api.active(job) && <div className="discovery-run"><DeerSprite pose="run" size={76} /></div>}<strong>{api.status[job.status]}</strong><span>{api.stages[job.stage] || '正在处理'}</span>{canRead && <span>{job.request.profile_revision ? `画像 v${job.request.profile_revision}` : '不使用画像'} · {result.usage.search_requests} 次搜索 · {result.usage.fetch_requests} 次网页读取 · {result.usage.model_requests} 次模型调用</span>}{job.cancel_requested && api.active(job) && <span>已请求取消，正在等待当前调用结束。</span>}</div>
     {job.error && <p className="discovery-error" role="alert">{api.message(job.error)}</p>}
     {result.summary && <p className="discovery-summary">{result.summary}</p>}
+    {!result.candidates.length && departmentMentors.length > 0 && <Card>
+      <h3>导师库 · {institution}{department}</h3>
+      <p>可先查看院系档案，研究契合度待核对。</p>
+      <ul>{departmentMentors.map(mentor => <li key={mentor.id}><Link to={
+        `/mentor-library/mentors/${encodeURIComponent(mentor.id)}?${new URLSearchParams({
+          dataset_version: departmentLibrary.data?.dataset_version || '',
+        })}`
+      }>{mentor.name}</Link></li>)}</ul>
+    </Card>}
     {reportComplete && result.candidates.length > 1 && candidateGroups.map((indices, group) => {
       const first = group * 3 + 1;
       const last = first + indices.length - 1;
       const label = candidateGroups.length === 1 ? '本组导师' : `候选 ${first === last ? first : `${first}–${last}`}`;
       return <p key={first}><Link className="button button--secondary" to={searchCandidates(indices)}>查找{label}的招生与评价</Link></p>;
     })}
-    {!result.candidates.length && !api.active(job) && <p className="discovery-muted">这份任务尚未形成有充分官网身份依据的导师名单。可查看已读来源，或把目标院校、学科和研究问题写得更具体后重新查找。</p>}
+    {!result.candidates.length && !api.active(job) && !job.error && <p className="discovery-muted">{result.warnings.includes('DISCOVERY_NO_SEARCH') ? '本轮没有执行官网搜索，可以用明确的学校和院系重新查找。' : '这份任务尚未形成有充分官网身份依据的导师名单。'}</p>}
     {compared.length > 1 && <Card id="discovery-comparison" tabIndex={-1} className="discovery-comparison" role="region" aria-label="候选导师对比"><h2>候选导师对比</h2><div className="discovery-table-scroll" tabIndex={0} role="region" aria-label="可横向滚动的候选导师对比"><table><caption>已选候选的身份、契合与准备依据</caption><thead><tr><th scope="col">比较项</th>{compared.map(({candidate,index}) => <th scope="col" key={index}>{candidate.name}</th>)}</tr></thead><tbody>
       {([
         ['学校 / 院系', (c: (typeof result.candidates)[number]) => `${c.school} · ${c.department}`],
@@ -91,10 +110,14 @@ function Result({ job, canRead }: { job: api.Job; canRead: boolean }) {
         {reportComplete && <Link className="text-link" to={searchCandidates([index])}>查找招生与评价线索</Link>}
       </div>
     </article>)}</div>
+    {reportComplete && result.uncovered_directions.length > 0 &&
+      <p className="discovery-muted">以下方向尚缺官网研究原文：{result.uncovered_directions.join('、')}</p>}
     {!!result.clarifications.length && <section className="discovery-clarifications"><h2>接下来这样做</h2><ul><li>{result.candidates.length ? '收藏感兴趣的导师，结合近期论文进一步比较研究方向。' : '细化目标院校或研究主题，开启新一轮匹配。'}</li>{job.request.profile_revision && <li>完善研究方向、地区偏好和申请计划，让推荐更贴近您的目标。</li>}</ul>{job.request.profile_revision && <Link to="/application-profile">完善我的画像</Link>}</section>}
     {!!result.sources.length && <section className="discovery-sources"><h2>本次已读官网</h2><ul>{result.sources.map(source => <SourceText key={`${job.id}-${source.id}`} jobId={job.id} source={source} canRead={canRead} />)}</ul></section>}
     {canRead && !!result.trace.length && <details className="discovery-trace"><summary>查看搜索与阅读过程</summary><ol>{result.trace.map((step, i) => <li key={i}>{step.step === 'search' ? `搜索：${step.query}（取得 ${step.results} 条官网链接）` : `阅读 ${step.source_id}：${step.title}`}</li>)}</ol></details>}
-    {!!result.warnings.length && <p className="discovery-muted">过程中有 {result.warnings.length} 次网页读取、参数或额度限制；本报告仅覆盖实际读到的资料。</p>}
+    {reportComplete && result.candidates.length > 0 && result.warnings.some(code =>
+      code === 'DISCOVERY_TIME_LIMIT' || code.startsWith('MODEL_')) &&
+      <p className="discovery-muted">补充核对未全部完成，已有候选可以继续比较。</p>}
     </>;
 }
 

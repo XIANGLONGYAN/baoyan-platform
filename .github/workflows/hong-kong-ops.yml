@@ -241,14 +241,18 @@ jobs:
             verify-pr106-live) revision=cce38cae7585bd7f4c90fd1a106e21311b2163ec ;;
             *) exit 1 ;;
           esac
-          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c "release=/srv/yanluai/releases/$revision"'
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 780 -c "release=/srv/yanluai/releases/$revision"'
             set -eu
             cd "$release"
             failed=0
             for check in materials mentor_discovery interview applications notices reading mentor_outreach resume_review; do
               test "$(readlink -f /srv/yanluai/current)" = "$release"
               result=0
-              backend/.venv/bin/python -B "scripts/check_$check.py" >/dev/null 2>&1 || result=$?
+              if [ "$check" = mentor_discovery ]; then
+                backend/.venv/bin/python -B scripts/check_mentor_discovery.py --model >/dev/null 2>&1 || result=$?
+              else
+                backend/.venv/bin/python -B "scripts/check_$check.py" >/dev/null 2>&1 || result=$?
+              fi
               printf "%s exit=%d\n" "$check" "$result"
               if [ "$result" -ne 0 ]; then failed=1; fi
             done

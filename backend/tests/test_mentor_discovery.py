@@ -67,7 +67,8 @@ def test_multiple_directions_search_each_and_enforce_distinct_candidate_target(t
         if reports and supplement:
             import copy
             second = copy.deepcopy(raw['candidates'][0])
-            second.update(name='李老师', identity_evidence=[{'source_id': 'S1', 'quote': '合成大学 李老师'}])
+            second.update(name='李老师', identity_evidence=[{'source_id': 'S1', 'quote': '合成大学 李老师'}],
+                          research_evidence=[{'source_id': 'S1', 'quote': '李老师。研究催化与分离'}])
             raw['candidates'].extend([second, second])
         reports.append(raw)
         return response(json.dumps(raw, ensure_ascii=False))
@@ -225,7 +226,7 @@ def test_budgets_unknown_refs_and_cancel_never_allow_other_tools(tmp_path, monke
     engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
     saved = store.get(job['id'])
     assert saved['status'] == 'partial' and not web.reads and not web.searches
-    assert set(saved['result']['warnings']) == {'UNKNOWN_PAGE_REFERENCE', 'TOOL_NOT_ALLOWED'}
+    assert set(saved['result']['warnings']) == {'UNKNOWN_PAGE_REFERENCE', 'TOOL_NOT_ALLOWED', 'DISCOVERY_NO_SEARCH'}
     other, _ = store.create('owner-one', DiscoveryRequest(profile_revision=1, request_id=uuid4()), job['_profile'])
     store.action('owner-one', other['id'])
     engine.execute_discovery(other['id'], store, engine=lambda *_: pytest.fail('cancelled must not run'))
@@ -308,3 +309,131 @@ def test_search_budget_counts_attempts_and_worker_cancel_preserves_source(tmp_pa
     engine.execute_discovery(other['id'], store, engine=cancelled)
     stopped = store.get(other['id'])
     assert stopped['status'] == 'cancelled' and stopped['result']['sources'][0]['id'] == 'S1'
+
+
+
+@pytest.mark.parametrize(('status', 'retry_after', 'calls', 'error'), [
+    (429, '0', 2, None), (503, '0', 2, None), (429, '60', 1, 'MODEL_RATE_LIMITED'),
+    (401, None, 1, 'MODEL_AUTH_FAILED'), (402, None, 1, 'MODEL_INSUFFICIENT_BALANCE'),
+])
+def test_provider_retries_and_errors_are_bounded(tmp_path, monkeypatch, status, retry_after, calls, error):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, job = setup_job(tmp_path)
+    web = FakeWeb()
+    attempted = []
+
+    async def model(*args, **kwargs):
+        return response(tools=[call('search_web', {'query': '公开方向'})]) if not attempted else response('done')
+
+    async def search(query):
+        attempted.append(query)
+        if len(attempted) == 1:
+            raise engine.DiscoveryError('WEB_PAGE_UNAVAILABLE', status=status, retry_after=retry_after,
+                                        transient=status in (429, 503))
+        return []
+
+    web.search = search
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
+    saved = store.get(job['id'])
+    assert len(attempted) == calls
+    assert saved['result']['usage']['search_requests'] == 1
+    assert saved['error'] == error
+
+
+def test_department_search_reads_before_chat_failure(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, _ = setup_job(tmp_path)
+    job, _ = store.create('owner-one', DiscoveryRequest(request_id=uuid4(), question='天津大学化工学院'), None)
+    web = FakeWeb()
+
+    async def search(query):
+        assert query.startswith('天津大学 化工学院')
+        return [{'url': 'https://synthetic.edu.cn/teacher', 'title': '天津大学化工学院师资队伍'}]
+
+    async def model(*args, **kwargs):
+        assert len(web.reads) == 1
+        raise engine.DiscoveryError('MODEL_RATE_LIMITED')
+
+    web.search = search
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
+    saved = store.get(job['id'])
+    assert saved['error'] == 'MODEL_RATE_LIMITED'
+    assert saved['result']['sources'][0]['id'] == 'S1'
+    assert store.action('owner-one', job['id'], resume=True)['status'] == 'queued'
+
+
+def test_directory_binds_identity_but_drops_another_faculty_members_evidence():
+    raw = report()
+    raw['candidates'][0].update(
+        school='天津大学', department='化工学院', email='someone@example.com',
+        identity_evidence=[{'source_id': 'S1', 'quote': '天津大学化工学院师资队伍'},
+                           {'source_id': 'S1', 'quote': '张老师 副教授'}],
+        research_evidence=[{'source_id': 'S1', 'quote': '李老师 研究方向是催化'}],
+    )
+    sources = [{'id': 'S1', 'title': '天津大学化工学院师资队伍',
+                'text': '天津大学化工学院师资队伍\n张老师 副教授\n李老师 研究方向是催化 someone@example.com'}]
+    checked = engine.verified_report(engine.Report.model_validate(raw), sources, [], ('天津大学', '化工学院'))
+    assert len(checked['candidates']) == 1
+    candidate = checked['candidates'][0]
+    assert candidate['email'] is None and candidate['research_evidence'] == []
+    raw['candidates'][0]['identity_evidence'] = [{'source_id': 'S1', 'quote': '张老师在天津大学参会'}]
+    sources[0]['text'] += '\n张老师在天津大学参会'
+    assert engine.verified_report(engine.Report.model_validate(raw), sources, [])['candidates'] == []
+
+
+def test_optional_report_failure_keeps_verified_candidate(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, job = setup_job(tmp_path)
+    job['_profile']['student_profile']['interests']['accepted_topics'] = ['催化', '分离']
+    job['_state'] = {'phase': 'match', 'messages': [{'role': 'system', 'content': 'synthetic'}]}
+    source = asyncio.run(FakeWeb().read('https://synthetic.edu.cn/teacher'))
+    job['result']['sources'] = [{'id': 'S1', **source}]
+    store.save(job)
+
+    async def model(*args, **kwargs):
+        if len(args[1]) > 2:
+            raise engine.DiscoveryError('MODEL_UNAVAILABLE')
+        return response(json.dumps(report()))
+
+    engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=FakeWeb(), model=model))
+    saved = store.get(job['id'])
+    assert saved['status'] == 'partial' and saved['error'] is None
+    assert len(saved['result']['candidates']) == 1
+    assert 'MODEL_UNAVAILABLE' in saved['result']['warnings']
+    assert public_job(saved).result.uncovered_directions == ['催化', '分离']
+
+
+
+def test_resume_replays_last_search_without_granting_another_query(tmp_path, monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store, _ = setup_job(tmp_path)
+    job, _ = store.create('owner-one', DiscoveryRequest(
+        request_id=uuid4(), question='天津大学化工学院', max_searches=1), None)
+    web = FakeWeb()
+
+    async def search(query):
+        web.searches.append(query)
+        if len(web.searches) == 1:
+            raise engine.DiscoveryError('MODEL_RATE_LIMITED')
+        return []
+
+    async def model(*args, **kwargs):
+        if len(web.searches) == 2 and not any(message.get('role') == 'tool'
+                                              and message.get('tool_call_id') == 'call1' for message in args[1]):
+            return response(tools=[call('search_web', {'query': '新搜索'})])
+        return response('done')
+
+    web.search = search
+
+    def execute():
+        engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
+
+    execute()
+    assert store.get(job['id'])['error'] == 'MODEL_RATE_LIMITED'
+    store.action('owner-one', job['id'], resume=True)
+    execute()
+    saved = store.get(job['id'])
+    assert saved['status'] == 'partial'
+    assert saved['result']['usage']['search_requests'] == 1
+    assert len(web.searches) == 2 and web.searches[0] == web.searches[1]
+    assert 'SEARCH_BUDGET_REACHED' in saved['result']['warnings']
