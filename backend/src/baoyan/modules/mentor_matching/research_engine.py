@@ -12,7 +12,7 @@ from ..profile_intake.context import profile_facts, SEMANTICS
 from ..profile_intake.schemas import ProfileRead
 from .college_discovery import fetch_college_page
 from .discovery import model_budget, now, research_directions
-from .discovery_audit import CANDIDATE_BATCH, MAX_AUDIT_CALLS, candidate_rows, review_batch
+from .discovery_audit import CANDIDATE_BATCH, MAX_AUDIT_CALLS, candidate_rows, review_batch, Decisions
 
 VERSION = 2
 LINK_PAGE_SIZE = 40
@@ -146,7 +146,55 @@ async def research(job, store, *, web=None, model=None):
             usage['total_tokens'] = usage.get('total_tokens',0)+int(response.usage.total_tokens or 0)
         if not response.choices:
             raise WebError('MODEL_INVALID_RESULT')
+        session['last_finish_reason']=getattr(response.choices[0],'finish_reason',None)
         return response.choices[0].message
+
+    async def structured(messages, schema, *, step, auditing=False):
+        """Repair schema failures from the same evidence, once, within job budgets."""
+        prompt=messages
+        original_identities=None
+        for attempt in range(2):
+            message=await call(prompt,auditing=auditing)
+            issues=[]
+            if not attempt:
+                try:
+                    raw=json.loads(message.content or '')
+                    candidates=raw.get('candidates') if isinstance(raw,dict) else None
+                    if 'candidates' in schema.model_fields and candidates and all(isinstance(c,dict) and isinstance(c.get('name'),str) and isinstance(c.get('school'),str) for c in candidates):
+                        original_identities=[(c['name'],c['school']) for c in candidates]
+                except (ValueError,TypeError):pass
+            try:
+                parsed=schema.model_validate_json(message.content)
+                if attempt and original_identities is not None and [(c.name,c.school) for c in parsed.candidates]!=original_identities:
+                    issues.append({'path':['candidates'],'type':'repair_changed_candidates','message':'Format repair must preserve the original candidate identities and order'})
+            except ValidationError as error:
+                issues=[{'path':list(e['loc']),'type':e['type'],'message':e['msg']}
+                    for e in error.errors(include_input=False,include_url=False)]
+            except TypeError:
+                issues=[{'path':[],'type':'json_invalid','message':'Expected a JSON object'}]
+            if session.get('last_finish_reason')=='length':
+                code='MODEL_OUTPUT_TRUNCATED'
+                issues.append({'path':[],'type':'output_limit','message':'Response reached the output token limit'})
+            elif any(e['type']=='json_invalid' for e in issues):
+                code='MODEL_INVALID_JSON'
+            else:
+                code='MODEL_SCHEMA_INVALID'
+            if not issues:
+                return message,parsed
+            failures=session.setdefault('format_failures',[])
+            failures.append({'step':step,'at':now(),'code':code,'issues':issues,
+                'finish_reason':session.get('last_finish_reason'),'response':(message.content or '')[:40000]})
+            session['format_failures']=failures[-6:]
+            persist('auditing' if auditing else 'matching')
+            if attempt or session.get('format_repairs',0)>=3:
+                raise WebError(code)
+            session['format_repairs']=session.get('format_repairs',0)+1
+            prompt=messages+[{'role':'assistant','content':message.content or ''},
+                {'role':'user','content':json.dumps({'instruction':
+                    '仅修正报告格式，重新输出完整JSON。保持本批候选、原文证据和画像事实，不新增人物或猜测。'
+                    '依据issues修正具体字段，所有引文必须仍是已读原文的连续片段；quote最多220字符，选择较短的完整原句，不能改写或拼接。'
+                    '理由及准备保持精炼；输出被截断时减少冗余描述。不要用空名单绕过格式校验。',
+                    'issues':issues,'schema':schema.model_json_schema()},ensure_ascii=False)}]
 
     def source_by_id(identifier):
         source = next((s for s in result['sources'] if s['id']==identifier),None)
@@ -238,8 +286,10 @@ async def research(job, store, *, web=None, model=None):
                 elif name=='record_findings':
                     try:
                         draft=Findings.model_validate(args)
-                    except ValidationError:
-                        raise WebError('MODEL_INVALID_RESULT') from None
+                    except ValidationError as error:
+                        detail=WebError('MODEL_SCHEMA_INVALID')
+                        detail.issues=[{'path':list(e['loc']),'message':e['msg']} for e in error.errors(include_input=False,include_url=False)]
+                        raise detail from None
                     if len(draft.candidates)>6:
                         raise WebError('TOOL_ARGUMENT_INVALID')
                     session.setdefault('drafts',[]).extend(c.model_dump() for c in draft.candidates)
@@ -273,6 +323,7 @@ async def research(job, store, *, web=None, model=None):
                 if error.code=='CANCELLED' or error.code in BLOCKING_WEB_ERRORS or error.code in {'MODEL_AUTH_FAILED','MODEL_RATE_LIMITED','MODEL_INSUFFICIENT_BALANCE'}:
                     raise
                 payload={'ok':False,'error':error.code}
+                if hasattr(error,'issues'):payload['issues']=error.issues
                 result.setdefault('warnings',[]).append(error.code)
             except (ValueError,TypeError,KeyError):
                 payload={'ok':False,'error':'TOOL_ARGUMENT_INVALID'}
@@ -313,14 +364,10 @@ async def research(job, store, *, web=None, model=None):
             prompt=[{'role':'system','content':matched_policy+'\n'+mode_policy+
                 '现在根据已读原文整理结果。'+instruction+
                 '分批临时记录不是最终理由，使用完整画像重写研究契合、准备建议与画像引用；明确具体经历/兴趣与研究的连接和差距。'
-                '所有身份及研究引文须复制原文，个人主页填homepage_ref，不编造引用和ref。仅输出JSON：'+json.dumps(Findings.model_json_schema(),ensure_ascii=False)},
+                '每条引文最多220字符，选短而完整的连续原句，不能改写或拼接。所有身份及研究引文须复制原文，个人主页填homepage_ref，不编造引用和ref。仅输出JSON：'+json.dumps(Findings.model_json_schema(),ensure_ascii=False)},
                 {'role':'user','content':json.dumps({'goal':job['request']['question'],'task':session['stop'],'sources':result['sources'],
                     'refs':session['refs'],'draft_candidates':group if group else drafts,'profile_facts':[f.model_dump() for f in facts]},ensure_ascii=False)}]
-            message=await call(prompt)
-            try:
-                report=Findings.model_validate_json(message.content)
-            except (ValidationError,TypeError):
-                raise WebError('MODEL_INVALID_RESULT') from None
+            message,report=await structured(prompt,Findings,step='extract:'+str(group_index))
             extracted.extend(c.model_dump() for c in report.candidates)
             session['extract_offset']=group_index+1;persist('auditing')
         proposed=[];by_id={s['id']:s for s in result['sources']};fact_ids={f.id for f in facts}
@@ -362,7 +409,8 @@ async def research(job, store, *, web=None, model=None):
     while session['audit_offset']<len(proposed):
         start=session['audit_offset'];batch=proposed[start:start+CANDIDATE_BATCH]
         async def audit_call(messages):
-            return await call(messages,auditing=True)
+            message,_=await structured(messages,Decisions,step='audit:'+str(start),auditing=True)
+            return message
         rows=candidate_rows(batch,result['sources'])
         for row,candidate in zip(rows,batch):
             row['official_profile']=candidate.get('official_profile')
@@ -400,7 +448,7 @@ async def research(job, store, *, web=None, model=None):
     while accepted and session.get('feedback_offset',0)<len(accepted):
         offset=session.get('feedback_offset',0)
         review_candidates=accepted[offset:offset+CANDIDATE_BATCH]
-        feedback=await call([{'role':'system','content':matched_policy+'\n'+mode_policy+
+        feedback_messages=[{'role':'system','content':matched_policy+'\n'+mode_policy+
             '你是最终结果复核者。只批准输入候选编号，检查官网依据、身份、研究支线、个人画像连接和准备建议。'
             '本阶段只复核并修订explanations，不必输出summary与clarifications，汇总另行生成。理由正文只写姓名和事实内容，不输出C0、P12等内部编号。'
             '对证据支持的候选，explanations重写有过度推断的推荐和准备理由，删除无依据关系或强弱比较；无法修正或身份/方向无据则不批准。'
@@ -410,9 +458,8 @@ async def research(job, store, *, web=None, model=None):
             {'role':'user','content':json.dumps({'goal':job['request']['question'],
                 'items':[{**row,'id':'C'+str(i)} for i,row in enumerate(candidate_rows(review_candidates,result['sources']),start=offset)],
                 'candidate_explanations':[{'id':'C'+str(i),'fit_reason':c['fit_reason'],'preparation':c['preparation'],'profile_fact_ids':c['profile_fact_ids']} for i,c in enumerate(review_candidates,start=offset)],
-                'profile_facts':[f.model_dump() for f in facts],'coverage':session['stop']},ensure_ascii=False)}],auditing=True)
-        try:feedback=FinalFeedback.model_validate_json(feedback.content)
-        except (ValidationError,TypeError):raise WebError('DISCOVERY_AUDIT_INVALID') from None
+                'profile_facts':[f.model_dump() for f in facts],'coverage':session['stop']},ensure_ascii=False)}]
+        _,feedback=await structured(feedback_messages,FinalFeedback,step='final_review:'+str(offset),auditing=True)
         ids={'C'+str(i) for i in range(offset,offset+len(review_candidates))}
         if not set(feedback.approved)<=ids or len(set(feedback.approved))!=len(feedback.approved):raise WebError('DISCOVERY_AUDIT_INVALID')
         revisions={r.id:r for r in feedback.explanations}
@@ -439,15 +486,14 @@ async def research(job, store, *, web=None, model=None):
     if final_candidates and 'final_report' not in session:
         # Compose from approved records only. The review transcript contains
         # rejected leads and must never be reused as the published comparison.
-        response=await call([{'role':'system','content':matched_policy+'\n'+mode_policy+
+        report_messages=[{'role':'system','content':matched_policy+'\n'+mode_policy+
             '你是最终比较说明编写者。仅依据输入已获批导师写最终比较与具体行动建议。不能添加人物，不能使用内部编号。'
             '按研究对象/方法解释选择路线，有画像时连接具体事实并指出差距。画像的学位要求与官网导师类型须明确比较：例如希望学硕而主页标专硕，必须点名说明需核实该导师能否接收学硕，不能以研究契合掩盖；这属于适用条件。未核实不能写成未公开，不声称已查全。summary最多500字，仅输出JSON：'+json.dumps(FinalReport.model_json_schema(),ensure_ascii=False)},
             {'role':'user','content':json.dumps({'goal':job['request']['question'],
                 'approved_candidates':final_candidates,'profile_facts':[f.model_dump() for f in facts],
                 'application_conditions':[f.model_dump() for f in facts if (f.field_path or '').startswith(('student_profile.path.','student_profile.constraints.','student_profile.location.'))],
-                'pages_read':len(result['sources']),'coverage_complete':session['stop']['complete']},ensure_ascii=False)}],auditing=True)
-        try:report=FinalReport.model_validate_json(response.content)
-        except (ValidationError,TypeError):raise WebError('DISCOVERY_AUDIT_INVALID') from None
+                'pages_read':len(result['sources']),'coverage_complete':session['stop']['complete']},ensure_ascii=False)}]
+        _,report=await structured(report_messages,FinalReport,step='final_report',auditing=True)
         rejected_names={c['name'] for c in proposed}-{c['name'] for c in final_candidates}
         if any(name in report.summary for name in rejected_names):raise WebError('DISCOVERY_AUDIT_INVALID')
         session['final_report']=report.model_dump();persist('auditing')
