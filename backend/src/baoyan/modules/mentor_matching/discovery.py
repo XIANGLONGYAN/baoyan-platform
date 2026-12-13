@@ -1,5 +1,6 @@
 """Durable, owner-bound native-web discovery jobs; old sample workflow stays intact."""
 from contextlib import contextmanager
+from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -10,7 +11,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
-from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, parse_college
+from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, ROSTER_VERSION, parse_college, repair_legacy_roster
 
 
 def now():
@@ -264,6 +265,7 @@ class DiscoveryStore:
             if not row: return None
             job = json.loads(row[0])
             if resume:
+                repair_legacy_roster(job)
                 if not can_resume_job(job):
                     raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
                 old_limit = job['request']['max_pages']
@@ -303,6 +305,10 @@ class DiscoveryStore:
 
 
 def public_job(job, *, include_faculty=True):
+    checkpoint = job['_state'].get('college')
+    if checkpoint and checkpoint.get('roster_version') != ROSTER_VERSION:
+        job = deepcopy(job)
+        repair_legacy_roster(job)
     result = json.loads(json.dumps(job['result']))
     for source in result.get('sources', []):
         source.pop('text', None)

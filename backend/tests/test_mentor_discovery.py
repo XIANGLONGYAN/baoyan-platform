@@ -445,9 +445,9 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
     store = DiscoveryStore(tmp_path / 'college.sqlite3')
     store.init()
-    directory = 'https://chem.tju.edu.cn/faculty/index.htm'
+    directory = 'http://scet.tju.edu.cn/szdw/qb.htm'
     names = ['张明', '李华', '王敏']
-    pages = [f'https://chem.tju.edu.cn/faculty/{index}.htm' for index in range(3)]
+    pages = [f'https://scet.tju.edu.cn/info/1152/{index}.htm' for index in range(3)]
     fetched = []
     searches = []
 
@@ -497,7 +497,7 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
     assert partial['result']['college']['minimum_page_limit'] == 3
     assert partial['result']['college']['remaining_pages'] == 1
     assert public_job(partial).can_resume
-    assert len(searches) == 1 and fetched == [directory, *pages[:2]]
+    assert not searches and fetched == [directory, *pages[:2]]
     with pytest.raises(DiscoveryConflict, match='DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED'):
         store.action('owner-one', new_id, resume=True)
     assert store.action('owner-two', new_id, resume=True, max_pages=3) is None
@@ -509,4 +509,65 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
     assert finished['result']['college']['profiles_checked'] == 3
     other = execute(start('天津大学化工学院研究反应器开发的老师', 1, 'owner-two'))
     assert other['result']['college']['history_job_id'] is None
-    assert len(searches) == 2
+    assert not searches
+
+
+
+def test_tianjin_directory_extracts_people_from_embedded_data(monkeypatch):
+    from baoyan.modules.mentor_matching.college_discovery import direct_college_page, page_links
+    from baoyan.modules.official_notices import reader
+
+    url = 'https://scet.tju.edu.cn/szdw/qb.htm'
+    markup = '''<title>全部-天津大学化工学院</title>
+    <body><a href="../xwzx/xyxw.htm">新闻中心</a><a href="zgj.htm">正高级</a>
+    <script>var ret = [
+      {"showTitle":"何林","url":"../info/1152/2768.htm"},
+      {"showTitle":"王华","url":"../info/1162/2798.htm"},
+      {"showTitle":"Bolam Kim 金宝蓝","url":"../info/1152/8878.htm"},
+      {"showTitle":"通知公告","url":"../xwzx/tzgg.htm"},
+      {"showTitle":"张明","url":"https://www.chem.pku.edu.cn/info/1152/2768.htm"}
+    ]; render(ret);</script></body>'''
+    monkeypatch.setattr(reader, 'download', lambda *args, **kwargs: (url, 'text/html', markup.encode()))
+    directory = {'id': 'S1', **direct_college_page(url, directory=True)}
+    people, pages = page_links(directory, 'tju.edu.cn')
+    assert [value['name'] for value in people.values()] == ['何林', '王华', 'Bolam Kim 金宝蓝']
+    assert list(people) == [
+        'https://scet.tju.edu.cn/info/1152/2768.htm',
+        'https://scet.tju.edu.cn/info/1162/2798.htm',
+        'https://scet.tju.edu.cn/info/1152/8878.htm',
+    ]
+    assert pages == []
+
+
+def test_legacy_tianjin_navigation_is_removed_and_job_can_resume(tmp_path):
+    store = DiscoveryStore(tmp_path / 'legacy.sqlite3')
+    store.init()
+    task, _ = store.create('test-owner', DiscoveryRequest(
+        request_id=uuid4(), question='天津大学化工学院研究反应器设计'), None)
+    directory = 'http://scet.tju.edu.cn/szdw/qb.htm'
+    news = 'http://scet.tju.edu.cn/xwzx/xyxw.htm'
+    task['_state']['college'] = {
+        'key': ['天津大学', '化工学院'], 'directory_ids': ['S1'], 'directory_queue': [],
+        'people': {news: {'name': '新闻中心', 'directory_id': 'S1', 'label': '新闻中心'}},
+        'profiles': {news: 'S2'}, 'matched': [news], 'unreadable': [],
+    }
+    task['result']['college'] = dict(
+        school='天津大学', department='化工学院', topic='反应器设计', directory_source_ids=['S1'],
+        discovered_profiles=1, profiles_read=1, profiles_checked=1, unreadable_profiles=0,
+        remaining_pages=0, minimum_page_limit=2, read_limit_reached=False, directory_incomplete=False,
+    )
+    task['result']['sources'] = [
+        dict(id='S1', url=directory, title='全部-天津大学化工学院',
+             text='天津大学化工学院\n# 师资队伍\n[新闻中心](../xwzx/xyxw.htm)\n[正高级](zgj.htm)'),
+        dict(id='S2', url=news, title='学院新闻', text='新闻列表'),
+    ]
+    task['result']['usage'].update(fetch_requests=2)
+    task.update(status='partial', stage='complete')
+    store.save(task)
+    detail = public_job(store.get(task['id']))
+    assert detail.result.college.discovered_profiles == 0
+    assert detail.result.college.faculty == [] and detail.result.sources == []
+    assert detail.error == 'DISCOVERY_DIRECTORY_REFRESH' and detail.can_resume
+    resumed = store.action('test-owner', task['id'], resume=True)
+    assert resumed['_state']['college']['directory_queue'] == ['http://scet.tju.edu.cn/szdw/qb.htm']
+    assert resumed['result']['usage']['fetch_requests'] == 0

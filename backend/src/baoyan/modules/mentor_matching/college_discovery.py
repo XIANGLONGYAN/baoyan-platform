@@ -18,9 +18,16 @@ COLLEGE_HOMEPAGES = {
     ('北京大学', '化学与分子工程学院'): 'https://www.chem.pku.edu.cn/',
 }
 DIRECTORY_ENTRYPOINTS = {
+    ('天津大学', '化工学院'): 'http://scet.tju.edu.cn/szdw/qb.htm',
     ('北京大学', '化学与分子工程学院'): 'https://www.chem.pku.edu.cn/szll/zzjs/index.htm',
 }
 MATCH_BATCH = 6
+ROSTER_VERSION = 3
+TIANJIN_FACULTY_HOST = 'scet.tju.edu.cn'
+TIANJIN_DIRECTORY_PATH = re.compile(r'/szdw/(?:qb|gccrwencai|zgj|fgj|zj|qt)\.htm')
+TIANJIN_PROFILE_PATH = re.compile(r'/info/\d+/\d+\.htm')
+TIANJIN_BILINGUAL_NAME = re.compile(r"[A-Za-z][A-Za-z .'-]{1,80}\s+[一-龥·]{2,6}")
+PROFILE_PATH = re.compile(r'/(?:faculty|people|profiles?|staff|teachers?|teachers?list|szdw|szll|jsdw|jsxx|dsjj)(?:/|$)', re.I)
 DIRECTORY = re.compile(r'师资力量|师资队伍|教师队伍|师资名录|教师名录|专任教师|在职教师|全体教师|教师列表|教师主页')
 COLLEGE = re.compile(r'^(?P<school>北大|清华|[一-龥]{2,18}?大学)\s*(?P<unit>[一-龥]{1,22}?(?:学院|学部|研究院|系))(?P<tail>.*)$')
 MARKDOWN_LINK = re.compile(r'\[([^\]\n]{1,100})\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
@@ -29,7 +36,12 @@ OTHER_SECTION = re.compile(r'行政|党政|退休|教辅|办公|职员|实验技
 NAME_LABELS = {'院系', '学院', '师资', '首页', '老师', '教授', '讲师', '主任', '上一页', '下一页', '研究员', '个人主页',
                '查看更多', '全部', '上一条', '下一条', '返回', '教师', '导师', '详细信息', '教师风采', '研究机构',
                '机构设置', '学院简介', '学术委员会', '组织机构', '学院领导', '科学研究', '学科建设', '人才培养',
-               '本科生', '研究生', '博士后', '联系我们', '网站地图', '学院新闻', '师生风采', '人才招聘'}
+               '本科生', '研究生', '博士后', '联系我们', '网站地图', '学院新闻', '师生风采', '人才招聘',
+               '新闻中心', '通知公告', '学院概况', '历史沿革', '现任领导', '党建引领', '学习园地', '党建动态',
+               '工会之家', '本科生教育', '研究生教育', '学生工作', '高端培训', '科普教育', '实验教学', '学生风采',
+               '科研概况', '学术前沿', '产学研用', '技术发布', '学术期刊', '国际交流', '学生交换项目', '留学生',
+               '校友之家', '校友风采', '校友会', '走进我们', '影音资源', '设计规范', '全球招聘', '联系方式',
+               '高层次人才', '正高级', '副高级', '中级', '其他', '科技系统', '会议系统', '留言板'}
 
 
 @dataclass(frozen=True)
@@ -78,6 +90,48 @@ def school_url(url, domain):
     return safe if safe and campus_domain(safe) == domain else None
 
 
+def tianjin_name(label):
+    name = label.strip()
+    if name not in NAME_LABELS and (FACULTY_NAME.fullmatch(name) or TIANJIN_BILINGUAL_NAME.fullmatch(name)):
+        return name
+    return None
+
+
+def tianjin_faculty_rows(soup, page_url):
+    page = urlsplit(page_url)
+    if page.hostname != TIANJIN_FACULTY_HOST or not TIANJIN_DIRECTORY_PATH.fullmatch(page.path):
+        return []
+    for script in soup.find_all('script'):
+        if not script.string:
+            continue
+        start = re.search(r'\bvar\s+ret\s*=\s*(?=\[)', script.string)
+        if not start:
+            continue
+        try:
+            rows, _ = json.JSONDecoder().raw_decode(script.string[start.end():])
+        except (ValueError, RecursionError):
+            continue
+        teachers = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            name, target = row.get('showTitle'), row.get('url')
+            if not isinstance(name, str) or not isinstance(target, str):
+                continue
+            name = tianjin_name(name)
+            if not name:
+                continue
+            try:
+                url = school_url(urljoin(page_url, target), 'tju.edu.cn')
+            except ValueError:
+                continue
+            if url and urlsplit(url).hostname == TIANJIN_FACULTY_HOST and TIANJIN_PROFILE_PATH.fullmatch(urlsplit(url).path):
+                teachers.append(f'[{name}]({url})')
+        if teachers:
+            return teachers
+    return []
+
+
 def direct_college_page(url, *, directory):
     from bs4 import BeautifulSoup, NavigableString
     from ..official_notices.reader import download
@@ -93,6 +147,12 @@ def direct_college_page(url, *, directory):
         raise WebError('OFFICIAL_FORMAT_UNSUPPORTED')
     soup = BeautifulSoup(body, 'html.parser')
     title = soup.title.get_text(' ', strip=True) if soup.title else ''
+    if directory:
+        teachers = tianjin_faculty_rows(soup, final_url)
+        if teachers:
+            return {'url': final_url, 'title': title[:500],
+                    'text': '\n'.join([title, '# 师资队伍', *teachers]),
+                    'text_truncated': False, 'fetched_at': now(), 'sha256': hashlib.sha256(body).hexdigest()}
     root = soup.body or soup
     for node in root.find_all(('script', 'style', 'noscript', 'svg', 'footer')):
         node.decompose()
@@ -125,6 +185,11 @@ async def fetch_college_page(url, *, directory, native_read):
 def page_links(source, domain, *, pagination_only=False):
     """Return linked names and explicit directory pagination, in page order."""
     people, directories = {}, []
+    source_parts = urlsplit(source['url'])
+    tianjin_directory = source_parts.hostname == TIANJIN_FACULTY_HOST and TIANJIN_DIRECTORY_PATH.fullmatch(source_parts.path)
+    pku_directory = (source_parts.hostname in ('www.chem.pku.edu.cn', 'chem.pku.edu.cn')
+                     and source_parts.path.startswith('/szll/zzjs/'))
+    on_faculty_page = bool(DIRECTORY.search(source['title']) or PROFILE_PATH.search(source_parts.path))
     excluded = False
     for line in source['text'].splitlines():
         if line.lstrip().startswith('#'):
@@ -147,13 +212,18 @@ def page_links(source, domain, *, pagination_only=False):
             if (not path.rsplit('/', 1)[-1] or re.search(r'/(?:index|list)(?:[_.-]\d+)?(?:\.[a-z]+)?$', path, re.I)
                     or OTHER_SECTION.search(path) or excluded or name in NAME_LABELS or DIRECTORY.search(name)):
                 continue
+            if tianjin_directory:
+                person_name = tianjin_name(label)
+                if person_name and urlsplit(url).hostname == TIANJIN_FACULTY_HOST and TIANJIN_PROFILE_PATH.fullmatch(path):
+                    people.setdefault(url, {'name': person_name, 'directory_id': source['id'], 'label': person_name})
+                continue
             person = FACULTY_NAME.fullmatch(name)
             if person and person[1] not in NAME_LABELS:
-                source_parts = urlsplit(source['url'])
-                if (source_parts.hostname in ('www.chem.pku.edu.cn', 'chem.pku.edu.cn')
-                        and source_parts.path.startswith('/szll/zzjs/')):
+                if pku_directory:
                     if not path.startswith('/szll/zzjs/') or re.search(r'/szll/zzjs/(?:jghq|xbbjb|hczx|gcgs|qt)/', path):
                         continue
+                elif not PROFILE_PATH.search(path) and not (on_faculty_page and re.fullmatch(r'/info/\d+/\d+\.htm', path)):
+                    continue
                 people.setdefault(url, {'name': person[1], 'directory_id': source['id'], 'label': label})
     return people, directories
 
@@ -164,14 +234,71 @@ def is_directory(source, scope, personnel):
         return False
     belongs = any(name in source['text'] for name in scope.department_names)
     heading = any(DIRECTORY.search(line) for line in source['text'].splitlines() if line.startswith('#'))
-    return belongs and bool(DIRECTORY.search(title) or (personnel and heading))
+    page = urlsplit(source['url'])
+    tianjin_directory = page.hostname == TIANJIN_FACULTY_HOST and TIANJIN_DIRECTORY_PATH.fullmatch(page.path)
+    return belongs and bool(DIRECTORY.search(title) or (heading and (personnel or tianjin_directory)))
+
+
+def repair_legacy_roster(job):
+    college = job['_state'].get('college')
+    if not college or college.get('roster_version') == ROSTER_VERSION:
+        return
+    college['roster_version'] = ROSTER_VERSION
+    scope = parse_college(job['request']['question'])
+    result = job['result']
+    directories = [source for source in result['sources'] if source['id'] in college['directory_ids']]
+    people = {}
+    for source in directories:
+        parsed, _ = page_links(source, scope.domain or campus_domain(source['url']))
+        people.update(parsed)
+
+    invalid = set(college['people']) - set(people)
+    tianjin_refresh = scope.key == ['天津大学', '化工学院'] and bool(directories)
+    if not invalid and not tianjin_refresh:
+        return
+    discarded = {sid for url, sid in college['profiles'].items() if url in invalid}
+    college['profiles'] = {url: sid for url, sid in college['profiles'].items() if url in people}
+    college['unreadable'] = [url for url in college['unreadable'] if url in people]
+    college['matched'] = [url for url in college['matched'] if url in people]
+    college['people'] = people
+    if tianjin_refresh:
+        discarded.update(college['directory_ids'])
+        college['directory_ids'] = []
+        college['directory_queue'] = [DIRECTORY_ENTRYPOINTS[tuple(scope.key)]]
+        college['directory_truncated'] = False
+        college['search_done'] = False
+        college['seen'] = []
+    result['sources'] = [source for source in result['sources'] if source['id'] not in discarded]
+    result['trace'] = [step for step in result['trace'] if step.get('source_id') not in discarded]
+    valid_profile_ids = set(college['profiles'].values())
+    result['candidates'] = [candidate for candidate in result['candidates']
+                            if any(evidence['source_id'] in valid_profile_ids for evidence in candidate['research_evidence'])]
+    result['usage']['fetch_requests'] = max(0, result['usage']['fetch_requests'] - len(discarded))
+    remaining = len(college['directory_queue']) + len(set(people) - set(college['profiles']) - set(college['unreadable']))
+    progress = result.get('college')
+    if progress:
+        progress.update(directory_source_ids=college['directory_ids'], discovered_profiles=len(people),
+                        profiles_read=len(college['profiles']), profiles_checked=len(college['matched']),
+                        unreadable_profiles=len(college['unreadable']), remaining_pages=remaining,
+                        minimum_page_limit=result['usage']['fetch_requests'] + remaining,
+                        read_limit_reached=bool(remaining and result['usage']['fetch_requests'] >= job['request']['max_pages']),
+                        directory_incomplete=bool(college['directory_queue'] or college['directory_truncated']))
+    if tianjin_refresh:
+        result['summary'] = ''
+        if job['status'] in ('succeeded', 'partial', 'failed', 'interrupted'):
+            job.update(status='interrupted', stage='interrupted', error='DISCOVERY_DIRECTORY_REFRESH')
+    elif scope.topic:
+        result['summary'] = f'已核对 {len(college["matched"])} 位导师的官网资料，找到 {len(result["candidates"])} 位有相关研究原文的导师。'
 
 
 def recent_directory(store, job, scope):
     today = datetime.now(timezone.utc)
     for previous in store.list(job['_owner']):
+        if previous['id'] == job['id']:
+            continue
+        repair_legacy_roster(previous)
         snapshot = previous['_state'].get('college')
-        if previous['id'] == job['id'] or not snapshot or snapshot['key'] != scope.key or not snapshot['directory_ids']:
+        if not snapshot or snapshot['key'] != scope.key or not snapshot['directory_ids']:
             continue
         if not snapshot['people'] and not snapshot['directory_queue']:
             continue
@@ -201,6 +328,7 @@ def profile_excerpt(text):
 
 
 async def discover_college(job, store, scope, *, search, read, call, persist):
+    repair_legacy_roster(job)
     state, result = job['_state'], job['result']
     usage = result['usage']
     limit = job['request']['max_pages']
@@ -208,7 +336,7 @@ async def discover_college(job, store, scope, *, search, read, call, persist):
         college = {
             'key': scope.key, 'directory_ids': [], 'directory_queue': [], 'seen': [],
             'people': {}, 'profiles': {}, 'matched': [], 'unreadable': [], 'search_done': False,
-            'history_job_id': None, 'directory_truncated': False,
+            'history_job_id': None, 'directory_truncated': False, 'roster_version': ROSTER_VERSION,
         }
         known = DIRECTORY_ENTRYPOINTS.get(tuple(scope.key))
         if known:
@@ -378,8 +506,11 @@ async def discover_college(job, store, scope, *, search, read, call, persist):
                 source = sources[match.source_id]
                 quote = re.sub(r'\s+', '', match.quote)
                 candidate = people[url]
-                if (not quote or quote not in re.sub(r'\s+', '', source['text'])
-                        or candidate['name'] not in re.sub(r'\s+', '', source['text'])):
+                text = re.sub(r'\s+', '', source['text'])
+                name = candidate['name']
+                if TIANJIN_BILINGUAL_NAME.fullmatch(name):
+                    name = name.split()[-1]
+                if not quote or quote not in text or re.sub(r'\s+', '', name) not in text:
                     continue
                 result['candidates'].append({
                     'name': candidate['name'], 'school': scope.school, 'department': scope.department,
