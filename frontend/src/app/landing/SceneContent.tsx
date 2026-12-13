@@ -1,5 +1,5 @@
 import { ArrowRight, Bell, BookOpen, BookmarkCheck, CalendarDays, Check, CheckCircle2, Circle, FileText, Link2, Mic, Search, Video } from "lucide-react";
-import panel from "../../modules/interview/media/teacher-idle.webp";
+import panel from "../../assets/brand/interview-practice.webp";
 import type { Feature } from "./scenes";
 
 const interests = [
@@ -44,7 +44,7 @@ function ResearchDemo({ step }: { step: number }) {
 function InterviewDemo({ step }: { step: number }) {
   return <div className="practice-desk" data-step={step}>
     <figure className="practice-room">
-      <img src={panel} width="960" height="540" loading="lazy" alt="模拟面试考场" />
+      <img src={panel} width="960" height="540" loading="lazy" alt="学生在台灯下参加模拟视频面试" />
       <figcaption><Video aria-hidden="true" />模拟面试</figcaption>
     </figure>
     <ol className="practice-transcript" aria-label="校园出行研究面试示例">

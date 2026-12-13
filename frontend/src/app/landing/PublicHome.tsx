@@ -1,14 +1,22 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useSyncExternalStore } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Files, MessagesSquare, Search, UsersRound } from "lucide-react";
 import { Link } from "react-router";
+import desk from "../../assets/brand/application-desk.webp";
+import mobileDesk from "../../assets/brand/application-desk-mobile.webp";
 import { BrandIdentity } from "../../shared/BrandIdentity";
-import { SchoolRibbon } from "./SchoolRibbon";
-import { Ridge } from "./Ridge";
 import { FeatureScene } from "./FeatureScene";
-import { features } from "./scenes";
+import { features, type Feature } from "./scenes";
 import { useChapterPaging } from "./useChapterPaging";
 import "./landing.css";
-import "./cover-motion.css";
+import "./cover.css";
+
+const shortcuts = [
+  { id: "research", icon: Search, name: "搜信息", detail: "院校公告与保研经验" },
+  { id: "mentor", icon: UsersRound, name: "找导师", detail: "研究方向与导师评价" },
+  { id: "profile", icon: Files, name: "做材料", detail: "简历与个人陈述" },
+  { id: "interview", icon: MessagesSquare, name: "练面试", detail: "文字追问与视频模拟" },
+  { id: "application", icon: CalendarDays, name: "跟申请", detail: "截止提醒与材料清单" },
+] as const satisfies ReadonlyArray<{ id: Feature["id"]; icon: typeof Search; name: string; detail: string }>;
 
 const reduceQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(change: () => void) {
@@ -19,10 +27,9 @@ function subscribeMotion(change: () => void) {
 
 export default function PublicHome() {
   const home = useChapterPaging();
-  const [paused, setPaused] = useState(false);
   const reducedMotion = useSyncExternalStore(subscribeMotion, () => window.matchMedia(reduceQuery).matches, () => true);
   useEffect(() => {
-    document.title = "研路 AI · 保研有问题，来问问研路 AI";
+    document.title = "研路 AI · 最靠谱的保研搭子";
     const hash = window.location.hash;
     const anchor = document.getElementById(hash.slice(1));
     if (!anchor) { window.scrollTo(0, 0); return; }
@@ -36,43 +43,46 @@ export default function PublicHome() {
     observer.observe(anchor);
     return () => observer.disconnect();
   }, []);
-  return <div ref={home} className="campus-home">
+  return <div ref={home} className="campus-home" id="home">
     <a className="skip-link" href="#main-content">跳到主要内容</a>
     <header className="campus-header">
       <div className="campus-width campus-bar">
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
-        <nav aria-label="主导航"><Link to="/" aria-current="page">首页</Link><a href="#profile">模块演示</a><Link to="/workspace">工作台<ArrowUpRight size={15} aria-hidden="true" /></Link></nav>
+        <nav aria-label="主导航">
+          {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}</a>)}
+        </nav>
+        <Link to="/workspace" className="campus-workspace">进入工作台<ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
     </header>
     <main id="main-content" tabIndex={-1}>
-      <section className="campus-hero campus-cover" aria-labelledby="campus-title">
-        <div className="campus-cover-plate">
-          <Ridge paused={paused || reducedMotion} />
-        </div>
-        <div className="campus-cover-ink campus-width">
-          <div className="campus-hero-inner">
-            <p className="campus-kicker">保研工作手册</p>
-            <h1 id="campus-title"><span>保研有问题，</span><span>来问问研路 <em>AI</em></span></h1>
-            <p className="campus-lead">从梳理第一段科研经历，到提交最后一份申请。</p>
-            <div className="campus-actions">
-              <a href="#profile" className="campus-primary">看模块演示<ArrowRight aria-hidden="true" size={17} /></a>
-              <Link to="/workspace" className="campus-secondary">进入工作台<ArrowUpRight aria-hidden="true" size={16} /></Link>
-            </div>
+      <section className="campus-cover" aria-labelledby="campus-title">
+        <picture>
+          <source media="(max-width: 760px), (max-width: 990px) and (orientation: portrait)" srcSet={mobileDesk} />
+          <img src={desk} width="2400" height="1233" fetchPriority="high" alt="申请书桌示例，简历旁放着意向导师便签和夏令营截止日历" />
+        </picture>
+        <div className="campus-width campus-cover-ink">
+          <h1 id="campus-title">研路 <em>AI</em></h1>
+          <p className="campus-slogan">最靠谱的<span>保研搭子</span></p>
+          <p className="campus-lead">一起查通知、找导师、改简历，<br />陪你练面试，记住每所学校的截止日。</p>
+          <div className="campus-actions">
+            <Link to="/workspace" className="campus-primary">开始准备<ArrowRight aria-hidden="true" size={18} /></Link>
+            <a href="#profile" className="campus-secondary">看模块演示<ArrowDown aria-hidden="true" size={17} /></a>
           </div>
         </div>
       </section>
-      <div className="campus-leaves">
-        <SchoolRibbon reducedMotion={reducedMotion} paused={paused} onToggle={() => setPaused(value => !value)} />
-        <nav className="campus-module-nav campus-width" aria-label="首页模块">
-          {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
-        </nav>
-        {features.map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
-      </div>
+      <nav className="campus-module-nav" aria-label="首页模块">
+        {shortcuts.map(({ id, icon: Icon, name, detail }) =>
+          <a key={id} href={"#" + id}>
+            <Icon aria-hidden="true" strokeWidth={1.6} />
+            <span><strong>{name}</strong><small>{detail}</small></span>
+          </a>)}
+      </nav>
+      {features.map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
     </main>
     <footer tabIndex={-1} className="campus-footer">
       <div className="campus-width">
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
-        <nav aria-label="页脚导航"><a href="#campus-title">返回顶部</a><Link to="/workspace">进入工作台<ArrowRight size={15} aria-hidden="true" /></Link></nav>
+        <nav aria-label="页脚导航"><a href="#home">返回顶部</a><Link to="/workspace">进入工作台<ArrowRight size={15} aria-hidden="true" /></Link></nav>
         <small>© {new Date().getFullYear()} 研路 AI</small>
       </div>
     </footer>

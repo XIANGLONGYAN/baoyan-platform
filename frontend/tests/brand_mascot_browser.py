@@ -78,7 +78,8 @@ def verify(browser, width, height, reduced):
     seen = fixture(page, routes)
     page.route('**/web-api/auth/me', guest)
     page.goto(SITE + '/')
-    expect(page.locator('h1')).to_have_text('保研有问题，来问问研路 AI')
+    expect(page.locator('h1')).to_have_text('研路 AI')
+    expect(page.locator('.campus-slogan')).to_have_text('最靠谱的保研搭子')
     expect(page.locator('.campus-promise')).to_have_text([
         '一份个人画像，帮你准备不同学校的申请材料。',
         '从检索导师到匹配研究兴趣，让研路AI帮你了解一位导师，可以更简单',
@@ -89,13 +90,19 @@ def verify(browser, width, height, reduced):
     expect(logo).to_have_attribute('alt', '研路 AI')
     expect(logo).to_have_css('width', '86px' if width < 560 else '110px')
     page.locator('.campus-cover img, .campus-header img').evaluate_all('images => Promise.all(images.map(img => img.decode()))')
+    expect(page.locator('.campus-cover picture')).to_have_count(1)
+    desk = page.locator('.campus-cover img')
+    compact = width <= 760 or (width <= 990 and height >= width)
+    assert desk.evaluate('img => img.naturalWidth') == (1080 if compact else 2400)
     if reduced == 'reduce':
-        expect(page.locator('.ridge')).to_have_attribute('data-paused', 'true')
-    else:
-        page.get_by_role('button', name='暂停山景与校名').click()
-        expect(page.locator('.school-belt')).to_have_css('animation-play-state', 'paused')
-        expect(page.locator('.ridge')).to_have_attribute('data-paused', 'true')
-        page.get_by_role('button', name='播放山景与校名').click()
+        expect(page.locator('.campus-cover picture')).to_have_css('animation-name', 'none')
+    links = page.locator('.campus-module-nav a')
+    expect(links.locator('strong')).to_have_text(['搜信息', '找导师', '做材料', '练面试', '跟申请'])
+    targets = ['#research', '#mentor', '#profile', '#interview', '#application']
+    assert links.evaluate_all('links => links.map(a => a.hash)') == targets
+    for link in links.all():
+        expect(link).to_be_in_viewport(ratio=1)
+    expect(page.locator('.campus-primary')).to_have_attribute('href', '/workspace')
     favicon(page)
     assert not seen['gets'], seen['gets']
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -103,6 +110,9 @@ def verify(browser, width, height, reduced):
 
     # The profile demo follows the same chapter clock as the other four demos.
     profile = page.locator('#profile')
+    page.get_by_role('link', name='看模块演示').click()
+    expect(page).to_have_url(SITE + '/#profile')
+    page.wait_for_function("Math.abs(document.getElementById('profile').getBoundingClientRect().top) < 3")
     profile_steps = profile.locator('.campus-step')
     profile.evaluate("section => section.scrollIntoView({block: 'center', behavior: 'instant'})")
     if reduced != 'reduce':
