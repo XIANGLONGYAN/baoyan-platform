@@ -389,3 +389,60 @@ def test_skills_loaded_and_final_model_checks_profile_connection(tmp_path,monkey
     assert final['result']['candidates'][0]['fit_reason'].startswith('终审修订：')
     assert len(final['result']['profile_facts'])>0 if with_profile else final['result']['profile_facts']==[]
     assert '具体课题' in final['result']['summary']
+
+
+@pytest.mark.parametrize('failure',['overlong_quote','invalid_json','truncated','repeated_invalid','dropped_candidates','final_report_shape','cancelled'])
+def test_report_format_repairs_use_saved_evidence_without_fetching_again(tmp_path,monkeypatch,failure):
+    monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
+    store,job=start(tmp_path);actions=iter([
+        ('search_web',{'query':'未知大学材料学院'}),('read_page',{'ref':'r1'}),
+        ('finish_research',{'task':'topic','complete':True,'reason':'已核实研究原文'})])
+    searches=[];reads=[];extractions=[];reports=[]
+    long_quote='研究高纯半导体材料制备。'+'半导体研究材料。'*35
+    async def search(query):searches.append(query);return [{'url':ROOT+'/teacher','title':'教师'}]
+    async def read(url):
+        reads.append(url);return snapshot(url,'教师','现任未知大学材料学院教授。'+long_quote)
+    async def model(settings,messages,*,tools=None):
+        if tools:
+            name,args=next(actions);return response(tools=[call(name,args)])
+        system=messages[0]['content']
+        if '最终比较说明编写者' in system:
+            reports.append(messages)
+            if failure=='final_report_shape' and len(reports)==1:
+                return response(json.dumps({'summary':'字'*2501,'clarifications':[],'candidates':[finding()]}))
+            return response('{"summary":"已核对材料制备方向。","clarifications":[]}')
+        if '最终结果复核者' in system:return response('{"approved":["C0"],"explanations":[]}')
+        if '独立终审' in system:return response('{"approved":["C0"]}')
+        extractions.append(messages)
+        row=finding();row['homepage_ref']='r1'
+        for key in ('identity_evidence','research_evidence'):row[key][0]['source_id']='S1'
+        invalid=failure!='final_report_shape' and (len(extractions)==1 or failure=='repeated_invalid')
+        if not invalid and failure!='final_report_shape':
+            correction=json.loads(messages[-1]['content'])
+            assert correction['issues']
+            assert '不能改写或拼接' in correction['instruction']
+        if not invalid and failure=='dropped_candidates':return response('{"summary":"","clarifications":[],"candidates":[]}')
+        if invalid and failure=='invalid_json':return response('{"candidates":')
+        if invalid and failure=='truncated':
+            r=response('{"candidates":');r.choices[0].finish_reason='length';return r
+        if invalid:row['research_evidence'][0]['quote']=long_quote
+        if invalid and failure=='cancelled':store.action('owner',job['id'])
+        return response(json.dumps({'summary':'','clarifications':[],'candidates':[row]}))
+    engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
+    final=store.get(job['id']);state=final['_state']['research']
+    assert len(searches)==len(reads)==1
+    assert final['result']['usage']['search_requests']==final['result']['usage']['fetch_requests']==1
+    assert state['format_failures'][0]['step']==('final_report' if failure=='final_report_shape' else 'extract:0')
+    assert len(final['result']['sources'])==1
+    assert '_state' not in public_job(final).model_dump()
+    if failure=='cancelled':
+        assert final['status']=='cancelled' and len(extractions)==1
+    elif failure in ('repeated_invalid','dropped_candidates'):
+        assert final['status']=='failed' and final['error']=='MODEL_SCHEMA_INVALID'
+        assert final['result']['candidates']==[] and len(extractions)==2
+        assert state['format_failures'][0]['issues'][0]['path']==['candidates',0,'research_evidence',0,'quote']
+    else:
+        assert final['status']=='succeeded',final['error']
+        assert len(extractions)==(1 if failure=='final_report_shape' else 2) and len(final['result']['candidates'])==1
+        assert final['result']['candidates'][0]['research_evidence'][0]['quote']=='研究高纯半导体材料制备'
+        assert state['format_repairs']==1
