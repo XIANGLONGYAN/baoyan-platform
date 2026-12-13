@@ -3,7 +3,7 @@ import hashlib
 import re
 
 from fastapi import HTTPException
-from httpx import HTTPError
+from httpx2 import HTTPError
 from ..xiaohongshu.connector.model import ModelProtocolError
 from baoyan.web_sources import WebError, official_url
 

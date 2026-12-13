@@ -48,6 +48,7 @@ def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, mo
             assert 'VIRTUAL_ENV' not in env
         if args[0] == 'runuser':
             assert args[1:4] == ['-u', 'yanluai', '--']
+            assert args[-2:] == [deploy.WEB_STARTUP, deploy.STATE]
             raise RuntimeError('synthetic service import failure')
     monkeypatch.setattr(deploy, 'run', command)
     with pytest.raises(RuntimeError, match='service import failure'):
@@ -55,6 +56,37 @@ def test_failed_service_import_leaves_the_current_release_untouched(tmp_path, mo
     assert (tmp_path / 'current').resolve() == previous
     assert not (tmp_path / '.next').exists()
     assert not any(args[0] == 'systemctl' for args in calls)
+
+
+def test_release_startup_assembles_routes_without_development_httpx(tmp_path):
+    guard = """import sys
+sys.modules["httpx"] = None
+"""
+    work = tmp_path / 'startup'
+    work.mkdir()
+    result = subprocess.run([sys.executable, '-B', '-c', guard + deploy.WEB_STARTUP, str(work)],
+                            text=True, capture_output=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    assert 'web startup passed' in result.stdout
+    assert not list(work.iterdir())
+
+
+def test_rollback_resets_start_limit_and_checks_previous_version(tmp_path, monkeypatch):
+    previous, candidate = tmp_path / ('b' * 40), tmp_path / REVISION
+    previous.mkdir()
+    candidate.mkdir()
+    current = tmp_path / 'current'
+    current.symlink_to(candidate)
+    events = []
+    def record(args):
+        assert current.resolve() == previous
+        events.append(args)
+    monkeypatch.setattr(deploy, 'run', record)
+    monkeypatch.setattr(deploy, 'check_health', lambda sha: events.append(['health', sha]))
+    deploy.restore_release(current, previous)
+    services = ['yanluai-mentor', 'yanluai-web', 'yanluai-worker']
+    assert events == [['systemctl', 'reset-failed', *services], ['systemctl', 'restart', *services],
+                      ['health', previous.name], ['systemctl', 'is-active', '--quiet', *services]]
 
 
 @pytest.fixture

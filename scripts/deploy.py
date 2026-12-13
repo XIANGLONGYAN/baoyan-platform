@@ -795,6 +795,47 @@ def office_smoke(python):
         shutil.rmtree(work, ignore_errors=True)
 
 
+# Route registration imports modules that are not loaded by importing baoyan.web.
+# Use the release interpreter and disposable databases before switching current.
+WEB_STARTUP = r'''
+import asyncio
+import os
+from pathlib import Path
+import secrets
+import sys
+import tempfile
+
+import baoyan.modules.xiaohongshu.worker
+from baoyan.accounts import AccountSettings
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.web import create_web_app
+
+async def check():
+    with tempfile.TemporaryDirectory(prefix="web-startup-", dir=sys.argv[1]) as folder:
+        root = Path(folder)
+        os.environ["BAOYAN_MESSAGE_DB"] = str(root / "messages.sqlite3")
+        os.environ["MENTOR_LIBRARY_DIR"] = str(root / "mentor-library")
+        app = create_web_app(Settings(root, secrets.token_urlsafe(32), collection_enabled=False),
+                             account_settings=AccountSettings(root / "accounts"))
+        async with app.router.lifespan_context(app):
+            print("web startup passed")
+
+asyncio.run(check())
+'''
+
+
+def restore_release(current, previous):
+    link = current.with_name('.next')
+    link.symlink_to(previous)
+    link.replace(current)
+    services = ['yanluai-mentor', 'yanluai-web', 'yanluai-worker']
+    # The failed candidate may have exhausted systemd's start limit.
+    run(['systemctl', 'reset-failed', *services])
+    run(['systemctl', 'restart', *services])
+    check_health(previous.name)
+    run(['systemctl', 'is-active', '--quiet', *services])
+
+
 def check_health(revision):
     for _ in range(40):
         try:
@@ -850,8 +891,7 @@ def install(archive, revision):
         # A cache entry can carry restrictive modes from a previous operator install. Keep each
         # release independent and verify it as the actual service user before changing current.
         run(['chmod', '-R', 'u=rwX,go=rX', venv])
-        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-B', '-c',
-             'import baoyan.web, baoyan.modules.xiaohongshu.worker; print("service imports passed")'])
+        run(['runuser', '-u', 'yanluai', '--', venv / 'bin/python', '-I', '-B', '-c', WEB_STARTUP, STATE])
         # Convert real Chinese Word and PPT files as the service user before this release goes live.
         office_check = office_smoke(venv / 'bin/python')
         mentor_runtime = release / 'artifacts/mentor-runtime'
@@ -890,10 +930,7 @@ def install(archive, revision):
             verify_personal_routing()
         except Exception:
             if previous is not None:
-                link.symlink_to(previous)
-                link.replace(current)
-                run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
-                run(['systemctl', 'stop', 'yanluai-mentor'])
+                restore_release(current, previous)
             else:
                 run(['systemctl', 'stop', 'yanluai-web', 'yanluai-worker'])
             raise
