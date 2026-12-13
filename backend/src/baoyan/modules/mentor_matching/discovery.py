@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
-from .college_discovery import MATCH_BATCH, PAGE_LIMIT, parse_college
+from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, parse_college
 
 
 def now():
@@ -117,7 +117,13 @@ class Trace(BaseModel):
     title: str | None = None
 
 
+class OfficialFacultyLink(BaseModel):
+    name: str
+    url: str
+
+
 class CollegeProgress(BaseModel):
+    faculty: list[OfficialFacultyLink] = Field(default_factory=list)
     school: str
     department: str
     topic: str
@@ -154,6 +160,7 @@ class DiscoveryResult(BaseModel):
 
 class DiscoveryJob(BaseModel):
     id: UUID
+    official_college_homepage: str | None = None
     request: DiscoveryRequest
     status: Literal['queued', 'running', 'succeeded', 'partial', 'failed', 'interrupted', 'cancelled']
     stage: str
@@ -295,8 +302,16 @@ class DiscoveryStore:
             return [r['id'] for r in db.execute('SELECT id,body FROM discovery_jobs') if json.loads(r['body'])['status'] == 'queued']
 
 
-def public_job(job):
+def public_job(job, *, include_faculty=True):
     result = json.loads(json.dumps(job['result']))
-    for source in result.get('sources', []): source.pop('text', None)
-    return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields if k in job and k not in ('result', 'can_resume')},
-                        result=result, can_resume=can_resume_job(job))
+    for source in result.get('sources', []):
+        source.pop('text', None)
+    scope = parse_college(job['request']['question'])
+    college = result.get('college')
+    if include_faculty and college:
+        people = job['_state'].get('college', {}).get('people', {})
+        college['faculty'] = [{'name': profile['name'], 'url': url} for url, profile in people.items()]
+    return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields
+                           if k in job and k not in ('result', 'can_resume', 'official_college_homepage')},
+                        result=result, can_resume=can_resume_job(job),
+                        official_college_homepage=COLLEGE_HOMEPAGES.get(tuple(scope.key)) if scope else None)

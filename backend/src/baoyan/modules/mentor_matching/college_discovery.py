@@ -13,6 +13,10 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from baoyan.web_sources import WebError, official_url, now
 
 PAGE_LIMIT = 300
+COLLEGE_HOMEPAGES = {
+    ('天津大学', '化工学院'): 'https://scet.tju.edu.cn/',
+    ('北京大学', '化学与分子工程学院'): 'https://www.chem.pku.edu.cn/',
+}
 DIRECTORY_ENTRYPOINTS = {
     ('北京大学', '化学与分子工程学院'): 'https://www.chem.pku.edu.cn/szll/zzjs/index.htm',
 }

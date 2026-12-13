@@ -427,7 +427,10 @@ def test_resume_replays_last_college_search_without_granting_another_query(tmp_p
         engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web))
 
     execute()
-    assert store.get(job['id'])['error'] == 'MODEL_RATE_LIMITED'
+    failed = store.get(job['id'])
+    assert failed['error'] == 'MODEL_RATE_LIMITED'
+    assert public_job(failed).official_college_homepage == 'https://scet.tju.edu.cn/'
+    assert public_job(failed).result.college.faculty == []
     store.action('owner-one', job['id'], resume=True)
     execute()
     saved = store.get(job['id'])
@@ -482,6 +485,10 @@ def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, mo
 
     first = execute(start('天津大学化工学院', 2))
     assert first['status'] == 'succeeded'
+    response_job = public_job(first)
+    assert response_job.official_college_homepage == 'https://scet.tju.edu.cn/'
+    assert [(person.name, person.url) for person in response_job.result.college.faculty] == list(zip(names, pages))
+    assert public_job(first, include_faculty=False).result.college.faculty == []
     assert fetched == [directory]
     new_id = start('天津大学化工学院研究反应器开发的老师', 2)
     partial = execute(new_id)
