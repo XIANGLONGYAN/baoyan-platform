@@ -129,6 +129,8 @@ export interface components {
             identity_evidence: components["schemas"]["Quote"][];
             /** Name */
             name: string;
+            /** Official Profile */
+            official_profile?: string | null;
             /** Preparation */
             preparation: string;
             /** Profile Fact Ids */

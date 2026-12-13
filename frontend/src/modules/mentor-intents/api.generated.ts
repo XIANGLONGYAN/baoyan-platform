@@ -229,6 +229,8 @@ export interface components {
             identity_evidence: components["schemas"]["baoyan__modules__mentor_matching__discovery__Quote"][];
             /** Name */
             name: string;
+            /** Official Profile */
+            official_profile?: string | null;
             /** Preparation */
             preparation: string;
             /** Profile Fact Ids */

@@ -17,6 +17,7 @@ PAGE_LIMIT = 300
 COLLEGE_HOMEPAGES = {
     ('天津大学', '化工学院'): 'https://scet.tju.edu.cn/',
     ('北京大学', '化学与分子工程学院'): 'https://www.chem.pku.edu.cn/',
+    ('华东理工大学', '化工学院'): 'https://hgxy.ecust.edu.cn/',
 }
 DIRECTORY_ENTRYPOINTS = {
     ('天津大学', '化工学院'): 'http://scet.tju.edu.cn/szdw/qb.htm',
@@ -29,7 +30,7 @@ TIANJIN_DIRECTORY_PATH = re.compile(r'/szdw/(?:qb|gccrwencai|zgj|fgj|zj|qt)\.htm
 TIANJIN_PROFILE_PATH = re.compile(r'/info/\d+/\d+\.htm')
 TIANJIN_BILINGUAL_NAME = re.compile(r"[A-Za-z][A-Za-z .'-]{1,80}\s+[一-龥·]{2,6}")
 PROFILE_PATH = re.compile(r'/(?:faculty|people|profiles?|staff|teachers?|teachers?list|szdw|szll|jsdw|jsxx|dsjj)(?:/|$)', re.I)
-DIRECTORY = re.compile(r'师资力量|师资队伍|教师队伍|师资名录|教师名录|专任教师|在职教师|全体教师|教师列表|教师主页')
+DIRECTORY = re.compile(r'博导名录|硕导名录|博士生导师|硕士生导师|师资力量|师资队伍|教师队伍|师资名录|教师名录|专任教师|在职教师|全体教师|教师列表|教师主页')
 COLLEGE = re.compile(r'^(?P<school>北大|清华|[一-龥]{2,18}?大学)\s*(?P<unit>[一-龥]{1,22}?(?:学院|学部|研究院|系))(?P<tail>.*)$')
 MARKDOWN_LINK = re.compile(r'\[([^\]\n]{1,100})\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
 FACULTY_NAME = re.compile(r'^([一-龥·]{2,6}?)(?:教授|副教授|研究员|副研究员|讲师)?$')
@@ -64,7 +65,8 @@ def parse_college(question):
         return None
     school, department, tail = match.group('school', 'unit', 'tail')
     school = {'北大': '北京大学', '清华': '清华大学'}.get(school, school)
-    domain = {'天津大学': 'tju.edu.cn', '北京大学': 'pku.edu.cn', '清华大学': 'tsinghua.edu.cn'}.get(school)
+    domain = {'天津大学': 'tju.edu.cn', '北京大学': 'pku.edu.cn', '清华大学': 'tsinghua.edu.cn',
+              '华东理工大学': 'ecust.edu.cn'}.get(school)
     names = (department,)
     if school == '北京大学' and department in ('化学院', '化学学院', '化学与分子工程学院'):
         names = ('化学与分子工程学院', '化学院', '化学学院')
@@ -183,6 +185,12 @@ async def fetch_college_page(url, *, directory, native_read):
         return page
 
 
+def profile_page_key(url):
+    page = urlsplit(url)
+    article = re.search(r'/c\d+a\d+/', page.path)
+    return (page.hostname, article.group() if article else page.path.rstrip('/'))
+
+
 def page_links(source, domain, *, pagination_only=False):
     """Return linked names and explicit directory pagination, in page order."""
     people, directories = {}, []
@@ -190,7 +198,8 @@ def page_links(source, domain, *, pagination_only=False):
     tianjin_directory = source_parts.hostname == TIANJIN_FACULTY_HOST and TIANJIN_DIRECTORY_PATH.fullmatch(source_parts.path)
     pku_directory = (source_parts.hostname in ('www.chem.pku.edu.cn', 'chem.pku.edu.cn')
                      and source_parts.path.startswith('/szll/zzjs/'))
-    on_faculty_page = bool(DIRECTORY.search(source['title']) or PROFILE_PATH.search(source_parts.path))
+    on_faculty_page = bool(DIRECTORY.search(source['title']) or PROFILE_PATH.search(source_parts.path)
+                           or any(DIRECTORY.fullmatch(label.strip()) for label, _ in MARKDOWN_LINK.findall(source['text'])))
     excluded = False
     for line in source['text'].splitlines():
         if line.lstrip().startswith('#'):
@@ -223,7 +232,7 @@ def page_links(source, domain, *, pagination_only=False):
                 if pku_directory:
                     if not path.startswith('/szll/zzjs/') or re.search(r'/szll/zzjs/(?:jghq|xbbjb|hczx|gcgs|qt)/', path):
                         continue
-                elif not PROFILE_PATH.search(path) and not (on_faculty_page and re.fullmatch(r'/info/\d+/\d+\.htm', path)):
+                elif not PROFILE_PATH.search(path) and not (on_faculty_page and (re.fullmatch(r'/info/\d+/\d+\.htm', path) or re.search(r'/\d+/\d+/c\d+a\d+/page\.(?:htm|psp)$', path))):
                     continue
                 people.setdefault(url, {'name': person[1], 'directory_id': source['id'], 'label': label})
     return people, directories
@@ -237,7 +246,8 @@ def is_directory(source, scope, personnel):
     heading = any(DIRECTORY.search(line) for line in source['text'].splitlines() if line.startswith('#'))
     page = urlsplit(source['url'])
     tianjin_directory = page.hostname == TIANJIN_FACULTY_HOST and TIANJIN_DIRECTORY_PATH.fullmatch(page.path)
-    return belongs and bool(DIRECTORY.search(title) or (heading and (personnel or tianjin_directory)))
+    return belongs and bool(DIRECTORY.search(title) or (heading and (personnel or tianjin_directory))
+                            or (personnel and DIRECTORY.search(source['text'])))
 
 
 def repair_legacy_roster(job):
@@ -455,6 +465,9 @@ async def discover_college(job, store, scope, *, search, read, call, review, aud
         college['directory_queue'].extend(unseen)
         return decision.query.strip()
 
+    directory_search_limit = min(job['request']['max_searches'], 2)
+    if scope.topic:
+        directory_search_limit = min(directory_search_limit, job['request']['max_searches'] - 1)
     save('searching')
     while True:
         if not college['directory_queue'] and not college['directory_ids'] and not college['search_done']:
@@ -465,7 +478,7 @@ async def discover_college(job, store, scope, *, search, read, call, review, aud
                     break
                 state['manual_tool_replay'] = True
             else:
-                if usage['search_requests'] >= min(job['request']['max_searches'], 2):
+                if usage['search_requests'] >= directory_search_limit:
                     college['search_done'] = True
                     break
                 query = f'{scope.school} {scope.department} 师资力量 教师队伍'
@@ -501,11 +514,15 @@ async def discover_college(job, store, scope, *, search, read, call, review, aud
                 elif any(name in title for name in scope.department_names) and not urlsplit(url).path.lower().endswith('.pdf'):
                     homepages.append(url)
             college['search_leads'] = leads
-            college['directory_queue'] = list(dict.fromkeys([*college['directory_queue'], *urls, *homepages[:2]]))
+            homepage = COLLEGE_HOMEPAGES.get(tuple(scope.key))
+            fallback = [homepage] if homepage and homepage not in college['seen'] else []
+            college['directory_queue'] = list(dict.fromkeys(
+                [*college['directory_queue'], *urls, *homepages[:2], *fallback]))
             result['trace'].append({'step': 'search', 'query': query, 'results': len(college['directory_queue']), 'at': now()})
             save('searching')
-        if not college['directory_queue'] or usage['fetch_requests'] >= page_limit:
-            if not college['directory_queue'] and not college['search_done'] and usage['search_requests'] < min(job['request']['max_searches'], 2):
+        if (not college['directory_queue'] or usage['fetch_requests'] >= page_limit
+                or (scope.topic and usage['fetch_requests'] >= max(1, page_limit - 2))):
+            if not college['directory_queue'] and not college['search_done'] and usage['search_requests'] < directory_search_limit:
                 continue
             break
         url = college['directory_queue'][0]
@@ -524,8 +541,14 @@ async def discover_college(job, store, scope, *, search, read, call, review, aud
                 college['directory_ids'].append(directory['id'])
                 college['search_done'] = True
                 college['directory_truncated'] |= bool(directory.get('text_truncated'))
-                college['people'].update(people)
-                _, pagination = page_links(directory, domain, pagination_only=True)
+                existing_pages = {profile_page_key(url) for url in college['people']}
+                for profile_url, person in people.items():
+                    key = profile_page_key(profile_url)
+                    if key not in existing_pages:
+                        college['people'][profile_url] = person
+                        existing_pages.add(key)
+                # Faculty directories can be split by supervisor type or rank, not only numbered pages.
+                _, pagination = page_links(directory, domain)
                 for link in pagination:
                     if link not in college['directory_queue'] and link not in college['seen']:
                         college['directory_queue'].append(link)
@@ -551,6 +574,21 @@ async def discover_college(job, store, scope, *, search, read, call, review, aud
 
     people = {url: profile for url, profile in college['people'].items() if reviewed.get(url)}
     sources = {item['id']: item for item in result['sources']}
+    # Spend the bounded reading budget on topical profiles before alphabetical traversal.
+    if len(people) > max(1, page_limit - usage['fetch_requests']) and not college.get('topic_search_done') and usage['search_requests'] < job['request']['max_searches']:
+        usage['search_requests'] += 1
+        save('searching')
+        query = f'{scope.school} {scope.department} {scope.topic} 教师'[:100] + f' site:{scope.domain or "edu.cn"}'
+        rows = await search(query)
+        college['topic_search_done'] = True
+        priority = {profile_page_key(row['url']) for row in rows}
+        people = dict(sorted(people.items(), key=lambda pair: profile_page_key(pair[0]) not in priority))
+        college['topic_priority'] = list(people)
+        result['trace'].append({'step': 'search', 'query': query, 'results': len(rows), 'at': now()})
+        save('searching')
+    elif college.get('topic_priority'):
+        order = {url: i for i, url in enumerate(college['topic_priority'])}
+        people = dict(sorted(people.items(), key=lambda pair: order.get(pair[0], len(order))))
 
     if state.get('pending_candidates'):
         approved_names = {profile['name'] for profile in people.values()}
@@ -606,6 +644,7 @@ async def discover_college(job, store, scope, *, search, read, call, review, aud
                     continue
                 proposed.append({
                     'name': candidate['name'], 'school': scope.school, 'department': scope.department,
+                    'official_profile': url,
                     'identity_evidence': [{'source_id': candidate['directory_id'], 'quote': candidate['label']}],
                     'research_evidence': [{'source_id': source['id'], 'quote': match.quote}],
                     'fit_reason': match.fit_reason, 'preparation': '阅读官网列出的近期研究成果。',

@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from baoyan.web_sources import official_url
 from ..discovery import CandidateRead, SourceSnapshot
+from ..provenance import personal_homepage, repair_intent_homepage
 from ..outreach.schemas import Start, Job
 from ..outreach.store import Conflict as OutreachConflict
 from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, Export, Coverage, CoverageSchool, Reorder, HomepageRead, HomepageDraft
@@ -21,7 +22,7 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
         row = store.get(owner, identifier)
         if not row:
             raise HTTPException(404, detail={'code': 'INTENT_NOT_FOUND'})
-        return row
+        return repair_intent_homepage(row)
 
     def conflict(error):
         return HTTPException(409, detail={'code': str(error)})
@@ -87,8 +88,8 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 sources = [SourceSnapshot.model_validate(s).model_dump(mode='json') for s in job['result'].get('sources', []) if s['id'] in refs]
                 if not sources or not target['identity_evidence']:
                     raise HTTPException(409, detail={'code': 'INTENT_NO_EVIDENCE'})
-                identity_refs = [q['source_id'] for q in target['identity_evidence']]
-                homepage = next((s['url'] for ref in identity_refs for s in sources if s['id'] == ref), '')
+                homepage = personal_homepage(target, sources)
+                target['official_profile'] = homepage or None
                 snapshot = dict(origin='discovery', discovery_id=str(payload.discovery_id), candidate_index=payload.candidate_index,
                                 profile_revision=job['request']['profile_revision'], profile_hash=(job.get('_profile') or {}).get('profile_hash'),
                                 target=target, homepage=homepage, profile_facts=job['result'].get('profile_facts', []),
