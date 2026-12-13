@@ -35,7 +35,9 @@ def name_heading(name, title):
 
 def personal_homepage(candidate, sources):
     """Use an established personal link or uniquely corroborate it from saved pages."""
-    explicit = homepage_url(candidate.get('official_profile') or '')
+    # Explicit fields are set from engine-validated references and independently audited.
+    # URL shapes cannot veto a model-verified personal page (including index/list/query URLs).
+    explicit = official_url(candidate.get('official_profile') or '')
     if explicit:
         return explicit
     name = candidate['name'].strip()

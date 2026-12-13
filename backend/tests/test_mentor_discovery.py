@@ -20,6 +20,25 @@ BASE = '/web-api/mentor-discovery'
 
 @pytest.fixture(autouse=True)
 def reviewed_fixtures(request, monkeypatch):
+    original_create = DiscoveryStore.create
+    def legacy_create(self, *args, **kwargs):
+        job, replay = original_create(self, *args, **kwargs)
+        job['_state'].pop('research_version', None)
+        self.save(job)
+        return job, replay
+    monkeypatch.setattr(DiscoveryStore, 'create', legacy_create)
+    # This module intentionally exercises the archived v1 engine, including its old resumes.
+    # Production action upgrades resumes; test_mentor_research covers that migration.
+    original_action = DiscoveryStore.action
+    def legacy_action(self, *args, **kwargs):
+        row = original_action(self, *args, **kwargs)
+        if row and row['_state'].get('legacy_checkpoint') is not None:
+            snapshot = row['_state']
+            row['_state'] = snapshot['legacy_checkpoint']
+            row['result'] = snapshot['legacy_result']
+            self.save(row)
+        return row
+    monkeypatch.setattr(DiscoveryStore, 'action', legacy_action)
     if request.node.name.startswith('test_real_audit'):
         return
 

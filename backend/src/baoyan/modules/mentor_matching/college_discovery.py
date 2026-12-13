@@ -135,7 +135,7 @@ def tianjin_faculty_rows(soup, page_url):
     return []
 
 
-def direct_college_page(url, *, directory):
+def direct_college_page(url, *, directory, faculty_adapter=True):
     from bs4 import BeautifulSoup, NavigableString
     from ..official_notices.reader import download
 
@@ -150,12 +150,17 @@ def direct_college_page(url, *, directory):
         raise WebError('OFFICIAL_FORMAT_UNSUPPORTED')
     soup = BeautifulSoup(body, 'html.parser')
     title = soup.title.get_text(' ', strip=True) if soup.title else ''
-    if directory:
+    if directory and faculty_adapter:
         teachers = tianjin_faculty_rows(soup, final_url)
         if teachers:
             return {'url': final_url, 'title': title[:500],
                     'text': '\n'.join([title, '# 师资队伍', *teachers]),
                     'text_truncated': False, 'fetched_at': now(), 'sha256': hashlib.sha256(body).hexdigest()}
+    # New research receives inline public data as evidence, without site-specific name parsing.
+    inline_data = ''
+    if not faculty_adapter:
+        inline_data = '\n'.join(script.get_text()[:20000] for script in soup.find_all('script')
+                                if not script.get('src') and script.get_text().strip())[:40000]
     root = soup.body or soup
     for node in root.find_all(('script', 'style', 'noscript', 'svg', 'footer')):
         node.decompose()
@@ -167,6 +172,8 @@ def direct_college_page(url, *, directory):
         node.insert_before(NavigableString('\n' + ('# ' if node.name.startswith('h') else '')))
         node.insert_after(NavigableString('\n'))
     text = '\n'.join(line.strip() for line in root.get_text().splitlines() if line.strip())
+    if inline_data:
+        text += '\n# 网页内嵌公开数据（仅作证据）\n' + inline_data
     if len(text) < 20:
         raise WebError('OFFICIAL_PAGE_UNREADABLE')
     capacity = 120_000 if directory else 18_000
@@ -175,9 +182,9 @@ def direct_college_page(url, *, directory):
             'sha256': hashlib.sha256(body).hexdigest()}
 
 
-async def fetch_college_page(url, *, directory, native_read):
+async def fetch_college_page(url, *, directory, native_read, faculty_adapter=True):
     try:
-        return await asyncio.wait_for(asyncio.to_thread(direct_college_page, url, directory=directory), timeout=12)
+        return await asyncio.wait_for(asyncio.to_thread(direct_college_page, url, directory=directory, faculty_adapter=faculty_adapter), timeout=12)
     except (TimeoutError, WebError):
         page = await native_read(url)
         if not school_url(page['url'], campus_domain(url)):
@@ -309,6 +316,8 @@ def recent_directory(store, job, scope):
         if previous['id'] == job['id']:
             continue
         repair_legacy_roster(previous)
+        if previous['_state'].get('research_version') == 2:
+            continue
         snapshot = previous['_state'].get('college')
         if not snapshot or snapshot['key'] != scope.key or not snapshot['directory_ids']:
             continue
