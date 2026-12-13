@@ -61,3 +61,6 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 
 
 2026-12-13模型研究架构：新任务走`research_engine.py`，模型选择任务类型、查询、阅读及补查，程序负责ref、官网安全、原文存在性、预算、隔离与恢复；结果仍须独立模型复核。`list_links`分页保留陌生链接，`record_findings`分批暂存长名单。旧任务在继续时升级并保留历史快照。实现和真实验收范围见[架构记录](../../../../../docs/reports/mentor-model-led-architecture-2026-12-13.md)，尚未发布。
+
+
+2026-12-13两套Skill运行接入（本地）：完整上游正文与参考文件在[skills](skills/README.md)，有/无画像均在模型调用中使用；公开检索规划与完整画像匹配分开，方向候选分批重写后独立终审，最终比较仅接收获批记录。真实样本、遗漏、费用限制与未发布状态见[接入报告](../../../../../docs/reports/mentor-skills-integration-2026-12-13.md)。

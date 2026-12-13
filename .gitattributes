@@ -1,3 +1,6 @@
 # These byte-checked upstream snapshots and Go overlays must reproduce the same
 # collector digest on Windows and Linux.
 scripts/xhs-patches/* text eol=lf
+
+# Preserve the installed Skill snapshots and their SHA256 manifest byte for byte.
+backend/src/baoyan/modules/mentor_matching/skills/upstream/** -text whitespace=cr-at-eol

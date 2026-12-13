@@ -55,6 +55,11 @@ def test_unknown_url_and_name_and_cross_source_evidence_reach_model_audit(tmp_pa
                 payload=json.loads(messages[-2]['content'])
                 assert payload['links'][-1]['label']=='Alexandria Longlastname' and payload['next_offset'] is None
             return response(tools=[call(name,args,identifier='tool'+str(n))])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:
             payload=json.loads(messages[1]['content'])
             assert payload['items'][0]['research_evidence'][0]['url']==ROOT+'/odd~path?item=42'
@@ -87,6 +92,11 @@ def test_tool_failure_resume_preserves_completed_search_and_evidence(tmp_path,mo
                      ('read_page',dict(ref='r1')),
                      ('finish_research',dict(task='topic',complete=True,reason='完成本轮核查'))]
             name,args=actions[count['model']-1];return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:return response('{"approved":["C0"]}')
         row=finding();row['homepage_ref']='r1'
         for key in ('identity_evidence','research_evidence'):
@@ -110,6 +120,11 @@ def test_unseen_reference_and_forged_quote_cannot_publish(tmp_path,monkeypatch):
                      ('read_page',dict(ref='r1')),('finish_research',dict(task='topic',complete=True,reason='本轮结束'))]
             name,args=actions[len(step)] if len(step)<len(actions) else ('finish_research',dict(task='topic',complete=False,reason='未找到可靠证据'))
             step.append(name);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:pytest.fail('Fabricated citations must be removed before audit')
         return response(json.dumps(dict(summary='',clarifications=[],candidates=[finding()])))
     engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
@@ -129,6 +144,11 @@ def test_roster_uses_audited_directory_links_without_personal_path_rules(tmp_pat
     async def model(settings,messages,*,tools=None):
         if tools:
             name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:return response('{"approved":["C0"]}')
         row=finding();row.update(homepage_ref='r2',research_evidence=[])
         row['identity_evidence']=[dict(source_id='S1',quote='未知大学材料学院现任教授 Alexandria Longlastname')]
@@ -172,6 +192,11 @@ def test_embedded_link_requires_a_literal_url_not_a_word_in_prose(tmp_path,monke
         if tools:
             payloads.extend(json.loads(m['content']) for m in messages if m['role']=='tool')
             name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:return response('{"approved":["C0"]}')
         row=finding();row['homepage_ref']='r2'
         for key in ('identity_evidence','research_evidence'):row[key][0]['source_id']='S2'
@@ -201,6 +226,11 @@ def test_long_roster_is_recorded_in_batches_and_never_published_before_audit(tmp
         assert not store.get(job['id'])['result']['candidates']
         if tools:
             name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:
             items=json.loads(messages[1]['content'])['items']
             return response(json.dumps({'approved':[i['id'] for i in items]}))
@@ -208,7 +238,7 @@ def test_long_roster_is_recorded_in_batches_and_never_published_before_audit(tmp
     engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
     final=store.get(job['id']);assert final['status']=='succeeded',final['error']
     assert len(public_job(final).result.college.faculty)==9
-    assert final['result']['usage']['audit_requests']==2
+    assert final['result']['usage']['audit_requests']==3
 
 
 def test_legacy_resume_upgrades_engine_without_losing_source_snapshots(tmp_path):
@@ -238,6 +268,11 @@ def test_same_name_same_school_with_distinct_homepages_is_not_silently_merged(tm
     async def model(settings,messages,*,tools=None):
         if tools:
             name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:return response('{"approved":["C0","C1"]}')
         rows=[]
         for i in range(2):
@@ -261,6 +296,11 @@ def test_read_redirect_registers_the_actual_personal_page_reference(tmp_path,mon
     async def model(settings,messages,*,tools=None):
         if tools:
             name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已根据已读官网整理候选，需确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items],'summary':'已根据已读官网整理候选。','clarifications':[]}))
         if '独立终审' in messages[0]['content']:return response('{"approved":["C0"]}')
         row=finding();row['homepage_ref']='r2'
         for key in ('identity_evidence','research_evidence'):row[key][0]['source_id']='S1'
@@ -268,3 +308,84 @@ def test_read_redirect_registers_the_actual_personal_page_reference(tmp_path,mon
     engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
     final=store.get(job['id']);assert final['status']=='succeeded',final['error']
     assert public_job(final).result.candidates[0].official_profile==ROOT+'/canonical?who=1'
+
+
+def test_verbatim_skill_snapshots_and_reference_boundary():
+    import hashlib
+    from baoyan.modules.mentor_matching import skill_context
+    bundle=skill_context.snapshot()
+    assert set(bundle)=={'deeptutor','baoyan-program-research'}
+    for name,value in bundle.items():
+        assert value['sha256']==hashlib.sha256((skill_context.ROOT/name/'SKILL.md').read_bytes()).hexdigest()
+        assert value['text'] in skill_context.prompt(bundle)
+    assert 'Source Priority' in skill_context.reference(bundle,'baoyan-program-research','references/search_strategy.md')
+    with pytest.raises(ValueError):skill_context.reference(bundle,'deeptutor','../../../../discovery.py')
+    with pytest.raises(ValueError):skill_context.reference(bundle,'deeptutor','scripts/generate_report.py')
+
+
+@pytest.mark.parametrize('outcome',['approved','rejected','invalid_fact'])
+@pytest.mark.parametrize('with_profile',[False,True])
+def test_skills_loaded_and_final_model_checks_profile_connection(tmp_path,monkeypatch,with_profile,outcome):
+    approved=outcome!='rejected'
+    from test_mentor_discovery import setup_job
+    monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
+    store,job=setup_job(tmp_path) if with_profile else start(tmp_path)
+    # setup_job is outside the v1 compatibility fixture in this module.
+    job['request']['question']='未知大学材料学院研究半导体的老师'
+    if with_profile:
+        job['_profile']['student_profile']['interests']['accepted_topics']=['半导体材料']
+    store.save(job);stage=[];queries=[];fact_id=[]
+    async def search(query):queries.append(query);return [dict(url=ROOT+'/teacher',title='教师')]
+    async def read(url):return snapshot(url,'教师','现任未知大学材料学院教授，研究高纯半导体材料制备。')
+    async def model(settings,messages,*,tools=None):
+        system=messages[0]['content']
+        all_context=' '.join(m.get('content') or '' for m in messages)
+        assert '# Baoyan Program Research' in all_context and '# DeepTutor' in all_context
+        if tools:
+            data=json.loads(messages[1]['content']);facts=data.get('profile_facts',[])
+            assert bool(facts)==with_profile
+            if with_profile:
+                assert all(f['field_path'].startswith(('student_profile.interests.','student_profile.methods.','student_profile.location.','student_profile.constraints.')) for f in facts)
+                fact_id[:]=[next(f['id'] for f in facts if f['text']=='半导体材料')]
+            draft=finding();draft['homepage_ref']='r1';draft['fit_reason']='临时公开兴趣，尚未结合完整画像';draft['profile_fact_ids']=fact_id[:]
+            for key in ('identity_evidence','research_evidence'):draft[key][0]['source_id']='S1'
+            actions=[('search_web',dict(query='未知大学 材料学院 半导体')),
+                     ('read_page',dict(ref='r1')),
+                     ('record_findings',dict(summary='',clarifications=[],candidates=[draft])),
+                     ('finish_research',dict(task='topic',complete=True,reason='本轮核查完成'))]
+            name,args=actions[len(stage)];stage.append(name);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in system:
+            data=json.loads(messages[1]['content'])
+            assert len(data['approved_candidates'])==1
+            assert data['approved_candidates'][0]['fit_reason'].startswith('终审修订：')
+            return response(json.dumps({'summary':'材料制备方向可与所选兴趣连接，需进一步确认具体课题。','clarifications':[]}))
+        if '最终结果复核者' in system:
+            data=json.loads(messages[1]['content'])
+            assert bool(data['profile_facts'])==with_profile
+            assert data['candidate_explanations'][0]['profile_fact_ids']==fact_id
+            return response(json.dumps({'approved':['C0'] if approved else [],'explanations':[{'id':'C0','fit_reason':'终审修订：具体材料制备方向可对接研究目标。','preparation':'核实课题所需方法。','profile_fact_ids':['P999'] if outcome=='invalid_fact' else fact_id}] if approved else [],'summary':'材料制备方向可与所选兴趣连接，需进一步确认具体课题。','clarifications':['确认今年分配的具体研究课题。']}))
+        if '独立终审' in system:
+            data=json.loads(messages[1]['content']);assert bool(data['goal']['profile_facts'])==with_profile
+            return response('{"approved":["C0"]}')
+        extracted_input=json.loads(messages[1]['content'])
+        assert extracted_input['draft_candidates'][0]['fit_reason']=='临时公开兴趣，尚未结合完整画像'
+        assert bool(extracted_input['profile_facts'])==with_profile
+        row=finding();row['homepage_ref']='r1';row['profile_fact_ids']=fact_id[:]
+        row['fit_reason']='官网研究高纯半导体材料制备，对应本人半导体材料兴趣；当前方法经验需进一步确认。' if with_profile else '官网研究高纯半导体材料制备，属于所问半导体材料路线。'
+        for key in ('identity_evidence','research_evidence'):row[key][0]['source_id']='S1'
+        return response(json.dumps(dict(summary='',clarifications=[],candidates=[row])))
+    engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
+    final=store.get(job['id'])
+    if outcome=='invalid_fact':
+        assert final['status']=='failed' and final['error']=='DISCOVERY_AUDIT_INVALID'
+        assert final['result']['candidates']==[]
+        return
+    assert final['status']==('succeeded' if approved else 'partial'),(final['error'],stage)
+    if not approved:
+        assert final['result']['candidates']==[]
+        assert '材料制备方向可与所选兴趣连接' not in final['result']['summary']
+        return
+    assert final['result']['candidates'][0]['profile_fact_ids']==fact_id
+    assert final['result']['candidates'][0]['fit_reason'].startswith('终审修订：')
+    assert len(final['result']['profile_facts'])>0 if with_profile else final['result']['profile_facts']==[]
+    assert '具体课题' in final['result']['summary']
