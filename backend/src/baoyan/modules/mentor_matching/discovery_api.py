@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, DiscoveryRequest, SourceSnapshot, public_job
+from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, DiscoveryRequest, DiscoveryResume, SourceSnapshot, public_job
 from .discovery_engine import NativeSettings, DiscoveryError
 
 
@@ -65,9 +65,9 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
         return public_job(store.action(owner, identifier))
 
     @router.post('/jobs/{identifier}/resume', response_model=DiscoveryJob)
-    def resume(identifier: UUID, owner: str = Depends(owner_dependency)):
+    def resume(identifier: UUID, payload: DiscoveryResume | None = None, owner: str = Depends(owner_dependency)):
         require(owner, identifier)
-        try: job = store.action(owner, identifier, resume=True)
+        try: job = store.action(owner, identifier, resume=True, max_pages=payload.max_pages if payload else None)
         except DiscoveryConflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None
         return queue(job)

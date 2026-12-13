@@ -107,6 +107,33 @@ def verify(browser, width, operation):
     expect(result.get_by_role('link', name='其他院系导师')).to_have_count(0)
     expect(result.get_by_role('button', name='继续这次查找')).to_be_visible()
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+    profile = {'id': 'S1', 'url': 'https://www.chem.pku.edu.cn/szll/zzjs/index.htm',
+               'title': '在职教师', 'fetched_at': '2026-12-13T00:00:00Z', 'sha256': 'a' * 64}
+    college = {'school': '北京大学', 'department': '化学与分子工程学院', 'topic': '',
+               'directory_source_ids': ['S1'], 'discovered_profiles': 60, 'profiles_read': 0,
+               'profiles_checked': 0, 'unreadable_profiles': 0, 'remaining_pages': 60,
+               'minimum_page_limit': 61, 'read_limit_reached': False, 'directory_incomplete': False}
+    states['DIR'] = job('DIR', 'succeeded')
+    states['DIR'].update(request={'question': '北大化学院', 'profile_revision': None, 'max_pages': 6}, stage='complete',
+                         result={'sources': [profile], 'college': college})
+    page.goto(SITE+'/mentor-discovery?job=DIR')
+    expect(result.get_by_role('link', name='在职教师', exact=True)).to_have_attribute('href', profile['url'])
+    expect(result.get_by_text('至少需要 60 次网页读取', exact=False)).to_be_visible()
+    result.get_by_role('button', name='按研究方向筛选').click()
+    expect(page.locator('textarea[name="research-goal"]')).to_have_value('北京大学化学与分子工程学院研究')
+    states['TOPIC'] = job('TOPIC', 'partial')
+    states['TOPIC'].update(request={'question': '北大化学院研究催化的老师', 'profile_revision': None, 'max_pages': 6},
+                          can_resume=True, stage='complete', result={'sources': [profile], 'college': {
+                              **college, 'topic': '催化', 'minimum_page_limit': 60, 'remaining_pages': 54,
+                              'profiles_read': 6, 'profiles_checked': 6, 'read_limit_reached': True}})
+    page.goto(SITE+'/mentor-discovery?job=TOPIC')
+    expect(result.get_by_role('heading', name='已达到基础网页读取上限')).to_be_visible()
+    expect(result.get_by_text('至少需要把本次上限提高到 60 次', exact=False)).to_be_visible()
+    result.get_by_label('提高本次基础网页读取上限').fill('60')
+    result.get_by_role('button', name='提高上限并继续').click()
+    page.wait_for_function("document.querySelector('.discovery-workspace button[disabled]') !== null")
+    assert pending[-1].request.post_data_json == {'max_pages': 60}
+    pending.pop().fulfill(json=states['TOPIC'])
     owner[0]='second'
     page.goto(SITE+'/mentor-discovery')
     history_toggle.click()

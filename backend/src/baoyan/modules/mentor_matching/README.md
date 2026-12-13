@@ -16,7 +16,7 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 
 ## 联网找导师（原生 DeepSeek Search / Fetch）
 
-2026-11-28：匹配比较支持两种输入：选择确认画像，或不使用画像、直接填写一段研究需求。`DiscoveryRequest.profile_revision` 可为 null；此时必须有非空 question，后端不读取画像、不保存画像快照、不向模型发送画像事实。明确输入“学校＋院系”时，先执行官网师资检索，再由模型扩展词和分析；未有联网候选时，页面也可提供该院系的精确库内档案入口。报告完成后，唯一核对到的库内身份仍置前。未核对到唯一库内身份的候选简洁显示解释与已读官网链接，更多证据和后续准备可展开。`/mentor-library/matching` 旧入口转向 `/mentor-discovery`，页面不再提供“请求模型辅助解释”。
+2026-11-28：匹配比较支持两种输入：选择确认画像，或不使用画像、直接填写一段研究需求。`DiscoveryRequest.profile_revision` 可为 null；此时必须有非空 question，后端不读取画像、不保存画像快照、不向模型发送画像事实。只输入“学校＋院系”时直接显示官网师资目录，不调用匹配模型。加研究方向时，优先复用同一账号近 7 天内同院系的目录快照，按目录顺序读取已识别的导师主页，优先直读官网并分批匹配公开研究原文。页面显示已发现的主页、已核对人数、仍需读取的最低页数和目录缺口。基础网页读取上限默认 6 页，院系任务最多可手动设为 300 页。可在预算不足的原任务里提高上限继续，已读主页与已分析结果会保留。报告完成后，唯一核对到的库内身份仍置前。未核对到唯一库内身份的候选简洁显示解释与已读官网链接，更多证据和后续准备可展开。`/mentor-library/matching` 旧入口转向 `/mentor-discovery`，页面不再提供“请求模型辅助解释”。
 
 新增入口 `/mentor-discovery`，与上述两样本工作台共存。`discovery_api.py`提供账号接口，`discovery.py`保存每个账号的任务、固定画像快照和过程，`discovery_engine.py`执行只读工具循环。网页对应`frontend/src/modules/mentor-discovery`；实际Pydantic接口生成前端类型。
 
@@ -30,7 +30,7 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 
 候选的身份引用需在同一条原文中绑定姓名和任职学校，或从同一官网师资页提交院系标题及个人条目。个人页或明确点名的研究引用才计入研究依据，邮箱须与该候选身份同引；方向缺少对应研究原文时报告标为待补充。补充核对失败时保留已通过检查的候选。该检查仅证明引用存在，不能保证逐句推理、同名消歧、院系归属或时效正确；当年招生、名额与指导体验始终待核实，不输出录取概率。报告尚未自动转入材料工作台的套磁流程，后续衔接需保留来源与画像版本。
 
-验证：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_mentor_discovery.py`覆盖工具循环、预算、取消/恢复、引用过滤、原生请求和真实Cookie用户隔离；`scripts/check_mentor_discovery.py`在现有服务器做合成账号HTTPS验证，默认不付费，`--model --discipline tianjin`实际提交不使用画像的天津大学化工学院任务，部署流程核查三类调用、官网快照、院系和账号隔离。另可用 `sociology` 或 `cs` 核验画像任务。当前发布/真实检索状态以`docs/project-state.md`记录为准。
+验证：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_mentor_discovery.py`覆盖工具循环、预算、取消/恢复、引用过滤、原生请求和真实Cookie用户隔离；`scripts/check_mentor_discovery.py`在现有服务器做合成账号HTTPS验证，默认不付费，`--model --discipline tianjin`实际提交不使用画像的天津大学化工学院化学工程方向任务，部署流程核查官网搜索、读取、模型匹配、候选院系和账号隔离。另可用 `sociology` 或 `cs` 核验画像任务。当前发布/真实检索状态以`docs/project-state.md`记录为准。
 
 导师发现后的论文核对、套磁草稿和联系记录衔接位于[outreach](outreach/README.md)，网页`/mentor-outreach`；实际上线范围以project-state为准。
 
