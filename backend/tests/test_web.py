@@ -420,3 +420,12 @@ def test_auth_rate_limited_without_reflecting_email(web):
     response = client.post("/web-api/auth/forgot-password", headers=HEADERS, json={"email": "ABSENT@example.com"})
     assert response.status_code == 429 and "absent" not in response.text.lower()
     assert response.headers["retry-after"] == "300"
+
+def test_logged_out_session_cannot_steer_search(web):
+    from uuid import uuid4
+    client, *_ = web
+    url = f"/web-api/information-search/workflow/tasks/{uuid4()}/turns/{uuid4()}/steer"
+    payload = {"turn_id": str(uuid4()), "question": "只看学校官网"}
+    assert client.post(url, json=payload, headers=HEADERS).status_code == 404
+    assert client.post("/web-api/auth/logout", headers=HEADERS).is_success
+    assert client.post(url, json=payload, headers=HEADERS).status_code == 401

@@ -43,4 +43,15 @@ export const createTask = (body: TaskRequest, idempotencyKey: string) => request
 });
 export const cancelTask = (id: string) => request<Task>(`/xhs/tasks/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
 export const retryTaskAfterLogin = (id: string) => request<Task>(`/xhs/tasks/${encodeURIComponent(id)}/retry-login`, { method: 'POST' });
-export const getLoginDemoQr = (id: string, replaceQr?: string) => request<LoginDemoQr>(`/xhs/tasks/${encodeURIComponent(id)}/demo-login-qr${replaceQr ? `?replace_qr=${encodeURIComponent(replaceQr)}` : ''}`, { method: 'POST' });
+// HTTP Date and expires_at use the same server clock. Once received,
+// keep elapsed time independent of PC clock skew and clock corrections.
+export function qrDeadline(expiresAt?: number | null, serverDate?: number) {
+  if (!expiresAt || !Number.isFinite(expiresAt)) return 0;
+  return performance.now() + Math.min(expiresAt * 1000 - (serverDate ?? Date.now()), 240_000);
+}
+
+export async function getLoginDemoQr(id: string, replaceQr?: string) {
+  let serverDate: number | undefined;
+  const qr = await request<LoginDemoQr>(`/xhs/tasks/${encodeURIComponent(id)}/demo-login-qr${replaceQr ? `?replace_qr=${encodeURIComponent(replaceQr)}` : ''}`, { method: 'POST', onServerDate: value => { serverDate = value; } });
+  return {...qr, deadline: qrDeadline(qr.expires_at, serverDate)};
+}

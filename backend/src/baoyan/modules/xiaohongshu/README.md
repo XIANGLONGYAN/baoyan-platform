@@ -369,7 +369,7 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 | 接口 | 用途与返回 |
 | --- | --- |
 | `POST /web-api/xhs/connection/status` | 实时检查，也用于扫码后确认。返回 `status`，取值 `logged_in`、`not_logged_in` 或 `unknown`。同账号已有检查时返回 429 和 `Retry-After`，上游检查失败返回 503。 |
-| `POST /web-api/xhs/connection/qr` | 初次获取或重开时取当前码，主动换码时带 `?replace_qr=<当前 qr_id>`。返回 `qr_id`、base64 PNG `image` 与 Unix 秒 `expires_at`。空图时再次调用状态接口。失败时收起旧图并允许重试。 |
+| `POST /web-api/xhs/connection/qr` | 初次获取或重开时复用至少剩余 15 秒的当前码，主动换码时带 `?replace_qr=<当前 qr_id>`。返回 `qr_id`、base64 PNG `image` 与 Unix 秒 `expires_at`。采集器返回的码不足 15 秒时提示重新获取。空图时再次调用状态接口。 |
 
 两个请求都沿用工作台 POST 身份和来源校验。工作台未启用个人采集器时返回 503 和 `PERSONAL_SESSIONS_UNAVAILABLE`。任务恢复窗口和连接窗口共享同一账号的码与探测限额。
 

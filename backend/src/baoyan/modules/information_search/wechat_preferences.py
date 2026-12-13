@@ -8,8 +8,9 @@ from datetime import datetime, timedelta, timezone
 import re
 import sqlite3
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
+from baoyan.modules.message_sources.wechat import query_params
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, candidate_url, selected_ids, university_accounts
 from uuid import uuid4
 from typing import Annotated, Literal
@@ -187,7 +188,7 @@ def same_short_original(url, path, identity):
     parsed = urlsplit(url)
     if parsed.scheme != 'https' or parsed.netloc != 'mp.weixin.qq.com' or parsed.path != path:
         return False
-    params = parse_qs(parsed.query, keep_blank_values=True)
+    params = query_params(parsed.query, keep_blank_values=True)
     return all(name not in params or params[name] == [value]
                for name,value in zip(('__biz','mid','idx'),identity))
 

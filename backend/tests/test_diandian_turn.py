@@ -141,7 +141,7 @@ async def test_login_window_reserved_for_explicit_same_owner_retry(tmp_path,monk
     monkeypatch.setenv('XHS_DIANDIAN_ENABLED','1')
     context=SimpleNamespace(pages=[object()])
     directory=diandian.owner_directory(tmp_path,'alice')
-    monkeypatch.setitem(diandian._visible_contexts,directory,(None,context))
+    monkeypatch.setitem(diandian._visible_contexts,directory,diandian._LoginWindow(None, context))
     check=AsyncMock()
     monkeypatch.setattr(diandian,'check_page',check)
     with pytest.raises(WebError) as scheduled:
@@ -159,6 +159,168 @@ async def test_login_window_reserved_for_explicit_same_owner_retry(tmp_path,monk
         assert other.value.code=='DIANDIAN_LOGIN_REQUIRED'
     finally:
         diandian.USE_AUTH_WINDOW.reset(marker)
+
+
+@pytest.mark.asyncio
+async def test_active_window_requires_official_origin_account_and_no_challenge(tmp_path,monkeypatch):
+    from unittest.mock import AsyncMock
+    profile = SimpleNamespace(is_visible=AsyncMock(return_value=False))
+    page = SimpleNamespace(url='https://www.xiaohongshu.com/ai_chat',
+                           locator=lambda selector: SimpleNamespace(first=profile), is_closed=lambda:False)
+    context=SimpleNamespace(pages=[page])
+    monkeypatch.setitem(diandian._visible_contexts,diandian.owner_directory(tmp_path,'alice'),
+                        diandian._LoginWindow(None, context))
+    check=AsyncMock()
+    monkeypatch.setattr(diandian,'check_page',check)
+    assert not await diandian.authorization_state(tmp_path,'alice')
+    profile.is_visible.return_value=True
+    assert await diandian.authorization_state(tmp_path,'alice')
+    assert not await diandian.authorization_state(tmp_path,'bob')
+    page.url='https://www.xiaohongshu.com.example.net/'
+    assert not await diandian.authorization_state(tmp_path,'alice')
+    page.url='https://www.xiaohongshu.com/ai_chat'
+    check.side_effect=diandian.DiandianError('DIANDIAN_VERIFICATION_REQUIRED')
+    assert not await diandian.authorization_state(tmp_path,'alice')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('scenario', [
+    'confirmed_then_close', 'unconfirmed', 'captcha', 'qr_before_confirmation',
+    'qr_before_search', 'qr_during_search', 'qr_after_no_seed', 'reopen_same_window',
+])
+async def test_confirmed_window_only_supersedes_the_snapshot_present_at_open(tmp_path, monkeypatch, scenario):
+    """The login and browser are test doubles. No real credentials or sites are involved."""
+    from unittest.mock import AsyncMock, Mock
+
+    monkeypatch.setenv('XHS_DIANDIAN_ENABLED', '1')
+    root, collector = tmp_path / 'profiles', tmp_path / 'collector'
+    monkeypatch.setenv('XHS_SESSION_ROOT', str(collector))
+    path = diandian.owner_directory(collector, 'alice') / 'cookies.json'
+    path.parent.mkdir(parents=True)
+    sample = {'name': 'fixture', 'value': 'older_fixture', 'domain': '.xiaohongshu.com', 'path': '/'}
+    newer = {**sample, 'value': 'later_scan_fixture'}
+    if scenario != 'qr_after_no_seed':
+        path.write_text(json.dumps([sample]), encoding='utf8')
+    _, initial = diandian.session_revision('alice')
+    page = SimpleNamespace(
+        url='https://www.xiaohongshu.com/ai_chat', goto=AsyncMock(), is_closed=lambda: False,
+        locator=lambda _selector: SimpleNamespace(first=SimpleNamespace(
+            is_visible=AsyncMock(return_value=scenario != 'unconfirmed'))),
+    )
+    context = SimpleNamespace(pages=[page], on=Mock(), add_cookies=AsyncMock(), close=AsyncMock(),
+                              set_default_timeout=Mock(), set_default_navigation_timeout=Mock())
+    stopped = asyncio.Event()
+    driver = SimpleNamespace(chromium=SimpleNamespace(launch_persistent_context=AsyncMock(return_value=context)),
+                             stop=AsyncMock(side_effect=stopped.set))
+
+    class Browser:
+        start = AsyncMock(return_value=driver)
+
+        async def __aenter__(self):
+            return driver
+
+        async def __aexit__(self, *args):
+            pass
+
+    monkeypatch.setattr('playwright.async_api.async_playwright', Browser)
+    monkeypatch.setattr(diandian, 'browser_executable', lambda: None)
+    monkeypatch.setattr(diandian, '_visible_contexts', {})
+    check = AsyncMock()
+    if scenario == 'captcha':
+        check.side_effect = diandian.DiandianError('DIANDIAN_VERIFICATION_REQUIRED')
+    monkeypatch.setattr(diandian, 'check_page', check)
+    directory = diandian.owner_directory(root, 'alice')
+    marker = directory / '.workbench-session-revision'
+    assert await diandian.open_authorization(root, 'alice') == 'opened'
+    assert not marker.exists()
+    assert not await diandian.authorization_state(root, 'bob')
+    if scenario in ('qr_before_confirmation', 'reopen_same_window'):
+        path.write_text(json.dumps([newer]), encoding='utf8')
+    if scenario == 'reopen_same_window':
+        assert await diandian.open_authorization(root, 'alice') == 'opened'
+        driver.chromium.launch_persistent_context.assert_awaited_once()
+    assert await diandian.authorization_state(root, 'alice') == (scenario not in ('unconfirmed', 'captcha'))
+    if scenario in ('qr_before_search', 'qr_after_no_seed'):
+        path.write_text(json.dumps([newer]), encoding='utf8')
+    if scenario in ('qr_before_search', 'qr_during_search', 'qr_after_no_seed', 'reopen_same_window'):
+        active = diandian.USE_AUTH_WINDOW.set(True)
+        try:
+            async with diandian.scheduled_context(root, 'alice'):
+                if scenario == 'qr_during_search':
+                    path.write_text(json.dumps([newer]), encoding='utf8')
+        finally:
+            diandian.USE_AUTH_WINDOW.reset(active)
+    with pytest.raises(WebError, match='DIANDIAN_AUTH_WINDOW_OPEN'):
+        async with diandian.scheduled_context(root, 'alice'):
+            pytest.fail('An unattended job cannot use the visible login window')
+    event, close = context.on.call_args.args
+    assert event == 'close'
+    close(context)
+    await asyncio.wait_for(stopped.wait(), timeout=3)
+    assert directory not in diandian._visible_contexts
+    assert not await diandian.authorization_state(root, 'alice')
+    if marker.exists():
+        assert initial and marker.read_text(encoding='ascii') == initial
+    async with diandian.scheduled_context(root, 'alice'):
+        if scenario == 'confirmed_then_close':
+            context.add_cookies.assert_not_awaited()
+            assert marker.read_text(encoding='ascii') == initial
+        elif scenario in ('unconfirmed', 'captcha'):
+            context.add_cookies.assert_awaited_once_with([sample])
+            assert not marker.exists()
+        else:
+            context.add_cookies.assert_awaited_once_with([newer])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('wrapped', [False, True])
+async def test_scheduled_point_uses_saved_cookies_for_same_owner(tmp_path, monkeypatch, wrapped):
+    from contextlib import asynccontextmanager
+    from unittest.mock import AsyncMock, Mock
+
+    monkeypatch.setenv('XHS_DIANDIAN_ENABLED', '1')
+    collector = tmp_path / 'collector'
+    monkeypatch.setenv('XHS_SESSION_ROOT', str(collector))
+    owner = diandian.owner_directory(collector, 'alice')
+    owner.mkdir(parents=True)
+    cookie = {'name': 'fixture', 'value': 'sample', 'domain': '.xiaohongshu.com', 'path': '/'}
+    rows = [cookie, {**cookie, 'domain': 'example.org'}]
+    (owner / 'cookies.json').write_text(json.dumps({'cookies': rows} if wrapped else rows), encoding='utf8')
+    context = SimpleNamespace(add_cookies=AsyncMock(), close=AsyncMock(),
+                              set_default_timeout=Mock(), set_default_navigation_timeout=Mock())
+
+    @asynccontextmanager
+    async def browser():
+        yield SimpleNamespace(chromium=SimpleNamespace(launch_persistent_context=AsyncMock(return_value=context)))
+
+    monkeypatch.setattr('playwright.async_api.async_playwright', browser)
+    monkeypatch.setattr(diandian, 'browser_executable', lambda: None)
+    async with diandian.scheduled_context(tmp_path / 'profiles', 'alice'):
+        context.add_cookies.assert_awaited_once_with([cookie])
+    # Interactive login supersedes the older collector snapshot, but a later
+    # scan replaces it. No cookie contents are stored in the revision marker.
+    root = tmp_path / 'profiles'
+    directory = diandian.owner_directory(root, 'alice')
+    tab = SimpleNamespace(url='https://www.xiaohongshu.com/ai_chat', is_closed=lambda: False,
+                          locator=lambda _selector: SimpleNamespace(first=SimpleNamespace(
+                              is_visible=AsyncMock(return_value=True))))
+    window = diandian._LoginWindow(None, SimpleNamespace(pages=[tab]), diandian.session_revision('alice')[1])
+    monkeypatch.setitem(diandian._visible_contexts, directory, window)
+    monkeypatch.setattr(diandian,'check_page',AsyncMock())
+    token = diandian.USE_AUTH_WINDOW.set(True)
+    try:
+        async with diandian.scheduled_context(root, 'alice'):
+            pass
+    finally:
+        diandian.USE_AUTH_WINDOW.reset(token)
+        monkeypatch.delitem(diandian._visible_contexts, directory)
+    assert 'sample' not in (directory / '.workbench-session-revision').read_text()
+    async with diandian.scheduled_context(root, 'alice'):
+        assert context.add_cookies.await_count == 1
+    updated = {**cookie, 'value':'new sample'}
+    (owner / 'cookies.json').write_text(json.dumps([updated]), encoding='utf8')
+    async with diandian.scheduled_context(root, 'alice'):
+        context.add_cookies.assert_awaited_with([updated])
 
 
 @pytest.mark.asyncio

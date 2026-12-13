@@ -70,7 +70,7 @@ def import_wechat_article(url: str) -> dict:
     """读取微信公众号文章，保留原文链接，按订阅规则生成提醒。"""
     from .wechat import read_article
     result = read_article(url)
-    deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner())
+    deliver('wechat', result['url'], result['title']+'\n'+result['text'], owner(), article=result)
     return result
 
 

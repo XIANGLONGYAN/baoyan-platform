@@ -4,6 +4,7 @@ import sqlite3
 from uuid import uuid4
 
 import pytest
+from private_file_checks import assert_private_file
 
 from test_web import HEADERS, signup, web
 from test_official_notices import data, source, TEXT
@@ -229,7 +230,7 @@ def test_concurrent_capture_creates_one_item_and_keeps_private_file(web):
     with ThreadPoolExecutor(max_workers=4) as pool:
         saved = list(pool.map(lambda _: store.capture(web[-1]['id'], snapshot), range(8)))
     assert len({i.id for i in saved}) == 1
-    assert store.path.stat().st_mode & 0o777 == 0o600
+    assert_private_file(store.path)
 
 
 def test_summary_freezes_selection_replay_and_export_survive_changes(web, monkeypatch):
@@ -640,11 +641,20 @@ def test_official_reader_truncation_survives_capture_reopen_and_summary(web, mon
         pdf.drawString(40, 700, f'Application materials for section {page}.')
         pdf.showPage()
     pdf.save()
+    oversized = BytesIO()
+    long_pdf = Canvas(oversized)
+    for page in range(1, 25):
+        long_pdf.drawString(40, 700, f'Application materials for section {page}.')
+        for line in range(20):
+            long_pdf.drawString(40, 660 - line * 20, 'Prepare your official application material copy.')
+        long_pdf.showPage()
+    long_pdf.save()
     body = 'Application materials. ' * 900 + 'Omitted tail.'
     short = 'Application materials. ' * 4
     documents = {
         'long.html': ('text/html', f'<article>{body}</article>'.encode(), True),
-        'long.pdf': ('application/pdf', pdf_bytes.getvalue(), True),
+        'complete.pdf': ('application/pdf', pdf_bytes.getvalue(), False),
+        'long.pdf': ('application/pdf', oversized.getvalue(), True),
         'short.html': ('text/html', f'<article>{short}</article>'.encode(), False),
     }
 
@@ -662,9 +672,11 @@ def test_official_reader_truncation_survives_capture_reopen_and_summary(web, mon
         item = response.json()
         snapshot = client.get(BASE+'/items/'+item['id'], headers=HEADERS).json()['snapshot']
         assert snapshot == item['snapshot']
-        assert snapshot['text_truncated'] is truncated
+        assert snapshot['text_truncated'] is truncated, name
         assert 'Application materials' in snapshot['text']
-        assert 'Omitted tail.' not in snapshot['text'] and 'section 13.' not in snapshot['text']
+        assert 'Omitted tail.' not in snapshot['text'] and 'section 24.' not in snapshot['text']
+        if name.endswith('.pdf'):
+            assert 'section 13.' in snapshot['text']
         items.append({'id':item['id'], 'snapshot_sha256':item['snapshot_sha256']})
 
     async def model(config, instructions, payload, schema, **kwargs):

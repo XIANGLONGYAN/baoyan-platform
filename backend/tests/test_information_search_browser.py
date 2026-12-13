@@ -1,6 +1,157 @@
+import asyncio
+from threading import BoundedSemaphore, Event
 import pytest
 
 from baoyan.modules.information_search import browser
+
+
+@pytest.fixture
+def isolated_batch(monkeypatch):
+    # Exercise a fresh driver even when a previous real browser is still warm.
+    class Batch(browser._WindowsBatch):
+        _current = None
+        _processes = BoundedSemaphore(2)
+        idle_seconds = 0.1
+
+    monkeypatch.setattr(browser, '_WindowsBatch', Batch)
+    return Batch
+
+
+@pytest.mark.asyncio
+async def test_public_reader_retries_a_failed_launch_without_overlapping_cleanup(monkeypatch, isolated_batch):
+    from baoyan.web_sources import WebError
+
+    attempts = []
+    release, first, second = Event(), Event(), Event()
+
+    async def launch(stack):
+        attempt = len(attempts)
+        attempts.append(attempt)
+        if attempt < 2:
+            async def retiring():
+                (first if attempt == 0 else second).set()
+                await asyncio.to_thread(release.wait, 5)
+            stack.push_async_callback(retiring)
+            raise browser.BrowserError('failed launch')
+        return 'recovered'
+
+    async def read(process, document, saved):
+        return process
+
+    monkeypatch.setattr(browser, '_launch', launch)
+    monkeypatch.setattr(browser, '_read_page', read)
+    try:
+        for closing in (first, second):
+            with pytest.raises(browser.BrowserError):
+                await asyncio.wrap_future(isolated_batch.submit(None, False))
+            assert await asyncio.to_thread(closing.wait, 3)
+        with pytest.raises(WebError, match='OFFICIAL_BROWSER_BUSY'):
+            isolated_batch.submit(None, False)
+    finally:
+        release.set()
+    assert await asyncio.to_thread(isolated_batch._processes.acquire, True, 3)
+    isolated_batch._processes.release()
+    assert await asyncio.wrap_future(isolated_batch.submit(None, False)) == 'recovered'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('cancel', [False, True])
+async def test_public_reader_retires_failed_batch_before_reusing_a_slot(monkeypatch, isolated_batch, cancel):
+    from types import SimpleNamespace
+
+    appeared, closed, retired = Event(), Event(), Event()
+
+    async def fake_launch(stack):
+        stack.callback(retired.set)
+
+        async def open_context(**options):
+            assert options == {'service_workers': 'block', 'accept_downloads': False}
+
+            async def new_page():
+                appeared.set()
+                if cancel:
+                    await asyncio.Event().wait()
+                raise browser.BrowserError('fixture')
+
+            async def close():
+                closed.set()
+
+            return SimpleNamespace(new_page=new_page, close=close)
+
+        return SimpleNamespace(new_context=open_context)
+
+    monkeypatch.setattr(browser, '_launch', fake_launch)
+    document = ('https://college.example.edu.cn/a', 'text/html', b'<article></article>')
+    future = asyncio.wrap_future(isolated_batch.submit(document, False))
+    assert await asyncio.to_thread(appeared.wait, 3)
+    if cancel:
+        future.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await future
+    else:
+        with pytest.raises(browser.BrowserError):
+            await future
+    assert await asyncio.to_thread(retired.wait, 3)
+    assert closed.is_set() and isolated_batch._current is None
+
+
+def test_public_reader_isolated_loop_survives_slow_exit_across_callers(monkeypatch, isolated_batch):
+    launched, loops = [], []
+    closing, allow_exit, finished = Event(), Event(), Event()
+
+    async def launch(stack):
+        number = len(launched)
+        launched.append(number)
+
+        async def close():
+            if number == 0:
+                closing.set()
+                await asyncio.to_thread(allow_exit.wait, 5)
+            else:
+                finished.set()
+
+        stack.push_async_callback(close)
+        return number
+
+    async def render(number, downloaded, saved):
+        loops.append(asyncio.get_running_loop())
+        return number
+
+    async def read():
+        result = await asyncio.wrap_future(isolated_batch.submit(None, False))
+        assert loops[-1] is not asyncio.get_running_loop()
+        return result
+
+    monkeypatch.setattr(browser, '_launch', launch)
+    monkeypatch.setattr(browser, '_read_page', render)
+    try:
+        assert asyncio.run(read()) == 0
+        assert closing.wait(3)
+        assert asyncio.run(read()) == 1
+        # A second idle interval must not tie up both processes in teardown.
+        assert not finished.wait(isolated_batch.idle_seconds * 2)
+        assert asyncio.run(read()) == 1
+        assert launched == [0, 1] and loops[1] is loops[2]
+    finally:
+        allow_exit.set()
+    assert finished.wait(3)
+
+
+@pytest.mark.asyncio
+async def test_public_articles_do_not_share_same_origin_storage(monkeypatch):
+    if not browser.browser_executable():
+        pytest.skip('System Chromium is not available')
+    url = 'https://college.example.edu.cn/notice'
+    monkeypatch.setattr(browser, 'download', lambda *args: pytest.fail('unexpected network access'))
+    for user in ('first', 'second'):
+        content = (
+            '<article></article><script>'
+            'document.querySelector("article").textContent=localStorage.getItem("fixture") || "empty";'
+            f'localStorage.setItem("fixture","{user}");'
+            '</script>'
+        ).encode()
+        html = await browser.render_public_article(url, ('edu.cn',), (url, 'text/html', content))
+        assert '<article>empty</article>' in html
 
 
 def test_managed_browser_cache_takes_precedence_over_system_install(monkeypatch):
@@ -204,3 +355,42 @@ def test_dynamic_notice_tail_changes_version_without_advancing_truncated_baselin
         assert baseline and prior == baseline
         assert following.feed(store, "one").total == int(cycle > 0)
     assert store.get(first_id)["usage"]["model_requests"] == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('network_works', [True, False])
+async def test_official_candidate_reuses_one_checked_download_on_browser_failure(monkeypatch, network_works, isolated_batch):
+    from baoyan.modules.information_search import official
+    from baoyan.modules.official_notices import reader
+    from baoyan.web_sources import WebError
+
+    url = 'https://college.example.edu.cn/official-announcement.html'
+    content = '该学院提供报名日期、申请材料清单和资格核对方法。' * 5
+    html = ('<title>招生安排</title><article>' + content + '</article>').encode()
+    calls = []
+    browser_attempts = []
+
+    def fetch(target, domains):
+        assert 'edu.cn' in domains
+        calls.append(target)
+        if not network_works:
+            raise WebError('OFFICIAL_CONNECTION_FAILED')
+        return target, 'text/html;charset=utf-8', html
+
+    def fail_browser():
+        browser_attempts.append(True)
+        raise browser.BrowserError('unavailable')
+
+    monkeypatch.setattr(browser, 'download', fetch)
+    monkeypatch.setattr(reader, 'download', fetch)
+    monkeypatch.setattr(browser, 'async_playwright', fail_browser)
+    if network_works:
+        page, method = await official.read_candidate(url)
+        assert page['url'] == url and content in page['text'] and method == 'official_reader'
+        assert browser_attempts == [True]
+    else:
+        with pytest.raises(WebError) as error:
+            await official.read_candidate(url)
+        assert error.value.code == 'OFFICIAL_CONNECTION_FAILED'
+        assert not browser_attempts
+    assert calls == [url]

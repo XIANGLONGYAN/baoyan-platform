@@ -9,6 +9,9 @@ from uuid import uuid4
 from fastapi import HTTPException
 
 
+RECOVERY_PREFIX = 'recovery:'
+
+
 class WorkflowStore:
     def __init__(self, path):
         self.path = path
@@ -49,12 +52,78 @@ class WorkflowStore:
                 (owner,task,turn,fingerprint,raw,'interpreting',claim,time.time(),'{}'))
         return self.turn(owner,task,turn), True
 
+    def steer(self, owner, task, previous, payload):
+        from .workflow_models import TurnRequest
+
+        task, previous, turn = str(task), str(previous), str(payload.turn_id)
+        fingerprint = sha256((previous + payload.model_dump_json()).encode()).hexdigest()
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            self.expire(db, owner, task)
+            def find(identifier):
+                return db.execute('SELECT * FROM search_turns WHERE owner=? AND task=? AND id=?',
+                                  (owner, task, identifier)).fetchone()
+
+            source = find(previous)
+            if not source:
+                raise HTTPException(404, detail={'code': 'SEARCH_TURN_NOT_FOUND'})
+            existing = find(turn)
+            if existing:
+                if existing['fingerprint'] != fingerprint:
+                    raise HTTPException(409, detail={'code': 'SEARCH_TURN_CHANGED'})
+                return dict(existing), False
+            if source['state'] in ('completed', 'failed', 'cancelled'):
+                raise HTTPException(409, detail={'code': 'SEARCH_TURN_NOT_ACTIVE'})
+            version = db.execute('SELECT version FROM search_tasks WHERE owner=? AND id=?',
+                                 (owner, task)).fetchone()[0]
+            prior_data = json.loads(source['data'])
+            old_request = json.loads(source['request'])
+            old_question = old_request['question']
+            prior_context = prior_data.get('steering_context', {})
+            context = {
+                'parent_turn_id': previous,
+                'original_question': prior_context.get('original_question', old_question),
+                'recent_supplements': (prior_context.get('recent_supplements', []) + [old_question])[-4:] if prior_context else [],
+                'pending_confirmations': prior_data.get('confirmations', []),
+            }
+            data = {'steering_context': context}
+            if prior_data.get('scope') or prior_data.get('draft_scope'):
+                data['draft_scope'] = prior_data.get('scope') or prior_data['draft_scope']
+            if prior_data.get('official_evidence'):
+                data['official_evidence'] = prior_data['official_evidence']
+            # The parent may itself be a follow-up to an earlier page of results.
+            # Keep its explicit citation order across successive in-flight edits.
+            request = TurnRequest(task_id=task, turn_id=turn, question=payload.question,
+                                  model_choice=payload.model_choice, expected_scope_version=version,
+                                  displayed_turn_id=old_request.get('displayed_turn_id'),
+                                  displayed_doc_ids=old_request.get('displayed_doc_ids', []))
+            db.execute("UPDATE search_turns SET state='cancelled',claim=? WHERE owner=? AND task=? AND id=?",
+                       (uuid4().hex, owner, task, previous))
+            db.execute('INSERT INTO search_turns VALUES(?,?,?,?,?,?,?,?,?)',
+                       (owner, task, turn, fingerprint, request.model_dump_json(), 'interpreting',
+                        uuid4().hex, time.time(), json.dumps(data, ensure_ascii=False)))
+            return dict(find(turn)), True
+
     @staticmethod
     def expire(db,owner,task):
-        rows=db.execute("SELECT id,data FROM search_turns WHERE owner=? AND task=? AND started<? AND state NOT IN ('completed','failed','cancelled','awaiting_user')",(owner,str(task),time.time()-180)).fetchall()
+        rows=db.execute("SELECT id,data,claim,started FROM search_turns WHERE owner=? AND task=? AND started<? AND state NOT IN ('completed','failed','cancelled','awaiting_user')",(owner,str(task),time.time()-180)).fetchall()
         for row in rows:
-            data=json.loads(row['data']);data['error_code']='SEARCH_PROCESS_INTERRUPTED'
-            db.execute("UPDATE search_turns SET state='failed',claim=?,data=? WHERE owner=? AND task=? AND id=?",(uuid4().hex,json.dumps(data),owner,str(task),row['id']))
+            if row['claim'].startswith(RECOVERY_PREFIX):
+                # Recovery keeps the last complete snapshot immutable until success.
+                state, payload = 'completed', row['data']
+            else:
+                data=json.loads(row['data']);data['error_code']='SEARCH_PROCESS_INTERRUPTED'
+                state, payload = 'failed', json.dumps(data)
+            db.execute("""UPDATE search_turns SET state=?,claim=?,data=?
+                WHERE owner=? AND task=? AND id=? AND claim=? AND started=?
+                AND state NOT IN ('completed','failed','cancelled','awaiting_user')""",
+                (state,uuid4().hex,payload,owner,str(task),row['id'],row['claim'],row['started']))
+
+    def initial_question(self, owner, task):
+        with self.db() as db:
+            first = db.execute('SELECT request FROM search_turns WHERE owner=? AND task=? ORDER BY rowid LIMIT 1',
+                               (owner, str(task))).fetchone()
+        return json.loads(first['request'])['question']
 
     def completed(self,owner,task):
         with self.db() as db:
@@ -77,9 +146,12 @@ class WorkflowStore:
         return row['version'], json.loads(row['scope'])
 
     def write(self, owner, task, turn, claim, state, data):
+        # Interim recovery writes are heartbeats. A crash, failed composition or
+        # cancellation must not leave partially merged cards in the durable snapshot.
+        payload = None if claim.startswith(RECOVERY_PREFIX) and state != 'completed' else json.dumps(data,ensure_ascii=False)
         with self.db() as db:
-            changed = db.execute("UPDATE search_turns SET state=?,data=?,started=? WHERE owner=? AND task=? AND id=? AND claim=? AND state NOT IN ('completed','failed','cancelled')",
-                (state,json.dumps(data,ensure_ascii=False),time.time(),owner,str(task),str(turn),claim)).rowcount
+            changed = db.execute("UPDATE search_turns SET state=?,data=coalesce(?,data),started=? WHERE owner=? AND task=? AND id=? AND claim=? AND state NOT IN ('completed','failed','cancelled')",
+                (state,payload,time.time(),owner,str(task),str(turn),claim)).rowcount
         if not changed:
             raise HTTPException(409, detail={'code':'SEARCH_TURN_REPLACED'})
 
@@ -146,12 +218,51 @@ class WorkflowStore:
         with self.db() as db:
             db.execute("UPDATE search_turns SET state='cancelled',claim=? WHERE owner=? AND task=? AND id=? AND state NOT IN ('completed','failed')", (uuid4().hex,owner,str(task),str(turn)))
 
+    @staticmethod
+    def _current_completed(db, owner, task, turn):
+        row=db.execute('SELECT rowid,* FROM search_turns WHERE owner=? AND task=? AND id=?',(owner,str(task),str(turn))).fetchone()
+        if not row or row['state']!='completed':
+            raise HTTPException(409,detail={'code':'SEARCH_RECOVERY_NOT_READY'})
+        version = db.execute('SELECT version FROM search_tasks WHERE owner=? AND id=?',
+                             (owner, str(task))).fetchone()
+        if not version or version['version'] != json.loads(row['data']).get('scope_version') or db.execute(
+            """SELECT 1 FROM search_turns WHERE owner=? AND task=? AND rowid>?
+               AND state NOT IN ('failed','cancelled') LIMIT 1""", (owner, str(task), row['rowid']),
+        ).fetchone():
+            raise HTTPException(409, detail={'code': 'SEARCH_SCOPE_CHANGED'})
+        return row
+
+    def current_completed(self, owner, task, turn):
+        with self.db() as db:
+            db.execute('BEGIN')
+            return dict(self._current_completed(db, owner, task, turn))
+
     def claim_recovery(self, owner, task, turn):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
-            row=db.execute('SELECT * FROM search_turns WHERE owner=? AND task=? AND id=?',(owner,str(task),str(turn))).fetchone()
-            if not row or row['state']!='completed':
-                raise HTTPException(409,detail={'code':'SEARCH_RECOVERY_NOT_READY'})
-            claim=uuid4().hex
+            row=self._current_completed(db, owner, task, turn)
+            claim=RECOVERY_PREFIX + uuid4().hex
             db.execute("UPDATE search_turns SET state='assessing',claim=?,started=? WHERE owner=? AND task=? AND id=?",(claim,time.time(),owner,str(task),str(turn)))
-        return {**dict(row),'claim':claim,'state':'assessing'}
+        return {**dict(row),'claim':claim,'previous_claim':row['claim'],'state':'assessing'}
+
+    def claim_current_recovery(self, owner, task, turn, original):
+        row = self.claim_recovery(owner, task, turn)
+        if row['previous_claim'] != original['claim'] or row['data'] != original['data']:
+            # A different provider finished while this caller was waiting.
+            self.rollback_recovery(row)
+            raise HTTPException(409, detail={'code': 'SEARCH_RECOVERY_NOT_READY'})
+        return row
+
+    def rollback_recovery(self, row, *, budget=None):
+        payload = None
+        if budget is not None:
+            # Model calls already spent still count against this turn, even
+            # when none of the candidate edits passed assessment.
+            original = json.loads(row['data'])
+            original['budget'] = budget
+            payload = json.dumps(original, ensure_ascii=False)
+        with self.db() as db:
+            db.execute("""UPDATE search_turns SET state='completed',claim=?,data=coalesce(?,data)
+                WHERE owner=? AND task=? AND id=? AND claim=?
+                AND state NOT IN ('completed','failed','cancelled')""",
+                (uuid4().hex, payload, row['owner'], row['task'], row['id'], row['claim']))

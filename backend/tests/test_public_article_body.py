@@ -68,8 +68,9 @@ def test_download_size_boundary(monkeypatch, limit, oversize):
     connection = Mock()
     response = connection.getresponse.return_value
     response.status = 200
-    response.getheader.return_value = 'text/html'
     response.read.return_value = b'x' * (limit + int(oversize))
+    headers = {'Content-Type': 'text/html', 'Content-Length': str(len(response.read.return_value))}
+    response.getheader.side_effect = headers.get
     monkeypatch.setattr(reader, 'public_addresses', lambda *_: ['93.184.216.34'])
     monkeypatch.setattr(reader.socket, 'create_connection', Mock())
     monkeypatch.setattr(reader.http.client, 'HTTPConnection', Mock(return_value=connection))

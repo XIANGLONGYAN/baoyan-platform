@@ -13,12 +13,17 @@ export function identify(raw) {
   let m;
   if (host === "mp.weixin.qq.com") {
     if ((m = p.match(/^\/s\/([A-Za-z0-9_-]+)$/))) return "wechat:slug:" + m[1];
-    if (p === "/s") {
-      const parts = ["__biz", "mid", "idx"].map((k) =>
-        u.searchParams.getAll(k),
-      );
-      if (parts.every((a) => a.length === 1 && /^[\w=-]+$/.test(a[0])))
-        return "wechat:msg:" + parts.map((a) => a[0]).join(":");
+    if (u.pathname === "/s") {
+      // Match wechat.link_key. A literal plus belongs to the publisher ID.
+      const params = new URLSearchParams(u.search.replace(/\+/g, "%2B"));
+      const valid = (name, pattern) =>
+        params.getAll(name).length === 1 && pattern.test(params.get(name));
+      if (
+        valid("__biz", /^[a-zA-Z0-9_+/=-]{1,80}$/) &&
+        valid("mid", /^\d{1,20}$/) &&
+        valid("idx", /^\d{1,4}$/)
+      )
+        return "wechat:msg:" + ["__biz", "mid", "idx"].map((name) => params.get(name)).join(":");
     }
   }
   if (host === "www.zhihu.com" || host === "zhihu.com") {
@@ -229,4 +234,19 @@ export function inspectPage(expected, wantedUrl, observedUrl, sameArticle) {
     url: here,
     truncated: end < text.length,
   };
+}
+
+export function inspectZhihuLogin() {
+  // Return only a status from the official top-level page.
+  if (location.origin !== "https://www.zhihu.com" || !["/", "/signin"].includes(location.pathname))
+    return "unknown";
+  const visible = (element) => !!element && element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility === "visible";
+  const shown = selector => Array.from(document.querySelectorAll(selector)).some(visible);
+  const profile = shown(".AppHeader-profile .Avatar, .AppHeader-profile button");
+  const login = shown(".SignFlow, .SignContainer, .SignFlowModal, .AppHeader-login");
+  // The old header can remain visible underneath a sign-in prompt.
+  if (login) return profile ? "unknown" : "not_logged_in";
+  if (profile) return "logged_in";
+  return "unknown";
 }

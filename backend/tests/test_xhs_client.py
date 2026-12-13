@@ -3,12 +3,12 @@
 import base64
 import asyncio
 import json
-import stat
 from urllib.parse import urlsplit
 
 import httpx2
 from mcp.types import CallToolResult, ImageContent, TextContent
 import pytest
+from private_file_checks import assert_private_file
 
 from baoyan.modules.xiaohongshu.connector import client as client_module
 from baoyan.modules.xiaohongshu.connector.client import ConnectorError, XiaohongshuClient
@@ -389,7 +389,7 @@ async def test_login_qr_is_operator_only_and_saved_privately(tmp_path):
     result = await client.login_qr(output)
     assert result["status"] == "awaiting_scan"
     assert output.read_bytes() == binary
-    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    assert_private_file(output)
     assert client._session.calls[0][0] == "get_login_qrcode"
     assert "synthetic-image-data" not in json.dumps(result)
 

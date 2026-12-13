@@ -1,5 +1,5 @@
 export class ApiError extends Error {
-  constructor(public code: string, public status: number) {
+  constructor(public code: string, public status: number, public verificationUrl?: string) {
     super(code);
     this.name = 'ApiError';
   }
@@ -24,8 +24,8 @@ export function cancelPrivateRequests() {
 
 /** `expectedUser`: the account an operation started under. A request sent after an await names that account
  * instead of whichever one this tab confirms now, so a session that changed meanwhile is refused, not written to. */
-export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob'; expectedUser?: string } = {}): Promise<T> {
-  const { responseType, expectedUser: pinnedUser, ...fetchOptions } = options;
+export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob'; expectedUser?: string; onServerDate?: (ms: number) => void } = {}): Promise<T> {
+  const { responseType, expectedUser: pinnedUser, onServerDate, ...fetchOptions } = options;
   const isPrivate = !path.startsWith('/auth/');
   const sessionSignal = privateRequests.signal;
   const headers = new Headers(options.headers);
@@ -46,12 +46,19 @@ export async function request<T>(path: string, options: RequestInit & { response
   if (isPrivate) sessionSignal.throwIfAborted();
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    if (isPrivate) sessionSignal.throwIfAborted();
+    if (isPrivate) {
+      // A retired poll can receive the headers just before its body is aborted.
+      // It no longer owns the session-expired or account-changed notification.
+      sessionSignal.throwIfAborted();
+      options.signal?.throwIfAborted();
+    }
     const code = typeof body?.detail === 'string' ? body.detail : body?.detail?.code || body?.code || 'REQUEST_FAILED';
     if (isPrivate && response.status === 401) window.dispatchEvent(new Event(sessionExpiredEvent));
     if (isPrivate && response.status === 409 && code === 'SESSION_CHANGED') window.dispatchEvent(new Event(sessionChangedEvent));
-    throw new ApiError(code, response.status);
+    throw new ApiError(code, response.status, body?.detail?.verification_url);
   }
+  const date = Date.parse(response.headers.get('Date') || '');
+  if (Number.isFinite(date)) onServerDate?.(date);
   if (response.status === 204 || response.headers.get('Content-Length') === '0') return undefined as T;
   if (responseType === 'blob') {
     const blob = await response.blob();

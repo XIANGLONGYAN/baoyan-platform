@@ -93,6 +93,7 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
     if any(cue in query for cue in ('最新', '最近', '近期', '新发布')):
         search_args['sort_by'] = 'latest'
     records: list[dict] = []
+    unread_notes = iter(())
     try:
         async with asyncio.timeout(DEADLINE_SECONDS):
             async with (connector_factory() if connector_factory else owner_client(owner)) as connector:
@@ -116,7 +117,8 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                     term in (note.get('title') or '').casefold() for term in keywords + topics
                 ), reverse=True)
                 last_error = None
-                for note in ranked:
+                unread_notes = iter(ranked)
+                for note in unread_notes:
                     candidate = _search_candidate(note, schools, topics, years)
                     if candidate:
                         records.append(candidate)
@@ -166,6 +168,11 @@ async def search_xhs(owner: str, query: str, *, connector_factory=None) -> list[
                 if notes and not candidates:
                     raise XhsSearchUnavailable('NO_READABLE_EVIDENCE', records)
     except TimeoutError as error:
+        # The search already returned these links even if a preceding detail request stalled.
+        for note in unread_notes:
+            candidate = _search_candidate(note, schools, topics, years)
+            if candidate:
+                records.append(candidate)
         raise XhsSearchUnavailable('UPSTREAM_TIMEOUT', records) from error
     except ConnectorError as error:
         raise XhsSearchUnavailable(error.code, records) from error

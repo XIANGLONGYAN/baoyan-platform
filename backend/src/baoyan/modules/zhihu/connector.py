@@ -3,13 +3,15 @@
 import asyncio
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from email.utils import parsedate_to_datetime
 import json
 import os
 from pathlib import Path
 import re
 import sqlite3
 import time
-from typing import Literal
+from time import monotonic
+from typing import Callable, Literal
 from urllib.parse import urlsplit
 
 import httpx2
@@ -18,6 +20,7 @@ import httpx2
 _ORIGIN = "https://developer.zhihu.com"
 _QUOTA_API = "/api/v1/quota"
 _SEARCH_API = "/api/v1/content/zhihu_search"
+_RANKING_API = "/v1/chat/completions"
 _MAX_RESPONSE_BYTES = 1024 * 1024
 _SOURCE_PATHS = {
     "question": ("www.zhihu.com", re.compile(r"/question/[0-9]+/?")),
@@ -61,6 +64,15 @@ class ZhihuEvidence:
     detail_read: Literal[False] = field(default=False, init=False)
 
 
+def _retry_seconds(value: str) -> float:
+    if re.fullmatch(r'[0-9]{1,9}', value):
+        return int(value)
+    try:
+        return max(0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (TypeError, ValueError, OverflowError, OSError):
+        return 60
+
+
 class ZhihuSearch:
     """Reuse one instance per worker to serialize quota checks and searches."""
 
@@ -72,6 +84,7 @@ class ZhihuSearch:
         self._transport = transport
         self._lock = asyncio.Lock()
         self._quota_lock = quota_lock
+        self._ranking_after = 0.0
 
     @classmethod
     def from_environment(cls, *, quota_lock: Path | None = None) -> "ZhihuSearch | None":
@@ -108,7 +121,8 @@ class ZhihuSearch:
         finally:
             connection.close()
 
-    async def search(self, query: str, *, count: int = 3) -> list[ZhihuEvidence]:
+    async def search(self, query: str, *, count: int = 3,
+                     before_search: Callable[[], None] | None = None) -> list[ZhihuEvidence]:
         query = query.strip()
         if not 1 <= len(query) <= 200:
             raise ValueError("Zhihu search query must contain 1–200 characters")
@@ -127,6 +141,8 @@ class ZhihuSearch:
                 for quota in quotas
             ):
                 raise ZhihuSearchError("ZHIHU_FREE_QUOTA_UNAVAILABLE")
+            if before_search is not None:
+                before_search()
             data = await self._get(client, _SEARCH_API, {"Query": query, "Count": count})
 
         if not isinstance(data, dict) or not isinstance(data.get("Items"), list):
@@ -140,14 +156,29 @@ class ZhihuSearch:
                     break
         return list(hits.values())
 
-    async def _get(self, client: httpx2.AsyncClient, path: str, params: dict[str, str | int]):
+    async def select_excerpts(self, prompt: str):
+        """One optional ranking call, outside the free-search quota transaction."""
+        if monotonic() < self._ranking_after:
+            raise ZhihuSearchError("ZHIHU_HTTP_429")
+        async with httpx2.AsyncClient(timeout=12, trust_env=False, follow_redirects=False,
+                                      transport=self._transport) as client:
+            return await self._request(client, "POST", _RANKING_API, json={
+                "model": "zhida-agent", "stream": False,
+                "messages": [{"role": "user", "content": prompt}],
+            })
+
+    async def _request(self, client: httpx2.AsyncClient, method: str, path: str, **options):
         try:
-            async with client.stream("GET", _ORIGIN + path, params=params, headers={
+            async with client.stream(method, _ORIGIN + path, **options, headers={
                 "Authorization": f"Bearer {self._access_secret}",
                 "X-Request-Timestamp": str(int(time.time())),
                 "Accept": "application/json",
                 "Content-Type": "application/json",
             }) as response:
+                if response.status_code == 429 and path == _RANKING_API:
+                    # Do not hold the student's request or block normal search.
+                    after = monotonic() + _retry_seconds(response.headers.get('Retry-After', '').strip())
+                    self._ranking_after = max(self._ranking_after, after)
                 if response.status_code != 200:
                     raise ZhihuSearchError(f"ZHIHU_HTTP_{response.status_code}")
                 body = bytearray()
@@ -159,9 +190,12 @@ class ZhihuSearch:
             raise ZhihuSearchError("ZHIHU_UNAVAILABLE") from None
 
         try:
-            payload = json.loads(body)
-        except (ValueError, UnicodeError):
+            return json.loads(body)
+        except (ValueError, UnicodeError, RecursionError):
             raise ZhihuSearchError("ZHIHU_INVALID_RESPONSE") from None
+
+    async def _get(self, client: httpx2.AsyncClient, path: str, params: dict[str, str | int]):
+        payload = await self._request(client, "GET", path, params=params)
         if not isinstance(payload, dict) or type(payload.get("Code")) is not int:
             raise ZhihuSearchError("ZHIHU_INVALID_RESPONSE")
         if payload["Code"] != 0:

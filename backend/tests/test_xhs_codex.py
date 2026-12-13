@@ -1,6 +1,8 @@
 """Exercise the optional CLI boundary without accounts, models or network."""
 import asyncio
 import json
+import os
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,11 +12,27 @@ from baoyan.modules.xiaohongshu.connector.codex import CodexChatClient
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelProtocolError, ModelSettings, run_model
 
 
+@pytest.fixture(autouse=True)
+def windows_script_runner(monkeypatch, tmp_path):
+    # Windows cannot launch a shebang script directly. Keep a real child
+    # process so the timeout and cancellation tests can verify termination.
+    if os.name != "nt":
+        return
+    original = asyncio.create_subprocess_exec
+
+    async def launch(program, *args, **kwargs):
+        if program == sys.executable:
+            args = ("-X", "utf8", str(tmp_path / "fake-codex"), *args)
+        return await original(program, *args, **kwargs)
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", launch)
+
+
 def executable(tmp_path, body):
     path = tmp_path / "fake-codex"
-    path.write_text("#!/usr/bin/env python3\nimport json,os,sys,time\nfrom pathlib import Path\n" + body)
+    path.write_text("#!/usr/bin/env python3\nimport json,os,sys,time\nfrom pathlib import Path\n" + body, encoding="utf-8")
     path.chmod(0o700)
-    return str(path)
+    return sys.executable if os.name == "nt" else str(path)
 
 
 def test_cli_reuses_host_tool_loop_and_does_not_inherit_application_credentials(tmp_path, monkeypatch):
@@ -95,7 +113,7 @@ def test_timeout_and_cancellation_terminate_the_cli_process(tmp_path, monkeypatc
         task = asyncio.create_task(CodexChatClient(binary, timeout=30 if cancel else 0.05).create(
             model="codex-default", messages=[]))
         if cancel:
-            await started.wait()
+            await asyncio.wait_for(started.wait(), timeout=10)
             task.cancel()
         with pytest.raises(asyncio.CancelledError if cancel else asyncio.TimeoutError):
             await task

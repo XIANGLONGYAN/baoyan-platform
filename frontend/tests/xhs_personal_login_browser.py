@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import Error, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-DIST = ROOT / 'frontend/dist'
+DIST = Path(os.getenv('WORKFLOW_TEST_DIST', ROOT / 'frontend/dist'))
 PROOF = ROOT / 'var/xhs-personal-login'
 SITE = 'http://localhost:5173'
 PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZXsAAAAASUVORK5CYII='
@@ -36,7 +36,7 @@ def verify(browser, width):
           };
         })();""")
         owner = 'a'
-        mode = 'status-stall'
+        mode = 'parallel'
         statuses, codes, held, failures = [], [], [], []
         page.on('requestfailed', lambda r: failures.append(r.url))
 
@@ -54,13 +54,13 @@ def verify(browser, width):
                 data = dict(follows=[], accounts=[])
             elif path == '/xhs/connection/status':
                 statuses.append(owner)
-                if mode in ('status-stall', 'offline'):
+                if mode in ('parallel', 'status-stall', 'offline'):
                     held.append(route)
                     return
                 data = dict(status='not_logged_in')
             elif path == '/xhs/connection/qr':
                 codes.append(route.request.headers.get('x-workspace-user'))
-                if mode != 'ready':
+                if mode not in ('parallel', 'ready'):
                     held.append(route)
                     return
                 data = dict(qr_id='fixture-'+owner, image=PNG, expires_at=4102444800)
@@ -80,6 +80,18 @@ def verify(browser, width):
         expect(trigger).to_be_visible()
         trigger.click()
         dialog = page.get_by_role('dialog', name='平台连接')
+        expect(dialog.get_by_text('正在检查本人登录状态…', exact=True)).to_be_visible()
+        dialog.get_by_role('button', name='获取小红书二维码', exact=True).click(timeout=3000)
+        expect(dialog.get_by_role('img', name='小红书登录二维码')).to_be_visible(timeout=3000)
+        assert statuses == ['a'] and codes == ['a']
+        expect(dialog.get_by_text('正在检查本人登录状态…', exact=True)).to_be_visible()
+        dialog.get_by_role('button', name='关闭', exact=True).click()
+        statuses.clear()
+        codes.clear()
+        page.evaluate('window.qrAbortProof = []')
+
+        mode = 'status-stall'
+        trigger.click()
         error = dialog.get_by_text('暂时无法确认本人登录状态。', exact=True)
         expect(error).to_be_visible(timeout=18000)
         expect(dialog.get_by_role('button', name='重新检查小红书')).to_be_enabled()
@@ -157,7 +169,7 @@ def verify(browser, width):
                 route.abort()
             except Error:
                 pass
-        return dict(width=width, status_timeout=True, offline_recoverable=True, qr_timeout=True,
+        return dict(width=width, qr_available_during_status_check=True, status_timeout=True, offline_recoverable=True, qr_timeout=True,
                     close_and_owner_late_reply_ignored=True, request_owners=codes,
                     abort_signals=abort_proof,
                     requestfailed_count=sum(url.endswith('/xhs/connection/qr') for url in failures))

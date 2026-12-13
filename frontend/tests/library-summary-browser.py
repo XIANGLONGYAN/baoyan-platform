@@ -912,6 +912,9 @@ async def check_list_states(browser, width):
             value = dict(targets=[])
         elif path in ("/web-api/notices/following/feed", "/web-api/notices/platform"):
             value = dict(items=[])
+        elif path == "/web-api/information-search/follows":
+            # A malformed list must not take down the entire messages view.
+            value = [] if fail else dict(follows=[], accounts=[])
         elif path.startswith("/web-api/"):
             value = []
         else:
@@ -966,8 +969,16 @@ async def check_list_states(browser, width):
         await expect(page.get_by_text("暂无消息。", exact=True)).to_have_count(0)
         released.set()
         await expect(page.get_by_text("部分消息读取失败，请刷新。", exact=True)).to_be_visible(timeout=15000)
+        await page.get_by_role("button", name="管理定时关注", exact=True).click()
+        dialog = page.get_by_role("dialog", name="管理定时关注")
+        retry_follows = dialog.get_by_role("button", name="重试读取关注列表", exact=True)
+        await expect(retry_follows).to_be_visible(timeout=15000)
         await expect(page.get_by_text("暂无消息。", exact=True)).to_have_count(0)
         fail = False
+        await retry_follows.click()
+        await expect(retry_follows).to_have_count(0)
+        await expect(dialog.get_by_role("button", name="搜索并关注", exact=True)).to_be_visible()
+        await dialog.get_by_role("button", name="关闭", exact=True).click()
         await page.get_by_role("button", name="刷新消息", exact=True).click()
         await expect(page.get_by_text("暂无消息。", exact=True)).to_be_visible()
         await page.get_by_role("checkbox", name="只看未读", exact=True).check()

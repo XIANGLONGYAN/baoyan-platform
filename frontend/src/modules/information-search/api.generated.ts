@@ -191,6 +191,57 @@ export interface paths {
         patch: operations["toggle_web_api_information_search_follows__identifier__patch"];
         trace?: never;
     };
+    "/web-api/information-search/follows/{identifier}/resume-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume Verification */
+        post: operations["resume_verification_web_api_information_search_follows__identifier__resume_verification_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/follows/{identifier}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Schedule */
+        put: operations["change_schedule_web_api_information_search_follows__identifier__schedule_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/follows/{identifier}/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Topics */
+        put: operations["change_topics_web_api_information_search_follows__identifier__topics_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/platform-capabilities": {
         parameters: {
             query?: never;
@@ -602,6 +653,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reading */
+        post: operations["reading_web_api_information_search_workflow_tasks__task__turns__turn__reading_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/recover": {
         parameters: {
             query?: never;
@@ -613,6 +681,40 @@ export interface paths {
         put?: never;
         /** Recover */
         post: operations["recover_web_api_information_search_workflow_tasks__task__turns__turn__recover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/steer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Steer */
+        post: operations["steer_web_api_information_search_workflow_tasks__task__turns__turn__steer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/information-search/workflow/tasks/{task}/turns/{turn}/wechat/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Wechat */
+        post: operations["retry_wechat_web_api_information_search_workflow_tasks__task__turns__turn__wechat_retry_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -725,6 +827,11 @@ export interface components {
             enable_on_create: boolean;
             /** Expected Publisher Id */
             expected_publisher_id?: string | null;
+            /**
+             * Recurring On Create
+             * @default false
+             */
+            recurring_on_create: boolean;
             /** Url */
             url: string;
         };
@@ -760,6 +867,8 @@ export interface components {
              * @default
              */
             read_text: string;
+            /** Retrieval Method */
+            retrieval_method?: ("browser" | "official_reader" | "official_index") | null;
             /**
              * Summary
              * @default
@@ -775,6 +884,15 @@ export interface components {
             /** Url */
             url: string;
             wechat_invitation?: components["schemas"]["WechatInvitation"] | null;
+        };
+        /** CheckedSourceLink */
+        CheckedSourceLink: {
+            /** Retrieval Method */
+            retrieval_method?: ("browser" | "official_reader" | "official_index") | null;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
         };
         /** Citation */
         Citation: {
@@ -1051,12 +1169,26 @@ export interface components {
              * @enum {string}
              */
             platform: "wechat" | "xiaohongshu" | "zhihu";
+            /**
+             * Public Column Available
+             * @default false
+             */
+            public_column_available: boolean;
+            /**
+             * Public Column Only
+             * @default false
+             */
+            public_column_only: boolean;
+            /** Publisher Topics */
+            publisher_topics?: string[];
             /** Recurring Available */
             recurring_available: boolean;
             /** Recurring Enabled */
             recurring_enabled: boolean;
+            schedule?: components["schemas"]["PublisherSchedule"] | null;
             /** Updates Available */
             updates_available: boolean;
+            verification?: components["schemas"]["Verification"] | null;
         };
         /** FollowedAccount */
         FollowedAccount: {
@@ -1226,6 +1358,18 @@ export interface components {
             /** School */
             school: string;
         };
+        /** PublisherSchedule */
+        PublisherSchedule: {
+            /** Interval Minutes */
+            interval_minutes: number;
+            /** Time Of Day */
+            time_of_day: string;
+        };
+        /** PublisherTopics */
+        PublisherTopics: {
+            /** Topics */
+            topics: string[];
+        };
         /** Question */
         Question: {
             /**
@@ -1252,6 +1396,28 @@ export interface components {
              * @enum {string}
              */
             rating: "helpful" | "neutral" | "less";
+        };
+        /** ReadingSelection */
+        ReadingSelection: {
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /** Snapshot Sha256 */
+            snapshot_sha256: string;
+        };
+        /** ReadingSupplement */
+        ReadingSupplement: {
+            /** Quotes */
+            quotes?: string[];
+            /**
+             * Text
+             * @default
+             */
+            text: string;
         };
         /** RecoveryRequest */
         RecoveryRequest: {
@@ -1307,6 +1473,16 @@ export interface components {
              */
             status: "not_started" | "running" | "ready" | "unavailable";
         };
+        /** ResumeVerification */
+        ResumeVerification: {
+            /**
+             * Public Column
+             * @default false
+             */
+            public_column: boolean;
+            /** Token */
+            token: string;
+        };
         /** RoundRequest */
         RoundRequest: {
             /**
@@ -1352,7 +1528,7 @@ export interface components {
             unattributed_sources?: components["schemas"]["Source"][];
             /** Unavailable Reasons */
             unavailable_reasons?: {
-                [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited";
+                [key: string]: "not_configured" | "quota_unavailable" | "login_required" | "verification_required" | "rate_limited" | "timeout" | "connection_failed" | "busy" | "upstream_unavailable";
             };
             /** Xhs Recovery Task Id */
             xhs_recovery_task_id?: string | null;
@@ -1494,7 +1670,7 @@ export interface components {
              */
             read_text: string;
             /** Retrieval Method */
-            retrieval_method?: ("browser" | "official_reader") | null;
+            retrieval_method?: ("browser" | "official_reader" | "official_index") | null;
             /**
              * Text Truncated
              * @default false
@@ -1505,6 +1681,22 @@ export interface components {
             /** Url */
             url: string;
             wechat_invitation?: components["schemas"]["WechatInvitation"] | null;
+        };
+        /** SteerRequest */
+        SteerRequest: {
+            /**
+             * Model Choice
+             * @default configured
+             * @enum {string}
+             */
+            model_choice: "configured" | "deepseek-flash" | "gpt-6.2-sol";
+            /** Question */
+            question: string;
+            /**
+             * Turn Id
+             * Format: uuid
+             */
+            turn_id: string;
         };
         /** Suggestion */
         Suggestion: {
@@ -1597,6 +1789,8 @@ export interface components {
             can_continue: boolean;
             /** Cards */
             cards?: components["schemas"]["Card"][];
+            /** Checked Source Links */
+            checked_source_links?: components["schemas"]["CheckedSourceLink"][];
             /**
              * Diandian Available
              * @default false
@@ -1609,6 +1803,11 @@ export interface components {
              * @default false
              */
             has_more: boolean;
+            /**
+             * Initial Question
+             * @default
+             */
+            initial_question: string;
             /** Platform Reasons */
             platform_reasons?: {
                 [key: string]: string;
@@ -1629,12 +1828,32 @@ export interface components {
             task_id: string;
             /** Turn Id */
             turn_id: string;
+            wechat_verification?: components["schemas"]["WechatVerification"] | null;
             /**
              * Xhs Search Mode
              * @default notes
              * @enum {string}
              */
             xhs_search_mode: "notes" | "diandian";
+            /** Xiaohongshu Candidates */
+            xiaohongshu_candidates?: components["schemas"]["UnreadCandidate"][];
+            /** Zhihu Candidates */
+            zhihu_candidates?: components["schemas"]["UnreadCandidate"][];
+        };
+        /** UnreadCandidate */
+        UnreadCandidate: {
+            /** Index Excerpt */
+            index_excerpt?: string | null;
+            /**
+             * Read Status
+             * @default excerpt_only
+             * @constant
+             */
+            read_status: "excerpt_only";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1648,6 +1867,15 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** Verification */
+        Verification: {
+            /** Rechecking */
+            rechecking: boolean;
+            /** Token */
+            token: string;
+            /** Url */
+            url?: string | null;
         };
         /** WechatAccountLookup */
         WechatAccountLookup: {
@@ -1713,6 +1941,18 @@ export interface components {
              * @default false
              */
             subscribed: boolean;
+        };
+        /** WechatRetry */
+        WechatRetry: {
+            /** Token */
+            token: string;
+        };
+        /** WechatVerification */
+        WechatVerification: {
+            /** Token */
+            token: string;
+            /** Url */
+            url: string;
         };
         /** WorkflowRecovery */
         WorkflowRecovery: {
@@ -2163,6 +2403,105 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Toggle"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resume_verification_web_api_information_search_follows__identifier__resume_verification_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResumeVerification"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_schedule_web_api_information_search_follows__identifier__schedule_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublisherSchedule"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_topics_web_api_information_search_follows__identifier__topics_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublisherTopics"];
             };
         };
         responses: {
@@ -3003,6 +3342,42 @@ export interface operations {
             };
         };
     };
+    reading_web_api_information_search_workflow_tasks__task__turns__turn__reading_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadingSelection"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingSupplement"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     recover_web_api_information_search_workflow_tasks__task__turns__turn__recover_post: {
         parameters: {
             query?: never;
@@ -3016,6 +3391,78 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["WorkflowRecovery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    steer_web_api_information_search_workflow_tasks__task__turns__turn__steer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SteerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_wechat_web_api_information_search_workflow_tasks__task__turns__turn__wechat_retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                task: string;
+                turn: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WechatRetry"];
             };
         };
         responses: {

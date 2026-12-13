@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, request } from '../../shared/http';
+import { immediateWrite, offlineWrite } from '../information-search/immediateWrite';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
 import FollowPanel from '../information-search/FollowPanel';
@@ -91,6 +92,7 @@ export default function MessagesPage() {
     void cache.invalidateQueries({ queryKey: key });
   };
   const subscribe = useMutation({
+    ...immediateWrite,
     mutationFn: () =>
       request<Sources>('/information-messages/subscriptions', {
         method: 'PUT',
@@ -105,6 +107,7 @@ export default function MessagesPage() {
     onSuccess: changed,
   });
   const remove = useMutation({
+    ...immediateWrite,
     mutationFn: () =>
       request<void>(
         `/information-messages/subscriptions?${new URLSearchParams({ source })}`,
@@ -124,6 +127,7 @@ export default function MessagesPage() {
     },
   });
   const markRead = useMutation({
+    ...immediateWrite,
     mutationFn: async (row: FeedRow) => {
       if (row.kind === 'wechat-follow') await request<void>('/information-search/wechat-inbox/'+row.id+'/read',{method:'POST'});
       else if (row.kind === 'message')
@@ -238,7 +242,8 @@ export default function MessagesPage() {
           </>}
         </article>
       )}
-      <div className="message-workspace"><aside className="message-tool-controls"><WechatSearch />
+      <div className="message-workspace"><aside className="message-tool-controls">
+      <WechatSearch onOpenVerification={() => setTool('follow')} />
       <div className="message-shortcuts" id="source-follows">
         <button type="button" onClick={()=>setTool('follow')}><Bell size={18} aria-hidden="true"/><span><strong>管理定时关注</strong></span></button>
         <button type="button" onClick={()=>setTool('import')}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
@@ -381,7 +386,8 @@ export default function MessagesPage() {
           </div>
         )}
         {(subscribe.isError || remove.isError || imported.isError) && (
-          <p role="alert">{imported.error instanceof ApiError && imported.error.code === 'VERIFICATION_REQUIRED'
+          <p role="alert">{mode==='rules' && (subscribe.error===offlineWrite || remove.error===offlineWrite)
+            ? offlineWrite.message : imported.error instanceof ApiError && imported.error.code === 'VERIFICATION_REQUIRED'
             ? '微信要求验证，请在微信中打开原文查看。' : readableError}</p>
         )}
       </Dialog>
@@ -465,11 +471,12 @@ export default function MessagesPage() {
                   {row.read ? '已读' : '标记已读'}
                 </button>
               </div>
+              {markRead.isError && markRead.variables.kind === row.kind && markRead.variables.id === row.id &&
+                <p role="alert">{markRead.error === offlineWrite ? offlineWrite.message : '标记已读失败，请重试。'}</p>}
             </li>
           ))}
         </ul>
       </div>
-      {markRead.isError && <p role="alert">标记已读失败，请刷新后重试。</p>}
       {(filter === 'all' || filter === 'message') &&
         (alerts.data?.total || 0) > 20 && (
           <div className="information-pagination">

@@ -9,6 +9,136 @@ from baoyan.web_sources import WebError
 ROOT = 'https://cs.tju.edu.cn'
 
 
+def test_cv_heading_preserves_faculty_identity_for_composition():
+    from baoyan.modules.information_search.mentor_answer import check_profile_names
+    title = '林海秋-合成大学能源学院'
+    name = official.profile_heading(title, '个人履历')
+    assert name == '林海秋'
+    assert not official.profile_heading('教师队伍-合成大学能源学院', '个人履历')
+    assert not official.profile_heading(title, '关于推免的通知')
+    assert not official.profile_heading('林海秋', '个人简介')
+    sources = [dict(platform='official', title=name, body=title + '\n2025年至今，教授')]
+    check_profile_names('推荐林海秋：研究电化学。', sources)
+    with pytest.raises(ValueError, match='林海秋'):
+        check_profile_names('推荐程晓山：研究电化学。', sources)
+
+
+@pytest.mark.parametrize('notice', ['版权所有©2018 合成大学 材料学院', 'Copyright © 2017-2026 合成大学材料学院'])
+def test_copyright_issuer_is_separate_from_quoted_article_text(notice):
+    page = dict(url='https://school.synthetic.edu.cn/notices/12.htm', title='推免复试安排',
+                text=notice, publisher_text='')
+    assert not official.school_owns_page(page, '合成大学')
+    assert not official.department_owns_page(page, '材料学院', '合成大学')
+    page['publisher_text'] = notice
+    assert official.school_owns_page(page, '合成大学')
+    assert official.department_owns_page(page, '材料学院', '合成大学')
+    assert not official.school_owns_page(page, '其他大学')
+    assert not official.department_owns_page(page, '其他学院', '合成大学')
+
+
+def test_compound_admissions_retry_preserves_year_stage_and_topic():
+    prefix = '合成大学 材料学院 '
+    retry = lambda tail: official.empty_admission_query(prefix+tail, '合成大学', '材料学院')
+    assert retry('2027年 推免 复试 英语 科研项目') == prefix+'2027年 推荐免试 复试 英语 科研项目 实施方案'
+    for extra in ('但排除第一轮', '夏令营', '2027年到2028年', '博士', '其他学院', '近两年'):
+        assert not retry('推免 复试 '+extra)
+
+
+@pytest.mark.parametrize('container', ['article', 'main', 'blockquote', 'aside', 'div class="wp_articlecontent"'])
+def test_static_publisher_rejects_in_article_copyright(monkeypatch, container):
+    url='https://school.synthetic.edu.cn/2026/09/notice/page.htm'
+    header = '<title>材料学院推免复试工作通知</title>'
+    article = '<article>现就本年度推荐免试研究生复试录取工作通知如下。请考生关注线上抽签和面试时间，现场核查后进行英语考核和科研汇报。相关要求及具体安排详见下文。</article>'
+    copyright = '<div class="copyright">版权所有©2018 合成大学 材料学院</div>'
+    html = header + article + f'<{container}>'+copyright+f'</{container.split()[0]}>'
+    monkeypatch.setattr(official,'download',lambda *_:(url,'text/html',html.encode()))
+    assert not official.static_admission_page(url,'合成大学','材料学院')
+    html = header + article + copyright
+    result=official.static_admission_page(url,'合成大学','材料学院')
+    assert '英语考核' in result['text']
+    assert '版权所有' not in result['text']
+    assert not official.static_admission_page(url,'其他大学','材料学院')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('school,expected', [('合成大学', 1), ('其他大学', 0)])
+@pytest.mark.parametrize('suffix,section_title,notice_title', [
+    ('/graduate/list.htm', '通知公告', '材料学院2027年接收推荐免试研究生复试实施方案'),
+    ('/recruit/graduate', '研究生招生 | 合成大学材料学院', '材料学院推荐免试入围面试通知'),
+])
+async def test_workflow_drills_into_verified_college_index_only(
+    monkeypatch, school, expected, suffix, section_title, notice_title,
+):
+    base = 'https://school.synthetic.edu.cn'
+    index = base + suffix
+    unrelated = base+'/other.htm'
+    target = base+'/notice.htm'
+    visited = []
+    async def discover(_self, query):
+        return [dict(title=section_title,url=index),dict(title='材料学院博士研究生招生复试实施方案',url=unrelated)]
+    async def read(url):
+        visited.append(url)
+        data = dict(url=url, publisher_text='版权所有©2018 合成大学 材料学院')
+        if url == index:
+            return dict(data,title=section_title,text='招生公告列表',links=[
+                dict(url=unrelated,label='材料学院博士研究生招生复试实施方案'),
+                dict(url=target,label=notice_title),
+                dict(url='https://other.synthetic.edu.cn/1.htm',label='推免复试通知')]),'browser'
+        if url==unrelated:
+            return dict(data,title='材料学院博士研究生招生复试实施方案',
+                        text='本轮普通博士研究生招生复试考核时间为四月初，推免生不在本次报名范围。'),'browser'
+        return dict(data,title='材料学院接收推荐免试研究生复试实施方案',
+                    text='本次复试包含英语考核和综合面试，考生须提前准备申请材料。'),'browser'
+    monkeypatch.setattr(official.NativeSettings,'from_env',lambda: object())
+    monkeypatch.setattr(official.NativeWeb,'search',discover)
+    monkeypatch.setattr(official,'read_candidate',read)
+    token=official.WORKFLOW_READ_ALL.set(True)
+    try:
+        rows = await official.search_official('one',f'{school} 材料学院 推免 复试 面试')
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+    assert [row['url'] for row in rows] == [target]*expected
+    assert visited == [unrelated] + ([index] if expected or '合成大学' not in section_title else []) + [target]*expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case', ['interview', 'results', 'timeout', 'wrong_school'])
+async def test_interview_results_do_not_hide_verified_plan(monkeypatch, case):
+    origin = 'https://school.synthetic.edu.cn'
+    index, results, plan = [origin + suffix for suffix in ('/graduate/list.htm','/score.htm','/plan.htm')]
+    visited = []
+    result_title = '材料学院2027年接收推免研究生复试成绩及双向选择的通知'
+    plan_title = '材料学院2027年接收推免研究生复试实施方案'
+    async def discover(_self, query):
+        return [dict(title=result_title,url=results), dict(title='通知公告',url=index)]
+    async def read(url):
+        visited.append(url)
+        data = dict(url=url,publisher_text='版权所有©2018 合成大学 材料学院')
+        if url==index:
+            if case=='wrong_school':
+                data['publisher_text']='版权所有©2018 其他大学 材料学院'
+            return dict(data,title='通知公告',text='招生公告列表',links=[
+                dict(url=results,label=result_title),dict(url=plan,label=plan_title)]),'browser'
+        if url==plan:
+            if case=='timeout':
+                raise TimeoutError
+            return dict(data,title=plan_title,text='本次复试包含英语考核和综合面试，考生须提前准备申请材料。'),'browser'
+        return dict(data,title=result_title,text='我院已发布2027年接收推免研究生复试成绩，考生可登录系统查看。'),'browser'
+    monkeypatch.setattr(official.NativeSettings,'from_env',lambda:object())
+    monkeypatch.setattr(official.NativeWeb,'search',discover)
+    monkeypatch.setattr(official,'read_candidate',read)
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        question = '合成大学 材料学院 推免 复试 ' + ('成绩' if case=='results' else '面试')
+        rows = await official.search_official('one',question)
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+    assert [row['url'] for row in rows] == ([plan,results] if case=='interview' else [results])
+    assert visited.count(results) == 1
+    assert (index in visited) == (case!='results')
+    assert (plan in visited) == (case in ('interview','timeout'))
+
+
 def setup_search(monkeypatch, hits, browser):
     async def search(_self, query):
         assert query
@@ -516,6 +646,42 @@ def test_directory_requires_institution_and_field_on_same_row():
     assert faculty_direction({'direction': {'value': '催化'}, 'focus': {'value': '历史评价'}}) == '催化'
 
 
+def test_joint_direction_needs_both_terms_on_one_teacher_row():
+    from baoyan.modules.information_search.official import directory_excerpt, joint_direction
+    text = '甲 材料学院 人工智能与光伏\n乙 材料学院 电化学 Email training\n丙 材料学院 使用机器学习研究电化学'
+    assert joint_direction('有没有 AI + 电化学相关的导师？') == ('AI', '电化学')
+    assert joint_direction('机器学习＋新材料方向') == ('机器学习', '新材料')
+    assert directory_excerpt('校内导师名单', text, '材料学院', 'AI + 电化学').startswith('丙')
+    assert not directory_excerpt('校内导师名单', text, '材料学院', 'AI + 新材料')
+
+
+@pytest.mark.asyncio
+async def test_cross_field_roster_reads_next_group_and_prioritizes_joint_evidence(monkeypatch):
+    school, dept = '示例大学', '化学学院'
+    monkeypatch.setitem(official.FACULTY_DIRECTORIES, (school, dept), ('https://example.edu.cn/faculty',))
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    async def search(self, query):
+        return []
+    def directory(url, terms):
+        return [(1, {'url': f'https://example.edu.cn/{i}', 'title': str(i)}) for i in range(10)]
+    async def read(rows, *args, **kwargs):
+        assert len(rows) <= 2 * official.MAX_PAGES
+        values = ['AI 研究光伏', '电化学', 'Email', '机器学习辅助电化学', '光伏', '电化学']
+        return [dict(**row, match_text=values[i]) for i, row in enumerate(rows)]
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(official, 'faculty_directory_hits', directory)
+    monkeypatch.setattr(official, '_read_hits', read)
+    context = official.FACULTY_SCOPE.set((school, dept, 'AI + 电化学', set()))
+    all_pages = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        hits = await official.search_official('qa', '示例大学 化学学院 导师研究方向')
+        assert hits[0]['title'] == '3'
+        assert all(h['match_text'] != 'Email' for h in hits)
+    finally:
+        official.FACULTY_SCOPE.reset(context)
+        official.WORKFLOW_READ_ALL.reset(all_pages)
+
+
 @pytest.mark.asyncio
 async def test_first_generic_professor_does_not_suppress_specific_directory(monkeypatch):
     school, department, field = '天津大学', '化工学院', '生物催化'
@@ -525,7 +691,7 @@ async def test_first_generic_professor_does_not_suppress_specific_directory(monk
     async def search(self, query):
         queries.append(query)
         return [directory] if '导师名单' in query else [generic]
-    async def read(rows, *args):
+    async def read(rows, *args, **kwargs):
         return rows
     monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
     monkeypatch.setattr(official.NativeWeb, 'search', search)
@@ -541,3 +707,334 @@ async def test_first_generic_professor_does_not_suppress_specific_directory(monk
         assert len(queries) == 1
     finally:
         official.FACULTY_SCOPE.reset(context)
+
+
+@pytest.mark.asyncio
+async def test_search_coalesces_identical_full_pages_on_the_same_official_host(monkeypatch):
+    from baoyan.modules.information_search import official
+    import re
+    from asyncio import get_running_loop
+
+    first = 'https://energy.xmu.edu.cn/info/1509/17399.htm'
+    duplicate = 'https://energy.xmu.edu.cn/info/1589/17439.htm'
+    different_host = 'https://chem.xmu.edu.cn/info/1509/17399.htm'
+    urls = (first, duplicate, different_host)
+
+    async def read(url):
+        return {'url': url, 'title': '个人履历', 'text': '完整教师履历正文',
+                '_discovery': {'kind': 'article'}}, 'direct'
+
+    monkeypatch.setattr(official, 'read_candidate', read)
+    monkeypatch.setattr(official, 'excerpt_from', lambda *args, **kwargs: '机器学习')
+    hits = [{'url': url, 'title': '个人履历'} for url in urls]
+    clock = get_running_loop().time() + 30
+    args = (hits, '', '', re.compile('履历'), set(), [], False)
+
+    auto = await official._read_hits(*args, [], False, clock)
+    direct = await official._read_hits(*args, urls, False, clock)
+    assert [row['url'] for row in auto] == [first, different_host]
+    assert [row['url'] for row in direct] == list(urls)
+
+
+@pytest.mark.asyncio
+async def test_official_index_material_requires_discovered_url_body_and_transient_failure(monkeypatch):
+    title = '天津大学计算机学院2027年夏令营通知'
+    query = '天津大学 计算机学院 2027 夏令营'
+    body = (
+        '天津大学计算机学院2027年夏令营采用网上申请。申请材料包括本人简历、本科成绩单及专业排名证明。'
+        '报名时间为6月1日至6月10日。学院会在报名截止后审核申请，并以邮件告知审核结果。'
+        '接到通知的申请人需要参加线上综合面试。面试期间需要展示本科期间完成的项目。'
+        '具体安排将由学院通过研究生招生网站发布。'
+    )
+    direct = ROOT + '/direct.html'
+    recovered = ROOT + '/recovered.html'
+    blocked = ROOT + '/blocked.html'
+    snippet = ROOT + '/snippet.html'
+    changed = ROOT + '/changed.html'
+    old_browser_warning = ROOT + '/old-browser.html'
+    attachment = ROOT + '/system/_content/download.jsp?urltype=news.DownloadAttachUrl&wbfileid=example'
+
+    async def browser(url):
+        if url == direct:
+            return {'url': direct, 'title': title, 'text': body}
+        return_error = 'OFFICIAL_TLS_INVALID' if url == blocked else 'OFFICIAL_CONNECTION_FAILED'
+        raise WebError(return_error)
+
+    calls = []
+    async def index(_self, endpoint, payload):
+        calls.append((endpoint, payload))
+        return {'results': [
+            {'url': direct, 'title': title, 'content': '应优先保留原站正文。' + body},
+            {'url': recovered + '#index', 'title': title, 'content': '持恒测试。' + body},
+            {'url': blocked, 'title': title, 'content': body},
+            {'url': snippet, 'title': title, 'content': body, 'snippet': body},
+            {'url': changed + '?source=another-document', 'title': title, 'content': body},
+            {'url': old_browser_warning, 'title': title+' · 检测到您的浏览器版本过于老旧', 'content': body},
+            {'url': attachment, 'title': title, 'content': body},
+            {'url': 'https://example.com/recovered.html', 'title': title, 'content': body},
+        ]}
+
+    def offline(_url, _domains):
+        raise WebError('OFFICIAL_CONNECTION_FAILED')
+
+    setup_search(monkeypatch, [{'url': url, 'title': title} for url in (direct, recovered, blocked, snippet, changed, old_browser_warning, attachment)], browser)
+    monkeypatch.setattr(official.NativeWeb, 'post', index)
+    monkeypatch.setattr(official, 'direct_read', offline)
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        records = await official.search_official('owner', query)
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+    assert calls == [('search', {'query': query, 'count': 6, 'need_content': True})]
+    assert [(record['url'], record['retrieval_method']) for record in records] == [
+        (direct, 'browser'), (recovered, 'official_index'),
+    ]
+    assert records[1]['read_text'].startswith('持恒测试。')
+
+    calls.clear()
+    with pytest.raises(WebError) as error:
+        await official.search_official('owner', recovered + '?user_supplied=private')
+    assert error.value.code == 'OFFICIAL_CONNECTION_FAILED'
+    assert calls == []
+
+
+@pytest.mark.asyncio
+async def test_official_browser_validation_error_is_preserved_when_reader_cannot_connect(monkeypatch):
+    async def browser(_url):
+        raise WebError('OFFICIAL_PAGE_UNREADABLE')
+
+    def offline(_url, _domains):
+        raise WebError('OFFICIAL_CONNECTION_FAILED')
+
+    setup_search(monkeypatch, [], browser)
+    monkeypatch.setattr(official, 'direct_read', offline)
+    with pytest.raises(WebError) as error:
+        await official.read_candidate(ROOT + '/article.html')
+    assert error.value.code == 'OFFICIAL_PAGE_UNREADABLE'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('notices_only', [True, False])
+async def test_admissions_navigation_is_not_an_article(monkeypatch, notices_only):
+    section = 'https://yzb.sjtu.edu.cn/xxgs/xlygs'
+    article = 'https://yzb.sjtu.edu.cn/xxgs/announcement'
+    title = '夏令营公示 - 上海交通大学研究生招生网'
+
+    async def browser(url):
+        if url == section:
+            return {
+                'url': section, 'title': title, 'article_heading': '夏令营公示',
+                'text': '网上报名\n招生管理办法公示\n入营名单公示\n结果公示\n快速链接\n博士招生：1234\n'
+                        + '[招生材料](/some-navigation-path-with-many-characters)\n' * 25,
+                'links': [{'url':article,'label':'夏令营报名通知'}],
+            }
+        return {'url':article,'title':title,'article_heading':'夏令营公示',
+                'text':'此次夏令营自6月3日上午开始报名，请上传成绩单和登记表。申请人可按具体流程提交材料。'}
+
+    setup_search(monkeypatch, [], browser)
+    records = await official.search_official('owner', section, notices_only=notices_only)
+    assert [record['url'] for record in records] == ([article] if notices_only else [])
+    records = await official.search_official('owner', article, notices_only=notices_only)
+    assert [record['url'] for record in records] == [article]
+
+
+@pytest.mark.asyncio
+async def test_explicit_official_url_preserves_origin_connection_diagnostic(monkeypatch):
+    async def failed(url):
+        raise WebError('OFFICIAL_CONNECTION_FAILED')
+
+    monkeypatch.setattr(official, 'read_candidate', failed)
+    with pytest.raises(WebError, match='OFFICIAL_CONNECTION_FAILED'):
+        await official.search_official('alice', 'https://cs.tju.edu.cn/notices/18.htm')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(('failure', 'expected_calls'), [(None, 2), ('discovery', 1), ('read', 1)])
+async def test_zero_official_discovery_retries_only_same_scope(failure, expected_calls, monkeypatch):
+    query = '天津大学 智能与计算学部 2027届 夏令营 面试 项目经历'
+    retry_query = '天津大学 智能与计算学部 2027届 夏令营 通知'
+    calls = []
+    target = ROOT + '/camp/2027.html'
+    old = ROOT + '/camp/2026.html'
+
+    async def discover(_self, keyword):
+        calls.append(keyword)
+        if failure == 'discovery':
+            raise WebError('WEB_UNAVAILABLE')
+        if keyword == retry_query or failure == 'read':
+            return [{'url': target, 'title': '天津大学智能与计算学部2027届夏令营活动通知'},
+                    {'url': old, 'title': '天津大学智能与计算学部2026届夏令营活动通知'}]
+        return []
+
+    async def read(url):
+        if failure == 'read':
+            raise WebError('OFFICIAL_CONNECTION_FAILED')
+        year = '2027' if url == target else '2026'
+        title = f'天津大学智能与计算学部{year}届夏令营活动通知'
+        return ({'url': url, 'title': title, 'text': f'{title}。欢迎申请。报名时间与参加条件详见学院说明。',
+                 'site_name': '天津大学智能与计算学部'}, 'official_reader')
+
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: object())
+    monkeypatch.setattr(official.NativeWeb, 'search', discover)
+    monkeypatch.setattr(official, 'read_candidate', read)
+    if failure == 'read':
+        async def empty_index(*_args):
+            return {}
+        monkeypatch.setattr(official, 'read_indexed_candidates', empty_index)
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        if failure:
+            with pytest.raises(WebError):
+                await official.search_official('owner', query)
+        else:
+            rows = await official.search_official('owner', query)
+            assert [row['url'] for row in rows] == [target]
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+    assert calls == [query, retry_query][:expected_calls]
+
+
+@pytest.mark.parametrize('query', [
+    '天津大学 智能与计算学部 2026年11月 夏令营 面试',
+    '天津大学 智能与计算学部 2026至2027年 夏令营 面试',
+    '天津大学 智能与计算学部 夏令营 面试 只看2027届',
+    '天津大学 智能与计算学部 排除某项目 夏令营 面试',
+    '天津大学 智能与计算学部 夏令营 预推免 面试',
+    '天津大学 智能与计算学部 夏令营 通知',
+])
+def test_empty_admission_query_keeps_complex_constraints_on_original_path(query):
+    assert official.empty_admission_query(query, '天津大学', '智能与计算学部') is None
+
+
+@pytest.mark.asyncio
+async def test_workflow_route_returns_cited_official_notice_after_empty_discovery(tmp_path, monkeypatch):
+    import httpx
+    from baoyan.modules.information_search.api import SearchResponse, build_block
+    from test_search_workflow import Fixture, body, setup
+
+    query = '天津大学 智能与计算学部 2027届 夏令营 面试 项目经历'
+    refined = '天津大学 智能与计算学部 2027届 夏令营 通知'
+    url = ROOT + '/admissions/camp-2027.html'
+    title = '天津大学智能与计算学部2027届夏令营活动通知'
+    visits = []
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    normal_model = fixture.model
+
+    async def execute(payload, owner, **_kwargs):
+        assert payload.sources == ['official']
+        block = await build_block(owner, None, payload.query, None, platforms=payload.sources)
+        return SearchResponse(blocks=[block])
+
+    async def model(stage, data, choice, schema):
+        if stage == 'queries':
+            return {'queries': [{'goal_id': 'g1', 'platform': 'official', 'query': query}]}
+        return await normal_model(stage, data, choice, schema)
+
+    async def discover(_web, keyword):
+        visits.append(keyword)
+        return [{'title': title, 'url': url}] if keyword == refined else []
+
+    async def read(candidate):
+        return ({'url': candidate, 'title': title, 'text': f'{title}。面试报名时间与材料提交方式如下。',
+                 'site_name': '天津大学智能与计算学部'}, 'official_reader')
+
+    fixture.execute = execute
+    fixture.model = model
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: object())
+    monkeypatch.setattr(official.NativeWeb, 'search', discover)
+    monkeypatch.setattr(official, 'read_candidate', read)
+    _, app, _ = setup(tmp_path, fixture)
+    req = body(question='只看官网，查天津大学智能与计算学部2027届夏令营面试信息')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        response = await client.post('/w/workflow/turns', json=req)
+    out = response.json()
+    assert response.status_code == 200 and out['state'] == 'completed'
+    assert visits == [query, refined]
+    assert [item['url'] for item in out['cards']] == [url]
+    assert any(cite['url'] == url for block in out['answer_blocks'] for cite in block['citations'])
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('provider_failure', ['WEB_UNAVAILABLE', None])
+async def test_faculty_search_uses_verified_department_directory(provider_failure, monkeypatch):
+    host = 'materials.sysu.edu.cn'
+    teacher = f'https://{host}/teacher/519'
+    sibling = 'https://mse.sysu.edu.cn/teacher/529'
+    downloaded = []
+    read = []
+
+    async def search(self, query):
+        if provider_failure:
+            raise WebError(provider_failure)
+        return [{'url': sibling, 'title': '中山大学材料科学与工程学院教师研究方向'}]
+
+    def download(url, domains, **kwargs):
+        assert domains == (host,)
+        downloaded.append(url)
+        return url, 'text/html', f"""
+        <div><h4>陈楷炫</h4><p>研究方向：机器学习与计算材料</p><a href="/teacher/519">详情</a></div>
+        <div><h4>不相关</h4><p>研究方向：陶瓷加工</p><a href="/teacher/22">详情</a></div>
+        <div><h4>其他学院</h4><p>研究方向：人工智能</p><a href="{sibling}">详情</a></div>
+        """.encode()
+
+    async def read_candidate(url):
+        read.append(url)
+        return {'url': url, 'title': '陈楷炫 | 中山大学材料学院',
+                'text': '陈楷炫，副教授。研究方向：机器学习和第一性原理计算，用于材料方向研究。',
+                'site_name': '中山大学材料学院'}, 'official_reader'
+
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(official, 'download', download)
+    monkeypatch.setattr(official, 'read_candidate', read_candidate)
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        rows = await official.search_official('test-owner', '中山大学 材料学院AI for Science相关导师推荐')
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+
+    assert set(downloaded) == set(official.FACULTY_DIRECTORIES['中山大学', '材料学院'])
+    assert read == [teacher]
+    assert [row['url'] for row in rows] == [teacher]
+    assert '机器学习' in rows[0]['read_text']
+
+@pytest.mark.asyncio
+async def test_verified_name_only_roster_requires_live_membership_and_relevant_profile(monkeypatch):
+    host = 'energy.xmu.edu.cn'
+    profile = f'https://{host}/info/1509/17399.htm'
+    unlisted = f'https://{host}/info/1529/15559.htm'
+    sibling = 'https://iai.xmu.edu.cn/info/1529/15559.htm'
+    read = []
+
+    async def search(self, query):
+        return [{'url': sibling, 'title': '厦门大学人工智能研究院教师研究方向'}]
+
+    def download(url, domains, **kwargs):
+        assert url == f'https://{host}/szll/jsdw.htm'
+        assert domains == (host,)
+        return url, 'text/html', f"""
+        <ul><li><a href="../info/1509/17399.htm">徐文彬</a></li>
+        <li><a href="{sibling}">其他学院</a></li>
+        <li><a href="/info/1400/54742.htm">未核验研究方向</a></li></ul>
+        """.encode()
+
+    async def read_candidate(url):
+        read.append(url)
+        return {'url': url, 'title': '徐文彬-厦门大学能源学院',
+                'text': '徐文彬，厦门大学能源学院教授。研究方向：AI for Science与能源存储。',
+                'site_name': '厦门大学能源学院'}, 'official_reader'
+
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(official, 'download', download)
+    monkeypatch.setattr(official, 'read_candidate', read_candidate)
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        rows = await official.search_official('test-owner', '厦门大学能源学院 AI for Science导师推荐')
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+
+    assert read == [profile]
+    assert [row['url'] for row in rows] == [profile]
+    assert unlisted not in read
+    assert 'AI for Science' in rows[0]['read_text']

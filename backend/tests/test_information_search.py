@@ -372,6 +372,35 @@ def test_platform_capabilities_report_configuration_for_authenticated_accounts(m
         assert client.get(path).status_code == 401
 
 
+def test_local_login_state_is_private_to_preview_owner(monkeypatch, tmp_path):
+    from unittest.mock import AsyncMock
+    from baoyan.modules.information_search import diandian
+    path = '/web-api/information-search/platform-capabilities'
+    monkeypatch.setenv('BAOYAN_LOCAL_DIANDIAN_OWNER', 'alice')
+    monkeypatch.setenv('XHS_DIANDIAN_PROFILE_ROOT', str(tmp_path))
+    monkeypatch.setenv('XHS_DIANDIAN_ENABLED', '1')
+    check = AsyncMock(return_value=True)
+    monkeypatch.setattr(diandian, 'authorization_state', check)
+    with workbench(None, owner='bob') as client:
+        assert {'xhs_window_confirmed', 'xhs_window_open'}.isdisjoint(client.get(path).json())
+        check.assert_not_called()
+    with workbench(None, owner='alice') as client:
+        result = client.get(path).json()
+        assert result['xhs_window_confirmed'] and result['xhs_local_login']
+        check.assert_awaited_once_with(str(tmp_path), 'alice')
+        check.return_value = False
+        monkeypatch.setattr(diandian, 'visible_profile_in_use', lambda directory: False)
+        assert client.get(path).json()['xhs_window_open'] is False
+        from types import SimpleNamespace
+        pages = [SimpleNamespace(is_closed=lambda: False)]
+        window = diandian._LoginWindow(None, SimpleNamespace(pages=pages))
+        monkeypatch.setitem(diandian._visible_contexts, diandian.owner_directory(tmp_path, 'alice'), window)
+        waiting = client.get(path).json()
+        assert waiting['xhs_window_open'] and not waiting['xhs_window_confirmed']
+        pages.clear()
+        assert client.get(path).json()['xhs_window_open'] is False
+
+
 @pytest.mark.parametrize('code', ['ZHIHU_API_20001', 'ZHIHU_HTTP_401', 'ZHIHU_HTTP_403'])
 def test_zhihu_service_credentials_do_not_require_student_login(code):
     assert api.unavailable_reason(code) == 'not_configured'

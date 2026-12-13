@@ -5,6 +5,16 @@
 .platform-guide { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); max-width: var(--content); margin: auto; padding: .3rem var(--gutter); color: var(--ink); font-size: var(--font-sm); }
 .platform-guide button { flex: none; min-height: 40px; }
 .platform-guide button,.platform-list button { margin:var(--space-1); }
-.platform-list section { padding:var(--space-2) 0; border-top: 1px solid var(--border); }
+.platform-list { display:grid; gap:var(--space-2); }
+.platform-list > section { min-width:0; padding-block:var(--space-2); border-top:1px solid var(--line); overflow-wrap:anywhere; }
 .platform-list h3,.platform-list p { margin:var(--space-1) 0; }
-.platform-qr { display: block; width: 11rem; max-width: 100%; }
+.platform-list > section > small { color:var(--muted); }
+.platform-list > section > :is(button,a.button) {
+  display:inline-flex; align-items:center; min-height:40px; margin:var(--space-1) var(--space-2) 0 0;
+  padding:var(--space-1) var(--space-2); border-radius:var(--radius); border:1px solid var(--line);
+  background:transparent; font:inherit; font-size:var(--font-sm); color:var(--accent); text-decoration:none;
+}
+.platform-list > section > :is(button:enabled,a.button):hover { background:var(--accent-soft); }
+.platform-list > section > :is(button:enabled,a.button):active { background:var(--accent); color:white; }
+.platform-list button:disabled { opacity:.65; cursor:default; }
+.platform-qr { display:block; width:12rem; max-width:100%; margin:var(--space-2) auto; }

@@ -164,11 +164,21 @@ def check_page(browser, width, origin, client, user, database_path, result):
         print(f"{width}px saved and reopened {notice_id} from {source['url']}", flush=True)
         page.get_by_text("管理院校与学院关注", exact=True).click()
         follows = page.get_by_role("region", name="关注高校与学院")
-        periodic = follows.get_by_role("checkbox", name="启用后台每日检查")
-        expect(periodic).to_be_disabled()
+        periodic = follows.get_by_role("checkbox", name="定时检查官网")
+        expect(periodic).to_be_enabled()
         expect(periodic).not_to_be_checked()
-        follows.get_by_role("checkbox", name="启用登录时自动检查").check()
         periodic.check()
+        expect(follows.get_by_role("checkbox", name="启用登录时自动检查")).to_be_checked()
+        clock = follows.get_by_label("检查时间（北京时间）")
+        interval = follows.get_by_role("combobox", name="检查间隔", exact=True)
+        expect(clock).to_have_value("12:00")
+        expect(interval).to_have_value("1440")
+        clock.fill("12:07")
+        interval.select_option("custom")
+        custom = follows.get_by_label("自定义间隔（分钟）")
+        custom.fill("9")
+        expect(follows.get_by_role("alert")).to_be_visible()
+        custom.fill("97")
         for index in range(3):
             follows.get_by_label("高校", exact=True).nth(index).fill("合成大学")
             follows.get_by_label("学院", exact=True).nth(index).fill(f"合成院系{index}")
@@ -177,6 +187,11 @@ def check_page(browser, width, origin, client, user, database_path, result):
         follow_response = pending_follow.value
         assert follow_response.status == 200 and follow_response.json()["periodic"] is True
         assert follow_response.request.post_data_json["periodic"] is True
+        assert follow_response.json()["schedule"] == {"time_of_day": "12:07", "interval_minutes": 97}
+        assert follow_response.json()["next_check_at"]
+        expect(follows.get_by_text("下次检查", exact=False)).to_be_visible()
+        expect(clock).to_have_value("12:07")
+        expect(custom).to_have_value("97")
         expect(periodic).to_be_checked()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         result["periodic_enabled"] = True

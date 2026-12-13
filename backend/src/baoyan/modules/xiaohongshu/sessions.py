@@ -18,7 +18,10 @@ async def session_request(owner, action, *, replace_qr=None):
     try:
         try:
             async with asyncio.timeout(35 if action == "qr" else 10):
-                reader, writer = await asyncio.open_unix_connection(path, limit=800_000)
+                connect = getattr(asyncio, "open_unix_connection", None)
+                if connect is None:
+                    raise OSError("Personal collector transport unavailable")
+                reader, writer = await connect(path, limit=800_000)
                 payload = {"owner": owner, "action": action, "replace_qr": replace_qr}
                 if action == "qr":
                     payload["qr_error_details"] = True

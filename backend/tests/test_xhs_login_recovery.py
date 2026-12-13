@@ -451,3 +451,22 @@ def test_owner_client_isolates_demo_collector_when_bound(monkeypatch):
     monkeypatch.delenv("XHS_RECOVERY_DEMO_OWNER_ID", raising=False)
     assert asyncio.run(use("someone-else")) is not None
     assert calls == ["from_env", "from_env"]
+
+
+def test_missing_personal_socket_transport_fails_closed(web, monkeypatch):
+    client, store, queued, *_ = web
+    monkeypatch.setenv("XHS_SESSION_SOCKET", "/synthetic")
+    monkeypatch.delattr(asyncio, "open_unix_connection", raising=False)
+    monkeypatch.setattr(XiaohongshuClient, "from_env", lambda: pytest.fail("shared collector used"))
+    for operation, code in [("status", "LOGIN_CHECK_UNAVAILABLE"), ("qr", "LOGIN_QR_UNAVAILABLE")]:
+        reply = client.post(f"/web-api/xhs/connection/{operation}", headers=HEADERS)
+        assert reply.status_code == 503 and reply.json()["detail"]["code"] == code
+
+    result = client.post("/web-api/xhs/tasks", headers=HEADERS,
+                         json={"mode": "collect", "keywords": ["合成夏令营"]})
+    assert result.status_code == 202
+    task_id = queued.pop()
+    execute_task(task_id, store)
+    task = client.get(f"/web-api/xhs/tasks/{task_id}", headers=HEADERS).json()
+    assert task["error"]["code"] == "CONNECTION_FAILED"
+    assert not task["login_demo_qr_available"]

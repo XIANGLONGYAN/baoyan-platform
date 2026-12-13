@@ -6,6 +6,9 @@
 .notices-page .notice-muted { color: var(--muted); font-size:var(--font-sm); line-height:var(--leading-body); }
 .notices-page label { display: grid; gap:var(--space-2); margin:var(--space-3) 0; font-size:var(--font-sm); font-weight:var(--weight-medium); min-width: 0; }
 .notices-page input:not([type=checkbox]),.notices-page select,.notices-page textarea,.notice-import-form input:not([type=checkbox]) { box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid var(--border); border-radius:var(--radius-sm); padding:var(--space-2) var(--space-3); background: var(--surface); color: var(--ink); font: inherit; line-height:var(--leading-body); }
+.notice-clock { margin-block:var(--space-3); }
+.notice-clock select { min-height:40px; border:1px solid var(--border); border-radius:var(--radius-sm); padding:var(--space-2) var(--space-3); font:inherit; background:var(--surface); color:var(--ink); }
+.notice-clock small { align-self:center; color:var(--muted); }
 .notices-page textarea { resize: vertical; }
 .notices-page .notice-check,.notice-import-form .notice-check { display: flex; align-items: center; gap:var(--space-2); font-weight:var(--weight-regular); font-size:var(--font-sm); }
 .notice-check input { width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
@@ -113,3 +116,35 @@
 .message-digest .notice-primary .notice-layout { margin-top:0; }
 .message-digest .notice-primary .platform-notices { margin-top:var(--space-6); padding:var(--space-4); border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface); }
 @media (max-width:1000px) { .message-digest .notice-workspace { display:flex; flex-direction:column; } .message-digest .notice-controls,.message-digest .notice-primary { box-sizing:border-box; width:100%; } }
+.notice-directory-switch, .notice-directory-choice {
+  display: flex;
+  gap: 8px 14px;
+  align-items: center;
+  min-width: 0;
+}
+.notice-directory-switch { margin-top: 12px; flex-wrap: wrap; }
+.notice-directory-switch small, .notice-directory-choice label > span { color: var(--muted); font-size: 13px; }
+.notice-directory-choice label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+.notice-directory-choice select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-overflow: ellipsis;
+}
+@media(max-width: 440px) {
+  .notice-directory-choice { align-items: end; gap: 6px; }
+  .notice-directory-choice label { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

@@ -4,8 +4,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, urlsplit
 import json
+import os
 import datetime
 import ssl
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest.mock import patch
@@ -25,18 +27,57 @@ from baoyan.modules.xiaohongshu.library.organization import LinkInput, link_data
 from baoyan.modules.xiaohongshu.library.store import LibraryStore
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT.parents[1] / "frontend/dist"
+DIST = Path(os.environ.get("BAOYAN_FRONTEND_DIST", ROOT.parents[1] / "frontend/dist"))
 PACKAGE = DIST / "assets/local-article-reader.zip"
 SITE = "https://yanluai.cn"
+PREVIEW = "--preview-18486" in sys.argv
+if PREVIEW:
+    SITE = "http://127.0.0.1:18486"
+    PACKAGE = ROOT.parents[1] / "var/reader-preview-18486/assets/local-article-reader.zip"
 URL = "https://www.zhihu.com/question/12/answer/34"
 BARE = "https://zhihu.com/question/12/answer/34"
 ITEM = "feefc5c7-2e95-4694-b19d-b6d18704d7c3"
 NOTE = "https://www.xiaohongshu.com/explore/abcdef0123456789abcdef01"
 WECHAT = "https://mp.weixin.qq.com/s/AbC-01"
-WECHAT_SECOND = "https://mp.weixin.qq.com/s/AbC-02"
+WECHAT_SECOND = "https://mp.weixin.qq.com/s?__biz=fixture+1%2F%3D%3D&mid=123&idx=1&sn=ab&chksm=cd"
 COLUMN = "https://zhuanlan.zhihu.com/p/62"
 COLUMN_SECOND = "https://zhuanlan.zhihu.com/p/63"
 SIGNIN = "https://www.zhihu.com/signin"
+
+
+def check_preview_origins(ctx, cdp, extension_id, worker):
+    attempts = []
+
+    def synthetic(route):
+        if urlsplit(route.request.url).path == "/web-api/auth/me":
+            attempts.append(route.request.url)
+            return route.fulfill(json={"id": "first"})
+        return route.fulfill(content_type="text/html", body="<html><body></body></html>")
+
+    for origin in ("http://127.0.0.1:18476", "http://127.0.0.1:5173",
+                   "http://localhost:18486", "https://yanluai.cn", SITE):
+        tab = ctx.new_page()
+        tab.route("**/*", synthetic)
+        tab.goto(origin + "/research")
+        if origin != SITE:  # Other origins cannot pair even when they imitate a signed-in page.
+            tab.evaluate("document.documentElement.dataset.yanluReaderUser='first'")
+        tab.bring_to_front()
+        target = next(item for item in cdp.send(
+            "Target.getTargets", {"filter": [{"type": "tab", "exclude": False}, {"exclude": True}]}
+        )["targetInfos"] if item["url"] == tab.url)
+        cdp.send("Extensions.triggerAction", {"id": extension_id, "targetId": target["targetId"]})
+        badge = worker.evaluate("""async () => {
+          const [{id:tabId}] = await chrome.tabs.query({active:true, lastFocusedWindow:true});
+          for (let i=0; i<100; ++i) {
+            const badge = await chrome.action.getBadgeText({tabId});
+            if (badge) return badge;
+            await new Promise(resolve => setTimeout(resolve, 25));
+          }
+        }""")
+        assert badge == "!", (origin, badge)
+        assert not worker.evaluate("async () => (await chrome.storage.local.get('binding')).binding")
+        assert not attempts
+        tab.close()
 
 
 def run():
@@ -271,6 +312,13 @@ def run():
         extension_dir = Path(profile) / "packaged-reader"
         extension_dir.mkdir()
         with ZipFile(PACKAGE) as archive:
+            for file in ("bridge.js", "worker.js"):
+                script = archive.read(file).decode()
+                assert SITE in script and "http://localhost" not in script
+                if PREVIEW:
+                    assert "https://yanluai.cn" not in script and ":18476" not in script
+                else:
+                    assert "http://127.0.0.1" not in script
             archive.extractall(extension_dir)
         extension = cdp.send("Extensions.loadUnpacked", {"path": str(extension_dir)})
         tabs = cdp.send(
@@ -284,11 +332,59 @@ def run():
             if ctx.service_workers
             else ctx.wait_for_event("serviceworker", timeout=8000)
         )
-        worker.evaluate("() => chrome.runtime.getManifest()")
+        manifest = worker.evaluate("() => chrome.runtime.getManifest()")
+        if PREVIEW:
+            assert manifest["content_scripts"][0]["include_globs"] == [SITE + "/*"]
+            assert manifest["content_scripts"][0]["matches"] == ["http://127.0.0.1/*"]
+            check_preview_origins(ctx, cdp, extension["id"], worker)
+            print("Preview refused other ports, localhost alias, production and unsigned page.")
+        else:
+            assert all(url.startswith("https://") for url in manifest["host_permissions"])
+            assert all(url.startswith("https://") for script in manifest["content_scripts"] for url in script["matches"])
         cdp.send("Extensions.triggerAction", action)
         page.wait_for_timeout(400)
         start("ping")
         result("ready")
+        existing_zhihu = ctx.new_page()
+        existing_zhihu.goto("https://www.zhihu.com/")
+        existing_zhihu.locator("body").evaluate("(body) => body.innerHTML = '<div class=AppHeader-profile><button>旧标签个人菜单</button></div>'")
+        with ctx.expect_page() as zhihu_page:
+            start("zhihu-status")
+        zhihu = zhihu_page.value
+        zhihu.wait_for_url(SIGNIN)
+        zhihu.locator("body").evaluate("(body) => body.innerHTML = '<main class=SignFlow>登录</main>'")
+        page.wait_for_function("messages.some(x => x.status === 'zhihu-state' && x.state === 'not_logged_in')")
+        zhihu.goto("https://www.zhihu.com/")
+        zhihu.locator("body").evaluate("(body) => body.innerHTML = '<div class=AppHeader-profile><button>个人菜单</button></div>'")
+        page.wait_for_function("messages.some(x => x.status === 'zhihu-state' && x.state === 'logged_in')")
+        states = page.evaluate("messages.filter(x => x.status === 'zhihu-state')")
+        assert all(set(state) == {"status", "state", "requestId"} for state in states)
+        # A stale profile header can coexist with a newly visible sign-in prompt.
+        zhihu.locator("body").evaluate("""(body) => body.insertAdjacentHTML('beforeend',
+            '<div hidden class="AppHeader-login"></div><div class="AppHeader-login">登录</div>')""")
+        page.wait_for_function("messages.filter(x => x.status === 'zhihu-state').at(-1)?.state === 'unknown'")
+        zhihu.locator("body").evaluate("(body) => body.querySelectorAll('.AppHeader-login').forEach(el => el.hidden = true)")
+        page.wait_for_function("messages.filter(x => x.status === 'zhihu-state').at(-1)?.state === 'logged_in'")
+        # A slow workspace account check for a sign-out must not overwrite
+        # a later, independently confirmed login on the same official tab.
+        waiting = []
+        page.route(SITE + "/web-api/auth/me", lambda route: waiting.append(route), times=1)
+        zhihu.locator("body").evaluate("(body) => body.innerHTML = '<main class=SignFlow>登录</main>'")
+        for _ in range(100):
+            if waiting:
+                break
+            page.wait_for_timeout(100)
+        assert len(waiting) == 1
+        page.evaluate("window.messages=[]")
+        zhihu.locator("body").evaluate("(body) => body.innerHTML = '<div class=AppHeader-profile><button>个人菜单</button></div>'")
+        page.wait_for_function("messages.some(x => x.status === 'zhihu-state' && x.state === 'logged_in')")
+        waiting[0].fulfill(json={"id": state["user"]})
+        page.wait_for_timeout(400)
+        assert page.evaluate("messages.map(x => x.state)") == ["logged_in"]
+        zhihu.close()
+        existing_zhihu.close()
+        result("zhihu-done")
+        print("Zhihu sign-in and logged-in states update on one connection without returning profile data.")
         for url, expected in [
             (URL, "target answer"),
             (WECHAT, "微信正文"),
@@ -302,7 +398,7 @@ def run():
                 and data["requestedUrl"] == url
                 and not data["truncated"]
             )
-        print("Production ZIP bound and read the verified article on each of three synthetic sites.")
+        print("Reader ZIP bound and read the verified article on each of three synthetic sites.")
         for variant in ("", "bare-redirect"):
             state.update(url=BARE, variant=variant, login=False)
             start()

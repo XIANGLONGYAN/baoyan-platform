@@ -44,7 +44,89 @@ def subscribe(owner, source, keywords, *, path=None):
                        (json.dumps(words), owner, source))
 
 
-def deliver(source, event, content, owner=None, *, path=None):
+def original_index(db):
+    # Optional index: keep legacy alerts readable if a partial installation
+    # left a table without a column needed for a safe owner-scoped join.
+    columns = {row[1] for row in db.execute('PRAGMA table_info(wechat_alert_originals)')}
+    if {'owner', 'source_key', 'alert_id'} <= columns:
+        return 'o.source_key', 'LEFT JOIN wechat_alert_originals o ON o.alert_id=a.id AND o.owner=a.owner'
+    return 'NULL', ''
+
+
+def _deliver_original(db, owner, url, content, article):
+    # Only server-read originals enter this index. Text imports with attached
+    # links and unrelated historical alerts must keep their own provenance.
+    from .wechat import link_key, matches_article, stored_article_key
+
+    alias = link_key(url)
+    identity = getattr(article, 'article_key', None)
+    if identity and not matches_article(url, identity):
+        identity = None
+    key = json.dumps(identity) if identity else None
+    db.execute("""CREATE TABLE IF NOT EXISTS wechat_alert_originals(
+        alert_id INTEGER PRIMARY KEY, owner TEXT NOT NULL, source_key TEXT NOT NULL,
+        UNIQUE(owner,source_key))""")
+    column, join = original_index(db)
+    if not join:
+        key = None
+    else:
+        db.execute("""CREATE TRIGGER IF NOT EXISTS wechat_alert_cleanup AFTER DELETE ON alerts
+            WHEN OLD.source='wechat' BEGIN
+            DELETE FROM wechat_alert_originals WHERE owner=OLD.owner AND alert_id=OLD.id;
+            DELETE FROM alert_reads WHERE owner=OLD.owner AND alert_id=OLD.id;
+            END""")
+    if key:
+        prior = db.execute("""SELECT o.alert_id,a.event FROM wechat_alert_originals o
+            LEFT JOIN alerts a ON a.id=o.alert_id AND a.owner=o.owner AND a.source='wechat'
+            WHERE o.owner=? AND o.source_key=?""", (owner, key)).fetchone()
+        if prior:
+            try:
+                link_key(prior['event'] or '')
+            except (TypeError, ValueError):
+                pass
+            else:
+                if matches_article(prior['event'], identity):
+                    return 0
+            # A stale side entry is not proof the new item was delivered.
+            db.execute('DELETE FROM wechat_alert_originals WHERE owner=? AND alert_id=?',
+                       (owner, prior['alert_id']))
+
+    # Legacy records still carry their original URL. Upgrade one only when
+    # this fresh read proves the very same path or a complete long identity.
+    # Include matching paths whose mapping might be corrupt. Never infer
+    # a short-link identity from a title or a hand-written query string.
+    rows = db.execute(f"""SELECT a.id,a.event,{column} AS source_key FROM alerts a {join}
+        WHERE a.owner=? AND a.source='wechat' AND a.event LIKE 'https://mp.weixin.qq.com/s%'
+        AND ({column} IS NULL OR substr(a.event,1,instr(a.event||'?', '?')-1)=?)
+        ORDER BY a.id""", (owner, url.partition('?')[0]))
+    for row in rows:
+        try:
+            previous = link_key(row['event'])
+        except ValueError:
+            continue
+        if previous != alias and previous != identity:
+            continue
+        if key and not matches_article(row['event'], identity):
+            continue
+        known = stored_article_key(row['source_key'])
+        if known and matches_article(row['event'], known):
+            if not matches_article(url, known) or (identity and known != identity):
+                continue
+            return 0
+        if key:
+            if row['source_key'] is not None:
+                db.execute('DELETE FROM wechat_alert_originals WHERE owner=? AND alert_id=?', (owner, row['id']))
+            db.execute('INSERT INTO wechat_alert_originals VALUES(?,?,?)', (row['id'], owner, key))
+        return 0
+
+    inserted = db.execute("""INSERT OR IGNORE INTO alerts(owner,source,event,content)
+                             VALUES(?,'wechat',?,?)""", (owner, url, content))
+    if inserted.rowcount and key:
+        db.execute('INSERT INTO wechat_alert_originals VALUES(?,?,?)', (inserted.lastrowid, owner, key))
+    return inserted.rowcount
+
+
+def deliver(source, event, content, owner=None, *, path=None, article=None):
     if source != "wechat":
         return 0
     if not owner:
@@ -59,6 +141,8 @@ def deliver(source, event, content, owner=None, *, path=None):
             if all(
                 word in content.casefold() for word in json.loads(row["keywords"])
             ):
+                if article is not None:
+                    return _deliver_original(db, owner, event, content, article)
                 delivered += db.execute("""INSERT OR IGNORE INTO alerts(owner, source, event, content)
                     VALUES (?, ?, ?, ?)""", (row["owner"], source, event, content)).rowcount
     return delivered

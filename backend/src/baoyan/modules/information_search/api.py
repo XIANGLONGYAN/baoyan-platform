@@ -6,13 +6,13 @@ import re
 import sqlite3
 import unicodedata
 from typing import Literal
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
-from baoyan.modules.message_sources.wechat_search import search_wechat
+from baoyan.modules.message_sources.wechat_search import candidate_url as wechat_article_url, search_wechat
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
 from .official import URL_PATTERN, WORKFLOW_READ_ALL
@@ -41,6 +41,7 @@ EVIDENCE_TOPICS = {
 Platform = Literal['official', 'wechat', 'xiaohongshu', 'zhihu']
 UnavailableReason = Literal[
     'not_configured', 'quota_unavailable', 'login_required', 'verification_required', 'rate_limited',
+    'timeout', 'connection_failed', 'busy', 'upstream_unavailable',
 ]
 
 
@@ -90,6 +91,9 @@ class Invitation(BaseModel):
     source_url: str = ''
 
 
+RetrievalMethod = Literal['browser', 'official_reader', 'official_index']
+
+
 class Source(BaseModel):
     invitation: Invitation | None = None
     wechat_invitation: WechatInvitation | None = None
@@ -103,7 +107,7 @@ class Source(BaseModel):
     publisher: str = ''
     bucket: Literal['university', 'selected', 'unverified'] | None = None
     evidence_url: str | None = None
-    retrieval_method: Literal['browser', 'official_reader'] | None = None
+    retrieval_method: RetrievalMethod | None = None
     created_at: int | None = None
     edited_at: int | None = None
 
@@ -175,14 +179,15 @@ def source_plan(question: str, *, selected_sources=None, authoritative=False, de
         question = URL_PATTERN.sub(' ', question)
         if not re.search(ALL_PLATFORM_TERMS, question, re.I):
             return ('official',)
-    if explicit:
-        question = explicit.group(1)
+    selected_text = explicit.group(1) if explicit else question
     selected = []
     excluded = []
     for platform, aliases in PLATFORM_TERMS.items():
-        if re.search(r'(?:别查|不查|不搜|排除|不用|别在|不在|不从|不要查|不要搜|不要在|不要用|不要从)\s*(?:' + aliases + ')', question, re.I):
+        excluded_pattern = (r'(?:(?:(?<!分)别|不|不要)(?:查|搜|看|检索|在|用|从)|排除|不需要|无需|不要|不用)\s*(?:'
+                            + aliases + r')|(?:' + aliases + r')\s*(?:不看|不查|不搜|不用|无需|不需要)(?=[，,。；;！!\s]|$)')
+        if re.search(excluded_pattern, question, re.I):
             excluded.append(platform)
-        elif re.search(aliases, question, re.I):
+        elif re.search(aliases, selected_text, re.I):
             selected.append(platform)
     fallback = tuple(platform for platform in PLATFORMS if platform in selected_sources) if selected_sources else defaults
     return tuple(platform for platform in (selected or fallback)
@@ -195,6 +200,32 @@ def bare_official_url(question: str) -> bool:
 
 def has_official_link(question: str) -> bool:
     return any(official_url(value, DEFAULT_DOMAINS) for value in URL_PATTERN.findall(question))
+
+
+def direct_wechat_url(question: str) -> str | None:
+    value = question.strip()
+    return wechat_article_url(value) if URL_PATTERN.fullmatch(value) else None
+
+
+def verification_article_url(url: str) -> str | None:
+    """Only expose the public article, never verification, session or redirect parameters."""
+    from baoyan.modules.message_sources.wechat import link_key, query_params
+
+    article = wechat_article_url(url)
+    if not article:
+        return None
+    try:
+        key = link_key(article)
+    except ValueError:
+        return None
+    parsed = urlsplit(article)
+    if isinstance(key, str):
+        return parsed._replace(query='').geturl() if len(parsed.path) <= 256 else None
+    fields = dict(zip(('__biz', 'mid', 'idx'), key, strict=True))
+    sn = query_params(parsed.query).get('sn', [])
+    if len(sn) == 1 and re.fullmatch(r'[a-zA-Z0-9_-]{1,128}', sn[0]):
+        fields['sn'] = sn[0]
+    return parsed._replace(query=urlencode(fields)).geturl()
 
 
 def question_without_platform_terms(question: str) -> str:
@@ -260,11 +291,16 @@ def source_url(platform: Platform, url: str) -> bool:
 
 
 async def wechat_sources(query: str) -> list[dict]:
-    results = await search_wechat(query)
+    direct_url = direct_wechat_url(query)
+    results = await search_wechat(query, direct_urls=(direct_url,)) if direct_url else await search_wechat(query)
     records = []
     from .wechat_invites import CAMPUS_UNITS
     for hit in results.items:
         row = {'platform': 'wechat', **hit.model_dump(), 'read_text': hit._read_text}
+        # An HTTP access refusal alone (including a rate limit) is not
+        # evidence of an interactive challenge the user can complete.
+        if hit._access_restricted:
+            row['read_status'] = 'unavailable'
         if hit.read_status == 'readable' and hit.bucket == 'selected' and (hit.follow_account or '').startswith('biz:') and hit.publisher:
             row['wechat_invitation'] = dict(destination='messages', account=hit.follow_account, label=hit.publisher)
         elif hit.read_status == 'readable' and hit.bucket == 'university' and hit.follow_account in CAMPUS_UNITS:
@@ -281,18 +317,24 @@ async def official_sources(owner: str, query: str) -> list[dict]:
 
 
 async def zhihu_sources(searcher: ZhihuSearch | None, query: str) -> list[dict]:
+    from ..zhihu.experience import search_candidates
+
     if searcher is None:
         raise ZhihuSearchError('ZHIHU_NOT_CONFIGURED')
     return [{
         'title': hit.title, 'url': hit.url, 'excerpt': hit.excerpt,
         'publisher': hit.author, 'created_at': hit.created_at, 'edited_at': hit.edited_at,
         'read_status': 'excerpt_only',
-    } for hit in await searcher.search(query)]
+    } for hit in await search_candidates(searcher, query)]
 
 
 def unavailable_reason(code: str) -> UnavailableReason | None:
     return {
         'MODEL_NOT_CONFIGURED': 'not_configured',
+        'WECHAT_SEARCH_CONFIGURATION': 'not_configured',
+        'MODEL_INSUFFICIENT_BALANCE': 'quota_unavailable',
+        'ZHIHU_QUOTA_BUSY': 'busy',
+        'OFFICIAL_READ_TIMEOUT': 'timeout',
         'XHS_COLLECTION_DISABLED': 'not_configured',
         'ZHIHU_NOT_CONFIGURED': 'not_configured',
         'ZHIHU_FREE_QUOTA_UNAVAILABLE': 'quota_unavailable',
@@ -303,6 +345,9 @@ def unavailable_reason(code: str) -> UnavailableReason | None:
         'VERIFICATION_REQUIRED': 'verification_required',
         'UPSTREAM_RATE_LIMITED': 'rate_limited',
         'ZHIHU_HTTP_429': 'rate_limited',
+        'OFFICIAL_SEARCH_TIMEOUT': 'timeout',
+        'OFFICIAL_CONNECTION_FAILED': 'connection_failed',
+        'OFFICIAL_DNS_FAILED': 'connection_failed',
     }.get(code)
 
 
@@ -313,13 +358,19 @@ async def run_source(call):
     try:
         return await asyncio.wait_for(call(), timeout=48), None, None, None
     except XhsSearchUnavailable as error:
-        return error.records, 'busy' if error.code in BUSY_CODES else 'blocked', unavailable_reason(error.code), error.recovery_task_id
+        busy = error.code in BUSY_CODES
+        reason = unavailable_reason(error.code) or ('busy' if busy else 'upstream_unavailable')
+        return error.records, 'busy' if busy else 'blocked', reason, error.recovery_task_id
     except ZhihuSearchError as error:
-        return [], 'blocked', unavailable_reason(str(error)), None
+        return [], 'blocked', unavailable_reason(str(error)) or 'upstream_unavailable', None
     except WebError as error:
-        return [], 'blocked', unavailable_reason(error.code), None
-    except (TimeoutError, ValueError, OSError, sqlite3.Error):
-        return [], 'blocked', None, None
+        return [], 'blocked', unavailable_reason(error.code) or 'upstream_unavailable', None
+    except TimeoutError:
+        return [], 'blocked', 'timeout', None
+    except OSError:
+        return [], 'blocked', 'connection_failed', None
+    except (ValueError, sqlite3.Error):
+        return [], 'blocked', 'upstream_unavailable', None
 
 
 async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
@@ -327,8 +378,10 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
                       include_source=None, result_limit=MAX_SOURCES, school_targets=None) -> SearchBlock:
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
     platforms = source_plan(query) if platforms is None else platforms
-    direct_url = mentor is None and has_official_link(query)
-    official_term = query if direct_url else search_term
+    direct_official = mentor is None and has_official_link(query)
+    direct_wechat = mentor is None and direct_wechat_url(query)
+    official_term = query if direct_official else search_term
+    wechat_term = direct_wechat or search_term
     if not search_term:
         return SearchBlock(mentor=mentor, status='no_evidence', sources=[], blocked_sources=[], points=[])
     from .official import search_official
@@ -336,7 +389,7 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
     calls = {
         'official': lambda: (search_official(owner, query, notices_only=True) if official_notices_only
                              else official_sources(owner, official_term)),
-        'wechat': lambda: wechat_sources(search_term),
+        'wechat': lambda: wechat_sources(wechat_term),
         'xiaohongshu': lambda: xhs_search(owner, search_term),
         'zhihu': lambda: zhihu_sources(zhihu_searcher, search_term),
     }
@@ -348,7 +401,7 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
     unattributed = []
     busy = []
     seen = set()
-    requested_years = set(YEAR.findall(URL_PATTERN.sub(' ', query) if direct_url else query))
+    requested_years = set(YEAR.findall(URL_PATTERN.sub(' ', query) if direct_official or direct_wechat else query))
     requested_topics = {
         topic: terms for topic, terms in EVIDENCE_TOPICS.items()
         if any(term in query.casefold() for term in terms)
@@ -444,14 +497,14 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
 
 
 def create_router(message_path, discoveries, owner_dependency, *, xhs_search=None, collection_enabled=True,
-                  follow_path=None, source_stores=None, recoverable_xhs_search=None):
+                  follow_path=None, source_stores=None, recoverable_xhs_search=None, verification_enqueue=None):
     from pathlib import Path
     from .follow_api import create_router as create_follow_router
     from .follows import Store
 
     router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
     follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
-    router.include_router(create_follow_router(follow_store, discoveries, owner_dependency))
+    router.include_router(create_follow_router(follow_store, discoveries, owner_dependency, verification_enqueue=verification_enqueue))
 
     from .invites import Invitations as OfficialInvitations
     official_invitations = OfficialInvitations(follow_store, source_stores[1] if source_stores else None)
@@ -473,9 +526,17 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         zhihu_searcher = None
 
     @router.get('/platform-capabilities', response_model=dict[str, bool])
-    def platform_capabilities(_owner: str = Depends(owner_dependency)):
-        return {'zhihu_search_configured': zhihu_searcher is not None,
-                'xhs_collection_enabled': collection_enabled}
+    async def platform_capabilities(_owner: str = Depends(owner_dependency)):
+        import os
+        from . import diandian
+        result = {'zhihu_search_configured': zhihu_searcher is not None,
+                  'xhs_collection_enabled': collection_enabled}
+        root = os.environ.get('XHS_DIANDIAN_PROFILE_ROOT')
+        if root and diandian.enabled() and os.environ.get('BAOYAN_LOCAL_DIANDIAN_OWNER') == str(_owner):
+            result['xhs_local_login'] = True
+            result['xhs_window_confirmed'] = await diandian.authorization_state(root, str(_owner))
+            result['xhs_window_open'] = diandian.authorization_window_open(root, str(_owner))
+        return result
 
     def discovery_filter(owner):
         from .experience import library_context, unsaved_filter
@@ -496,7 +557,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             status = {'DISCOVERY_SCOPE_NOT_FOUND': 404, 'DISCOVERY_SCOPE_NOT_COMPLETE': 409}.get(str(error), 422)
             raise HTTPException(status, detail={'code': str(error)}) from None
         mentors = [Mentor.model_validate(item) for item in scope] if scope else [None]
-        if has_official_link(payload.query):
+        if has_official_link(payload.query) or direct_wechat_url(payload.query):
             # Preserve encoded paths, query parameters and case while normalizing the surrounding question.
             parts = re.split(f'({URL_PATTERN.pattern})', payload.query, flags=re.I)
             query = ' '.join(part if i % 2 else normalize(part) for i, part in enumerate(parts) if part.strip())
@@ -533,6 +594,9 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             owner, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
             official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
+        if authoritative and WORKFLOW_READ_ALL.get() and payload.sources == ['zhihu'] and not scope:
+            from .zhihu_body import read_candidates
+            await read_candidates(blocks)
         official_invitations.prepare(owner, [s for block in blocks for s in block.sources])
         invitations.prepare(owner, [s for block in blocks for s in block.sources])
         return SearchResponse(blocks=blocks)
@@ -627,6 +691,7 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     def personal_feedback(owner):
         from .wechat_preferences import PersonalStore, read_profile
         return read_profile(PersonalStore(follow_store.path),owner)
-    install_experience_sessions(router, Path(message_path).with_name('experience-rounds.sqlite3'), owner_dependency, experience_execute, topic_plan, experience_preferences, source_stores[0] if source_stores else None, source_stores[2] if source_stores else None, feedback_reader=personal_feedback)
+    install_experience_sessions(router, Path(message_path).with_name('experience-rounds.sqlite3'), owner_dependency, experience_execute, topic_plan, experience_preferences, source_stores[0] if source_stores else None, source_stores[2] if source_stores else None, feedback_reader=personal_feedback,
+                                notice_store=source_stores[1] if source_stores else None, zhihu_searcher=zhihu_searcher)
 
     return router

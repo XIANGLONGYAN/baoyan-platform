@@ -3,6 +3,7 @@ from datetime import datetime, timezone, timedelta
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from uuid import uuid4, uuid5, NAMESPACE_URL
 import sqlite3
@@ -30,6 +31,11 @@ class NoticeStore:
             db.executescript('''CREATE TABLE IF NOT EXISTS notice_jobs(id TEXT PRIMARY KEY,owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,UNIQUE(owner,request_id));
             CREATE TABLE IF NOT EXISTS notices(id TEXT PRIMARY KEY,owner TEXT NOT NULL,url TEXT NOT NULL,revision INTEGER NOT NULL,read_revision INTEGER NOT NULL DEFAULT 0,body TEXT NOT NULL,UNIQUE(owner,url));
             CREATE TABLE IF NOT EXISTS notice_versions(id TEXT NOT NULL,owner TEXT NOT NULL,revision INTEGER NOT NULL,body TEXT NOT NULL,PRIMARY KEY(id,revision));
+            CREATE TABLE IF NOT EXISTS notice_publications(
+                owner TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL,
+                fingerprint TEXT, published_revision INTEGER NOT NULL,
+                PRIMARY KEY(owner,id,revision));
+            CREATE INDEX IF NOT EXISTS publication_history ON notice_publications(owner,id,published_revision,revision);
             CREATE TABLE IF NOT EXISTS notice_watches(id TEXT PRIMARY KEY,owner TEXT NOT NULL,body TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS watch_requests(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(owner,request_id));
             CREATE TABLE IF NOT EXISTS notice_imports(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,project_id TEXT,body TEXT NOT NULL,PRIMARY KEY(owner,request_id));''')
@@ -90,8 +96,14 @@ class NoticeStore:
 
     def save(self, job):
         with self.db() as db:
+            only = (job.get('_follow') or {}).get('official_only')
+            if only:
+                # Serialize the cancellation check with the checkpoint write.
+                db.execute('BEGIN IMMEDIATE')
             old = db.execute('SELECT body FROM notice_jobs WHERE id=?', (job['id'],)).fetchone()
             if old and json.loads(old[0])['cancel_requested']: job['cancel_requested'] = True
+            if only and job['cancel_requested'] and job['status'] in ('succeeded', 'partial'):
+                job.update(status='cancelled', stage='stopped', error='CANCELLED')
             job['updated_at'] = now()
             db.execute('UPDATE notice_jobs SET status=?,body=? WHERE id=?', (job['status'], dump(job), job['id']))
 
@@ -111,8 +123,14 @@ class NoticeStore:
             if not row: return None
             job = json.loads(row[0])
             if resume:
-                if job['status'] not in ('failed','interrupted') or job['usage']['model_requests'] >= job['request']['criteria']['max_pages'] * 2:
+                if not _can_resume(job):
                     raise Conflict('NOTICE_NOT_RESUMABLE')
+                if job.get('_follow'):
+                    current = db.execute('SELECT body FROM notice_follows WHERE owner=?', (owner,)).fetchone()
+                    # A previous check cannot silently resume a different
+                    # mode. Title alerts are recovered by /following/check.
+                    if current and json.loads(current[0]).get('official_only'):
+                        raise Conflict('NOTICE_NOT_RESUMABLE')
                 active = db.execute("SELECT owner FROM notice_jobs WHERE status IN ('queued','running')").fetchall()
                 if len(active) >= 20 or sum(r['owner'] == owner for r in active) >= 2: raise Conflict('NOTICE_LIMIT_REACHED')
                 job.update(status='queued', stage='queued', error=None, cancel_requested=False)
@@ -123,11 +141,15 @@ class NoticeStore:
         return job
 
     def recover(self):
+        from .following import recover_pending_finishes, recover_running_follow
         with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
             rows = db.execute("SELECT id,body FROM notice_jobs WHERE status='running'").fetchall()
             for row in rows:
                 job=json.loads(row['body']);job.update(status='interrupted',stage='interrupted',error='NOTICE_INTERRUPTED',updated_at=now())
+                recover_running_follow(db, job)
                 db.execute('UPDATE notice_jobs SET status=?,body=? WHERE id=?', (job['status'], dump(job), row['id']))
+            recover_pending_finishes(self, db)
         return len(rows)
 
     def queued_ids(self):
@@ -144,28 +166,56 @@ class NoticeStore:
 
     def upsert(self, owner, source, data, warnings, profile_revision, facts=()):
         from .schemas import Extracted
+        fingerprint = content_fingerprint(source)
+        observed = source
         source={key:value for key,value in source.items() if not key.startswith('_')}
         fields = data.model_dump(mode='json') if isinstance(data,Extracted) else data
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             old = db.execute('SELECT * FROM notices WHERE owner=? AND url=?',(owner,source['url'])).fetchone()
             previous=json.loads(old['body']) if old else None
-            if previous and previous['source']['sha256']==source['sha256'] and previous['source']['title']==source['title'] and previous['profile_revision']==profile_revision:
+            last = publication_for(db, owner, previous) if previous else None
+            same = previous and same_publication(previous, observed, last, fingerprint)
+            if same and previous['source']['sha256']==source['sha256'] and previous['profile_revision']==profile_revision:
+                remember_fingerprint(db,owner,previous,fingerprint)
+                previous['unread'] = old['read_revision'] < previous['revision']
                 previous['last_seen_at']=now();db.execute('UPDATE notices SET body=? WHERE id=?',(dump(previous),old['id']));return previous,False
             critical = ('title','school','department','phase','entry_year','deadline_date','deadline_time','requirements')
             changed = [key for key in critical if previous and previous['data'].get(key)!=fields.get(key)]
             record = dict(id=previous['id'] if previous else str(uuid4()),revision=previous['revision']+1 if previous else 1,created_at=previous['created_at'] if previous else now(),last_seen_at=now(),
                 data=fields,source=source,warnings=warnings,changed_fields=changed,matched_facts=[f.model_dump(mode='json') for f in facts if f.id in fields['profile_fact_ids']],unread=True,profile_revision=profile_revision,imported_project=previous.get('imported_project') if previous else None)
-            db.execute('INSERT INTO notices(id,owner,url,revision,read_revision,body) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body',
-                (record['id'],owner,source['url'],record['revision'],0,dump(record)))
+            # Keep the full extraction history. Only the publisher's changes
+            # should produce new alerts, even when a PDF reader is upgraded.
+            origin = record['revision']
+            read_revision = old['read_revision'] if old else 0
+            if same:
+                origin = last['published_revision'] if last else previous['revision']
+                if read_revision >= previous['revision']:
+                    read_revision = record['revision']
+                    record['unread'] = False
+            db.execute('''INSERT INTO notices(id,owner,url,revision,read_revision,body) VALUES(?,?,?,?,?,?)
+                ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,read_revision=excluded.read_revision,body=excluded.body''',
+                (record['id'],owner,source['url'],record['revision'],read_revision,dump(record)))
             db.execute('INSERT INTO notice_versions VALUES(?,?,?,?)',(record['id'],owner,record['revision'],dump(record)))
+            db.execute('INSERT INTO notice_publications VALUES(?,?,?,?,?)',
+                       (owner,record['id'],record['revision'],fingerprint,origin))
         return record,True
 
-    def touch(self, owner, identifier):
+    def touch(self, owner, identifier, *, source=None, revision=None):
         with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
             row=db.execute('SELECT body FROM notices WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
             if row:
-                record=json.loads(row[0]);record['last_seen_at']=now();db.execute('UPDATE notices SET body=? WHERE owner=? AND id=?',(dump(record),owner,str(identifier)))
+                record=json.loads(row[0])
+                if revision is not None and record['revision'] != revision:
+                    return False
+                fingerprint = content_fingerprint(source or {})
+                if source and not same_publication(record, source, publication_for(db,owner,record), fingerprint):
+                    return False
+                remember_fingerprint(db,owner,record,fingerprint)
+                record['last_seen_at']=now();db.execute('UPDATE notices SET body=? WHERE owner=? AND id=?',(dump(record),owner,str(identifier)))
+                return True
+        return False
 
     def list(self,owner,*,offset=0,limit=30,entry_year=None,include_unknown=True,query='',unread=False,phase=None):
         with self.db() as db:rows=db.execute('SELECT * FROM notices WHERE owner=? ORDER BY rowid DESC',(owner,)).fetchall()
@@ -242,12 +292,96 @@ class NoticeStore:
                 db.execute('UPDATE notice_watches SET body=? WHERE id=?',(dump(watch),watch['id']))
 
 
+def content_fingerprint(source):
+    value = source.get('_content_fingerprint')
+    return value if isinstance(value,str) and re.fullmatch(r'[0-9a-f]{64}',value) else None
+
+
+def publication_for(db,owner,record):
+    return db.execute('''SELECT fingerprint,published_revision FROM notice_publications
+        WHERE owner=? AND id=? AND revision=?''',(owner,record['id'],record['revision'])).fetchone()
+
+
+def remember_fingerprint(db,owner,record,fingerprint):
+    if fingerprint:
+        db.execute('''INSERT INTO notice_publications VALUES(?,?,?,?,?)
+            ON CONFLICT(owner,id,revision) DO UPDATE SET fingerprint=excluded.fingerprint
+            WHERE notice_publications.fingerprint IS NULL''',
+            (owner,record['id'],record['revision'],fingerprint,record['revision']))
+
+
+def same_publication(previous,source,last,fingerprint):
+    if previous['source']['title'] != source['title']:
+        # Some sites alternate "notice" and "notice | university" templates.
+        # Never infer equivalence for a PDF, truncated page, or changed body.
+        old, info = previous['source'], previous['data']
+        if (not last or not last['fingerprint'] or not fingerprint
+                or source.get('_discovery', {}).get('kind') not in ('detail', 'unknown')
+                or old['sha256'] != source['sha256'] or old['text_truncated'] or source['text_truncated']
+                or '附件原文（' in source['text'] or '[PDF附件]' in source['text']):
+            return False
+        school, unit = info['school'], info.get('department') or ''
+        labels = '|'.join(re.escape(v) for v in (school, unit, school + unit) if v)
+        pattern = re.escape(info['title']) + rf'(?:\s*[-|｜—]\s*(?:{labels}))?'
+        return all(re.fullmatch(pattern, page['title']) for page in (old, source))
+    # An optional PDF missing from the first extraction is additional
+    # evidence, not a new announcement. Require an identical HTML body,
+    # including links, and unchanged text for every previously read PDF.
+    old = previous['source']
+    if ('OFFICIAL_PDF_UNREADABLE' in previous.get('warnings', ()) and old.get('text_truncated')
+            and not source.get('text_truncated') and fingerprint):
+        old_body, *old_docs = old['text'].split('\n附件原文（')
+        body, *docs = source['text'].split('\n附件原文（')
+        if old_body == body and len(docs) > len(old_docs) and all(doc in docs for doc in old_docs):
+            return True
+    # A changed page past the extraction limit is invisible to the text hash.
+    if last and last['fingerprint'] and fingerprint:
+        return last['fingerprint'] == fingerprint
+    return previous['source']['sha256'] == source['sha256']
+
+
+def _restore_explicit_cutoff(notice, source):
+    """Older extractions discarded dates expressed as 请于…前登录. Keep the archive immutable."""
+    if ('DEADLINE_DATE_REQUIRES_REVIEW' not in notice.warnings
+            or notice.data.deadline_date or notice.data.deadline_time):
+        return
+    from .service import before_deadline, compact
+    quote = compact(notice.data.deadline_quote)
+    match = re.match(r'请(?:申请人)?于(\d{4})年(\d{1,2})月(\d{1,2})日'
+                     r'(\d{1,2})(?:[:：](\d{2})|[点时]整?)前(?:登录|点击|报名|提交|完成|填报)', quote)
+    if not match or re.search(r'\d{1,2}[月日:：时点]', quote[match.end():]):
+        return
+    try:
+        cutoff = datetime(*(int(n or 0) for n in match.groups()))
+    except ValueError:
+        return
+    if before_deadline(cutoff.date(), quote) and quote in compact(source.get('text')):
+        notice.data.deadline_date = cutoff.date()
+        notice.data.deadline_time = cutoff.strftime('%H:%M')
+        notice.warnings.remove('DEADLINE_DATE_REQUIRES_REVIEW')
+
+
 def public_notice(record):
-    return Notice(**{key:record.get(key) for key in Notice.model_fields if key not in ('source','imported_project')},source={key:record['source'][key] for key in Source.model_fields},imported_project=record.get('imported_project'))
+    notice = Notice(**{key:record.get(key) for key in Notice.model_fields if key not in ('source','imported_project')},source={key:record['source'][key] for key in Source.model_fields},imported_project=record.get('imported_project'))
+    _restore_explicit_cutoff(notice, record['source'])
+    return notice
+
+
+def _can_resume(job):
+    if job.get('_follow', {}).get('official_only'):
+        return False
+    # A paused subscription must be re-enabled through its own settings.
+    # A stale run has already been finalized and cannot deliver its backlog.
+    if (job.get('_follow') or job.get('watch_id')) and job.get('error') in (
+            'MODEL_QUOTA', 'MODEL_QUOTA_OR_AUTH', 'MODEL_NOT_CONFIGURED', 'MODEL_INSUFFICIENT_BALANCE',
+            'MODEL_RATE_LIMITED'):
+        return False
+    return (job['status'] in ('failed', 'interrupted')
+            and job['usage']['model_requests'] < job['request']['criteria']['max_pages'] * 2)
 
 
 def public_job(job):
-    return Job(**{key:job[key] for key in Job.model_fields if key not in ('source_count','can_resume')},source_count=len(job['_state'].get('sources',{})),can_resume=job['status'] in ('failed','interrupted') and job['usage']['model_requests']<job['request']['criteria']['max_pages']*2)
+    return Job(**{key:job[key] for key in Job.model_fields if key not in ('source_count','can_resume')},source_count=len(job['_state'].get('sources',{})),can_resume=_can_resume(job))
 
 
 def public_watch(watch):return Watch(**{key:watch[key] for key in Watch.model_fields})

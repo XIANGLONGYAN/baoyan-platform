@@ -5,6 +5,7 @@ import re
 import sqlite3
 import time
 from contextlib import closing, contextmanager
+from functools import partial
 from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
 
@@ -29,9 +30,12 @@ class RecoveryRequest(BaseModel):
     task_id: str = Field(pattern=r"^[0-9a-f]{32}$")
 
 
-def install(router, path, owner_dependency, execute, cached_plan=None, preference_reader=None, tasks=None, library=None, feedback_reader=None):
+def install(router, path, owner_dependency, execute, cached_plan=None, preference_reader=None, tasks=None, library=None, feedback_reader=None, notice_store=None, zhihu_searcher=None):
     from .workflow_api import install as install_workflow
-    install_workflow(router,path,owner_dependency,execute,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,feedback_reader=feedback_reader,library=library)
+    from .official import search_official_fallback
+    workflow = install_workflow(router,path,owner_dependency,execute,tasks=tasks,cached_plan=cached_plan,preference_reader=preference_reader,feedback_reader=feedback_reader,library=library)
+    workflow.zhihu_searcher = zhihu_searcher
+    workflow.fallback_search = partial(search_official_fallback, notice_store=notice_store)
     from .api import Source
     from .search_memory import install as install_memory, read_memory, apply_memory
     install_memory(router, path, owner_dependency)
@@ -265,11 +269,11 @@ def install(router, path, owner_dependency, execute, cached_plan=None, preferenc
             raise
 
 
-def experience_platforms(query, followups=()):
+def experience_platforms(query, followups=(), *, defaults=None):
     from .api import PLATFORMS, URL_PATTERN, has_official_link, source_plan
 
     public = tuple(platform for platform in PLATFORMS if platform != 'qq')
-    requested = public
+    requested = public if defaults is None else defaults
     for text in (query, *followups):
         if text:
             routing_text = text if has_official_link(text) else URL_PATTERN.sub(' ', text)

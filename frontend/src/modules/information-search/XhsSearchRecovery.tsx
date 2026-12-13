@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ApiError, errorMessage, request } from '../../shared/http';
+import { immediateWrite, offlineWrite } from './immediateWrite';
 import { Dialog } from '../../shared/Dialog';
 import { getLoginDemoQr, isActive, type LoginDemoQr, type Task } from '../xiaohongshu/api';
 
@@ -52,21 +53,46 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
   const ready = sourceComplete(record);
   const qrAllowed = canRequestQr(record);
   const retryAvailable = record?.login_retry_available === true;
+  const issueSequence = useRef(0);
+  useEffect(() => () => { issueSequence.current++; }, [id]);
   const qr = useMutation({
+    ...immediateWrite,
     mutationFn: (replace: string | undefined) => getLoginDemoQr(id, replace),
-    onSuccess: data => { if (data?.qr_id) lastQrId.current = data.qr_id; },
-    onMutate: () => setNotice(''),
+    // A closed request can finish after a subsequent open. Its code must
+    // never become the target of the next explicit refresh.
+    onMutate: () => {
+      setNotice('');
+      const sequence = ++issueSequence.current;
+      immediateWrite.onMutate();
+      return sequence;
+    },
+    onSuccess: (data, _, sequence) => {
+      if (sequence === issueSequence.current && data.qr_id) lastQrId.current = data.qr_id;
+    },
   });
 
   const { reset: resetQr } = qr;
   const code = qr.data;
-  const deadline = code?.expires_at ? code.expires_at * 1000 : 0;
-  const hasImage = Boolean(code?.qr_id && code.image && deadline > 0 && Number.isFinite(deadline));
-  const expired = hasImage && (code === expiredQr || deadline <= Date.now());
+  const deadline = code?.deadline ?? 0;
+  const hasImage = Boolean(code?.qr_id && code.image && code.expires_at && Number.isFinite(code.expires_at));
+  const expired = hasImage && (code === expiredQr || deadline <= performance.now());
   const currentQr = open && qrAllowed && code && hasImage && !expired && code !== brokenQr ? code : undefined;
   const canScan = currentQr !== undefined && currentQr === loadedQr;
   const processing = mode === 'queued' || mode === 'ready';
-  const automaticCheck = mode === 'idle' && canScan && !notice && !task.isFetching;
+  // Expiry hides the image, but must not abort a successful in-flight
+  // phone confirmation. A refreshed or closed challenge still cancels it.
+  const automaticCheck = mode === 'idle' && open && qrAllowed && !!code && code === loadedQr
+    && code !== brokenQr && !notice && !task.isFetching;
+  const emptyChallenge = code?.qr_id === null && code.image === null && code.expires_at === null;
+  const checkedEmpty = useRef<LoginDemoQr | undefined>(undefined);
+  useEffect(() => {
+    // The collector returns an empty challenge if another tab already signed
+    // in. Only the owner-bound task retry can actually confirm that login.
+    if (open && qrAllowed && mode === 'idle' && emptyChallenge && code !== checkedEmpty.current) {
+      checkedEmpty.current = code;
+      setMode('manual');
+    }
+  }, [code, emptyChallenge, mode, open, qrAllowed]);
 
   useEffect(() => {
     if (!qrAllowed) {
@@ -87,7 +113,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
   useEffect(() => {
     if (!currentQr) return;
     const timer = window.setTimeout(
-      () => setExpiredQr(currentQr), Math.min(deadline - Date.now(), 2_147_483_647),
+      () => setExpiredQr(currentQr), Math.max(0, deadline - performance.now()),
     );
     return () => window.clearTimeout(timer);
   }, [currentQr, deadline]);
@@ -98,6 +124,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
     const signal = controller.signal;
     let timer: number;
     async function check(queued: boolean) {
+      if (mode === 'idle' && performance.now() >= deadline) return;
       try {
         const result = mode === 'ready' ? undefined : await request<Task>(queued ? path : path + '/retry-login',
           { method: queued ? 'GET' : 'POST', signal });
@@ -116,11 +143,13 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
         }
       } catch (error) {
         if (signal.aborted) return;
+        const busy = error instanceof ApiError && error.status === 429 && error.code === 'LOGIN_PROBE_BUSY';
+        if (mode === 'idle' && (busy || (error instanceof ApiError && error.code === 'LOGIN_NOT_READY'))
+            && performance.now() < deadline) {
+          timer = window.setTimeout(() => void check(false), busy ? 8000 : 6000);
+          return;
+        }
         if (error instanceof ApiError && error.code === 'LOGIN_NOT_READY') {
-          if (mode === 'idle' && Date.now() < deadline) {
-            timer = window.setTimeout(() => void check(false), 6000);
-            return;
-          }
           if (mode === 'manual') setNotice(verificationRequired ? '尚未确认验证完成，请稍后再检查。' : '暂未检测到可用登录，请稍后再检查。');
         } else {
           setNotice('暂时无法继续本次搜索，请稍后再检查。');
@@ -133,6 +162,7 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
   }, [automaticCheck, mode, path, deadline, processing, verificationRequired, resetQr, refetchTask]);
 
   function close() {
+    issueSequence.current++;
     setOpen(false);
     if (mode === 'idle') {
       resetQr();
@@ -141,8 +171,12 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
   }
 
   async function checkLogin() {
+    if (!navigator.onLine) return setNotice(offlineWrite.message);
     setNotice('');
+    const sequence = ++issueSequence.current;
     const updated = await refetchTask({ cancelRefetch: false });
+    // A late eligibility check must never start a retry for a closed or replaced QR.
+    if (sequence !== issueSequence.current) return;
     if (updated.isError) {
       setNotice('暂时无法确认小红书登录状态，请稍后再检查。');
       return;
@@ -170,7 +204,9 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
     {processing && !open && <p role="status">授权已确认，正在后台继续本次小红书搜索。</p>}
     {qrAllowed && !processing && <button type="button" className="button button--secondary" onClick={() => {
       setOpen(true);
-      if (!qr.isPending) qr.mutate(lastQrId.current);
+      // Reopening asks for the current challenge. Only an explicit refresh
+      // should replace a living QR while the phone may be confirming it.
+      if (!qr.isPending) qr.mutate(undefined);
     }}>连接小红书并继续搜索</button>}
     <Dialog open={open} onClose={close} title="连接小红书">
       {processing ? <p role="status">授权已确认，正在继续本次搜索。</p> : <>
@@ -182,8 +218,9 @@ export default function XhsSearchRecovery({ id, onRecovered }: {
           src={'data:image/png;base64,' + currentQr.image} alt="小红书官方登录二维码"
           onLoad={() => setLoadedQr(currentQr)} onError={() => setBrokenQr(currentQr)} />}
         {qrAllowed && expired && <p role="status">二维码已过期。</p>}
-        {qrAllowed && (qr.isError || (qr.isSuccess && (!hasImage || code === brokenQr))) &&
-          <p role="status">{qr.error instanceof ApiError && qr.error.code === 'LOGIN_QR_STALE'
+        {qrAllowed && (qr.isError || (qr.isSuccess && !emptyChallenge && (!hasImage || code === brokenQr))) &&
+          <p role="status">{qr.error === offlineWrite ? offlineWrite.message
+            : qr.error instanceof ApiError && qr.error.code === 'LOGIN_QR_STALE'
             ? errorMessage(qr.error) : '暂未取得可用二维码。'}</p>}
         {notice && <p role="status">{notice}</p>}
         {qrAllowed && <button type="button" className="button button--secondary"

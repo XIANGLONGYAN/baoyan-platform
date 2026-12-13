@@ -1,9 +1,10 @@
-import { identify, inspectPage } from "./reader.js";
+import { identify, inspectPage, inspectZhihuLogin } from "./reader.js";
 
-const origins = new Set([
+const origins = new Set(/* workbench-origins */ [
   "https://yanluai.cn",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+  "http://127.0.0.1:18476",
 ]);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const pending = new Set();
@@ -101,7 +102,35 @@ chrome.runtime.onConnect.addListener((port) => {
     try {
       if (!(await paired(sender.origin, job.userId)))
         return post({ status: "unpaired" });
-      if (job.action === "ping") return post({ status: "ready" });
+      if (job.action === "ping") return post({ status: "ready", zhihuStatus: true });
+      if (job.action === "zhihu-status") {
+        if (closed) return;
+        // Open exactly the tab whose state is being checked. Leave the official
+        // tab open if the workbench closes the panel or stops listening.
+        const loginTab = await chrome.tabs.create({
+          url: "https://www.zhihu.com/signin", active: true,
+          windowId: sender.tab.windowId, openerTabId: sender.tab.id,
+        });
+        const deadline = Date.now() + 5 * 60 * 1000;
+        let previous;
+        while (!closed && Date.now() < deadline && await paired(sender.origin, job.userId)) {
+          const tab = await chrome.tabs.get(loginTab.id).catch(() => null);
+          if (!tab) break;
+          let state = "unknown";
+          if (tab.status === "complete" && tab.url?.startsWith("https://www.zhihu.com/")) {
+            const results = await chrome.scripting.executeScript({
+              target: {tabId: loginTab.id}, func: inspectZhihuLogin,
+            }).catch(() => []);
+            state = results[0]?.result ?? "unknown";
+          }
+          if (state !== previous && !closed && await paired(sender.origin, job.userId)) {
+            previous = state;
+            post({status: "zhihu-state", state});
+          }
+          await wait(1500);
+        }
+        return post({status: "zhihu-done"});
+      }
       const target = identify(job.url);
       if (job.action !== "read" || !target || !job.itemId)
         return post({ status: "unavailable" });

@@ -162,10 +162,9 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
   const auth = useAuth();
   const location = useLocation();
   if (auth.status === 'guest') return <Navigate to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
-  return <>
-    {auth.status !== 'authenticated' && <SessionStatus />}
-    {auth.user && <div key={`${auth.user.id}:${auth.revision}`} hidden={auth.status !== 'authenticated'}>{children}</div>}
-  </>;
+  // A hidden workbench still mounts queries while a tab is checking its new owner.
+  if (auth.status !== 'authenticated' || !auth.user) return <SessionStatus />;
+  return <div key={`${auth.user.id}:${auth.revision}`}>{children}</div>;
 }
 
 export { safeReturnPath } from './safeReturnPath';

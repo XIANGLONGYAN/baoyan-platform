@@ -1,15 +1,19 @@
 """Local browser regression using explicitly synthetic, stateful API fixtures."""
-import asyncio, json
+import asyncio, json, os
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from playwright.async_api import async_playwright, expect
 ROOT=Path(__file__).resolve().parents[2]
-DIST=ROOT/'frontend/dist'
+DIST=Path(os.getenv('BAOYAN_FRONTEND_DIST', str(ROOT/'frontend/dist')))
 OUT=ROOT/'var/acceptance'
 OUT.mkdir(parents=True,exist_ok=True)
 async def check(browser,width):
     folders=[dict(id='f1',name='面试经验'),dict(id='f2',name='院校资料')]
     item=dict(id='s1',revision=1,active=True,tags=['面试'],note='整理前的想法',kind='zhihu',source_key='link:test',title='计算机夏令营面试经验与准备记录',url='https://www.zhihu.com/question/1/answer/2',origin_path='',fetched_at='2026-11-25T02:00:00Z',created_at='2026-11-25T02:00:00Z',updated_at='2026-11-25T02:00:00Z',snapshot_sha256='test',excerpt='复习基础知识，结合项目经历准备面试。')
+    retry_item = {**item, 'id':'s3', 'kind':'wechat', 'title':'待补读的微信收藏',
+                  'url':'https://mp.weixin.qq.com/s/test-article',
+                  'snapshot':dict(text='',warnings=[],text_truncated=False)}
+    writes = []
     placement='f1'
     context=await browser.new_context(viewport=dict(width=width,height=950))
     async def route(r):
@@ -31,6 +35,14 @@ async def check(browser,width):
         elif '/folder' in path and path.endswith('/notes'): value=[]
         elif path.endswith('/summaries'): value=[]
         elif path.endswith('/capabilities'): value={}
+        elif path.endswith('/items/s3'):
+            value = retry_item
+        elif path.endswith('/items/s3/body') and method == 'PATCH':
+            payload = r.request.post_data_json
+            writes.append(payload)
+            retry_item['snapshot']['text'] = payload['text']
+            retry_item['revision'] += 1
+            value = retry_item
         elif path.endswith('/items/s1'):
             if method=='PATCH': item.update(r.request.post_data_json); item['revision']+=1
             value={**item,'snapshot':dict(text='完整的合成验收正文',warnings=[],text_truncated=False)}
@@ -85,10 +97,31 @@ async def check(browser,width):
     await page.goto('http://localhost/research/library?topic=面试&folder=f1')
     await page.wait_for_url('**/research?q=*&folder=f1')
     print(f'PASS {width}: folders, note persistence, move, create, deep link, search redirect, overflow')
+    await page.add_init_script("""
+    window.reads = 0;
+    window.addEventListener('message', event => {
+      const {channel, action, requestId, itemId, url} = event.data || {};
+      if (channel !== 'yanlu-local-reader-v2' || action !== 'read' || itemId !== 's3') return;
+      const port = event.ports[0];
+      if (++window.reads === 1) return port.postMessage({requestId, status:'unavailable'});
+      port.postMessage({requestId, status:'ok', url, text:'补读成功的测试正文'});
+    });
+    """)
+    await page.goto('http://localhost/research/library?item=s3')
+    retry = page.get_by_role('button', name='重新补读', exact=True)
+    await expect(retry).to_be_enabled()
+    assert not writes and await page.evaluate('window.reads') == 1
+    await retry.evaluate('(button) => {button.click(); button.click()}')
+    await expect(page.get_by_text('补读成功的测试正文', exact=True)).to_be_visible()
+    await expect(retry).to_have_count(0)
+    assert await page.evaluate('window.reads') == 2
+    assert len(writes) == 1 and writes[0]['browser_source'] == retry_item['url']
+    print(f'PASS {width}: retry failed read from same detail, double click writes once')
     await context.close()
 async def main():
     async with async_playwright() as p:
-        browser=await p.chromium.launch(channel='chromium')
+        executable = os.getenv('BAOYAN_CHROMIUM_EXECUTABLE')
+        browser=await p.chromium.launch(executable_path=executable, channel=None if executable else 'chromium')
         for width in [1440,375]: await check(browser,width)
         await browser.close()
 asyncio.run(main())

@@ -295,3 +295,21 @@ async def test_worker_persists_the_note_id_separately_from_the_signed_link(monke
         ResearchRequest(mode="collect", keywords=["面试"]), owner="owner", on_progress=progress,
     )
     assert result.result.sources[0].source_url == signed
+
+@pytest.mark.asyncio
+async def test_slow_first_read_preserves_unread_relevant_search_links(monkeypatch):
+    notes = [dict(card(char * 24, title), source_url=f'https://www.xiaohongshu.com/explore/{char * 24}')
+             for char, title in [('a', '样例大学面试'), ('b', '样例大学面试题'), ('c', '其他大学露营')]]
+
+    class SlowFirstRead(Connector):
+        async def call_tool(self, tool, params):
+            if tool == 'xhs_read_note':
+                await asyncio.sleep(2)
+            return await super().call_tool(tool, params)
+
+    monkeypatch.setattr(xhs, 'DEADLINE_SECONDS', .02)
+    with pytest.raises(xhs.XhsSearchUnavailable) as stopped:
+        await xhs.search_xhs('owner', '样例大学 面试', connector_factory=lambda: SlowFirstRead(notes, {}))
+    assert stopped.value.code == 'UPSTREAM_TIMEOUT'
+    assert [(r['title'], r['read_status']) for r in stopped.value.records] == [
+        ('样例大学面试', 'excerpt_only'), ('样例大学面试题', 'excerpt_only')]

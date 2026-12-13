@@ -9,6 +9,18 @@ with sync_playwright() as p:
   for width in (1440,375):
    for mode in ('recover','skip','refresh','timeout','verification'):
     page=browser.new_page(viewport={'width':width,'height':900})
+    page.add_init_script("""{
+      const replace=history.replaceState.bind(history);
+      window.sessionUpdates=[];
+      history.replaceState=(state,title,url)=>{
+        if(url) {
+          const session=new URL(url,location.href).searchParams.get('session');
+          if(session)window.sessionUpdates.push(session);
+        }
+        return replace(state,title,url);
+      };
+    }""")
+    late_restore=[]
     taskid='a'*32;calls=[];qr_urls=[]
     result=dict(session_id='00000000-0000-4000-8000-000000000001',round=0,query='面试',search_query='面试',model_choice='configured',sources=[],leads=[],blocked_sources=['xiaohongshu'],recovery_tasks=[taskid] if mode in ('recover','skip','refresh') else [],exhausted=True,pending_count=0)
     def serve(route):
@@ -16,7 +28,11 @@ with sync_playwright() as p:
      if path.endswith('/auth/me'): data=dict(id='alice',email='a@example.com',is_verified=True)
      elif path.endswith('/xhs/capabilities'):data=dict(model_options=['configured'],default_model='configured')
      elif path.endswith('/experience-preferences'):data=dict(interests=[],schools=[],majors=[],stages=[])
-     elif '/experience-sessions/' in path:data={'rounds':[]}
+     elif '/experience-sessions/' in path:
+      if mode=='skip' and path.endswith('00000000-0000-4000-8000-000000000001'):
+       late_restore.append(route)
+       return
+      data={'rounds':[]}
      elif path.endswith('/experience-prepare'): data=dict(memory=dict(term_meanings={},time_ranges={},institutions={}))
      elif path.endswith('/experience-round'):
       body=route.request.post_data_json
@@ -36,7 +52,17 @@ with sync_playwright() as p:
       return route.fulfill(path=file if file.is_file() else DIST/'index.html')
      route.fulfill(json=data)
     page.route(ORIGIN+'/**',serve);page.goto(ORIGIN+'/research?session=00000000-0000-4000-8000-000000000001')
+    if mode=='skip':
+     for _ in range(100):
+      if late_restore:break
+      page.wait_for_timeout(40)
+     assert late_restore
     page.locator('textarea').first.fill('面试')
+    if mode=='skip':
+     with page.expect_event('requestfinished',predicate=lambda req:'/experience-sessions/' in req.url):
+      late_restore.pop().fulfill(json={'rounds':[dict(result,query='旧问题')]})
+     page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))')
+     expect(page.locator('textarea').first).to_have_value('面试')
     page.get_by_role('button',name='开始搜索',exact=True).click()
     if mode in ('recover','skip','refresh'):
      dialog=page.get_by_role('dialog');expect(dialog).to_be_visible()
@@ -58,6 +84,8 @@ with sync_playwright() as p:
     else:
      expect(page.get_by_text('第 1 轮 · 已读取正文 0 篇',exact=True)).to_be_visible()
      assert not any(x.endswith('/demo-login-qr') for x in calls)
+    assert result['query']=='面试'
+    assert page.evaluate('window.sessionUpdates')==[result['session_id']]
     page.close();print(width,mode,'passed')
 
 def verify_workflow_recovery(browser, width, mode):
@@ -116,6 +144,7 @@ def verify_workflow_recovery(browser, width, mode):
             else:
                 data = dict(qr_id=None, image=None, expires_at=None)
         elif path.endswith(login_path + '/retry-login'):
+            assert route.request.method == 'POST' and route.request.headers['x-workspace-user'] == 'alice'
             retry_requests.append(path)
             if mode == 'slow-status':
                 return route.fulfill(status=503, json={'detail': {'code': 'LOGIN_CHECK_UNAVAILABLE'}})
@@ -169,14 +198,27 @@ def verify_workflow_recovery(browser, width, mode):
             expect(dialog.get_by_text('请用小红书 App', exact=False)).to_have_count(0)
             expect(dialog.get_by_role('button', name='刷新二维码')).to_be_enabled()
             expect(page.get_by_text('本次没有找到符合要求的可读资料。', exact=True)).to_have_count(0)
-            assert not retry_requests
-            dialog.get_by_role('button', name='检查授权并继续').click()
-            expect(dialog.get_by_text('暂未检测到可用登录', exact=False)).to_be_visible()
-            assert len(retry_requests) == 1
+            # A fully empty challenge may mean another tab signed in. Only
+            # the owner-bound retry may confirm it. Invalid images never probe.
+            not_ready = dialog.get_by_text('暂未检测到可用登录', exact=False)
+            if mode == 'blank':
+                expect(not_ready).to_be_visible()
+            else:
+                message = '二维码已过期。' if mode == 'expired' else '暂未取得可用二维码。'
+                expect(dialog.get_by_text(message, exact=True)).to_be_visible()
+            automatic = 1 if mode == 'blank' else 0
+            assert len(qr_requests) == 1 and len(retry_requests) == automatic and not recovered
+            check = dialog.get_by_role('button', name='检查授权并继续')
+            with page.expect_response(lambda r: urlsplit(r.url).path.endswith(login_path + '/retry-login')):
+                check.click()
+            expect(not_ready).to_be_visible()
+            expect(check).to_be_enabled()
+            assert len(retry_requests) == automatic + 1 and len(qr_requests) == 1 and not recovered
             if mode == 'blank':
                 dialog.get_by_role('button', name='刷新二维码').click()
                 expect(dialog.get_by_role('img', name='小红书官方登录二维码')).to_be_visible()
                 expect(dialog.get_by_text('请用小红书 App', exact=False)).to_be_visible()
+                assert len(qr_requests) == 2 and len(retry_requests) == 2 and not recovered
         elif mode == 'eligibility':
             button = page.get_by_role('button', name='检查授权并继续')
             expect(button).to_be_visible()

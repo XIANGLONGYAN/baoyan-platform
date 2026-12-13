@@ -1,17 +1,18 @@
-import { PageHead } from '../../shared/PageHead';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, MessagesSquare } from 'lucide-react';
-import { request } from '../../shared/http';
+import { PageHead } from '../../shared/PageHead';
 import { Dialog } from '../../shared/Dialog';
 import { useAuth } from '../accounts/AuthProvider';
 import FollowingPanel from '../notices/FollowingPanel';
 import * as notices from '../notices/api';
 import NoticesPage from '../notices/NoticesPage';
 import LatestMessages from './LatestMessages';
+import ScheduledFollowSettings from './ScheduledFollowSettings';
 import MessagesPage from './MessagesPage';
 import WechatSearch from './WechatSearch';
+import FollowPanel, { fetchSourceFollows, sourceFollowsKey, fetchPersonalWechat, personalWechatKey } from '../information-search/FollowPanel';
 import './message-digest.css';
 
 export default function MessageDigestPage() {
@@ -23,6 +24,9 @@ function Digest({ owner }: { owner: string }) {
   const { pathname, hash } = useLocation();
   const [params, setParams] = useSearchParams();
   const [editing, setEditing] = useState(false);
+  const [scheduling, setScheduling] = useState(false);
+  const [noticeSettings, setNoticeSettings] = useState(false);
+  const [addingWechat, setAddingWechat] = useState(false);
   const schoolDirty = useRef(false);
   const wechatDirty = useRef(false);
   const markSchoolDirty = useCallback((value: boolean) => { schoolDirty.current = value; }, []);
@@ -34,13 +38,41 @@ function Digest({ owner }: { owner: string }) {
     schoolSubmit.current = submit;
   }, []);
   const accounts = useQuery({
-    queryKey: ['information-follows', 'personal-wechat', 'follows'],
-    queryFn: () => request<unknown[]>('/information-search/wechat-accounts'),
+    queryKey: personalWechatKey, queryFn: fetchPersonalWechat, retry:false,
   });
-  const following = useQuery({ queryKey: ['notice-following'], queryFn: notices.following });
+  const following = useQuery({ queryKey: ['notice-following'], queryFn: notices.following,
+    refetchInterval: query => query.state.data?.running ? 5000 : 60000 });
   const management = params.get('tools') === 'notices' || params.has('q') || hash === '#following-title';
   const official = management || params.has('notice') || params.has('job') || params.get('digest') === 'official'
     || (pathname === '/notices' && !params.has('alert') && params.get('digest') !== 'messages');
+
+  // Observe the same check when the connection dialog closes before its worker
+  // finishes. A successful recheck can precede the next digest poll by a minute.
+  const cache = useQueryClient();
+  const tracking = useQuery({
+    queryKey: sourceFollowsKey,
+    queryFn: ({signal}) => fetchSourceFollows(signal, owner),
+    enabled: query => !!owner && !official && !!query.state.data,
+    staleTime: Infinity,
+    refetchInterval: query => query.state.data?.follows.some(item =>
+      item.platform === 'wechat' && item.verification?.rechecking && !item.error) ? 3000 : false,
+  });
+  const previous = useRef(tracking.data);
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = tracking.data;
+    if (!before || official || !tracking.data) return;
+    const received = tracking.data.follows.some(item => {
+      if (item.platform !== 'wechat') return false;
+      const old = before.follows.find(follow => follow.id === item.id);
+      return old?.verification && item.evidence.some(article =>
+        !old.evidence.some(saved => saved.url === article.url && saved.found === article.found));
+    });
+    if (!received) return;
+    void cache.invalidateQueries({queryKey:['latest-messages', owner, 'wechat']});
+    void cache.invalidateQueries({queryKey:['information-messages', 'wechat-inbox']});
+    void cache.invalidateQueries({queryKey:['information-follows', 'personal-wechat', 'articles']});
+  }, [cache, owner, official, tracking.data]);
 
   const showNoticeTools = official && (management || params.has('notice') || params.has('job'));
   const showMessageTools = !official && (params.has('alert') || hash === '#source-follows' || params.get('tools') === 'wechat');
@@ -79,15 +111,36 @@ function Digest({ owner }: { owner: string }) {
 
   const count = (following.data?.targets?.length ?? 0) + (accounts.data?.length ?? 0);
   return <section className="message-digest" aria-labelledby="digest-title">
-    <div className="digest-heading"><PageHead title={<span id="digest-title">消息速递</span>} description={following.isSuccess && accounts.isSuccess ? `${count} 个关注来源` : undefined} actions={<button type="button" className="button" onClick={openSetup}>＋ 管理关注</button>} /></div>
+    <div className="digest-heading">
+      <PageHead title={<span id="digest-title">消息速递</span>}
+        description={following.isSuccess && accounts.isSuccess ? `${count} 个关注来源` : undefined}
+        actions={<>
+          <button type="button" className="button button--secondary" onClick={() => setScheduling(true)}>关键词定时推送</button>
+          {!official && <button type="button" className="button button--secondary" onClick={() => setAddingWechat(true)}>添加公众号</button>}
+          <button type="button" className="button" onClick={openSetup}>＋ 管理关注</button>
+        </>} />
+    </div>
+    {accounts.isError && !editing && !addingWechat && <p role="alert">
+      公众号列表读取失败。<button type="button" disabled={accounts.isFetching} onClick={() => void accounts.refetch()}>重试</button>
+    </p>}
     <nav className="digest-tabs" aria-label="消息来源">
       <button type="button" aria-pressed={official} onClick={() => select('official')}><Building2 size={16} aria-hidden="true" />学校与学院公告</button>
       <button type="button" aria-pressed={!official} onClick={() => select('messages')}><MessagesSquare size={16} aria-hidden="true" />公众号与消息</button>
     </nav>
     <div className="digest-content">
       {showNoticeTools ? <NoticesPage compact /> : showMessageTools ? <MessagesPage /> :
-        <LatestMessages owner={owner} channel={official ? 'official' : 'wechat'} onManage={openSetup} />}
+        <LatestMessages key={official ? 'official' : 'wechat'} owner={owner} onManage={openSetup} channel={official ? 'official' : 'wechat'}
+          waitingForSettings={official && following.isPending}
+          onNoticeSettings={() => setNoticeSettings(true)}
+          following={official ? following.data : undefined} onRefresh={official ? () => void following.refetch() : undefined} />}
     </div>
+    <Dialog open={noticeSettings} onClose={() => setNoticeSettings(false)} title="院校公告推送">
+      {noticeSettings && <FollowingPanel prepareSchedule onSaved={() => setNoticeSettings(false)} />}
+    </Dialog>
+    <Dialog open={scheduling} onClose={()=>setScheduling(false)} title="关键词定时推送">{scheduling && <ScheduledFollowSettings/>}</Dialog>
+    <Dialog open={addingWechat} onClose={() => setAddingWechat(false)} title="添加公众号">
+      {addingWechat && <FollowPanel discovery="" candidates={[]} embedded wechatOnly accountsOnly />}
+    </Dialog>
     <Dialog open={editing} onClose={closeSetup} title="选择你想关注的来源">
       {editing && <>
         <div className="information-actions">

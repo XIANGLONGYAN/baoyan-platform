@@ -1,13 +1,14 @@
 """Check the built switchboard with isolated browser sessions and controlled provider responses."""
 import os
 import time
+from email.utils import formatdate
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-DIST = ROOT / 'frontend/dist'
+DIST = Path(os.environ.get('BAOYAN_FRONTEND_DIST', ROOT / 'frontend/dist'))
 PROOF = ROOT / 'var/platform-connections'
 SITE = 'http://localhost:5173'
 PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZXsAAAAASUVORK5CYII='
@@ -16,6 +17,14 @@ PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+iZ
 def verify(browser, width):
     context = browser.new_context(viewport={'width': width, 'height': 920})
     page = context.new_page()
+    # Explicitly simulate an unbound browser. A slow bound reader is tested below.
+    page.add_init_script("""window.addEventListener('message', event => {
+      const {action, requestId} = event.data || {};
+      if (action !== 'ping' || !event.ports.length) return;
+      const port = event.ports[0];
+      const ready = window.boundReader === true;
+      setTimeout(() => port.postMessage({requestId, status:ready?'ready':'unpaired', zhihuStatus:ready}),ready?1200:0);
+    });""")
     owner = 'a'
     personal_session = False
     logged = False
@@ -25,10 +34,17 @@ def verify(browser, width):
     probe_failure = None
     qq_requests = []
     subscribed = True
+    management_outage = False
     lookup_saved = False
     lookup_saves = []
     null_qr = False
     identity_requests = []
+    name_follows = []
+    name_lookups = []
+    publishers = {'快速公众号': 'quick001', '第二公众号': 'second01'}
+
+    extra = [f'批量样例{index}' for index in range(18)]
+    publishers.update({name: f'account{index:02d}' for index, name in enumerate(extra)})
 
     def serve(route):
         nonlocal subscribed, logged, probe_failure, lookup_saved
@@ -45,16 +61,47 @@ def verify(browser, width):
             qq_requests.append(path)
             return route.fulfill(status=410,json={})
         elif path == '/information-search/wechat-account-lookup':
-            assert route.request.post_data_json == {'query': '普通账号的具体文章标题', 'mode': 'article'}
-            data = [dict(publisher_id='sample01',label='普通资讯号',title='普通账号的具体文章标题',url='https://mp.weixin.qq.com/s/sample',official_evidence_url=None)]
-        elif path == '/information-search/follows':
-            saved_wechat = [dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[])] if subscribed else []
+            payload = route.request.post_data_json
+            if payload['mode'] == 'account':
+                name = payload['query']
+                name_lookups.append(name)
+                if name in ('受限公众号', 'https://mp.weixin.qq.com/s/check'):
+                    return route.fulfill(status=422, json={'detail': {'code': 'VERIFICATION_REQUIRED',
+                        'verification_url':'https://mp.weixin.qq.com/s/check'}})
+                if name == '错误链接':
+                    return route.fulfill(status=422, json={'detail': {'code': 'VERIFICATION_REQUIRED',
+                        'verification_url':'https://mp.weixin.qq.com.invalid/s/check'}})
+                if name == '同名公众号':
+                    return route.fulfill(json=[dict(publisher_id=pid, label=name, title='不该显示的候选文章',
+                        url='https://mp.weixin.qq.com/s/'+pid, official_evidence_url=None)
+                        for pid in ('same001a', 'same001b')])
+                publisher = publishers[name]
+                data = [dict(publisher_id=publisher, label=name, title='原文',
+                             url='https://mp.weixin.qq.com/s/'+publisher, official_evidence_url=None)]
+            else:
+                assert payload == {'query': '普通账号的具体文章标题', 'mode': 'article'}
+                data = [dict(publisher_id='sample01',label='普通资讯号',title='普通账号的具体文章标题',url='https://mp.weixin.qq.com/s/sample',official_evidence_url=None)]
+        elif path in ('/information-search/follows', '/information-search/wechat-accounts'):
+            if management_outage and path == '/information-search/follows':
+                return route.fulfill(status=503, json={'detail': {'code':'SERVICE_UNAVAILABLE'}})
+            saved_wechat = [dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[dict(title='已入箱的测试文章',url='https://mp.weixin.qq.com/s/inbox',excerpt='入箱正文示例',found=1700000000)])] if subscribed else []
             if lookup_saved:
-                saved_wechat.append(dict(id='g',label='普通资讯号',platform='wechat',updates_available=False,evidence=[]))
+                saved_wechat.append(dict(id='g',label='普通资讯号',platform='wechat',enabled=True,recurring_enabled=True,updates_available=True,evidence=[]))
+            saved_wechat.extend(dict(id=pid,label=name,platform='wechat',enabled=True,recurring_enabled=True,updates_available=True,evidence=[])
+                               for name,pid in publishers.items() if pid in name_follows)
+            if path == '/information-search/wechat-accounts':
+                return route.fulfill(json=[dict(id=follow['id'],label=follow['label'],target='biz:'+follow['id']) for follow in saved_wechat])
             saved_xhs = dict(id='x',label='保留的小红书导师关注',platform='xiaohongshu',updates_available=False,evidence=[])
             data=dict(follows=[*saved_wechat, saved_xhs],accounts=[])
         elif path == '/information-search/wechat-article-follows':
-            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=False,expected_publisher_id='sample01')
+            payload = route.request.post_data_json
+            publisher = payload['expected_publisher_id']
+            if publisher in publishers.values():
+                assert payload == dict(url='https://mp.weixin.qq.com/s/'+publisher, enable_on_create=True,
+                                       recurring_on_create=True, expected_publisher_id=publisher)
+                name_follows.append(publisher)
+                return route.fulfill(json={'id':publisher})
+            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=True,recurring_on_create=True,expected_publisher_id='sample01')
             lookup_saved = True
             lookup_saves.append(owner)
             data = dict(id='g')
@@ -89,8 +136,11 @@ def verify(browser, width):
             if url.query:
                 assert url.query == 'replace_qr=qr' + str(len(issued))
             issued.append(url.query)
-            expires = time.time()+1.5 if width == 1440 and len(issued)==1 else 4102444800
+            # Simulate a client clock ten minutes ahead of the QR provider.
+            server_now = time.time() - 600
+            expires = server_now + (1.5 if width == 1440 and len(issued)==1 else 120)
             data = dict(qr_id='qr'+str(len(issued)),image=PNG,expires_at=expires)
+            return route.fulfill(json=data, headers={'Date':formatdate(server_now,usegmt=True)})
         elif path.endswith('/xhs/capabilities'):
             data = dict(collection_enabled=True, model_configured=True)
         elif path == '/notices/following/feed':
@@ -131,6 +181,17 @@ def verify(browser, width):
         expect(popup.value).to_have_url('https://www.zhihu.com/signin')
         expect(dialog).to_be_visible()
         popup.value.close()
+        page.evaluate("""() => {
+          window.boundReader = true;
+          window.addEventListener('message', event => {
+            const {action, requestId} = event.data || {};
+            if(action === 'zhihu-status') event.ports[0].postMessage({requestId,status:'zhihu-state',state:'logged_in'});
+          });
+          dispatchEvent(new Event('yanlu-reader-connected'));
+        }""")
+        login.click()
+        expect(zhihu.get_by_text('本人已登录',exact=True)).to_be_visible()
+        assert len(context.pages)==1
         expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(0)
         expect(dialog.locator('iframe')).to_have_count(0)
         expect(dialog.get_by_role('button',name='连接QQ',exact=True)).to_have_count(0)
@@ -142,24 +203,57 @@ def verify(browser, width):
         dialog.screenshot(path=PROOF/f'platform-{width}.png')
         expect(dialog.get_by_role('heading',name='QQ',exact=True)).to_have_count(0)
         assert not qq_requests
+        management_outage = width == 1440
         dialog.get_by_role('button',name='管理公众号关注').click()
+        if management_outage:
+            retry = dialog.get_by_role('button', name='重试读取关注列表', exact=True)
+            # Let all automatic attempts fail, then retry without leaving the dialog.
+            expect(retry).to_be_enabled(timeout=18000)
+            expect(dialog.get_by_role('button', name='搜索并关注')).to_have_count(0)
+            management_outage = False
+            retry.click()
+            expect(retry).to_have_count(0)
+            assert not lookup_saves and not name_lookups
         expect(dialog.get_by_label('公众号名称、文章标题或原文链接')).to_be_visible()
+        expect(dialog.get_by_role('heading',name='已关注公众号（1）',exact=True)).to_be_visible()
+        expect(dialog.get_by_text('共用 2/5 个关注名额',exact=False)).to_be_visible()
+        expect(dialog.get_by_role('heading',name='公开来源',exact=True)).to_be_visible()
+        expect(dialog.get_by_text('已入箱的测试文章')).to_have_count(0)
+        expect(dialog.get_by_text('入箱正文示例')).to_have_count(0)
         expect(dialog.get_by_label('查找方式')).to_have_value('account')
         dialog.get_by_label('查找方式').select_option('article')
         dialog.get_by_label('公众号名称、文章标题或原文链接').fill('普通账号的具体文章标题')
         dialog.get_by_role('button',name='搜索公众号',exact=True).click()
         expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_be_visible()
-        expect(dialog.get_by_role('link',name='普通账号的具体文章标题',exact=True)).to_have_attribute('href','https://mp.weixin.qq.com/s/sample')
-        dialog.get_by_text('用微信扫码打开原文',exact=True).click()
-        expect(dialog.locator('svg[role="img"]')).to_be_visible()
+        original = 'https://mp.weixin.qq.com/s/sample'
+        check = dialog.get_by_role('link',name='打开原文核对',exact=True)
+        expect(check).to_have_attribute('href',original)
+        expect(check).to_have_attribute('target','_blank')
+        expect(dialog.get_by_role('link',name='普通账号的具体文章标题',exact=True)).to_have_count(0)
+        expect(dialog.get_by_text('用微信扫码打开原文',exact=True)).to_have_count(0)
+        context.route(original, lambda route: route.fulfill(body='Fixture original', content_type='text/plain'))
+        with context.expect_page() as popup:
+            check.click()
+        expect(popup.value).to_have_url(original)
+        expect(popup.value.get_by_text('Fixture original')).to_be_visible()
+        popup.value.close()
+        assert not lookup_saves
         dialog.screenshot(path=PROOF/f'wechat-title-{width}.png')
         dialog.get_by_role('button',name='关注该公众号',exact=True).click()
-        expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+        expect(dialog.get_by_text('「普通资讯号」已关注，持续更新中。',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('heading',name='已关注公众号（2）',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_have_count(1)
+        expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_have_count(0)
+        expect(check).to_have_count(0)
         page.once('dialog',lambda confirm:confirm.accept())
         dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
         expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_be_enabled()
         dialog.get_by_role('button',name='关注该公众号',exact=True).click()
-        expect(dialog.get_by_role('button',name='已保存到工作台',exact=True)).to_be_disabled()
+        expect(dialog.get_by_text('「普通资讯号」已关注，持续更新中。',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('heading',name='已关注公众号（2）',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_have_count(1)
+        expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_have_count(0)
+        expect(check).to_have_count(0)
         assert lookup_saves == ['a','a']
         page.once('dialog',lambda confirm:confirm.accept())
         dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
@@ -173,7 +267,9 @@ def verify(browser, width):
         page.once('dialog',lambda confirm:confirm.accept())
         dialog.get_by_role('button',name='移除').click()
         expect(dialog.get_by_text('已关注公众号来源 0 个')).to_be_visible()
-        dialog.get_by_role('link',name='查看院校官网订阅').click()
+        expect(dialog.get_by_role('link',name='查看院校官网订阅')).to_have_count(0)
+        dialog.get_by_role('button',name='关闭',exact=True).click()
+        page.goto(SITE+'/notices')
         expect(page).to_have_url(SITE+'/notices')
         expect(dialog).to_have_count(0)
         expect(page.get_by_role('heading',name='消息速递',exact=True)).to_be_visible()
@@ -259,6 +355,80 @@ def verify(browser, width):
         assert len(status_calls)==closed_count
         assert issued==['','replace_qr=qr1','']
         assert not identity_requests
+        trigger.click()
+        dialog.get_by_role('button',name='管理公众号关注').click()
+        dialog.get_by_placeholder('输入完整公众号名称').fill('受限公众号')
+        dialog.get_by_role('button',name='搜索并关注').click()
+        expect(dialog.get_by_role('alert')).to_contain_text('关注未完成')
+        verify_link = dialog.get_by_role('link', name='打开微信原文', exact=True)
+        expect(verify_link).to_have_attribute('href','https://mp.weixin.qq.com/s/check')
+        dialog.get_by_role('button',name='验证后继续关注').click()
+        expect(verify_link).to_be_visible()
+        # A verification retry must target the exact challenged article, not
+        # perform another name lookup that could find a different publisher.
+        assert name_lookups[-2:] == ['受限公众号', 'https://mp.weixin.qq.com/s/check']
+        assert not name_follows
+        dialog.get_by_placeholder('输入完整公众号名称').fill('错误链接')
+        dialog.get_by_role('button',name='搜索并关注').click()
+        expect(dialog.get_by_role('alert')).to_contain_text('暂未返回原文链接')
+        expect(verify_link).to_have_count(0)
+        expect(dialog.get_by_text('已关注公众号来源 0 个')).to_be_visible()
+        # A same-name result is not unique. Offer both originals without subscribing.
+        dialog.get_by_placeholder('输入完整公众号名称').fill('同名公众号')
+        dialog.get_by_role('button',name='搜索并关注').click()
+        expect(dialog.get_by_text('请核对下面的账号',exact=False)).to_be_visible()
+        expect(check).to_have_count(2)
+        for i, pid in enumerate(('same001a','same001b')):
+            expect(check.nth(i)).to_have_attribute('href','https://mp.weixin.qq.com/s/'+pid)
+        expect(dialog.get_by_text('不该显示的候选文章')).to_have_count(0)
+        expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_have_count(2)
+        assert not name_follows
+        dialog.get_by_placeholder('输入完整公众号名称').fill('快速公众号')
+        dialog.get_by_role('button',name='搜索并关注').click()
+        expect(dialog.get_by_text('「快速公众号」已关注，持续更新中。',exact=True)).to_be_visible()
+        expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_have_count(0)
+        expect(check).to_have_count(0)
+        expect(dialog.get_by_role('heading',name='快速公众号',exact=True)).to_have_count(1)
+        expect(dialog.get_by_text('已关注公众号来源 1 个')).to_be_visible()
+        assert name_follows == ['quick001']
+        dialog.get_by_text('批量导入公众号', exact=True).click()
+        dialog.get_by_label('公众号名称列表').fill('第二公众号\n受限公众号\n第二公众号')
+        dialog.get_by_role('button',name='核对公众号').click()
+        expect(dialog.get_by_label('公众号导入结果')).to_contain_text('待确认')
+        assert name_follows == ['quick001']
+        dialog.get_by_role('button',name='一键关注 1 个').click()
+        batch = dialog.get_by_label('公众号导入结果')
+        expect(batch.get_by_role('listitem').filter(has_text='第二公众号')).to_contain_text('已关注，持续更新中')
+        expect(batch.get_by_role('link',name='打开微信原文')).to_have_attribute('href','https://mp.weixin.qq.com/s/check')
+        assert name_lookups.count('第二公众号') == 1
+        expect(dialog.get_by_text('已关注公众号来源 2 个')).to_be_visible()
+        expect(dialog.get_by_role('heading',name='第二公众号',exact=True)).to_be_visible()
+        assert name_follows == ['quick001','second01']
+        # 20 names can be checked, but two existing subscriptions and one hidden
+        # Xiaohongshu follow leave just two free slots. A full retry must send no POST.
+        fill = dialog.get_by_label('公众号名称列表')
+        fill.fill('\n'.join(['快速公众号','第二公众号',*extra]))
+        verify_names = dialog.get_by_role('button',name='核对公众号',exact=True)
+        verify_names.click()
+        expect(batch.get_by_role('listitem')).to_have_count(20)
+        expect(batch.get_by_role('listitem').filter(has_text='已关注，持续更新中')).to_have_count(2)
+        expect(batch.get_by_role('listitem').filter(has_text='待空出名额')).to_have_count(16)
+        dialog.get_by_role('button',name='最多新增 2 个',exact=True).click()
+        expect(dialog.get_by_role('heading',name='已关注公众号（4）',exact=True)).to_be_visible()
+        expect(dialog.get_by_text('共用 5/5 个关注名额',exact=False)).to_be_visible()
+        for label in ['快速公众号','第二公众号',*extra[:2]]:
+            expect(dialog.get_by_role('heading',name=label,exact=True)).to_have_count(1)
+        assert name_follows == ['quick001','second01','account00','account01']
+        verify_names.click()
+        expect(verify_names).to_be_enabled()
+        expect(batch.get_by_role('listitem')).to_have_count(20)
+        expect(batch.get_by_role('listitem').filter(has_text='已关注，持续更新中')).to_have_count(4)
+        expect(batch.get_by_role('listitem').filter(has_text='待空出名额')).to_have_count(16)
+        expect(dialog.get_by_text('关注名额已满',exact=False)).to_be_visible()
+        for label in ['最多新增', '一键关注']:
+            expect(dialog.get_by_role('button',name=label)).to_have_count(0)
+        assert all(name_lookups.count(name)==2 for name in extra)
+        assert name_follows == ['quick001','second01','account00','account01']
     finally:
         assert not qq_requests
         context.close()

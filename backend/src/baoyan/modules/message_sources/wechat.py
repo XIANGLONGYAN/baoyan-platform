@@ -1,3 +1,4 @@
+import json
 """Reader for explicit or search-discovered public WeChat articles."""
 import re
 from urllib.parse import unquote, urlsplit
@@ -72,6 +73,11 @@ def link_key(url):
     return tuple(parts)
 
 
+class _PublicArticle(dict):
+    """Retain verified identity internally, never in the public response."""
+    article_key: tuple[str, str, str] | None = None
+
+
 def read_article(url, *, include_publisher=False):
     url = article_url(url)
     expected = link_key(url)
@@ -93,7 +99,12 @@ def read_article(url, *, include_publisher=False):
     check_target(final)
     if mime.partition(';')[0].strip().lower() not in ('text/html', 'application/xhtml+xml'):
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
-    return parse_article(content, url, include_publisher=include_publisher)
+    result = parse_article(content, url, include_publisher=True)
+    if include_publisher:
+        return result
+    public = _PublicArticle({key: result[key] for key in ('title', 'text', 'url', 'deadline_excerpts')})
+    public.article_key = result.get('article_key')
+    return public
 
 
 def parse_article(data, url, *, include_publisher=False):
@@ -106,8 +117,15 @@ def parse_article(data, url, *, include_publisher=False):
         raise ValueError('MESSAGE_ARTICLE_DISABLED') from None
     soup = BeautifulSoup(data.decode('utf-8', errors='replace'), 'html.parser')
     title, body = soup.select_one('#activity-name'), soup.select_one('#js_content')
-    if not title or not body or not body.get_text(strip=True):
-        if (soup.title and soup.title.get_text(strip=True) in {'环境异常', '安全验证'}) or soup.select_one('#js_verify'):
+    challenge = soup.title and soup.title.get_text(strip=True) in {'环境异常', '安全验证'}
+    verify = soup.select_one('#js_verify')
+    # A verification page can keep the article shell and a preview. Never
+    # use a marker inside the author-written body to classify a valid page.
+    if challenge and verify and body not in verify.parents:
+        raise WebError('VERIFICATION_REQUIRED')
+    if (not title or not title.get_text(strip=True) or not body or body in title.parents
+            or not body.get_text(strip=True)):
+        if challenge or verify:
             raise WebError('VERIFICATION_REQUIRED')
         raise ValueError('MESSAGE_ARTICLE_UNREADABLE')
     requested = link_key(url)
@@ -126,6 +144,10 @@ def parse_article(data, url, *, include_publisher=False):
     if include_publisher or full_keys:
         result['publisher'], result['publisher_id'], result['publisher_alias'] = article_identity(soup, url)
         if result['publisher_id']:
+            timestamps = {int(value) for script in soup.select('head script, body > script[nonce][reportloaderror]')
+                          for value in re.findall(r'''(?m)^\s*(?:var|let|const)\s+(?:ct|create_time)\s*=\s*["']?(\d{10})["']?\s*;''', script.get_text())}
+            if len(timestamps)==1:
+                result['published_at']=timestamps.pop()
             keys = set()
             for script in soup.select('head script, body > script[nonce][reportloaderror]'):
                 code = script.get_text()
@@ -140,6 +162,27 @@ def parse_article(data, url, *, include_publisher=False):
         if full_keys and full_keys != {result.get('article_key')}:
             raise ValueError('MESSAGE_ARTICLE_ID_MISMATCH')
         if not include_publisher:
-            for field in ('article_key', 'publisher', 'publisher_id', 'publisher_alias'):
+            for field in ('article_key', 'publisher', 'publisher_id', 'publisher_alias', 'published_at'):
                 result.pop(field, None)
     return result
+
+
+def matches_article(url, identity):
+    params = query_params(urlsplit(url).query, keep_blank_values=True)
+    return all(name not in params or params[name] == [part]
+               for name, part in zip(('__biz', 'mid', 'idx'), identity, strict=True))
+
+
+def stored_article_key(value):
+    # Only reader metadata can associate different short and long URLs.
+    if not isinstance(value, str) or len(value) > 256:
+        return None
+    try:
+        parts = json.loads(value)
+    except ValueError:
+        return None
+    if (isinstance(parts, list) and len(parts) == 3 and all(isinstance(part, str) for part in parts)
+            and re.fullmatch(r'[A-Za-z0-9_+/=-]{8,80}', parts[0])
+            and re.fullmatch(r'[0-9]{1,20}', parts[1]) and re.fullmatch(r'[0-9]{1,4}', parts[2])):
+        return tuple(parts)
+    return None
