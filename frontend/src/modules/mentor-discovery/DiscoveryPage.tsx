@@ -31,20 +31,13 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
     const source = sources.get(id);
     return source ? [source] : [];
   }) ?? [];
+  const faculty = college?.faculty ?? [];
+  const facultyLinks = <ul className="discovery-faculty-list">{faculty.map(person =>
+    <li key={person.url}><a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a></li>
+  )}</ul>;
   const reportComplete = job.stage === 'complete' && (job.status === 'succeeded' || job.status === 'partial');
   const [comparison, setComparison] = useState<number[]>([]);
   const normalizeIdentity = (value: string) => value.normalize('NFKC').replace(/\s+/g, '');
-  const departmentScope = /^([\u4e00-\u9fff]{2,16}?大学)\s*([\u4e00-\u9fff]{2,20}(?:学院|学部|研究院|系))$/.exec(job.request.question.trim());
-  const [institution, department] = college
-    ? [college.school, college.department] : departmentScope?.slice(1) ?? ['', ''];
-  const departmentLibrary = useQuery({
-    queryKey: ['mentor-discovery-department', institution, department],
-    queryFn: () => searchLibrary(new URLSearchParams({ institution, department, page_size: '10' })),
-    enabled: !!institution && !result.candidates.length && directory.length === 0,
-    retry: false,
-  });
-  const departmentMentors = departmentLibrary.data?.items.filter(item =>
-    normalizeIdentity(item.institution) === institution && normalizeIdentity(item.department) === department) ?? [];
   const libraryMatches = useQueries({ queries: result.candidates.map(candidate => ({
     queryKey: ['mentor-discovery-library-match', candidate.name, candidateSchool(candidate)],
     queryFn: () => searchLibrary(new URLSearchParams({ name: candidate.name, institution: candidateSchool(candidate), page_size: '100' })),
@@ -72,6 +65,9 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
     ranked.slice(group * 3, group * 3 + 3).map(item => item.index));
   return <><div className="discovery-progress" role="status" data-searching={api.active(job)}>{api.active(job) && <div className="discovery-run"><DeerSprite pose="run" size={76} /></div>}<strong>{api.status[job.status]}</strong><span>{api.stages[job.stage] || '正在处理'}</span>{canRead && <span>{job.request.profile_revision ? `画像 v${job.request.profile_revision}` : '不使用画像'} · {result.usage.search_requests} 次搜索 · {result.usage.fetch_requests} 次网页读取 · {result.usage.model_requests} 次模型调用</span>}{job.cancel_requested && api.active(job) && <span>已请求取消，正在等待当前调用结束。</span>}</div>
     {job.error && <p className="discovery-error" role="alert">{api.message(job.error)}</p>}
+    {job.official_college_homepage && <p className="discovery-summary"><a href={job.official_college_homepage} target="_blank" rel="noopener noreferrer">
+      打开学院官网 <ExternalLink size={13} aria-hidden="true" />
+    </a></p>}
     {result.summary && <p className="discovery-summary">{result.summary}</p>}
     {college && directory.length > 0 && <Card>
       <h3>{college.school}{college.department}官网师资</h3>
@@ -81,18 +77,12 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
         ? `已读取 ${college.profiles_read} 位，已按「${college.topic}」核对 ${college.profiles_checked} 位。`
         : `按研究方向筛选这些主页预计至少需要 ${college.remaining_pages} 次网页读取。`}</p>}
       {college.discovered_profiles === 0 && <p className="discovery-muted">这个目录暂未识别出可以逐位读取的导师主页链接。</p>}
+      {faculty.length > 0 && (college.topic
+        ? <details><summary>查看官网目录里的全部名单（{faculty.length}）</summary>{facultyLinks}</details>
+        : <section aria-label="官网导师名单"><h4>官网导师名单（{faculty.length}）</h4>{facultyLinks}</section>)}
       {college.unreadable_profiles > 0 && <p className="discovery-muted">{college.unreadable_profiles} 位导师的官网页面读取失败，未纳入本次方向判断。</p>}
       {college.directory_incomplete && <p className="discovery-muted">目录仍有待读分页或正文被截断，当前人数为已发现的下限。</p>}
       {!college.topic && <button type="button" className="button button--secondary" onClick={() => refine(college.school, college.department)}>按研究方向筛选</button>}
-    </Card>}
-    {!result.candidates.length && departmentMentors.length > 0 && <Card>
-      <h3>导师库 · {institution}{department}</h3>
-      <p>可先查看院系档案，研究契合度待核对。</p>
-      <ul>{departmentMentors.map(mentor => <li key={mentor.id}><Link to={
-        `/mentor-library/mentors/${encodeURIComponent(mentor.id)}?${new URLSearchParams({
-          dataset_version: departmentLibrary.data?.dataset_version || '',
-        })}`
-      }>{mentor.name}</Link></li>)}</ul>
     </Card>}
     {reportComplete && result.candidates.length > 1 && candidateGroups.map((indices, group) => {
       const first = group * 3 + 1;

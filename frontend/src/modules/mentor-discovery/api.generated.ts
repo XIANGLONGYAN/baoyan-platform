@@ -150,6 +150,8 @@ export interface components {
             directory_source_ids: string[];
             /** Discovered Profiles */
             discovered_profiles: number;
+            /** Faculty */
+            faculty?: components["schemas"]["OfficialFacultyLink"][];
             /** History Job Id */
             history_job_id?: string | null;
             /** Minimum Page Limit */
@@ -215,6 +217,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Official College Homepage */
+            official_college_homepage?: string | null;
             request: components["schemas"]["DiscoveryRequest"];
             result?: components["schemas"]["DiscoveryResult"];
             /** Stage */
@@ -309,6 +313,13 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** OfficialFacultyLink */
+        OfficialFacultyLink: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
         };
         /** Quote */
         Quote: {

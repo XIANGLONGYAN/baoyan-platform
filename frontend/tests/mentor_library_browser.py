@@ -19,6 +19,7 @@ def verify(browser, width, operation):
     history = [job('A', 'interrupted' if operation=='resume' else 'queued'), job('B')] + [job(f'H{i}') for i in range(3,22)]
     states = {j['id']:j for j in history}
     pending, actions, reviews = [], [], []
+    department_queries = []
     owner = ['first']
     def serve(route):
         url = urlsplit(route.request.url); path=url.path; query=parse_qs(url.query)
@@ -31,7 +32,7 @@ def verify(browser, width, operation):
         elif path == '/web-api/mentor-discovery/capabilities':
             data={'ready': True}
         elif path == '/web-api/mentor-library/mentors' and query.get('department') == ['化工学院']:
-            assert query.get('institution') == ['天津大学']
+            department_queries.append(query)
             data = {'dataset_version': 'v1', 'total': 2, 'items': [
                 {'id': 'M1', 'name': '合成化工导师', 'institution': '天津大学', 'department': '化工学院'},
                 {'id': 'M2', 'name': '其他院系导师', 'institution': '天津大学', 'department': '机械学院'},
@@ -99,12 +100,13 @@ def verify(browser, width, operation):
     expect(result.get_by_role('button', name=button, exact=True)).to_have_count(0)
     states['DEPT'] = job('DEPT', 'failed')
     states['DEPT'].update(request={'question': '天津大学化工学院', 'profile_revision': None},
-                          stage='stopped', error='MODEL_RATE_LIMITED', can_resume=True)
+                          stage='stopped', error='MODEL_RATE_LIMITED', can_resume=True,
+                          official_college_homepage='https://scet.tju.edu.cn/')
     page.goto(SITE+'/mentor-discovery?job=DEPT')
     expect(result.get_by_role('alert')).to_contain_text('暂时限流')
-    expect(result.get_by_role('link', name='合成化工导师')).to_have_attribute(
-        'href', '/mentor-library/mentors/M1?dataset_version=v1')
-    expect(result.get_by_role('link', name='其他院系导师')).to_have_count(0)
+    expect(result.get_by_role('link', name='打开学院官网')).to_have_attribute('href', 'https://scet.tju.edu.cn/')
+    expect(result.get_by_role('link', name='合成化工导师')).to_have_count(0)
+    assert not department_queries
     expect(result.get_by_role('button', name='继续这次查找')).to_be_visible()
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
     profile = {'id': 'S1', 'url': 'https://www.chem.pku.edu.cn/szll/zzjs/index.htm',
@@ -112,13 +114,19 @@ def verify(browser, width, operation):
     college = {'school': '北京大学', 'department': '化学与分子工程学院', 'topic': '',
                'directory_source_ids': ['S1'], 'discovered_profiles': 60, 'profiles_read': 0,
                'profiles_checked': 0, 'unreadable_profiles': 0, 'remaining_pages': 60,
-               'minimum_page_limit': 61, 'read_limit_reached': False, 'directory_incomplete': False}
+               'minimum_page_limit': 61, 'read_limit_reached': False, 'directory_incomplete': False,
+               'faculty': [{'name': f'测试教师{i}', 'url': f'https://www.chem.pku.edu.cn/szll/zzjs/{i}.htm'}
+                           for i in range(1, 61)]}
     states['DIR'] = job('DIR', 'succeeded')
     states['DIR'].update(request={'question': '北大化学院', 'profile_revision': None, 'max_pages': 6}, stage='complete',
                          result={'sources': [profile], 'college': college})
     page.goto(SITE+'/mentor-discovery?job=DIR')
     expect(result.get_by_role('link', name='在职教师', exact=True)).to_have_attribute('href', profile['url'])
     expect(result.get_by_text('至少需要 60 次网页读取', exact=False)).to_be_visible()
+    roster = result.get_by_role('region', name='官网导师名单')
+    expect(roster.get_by_role('link')).to_have_count(60)
+    expect(roster.get_by_role('link', name='测试教师60', exact=True)).to_have_attribute(
+        'href', 'https://www.chem.pku.edu.cn/szll/zzjs/60.htm')
     result.get_by_role('button', name='按研究方向筛选').click()
     expect(page.locator('textarea[name="research-goal"]')).to_have_value('北京大学化学与分子工程学院研究')
     states['TOPIC'] = job('TOPIC', 'partial')

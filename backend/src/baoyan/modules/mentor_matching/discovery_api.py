@@ -32,7 +32,7 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
 
     @router.get('/jobs', response_model=list[DiscoveryJob])
     def jobs(owner: str = Depends(owner_dependency)):
-        return [public_job(job) for job in store.list(owner)]
+        return [public_job(job, include_faculty=False) for job in store.list(owner)]
 
     @router.post('/jobs', response_model=DiscoveryJob, status_code=202)
     def create(payload: DiscoveryRequest, owner: str = Depends(owner_dependency)):
