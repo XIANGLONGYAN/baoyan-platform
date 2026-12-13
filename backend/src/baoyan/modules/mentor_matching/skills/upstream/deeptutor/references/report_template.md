@@ -1,0 +1,119 @@
+# DeepTutor Report Template (v5 — Chinese/English)
+
+## Language Rule
+
+- The renderer supports `"lang": "zh"` and `"lang": "en"`
+- Chinese or English section headers, analysis text, and recommendations must stay in the selected language
+- Only exception: original source quotes may remain in their original language with translation in parentheses
+- For another requested language, ask whether English is acceptable before starting; do not silently produce mixed-language output
+
+## Top-Level Control Fields
+
+| Field | Required | Meaning |
+|-------|----------|---------|
+| `lang` | Yes | `zh` or `en` |
+| `version` | Yes | Report-format version, currently `v5`; this is separate from the repository release version |
+| `model` | No | Actual generating model. Omit it when unknown; the renderer will not invent a provider/model claim |
+| `mode` | Lite only | Set to `lite` to render exactly 7 sections; `data_sources` appears as a Sources subsection inside section 7 |
+| `demo` | Demo only | Set to `true` for synthetic examples so a prominent fictional-data banner is shown |
+
+## Report Structure (18 Sections)
+
+> **结构设计原则：结论前置，细节在后。学生打开报告的前30秒必须看到最重要的信息。**
+
+Generate as a single standalone `.html` file. Use the bilingual list below as reference; render only the selected Chinese or English version in the actual report:
+
+**=== 第一梯队：一眼结论（前3个section，学生打开就能看到） ===**
+
+1. **Sharp Critique / 导师锐评** — 一句话判决 + 7问锐评 + deal-breaker检查 + 明确的推荐/不推荐结论。**这是整份报告最重要的section。** 用大字号、醒目配色，不能藏在角落。如果触发了一票否决条件，此处必须用红色警告banner。
+2. **Multi-Dimensional Scoring / 多维度评分** — 11维度评分表 + 权重 + 综合评分。评分旁边必须标注是否触发deal-breaker。综合评分用大字号展示，配色根据分数段自动变化。
+3. **Field Macro Trend / 行业宏观趋势** — 领域生命周期定位（萌芽/上升/成熟/衰退/夕阳）+ 就业市场前景 + 资金趋势 + 技术颠覆风险 + 对学生的具体影响。配生命周期阶段图标（emoji标识）和简明趋势指标。
+
+**=== 第二梯队：关键证据（核心判断依据） ===**
+
+4. Student Trajectory Analysis (Ceiling Principle) / 师兄姐去向分析（天花板法则） — student name, period, papers, current status, ceiling/floor
+5. Red/Green Flag Quick Check / 红灯绿灯速查 — checklists with status, quick verdict: safe/caution/danger
+6. PUA/Toxicity Risk Assessment / PUA/PUSH风险评估 — evidence, lab culture, assessment
+7. Retirement & Stability Risk / 退休与稳定性风险 — 官方任期/退休安排、经费到期时间、接班安排、实验室稳定性评估；不得根据照片或代理信息猜年龄/健康
+
+**=== 第三梯队：详细数据（支撑性信息） ===**
+
+8. Basic Info / 基本信息 — name, title, institution, contact, IDs, doctoral/master supervisor status
+9. Advisor Type Classification / 导师类型分类 — academic/project/semi-hands-off/guided/fully-hands-off, with evidence
+10. Goal-Advisor Match / 毕业目标匹配矩阵 — match for user's stated goal
+11. Education & Career Timeline / 教育与职业经历 — timeline with degree, institution, advisor
+12. Research Directions / 研究方向 — theme description, phase analysis, future outlook
+13. Publication Analysis / 发表成果分析 — publications, metrics, trend, gap detection
+14. Co-Author Network / 合作者网络 — frequency table, relationships, industry collaboration analysis
+15. Funding & Grants / 经费与基金 — project list, funding trajectory
+16. Academic Metrics / 学术指标 — comparative table with **peer benchmarks**（必须与同院系同rank对比）
+17. Department Context / 院系背景 — faculty, rankings, strengths
+18. Summary & Next Steps / 总结与下一步行动 — key takeaways, concrete next steps for the student
+Appendix: Data Sources / 附录：数据来源 — all URLs and databases consulted
+
+For Lite mode, do not emit the appendix as a separate section. The renderer keeps exactly seven sections and places the same `data_sources` table under **Summary & Next Steps / 总结与下一步行动**.
+
+## International Adaptations
+
+When the advisor is at a non-Chinese institution, adapt by topic rather than relying on stale section numbers:
+
+- **Flags and lab culture** — include visa-sponsorship history, lab turnover, and carefully corroborated Reddit/Glassdoor evidence instead of China-specific signals
+- **Goal match** — use tenure-track, industry R&D, government/policy, consulting, and startup goals instead of Chinese civil-service pathways
+- **Publication analysis** — use field-appropriate sources such as Scopus/Web of Science/OpenAlex; do not use CNKI/万方 unless relevant
+- **Funding** — use current NIH/NSF/ERC/UKRI or applicable national funders instead of NSFC/provincial programs
+- **Department context** — use current, sourced international benchmarks and resources rather than 985/211/双一流 tiers
+- **Social evidence** — use appropriate regional platforms, but treat anonymous posts and search snippets as unverified leads
+
+## HTML Design Requirements
+
+1. **Single file** — all CSS in `<style>`, no external dependencies
+2. **Design** — light background (#F9FAFB), card layout with rounded corners and shadows, amber/orange accent (#D97706), system-ui fonts
+3. **Responsive** — works on desktop and mobile; sidebar nav collapses on small screens
+4. **Printable** — `@media print` hides nav, removes shadows
+5. **Navigation** — fixed sidebar with anchor links to each section
+6. **Scores** — progress bars or color-coded badges (green 4-5, yellow 3, red 1-2)
+7. **Flags** — red/green badge styling for flag checklists
+8. **Composite score** — prominent display (large text, gradient background)
+9. **Links** — all external URLs clickable
+10. **Footer** — `Generated by DeepTutor`; append `Powered by <model>` only when the input JSON names the actual model, plus the report-format version
+11. **Safety** — treat JSON as untrusted input. The bundled renderer escapes text and allows only absolute HTTP(S) links; do not hand-build HTML from raw research content
+
+## HTML Skeleton
+
+```html
+<!DOCTYPE html>
+<html lang="zh"> <!-- or "en" based on user language -->
+<head>
+  <meta charset="UTF-8">
+  <title>DeepTutor Report: [Professor Name]</title>
+  <style>
+    :root {
+      --bg: #F9FAFB; --card: #FFFFFF; --accent: #D97706;
+      --text: #1F2937; --muted: #6B7280; --green: #059669;
+      --yellow: #D97706; --red: #DC2626; --radius: 12px;
+    }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+    .sidebar { position: fixed; left: 0; top: 0; width: 240px; height: 100vh; overflow-y: auto; background: var(--card); border-right: 1px solid #E5E7EB; padding: 1rem; }
+    .main { margin-left: 260px; padding: 2rem; max-width: 900px; }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem; margin-bottom: 1.5rem; }
+    .score-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+    .score-green { background: #D1FAE5; color: var(--green); }
+    .score-yellow { background: #FEF3C7; color: var(--yellow); }
+    .score-red { background: #FEE2E2; color: var(--red); }
+    @media print { .sidebar { display: none; } .main { margin-left: 0; } .card { box-shadow: none; break-inside: avoid; } }
+    @media (max-width: 768px) { .sidebar { display: none; } .main { margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <nav class="sidebar"><!-- section anchor links --></nav>
+  <div class="main">
+    <!-- one .card per section -->
+    <footer>Generated by DeepTutor — Powered by [actual model] (report format v5)</footer>
+  </div>
+</body>
+</html>
+```
+
+## Comparative Mode
+
+When comparing multiple advisors, prepend a comparison summary card with a dimension table (type, red/green flag counts, 11 dimension scores, composite score) before the per-advisor sections.

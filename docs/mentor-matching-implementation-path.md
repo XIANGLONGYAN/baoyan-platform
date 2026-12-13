@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | deeptutor | https://github.com/jiadizhunine/deeptutor | 主工作区已安装1.4.1；合作网络方法已适配到业务模块 | 身份/论文核查、共同署名网络，不启用固定评分及人品推断 |
 | 2 | screen-admissions-mentors | https://github.com/lvzaixian/baoyan-mentor-skills/tree/main/skills/screen-admissions-mentors | 上轮已下载研究快照，尚未作为宿主Skill启用 | 身份/资格/方向证据合同、渠道覆盖、未知状态 |
-| 3 | baoyan-program-research | https://github.com/zouchenzhen/baoyan-program-research-skill/tree/main/skills/baoyan-program-research | 上轮已下载研究快照，尚未启用 | 年度、项目、学位、资格门槛及跨专业路径 |
+| 3 | baoyan-program-research | https://github.com/zouchenzhen/baoyan-program-research-skill/tree/main/skills/baoyan-program-research | 已安装且完整原文接入本地导师匹配运行时 | 年度、项目、学位、资格门槛及跨专业路径 |
 | 4 | prepare-mentor-outreach | https://github.com/lvzaixian/baoyan-mentor-skills/tree/main/skills/prepare-mentor-outreach | 上轮已下载研究快照，尚未启用 | 单导师草稿、本人事实、邮箱/附件/版本核对，不发送 |
 
 只需再从两个仓库选择安装三个Skill。暂缓track-mentor-outreach：现有平台有联系记录，不再维护另一份Markdown通信真源；先适配方法再考虑启用。baoyan-mail-skills本地有历史参考，远端不可访问，不作为首批安装项。其他项目多为应用或爬虫，不是直接可安装的宿主Skill。暂不新增OpenAlex数据库Skill，当前功能直接用固定元数据接口；如果后续要通用论文深查，再单独核查可用版本与许可。
@@ -21,3 +21,5 @@
 6. **培养支持核查与评测**：指导安排询问、实际指导网络、偏好变化对比、关键未知；陌生网站/多学科独立标注，衡量错误身份、错引、相关候选质量、费用和纠错次数。
 
 每一批交付后做对应接口、用户隔离、恢复、真实样本与桌面/窄屏验证，再按PR+rebase流程合入。当前无合入/部署授权，本地实现和上线分开记录。
+
+2026-12-13更新：本地导师匹配优先运行用户确认的baoyan-program-research与deeptutor两套Skill；有无画像共用研究工具，画像分析与最终反馈已接入。其余Skill仍是后续候选，不作为本次安装或运行前置。见[接入报告](reports/mentor-skills-integration-2026-12-13.md)。
