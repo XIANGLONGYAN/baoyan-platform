@@ -140,6 +140,35 @@ export interface components {
             /** Unknowns */
             unknowns?: string[];
         };
+        /** CollegeProgress */
+        CollegeProgress: {
+            /** Department */
+            department: string;
+            /** Directory Incomplete */
+            directory_incomplete: boolean;
+            /** Directory Source Ids */
+            directory_source_ids: string[];
+            /** Discovered Profiles */
+            discovered_profiles: number;
+            /** History Job Id */
+            history_job_id?: string | null;
+            /** Minimum Page Limit */
+            minimum_page_limit: number;
+            /** Profiles Checked */
+            profiles_checked: number;
+            /** Profiles Read */
+            profiles_read: number;
+            /** Read Limit Reached */
+            read_limit_reached: boolean;
+            /** Remaining Pages */
+            remaining_pages: number;
+            /** School */
+            school: string;
+            /** Topic */
+            topic: string;
+            /** Unreadable Profiles */
+            unreadable_profiles: number;
+        };
         /** DiscoveryCapabilities */
         DiscoveryCapabilities: {
             /**
@@ -154,7 +183,7 @@ export interface components {
             description: string;
             /**
              * Max Pages
-             * @default 10
+             * @default 300
              */
             max_pages: number;
             /**
@@ -229,6 +258,7 @@ export interface components {
             candidates?: components["schemas"]["CandidateRead"][];
             /** Clarifications */
             clarifications?: string[];
+            college?: components["schemas"]["CollegeProgress"] | null;
             /** Profile Facts */
             profile_facts?: components["schemas"]["Evidence"][];
             /**
@@ -250,6 +280,11 @@ export interface components {
             usage?: components["schemas"]["Usage"];
             /** Warnings */
             warnings?: string[];
+        };
+        /** DiscoveryResume */
+        DiscoveryResume: {
+            /** Max Pages */
+            max_pages?: number | null;
         };
         /** Evidence */
         Evidence: {
@@ -524,7 +559,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DiscoveryResume"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

@@ -63,11 +63,11 @@ async def run(with_model, discipline):
                     goals = {
                         'sociology': '寻找国内大学研究数字劳动或劳动社会学的导师，优先具体教师官网。',
                         'cs': '寻找清华大学或北京大学研究机器学习的导师，读取具体教师官网。',
-                        'tianjin': '天津大学化工学院',
+                        'tianjin': '天津大学化工学院研究化学工程的老师',
                     }
                     body = {'profile_revision': None if discipline == 'tianjin' else 1,
                             'request_id': str(uuid4()), 'question': goals[discipline],
-                            'max_searches': 4, 'max_pages': 6}
+                            'max_searches': 4, 'max_pages': 12 if discipline == 'tianjin' else 6}
                     started = await client.post(BASE + '/jobs', json=body)
                     assert started.status_code == 202, f'Discovery create HTTP{started.status_code}'
                     identifier = started.json()['id']

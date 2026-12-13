@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..profile_intake.context import profile_facts, SEMANTICS
 from ..profile_intake.schemas import ProfileRead
+from .college_discovery import discover_college, fetch_college_page, parse_college
 from .discovery import DiscoveryStore, now, research_directions, model_budget
 
 
@@ -81,11 +82,6 @@ class Report(Item):
 
 
 def compact(value): return re.sub(r'\s+', '', value)
-
-
-def department_scope(question):
-    match = re.fullmatch(r'([\u4e00-\u9fff]{2,16}?大学)\s*([\u4e00-\u9fff]{2,20}(?:学院|学部|研究院|系))', question.strip())
-    return match.groups() if match else None
 
 
 def candidate_key(candidate):
@@ -191,6 +187,7 @@ async def model_response(settings, messages, *, tools=None):
 
 async def discover(job, store, *, web=None, model=model_response):
     settings = NativeSettings.from_env()
+    use_direct_college_read = web is None
     web = web or NativeWeb(settings)
     state, result = job['_state'], job['result']
     state.setdefault('refs', {})
@@ -198,16 +195,15 @@ async def discover(job, store, *, web=None, model=model_response):
     facts = profile_facts(profile) if profile else []
     student = profile.student_profile if profile else None
     directions = research_directions(job.get('_profile'))
-    scope = department_scope(job['request']['question'])
+    college = parse_college(job['request']['question'])
     target = max(1, len(directions))
-    seed_count = len(directions) if len(directions) > 1 else 0
-    search_limit = max(job['request']['max_searches'], seed_count + int(scope is not None))
-    page_limit = max(job['request']['max_pages'], 2 * len(directions))
+    search_limit = max(job['request']['max_searches'], len(directions))
+    page_limit = max(min(job['request']['max_pages'], 10), 2 * len(directions))
     rounds = max(3, len(directions) + 1)
     coverage = (f'本次明确研究方向为{json.dumps(directions, ensure_ascii=False)}。逐项检索这些方向，'
                 f'至少寻找{target}位不同导师，每个方向尽量有独立候选；同一导师不能重复计数。'
                 '严格遵守用户院校等范围要求，不以已有经历或方法偏好替代未来目标。') if directions else ''
-    if not state.get('messages'):
+    if not college and not state.get('messages'):
         public_context = {'current_time': now(), 'research_interests': student.interests.model_dump() if student else None, 'accepted_methods': student.methods.model_dump() if student else None,
                           'target_regions': student.location.model_dump() if student else None, 'major_for_exploration': student.background.major if student else None,
                           'user_search_goal': job['request']['question'], 'minimum_candidates': target, 'directions': directions,
@@ -220,11 +216,9 @@ async def discover(job, store, *, web=None, model=model_response):
             f'最多{rounds}轮工具规划；最终匹配由后续独立步骤处理，不在本阶段猜导师或名额。' + coverage},
             {'role': 'user', 'content': json.dumps(public_context, ensure_ascii=False)}]
         state['phase'] = 'research'
-        queries = [f'{" ".join(scope)} 师资队伍 教师主页 site:edu.cn'] if scope else []
         if len(directions) > 1:
-            queries.extend(f'{job["request"]["question"][:60]} {direction[:45]} 导师 研究方向 官网'[:128]
-                           for direction in directions)
-        if queries:
+            queries = [f'{job["request"]["question"][:60]} {direction[:45]} 导师 研究方向 官网'[:128]
+                       for direction in directions]
             state['pending'] = [{'id': f'seed_search_{i}', 'name': 'search_web',
                                  'arguments': json.dumps({'query': query}, ensure_ascii=False)}
                                 for i, query in enumerate(queries)]
@@ -251,7 +245,7 @@ async def discover(job, store, *, web=None, model=model_response):
             for item in items
         ]})
 
-    if state.get('pending') and state['pending'][0]['id'].startswith('seed_search_') and len(state['messages']) == 2:
+    if not college and state.get('pending') and state['pending'][0]['id'].startswith('seed_search_') and len(state['messages']) == 2:
         append_tool_calls(state['pending'])
         persist('researching')
 
@@ -302,6 +296,21 @@ async def discover(job, store, *, web=None, model=model_response):
         if not response.choices: raise DiscoveryError('MODEL_INVALID_RESULT')
         return response.choices[0].message
 
+    if college:
+        async def college_read(url, *, directory):
+            async def native_read(target):
+                return await provider_call('fetch', 'reading', lambda: web.read(target))
+
+            if use_direct_college_read:
+                return await fetch_college_page(url, directory=directory, native_read=native_read)
+            return await native_read(url)
+
+        await discover_college(
+            job, store, college, persist=persist, call=call, read=college_read,
+            search=lambda query: provider_call('search', 'searching', lambda: web.search(query)),
+        )
+        return
+
     while state['phase'] == 'research':
         pending = state.get('pending', [])
         while pending:
@@ -318,12 +327,6 @@ async def discover(job, store, *, web=None, model=model_response):
                         ref = reference(row['url'], row['title'])
                         if ref: payload['results'].append({'ref': ref, **state['refs'][ref]})
                     result['trace'].append({'step': 'search', 'query': args.get('query'), 'results': len(payload['results']), 'at': now()})
-                    if scope and item['id'] == 'seed_search_0':
-                        department = compact(scope[1])
-                        scoped = [row['ref'] for row in payload['results'] if department in compact(row['title'])]
-                        directories = [row['ref'] for row in payload['results']
-                                       if re.search(r'师资队伍|师资力量|教师名录|教师列表', row['title'])]
-                        state['seed_refs'] = scoped[:2] or directories[:1]
                 elif item['name'] == 'read_page':
                     ref = state['refs'].get(args.get('ref'))
                     if not ref: raise DiscoveryError('UNKNOWN_PAGE_REFERENCE')
@@ -349,14 +352,6 @@ async def discover(job, store, *, web=None, model=model_response):
                 payload = {'ok': False, 'error': 'TOOL_ARGUMENT_INVALID'}
             state['messages'].append({'role': 'tool', 'tool_call_id': item['id'], 'content': json.dumps(payload, ensure_ascii=False)})
             pending.pop(0); state['pending'] = pending; persist('researching')
-        seed_refs = state.pop('seed_refs', [])
-        if seed_refs:
-            state['pending'] = [{'id': f'seed_page_{i}', 'name': 'read_page',
-                                 'arguments': json.dumps({'ref': ref})}
-                                for i, ref in enumerate(seed_refs[:page_limit])]
-            append_tool_calls(state['pending'])
-            persist('researching')
-            continue
         if state.get('research_rounds', 0) >= rounds or (result['sources'] and result['usage']['fetch_requests'] >= page_limit):
             state['phase'] = 'match'; break
         message = await call(state['messages'], TOOLS)
@@ -406,7 +401,7 @@ async def discover(job, store, *, web=None, model=model_response):
                 report = Report.model_validate_json(message.content)
             except (ValidationError, TypeError):
                 raise DiscoveryError('MODEL_INVALID_RESULT') from None
-        result.update(verified_report(report, result['sources'], facts, scope))
+        result.update(verified_report(report, result['sources'], facts))
         state['phase'] = 'supplement'
         persist('matching')
     uncovered = missing_directions(result['candidates'], directions)
@@ -417,7 +412,7 @@ async def discover(job, store, *, web=None, model=model_response):
                 {'role': 'assistant', 'content': json.dumps({'candidates': result['candidates']}, ensure_ascii=False)},
                 {'role': 'user', 'content': f'官网校验后保留{len(result["candidates"])}位，目标至少{target}位。'
                  f'待补研究方向：{"、".join(uncovered)}。请核对已读官网正文，保留已有可靠候选。'}])
-            supplemented = verified_report(Report.model_validate_json(message.content), result['sources'], facts, scope)
+            supplemented = verified_report(Report.model_validate_json(message.content), result['sources'], facts)
             existing = {candidate_key(c): c for c in result['candidates']}
             for candidate in supplemented['candidates']:
                 key = candidate_key(candidate)
@@ -457,6 +452,13 @@ def execute_discovery(identifier, store: DiscoveryStore, *, engine=discover):
         directions = research_directions(job.get('_profile'))
         candidates = job['result'].get('candidates', [])
         complete = len(candidates) >= max(1, len(directions)) and not missing_directions(candidates, directions)
+        college = job['result'].get('college')
+        if college:
+            complete = bool(college['directory_source_ids']) and not college['directory_incomplete']
+            if college['topic']:
+                complete = (complete and bool(college['discovered_profiles']) and not college['remaining_pages']
+                            and not college['unreadable_profiles']
+                            and college['profiles_checked'] == college['discovered_profiles'])
         job.update(status='succeeded' if complete else 'partial', stage='complete', error=None)
     except DiscoveryError as error:
         job.update(status='cancelled' if error.code == 'CANCELLED' else 'failed', stage='stopped', error=error.code)

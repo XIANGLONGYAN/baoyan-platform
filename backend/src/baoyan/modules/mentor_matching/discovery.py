@@ -10,6 +10,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
+from .college_discovery import MATCH_BATCH, PAGE_LIMIT, parse_college
 
 
 def now():
@@ -35,7 +36,19 @@ def research_directions(profile):
 
 
 def model_budget(job):
+    scope = parse_college(job['request']['question'])
+    if scope and scope.topic:
+        return max(5, (job['request']['max_pages'] + MATCH_BATCH - 1) // MATCH_BATCH + 5)
     return max(5, len(research_directions(job.get('_profile'))) + 3)
+
+
+def can_resume_job(job):
+    if job['status'] in ('failed', 'interrupted'):
+        progress = job['result'].get('college') or {}
+        return (job['result']['usage']['model_requests'] < model_budget(job)
+                or (progress.get('read_limit_reached', False) and job['request']['max_pages'] < PAGE_LIMIT))
+    return (job['status'] == 'partial' and bool((job['result'].get('college') or {}).get('read_limit_reached'))
+            and job['request']['max_pages'] < PAGE_LIMIT)
 
 
 class DiscoveryRequest(BaseModel):
@@ -44,12 +57,14 @@ class DiscoveryRequest(BaseModel):
     request_id: UUID
     question: str = Field(default='', max_length=2000)
     max_searches: int = Field(default=4, ge=1, le=6)
-    max_pages: int = Field(default=6, ge=1, le=10)
+    max_pages: int = Field(default=6, ge=1, le=PAGE_LIMIT)
 
     @model_validator(mode='after')
     def require_goal(self):
         if self.profile_revision is None and not self.question.strip():
             raise ValueError('A research question is required without a profile')
+        if self.max_pages > 10 and not parse_college(self.question):
+            raise ValueError('A page limit above 10 requires an explicit college query')
         return self
 
 
@@ -102,7 +117,29 @@ class Trace(BaseModel):
     title: str | None = None
 
 
+class CollegeProgress(BaseModel):
+    school: str
+    department: str
+    topic: str
+    directory_source_ids: list[str]
+    discovered_profiles: int
+    profiles_read: int
+    profiles_checked: int
+    unreadable_profiles: int
+    remaining_pages: int
+    minimum_page_limit: int
+    read_limit_reached: bool
+    directory_incomplete: bool
+    history_job_id: UUID | None = None
+
+
+class DiscoveryResume(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    max_pages: int | None = Field(default=None, ge=1, le=PAGE_LIMIT)
+
+
 class DiscoveryResult(BaseModel):
+    college: CollegeProgress | None = None
     sources: list[Source] = Field(default_factory=list)
     candidates: list[CandidateRead] = Field(default_factory=list)
     trace: list[Trace] = Field(default_factory=list)
@@ -132,7 +169,7 @@ class DiscoveryCapabilities(BaseModel):
     ready: bool
     can_view_snapshots: bool = False
     max_searches: int = 6
-    max_pages: int = 10
+    max_pages: int = PAGE_LIMIT
     description: str = '使用现有DeepSeek接口搜索并读取国内高校、科研院所官网。配置就绪不代表外部服务实时可用。'
 
 
@@ -213,15 +250,23 @@ class DiscoveryStore:
             db.execute('UPDATE discovery_jobs SET body=? WHERE id=?', (json.dumps(job, ensure_ascii=False), str(identifier)))
         return job
 
-    def action(self, owner, identifier, resume=False):
+    def action(self, owner, identifier, resume=False, max_pages=None):
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT body FROM discovery_jobs WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
             if not row: return None
             job = json.loads(row[0])
             if resume:
-                if job['status'] not in ('failed', 'interrupted') or job['result']['usage']['model_requests'] >= model_budget(job):
+                if not can_resume_job(job):
                     raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
+                old_limit = job['request']['max_pages']
+                needs_increase = job['status'] == 'partial' and (job['result'].get('college') or {}).get('read_limit_reached')
+                if needs_increase and (max_pages is None or max_pages <= old_limit):
+                    raise DiscoveryConflict('DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED')
+                if max_pages is not None:
+                    if max_pages <= old_limit or not parse_college(job['request']['question']):
+                        raise DiscoveryConflict('DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED')
+                    job['request']['max_pages'] = max_pages
                 active = [json.loads(row[0]) for row in db.execute('SELECT body FROM discovery_jobs')
                           if json.loads(row[0])['status'] in ('queued', 'running')]
                 if len(active) >= 20 or sum(row['_owner'] == owner for row in active) >= 2:
@@ -254,4 +299,4 @@ def public_job(job):
     result = json.loads(json.dumps(job['result']))
     for source in result.get('sources', []): source.pop('text', None)
     return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields if k in job and k not in ('result', 'can_resume')},
-                        result=result, can_resume=job['status'] in ('failed', 'interrupted') and job['result']['usage']['model_requests'] < model_budget(job))
+                        result=result, can_resume=can_resume_job(job))

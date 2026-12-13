@@ -340,26 +340,30 @@ def test_provider_retries_and_errors_are_bounded(tmp_path, monkeypatch, status, 
     assert saved['error'] == error
 
 
-def test_department_search_reads_before_chat_failure(tmp_path, monkeypatch):
+def test_department_returns_directory_without_chat(tmp_path, monkeypatch):
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
     store, _ = setup_job(tmp_path)
-    job, _ = store.create('owner-one', DiscoveryRequest(request_id=uuid4(), question='天津大学化工学院'), None)
-    web = FakeWeb()
+    job, _ = store.create('owner-one', DiscoveryRequest(request_id=uuid4(), question='北大化学院'), None)
 
     async def search(query):
-        assert query.startswith('天津大学 化工学院')
-        return [{'url': 'https://synthetic.edu.cn/teacher', 'title': '天津大学化工学院师资队伍'}]
+        assert query.startswith('北京大学 化学与分子工程学院')
+        return [{'url': 'https://chem.pku.edu.cn/szll/index.htm', 'title': '北京大学化学与分子工程学院师资队伍'}]
+
+    async def read(url):
+        return dict(url=url, title='北京大学化学与分子工程学院师资队伍',
+                    text='北京大学化学与分子工程学院 [张明](teachers/zhang.htm)',
+                    sha256='a' * 64, fetched_at='2026-12-13T00:00:00+00:00')
 
     async def model(*args, **kwargs):
-        assert len(web.reads) == 1
-        raise engine.DiscoveryError('MODEL_RATE_LIMITED')
+        pytest.fail('a director-only query must not call the matching model')
 
-    web.search = search
+    web = SimpleNamespace(search=search, read=read)
     engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
     saved = store.get(job['id'])
-    assert saved['error'] == 'MODEL_RATE_LIMITED'
-    assert saved['result']['sources'][0]['id'] == 'S1'
-    assert store.action('owner-one', job['id'], resume=True)['status'] == 'queued'
+    assert saved['status'] == 'succeeded'
+    assert saved['result']['college']['directory_source_ids'] == ['S1']
+    assert saved['result']['college']['discovered_profiles'] == 1
+    assert saved['result']['usage']['model_requests'] == 0
 
 
 def test_directory_binds_identity_but_drops_another_faculty_members_evidence():
@@ -404,7 +408,7 @@ def test_optional_report_failure_keeps_verified_candidate(tmp_path, monkeypatch)
 
 
 
-def test_resume_replays_last_search_without_granting_another_query(tmp_path, monkeypatch):
+def test_resume_replays_last_college_search_without_granting_another_query(tmp_path, monkeypatch):
     monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
     store, _ = setup_job(tmp_path)
     job, _ = store.create('owner-one', DiscoveryRequest(
@@ -417,16 +421,10 @@ def test_resume_replays_last_search_without_granting_another_query(tmp_path, mon
             raise engine.DiscoveryError('MODEL_RATE_LIMITED')
         return []
 
-    async def model(*args, **kwargs):
-        if len(web.searches) == 2 and not any(message.get('role') == 'tool'
-                                              and message.get('tool_call_id') == 'call1' for message in args[1]):
-            return response(tools=[call('search_web', {'query': '新搜索'})])
-        return response('done')
-
     web.search = search
 
     def execute():
-        engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web, model=model))
+        engine.execute_discovery(job['id'], store, engine=lambda j, s: engine.discover(j, s, web=web))
 
     execute()
     assert store.get(job['id'])['error'] == 'MODEL_RATE_LIMITED'
@@ -436,4 +434,72 @@ def test_resume_replays_last_search_without_granting_another_query(tmp_path, mon
     assert saved['status'] == 'partial'
     assert saved['result']['usage']['search_requests'] == 1
     assert len(web.searches) == 2 and web.searches[0] == web.searches[1]
-    assert 'SEARCH_BUDGET_REACHED' in saved['result']['warnings']
+
+
+
+def test_college_topic_reuses_history_and_resumes_without_rereading(tmp_path, monkeypatch):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    store = DiscoveryStore(tmp_path / 'college.sqlite3')
+    store.init()
+    directory = 'https://chem.tju.edu.cn/faculty/index.htm'
+    names = ['张明', '李华', '王敏']
+    pages = [f'https://chem.tju.edu.cn/faculty/{index}.htm' for index in range(3)]
+    fetched = []
+    searches = []
+
+    async def search(query):
+        searches.append(query)
+        return [{'url': directory, 'title': '天津大学化工学院师资力量'}]
+
+    async def read(url):
+        fetched.append(url)
+        if url == directory:
+            lines = ['天津大学化工学院师资力量'] + [f'[{name}]({page})' for name, page in zip(names, pages)]
+            lines += ['[跨校老师](https://chem.pku.edu.cn/faculty/no.htm)']
+            title, text = lines[0], '\n'.join(lines)
+        else:
+            index = pages.index(url)
+            title = names[index]
+            text = title + '\n研究方向：' + ('反应器开发与反应工程' if index == 2 else '传质与分离')
+        return dict(url=url, title=title, text=text, sha256='a' * 64, fetched_at='2026-12-13T00:00:00+00:00')
+
+    async def model(settings, messages, *, tools=None):
+        payload = json.loads(messages[1]['content'])
+        assert payload['topic'] == '反应器开发'
+        rows = [{'source_id': p['id'], 'quote': '反应器开发与反应工程', 'fit_reason': '研究反应器开发。'}
+                for p in payload['profiles'] if '反应器开发' in p['excerpt']]
+        return response(json.dumps({'matches': rows}, ensure_ascii=False))
+
+    def start(question, limit, owner='owner-one'):
+        item, _ = store.create(owner, DiscoveryRequest(request_id=uuid4(), question=question, max_pages=limit), None)
+        return item['id']
+
+    def execute(job_id):
+        engine.execute_discovery(job_id, store, engine=lambda j, s: engine.discover(
+            j, s, web=SimpleNamespace(search=search, read=read), model=model))
+        return store.get(job_id)
+
+    first = execute(start('天津大学化工学院', 2))
+    assert first['status'] == 'succeeded'
+    assert fetched == [directory]
+    new_id = start('天津大学化工学院研究反应器开发的老师', 2)
+    partial = execute(new_id)
+    assert partial['status'] == 'partial'
+    assert partial['result']['college']['history_job_id'] == first['id']
+    assert partial['result']['college']['minimum_page_limit'] == 3
+    assert partial['result']['college']['remaining_pages'] == 1
+    assert public_job(partial).can_resume
+    assert len(searches) == 1 and fetched == [directory, *pages[:2]]
+    with pytest.raises(DiscoveryConflict, match='DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED'):
+        store.action('owner-one', new_id, resume=True)
+    assert store.action('owner-two', new_id, resume=True, max_pages=3) is None
+    store.action('owner-one', new_id, resume=True, max_pages=3)
+    finished = execute(new_id)
+    assert fetched == [directory, *pages]
+    assert finished['status'] == 'succeeded'
+    assert [candidate['name'] for candidate in finished['result']['candidates']] == ['王敏']
+    assert finished['result']['college']['profiles_checked'] == 3
+    other = execute(start('天津大学化工学院研究反应器开发的老师', 1, 'owner-two'))
+    assert other['result']['college']['history_job_id'] is None
+    assert len(searches) == 2

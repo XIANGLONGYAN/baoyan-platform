@@ -5,10 +5,11 @@
 .discovery-page :is(p, ul, ol) { margin-block: var(--space-3); }
 .discovery-form { display: grid; gap: var(--space-4); }
 .discovery-form label { display: grid; gap: var(--space-2); font-size: var(--font-sm); font-weight: var(--weight-medium); min-width: 0; }
-.discovery-form textarea, .discovery-form select { width: 100%; min-width: 0; font-size: var(--font-md); }
+.discovery-form textarea, .discovery-form select, .discovery-form input[type="number"] { width: 100%; min-width: 0; font-size: var(--font-md); }
 .discovery-form textarea { resize: vertical; }
 .discovery-form .discovery-muted { margin: 0; }
 .discovery-limits label { margin-top: var(--space-3); }
+.discovery-workspace input[type="number"] { width: 8rem; max-width: 100%; margin: var(--space-2); }
 .discovery-muted, .discovery-ordinal { color: var(--muted); font-size: var(--font-sm); }
 .discovery-page summary { cursor: pointer; font-size: var(--font-sm); min-height: var(--space-6); }
 .discovery-history-heading, .discovery-result-heading, .discovery-candidate header { display: flex; justify-content: space-between; align-items: start; gap: var(--space-3); }
