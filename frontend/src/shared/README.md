@@ -13,9 +13,8 @@
 | `LoadingBoundary` | `children`；替代路由Suspense，独立保留Loading直到最短展示期结束，然后显示已就绪内容。缓存命中的页面直接显示。边界从实际显示起保证最短400ms，不人为延迟模块导入。 |
 | `Menu` | 必填`label`（触发器与菜单名称）、`items`；可选`trigger: ReactNode`、`className`、`align: 'start'\|'end'`。item是`{id,label,onSelect?,to?,disabled?}`，to为站内路由。不是表单选择器。 |
 | `PixelGrid` | `frame`、`size`、`offsetX?`、`offsetY?`、`className?`、`style?`、`children?`；把`fawnArt`里的一帧像素画进正方形SVG（每个色块一条path，整数网格）。`PixelFrame`导出同一帧的`<g>`，供已有viewBox复用。`aria-hidden`。 |
-| `BrandMark` | `size?`（默认24）、`className?`；桌宠那只像素小鹿的头像，取自`fawnArt`的`head`帧。`aria-hidden`。 |
-| `BrandIdentity` | 无参数；BrandMark+「研路」展示字体+系统字体AI。链接语义由外层负责。 |
-| `DeerSprite` | `pose?: 'idle'\|'walk'\|'run'\|'sleep'\|'jump'\|'map'`、`facing?: 'left'\|'right'`、`paused?`、`size?`（默认32）、`className?`。像素帧动画（`fawnArt`，40×40）；`paused`或减少动态效果时冻结为站立（睡姿保留），并输出`data-pose`/`data-facing`/`data-paused`。 |
+| `BrandIdentity` | 无参数，使用鹿径组合标 `assets/brand/yanlu.svg`。链接语义由外层负责。 |
+| `DeerSprite` | `pose?: 'idle'\|'walk'\|'run'\|'sleep'\|'jump'\|'map'`、`facing?: 'left'\|'right'`、`paused?`、`size?`（默认32）、`className?`。使用青岚矢量稿与 CSS 动画，支持暂停和减少动态效果。 |
 | `MotionProvider` | `children`；入口已包裹一次。`LazyMotion(domAnimation, strict)`与`MotionConfig reducedMotion="user"`；后续动画使用`motion/react-m`，拖拽按需加载domMax。 |
 
 Menu用portal挂到body，固定定位，超出底边时向上展开；Esc和选择操作关闭后恢复触发器焦点，Tab走到触发器后面的控件，上下/Home/End导航并跳过禁用项。鼠标展开使用CSS透明度和0.95缩放，键盘不加过渡，减少动态效果时无缩放。账号菜单暂留原实现，以保持“Enter打开、一次Tab到退出登录”的现有契约。

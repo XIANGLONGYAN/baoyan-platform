@@ -1,7 +1,6 @@
-import { BrandMark } from './BrandMark';
+import yanlu from '../assets/brand/yanlu.svg';
 
 /** Shared contents for linked brands and the noninteractive session header. */
 export function BrandIdentity() {
-  return <><span className="brand-mark"><BrandMark /></span>
-    <span className="brand-name"><span className="brand-wordmark">研路</span><span className="brand-ai">AI</span></span></>;
+  return <img className="yanlu-lockup" src={yanlu} width="110" height="29" alt="研路 AI" />;
 }
