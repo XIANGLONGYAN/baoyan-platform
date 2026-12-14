@@ -201,6 +201,24 @@ class ProfileStore:
             row = c.execute("SELECT body FROM profiles WHERE owner=? AND revision=?", (owner, revision)).fetchone()
         return ProfileRead.model_validate_json(row["body"]) if row else None
 
+    def review_profile(self, owner: str, expected_revision: int, answers: StudentProfile | None):
+        """Use the same questionnaire merge and project identities as the eventual save."""
+        with self.connection() as c:
+            rows = c.execute("SELECT body FROM profiles WHERE owner=? ORDER BY revision DESC", (owner,)).fetchall()
+        history = [ProfileRead.model_validate_json(row['body']) for row in rows]
+        latest = history[0] if history else None
+        if (latest.profile_revision if latest else 0) != expected_revision:
+            raise RevisionConflict()
+        previous = latest.resume_records or [] if latest else []
+        if answers is None:
+            return latest.student_profile if latest else StudentProfile(), previous
+        if latest:
+            answers, _ = merge_questionnaire_save(history, answers, None)
+            if answers.experience == latest.student_profile.experience:
+                return answers, previous
+        _, records = portfolio.from_student(answers, None, previous_records=previous, changed={'experience'})
+        return answers, records
+
     def draft(self, owner: str, payload: DraftWrite) -> DraftRead:
         with self.connection() as c:
             c.execute("BEGIN IMMEDIATE")

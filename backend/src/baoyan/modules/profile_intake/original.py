@@ -74,10 +74,16 @@ class ReviewTurn(BaseModel):
     student_profile: dict | None = None
 
 
+class ReviewExperience(BaseModel):
+    name: str
+    contribution: str
+
+
 class ReviewReply(BaseModel):
     summary: str
     question: str
     changes: list[ProfileCorrection]
+    record_previews: dict[str, ReviewExperience] = Field(default_factory=dict)
 
 
 Operation = Literal["parse-resume", "suggest-fields", "clarify-direction", "analyze-profile", "polish-resume"]

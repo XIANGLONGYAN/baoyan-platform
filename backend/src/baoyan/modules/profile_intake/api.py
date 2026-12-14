@@ -143,11 +143,13 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
 
     @router.post("/review", response_model=ReviewReply)
     async def review(turn: ReviewTurn, owner: str = Depends(owner_dependency)):
-        latest = store.status(owner).latest
-        if (latest.profile_revision if latest else 0) != turn.expected_revision:
-            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"})
         try:
-            payload = review_payload(turn, latest)
+            payload = review_payload(turn, store, owner)
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"}) from None
+        except (ValueError, TypeError):
+            raise HTTPException(422, detail={"code": "INVALID_REVIEW_INPUT"}) from None
+        try:
             request = AssistWrite(payload=payload, consent=turn.consent, request_id=turn.request_id)
             return await assist.execute(store, owner, "profile-review", request)
         except RevisionConflict:

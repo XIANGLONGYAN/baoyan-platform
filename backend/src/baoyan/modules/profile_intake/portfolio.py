@@ -26,6 +26,12 @@ def months(value):
     return [f'{year}-{int(month):02d}' for year, month in found]
 
 
+def experience_description(details):
+    """The displayed points mirror structured project fields, up to the record limit."""
+    points = [str(details[k]) for k in ('topic', 'contribution') if details.get(k)]
+    return (points + [str(task) for task in details.get('tasks') or []])[:40]
+
+
 def from_student(student, original, previous_basic=None, previous_records=(), changed=None):
     """Replace only changed questionnaire blocks; stable slots avoid duplicate imports on retries."""
     data = student.model_dump(mode='json')
@@ -76,11 +82,10 @@ def from_student(student, original, previous_basic=None, previous_records=(), ch
             add('experience', 'section', 'project', '经历自述', raw, description=[raw['manual_story']] if raw.get('manual_story') else [])
         for prefix, items in [('project', projects), ('outcome', outcomes)]:
             for index, item in enumerate(items):
-                desc = [str(item[k]) for k in ('topic', 'contribution') if item.get(k)] + [str(x) for x in item.get('tasks', [])]
                 period = months(item.get('period', item.get('date', '')))
                 add('experience', f'{prefix}:{index}', category_for(item.get('types', item.get('type', ''))), item.get('name'), item,
                     role=str(item.get('role', item.get('authorship', ''))), organization=str(item.get('organization', item.get('venue', ''))),
-                    description=desc[:40], level=str(item.get('award', item.get('level', ''))),
+                    description=experience_description(item), level=str(item.get('award', item.get('level', ''))),
                     start_month=period[0] if period and prefix == 'project' else '',
                     end_month=period[-1] if period and (len(period) > 1 or prefix == 'outcome') else '')
     if 'skills' in changed and data['skills'] != StudentProfile().model_dump()['skills']:
@@ -157,8 +162,7 @@ def project(student, basic, records):
                 if r.category in ('competition', 'honor', 'publication'):
                     raw['date'] = r.end_month or r.start_month
             # Empty points/level also represent an intentional edit: do not resurrect old details.
-            original = [str(r.details[k]) for k in ('topic', 'contribution') if r.details.get(k)] + [str(x) for x in r.details.get('tasks', [])]
-            if r.description != original:
+            if r.description != experience_description(r.details):
                 raw['contribution'] = '\n'.join(r.description)
                 raw.pop('topic', None); raw.pop('tasks', None)
             original_level = str(r.details.get('award', r.details.get('level', '')))
