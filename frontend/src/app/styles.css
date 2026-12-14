@@ -182,8 +182,9 @@ body, input, textarea { caret-color: var(--accent); }
 
 /* ---------- page frame ---------- */
 .main-content { width: 100%; max-width: calc(var(--content) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-8) var(--gutter) var(--space-12); flex: 1; min-width: 0; }
-.app-shell:has(> .site-footer) > .main-content { min-height: calc(100dvh - var(--header-h)); }
-.app-shell:has(.section-tabs) > .main-content { min-height: calc(100dvh - var(--header-h) - var(--tabs-h)); }
+/* Full-height pages (materials editor/preview) already own the viewport; don't stretch them past the shell. */
+.app-shell:has(> .site-footer) > .main-content:not(:has(.material-workspace, .material-preview-page)) { min-height: calc(100dvh - var(--header-h)); }
+.app-shell:has(.section-tabs) > .main-content:not(:has(.material-workspace, .material-preview-page)) { min-height: calc(100dvh - var(--header-h) - var(--tabs-h)); }
 .main-content:focus:not(:focus-visible) { outline: none; }
 .welcome-heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4) var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-8); }
 .welcome-heading h1, .page-title { margin: 0; font-size: var(--font-2xl); line-height: var(--leading-heading); font-weight: var(--weight-semibold); }
