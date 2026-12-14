@@ -96,6 +96,8 @@
 .discovery-limits { align-self: center; }
 .discovery-limits summary { font-size: 1rem; color: var(--accent); }
 .discovery-workspace { min-width: 0; scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + 20px); }
+/* The scroll target needs final geometry even under the global reduced-motion duration. */
+.discovery-result-heading, .discovery-progress { transition-property: none; }
 .discovery-result-heading { border-top: 2px solid var(--accent); padding-top: 1.5rem; }
 .discovery-result-heading h2 { margin-bottom: 0; }
 .discovery-progress { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: baseline; padding-bottom: .85rem; color: var(--accent); }

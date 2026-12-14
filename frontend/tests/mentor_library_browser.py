@@ -54,6 +54,8 @@ def verify(browser, width, operation):
     expect(matching).to_have_attribute('href', '/mentor-discovery')
     matching.click()
     expect(page).to_have_url(SITE+'/mentor-discovery')
+    expect(page.get_by_text('这次想找谁', exact=True)).to_have_count(0)
+    assert page.locator('.discovery-goal').bounding_box()['y'] < page.locator('.discovery-mode').bounding_box()['y']
     history_toggle = page.locator('.discovery-history summary')
     expect(history_toggle).to_contain_text('查找记录')
     assert not page.locator('.discovery-history').evaluate('node=>node.open')
@@ -74,6 +76,12 @@ def verify(browser, width, operation):
     expect(page).to_have_url(SITE+'/mentor-discovery?job=B')
     expect(result.get_by_role('heading', name='查找 B')).to_be_visible()
     expect(result.locator('.discovery-run')).to_be_visible()
+    expect(result.locator('.discovery-run [data-pose="run"]')).to_be_visible()
+    page.wait_for_function("""() => {
+        const box = document.querySelector('.discovery-progress').getBoundingClientRect();
+        const header = document.querySelector('.app-header').getBoundingClientRect();
+        return Math.abs(box.top + box.height / 2 - (innerHeight + header.height) / 2) < 3;
+    }""")
     assert page.locator('.discovery-form').bounding_box()['y'] < result.bounding_box()['y'] < history_toggle.bounding_box()['y']
     assert actions == [('A', operation)]
     states['A'] = job('A', 'cancelled' if operation=='cancel' else 'queued')

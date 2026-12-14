@@ -121,16 +121,42 @@ export default function DiscoveryPage() {
   const loaded = !!current.data;
   useEffect(() => {
     if (!loaded || !selected) return;
-    const frame = requestAnimationFrame(() => {
-      const node = results.current;
-      if (!node || !node.getClientRects().length) return;
-      const short = node.offsetHeight + 128 <= window.innerHeight;
-      node.scrollIntoView({
-        block: short ? 'center' : 'start',
+    const node = results.current;
+    const layout = node?.parentElement;
+    if (!node || !layout) return;
+    const centerResults = () => {
+      const header = document.querySelector('.app-header')?.getBoundingClientRect().height ?? 0;
+      const report = node.getBoundingClientRect();
+      const tall = report.height > window.innerHeight - header;
+      // Keep the start of a long report visible when centering the first match.
+      const focus = searching ? node.querySelector('.discovery-progress')
+        : tall ? node.querySelector('.discovery-candidate header') : node;
+      const box = (focus ?? node).getBoundingClientRect();
+      const centered = box.top + box.height / 2 - (window.innerHeight + header) / 2;
+      const shift = tall && !searching ? Math.min(centered, report.top - header - 12) : centered;
+      const top = Math.max(0, window.scrollY + shift);
+      // A collapsed history may leave too little room below the waiting panel to center it.
+      const extra = Math.ceil(top + window.innerHeight - document.documentElement.scrollHeight);
+      if (extra > 0) layout.style.paddingBottom = `${extra}px`;
+      window.scrollTo({
+        top,
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
+    };
+    // Suspense may still hide the page. Measure after the first visible layout,
+    // then stop observing so follow-up matches and manual scrolling stay put.
+    let frame = 0;
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.height) return;
+      observer.disconnect();
+      frame = requestAnimationFrame(centerResults);
     });
-    return () => cancelAnimationFrame(frame);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      layout.style.removeProperty('padding-bottom');
+    };
   }, [selected, loaded, searching]);
   const start = () => {
     const body = { profile_revision: useProfile ? revision || profiles.data?.latest?.profile_revision || 0 : null, question: question.trim(), max_searches: maxSearches, max_pages: maxPages };
