@@ -153,10 +153,8 @@ body, input, textarea { caret-color: var(--accent); }
 .app-header-bar, .section-tabs-inner { max-width: calc(var(--content) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
 .app-header-bar { height: var(--header-h); display: flex; align-items: center; gap: var(--space-6); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--ink); flex-shrink: 0; }
-.brand-mark { width: var(--space-8); height: var(--space-8); display: inline-grid; place-items: center; flex-shrink: 0; color: var(--ink); }
-.brand-name { display: inline-flex; align-items: baseline; gap: var(--space-1); font-size: var(--font-lg); font-weight: var(--weight-medium); white-space: nowrap; }
-.brand-wordmark { font-family: "Yanlu Display", var(--font); font-weight: var(--weight-regular); font-size: var(--font-xl); }
-.brand-ai { font-size: var(--font-sm); }
+.yanlu-lockup { display: block; width: 110px; height: auto; }
+@media (max-width: 560px) { .yanlu-lockup { width: 86px; } }
 .primary-nav { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
 .primary-nav a { font-weight: var(--weight-medium); display: inline-flex; align-items: center; position: relative; height: var(--header-h); padding: 0 var(--space-2); border-radius: var(--radius); font-size: var(--font-md); color: var(--muted); text-decoration: none; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .primary-nav a:hover { color: var(--ink); background: var(--gray-100); } }
