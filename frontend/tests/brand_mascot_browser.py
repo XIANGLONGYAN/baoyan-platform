@@ -102,7 +102,7 @@ def verify(browser, width, height, reduced):
     page.locator('.campus-cover img, .campus-header img').evaluate_all('images => Promise.all(images.map(img => img.decode()))')
     expect(page.locator('.campus-cover picture')).to_have_count(1)
     desk = page.locator('.campus-cover picture img')
-    expect(desk).to_have_attribute('alt', '研路工作台示例，消息中心列出给林老师发简历、上传盖章成绩单、6 月 18 日夏令营申请截止和面试练习')
+    expect(desk).to_have_attribute('alt', '申请书桌示例，简历旁放着意向导师便签和夏令营截止日历')
     expect(page.locator('.campus-cover h1 img')).to_have_attribute('src', logo.get_attribute('src'))
     compact = width <= 760 or (width <= 990 and height >= width)
     portrait_art = width <= 600 or (width <= 990 and width / height <= .8)
