@@ -170,7 +170,7 @@ def test_stored_fingerprint_ignores_default_flag(tmp_path):
     store.init()
     payload = ProfileWrite.model_validate(submission())
     store.confirm("synthetic-owner", payload)
-    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete", "contact", "basic", "resume_records"})
+    legacy = payload.model_dump(mode="json", exclude={"allow_incomplete", "contact", "basic", "resume_records", "review_changes"})
     with sqlite3.connect(store.path) as c:
         stored = c.execute("SELECT request_hash FROM profiles").fetchone()[0]
     assert stored == hashlib.sha256(canonical(legacy).encode()).hexdigest()
