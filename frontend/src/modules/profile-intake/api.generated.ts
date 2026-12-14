@@ -925,12 +925,23 @@ export interface components {
              */
             start_month: string;
         };
+        /** ReviewExperience */
+        ReviewExperience: {
+            /** Contribution */
+            contribution: string;
+            /** Name */
+            name: string;
+        };
         /** ReviewReply */
         ReviewReply: {
             /** Changes */
             changes: components["schemas"]["ProfileCorrection"][];
             /** Question */
             question: string;
+            /** Record Previews */
+            record_previews?: {
+                [key: string]: components["schemas"]["ReviewExperience"];
+            };
             /** Summary */
             summary: string;
         };

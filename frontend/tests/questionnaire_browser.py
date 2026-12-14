@@ -49,6 +49,11 @@ DROP_PARSE = """(() => {
       await response.text();
       throw new TypeError('Failed to fetch');
     }
+    if (window.__dropReview && String(args[0]?.url ?? args[0]).endsWith('/profile-intake/review')) {
+      window.__dropReview = false;
+      await response.text();
+      throw new TypeError('Failed to fetch');
+    }
     return response;
   };
 })();"""
@@ -63,6 +68,10 @@ def open_page(browser, client, width):
 async def synthetic_model(_settings, operation, content):
     if operation == 'profile-review':
         data = json.loads(content)
+        if data['stage'] == '单次修改' and data['records']:
+            return dict(summary='已核对项目和住宿要求。', question='', changes=[
+                dict(field='experience', record=1, value='清洗问卷并复核结果'),
+                dict(field='supplement', record=0, value='不需要住宿')]), {}
         final = data['stage'] in ('最终核对', '单次修改')
         return dict(summary='已核对研究方向和地区。', question='' if final else data['stage'] + '，还有要补充的吗？',
                     changes=[dict(field='topic', record=0, value='城市交通'), dict(field='regions', record=0, value='杭州')]), {}
@@ -119,14 +128,18 @@ def journey(browser, client, origin, width):
         page.screenshot(path=PROOF / f'start-{width}.png')
         frame.locator('#next').click()
         # An unanswered question never blocks 下一步 (question 1 is skipped here, then answered after coming back).
-        with page.expect_response(lambda r: r.url.endswith('/original/draft') and r.request.method == 'POST'):
+        def saved_second_question(response):
+            return (response.url.endswith('/original/draft') and response.request.method == 'POST'
+                    and response.request.post_data_json['state']['page'] == 1 and response.ok)
+
+        with page.expect_response(saved_second_question):
             frame.locator('#next').click()
         expect(frame.locator('#chapter-toggle')).to_contain_text('第 2/18 题')
         expect(frame.locator('#error')).to_have_text('')
         frame.locator('#prev').click()
         expect(frame.locator('#chapter-toggle')).to_contain_text('第 1/18 题')
         frame.get_by_role('checkbox', name='正在准备材料', exact=True).check()
-        with page.expect_response(lambda r: r.url.endswith('/original/draft') and r.request.method == 'POST'):
+        with page.expect_response(saved_second_question):
             frame.locator('#next').click()
         profile.wait_for(lambda: profile.call(client, 'GET', '/profile-intake/original/state')['state']['page'] == 1, 'page was not auto-saved')
         assert profile.call(client, 'GET', '/profile-intake')['latest'] is None
@@ -334,14 +347,29 @@ def review_journey(browser, client, origin, width):
         expect(panel.get_by_text('开始核对')).to_be_disabled()
         panel.get_by_role('checkbox').check()
         panel.get_by_text('开始核对').click()
+        ids = []
+        def track_review(request):
+            if request.url.endswith('/profile-intake/review'):
+                ids.append(request.post_data_json['request_id'])
+        page.on('request', track_review)
         for i, answer in enumerate(('参与校园出行问卷分析', '想在杭州做城市交通研究', '')):
             expect(panel).to_contain_text(f'第 {i+1} / 3 轮')
             if answer:
                 panel.get_by_role('textbox').fill(answer)
+                if i == 0:
+                    with patch.object(assist, 'call_model', side_effect=assist.AssistanceError('MODEL_QUOTA', '模拟限流', 429)):
+                        panel.get_by_text('发送回答').click()
+                        expect(panel.get_by_role('alert')).to_contain_text('限流')
+                else:
+                    page.evaluate('window.__dropReview = true')
+                    panel.get_by_text('发送回答').click()
+                    expect(panel.get_by_role('alert')).to_be_visible()
+                expect(panel.get_by_role('textbox')).to_have_value(answer)
                 panel.get_by_text('发送回答').click()
             else:
                 panel.get_by_text('跳过本轮').click()
         expect(panel.get_by_text('核对整理结果')).to_be_visible()
+        assert ids[0] != ids[1] and ids[2] == ids[3] and ids[1] != ids[2]
         assert profile.status(client)['latest'] is None
         expect(panel.get_by_text('确认保存')).to_be_disabled()
         panel.get_by_role('checkbox', name='研究方向').check()
@@ -361,6 +389,26 @@ def review_journey(browser, client, origin, width):
         page.reload()
         expect(page.locator('.pb-target')).to_contain_text('杭州')
         assert profile.status(client)['latest']['student_profile']['interests']['custom_topic'] == '绿色交通'
+
+        payload = confirmation(profile.status(client)['latest']['profile_revision'])
+        payload['profile']['student_profile']['supplement'] = {'text': '需要住宿'}
+        profile.call(client, 'POST', '/profile-intake/original/confirm', json=payload)
+        page.reload()
+        page.get_by_role('button', name='用 AI 修改').click()
+        edit.get_by_role('textbox').fill('项目贡献改为清洗问卷并复核结果，不需要住宿')
+        edit.get_by_role('checkbox').check()
+        edit.get_by_text('查看修改建议').click()
+        expect(edit.get_by_text('原内容 · 本人训练基线并完成12次实验', exact=True)).to_be_visible()
+        expect(edit.get_by_text('原内容 · 需要住宿', exact=True)).to_be_visible()
+        edit.get_by_role('checkbox', name='合成课程项目 · 本人贡献').check()
+        edit.get_by_role('checkbox', name='补充说明').check()
+        page.screenshot(path=PROOF / f'review-confirm-{width}.png')
+        edit.get_by_text('确认保存').click()
+        expect(edit).to_have_count(0)
+        current = profile.status(client)['latest']['student_profile']
+        assert current['experience']['projects'][0]['topic'] == '原始研究内容'
+        assert current['experience']['projects'][0]['contribution'] == '清洗问卷并复核结果'
+        assert current['supplement']['notes'] == '不需要住宿' and not current['supplement'].get('text')
 
 
 def main():

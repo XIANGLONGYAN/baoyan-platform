@@ -17,14 +17,17 @@ const labels: Record<Change['field'], string> = {
 };
 const topics = ['核对经历', '确认偏好', '补充遗漏'];
 
-function previous(change: Change, student: Partial<StudentProfile>, latest: ProfileRecord | null) {
+function previous(change: Change, student: Partial<StudentProfile>, record?: components['schemas']['ReviewExperience']) {
   switch (change.field) {
-    case 'experience': return latest?.resume_records?.find(r => r.id === change.record_id)?.description?.join('；');
+    case 'experience': return record?.contribution;
     case 'topic': return student.interests?.custom_topic;
     case 'regions': return student.location?.preferred_regions?.join('、') || student.location?.mode;
     case 'guidance': return student.guidance?.notes;
     case 'career': return student.career?.notes;
-    case 'supplement': return student.supplement?.notes;
+    case 'supplement': {
+      const supplement = student.supplement;
+      return [...new Set([supplement?.text, supplement?.notes].filter(v => typeof v === 'string' && v.trim()))].join('；');
+    }
   }
 }
 
@@ -32,6 +35,8 @@ function explain(e: unknown) {
   if (e instanceof ApiError) {
     if (e.code === 'MODEL_NOT_CONFIGURED') return '当前未启用 AI，仍可手动修改或直接保存问卷。';
     if (e.code === 'MODEL_INVALID_OUTPUT') return '这次整理的内容不完整，请重新整理。';
+    if (e.code === 'MODEL_DAILY_LIMIT') return '今日智能分析额度已用完，可以手动修改或明天继续。';
+    if (e.code === 'MODEL_QUOTA') return '模型服务暂时限流或额度不足，回答已保留，请稍后重试。';
     if (e.status === 429) return '本次 AI 调用达到限额，请稍后重试。';
     if (e.status === 409) return '个人画像已更新，或上次请求还未结束。请先保留回答，重新打开核对。';
     if (e.status === 422) return '请检查申请信息、地区和经历内容后再试。';
@@ -95,7 +100,10 @@ export function ProfileReview({ owner, latest, questionnaire, onClose, onSaved }
       if (!alive.current) return;
       setDialogue(next); setReply(result); if (!editing) setDraft(''); setChosen([]);
     } catch (e) {
-      if (e instanceof ApiError && e.status >= 500) attempt.current.signature = '';
+      // Only a confirmed model failure needs a new ID. Keep it for interrupted requests.
+      if (e instanceof ApiError && ['MODEL_QUOTA', 'MODEL_INVALID_OUTPUT', 'MODEL_UNAVAILABLE', 'MODEL_TIMEOUT'].includes(e.code)) {
+        attempt.current.signature = '';
+      }
       if (alive.current) setError(explain(e));
     } finally { if (alive.current) setBusy(undefined); }
   }
@@ -142,13 +150,13 @@ export function ProfileReview({ owner, latest, questionnaire, onClose, onSaved }
       {final && reply && <>
         <p>{reply.changes.length ? '勾选要写入画像的内容，保存前可以直接修改。' : '没有需要写入的改动。'}</p>
         {reply.changes.map((change,i) => {
-          const record = base?.resume_records?.find(r => r.id === change.record_id);
-          const label = record?.name || labels[change.field];
-          const old = previous(change, student, base);
+          const record = change.record_id ? reply.record_previews?.[change.record_id] : undefined;
+          const label = record ? record.name + ' · 本人贡献' : labels[change.field];
+          const old = previous(change, student, record);
           return <div className="review-change" key={i}>
             <label className="review-check"><input type="checkbox" checked={chosen.includes(i)} disabled={!!busy}
               onChange={e => setChosen(e.target.checked ? [...chosen, i] : chosen.filter(j => j !== i))} />{label}</label>
-            <p>{old ? '原内容 · ' + old : '新增'}</p>
+            <p>{old ? '原内容 · ' + old : record ? '原贡献未填写' : '新增'}</p>
             <textarea aria-label={label + '的新内容'} disabled={!!busy} rows={2} maxLength={1200} value={change.value}
               onChange={e => setReply({ ...reply, changes: reply.changes.map((item, j) => j === i ? { ...item, value: e.target.value } : item) })} />
           </div>;
