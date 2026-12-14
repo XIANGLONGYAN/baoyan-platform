@@ -59,8 +59,8 @@ export default function PublicHome() {
     <main id="main-content" tabIndex={-1}>
       <section className="campus-cover" aria-labelledby="campus-title">
         <picture>
-          <source media="(max-width: 760px), (max-width: 990px) and (orientation: portrait)" srcSet={mobileDesk} />
-          <img src={desk} width="2400" height="1233" fetchPriority="high" alt="申请书桌示例，简历旁放着意向导师便签和夏令营截止日历" />
+          <source media="(max-width: 600px), (max-width: 990px) and (max-aspect-ratio: 4/5)" srcSet={mobileDesk} />
+          <img src={desk} width="2400" height="1233" fetchPriority="high" alt="研路工作台示例，消息中心列出给林老师发简历、上传盖章成绩单、6 月 18 日夏令营申请截止和面试练习" />
         </picture>
         <div className="campus-width campus-cover-ink">
           <h1 id="campus-title"><BrandIdentity wordmark /></h1>

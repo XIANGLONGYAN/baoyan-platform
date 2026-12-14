@@ -28,6 +28,10 @@ def routes(method, path, query, body):
                 'checked_in': False, 'card': None, 'streak_days': 0, 'total_days': 0}
     if path == '/mentor-library/mentors':
         return {'items': [], 'total': 0}
+    if path == '/mentor-intents':
+        return {'items': [], 'total': 0, 'active': 0, 'archived': 0}
+    if path in ('/mentor-outreach/capabilities', '/mentor-discovery/capabilities'):
+        return {'ready': False, 'note': '', 'can_view_snapshots': False}
     if path in ('/information-library/items', '/information-library/sources'):
         return {'items': [], 'tags': [], 'total': 0, 'offset': 0, 'limit': 20}
     if path == '/information-library/capabilities':
@@ -98,9 +102,11 @@ def verify(browser, width, height, reduced):
     page.locator('.campus-cover img, .campus-header img').evaluate_all('images => Promise.all(images.map(img => img.decode()))')
     expect(page.locator('.campus-cover picture')).to_have_count(1)
     desk = page.locator('.campus-cover picture img')
+    expect(desk).to_have_attribute('alt', '研路工作台示例，消息中心列出给林老师发简历、上传盖章成绩单、6 月 18 日夏令营申请截止和面试练习')
     expect(page.locator('.campus-cover h1 img')).to_have_attribute('src', logo.get_attribute('src'))
     compact = width <= 760 or (width <= 990 and height >= width)
-    assert desk.evaluate('img => img.naturalWidth') == (1080 if compact else 2400)
+    portrait_art = width <= 600 or (width <= 990 and width / height <= .8)
+    assert desk.evaluate('img => img.naturalWidth') == (1080 if portrait_art else 2400)
     if reduced == 'reduce':
         expect(page.locator('.campus-cover picture')).to_have_css('animation-name', 'none')
     links = page.locator('.campus-module-nav a')
@@ -128,6 +134,10 @@ def verify(browser, width, height, reduced):
 
     # The profile demo follows the same chapter clock as the other four demos.
     profile = page.locator('#profile')
+    entries = profile.locator('.campus-entries a')
+    expect(entries).to_have_text(['入门问卷', '个人画像', '我的材料'])
+    assert entries.evaluate_all("""links => links.every(link =>
+      link.offsetTop === links[0].offsetTop && link.scrollWidth <= link.clientWidth + 1)""")
     page.get_by_role('link', name='看模块演示').click()
     expect(page).to_have_url(SITE + '/#profile')
     page.wait_for_function("Math.abs(document.getElementById('profile').getBoundingClientRect().top) < 3")
