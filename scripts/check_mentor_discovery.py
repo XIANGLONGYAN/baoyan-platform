@@ -77,7 +77,7 @@ async def run(with_model, discipline):
                     assert result['status'] == 'succeeded' and result['result']['candidates'], 'Real discovery did not produce verified candidates: ' + str(result.get('error') or result['status'])
                     for source in result['result']['sources']:
                         snapshot = await client.get(f"{BASE}/jobs/{identifier}/sources/{source['id']}")
-                        assert snapshot.status_code == 200 and snapshot.json()['text']
+                        assert snapshot.status_code == 403 and snapshot.json()['detail']['code'] == 'ADMIN_REQUIRED'
                     assert result['result']['usage']['search_requests'] > 0 and result['result']['usage']['fetch_requests'] > 0
                 else:
                     # No enqueue: validate private routes without spending on provider calls.

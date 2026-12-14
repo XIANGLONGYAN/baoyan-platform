@@ -10,13 +10,11 @@ CONFLICTS = [set(group) for group in (
     ('read_mentor_papers', 'read_paper'),
     ('read_interview_experiences', 'scroll_experience_posts'),
     ('organize_materials', 'check_file_names', 'clean_desktop'),
-    ('contact_mentor', 'polish_email'),
+    ('contact_mentor', 'polish_email', 'email_subject'),
+    ('read_mentor_papers', 'compare_abstracts'),
+    ('list_source', 'close_tabs'),
     ('study_major', 'fill_knowledge_gap'),
 )]
-MESSAGES = ['状态不错，把准备好的事情往前推一步。', '顺着节奏，完成一件小事。',
-            '一点点积累，也算进展。', '按自己的节奏来。', '放慢一点，先检查手头的事情。',
-            '给自己留些余地，不必事事赶在今天。', '今天少给自己加戏，把手头一件事做完。']
-
 
 def draw(now: datetime, rng=None) -> Card:
     rng = rng or random.SystemRandom()
@@ -38,5 +36,5 @@ def draw(now: datetime, rng=None) -> Card:
             items.append(Activity(id=selected['id'], title=selected['title'],
                                   reason=rng.choice(selected[f'{direction}_reasons'])))
         result[direction] = items
-    return Card(fortune=FORTUNES[fortune], message=MESSAGES[fortune], **result,
+    return Card(fortune=FORTUNES[fortune], message=rng.choice(content["messages"][fortune]), **result,
                 content_version=content['version'], checked_at=now)

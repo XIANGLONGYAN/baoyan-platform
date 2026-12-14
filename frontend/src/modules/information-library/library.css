@@ -384,3 +384,11 @@
 
 .favorites-page [role=status],.information-pagination,.notice-pagination { font-variant-numeric:tabular-nums; }
 .favorites-page .information-list h2 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.favorites-page .favorites-empty { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: clamp(310px, 48dvh, 520px); border: 0; border-block: 1px solid var(--line); border-radius: 0; background: var(--surface-sunken); }
+.favorites-empty > svg { color: var(--accent); }
+.favorites-empty .information-actions { margin: .75rem 0; justify-content: center; }
+.favorites-empty h2 { margin: 1rem auto .4rem; font-size: 1.35rem; }
+.favorites-empty p { color: var(--muted); margin-top: .25rem; }
+.favorites-empty .button { min-height: 44px; gap: .45rem; text-decoration: none; }
+.favorites-empty .button.button--primary { color: var(--surface); }
+@media(max-width: 560px) { .favorites-page .favorites-empty { padding: 1.3rem .65rem; } }

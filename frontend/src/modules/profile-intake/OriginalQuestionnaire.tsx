@@ -9,6 +9,7 @@ import { ApiError, request } from '../../shared/http';
 import { getIntake, intakeError, profileStatusQuery, recordVisit, type ProfileRecord, type ProfileStatus } from './api';
 import type { components } from './api.generated';
 import { originalDocument } from './original-document';
+import { ProfileReview } from './ProfileReview';
 import { PageHead } from '../../shared/PageHead';
 import { Loading } from '../../shared/Loading';
 import './intake.css';
@@ -41,6 +42,7 @@ function QuestionnaireSession({ initial, owner, currentResume }: { initial: Orig
   const [busy, setBusy] = useState(false);
   const [leave, setLeave] = useState(false);
   const [clear, setClear] = useState(false);
+  const [review, setReview] = useState<{ profile: Json; state: Json; latest: ProfileRecord | null } | null>(null);
   const [editing, setEditing] = useState(!initial.last_saved_at);
   const resetOnLoad = useRef(false);
   const [snapshotReady, setSnapshotReady] = useState(initial.state !== null);
@@ -64,7 +66,10 @@ function QuestionnaireSession({ initial, owner, currentResume }: { initial: Orig
   useLayoutEffect(() => {
     const node = frame.current;
     if (!node || !editing) return;
-    const fit = () => { node.style.height = `${Math.max(0, window.innerHeight - node.getBoundingClientRect().top - (window.document.querySelector<HTMLElement>('.site-footer')?.offsetHeight ?? 0) - 8)}px`; };
+    const fit = () => {
+      const top = node.getBoundingClientRect().top + window.scrollY;
+      node.style.height = `${Math.max(300, window.innerHeight - top - 8)}px`;
+    };
     const observer = new ResizeObserver(fit);
     if (node.parentElement) observer.observe(node.parentElement);
     window.addEventListener('resize', fit); window.visualViewport?.addEventListener('resize', fit); fit();
@@ -104,6 +109,23 @@ function QuestionnaireSession({ initial, owner, currentResume }: { initial: Orig
     const receive = async (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow || event.origin !== window.location.origin || event.data?.channel !== channel) return;
       const message = event.data;
+      if (message.type === 'yanlu-review-profile' && !busyRef.current) {
+        busyRef.current = true;
+        setBusy(true);
+        setError('');
+        try {
+          await draftQueue.current;
+          if (draftFailed.current) throw Error('问卷草稿未保存，请先核对页面上的提示。');
+          const fresh = await getIntake(undefined, owner);
+          if (alive.current) setReview({ ...message.state, latest: fresh.latest });
+        } catch (problem) {
+          if (alive.current) setError(problem instanceof Error && !(problem instanceof ApiError) ? problem.message : errorText(problem));
+        } finally {
+          busyRef.current = false;
+          if (alive.current) setBusy(false);
+        }
+        return;
+      }
       if (message.type === 'yanlu-original-download') { dump(message.state, '研路AI-填写进度.json'); return; }
       if (message.type === 'yanlu-original-autosave') { autoSave(message.state); return; }
       if (message.type === 'yanlu-original-show-history') { navigate('/profile'); return; }
@@ -159,6 +181,8 @@ function QuestionnaireSession({ initial, owner, currentResume }: { initial: Orig
   if (!editing) return <><Head /><section className="page-narrow questionnaire-status"><h2>{initial.questionnaire_complete ? '问卷已填完' : '问卷还没填完'}</h2><p>上次保存：{new Date(initial.last_saved_at!).toLocaleDateString('zh-CN')}</p><div className="intake-actions">{initial.questionnaire_complete ? <Link className="button button--primary" to="/profile">去个人画像修改</Link> : <button className="button button--primary" onClick={() => setEditing(true)}>继续填写</button>}<button className="button button--secondary" onClick={() => setClear(true)}>重新填一遍</button></div></section><Dialog open={clear} onClose={() => setClear(false)} title="重新填一遍？"><p>清空问卷里的答案？已保存到个人画像的内容不受影响。</p><div className="intake-actions"><button className="button button--secondary" onClick={() => setClear(false)}>取消</button><button className="button button--primary" onClick={() => { setClear(false); resetOnLoad.current = true; setEditing(true); }}>重新填写</button></div></Dialog></>;
 
   return <>
+    {review && <ProfileReview latest={review.latest} owner={owner} questionnaire={{ profile: review.profile, state: review.state }}
+      onClose={() => setReview(null)} onSaved={() => { setReview(null); setLeave(true); }} />}
     <Head><button className="button button--primary" type="button" disabled={busy || !snapshotReady} onClick={() => command('save')}><Save size={16} aria-hidden="true" />{busy ? '处理中…' : '保存'}</button><button className="button button--secondary" type="button" onClick={() => command('download')}><Download size={16} aria-hidden="true" />下载</button><button className="button button--secondary" type="button" disabled={busy} onClick={() => setClear(true)}><Trash2 size={16} aria-hidden="true" />清空</button></Head>
     {notice && <p className="intake-notice" role="status">{notice}</p>}{error && <p className="intake-error" role="alert">{error}</p>}
     <iframe ref={frame} className="original-questionnaire-frame" title="入门问卷" srcDoc={document} inert={busy} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals" onLoad={() => { if (resetOnLoad.current) { resetOnLoad.current = false; command('clear'); } }} />

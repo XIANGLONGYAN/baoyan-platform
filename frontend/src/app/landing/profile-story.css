@@ -6,7 +6,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 26px 6% 12px;
+  padding: 30px 6% 36px;
 }
 .profile-desk[data-step="1"] { --sheet-turn: -.45deg; --under-turn: -1deg; --mark: 100%; }
 .profile-desk[data-step="2"] { --sheet-turn: 0deg; --under-turn: -1.7deg; }
@@ -38,7 +38,7 @@
 .profile-masthead { border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
 .profile-document .profile-masthead h3 { margin: 0; color: var(--ink); font: 600 28px/1.25 var(--serif); }
 .profile-fields { position: relative; padding-block: 9px 5px; }
-.profile-field-label { color: var(--pine); font-size: 12px; font-weight: 650; }
+.profile-field-label { color: var(--pine); font-size: 15px; font-weight: 650; }
 .profile-fields h4 { margin: 1px 0 0; color: var(--ink); font: 600 17px/1.5 var(--serif); }
 .profile-annotation {
   position: absolute;
@@ -83,29 +83,29 @@
   column-gap: 9px;
   min-height: 44px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 .profile-foot > span { display: inline-flex; align-items: center; gap: 5px; }
 .profile-foot .profile-save {
   min-height: 44px;
   padding-inline: 0;
-  font-size: 13px;
+  font-size: 15px;
   text-decoration: underline;
   text-underline-offset: .25em;
 }
-.profile-desk .profile-uses { margin: 12px 2% 0; font-size: 12px; }
-.profile-uses[aria-hidden="true"] { visibility: hidden; }
 
 @media (max-width: 680px) {
-  .profile-desk { padding: 16px 4% 6px; }
+  .profile-desk { padding: 20px 4% 26px; }
   .profile-document { padding: 12px 5% 2px; }
   .profile-document .profile-masthead h3 { font-size: 24px; }
   .profile-writing .profile-sentence, .profile-writing .profile-revision { font-size: 16px; }
   .profile-fields h4 { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .profile-sentence span { animation: story-writing .7s ease both; }
   .profile-document, .profile-stack::before { transition: transform .54s cubic-bezier(.2,.75,.2,1); }
   .profile-sentence span { transition: background-size .65s ease-out; }
   .profile-annotation { transition: opacity .2s, transform .26s ease-in; }
   .profile-desk[data-step="1"] .profile-annotation { transition-delay: .35s; }
 }
+@keyframes story-writing { from { opacity: 0; } to { opacity: 1; } }

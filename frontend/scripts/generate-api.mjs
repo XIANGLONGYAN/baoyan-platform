@@ -139,7 +139,7 @@ from baoyan.modules.mentor_matching.discovery_api import create_router
 from baoyan.modules.mentor_matching.discovery import DiscoveryStore
 from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
-app.include_router(create_router(DiscoveryStore(Path('unused.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), lambda: 'schema-only', lambda _: None))
+app.include_router(create_router(DiscoveryStore(Path('unused.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), lambda: 'schema-only', lambda _: None, lambda: None))
 print(json.dumps(app.openapi(), ensure_ascii=False))
 `, interview: `
 import json

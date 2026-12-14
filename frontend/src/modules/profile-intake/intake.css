@@ -2,6 +2,8 @@
 .intake-original-page { max-width: none; }
 .original-questionnaire-frame { display: block; width: 100%; height: 50dvh; min-height: 0; border: 0; background:var(--surface); }
 body.questionnaire-active .main-content { padding-bottom:0; }
+/* The fixed companion would cover the iframe's bottom-right save action. */
+body.questionnaire-active:has(.original-questionnaire-frame) .bumilu:not(:has(.bumilu-panel)) { display:none; }
 body.questionnaire-active .intake-original-page { max-width: var(--content); }
 .questionnaire-consent { display: flex; align-items: center; gap:var(--space-2); }
 .questionnaire-status { padding-block:var(--space-8); }

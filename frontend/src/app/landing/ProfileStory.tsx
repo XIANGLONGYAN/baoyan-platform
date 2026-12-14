@@ -4,9 +4,9 @@ import { experience } from "./scenes";
 import "./profile-story.css";
 
 const sheets = [
-  { title: "入门问卷", label: "科研经历", heading: "你在这个项目里做了什么？", footer: "校园出行研究 · 问卷原稿", icon: PencilLine },
-  { title: "个人画像", label: "科研与实践", heading: "校园出行研究", footer: "核对原文，存入个人画像", icon: Check },
-  { title: "申请简历", label: "项目经历", heading: "校园出行研究", footer: "简历草稿 · 可编辑", icon: FilePenLine },
+  { title: "入门问卷", label: "科研经历", heading: "你在这个项目里做了什么？", footer: "问卷草稿", icon: PencilLine },
+  { title: "个人画像", label: "科研与实践", heading: "校园出行研究", footer: "科研经历已更新", icon: Check },
+  { title: "申请简历", label: "项目经历", heading: "校园出行研究", footer: "申请简历 · v1", icon: FilePenLine },
 ] as const;
 
 export function ProfileStory({ step, onEditStart }: { step: number; onEditStart: () => void }) {
@@ -27,7 +27,7 @@ export function ProfileStory({ step, onEditStart }: { step: number; onEditStart:
         </div>
         <div className="profile-writing">
           <p className="profile-sentence" aria-hidden={isResume || undefined}>
-            <span>{isResume ? draft + "\u200b" : experience}</span>
+            <span key={step}>{isResume ? draft + "\u200b" : experience}</span>
           </p>
           {isResume && <textarea className="profile-revision" aria-label="示例简历中的科研经历"
             rows={2} value={draft} onFocus={onEditStart} onChange={event => setDraft(event.target.value)} />}
@@ -40,8 +40,5 @@ export function ProfileStory({ step, onEditStart }: { step: number; onEditStart:
         </div>
       </article>
     </div>
-    <p className="campus-next-uses profile-uses" aria-hidden={!isResume} inert={!isResume}>
-      用这段经历<a href="#interview">练习面试追问</a>，或将简历<a href="#application">关联到申请清单</a>。
-    </p>
   </div>;
 }

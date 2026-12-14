@@ -143,6 +143,11 @@ export interface components {
         /** DiscoveryCapabilities */
         DiscoveryCapabilities: {
             /**
+             * Can View Snapshots
+             * @default false
+             */
+            can_view_snapshots: boolean;
+            /**
              * Description
              * @default 使用现有DeepSeek接口搜索并读取国内高校、科研院所官网。配置就绪不代表外部服务实时可用。
              */

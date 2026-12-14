@@ -1,28 +1,23 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 
-type Phase = "ready" | "playing" | "paused" | "finished";
+type Phase = "ready" | "playing" | "paused";
 type Playback = { step: number; phase: Phase };
-type Action = "enter" | "advance" | "pause" | "toggle" | "replay" | { select: number };
-const last = 2;
+type Action = "enter" | { advance: number } | "pause" | "toggle" | { select: number };
 const initial: Playback = { step: 0, phase: "ready" };
 
 function playback(state: Playback, action: Action): Playback {
-  if (typeof action === "object") return { step: action.select, phase: action.select === last ? "finished" : "paused" };
+  if (typeof action === "object") {
+    if ("select" in action) return { step: action.select, phase: "paused" };
+    return state.phase === "playing" ? { ...state, step: (state.step + 1) % action.advance } : state;
+  }
   switch (action) {
     case "enter": return state.phase === "ready" ? { ...state, phase: "playing" } : state;
-    case "advance": {
-      if (state.phase !== "playing") return state;
-      const step = Math.min(last, state.step + 1);
-      return { step, phase: step === last ? "finished" : "playing" };
-    }
-    case "pause": return state.phase === "finished" ? state : { ...state, phase: "paused" };
-    case "toggle": return state.phase === "finished" ? { step: 0, phase: "playing" }
-      : { ...state, phase: state.phase === "playing" ? "paused" : "playing" };
-    case "replay": return { step: 0, phase: "playing" };
+    case "pause": return { ...state, phase: "paused" };
+    case "toggle": return { ...state, phase: state.phase === "playing" ? "paused" : "playing" };
   }
 }
 
-export function useChapterPlayback(reducedMotion: boolean) {
+export function useChapterPlayback(reducedMotion: boolean, count: number) {
   const ref = useRef<HTMLElement>(null);
   const [{ step, phase }, dispatch] = useReducer(playback, initial);
   const [active, setActive] = useState(false);
@@ -55,11 +50,11 @@ export function useChapterPlayback(reducedMotion: boolean) {
     if (reducedMotion || !active) return;
     if (phase === "ready") { dispatch("enter"); return; }
     if (phase !== "playing") return;
-    const timer = window.setTimeout(() => dispatch("advance"), 3200);
+    const timer = window.setTimeout(() => dispatch({ advance: count }), 4200);
     return () => window.clearTimeout(timer);
-  }, [active, phase, reducedMotion, step]);
+  }, [active, phase, reducedMotion, step, count]);
   return {
     ref, step, phase, selectStep: (i: number) => dispatch({ select: i }),
-    toggle: () => dispatch("toggle"), pause: () => dispatch("pause"), replay: () => dispatch("replay"),
+    toggle: () => dispatch("toggle"), pause: () => dispatch("pause"),
   };
 }

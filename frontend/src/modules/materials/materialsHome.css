@@ -33,7 +33,13 @@
 .material-folder-actions button[aria-label^="删除"] { color:var(--danger-600); }
 .material-folder-head { background:var(--surface-sunken); border-bottom:1px solid var(--line); }
 .materials-home .material-folder-toggle:disabled { opacity:1; cursor:default; }
-.material-folder-content { padding:0 var(--space-4) var(--space-3); }
+.material-folder-content {
+  padding: 0 var(--space-4) var(--space-3);
+  max-height: clamp(14rem, 36dvh, 22rem);
+  overflow-y: auto;
+  scrollbar-color: var(--brand-500) var(--surface-sunken);
+  scroll-padding-block: .5rem;
+}
 .material-folder-content ul { padding:0; list-style:none; margin:0; }
 .material-folder-content li + li { border-top:1px solid var(--line); }
 .material-item { width:100%; display:flex; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-2); text-align:left; border:0; background:none; color:inherit; text-decoration:none; font-size:var(--font-sm); border-radius:var(--radius); }

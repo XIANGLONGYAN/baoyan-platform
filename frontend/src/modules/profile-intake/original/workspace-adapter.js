@@ -162,6 +162,14 @@ render=function(){
   $('#stages').lastElementChild.remove();
   $('#actions').hidden=false;
   $('#next').textContent=page===-1?'开始填写':page===17?'保存':'下一步';
+  document.getElementById('review-profile')?.remove();
+  if(page===17){
+    const review=btn($('#actions'),'和研路核对',()=>{
+      if(!collectionBusy)workspacePost('yanlu-review-profile',{profile:payload(),state:workspaceSnapshot()});
+    });
+    review.id='review-profile';
+    $('#next').before(review);
+  }
   $('#next').onclick=()=>{
     if(page===17){void submitCollection();return;}
     // A question may be skipped: its answers stay as they are and the next page opens.

@@ -124,6 +124,7 @@ def verify(browser, width):
     expect(page.locator('.ml-result')).to_have_count(3)
     page.goto(SITE+'/mentor-discovery?job=example-discovery')
     expect(page.locator('.discovery-candidate')).to_have_count(3)
+    expect(page.get_by_text('查看本次读取快照')).to_have_count(0)
     page.get_by_role('combobox',name='查找方式').select_option('question')
     expect(page.get_by_role('combobox',name='查找方式')).to_have_value('question')
     keyboard_check(page.get_by_role('combobox',name='查找方式'))
@@ -226,7 +227,7 @@ def verify(browser, width):
         expect(page.locator('.main-content')).to_be_visible()
         if 'library?' in path: expect(page.get_by_role('heading',name='未找到对应导师',exact=True)).to_be_visible()
         if path == '/mentor-outreach': expect(page.get_by_text('还没有准备记录。',exact=True)).to_be_visible()
-        if path == '/mentor-discovery': expect(page.get_by_role('heading',name='先从一个研究问题出发',exact=True)).to_be_visible()
+        if path == '/mentor-discovery': expect(page.locator('[name=research-goal]')).to_be_visible()
         if path == '/mentor-intents': expect(page.get_by_role('heading',name='当前没有符合条件的意向导师',exact=True)).to_be_visible()
         shot(name)
     mode['error']=True

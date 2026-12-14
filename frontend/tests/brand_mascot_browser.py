@@ -28,6 +28,12 @@ def routes(method, path, query, body):
                 'checked_in': False, 'card': None, 'streak_days': 0, 'total_days': 0}
     if path == '/mentor-library/mentors':
         return {'items': [], 'total': 0}
+    if path in ('/information-library/items', '/information-library/sources'):
+        return {'items': [], 'tags': [], 'total': 0, 'offset': 0, 'limit': 20}
+    if path == '/information-library/capabilities':
+        return {'model_configured': False}
+    if path in ('/information-library/folders', '/information-library/summaries', '/mentor-outreach/jobs'):
+        return []
     if path == '/xhs/tasks':
         return []
     return None
@@ -47,11 +53,11 @@ def favicon(page):
 def verify_feature_links(browser):
     """Use the built router and a fresh visitor session for each landing-page link."""
     destinations = {
-        '填写入门问卷': '/application-profile', '我的材料': '/materials',
+        '入门问卷': '/application-profile', '个人画像': '/profile', '我的材料': '/materials',
         '发现导师': '/mentor-library', '匹配比较': '/mentor-discovery',
-        '开始信息搜集': '/research', '消息速递': '/research/messages',
+        '经验搜集': '/research', '收藏夹': '/research/library', '联系准备': '/mentor-outreach', '消息速递': '/research/messages',
         '文字面试': '/interview', '视频面试': '/interview/video',
-        '进入申请管理': '/applications', '申请日历': '/calendar',
+        '申请管理': '/applications', '申请日历': '/calendar',
     }
     page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
     fixture(page, routes)
@@ -78,8 +84,8 @@ def verify(browser, width, height, reduced):
     seen = fixture(page, routes)
     page.route('**/web-api/auth/me', guest)
     page.goto(SITE + '/')
-    expect(page.locator('h1')).to_have_text('研路 AI')
-    expect(page.locator('.campus-slogan')).to_have_text('最靠谱的保研搭子')
+    expect(page.get_by_role('heading', level=1)).to_have_accessible_name('研路 AI')
+    expect(page.locator('.campus-slogan')).to_have_text('你的全程保研搭子')
     expect(page.locator('.campus-promise')).to_have_text([
         '一份个人画像，帮你准备不同学校的申请材料。',
         '从检索导师到匹配研究兴趣，让研路AI帮你了解一位导师，可以更简单',
@@ -91,14 +97,26 @@ def verify(browser, width, height, reduced):
     expect(logo).to_have_css('width', '86px' if width < 560 else '110px')
     page.locator('.campus-cover img, .campus-header img').evaluate_all('images => Promise.all(images.map(img => img.decode()))')
     expect(page.locator('.campus-cover picture')).to_have_count(1)
-    desk = page.locator('.campus-cover img')
+    desk = page.locator('.campus-cover picture img')
+    expect(page.locator('.campus-cover h1 img')).to_have_attribute('src', logo.get_attribute('src'))
     compact = width <= 760 or (width <= 990 and height >= width)
     assert desk.evaluate('img => img.naturalWidth') == (1080 if compact else 2400)
     if reduced == 'reduce':
         expect(page.locator('.campus-cover picture')).to_have_css('animation-name', 'none')
     links = page.locator('.campus-module-nav a')
-    expect(links.locator('strong')).to_have_text(['搜信息', '找导师', '做材料', '练面试', '跟申请'])
-    targets = ['#research', '#mentor', '#profile', '#interview', '#application']
+    names = ['我的资料', '导师推荐', '信息搜集', '面试准备', '申请进度']
+    expect(links.locator('strong')).to_have_text(names)
+    expect(page.locator('.campus-chapter-heading h2')).to_have_text(names)
+    targets = ['#profile', '#mentor', '#research', '#interview', '#application']
+    if compact:
+        page.get_by_role('button', name='导航', exact=True).click()
+    top = page.locator('#home-navigation a')
+    expect(top).to_have_text(['工作台', *names])
+    assert top.evaluate_all('els => els.map(a => a.pathname)') == [
+        '/workspace', '/application-profile', '/mentor-library', '/research', '/interview', '/applications']
+    if compact:
+        page.keyboard.press('Escape')
+        expect(page.locator('#home-navigation')).to_be_hidden()
     assert links.evaluate_all('links => links.map(a => a.hash)') == targets
     for link in links.all():
         expect(link).to_be_in_viewport(ratio=1)
@@ -126,26 +144,32 @@ def verify(browser, width, height, reduced):
     # One small wheel gesture and its momentum should land on the adjacent page only.
     profile.evaluate("el => el.scrollIntoView({block:'start', behavior:'instant'})")
     page.mouse.move(12, height // 2)
-    page.mouse.wheel(0, 6)
-    page.mouse.wheel(0, 80)
+    # Deliver the pair in one frame. Slow CI browser round trips can exceed the gesture interval.
+    profile.evaluate("""el => {
+      for (const deltaY of [6, 80]) {
+        el.dispatchEvent(new WheelEvent('wheel', {bubbles:true, cancelable:true, deltaY}));
+      }
+    }""")
     page.wait_for_function("Math.abs(document.getElementById('mentor').getBoundingClientRect().top) < 3")
     page.mouse.wheel(0, -6)
     page.wait_for_function("Math.abs(document.getElementById('profile').getBoundingClientRect().top) < 3")
+    page.mouse.wheel(0, 6)
+    page.wait_for_function("Math.abs(document.getElementById('mentor').getBoundingClientRect().top) < 3")
     section.locator('.campus-demo').scroll_into_view_if_needed()
     steps = section.locator('.campus-step')
     if reduced == 'reduce':
-        expect(section.locator('.campus-static')).to_be_visible()
+        expect(section.locator('.campus-step')).to_have_count(3)
         expect(section.locator('.campus-play')).to_have_count(0)
     else:
         toggle = section.locator('.campus-play')
-        expect(toggle).to_have_text('暂停演示')
+        expect(toggle).to_have_attribute('title', '暂停演示')
         toggle.click()
-        expect(toggle).to_have_text('继续演示')
+        expect(toggle).to_have_attribute('title', '继续演示')
         toggle.click()
         expect(steps.last).to_have_attribute('aria-pressed', 'true', timeout=10000)
-        expect(toggle).to_have_text('重播演示')
-        toggle.click()
-        expect(steps.first).to_have_attribute('aria-pressed', 'true')
+        expect(section.locator('.example-mail')).to_contain_text('326')
+        expect(steps.first).to_have_attribute('aria-pressed', 'true', timeout=7500)
+        expect(toggle).to_have_attribute('title', '暂停演示')
     for module in page.locator('.campus-feature').all():
         module.locator('.campus-step').last.click()
         expect(module.locator('.campus-step').last).to_have_attribute('aria-pressed', 'true')
