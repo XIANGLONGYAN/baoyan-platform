@@ -1,5 +1,7 @@
 # 研路 AI 工作台前端
 
+2026-12-14 预览分支沿用单张申请书桌。首页导航和演示入口从 `src/app/areas.ts` 读取工作台的模块名称和次序。演示案例完全虚构，公开首页不读取学生资料。问卷和画像共用 [核对对话](src/modules/profile-intake/ProfileReview.tsx)，必须与新增的画像核对接口、导师快照权限一起部署。
+
 React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。公开首页介绍五个模块的功能及资料如何复用，工作台呈现个人事项。画像在 `feat/profile-intake` 完整接入原版材料辅助、18题分支、学科目录、细分字段与五项DeepSeek能力，并保留账号草稿及确认版本；导师匹配另行接入，实际发布状态见project-state。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港关键词采集已通过真实验收，11月4日DeepSeek总结与自主调研真实HTTPS验收通过，最新范围见project-state。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
 
 个人资料第二轮使用履历卡片、目标与证明材料文件夹，交互、数据约束与浏览器验收见 [资料页说明](src/modules/profile/README.md)。当前分支的实现及验证不代表已上线。

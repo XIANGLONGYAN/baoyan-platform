@@ -19,8 +19,10 @@ from jsonschema import Draft202012Validator
 
 from .original import AssistStatus, AssistWrite
 from .store import ProfileStore, RevisionConflict, canonical
+from .review import REVIEW_PROMPT, review_output
 
 PROMPTS = json.loads(Path(__file__).with_name("original-prompts.json").read_text(encoding="utf-8"))
+PROMPTS["profile-review"] = REVIEW_PROMPT
 
 
 class AssistanceError(ValueError):
@@ -78,6 +80,11 @@ FACTS = obj(**{k: STRING for k in ("name", "phone", "email", "school", "major", 
 SUMMARY = obj(domain=STRING, methods=STRING, strengths=STRING, scope=STRING, unknowns=STRING)
 SECTIONS = ("background", "strengths", "goals", "application_range", "contact_strategy", "uncertainties")
 SCHEMAS = {
+    "profile-review": obj(summary={"type": "string", "minLength": 1, "maxLength": 500},
+                          question={"type": "string", "maxLength": 220},
+                          changes=array(obj(field={"type": "string", "enum": ["experience", "topic", "regions", "guidance", "career", "supplement"]},
+                                            value={"type": "string", "minLength": 1, "maxLength": 1200},
+                                            record={"type": "integer", "minimum": 0}), 12)),
     "parse-resume": FACTS,
     "suggest-fields": obj(field_ids=array(STRING, 10)),
     "clarify-direction": obj(done={"type": "boolean"}, question=STRING, summary=SUMMARY),
@@ -99,6 +106,8 @@ def schema_example(schema: dict):
 
 
 def _input(operation: str, payload: dict) -> tuple[str, dict]:
+    if operation == "profile-review":
+        return canonical({k: v for k, v in payload.items() if k != "record_ids"}), payload
     if operation == "parse-resume":
         text = payload.get("text")
         if isinstance(text, str) and text.strip():
@@ -184,6 +193,11 @@ async def call_model(settings: DeepSeekSettings, operation: str, content: str) -
 def _output(operation: str, result: dict, context: dict) -> dict:
     if list(Draft202012Validator(SCHEMAS[operation]).iter_errors(result)):
         raise AssistanceError("MODEL_INVALID_OUTPUT", "模型返回字段不符合要求，请重试或减少材料。")
+    if operation == "profile-review":
+        try:
+            return review_output(result, context)
+        except (ValueError, TypeError):
+            raise AssistanceError("MODEL_INVALID_OUTPUT", "建议与本次信息不一致，请重新核对。") from None
     if operation == "parse-resume":
         # These values were removed from model input and cannot be recovered by inference.
         result["phone"] = result["email"] = ""

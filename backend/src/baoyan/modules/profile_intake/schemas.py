@@ -331,6 +331,23 @@ class RecordWrite(VersionWrite):
     record: ResumeRecord
 
 
+class ProfileCorrection(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    field: Literal['experience', 'topic', 'regions', 'guidance', 'career', 'supplement']
+    value: str = Field(min_length=1, max_length=1200)
+    record_id: UUID | None = None
+
+    @model_validator(mode='after')
+    def valid_target(self):
+        if self.record_id and self.field != 'experience':
+            raise ValueError('只有经历可以指定履历。')
+        if self.field == 'regions':
+            regions = [s.strip() for s in re.split(r'[、,，\n]', self.value) if s.strip()]
+            if not regions or len(regions) > 40 or any(len(s) > 300 for s in regions):
+                raise ValueError('请核对地区名称。')
+        return self
+
+
 class ProfileWrite(BaseModel):
     model_config = ConfigDict(extra="forbid")
     student_profile: StudentProfile
@@ -344,6 +361,7 @@ class ProfileWrite(BaseModel):
     allow_incomplete: bool = Field(default=False, strict=True)
     # Contact edited on the profile page; replaces original_profile.contact while the rest is carried forward.
     contact: Contact | None = None
+    review_changes: list[ProfileCorrection] = Field(default_factory=list, max_length=12)
 
 
 class DraftWrite(BaseModel):

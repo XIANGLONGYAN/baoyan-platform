@@ -1,0 +1,31 @@
+.dialog.profile-review { width: min(94vw, 640px); max-height: 90dvh; }
+.review-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.1rem; line-height: 1.65; }
+.review-body :where(p, ol) { margin: 0; }
+.review-body p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.review-body .review-steps { display: flex; list-style: none; padding: 0; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
+.review-steps li { display: flex; gap: .45rem; align-items: baseline; }
+.review-steps b { color: var(--paper-stamp); font: 1.35rem Georgia,serif; }
+.review-body .review-check, .review-current strong, .review-actions, .review-body [role="status"] {
+  display: flex; align-items: center; gap: .6rem;
+}
+.review-body .review-check { align-items: flex-start; cursor: pointer; }
+.review-check input[type="checkbox"] { width: 18px; height: 18px; flex: none; margin: 4px 0 0; accent-color: var(--accent); }
+.review-body textarea { display: block; width: 100%; min-width: 0; margin-top: .55rem; resize: vertical; line-height: 1.6; font-size: 1rem; }
+.review-history { color: var(--muted); }
+.review-history summary { cursor: pointer; }
+.review-history div { border-left: 2px solid var(--line); padding-inline: 1rem; margin-block: .75rem; }
+.review-current { display: grid; gap: .75rem; }
+.review-current strong { color: var(--accent); }
+.review-current p { background: var(--accent-soft); color: var(--brand-800); padding: 1rem; border-left: 3px solid var(--accent); }
+.review-change { padding-top: .9rem; border-top: 1px solid var(--line); }
+.review-change label { font-weight: 600; }
+.review-change p { margin-block: .5rem; color: var(--muted); }
+.review-actions { justify-content: end; flex-wrap: wrap; }
+.review-actions .button { min-height: 44px; }
+.review-direct { justify-self: end; }
+.review-body [role="alert"] { color: var(--danger-600); }
+@media (max-width: 520px) {
+  .review-body .review-steps { display: grid; }
+  .review-actions { justify-content: space-between; }
+  .review-actions .button:only-child { width: 100%; }
+}

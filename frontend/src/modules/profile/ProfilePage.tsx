@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useBlocker, useSearchParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, Plus, Sparkles, PencilLine } from 'lucide-react';
+import { ProfileReview } from '../profile-intake/ProfileReview';
 import { useAuth } from '../accounts/AuthProvider';
 import { confirmProfile, profileStatusQuery, type StudentProfile } from '../profile-intake/api';
 import { Dialog } from './ProfileDialog';
@@ -15,7 +16,6 @@ import { getCurrentResume, keepCurrentResume, resumeAccept, resumeKey, uploadErr
 import { PageHead } from '../../shared/PageHead';
 import { Loading } from '../../shared/Loading';
 import { Card } from '../../shared/Card';
-import { EmptyState } from '../../shared/EmptyState';
 import './profile.css';
 
 function Count({ value }: { value: string }) {
@@ -52,6 +52,7 @@ export default function ProfilePage() {
   const [searchParams] = useSearchParams();
   const auth = useAuth(), cache = useQueryClient(), owner = auth.user!.id;
   const status = useQuery(profileStatusQuery);
+  const [reviewing, setReviewing] = useState(false);
   const files = useQuery({ queryKey: filesKey(owner), queryFn: ({ signal }) => getFiles(signal, owner) });
   const [editor, setEditor] = useState<Editor | null>(null), [detail, setDetail] = useState<ResumeRecord | null>(null);
   const [dirty, setDirty] = useState(false), [saving, setSaving] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
@@ -145,11 +146,16 @@ export default function ProfilePage() {
     <Loading active={false} label="正在读取个人画像…" />
     {searchParams.get('from') === 'questionnaire' && <p className="intake-notice" role="status">已保存到个人画像。 <Link to="/materials">去材料制作</Link></p>}
     {files.isError && <p role="alert" className="pb-error">文件暂时读不出来。<button className="text-button" onClick={() => void files.refetch()}>重新读取</button></p>}
-    <PageHead title={name} actions={<section aria-label="基本情况"><button className="button button--secondary" onClick={() => open({ kind: 'basic' })}>编辑基本情况</button></section>} />
+    <PageHead title="个人画像" description="维护履历和升学意向，用于准备申请材料和匹配导师。" actions={<section className="pb-profile-actions" aria-label="基本情况">
+      <button className="button button--secondary" onClick={() => open({ kind: 'basic' })}><PencilLine size={17} aria-hidden="true" />编辑基本情况</button>
+      <button className="button button--primary" onClick={() => setReviewing(true)}><Sparkles size={17} aria-hidden="true" />用 AI 修改</button>
+    </section>} />
+    {reviewing && <ProfileReview owner={owner} latest={latest ?? null} onClose={() => setReviewing(false)}
+      onSaved={value => { accept(value); setReviewing(false); setDetail(null); setNotice('已保存到个人画像。'); }} />}
     <div className="pb-layout layout-grid">
     <Card className="pb-summary" role="complementary">
     <header className="pb-head">
-      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h2>{name}</h2><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '个人画像'}</p>{directions && <p className="pb-direction">{directions}</p>}
+      <div className="pb-identity"><span className="pb-avatar" aria-hidden="true">{Array.from(name)[0]}</span><div><h2>{name}</h2><p className="sub">{identity.length ? identity.map((part, index) => <span key={index} className={/^\d{4}-/.test(part) ? 'pb-years' : undefined}>{index > 0 && ' · '}{part}</span>) : '本科背景未填写'}</p>{directions && <p className="pb-direction">{directions}</p>}
         <div className="pb-current-resume" aria-label="当前简历">
           {currentResume.isPending ? <span role="status">正在读取简历…</span> : currentResume.isError ? <span role="alert">简历暂时读不出来。<button className="text-button" onClick={() => void currentResume.refetch()}>重新读取</button></span> : currentResume.data ? <><span>{currentResume.data.filename}</span><time dateTime={currentResume.data.created_at}>{new Date(currentResume.data.created_at).toLocaleDateString('zh-CN')}</time></> : <span>未上传简历</span>}
           <button className="text-button" disabled={uploadingResume} onClick={() => resumeInput.current?.click()}>{uploadingResume ? '上传中…' : currentResume.data ? '替换' : '上传'}</button>
@@ -167,6 +173,7 @@ export default function ProfilePage() {
     {resumeError && <p className="pb-error" role="alert">{resumeError}</p>}
     <div className={detail ? '' : 'pb-columns'}>
       <div id="profile-history" className="pb-history" aria-label="履历">{!detail && <h2>履历</h2>}
+        {!detail && str(sec(profile, 'supplement').notes) && <p className="pb-prose">补充说明 · {str(sec(profile, 'supplement').notes)}</p>}
       {detail ? <section className="pb-detail page-narrow" >
         <button className="text-button" onClick={() => transitionDetail(null)}>← 履历</button><div className="pb-detail-layout"><div className="pb-detail-body"><div className="page-section-head"><h2>{detail.name}</h2><button className="tile-edit" onClick={() => { open({ kind: 'record', record: detail, existing: true }); setDetail(null); }}>编辑</button></div>
         <p>{[categories[detail.category], detail.level, detail.organization, detail.role, period(detail)].filter(Boolean).join(' · ')}</p>
@@ -175,17 +182,25 @@ export default function ProfilePage() {
         {rows(obj(detail.details).outcomes).map((outcome, index) => <div className="page-section" key={index}><h3>{str(outcome.name) || str(outcome.type) || '成果'}</h3><p>{[str(outcome.type), str(outcome.award), str(outcome.status), str(outcome.date)].filter(Boolean).join(' · ')}</p>{str(outcome.contribution) && <p className="pb-prose">{str(outcome.contribution)}</p>}</div>)}
         </div><aside className="pb-detail-files"><h3>证明文件</h3>{allFiles.filter(file => detail.file_ids?.includes(file.id)).map(file => <button key={file.id} className="text-button pb-detail-proof" onClick={() => void downloadEvidence(file, owner).catch(problem => setNotice(portfolioError(problem)))}><FileThumbnail file={file} owner={owner} /><span>{file.filename}</span></button>)}{!detail.file_ids?.length && <p className="muted">未关联</p>}</aside></div>
       </section> : <>
-        {!records.length && <div className="pb-empty-profile"><EmptyState title="开始记录你的履历" description="" action={<div className="form-actions"><Link className="button button--primary" to="/application-profile">去入门问卷</Link><Link className="button button--secondary" to="/files">去文件夹</Link></div>} /></div>}
+        {!records.length && <div className="pb-empty-profile">
+          <h3>从第一段经历开始</h3>
+          <p>先写一个做过的项目，或从问卷整理本科背景和研究经历。</p>
+          <div className="form-actions">
+            <button className="button button--primary" onClick={() => open({ kind: 'record', record: newRecord('research'), existing: false })}><Plus size={17} />新增科研经历</button>
+            <Link className="button button--secondary" to="/application-profile">去入门问卷</Link>
+            <Link className="text-link" to="/files">去文件夹</Link>
+          </div>
+        </div>}
         {featured.length > 0 && <section className="pb-featured" aria-label="精选"><div className="page-section-head"><h2>精选</h2></div><div className="pb-featured-grid">{featured.map(record => renderCard(record, true))}</div></section>}
         {Object.entries(categories).map(([key, title]) => { const items = records.filter(record => record.category === key); if (!items.length) return null; return <section className="page-section pb-category" key={key} aria-label={title}>
           <div className="page-section-head"><h2>{title}</h2>{items.length > 0 && <button className="tile-edit" aria-label={`新增${title}`} onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}><Plus size={18} aria-hidden="true" /></button>}</div>
           <div className="pb-record-grid">{items.map(record => renderCard(record))}</div>
         </section>; })}
-        {emptyCategories.length > 0 && <div className="pb-empty-categories page-section" aria-label="还可以添加"><span>还可以添加：</span>{emptyCategories.map(([key, title], index) => <span key={key}>{index > 0 && <span aria-hidden="true"> · </span>}<button className="text-button" onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}>{title}</button></span>)}</div>}
+        {emptyCategories.length > 0 && <div className="pb-empty-categories page-section" aria-label="还可以添加"><h3>还可以添加</h3>{emptyCategories.map(([key, title]) => <button className="text-button" key={key} onClick={() => open({ kind: 'record', record: newRecord(key as ResumeRecord['category']), existing: false })}><Plus size={16} aria-hidden="true" />{title}</button>)}</div>}
 
       </>}
       </div>
-      {!detail && <div id="profile-goals" className="pb-goals" aria-label="目标"><h2>目标</h2><div className="pb-target"><h2>{target || '未填写目标'}</h2></div>{(['interests', 'study', 'preferences'] as const).map((kind, index) => <section id={`profile-goal-${index}`} className="page-section" key={kind} aria-label={['研究兴趣', '升学目标', '择校偏好'][index]}><div className="page-section-head"><h2>{['研究兴趣', '升学目标', '择校偏好'][index]}</h2><button className="tile-edit" onClick={() => open({ kind })}>编辑</button></div>{kind === 'interests' ? <InterestsView profile={profile} /> : <GoalsView profile={profile} group={kind} />}</section>)}</div>}
+      {!detail && <div id="profile-goals" className="pb-goals" aria-label="目标"><h2>目标</h2><div className="pb-target"><h2>{target || '未填写目标'}</h2></div>{(['interests', 'study', 'preferences'] as const).map((kind, index) => <section id={`profile-goal-${index}`} className="page-section" key={kind} aria-label={['研究兴趣', '升学目标', '择校偏好'][index]}><div className="page-section-head"><h2>{['研究兴趣', '升学目标', '择校偏好'][index]}</h2><button className="tile-edit" onClick={() => open({ kind })}>编辑</button></div>{!latest && <p className="pb-goal-hint">{['想深入研究的问题和方法','想读的学位和未来的职业方向','优先考虑的地区、导师和培养方式'][index]}</p>}{kind === 'interests' ? <InterestsView profile={profile} /> : <GoalsView profile={profile} group={kind} />}</section>)}</div>}
     </div>
     </div></div>
     <Dialog open={!!editor} onClose={closeEditor} title={editor?.kind === 'record' ? `${editor.existing ? '编辑' : '新增'}履历` : ({ basic: '基本情况', interests: '研究兴趣', study: '升学目标', preferences: '择校偏好' } as const)[editor?.kind ?? 'basic']} className={`pb pb-editor${saving ? ' is-saving' : ''}`}>

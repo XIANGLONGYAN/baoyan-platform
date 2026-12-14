@@ -129,6 +129,7 @@ class DiscoveryJob(BaseModel):
 
 class DiscoveryCapabilities(BaseModel):
     ready: bool
+    can_view_snapshots: bool = False
     max_searches: int = 6
     max_pages: int = 10
     description: str = '使用现有DeepSeek接口搜索并读取国内高校、科研院所官网。配置就绪不代表外部服务实时可用。'

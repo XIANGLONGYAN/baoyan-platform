@@ -267,9 +267,18 @@ def test_gateway_pins_profile_replays_isolates_sources_and_cancels(web, monkeypa
     assert client.get('/mentor-discovery').status_code == 200
     source = {'id': 'S1', **asyncio.run(FakeWeb().read('https://synthetic.edu.cn/teacher'))}
     saved = client.app.state.discoveries.get(identifier); saved['result']['sources'] = [source]; client.app.state.discoveries.save(saved)
-    assert client.get(f'{BASE}/jobs/{identifier}/sources/S1', headers=HEADERS).json()['text'] == source['text']
+    from test_calendar_bulletins import admin
+    assert not client.get(BASE + '/capabilities', headers=HEADERS).json()['can_view_snapshots']
+    path = f'{BASE}/jobs/{identifier}/sources/S1'
+    assert client.get(path, headers=HEADERS).status_code == 403
+    assert 'text' not in client.get(f'{BASE}/jobs/{identifier}', headers=HEADERS).json()['result']['sources'][0]
+    admin(client, user)
+    assert client.get(BASE + '/capabilities', headers=HEADERS).json()['can_view_snapshots']
+    assert client.get(path, headers=HEADERS).json()['text'] == source['text']
     assert client.post(f'{BASE}/jobs/{identifier}/cancel', headers=HEADERS).json()['status'] == 'cancelled'
-    client.post('/web-api/auth/logout', headers=HEADERS); signup(client, accounts, 'other-discovery@example.com')
+    client.post('/web-api/auth/logout', headers=HEADERS)
+    other = signup(client, accounts, 'other-discovery@example.com')
+    admin(client, other)
     assert client.get(BASE + '/jobs', headers=HEADERS).json() == []
     for path in [f'/jobs/{identifier}', f'/jobs/{identifier}/sources/S1']:
         assert client.get(BASE + path, headers={**HEADERS, 'X-User-Id': user['id']}).status_code == 404

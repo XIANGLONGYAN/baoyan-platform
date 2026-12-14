@@ -392,19 +392,19 @@ function SavedLibrary() {
           {list.isPending && <div role="status"><p>正在读取资料…</p><Skeleton height="var(--space-16)" /><Skeleton height="var(--space-16)" /></div>}
           {currentPage && <p role="status">共{currentPage.total}条收藏记录</p>}
           {currentPage?.total === 0 && (
-            <div className="information-empty">
-              <Bookmark size={32} aria-hidden="true" />
+            <div className="information-empty favorites-empty">
+              <Bookmark size={42} strokeWidth={1.4} aria-hidden="true" />
               <h2>这里还没有收藏</h2>
-              <p>{tag || kind || archived ? '试试其他筛选条件。' : '按主题收藏资料，随时记录自己的想法。'}</p>
-              <div className="information-actions"><Link to="/research">去经验搜集</Link><button type="button" className="text-link" onClick={()=>setAction('link')}>粘贴链接</button></div>
-              <button
+              <p>{tag || kind || archived ? '试试其他筛选条件。' : '从一份夏令营通知开始，留住原文和你的笔记。'}</p>
+              <div className="information-actions"><Link className="button button--primary" to="/research">去经验搜集<ArrowUpRight size={16} /></Link><button type="button" className="button button--secondary" onClick={()=>setAction('link')}>粘贴链接</button></div>
+              {!!(tag || kind || archived || params.get('q')) && <button
                 className="text-link"
                 onClick={() =>
                   update({ q: '', kind: '', tag: '', archived: '' })
                 }
               >
                 清除筛选
-              </button>
+              </button>}
             </div>
           )}
           <ul>

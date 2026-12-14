@@ -218,6 +218,8 @@ class ProfileStore:
         # Keep fingerprints of requests stored before allow_incomplete and contact existed unchanged.
         body = payload.model_dump(mode="json", exclude={k for k, keep in (("allow_incomplete", payload.allow_incomplete),
                                                                          ("contact", payload.contact is not None)) if not keep})
+        if not payload.review_changes:
+            body.pop("review_changes", None)
         if edit is not None:
             body = edit
         fingerprint = hashlib.sha256(canonical(body).encode()).hexdigest()
@@ -275,6 +277,10 @@ class ProfileStore:
                 changed = [k for k in portfolio.FACT_SECTIONS if not previous_record or getattr(student, k) != getattr(previous_record.student_profile, k)]
                 basic, records = portfolio.from_student(student, original, previous_basic, previous_records, changed)
                 student = portfolio.project(student, basic, records)
+            if payload.review_changes:
+                from .review import apply_changes
+                student = apply_changes(student, basic, records, payload.review_changes)
+                missing = [i.field for i in original_issues(student)]
             if self.file_lookup:
                 for r in records:
                     if any(self.file_lookup(owner, file_id) is None for file_id in r.file_ids):

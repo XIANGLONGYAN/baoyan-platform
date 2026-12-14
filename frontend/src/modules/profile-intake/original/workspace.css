@@ -37,7 +37,7 @@ button:active:not(:disabled) { transform:scale(.97); transition:transform var(--
 @media (hover:hover) and (pointer:fine) { #stages button:hover,#question .option:hover { border-color:var(--line-strong); background:var(--surface-sunken); } }
 @media(max-width:820px) {
  .layout { gap:var(--space-2); }
- aside { padding:0 var(--space-2); border:0; background:transparent; }
+ aside { top:auto; padding:0 var(--space-2); border:0; background:transparent; }
  main { padding:var(--space-3); }
  #chapter-toggle { font-size:var(--font-md); padding:var(--space-2); }
  #chapters[open]>#stages { background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); padding:var(--space-2); border-radius:var(--radius); }
@@ -57,3 +57,9 @@ button:active:not(:disabled) { transform:scale(.97); transition:transform var(--
  select option:checked { background:var(--accent-soft); color:var(--accent); }
 }
 @media(pointer:coarse) { #question select:not([multiple]):not([size]),#question select[size="1"] { height:var(--touch-target); min-height:var(--touch-target); } }
+#actions:has(#review-profile) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+#actions #review-profile { justify-self: end; color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+@media(max-width: 520px) {
+  #actions:has(#review-profile) { gap: 5px; grid-template-columns: 1fr auto 1fr; }
+  #actions:has(#review-profile) button { min-width: 0; width: auto; white-space: nowrap; padding-inline: 7px; font-size: 14px; }
+}

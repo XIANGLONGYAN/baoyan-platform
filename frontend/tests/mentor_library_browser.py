@@ -54,10 +54,13 @@ def verify(browser, width, operation):
     expect(matching).to_have_attribute('href', '/mentor-discovery')
     matching.click()
     expect(page).to_have_url(SITE+'/mentor-discovery')
-    expect(page.get_by_role('heading', name='查找记录', exact=True)).to_be_visible()
+    history_toggle = page.locator('.discovery-history summary')
+    expect(history_toggle).to_contain_text('查找记录')
+    assert not page.locator('.discovery-history').evaluate('node=>node.open')
     for path in ('/mentor-matching', '/mentor-library/matching', '/mentor-library/matching?job=OLD'):
         page.goto(SITE+path)
         expect(page).to_have_url(SITE+'/mentor-discovery')
+    history_toggle.click()
     links = page.get_by_role('link', name=re.compile(r'^查找 '))
     expect(links).to_have_count(21)
     links.last.click()
@@ -70,6 +73,8 @@ def verify(browser, width, operation):
     links.nth(1).click()
     expect(page).to_have_url(SITE+'/mentor-discovery?job=B')
     expect(result.get_by_role('heading', name='查找 B')).to_be_visible()
+    expect(result.locator('.discovery-run')).to_be_visible()
+    assert page.locator('.discovery-form').bounding_box()['y'] < result.bounding_box()['y'] < history_toggle.bounding_box()['y']
     assert actions == [('A', operation)]
     states['A'] = job('A', 'cancelled' if operation=='cancel' else 'queued')
     with page.expect_response(lambda response: response.url.endswith('/jobs/A/'+operation)):
@@ -80,6 +85,7 @@ def verify(browser, width, operation):
     expect(result.get_by_role('button', name=button, exact=True)).to_have_count(0)
     owner[0]='second'
     page.goto(SITE+'/mentor-discovery')
+    history_toggle.click()
     expect(links).to_have_count(1)
     expect(links).to_have_attribute('href', '/mentor-discovery?job=OTHER')
     page.goto(SITE+'/mentor-library/mentors/M1?dataset_version=v1')

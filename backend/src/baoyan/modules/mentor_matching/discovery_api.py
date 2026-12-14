@@ -7,7 +7,7 @@ from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, D
 from .discovery_engine import NativeSettings, DiscoveryError
 
 
-def create_router(store, profiles, owner_dependency, enqueue):
+def create_router(store, profiles, owner_dependency, enqueue, current_user):
     router = APIRouter(prefix='/web-api/mentor-discovery', tags=['mentor-discovery'])
 
     def require(owner, identifier):
@@ -23,12 +23,12 @@ def create_router(store, profiles, owner_dependency, enqueue):
         return public_job(job)
 
     @router.get('/capabilities', response_model=DiscoveryCapabilities)
-    def capabilities(owner: str = Depends(owner_dependency)):
+    def capabilities(user=Depends(current_user)):
         try:
             NativeSettings.from_env()
             ready = True
         except DiscoveryError: ready = False
-        return DiscoveryCapabilities(ready=ready)
+        return DiscoveryCapabilities(ready=ready, can_view_snapshots=user.is_superuser)
 
     @router.get('/jobs', response_model=list[DiscoveryJob])
     def jobs(owner: str = Depends(owner_dependency)):
@@ -51,8 +51,10 @@ def create_router(store, profiles, owner_dependency, enqueue):
         return public_job(require(owner, identifier))
 
     @router.get('/jobs/{identifier}/sources/{source_id}', response_model=SourceSnapshot)
-    def source(identifier: UUID, source_id: str, owner: str = Depends(owner_dependency)):
+    def source(identifier: UUID, source_id: str, owner: str = Depends(owner_dependency), user=Depends(current_user)):
         job = require(owner, identifier)
+        if not user.is_superuser:
+            raise HTTPException(403, detail={'code': 'ADMIN_REQUIRED'})
         result = next((s for s in job['result']['sources'] if s['id'] == source_id), None)
         if not result: raise HTTPException(404, detail={'code': 'SOURCE_NOT_FOUND'})
         return result

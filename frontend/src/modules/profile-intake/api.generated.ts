@@ -188,6 +188,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/profile-intake/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_web_api_profile_intake_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/profile-intake/revisions/{revision}": {
         parameters: {
             query?: never;
@@ -616,6 +633,8 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+            /** Review Changes */
+            review_changes?: components["schemas"]["ProfileCorrection"][];
             /** State */
             state: {
                 [key: string]: unknown;
@@ -696,6 +715,18 @@ export interface components {
             selected?: string[];
         } & {
             [key: string]: unknown;
+        };
+        /** ProfileCorrection */
+        ProfileCorrection: {
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "experience" | "topic" | "regions" | "guidance" | "career" | "supplement";
+            /** Record Id */
+            record_id?: string | null;
+            /** Value */
+            value: string;
         };
         /** ProfileRead */
         ProfileRead: {
@@ -814,6 +845,8 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+            /** Review Changes */
+            review_changes?: components["schemas"]["ProfileCorrection"][];
             student_profile: components["schemas"]["StudentProfile"];
         };
         /** RecordWrite */
@@ -891,6 +924,43 @@ export interface components {
              * @default
              */
             start_month: string;
+        };
+        /** ReviewReply */
+        ReviewReply: {
+            /** Changes */
+            changes: components["schemas"]["ProfileCorrection"][];
+            /** Question */
+            question: string;
+            /** Summary */
+            summary: string;
+        };
+        /** ReviewTurn */
+        ReviewTurn: {
+            /** Answers */
+            answers: string[];
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "questionnaire" | "edit";
+            /** Questions */
+            questions?: string[];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Student Profile */
+            student_profile?: {
+                [key: string]: unknown;
+            } | null;
         };
         /** RevisionSummary */
         RevisionSummary: {
@@ -1343,6 +1413,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_web_api_profile_intake_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewTurn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewReply"];
                 };
             };
             /** @description Validation Error */

@@ -1,5 +1,7 @@
 # 导师匹配
 
+2026-12-14 匹配比较页使用 `/mentor-discovery`。上方发起查找，中间查看进度与候选结果，下方展开历史。普通账号可查看来源链接，读取正文快照另需管理员身份并拥有对应任务。前端用 `can_view_snapshots` 控制入口，后端独立校验权限。
+
 入口 `/mentor-matching`。按当前Cookie账号读取已确认画像版本，Python网关保管原工作流运行凭证；浏览器只获得账号绑定的公开运行ID。原版前端、两位导师证据、LangGraph工作流、图谱比较、咨询和反馈迁入本模块。
 
 后端Python API在 `api.py`，Node私有运行位于 `node/`，仅监听127.0.0.1:18787；内部认证从服务器账号密钥派生，不进入浏览器。Node保留原版checkpoint和FileStore；数据写入MENTOR_DATA_DIR，生产为 `/var/lib/yanluai/mentor`。CI按锁文件构建依赖并随发布打包Linux Node运行时，systemd单独启动。引入此私有进程是为复用已验证的原工作流，后续是否迁入Python应单独评估。

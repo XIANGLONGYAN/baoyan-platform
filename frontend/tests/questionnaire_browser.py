@@ -1,6 +1,6 @@
 """Questionnaire viewport, partial confirmation, account draft and resume reuse: real API/SQLite.
 
-Only resume extraction is synthetic. Runs in sandboxed Chromium in CI.
+Resume extraction and profile conversations are synthetic. Runs in sandboxed Chromium in CI.
 """
 import json
 from copy import deepcopy
@@ -61,13 +61,19 @@ def open_page(browser, client, width):
 
 
 async def synthetic_model(_settings, operation, content):
+    if operation == 'profile-review':
+        data = json.loads(content)
+        final = data['stage'] in ('最终核对', '单次修改')
+        return dict(summary='已核对研究方向和地区。', question='' if final else data['stage'] + '，还有要补充的吗？',
+                    changes=[dict(field='topic', record=0, value='城市交通'), dict(field='regions', record=0, value='杭州')]), {}
     profile.model_calls.append(operation)
     assert operation == 'parse-resume' and '【示例】' in content
     return deepcopy(FACTS), {'provider': 'synthetic'}
 
 
 def fit(page, frame, width, actions=True):
-    assert page.evaluate('document.documentElement.scrollHeight <= innerHeight + 2'), page.evaluate('[document.documentElement.scrollHeight, innerHeight]')
+    assert page.locator('.site-footer').evaluate('(node)=>node.getBoundingClientRect().top + scrollY >= innerHeight - 2')
+    assert page.locator('iframe').evaluate('(node)=>node.getBoundingClientRect().bottom + scrollY <= innerHeight + 2')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert frame.evaluate('document.documentElement.scrollHeight <= innerHeight + 2')
     assert frame.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -77,6 +83,8 @@ def fit(page, frame, width, actions=True):
             assert frame.locator(selector).evaluate('(node) => { const r=node.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }')
     if width == 390:
         expect(frame.locator('#chapter-toggle')).to_be_visible()
+        assert frame.evaluate("""document.getElementById('chapter-toggle').getBoundingClientRect().bottom
+            <= document.querySelector('main').getBoundingClientRect().top""")
     else:
         expect(frame.get_by_role('navigation', name='问卷章节')).to_be_visible()
 
@@ -314,6 +322,47 @@ def measure_questions(browser, client, origin):
     (PROOF / 'measure-after.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2))
 
 
+def review_journey(browser, client, origin, width):
+    context, page = open_page(browser, client, width)
+    with context:
+        page.goto(origin + '/application-profile')
+        frame = frame_of(page)
+        frame.evaluate("() => {page=17; render();}")
+        expect(page.locator('.bumilu-character')).to_be_hidden()
+        frame.locator('#review-profile').click()
+        panel = page.get_by_role('dialog', name='和研路核对画像')
+        expect(panel.get_by_text('开始核对')).to_be_disabled()
+        panel.get_by_role('checkbox').check()
+        panel.get_by_text('开始核对').click()
+        for i, answer in enumerate(('参与校园出行问卷分析', '想在杭州做城市交通研究', '')):
+            expect(panel).to_contain_text(f'第 {i+1} / 3 轮')
+            if answer:
+                panel.get_by_role('textbox').fill(answer)
+                panel.get_by_text('发送回答').click()
+            else:
+                panel.get_by_text('跳过本轮').click()
+        expect(panel.get_by_text('核对整理结果')).to_be_visible()
+        assert profile.status(client)['latest'] is None
+        expect(panel.get_by_text('确认保存')).to_be_disabled()
+        panel.get_by_role('checkbox', name='研究方向').check()
+        panel.get_by_label('研究方向的新内容').fill('绿色交通')
+        panel.get_by_text('确认保存').click()
+        expect(page).to_have_url(origin + '/profile?from=questionnaire')
+        latest = profile.status(client)['latest']['student_profile']
+        assert latest['interests']['custom_topic'] == '绿色交通' and not latest['location']['preferred_regions']
+        page.get_by_role('button', name='用 AI 修改').click()
+        edit = page.get_by_role('dialog', name='用一句话修改画像')
+        edit.get_by_role('textbox').fill('希望去杭州')
+        edit.get_by_role('checkbox').check()
+        edit.get_by_text('查看修改建议').click()
+        edit.get_by_role('checkbox', name='意向地区').check()
+        edit.get_by_text('确认保存').click()
+        expect(edit).to_have_count(0)
+        page.reload()
+        expect(page.locator('.pb-target')).to_contain_text('杭州')
+        assert profile.status(client)['latest']['student_profile']['interests']['custom_topic'] == '绿色交通'
+
+
 def main():
     PROOF.mkdir(parents=True, exist_ok=True)
     expect.set_options(timeout=15000)
@@ -338,7 +387,7 @@ def main():
                     browser = playwright.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'), chromium_sandbox=sys.platform.startswith('linux'))
                     try:
                         for width in (1440, 390):
-                            for name, run in [('partial', journey), ('resume', resume_and_complete), ('top', save_from_top)]:
+                            for name, run in [('partial', journey), ('resume', resume_and_complete), ('top', save_from_top), ('review', review_journey)]:
                                 with httpx.Client(base_url=origin, trust_env=False) as client:
                                     profile.test_web.signup(client, root / 'accounts', f'{name}-{width}@example.org')
                                     run(browser, client, origin, width)

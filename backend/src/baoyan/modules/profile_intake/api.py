@@ -11,6 +11,8 @@ from .store import ProfileStore, RevisionConflict
 from .original import (AssistWrite, Operation, OriginalConfirmWrite, OriginalDraftRead, OriginalDraftWrite,
                        OriginalRevisionRead, OriginalStateRead, confirmed_student, original_issues, private_state)
 from . import assist
+from .original import ReviewReply, ReviewTurn
+from .review import review_payload, InvalidCorrection
 
 
 def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
@@ -70,6 +72,8 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
             raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "issues": [i.model_dump() for i in issues]})
         try:
             return store.confirm(owner, payload, [i.field for i in issues])
+        except InvalidCorrection:
+            raise HTTPException(422, detail={"code": "INVALID_PROFILE_CORRECTION"}) from None
         except RevisionConflict:
             raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"}) from None
 
@@ -121,9 +125,12 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
             return store.confirm(owner, ProfileWrite(student_profile=student, expected_revision=payload.expected_revision,
                                   request_id=payload.request_id, confirmed=True, data_processing_consent=True,
                                   allow_incomplete=payload.allow_incomplete,
-                                  original_profile=original_profile, questionnaire_state=private_state(payload.state)),
+                                  original_profile=original_profile, questionnaire_state=private_state(payload.state),
+                                  review_changes=payload.review_changes),
                                  [i.field for i in issues],
                                  merge_questionnaire=True)
+        except InvalidCorrection:
+            raise HTTPException(422, detail={"code": "INVALID_PROFILE_CORRECTION"}) from None
         except RevisionConflict:
             raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "个人画像已更新，请先读取最新内容。"}) from None
 
@@ -133,6 +140,22 @@ def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
         if record is None:
             raise HTTPException(404, detail={"code": "PROFILE_NOT_FOUND", "message": "没有找到这份个人画像。"})
         return OriginalRevisionRead(record=record, state=record.questionnaire_state, profile=record.original_profile)
+
+    @router.post("/review", response_model=ReviewReply)
+    async def review(turn: ReviewTurn, owner: str = Depends(owner_dependency)):
+        latest = store.status(owner).latest
+        if (latest.profile_revision if latest else 0) != turn.expected_revision:
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"})
+        try:
+            payload = review_payload(turn, latest)
+            request = AssistWrite(payload=payload, consent=turn.consent, request_id=turn.request_id)
+            return await assist.execute(store, owner, "profile-review", request)
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REQUEST_CONFLICT"}) from None
+        except assist.AssistanceError as error:
+            raise HTTPException(error.status, detail={"code": error.code, "message": error.message}) from None
+        except (ValueError, TypeError):
+            raise HTTPException(422, detail={"code": "INVALID_REVIEW_INPUT"}) from None
 
     @router.post("/assist/{operation}", response_model=dict)
     async def assistance(operation: Operation, payload: AssistWrite, owner: str = Depends(owner_dependency)):

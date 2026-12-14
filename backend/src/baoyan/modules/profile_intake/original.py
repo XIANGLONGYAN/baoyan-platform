@@ -9,7 +9,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from .schemas import Issue, ProfileRead, StudentProfile, profile_issues
+from .schemas import Issue, ProfileCorrection, ProfileRead, StudentProfile, profile_issues
 
 
 class OriginalDraftWrite(BaseModel):
@@ -26,6 +26,7 @@ class OriginalDraftRead(BaseModel):
 
 class OriginalConfirmWrite(OriginalDraftWrite):
     profile: dict
+    review_changes: list[ProfileCorrection] = Field(default_factory=list, max_length=12)
     request_id: UUID
     confirmed: Literal[True]
     data_processing_consent: Literal[True]
@@ -60,6 +61,23 @@ class AssistWrite(BaseModel):
     payload: dict
     consent: Literal[True]
     request_id: UUID
+
+
+class ReviewTurn(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    request_id: UUID
+    consent: Literal[True]
+    mode: Literal['questionnaire', 'edit']
+    expected_revision: int = Field(ge=0, strict=True)
+    answers: list[str] = Field(max_length=3)
+    questions: list[str] = Field(default_factory=list, max_length=3)
+    student_profile: dict | None = None
+
+
+class ReviewReply(BaseModel):
+    summary: str
+    question: str
+    changes: list[ProfileCorrection]
 
 
 Operation = Literal["parse-resume", "suggest-fields", "clarify-direction", "analyze-profile", "polish-resume"]

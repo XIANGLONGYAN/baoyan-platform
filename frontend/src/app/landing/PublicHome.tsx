@@ -1,22 +1,14 @@
-import { useEffect, useSyncExternalStore } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Files, MessagesSquare, Search, UsersRound } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "react-router";
 import desk from "../../assets/brand/application-desk.webp";
 import mobileDesk from "../../assets/brand/application-desk-mobile.webp";
 import { BrandIdentity } from "../../shared/BrandIdentity";
 import { FeatureScene } from "./FeatureScene";
-import { features, type Feature } from "./scenes";
+import { features } from "./scenes";
 import { useChapterPaging } from "./useChapterPaging";
 import "./landing.css";
 import "./cover.css";
-
-const shortcuts = [
-  { id: "research", icon: Search, name: "搜信息", detail: "院校公告与保研经验" },
-  { id: "mentor", icon: UsersRound, name: "找导师", detail: "研究方向与导师评价" },
-  { id: "profile", icon: Files, name: "做材料", detail: "简历与个人陈述" },
-  { id: "interview", icon: MessagesSquare, name: "练面试", detail: "文字追问与视频模拟" },
-  { id: "application", icon: CalendarDays, name: "跟申请", detail: "截止提醒与材料清单" },
-] as const satisfies ReadonlyArray<{ id: Feature["id"]; icon: typeof Search; name: string; detail: string }>;
 
 const reduceQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(change: () => void) {
@@ -27,9 +19,12 @@ function subscribeMotion(change: () => void) {
 
 export default function PublicHome() {
   const home = useChapterPaging();
+  const [expanded, setExpanded] = useState(false);
+  const toggleMenu = useRef<HTMLButtonElement>(null);
+  const closeMenu = () => setExpanded(false);
   const reducedMotion = useSyncExternalStore(subscribeMotion, () => window.matchMedia(reduceQuery).matches, () => true);
   useEffect(() => {
-    document.title = "研路 AI · 最靠谱的保研搭子";
+    document.title = "研路 AI · 你的全程保研搭子";
     const hash = window.location.hash;
     const anchor = document.getElementById(hash.slice(1));
     if (!anchor) { window.scrollTo(0, 0); return; }
@@ -45,11 +40,18 @@ export default function PublicHome() {
   }, []);
   return <div ref={home} className="campus-home" id="home">
     <a className="skip-link" href="#main-content">跳到主要内容</a>
-    <header className="campus-header">
+    <header className="campus-header" onKeyDown={event => {
+      if (expanded && event.key === "Escape") { closeMenu(); toggleMenu.current?.focus(); }
+    }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeMenu(); }}>
       <div className="campus-width campus-bar">
         <Link to="/" className="campus-brand" aria-label="研路 AI 首页"><BrandIdentity /></Link>
-        <nav aria-label="主导航">
-          {features.map(({ id, name }) => <a key={id} href={"#" + id}>{name}</a>)}
+        <button className="campus-menu-toggle" ref={toggleMenu} type="button"
+          aria-controls="home-navigation" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}导航
+        </button>
+        <nav id="home-navigation" aria-label="主导航" data-open={expanded}>
+          <Link to="/workspace" onClick={closeMenu}>工作台</Link>
+          {features.map(({ id, name, path }) => <Link key={id} to={path} onClick={closeMenu}>{name}</Link>)}
         </nav>
         <Link to="/workspace" className="campus-workspace">进入工作台<ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
@@ -61,8 +63,8 @@ export default function PublicHome() {
           <img src={desk} width="2400" height="1233" fetchPriority="high" alt="申请书桌示例，简历旁放着意向导师便签和夏令营截止日历" />
         </picture>
         <div className="campus-width campus-cover-ink">
-          <h1 id="campus-title">研路 <em>AI</em></h1>
-          <p className="campus-slogan">最靠谱的<span>保研搭子</span></p>
+          <h1 id="campus-title"><BrandIdentity wordmark /></h1>
+          <p className="campus-slogan">你的全程<span>保研搭子</span></p>
           <p className="campus-lead">一起查通知、找导师、改简历，<br />陪你练面试，记住每所学校的截止日。</p>
           <div className="campus-actions">
             <Link to="/workspace" className="campus-primary">开始准备<ArrowRight aria-hidden="true" size={18} /></Link>
@@ -71,10 +73,10 @@ export default function PublicHome() {
         </div>
       </section>
       <nav className="campus-module-nav" aria-label="首页模块">
-        {shortcuts.map(({ id, icon: Icon, name, detail }) =>
+        {features.map(({ id, icon: Icon, name }) =>
           <a key={id} href={"#" + id}>
             <Icon aria-hidden="true" strokeWidth={1.6} />
-            <span><strong>{name}</strong><small>{detail}</small></span>
+            <strong>{name}</strong>
           </a>)}
       </nav>
       {features.map(feature => <FeatureScene key={feature.id} feature={feature} reducedMotion={reducedMotion} />)}
