@@ -149,7 +149,8 @@ def verify(context, origin, gate, first, second, recheck):
 
         # The page drops the old account and remounts under the one the server confirms.
         expect(chip).to_have_attribute("aria-label", f"账号：{second['name']}", timeout=10000)
-        expect(page.get_by_role("heading", level=1)).to_contain_text(second["name"])
+        expect(page.get_by_role("heading", level=1)).to_have_text("个人画像")
+        expect(page.locator(".pb-head")).to_contain_text(second["name"])
         expect(page.locator(".pb-head")).to_contain_text(second["school"])
         expect(page.locator(".pb-head")).to_contain_text(second["major"])
         leaked = (DRAFT, first["name"], first["school"], first["major"], first["email"])
