@@ -43,9 +43,15 @@ def verify(browser, width):
             return dict(id='M0',name=NAMES[0],institution='【示例】研究大学',department='信息科学学院',dataset_version='example-v1',
                 profile={'title':'【示例】教授','domain':'【示例】计算机科学','directions':'【示例】可信机器学习、科学数据分析','admissions_status':'not_checked','official_profile':'https://example.org/mentor'},
                 sources=[{'id':'W1','kind':'official','data':{'url':'https://example.org/mentor','text':'【示例】学校官网公开资料。'}}],warnings=[],review_count=0)
-        if path == '/mentor-discovery/capabilities': return {'ready':True}
+        if path == '/mentor-discovery/capabilities': return {'ready':True,'can_view_snapshots':mode.get('admin',False)}
         if path == '/mentor-discovery/jobs': return [] if mode['empty'] else [discovery]
-        if path == '/mentor-discovery/jobs/example-discovery': return discovery
+        if path == '/mentor-discovery/jobs/example-discovery':
+            if mode.pop('running', False):
+                return {**discovery, 'status':'running', 'stage':'searching', 'result':None}
+            return discovery
+        if path == '/mentor-discovery/jobs/example-discovery/sources/W1':
+            assert mode.get('admin')
+            return {'text':'【示例】本次官网快照'}
         if path == '/profile-intake': return {'latest':{'profile_revision':1} if mode['profile'] else None,'revisions':[{'profile_revision':1}] if mode['profile'] else []}
         if path == '/mentor-intents':
             values=[] if mode['empty'] else [r for r in rows if query.get('state') == ['all'] or not r['preferences']['archived']]
@@ -122,9 +128,21 @@ def verify(browser, width):
     page.get_by_role('link',name='← 返回导师查询',exact=True).click()
     expect(page.get_by_label('导师姓名', exact=True)).to_have_value('示例')
     expect(page.locator('.ml-result')).to_have_count(3)
+    # Cover both opening a saved report and the transition from waiting to a long report.
+    mode['running'] = width == 390
     page.goto(SITE+'/mentor-discovery?job=example-discovery')
+    if width == 390:
+        expect(page.locator('.discovery-run')).to_be_visible()
     expect(page.locator('.discovery-candidate')).to_have_count(3)
+    page.wait_for_function("""() => {
+        const first = document.querySelector('.discovery-candidate header').getBoundingClientRect();
+        const header = document.querySelector('.app-header').getBoundingClientRect();
+        const top = document.querySelector('.discovery-workspace').getBoundingClientRect().top;
+        return top >= header.bottom && Math.abs(first.top + first.height / 2 - (innerHeight + header.height) / 2) < 3;
+    }""")
     expect(page.get_by_text('查看本次读取快照')).to_have_count(0)
+    expect(page.locator('.discovery-sources a')).to_have_count(1)
+    assert '/mentor-discovery/jobs/example-discovery/sources/W1' not in seen['gets']
     page.get_by_role('combobox',name='查找方式').select_option('question')
     expect(page.get_by_role('combobox',name='查找方式')).to_have_value('question')
     keyboard_check(page.get_by_role('combobox',name='查找方式'))
@@ -135,6 +153,11 @@ def verify(browser, width):
     expect(compare.get_by_role('columnheader')).to_have_count(4)
     expect(compare.get_by_role('rowheader',name='研究契合分析',exact=True)).to_be_visible()
     shot('discovery-comparison',compare)
+    mode['admin'] = True
+    page.reload()
+    page.get_by_role('button',name='查看本次读取快照').click()
+    expect(page.locator('.discovery-source-text')).to_have_text('【示例】本次官网快照')
+    mode['admin'] = False
     page.goto(SITE+'/mentor-intents')
     expect(page.get_by_role('region',name='意向导师名单')).to_be_visible()
     handle=page.get_by_role('button',name='拖动排序'+NAMES[0],exact=True)
