@@ -2,7 +2,9 @@
 
 自动发布配置在 [workflows/deploy.yml](workflows/deploy.yml)。2026-11-01按用户确认将入口统一为main：功能PR触发检查，main变更检查成功后发布；手工workflow_dispatch也只允许main发布。工作流不自动合并PR。
 
-流程分为verify和publish两个job：verify做后端测试、前端接口/类型检查与构建，并显式打包当前提交。main的构建包作为1天有效的GitHub artifact传给publish，不再重建另一份；publish经阿里云OIDC短期凭证和Workbench上传切换香港版本，再核对公开HTTPS提交编号。PR的verify没有id-token权限，publish会跳过。两项artifact Action固定官方提交SHA。实际首次发布与验收状态见[项目状态](../docs/project-state.md)，配置文件存在不代表云端已验收成功。
+前端构建与后端测试并行，四组浏览器检查复用同一份网页产物。最终 `Check backend and frontend` 汇总后打包，主线的 `Publish team trial` 复用该版本包再做分项验收。PR 预览、审核分级、补验与故障处理见[运行手册](../docs/engineering.md)。
+
+## 早期配置记录
 
 仓库变量：`YANLUAI_INSTANCE_ID`、`YANLUAI_OIDC_PROVIDER_ARN`、`YANLUAI_DEPLOY_ROLE_ARN`。由 `scripts/configure_ci.py` 使用运营者已有的阿里云/GitHub登录创建和核对；不创建长期AccessKey，不把本机OAuth凭证放进GitHub。云端执行权限绑定本项目实例，信任条件仍保留本仓库main和历史内测分支的精确限制，未改云端IAM；工作流发布条件已只允许本仓库main；只读实例查询按服务要求使用账户范围。
 

@@ -46,6 +46,8 @@ git pull --ff-only origin main
 
 ## 多人并行与评审
 
+预览入口、风险分流、当前版本核对和补验操作见[工程手册](docs/engineering.md)。
+
 所有 PR 汇总给项目负责人。分支内先说明要验证的用户任务、受影响的共享接口和下游模块。修改同一数据结构、迁移或共用页面时协调顺序，保持每个 PR 可独立验证和回退。按 [PR 模板](.github/pull_request_template.md) 填写复现步骤和验证范围。
 
 CI、AI 审核和人工结论均核对当前提交。新提交需重新核对，重跑同一提交以最新检查结果为准。分级自动合并与独立测试站为[治理计划](docs/roadmap.md)。规则实际启用前继续由负责人审查和合入。包含学生资料、账号、模型读取范围、迁移或部署的变更需明确说明风险。
@@ -75,7 +77,7 @@ uv run --project backend --extra api --extra model --extra message-sources --ext
 npm ci
 npm run api:check
 npm run typecheck
-node --experimental-transform-types --test tests/*.test.ts
+npm run test:unit
 npm run build
 ```
 

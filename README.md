@@ -19,6 +19,7 @@ Build the frontend:
 ```bash
 cd frontend
 npm ci
+npm run test:unit
 npm run api:check
 npm run typecheck
 npm run build
@@ -50,6 +51,8 @@ See [frontend development](frontend/README.md) for development mode and integrat
 API contracts come from the backend's FastAPI/Pydantic definitions. Regenerate frontend types when those definitions change.
 
 ## Collaboration and checks
+
+See the [engineering handbook](docs/engineering.md) for isolated previews, test groups, risk classification and release verification.
 
 Start feature branches from the current `main`, and submit changes through pull requests. See [contribution guidelines](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 

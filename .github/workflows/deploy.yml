@@ -4,12 +4,6 @@ on:
   pull_request:
     branches: [main, feat/mentor-library]
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'backend/**'
-      - 'frontend/**'
-      - 'extensions/local-reader/**'
-      - 'scripts/**'
-      - '.github/workflows/deploy.yml'
   push:
     branches: [main]
     paths:
@@ -18,6 +12,7 @@ on:
       - 'extensions/local-reader/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
+      - '.github/actions/prepare-checks/**'
   workflow_dispatch:
 
 permissions:
@@ -28,64 +23,64 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verify:
-    name: Check backend and frontend
+  web:
+    name: Frontend build and unit tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: '0.11.2'
-          python-version: '3.12'
-          enable-cache: true
-          cache-dependency-glob: backend/uv.lock
-      - name: Prepare the release-matched browser on Ubuntu
-        run: |
-          uv run --project backend --extra api --frozen python -m playwright install --no-shell chromium
-          executable="$(backend/.venv/bin/python -c 'from playwright.sync_api import sync_playwright; p = sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          test -x "$executable"
-          printf 'BAOYAN_CHROMIUM_EXECUTABLE=%s\n' "$executable" >> "$GITHUB_ENV"
-          # Ubuntu 24 requires a per-executable user namespace profile for the Chromium sandbox.
-          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile yanluai-ci-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$executable" |
-            sudo apparmor_parser --replace
-      - name: Prepare file template conversion
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libreoffice-writer-nogui libreoffice-impress-nogui fonts-noto-cjk fontconfig
-      - name: Verify dynamic university pages in sandboxed Chromium
-        env:
-          DEBUG: pw:browser
-        run: uv run --project backend --extra api --extra model --extra message-sources --frozen pytest -q backend/tests/test_information_search_browser.py
-      - name: Verify backend
-        run: uv run --project backend --extra api --extra model --extra message-sources --extra mentor-import --frozen pytest -q
-      - name: Prepare private mentor runtime
-        run: |
-          mkdir -p var/mentor-runtime
-          cp backend/src/baoyan/modules/mentor_matching/node/package.json backend/src/baoyan/modules/mentor_matching/node/package-lock.json var/mentor-runtime/
-          npm ci --prefix var/mentor-runtime --omit=dev
-          npm rebuild better-sqlite3 --prefix var/mentor-runtime --ignore-scripts=false
-          cp "$(command -v node)" var/mentor-runtime/node
-          var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
-      - name: Verify mentor model response handling
-        run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
-      - name: Verify local reader source identity
-        run: node --test extensions/local-reader/tests/reader.test.mjs
+      - uses: ./.github/actions/prepare-checks
       - name: Verify and build frontend
         working-directory: frontend
         run: |
           npm ci
+          npm run test:unit
           npm run api:check
-          npm run typecheck
-          npm run test:home
           npm run build
+      - name: Share the built workbench
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workbench-${{ github.sha }}
+          path: frontend/dist/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-checks
+        with:
+          browser: 'true'
+      - name: Verify dynamic university pages in sandboxed Chromium
+        env:
+          DEBUG: pw:browser
+        run: backend/.venv/bin/python -m pytest -q backend/tests/test_information_search_browser.py
+      - name: Verify backend
+        run: backend/.venv/bin/python -m pytest -q --ignore=backend/tests/test_information_search_browser.py
+      - name: Verify local reader source identity
+        run: node --test extensions/local-reader/tests/reader.test.mjs
+
+  search:
+    name: Search and platform connections
+    needs: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-checks
+        with:
+          browser: 'true'
+          frontend: 'true'
       - name: Verify the bundled local reader with Chromium and library API
         id: local_reader
         shell: bash
@@ -104,12 +99,11 @@ jobs:
         run: backend/.venv/bin/python frontend/tests/research_form_browser.py
       - name: Verify experience rounds clarification and login recovery
         run: |
-          node --test frontend/tests/search-clarifications.test.ts
           backend/.venv/bin/python frontend/tests/search_workflow_browser.py
           backend/.venv/bin/python frontend/tests/experience_search_browser.py
           backend/.venv/bin/python frontend/tests/experience-login-browser.py
       - name: Preserve experience browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: experience-${{ github.sha }}
@@ -128,7 +122,7 @@ jobs:
       - name: Verify personal login timeouts, offline recovery and account boundaries
         run: backend/.venv/bin/python frontend/tests/xhs_personal_login_browser.py
       - name: Preserve platform connection screenshots
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: platform-connections-${{ github.sha }}
@@ -139,7 +133,7 @@ jobs:
       - name: Verify source invitation consent and destinations in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/source_invitation_browser.py
       - name: Preserve both source invitation journeys
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: source-invitations-${{ github.sha }}
@@ -148,16 +142,58 @@ jobs:
       - name: Verify WeChat invitation consent and destination in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/wechat_invitation_browser.py
       - name: Preserve WeChat invitation journeys
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wechat-invitations-${{ github.sha }}
           path: var/wechat-invite-proof
           if-no-files-found: error
+      - name: Check Xiaohongshu personal login in Chromium
+        run: backend/.venv/bin/python frontend/tests/xhs-personal-login-browser.py
+      - name: Verify Zhihu follows in desktop and narrow Chromium
+        id: zhihu_follow
+        run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py
+      - name: Preserve Zhihu follow browser evidence
+        if: ${{ !cancelled() && (steps.zhihu_follow.outcome == 'success' || steps.zhihu_follow.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zhihu-follow-${{ github.sha }}
+          path: var/zhihu-follow-proof
+          if-no-files-found: error
+
+  workspace:
+    name: Accounts, workspace and library
+    needs: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-checks
+        with:
+          browser: 'true'
+          frontend: 'true'
+      - name: Exercise an isolated preview with synthetic accounts
+        run: backend/.venv/bin/python tools/governance/preview.py --capture var/governance-preview
+      - name: Publish the review gallery
+        id: preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-${{ github.sha }}
+          path: var/governance-preview/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Link the desktop and mobile gallery
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.artifact-url }}
+        run: |
+          printf '### 页面验收\n\n[下载桌面与手机实拍](%s) · 解压打开 index.html · 合成账号 · 构建 `%s`\n' "$PREVIEW_URL" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify a page cannot save into an account signed in from another tab
         run: backend/.venv/bin/python frontend/tests/session_switch_browser.py
       - name: Preserve account switch browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: session-switch-${{ github.sha }}
@@ -168,7 +204,7 @@ jobs:
       - name: Verify custom folders, safe deletion and moves, compact overview and uploads at desktop and narrow widths
         run: backend/.venv/bin/python frontend/tests/files_browser.py
       - name: Preserve files browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: files-${{ github.sha }}
@@ -177,14 +213,14 @@ jobs:
       - name: Verify questionnaire viewport, partial saves and resume reuse
         run: backend/.venv/bin/python frontend/tests/questionnaire_browser.py
       - name: Preserve questionnaire browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: questionnaire-${{ github.sha }}
           path: var/questionnaire-proof
           if-no-files-found: error
       - name: Preserve profile browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: profile-${{ github.sha }}
@@ -193,16 +229,69 @@ jobs:
       - name: Verify profile name and email fallback in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/profile_identity_browser.py
       - name: Preserve profile identity browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: profile-identity-${{ github.sha }}
           path: var/profile-identity-proof
           if-no-files-found: error
+      - name: Verify the public homepage, mascot and workspace inbox in desktop and narrow Chromium
+        id: brand_mascot
+        shell: bash
+        run: |
+          mkdir -p var/brand-mascot-proof
+          BAOYAN_UI_PROOF_ROOT=var/brand-mascot-proof backend/.venv/bin/python frontend/tests/brand_mascot_browser.py 2>&1 | tee var/brand-mascot-proof/run.log
+          BAOYAN_UI_PROOF_ROOT=var/brand-mascot-proof backend/.venv/bin/python frontend/tests/home_workspace_browser.py
+      - name: Preserve brand and mascot browser evidence
+        if: ${{ !cancelled() && (steps.brand_mascot.outcome == 'success' || steps.brand_mascot.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: brand-mascot-${{ github.sha }}
+          path: var/brand-mascot-proof
+          if-no-files-found: error
+      - name: Verify the announcement page in desktop and narrow Chromium
+        id: notice_page
+        shell: bash
+        run: |
+          mkdir -p var/notice-page-proof
+          backend/.venv/bin/python frontend/tests/notice_page_browser.py 2>&1 | tee var/notice-page-proof/run.log
+      - name: Preserve announcement page browser evidence
+        if: ${{ !cancelled() && (steps.notice_page.outcome == 'success' || steps.notice_page.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notice-page-${{ github.sha }}
+          path: var/notice-page-proof
+          if-no-files-found: error
+      - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
+        run: backend/.venv/bin/python frontend/tests/library-summary-browser.py
+      - name: Verify profile-based pages send the latest profile without version pickers in desktop and narrow Chromium
+        id: profile_wording
+        run: backend/.venv/bin/python frontend/tests/profile_wording_browser.py
+      - name: Preserve profile wording browser evidence
+        if: ${{ !cancelled() && (steps.profile_wording.outcome == 'success' || steps.profile_wording.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-wording-${{ github.sha }}
+          path: var/profile-wording-proof
+          if-no-files-found: error
+
+  materials:
+    name: Materials, templates and exports
+    needs: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-checks
+        with:
+          browser: 'true'
+          frontend: 'true'
       - name: Verify authenticated file template library in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/template_library_browser.py
       - name: Preserve template library browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: template-library-${{ github.sha }}
@@ -211,7 +300,7 @@ jobs:
       - name: Verify material templates, unified workspaces, autosave and native exports
         run: backend/.venv/bin/python frontend/tests/materials_hub_browser.py
       - name: Preserve materials hub browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: materials-hub-${{ github.sha }}
@@ -220,12 +309,52 @@ jobs:
       - name: Verify unified resume conversation, review, undo and autosave in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/materials_editor_browser.py
       - name: Preserve 申请材料 editor browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: materials-editor-${{ github.sha }}
           path: var/materials-editor-proof
           if-no-files-found: error
+      - name: Verify structured PPT in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/ppt_browser.py
+      - name: Preserve PPT browser evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ppt-${{ github.sha }}
+          path: var/ppt-proof
+      - name: Verify material previews in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/material_preview_browser.py
+      - name: Preserve material preview browser evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: material-preview-${{ github.sha }}
+          path: var/material-preview-proof/
+          if-no-files-found: error
+      - name: Verify application forms in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/forms_browser.py
+      - name: Preserve application form browser evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: application-forms-${{ github.sha }}
+          path: var/forms-proof
+          if-no-files-found: error
+
+  practice:
+    name: Interview, reading and mentors
+    needs: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-checks
+        with:
+          browser: 'true'
+          frontend: 'true'
       - name: Verify reading and mentor outreach pages in desktop and narrow Chromium
         run: backend/.venv/bin/python frontend/tests/reading_outreach_browser.py
       - name: Verify mentor redesign in desktop and narrow Chromium
@@ -254,82 +383,15 @@ jobs:
           name: mentor-handoff-${{ github.sha }}
           path: var/mentor-handoff-proof
           if-no-files-found: error
-      - name: Verify the public homepage, mascot and workspace inbox in desktop and narrow Chromium
-        id: brand_mascot
-        shell: bash
-        run: |
-          mkdir -p var/brand-mascot-proof
-          BAOYAN_UI_PROOF_ROOT=var/brand-mascot-proof backend/.venv/bin/python frontend/tests/brand_mascot_browser.py 2>&1 | tee var/brand-mascot-proof/run.log
-          BAOYAN_UI_PROOF_ROOT=var/brand-mascot-proof backend/.venv/bin/python frontend/tests/home_workspace_browser.py
-      - name: Preserve brand and mascot browser evidence
-        if: ${{ !cancelled() && (steps.brand_mascot.outcome == 'success' || steps.brand_mascot.outcome == 'failure') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: brand-mascot-${{ github.sha }}
-          path: var/brand-mascot-proof
-          if-no-files-found: error
-      - name: Verify structured PPT in desktop and narrow Chromium
-        run: backend/.venv/bin/python frontend/tests/ppt_browser.py
-      - name: Preserve PPT browser evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ppt-${{ github.sha }}
-          path: var/ppt-proof
-      - name: Verify material previews in desktop and narrow Chromium
-        run: backend/.venv/bin/python frontend/tests/material_preview_browser.py
-      - name: Preserve material preview browser evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: material-preview-${{ github.sha }}
-          path: var/material-preview-proof/
-          if-no-files-found: error
-      - name: Verify application forms in desktop and narrow Chromium
-        run: backend/.venv/bin/python frontend/tests/forms_browser.py
-      - name: Preserve application form browser evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: application-forms-${{ github.sha }}
-          path: var/forms-proof
-          if-no-files-found: error
       - name: Preserve reading and mentor outreach browser evidence
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reading-outreach-${{ github.sha }}
           path: var/reading-outreach-proof
           if-no-files-found: error
-      - name: Verify the announcement page in desktop and narrow Chromium
-        id: notice_page
-        shell: bash
-        run: |
-          mkdir -p var/notice-page-proof
-          backend/.venv/bin/python frontend/tests/notice_page_browser.py 2>&1 | tee var/notice-page-proof/run.log
-      - name: Preserve announcement page browser evidence
-        if: ${{ !cancelled() && (steps.notice_page.outcome == 'success' || steps.notice_page.outcome == 'failure') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: notice-page-${{ github.sha }}
-          path: var/notice-page-proof
-          if-no-files-found: error
-      - name: Verify library filters, summary polling, and note saving in sandboxed Chromium
-        run: uv run --project backend --extra api --frozen python frontend/tests/library-summary-browser.py
       - name: Verify mentor discovery history, delayed actions and review pagination in Chromium
         run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
-      - name: Check Xiaohongshu personal login in Chromium
-        run: uv run --project backend --extra api --frozen python frontend/tests/xhs-personal-login-browser.py
-      - name: Verify Zhihu follows in desktop and narrow Chromium
-        id: zhihu_follow
-        run: backend/.venv/bin/python frontend/tests/zhihu_follow_browser.py
-      - name: Preserve Zhihu follow browser evidence
-        if: ${{ !cancelled() && (steps.zhihu_follow.outcome == 'success' || steps.zhihu_follow.outcome == 'failure') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: zhihu-follow-${{ github.sha }}
-          path: var/zhihu-follow-proof
-          if-no-files-found: error
       - name: Verify video interview in the built workbench
         shell: bash
         run: |
@@ -347,16 +409,6 @@ jobs:
           name: video-interview-${{ github.sha }}
           path: var/video-interview-proof
           if-no-files-found: warn
-      - name: Verify profile-based pages send the latest profile without version pickers in desktop and narrow Chromium
-        id: profile_wording
-        run: backend/.venv/bin/python frontend/tests/profile_wording_browser.py
-      - name: Preserve profile wording browser evidence
-        if: ${{ !cancelled() && (steps.profile_wording.outcome == 'success' || steps.profile_wording.outcome == 'failure') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: profile-wording-${{ github.sha }}
-          path: var/profile-wording-proof
-          if-no-files-found: error
       - name: Verify application to interview and second-answer comparison
         run: backend/.venv/bin/python frontend/tests/application_practice_browser.py
       - name: Preserve application practice screens
@@ -365,6 +417,43 @@ jobs:
           name: guided-practice-${{ github.sha }}
           path: var/guided-proof
           if-no-files-found: error
+
+  verify:
+    name: Check backend and frontend
+    needs: [web, backend, search, workspace, materials, practice]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require every verification job for this commit
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          jobs = json.loads(os.environ["RESULTS"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              for job, data in jobs.items():
+                  print(f"- {job} · {data['result']}", file=out)
+          if not jobs or any(data["result"] != "success" for data in jobs.values()):
+              raise SystemExit("Verification incomplete. See the job summary.")
+          PY
+      - uses: ./.github/actions/prepare-checks
+        with:
+          frontend: 'true'
+      - name: Prepare private mentor runtime
+        run: |
+          mkdir -p var/mentor-runtime
+          cp backend/src/baoyan/modules/mentor_matching/node/package.json backend/src/baoyan/modules/mentor_matching/node/package-lock.json var/mentor-runtime/
+          npm ci --prefix var/mentor-runtime --omit=dev
+          npm rebuild better-sqlite3 --prefix var/mentor-runtime --ignore-scripts=false
+          cp "$(command -v node)" var/mentor-runtime/node
+          var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
+      - name: Verify mentor model response handling
+        run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
       - name: Package this commit
         run: python scripts/deploy.py package --revision "$GITHUB_SHA"
       - name: Preserve the verified release for publishing
@@ -372,9 +461,11 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: yanluai-release
+          overwrite: true
           path: |
             var/releases/yanluai-${{ github.sha }}.tar.gz
             scripts/deploy.py
+            scripts/release_checks.py
           if-no-files-found: error
           retention-days: 1
 
@@ -472,30 +563,6 @@ jobs:
           assert data['status'] == 'ok' and data['revision'] == os.environ['GITHUB_SHA'], 'Public release does not match this commit'
           PY
           echo 'Published to https://yanluai.cn' >> "$GITHUB_STEP_SUMMARY"
-      - name: Verify live profile workflow with disposable accounts
+      - name: Verify all live business checks and summarize failures
         run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_profile_intake.py"
-      - name: Verify live materials with disposable accounts
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_materials.py"
-      - name: Verify live mentor discovery isolation without model calls
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_mentor_discovery.py"
-      - name: Verify live interview isolation without model calls
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_interview.py"
-      - name: Verify live application workspace with disposable accounts
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_applications.py"
-      - name: Verify live official notice isolation without model calls
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_notices.py"
-      - name: Verify live reading isolation without model calls
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_reading.py"
-      - name: Verify live mentor outreach handoff without model calls
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_mentor_outreach.py"
-      - name: Verify live resume decisions and versions without model calls
-        run: |
-          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_resume_review.py"
+          python "$RUNNER_TEMP/release/scripts/release_checks.py" --profile ci --revision "$GITHUB_SHA" --suite all
