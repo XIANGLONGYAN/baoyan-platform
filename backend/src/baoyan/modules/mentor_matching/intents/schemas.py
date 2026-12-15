@@ -10,6 +10,13 @@ class Input(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
 
 
+class ResearchNote(Input):
+    kind: Literal['paper', 'project', 'training']
+    text: str = Field(min_length=1, max_length=2000)
+    source: str = Field(min_length=1, max_length=2000)
+    period: str = Field(default='', max_length=100)
+
+
 class PersonalInfo(Input):
     mentor_role: Literal['', '大导', '小导'] = ''
     related_senior_names: list[str] = Field(default_factory=list, max_length=30)
@@ -30,6 +37,7 @@ class PersonalInfo(Input):
     phone: str = Field(default='', max_length=500)
     homepage: str = Field(default='', max_length=2000)
     research: str = Field(default='', max_length=10000)
+    research_notes: list[ResearchNote] = Field(default_factory=list, max_length=30)
     match_explanation: str = Field(default='', max_length=10000)
     contact_status: str = Field(default='', max_length=500)
     custom_fields: dict[str, str] = Field(default_factory=dict, max_length=30)
@@ -132,6 +140,7 @@ class HomepageRead(Input):
 class HomepageDraft(Input):
     info: PersonalInfo
     source: SourceSnapshot
+    from_snapshot: bool = False
 
 
 class Reorder(Input):
@@ -140,18 +149,30 @@ class Reorder(Input):
     revisions: dict[str, int] = Field(min_length=1, max_length=1000)
 
 
+class SavedMatch(Input):
+    discovery_id: UUID
+    candidate_index: int
+    match_question: str = ''
+    profile_revision: int | None = None
+    profile_hash: str | None = None
+    target: CandidateRead
+    profile_facts: list[Evidence] = Field(default_factory=list)
+
+
 class Intent(Input):
     id: UUID
     revision: int
     created_at: str
     updated_at: str
     origin: Literal['discovery', 'manual', 'library']
+    matches: list[SavedMatch] = Field(default_factory=list)
     library_id: str | None = None
     dataset_version: str | None = None
     discovery_id: UUID | None = None
     candidate_index: int | None = None
     profile_revision: int | None = None
     profile_hash: str | None = None
+    match_question: str = ''
     target: CandidateRead
     homepage: str = ''
     profile_facts: list[Evidence] = Field(default_factory=list)

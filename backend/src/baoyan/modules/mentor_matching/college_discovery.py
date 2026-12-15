@@ -337,7 +337,7 @@ def recent_directory(store, job, scope):
 class TopicMatch(BaseModel):
     model_config = ConfigDict(extra='forbid')
     source_id: str
-    quote: str = Field(min_length=6, max_length=220)
+    quote: str = Field(min_length=1)
     fit_reason: str = Field(min_length=1, max_length=600)
 
 

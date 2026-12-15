@@ -57,6 +57,20 @@ def generate(client,job,monkeypatch,**fields):
     return r,body
 
 
+def test_enrichment_failure_keeps_verified_papers(prepared):
+    client,_,_,job,*_=prepared
+    class AdditionalSource(Web):
+        async def search(self,query):
+            return [{'url':'https://synthetic.edu.cn/'+('extra' if query.startswith('"') else 'paper'),'title':'合成论文'}]
+    async def malformed(config,task,sources,facts):
+        if any(s['id'].startswith('T') for s in sources):
+            raise ModelError('MODEL_INVALID_RESULT')
+        return await model(config,task,sources,facts)
+    result=finish(client,job,web=AdditionalSource(),model_fn=malformed)
+    assert result['status']=='partial' and 'MODEL_INVALID_RESULT' in result['warnings']
+    assert result['papers'][0]['title']=='合成论文甲：平台治理研究'
+
+
 def test_preparation_pins_target_profile_sources_and_checks_paper_evidence(prepared):
     client,user,discovery,job,body,queued=prepared
     assert queued==[job['id']] and client.post(BASE+'/jobs',json=body,headers=HEADERS).json()['id']==job['id'] and queued==[job['id']]

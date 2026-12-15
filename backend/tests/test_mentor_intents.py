@@ -11,8 +11,182 @@ from baoyan.modules.mentor_matching.intents.store import IntentStore
 BASE = '/web-api/mentor-intents'
 
 
+def test_report_addresses_reader_without_editing_sources_or_manual_notes(prepared):
+    from baoyan.modules.mentor_matching.discovery import public_job
+    from baoyan.modules.mentor_matching.discovery_report import USER_FACING_STYLE
+    client, _, discovery, *_ = prepared
+    result = discovery['result']
+    candidate = result['candidates'][0]
+    candidate.update(fit_reason='对应用户对半导体电子化学品纯化的兴趣。',
+                     preparation='结合用户经历，阅读用户行为研究。')
+    result.update(summary='用户的目标是研究用户体验。', clarifications=['用户可询问导师。'])
+    original = copy.deepcopy(result)
+    client.app.state.discoveries.save(discovery)
+    shown = public_job(discovery).result
+    assert '用“你”或“你的”' in USER_FACING_STYLE
+    assert shown.candidates[0].fit_reason == '对应你对半导体电子化学品纯化的兴趣。'
+    assert shown.candidates[0].preparation == '结合你的经历，阅读用户行为研究。'
+    assert shown.summary == '你的目标是研究用户体验。'
+    assert shown.clarifications == ['你可询问导师。']
+    assert result == original
+    item, _ = add(client, discovery)
+    assert item['target']['fit_reason'] == item['matches'][0]['target']['fit_reason'] == shown.candidates[0].fit_reason
+    assert item['preferences']['personal_info']['match_explanation'] == shown.candidates[0].fit_reason
+    edited, _ = edit(client, item, personal_info={'match_explanation':'我希望做用户访谈。'})
+    assert edited.json()['preferences']['personal_info']['match_explanation'] == '我希望做用户访谈。'
+
+
+OUTREACH = '/web-api/mentor-outreach/jobs'
+
+
+def test_evidence_handoff_uses_saved_version_and_explicit_selection(prepared, monkeypatch, tmp_path):
+    from baoyan.modules.materials import service as materials
+    from baoyan.modules.materials.schemas import Generated
+    from baoyan.modules.mentor_matching.outreach.schemas import ResearchResult, ProjectLead, Quote
+    client, user, discovery, initial, *_ = prepared
+    finish(client, initial)
+    discovery['request']['question'] = '平台治理研究'
+    discovery['result']['candidates'][0]['profile_fact_ids'] = ['P1']
+    from baoyan.modules.profile_intake.context import profile_facts
+    from baoyan.modules.profile_intake.schemas import ProfileRead
+    discovery['result']['profile_facts'] = [f.model_dump() for f in profile_facts(ProfileRead.model_validate(discovery['_profile']))]
+    assert len(discovery['result']['profile_facts']) > 1
+    discovery['result']['sources'][0]['text'] += '张老师主持社会治理项目，2025至2027。'
+    client.app.state.discoveries.save(discovery)
+    item, _ = add(client, discovery)
+    assert item['match_question'] == '平台治理研究'
+    assert [f['id'] for f in item['profile_facts']] == ['P1']
+    info = dict(research='协同治理与问卷方法', email='saved@example.com', match_explanation='不应带入的个人判断',
+                research_notes=[dict(kind='paper', text='待核论文', source='刊物'),
+                                dict(kind='training', text='私有培养评价', source='访谈'),
+                                dict(kind='project', text='个人记录项目', period='2024', source='项目指南')])
+    invalid,_ = edit(client, item, personal_info={'research_notes':[dict(kind='training',text='无来源',source=' ')]})
+    assert invalid.status_code == 422
+    response,_ = edit(client, item, personal_info=info, note='绝密备注', tags=['私人标签'])
+    assert response.status_code == 200
+    item = response.json()
+    body = dict(intent_id=item['id'],request_id=str(uuid4()),max_searches=0,max_pages=1)
+    created = client.post(OUTREACH, json=body, headers=HEADERS)
+    assert created.status_code == 202, created.text
+    job = created.json()
+    assert job['intent_snapshot']['revision'] == item['revision']
+    assert job['intent_snapshot']['contact_email'] == info['email']
+    assert job['target']['fit_reason'] == '' and not job['target']['profile_fact_ids']
+    assert job['intent_snapshot']['my_reason']==info['match_explanation']
+    assert not any(text in created.text for text in ['绝密备注','私有培养评价','私人标签'])
+    later,_ = edit(client,item,personal_info={'research':'后续编辑'})
+    assert later.status_code == 200
+    assert client.post(OUTREACH,json=body,headers=HEADERS).json() == job
+    second = client.post(OUTREACH,json={**body,'request_id':str(uuid4())},headers=HEADERS)
+    assert second.status_code == 202, second.text
+    new = second.json()
+    assert new['intent_snapshot']['research'] == '后续编辑'
+
+    async def extract(config, task, sources, facts):
+        assert not facts
+        return ResearchResult(papers=[],gaps=[],projects=[
+            ProjectLead(title='社会治理项目',evidence=Quote(source_id='DS1',quote='张老师主持社会治理项目，2025至2027'),period='永久在研'),
+            ProjectLead(title='虚构题名',evidence=Quote(source_id='DS1',quote='虚构题名没有原文'))]), {}, 'synthetic-model'
+    finished = finish(client,job,model_fn=extract)
+    assert finished['projects'] == [{'title':'社会治理项目','period':'','fit_note':'',
+                                    'evidence':{'source_id':'DS1','quote':'张老师主持社会治理项目，2025至2027'}}]
+    async def draft(config,payload,evidence):
+        assert not payload.profile_revision
+        assert [e.id for e in evidence if e.role == 'mentor_research'] == ['M0','IR','IN1','IJ0']
+        assert not any(e.id.startswith('P') for e in evidence)
+        text = '\n'.join(e.text for e in evidence)
+        assert all(x in text for x in ['研究方向为平台治理','协同治理与问卷方法','个人记录项目','社会治理项目'])
+        assert not any(x in text for x in ['后续编辑','私有培养评价','待核论文','探索参考','绝密备注','私人标签','不应带入的个人判断'])
+        return Generated(title='联系草稿', body='张老师您好，我想了解平台治理项目。', evidence_ids=['M0','IN1','IJ0'],missing_information=[]),{},'synthetic-model'
+    monkeypatch.setattr(materials,'call_model',draft)
+    path = f"{OUTREACH}/{job['id']}/drafts"
+    draft_body = dict(use_profile=False,request_id=str(uuid4()),target_confirmed=True,use_research=True,note_ids=[1],project_ids=[0])
+    for invalid in [dict(note_ids=[0]),dict(note_ids=[-1]),dict(project_ids=[4]),dict(note_ids=[1,1])]:
+        assert client.post(path,json={**draft_body,**invalid},headers=HEADERS).status_code == 422
+    result = client.post(path,json=draft_body,headers=HEADERS)
+    assert result.status_code == 200, result.text
+    assert result.json()['mentor_context']['source_refs'] == ['DS1']
+    assert client.post('/web-api/auth/logout', headers=HEADERS).is_success
+    signup(client, tmp_path/'accounts', 'other-handoff@example.com')
+    assert client.post(OUTREACH,json=body,headers=HEADERS).status_code == 404
+    assert client.post(path,json=draft_body,headers=HEADERS).status_code == 404
+
+
+def test_edited_identity_cannot_reuse_old_person_evidence(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    edited,_ = edit(client,item,personal_info={'name':'另一位老师','school':'合成大学',
+        'email':'old@example.com','homepage':'https://synthetic.edu.cn/old','research':'旧方向',
+        'research_notes':[dict(kind='project',text='旧项目',source='旧来源')]})
+    assert edited.status_code == 200
+    for path,extra in [(OUTREACH,{'intent_id':item['id']}),(BASE+'/'+item['id']+'/preparations',{})]:
+        response = client.post(path,json={'request_id':str(uuid4()), **extra},headers=HEADERS)
+        assert response.status_code == 202, response.text
+        job = response.json()
+        assert job['target']['name'] == '另一位老师' and job['sources'] == []
+        assert not job['target']['identity_evidence'] and not job['target']['research_evidence']
+        assert not job['target']['email'] and not job['target']['fit_reason']
+        assert job['intent_snapshot']['revision'] == edited.json()['revision']
+        assert not job['intent_snapshot']['matches'] and not job['intent_snapshot']['notes']
+        assert not job['intent_snapshot']['contact_email'] and not job['target']['official_profile']
+
+
+def test_merge_report_evidence_and_generate_with_selected_profile(prepared, monkeypatch):
+    from baoyan.modules.materials import service as materials
+    from baoyan.modules.materials.schemas import Generated
+    from baoyan.modules.mentor_matching.discovery import DiscoveryRequest
+    client, user, first, *_ = prepared
+    store=client.app.state.discoveries
+    first['result']['candidates'][0]['official_profile']='https://synthetic.edu.cn/teacher'
+    store.save(first)
+    item,_=add(client,first)
+    edited,_=edit(client,item,note='私人备注不得进入邮件',personal_info={'match_explanation':'我的研究问题'})
+    assert edited.status_code==200
+    second,_=store.create(user['id'],DiscoveryRequest(profile_revision=1,request_id=uuid4()),first['_profile'])
+    second.update(status='succeeded',result=copy.deepcopy(first['result']))
+    source=second['result']['sources'][0]
+    source.update(text='合成大学 张老师。协作网络的实证研究。',sha256='b'*64)
+    second['result']['candidates'][0].update(fit_reason='新报告中的网络建模方向',
+        research_evidence=[{'source_id':'S1','quote':'协作网络的实证研究'}])
+    store.save(second)
+    merged,_=add(client,second)
+    assert merged['id']==item['id'] and len(merged['matches'])==2
+    assert merged['preferences']['note']=='私人备注不得进入邮件'
+    assert merged['matches'][1]['target']['research_evidence'][0]['source_id']=='S2'
+    assert add(client,second)[0]['revision']==merged['revision']
+    result=client.post(OUTREACH,json=dict(intent_id=item['id'],request_id=str(uuid4())),headers=HEADERS)
+    assert result.status_code==202,result.text
+    job=result.json()
+    raw=client.app.state.outreach.get(job['id'])
+    raw.update(status='partial',stage='complete')
+    client.app.state.outreach.save(raw)
+    captured=[]
+    async def draft(config,payload,evidence):
+        captured.append(evidence)
+        ids=['M0']+([next(e.id for e in evidence if e.id.startswith('P'))] if payload.profile_revision else [])
+        return Generated(title='联系草稿', body='请问协作网络方向的研究问题？', evidence_ids=ids,missing_information=[]),{},'synthetic-model'
+    monkeypatch.setattr(materials,'call_model',draft)
+    for use_profile in (True,False):
+        body=dict(request_id=str(uuid4()),target_confirmed=True,match_index=1,use_my_reason=True,
+                  use_profile=use_profile,profile_revision=1 if use_profile else None)
+        doc=client.post(f"{OUTREACH}/{job['id']}/drafts",json=body,headers=HEADERS)
+        assert doc.status_code==200,doc.text
+        assert doc.json()['mentor_context']['source_refs']==['DS2']
+        text=' '.join(e.text for e in captured[-1])
+        assert '协作网络的实证研究' in text and '我的研究问题' in text
+        assert ('新报告中的网络建模方向' in text)==use_profile
+        assert '私人备注不得进入邮件' not in text and '研究方向为平台治理' not in text
+    other,_=store.create(user['id'],DiscoveryRequest(profile_revision=1,request_id=uuid4()),first['_profile'])
+    other.update(status='succeeded',result=copy.deepcopy(first['result']))
+    other['result']['candidates'][0]['official_profile']='https://synthetic.edu.cn/another'
+    store.save(other)
+    assert add(client,other)[0]['id']!=item['id']
+
+
 @pytest.mark.parametrize('homepage', ['', 'https://synthetic.edu.cn/manual'])
-def test_homepage_extracts_only_cited_facts_into_draft_without_saving(prepared, monkeypatch, homepage, tmp_path):
+@pytest.mark.parametrize('wrapped', [True, False])
+def test_homepage_extracts_only_cited_facts_into_draft_without_saving(prepared, monkeypatch, homepage, tmp_path, wrapped):
     from types import SimpleNamespace
     from baoyan.modules.mentor_matching.intents import homepage as service
     client, _, discovery, *_ = prepared
@@ -29,7 +203,8 @@ def test_homepage_extracts_only_cited_facts_into_draft_without_saving(prepared, 
                   'research': {'value': '机器学习', 'quote': '招生方向：催化'},
                   '招生方向': {'value': '催化', 'quote': '招生方向：催化'},
                   'contact_status': {'value': '已联系', 'quote': '合成大学 张老师'}}
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps({'fields': fields})))])
+        content = json.dumps({'fields': fields} if wrapped else fields)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
     monkeypatch.setattr(service.NativeWeb, 'read', read)
     monkeypatch.setattr(service, 'model_response', model)
     result = client.post(f'{BASE}/{item["id"]}/homepage-draft', json={'expected_revision': item['revision'], 'homepage': homepage, 'custom_fields': ['招生方向']}, headers=HEADERS)

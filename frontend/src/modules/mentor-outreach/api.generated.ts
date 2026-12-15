@@ -622,6 +622,10 @@ export interface components {
              * @enum {string}
              */
             language: "zh" | "en";
+            /** Match Index */
+            match_index?: number | null;
+            /** Note Ids */
+            note_ids?: number[];
             /**
              * Paper Author Confirmed
              * @default false
@@ -631,6 +635,8 @@ export interface components {
             paper_ids?: string[];
             /** Profile Revision */
             profile_revision?: number | null;
+            /** Project Ids */
+            project_ids?: number[];
             /** Reading Paper Ids */
             reading_paper_ids?: string[];
             /**
@@ -649,10 +655,20 @@ export interface components {
              */
             target_confirmed: true;
             /**
+             * Use My Reason
+             * @default false
+             */
+            use_my_reason: boolean;
+            /**
              * Use Profile
              * @default true
              */
             use_profile: boolean;
+            /**
+             * Use Research
+             * @default false
+             */
+            use_research: boolean;
         };
         /** History */
         History: {
@@ -677,6 +693,29 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** IntentSnapshot */
+        IntentSnapshot: {
+            /** Contact Email */
+            contact_email: string;
+            /**
+             * Identity Changed
+             * @default false
+             */
+            identity_changed: boolean;
+            /** Matches */
+            matches?: components["schemas"]["SavedMatch"][];
+            /**
+             * My Reason
+             * @default
+             */
+            my_reason: string;
+            /** Notes */
+            notes: components["schemas"]["ResearchNote"][];
+            /** Research */
+            research: string;
+            /** Revision */
+            revision: number;
+        };
         /** Job */
         Job: {
             /** Can Resume */
@@ -694,6 +733,7 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            intent_snapshot?: components["schemas"]["IntentSnapshot"] | null;
             /** Lookback Start */
             lookback_start: string;
             /** Papers */
@@ -702,6 +742,8 @@ export interface components {
             profile_facts: components["schemas"]["Evidence"][];
             /** Profile Hash */
             profile_hash: string;
+            /** Projects */
+            projects?: components["schemas"]["ProjectLead"][];
             request: components["schemas"]["Start"];
             /** Sources */
             sources: components["schemas"]["Source"][];
@@ -962,6 +1004,22 @@ export interface components {
              */
             stage: "planning" | "preparing" | "submitted" | "interview" | "waitlist" | "offer" | "rejected" | "withdrawn";
         };
+        /** ProjectLead */
+        ProjectLead: {
+            evidence: components["schemas"]["baoyan__modules__mentor_matching__outreach__schemas__Quote"];
+            /**
+             * Fit Note
+             * @default
+             */
+            fit_note: string;
+            /**
+             * Period
+             * @default
+             */
+            period: string;
+            /** Title */
+            title: string;
+        };
         /** ProjectRead */
         ProjectRead: {
             /** Change */
@@ -1037,6 +1095,23 @@ export interface components {
             /** Reflection */
             reflection: string;
         };
+        /** ResearchNote */
+        ResearchNote: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "paper" | "project" | "training";
+            /**
+             * Period
+             * @default
+             */
+            period: string;
+            /** Source */
+            source: string;
+            /** Text */
+            text: string;
+        };
         /** ResumeContent */
         ResumeContent: {
             basics?: components["schemas"]["Basics"];
@@ -1068,6 +1143,28 @@ export interface components {
             source_document_id: string;
             /** Source Revision */
             source_revision: number;
+        };
+        /** SavedMatch */
+        SavedMatch: {
+            /** Candidate Index */
+            candidate_index: number;
+            /**
+             * Discovery Id
+             * Format: uuid
+             */
+            discovery_id: string;
+            /**
+             * Match Question
+             * @default
+             */
+            match_question: string;
+            /** Profile Facts */
+            profile_facts?: components["schemas"]["Evidence"][];
+            /** Profile Hash */
+            profile_hash?: string | null;
+            /** Profile Revision */
+            profile_revision?: number | null;
+            target: components["schemas"]["CandidateRead"];
         };
         /** Section */
         Section: {

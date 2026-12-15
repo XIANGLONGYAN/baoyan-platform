@@ -61,7 +61,7 @@ class Item(BaseModel):
 
 class Quote(Item):
     source_id: str
-    quote: str = Field(min_length=6, max_length=220)
+    quote: str = Field(min_length=1)
 
 
 class Candidate(Item):
@@ -107,7 +107,7 @@ def verified_report(raw, sources, facts, scope=None):
             continue
 
         def valid_quote(q):
-            return q.source_id in by_id and compact(q.quote) in compact(by_id[q.source_id]['text'])
+            return q.source_id in by_id and bool(compact(q.quote)) and compact(q.quote) in compact(by_id[q.source_id]['text'])
 
         def title(identifier):
             return compact(by_id[identifier].get('title', ''))
@@ -561,4 +561,12 @@ def execute_discovery(identifier, store: DiscoveryStore, *, engine=discover):
         logger.error('mentor discovery worker failure job=%s stage=%s exception=%s',
                      job['id'], job['stage'], type(error).__name__)
         job.update(status='failed', stage='failed', error='DISCOVERY_FAILED')
-    finally: store.save(job)
+    finally:
+        if (job['_state'].get('research_version')==2 and job['status'] in ('failed','interrupted')
+                and job['result'].get('candidates') and not job.get('cancel_requested')):
+            job['result'].setdefault('warnings',[]).append(job['error'] or 'DISCOVERY_INTERRUPTED')
+            job.update(status='partial',stage='complete',error=None)
+            session=job['_state'].get('research',{})
+            if 'stop' in session:
+                session['stop']['complete']=False
+        store.save(job)

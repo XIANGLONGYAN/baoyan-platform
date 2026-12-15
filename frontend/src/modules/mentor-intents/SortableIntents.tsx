@@ -27,6 +27,9 @@ export default function SortableIntents({ items, selected, params, ids, toggle }
     next.splice(to, 0, next.splice(from, 1)[0]);
     setRows(next); setNotice(''); save.mutate({ids: next.map(i => i.id), revisions: Object.fromEntries(items.map(i => [i.id, i.revision])), request_id: crypto.randomUUID()});
   }
+  if (params.get('state') === 'archived') return <ul>{items.map(item => <li key={item.id}>
+    <Link className="intent-name" to={`?state=archived&id=${item.id}`}>{item.preferences.personal_info?.name || item.target.name} · {item.target.school}</Link>
+  </li>)}</ul>;
   return <><p className="intent-muted">拖动左侧手柄调整顺序；也可聚焦手柄后按上下方向键。</p>
     {save.isPending && <p role="status">正在保存顺序…</p>}{notice && <p role="status">{notice}</p>}
     {save.isError && <p role="alert">顺序未保存，名单可能已在其他页面更新。已重新读取，请重试。</p>}

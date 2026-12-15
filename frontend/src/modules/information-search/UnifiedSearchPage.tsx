@@ -192,7 +192,11 @@ export function useFederatedSearch(params: URLSearchParams, query: string, sourc
     indices.every(value => /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value))));
   const report = useQuery({ queryKey: ['unified-search-scope', discovery], queryFn: () => getReport(discovery),
     enabled: Boolean(scoped && validScope), retry: false });
-  const candidates = selected.map(index => report.data?.result?.candidates?.[index]);
+  const candidates = selected.map(index => {
+    const result = report.data?.result;
+    const groups = result?.candidate_groups;
+    return result?.candidates?.[groups?.length ? groups.findIndex(ids => ids.includes(index)) : index];
+  });
   const ready = !scoped || (validScope && ['succeeded', 'partial'].includes(report.data?.status ?? '') && candidates.every(Boolean));
   const followCandidates = ready ? candidates.flatMap((item, i) => item?.department ? [{ ...item, index: selected[i] }] : []) : [];
   const [searching, setSearching] = useState<Platform[]>([]);

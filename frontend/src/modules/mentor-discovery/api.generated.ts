@@ -202,7 +202,7 @@ export interface components {
             max_pages: number;
             /**
              * Max Searches
-             * @default 6
+             * @default 50
              */
             max_searches: number;
             /** Ready */
@@ -247,12 +247,12 @@ export interface components {
         DiscoveryRequest: {
             /**
              * Max Pages
-             * @default 6
+             * @default 30
              */
             max_pages: number;
             /**
              * Max Searches
-             * @default 4
+             * @default 15
              */
             max_searches: number;
             /** Profile Revision */
@@ -270,13 +270,19 @@ export interface components {
         };
         /** DiscoveryResult */
         DiscoveryResult: {
+            /** Candidate Groups */
+            candidate_groups?: number[][];
             /** Candidates */
             candidates?: components["schemas"]["CandidateRead"][];
             /** Clarifications */
             clarifications?: string[];
             college?: components["schemas"]["CollegeProgress"] | null;
+            /** Notes */
+            notes?: components["schemas"]["FindingNote"][];
             /** Profile Facts */
             profile_facts?: components["schemas"]["Evidence"][];
+            /** Recommended Order */
+            recommended_order?: number[];
             /**
              * Scope
              * @default 有限官网检索；研究契合为模型分析，当年招生情况待核实。
@@ -320,6 +326,18 @@ export interface components {
             source: string;
             /** Text */
             text: string;
+        };
+        /** FindingNote */
+        FindingNote: {
+            /** Quote */
+            quote: string;
+            /**
+             * Relevance
+             * @default
+             */
+            relevance: string;
+            /** Source Id */
+            source_id: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {

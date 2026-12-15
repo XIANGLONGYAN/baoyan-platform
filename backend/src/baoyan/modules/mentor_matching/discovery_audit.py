@@ -28,7 +28,7 @@ def ensure_audit(job):
     if not candidates and not (college and college.get('people')):
         return
     state['pending_candidates'] = candidates
-    result.update(candidates=[], summary='', clarifications=[], uncovered_directions=[])
+    result.update(candidates=[], summary='', clarifications=[], uncovered_directions=[], recommended_order=[])
     if not college:
         state['phase'] = 'audit'
     if job['status'] in ('succeeded', 'partial', 'failed', 'interrupted'):
@@ -46,7 +46,9 @@ async def review_batch(call, *, kind, goal, items):
                   '明确的学院官方师资结构化个人条目可作为身份原文。不要把所有教师都理解为招生导师。',
         'candidate': '逐个复核教师身份、院校院系、用户要求和研究证据。候选人的研究引用须体现其本人正在开展或明确公开的研究。'
                      '排除只是新闻提及、其他人的研究、邮箱归属无法核实、关键词巧合、引用不足或不满足明确学校与方向条件的候选。'
-                     '可接受有原文支撑的同义方向。没有研究方向限定时仍须核实教师身份。',
+                     '可接受有原文支撑的同义方向。没有研究方向限定时仍须核实教师身份。'
+                     '以本次明确问题为准，未要求同时满足的并列研究支线，可只符合一条并在报告中说明局限。'
+                     '区分个人准备差距和研究不相关，不得仅因跨专业或尚未掌握方法否决符合要求的导师。',
     }
     ids = {row['id'] for row in items}
     prompt = [

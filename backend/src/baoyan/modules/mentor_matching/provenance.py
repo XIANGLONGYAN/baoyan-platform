@@ -24,31 +24,52 @@ def homepage_url(value):
     return None
 
 
+_ARTICLE = re.compile(
+    r'新闻|报道|通讯|访谈|专访|荣获|获奖|获评|获批|入选|讲座|论坛|进展|发布|出席|受邀|团[队组]|课题组|'
+    r'\b(?:news|awards?|events?|interview|seminar|announcements?)\b', re.I)
+
+
 def name_heading(name, title):
-    if not title or _DIRECTORY_WORDS.search(title):
+    if not title or _DIRECTORY_WORDS.search(title) or _ARTICLE.search(title):
         return False
-    for alias in (name.strip(), name.strip().split()[-1]):
-        if re.match(r'(?:[一-龥]{2,20}大学\s+)?' + re.escape(alias) + r'(?:\s*(?:[-_|—–｜·（(]|教授|研究员|讲师)|$)', title.strip(), re.I):
-            return True
-    return False
+    heading = re.split(r'[-_|—–｜·]', title.strip(), maxsplit=1)[0].strip()
+    return bool(re.fullmatch(
+        r'(?:[一-龥]{2,20}大学\s+)?' + re.escape(name.strip()) +
+        r'\s*(?:教授|副教授|研究员|讲师|老师)?\s*(?:个人主页|教师主页|中文主页|简介)?', heading, re.I))
+
+
+def profile_source(name, source):
+    """Require a profile heading or a personal bio on a generically titled page."""
+    title = (source.get('title') or '').strip()
+    if _ARTICLE.search(title) or (urlsplit(source['url']).hostname or '').startswith('news.'):
+        return False
+    if name_heading(name, title):
+        return True
+    if title in ('资料', '教师简介', '个人资料', '个人主页', '教师主页', '个人简介', '教师信息'):
+        return True
+    text = source.get('text') or ''
+    return (name in text[:500] and bool(re.search(r'个人简介|教育经历|工作经历|个人简历', text))
+            and bool(re.search(r'研究方向|研究领域|代表性论文|科研项目', text)))
 
 
 def personal_homepage(candidate, sources):
     """Use an established personal link or uniquely corroborate it from saved pages."""
-    # Explicit fields are set from engine-validated references and independently audited.
-    # URL shapes cannot veto a model-verified personal page (including index/list/query URLs).
-    explicit = official_url(candidate.get('official_profile') or '')
-    if explicit:
-        return explicit
     name = candidate['name'].strip()
     if not name:
         return ''
+    explicit = official_url(candidate.get('official_profile') or '')
+    # A cited URL can support a claim without being a faculty profile.
+    if explicit:
+        pages = [s for s in sources if s.get('url') and same_page(explicit, s['url'])]
+        # Directory links can be independently audited without fetching the target.
+        if not pages or any(profile_source(name, s) for s in pages):
+            return explicit
     refs = {quote['source_id'] for key in ('identity_evidence', 'research_evidence')
             for quote in candidate.get(key, ())}
     linked = []
     for source in sources:
         url = homepage_url(source.get('url', ''))
-        if (source['id'] in refs and url and name_heading(name, source.get('title', ''))
+        if (source['id'] in refs and url and name_heading(name, source.get('title', '')) and profile_source(name, source)
                 and not any(same_page(url, old) for old in linked)):
             linked.append(url)
     return linked[0] if len(linked) == 1 else ''
@@ -65,7 +86,9 @@ def repair_intent_homepage(row):
     preferences = row['preferences']
     personal = preferences.get('personal_info') or {}
     override = personal.get('homepage') or ''
-    if old and override and same_page(old, override) and not homepage_url(old):
+    rejected = any(same_page(old, s['url']) and not profile_source(row['target']['name'], s)
+                   for s in row.get('sources', ()) if old and s.get('url'))
+    if old and override and same_page(old, override) and (not homepage_url(old) or rejected):
         preferences = {**preferences, 'personal_info': {**personal, 'homepage': verified}}
     return {**row, 'homepage': verified, 'preferences': preferences,
             'target': {**row['target'], 'official_profile': verified or None}}

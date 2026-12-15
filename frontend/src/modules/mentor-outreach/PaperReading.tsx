@@ -1,3 +1,4 @@
+import { Copy, ExternalLink } from 'lucide-react';
 import { Loading } from '../../shared/Loading';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -18,8 +19,21 @@ export function PaperReading({ jobId, paper, articleUrl }: { jobId: string; pape
   const summarize = useMutation({ mutationFn: () => api.summarizeReading(jobId, paper.id, { request_id: crypto.randomUUID(), expected_revision: base, file_id: fileId, paper_confirmed: true }), onSuccess: result => { setBase(result.revision); void note.refetch(); setNotice('模型阅读参考已保存，请核对后再用于邮件。'); } });
   const busy = save.isPending || upload.isPending || summarize.isPending;
   return <section className="paper-reading" aria-label={`${paper.title}的阅读笔记`}>
-    <div className="outreach-row">{paper.download_url && <a className="button button--secondary" href={paper.download_url} target="_blank" rel="noopener noreferrer" download>下载公开PDF</a>}{articleUrl && <a className="button button--secondary" href={articleUrl} target="_blank" rel="noopener noreferrer">论文链接 ↗</a>}</div>
-    <p className="muted">下载或打开论文后，读一读并写下你的理解、疑问和想进一步讨论的问题。没有公开PDF时，可通过论文页面自行登录或查找下载入口。</p>
+    {articleUrl ? <a className="button button--secondary" href={articleUrl} target="_blank" rel="noopener noreferrer">
+      <ExternalLink size={16} aria-hidden="true" />{articleUrl.startsWith('https://openalex.org/')?'查看论文索引':'打开论文页面'}
+    </a> : <>
+    <div className="outreach-row">
+      <button type="button" className="button button--secondary" onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(paper.title);
+          setNotice('论文题名已复制');
+        } catch {
+          setNotice('复制失败，请手动选中题名复制。');
+        }
+      }}><Copy size={16} aria-hidden="true" />复制论文题名</button>
+    </div>
+    <p className="muted">请用题名在学校图书馆或期刊数据库中检索，核对作者和年份后下载原文。</p>
+    </>}
     <label>我的阅读体会<textarea aria-label="我的阅读体会" rows={5} maxLength={10000} value={reflection} disabled={busy || !note.data} onChange={event => { setReflection(event.target.value); }} placeholder="论文解决了什么问题？哪些方法或结果值得关注？有哪些疑问？" /></label>
     <button type="button" className="button button--secondary" disabled={busy || !note.data} onClick={() => save.mutate()}>保存阅读体会</button>
     <label>上传这篇论文（PDF、DOCX或TXT）<input type="file" accept=".pdf,.docx,.txt" disabled={busy} onChange={event => { const file = event.target.files?.[0]; if (file) upload.mutate(file); event.target.value = ''; }} /></label>

@@ -6,9 +6,12 @@ import json
 from uuid import UUID, NAMESPACE_URL, uuid5
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
-from baoyan.web_sources import official_url
+from baoyan.web_sources import WebError, official_url
 from ..discovery import CandidateRead, SourceSnapshot
 from ..provenance import personal_homepage, repair_intent_homepage
+from ..candidate_identity import saved_candidate
+from .handoff import for_outreach, matches
+from . import homepage as homepage_service
 from ..outreach.schemas import Start, Job
 from ..outreach.store import Conflict as OutreachConflict
 from .schemas import Create, Edit, Intent, IntentPage, Link, Related, Prepare, Export, Coverage, CoverageSchool, Reorder, HomepageRead, HomepageDraft
@@ -19,7 +22,8 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
     router = APIRouter(prefix='/web-api/mentor-intents', tags=['mentor-intents'])
     from .collaboration_store import NetworkStore
     from .collaboration_api import create_router as network_router
-    router.include_router(network_router(NetworkStore(store), store, owner_dependency, network_enqueue or (lambda _: None)))
+    networks = NetworkStore(store)
+    router.include_router(network_router(networks, store, owner_dependency, network_enqueue))
 
     def require(owner, identifier):
         row = store.get(owner, identifier)
@@ -86,16 +90,17 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 candidates = job['result'].get('candidates', [])
                 if job['status'] in ('queued', 'running') or payload.candidate_index >= len(candidates):
                     raise HTTPException(409, detail={'code': 'INTENT_TARGET_UNAVAILABLE'})
-                target = CandidateRead.model_validate(candidates[payload.candidate_index]).model_dump(mode='json')
+                target = CandidateRead.model_validate(saved_candidate(job['result'], payload.candidate_index)).model_dump(mode='json')
                 refs = {q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
                 sources = [SourceSnapshot.model_validate(s).model_dump(mode='json') for s in job['result'].get('sources', []) if s['id'] in refs]
-                if not sources or not target['identity_evidence']:
+                if {s['id'] for s in sources} != refs or not target['identity_evidence']:
                     raise HTTPException(409, detail={'code': 'INTENT_NO_EVIDENCE'})
                 homepage = personal_homepage(target, sources)
                 target['official_profile'] = homepage or None
                 snapshot = dict(origin='discovery', discovery_id=str(payload.discovery_id), candidate_index=payload.candidate_index,
                                 profile_revision=job['request']['profile_revision'], profile_hash=(job.get('_profile') or {}).get('profile_hash'),
-                                target=target, homepage=homepage, profile_facts=job['result'].get('profile_facts', []),
+                                target=target, homepage=homepage, match_question=job['request']['question'],
+                                profile_facts=[f for f in job['result'].get('profile_facts', []) if f['id'] in target['profile_fact_ids']],
                                 sources=sources, _profile=copy.deepcopy(job['_profile']))
             else:
                 manual = payload.manual
@@ -178,13 +183,11 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
 
     @router.post('/{identifier}/homepage-draft', response_model=HomepageDraft)
     async def homepage_draft(identifier: UUID, payload: HomepageRead, owner: str = Depends(owner_dependency)):
-        from .homepage import read_homepage
-        from baoyan.web_sources import WebError
         row = require(owner, identifier)
         if row['revision'] != payload.expected_revision:
             raise conflict(Conflict('INTENT_REVISION_CONFLICT'))
         try:
-            draft = await read_homepage(row, payload)
+            draft = await homepage_service.read_homepage(row, payload)
         except WebError as error:
             raise HTTPException(502, detail={'code': error.code}) from None
         if require(owner, identifier)['revision'] != payload.expected_revision:
@@ -209,15 +212,16 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
         row = require(owner, identifier)
         with outreach.db() as db:
             jobs = [json.loads(r[0]) for r in db.execute('SELECT body FROM outreach_jobs WHERE owner=?', (owner,))]
-        jobs = [j for j in jobs if j.get('_intent_id') == str(identifier) or row.get('discovery_id') and j['request']['discovery_id'] == row['discovery_id'] and j['request']['candidate_index'] == row['candidate_index']]
+        origins={(m['discovery_id'],m['candidate_index']) for m in matches(row)}
+        jobs = [j for j in jobs if j.get('_intent_id') == str(identifier) or
+                (j['request'].get('discovery_id'),j['request'].get('candidate_index')) in origins]
         preparation_ids = {j['id'] for j in jobs}
         with materials.connection() as db:
             docs = [json.loads(r[0]) for r in db.execute('SELECT body FROM documents WHERE owner=?', (owner,))]
         def matches_document(document):
             context = document.get('mentor_context') or {}
-            return context.get('preparation_id') in preparation_ids or (
-                row.get('discovery_id') and context.get('discovery_id') == row['discovery_id']
-                and context.get('candidate_index') == row['candidate_index'])
+            return (context.get('preparation_id') in preparation_ids or context.get('intent_id')==str(identifier)
+                    or (context.get('discovery_id'),context.get('candidate_index')) in origins)
         docs = [d for d in docs if matches_document(d)]
         document_ids = {d['id'] for d in docs}
         with outreach.db() as db:
@@ -249,12 +253,12 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 return outreach.public(old)
             if row['preferences']['archived']:
                 raise HTTPException(409, detail={'code': 'INTENT_ARCHIVED'})
-            target, sources = copy.deepcopy(row['target']), copy.deepcopy(row['sources'])
+            target, sources, snapshot = for_outreach(row, row['profile_revision'], networks=networks, owner=owner)
             for s in sources:
                 s['id'] = 'D' + s['id']
             for q in target['identity_evidence']+target['research_evidence']:
                 q['source_id'] = 'D' + q['source_id']
-            job, replay = outreach.create(owner, start, copy.deepcopy(row['_profile']), target, sources)
+            job, replay = outreach.create(owner, start, copy.deepcopy(row['_profile']), target, sources, intent_snapshot=snapshot)
             if not replay:
                 job['_intent_id'] = str(identifier)
                 outreach.save(job)

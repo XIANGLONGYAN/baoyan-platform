@@ -85,3 +85,11 @@
 
 .intents-page select { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .intents-page select:not([multiple]):not([size]), .intents-page select[size="1"] { appearance: none; }
+.intent-research { display: grid; gap: var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+.intent-research > div { display: grid; gap: var(--space-2); }
+.intent-research .intent-actions { display: flex; flex-wrap: wrap; }
+.intent-research fieldset { display: grid; min-inline-size: 0; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--line); }
+.intent-research legend { font-weight: 600; padding-inline: var(--space-2); }
+.intent-research .text-link { justify-self: start; }
+.intent-research svg { vertical-align: middle; }
+.intent-source-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
