@@ -53,6 +53,8 @@ API contracts come from the backend's FastAPI/Pydantic definitions. Regenerate f
 
 Start feature branches from the current `main`, and submit changes through pull requests. See [contribution guidelines](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 
+Check the [current handoff](docs/project-state.md), [module index](backend/src/baoyan/modules/README.md) and [acceptance scenarios](docs/roadmap.md) before changing a workflow. Record which steps were tested with fixtures and which ran against live services.
+
 Run backend checks from the repository root:
 
 ```bash

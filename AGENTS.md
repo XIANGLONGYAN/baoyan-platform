@@ -1,12 +1,13 @@
 # 开发规则
 
-2026-11-08最新：交接来源聊天的竞品功能Goal已被用户清除，该聊天后续仅负责Skills库；功能开发交接见docs/competitor-feature-handoff.md。接手者按自己获得的任务推进，不把下方旧active Goal当自动执行授权，也不要重复同事的前端PR36或benchmark工作。小红书故障修复已发布，固定v2.7.3，真实网页1搜索/3正文及新二进制登录/搜索/正文通过，详见docs/xhs-search-incident.md；不自动续跑Windows批量队列。
+## 接手任务
 
-本项目已实现网页工作台、账号/个人资料和首个小红书模块。2026-10-29 香港团队内测站 https://yanluai.cn 已上线并验证自动发布，关闭注册；2026-11-03小红书关键词采集已通过真实HTTPS验收，个人档案与导师模块已由同事接入main；11月4日DeepSeek总结与自主调研已通过真实HTTPS小样本验收，采集器固定v2.7.0，最新验证范围见project-state。2026-11-01已将完整版本通过PR #2合入main，后续功能经PR检查后合并main发布，已集成旧分支已备份清理；协作见CONTRIBUTING.md。接续项目先读 docs/project-state.md 的“上下文恢复检查点”、docs/product-context.md、README.md，再读 docs/architecture.md 并核对实际分支/代码。用户明确要求业务模块数量、名称和边界暂不固定；历史候选目录和 docs/proposals 中的旧方案不得视为必须实现的模块清单。已实现能力以当前代码、README 及有日期的验证记录为准，历史架构汇报不代表最新状态。
+先核对工作树、当前分支、未提交改动和目标提交。先读 [当前状态](docs/project-state.md) 的“上下文恢复检查点”、[产品决策](docs/product-context.md)、[README](README.md)，再查看[架构与运行入口](docs/architecture.md)、[协作指南](CONTRIBUTING.md)和对应模块。按需追溯历史，不把旧目标、过期脚本或示例当成当前授权。
 
 ## 当前方向
 
-- 已采用一个私有主仓库，应用进程可以分别运行；业务模块边界继续开放。
+- 以[产品路线和验收任务](docs/roadmap.md)为准。先做工程治理，再逐个完善现有五大模块和信息交接，随后集中完善账号与注册。真实用户开放与未来全局 Agent 分别决策。
+- 单主仓库，应用进程可以分别运行。团队成员可并行开发。业务模块边界可演进，历史候选目录不构成实现清单。
 - 网页是已确认的产品入口，目录为frontend；后端业务能力归modules，公共账号能力在accounts，网页与用户接口由baoyan.web装配。模块不必对应一个Agent，也不强制包含Skill或所有子目录。
 - 按功能聚合：模块的connector、完整流程、Skills、接口和说明放在backend/src/baoyan/modules/<模块名>内；内部按职责分目录，真实跨模块复用出现后再提取公共组件。
 - 当前真实技术栈以代码与锁文件为准；早期架构中的其他技术仍是候选。不因占位目录存在就冻结分层，也不因旧候选而替换已有实现。
@@ -47,13 +48,8 @@
 - 上下文恢复时明确区分已确认事实、建议和未决事项；不能把讨论过的迁移、购买或公开上线当成用户已批准。当前香港优先使用已授权Workbench和忽略的var/deployment/hong-kong.json；connection.json属于旧上海机，不得混用。凭据不进仓库或状态文档。
 - 当前工作目录可能是仓库的上一级；上述文件位于 baoyan-platform 仓库内，不应假设子目录规则已自动加载。
 
-## 2026-11-04后续开发方向
+## 专项资料
 
-- 第一阶段优先覆盖竞品与可迁移开源项目的真实功能，逐批接入现有网页；清单见docs/feature-coverage.md，执行顺序见docs/roadmap.md。分组不固定模块边界。
-- 保研Skill库见skills/README.md及catalog.json。upstream是未启用的第三方参考快照；现有运行Skill仍归业务模块。收集、适配、接入、真实验收分别记录。
-- 用户计划早中晚主动对齐，其余时间在其设置的Goal下推进；没有新设定时通知。目标按可验收批次定义，保持项目记忆，不把收集数量等同交付数量。
-- 既有DeepSeek API按必要测试使用，用户未设日费用上限；不用反复询问key或要求先填预算，余额不足再对齐。
-
-## 2026-11-07当前Goal（优先于旧Skill采集安排）
-
-用户已清除旧采集Goal，当前active Goal为竞品功能覆盖开发，见docs/competitor-rollout-goal.md。先实现并接入现有网页，再改善前端体验。不得恢复大规模Skill收集。当前功能工作树为yanlu-feature-rollout，旧baoyan-platform研究工作树保留全部资料且不混入新功能。第一批材料工作台，其后模拟面试、申请进度和公告等；仅真实验收后更新实现/上线状态。
+- [竞品功能交接](docs/competitor-feature-handoff.md)与[功能台账](docs/feature-coverage.md)仅供参考。不要据此恢复已结束的目标、批量采集、历史 benchmark 或其他协作者的任务。
+- [保研 Skill 库](skills/README.md)的 upstream 存放未启用的参考快照。运行中的能力归所属模块，收集、适配、接入与真实验收分开记录。
+- 小红书故障处理见[采集记录](docs/xhs-search-incident.md)，保留已验证的 v2.7.3，不自动续跑 Windows 批量队列。已有 DeepSeek API 按获准任务的必要测试范围使用，余额不足再对齐。

@@ -44,22 +44,13 @@ git switch main
 git pull --ff-only origin main
 ```
 
-## 2026-11-01 仓库核对记录
+## 多人并行与评审
 
-2026-11-01 已从 GitHub 拉取并核对，以下是整理前的快照：
+所有 PR 汇总给项目负责人。分支内先说明要验证的用户任务、受影响的共享接口和下游模块。修改同一数据结构、迁移或共用页面时协调顺序，保持每个 PR 可独立验证和回退。按 [PR 模板](.github/pull_request_template.md) 填写复现步骤和验证范围。
 
-| 位置 | 核对结果 |
-| --- | --- |
-| `main`（b44e897） | 包含已合并的小红书模块，缺少后续网页、账号和发布实现 |
-| `feat/frontend-workbench`（c84bf80） | 比main多43个提交，无分叉；是当时线上实际运行的代码版本 |
-| [PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) | 完整工作台集成，整理时仍是草稿；GitHub确认可以无冲突合并 |
-| `feat/xiaohongshu-connector` | 已经由[PR #1](https://github.com/XIANGLONGYAN/baoyan-platform/pull/1)合入main，没有独有提交 |
-| 本机 `feat/accounts-backend/frontend/review` | 全部独有提交都有等价补丁进入工作台分支，无需重复合并；它们不是同事新推送的代码 |
-| [stephenguo30的派生仓库](https://github.com/stephenguo30/baoyan-platform) | 只有main和最初框架提交799a7ab，未发现新增实现；不能据此断言同事本机没有代码 |
+CI、AI 审核和人工结论均核对当前提交。新提交需重新核对，重跑同一提交以最新检查结果为准。分级自动合并与独立测试站为[治理计划](docs/roadmap.md)。规则实际启用前继续由负责人审查和合入。包含学生资料、账号、模型读取范围、迁移或部署的变更需明确说明风险。
 
-当时主仓库最新推送仍为10月29日；[最新发布检查](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40842264215)通过，公开 `/health` 返回c84bf80。上述结果是有日期的记录，后续以实时Git与Actions为准。用户已表示同事可能尚未推送，本次整理不等待这部分。
-
-整理结果：PR #2已合并到main，两个远端旧分支和五个本机旧分支在核对集成关系、验证Git bundle备份后清理。代码历史保留，后续统一从main建立功能分支；实际发布验收见project-state。
+发布时依次记录主线 SHA、实际在服 SHA、各项业务验收和跳过原因。若版本已经切换而验收中断，先查失败阶段和补验范围，不能直接把这次发布判定为全部成功或直接重装。
 
 ## 代码放哪里
 
@@ -75,7 +66,7 @@ git pull --ff-only origin main
 后端行为改动在仓库根运行：
 
 ```bash
-uv run --project backend --extra api --extra model --frozen pytest
+uv run --project backend --extra api --extra model --extra message-sources --extra mentor-import --frozen pytest -q
 ```
 
 前端或接口改动在frontend运行：
@@ -84,6 +75,7 @@ uv run --project backend --extra api --extra model --frozen pytest
 npm ci
 npm run api:check
 npm run typecheck
+node --experimental-transform-types --test tests/*.test.ts
 npm run build
 ```
 
