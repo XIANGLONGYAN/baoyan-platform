@@ -225,6 +225,10 @@ def verify_outreach(browser, width):
     page.goto(f'{SITE}/mentor-outreach?job={OUT_OLD}')
     expect(page.get_by_role('heading', name='【示例】王老师')).to_be_visible()
     expect(status).to_contain_text('论文线索已保存')
+    expect(page.locator('.outreach-clues > summary')).to_be_visible()
+    expect(page.locator('.outreach-clues')).to_have_js_property('open', False)
+    page.locator('.outreach-clues > summary').click()
+    expect(page.locator('.outreach-clues')).to_have_js_property('open', True)
     page.get_by_role('link', name='← 全部准备记录').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach')
     expect(page.locator('.outreach-history .row-list li')).to_have_count(1)
@@ -239,7 +243,7 @@ def verify_outreach(browser, width):
         expect(picker).to_have_value('私有姓名 · 私有学校 · 私有院系')
     expect(page.locator('select[name=outreach-profile]')).to_have_count(0)
     shot(page, width, 'outreach-setup')
-    page.get_by_role('button', name='查找论文并准备依据').click()
+    page.get_by_role('button', name='核对论文和项目').click()
     expect(page).to_have_url(f'{SITE}/mentor-outreach?job={OUT_JOB}')
     (kind, body), = posts
     assert kind == 'create' and {k: v for k, v in body.items() if k != 'request_id'} == {
@@ -310,6 +314,7 @@ def verify_outreach(browser, width):
     expect(page.locator('.outreach-preview')).to_contain_text('我在阅读您的《社交媒体中的健康谣言传播》时留意到')
     kind, body = posts[-1]
     assert kind == 'draft' and {k: v for k, v in body.items() if k != 'request_id'} == {
+        'match_index': None, 'use_my_reason': False, 'use_research': False, 'note_ids': [], 'project_ids': [],
         'paper_ids': ['P1'], 'reading_paper_ids': [], 'requirements': '【示例】重点介绍舆情分析项目中本人负责的数据清洗。', 'language': 'zh', 'attachment_ids': [],
         'target_confirmed': True, 'paper_author_confirmed': True, 'use_profile': False}, body
     expect(page.locator('select[name=saved-outreach]')).to_have_value(DRAFT)

@@ -18,11 +18,6 @@ import { EvidenceLinks } from '../mentor-discovery/EvidenceLinks';
 function ErrorBox({ error, retry, id }: { error: unknown; retry?: () => unknown; id?: string }) {
   return <p id={id} className="intent-error" role="alert">{api.message(error)} {retry && <button type="button" className="text-link" onClick={retry}>重新读取</button>}</p>;
 }
-function SourceView({ item, source }: { item: api.Intent; source: api.Source }) {
-  const [open, setOpen] = useState(false);
-  const query = useQuery({ queryKey: ['mentor-intent-source', item.id, source.id], queryFn: () => api.source(item.id, source.id), enabled: open, retry: false });
-  return <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title || source.url}</a><p className="intent-muted">读取于 {formatDate(source.fetched_at)}{source.text_truncated ? ' · 仅保存前段' : ''}</p><button type="button" className="text-link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '收起快照' : '查看保存时快照'}</button>{open && (query.isPending ? <p role="status">正在读取…</p> : query.isError ? <ErrorBox error={query.error} retry={() => query.refetch()} /> : <pre>{query.data.text}</pre>)}</li>;
-}
 function Preferences({ item, saved }: { item: api.Intent; saved: (item: api.Intent) => void }) {
   const cache = useQueryClient();
   const [baseRevision, setBaseRevision] = useState(item.revision);
@@ -76,16 +71,12 @@ function Detail({ item, saved }: { item: api.Intent; saved: (item: api.Intent) =
   const history = useQuery({ queryKey: ['mentor-intent-versions', item.id, item.revision], queryFn: () => api.versions(item.id), enabled: showHistory, retry: false });
   const target = { ...item.target, name: item.preferences.personal_info?.name || item.target.name, school: item.preferences.personal_info?.school || item.target.school, department: item.preferences.personal_info?.department || item.target.department };
   return <article className="intent-detail"><Card className="intent-detail-heading"><header><div className="intent-name-heading"><h2>{target.name}</h2><OfficialHomepage item={item} /></div><p>{target.school} · {target.department || '院系待补充'}</p><p className="intent-muted">{item.origin === 'manual' ? '手工登记 · 未核验' : item.origin === 'library' ? `导师库 ${item.dataset_version}` : item.profile_revision ? `保存时画像 v${item.profile_revision}` : '按研究需求联网查找'} · 意向记录 v{item.revision} · {item.preferences.archived ? '已归档' : '意向中'}</p></header>
-    <SavedResearch item={item} />
     <section><h3>近期论文与项目</h3><div className="intent-actions">{!item.preferences.archived?<Link className="button button--primary" to={`/mentor-outreach?intent=${item.id}`}>核对论文与项目，准备联系</Link>:<p>请先恢复收藏，再创建联系准备。</p>}{item.discovery_id && item.candidate_index != null && <Link className="button button--secondary" to={`/research?${new URLSearchParams({ discovery: item.discovery_id, candidate: String(item.candidate_index) })}`}>查找招生与评价线索</Link>}</div></section>
+    <SavedResearch item={item} />
     </Card><div className="intent-detail-columns"><Card><dl className="intent-summary"><div><dt>姓名</dt><dd>{target.name}</dd></div><div><dt>学校或机构</dt><dd>{target.school}</dd></div><div><dt>院系</dt><dd>{target.department || '院系待补充'}</dd></div><div><dt>研究方向</dt><dd>{item.preferences.personal_info?.research || (item.origin !== 'discovery' && item.target.fit_reason) || item.target.research_evidence[0]?.quote || '待补充'}</dd></div></dl><details><summary>维护导师信息与研究记录</summary><PersonalInfoEditor key={item.id + ":info"} item={item} saved={saved} /></details></Card>
     <Card><Preferences key={item.id} item={item} saved={saved} /></Card></div>
     <CollaborationNetwork key={item.id} item={item} />
     <Card><Related id={item.id} /></Card>
-    {item.target.research_evidence.length > 0 && <Card><section><h3>保存时的研究依据</h3><EvidenceLinks
-      quotes={item.target.research_evidence} sources={new Map((item.sources || []).map(source => [source.id, source]))} />
-    </section></Card>}
-    <Card><section><h3>保存时的身份和研究来源</h3>{(item.sources || []).length ? <ul className="intent-sources">{(item.sources || []).map(s => <SourceView key={s.id} item={item} source={s} />)}</ul> : <p className="intent-muted">尚无读取快照；手工链接未自动读取。</p>}</section></Card>
     <button className="text-link" type="button" aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>查看选择历史</button>{showHistory && (history.isPending ? <p role="status">正在读取历史…</p> : history.isError ? <ErrorBox error={history.error} retry={() => history.refetch()} /> : <ol>{history.data.map(v => <li key={v.revision}>v{v.revision} · {formatDate(v.updated_at)} · {v.preferences.archived ? '归档' : '意向中'}<p className="intent-prose">{v.preferences.note || '无备注'}{v.preferences.tags?.length ? ` · ${v.preferences.tags.join('、')}` : ''}</p></li>)}</ol>)}
   </article>;
 }

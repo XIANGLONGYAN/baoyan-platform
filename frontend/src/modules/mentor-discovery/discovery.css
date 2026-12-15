@@ -60,6 +60,8 @@
 .discovery-table-scroll th:first-child { position: sticky; left: 0; }
 .discovery-table-scroll :is(th, td):first-child { width: 7em; }
 .discovery-sources, .discovery-clarifications { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.discovery-keypoints .text-link { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--font-sm); }
+.discovery-sources summary { cursor: pointer; font-weight: 600; }
 .discovery-sources > ul { list-style: none; padding: 0; }
 .discovery-sources li { padding-block: var(--space-4); border-top: 1px solid var(--line); }
 .discovery-sources a { display: inline-flex; gap: var(--space-2); }
