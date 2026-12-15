@@ -19,8 +19,8 @@ def verify(browser, width):
     loading_routes=[]
     sources = [SOURCE]
     candidates = [dict(name=name, school='【示例】研究大学', department='信息科学学院', email='mentor@example.org',
-        fit_reason='【示例】关注可解释学习与科学数据分析，与已有课程项目中的方法实践相衔接。',
-        preparation='【示例】阅读近期代表论文，梳理数据处理和实验设计中的问题。',
+        fit_reason='【示例】关注可解释学习与科学数据分析，与已有课程项目中的方法实践相衔接。' * 6,
+        preparation='【示例】阅读近期代表论文，梳理数据处理和实验设计中的问题。' * 6,
         identity_evidence=[{'source_id':'W1', 'quote':'【示例】学校官网列出姓名、院系与公开身份。'}],
         research_evidence=[{'source_id':'W1', 'quote':'【示例】研究方向为可信机器学习。'}],
         profile_fact_ids=[], unknowns=['【示例】当年招生名额待核实']) for name in NAMES]
@@ -68,6 +68,7 @@ def verify(browser, width):
                     assert body['expected_revision'] == row['revision']
                     row.update(preferences=body['preferences'],revision=row['revision']+1)
                 return row
+            if path == '/mentor-intents/'+row['id']+'/collaboration-network': return []
             if path == '/mentor-intents/'+row['id']+'/related': return dict(preparations=[],materials=[],applications=[])
         if path == '/mentor-outreach/capabilities': return {'ready':True}
         if path == '/mentor-outreach/jobs': return [] if mode['empty'] else [dict(id=job['id'],target_name=job['target']['name'],school=job['target']['school'],status=job['status'],created_at=NOW)]
@@ -142,12 +143,22 @@ def verify(browser, width):
     }""")
     expect(page.get_by_text('查看本次读取快照')).to_have_count(0)
     expect(page.locator('.discovery-sources a')).to_have_count(1)
+    expect(page.locator('.discovery-sources a')).to_be_hidden()
+    expect(page.get_by_text('查看搜索与阅读过程')).to_have_count(0)
+    card = page.locator('.discovery-candidate').first
+    for selector in ('.discovery-fit', '.discovery-preparation'):
+        paragraph = card.locator(selector)
+        button = card.locator('button[aria-controls="' + paragraph.get_attribute('id') + '"]')
+        button.click()
+        expect(button).to_have_attribute('aria-expanded', 'true')
+        assert page.locator('#' + button.get_attribute('aria-controls')).evaluate('p => p.scrollHeight <= p.clientHeight + 1')
+        button.click()
     assert '/mentor-discovery/jobs/example-discovery/sources/W1' not in seen['gets']
     page.get_by_role('combobox',name='查找方式').select_option('question')
     expect(page.get_by_role('combobox',name='查找方式')).to_have_value('question')
     keyboard_check(page.get_by_role('combobox',name='查找方式'))
     shot('discovery-candidates')
-    checks=page.get_by_label('加入比较（最多三位）',exact=True)
+    checks=page.get_by_label('加入比较（最多四位）',exact=True)
     checks.nth(0).check(); checks.nth(1).check(); checks.nth(2).check()
     compare=page.get_by_role('region',name='可横向滚动的候选导师对比')
     expect(compare.get_by_role('columnheader')).to_have_count(4)
@@ -155,6 +166,7 @@ def verify(browser, width):
     shot('discovery-comparison',compare)
     mode['admin'] = True
     page.reload()
+    page.locator('.discovery-sources summary').click()
     page.get_by_role('button',name='查看本次读取快照').click()
     expect(page.locator('.discovery-source-text')).to_have_text('【示例】本次官网快照')
     mode['admin'] = False
@@ -172,7 +184,7 @@ def verify(browser, width):
     expect(page.get_by_role('region',name='可横向滚动的导师比较表')).to_be_visible()
     # Clear compare to capture the first-screen list and edit a saved detail.
     page.goto(SITE+'/mentor-intents?id=I0')
-    contact=page.get_by_role('link',name='准备联系',exact=True)
+    contact=page.get_by_role('link',name='核对论文与项目，准备联系',exact=True)
     expect(contact).to_have_attribute('href','/mentor-outreach?intent=I0')
     assert contact.bounding_box()['y'] < page.viewport_size['height']
     keyboard_check(contact)
@@ -190,7 +202,7 @@ def verify(browser, width):
     picker=page.get_by_role('combobox',name='意向导师',exact=True)
     keyboard_check(picker)
     page.keyboard.press('Escape')
-    expect(page.get_by_role('button',name='查找论文并准备依据',exact=True)).to_be_enabled()
+    expect(page.get_by_role('button',name='核对论文和项目',exact=True)).to_be_enabled()
     shot('outreach-setup')
     page.goto(SITE+'/mentor-outreach?job=example-outreach')
     expect(page.locator('.outreach-paper')).to_have_count(3)
@@ -232,6 +244,7 @@ def verify(browser, width):
     page.get_by_label('使用哪篇论文的阅读体会',exact=True).select_option('P1')
     page.get_by_label('已核对所选论文的作者归属与内容层级').check()
     job['papers']=copy.deepcopy(PAPERS[1:])
+    page.locator('.outreach-clues summary').click()
     page.get_by_role('button',name='读取最新进度',exact=True).click()
     expect(reason).to_have_text('先重新选择当前准备记录中的论文')
     job['papers']=copy.deepcopy(PAPERS)

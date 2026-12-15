@@ -30,15 +30,18 @@ def explicit_title_seeds(sources):
 def merge_paper_results(original,enriched):
     key=lambda p:re.sub(r'[^\w]','',p['title']).casefold()
     updates={key(p):p for p in enriched}
+    def inherited(paper):
+        return (paper.get('title_evidence') or {}).get('source_id','').startswith('NET')
+
     merged=[]
     for paper in original:
         update=updates.pop(key(paper),None)
-        if update and paper['title_evidence']['source_id'].startswith('NET'):
+        if update and inherited(paper):
             update={**update, **{k:paper[k] for k in ('title','title_evidence','author_evidence','article_url')}}
             if paper.get('published_year'):
                 update.update(published_year=paper['published_year'],date_evidence=paper['date_evidence'])
         merged.append(update or paper)
-    remaining=max(0,6-sum(not p['title_evidence']['source_id'].startswith('NET') for p in original))
+    remaining=max(0,6-sum(not inherited(p) for p in original))
     merged.extend(list(updates.values())[:remaining])
     return [dict(p,id='P'+str(index+1)) for index,p in enumerate(merged)]
 
