@@ -1,16 +1,28 @@
-type Evidence = { source_id: string; quote: string };
-type Source = { url: string };
+import { ExternalLink } from 'lucide-react';
 
-export function EvidenceLinks({ quotes, sources, label }: {
+type Evidence = { source_id: string; quote: string };
+type Source = { url: string; title?: string | null };
+
+export function EvidenceLinks({ quotes, sources }: {
   quotes: Evidence[];
   sources: ReadonlyMap<string, Source>;
-  label: string;
 }) {
-  if (!quotes.length) return <span>暂无已核实原文</span>;
-  return <>{quotes.map((quote, index) => {
-    const source = sources.get(quote.source_id);
-    return <p key={`${quote.source_id}-${index}`}>
-      {quote.quote}{source && <> · <a href={source.url} target="_blank" rel="noopener noreferrer">{label}</a></>}
-    </p>;
+  if (!quotes.length) return <span>暂无可核对的摘录</span>;
+  const groups = new Map<string, Evidence[]>();
+  for (const quote of quotes) {
+    const key = sources.get(quote.source_id)?.url || quote.source_id;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(quote);
+  }
+  return <>{Array.from(groups, ([key, excerpts]) => {
+    const source = sources.get(excerpts[0].source_id);
+    return <div key={key}>
+      {excerpts.map(({ quote }, i) => quote.length > 240
+        ? <details key={i}><summary>{Array.from(quote).slice(0, 90).join('')}… 展开摘录</summary><p>{quote}</p></details>
+        : <p key={i}>{quote}</p>)}
+      {source && <p className="discovery-muted">出处 · <a href={source.url} target="_blank" rel="noopener noreferrer">
+        {source.title?.trim() || new URL(source.url).hostname} <ExternalLink size={13} aria-hidden="true" />
+      </a></p>}
+    </div>;
   })}</>;
 }

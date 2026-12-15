@@ -22,7 +22,7 @@ def explicit_title_seeds(sources):
             if any(word in prefix for word in ('教材','教科书')):continue
             if len(re.findall(r'[A-Za-z]+',title))<3 and not any(word in context for word in ('论文','paper','Paper')):continue
             if any(compact(p['title'])==compact(title) for p in result):continue
-            result.append(dict(id='P'+str(len(result)+1),title=title,title_evidence={'source_id':source['id'],'quote':title},author_evidence=None,published_year=None,date_evidence=None,content_level='metadata',content_evidence=[],fit_note='从已读页面保留的题名线索，需继续核对文章与作者。',profile_fact_ids=[],unknowns=['仅取得题名，作者、年份与内容尚未核实。'],article_url=source['url'],download_url=''))
+            result.append(dict(id='P'+str(len(result)+1),title=title,title_evidence={'source_id':source['id'],'quote':title},author_evidence=None,published_year=None,date_evidence=None,content_level='metadata',content_evidence=[],fit_note='从已读页面保留的题名线索，需继续核对文章与作者。',profile_fact_ids=[],unknowns=['仅取得题名，作者、年份与内容尚未核实。'],article_url='',download_url=''))
             if len(result)>=3:return result
     return result
 
@@ -30,9 +30,17 @@ def explicit_title_seeds(sources):
 def merge_paper_results(original,enriched):
     key=lambda p:re.sub(r'[^\w]','',p['title']).casefold()
     updates={key(p):p for p in enriched}
-    merged=[updates.pop(key(p),p) for p in original]
-    merged.extend(updates.values())
-    return [dict(p,id='P'+str(index+1)) for index,p in enumerate(merged[:6])]
+    merged=[]
+    for paper in original:
+        update=updates.pop(key(paper),None)
+        if update and paper['title_evidence']['source_id'].startswith('NET'):
+            update={**update, **{k:paper[k] for k in ('title','title_evidence','author_evidence','article_url')}}
+            if paper.get('published_year'):
+                update.update(published_year=paper['published_year'],date_evidence=paper['date_evidence'])
+        merged.append(update or paper)
+    remaining=max(0,6-sum(not p['title_evidence']['source_id'].startswith('NET') for p in original))
+    merged.extend(list(updates.values())[:remaining])
+    return [dict(p,id='P'+str(index+1)) for index,p in enumerate(merged)]
 
 
 def verified(result,sources,facts,lookback_start):
@@ -57,9 +65,27 @@ def verified(result,sources,facts,lookback_start):
         if any(compact(p['title'])==compact(paper.title) for p in papers):continue
         paper.unknowns=list(dict.fromkeys(paper.unknowns))[-12:]
         item=paper.model_dump(mode='json');item['id']='P'+str(len(papers)+1)
-        item['article_url']=by_id[paper.title_evidence.source_id]['url'];item['download_url']=''
+        item['article_url']='';item['download_url']=''
         papers.append(item)
     return papers,gaps[:25]
+
+
+def verified_projects(result, sources):
+    by_id={s['id']:s for s in sources}
+    projects=[]
+    seen=set()
+    for project in result.projects:
+        source=by_id.get(project.evidence.source_id)
+        excerpt=compact(project.evidence.quote)
+        title=compact(project.title)
+        if not source or not title or title in seen or title not in excerpt or excerpt not in compact(source['text']):
+            continue
+        item=project.model_dump(mode='json')
+        if compact(item['period']) not in excerpt:
+            item['period']=''
+        projects.append(item)
+        seen.add(title)
+    return projects
 
 
 async def extract(config,job,sources,facts):
@@ -71,8 +97,12 @@ async def extract(config,job,sources,facts):
         '没有profile_facts时只整理论文，不推测申请人的背景或研究契合度，profile_fact_ids留空。允许无论文，gaps说明哪些信息尚未读到。每条fit_note只作准备建议，不说申请人已掌握其研究方法。'
         'profile_fact_ids必须来自给定事实编号，不能把导师论文成果归给申请人；同名作者、机构、资助、招生与资格均须独立核对。'
         '网页若只显示首位作者及其他若干作者，不能据此确认其余作者；优先用官方Atom元数据中的完整Authors原文作author_evidence。'
-        'arXiv提交或更新不等于已正式发表，unknowns说明日期含义。不要生成邮件或招生承诺，只输出结构化论文线索。',
-        {'target':job['target'],'lookback_start':job['lookback_start'],'now':datetime.now(timezone.utc).isoformat(),'profile_facts':[f.model_dump() for f in facts],'sources':[{k:s[k] for k in ('id','url','title','fetched_at')}|{'text':s['text'][:6500],'text_truncated':s['text_truncated'] or len(s['text'])>6500} for s in sources]},ResearchResult,max_tokens=5500)
+        'arXiv提交或更新不等于已正式发表，unknowns说明日期含义。不要生成邮件或招生承诺。'
+        'projects提取有明确导师归属的科研项目，优先有近年起止期或在研证据的项目。原文引文须包含完整题名，period逐字保留时间信息，无时间留空。'
+        '面向申请人的说明用“你”或“你的”直接称呼，不用“用户”。保留研究术语和原始引文。'
+        'fit_note用研究问题与方法说明关联，指出需核实的条件。不可把历史立项写成当前在研，无可靠项目返回空数组。',
+        {'target':{k:job['target'].get(k) for k in ('name','school','department','official_profile','identity_evidence','research_evidence')},
+         'lookback_start':job['lookback_start'],'now':datetime.now(timezone.utc).isoformat(),'profile_facts':[f.model_dump() for f in facts],'sources':[{k:s[k] for k in ('id','url','title','fetched_at')}|{'text':s['text'][:6500],'text_truncated':s['text_truncated'] or len(s['text'])>6500} for s in sources]},ResearchResult,max_tokens=5500)
 
 
 async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
@@ -85,6 +115,8 @@ async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
         url=official_url(url,PAPER_DOMAINS)
         if url and url not in state['refs'] and len(state['refs'])<30:state['refs'].append(url)
     for url in job['request']['paper_urls']:reference(url)
+    if target.get('official_profile') and not any(s['url']==target['official_profile'] for s in job['sources']):
+        reference(target['official_profile'])
     year=datetime.now(timezone.utc).year;queries=[f"{target['name'][:40]} {target['school'][:40]} 论文 {year-2} {year-1} {year}",f"{target['name'][:40]} {target['school'][:40]} research publications recent papers"][:job['request']['max_searches']]
     for query in queries:
         item=state['searches'].setdefault(query,{'attempts':0,'done':False})
@@ -128,15 +160,20 @@ async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
     if state['model_attempts']>=2:raise WebError('OUTREACH_MODEL_LIMIT')
     state['model_attempts']+=1;usage['model_requests']+=1;persist('analyzing')
     facts=profile_facts(ProfileRead.model_validate(job['_profile'])) if job.get('_profile') else []
-    result,tokens,name=await model(ModelConfig.from_env(),job,job['sources'],facts)
+    def research_sources():
+        return [s for s in job['sources'] if not s['id'].startswith('NET')]
+    result,tokens,name=await model(ModelConfig.from_env(),job,research_sources(),facts)
     for key,value in tokens.items():
         if key!='model_requests':usage[key]=usage.get(key,0)+int(value)
-    persist('analyzing');job['papers'],job['gaps']=verified(result,job['sources'],facts,job['lookback_start'])
+    persist('analyzing')
+    fresh,job['gaps']=verified(result,research_sources(),facts,job['lookback_start'])
+    job['papers']=merge_paper_results(job['papers'],fresh) if job['papers'] else fresh
+    job['projects']=verified_projects(result,job['sources'])
     if not job['papers']:job['papers']=explicit_title_seeds(job['sources'])
     # A faculty page is a starting point: search the exact paper titles and read article pages.
     title_searches=state.setdefault('title_searches',{})
     fetched={s['url'] for s in job['sources']}
-    for paper in list(job['papers'])[:3]:
+    for paper in [p for p in job['papers'] if not p['title_evidence']['source_id'].startswith('NET')][:3]:
         title=paper['title']
         if title_searches.get(title):continue
         usage['search_requests']+=1;persist('searching')
@@ -160,13 +197,20 @@ async def run(job,store,*,web=None,model=extract,metadata=arxiv.read):
             if error.code in ('MODEL_QUOTA_OR_AUTH','MODEL_NOT_CONFIGURED','MODEL_INSUFFICIENT_BALANCE'):raise
     if any(s['id'].startswith('T') for s in job['sources']) and state['model_attempts']<2:
         state['model_attempts']+=1;usage['model_requests']+=1;persist('analyzing')
-        result,tokens,_=await model(ModelConfig.from_env(),job,job['sources'],facts)
-        for key,value in tokens.items():
-            if key!='model_requests':usage[key]=usage.get(key,0)+int(value)
-        enriched,gaps=verified(result,job['sources'],facts,job['lookback_start'])
-        if enriched:job['papers'],job['gaps']=merge_paper_results(job['papers'],enriched),gaps
+        try:
+            result,tokens,_=await model(ModelConfig.from_env(),job,research_sources(),facts)
+        except ModelError as error:
+            if error.code!='MODEL_INVALID_RESULT':
+                raise
+            job['warnings'].append(error.code)
+            job['gaps'].append('论文补充分析未通过校验，保留已有依据。')
+        else:
+            for key,value in tokens.items():
+                if key!='model_requests':usage[key]=usage.get(key,0)+int(value)
+            enriched,gaps=verified(result,job['sources'],facts,job['lookback_start'])
+            if enriched:job['papers'],job['gaps']=merge_paper_results(job['papers'],enriched),gaps
     await paper_links(job['papers'],job['sources'])
-    job.update(status='succeeded' if job['papers'] else 'partial',stage='complete',error=None);store.save(job)
+    job.update(status='succeeded' if job['papers'] and 'MODEL_INVALID_RESULT' not in job['warnings'] else 'partial',stage='complete',error=None);store.save(job)
 
 
 async def pdf_available(url):

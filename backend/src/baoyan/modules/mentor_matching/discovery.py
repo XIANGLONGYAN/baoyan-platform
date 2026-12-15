@@ -13,7 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..profile_intake.context import Evidence
 from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, ROSTER_VERSION, parse_college, repair_legacy_roster
 from .discovery_audit import AUDIT_VERSION, MAX_AUDIT_CALLS, ensure_audit
-from .provenance import personal_homepage
+from .discovery_report import FindingNote, readable_result, address_candidate, address_reader
+from .candidate_identity import report_view
 
 
 def now():
@@ -87,8 +88,8 @@ class DiscoveryRequest(BaseModel):
     profile_revision: int | None = Field(default=None, ge=1)
     request_id: UUID
     question: str = Field(default='', max_length=2000)
-    max_searches: int = Field(default=4, ge=1, le=6)
-    max_pages: int = Field(default=6, ge=1, le=PAGE_LIMIT)
+    max_searches: int = Field(default=15, ge=1, le=50)
+    max_pages: int = Field(default=30, ge=1, le=PAGE_LIMIT)
 
     @model_validator(mode='after')
     def require_goal(self):
@@ -178,14 +179,17 @@ class DiscoveryResume(BaseModel):
 
 
 class DiscoveryResult(BaseModel):
+    notes: list[FindingNote] = Field(default_factory=list)
     college: CollegeProgress | None = None
     sources: list[Source] = Field(default_factory=list)
     candidates: list[CandidateRead] = Field(default_factory=list)
+    candidate_groups: list[list[int]] = Field(default_factory=list)
     trace: list[Trace] = Field(default_factory=list)
     usage: Usage = Field(default_factory=Usage)
     summary: str = ''
     clarifications: list[str] = Field(default_factory=list)
     uncovered_directions: list[str] = Field(default_factory=list)
+    recommended_order: list[int] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     profile_facts: list[Evidence] = Field(default_factory=list)
     scope: str = '有限官网检索；研究契合为模型分析，当年招生情况待核实。'
@@ -208,7 +212,7 @@ class DiscoveryJob(BaseModel):
 class DiscoveryCapabilities(BaseModel):
     ready: bool
     can_view_snapshots: bool = False
-    max_searches: int = 6
+    max_searches: int = 50
     max_pages: int = PAGE_LIMIT
     description: str = '使用现有DeepSeek接口搜索并读取国内高校、科研院所官网。配置就绪不代表外部服务实时可用。'
 
@@ -241,6 +245,16 @@ class DiscoveryStore:
         try:
             with db: yield db
         finally: db.close()
+
+    def replay(self,owner,request):
+        with self.db() as db:
+            existing=db.execute('SELECT body FROM discovery_jobs WHERE owner=? AND request_id=?',
+                                (owner,str(request.request_id))).fetchone()
+        if existing:
+            job=json.loads(existing[0])
+            if job['request']!=request.model_dump(mode='json'):
+                raise DiscoveryConflict('REQUEST_CONFLICT')
+            return job
 
     def create(self, owner, request, profile):
         raw = request.model_dump(mode='json')
@@ -326,6 +340,8 @@ class DiscoveryStore:
                                      'legacy_result':deepcopy(job['result'])}
                     job['result'].pop('college',None)
                     job['result']['candidates'] = []
+                elif job['result'].get('candidates'):
+                    job['_state'].setdefault('research',{})['prior_publication']=True
                 job.update(status='queued', stage='queued', error=None, cancel_requested=False)
             elif job['status'] in ('queued', 'running'):
                 job['cancel_requested'] = True
@@ -359,8 +375,11 @@ def public_job(job, *, include_faculty=True):
         repair_legacy_roster(job)
         ensure_audit(job)
     result = json.loads(json.dumps(job['result']))
-    for candidate in result['candidates']:
-        candidate['official_profile'] = personal_homepage(candidate, result.get('sources', ())) or None
+    if result.get('summary'):
+        result['summary'] = result['summary'].removesuffix('本次有限检索仍有信息待补充。')
+    if include_faculty and not legacy_audit:
+        readable_result(job,result)
+    report_view(result)
     for source in result.get('sources', []):
         source.pop('text', None)
     scope = parse_college(job['request']['question'])
@@ -375,7 +394,16 @@ def public_job(job, *, include_faculty=True):
         college['faculty_rejected'] = sum(reviewed.get(url) is False for url in people)
         if include_faculty:
             college['faculty'] = [{'name': profile['name'], 'url': url} for url, profile in accepted.items()]
-    return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields
+    public = DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields
                            if k in job and k not in ('result', 'can_resume', 'official_college_homepage')},
                         result=result, can_resume=can_resume_job(job),
                         official_college_homepage=COLLEGE_HOMEPAGES.get(tuple(scope.key)) if scope else None)
+    report = public.result
+    report.summary = address_reader(report.summary)
+    report.clarifications = [address_reader(line) for line in report.clarifications]
+    report.uncovered_directions = [address_reader(line) for line in report.uncovered_directions]
+    for note in report.notes:
+        note.relevance = address_reader(note.relevance)
+    for candidate in report.candidates:
+        address_candidate(candidate)
+    return public

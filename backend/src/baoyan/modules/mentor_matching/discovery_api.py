@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, DiscoveryRequest, DiscoveryResume, SourceSnapshot, public_job
 from .discovery_engine import NativeSettings, DiscoveryError
+from .discovery_scope import check_profile_scope
 
 
 def create_router(store, profiles, owner_dependency, enqueue, current_user):
@@ -35,12 +36,18 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
         return [public_job(job, include_faculty=False) for job in store.list(owner)]
 
     @router.post('/jobs', response_model=DiscoveryJob, status_code=202)
-    def create(payload: DiscoveryRequest, owner: str = Depends(owner_dependency)):
+    async def create(payload: DiscoveryRequest, owner: str = Depends(owner_dependency)):
         profile = profiles.read(owner, payload.profile_revision) if payload.profile_revision is not None else None
         if payload.profile_revision is not None and not profile:
             raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
         try:
-            job, replay = store.create(owner, payload, profile.model_dump(mode='json') if profile else None)
+            old=store.replay(owner,payload)
+            if old:
+                return public_job(old)
+            data=profile.model_dump(mode='json') if profile else None
+            if data:
+                await check_profile_scope(payload.question,data)
+            job, replay = store.create(owner, payload, data)
         except DiscoveryConflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None
         # Replaying a durable request never starts a second paid task.
@@ -65,8 +72,10 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
         return public_job(store.action(owner, identifier))
 
     @router.post('/jobs/{identifier}/resume', response_model=DiscoveryJob)
-    def resume(identifier: UUID, payload: DiscoveryResume | None = None, owner: str = Depends(owner_dependency)):
-        require(owner, identifier)
+    async def resume(identifier: UUID, payload: DiscoveryResume | None = None, owner: str = Depends(owner_dependency)):
+        previous=require(owner, identifier)
+        if previous.get('_profile'):
+            await check_profile_scope(previous['request']['question'],previous['_profile'])
         try: job = store.action(owner, identifier, resume=True, max_pages=payload.max_pages if payload else None)
         except DiscoveryConflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None

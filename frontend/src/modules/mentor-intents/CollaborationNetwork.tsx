@@ -40,7 +40,7 @@ function Snapshot({ item, job }: { item: api.Intent; job: api.NetworkJob }) {
     <p className="intent-muted">{job.request.year_start}—{job.request.year_end} · {formatDate(job.updated_at)} · 基于意向记录 v{job.intent_revision}</p>
     {job.intent_revision !== item.revision && <p className="intent-muted">这是先前资料版本的快照，可按当前资料新建核查。</p>}
     <p role="status">{stages[job.stage] || job.stage}{active(job) ? '…' : ''}</p>
-    {job.error && <p role="alert" className="intent-error">{api.message(job.error)}</p>}
+    {job.error && <p role="alert" className="intent-error">{api.message(job.error, '本次合作网络核查中断，请查看已保存的核查进度。')}</p>}
     {job.result.identity && <p>学术作者：<a href={job.result.identity.url} target="_blank" rel="noopener noreferrer">{job.result.identity.name}</a>{job.result.identity.orcid && <> · <a href={job.result.identity.orcid} target="_blank" rel="noopener noreferrer">ORCID</a></>}</p>}
     {!active(job) && <p>本次核对 {job.result.sampled_works} 篇去重论文，记录 {job.result.collaborators_total} 位共同署名作者。{job.result.has_more ? `索引在所选年份内有 ${job.result.indexed_works} 条记录，当前结果为部分样本。` : ''}</p>}
     {(job.result.collaborators_total ?? 0) > (job.result.collaborators || []).length && <p className="intent-muted">频次表显示共同论文数最多的 {(job.result.collaborators || []).length} 位作者。</p>}

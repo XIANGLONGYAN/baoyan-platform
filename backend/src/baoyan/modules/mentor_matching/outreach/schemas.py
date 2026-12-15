@@ -2,6 +2,7 @@ from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel,ConfigDict,Field,HttpUrl,field_validator,model_validator
 from ..discovery import CandidateRead,SourceSnapshot,Source
+from ..intents.schemas import ResearchNote, SavedMatch
 from baoyan.modules.profile_intake.context import Evidence
 from baoyan.web_sources import DEFAULT_DOMAINS,official_url
 
@@ -51,9 +52,25 @@ class Paper(Input):
     article_url:str=''
     download_url:str=''
 
+class ProjectLead(Input):
+    title: str=Field(min_length=1,max_length=500)
+    evidence: Quote
+    period: str=Field(default='',max_length=100)
+    fit_note: str=Field(default='',max_length=1000)
+
 class ResearchResult(Input):
     papers:list[Paper]=Field(max_length=6)
     gaps:list[str]=Field(max_length=15)
+    projects:list[ProjectLead]=Field(default_factory=list,max_length=5)
+
+class IntentSnapshot(Input):
+    revision:int
+    matches:list[SavedMatch]=Field(default_factory=list)
+    identity_changed:bool=False
+    my_reason:str=''
+    research:str
+    notes:list[ResearchNote]
+    contact_email:str
 
 class Job(Input):
     id:UUID
@@ -63,6 +80,8 @@ class Job(Input):
     created_at:str
     updated_at:str
     target:CandidateRead
+    intent_snapshot:IntentSnapshot|None=None
+    projects:list[ProjectLead]=Field(default_factory=list)
     profile_hash:str
     lookback_start:str
     sources:list[Source]
@@ -77,7 +96,12 @@ class Job(Input):
 
 class Generate(Input):
     request_id:UUID
+    match_index:int|None=Field(default=None,ge=0,strict=True)
+    use_my_reason:bool=False
     use_profile:bool=True
+    use_research:bool=False
+    project_ids:list[int]=Field(default_factory=list,max_length=5)
+    note_ids:list[int]=Field(default_factory=list,max_length=5)
     profile_revision:int|None=Field(default=None,ge=1)
     paper_ids:list[str]=Field(default_factory=list,max_length=3)
     reading_paper_ids:list[str]=Field(default_factory=list,max_length=3)
@@ -86,6 +110,11 @@ class Generate(Input):
     language:Literal['zh','en']='zh'
     target_confirmed:Literal[True]
     paper_author_confirmed:bool=False
+    @field_validator('project_ids','note_ids')
+    @classmethod
+    def valid_selection(cls,ids):
+        if len(set(ids))!=len(ids) or any(x<0 for x in ids):raise ValueError('请勿重复选择或提交无效编号')
+        return ids
     @field_validator('paper_ids')
     @classmethod
     def distinct(cls,ids):

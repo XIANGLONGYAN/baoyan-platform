@@ -68,7 +68,7 @@ def test_search_reports_deepseek_insufficient_balance(monkeypatch):
         def __init__(self, **kwargs):pass
         async def __aenter__(self):return self
         async def __aexit__(self, *args):pass
-        async def post(self, *args, **kwargs):return SimpleNamespace(status_code=402)
+        async def post(self, *args, **kwargs):return httpx2.Response(402)
     monkeypatch.setattr(httpx2, 'AsyncClient', Client)
     try:
         asyncio.run(NativeWeb(NativeSettings('synthetic-key','synthetic-model')).search('论文'))

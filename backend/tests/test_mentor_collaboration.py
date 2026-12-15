@@ -139,6 +139,50 @@ def test_worker_recovery_preserves_checkpoint(network):
     saved=store.get(job['id']);assert saved['status']=='interrupted' and saved['_state']['checkpoint']=='kept'
 
 
+def test_queue_timeout_resume_and_late_worker(network, monkeypatch):
+    client,_,item,_,job,_ = network
+    from baoyan.modules.mentor_matching.intents import collaboration_store
+    store = NetworkStore(client.app.state.intents)
+    url = f'{BASE}/{item["id"]}/collaboration-network'
+    with monkeypatch.context() as m:
+        m.setattr(collaboration_store, 'now', lambda:'2001-01-01T00:00:00+00:00')
+        store.save(store.get(job['id']))
+    waiting = client.get(url, headers=HEADERS).json()[0]
+    assert waiting['error']=='NETWORK_QUEUE_TIMEOUT' and waiting['can_resume']
+    assert store.claim(job['id']) is None
+    resume = url+'/'+job['id']+'/resume'
+    assert client.post(resume, headers=HEADERS).json()['status']=='queued'
+    assert client.get(url, headers=HEADERS).json()[0]['status']=='queued'
+    with monkeypatch.context() as m:
+        m.setattr(collaboration_store, 'now', lambda:'2001-01-01T00:00:00+00:00')
+        stale = store.claim(job['id'])
+    assert client.get(url, headers=HEADERS).json()[0]['error']=='NETWORK_TIMEOUT'
+    assert client.post(resume, headers=HEADERS).json()['status']=='queued'
+    fresh = store.claim(job['id'])
+    stale['status']='succeeded'
+    store.save(stale)
+    assert store.get(job['id'])['_claim']==fresh['_claim']
+
+
+def test_review_envelope():
+    parse = service.parse_reply
+    assert parse('{"properties":{"approved":true,"reason":"论文一致"}}',service.Review).approved
+    with pytest.raises(ValueError):
+        parse('{"properties":{"approved":"yes","reason":"猜测"}}',service.Review)
+
+
+def test_network_papers_inherited_only_for_matching_target(network):
+    client,_,item,_,job,_ = network
+    run(client,job,model=Model())
+    response = client.post('/web-api/mentor-outreach/jobs',
+        json={'intent_id':item['id'],'request_id':str(uuid4())},headers=HEADERS)
+    assert response.status_code == 202,response.text
+    papers=response.json()['papers']
+    assert papers[0]['title']==TITLE and papers[0]['content_level']=='metadata'
+    assert papers[0]['author_evidence']['source_id'].startswith('NET')
+    assert papers[0]['article_url']=='https://doi.org/10.1234/test'
+
+
 def test_unidentified_index_authors_do_not_break_the_network():
     item=work();item['authorships'].append({'author':{'id':None,'display_name':'Unresolved'},'institutions':[]})
     papers,nodes=service.graph([item],A,25)

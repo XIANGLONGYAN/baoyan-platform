@@ -1,26 +1,46 @@
 """Network snapshots share the existing private intent database."""
 import hashlib
 import json
+from datetime import datetime, timezone
 from uuid import uuid4
 from ..discovery import now
 from .schemas import Intent
 from .collaboration_schemas import NetworkJob
 from .store import Conflict, dump
 
+
+def expire_waiting(db):
+    """Release unclaimed jobs even if no queue consumer is running."""
+    current = datetime.now(timezone.utc)
+    for row in db.execute("SELECT body FROM mentor_collaboration_jobs WHERE status IN ('queued','running')").fetchall():
+        job = json.loads(row[0])
+        queued = job['status'] == 'queued'
+        if (current - datetime.fromisoformat(job['updated_at'])).total_seconds() < (120 if queued else 420):
+            continue
+        job.pop('_claim', None)
+        job.update(status='interrupted', stage='interrupted', error='NETWORK_QUEUE_TIMEOUT' if queued else 'NETWORK_TIMEOUT',
+                   updated_at=current.isoformat())
+        db.execute("UPDATE mentor_collaboration_jobs SET status='interrupted',body=? "
+                   "WHERE id=? AND body=?", (dump(job),job['id'],row[0]))
+
 class NetworkStore:
     def __init__(self,intents):self.intents=intents
     def get(self,identifier,owner=None):
         with self.intents.db() as db:
+            if owner is not None:
+                expire_waiting(db)
             row=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE id=?'+(' AND owner=?' if owner else ''),
                            (str(identifier),owner) if owner else (str(identifier),)).fetchone()
         return json.loads(row[0]) if row else None
     def listing(self,owner,intent):
         with self.intents.db() as db:
+            expire_waiting(db)
             return [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_collaboration_jobs WHERE owner=? AND intent_id=? ORDER BY rowid DESC LIMIT 8',(owner,str(intent)))]
     def create(self,owner,intent_id,payload):
         fingerprint=hashlib.sha256(dump([str(intent_id),payload.model_dump(mode='json')]).encode()).hexdigest()
         with self.intents.db() as db:
             db.execute('BEGIN IMMEDIATE')
+            expire_waiting(db)
             old=db.execute('SELECT * FROM mentor_collaboration_jobs WHERE owner=? AND request_id=?',(owner,str(payload.request_id))).fetchone()
             if old:
                 if old['fingerprint']!=fingerprint:raise Conflict('NETWORK_REQUEST_CONFLICT')
@@ -47,8 +67,14 @@ class NetworkStore:
             return job,False
     def save(self,job):
         with self.intents.db() as db:
+            db.execute('BEGIN IMMEDIATE')
             old=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE id=?',(job['id'],)).fetchone()
-            if old and json.loads(old[0]).get('cancel_requested'):job['cancel_requested']=True
+            if not old:
+                return
+            previous = json.loads(old[0])
+            if previous.get('_claim') != job.get('_claim') or previous['status'] not in ('queued','running'):
+                return
+            if previous.get('cancel_requested'):job['cancel_requested']=True
             job['updated_at']=now()
             db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']))
     def claim(self,identifier):
@@ -56,7 +82,8 @@ class NetworkStore:
             db.execute('BEGIN IMMEDIATE');row=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE id=?',(str(identifier),)).fetchone()
             job=json.loads(row[0]) if row else None
             if not job or job['status']!='queued' or job['cancel_requested']:return None
-            job.update(status='running',stage='identity');db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',('running',dump(job),job['id']));return job
+            job['_claim'] = str(uuid4())
+            job.update(status='running',stage='identity',updated_at=now());db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',('running',dump(job),job['id']));return job
     def action(self,owner,identifier,resume=False):
         with self.intents.db() as db:
             db.execute('BEGIN IMMEDIATE');record=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
@@ -66,9 +93,13 @@ class NetworkStore:
                 if job['status'] not in ('failed','interrupted'):raise Conflict('NETWORK_NOT_RESUMABLE')
                 row=db.execute('SELECT body FROM mentor_intents WHERE id=? AND owner=?',(job['intent_id'],owner)).fetchone()
                 if not row or json.loads(row[0])['preferences']['archived']:raise Conflict('INTENT_ARCHIVED')
-                active=db.execute("SELECT owner FROM mentor_collaboration_jobs WHERE status IN ('queued','running')").fetchall()
+                expire_waiting(db)
+                active=db.execute("SELECT owner,intent_id FROM mentor_collaboration_jobs WHERE status IN ('queued','running')").fetchall()
+                if any(r['owner']==owner and r['intent_id']==job['intent_id'] for r in active):
+                    raise Conflict('NETWORK_ALREADY_RUNNING')
                 if len(active)>=20 or sum(r[0]==owner for r in active)>=2:raise Conflict('NETWORK_LIMIT_REACHED')
-                job.update(status='queued',stage='queued',error=None,cancel_requested=False)
+                job.update(status='queued',stage='queued',error=None,cancel_requested=False,updated_at=now())
+                job.pop('_claim', None)
             elif job['status'] in ('queued','running'):
                 job['cancel_requested']=True
                 if job['status']=='queued':job.update(status='cancelled',stage='cancelled')
@@ -86,4 +117,4 @@ class NetworkStore:
     def public(job):
         return NetworkJob(**{k:v for k,v in job.items() if not k.startswith('_') and k!='sources'},
                           sources=[{k:v for k,v in s.items() if k!='text'} for s in job['sources']],
-                          can_resume=job['status'] in ('failed','interrupted') and job.get('error') not in {'NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET'})
+                          can_resume=job['status'] in ('failed','interrupted') and job.get('error') not in {'NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET','NETWORK_REVIEW_INVALID'})

@@ -103,3 +103,7 @@
 
 .outreach-page select { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .outreach-page select:not([multiple]):not([size]), .outreach-page select[size="1"] { appearance: none; }
+.outreach-research { min-inline-size: 0; display: grid; gap: var(--space-3); overflow-wrap: anywhere; border: 0; border-block: 1px solid var(--line); padding: var(--space-4) 0; margin: var(--space-3) 0; }
+.outreach-research legend { font-weight: 600; padding-right: var(--space-2); }
+.outreach-research .outreach-check { align-items: flex-start; }
+.outreach-research svg { vertical-align: middle; }

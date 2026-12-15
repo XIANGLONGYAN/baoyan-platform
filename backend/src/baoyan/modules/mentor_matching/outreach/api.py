@@ -11,6 +11,8 @@ from baoyan.modules.applications.schemas import Create,Edit,ProjectData,ProjectR
 from baoyan.modules.applications.store import Conflict as ApplicationConflict
 from baoyan.modules.applications.service import bind_context
 from ..discovery import CandidateRead,SourceSnapshot
+from ..candidate_identity import saved_candidate
+from ..intents.handoff import for_outreach
 from .schemas import Start,Job,History,Generate,Adopt,Capabilities,ReadingNote,ReadingWrite,ReadingSummary,PaperSummary
 from .store import Conflict,dump
 
@@ -38,25 +40,26 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
             if old:return store.public(old)
             profile=profiles.read(owner,payload.profile_revision) if payload.profile_revision else None
             if payload.profile_revision and not profile:raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
+            snapshot=None
             if payload.intent_id:
                 row=intents.get(owner,payload.intent_id) if intents else None
                 if not row:raise HTTPException(404,detail={'code':'INTENT_NOT_FOUND'})
                 if row['preferences']['archived']:raise HTTPException(409,detail={'code':'INTENT_ARCHIVED'})
-                target=copy.deepcopy(row['target'])
-                sources=copy.deepcopy(row['sources'])
+                from ..intents.collaboration_store import NetworkStore
+                target,sources,snapshot=for_outreach(row,payload.profile_revision,networks=NetworkStore(intents),owner=owner)
                 target['unknowns']=list(dict.fromkeys(target['unknowns']+['收藏不等于导师身份、论文归属或招生状态已核验，请本人核对。']))
             else:
                 discovery=discoveries.get(payload.discovery_id,owner)
                 if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
                 candidates=discovery['result'].get('candidates',[])
                 if discovery['status'] in ('queued','running') or payload.candidate_index>=len(candidates):raise HTTPException(409,detail={'code':'OUTREACH_TARGET_UNAVAILABLE'})
-                target=CandidateRead.model_validate(candidates[payload.candidate_index]).model_dump(mode='json')
+                target=CandidateRead.model_validate(saved_candidate(discovery['result'],payload.candidate_index)).model_dump(mode='json')
                 refs={q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
                 sources=[copy.deepcopy(s) for s in discovery['result'].get('sources',[]) if s['id'] in refs and s.get('text')]
                 if not sources:raise HTTPException(409,detail={'code':'OUTREACH_NO_SOURCE'})
             for source in sources:source['id']='D'+source['id']
             for quote in target['identity_evidence']+target['research_evidence']:quote['source_id']='D'+quote['source_id']
-            job,replay=store.create(owner,payload,profile.model_dump(mode='json') if profile else None,target,sources)
+            job,replay=store.create(owner,payload,profile.model_dump(mode='json') if profile else None,target,sources,intent_snapshot=snapshot)
             return store.public(job) if replay else queued(job)
         except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
     @router.get('/jobs',response_model=list[History])
@@ -160,7 +163,8 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
         if job['status'] in ('queued','running'):raise HTTPException(409,detail={'code':'OUTREACH_BUSY'})
         revision=(payload.profile_revision or job['request']['profile_revision']) if payload.use_profile else None
         if payload.use_profile and not revision:raise HTTPException(409,detail={'code':'OUTREACH_PROFILE_REQUIRED'})
-        if revision and not profiles.read(owner,revision):raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
+        profile=profiles.read(owner,revision) if revision else None
+        if revision and not profile:raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
         by_id={p['id']:p for p in job['papers']}
         if any(i not in by_id for i in payload.paper_ids):raise HTTPException(422,detail={'code':'OUTREACH_PAPER_REQUIRED'})
         papers=[by_id[i] for i in payload.paper_ids]
@@ -168,12 +172,54 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
         if papers and not payload.paper_author_confirmed:
             raise HTTPException(422, detail={'code': 'OUTREACH_AUTHOR_EVIDENCE_REQUIRED'})
         if any(not p['author_evidence'] and p['id'] not in payload.reading_paper_ids for p in papers):raise HTTPException(409,detail={'code':'OUTREACH_AUTHOR_EVIDENCE_REQUIRED'})
+        snapshot=job.get('intent_snapshot') or {}
+        reports=snapshot.get('matches',[])
+        selected=None
         sources={s['id']:s for s in job['sources']};target=job['target'];refs=set()
+        if payload.match_index is not None:
+            if payload.match_index>=len(reports):
+                raise HTTPException(422,detail={'code':'OUTREACH_SELECTION_INVALID'})
+            selected=reports[payload.match_index]
+            target=selected['target']
         rows=['目标导师：'+target['name']+'；学校：'+target['school']+'；院系：'+target['department'],'公开邮箱：'+(target['email'] or '本次未知，不得推测')]
         for quote in target['identity_evidence']+target['research_evidence']:
             if quote['source_id'] in sources:
                 source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
         evidence=[Evidence(id='M0',source='已选择目标导师的公开线索（本人核对身份）',text='\n'.join(rows),confirmed=False,role='mentor_research')]
+        if selected:
+            same_profile = not selected.get('profile_revision') or (
+                profile and selected['profile_revision']==revision and selected.get('profile_hash')==profile.profile_hash)
+            if same_profile:
+                angle={'研究联系':target['fit_reason'],'需核实':target.get('unknowns',[]),
+                       '衔接建议':target['preparation'],'相关画像事实编号':target['profile_fact_ids']}
+                evidence.append(Evidence(id='MA',source='所选匹配报告的分析，仅供构思',
+                    text=json.dumps(angle,ensure_ascii=False),confirmed=False,role='task_requirements'))
+        if payload.use_my_reason:
+            if not snapshot.get('my_reason'):
+                raise HTTPException(422,detail={'code':'OUTREACH_SELECTION_INVALID'})
+            evidence.append(Evidence(id='IM',source='本人选择的匹配判断，仅供构思',
+                text=snapshot['my_reason'],confirmed=False,role='task_requirements'))
+        notes=snapshot.get('notes',[])
+        projects=job.get('projects',[])
+        if (payload.use_research and not snapshot.get('research')
+                or any(i>=len(notes) or notes[i]['kind']!='project' for i in payload.note_ids)
+                or any(i>=len(projects) for i in payload.project_ids)):
+            raise HTTPException(422,detail={'code':'OUTREACH_SELECTION_INVALID'})
+        if payload.use_research:
+            evidence.append(Evidence(id='IR',source='用户维护的研究方向，非官网原文',
+                text=snapshot['research'],confirmed=False,role='mentor_research'))
+        for i in payload.note_ids:
+            note=notes[i]
+            evidence.append(Evidence(id=f'IN{i}',source='用户选择的项目记录，未独立验证',
+                text=f"{note['text']}\n时间依据：{note['period'] or '待核实'}\n来源：{note['source']}",
+                confirmed=False,role='mentor_research'))
+        for i in payload.project_ids:
+            quote=projects[i]['evidence']
+            source=sources[quote['source_id']]
+            refs.add(source['id'])
+            evidence.append(Evidence(id=f'IJ{i}',source='已选择的公开项目原文，导师归属由本人核对',
+                text=f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}",
+                confirmed=False,role='mentor_research'))
         for paper in papers:
             rows=[f"论文题名：{paper['title']}；可见内容层级：{paper['content_level']}；已提供年份：{paper['published_year'] or '未知'}"]
             for quote in [paper['title_evidence'],paper['author_evidence'],paper['date_evidence'],*paper['content_evidence']]:
@@ -186,12 +232,23 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 if not note['reflection'].strip() and not note['model_summary'].strip():raise HTTPException(409,detail={'code':'READING_NOTE_EMPTY'})
                 text='本人填写的阅读体会：\n'+note['reflection']+'\n模型基于上传文件生成的阅读参考（不等于本人已通读）：\n'+note['model_summary']
                 evidence.append(Evidence(id='R'+paper['id'],source=paper['title']+' · 用户选择的阅读笔记',text=text,confirmed=False,role='task_requirements'))
-        context=MentorContext(preparation_id=identifier,discovery_id=job['request']['discovery_id'],candidate_index=job['request']['candidate_index'],intent_id=job['request'].get('intent_id'),mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
+        origin=selected or job['request']
+        context=MentorContext(preparation_id=identifier,discovery_id=origin['discovery_id'],candidate_index=origin['candidate_index'],intent_id=job['request'].get('intent_id'),mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
         if papers:
             instructions = '请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
         else:
             instructions = '请为已核对身份的导师准备联系邮件。本次未选择论文。根据有据的导师公开研究方向和已提供的本人信息表达联系意向，不提及具体论文、论文结论或阅读经历。不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
-        requirements = instructions + payload.requirements
+        instructions += ('结合学生真实兴趣或经历与目标导师的具体研究，提出一个有针对性的问题。'
+                         '没有本人事实就保留待补项，不把兴趣写成经历。只用本次选中的项目与论文，'
+                         '项目线索可以用于提问，不能声称仍在研、本人可参与或有名额。用户维护的内容不得当作官网已证实事实。')
+        if selected or payload.use_my_reason:
+            instructions += ('从所选研究依据中挑一个具体研究对象或方法，说明与本人哪项真实经历或兴趣相连，'
+                '结尾的问题必须明确提到M0中导师研究的具体对象或方法。不得把学生自己的研究题目移植给导师。'
+                '若两者只在方法层面相连，就询问已有训练可以怎样迁移到导师的具体问题上，直接说明欠缺的训练。'
+                '匹配分析与个人判断只用于选题，不能证明任何事实，'
+                '逐项对照M0原文及本次提供的学生事实，缺乏支持就删去。不要输出内部编号、评分或报告口吻。'
+                '在evidence_ids中列出实际使用的M0、学生事实及论文依据。')
+        requirements = instructions + '\n' + payload.requirements
         request=GenerateWrite(kind='outreach',profile_revision=revision,request_id=payload.request_id,attachment_ids=payload.attachment_ids,requirements=requirements,language=payload.language)
         try:return await material_service.generate(materials,profiles,owner,request,extra_evidence=evidence,mentor_context=context)
         except MaterialConflict:raise HTTPException(409,detail={'code':'MATERIAL_REQUEST_CONFLICT'}) from None

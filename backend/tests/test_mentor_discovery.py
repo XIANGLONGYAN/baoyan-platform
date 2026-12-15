@@ -282,17 +282,30 @@ def test_native_transport_uses_existing_key_and_filters_non_official_urls(monkey
 
 
 def test_gateway_pins_profile_replays_isolates_sources_and_cancels(web, monkeypatch):
+    from baoyan.modules.mentor_matching import discovery_scope
+    calls=[]
+    async def decision(config,instructions,payload,schema,**kwargs):
+        calls.append(payload)
+        return schema(relation='unrelated' if '社会学' in payload['question'] else 'interdisciplinary'),{},'fake'
+    monkeypatch.setattr(discovery_scope,'json_completion',decision)
+    monkeypatch.setenv('DEEPSEEK_API_KEY','offline-test')
     client, _, _, _, accounts, user = web
     queued = []
     from baoyan.modules.xiaohongshu import queue
     monkeypatch.setattr(queue, 'build_queue', lambda _: (SimpleNamespace(discovery_enqueue=queued.append), None))
     profile = client.post('/web-api/profile-intake/confirm', json=submission(), headers=HEADERS).json()
     body = {'profile_revision': 1, 'request_id': str(uuid4()), 'question': '合成测试查找'}
+    mismatch=client.post(BASE+'/jobs',json={**body,'question':'社会学导师'},headers=HEADERS)
+    assert mismatch.status_code==409 and mismatch.json()['detail']['code']=='DISCOVERY_PROFILE_MISMATCH'
+    assert not queued and not client.app.state.discoveries.list(user['id'])
     first = client.post(BASE + '/jobs', json=body, headers=HEADERS)
     assert first.status_code == 202, first.text
     job = first.json(); identifier = job['id']
     assert '_owner' not in first.text and '_profile' not in first.text and first.headers['cache-control'] == 'no-store'
     assert client.post(BASE + '/jobs', json=body, headers=HEADERS).json()['id'] == identifier and queued == [identifier]
+    assert len(calls)==2 and all(set(payload)=={'question','directions'} for payload in calls)
+    assert job['request']['max_searches']==15 and job['request']['max_pages']==30
+    assert DiscoveryRequest(request_id=uuid4(),question='查询',max_searches=50).max_searches==50
     assert client.post(BASE + '/jobs', json={**body, 'question': 'changed'}, headers=HEADERS).status_code == 409
     assert client.app.state.discoveries.get(identifier)['_profile'] == profile
     assert client.get('/mentor-discovery').status_code == 200
@@ -773,6 +786,26 @@ def test_personal_homepage_never_uses_directory_for_research_link():
     assert fixed['homepage'] == fixed['preferences']['personal_info']['homepage'] == profile
     assert fixed['preferences']['note'] == '保留笔记' and row['homepage'] == directory
     assert personal_homepage(candidate, sources[:1]) == ''
+
+
+def test_news_cannot_be_a_homepage_even_when_marked_by_the_model():
+    from baoyan.modules.mentor_matching.provenance import personal_homepage, repair_intent_homepage
+    news = 'https://college.example.edu.cn/info/1024/34.htm'
+    profile = 'https://college.example.edu.cn/index.htm?id=3'
+    candidate = dict(name='张明', official_profile=news, identity_evidence=[dict(source_id='S1')],
+                     research_evidence=[dict(source_id='S2')])
+    article = dict(id='S1', url=news, title='张明教授荣获年度奖章_材料学院')
+    sources = [article, dict(id='S2', url=profile, title='张明-教师队伍-材料学院')]
+    assert not personal_homepage(candidate, sources[:1])
+    assert personal_homepage(dict(candidate, official_profile=profile), sources) == profile
+    sources[1]['url'] = 'https://college.example.edu.cn/info/1024/35.htm'
+    row = dict(origin='discovery', target=candidate, sources=sources, homepage=news,
+               preferences=dict(personal_info=dict(homepage=news)))
+    fixed = repair_intent_homepage(row)
+    assert fixed['homepage'] == fixed['preferences']['personal_info']['homepage'] == sources[1]['url']
+    assert fixed['sources'][0]['url'] == news
+    row['preferences']['personal_info']['homepage'] = profile
+    assert repair_intent_homepage(row)['preferences']['personal_info']['homepage'] == profile
 
 
 def test_missing_directory_continues_with_model_search(tmp_path, monkeypatch):

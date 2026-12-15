@@ -6,7 +6,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 from ..discovery import now
-from ..provenance import repair_intent_homepage
+from ..discovery_report import address_candidate
+from ..provenance import repair_intent_homepage, same_page
+from .handoff import identity_changed, matches
 from .schemas import Intent
 
 
@@ -16,6 +18,49 @@ def dump(value):
 
 class Conflict(ValueError):
     pass
+
+
+def same_mentor(row, snapshot):
+    if identity_changed(row) or row['origin']=='manual' or snapshot['origin']=='manual':
+        return False
+    if row.get('library_id') and snapshot.get('library_id') and row['library_id']!=snapshot['library_id']:
+        return False
+    a,b=row['target'],snapshot['target']
+    if any(a.get(key) and b.get(key) and a[key].strip()!=b[key].strip() for key in ('name','school','department')):
+        return False
+    home=row.get('homepage')
+    other=snapshot.get('homepage')
+    if home and other:
+        return same_page(home,other)
+    return bool(a.get('email') and a['email']==b.get('email') and a.get('department') and a['department']==b.get('department'))
+
+
+def attach_report(row, snapshot):
+    reports = matches(row)
+    # Each investigation numbers pages independently. Keep earlier references immutable.
+    mapping = {}
+    used = {s['id'] for s in row['sources']}
+    for source in snapshot['sources']:
+        existing = next((s for s in row['sources'] if s['url']==source['url'] and
+                         s['sha256']==source['sha256'] and s['fetched_at']==source['fetched_at']),None)
+        if existing:
+            mapping[source['id']]=existing['id']
+            continue
+        index=len(used)+1
+        while f'S{index}' in used:
+            index+=1
+        ref=f'S{index}'
+        mapping[source['id']]=ref
+        used.add(ref)
+        row['sources'].append(dict(source,id=ref))
+    report=matches(snapshot)[0]
+    for key in ('identity_evidence','research_evidence'):
+        for quote in report['target'][key]:
+            quote['source_id']=mapping[quote['source_id']]
+    row['matches']=[*reports,report]
+    if not reports:
+        row.update(report, _profile=snapshot.get('_profile'), origin='discovery')
+    row['homepage']=row.get('homepage') or snapshot['homepage']
 
 
 class IntentStore:
@@ -106,9 +151,25 @@ class IntentStore:
             if old:
                 return old
             existing = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND source_key=?', (owner, source_key)).fetchone()
-            if existing:
-                # Joining the same candidate never resets notes, restores archives or replaces evidence.
-                row = json.loads(existing[0])
+            row = json.loads(existing[0]) if existing else None
+            if not row and not payload.manual:
+                rows = [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_intents WHERE owner=?',(owner,))]
+                row = next((r for r in rows if (payload.library_id and payload.library_id==r.get('library_id'))
+                    or (payload.discovery_id and any(m['discovery_id']==str(payload.discovery_id) and
+                        m['candidate_index']==payload.candidate_index for m in matches(r)))),None)
+                if not row:
+                    candidates = [r for r in rows if same_mentor(r,snapshot)]
+                    if len(candidates)==1:
+                        row=candidates[0]
+                        if payload.library_id:
+                            row.update(library_id=payload.library_id,dataset_version=snapshot['dataset_version'])
+                        else:
+                            attach_report(row,snapshot)
+                        row['preferences']['archived']=False
+                        row.update(revision=row['revision']+1,updated_at=now())
+                        db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?',(dump(row),owner,row['id']))
+                        self._version(db,owner,row)
+            if row:
                 if payload.library_id and row['preferences']['archived']:
                     row['preferences']['archived'] = False
                     row.update(revision=row['revision'] + 1, updated_at=now())
@@ -175,4 +236,15 @@ class IntentStore:
 
     @staticmethod
     def public(row):
-        return Intent(**{k: v for k, v in repair_intent_homepage(row).items() if not k.startswith('_')})
+        data={k: v for k, v in repair_intent_homepage(row).items() if not k.startswith('_')}
+        data['matches']=matches(data)
+        item = Intent(**data)
+        if item.origin == 'discovery':
+            original = item.target.fit_reason
+            address_candidate(item.target)
+            info = item.preferences.personal_info
+            if info.match_explanation == original:
+                info.match_explanation = item.target.fit_reason
+        for match in item.matches:
+            address_candidate(match.target)
+        return item
