@@ -4,6 +4,7 @@
 Run as the server operator after activating a release. It touches only UUIDs
 created by this invocation and removes their sessions, profiles and AI records.
 """
+import argparse
 import asyncio
 import json
 import os
@@ -22,7 +23,33 @@ ORIGIN = 'https://yanluai.cn'
 HEADERS = {'Origin': ORIGIN, 'X-Workspace-Client': 'web'}
 
 
-async def smoke():
+async def check_model(client):
+    ai_body = {'payload': {'major': '计算机科学与技术'}, 'consent': True, 'request_id': str(uuid4())}
+    response = await client.post('/web-api/profile-intake/assist/suggest-fields', json=ai_body)
+    assert response.status_code == 200 and response.json().get('field_ids'), 'Live DeepSeek call did not complete'
+    usage = response.json().get('model_usage', {}).get('token_usage', {})
+    print(json.dumps({'live_deepseek': True, 'token_usage': usage}))
+
+
+async def check_legacy_mentor(client):
+    mentor = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
+    assert mentor.status_code == 200, 'Mentor start failed'
+    run_id = mentor.json()['id']
+    for _ in range(55):
+        response = await client.get('/web-api/mentor-matching/runs/' + run_id)
+        assert response.status_code == 200, 'Mentor polling failed'
+        result = response.json()
+        if result.get('status') in {'complete', 'failed', 'awaiting_clarification'}:
+            break
+        await asyncio.sleep(2)
+    print(json.dumps({'mentor_state': result.get('status'), 'error': result.get('error'), 'steps': [item.get('step') for item in result.get('trace', [])]}, ensure_ascii=True))
+    reopened = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
+    assert reopened.status_code == 200 and reopened.json()['id'] == run_id, 'Same-version reopening failed'
+    assert result.get('status') == 'complete' and result.get('report', {}).get('candidates'), 'Live mentor workflow did not complete'
+    print(json.dumps({'mentor_cloud_smoke': 'passed', 'candidates': len(result['report']['candidates'])}))
+
+
+async def smoke(scope='all'):
     if os.geteuid() != 0:
         raise RuntimeError('Run this synthetic check as the deployment operator')
     for line in Path('/etc/yanluai/workbench.env').read_text().splitlines():
@@ -50,7 +77,8 @@ async def smoke():
                 await login(0)
                 response = await client.get('/web-api/profile-intake/original/state')
                 assert response.status_code == 200 and response.json()['latest'] is None
-                assert response.json()['ai']['ready'] is True, 'Profile AI configuration is not enabled'
+                if scope in ('model', 'all'):
+                    assert response.json()['ai']['ready'] is True, 'Profile AI configuration is not enabled'
                 state = {'questionnaire': {'v': 6, 'data': {'background': {'school': '部署验收虚构大学'}}, 'feedback': {}, 'resume': {}, 'ai_consent': False}, 'page': 0, 'remember': False}
                 response = await client.post('/web-api/profile-intake/original/draft', json={'state': state, 'expected_revision': 0})
                 assert response.status_code == 200 and response.json()['draft_revision'] == 1
@@ -71,25 +99,10 @@ async def smoke():
                 first = response.json()
                 repeated = await client.post('/web-api/profile-intake/original/confirm', json=body)
                 assert repeated.status_code == 200 and repeated.json() == first, 'Idempotent retry failed'
-                ai_body = {'payload': {'major': '计算机科学与技术'}, 'consent': True, 'request_id': str(uuid4())}
-                response = await client.post('/web-api/profile-intake/assist/suggest-fields', json=ai_body)
-                assert response.status_code == 200 and response.json().get('field_ids'), 'Live DeepSeek call did not complete'
-                usage = response.json().get('model_usage', {}).get('token_usage', {})
-                mentor = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
-                assert mentor.status_code == 200, 'Mentor start failed'
-                run_id = mentor.json()['id']
-                for _ in range(55):
-                    response = await client.get('/web-api/mentor-matching/runs/' + run_id)
-                    assert response.status_code == 200, 'Mentor polling failed'
-                    result = response.json()
-                    if result.get('status') in {'complete', 'failed', 'awaiting_clarification'}:
-                        break
-                    await asyncio.sleep(2)
-                print(json.dumps({'mentor_state': result.get('status'), 'error': result.get('error'), 'steps': [item.get('step') for item in result.get('trace', [])]}, ensure_ascii=True))
-                reopened = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
-                assert reopened.status_code == 200 and reopened.json()['id'] == run_id, 'Same-version reopening failed'
-                assert result.get('status') == 'complete' and result.get('report', {}).get('candidates'), 'Live mentor workflow did not complete'
-                print(json.dumps({'mentor_cloud_smoke': 'passed', 'candidates': len(result['report']['candidates'])}))
+                if scope in ('model', 'all'):
+                    await check_model(client)
+                if scope in ('legacy-mentor', 'all'):
+                    await check_legacy_mentor(client)
                 await client.post('/web-api/auth/logout')
                 await login(1)
                 state_response = await client.get('/web-api/profile-intake/original/state')
@@ -99,7 +112,7 @@ async def smoke():
                 assert (await client.get('/web-api/profile-intake/original/state')).status_code == 401
                 assert (await client.get('/application-profile')).status_code == 200
                 print(json.dumps({'profile_cloud_smoke': 'passed', 'account_isolation': True,
-                                  'draft_confirm_history': True, 'live_deepseek': True, 'token_usage': usage}))
+                                  'draft_confirm_history': True, 'scope': scope}))
         finally:
             with profiles.connection() as connection:
                 for table in ('profiles', 'drafts', 'questionnaire_drafts', 'assist_calls'):
@@ -120,4 +133,6 @@ async def smoke():
 
 
 if __name__ == '__main__':
-    asyncio.run(smoke())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scope', choices=['profile', 'model', 'legacy-mentor', 'all'], default='all')
+    asyncio.run(smoke(parser.parse_args().scope))

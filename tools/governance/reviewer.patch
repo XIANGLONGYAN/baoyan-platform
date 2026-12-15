@@ -1,0 +1,118 @@
+--- a/service.py
++++ b/service.py
+@@ -21,2 +21,4 @@
+
++import review_policy
++
+ ROOT = Path(__file__).resolve().parent
+@@ -703,7 +705,5 @@
+         if self.git('merge-base','--is-ancestor',base,head,check=False).returncode:
+-            self.writable()
+-            self.gh.api(f'pulls/{number}/update-branch','PUT',{'expected_head_sha':head})
+-            self.feedback(number,'自动服务已请求无冲突同步main。等待新提交CI完成后重新审核，不沿用旧基线的批准结果。',key+'-sync')
+-            self.state['jobs'][key]={'result':'base_updated','at':now()}
+-            self.pr_status(number,'base_updated','已请求同步最新main，等待新SHA与CI',head=head,base=base)
++            # A shared PR branch must only be rebased by its owner.
++            self.pr_status(number,'rebase_required','请分支作者同步最新 main 并重新检查',head=head,base=base)
++            self.feedback(number,'目标分支已更新，请分支作者 rebase 到最新 main，重新提交后再审核。',key+'-rebase')
+             return
+@@ -713,2 +713,5 @@
+         job=self.state['jobs'].get(key) or self.settled_job(number,head,base)
++        if job.get('result')=='manual_review':
++            self.pr_status(number,'manual_review','等待负责人确认，不自动合入',head=head,base=base)
++            return
+         if job.get('result') in ('request_changes','blocked','merged','review_attention'):
+@@ -752,3 +755,7 @@
+                 self.state['jobs'][key]={'result':'superseded','at':now()};self.persist();return
+-            self.publish_review(current,value,key)
++            auto=review_policy.automatic(current,files,value)
++            if value['decision']=='approve' and not auto:
++                self.feedback(number,'AI 已完成检查。此提交需要负责人确认后手动 Rebase and merge。\n\n'+value['summary'],key+'-manual')
++            else:
++                self.publish_review(current,value,key)
+             coverage_verified=False
+@@ -766,2 +773,7 @@
+                 return
++            if not auto or not coverage_verified:
++                self.state['jobs'][key]['result']='manual_review'
++                self.persist()
++                self.pr_status(number,'manual_review','等待负责人确认，不自动合入',head=head,base=base)
++                return
+             # Last gate immediately before the write: SHA, main, CI and other reviewers are re-read.
+@@ -774,11 +786,14 @@
+             self.writable()
+-            # Pre-record intent so a crash after merge can reconcile the deployment before another merge.
+-            self.state['merge_intent']={'pr':number,'head':head,'base':base,'started':time.time()};self.persist()
+-            result=self.gh.api(f'pulls/{number}/merge','PUT',{'sha':head,'merge_method':'merge'})
++            if not review_policy.automatic(current,files,value):
++                return
++            deploy=any(f['filename'].startswith('frontend/') for f in files)
++            self.state['merge_intent']={'pr':number,'head':head,'base':base,'started':time.time(),'deploy':deploy};self.persist()
++            result=self.gh.api(f'pulls/{number}/merge','PUT',{'sha':head,'merge_method':'rebase'})
+             if not result.get('merged'):
+                 raise Hold('GitHub未确认合并成功')
+-            self.state['deployment']={'pr':number,'sha':result['sha'],'started':time.time()}
++            if deploy:
++                self.state['deployment']={'pr':number,'sha':result['sha'],'started':time.time()}
+             self.state['merge_intent']=None
+             self.state['jobs'][key]['result']='merged';self.persist()
+-            self.pr_status(number,'merged','已合并，等待发布验证',head=head,merge_sha=result['sha'])
++            self.pr_status(number,'merged','已合并，等待发布验证' if deploy else '文档已合入',head=head,merge_sha=result['sha'])
+             LOG.info('Merged PR #%s at %s',number,result['sha'])
+@@ -805,3 +820,3 @@
+             pr=self.gh.pr(intent['pr'])
+-            if pr.get('merged'):
++            if pr.get('merged') and intent.get('deploy',True):
+                 self.state['deployment']={'pr':intent['pr'],'sha':pr['merge_commit_sha'],'started':intent['started']}
+--- a/test_service.py
++++ b/test_service.py
+@@ -15,2 +15,34 @@
+ class Gates(unittest.TestCase):
++    def test_risk_gate_before_writing_and_release_tracking(self):
++        for name, automatic, deploy in [
++                ("docs/reports/example.md", True, False),
++                ("frontend/src/app/landing/landing.css", True, True),
++                ("backend/src/baoyan/web.py", False, False)]:
++            repo=service.review_policy.REPO
++            m=service.Monitor.__new__(service.Monitor)
++            m.config={'repo':repo};m.state={'jobs':{}};m.policy_hash='policy';m.login='controller'
++            head='a'*40;base='b'*40
++            pr={'number':1,'state':'open','draft':False,'mergeable':True,'rebaseable':True,
++                'changed_files':1,'head':{'sha':head,'repo':{'full_name':repo}},
++                'base':{'sha':base,'ref':'main'},'user':{'login':'author'}}
++            writes=[]
++            class GH:
++                def pr(self,n):return pr
++                def main_sha(self):return base
++                def checks(self,n):return [{'name':'Check backend and frontend','workflowName':'Check and publish','status':'COMPLETED','conclusion':'SUCCESS'}]
++                def pages(self,path):return [{'filename':name,'status':'modified','changes':1,'patch':'sample'}] if path.endswith('/files') else []
++                def api(self,*args):
++                    writes.append(args)
++                    return {'merged':True,'sha':'d'*40}
++            m.gh=GH();m.fetch=lambda n:None;m.persist=lambda:None;m.writable=lambda:None
++            m.review_ready=lambda *a:True;m.feedback=lambda *a:None;m.publish_review=lambda *a:None
++            m.git=lambda *a,**kw:subprocess.CompletedProcess(a,0,(head if a[-1]=='refs/heads/pr-1' else base).encode(),b'')
++            m.review=lambda *a:dict(decision='approve',summary='ok',review_complete=True,
++                                    needs_runtime_validation=False,findings=[],reviewed_files=[name])
++            with patch.object(service,'validate_access'),patch.object(service,'load',return_value={}):
++                m.process(1)
++            self.assertEqual(writes,[('pulls/1/merge','PUT',{'sha':head,'merge_method':'rebase'})] if automatic else [])
++            self.assertEqual(bool(m.state.get('deployment')),deploy)
++            self.assertEqual(m.state['pr_status']['1']['stage'],'merged' if automatic else 'manual_review')
++
+     def test_interrupted_verdict_cache_is_never_an_approval(self):
+@@ -183,3 +215,3 @@
+
+-    def test_stale_pr_base_requests_update_to_actual_main(self):
++    def test_stale_pr_base_requests_author_rebase(self):
+         m=service.Monitor.__new__(service.Monitor)
+@@ -201,6 +233,6 @@
+         m.process(64)
+-        self.assertEqual(writes,[('pulls/64/update-branch','PUT',{'expected_head_sha':head})])
+-        self.assertEqual(m.state['pr_status']['64']['stage'],'base_updated')
+-        self.assertIn(new_base,next(iter(m.state['jobs'])))
++        self.assertEqual(writes,[])
++        self.assertEqual(m.state['pr_status']['64']['stage'],'rebase_required')
++        self.assertEqual(m.state['pr_status']['64']['base'],new_base)
+
+     def test_changed_live_main_never_publishes_or_merges_even_if_pr_base_stale(self):
