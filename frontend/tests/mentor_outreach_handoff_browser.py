@@ -1,5 +1,5 @@
 """Discovery-to-outreach handoff: active, archived, missing and retry; no external calls."""
-from reading_outreach_browser import fixture, SITE, CANDIDATES
+from reading_outreach_browser import fixture, SITE, CANDIDATES, NOW
 from playwright.sync_api import sync_playwright, expect
 import os
 
@@ -8,7 +8,9 @@ def verify(browser, state):
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     rows, posts = [], []
     item = dict(id='intent-handoff', revision=1, discovery_id='discovery-example', candidate_index=0,
-                target=CANDIDATES[0], preferences={'archived': state == 'archived'})
+                created_at=NOW, updated_at=NOW, sources=[], profile_facts=[], homepage='https://example.org/mentor',
+                origin='discovery', target=CANDIDATES[0] | dict(research_evidence=[], identity_evidence=[], profile_fact_ids=[]),
+                preferences={'archived': state == 'archived', 'tags': [], 'note': '', 'personal_info': {}})
     if state != 'missing':
         rows.append(item)
 
@@ -19,9 +21,18 @@ def verify(browser, state):
                 assert body['discovery_id'] == 'discovery-example' and body['candidate_index'] == 0
                 rows.append(item)
                 return item
-            assert query['state'] == ['all'] and query['limit'] == ['1000']
+            if query.get('state') == ['all']:
+                assert query['limit'] == ['1000']
             return dict(items=rows, total=len(rows), active=len(rows), archived=0)
+        if path == '/mentor-intents/coverage':
+            return dict(schools=[], source_pages=0)
+        if path == '/mentor-intents/intent-handoff/related':
+            return dict(preparations=[], materials=[], applications=[])
+        if path == '/mentor-intents/intent-handoff/collaboration-network':
+            return []
         if path == '/mentor-intents/intent-handoff':
+            if method == 'GET':
+                return item
             assert method == 'PATCH' and body['expected_revision'] == 1
             assert body['preferences']['archived'] is False
             item.update(preferences=body['preferences'], revision=2)
@@ -44,11 +55,16 @@ def verify(browser, state):
         return None
 
     seen = fixture(page, routes)
-    page.goto(SITE+'/mentor-discovery?job=discovery-example')
-    page.get_by_text('查看官网依据与后续准备', exact=True).click()
-    page.get_by_role('link', name='核对论文并准备联系草稿', exact=True).click()
+    if state == 'active':
+        page.goto(SITE+'/mentor-discovery?job=discovery-example')
+        page.get_by_role('link', name='查看意向导师', exact=True).click()
+        expect(page).to_have_url(SITE+'/mentor-intents?id=intent-handoff')
+        expect(page.locator('.intent-detail')).to_be_visible()
+        page.get_by_role('link', name='核对论文与项目，准备联系', exact=True).click()
+    else:
+        page.goto(SITE+'/mentor-outreach?discovery=discovery-example&candidate=0')
     picker = page.get_by_role('combobox', name='意向导师', exact=True)
-    start = page.get_by_role('button', name='查找论文并准备依据', exact=True)
+    start = page.get_by_role('button', name='核对论文和项目', exact=True)
     if state == 'missing':
         expect(page.get_by_text('这位导师还没有加入意向导师', exact=True)).to_be_visible()
         assert not posts
