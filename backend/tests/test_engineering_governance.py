@@ -62,6 +62,17 @@ def test_revision_change_and_lost_health_stop_remaining_writes():
     assert checks.verify(SHA, "model", run, offline)["model"] == "health unavailable"
 
 
+def test_health_failure_is_reported_as_unavailable_and_instance_is_optional(monkeypatch):
+    def unavailable(_):
+        raise OSError("offline")
+
+    assert checks.verify(SHA, "profile", lambda *_: True, unavailable)["profile"] == "health unavailable"
+    monkeypatch.delenv("YANLUAI_INSTANCE_ID", raising=False)
+    monkeypatch.setattr(checks.sys, "argv", ["release", "--revision", SHA, "--suite", "profile", "--profile", "ops"])
+    with pytest.raises(SystemExit):
+        checks.main()
+
+
 def test_nonzero_exit_and_summary_when_a_check_fails(monkeypatch, tmp_path):
     summary = tmp_path / "summary"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))

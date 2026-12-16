@@ -25,9 +25,14 @@ SUITES = {"all": tuple(CHECKS), "core": ("profile", *MODULES), "modules": MODULE
 
 
 def active(revision):
-    with urllib.request.urlopen("https://yanluai.cn/health", timeout=12) as response:
-        data = json.load(response)
-    return isinstance(data, dict) and data.get("revision") == revision and data.get("status") == "ok"
+    try:
+        with urllib.request.urlopen("https://yanluai.cn/health", timeout=12) as response:
+            data = json.load(response)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        raise RuntimeError("health unavailable") from exc
+    if not isinstance(data, dict) or data.get("status") != "ok":
+        raise RuntimeError("health unavailable")
+    return data.get("revision") == revision
 
 
 def run_remote(profile, instance, revision, check):
@@ -79,7 +84,7 @@ def main():
     parser.add_argument("--suite", choices=SUITES, required=True)
     parser.add_argument("--profile", choices=("ci", "ops"), required=True)
     args = parser.parse_args()
-    instance = os.environ["YANLUAI_INSTANCE_ID"]
+    instance = os.environ.get("YANLUAI_INSTANCE_ID", "").strip()
     if not instance:
         parser.error("Missing instance")
     results = verify(args.revision, args.suite,
