@@ -138,7 +138,7 @@ def with_profile(browser, origin, client, latest, project, width):
         expect(page.get_by_role('combobox', name='意向导师', exact=True)).to_have_value('【示例】王老师 · 【示例】某大学 · 新闻学院')
         settled(page, 'outreach', width)
         with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/mentor-outreach/jobs')):
-            page.get_by_role('button', name='查找论文并准备依据').click()
+            page.get_by_role('button', name='核对论文和项目').click()
         assert sent['outreach']['intent_id'] == FAVORITE_ID
         assert 'profile_revision' not in sent['outreach']
         result['outreach_without_profile'] = True
@@ -205,7 +205,7 @@ def without_profile(browser, origin, client, width):
             route.fulfill(status=503, json={'detail': {'code':'QUEUE_UNAVAILABLE'}})
         page.route('**/web-api/mentor-outreach/jobs', start_without_profile)
         page.goto(origin + f'/mentor-outreach?intent={FAVORITE_ID}')
-        button = page.get_by_role('button', name='查找论文并准备依据')
+        button = page.get_by_role('button', name='核对论文和项目')
         expect(button).to_be_enabled()
         with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/mentor-outreach/jobs')):
             button.click()
@@ -214,7 +214,7 @@ def without_profile(browser, origin, client, width):
         page.goto(origin + '/mentor-matching')
         expect(page).to_have_url(origin + '/mentor-discovery')
         expect(page.get_by_role('button', name='开始查找导师', exact=True)).to_be_disabled()
-        expect(page.get_by_role('link', name='研究画像', exact=True)).to_have_attribute('href', '/application-profile')
+        expect(page.get_by_role('link', name='完善研究画像', exact=True)).to_have_attribute('href', '/application-profile')
         page.route('**/web-api/mentor-discovery/capabilities', ready('ready'))
         page.reload()
         page.get_by_role('combobox', name='查找方式').select_option('question')
@@ -251,7 +251,9 @@ def main():
         app = create_web_app(Settings(root/"data", "test-server-key", collection_enabled=False),
                              account_settings=AccountSettings(data_dir=root/"accounts", public_origin=origin),
                              frontend_dir=ROOT/"frontend/dist", enqueue=lambda _: None, notice_enqueue=lambda _: None)
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
+        server = uvicorn.Server(uvicorn.Config(
+            app, log_level="warning", access_log=False, timeout_graceful_shutdown=5,
+        ))
         worker = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         with patch.object(test_web, "HEADERS", {"Origin": origin, "X-Workspace-Client": "web"}):
             worker.start()
