@@ -16,7 +16,30 @@ from sqlalchemy import delete
 from baoyan.accounts import Accounts, AccountSettings, User, AccessToken
 from baoyan.modules.mentor_matching.discovery import DiscoveryRequest, DiscoveryStore
 from baoyan.modules.profile_intake.store import ProfileStore
-from check_materials import profile
+
+def verify_result(result, discipline):
+    """Accept both v2 shapes: roster results carry college progress; topic results carry candidates."""
+    assert result['status'] in ('succeeded', 'partial'), (
+        'Real discovery did not finish: ' + str(result.get('error') or result['status']))
+    report = result['result']
+    college = report.get('college')
+    candidates = report.get('candidates') or []
+    usage = report.get('usage') or {}
+    assert all(usage.get(name, 0) > 0 for name in ('model_requests', 'audit_requests', 'fetch_requests'))
+    if college:
+        assert college.get('directory_source_ids') and college.get('profiles_checked', 0) > 0, (
+            'Roster result is missing directory progress')
+        assert college.get('faculty'), 'Roster result has no reviewed faculty'
+        if discipline == 'tianjin':
+            assert all(person.get('name') for person in college['faculty'])
+    else:
+        assert candidates, 'Real discovery did not produce verified candidates'
+        if discipline == 'tianjin':
+            assert all(candidate['school'] == '天津大学' and candidate['department'] == '化工学院'
+                       for candidate in candidates)
+        assert usage.get('search_requests', 0) > 0
+    return college is not None
+
 
 ORIGIN = 'https://yanluai.cn'
 HEADERS = {'Origin': ORIGIN, 'X-Workspace-Client': 'web'}
@@ -24,6 +47,7 @@ BASE = '/web-api/mentor-discovery'
 
 
 async def run(with_model, discipline):
+    from check_materials import profile
     if os.geteuid() != 0: raise RuntimeError('Run as the project deployment operator')
     for line in Path('/etc/yanluai/workbench.env').read_text().splitlines():
         if '=' in line and not line.lstrip().startswith('#'):
@@ -81,22 +105,11 @@ async def run(with_model, discipline):
                         if result['status'] not in ('queued', 'running'): break
                         await asyncio.sleep(3)
                     assert result is not None, 'Timed out waiting for mentor discovery'
-                    assert result['status'] in ('succeeded', 'partial') and result['result']['candidates'], (
-                        'Real discovery did not produce verified candidates: ' + str(result.get('error') or result['status']))
+                    verify_result(result, discipline)
                     assert result['request']['profile_revision'] == body['profile_revision']
-                    if discipline == 'tianjin':
-                        assert all(candidate['school'] == '天津大学' and candidate['department'] == '化工学院'
-                                   for candidate in result['result']['candidates'])
                     for source in result['result']['sources']:
                         snapshot = await client.get(f"{BASE}/jobs/{identifier}/sources/{source['id']}")
                         assert snapshot.status_code == 403 and snapshot.json()['detail']['code'] == 'ADMIN_REQUIRED'
-                    usage = result['result']['usage']
-                    assert all(usage[name] > 0 for name in ('model_requests', 'audit_requests', 'fetch_requests'))
-                    if discipline == 'tianjin':
-                        college = result['result']['college']
-                        assert college['directory_source_ids'] and college['profiles_checked'] > 0
-                    else:
-                        assert usage['search_requests'] > 0
                 else:
                     # No enqueue: validate private routes without spending on provider calls.
                     request = DiscoveryRequest(profile_revision=1, request_id=uuid4(), question='合成隔离验收，不调用模型')
@@ -116,7 +129,7 @@ async def run(with_model, discipline):
                     'discipline': discipline, 'real_model': with_model,
                     'status': result['status'] if result else 'isolation_only',
                     'usage': result['result']['usage'] if result else {},
-                    'candidate_count': len(result['result']['candidates']) if result else 0,
+                    'candidate_count': (len(result['result']['candidates']) + len((result['result'].get('college') or {}).get('faculty') or [])) if result else 0,
                 }, ensure_ascii=False))
         finally:
             # Cancel only this run's synthetic jobs, then allow an in-flight request to stop.

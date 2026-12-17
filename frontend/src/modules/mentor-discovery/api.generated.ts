@@ -175,7 +175,7 @@ export interface components {
             /** Read Limit Reached */
             read_limit_reached: boolean;
             /** Remaining Pages */
-            remaining_pages: number;
+            remaining_pages?: number | null;
             /** School */
             school: string;
             /** Topic */
@@ -233,6 +233,11 @@ export interface components {
             official_college_homepage?: string | null;
             request: components["schemas"]["DiscoveryRequest"];
             result?: components["schemas"]["DiscoveryResult"];
+            /**
+             * Resume Requires Increase
+             * @default false
+             */
+            resume_requires_increase: boolean;
             /** Stage */
             stage: string;
             /**

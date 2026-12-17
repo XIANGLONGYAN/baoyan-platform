@@ -1,6 +1,7 @@
 """Resolve server-owned discovery candidates for information search."""
 from uuid import UUID
 
+from baoyan.modules.mentor_matching.candidate_identity import candidate_slot
 from baoyan.modules.mentor_matching.discovery import DiscoveryStore
 
 
@@ -27,12 +28,13 @@ def resolve_scope(discoveries: DiscoveryStore, owner: str, discovery_id, candida
     source_ids = {source['id'] for source in result['sources']}
     selected = []
     seen = set()
+    slots = [candidate_slot(candidate, position) for position, candidate in enumerate(candidates)]
     for index in candidate_indices:
-        if type(index) is not int or not 0 <= index < len(candidates):
+        if type(index) is not int or index not in slots:
             raise ScopeError('DISCOVERY_SCOPE_INVALID')
         if index in seen:
             continue
-        candidate = candidates[index]
+        candidate = candidates[slots.index(index)]
         facts = {key: candidate[key] for key in ('name', 'school', 'department')}
         evidence = candidate['identity_evidence']
         if not facts['name'].strip() or not facts['school'].strip() or not any(

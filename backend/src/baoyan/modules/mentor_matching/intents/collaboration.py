@@ -23,6 +23,24 @@ WID=re.compile(r'https://openalex.org/(W[0-9]+)$')
 
 def normalized(text):return ''.join(c.casefold() for c in str(text) if c.isalnum())
 
+def tokens(text):
+    return re.findall(r'[a-z0-9]+|[\u4e00-\u9fff]', str(text).casefold())
+
+def mentions(quote, title):
+    """Require the full quoted name/title, not a prefix of a longer Latin title."""
+    wanted=tokens(title)
+    if not wanted:return False
+    words=tokens(quote)
+    latin=lambda value: bool(value and re.fullmatch(r'[a-z0-9]+',value))
+    for start in range(len(words)-len(wanted)+1):
+        if words[start:start+len(wanted)]!=wanted:continue
+        before=words[start-1] if start else None
+        after=words[start+len(wanted)] if start+len(wanted)<len(words) else None
+        if latin(wanted[0]) and latin(before):continue
+        if latin(wanted[-1]) and latin(after):continue
+        return True
+    return False
+
 def graph(works,target,limit):
     """Count distinct DOI/work IDs; preserve author IDs and historical affiliations."""
     papers=[];nodes={};seen=set()
@@ -40,9 +58,11 @@ def graph(works,target,limit):
         if len(papers)>=limit:break
         seen.add(key)
         institutions={i['id'] for i in own.get('institutions',[]) if i.get('id')}
+        on_paper_name=str((own.get('author') or {}).get('display_name') or '')[:160]
         paper={'id':wid,'title':str(work.get('display_name') or '未提供题名')[:500],
                'year':work.get('publication_year'),'doi':doi,'url':'https://doi.org/'+doi if doi else wid,
-               'author_count':len(authorships),'authors_truncated':bool(work.get('is_authors_truncated'))}
+               'author_count':len(authorships),'authors_truncated':bool(work.get('is_authors_truncated')),
+               'author_name':on_paper_name or None}
         papers.append(paper)
         on_paper=set()
         for entry in authorships:
@@ -184,7 +204,8 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
         persist('reading')
     official=[{k:s[k] for k in ('id','url','title')}|{'text':s.get('text','')[:18000]} for s in job['sources'] if official_url(s['url'])]
     aliases=await call('aliases','从已读官网中抽取目标导师实际使用的最多两个英文署名，以及本人论文列表明确列出的最多两篇完整论文题名。逐字复制原文并附证据。不能自行拼音转写、猜题名或取其他人的名字。没有依据的集合返回空数组。',{'target':target,'sources':official},Names)
-    names=list(dict.fromkeys([target['name'],*[a.name for a in aliases.aliases if valid(a.evidence)]]))
+    names=list(dict.fromkeys([target['name'],*[a.name for a in aliases.aliases
+        if valid(a.evidence) and mentions(a.evidence.quote,a.name)]]))
     institutions=await meta('institutions',{'search':target['school'],'per_page':3})
     # A domain match scopes a query; it never verifies the person's identity.
     domains={campus_domain(target['homepage'])} if official_url(target['homepage']) else set()
@@ -202,9 +223,10 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
         job['result']['warnings'].append('已检索官网和学术索引，尚未找到可唯一对应的作者记录；可完善官方主页后重新核查。');return
     anchor_works=[]
     for anchor in aliases.publications:
-        if not valid(anchor.evidence) or normalized(anchor.title) not in normalized(anchor.evidence.quote):continue
+        if not valid(anchor.evidence) or not mentions(anchor.evidence.quote,anchor.title):continue
         data=await meta('works',{'search':anchor.title,'per_page':3})
-        anchor_works.extend(w for w in data['results'] if normalized(w.get('display_name',''))==normalized(anchor.title))
+        anchor_works.extend(w for w in data['results']
+            if normalized(w.get('display_name',''))==normalized(anchor.title) and mentions(anchor.evidence.quote,w.get('display_name','')))
     samples={}
     for aid in candidates:
         data=await meta('works',{'filter':'author.id:'+aid,'per_page':8,'sort':'publication_date:desc'})
@@ -222,7 +244,7 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
     if supported:
         for match in choice.paper_matches:
             work=next((w for w in samples[aid] if w.get('id')==match.work_id),None)
-            if work and valid(match.evidence) and normalized(work.get('display_name','')) and normalized(work['display_name']) in normalized(match.evidence.quote):matches.append(match)
+            if work and valid(match.evidence) and normalized(work.get('display_name','')) and mentions(match.evidence.quote,work['display_name']):matches.append(match)
         orcid=candidates[aid].get('orcid')
         explicit_orcid=bool(orcid and any(valid(e) and str(orcid).rstrip('/').split('/')[-1] in e.quote for e in choice.evidence))
         supported=bool(matches or explicit_orcid)

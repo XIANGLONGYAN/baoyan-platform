@@ -651,3 +651,104 @@ def test_only_known_urls_can_replace_refs_and_identical_person_pages_merge(tmp_p
     elif failure:
         assert ('REPORT_ROWS_SKIPPED' if failure=='bad_row' else 'REPORT_SUMMARY_INCOMPLETE') in final['result']['warnings']
     assert [c.official_profile for c in public_job(final).result.candidates]==[url]
+
+
+def test_legacy_report_without_audit_version_stays_readable_until_resume(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import public_job
+    from baoyan.modules.mentor_matching.candidate_identity import saved_candidate
+    store,job=start(tmp_path)
+    job['_state'].pop('audit_version',None)
+    job['status']='succeeded';job['stage']='complete'
+    job['result']['sources']=[dict(id='S1',**snapshot(ROOT+'/old','旧资料','未知大学 张老师'))]
+    job['result']['candidates']=[dict(name='张老师',school='未知大学',department='材料学院',
+        identity_evidence=[dict(source_id='S1',quote='未知大学 张老师')],research_evidence=[],fit_reason='旧报告理由',
+        preparation='旧准备',profile_fact_ids=[],unknowns=[])]
+    job['result']['summary']='旧版本总结'
+    store.save(job)
+    loaded=store.get(job['id'],'owner')
+    assert loaded['status']=='succeeded' and loaded['result']['candidates'] and loaded['result']['summary']=='旧版本总结'
+    public=public_job(loaded)
+    assert public.status=='succeeded' and len(public.result.candidates)==1
+    assert public.result.summary=='旧版本总结'
+    assert 'LEGACY_REPORT_UNREVIEWED' in public.result.warnings
+    assert saved_candidate(loaded['result'],0)['name']=='张老师'
+    # An explicit resume still migrates the old report into the audited workflow.
+    resumed=store.action('owner',job['id'],resume=True)
+    assert resumed['status']=='queued'
+    assert not resumed['result']['candidates'] and resumed['_state']['pending_candidates']
+    assert resumed['_state']['legacy_result']['summary']=='旧版本总结'
+
+
+def test_direction_partial_at_page_limit_requires_increase_and_audit_only_resume_is_allowed(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict, PAGE_LIMIT, model_budget, public_job
+    store,job=start(tmp_path)
+    job['request']['question']='未知大学材料学院半导体方向教师'
+    job['status']='partial';job['stage']='complete'
+    job['result']['usage'].update(fetch_requests=4,research_model_requests=1,audit_requests=1)
+    job['_state']['research']={'stop':{'task':'topic','complete':False,'reason':'预算'},'finished':True}
+    store.save(job)
+    public=public_job(store.get(job['id']))
+    assert public.can_resume and public.resume_requires_increase
+    with pytest.raises(DiscoveryConflict,match='DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED'):
+        store.action('owner',job['id'],resume=True)
+    resumed=store.action('owner',job['id'],resume=True,max_pages=6)
+    assert resumed['status']=='queued' and resumed['request']['max_pages']==6
+    # At the hard page cap the job cannot be resumed further.
+    job=store.get(job['id']);job['status']='partial';job['request']['max_pages']=PAGE_LIMIT
+    job['result']['usage'].update(fetch_requests=PAGE_LIMIT,research_model_requests=1,audit_requests=1)
+    store.save(job)
+    assert not public_job(store.get(job['id'])).can_resume
+    with pytest.raises(DiscoveryConflict,match='DISCOVERY_NOT_RESUMABLE'):
+        store.action('owner',job['id'],resume=True,max_pages=PAGE_LIMIT)
+    # Research budget spent but audit work pending: resume does not require more pages.
+    job=store.get(job['id']);job['status']='partial';job['request']['max_pages']=4
+    job['result']['usage'].update(fetch_requests=4,research_model_requests=model_budget(job),audit_requests=1)
+    store.save(job)
+    public=public_job(store.get(job['id']))
+    assert public.can_resume and not public.resume_requires_increase
+    resumed=store.action('owner',job['id'],resume=True)
+    assert resumed['status']=='queued' and resumed['request']['max_pages']==4
+
+
+def test_replay_uses_creation_fingerprint_after_page_limit_increase(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict
+    store=DiscoveryStore(tmp_path/'replay.sqlite3');store.init()
+    request=DiscoveryRequest(request_id=uuid4(),question='未知大学材料学院半导体方向教师',max_pages=6,max_searches=3)
+    job,_=store.create('owner',request,None)
+    job['status']='failed';job['result']['usage']['research_model_requests']=1
+    store.save(job)
+    resumed=store.action('owner',job['id'],resume=True,max_pages=8)
+    assert resumed['request']['max_pages']==8
+    replayed=store.replay('owner',request)
+    assert replayed['id']==job['id'] and replayed['request']['max_pages']==8
+    raised=request.model_copy(update={'max_pages':8})
+    with pytest.raises(DiscoveryConflict,match='REQUEST_CONFLICT'):
+        store.replay('owner',raised)
+
+
+def test_roster_keeps_faculty_without_homepage_and_counts_unread_links(tmp_path,monkeypatch):
+    from baoyan.modules.mentor_matching.discovery import public_job
+    monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
+    store,job=start(tmp_path);job['request']['question']='未知大学材料学院师资名单';store.save(job)
+    directory='未知大学材料学院现任教授 Alexandria Longlastname [个人](/faculty/a.htm) [另一位](/faculty/b.htm)'
+    actions=iter([('plan_research',dict(task='roster',reason='遍历师资目录并核查教师条目')),
+                  ('search_web',dict(query='未知大学 材料学院 师资')),
+                  ('read_page',dict(ref='r1')),
+                  ('finish_research',dict(task='roster',complete=True,reason='目录及分类核对完成'))])
+    async def search(query):return [dict(url=ROOT+'/entry',title='师资')]
+    async def read(url):return snapshot(url,'师资',directory)
+    async def model(settings,messages,*,tools=None):
+        if tools:
+            name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已整理名单。','clarifications':[]}))
+        if '独立终审' in messages[0]['content']:return response('{"approved":["C0"]}')
+        row=finding();row.update(homepage_ref=None,research_evidence=[])
+        row['identity_evidence']=[dict(source_id='S1',quote='未知大学材料学院现任教授 Alexandria Longlastname')]
+        return response(json.dumps(dict(summary='',clarifications=[],candidates=[row])))
+    engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
+    final=store.get(job['id']);assert final['status']=='succeeded',final['error']
+    public=public_job(final)
+    assert [person.name for person in public.result.college.faculty]==['Alexandria Longlastname']
+    assert public.result.college.faculty[0].url==''
+    assert public.result.college.remaining_pages==2

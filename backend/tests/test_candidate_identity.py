@@ -1,5 +1,5 @@
 from baoyan.modules.mentor_matching.candidate_identity import (
-    group_candidates, report_view, saved_candidate,
+    assign_slots, group_candidates, report_view, saved_candidate,
 )
 
 
@@ -46,3 +46,32 @@ def test_seven_rows_from_two_rounds_show_four_people_even_without_summary():
     assert report['candidate_groups'] == [[0, 4], [1, 5], [2, 6], [3]]
     assert len(report['candidates']) == 4 and '4位' in report['summary']
     assert not report['recommended_order']
+
+
+def test_resumed_report_keeps_slots_when_candidates_are_dropped_or_reordered():
+    previous = [dict(teacher('张明', 'S1', official_profile='https://faculty.example.edu.cn/A'), slot=0),
+                dict(teacher('李平', 'S2', official_profile='https://faculty.example.edu.cn/B'), slot=1)]
+    replacement = [teacher('李平', 'S2', official_profile='https://faculty.example.edu.cn/B'),
+                   teacher('王华', 'S3', official_profile='https://faculty.example.edu.cn/C')]
+    assign_slots(replacement, previous)
+    assert [row['slot'] for row in replacement] == [1, 2]
+    raw = dict(candidates=replacement, sources=[], recommended_order=[1, 0])
+    public = raw.copy()
+    report_view(public)
+    # Slots are stable: removed teacher's slot no longer resolves; the surviving teacher keeps slot 1.
+    assert saved_candidate(raw, 0) is None
+    assert saved_candidate(raw, 1)['name'] == '李平'
+    assert saved_candidate(raw, 2)['name'] == '王华'
+    assert public['candidate_groups'] == [[1], [2]]
+    assert public['recommended_order'] == [1, 0]
+
+
+def test_reordered_resume_keeps_original_slots():
+    previous = [dict(teacher('张明', 'S1'), slot=0), dict(teacher('李平', 'S2'), slot=1)]
+    swapped = [teacher('李平', 'S2'), teacher('张明', 'S1')]
+    assign_slots(swapped, previous)
+    assert [row['slot'] for row in swapped] == [1, 0]
+    raw = dict(candidates=swapped, sources=[])
+    report_view(raw)
+    assert raw['candidate_groups'] == [[1], [0]]
+    assert saved_candidate(raw, 0)['name'] == '张明' and saved_candidate(raw, 1)['name'] == '李平'

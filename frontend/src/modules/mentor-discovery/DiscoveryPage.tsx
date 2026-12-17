@@ -61,7 +61,9 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
   }) ?? [];
   const faculty = college?.faculty ?? [];
   const facultyLinks = <ul className="discovery-faculty-list">{faculty.map(person =>
-    <li key={person.url}><a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a></li>
+    <li key={person.url || person.name}>{person.url
+      ? <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a>
+      : <span>{person.name}</span>}</li>
   )}</ul>;
   const reportComplete = job.stage === 'complete' && (job.status === 'succeeded' || job.status === 'partial');
   const [comparison, setComparison] = useState<number[]>([]);
@@ -100,6 +102,7 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
     </a></p>}
     {result.summary && <p className="discovery-summary">{result.summary}</p>}
     {result.warnings.includes('PRIOR_REPORT_RETAINED') && <p role="status">本次补查未形成新名单，保留上次审核通过的报告。</p>}
+    {result.warnings.includes('LEGACY_REPORT_UNREVIEWED') && <p role="status">这是旧版本生成的报告，尚未按新的审核标准复核，内容仅供参考。</p>}
     {!result.candidates.length && !!result.notes?.length && <section className="discovery-digest">
       <h3>{api.active(job) ? '阶段报告' : '证据核查报告'}</h3>
       <p className="discovery-muted">以下为官网线索，尚未确认符合全部条件。</p>
@@ -116,9 +119,10 @@ function Result({ job, canRead, refine }: { job: api.Job; canRead: boolean; refi
       <h3>{college.school}{college.department}官网师资</h3>
       <ul>{directory.map(source => <li key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title || '查看官网师资目录'} <ExternalLink size={13} aria-hidden="true" /></a></li>)}</ul>
       {college.history_job_id && <p className="discovery-muted"><Link to={`?job=${college.history_job_id}`}>查看本次复用的查找记录</Link></p>}
-      {college.discovered_profiles > 0 && <p className="discovery-muted">{college.discovered_profiles} 个导师主页已通过审核。{college.topic
+      {college.discovered_profiles > 0 && <p className="discovery-muted">{college.discovered_profiles} 位导师已通过审核。{college.topic
         ? `已读取 ${college.profiles_read} 位，已按「${college.topic}」核对 ${college.profiles_checked} 位。`
-        : `按研究方向筛选这些主页预计至少需要 ${college.remaining_pages} 次网页读取。`}</p>}
+        : college.remaining_pages == null ? '还有未读链接，所需网页读取次数暂时无法估计。'
+        : `按研究方向筛选这些主页预计至少还需要 ${college.remaining_pages} 次网页读取。`}</p>}
       {!!college.faculty_pending_review && <p className="discovery-muted">另有 {college.faculty_pending_review} 条官网线索等待审核。</p>}
       {!!college.faculty_rejected && <p className="discovery-muted">{college.faculty_rejected} 条线索未通过教师身份审核。</p>}
       {college.discovered_profiles === 0 && !college.faculty_pending_review && <p className="discovery-muted">本轮尚无通过审核的导师主页。</p>}
@@ -209,8 +213,8 @@ export default function DiscoveryPage() {
   const formPageCap = pageCap;
   useEffect(() => setMaxPages(value => Math.min(value, formPageCap)), [formPageCap]);
   const college = current.data?.result?.college;
-  const atPageLimit = !!college?.read_limit_reached || !!(current.data?.status === 'partial'
-    && (current.data.result?.usage?.fetch_requests ?? 0) >= current.data.request.max_pages);
+  const atPageLimit = !!current.data?.resume_requires_increase;
+  const pageCapReached = (current.data?.request.max_pages ?? 0) >= pageCap;
   const refine = (school: string, department: string) => {
     setUseProfile(false);
     setQuestion(`${school}${department}研究`);
@@ -278,8 +282,10 @@ export default function DiscoveryPage() {
 
     {selected && <section ref={results} className="discovery-workspace" aria-label="导师查找结果">{current.isPending ? <div role="status"><p>正在读取查找进度…</p><Skeleton height="var(--space-16)" /></div> : current.isError ? <div role="alert"><p>{api.message(current.error)}</p><button className="button button--secondary" type="button" onClick={() => current.refetch()}>重新读取</button></div> : current.data && <><div className="discovery-result-heading"><JobHeading key={current.data.id} question={current.data.request.question} /><div>{api.active(current.data) && <button className="button button--secondary" type="button" disabled={action.isPending || current.data.cancel_requested} onClick={() => action.mutate({ name: 'cancel' })}>取消查找</button>}{current.data.can_resume && (!atPageLimit || current.data.status !== 'partial') && <button className="button button--secondary" type="button" disabled={action.isPending} onClick={() => action.mutate({ name: 'resume' })}>继续这次查找</button>}</div></div>{atPageLimit && !api.active(current.data) && <Card>
       <h3>已达到基础网页读取上限</h3>
-      <p>当前上限 {current.data.request.max_pages} 次。{college ? `已知还有 ${college.remaining_pages} 页待读，覆盖已发现链接至少需要 ${college.minimum_page_limit} 次。` : '可以提高读取上限，继续核对已发现的官网线索。'}</p>
-      {current.data.can_resume ? <form onSubmit={event => {
+      <p>当前上限 {current.data.request.max_pages} 次。{college
+        ? `覆盖已发现链接至少需要 ${college.minimum_page_limit} 次${college.remaining_pages == null ? '，剩余待读次数暂时无法估计' : `，已知还有 ${college.remaining_pages} 页待读`}。`
+        : '可以提高读取上限，继续核对已发现的官网线索。'}</p>
+      {current.data.can_resume && !pageCapReached ? <form onSubmit={event => {
         event.preventDefault();
         if (resumePages) action.mutate({ name: 'resume', pages: resumePages });
       }}>

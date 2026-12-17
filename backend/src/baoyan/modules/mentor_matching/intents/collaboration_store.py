@@ -23,6 +23,13 @@ def expire_waiting(db):
         db.execute("UPDATE mentor_collaboration_jobs SET status='interrupted',body=? "
                    "WHERE id=? AND body=?", (dump(job),job['id'],row[0]))
 
+TERMINAL_ERRORS={'NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET','NETWORK_REVIEW_INVALID'}
+
+
+def can_resume(job):
+    return job['status'] in ('failed','interrupted') and job.get('error') not in TERMINAL_ERRORS
+
+
 class NetworkStore:
     def __init__(self,intents):self.intents=intents
     def get(self,identifier,owner=None):
@@ -90,7 +97,7 @@ class NetworkStore:
             if not record:return None
             job=json.loads(record[0])
             if resume:
-                if job['status'] not in ('failed','interrupted'):raise Conflict('NETWORK_NOT_RESUMABLE')
+                if not can_resume(job):raise Conflict('NETWORK_NOT_RESUMABLE')
                 row=db.execute('SELECT body FROM mentor_intents WHERE id=? AND owner=?',(job['intent_id'],owner)).fetchone()
                 if not row or json.loads(row[0])['preferences']['archived']:raise Conflict('INTENT_ARCHIVED')
                 expire_waiting(db)
@@ -117,4 +124,4 @@ class NetworkStore:
     def public(job):
         return NetworkJob(**{k:v for k,v in job.items() if not k.startswith('_') and k!='sources'},
                           sources=[{k:v for k,v in s.items() if k!='text'} for s in job['sources']],
-                          can_resume=job['status'] in ('failed','interrupted') and job.get('error') not in {'NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET','NETWORK_REVIEW_INVALID'})
+                          can_resume=can_resume(job))
