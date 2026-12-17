@@ -61,6 +61,10 @@ def link_data(link):
         ),
         None,
     )
+    # Search may return these short links. Save the link without enabling
+    # an additional network destination for the public or personal reader.
+    if host in {"xhslink.cn", "www.xhslink.cn"} and url.path.strip("/"):
+        kind = "xhs"
     if any(host == domain or host.endswith('.'+domain) for domain in DEFAULT_DOMAINS):
         kind = "official"
     if (

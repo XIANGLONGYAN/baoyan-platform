@@ -62,6 +62,30 @@ def test_edit_conflicts_filters_archive_restore_and_persistent_notes(web):
     assert reopened.get(web[-1]['id'], item['id']).note == edit['note']
 
 
+@pytest.mark.parametrize("host", ["xhslink.cn", "www.xhslink.cn"])
+def test_short_note_can_be_bookmarked_without_expanding_redirects(web, monkeypatch, host):
+    from baoyan.modules.official_notices import reader
+    from baoyan.modules.xiaohongshu.library.xhs_link_body import can_collect_link
+
+    client, *_ = web
+    monkeypatch.setattr(reader, "download", lambda *a, **kw: pytest.fail("unexpected short-link fetch"))
+    url = f"https://{host}/a/Example?from=share"
+    assert not can_collect_link(url)
+    payload = {"url": url, "title": "推免面试回忆"}
+    response = client.post(BASE + "/links", json=payload, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    item = response.json()
+    assert (item["kind"], item["url"], item["title"]) == ("xhs", url, payload["title"])
+    assert client.post(BASE + "/links", json=payload, headers=HEADERS).json()["id"] == item["id"]
+    assert client.get(BASE + "/saved-link", params={"url": url}, headers=HEADERS).json()["id"] == item["id"]
+    for bad in (f"https://{host}.invalid/a/x", f"https://{host}@example.org/a/x", f"https://{host}/"):
+        assert client.post(BASE + "/links", json={"url": bad}, headers=HEADERS).status_code == 422
+    client.post("/web-api/auth/logout", headers=HEADERS)
+    signup(client, web[4], "short-link-peer@example.org")
+    assert client.get(BASE + "/saved-link", params={"url": url}, headers=HEADERS).json() is None
+    assert client.get(BASE + "/items/" + item["id"], headers=HEADERS).status_code == 404
+
+
 def test_public_link_title_limit_and_snapshot_reopen(web, monkeypatch):
     from baoyan.modules.xiaohongshu.library import organization
 

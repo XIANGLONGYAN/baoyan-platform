@@ -464,8 +464,13 @@ def run():
         assert not entry.snapshot.text and entry.snapshot.url == COLUMN
         state.update(url=COLUMN, login=True, variant="", item_id=str(entry.id))
         writes_before = state["body_writes"]
+        opens_before = state["source_opens"]
         workbench = ctx.new_page()
         workbench.goto(SITE + "/research/library?item=" + str(entry.id))
+        read = workbench.get_by_role("button", name="用本机补读", exact=True)
+        read.wait_for(timeout=12000)
+        assert state["source_opens"] == opens_before and state["body_writes"] == writes_before
+        read.click()
         workbench.get_by_text("原平台要求验证。请在官方页面完成登录或确认原文可读，再继续补读。", exact=True).wait_for(
             timeout=12000,
         )
@@ -529,6 +534,10 @@ def run():
             lambda r: r.url.endswith(f"/items/{entry.id}/body") and r.request.method == "PATCH"
         ) as capture:
             workbench.goto(SITE + "/research/library?item=" + str(entry.id))
+            read = workbench.get_by_role("button", name="用本机补读", exact=True)
+            read.wait_for(timeout=12000)
+            assert state["source_opens"] == opens_before and state["body_writes"] == writes_before
+            read.click()
         assert capture.value.status == 200, capture.value.text()
         assert library.get("first", entry.id).snapshot.text == "column text"
         workbench.close()
