@@ -66,7 +66,8 @@ def create_router(store, materials, applications, owner_dependency):
             full = payload.goal == 'full'
             prep = dict(mode='structured' if full else 'quick',goal=payload.goal,medium=payload.medium,application=app)
             settings = SessionSettings(request_id=payload.request_id,material_id=doc.id,max_questions=6 if full else 3,
-                                       track='comprehensive' if full else 'research')
+                                       track='comprehensive' if full else 'research',
+                                       medium='voice' if payload.medium=='video' else 'text')
             row, _ = store.create(owner,payload,None,doc.model_dump(mode='json'),preparation=prep,
                                   settings=settings,opening=opening(project,doc,full))
             return public(row)

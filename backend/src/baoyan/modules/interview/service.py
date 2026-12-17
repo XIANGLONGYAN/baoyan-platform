@@ -94,9 +94,10 @@ async def generate(session, kind):
         instructions += '本轮按固定环节推进，下一问必须覆盖指定环节，不跳步、不继续停留在前一环节。反问与交流环节请邀请本人提出问题或说明最关心的培养问题，不冒充院校回答实际招生政策。'
         instructions += f"下一问环节：{stage[0]}；question.topic必须为{'english' if session['request']['track'] == 'english' else stage[1]}。"
     preparation = session.get('preparation') or {}
+    medium = 'voice' if session['request'].get('medium') == 'voice' or preparation.get('medium') == 'video' else 'text'
     payload = {'operation': operation, 'track': TRACKS[session['request']['track']],
                'target': session['request']['target'], 'max_questions': session['request']['max_questions'],
-               'medium': session['request'].get('medium', 'text'),
+               'medium': medium,
                'mentor_context': session['request'].get('mentor_context', ''),
                'context_note': session['request'].get('context_note', ''),
                'profile_facts': [f.model_dump(mode='json') for f in facts],

@@ -7,7 +7,7 @@ import { Camera, Mic, Volume2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { capabilities, videoReceipt, videoFollowUp, message, tracks, type Track } from './api';
 import { localChineseSpeech, loadChineseModel } from './localChineseSpeech';
-import { speechInput } from './speechInput';
+import type { Recognition } from './speechInput';
 import idleImage from './media/teacher-idle.webp';
 import talkingVideo from './media/teacher-speaking.mp4';
 import './videoInterview.css';
@@ -52,7 +52,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
   const self = useRef<HTMLVideoElement>(null);
   const teacher = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
-  const input = useRef<ReturnType<typeof speechInput>>(null);
+  const input = useRef<Recognition | null>(null);
   const voice = useRef<SpeechSynthesisUtterance | null>(null);
   const startupTimer = useRef<number | undefined>(undefined);
   const transcript = useRef('');
@@ -110,14 +110,17 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
   }
   function listen() {
     stopInput(); setListening(false);
-    const rec = language === 'zh-CN' ? localChineseSpeech(setVoiceNote) : speechInput();
-    if (!rec) { setVoiceNote('当前浏览器缺少语音转写。可使用系统听写或输入回答。'); return; }
+    if (language !== 'zh-CN') {
+      setVoiceNote('英文暂不支持本地语音转写，请直接输入回答或使用系统听写。');
+      return;
+    }
+    const rec = localChineseSpeech(setVoiceNote);
     input.current = rec;
     const prefix = transcript.current.trim();
     rec.lang = language; rec.continuous = true; rec.interimResults = true;
     rec.onresult = event => {
       if (input.current !== rec) return;
-      const words = Array.from(event.results, r => r[0].transcript).join(language === 'en-US' ? ' ' : '');
+      const words = Array.from(event.results, r => r[0].transcript).join('');
       write([prefix,words].filter(Boolean).join(' '));
     };
     rec.onend = () => { if (input.current === rec) { input.current = null; setListening(false); } };
@@ -259,7 +262,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
       <form onSubmit={e=>{e.preventDefault();if(model.data || model.isError) start(model.data?.ready === false);}}><h2>准备三轮口语练习</h2>
       <label>面试方向<select value={track} onChange={e=>setTrack(e.target.value as Track)}>{Object.entries(tracks).map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
       <label>想重点练什么（选填）<input maxLength={300} value={focus} onChange={e=>setFocus(e.target.value)} placeholder="例如：科研项目中的数据处理"/></label>
-      <p>摄像头画面仅在本机预览。中文回答在本机实时转写；英文使用浏览器的语音服务。点击「回答完毕」后，前两轮的问答文字会发给陪练模型生成追问。</p>
+      <p>摄像头画面仅在本机预览。中文回答在本机实时转写；英文请直接输入回答或使用系统听写。点击「回答完毕」后，前两轮的问答文字会发给陪练模型生成追问。</p>
       {model.isError && <p role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => model.refetch()}>重试</button></p>}
       {model.data?.ready === false && <p role="status">DeepSeek 尚未连接。可以先练固定题，或连接后使用回答追问。</p>}
       <button className="button button--primary" disabled={model.isPending}>{model.isPending?'正在检查面试服务…':model.data?.ready===false?'开始固定题练习':'开始面试'}</button></form></div>

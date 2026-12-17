@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
-from .schemas import Session, Start
+from .schemas import Session, SessionSettings, Start
 
 
 def now(): return datetime.now(timezone.utc).isoformat()
@@ -68,17 +68,26 @@ class InterviewStore:
         db.execute('UPDATE interview_sessions SET body=? WHERE id=?', (canonical(session), session['id']))
 
     def _fingerprint(self, kind, payload, identifier=''):
-        return hashlib.sha256(canonical({'kind': kind, 'session_id': str(identifier), 'input': payload.model_dump(mode='json')}).encode()).hexdigest()
+        return self._fingerprints(kind, payload, identifier)[0]
 
-    def _replay(self, db, owner, request_id, fingerprint):
+    def _fingerprints(self, kind, payload, identifier=''):
+        data = payload.model_dump(mode='json')
+        inputs = [data]
+        # Receipts written before medium/mentor_context/context_note existed omitted these defaults.
+        if (kind == 'start' and isinstance(payload, SessionSettings) and data.get('medium') == 'text'
+                and data.get('mentor_context') == '' and data.get('context_note') == ''):
+            inputs.append({key: value for key, value in data.items() if key not in ('medium', 'mentor_context', 'context_note')})
+        return [hashlib.sha256(canonical({'kind': kind, 'session_id': str(identifier), 'input': value}).encode()).hexdigest() for value in inputs]
+
+    def _replay(self, db, owner, request_id, fingerprints):
         row = db.execute('SELECT * FROM interview_commands WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
         if row:
-            if row['fingerprint'] != fingerprint: raise Conflict('INTERVIEW_REQUEST_CONFLICT')
+            if row['fingerprint'] not in fingerprints: raise Conflict('INTERVIEW_REQUEST_CONFLICT')
             return self._read(db, row['session_id'], owner)
         return None
 
     def replay(self, owner, payload):
-        with self.db() as db: return self._replay(db, owner, payload.request_id, self._fingerprint('start', payload))
+        with self.db() as db: return self._replay(db, owner, payload.request_id, self._fingerprints('start', payload))
 
     def _limit(self, db, owner):
         rows = db.execute("SELECT owner FROM interview_commands WHERE status IN ('queued','running')").fetchall()
@@ -96,7 +105,7 @@ class InterviewStore:
         fingerprint = self._fingerprint('start', payload)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
-            old = self._replay(db, owner, payload.request_id, fingerprint)
+            old = self._replay(db, owner, payload.request_id, self._fingerprints('start', payload))
             if old: return old, None
             session = dict(id=str(uuid4()), request=(settings or Start.model_validate(payload.model_dump(include=Start.model_fields.keys()))).model_dump(mode='json'), revision=1, status='queued',
                            created_at=now(), updated_at=now(), rounds=[], report=None, error=None, can_retry=False,
@@ -134,7 +143,7 @@ class InterviewStore:
             db.execute('BEGIN IMMEDIATE')
             session = self._read(db, identifier, owner)
             if not session: return None, None
-            old = self._replay(db, owner, payload.request_id, fingerprint)
+            old = self._replay(db, owner, payload.request_id, self._fingerprints(kind, payload, identifier))
             if old: return old, None
             if session['revision'] != payload.expected_revision: raise Conflict('INTERVIEW_REVISION_CONFLICT')
             if session['status'] not in ('ready', 'paused'): raise Conflict('INTERVIEW_NOT_READY')
@@ -157,7 +166,7 @@ class InterviewStore:
             db.execute('BEGIN IMMEDIATE')
             session = self._read(db, identifier, owner)
             if not session: return None, None
-            old = self._replay(db, owner, payload.request_id, fingerprint)
+            old = self._replay(db, owner, payload.request_id, self._fingerprints(action, payload, identifier))
             if old: return old, None
             if session['revision'] != payload.expected_revision: raise Conflict('INTERVIEW_REVISION_CONFLICT')
             command = db.execute('SELECT * FROM interview_commands WHERE id=?', (session.get('_command'),)).fetchone()
