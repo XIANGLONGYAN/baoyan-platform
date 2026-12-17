@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from pydantic import BaseModel, Field, StrictInt, ValidationError, field_validator
 from . import skill_context
 from .discovery_report import USER_FACING_STYLE, preliminary
-from .candidate_identity import group_candidates
+from .candidate_identity import assign_slots, group_candidates
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
 from ..profile_intake.context import profile_facts, SEMANTICS
@@ -72,6 +72,20 @@ def grounded_query(query, sources):
     def checked(match):
         return match.group() if match[1].lower().split('/')[0] in hosts else ''
     return re.sub(r'(?<!\S)site:([^\s]+)',checked,query,flags=re.I).strip()
+
+
+def unread_links(sources, directory_ids):
+    """Count distinct official links from directory pages that have not been read yet."""
+    read={source['url'] for source in sources}
+    directory=[source for source in sources if source['id'] in set(directory_ids)]
+    hosts={urlsplit(source['url']).hostname for source in directory}
+    targets=set()
+    for source in directory:
+        for match in re.finditer(r'\[([^\]\n]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)', source.get('text','')):
+            url=official_url(urljoin(source['url'],match.group(2)))
+            if url and url not in read and urlsplit(url).hostname in hosts:
+                targets.add(url)
+    return len(targets)
 
 
 def personal_page(candidate, by_id):
@@ -699,6 +713,8 @@ async def research(job, store, *, web=None, model=None):
     if final_candidates:
         result['summary']=final_report['summary']
     result['clarifications']=final_report.get('clarifications',[]) if final_candidates else []
+    previous_candidates = result['candidates'] if session.get('prior_publication') else []
+    assign_slots(final_candidates, previous_candidates)
     result['candidates']=final_candidates
     result['recommended_order']=final_report.get('recommended_order',[])
     result['uncovered_directions']=final_report.get('uncovered_directions',[])
@@ -718,14 +734,21 @@ async def research(job, store, *, web=None, model=None):
         session['stop']['complete']=False
     if session['stop']['task']=='roster':
         from .college_discovery import ROSTER_VERSION
-        people={c['official_profile']:{'name':c['name']} for c in result['candidates'] if c.get('official_profile')}
+        people={}
+        for index,c in enumerate(result['candidates']):
+            url=c.get('official_profile') or ''
+            # Faculty without a personal homepage still belong to the roster.
+            key=url or f'no-homepage:{index}'
+            people[key]={'name':c['name'],'url':url}
         state['college']={'roster_version':ROSTER_VERSION,'people':people,'reviewed_roster':dict.fromkeys(people,True)}
         state['college_agent']=True
         first=result['candidates'][0] if result['candidates'] else {}
+        directory_ids=list(dict.fromkeys(q['source_id'] for c in result['candidates'] for q in c['identity_evidence']))
+        remaining=unread_links(result['sources'],directory_ids) if directory_ids else None
         result['college']={'school':first.get('school',''),'department':first.get('department',''),'topic':'',
-            'directory_source_ids':list(dict.fromkeys(q['source_id'] for c in result['candidates'] for q in c['identity_evidence'])),
+            'directory_source_ids':directory_ids,
             'discovered_profiles':len(people),'profiles_read':0,'profiles_checked':len(people),'unreadable_profiles':0,
-            'remaining_pages':0,'minimum_page_limit':usage['fetch_requests'],'read_limit_reached':usage['fetch_requests']>=max_pages,
+            'remaining_pages':remaining,'minimum_page_limit':usage['fetch_requests'],'read_limit_reached':usage['fetch_requests']>=max_pages,
             'directory_incomplete':not session['complete'],'history_job_id':None}
         result['candidates']=[]
     session['finished']=True

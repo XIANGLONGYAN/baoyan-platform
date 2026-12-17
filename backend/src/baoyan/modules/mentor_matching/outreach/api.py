@@ -48,12 +48,15 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 from ..intents.collaboration_store import NetworkStore
                 target,sources,snapshot=for_outreach(row,payload.profile_revision,networks=NetworkStore(intents),owner=owner)
                 target['unknowns']=list(dict.fromkeys(target['unknowns']+['收藏不等于导师身份、论文归属或招生状态已核验，请本人核对。']))
+                if snapshot.get('identity_changed'):
+                    # Old links belonged to the previous identity; never carry them into the new preparation.
+                    payload=payload.model_copy(update={'paper_urls':[]})
             else:
                 discovery=discoveries.get(payload.discovery_id,owner)
                 if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
-                candidates=discovery['result'].get('candidates',[])
-                if discovery['status'] in ('queued','running') or payload.candidate_index>=len(candidates):raise HTTPException(409,detail={'code':'OUTREACH_TARGET_UNAVAILABLE'})
-                target=CandidateRead.model_validate(saved_candidate(discovery['result'],payload.candidate_index)).model_dump(mode='json')
+                selected=None if discovery['status'] in ('queued','running') else saved_candidate(discovery['result'],payload.candidate_index)
+                if selected is None:raise HTTPException(409,detail={'code':'OUTREACH_TARGET_UNAVAILABLE'})
+                target=CandidateRead.model_validate(selected).model_dump(mode='json')
                 refs={q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
                 sources=[copy.deepcopy(s) for s in discovery['result'].get('sources',[]) if s['id'] in refs and s.get('text')]
                 if not sources:raise HTTPException(409,detail={'code':'OUTREACH_NO_SOURCE'})

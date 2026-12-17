@@ -120,10 +120,11 @@ def test_edited_identity_cannot_reuse_old_person_evidence(prepared):
         'email':'old@example.com','homepage':'https://synthetic.edu.cn/old','research':'旧方向',
         'research_notes':[dict(kind='project',text='旧项目',source='旧来源')]})
     assert edited.status_code == 200
-    for path,extra in [(OUTREACH,{'intent_id':item['id']}),(BASE+'/'+item['id']+'/preparations',{})]:
+    for path,extra in [(OUTREACH,{'intent_id':item['id'],'paper_urls':['https://synthetic.edu.cn/old']}),(BASE+'/'+item['id']+'/preparations',{})]:
         response = client.post(path,json={'request_id':str(uuid4()), **extra},headers=HEADERS)
         assert response.status_code == 202, response.text
         job = response.json()
+        assert job['request']['paper_urls'] == []
         assert job['target']['name'] == '另一位老师' and job['sources'] == []
         assert not job['target']['identity_evidence'] and not job['target']['research_evidence']
         assert not job['target']['email'] and not job['target']['fit_reason']

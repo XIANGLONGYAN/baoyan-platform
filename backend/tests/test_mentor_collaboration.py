@@ -180,7 +180,11 @@ def test_network_papers_inherited_only_for_matching_target(network):
     papers=response.json()['papers']
     assert papers[0]['title']==TITLE and papers[0]['content_level']=='metadata'
     assert papers[0]['author_evidence']['source_id'].startswith('NET')
+    assert papers[0]['author_evidence']['quote']=='Laoshi Zhang'
     assert papers[0]['article_url']=='https://doi.org/10.1234/test'
+    assert any('OpenAlex 索引元数据' in item for item in papers[0]['unknowns'])
+    source=client.get(f"/web-api/mentor-outreach/jobs/{response.json()['id']}/sources/NET1",headers=HEADERS)
+    assert 'OpenAlex 索引作者署名：Laoshi Zhang' in source.json()['text']
 
 
 def test_unidentified_index_authors_do_not_break_the_network():
@@ -202,3 +206,87 @@ def test_real_huey_wire_dispatches_network_once(network,monkeypatch,tmp_path):
     queue.collaboration_enqueue(job['id'])
     task=queue.dequeue();assert task is not None;queue.execute(task)
     assert calls==[(job['id'],'mentor-intents.sqlite3')]
+
+
+def test_alias_and_title_evidence_require_complete_quoted_mention():
+    from baoyan.modules.mentor_matching.intents.collaboration import mentions
+    assert mentions('合成大学 张老师，英文署名 Laoshi Zhang。', 'Laoshi Zhang')
+    assert mentions('代表论文 Synthetic membrane study。', 'Synthetic membrane study')
+    assert not mentions('某大学教授', 'Laoshi Zhang')
+    assert not mentions('官网只列《Membrane Design for Hydrogen》', 'Membrane Design')
+    assert mentions('官网只列《Membrane Design for Hydrogen》', 'Membrane Design for Hydrogen')
+    assert not mentions('Membrane Design', 'Membrane Design for Hydrogen')
+
+
+
+def test_alias_without_quoted_name_is_not_searched_and_longer_title_is_not_matched(network):
+    client,_,item,_,job,_ = network
+    class ForgedModel(Model):
+        async def __call__(self,settings,messages,**kwargs):
+            self.calls.append(messages)
+            if '抽取目标导师实际使用' in messages[0]['content']:
+                result=dict(aliases=[dict(name='Invented Alias',evidence=dict(source_id='N1',quote='合成大学 张老师'))],
+                            publications=[dict(title='Membrane Design',evidence=dict(source_id='N1',quote='Membrane Design for Hydrogen'))])
+            elif '独立复核作者绑定' in messages[0]['content']:
+                result=dict(approved=True,reason='已核对')
+            else:
+                result=dict(author_id=A,evidence=[dict(source_id='N1',quote='合成大学 张老师')],
+                            paper_matches=[dict(work_id='https://openalex.org/W1',evidence=dict(source_id='N1',quote='Membrane Design for Hydrogen'))],reason='同一人')
+            return response(json.dumps(result,ensure_ascii=False))
+    index=Index()
+    result=run(client,job,web=Web(),model=ForgedModel(),index=index)
+    author_queries=[params.get('search') for path,params in index.calls if path=='authors']
+    assert 'Invented Alias' not in author_queries
+    assert all('Membrane Design' not in str(params) for path,params in index.calls if path=='works')
+    assert result['result']['identity'] is None
+    assert any('尚未把官网论文/ORCID' in warning for warning in result['result']['warnings'])
+
+
+def test_resume_rejects_terminal_errors_without_enqueueing(network):
+    client,_,item,_,job,_ = network
+    store=NetworkStore(client.app.state.intents)
+    for error in ('NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET','NETWORK_REVIEW_INVALID'):
+        current=store.get(job['id'])
+        current.update(status='failed',stage='stopped',error=error)
+        with store.intents.db() as db:
+            db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',
+                       ('failed',json.dumps(current,ensure_ascii=False),job['id']))
+        assert not store.public(store.get(job['id'])).can_resume
+        r=client.post(f'{BASE}/{item["id"]}/collaboration-network/{job["id"]}/resume',headers=HEADERS)
+        assert r.status_code==409 and r.json()['detail']['code']=='NETWORK_NOT_RESUMABLE'
+        assert store.get(job['id'])['status']=='failed'
+
+
+def test_active_and_history_limits_are_enforced(network):
+    client,_,item,payload,job,_ = network
+    store=NetworkStore(client.app.state.intents)
+    with store.intents.db() as db:
+        owner=db.execute('SELECT owner FROM mentor_collaboration_jobs WHERE id=?',(job['id'],)).fetchone()[0]
+        from baoyan.modules.mentor_matching.discovery import now
+        def insert(identifier,row_owner,intent_id,status):
+            db.execute('INSERT INTO mentor_collaboration_jobs VALUES(?,?,?,?,?,?,?)',
+                       (identifier,row_owner,intent_id,'req-'+identifier,'fp',status,
+                        json.dumps({'updated_at':now(),'status':status})))
+    body=dict(request_id=str(uuid4()),expected_revision=item['revision'],year_start=2022,year_end=2026,max_works=25)
+    url=f'{BASE}/{item["id"]}/collaboration-network'
+    # Same intent cannot have two active jobs.
+    r=client.post(url,json=body,headers=HEADERS)
+    assert r.status_code==409 and r.json()['detail']['code']=='NETWORK_ALREADY_RUNNING'
+    assert client.post(f'{url}/{job["id"]}/cancel',headers=HEADERS).status_code==200
+    # Per-owner active cap of two.
+    with store.intents.db() as db:
+        for n in range(2): insert(f'active-{n}',owner,f'other-intent-{n}','queued')
+    r=client.post(url,json=body,headers=HEADERS)
+    assert r.status_code==409 and r.json()['detail']['code']=='NETWORK_LIMIT_REACHED'
+    # Global active cap of twenty.
+    with store.intents.db() as db:
+        db.execute("DELETE FROM mentor_collaboration_jobs WHERE id LIKE 'active-%'")
+        for n in range(20): insert(f'global-{n}',f'other-owner-{n}',f'global-intent-{n}','running')
+    r=client.post(url,json=body,headers=HEADERS)
+    assert r.status_code==409 and r.json()['detail']['code']=='NETWORK_LIMIT_REACHED'
+    # Per-owner history cap of 200.
+    with store.intents.db() as db:
+        db.execute("DELETE FROM mentor_collaboration_jobs WHERE id LIKE 'global-%'")
+        for n in range(200): insert(f'history-{n}',owner,f'history-intent-{n}','succeeded')
+    r=client.post(url,json=body,headers=HEADERS)
+    assert r.status_code==409 and r.json()['detail']['code']=='NETWORK_HISTORY_LIMIT'

@@ -59,12 +59,40 @@ def needs_individual_search(job):
                 and usage['fetch_requests'] < job['request']['max_pages'])
 
 
+def needs_page_increase(job):
+    """A partial report stopped at the page cap and needs a higher limit to continue."""
+    if job['status'] != 'partial':
+        return False
+    if job['_state'].get('research_version') == 2:
+        return job['result']['usage'].get('fetch_requests', 0) >= job['request']['max_pages']
+    return bool((job['result'].get('college') or {}).get('read_limit_reached'))
+
+
+def audit_only_resume(job):
+    """Research budget is spent, but the collected evidence still awaits audit/finalisation."""
+    if job['_state'].get('research_version') != 2:
+        return False
+    session = job['_state'].get('research') or {}
+    return (job['result']['usage'].get('research_model_requests', 0) >= model_budget(job)
+            and bool(session.get('stop')) and job['result']['usage'].get('audit_requests', 0) < MAX_AUDIT_CALLS)
+
+
 def can_resume_job(job):
     if job['_state'].get('research_version') == 2:
         usage = job['result']['usage']
-        return job['status'] in ('failed','interrupted','partial') and (
-            usage.get('research_model_requests',0) < model_budget(job)
-            and usage.get('audit_requests',0) < MAX_AUDIT_CALLS)
+        research_left = usage.get('research_model_requests', 0) < model_budget(job)
+        audit_left = usage.get('audit_requests', 0) < MAX_AUDIT_CALLS
+        if job['status'] in ('failed', 'interrupted'):
+            return research_left or audit_left
+        if job['status'] != 'partial':
+            return False
+        if audit_only_resume(job):
+            return True
+        if not research_left:
+            return False
+        if needs_page_increase(job):
+            return job['request']['max_pages'] < PAGE_LIMIT
+        return True
     if job['status'] in ('failed', 'interrupted'):
         progress = job['result'].get('college') or {}
         usage = job['result']['usage']
@@ -79,7 +107,7 @@ def can_resume_job(job):
                 or (progress.get('read_limit_reached', False) and job['request']['max_pages'] < PAGE_LIMIT))
     return job['status'] == 'partial' and (
         needs_individual_search(job)
-        or (bool((job['result'].get('college') or {}).get('read_limit_reached')) and job['request']['max_pages'] < PAGE_LIMIT)
+        or (needs_page_increase(job) and job['request']['max_pages'] < PAGE_LIMIT)
     )
 
 
@@ -166,7 +194,7 @@ class CollegeProgress(BaseModel):
     profiles_read: int
     profiles_checked: int
     unreadable_profiles: int
-    remaining_pages: int
+    remaining_pages: int | None = None
     minimum_page_limit: int
     read_limit_reached: bool
     directory_incomplete: bool
@@ -207,6 +235,7 @@ class DiscoveryJob(BaseModel):
     error: str | None = None
     cancel_requested: bool = False
     can_resume: bool = False
+    resume_requires_increase: bool = False
 
 
 class DiscoveryCapabilities(BaseModel):
@@ -246,19 +275,24 @@ class DiscoveryStore:
             with db: yield db
         finally: db.close()
 
+    @staticmethod
+    def fingerprint(request):
+        raw = request.model_dump(mode='json')
+        return hashlib.sha256(json.dumps(raw, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
     def replay(self,owner,request):
         with self.db() as db:
-            existing=db.execute('SELECT body FROM discovery_jobs WHERE owner=? AND request_id=?',
+            existing=db.execute('SELECT body, fingerprint FROM discovery_jobs WHERE owner=? AND request_id=?',
                                 (owner,str(request.request_id))).fetchone()
         if existing:
-            job=json.loads(existing[0])
-            if job['request']!=request.model_dump(mode='json'):
+            # Compare against the original creation request; a resumed job may carry a raised page limit.
+            if existing['fingerprint']!=self.fingerprint(request):
                 raise DiscoveryConflict('REQUEST_CONFLICT')
-            return job
+            return json.loads(existing['body'])
 
     def create(self, owner, request, profile):
         raw = request.model_dump(mode='json')
-        fingerprint = hashlib.sha256(json.dumps(raw, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        fingerprint = self.fingerprint(request)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT * FROM discovery_jobs WHERE owner=? AND request_id=?', (owner, str(request.request_id))).fetchone()
@@ -283,8 +317,6 @@ class DiscoveryStore:
         if not row:
             return None
         job = json.loads(row[0])
-        if owner is not None:
-            ensure_audit(job)
         return job
 
     def list(self, owner):
@@ -321,7 +353,7 @@ class DiscoveryStore:
                 if not can_resume_job(job):
                     raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
                 old_limit = job['request']['max_pages']
-                needs_increase = job['status'] == 'partial' and (job['result'].get('college') or {}).get('read_limit_reached')
+                needs_increase = needs_page_increase(job) and not audit_only_resume(job)
                 if needs_increase and (max_pages is None or max_pages <= old_limit):
                     raise DiscoveryConflict('DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED')
                 if max_pages is not None:
@@ -370,11 +402,17 @@ def public_job(job, *, include_faculty=True):
     checkpoint = job['_state'].get('college')
     legacy_roster = checkpoint and checkpoint.get('roster_version') != ROSTER_VERSION
     legacy_audit = job['_state'].get('audit_version') != AUDIT_VERSION
-    if legacy_roster or legacy_audit:
+    if legacy_roster:
         job = deepcopy(job)
         repair_legacy_roster(job)
-        ensure_audit(job)
+    if legacy_audit:
+        # Old reports stay readable as a historical view until the owner asks to re-audit them.
+        job = deepcopy(job)
     result = json.loads(json.dumps(job['result']))
+    if legacy_audit:
+        result.setdefault('warnings', [])
+        if 'LEGACY_REPORT_UNREVIEWED' not in result['warnings']:
+            result['warnings'].append('LEGACY_REPORT_UNREVIEWED')
     if result.get('summary'):
         result['summary'] = result['summary'].removesuffix('本次有限检索仍有信息待补充。')
     if include_faculty and not legacy_audit:
@@ -393,10 +431,12 @@ def public_job(job, *, include_faculty=True):
         college['faculty_pending_review'] = len(people.keys() - reviewed.keys())
         college['faculty_rejected'] = sum(reviewed.get(url) is False for url in people)
         if include_faculty:
-            college['faculty'] = [{'name': profile['name'], 'url': url} for url, profile in accepted.items()]
+            college['faculty'] = [{'name': profile['name'], 'url': profile.get('url', url)}
+                                  for url, profile in accepted.items()]
     public = DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields
-                           if k in job and k not in ('result', 'can_resume', 'official_college_homepage')},
+                           if k in job and k not in ('result', 'can_resume', 'resume_requires_increase', 'official_college_homepage')},
                         result=result, can_resume=can_resume_job(job),
+                        resume_requires_increase=needs_page_increase(job) and not audit_only_resume(job),
                         official_college_homepage=COLLEGE_HOMEPAGES.get(tuple(scope.key)) if scope else None)
     report = public.result
     report.summary = address_reader(report.summary)

@@ -87,10 +87,10 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 job = discoveries.get(payload.discovery_id, owner)
                 if not job:
                     raise HTTPException(404, detail={'code': 'DISCOVERY_NOT_FOUND'})
-                candidates = job['result'].get('candidates', [])
-                if job['status'] in ('queued', 'running') or payload.candidate_index >= len(candidates):
+                selected = None if job['status'] in ('queued', 'running') else saved_candidate(job['result'], payload.candidate_index)
+                if selected is None:
                     raise HTTPException(409, detail={'code': 'INTENT_TARGET_UNAVAILABLE'})
-                target = CandidateRead.model_validate(saved_candidate(job['result'], payload.candidate_index)).model_dump(mode='json')
+                target = CandidateRead.model_validate(selected).model_dump(mode='json')
                 refs = {q['source_id'] for q in target['identity_evidence']+target['research_evidence']}
                 sources = [SourceSnapshot.model_validate(s).model_dump(mode='json') for s in job['result'].get('sources', []) if s['id'] in refs]
                 if {s['id'] for s in sources} != refs or not target['identity_evidence']:

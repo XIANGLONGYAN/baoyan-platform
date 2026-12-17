@@ -67,8 +67,20 @@ export function ResearchEvidence({ job, selection, onChange, disabled, revision 
   </fieldset>;
 }
 
+export function identityChanged(item: Intent) {
+  const saved = item.preferences.personal_info;
+  return (['name', 'school', 'department'] as const).some(key => {
+    const edited = saved?.[key];
+    return !!edited && edited.trim() !== item.target[key].trim();
+  });
+}
+
 export function SavedLinks({ item, urls, setUrls }: { item: Intent; urls: string; setUrls: (text: string) => void }) {
   const saved = item.preferences.personal_info;
+  if (identityChanged(item)) return <section className="outreach-research">
+    <div><Link to={`/mentor-intents?id=${item.id}`}>意向导师 v{item.revision}</Link> · {saved?.name || item.target.name}</div>
+    <p role="status">导师身份已修改，原有的匹配依据和自存资料已隔离，请重新核对后再填写链接。</p>
+  </section>;
   const links = saved?.research_notes?.filter(n => n.kind !== 'training' && /^https?:\/\/[^\s]+$/i.test(n.source)) ?? [];
   const selected = urls.split(/\s+/).filter(Boolean);
   return <section className="outreach-research">

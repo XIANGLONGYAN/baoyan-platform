@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, DiscoveryRequest, DiscoveryResume, SourceSnapshot, public_job
+from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, DiscoveryRequest, DiscoveryResume, SourceSnapshot, audit_only_resume, can_resume_job, needs_page_increase, public_job
 from .discovery_engine import NativeSettings, DiscoveryError
 from .discovery_scope import check_profile_scope
 
@@ -42,11 +42,14 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
             raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
         try:
             old=store.replay(owner,payload)
-            if old:
-                return public_job(old)
-            data=profile.model_dump(mode='json') if profile else None
-            if data:
-                await check_profile_scope(payload.question,data)
+        except DiscoveryConflict as error:
+            raise HTTPException(409, detail={'code': str(error)}) from None
+        if old:
+            return public_job(old)
+        data=profile.model_dump(mode='json') if profile else None
+        if data:
+            await check_profile_scope(payload.question,data)
+        try:
             job, replay = store.create(owner, payload, data)
         except DiscoveryConflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None
@@ -74,9 +77,16 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
     @router.post('/jobs/{identifier}/resume', response_model=DiscoveryJob)
     async def resume(identifier: UUID, payload: DiscoveryResume | None = None, owner: str = Depends(owner_dependency)):
         previous=require(owner, identifier)
+        requested = payload.max_pages if payload else None
+        # Reject ineligible resumes before spending a model call on the profile scope check.
+        if not can_resume_job(previous):
+            raise HTTPException(409, detail={'code': 'DISCOVERY_NOT_RESUMABLE'})
+        if needs_page_increase(previous) and not audit_only_resume(previous):
+            if requested is None or requested <= previous['request']['max_pages']:
+                raise HTTPException(409, detail={'code': 'DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED'})
         if previous.get('_profile'):
             await check_profile_scope(previous['request']['question'],previous['_profile'])
-        try: job = store.action(owner, identifier, resume=True, max_pages=payload.max_pages if payload else None)
+        try: job = store.action(owner, identifier, resume=True, max_pages=requested)
         except DiscoveryConflict as error:
             raise HTTPException(409, detail={'code': str(error)}) from None
         return queue(job)

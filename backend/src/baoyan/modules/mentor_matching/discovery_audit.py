@@ -27,6 +27,7 @@ def ensure_audit(job):
     candidates = result.get('candidates', [])
     if not candidates and not (college and college.get('people')):
         return
+    state.setdefault('legacy_result', json.loads(json.dumps(result)))
     state['pending_candidates'] = candidates
     result.update(candidates=[], summary='', clarifications=[], uncovered_directions=[], recommended_order=[])
     if not college:

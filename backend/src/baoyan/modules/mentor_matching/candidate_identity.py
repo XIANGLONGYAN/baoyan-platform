@@ -63,20 +63,54 @@ def group_candidates(rows, sources):
     return people, groups
 
 
+def candidate_slot(candidate, position):
+    """Stable publication slot; older reports without slots fall back to position."""
+    slot = candidate.get('slot')
+    return slot if isinstance(slot, int) and slot >= 0 else position
+
+
+def assign_slots(candidates, previous):
+    """Give each published candidate a slot that survives later report revisions."""
+    previous = previous or []
+    used = set()
+    for candidate in candidates:
+        match = next((old for old in previous if same_teacher(old, candidate)), None)
+        if match is not None:
+            slot = candidate_slot(match, 0)
+            candidate['slot'] = slot
+            used.add(slot)
+    next_slot = max([candidate_slot(old, i) for i, old in enumerate(previous)] + [-1]) + 1
+    for candidate in candidates:
+        if 'slot' not in candidate:
+            candidate['slot'] = next_slot
+            next_slot += 1
+    return candidates
+
+
 def saved_candidate(result, index):
-    """Old bookmarks and saved selections still refer to the original position."""
-    people, groups = group_candidates(result['candidates'], result.get('sources', ()))
-    return next(person for person, ids in zip(people, groups) if index in ids)
+    """Saved selections refer to a stable candidate slot, not the current display position."""
+    rows = result['candidates']
+    people, groups = group_candidates(rows, result.get('sources', ()))
+    for person, ids in zip(people, groups):
+        if any(candidate_slot(rows[i], i) == index for i in ids):
+            return person
+    return None
 
 
 def report_view(result):
-    people, groups = group_candidates(result['candidates'], result.get('sources', ()))
-    if len(people) != len(result['candidates']):
-        result['candidate_groups'] = groups
-        positions = {old: new for new, group in enumerate(groups) for old in group}
+    rows = result['candidates']
+    people, groups = group_candidates(rows, result.get('sources', ()))
+    slots = [[candidate_slot(rows[i], i) for i in group] for group in groups]
+    if len(people) != len(rows):
+        result['candidate_groups'] = slots
+        positions = {old: new for new, group in enumerate(slots) for old in group}
         order = result.get('recommended_order') or []
         valid = sorted(order) == list(range(len(positions)))
         result['recommended_order'] = list(dict.fromkeys(positions[i] for i in order)) if valid else []
         sequence = '按推荐顺序展示' if valid else '按审核顺序展示'
         result['summary'] = f'已核实{len(people)}位不同的导师，以下{sequence}。'
+    elif any(len(group) > 1 for group in slots) or any(slot != position for position, group in enumerate(slots) for slot in group):
+        result['candidate_groups'] = slots
+    else:
+        result.pop('candidate_groups', None)
     result['candidates'] = people
