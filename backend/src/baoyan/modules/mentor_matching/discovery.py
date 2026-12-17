@@ -59,25 +59,35 @@ def needs_individual_search(job):
                 and usage['fetch_requests'] < job['request']['max_pages'])
 
 
+def legacy_audit_pending(job):
+    """Old reports without an audit version still need the independent review before reuse."""
+    if job['_state'].get('audit_version') == AUDIT_VERSION:
+        return False
+    college = job['_state'].get('college') or {}
+    return bool(job['result'].get('candidates') or (college and college.get('people')))
+
+
+def audit_only_resume(job):
+    """Research has stopped but collected evidence still awaits audit or finalisation."""
+    if job['_state'].get('research_version') != 2:
+        return False
+    session = job['_state'].get('research') or {}
+    return (bool(session.get('stop')) and not session.get('finished')
+            and job['result']['usage'].get('audit_requests', 0) < MAX_AUDIT_CALLS)
+
+
 def needs_page_increase(job):
     """A partial report stopped at the page cap and needs a higher limit to continue."""
-    if job['status'] != 'partial':
+    if job['status'] != 'partial' or legacy_audit_pending(job) or audit_only_resume(job):
         return False
     if job['_state'].get('research_version') == 2:
         return job['result']['usage'].get('fetch_requests', 0) >= job['request']['max_pages']
     return bool((job['result'].get('college') or {}).get('read_limit_reached'))
 
 
-def audit_only_resume(job):
-    """Research budget is spent, but the collected evidence still awaits audit/finalisation."""
-    if job['_state'].get('research_version') != 2:
-        return False
-    session = job['_state'].get('research') or {}
-    return (job['result']['usage'].get('research_model_requests', 0) >= model_budget(job)
-            and bool(session.get('stop')) and job['result']['usage'].get('audit_requests', 0) < MAX_AUDIT_CALLS)
-
-
 def can_resume_job(job):
+    if legacy_audit_pending(job):
+        return job['status'] in ('succeeded', 'partial', 'failed', 'interrupted')
     if job['_state'].get('research_version') == 2:
         usage = job['result']['usage']
         research_left = usage.get('research_model_requests', 0) < model_budget(job)

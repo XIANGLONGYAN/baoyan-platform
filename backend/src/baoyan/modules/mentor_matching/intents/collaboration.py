@@ -41,6 +41,26 @@ def mentions(quote, title):
         return True
     return False
 
+
+def complete(source_text, target):
+    """Require the complete name/title in the source text, never a truncated excerpt."""
+    wanted=tokens(target)
+    if not wanted or not str(source_text or '').strip():return False
+    words=[(m.group().casefold(),m.start(),m.end())
+           for m in re.finditer(r'[A-Za-z0-9]+|[\u4e00-\u9fff]',source_text)]
+    first_latin=bool(re.match(r'[A-Za-z]',str(target).strip()[:1] or ''))
+    last_latin=bool(re.match(r'[A-Za-z]',str(target).strip()[-1:] or ''))
+    for i in range(len(words)-len(wanted)+1):
+        if [w[0] for w in words[i:i+len(wanted)]]!=wanted:continue
+        start,end=words[i][1],words[i+len(wanted)-1][2]
+        before=source_text[:start];after=source_text[end:]
+        if before and re.match(r'[A-Za-z0-9]',before[-1]):continue
+        if after and re.match(r'[A-Za-z0-9]',after[0]):continue
+        if last_latin and re.match(r'[A-Za-z0-9]',after.lstrip()[:1] or ''):continue
+        if first_latin and re.match(r'[A-Za-z0-9]',before.rstrip()[-1:] or ''):continue
+        return True
+    return False
+
 def graph(works,target,limit):
     """Count distinct DOI/work IDs; preserve author IDs and historical affiliations."""
     papers=[];nodes={};seen=set()
@@ -58,11 +78,13 @@ def graph(works,target,limit):
         if len(papers)>=limit:break
         seen.add(key)
         institutions={i['id'] for i in own.get('institutions',[]) if i.get('id')}
-        on_paper_name=str((own.get('author') or {}).get('display_name') or '')[:160]
+        raw_name=str(own.get('raw_author_name') or '').strip()[:160]
+        profile_name=str((own.get('author') or {}).get('display_name') or '').strip()[:160]
         paper={'id':wid,'title':str(work.get('display_name') or '未提供题名')[:500],
                'year':work.get('publication_year'),'doi':doi,'url':'https://doi.org/'+doi if doi else wid,
                'author_count':len(authorships),'authors_truncated':bool(work.get('is_authors_truncated')),
-               'author_name':on_paper_name or None}
+               'author_name':(raw_name or profile_name) or None,'author_profile_name':profile_name or None,
+               'author_name_source':'work' if raw_name else ('profile' if profile_name else None)}
         papers.append(paper)
         on_paper=set()
         for entry in authorships:
@@ -153,7 +175,13 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
         job['sources'].append(source);return source
     def valid(e):
         source=next((s for s in job['sources'] if s['id']==e.source_id),None)
-        return bool(source and official_url(source['url']) and normalized(e.quote) in normalized(source.get('text','')))
+        return bool(source and official_url(source['url']) and normalized(e.quote)
+                    and normalized(e.quote) in normalized(source.get('text','')))
+    def evidence_text(e):
+        source=next((s for s in job['sources'] if s['id']==e.source_id),None)
+        return source.get('text','') if source else ''
+    def verified_name(e,value):
+        return valid(e) and mentions(e.quote,value) and complete(evidence_text(e),value)
     async def meta(path,params):
         key=path+'?'+urlencode(params);item=state['metadata'].setdefault(key,{'attempts':0})
         if 'data' in item:return item['data']
@@ -205,7 +233,7 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
     official=[{k:s[k] for k in ('id','url','title')}|{'text':s.get('text','')[:18000]} for s in job['sources'] if official_url(s['url'])]
     aliases=await call('aliases','从已读官网中抽取目标导师实际使用的最多两个英文署名，以及本人论文列表明确列出的最多两篇完整论文题名。逐字复制原文并附证据。不能自行拼音转写、猜题名或取其他人的名字。没有依据的集合返回空数组。',{'target':target,'sources':official},Names)
     names=list(dict.fromkeys([target['name'],*[a.name for a in aliases.aliases
-        if valid(a.evidence) and mentions(a.evidence.quote,a.name)]]))
+        if verified_name(a.evidence,a.name)]]))
     institutions=await meta('institutions',{'search':target['school'],'per_page':3})
     # A domain match scopes a query; it never verifies the person's identity.
     domains={campus_domain(target['homepage'])} if official_url(target['homepage']) else set()
@@ -223,10 +251,11 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
         job['result']['warnings'].append('已检索官网和学术索引，尚未找到可唯一对应的作者记录；可完善官方主页后重新核查。');return
     anchor_works=[]
     for anchor in aliases.publications:
-        if not valid(anchor.evidence) or not mentions(anchor.evidence.quote,anchor.title):continue
+        if not verified_name(anchor.evidence,anchor.title):continue
         data=await meta('works',{'search':anchor.title,'per_page':3})
         anchor_works.extend(w for w in data['results']
-            if normalized(w.get('display_name',''))==normalized(anchor.title) and mentions(anchor.evidence.quote,w.get('display_name','')))
+            if normalized(w.get('display_name',''))==normalized(anchor.title) and mentions(anchor.evidence.quote,w.get('display_name',''))
+            and complete(evidence_text(anchor.evidence),w.get('display_name','')))
     samples={}
     for aid in candidates:
         data=await meta('works',{'filter':'author.id:'+aid,'per_page':8,'sort':'publication_date:desc'})
@@ -244,7 +273,8 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
     if supported:
         for match in choice.paper_matches:
             work=next((w for w in samples[aid] if w.get('id')==match.work_id),None)
-            if work and valid(match.evidence) and normalized(work.get('display_name','')) and mentions(match.evidence.quote,work['display_name']):matches.append(match)
+            if (work and verified_name(match.evidence,work.get('display_name',''))
+                    and normalized(work.get('display_name',''))):matches.append(match)
         orcid=candidates[aid].get('orcid')
         explicit_orcid=bool(orcid and any(valid(e) and str(orcid).rstrip('/').split('/')[-1] in e.quote for e in choice.evidence))
         supported=bool(matches or explicit_orcid)

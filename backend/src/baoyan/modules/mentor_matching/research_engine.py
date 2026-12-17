@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from pydantic import BaseModel, Field, StrictInt, ValidationError, field_validator
 from . import skill_context
 from .discovery_report import USER_FACING_STYLE, preliminary
-from .candidate_identity import assign_slots, group_candidates
+from .candidate_identity import assign_slots, group_candidates, slot_pool
 
 from baoyan.web_sources import NativeSettings, NativeWeb, WebError, official_url
 from ..profile_intake.context import profile_facts, SEMANTICS
@@ -75,16 +75,24 @@ def grounded_query(query, sources):
 
 
 def unread_links(sources, directory_ids):
-    """Count distinct official links from directory pages that have not been read yet."""
+    """Count distinct unread official same-school links from directory pages, skipping navigation."""
+    from .college_discovery import DIRECTORY, NAME_LABELS, OTHER_SECTION, campus_domain, school_url
     read={source['url'] for source in sources}
     directory=[source for source in sources if source['id'] in set(directory_ids)]
-    hosts={urlsplit(source['url']).hostname for source in directory}
     targets=set()
     for source in directory:
+        domain=campus_domain(source['url'])
         for match in re.finditer(r'\[([^\]\n]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)', source.get('text','')):
-            url=official_url(urljoin(source['url'],match.group(2)))
-            if url and url not in read and urlsplit(url).hostname in hosts:
-                targets.add(url)
+            try: url=school_url(urljoin(source['url'],match.group(2)),domain)
+            except ValueError: continue
+            if not url or url in read or url==source['url']: continue
+            label=re.sub(r'[\s*_]','',match.group(1))
+            path=urlsplit(url).path
+            if (not path.rsplit('/',1)[-1] or re.search(r'/(?:index|list)(?:[_.-]\d+)?(?:\.[a-z]+)?$',path,re.I)
+                    or OTHER_SECTION.search(path) or OTHER_SECTION.search(label) or label in NAME_LABELS or DIRECTORY.fullmatch(label)
+                    or DIRECTORY.search(label)):
+                continue
+            targets.add(url)
     return len(targets)
 
 
@@ -645,6 +653,8 @@ async def research(job, store, *, web=None, model=None):
             ready=[{**c,**{k:v for k,v in edits.get('C'+str(i),{}).items() if k!='id'}}
                    for i,c in enumerate(accepted) if 'C'+str(i) in previous['approved']]
             ready, _ = group_candidates(ready, result['sources'])
+            assign_slots(ready, result.get('candidates', []), session.get('candidate_pool'))
+            session['candidate_pool'] = slot_pool(ready, session.get('candidate_pool'))
             result.update(candidates=ready,profile_facts=[f.model_dump() for f in facts],
                           summary=f'已有{len(ready)}位导师通过复核，比较总结尚未完成。')
         persist('auditing')
@@ -714,7 +724,8 @@ async def research(job, store, *, web=None, model=None):
         result['summary']=final_report['summary']
     result['clarifications']=final_report.get('clarifications',[]) if final_candidates else []
     previous_candidates = result['candidates'] if session.get('prior_publication') else []
-    assign_slots(final_candidates, previous_candidates)
+    assign_slots(final_candidates, previous_candidates, session.get('candidate_pool'))
+    session['candidate_pool'] = slot_pool(final_candidates, session.get('candidate_pool'))
     result['candidates']=final_candidates
     result['recommended_order']=final_report.get('recommended_order',[])
     result['uncovered_directions']=final_report.get('uncovered_directions',[])
@@ -738,17 +749,22 @@ async def research(job, store, *, web=None, model=None):
         for index,c in enumerate(result['candidates']):
             url=c.get('official_profile') or ''
             # Faculty without a personal homepage still belong to the roster.
-            key=url or f'no-homepage:{index}'
+            # Shared links stay separate people instead of overwriting the earlier entry.
+            key=url if url and url not in people else f'no-homepage:{index}'
             people[key]={'name':c['name'],'url':url}
         state['college']={'roster_version':ROSTER_VERSION,'people':people,'reviewed_roster':dict.fromkeys(people,True)}
         state['college_agent']=True
         first=result['candidates'][0] if result['candidates'] else {}
         directory_ids=list(dict.fromkeys(q['source_id'] for c in result['candidates'] for q in c['identity_evidence']))
-        remaining=unread_links(result['sources'],directory_ids) if directory_ids else None
+        directory_sources=[s for s in result['sources'] if s['id'] in set(directory_ids)]
+        if not directory_ids or any(s.get('text_truncated') for s in directory_sources):
+            remaining=None
+        else:
+            remaining=unread_links(result['sources'],directory_ids)
         result['college']={'school':first.get('school',''),'department':first.get('department',''),'topic':'',
             'directory_source_ids':directory_ids,
             'discovered_profiles':len(people),'profiles_read':0,'profiles_checked':len(people),'unreadable_profiles':0,
-            'remaining_pages':remaining,'minimum_page_limit':usage['fetch_requests'],'read_limit_reached':usage['fetch_requests']>=max_pages,
+            'remaining_pages':remaining,'minimum_page_limit':usage['fetch_requests']+(remaining or 0),'read_limit_reached':usage['fetch_requests']>=max_pages,
             'directory_incomplete':not session['complete'],'history_job_id':None}
         result['candidates']=[]
     session['finished']=True

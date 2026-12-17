@@ -39,12 +39,13 @@ class OutreachStore:
     def limits(self,db,owner):
         active=db.execute("SELECT owner FROM outreach_jobs WHERE status IN ('queued','running')").fetchall()
         if len(active)>=20 or sum(r[0]==owner for r in active)>=2:raise Conflict('OUTREACH_LIMIT_REACHED')
-    def create(self,owner,payload,profile,target,sources,*,intent_snapshot=None):
+    def create(self,owner,payload,profile,target,sources,*,intent_snapshot=None,fingerprint_payload=None):
+        fingerprint=self.fingerprint(fingerprint_payload or payload)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             old=db.execute('SELECT * FROM outreach_jobs WHERE owner=? AND request_id=?',(owner,str(payload.request_id))).fetchone()
             if old:
-                if old['fingerprint']!=self.fingerprint(payload):raise Conflict('OUTREACH_REQUEST_CONFLICT')
+                if old['fingerprint']!=fingerprint:raise Conflict('OUTREACH_REQUEST_CONFLICT')
                 return json.loads(old['body']),True
             self.limits(db,owner)
             if db.execute('SELECT count(*) FROM outreach_jobs WHERE owner=?',(owner,)).fetchone()[0]>=100:raise Conflict('OUTREACH_HISTORY_LIMIT')
@@ -55,7 +56,7 @@ class OutreachStore:
                 from .inherited import inherit
                 inherit(job, *intent_snapshot.pop('_network'))
             if payload.intent_id:job['_intent_id']=str(payload.intent_id)
-            db.execute('INSERT INTO outreach_jobs VALUES(?,?,?,?,?,?)',(job['id'],owner,str(payload.request_id),self.fingerprint(payload),'queued',dump(job)))
+            db.execute('INSERT INTO outreach_jobs VALUES(?,?,?,?,?,?)',(job['id'],owner,str(payload.request_id),fingerprint,'queued',dump(job)))
         return job,False
     def get(self,identifier,owner=None):
         with self.db() as db:row=db.execute('SELECT body FROM outreach_jobs WHERE id=?'+(' AND owner=?' if owner else ''),(str(identifier),owner) if owner else (str(identifier),)).fetchone()

@@ -7,6 +7,7 @@ from ..discovery import now
 from .schemas import Intent
 from .collaboration_schemas import NetworkJob
 from .store import Conflict, dump
+from .handoff import identity_changed
 
 
 def expire_waiting(db):
@@ -62,11 +63,12 @@ class NetworkStore:
             if len(active)>=20 or sum(r['owner']==owner for r in active)>=2:raise Conflict('NETWORK_LIMIT_REACHED')
             if db.execute('SELECT count(*) FROM mentor_collaboration_jobs WHERE owner=?',(owner,)).fetchone()[0]>=200:raise Conflict('NETWORK_HISTORY_LIMIT')
             personal=intent['preferences'].get('personal_info') or {}
+            changed=identity_changed(intent)
             target={k:str(personal.get(k) or intent['target'].get(k) or '') for k in ('name','school','department')}
-            target['homepage']=str(personal.get('homepage') or intent.get('homepage') or '')
+            target['homepage']=str(personal.get('homepage') or ('' if changed else intent.get('homepage') or ''))
             job=dict(id=str(uuid4()),intent_id=str(intent_id),intent_revision=intent['revision'],_owner=owner,
                      request=payload.model_dump(mode='json'),target=target,status='queued',stage='queued',created_at=now(),updated_at=now(),
-                     sources=intent.get('sources',[]),result={'identity':None,'papers':[],'collaborators':[],'indexed_works':0,'sampled_works':0,'has_more':False,'warnings':[]},
+                     sources=[] if changed else intent.get('sources',[]),result={'identity':None,'papers':[],'collaborators':[],'indexed_works':0,'sampled_works':0,'has_more':False,'warnings':[]},
                      usage={'search_requests':0,'fetch_requests':0,'metadata_requests':0,'model_requests':0},
                      _state={'searches':{},'reads':{},'metadata':{},'model':{}},error=None,cancel_requested=False)
             db.execute('INSERT INTO mentor_collaboration_jobs VALUES(?,?,?,?,?,?,?)',

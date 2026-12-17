@@ -1,5 +1,5 @@
 from baoyan.modules.mentor_matching.candidate_identity import (
-    assign_slots, group_candidates, report_view, saved_candidate,
+    assign_slots, candidate_slot, group_candidates, report_view, saved_candidate, slot_pool,
 )
 
 
@@ -75,3 +75,32 @@ def test_reordered_resume_keeps_original_slots():
     report_view(raw)
     assert raw['candidate_groups'] == [[1], [0]]
     assert saved_candidate(raw, 0)['name'] == '张明' and saved_candidate(raw, 1)['name'] == '李平'
+
+
+def test_consecutive_resumes_never_reuse_slots_of_removed_teachers():
+    first = [teacher('甲', 'S1', official_profile='https://faculty.example.edu.cn/A'),
+             teacher('乙', 'S2', official_profile='https://faculty.example.edu.cn/B')]
+    assign_slots(first, [])
+    pool = slot_pool(first)
+    assert [row['slot'] for row in first] == [0, 1]
+    second = [first[0]]
+    assign_slots(second, first, pool)
+    pool = slot_pool(second, pool)
+    assert [row['slot'] for row in second] == [0]
+    third = [second[0], teacher('丙', 'S3', official_profile='https://faculty.example.edu.cn/C')]
+    assign_slots(third, second, pool)
+    raw = dict(candidates=third, sources=[])
+    assert [row['slot'] for row in third] == [0, 2]
+    assert saved_candidate(raw, 0)['name'] == '甲'
+    assert saved_candidate(raw, 1) is None
+    assert saved_candidate(raw, 2)['name'] == '丙'
+
+
+def test_legacy_rows_without_slots_migrate_to_their_positions():
+    previous = [teacher('甲', 'S1'), teacher('乙', 'S2')]
+    assert [candidate_slot(row, index) for index, row in enumerate(previous)] == [0, 1]
+    replacement = [teacher('乙', 'S2')]
+    assign_slots(replacement, previous)
+    assert replacement[0]['slot'] == 1
+    raw = dict(candidates=replacement, sources=[])
+    assert saved_candidate(raw, 0) is None and saved_candidate(raw, 1)['name'] == '乙'
