@@ -79,6 +79,32 @@ def test_public_source_is_preferred_only_for_verified_unseen_fresh_item(monkeypa
     assert normal.await_count == (0 if skip_normal else 1)
 
 
+@pytest.mark.parametrize('recurring', [True, False])
+def test_slow_reviewed_batch_has_extra_time_only_when_scheduled(monkeypatch, recurring):
+    monkeypatch.setenv('BAOYAN_WECHAT_PUBLIC_SOURCE_PAGES', json.dumps({BIZ: [
+        {'url': PAGE, 'body_selector': '.article', 'public_only': True},
+    ]}))
+    hit = make_hit('100', True)
+    monkeypatch.setattr(ws, 'public_article_links', lambda *a, **k: {hit.url: None})
+    timeout = asyncio.timeout
+    monkeypatch.setattr(asyncio, 'timeout', lambda seconds: timeout(seconds / 50))
+
+    async def slow_read(*args, **kwargs):
+        await asyncio.sleep(20 / 50)
+        return ws.WeChatResults(items=[hit])
+
+    monkeypatch.setattr(runner, 'search_wechat', slow_read)
+    check = runner.search_unlisted_publisher(
+        {'publisher_id': BIZ, 'public_column_only': True}, {'publisher_id': BIZ},
+        checked_at=120 if recurring else None, follow={'recurring': recurring},
+    )
+    if recurring:
+        assert asyncio.run(check).items == [hit]
+    else:
+        with pytest.raises(WebError, match='FOLLOW_TEMPORARILY_UNAVAILABLE'):
+            asyncio.run(check)
+
+
 @pytest.mark.parametrize('blocked,empty', [(False,False),(True,False),(False,True)])
 def test_reviewed_column_only_does_not_search_outside_its_public_feed(monkeypatch, blocked, empty):
     monkeypatch.setenv('BAOYAN_WECHAT_PUBLIC_SOURCE_PAGES', json.dumps({BIZ:[

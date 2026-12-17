@@ -37,6 +37,12 @@ def test_single_question_or_opposite_claim_is_not_an_interview_fact(article, cla
     assert not model._supports_interview(claim, [article])
 
 
+def test_reported_interview_question_with_program_between_speaker_and_verb():
+    claim = '有考生提到，在合成大学计算机学院推免面试中被问及学术海报。'
+    assert model._supports_interview(claim, ['有考生在合成大学计算机学院推免面试中被问及学术海报。'])
+    assert not model._supports_interview(claim, ['学校要求考生在面试中准备学术海报。'])
+
+
 def test_negative_observation_retains_its_meaning():
     assert model._supports_interview('有同学说没有被追问。', ['我参加推免面试时没有被追问。'])
 

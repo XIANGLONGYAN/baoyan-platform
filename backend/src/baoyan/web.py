@@ -9,9 +9,11 @@ from contextlib import asynccontextmanager
 import hashlib
 import ipaddress
 import json
+import logging
 import os
 from pathlib import Path
 import re
+import sqlite3
 import time
 from urllib.parse import parse_qs, urlsplit
 
@@ -227,12 +229,16 @@ class BrowserBoundary:
             if request.method == "OPTIONS":
                 requested_headers = {v.strip().lower() for v in request.headers.get("access-control-request-headers", "").split(",") if v.strip()}
                 methods = PREFLIGHT_METHODS + (("PUT",) if any(path.fullmatch(scope["path"]) for path in PREFLIGHT_PUT_PATHS) else ())
+                allowed_headers = SAFE_HEADERS
+                if (self.development and origin and origin == self.dev and scope["path"] == "/web-api/xhs/connection/status"
+                        and request.headers.get("access-control-request-method") == "POST"):
+                    allowed_headers = SAFE_HEADERS | {"x-workspace-local-refresh"}
                 if (not origin or request.headers.get("access-control-request-method") not in methods
-                    or "x-workspace-client" not in requested_headers or not requested_headers <= SAFE_HEADERS):
+                    or "x-workspace-client" not in requested_headers or not requested_headers <= allowed_headers):
                     return await _error(403, "PREFLIGHT_REJECTED", "页面请求不受支持。")(scope, receive, send)
                 return await Response(status_code=204, headers={**cors, "Cache-Control": "no-store",
                     "Access-Control-Allow-Methods": ", ".join(methods),
-                    "Access-Control-Allow-Headers": ", ".join(sorted(SAFE_HEADERS))})(scope, receive, send)
+                    "Access-Control-Allow-Headers": ", ".join(sorted(allowed_headers))})(scope, receive, send)
             if request.headers.getlist("x-workspace-client") != ["web"]:
                 return await _error(403, "BROWSER_HEADER_REQUIRED", "请使用工作台页面访问。")(scope, receive, send)
             if request.method not in {"GET", "HEAD"} and origin is None:
@@ -443,7 +449,7 @@ def create_web_app(
     ))
     follow_path = settings.data_dir / 'information-follows.sqlite3'
     app.include_router(create_message_router(message_path, owner, follow_path=follow_path))
-    from baoyan.modules.message_sources.scheduled import create_router as scheduled_router
+    from baoyan.modules.message_sources.scheduled import create_router as scheduled_router, resume_after_login
     app.include_router(scheduled_router(notices, message_path, owner,
                                         collection_enabled=settings.collection_enabled))
     from baoyan.modules.message_sources.latest import create_router as latest_router
@@ -481,7 +487,16 @@ def create_web_app(
     mentor_library = MentorLibrary(Path(os.environ.get("MENTOR_LIBRARY_DIR") or settings.data_dir / "mentor-library"))
     app.include_router(create_intent_router(intents, discoveries, outreach, materials, applications, owner, outreach_enqueue, library=mentor_library))
     app.include_router(create_mentor_library_router(mentor_library, owner, accounts.current_user, profiles, mentor_recommendations, mentor_library_enqueue))
+    def resume_xhs_watches(identity, *, window_closed=False):
+        try:
+            resume_after_login(message_path, identity, window_closed=window_closed)
+        except (sqlite3.Error, OSError):
+            # The login itself succeeded. A later status check can try again.
+            logging.getLogger(__name__).warning('Could not queue the missed personal keyword scan')
+
+    app.state.resume_xhs_watches = lambda identity: resume_xhs_watches(identity, window_closed=True)
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
+                                     on_personal_login=resume_xhs_watches,
                                      commit_guard=accounts.session_commit_guard,
                                      max_active_per_owner=MAX_ACTIVE_PER_OWNER, max_active_total=MAX_ACTIVE_TOTAL,
                                      collection_enabled=settings.collection_enabled))

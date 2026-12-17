@@ -1,6 +1,7 @@
 import { Loading } from '../../shared/Loading';
+import { campusChoices } from './campusChoices';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowUpLeft, ArrowUpRight, BookMarked, ChevronDown, Mail, MessageSquarePlus, Search, Settings2 } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, Bookmark, BookMarked, BookOpen, ChevronDown, Mail, MessageSquarePlus, Search, Settings2 } from 'lucide-react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, errorMessage, request } from '../../shared/http';
@@ -15,17 +16,16 @@ import DiandianTurnResult, { DiandianRecovery } from './DiandianTurnResult';
 import XhsSearchRecovery from './XhsSearchRecovery';
 import CandidateReading from './CandidateReading';
 import { suggestedSearch } from './workflowSuggestedSearch';
+import { linkPlatform, organizeResults, safeWechatArticle, safeZhihuUrl } from './workflowResults';
 import type { components } from './api.generated';
 import './experience-layout.css';
 
 type Turn = components['schemas']['TurnView'];
-type OptionalFields = 'xhs_search_mode'|'diandian_reports'|'diandian_available'|'platform_reasons'|'zhihu_candidates'|'xiaohongshu_candidates'|'checked_source_links'|'wechat_verification'|'initial_question';
+type OptionalFields = 'xhs_search_mode'|'diandian_reports'|'diandian_available'|'platform_reasons'|'zhihu_candidates'|'wechat_candidates'|'xiaohongshu_candidates'|'checked_source_links'|'wechat_verification'|'initial_question';
 type View = Omit<Required<Turn>, 'questions'|OptionalFields> &
   Partial<Pick<Turn,OptionalFields>> &
   {questions: Required<components['schemas']['Question']>[]};
 type Card = components['schemas']['Card'];
-const safeZhihuUrl = /^https:\/\/(?:www\.zhihu\.com\/question\/\d+(?:\/answer\/\d+)?|zhuanlan\.zhihu\.com\/p\/\d+)$/;
-const safeWechatArticle = /^https:\/\/mp\.weixin\.qq\.com\/s(?:\/[a-zA-Z0-9_-]+)?(?:\?[^\s#]*)?$/;
 type Confirmation = components['schemas']['Confirmation'];
 const root='/information-search/workflow';
 const labels: Record<string,string>={interpreting:'正在理解问题…',verifying:'正在核对官网…',planning:'正在准备检索…',searching:'正在检索…',reading:'正在读取正文…',assessing:'正在核对内容…',composing:'正在整理结果…'};
@@ -48,6 +48,7 @@ const officialHints: Record<string,string> = {
   separate_person_direction:'本轮未开始。请先输入学校、学院和老师姓名，查询研究方向。',
   separate_intake_direction:'本轮未开始。请分别查询该年招生通知和导师研究方向。',
   official_read_incomplete:'官网资料暂时没能读完，请稍后重试。',
+  official_column_only:'通知正文暂时无法读取，可到学校招生栏目查看。',
   no_matching_direction:'已读取的官网资料里没有找到符合这一方向的导师。可以换个关键词再试。',
   no_application_checklist:'已读资料里没找到申请材料清单。请查看同年招生简章或申请通知。',
   specify_intake:'请在新搜索中写明招生年份。',
@@ -57,11 +58,13 @@ const officialHints: Record<string,string> = {
 function sourceProblem(view:View,key:string) {
   if(key==='xiaohongshu'&&view.platform_reasons?.xiaohongshu==='assessment_unavailable')
     return '已找到来源链接，暂未纳入总结';
+  if(key==='wechat'&&view.platform_reasons?.wechat==='verification_required') return '暂未读到原文';
   return sourceProblems[view.platform_reasons?.[key]||''];
 }
 
 function hasUnreadLinks(view:View) {
   return Boolean(view.zhihu_candidates?.some(c=>safeZhihuUrl.test(c.url)) ||
+    view.wechat_candidates?.some(c=>safeWechatArticle.test(c.url)) ||
     view.xiaohongshu_candidates?.some(c=>/^https?:\/\//i.test(c.url)) ||
     view.diandian_reports?.some(r=>r.references?.some(c=>c.read_status==='source_link'&&/^https?:\/\//i.test(c.url))));
 }
@@ -90,10 +93,20 @@ function resultText(text='') {
     .replace(/知乎\s*直答(?:\s*agent)?/gi,'知乎');
 }
 
-function SourceExcerpt({text}:{text:string}) {
+function SourceExcerpt({text,compact=false}:{text:string;compact?:boolean}) {
   const [expanded,setExpanded] = useState(false);
   if (!text) return null;
   const portions = resultText(text).split('\n…\n');
+  if (compact) {
+    const label=expanded?'收起摘录':'展开摘录';
+    return <>
+      <button type="button" className="source-toggle" aria-expanded={expanded} aria-label={label}
+        title={label} onClick={()=>setExpanded(open=>!open)}>摘录<ChevronDown size={14} aria-hidden="true"/></button>
+      {expanded&&<div className="experience-excerpt"><div className="excerpt-full">
+        {portions.map((part,i)=><p key={i}>{part}</p>)}
+      </div></div>}
+    </>;
+  }
   const long = text.length > 88 || portions.length > 1 || text.split('\n').length > 3;
   return <div className="experience-excerpt">
     <div className={long&&!expanded?'excerpt-preview':'excerpt-full'}>
@@ -104,15 +117,69 @@ function SourceExcerpt({text}:{text:string}) {
   </div>;
 }
 
+function PointLinks({point}:{point:components['schemas']['AnswerBlock']}) {
+  const originals=[...new Map(point.citations.filter(c=>/^https?:\/\//i.test(c.url)).map(c=>[c.url,c])).values()];
+  return <span className="source-point-links">{originals.map((c,i)=><a key={c.url}
+    href={c.url} target="_blank" rel="noreferrer" title={resultText(c.label)}>
+    原文{originals.length>1?' '+(i+1):''}
+  </a>)}</span>;
+}
+
+function LinkBookmark({url,title}:{url:string;title:string}) {
+  const {user}=useAuth();
+  const owner=user?.id;
+  const cache=useQueryClient();
+  const queryKey=[...library.key,'source-link',owner,url];
+  const lookup=(signal?:AbortSignal)=>request<library.Entry|null>(
+    '/information-library/saved-link?'+new URLSearchParams({url}),{expectedUser:owner,signal});
+  const saved=useQuery({queryKey,queryFn:({signal})=>lookup(signal),enabled:!!owner,retry:false});
+  const save=useMutation({
+    ...immediateWrite,
+    mutationFn:async()=>{
+      try {
+        return await request<library.Item>('/information-library/links',{
+          method:'POST',expectedUser:owner,body:JSON.stringify({url,title:Array.from(title).slice(0,500).join('')}),
+        });
+      } catch(error) {
+        // A failed body read can still leave a valid link in the owner's library.
+        if(error instanceof ApiError&&error.status===409) {
+          const existing=await lookup();
+          if(existing?.active)return existing;
+        }
+        throw error;
+      }
+    },
+    onSuccess:async item=>{
+      await cache.cancelQueries({queryKey});
+      cache.setQueryData(queryKey,item);
+      void cache.invalidateQueries({queryKey:library.key,predicate:q=>q.queryKey[1]!=='source-link'});
+    },
+  });
+  if(!owner)return null;
+  if(saved.data?.active)return <Link className="source-save" title="打开收藏" to={'/research/library?item='+saved.data.id}>
+    <Bookmark size={15} fill="currentColor" aria-hidden="true"/>已收藏</Link>;
+  return <>
+    <button type="button" className="source-save" disabled={save.isPending} onClick={()=>save.mutate()}>
+      <Bookmark size={15} aria-hidden="true"/>{save.isPending?'保存中…':save.isError?'重试':'收藏'}
+    </button>
+    {save.isError&&<span role="alert">{save.error===offlineWrite?offlineWrite.message:library.message(save.error)}</span>}
+  </>;
+}
+
+function sourceBookmark(platform:string,item:{url:string;title:string}){
+  if(platform!=='wechat'&&platform!=='xiaohongshu')return null;
+  return <LinkBookmark key={item.url} url={item.url} title={resultText(item.title)}/>;
+}
+
 function ResultSources({view}:{view:View}) {
   const links=new Map<string,string>();
   const add=(url:string,label:string)=>{if(/^https?:\/\//i.test(url)&&!links.has(url))links.set(url,label||'查看原文');};
   view.cards.forEach(card=>add(card.url,resultText(card.title)));
   view.answer_blocks.forEach(block=>block.citations.forEach(c=>add(c.url,resultText(c.label))));
   view.diandian_reports?.forEach(report=>report.references?.forEach(r=>add(r.url,resultText(r.title))));
-  const unread=new Set(view.diandian_reports?.flatMap(report=>(report.references||[]).filter(r=>r.read_status==='source_link').map(r=>r.url)));
   const indexed=new Set(view.cards.filter(card=>card.retrieval_method==='official_index').map(card=>card.url));
-  const items=[...links].map(([url,label])=><span key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a>{indexed.has(url)?' · 网页索引':unread.has(url)?' · 正文待核':''}</span>);
+  const items=[...links].map(([url,label])=><span key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a>{indexed.has(url)?' · 网页索引':''}
+    {!view.cards.some(card=>card.url===url)&&sourceBookmark(linkPlatform(url),{url,title:label})}</span>);
   return <SourceList title="原文来源" label="本轮原文" items={items}/>;
 }
 
@@ -121,7 +188,8 @@ function SourceList({title,label=title,items}:{title:string;label?:string;items:
     {items.length>3&&<details><summary>其余 {items.length-3} 条</summary>{items.slice(3)}</details>}</nav> : null;
 }
 
-function WechatRecovery({challenge, onRetry,owner,task,turn,savedId,onSaved}:{
+function WechatRecovery({challenge, onRetry,owner,task,turn,savedId,onSaved,prompt,dismiss}:{
+  prompt:boolean; dismiss:()=>void;
   challenge:NonNullable<Turn['wechat_verification']>;
   onRetry:(token:string)=>Promise<void>;
   owner:string; task:string; turn:string; savedId?:string; onSaved:(id:string)=>void;
@@ -152,11 +220,19 @@ function WechatRecovery({challenge, onRetry,owner,task,turn,savedId,onSaved}:{
   },[waiting]);
   if(!safeWechatArticle.test(challenge.url))return null;
   return <section className="experience-wechat-recovery" aria-label="微信公众号验证">
-    <span role="status">{retry.isPending?'正在读取微信原文…':waiting?'返回后将继续搜索':retry.isSuccess?'微信原文仍需验证':'微信原文需要验证'}</span>
+    {prompt&&<Dialog open title="工作台暂未读到微信原文" onClose={dismiss}>
+      <p>能看到文章就直接返回，无需验证。只有微信弹出验证时才需要操作。返回后工作台会自动重试一次。</p>
+      <div className="dialog-actions">
+        <button type="button" className="button button--secondary" onClick={dismiss}>先看结果</button>
+        <a className="button" href={challenge.url} target="_blank" rel="noreferrer"
+          onClick={()=>{opened.current=true;setWaiting(true);dismiss();}}>打开微信原文</a>
+      </div>
+    </Dialog>}
+    <span role="status">{retry.isPending?'正在读取微信原文…':waiting?'返回后将继续搜索':retry.isSuccess?'工作台仍未读到原文，无需反复验证':'工作台暂未读到微信原文'}</span>
     {!retry.isPending&&<a href={challenge.url} target="_blank" rel="noreferrer"
       onClick={()=>{opened.current=true;setWaiting(true);}}>打开微信原文</a>}
-    <button className="button button--secondary" type="button" aria-label="已验证，继续搜索" disabled={retry.isPending} onClick={resume}>
-      <span className="workflow-retry-prefix">已验证，</span>继续搜索
+    <button className="button button--secondary" type="button" aria-label="返回后，继续搜索" disabled={retry.isPending} onClick={resume}>
+      <span className="workflow-retry-prefix">返回后，</span>继续搜索
     </button>
     {retry.isError&&<span role="alert">微信原文读取失败，请重试。</span>}
     {(savedId||retry.isSuccess||retry.isError)&&<CandidateReading
@@ -202,6 +278,7 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
     } catch {return null;}
   });
   const [question,setQuestion]=useState(restored?.question??(params.has('task')?'':params.get('q')||''));
+  const [choosingSchool,setChoosingSchool]=useState(false);
   const restoreQuestion=useRef(!restored?.question && params.has('task') && !params.has('q'));
   const [followup,setFollowup]=useState(restored?.followup??'');
   const [followOpen,setFollowOpen]=useState(Boolean(restored?.followOpen&&restored.display));
@@ -272,6 +349,7 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
       return q.state.status==='error'?Math.min(8000,1000*2**Math.min(q.state.errorUpdateCount,3)):1000;
     }});
   const [recoveryTurn,setRecoveryTurn]=useState('');
+  const [wechatPromptTurn,setWechatPromptTurn]=useState('');
   function accept(view:View,verified=true) {
     if(!mounted.current || selected.current!==view.task_id+':'+view.turn_id)return;
     if(attempt.current?.body.turn_id===view.turn_id&&['failed','cancelled'].includes(view.state))attempt.current=null;
@@ -357,6 +435,17 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
     accept(view,verifiedReceipt);
   },[poll.data,verifiedReceipt]);
   const busy=submit.isPending||confirm.isPending||sendingGuidance||Boolean(current&&labels[current.state]);
+  const resultStart=useRef<HTMLDivElement>(null);
+  const seenAnswer=useRef('');
+  const answeredFollow=!!sentFollow && display?.turn_id===sentFollow.turn && current?.turn_id===sentFollow.turn &&
+    current.state==='completed' && !busy && sentFollow.text===followup.trim() && hasResults(display);
+  useLayoutEffect(()=>{
+    if(!answeredFollow||!sentFollow||seenAnswer.current===sentFollow.turn)return;
+    seenAnswer.current=sentFollow.turn;
+    const title=resultStart.current;
+    if(title && title.getBoundingClientRect().top>window.innerHeight*.4 && !document.querySelector('dialog[open]'))
+      title.scrollIntoView({block:'start'});
+  },[answeredFollow,sentFollow]);
   // A failed child is a completed request at the HTTP layer. Recover the
   // actual steering text, not the earlier follow-up which started its parent.
   useEffect(()=>{
@@ -469,6 +558,7 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
           displayed_turn_id:more?display?.turn_id:null,displayed_doc_ids:more?display?.cards.map(c=>c.doc_id)||[]:[]}};
       }
       const body=attempt.current.body;
+      setWechatPromptTurn(body.turn_id);
       setSentFollow(more?{turn:body.turn_id,text:input}:null);
       if(!more && text)editQuestion(input);
       selected.current=body.task_id+':'+body.turn_id;
@@ -630,24 +720,38 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
   </form>:null;
   function editQuestion(value:string) {
     restoreQuestion.current=false;
+    setChoosingSchool(false);
     setQuestion(value);
   }
+  const choices=campusChoices(question);
   const restart = current?.state==='failed' && !busy && !pendingRecovery && !submit.isError &&
     current.task_id===task && current.turn_id===turn && current.task_id===display?.task_id &&
     current.scope_version===1 && current.platform_reasons?.model && sentFollow?.turn===current.turn_id &&
     current.initial_question===question.trim() && sentFollow.text===followup.trim()
       ? suggestedSearch(question.trim(),followup.trim(),current.platform_reasons.official) : undefined;
   const starting = !task && !turn && !current && !display;
+  const results=display?organizeResults(display):null;
   return <div className={'workflow-desk' + (starting ? ' is-starting' : '')}>
     <div className="workflow-launch">
       <div className="workflow-input-area">
-        <form className="workflow-compose" onSubmit={e=>{e.preventDefault();void start(false);}}>
+        <form className="workflow-compose" onSubmit={e=>{
+          e.preventDefault();
+          if(choices.length) setChoosingSchool(true);
+          else void start(false);
+        }}>
           <label htmlFor="workflow-question"><Search size={24} aria-hidden="true" />你想了解什么？</label>
           <div className="workflow-input">
             <textarea id="workflow-question" ref={composer} value={question} rows={2} maxLength={1000}
               placeholder="输入院校、专业，或一个具体的问题…" onChange={e=>editQuestion(e.target.value)} disabled={busy}/>
             <button className="button button--primary" disabled={!question.trim()||busy}><Search size={15} aria-hidden="true" />开始搜索</button>
           </div>
+          {choosingSchool&&!busy&&choices.length>0&&
+            <div className="information-actions" role="group" aria-label="选择要搜索的学校">
+              <span role="status">你指的是哪所学校？</span>
+              {choices.map(choice=><button type="button" className="button button--secondary" key={choice.name}
+                onClick={()=>{setChoosingSchool(false);void start(false,choice.question);}}>{choice.name}</button>)}
+              <button type="button" className="text-link" onClick={()=>{setChoosingSchool(false);void start(false);}}>按原问题搜索</button>
+            </div>}
         </form>
         <div className="workflow-utilities">
           <details className="experience-preferences">
@@ -678,6 +782,7 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
     <div className="workflow-connections">
     {current?.state==='completed'&&current.wechat_verification&&user?.id&&
       <WechatRecovery key={current.turn_id+current.wechat_verification.url}
+        prompt={wechatPromptTurn===current.turn_id} dismiss={()=>setWechatPromptTurn('')}
         owner={user.id} task={current.task_id} turn={current.turn_id}
         savedId={saved['wechat:'+current.wechat_verification.url]}
         onSaved={id=>setSaved(old=>({...old,['wechat:'+current.wechat_verification!.url]:id}))}
@@ -689,10 +794,10 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
     </div>
     {pendingWechatSummary&&<p role="status">已读取微信原文，暂未纳入总结。</p>}
     {!!current?.checked_source_links?.length&&<SourceList key={current.turn_id}
-      title={pendingWechatSummary?'已读取的原文':'已核对的原文'}
+      title={pendingWechatSummary?'已读取的原文':current.platform_reasons?.official==='official_column_only'?'学校官网':'已核对的原文'}
       items={current.checked_source_links.filter(item=>/^https?:\/\//i.test(item.url)).map((item,index)=>
         <span key={item.url+index}><a href={item.url} target="_blank" rel="noreferrer">{resultText(item.title)||'查看原文'}</a>
-          {item.retrieval_method==='official_index'?' · 网页索引':''}</span>)}/>}
+          {item.retrieval_method==='official_index'?' · 网页索引':''}{sourceBookmark(linkPlatform(item.url),item)}</span>)}/>}
     {busy&&!questions&&<button type="button" className="text-link" disabled={cancelling||sendingGuidance} onClick={()=>void cancel()}>{cancelling?'正在取消…':'取消本次搜索'}</button>}
     {restart && <div className="workflow-new-question" role="group" aria-label="新搜索建议">
       <span>{current?.platform_reasons?.official==='specify_intake'?'要看上一届的招生信息吗？':'换所学校重新搜'}</span>
@@ -725,7 +830,7 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
       }}>
         {questions}
       </Dialog>}
-    {!starting && <div className="experience-results-title"><h2>搜索结果</h2><div className="workflow-result-actions">
+    {!starting && <div ref={resultStart} className="experience-results-title" style={{scrollMarginTop:'7rem'}}><h2>搜索结果</h2><div className="workflow-result-actions">
       <button type="button" className="text-link" disabled={busy ? !activeTurn||cancelling : !display}
         aria-expanded={busy ? undefined : followOpen} aria-controls={busy ? 'workflow-guidance' : followOpen ? 'workflow-followup' : undefined}
         onClick={()=>{
@@ -734,10 +839,10 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
         }}><MessageSquarePlus size={16} aria-hidden="true" />我想追问</button>
       <Link to="/research/library"><BookMarked size={16} aria-hidden="true" />收藏夹</Link>
     </div></div>}
-    {followOpen&&!busy&&<section id="workflow-followup" className="experience-followup" aria-label="继续当前搜索">
-      <h2>继续当前搜索</h2>
+    {followOpen&&!busy&&<section id="workflow-followup" className={'experience-followup'+(answeredFollow?' is-answered':'')} aria-label="继续当前搜索">
+      {!answeredFollow&&<h2>继续当前搜索</h2>}
       <form onSubmit={e=>{e.preventDefault();void start(true);}}>
-        <label>追问内容<textarea ref={followupField} value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000}/></label>
+        <label>{!answeredFollow&&'追问内容'}<textarea aria-label="追问内容" ref={followupField} value={followup} onChange={e=>setFollowup(e.target.value)} maxLength={1000}/></label>
         <div className="information-actions">
           <button className="button button--primary" disabled={!followup.trim()}>发送追问</button>
           <button type="button" className="button" onClick={()=>void start(true,'再找一些')}>再找一些</button>
@@ -753,20 +858,22 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
     {current?.state==='completed'&&display?.task_id===current.task_id&&display.turn_id!==current.turn_id&&
       <p role="status">本轮没有新增资料，以下是上轮结果。</p>}
     {display&&<section className="workflow-results" aria-label="已核对的搜索结果">
-      <ResultSources view={display}/>
       {!busy&&display.turn_id===current?.turn_id&&!pendingWechatSummary&&display.platform_reasons?.model&&
         !!display.cards.length&&!display.answer_blocks.length&&
         <p role="status">已找到原文，暂时无法生成总结。</p>}
-      {display.answer_blocks.map((block,i)=>{
+      {results?.summary.map((block,i)=>{
       const [first,...rest]=resultText(block.text).trim().split(/\n+/);
       const profile=rest.some(line=>line.startsWith('研究方向：'));
       const direction=rest.find(line=>line.startsWith('研究方向：'))?.slice(5);
       const body=<>
         {(profile?rest:[first,...rest]).map((line,n)=><p key={n}>{line}</p>)}
+        {(results.grouped||results.summary.length>1)&&<PointLinks point={block}/>}
       </>;
       return profile?<details className="experience-answer experience-mentor" key={i}><summary><strong>{first}</strong>
-        {direction&&<span>{direction}</span>}</summary>{body}</details>:<details className="experience-answer" key={i} open><summary>回答摘要</summary>{body}</details>;
+        {direction&&<span>{direction}</span>}</summary>{body}</details>:results?.grouped?<div className="source-overview" key={i}>
+          {i===0&&<h3>综合要点</h3>}{body}</div>:<details className="experience-answer" key={i} open><summary>回答摘要</summary>{body}</details>;
     })}
+      {!results?.grouped&&<ResultSources view={display}/>}
       {display.xhs_search_mode==='diandian'&&!!display.diandian_reports?.length&&<DiandianTurnResult reports={display.diandian_reports} hasAnswer={display.answer_blocks.length>0}/>}
       {!busy&&display.turn_id===current?.turn_id&&unavailableSources.length>0&&
         <ul aria-label="暂不可用的来源" className="experience-source-progress">
@@ -777,30 +884,54 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
         hasUnreadLinks(display)?<p role="status">已找到原文链接，点击标题查看。</p>:
         !pendingRecovery&&!pendingWechatSummary&&!hasResults(display)&&!(display.xhs_search_mode==='diandian'&&display.diandian_reports?.some(r=>r.status==='unavailable'))&&
           <p role="status">{emptyResultMessage(display)}</p>)}
-      <div className="workflow-materials">
-        {!!display.cards.length&&<div className="experience-card-grid">{display.cards.map(card=><article className="wechat-result" key={card.doc_id}>
-          <p>{platform[card.platform]}{card.retrieval_method==='official_index'?' · 网页索引':''}{card.publisher?' · '+card.publisher:''}</p>
-          <h3><a title={resultText(card.title)} href={card.url} target="_blank" rel="noreferrer">{resultText(card.title)}</a></h3>
-          <SourceExcerpt key={display.turn_id+card.doc_id} text={card.summary||''}/>
-          {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
-          {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
-          <div className="information-actions result-bookmark">{card.platform==='official'?<a className="text-link" href={card.url} target="_blank" rel="noreferrer">查看原文</a>:<button className="text-link" type="button" onClick={()=>setReading(card)}>阅读正文</button>}{saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]}>查看已收藏资料</Link>:<button className="text-link" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>收藏</button>}</div>
-          {bookmark.isError&&bookmark.variables.view.task_id===display.task_id&&bookmark.variables.view.turn_id===display.turn_id&&
-            bookmark.variables.card.doc_id===card.doc_id&&<p role="alert">{bookmark.error===offlineWrite?offlineWrite.message:errorMessage(bookmark.error)}</p>}
-        </article>)}</div>}
-        {([['知乎线索', display.zhihu_candidates], ['小红书线索', display.xiaohongshu_candidates]] as const)
-          .map(([label, candidates])=>!!candidates?.length&&<section className="workflow-leads" aria-label={label} key={label}><h3>{label} · 正文未读</h3>
-            <ul>{candidates.map(item=>{
-              if(label==='知乎线索'&&!safeZhihuUrl.test(item.url))return null;
-              const savedId=saved['zhihu:'+item.url];
-              return <li key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{resultText(item.title)}</a>
-                {label==='知乎线索'&&item.index_excerpt&&<p>搜索摘录 · {item.index_excerpt}</p>}
-                {label==='知乎线索'&&user?.id&&display.turn_id===current?.turn_id&&!busy&&
-                  <CandidateReading key={display.turn_id+item.url} owner={user.id}
-                    task={display.task_id} turn={display.turn_id} kind="zhihu" url={item.url} title={item.title}
-                    savedId={savedId} onSaved={id=>setSaved(old=>({...old,['zhihu:'+item.url]:id}))}/>}</li>;
-            })}</ul>
-          </section>)}
+      <div className={'workflow-materials'+(results?.grouped?' source-groups':'')}>
+        {results?.sections.map(section=>{
+          const label=platform[section.platform]||'其他原文';
+          const showLabel=results.grouped||!!section.leads.length;
+          return <section key={section.platform} aria-label={showLabel?label:undefined} className="source-group">
+            {showLabel&&<h3 className="source-heading">{label}</h3>}
+            {results.grouped&&!!section.bullets.length&&<ul className="source-points">
+              {section.bullets.map((point,i)=><li key={i}>{resultText(point.text)}<PointLinks point={point}/></li>)}
+            </ul>}
+            {(!!section.cards.length||!!section.originals.length)&&<div role={results.grouped?'navigation':undefined}
+              aria-label={results.grouped?'本轮原文':undefined}>
+              {results.grouped&&!!section.originals.length&&<ul className="source-originals">
+                {section.originals.map(item=><li key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{resultText(item.title)||'查看原文'}<ArrowUpRight size={16} aria-hidden="true"/></a>
+                  {sourceBookmark(section.platform,item)}</li>)}
+              </ul>}
+              {!!section.cards.length&&<div className="experience-card-grid">{section.cards.map(card=><article className="wechat-result" key={card.doc_id}>
+                <p className={results.grouped&&!card.publisher&&card.retrieval_method!=='official_index'?'sr-only':undefined}>
+                  {results.grouped?<span className="sr-only">{label}</span>:label}
+                  {!results.grouped&&(card.publisher||card.retrieval_method==='official_index')?' · ':''}
+                  {[card.retrieval_method==='official_index'&&'网页索引',resultText(card.publisher)].filter(Boolean).join(' · ')}
+                </p>
+                <h3><a title={resultText(card.title)} href={card.url} target="_blank" rel="noreferrer">{resultText(card.title)}</a></h3>
+                {(!results.grouped||!results.cited.has(card.doc_id))&&<SourceExcerpt key={display.turn_id+card.doc_id} compact={results.grouped} text={card.summary||''}/>}
+                {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
+                {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
+                <div className="information-actions result-bookmark">
+                  {(card.platform==='official'||card.platform==='zhihu')&&<a className="text-link" href={card.url} target="_blank" rel="noreferrer" aria-label="查看原文" title="查看原文">{results.grouped?<ArrowUpRight size={17}/>: '查看原文'}</a>}
+                  {card.platform!=='official'&&(card.platform!=='zhihu'||card.read_text?.trim())&&<button className="text-link" type="button" aria-label="阅读正文" title="阅读正文" onClick={()=>setReading(card)}>{results.grouped?<BookOpen size={16}/>:'阅读正文'}</button>}
+                  {saved[card.doc_id]?<Link to={'/research/library?item='+saved[card.doc_id]} aria-label="查看已收藏资料" title="查看已收藏资料">{results.grouped?<Bookmark size={16} fill="currentColor"/>:'查看已收藏资料'}</Link>:<button className="text-link" aria-label="收藏" title="收藏" disabled={bookmark.isPending} onClick={()=>bookmark.mutate({view:display,card})}>{results.grouped?<Bookmark size={16}/>:'收藏'}</button>}
+                </div>
+                {bookmark.isError&&bookmark.variables.view.task_id===display.task_id&&bookmark.variables.view.turn_id===display.turn_id&&
+                  bookmark.variables.card.doc_id===card.doc_id&&<p role="alert">{bookmark.error===offlineWrite?offlineWrite.message:errorMessage(bookmark.error)}</p>}
+              </article>)}</div>}
+            </div>}
+            {!!section.leads.length&&<div className="workflow-leads">
+              <ul>{section.leads.map(item=>{
+                const savedId=saved['zhihu:'+item.url];
+                return <li key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{resultText(item.title)}</a>
+                  {sourceBookmark(section.platform,item)}
+                  {section.platform==='zhihu'&&item.index_excerpt&&<p>搜索摘录 · {resultText(item.index_excerpt)}</p>}
+                  {section.platform==='zhihu'&&user?.id&&display.turn_id===current?.turn_id&&!busy&&
+                    <CandidateReading key={display.turn_id+item.url} owner={user.id}
+                      task={display.task_id} turn={display.turn_id} kind="zhihu" url={item.url} title={item.title}
+                      savedId={savedId} onSaved={id=>setSaved(old=>({...old,['zhihu:'+item.url]:id}))}/>}</li>;
+              })}</ul>
+            </div>}
+          </section>;
+        })}
       </div>
       {pageError&&<p role="alert">未能翻页，请重试。</p>}
       {offset>0&&<button type="button" className="button" disabled={busy||paging} onClick={()=>void changePage(offset-10)}>上一页</button>}

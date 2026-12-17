@@ -14,7 +14,7 @@ from fastapi import HTTPException
 from baoyan.modules.xiaohongshu.note_url import canonical_note_url
 from baoyan.modules.zhihu.experience import routing_scope
 
-from . import direct_wechat, mentor_answer, workflow_diandian, workflow_synthesis_sources, workflow_fallback
+from . import direct_wechat, mentor_answer, wechat_leads, workflow_diandian, workflow_synthesis_sources, workflow_fallback
 from . import workflow_model as model
 from .workflow_models import (Assessment, Assessments, Card, Composition, Goal, Interpretation,
     Question, Query, QueryPlan, TurnRequest, TurnView, Value)
@@ -23,16 +23,41 @@ from .public_terms import public_terms
 
 FIELDS = set(Goal.model_fields)-{'goal_id'}
 PUBLIC = ('official','wechat','xiaohongshu','zhihu')
+_OPEN_FIELDS = {
+    'department': ('学院', '院系', '学部'),
+    'direction': ('方向', '研究方向', '专业'),
+    'time_range': ('年份', '年度', '时间', '时间范围'),
+}
+_OPEN_TERMS = {key: {word for noun in nouns for word in ('不限' + noun, noun + '不限')}
+               for key, nouns in _OPEN_FIELDS.items()}
+_OPEN_KEYWORDS = set().union(*_OPEN_TERMS.values())
 
 
-def remember_wechat_challenges(data, query, response):
+def _explicit_open_questions(goal, question, questions, turn):
+    """Respect a stated open scope even when the interpreter asks to confirm it again."""
+    if not goal['school'].get('value') or not goal['content'].get('value'):
+        return questions
+    parts = set(re.split(r'[\s，,。！？?!、；;]+', question))
+    answered = set()
+    for key, terms in _OPEN_TERMS.items():
+        if not parts.intersection(terms) or goal[key]['status'] not in ('missing', 'unrestricted'):
+            continue
+        goal[key] = Value(status='unrestricted', source='turn:' + turn).model_dump()
+        answered.add(f"goals.{goal['goal_id']}.{key}")
+    return [q for q in questions if q.field not in answered or not q.can_skip or q.source_url]
+
+
+def remember_wechat_challenges(data, query, response, *, question='', goal=None):
     from .api import verification_article_url
     from .topic import identity
 
     pending = data.setdefault('wechat_challenges', [])
     known = {identity('wechat', item['url']) for item in pending}
-    urls = [source.url for block in response.blocks for source in block.sources
-            if source.platform == 'wechat' and source.read_status == 'verification_required']
+    sources = [source for block in response.blocks for source in block.sources
+               if source.platform == 'wechat' and source.read_status == 'verification_required']
+    if goal and not query.source_url:
+        sources = wechat_leads.verification_sources(sources, question, goal)
+    urls = [source.url for source in sources]
     # A direct original can raise before constructing a Source. A keyword
     # query without an article never authorizes a guessed verification link.
     if not urls and query.source_url:
@@ -75,6 +100,13 @@ def combine_keyword_queries(queries, verified_links, diandian):
     """Fit complementary model-proposed keywords in one call per goal and source."""
     result, indices = [], {}
     for query in queries:
+        # Some planners put "不限学院" into the keyword list. Only strip complete
+        # qualifier tokens, never part of a name, a URL or an otherwise empty query.
+        if not query.source_url and query.query not in verified_links and '://' not in query.query:
+            terms = query.query.split()
+            kept = [t for t in terms if t not in _OPEN_KEYWORDS]
+            if kept and len(kept) < len(terms):
+                query = query.model_copy(update={'query': ' '.join(kept)})
         key = (query.goal_id, query.platform)
         if query.source_url or query.query in verified_links or (diandian and query.platform == 'xiaohongshu'):
             result.append(query)
@@ -156,10 +188,16 @@ def same_topic_followup(question):
                 and not re.search(r'换[到成]|改[查为成]|另外|别的学校', question))
 
 
+def _asks_for_official_evidence(question):
+    return re.fullmatch(
+        r'(?:请问)?(?:其中|上面|这些)?哪些(?:材料|内容|要求|说法)?(?:有官网(?:原文)?依据|是官网(?:明确)?要求的)[?？。]?',
+        re.sub(r'\s+', '', question))
+
+
 def restrict_to_displayed_people(question):
     """A request to filter the displayed people must not replace them with a new list."""
     return bool(re.search(r'(?:这些|这几位|上面(?:的)?|上述|刚才(?:的)?|前面(?:的)?)(?:老师|导师|教授|人)(?:里|中|当中)|'
-                          r'(?:其中|他们中|她们中)(?:有)?(?:哪些|哪位|谁|哪几位)', question)
+                          r'(?:他们中|她们中)有?(?:哪些|哪位|谁|哪几位)|其中有?(?:哪位|谁|哪几位|哪些(?=老师|导师|教授|人|(?:还|也)?(?:做|研究|从事|招收|招生|带学生)|是(?:老师|导师|教授)))', question)
                 and not re.search(r'另外|除此之外|以外|其他|再找|补充|扩大|不限于|新学校|还有谁|换成|改查', question))
 
 
@@ -217,6 +255,236 @@ def retain_application_topic(scope, previous, question):
         return
     # Keep provenance. The current question still specifies the requested detail.
     goal['content'] = prior['content'].copy()
+
+
+def _replacement_school(question):
+    """Only a single, fully named university. Leave comparisons and other edits to the model."""
+    from .official import SCHOOL_DOMAINS
+
+    match = re.fullmatch(
+        r'(?:(?:换成|换到|改看|改成|那)(?P<changed>[\u3400-\u9fff]{2,15}大学)(?:呢)?|'
+        r'(?P<bare>[\u3400-\u9fff]{2,15}大学)呢)[?？。，,]?(?:只[看查]官网[。]?)?',
+        re.sub(r'\s+', '', question))
+    if not match:
+        return ''
+    school = match['changed'] or match['bare']
+    if match['bare'] and school not in SCHOOL_DOMAINS:
+        return ''
+    if re.search(r'大学|学院|学校|对比|比较|[和与或及换查搜看问我你这那]|其他|哪个|别的|另一|除了|'
+                 r'还是|不要|排除|不含|不想|只要|改成|改为|比如|刚才', school[:-2]):
+        return ''
+    return school
+
+
+def displayed_registration_question(question):
+    match = re.fullmatch(r'(?:请)?只(?:看|根据|依据|参考)(?:前面|刚才|上一轮|上面|刚刚)的?(?:官网|官方)?'
+                         r'(?:通知|细则|原文|公告)[，,。]?(.*)', re.sub(r'\s+', '', question))
+    return bool(match and workflow_fallback.application_topic(match[1]) == '报名截止时间')
+
+
+def displayed_receiving_policy(previous, shown, first, goal):
+    """Keep the side of a displayed admission answer when the first question was neutral."""
+    if re.search('对比|比较|校内|遴选|推荐名额|推荐工作|推免细则|加分', first):
+        return False
+    blocks = [b for b in previous.get('answer_blocks', []) if b.get('goal_id') == goal['goal_id']]
+    cited = {(c['doc_id'], c['url']) for b in blocks for c in b.get('citations', [])}
+    if len(cited) != 1 or not any('接收推免' in b['text'] for b in blocks):
+        return False
+    doc_id, url = next(iter(cited))
+    if doc_id not in shown:
+        return False
+    school = workflow_fallback.term(goal, 'school')
+    for card in previous.get('cards', []):
+        if (card['doc_id'] != doc_id or card['url'] != url or card['platform'] != 'official'
+                or card['goal_id'] != goal['goal_id'] or school not in card['title']
+                or not re.search('研究生招生(?:章程|简章)|接收推免', card['title'])):
+            continue
+        match = re.search('接收推免生?', re.sub(r'\s+', '', card.get('read_text') or ''))
+        if match and model.receiving_interview(first + ' ' + match[0], goal):
+            return True
+    return False
+
+
+def application_followup(scope, question, turn):
+    """Change just the topic or just the school in a displayed admissions search."""
+    term = workflow_fallback.term
+    topic = '报名截止时间' if displayed_registration_question(question) else workflow_fallback.application_topic(question)
+    if not topic and re.fullmatch(r'(?:那)?(?:最迟哪天提交|最晚什么时候交|材料什么时候截止|材料最晚哪天交|'
+                                  r'(?:材料)?(?:什么时候|何时)(?:提交|交)|'
+                                  r'(?:提交材料|材料提交)(?:最晚|最迟)(?:是)?(?:什么时候|哪天|何时))(?:呢)?[？?。]?',
+                                  re.sub(r'\s+', '', question)):
+        topic = '材料提交截止时间'
+    replacement = '' if topic else _replacement_school(question)
+    if not (topic or replacement) or len(scope['goals']) != 1:
+        return None
+    goal = scope['goals'][0]
+    if (term(goal, 'platforms') != 'official' or not term(goal, 'school')
+            or term(goal, 'focus') or term(goal, 'exclusions')
+            or term(goal, 'stage') not in ('', '推免', '推免（保研）', '推荐免试')):
+        return None
+    content = workflow_fallback.policy_subject(goal)
+    year = workflow_fallback.policy_period(goal)
+    patch = {}
+    if direction := term(goal, 'direction'):
+        # Only a standalone policy term can be moved out of the direction
+        # field. Leave actual research areas and explicit limits intact.
+        if (not topic or content or goal['direction'].get('status') != 'explicit'
+                or goal.get('content', {}).get('status', 'missing') != 'missing'
+                or not re.fullmatch(r'接收(?:推免生?|推荐免试研究生)的?(?:(?:申请|报名)?条件|申请资格|报名材料)', direction)):
+            return None
+        content = direction
+        patch[f"goals.{goal['goal_id']}.direction"] = Value(source='turn:' + turn)
+    if topic:
+        # A single explicit intake can be embedded in the prior subject instead
+        # of its time field. Preserve it when replacing that subject, without
+        # treating a skipped or conflicting date as missing.
+        content = content.removeprefix(term(goal, 'school'))
+        embedded = re.match(r'^(20\d{2}年)(?=接收|推免|推荐免试)', content)
+        if embedded and not year:
+            if (goal.get('time_range', {}).get('status', 'missing') != 'missing'
+                    or goal['content'].get('status') != 'explicit'):
+                return None
+            year = embedded[1]
+            patch[f"goals.{goal['goal_id']}.time_range"] = Value(
+                value=year, status='explicit', source='turn:' + turn)
+    if re.fullmatch(r'20\d{2}年?', year):
+        content = re.sub(r'^' + year[:4] + r'年?', '', content)
+    if topic:
+        content = re.sub(r'^(接收(?:推免生?|推荐免试研究生))(?:需要具备的|需要满足的|的)?条件(?=$|[，,及和、])',
+                         r'\1申请条件', content)
+        content = re.sub(r'^(接收(?:推免生?|推荐免试研究生)的?)申请条件[，,及和、]((?:报名|申请)材料)$',
+                         r'\1\2', content)
+    if topic == '材料提交截止时间':
+        if not re.fullmatch(r'(?:接收)?(?:推免生?|推荐免试研究生)?的?(?:报名|申请)(?:需要提交的|所需)?材料(?:清单)?', content):
+            return None
+        if not re.search('推免|推荐免试', term(goal, 'stage') + content):
+            return None
+    elif (not re.search('推免|推荐免试', term(goal, 'stage') + content)
+            or not re.fullmatch(r'(?:(?:接收)?(?:推免生?|推荐免试研究生)?(?:的)?'
+                                r'(?:申请条件|申请资格|报名条件|申请材料|报名材料|报名截止时间|申请截止时间)[及和与、；;]?)+', content)):
+        return None
+    if replacement:
+        if (term(goal, 'department') or replacement == term(goal, 'school')
+                or (year and not re.fullmatch(r'20\d{2}年?', year))
+                or len(re.findall(r'条件|资格|材料|截止时间', content)) != 1):
+            return None
+        return Interpretation(action='ready', scope_patch={
+            f"goals.{goal['goal_id']}.school": Value(value=replacement, status='explicit', source='turn:' + turn)})
+    patch[f"goals.{goal['goal_id']}.content"] = Value(value='推免' + topic, status='explicit', source='turn:' + turn)
+    return Interpretation(action='ready', scope_patch=patch)
+
+
+def previous_application_answer(previous, shown, goal, data, *, authority_only=False):
+    """Carry one unambiguous, cited original forward. Other cases still go to assessment."""
+    from .admission_documents import safe_publication_text
+    from .admission_evidence import (checklist_timing, masters_materials, registration_authority, registration_clause,
+                                     submission_clause, submission_stage)
+    school = workflow_fallback.term(goal, 'school')
+    prior = previous.get('scope', {}).get('goals', [])
+    if len(prior) != 1 or prior[0]['goal_id'] != goal['goal_id'] or any(
+        workflow_fallback.term(prior[0], key) != workflow_fallback.term(goal, key)
+        for key in ('school', 'department', 'stage', 'time_range', 'platforms')
+    ):
+        return False
+    cited = {(c['doc_id'], c['url']) for block in previous.get('answer_blocks', [])
+             if block['goal_id'] == goal['goal_id'] for c in block['citations'] if c['doc_id'] in shown}
+    cards = {card['doc_id']: card for card in previous.get('cards', [])}
+    selected = []
+    timing_by_source = {}
+    for doc in previous.get('documents', []):
+        card = cards.get(doc['doc_id'])
+        if (not card or (doc['doc_id'], doc['url']) not in cited or doc.get('school_reference')
+                or doc['goal_id'] != goal['goal_id'] or doc['platform'] != 'official'
+                or any(doc.get(k) != card.get(k) for k in ('url', 'title', 'platform', 'goal_id'))
+                or card.get('read_text') != doc['body'] or doc.get('text_truncated') or card.get('text_truncated')
+                or doc.get('retrieval_method') not in ('browser', 'official_reader')):
+            continue
+        heading = re.sub(r'\s+', '', doc['title'] + doc['body'][:900])
+        period = notice_period(goal)
+        intakes = set(re.findall(r'(20\d{2})[年级](?:接收|招收|推免|推荐免试)', re.sub(r'\s+', '', doc['title'])))
+        if (school not in heading or not re.search('推免|推荐免试|免试攻读', heading)
+                or (period and (not re.fullmatch(r'20\d{2}', period) or period not in heading))
+                or (period and intakes and intakes != {period})
+                or re.search('夏令营|撤销|作废|勘误|更正|延期|补录', heading)):
+            continue
+        instructions = ()
+        if (not authority_only and data.get('application_topic') == '材料提交截止时间'
+                and not workflow_fallback.term(goal, 'department')
+                and period and intakes == {period} and school and doc['title'].removeprefix('关于').startswith(school)
+                and not re.search('名单|公示|结果|拟录取|更正|撤销|作废', doc['title'])
+                and set(re.findall(r'20\d{2}', doc['title'])) == {period}
+                and not any(x['url'] == doc['url'] and x['body'] != doc['body']
+                            for x in data.get('documents', []))):
+            from .official import institution_domain
+            if steps := checklist_timing(doc['body'], school):
+                timing_by_source[(doc['doc_id'], doc['url'])] = (institution_domain(doc['url']), steps)
+                if (re.match(r'(?:关于)?' + re.escape(school) + r'(?:关于)?' + period + r'年(?:招收|接收)', doc['title'])
+                        and not re.search('学院|学部|中心|研究所', doc['title'])):
+                    instructions = steps
+        # A charter may explain who reviews a future roster. Never reuse an actual roster.
+        if '拟录取名单' in heading and not (
+                (authority_only or instructions) and data.get('application_topic') == '材料提交截止时间'
+                and '章程' in doc['title'] and not re.search('名单|公示|结果|拟录取', doc['title'])
+                and safe_publication_text(doc['body'])):
+            continue
+        if instructions:
+            section = instructions[0]
+        elif authority_only and data.get('application_topic') == '材料提交截止时间':
+            section = submission_stage(doc['body'])
+            if not section or any(x['url'] == doc['url'] and (
+                    x['title'] != doc['title'] or x.get('text_truncated') or not safe_publication_text(x['body'])
+                    or submission_stage(x['body']) != section
+            ) for x in data.get('documents', [])):
+                continue
+        elif authority_only:
+            if (len(cited) != 1 or workflow_fallback.term(goal, 'department')
+                    or any(x['url'] == doc['url'] and x['body'] != doc['body'] for x in data.get('documents', []))):
+                continue
+            section = registration_authority(doc['body'])
+        elif data['application_topic'] == '报名材料':
+            section = _application_section(doc['body']) or masters_materials(doc['body'])
+        elif data['application_topic'] == '材料提交截止时间':
+            section = submission_clause(doc['body']) if len(cited) == 1 else None
+        else:
+            section = registration_clause(doc['body'])
+        if section and section in doc['body'] and safe_publication_text(section):
+            selected.append((doc, section, instructions))
+    if len(selected) != 1:
+        return False
+    doc, section, instructions = selected[0]
+    # Departments may repeat a campus charter. Use the school-wide rule
+    # only if every cited page gives the same steps on the same campus.
+    if instructions and (timing_by_source.keys() != cited or len(set(timing_by_source.values())) != 1):
+        return False
+    # A PDF page counter cannot identify the source. Use its opening heading
+    # only when the issuing school and admission track are both visible.
+    if re.fullmatch(r'[-—–]\s*1\s*[-—–]', doc['title'].strip()):
+        lines = [line.strip() for line in doc['body'][:300].splitlines() if line.strip()][:3]
+        title = ''.join(lines)
+        if (title.startswith(school) and len(title) <= 100 and re.search('推免|免试', title)
+                and title.endswith(('方案', '细则', '办法', '通知', '章程')) and not re.search('[。；<>@]', title)):
+            doc = dict(doc, title=title)
+    # Preserve the publisher or program for scoped dates; PDFs often have
+    # only a page number as their title. The source quote remains verbatim.
+    label = next((line.strip() for line in (doc['title'], *doc['body'][:900].splitlines())
+                  if line.strip().startswith(school) and 3 < len(line.strip()) <= 76
+                  and re.search(r'学院|推免|免试', line) and not re.search(r'http|[<>@]', line)
+                  and safe_publication_text(line)), '')
+    if data['application_topic'] == '材料提交截止时间':
+        title = doc['title'].strip()
+        if (school not in title or not safe_publication_text(title) or len(title) > 110
+                or re.search(r'http|[<>@]', title) or not re.search(r'推免|免试', title)):
+            return False
+        label = title
+        if instructions:
+            label = re.split(r'[|｜]|[-—]研究生院$', title, maxsplit=1)[0]
+    if (len(cited) > 1 and not label) or not _show_application_quote(data, goal, doc, section, instructions=instructions):
+        return False
+    if label:
+        data['answer_blocks'][0]['text'] = label + '\n' + data['answer_blocks'][0]['text']
+    data['documents'] = [doc]
+    data['platform_status']['official'] = 'reused'
+    return True
 
 
 def can_reuse_followup_scope(question):
@@ -305,6 +573,20 @@ def recover_first_official_scope(question, turn):
     return interpretation, bounded_query
 
 
+def direct_department_search(goal, question):
+    school, department = goal['school'], goal['department']
+    if any(field['status'] != 'explicit' or not isinstance(field['value'], str) or not field['value']
+           for field in (school, department)):
+        return False
+    if not re.search(r'(?:^|[，,。！？!?；;])\s*(?:请)?直接搜索[。！!\s]*$', question):
+        return False
+    from .official import DEPARTMENT, INSTITUTION, URL_PATTERN
+    if URL_PATTERN.search(question) or re.search(r'排除|不要|不看|除了|其他院|跨院|或者|不是|对比|比较', question):
+        return False
+    parts = re.split(re.escape(school['value']) + r'\s*的?\s*' + re.escape(department['value']), question)
+    return len(parts) == 2 and not any(INSTITUTION.search(p) or DEPARTMENT.search(p) for p in parts)
+
+
 def preserve_named_department(goal, question, turn):
     """Skipping a clarification keeps the one department literally named by the user."""
     from .official import DEPARTMENT, INSTITUTION, LEADING, URL_PATTERN
@@ -377,6 +659,9 @@ def apply_patch(scope, patch, turn, confirmations, official):
             raise HTTPException(502,detail={'code':'SEARCH_CONFIRMATION_EVIDENCE_REQUIRED'})
         if value.status=='official_verified' and (key not in ('school','department') or value.value!=official[path].get(key)):
             raise HTTPException(502,detail={'code':'SEARCH_OFFICIAL_VALUE_MISMATCH'})
+        if (key in _OPEN_TERMS and value.status in ('explicit', 'confirmed', 'unrestricted')
+                and isinstance(value.value, str) and value.value.strip() in _OPEN_TERMS[key]):
+            value = Value(status='unrestricted', source=value.source)
         goal = goals.setdefault(goal_id,Goal(goal_id=goal_id))
         if key=='school' and goal.school.value != value.value and goal.department.value:
             goal.department = Value(value=goal.department.value,status='needs_recheck',source=f'turn:{turn}')
@@ -405,12 +690,228 @@ def time_bounds(value, today=None):
     return None
 
 
+def _notice_question_excerpt(doc, question):
+    if (doc.get('platform') != 'official' or doc.get('text_truncated')
+            or doc.get('retrieval_method') not in ('browser', 'official_reader')
+            or '通知' not in doc.get('title', '')
+            or not re.fullmatch(r'(?:该|这份|本)通知正文(?:有(?:没有)?|是否)(?:列出|公布|给出)[\u4e00-\u9fff]{0,24}(?:面试题|面试问题)吗?[？?]?', question.strip())):
+        return ''
+    body = doc.get('body', '')
+    if len(body) > 1000 or re.search(r'试题|真题|题目|提问|问答|考题|举例|例如|[？?]', body):
+        return ''
+    part = re.search(r'具体安排(?:详见|见)[^。\n]{1,90}复试方案(?=[（(。])', body)
+    if not part or '复试资格审核' not in body:
+        return ''
+    return part[0]
+
+
+def _other_intake_directory(doc, goal, question):
+    """An annual selector lists historical years even when showing a newer intake."""
+    if doc['platform'] != 'official':
+        return False
+    heading = re.search(
+        r'(?m)^\s*(20\d{2})年[^\n]{0,40}(?:推免|推荐免试)[^\n]{0,32}复试方案\s*年度[：:]\s*(20\d{2})(?!\d)',
+        doc.get('body', '')[:500])
+    if not heading:
+        return False
+    period = goal.get('time_range') or {}
+    if period.get('status') in ('unrestricted', 'skipped') or re.search('不限年份|历年|对比|比较', question):
+        return False
+    years = set(re.findall(r'(?<!\d)(20\d{2})(?!\d)', str(period.get('value') or '')))
+    if not years:
+        years = set(re.findall(r'(?<!\d)(20\d{2})年', question))
+    return len(years) == 1 and heading[1] not in years
+
+
+def _application_section(text):
+    """Keep a short numbered list and its submission instructions in one original passage."""
+    sections = list(re.finditer(r'(?m)^[ \t　]*[一二三四五六七八九十]+、[ \t　]*申请材料(?:清单)?[：:]?[ \t　]*\r?$', text))
+    if len(sections) != 1:
+        return
+    start = sections[0].start()
+    if sections[0][0].strip() in text[:start]:
+        return
+    following = re.search(r'(?m)^[ \t　]*[一二三四五六七八九十]+、\S', text[sections[0].end():])
+    if not following:
+        return
+    passage = text[start:sections[0].end() + following.start()].strip()
+    if len(passage) > 720:
+        return
+    lines = [line.strip() for line in passage.splitlines() if line.strip()][1:]
+    if lines and re.search('电子版|纸质版|提交|准备|上传|合并为|整理成', lines[0]) and not re.match(r'\d', lines[0]):
+        count = re.search(r'(?:共|(?<!\d)1\s*[-—至~～]\s*)(\d{1,3})\s*项', lines[0])
+        if count and int(count[1]) != len(lines) - 1:
+            return
+        lines = lines[1:]
+    if len(lines) >= 2 and all(re.match(rf'^{n}[.．、](?!\d)\s*\S', line)
+                               for n, line in enumerate(lines, 1)):
+        return passage
+
+
+def _restore_application_section(data, goal, question):
+    """Recover one complete, year-specific departmental checklist already read this turn."""
+    from .official import SCHOOL_DOMAINS, institution_domain
+    from .workflow_fallback import term
+
+    school, department = term(goal, 'school'), term(goal, 'department')
+    years = set(re.findall(r'(?<!\d)(20\d{2})年', question))
+    if (not school or school not in question or not department or department not in question
+            or len(years) != 1 or not model.receiving_interview(question, goal)
+            or not re.search('哪些材料|材料清单|准备.{0,5}材料', question)
+            or term(goal, 'exclusions') or re.search('夏令营|直博|仅|不要|排除|比较|对比|https?://', question)):
+        return False
+    year = years.pop()
+    if term(goal, 'time_range') not in ('', year, year + '年'):
+        return False
+    matches = []
+    for doc in data.get('documents', []):
+        if (doc['platform'] != 'official' or doc['goal_id'] != goal['goal_id'] or doc.get('text_truncated')
+                or doc.get('retrieval_method') not in ('browser', 'official_reader')
+                or institution_domain(doc['url']) != SCHOOL_DOMAINS.get(school)
+                or not re.fullmatch(r'(?:【推免招生】)?(?:' + re.escape(school) + ')?' + re.escape(department)
+                                    + year + r'年接收推荐免试研究生预推免办法', doc['title'])):
+            continue
+        if section := _application_section(doc['body']):
+            matches.append((doc, section))
+    if len(matches) != 1:
+        return False
+    doc, section = matches[0]
+    return _show_application_quote(data, goal, doc, section)
+
+
+def _show_application_quote(data, goal, doc, section, *, instructions=()):
+    text = '\n'.join(line.strip() for line in section.splitlines() if line.strip())
+    if instructions:
+        if any(quote not in doc['body'] for quote in instructions):
+            return False
+        text = section.rstrip('：:').replace('以下材料', '通知所列材料') + '。' + ''.join(instructions[1:])
+    # The clickable original stays on the card; avoid printing raw CMS paths.
+    text = re.sub(r'\[点击下载(?:参考)?模板\]\(https?://[^)\s]+\)', '模板见原文', text)
+    text = re.sub(r'\[([^\]\n]+)\]\(https?://[^)\s]+\)', r'\1', text)
+    text = re.sub(r'（([^（）\n]{1,45})，网址[：:]\s*https?://[^)）\s，。]+[)）]', r'（\1）', text)
+    if data.get('application_topic') == '材料提交截止时间':
+        text = re.sub(r'系统[：:]?\s*[（(]https?://[a-zA-Z0-9./_-]+[）)]', '系统', text)
+    text = re.sub(r'(\d{1,2}\s*日(?:上午|中午|下午|晚上|晚)?)\n(?=\d{1,2}[:：]\d{2})', r'\1 ', text)
+    try:
+        visible_text(text)
+    except ValueError:
+        return False
+    did = doc['doc_id']
+    evidence = [dict(evidence_id='application_section' if i == 0 else f'application_section_{i}', quote=quote)
+                for i, quote in enumerate(instructions or (section,))]
+    refs = [dict(doc_id=did, evidence_id=e['evidence_id'], url=doc['url'], label=doc['title']) for e in evidence]
+    card = Card(doc_id=did, goal_id=goal['goal_id'], platform='official', title=doc['title'], url=doc['url'],
+                summary=text, read_text=doc['body'], retrieval_method=doc['retrieval_method'], text_truncated=False)
+    data.update(cards=[card.model_dump()], displayed_doc_ids=[did], exposed_doc_ids=[did], can_continue=True,
+                answer_blocks=[dict(goal_id=goal['goal_id'], text=text, citations=refs)])
+    data.setdefault('synthesis_materials', {})[did] = dict(
+        doc_id=did, goal_id=goal['goal_id'], platform='official', url=doc['url'], title=doc['title'],
+        evidence=evidence, contributions=[dict(text=text, evidence_ids=[e['evidence_id'] for e in evidence])])
+    data.setdefault('platform_status', {})['official'] = 'partial'
+    data.get('platform_reasons', {}).pop('official', None)
+    return True
+
+
+def _reuse_application_section(previous, goal, did, data):
+    from .workflow_fallback import term
+
+    cards = previous.get('cards', [])
+    prior = previous.get('scope', {}).get('goals', [])
+    question = previous.get('raw_question', '')
+    if (len(cards) != 1 or len(prior) != 1 or cards[0]['doc_id'] != did
+            or not re.search('哪些材料|材料清单|申请材料|准备.{0,5}材料', question)
+            or not model.receiving_interview(question, goal)
+            or any(term(prior[0], key) != term(goal, key) for key in
+                   ('school', 'department', 'stage', 'content', 'time_range', 'exclusions'))):
+        return False
+    card = cards[0]
+    doc = next((d for d in previous.get('documents', []) if d['doc_id'] == did), None)
+    if (not doc or doc['goal_id'] != goal['goal_id'] or doc['platform'] != 'official'
+            or doc.get('retrieval_method') not in ('browser', 'official_reader')
+            or doc.get('text_truncated') or card.get('read_text') != doc['body']
+            or card['url'] != doc['url'] or card['title'] != doc['title']
+            or model.unrelated_nomination_notice(doc['title'], doc['body'], question, goal)):
+        return False
+    section = _application_section(doc['body'])
+    if not section or not any(c['doc_id'] == did and c['url'] == doc['url']
+                              for b in previous.get('answer_blocks', []) if b['goal_id'] == doc['goal_id']
+                              for c in b['citations']):
+        return False
+    text = '\n'.join(line.strip() for line in section.splitlines() if line.strip())
+    try:
+        visible_text(text)
+    except ValueError:
+        return False
+    ref = dict(doc_id=did, evidence_id='application_section', url=doc['url'], label=doc['title'])
+    answer = dict(goal_id=doc['goal_id'], text=text, citations=[ref])
+    data.update(cards=[dict(card, summary=text)], documents=[doc], answer_blocks=[answer],
+                displayed_doc_ids=[did], exposed_doc_ids=[did], can_continue=True,
+                platform_status={'official': 'reused'})
+    return True
+
+
+def _preserve_application_followup(question, previous, approved, blocks):
+    """Only replace a summary when it already cites the full verified checklist."""
+    confirm = ('材料' in previous.get('raw_question', '') and
+               re.fullmatch(r'(?:其中|这些)(?:材料)?哪些(?:材料)?是官网(?:明确)?要求的[?？]?', question.strip()))
+    if not blocks or not (confirm or workflow_fallback.asks_for_materials(question)):
+        return
+    if len(approved) != 1:
+        # Browser and direct reads may cite the same list with different line endings.
+        cited = {ref['doc_id'] for b in blocks for ref in b['citations']}
+        sources = [(d, a) for d, a in approved if d['doc_id'] in cited]
+        if (confirm or len(sources) != len(cited) or not sources
+                or any(d['platform'] != 'official' or d.get('text_truncated') for d, _ in sources)
+                or len({(d['url'], d.get('goal_id')) for d, _ in sources}) != 1):
+            return
+        lists = {_application_section(d['body']) or '' for d, _ in sources}
+        if '' in lists or len({' '.join(section.split()) for section in lists}) != 1:
+            return
+        for source in sources:
+            _preserve_application_followup(question, previous, [source], blocks)
+        return
+    doc, assessment = approved[0]
+    if (doc['platform'] != 'official' or doc.get('text_truncated')
+            or not any(card.get('url') == doc['url'] and card.get('platform') == 'official'
+                       for card in previous.get('cards', []))):
+        return
+    section = _application_section(doc.get('body', ''))
+    if not section:
+        return
+    ids = {e.evidence_id for e in assessment.evidence if e.quote == section}
+    for block in blocks:
+        for ref in block['citations']:
+            if ref['doc_id'] == doc['doc_id'] and ref['evidence_id'] in ids:
+                text = '\n'.join(line.strip() for line in section.splitlines() if line.strip())
+                visible_text(text)
+                blocks[:] = [dict(goal_id=block['goal_id'], text=text, citations=[ref])]
+                return
+
+
 def paragraphs(text):
     parts = []
     checklist = 0
+    from .admission_evidence import assessment_checklist
+    section = _application_section(text) or assessment_checklist(text)
+    section_lines = [line.strip() for line in section.splitlines() if line.strip()] if section else []
+    # A dated delivery rule in a list of complete clauses needs its own
+    # citation. Keep short lists and shared introductory conditions intact.
+    if section_lines and all(re.fullmatch(r'\d+[.．、].*。', line) for line in section_lines[1:]):
+        from .admission_evidence import delivery_date
+        if any(delivery_date(line) for line in section_lines[1:]):
+            section_lines = []
+    skip = 0
     for i, raw in enumerate(re.split(r'\n\s*\n|\n', text)):
         line = raw.strip()
         if not line:
+            continue
+        if skip:
+            skip -= 1
+            continue
+        if section_lines and line == section_lines[0]:
+            parts.append({'paragraph_id': f'p{i+1}', 'text': section})
+            skip = len(section_lines) - 1
+            checklist = 0
             continue
         # A numbered attachment is normally one short source passage. Spending
         # one of the twelve evidence slots on every item drops other deadlines.
@@ -440,11 +941,32 @@ def reading_view(doc, selected=None, requested=()):
     remaining=[part for part in parts if part['paragraph_id'] not in selected_ids]
     priority=set(requested)
     candidates=sorted(remaining,key=lambda part:part['paragraph_id'] not in priority) if priority else remaining
+    # A directory table can put hundreds of short cells in 8,000 characters.
+    # Include the cost of identifiers in the window and reserve room for a
+    # subsequent requested segment. Keep the source snapshot and IDs intact.
+    wire_limit = 27000 if selected else 21500
+    encoded = len(json.dumps(selected, ensure_ascii=False))
+    dense = len(parts) > 180 and len(json.dumps(parts, ensure_ascii=False)) > wire_limit
+    if dense and doc.get('platform') == 'official':
+        relevant = re.compile('报名|条件|申请|资格|材料|提交|截止|时间|推免|免试|复试|面试')
+        first_ids = {part['paragraph_id'] for part in parts[:6]}
+        def rank(part):
+            if part['paragraph_id'] in priority:
+                return 0
+            if part['paragraph_id'] in first_ids or relevant.search(part['text']):
+                return 1
+            return 2 if len(part['text']) >= 26 else 3
+        candidates.sort(key=rank)
     used=sum(len(part['text']) for part in selected);added=0
     for part in candidates:
         cost=len(part['text'])
+        wire_cost=len(json.dumps(part,ensure_ascii=False))+2
+        if encoded+wire_cost>wire_limit:break
         if used+cost>20000 or added+cost>8000:break
+        encoded+=wire_cost
         selected.append(part);selected_ids.add(part['paragraph_id']);used+=cost;added+=cost
+    if dense:
+        selected=[part for part in parts if part['paragraph_id'] in selected_ids]
     unread=[part for part in parts if part['paragraph_id'] not in selected_ids]
     return {**{key:value for key,value in doc.items() if key!='body'},'paragraphs':selected,
             'has_unread':bool(unread),
@@ -455,7 +977,7 @@ def retain_leads(data):
     # Link-only results already passed platform URL checks. Never synthesize
     # claims from them when assessment fails.
     found = False
-    for platform in ('zhihu', 'xiaohongshu'):
+    for platform in ('zhihu', 'xiaohongshu', 'wechat'):
         if data.get(platform + '_candidates'):
             found = True
             data['can_continue'] = True
@@ -535,6 +1057,238 @@ def _wechat_department_matches(item, doc, goal, evidence):
     return True
 
 
+def resolve_relative_year(question, previous, prior_period=''):
+    match = re.search(r'(?:^|[，,。！？!?；;])\s*(?:请)?(?:换成|改成|改查|换到)(上一年|下一年)(?=[，,。！？!?；;\s]|$)', question)
+    if not match or re.search(r'20\d{2}|对比|比较|去年|今年|明年|前年|近几年', question):
+        return question
+    if len(re.findall(r'[上下]一年', question)) != 1:
+        return question
+    years = set(re.findall(r'(?<!\d)(20\d{2})年', previous))
+    if (not years and re.fullmatch(r'20\d{2}年?', prior_period)
+            and re.search(r'(?:换成|改成|改查|换到)[上下]一年', previous)
+            and not re.search(r'20\d{2}|对比|比较|去年|今年|明年|前年', previous)):
+        years.add(prior_period[:4])
+    if len(years) != 1 or re.search(r'20\d{2}\s*[-至到]|年级|近[一二三四五两\d]年', previous):
+        return question
+    target = int(years.pop()) + (-1 if match[1] == '上一年' else 1)
+    return question[:match.start(1)] + str(target) + '年' + question[match.end(1):]
+
+
+def notice_period(goal):
+    period = workflow_fallback.policy_period(goal)
+    return re.sub(r'^(20\d{2})年$', r'\1', period)
+
+
+def prior_official_reference(previous, goal, shown):
+    cards = [card for card in previous.get('cards', []) if card['platform'] == 'official'
+             and (not shown or card['doc_id'] in shown)]
+    if len(cards) != 1 or cards[0]['goal_id'] != goal['goal_id']:
+        return None
+    doc = next((d for d in previous.get('documents', []) if d['doc_id'] == cards[0]['doc_id']
+                and d['platform'] == 'official' and d['goal_id'] == goal['goal_id']
+                and d['url'] == cards[0]['url']), None)
+    if not doc or doc.get('school_reference'):
+        return None
+    prior = next((g for g in previous.get('scope', {}).get('goals', []) if g['goal_id'] == goal['goal_id']), {})
+    for key in ('school', 'department'):
+        before = workflow_fallback.term(prior, key)
+        current = workflow_fallback.term(goal, key)
+        if before != current:
+            return None
+    if notice_period(prior) != notice_period(goal):
+        return None
+    return doc
+
+
+def _recover_material_question(previous, goal, request, data):
+    """Only quote a previously cited notice confirmed unchanged in the current turn."""
+    if not workflow_fallback.asks_for_materials(request.question):
+        return False
+    if not workflow_fallback.term(goal, 'school') or not re.fullmatch(r'20\d{2}', notice_period(goal)):
+        return False
+    doc = prior_official_reference(previous, goal, request.displayed_doc_ids)
+    if (not doc or doc.get('text_truncated') or doc.get('retrieval_method') not in ('browser', 'official_reader')
+            or not any(c['doc_id'] == doc['doc_id'] and c['url'] == doc['url']
+                       for block in previous.get('answer_blocks', []) for c in block['citations'])
+            or not any(all(d.get(k) == doc[k] for k in ('doc_id', 'goal_id', 'platform', 'url', 'body', 'title'))
+                       and not d.get('text_truncated') for d in data['documents'])):
+        return False
+    body = doc['body']
+    if notice_period(goal) not in doc['title'] + body or not re.search('推免|推荐免试', doc['title'] + body):
+        return False
+    section = _application_section(body)
+    if not section:
+        lines = [s.strip() for s in body.splitlines() if 10 <= len(s.strip()) <= 420
+                 and re.match(r'(?:学生|申请人|考生)?(?:需|须)?提交的?材料(?:包含|包括|如下)|'
+                              r'(?:符合条件的)?(?:申请人|考生)(?:须|需|应)?按(?:照)?(?:报考|招生)?'
+                              r'(?:学院|院系|单位)要求(?:向(?:学院|院系|单位))?提交申请材料', s.strip())
+                 and s.strip().endswith('。')]
+        if len(lines) != 1:
+            return False
+        section = lines[0]
+    return _show_application_quote(data, goal, doc, section)
+
+
+def preserve_exam_requirements(question, doc, material, blocks):
+    if (doc['platform'] != 'official' or not blocks or len(blocks) >= 16
+            or not re.search(r'复试(?:考核)?(?:内容|形式|方式|考什么)', question)
+            or re.search(r'不要|排除|不问|不看', question)):
+        return
+    lines = {line.strip() for line in doc['body'].splitlines()}
+    seen = ''.join(b['text'] for b in blocks if b['goal_id'] == doc['goal_id'])
+    seen = re.sub(r'复试(?:采用|采取|为)(线上|线下)形式', r'\1复试', seen)
+    refs, phrases = [], []
+    for evidence in material['evidence']:
+        quote = evidence['quote'].strip()
+        if quote not in lines or len(quote) > 130 or not quote.endswith(('。', '；')):
+            continue
+        if not any(term in quote and term not in seen for term in ('线上复试', '线下复试', '综合素质测试')):
+            continue
+        if not re.search(r'安排|均须|采用|采取', quote) or re.search(r'小时|逾期|截止', quote):
+            continue
+        phrases.append(re.sub(r'^[（(]\d+[）)]', '', quote).rstrip('；。') + '。')
+        refs.append(dict(doc_id=doc['doc_id'], evidence_id=evidence['evidence_id'],
+                         url=doc['url'], label=doc['title']))
+        seen += quote
+        if len(refs) == 2:
+            break
+    if refs:
+        blocks.insert(0, dict(goal_id=doc['goal_id'], text=visible_text(''.join(phrases)), citations=refs))
+
+
+def official_exam_scope(goal, question):
+    content = goal.get('content', {}).get('value')
+    if isinstance(content, list) and len(content) == 2 and all(isinstance(v, str) for v in content):
+        content = '和'.join(content)
+    if not isinstance(content, str):
+        return None
+    match = re.fullmatch(r'(.{0,45}复试(?:考核)?(?:内容|方式|形式))(?:和|及|与|、)(?:面试|复试)经验', content)
+    if (not match or not re.search(r'复试(?:考核)?(?:内容|方式|形式)', question)
+            or not re.search(r'(?:面试|复试)经验', question)
+            or re.search('不要|不看|不问|排除|只要经验', question)):
+        return None
+    return {**goal, 'content': {**goal['content'], 'value': match[1]}}
+
+
+def official_event_year(doc, item):
+    from .workflow_models import Evidence
+    if (doc.get('platform') != 'official' or item.decision != 'keep' or item.time_basis != 'event'
+            or not item.evidence or len(item.evidence) >= 12 or not doc.get('paragraphs')):
+        return item
+    year = re.match(r'^(20\d{2})(?:年?$|年(?:推免|推荐免试|招收|接收))', item.time_value)
+    if not year or any(year[1] in e.quote for e in item.evidence):
+        return item
+    intro = doc['paragraphs'][0]
+    if (len(doc['paragraphs']) > 1
+            and re.fullmatch(r'发布时间\s*[:：]\s*20\d{2}-\d{1,2}-\d{1,2}', intro['text'].strip())):
+        intro = doc['paragraphs'][1]
+    title = doc.get('title', '')
+    if not intro['text'] or len(intro['text']) > 600:
+        return item
+    for text in (title, intro['text']):
+        if (set(re.findall(r'(?<!\d)20\d{2}(?!\d)', text)) != {year[1]}
+                or not re.search(year[1] + r'年(?:度)?(?:招收|接收|推荐免试|推免)', text)):
+            return item
+    used = {e.evidence_id for e in item.evidence}
+    key = next(f'e{i}' for i in range(1, 13) if f'e{i}' not in used)
+    anchor = Evidence(evidence_id=key, paragraph_id=intro['paragraph_id'], quote=intro['text'])
+    return item.model_copy(update={'evidence': [*item.evidence, anchor]})
+
+
+def exemption_terms(question, doc, item):
+    from .workflow_models import Contribution, Evidence
+    overview = re.search(r'复试(?:考核)?(?:内容|形式|方式|考什么)', question)
+    exemption = re.search(r'无需参加复试|不用参加复试|免复试', question) and '综合素质测试' in question
+    if (doc.get('platform') != 'official' or item.decision != 'keep'
+            or not (overview or exemption) or re.search(r'不要|排除|不问|不看', question)):
+        return item
+    parts = doc['paragraphs']
+    pairs = [(a, b) for a, b in zip(parts, parts[1:])
+             if '无需参加复试' in a['text'] and '均须参加综合素质测试' in b['text']
+             and max(len(a['text']), len(b['text'])) <= 150]
+    if len(pairs) != 1 or not any(e.paragraph_id in {p['paragraph_id'] for p in pairs[0]} for e in item.evidence):
+        return item
+    evidence, claims = list(item.evidence), list(item.contributions)
+    for p in pairs[0]:
+        if any(e.paragraph_id == p['paragraph_id'] and e.quote == p['text'].strip() for e in evidence):
+            continue
+        if max(len(evidence), len(claims)) >= 12:
+            return item
+        used = {e.evidence_id for e in evidence}
+        key = next(f'e{i}' for i in range(1, 13) if f'e{i}' not in used)
+        evidence.append(Evidence(evidence_id=key, paragraph_id=p['paragraph_id'], quote=p['text'].strip()))
+        claims.append(Contribution(text=p['text'].strip(), evidence_ids=[key]))
+    return item.model_copy(update=dict(evidence=evidence, contributions=claims))
+
+
+def confirmation_terms(question, doc, item):
+    """Pair interview acceptance clauses with their own registration sections."""
+    from .workflow_models import Contribution, Evidence
+    if (doc.get('platform') != 'official' or item.decision != 'keep'
+            or not all(word in question for word in ('复试', '确认'))
+            or not re.search('多久|几小时|时限|逾期|多长时间', question)
+            or re.search('拟录取|预接收', question)):
+        return item
+    section = None
+    pairs = {}
+    for part in doc['paragraphs']:
+        text = part['text'].strip()
+        heading = re.fullmatch(r'(?:\d+[.、．]\s*)?((?:学校|全国|国家)推免(?:管理)?服务系统)报名', text)
+        if heading:
+            section = (heading[1], part)
+        elif re.match(r'^(?:\d+[.、．]|[一二三四五六七八九十]+、)', text):
+            section = None
+        elif (section and len(text) <= 600 and not re.search('预接收|拟录取', text)
+              and re.search(r'复试通知[^。；]*?\d+小时内确认[^。；]*放弃', text)):
+            if section[0] in pairs:
+                return item
+            pairs[section[0]] = section[1], part
+    if len(pairs) != 2 or not any(name.startswith('学校') for name in pairs):
+        return item
+    national = bool(re.search('(?:全国|国家)(?:推免|系统)', question))
+    local = bool(re.search('(?:学校|校内)(?:推免|系统)', question))
+    if national != local:
+        pairs = {name: pair for name, pair in pairs.items() if name.startswith('学校') == local}
+    evidence, claims = [], []
+    for name, (heading, clause) in pairs.items():
+        for part in (heading, clause):
+            evidence.append(Evidence(evidence_id=f'e{len(evidence)+1}',
+                                     paragraph_id=part['paragraph_id'], quote=part['text'].strip()))
+        claims.append(Contribution(text=name+'，'+re.sub(r'^[（(]\d+[）)]', '', clause['text'].strip()),
+                                   evidence_ids=[e.evidence_id for e in evidence[-2:]]))
+    if item.time_basis == 'event':
+        year = re.search(r'(?<!\d)20\d{2}(?!\d)', item.time_value or '')
+        if year:
+            anchor = next((e for e in item.evidence if year[0] in e.quote), None)
+            if anchor:
+                evidence.append(anchor.model_copy(update={'evidence_id': f'e{len(evidence)+1}'}))
+    return item.model_copy(update=dict(evidence=evidence, contributions=claims))
+
+
+def _cited_admissions_cohort(item, doc, goal, year):
+    """An intake can date eligibility rules, never an interview or a submission."""
+    term = workflow_fallback.term
+    school = term(goal, 'school')
+    if (doc.get('platform') != 'official' or item.source_type != 'official'
+            or doc.get('retrieval_method') not in ('official_reader', 'browser')
+            or doc.get('text_truncated') or item.hard_match.get('time') != 'match'
+            or item.time_value not in (year, year + '级') or notice_period(goal) != year
+            or not school or term(goal, 'focus') or term(goal, 'exclusions')
+            or term(goal, 'stage') not in ('', '推免', '推免（保研）', '推荐免试')):
+        return False
+    content = re.sub(r'\s+', '', term(goal, 'content'))
+    if not re.fullmatch(r'(?:' + year + r'[年级]?)?(?:接收)?(?:推免生?|推荐免试研究生)(?:的)?'
+                        r'(?:申请条件|申请资格|报名条件|接收条件)', content):
+        return False
+    title = re.sub(r'\s+', '', doc.get('title', ''))
+    if (school not in title or set(re.findall(r'20\d{2}', title)) != {year}
+            or not re.search(r'(?:接收' + year + r'级|' + year + r'级接收)(?:推免生|推荐免试)', title)
+            or re.search('夏令营|学分|加分|更正|撤销|作废|名单|补录', title)):
+        return False
+    marker = year + r'级(?:接收)?(?:推荐免试|推免生)'
+    return any(re.search(marker, re.sub(r'\s+', '', e.quote)) for e in item.evidence)
+
+
 def validate_assessment(item, doc, goal):
     if item.doc_id != doc['doc_id'] or item.goal_id != goal['goal_id']:
         raise ValueError('Assessment identity mismatch')
@@ -577,10 +1331,14 @@ def validate_assessment(item, doc, goal):
         value = item.time_value if item.time_basis=='event' else doc.get('created_at','')
         years = re.findall(r'(?<!\d)20\d{2}(?!\d)',value or '')
         quotes=' '.join(evidence.values())
-        if not years or (item.time_basis=='event' and not re.search(re.escape(years[0])+r'(?!\d|\s*级)',quotes)):
+        if not years or (item.time_basis=='event' and not re.search(re.escape(years[0])+r'(?!\d|\s*级)',quotes)
+                         and not _cited_admissions_cohort(item, doc, goal, years[0])):
             return False
         if int(years[0]) < bounds[0].year or int(years[0]) > bounds[1].year:
             return False
+        if item.time_basis == 'event' and doc.get('platform') == 'official':
+            value = re.sub(r'[（(]\s*(?:细则|公告|通知)?发布(?:时间|日期|于)?\s*[:：]?\s*'
+                           r'20\d{2}-\d{2}-\d{2}\s*[）)]$', '', value)
         if match:=re.search(r'20\d{2}-\d{2}-\d{2}',value):
             if not bounds[0] <= date.fromisoformat(match[0]) <= bounds[1]:
                 return False
@@ -640,14 +1398,24 @@ class Workflow:
         challenge = None
         if pending and row['state'] == 'completed':
             challenge = {key: pending[0][key] for key in ('url', 'token')}
+        if row['state'] == 'completed':
+            # A recovered school answer may finish outside the normal search
+            # path. Keep link-only channels consistent on reload and pagination.
+            statuses = data.setdefault('platform_status', {})
+            for channel in ('wechat', 'zhihu'):
+                if (data.get(channel + '_candidates') and statuses.get(channel) in ('completed', 'unavailable')
+                        and not any(c.get('platform') == channel and c.get('read_text') for c in all_cards)):
+                    statuses[channel] = 'partial'
         return TurnView(initial_question=self.store.initial_question(row['owner'],row['task']),
             checked_source_links=list(checked_links.values()), wechat_verification=challenge,
+            wechat_candidates=data.get('wechat_candidates',[]) if row['state']=='completed' else [],
             xiaohongshu_candidates=data.get('xiaohongshu_candidates',[]) if row['state']=='completed' else [],
             zhihu_candidates=data.get('zhihu_candidates',[]) if row['state']=='completed' else [],task_id=row['task'],turn_id=row['id'],scope_version=data.get('scope_version',json.loads(row['request'])['expected_scope_version']),
             state=row['state'],questions=data.get('questions',[]),cards=all_cards[offset:offset+10] if row['state']=='completed' else [],
             answer_blocks=data.get('answer_blocks',[]) if row['state']=='completed' else [],platform_status=data.get('platform_status',{}),
             xhs_search_mode=data.get("xhs_search_mode","notes"),diandian_reports=data.get("diandian_reports",[]),
-            platform_reasons=data.get("platform_reasons",{}),diandian_available=bool(data.get("diandian_reports")),
+            platform_reasons=data.get("platform_reasons",{}),
+            diandian_available=any(report.get('status') == 'ready' for report in data.get('diandian_reports', [])),
             has_more=offset+10<len(all_cards),can_continue=data.get('can_continue',False),recovery_tasks=data.get('recovery_tasks',[]))
 
     async def start(self,owner,payload):
@@ -694,11 +1462,18 @@ class Workflow:
             self.store.write(owner,task,turn,claim,state,data)
         try:
             version,scope=self.store.scope(owner,task)
+            prior_period = notice_period(scope['goals'][0]) if len(scope['goals']) == 1 else ''
             confirmations=data.get('confirmations',[])
             if 'draft_scope' in data:
                 scope=data['draft_scope']
             official=data.get('official_evidence',{})
             recent=self.store.recent(owner,task)
+            original_question = request.question
+            if (recent and len(scope['goals']) == 1 and not data.get('steering_context')
+                    and (not request.displayed_turn_id or str(request.displayed_turn_id) == recent[-1]['turn_id'])):
+                resolved = resolve_relative_year(request.question, recent[-1]['question'], prior_period)
+                if resolved != request.question:
+                    request = request.model_copy(update={'question': resolved})
             preferences=await asyncio.to_thread(self.preference_reader,owner) if self.preference_reader else {}
             # Task-local conditions, never cross-task history, are the model's authority.
             for c in confirmations:
@@ -731,7 +1506,31 @@ class Workflow:
                 return self.view(self.store.turn(owner, task, turn))
             interpretation = direct_official_interpretation(request.question, turn) if fresh_scope else None
             can_continue_scope = version and recent and scope['goals'] and not confirmations and not data.get('steering_context')
-            if can_continue_scope and can_reuse_followup_scope(request.question):
+            evidence_check = version and _asks_for_official_evidence(request.question)
+            if can_continue_scope and request.displayed_turn_id and request.displayed_doc_ids:
+                focused = application_followup(scope, request.question, turn)
+                if focused:
+                    prior = self.store.turn(owner, task, request.displayed_turn_id)
+                    previous = json.loads(prior['data'])
+                    if (prior['state'] == 'completed' and previous.get('scope_version') == version
+                            and set(request.displayed_doc_ids) <= set(previous.get('exposed_doc_ids', []))):
+                        interpretation = focused
+                        if field := focused.scope_patch.get(f"goals.{scope['goals'][0]['goal_id']}.content"):
+                            data['application_topic'] = field.value.removeprefix('推免')
+                            # Keep the receiving side across consecutive short follow-ups.
+                            # Otherwise a home-school nomination deadline can replace an application date.
+                            goal = scope['goals'][0]
+                            first = self.store.initial_question(owner, task)
+                            if workflow_fallback.term(goal, 'school') in first and (
+                                (re.search(r'接收(?:推免生?|推荐免试)', first) and model.receiving_interview(first, goal))
+                                or displayed_receiving_policy(previous, request.displayed_doc_ids, first, goal)
+                            ):
+                                field.value = '接收推免生' + data['application_topic']
+                            if displayed_registration_question(request.question):
+                                data['displayed_notices_only'] = True
+                        else:
+                            data['changed_application_school'] = True
+            if can_continue_scope and (evidence_check or can_reuse_followup_scope(request.question)):
                 interpretation = Interpretation(action='ready')
                 data['reuse_confirmed_scope'] = True
             if interpretation is None:
@@ -769,6 +1568,11 @@ class Workflow:
                         questions.append(Question(field=check.field,question='暂未核实这个院系，请补充名称或跳过。'))
                         continue
                     evidence=candidate.model_dump() if hasattr(candidate,'model_dump') else candidate
+                    school = interpretation.scope_patch.get(check.field.rsplit('.', 1)[0] + '.school')
+                    if (school and isinstance(school.value, str) and school.value.endswith('大学')
+                            and school.value in request.question and school.value != evidence['school']):
+                        questions.append(Question(field=check.field, question='暂未核实这个院系，请补充名称或跳过。'))
+                        continue
                     official[check.field]=evidence
                     canonical=evidence['school']+' '+evidence['department']
                     if re.sub(r'\s','',check.expression)==re.sub(r'\s','',canonical):
@@ -779,7 +1583,9 @@ class Workflow:
                 interpretation.questions=questions
             prior_goals = {goal['goal_id']: goal for goal in scope['goals']}
             scope=apply_patch(scope,interpretation.scope_patch,turn,confirmations,official)
-            if 'official_recovery_query' not in data and re.search(r'只(?:看|查|搜)|仅|不要|排除|不(?:看|查|搜)',request.question) and re.search(r'知乎|小红书|公众号|微信|官网|官方|QQ',request.question,re.I):
+            if 'official_recovery_query' not in data and (evidence_check or (
+                    re.search(r'只(?:看|查|搜)|仅|不要|排除|不(?:看|查|搜)', request.question)
+                    and re.search(r'知乎|小红书|公众号|微信|官网|官方|QQ', request.question, re.I))):
                 from .experience_sessions import experience_platforms
                 for goal in scope['goals']:
                     prior = prior_goals.get(goal['goal_id'], {}).get('platforms', {}).get('value')
@@ -789,12 +1595,25 @@ class Workflow:
                     goal['platforms'] = Value(value=list(routing), status='explicit', source='turn:'+turn).model_dump()
             # Skipped/confirmed questions cannot be generated repeatedly by the model.
             answered={clarification_field(c['field']) for c in confirmations}
+            skipped = {c['field']: c['id'] for c in confirmations if c['skipped']}
+            for goal in scope['goals']:
+                field = f"goals.{goal['goal_id']}.department"
+                if field in skipped and goal['department']['status'] == 'needs_recheck':
+                    goal['department'] = Value(status='skipped', source='confirmation:' + skipped[field]).model_dump()
             questions=[q for q in interpretation.questions if q.field not in answered]
-            if not version and len(scope['goals']) == 1:
+            if len(scope['goals']) == 1:
                 first = scope['goals'][0]
-                if first['department']['status'] == 'explicit' and preserve_named_department(first, request.question, turn):
+                if not version and not confirmations:
+                    questions = _explicit_open_questions(first, request.question, questions, turn)
+                if questions and direct_department_search(first, request.question):
                     field = f"goals.{first['goal_id']}.department"
-                    questions = [q for q in questions if q.field != field or q.source_url
+                    repeated = (original_question != request.question and recent
+                                and first['school']['value'] + first['department']['value'] in recent[-1]['question'])
+                    questions = [q for q in questions if q.field != field or not q.can_skip or q.source_url
+                                 or (version and q.options and not repeated)]
+                if not version and first['department']['status'] == 'explicit' and preserve_named_department(first, request.question, turn):
+                    field = f"goals.{first['goal_id']}.department"
+                    questions = [q for q in questions if q.field != field or q.source_url or not q.can_skip
                                  or any(option != first['department']['value'] for option in q.options)]
                     from .registration_notice import explicit_deadline
                     if questions and explicit_deadline(first, request.question):
@@ -822,7 +1641,7 @@ class Workflow:
                 if c['remember_term'] and not c['skipped'] and c['field']=='term.'+c['remember_term'] and c['value'].strip():
                     memories.append(c)
             data['scope_version']=self.store.commit_confirmed_scope(owner,task,turn,claim,request.expected_scope_version,scope,memories)
-            data.update(scope=scope,questions=[],official_evidence=official,raw_question=request.question)
+            data.update(scope=scope,questions=[],official_evidence=official,raw_question=original_question)
             save('planning')
             planning_failure = None
             try:
@@ -836,11 +1655,40 @@ class Workflow:
             # the bounded school lookup while the independent search finishes
             # so that both are available for the same final composition.
             if (not data.get('cards') and not data.get('answer_blocks')
-                    and 'official_recovery_query' not in data and not data.get('displayed_people_only')):
-                recovered = await workflow_fallback.supplement(self,owner,row,request,scope,data,save,
-                    'SEARCH_MODEL_RESPONSE_INVALID' if planning_failure else None, budget=budget)
+                    and 'official_recovery_query' not in data and not data.get('displayed_people_only')
+                    and not data.get('displayed_notices_only')):
+                recovered = (len(scope['goals']) == 1 and 'official' in data.get('selected_platforms', [])
+                             and _restore_application_section(data, scope['goals'][0], request.question))
+                if not recovered:
+                    recovered = await workflow_fallback.supplement(self,owner,row,request,scope,data,save,
+                        'SEARCH_MODEL_RESPONSE_INVALID' if planning_failure else None, budget=budget)
                 if planning_failure and not recovered and not retain_leads(data) and not pending_reports:
                     raise planning_failure
+            if (data.get('application_topic') in ('报名截止时间', '材料提交截止时间')
+                    and not data.get('answer_blocks') and not data.get('synthesis_materials')
+                    and len(scope['goals']) == 1):
+                prior = self.store.turn(owner, task, request.displayed_turn_id)
+                previous_application_answer(json.loads(prior['data']), request.displayed_doc_ids,
+                                            scope['goals'][0], data, authority_only=True)
+                if len(prior_goals) == 1:
+                    from .admission_checklists import restore_submission_step
+                    restore_submission_step(data, scope['goals'][0], next(iter(prior_goals.values())))
+            if (can_continue_scope and len(prior_goals) == len(scope['goals']) == 1
+                    and data.get('cards') and not data.get('answer_blocks')
+                    and workflow_fallback.asks_for_materials(request.question)):
+                from . import admission_checklists
+                admission_checklists.restore(data, scope['goals'][0], next(iter(prior_goals.values())), request.question)
+            if data.get('application_topic') == '报名材料' and len(scope['goals']) == 1:
+                from . import admission_checklists
+                if checklist := admission_checklists.cited_list(data):
+                    _show_application_quote(data, scope['goals'][0], *checklist)
+            if len(scope['goals']) == 1 and data.get('web_fallback_attempts') and not data.get('answer_blocks'):
+                from .admission_checklists import material_referral
+                if referral := material_referral(data, scope['goals'][0], request.question):
+                    _show_application_quote(data, scope['goals'][0], *referral)
+            if len(scope['goals']) == 1 and data.get('answer_blocks'):
+                from .admission_checklists import restore_cited_details
+                restore_cited_details(data, scope['goals'][0], request.question)
             if pending_reports:
                 if any(not pending.done() for pending in pending_reports.values()) and data.get('cards'):
                     save('composing')
@@ -893,7 +1741,7 @@ class Workflow:
                 await asyncio.gather(*pending_reports.values(), return_exceptions=True)
 
     async def _assess_documents(self,request,goal,documents,budget,save=None,accepted=None):
-        same = [doc for doc in documents if not (
+        same = [doc for doc in documents if not _other_intake_directory(doc, goal, request.question) and not (
             doc['platform'] == 'official' and model.unrelated_nomination_notice(
                 doc['title'], doc['body'], request.question, goal))]
         approved=[]
@@ -1003,7 +1851,13 @@ class Workflow:
                     assessment=revised.items[0];view=payload['documents_with_paragraph_ids'][0]
                 original_ids={part['paragraph_id']:part['source_paragraph_id'] for part in view['paragraphs']}
                 for evidence in assessment.evidence:evidence.paragraph_id=original_ids[evidence.paragraph_id]
+                assessment = official_event_year(doc, assessment)
                 if validate_assessment(assessment,doc,goal):
+                    enriched = confirmation_terms(request.question, doc, assessment)
+                    if enriched is assessment:
+                        enriched = exemption_terms(request.question, doc, assessment)
+                    if enriched is not assessment and validate_assessment(enriched, doc, goal):
+                        assessment = enriched
                     approved.append((doc,assessment))
                     if accepted:
                         accepted(doc,assessment)
@@ -1035,6 +1889,30 @@ class Workflow:
         queries=[];seen=set();documents=[];approved=[];status={};recoveries=[];recovery_contexts={}
         verified_clause = None
         reference=None
+        evidence_check = _asks_for_official_evidence(request.question)
+        if (len(goals) == 1 and 'official' in platforms and request.displayed_turn_id
+                and len(request.displayed_doc_ids or []) == 1 and (evidence_check or '通知正文' in request.question)):
+            prior = self.store.turn(owner, row['task'], request.displayed_turn_id)
+            prior_data = json.loads(prior['data'])
+            did = request.displayed_doc_ids[0]
+            if evidence_check and prior['state'] == 'completed' and prior_data.get('scope_version') == request.expected_scope_version:
+                from . import school_interview
+                if school_interview.reuse_notice(prior_data, goals[0], did, data):
+                    return
+                if _reuse_application_section(prior_data, goals[0], did, data):
+                    return
+            card = next((c for c in prior_data.get('cards', []) if c['doc_id'] == did), None)
+            doc = next((d for d in prior_data.get('documents', []) if d['doc_id'] == did), None)
+            if (prior['state'] == 'completed' and doc and card and doc['goal_id'] in ids
+                    and card['url'] == doc['url'] and card.get('read_text') == doc.get('body')
+                    and (quote := _notice_question_excerpt(doc, request.question))):
+                citation = dict(doc_id=did, evidence_id='notice_scope', url=doc['url'], label=doc['title'])
+                answer = dict(goal_id=doc['goal_id'], text=f'这份通知将具体安排指向院系复试方案。原文写明“{quote}”。仅凭这段说明无法确认具体面试题。',
+                              citations=[citation])
+                data.update(cards=[dict(card, summary=quote)], documents=[doc], answer_blocks=[answer],
+                            displayed_doc_ids=[did], exposed_doc_ids=[did], can_continue=True,
+                            platform_status={'official': 'reused'})
+                return
         if match:=re.search(r'第([一二三四五六七八九十]|\d+)篇',request.question):
             index=int(match[1])-1 if match[1].isdigit() else '一二三四五六七八九十'.index(match[1])
             if request.displayed_turn_id and request.displayed_doc_ids:
@@ -1067,6 +1945,19 @@ class Workflow:
         continuing=request.question.strip()=='再找一些'
         # A newly requested original must be tried before cached evidence can satisfy this turn.
         original_links = explicit_public_links(request.question, platforms)
+        if (history and not reference and not original_links and len(goals) == 1 and 'official' in platforms
+                and not re.search('知乎|小红书|微信|公众号', request.question)
+                and re.match(r'^\s*(?:请)?只(?:根据|看|依据|参考)(?:刚才|上面|上一轮|刚刚)的?(?:官网|官方)(?:细则|通知|原文|公告)', request.question)):
+            previous = history[-1]
+            if request.displayed_turn_id:
+                prior = self.store.turn(owner, row['task'], request.displayed_turn_id)
+                previous = json.loads(prior['data']) if prior['state'] == 'completed' else {}
+            reference = prior_official_reference(previous, goals[0], request.displayed_doc_ids)
+            if reference and browser_warning_snapshot(reference):
+                reference = None
+            if reference:
+                platforms = ('official',)
+                data['selected_platforms'] = list(platforms)
         original_keys = {(platform, identity(platform, url)) for platform, urls in original_links.items() for url in urls}
         must_read_original = bool(original_keys)
         retained_originals = {}
@@ -1080,6 +1971,8 @@ class Workflow:
             refresh_scope = any(
                 g.get(key, {}).get('value') != past.get(g['goal_id'], {}).get(key, {}).get('value')
                 for g in goals for key in ('school', 'department', 'direction')
+            ) or any(
+                notice_period(g) != notice_period(past.get(g['goal_id'], {})) for g in goals
             ) or bool(pair and pair != joint_direction(previous.get('raw_question', '')))
 
         def is_requested_original(document):
@@ -1156,6 +2049,9 @@ class Workflow:
                 # Candidates were visible too. Restrict suppression to the
                 # same goal and a repeat excerpt, never a newly read body.
                 owners = old.get('candidate_goals', {})
+                for item in old.get('wechat_candidates', []):
+                    if (gid := owners.get(item['url'])) in matching:
+                        previous_leads.add((gid, identity('wechat', item['url'])))
                 for item in old.get('zhihu_candidates', []):
                     if (gid := owners.get(item['url'])) in matching:
                         previous_leads.add((gid, item['url']))
@@ -1187,7 +2083,7 @@ class Workflow:
             cached_batch = [d for d in cached_batch if (d['goal_id'],identity(d['platform'],d['url'])) not in seen]
             seen.update((d['goal_id'],identity(d['platform'],d['url'])) for d in cached_batch)
             cached_batch=list({d['doc_id']:d for d in cached_batch}.values())
-        if self.cached_plan and reuse_cache:
+        if self.cached_plan and reuse_cache and not data.get('displayed_notices_only'):
             save('reading')
             cache_platforms = [p for p in platforms if p!='xiaohongshu' or not diandian_mode]
             plan = (await asyncio.to_thread(self.cached_plan,InformationQuery(query=request.question,sources=cache_platforms),owner)) if cache_platforms else None
@@ -1229,8 +2125,32 @@ class Workflow:
             for doc in cached_batch
         }
         cached_batch = list(cached_snapshots.values())
+        if data.get('displayed_notices_only'):
+            prior = self.store.turn(owner, row['task'], request.displayed_turn_id)
+            previous = json.loads(prior['data'])
+            cards = {c['doc_id']: c for c in previous.get('cards', []) if c['doc_id'] in request.displayed_doc_ids}
+            cached_batch = [d for d in previous.get('documents', []) if d['doc_id'] in cards
+                            and d['platform'] == 'official' and d['goal_id'] == goals[0]['goal_id']
+                            and not d.get('school_reference') and not browser_warning_snapshot(d)
+                            and cards[d['doc_id']]['url'] == d['url'] and cards[d['doc_id']].get('read_text') == d['body']]
+        if data.get('application_topic') and reuse_cache and cached_batch:
+            prior = self.store.turn(owner, row['task'], request.displayed_turn_id)
+            previous = json.loads(prior['data'])
+            if previous_application_answer(previous, request.displayed_doc_ids, goals[0], data):
+                return
+            if data['application_topic'] == '报名材料':
+                # An intake policy and a separate pre-registration notice often
+                # appear together. Assess the actual list before generic rules.
+                prior_ids = {d['doc_id'] for d in previous.get('documents', [])}
+                lists = [d for d in cached_batch if d['doc_id'] in prior_ids and d['platform'] == 'official' and re.search(
+                    r'(?m)^\s*(?:[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）)?'
+                    r'(?:申请|报名|提交)材料(?:清单)?[。:：]?\s*$', d['body'])]
+                if lists:
+                    cached_batch = lists
         xhs_candidates = {}
         rounds=range(1) if reference else ([-1,0,1] if cached_batch else [0,1])
+        if data.get('displayed_notices_only'):
+            rounds = [-1] if cached_batch else []
         displayed_queries = {}
         if data.get('displayed_people_only'):
             if len(goals) == 1 and tuple(platforms) == ('official',):
@@ -1330,7 +2250,7 @@ class Workflow:
                         selected = goal.get('platforms',{}).get('value') or platforms
                         if 'xiaohongshu' in selected and goal['goal_id'] not in xhs_goals:
                             planned.append(Query(goal_id=goal['goal_id'],platform='xiaohongshu',query='请依据本轮已确认条件检索并给出引用。'))
-            if data.get('wechat_challenges'):
+            if data.get('wechat_challenges') or data.get('platform_reasons', {}).get('wechat') == 'verification_required':
                 planned = [q for q in planned if q.platform != 'wechat']
             if not planned and not batch: break
             queries.extend(q.model_dump() for q in planned)
@@ -1381,8 +2301,16 @@ class Workflow:
                 direction_token = FACULTY_SCOPE.set((*faculty_scope, confirmed_domains) if use_directory else None)
                 token=WORKFLOW_READ_ALL.set(True)
                 try:
-                    route = (routing_scope(request.question, [] if refresh_scope or reference else history)
-                             if q.platform == 'zhihu' else nullcontext())
+                    route = nullcontext()
+                    if q.platform == 'zhihu':
+                        from .zhihu_body import interview_retry
+                        retry = None
+                        if (expansion == 0 and len(goals) == 1 and not reference and not displayed_queries
+                                and not q.source_url and sum(x.platform == 'zhihu' for x in planned) == 1
+                                and budget.remaining() >= 12):
+                            retry = interview_retry(request.question, goal)
+                        route = routing_scope(request.question, [] if refresh_scope or reference else history,
+                                              interview_retry=retry)
                     with route:
                         query_text = q.source_url or (q.query if q.platform == 'official' and re.fullmatch(r'https?://\S+', q.query)
                                                       else public_terms(q.query))
@@ -1404,7 +2332,7 @@ class Workflow:
                     reason = next((block.unavailable_reasons[q.platform] for block in response.blocks
                                    if q.platform in block.unavailable_reasons), None)
                     if q.platform == 'wechat' and reason == 'verification_required':
-                        remember_wechat_challenges(data, q, response)
+                        remember_wechat_challenges(data, q, response, question=request.question, goal=goal)
                 finally:
                     FACULTY_SCOPE.reset(direction_token)
                     WORKFLOW_READ_ALL.reset(token)
@@ -1449,6 +2377,11 @@ class Workflow:
                         recovery_contexts[block.xhs_recovery_task_id] = {**q.model_dump(), 'query': keyword}
                     for source in block.sources:
                         if displayed_queries and not workflow_displayed.matches(source, displayed_queries[q.query]):
+                            continue
+                        if q.platform == source.platform == 'wechat' and source.read_status != 'readable':
+                            if not q.source_url and not person:
+                                candidate_goal = next(g for g in goals if g['goal_id'] == q.goal_id)
+                                wechat_leads.remember(data, source, request.question, candidate_goal, previous_leads)
                             continue
                         if source.platform == 'zhihu' and source.read_status == 'excerpt_only':
                             from .zhihu_body import remember_candidate
@@ -1553,6 +2486,20 @@ class Workflow:
                         break
                     else:
                         raise
+            if (not approved and len(goals) == 1 and len(retained_originals) == 1
+                    and not data.get('official_exam_rechecked') and not data.get('primary_error_code')
+                    and budget.remaining() >= 10 and 'zhihu' in platforms):
+                original = next(iter(retained_originals.values()))
+                focused = official_exam_scope(goals[0], request.question)
+                if focused and original['platform'] == 'official' and not original.get('text_truncated'):
+                    data['official_exam_rechecked'] = True
+                    try:
+                        approved.extend(await self._assess_documents(
+                            request, focused, [original], budget, save,
+                            accepted=lambda d, a: workflow_synthesis_sources.capture(data, [(d, a)])))
+                    except HTTPException as error:
+                        if not (model.is_response_invalid(error) or model.is_budget_stop(error)):
+                            raise
             if expansion == -1:
                 checked = batch if data.get('displayed_people_only') else [doc for doc, _ in approved]
                 for doc in checked:
@@ -1630,6 +2577,7 @@ class Workflow:
             try:
                 payload=dict(question=request.question,goals=goals,approved_materials=[dict(doc_id=d['doc_id'],goal_id=d['goal_id'],title=d['title'],platform=d['platform'],evidence=a.model_dump()['evidence'],contributions=a.model_dump()['contributions']) for d,a in approved],
                     coverage_summary={'instructions':'综合各来源有依据的信息并附原文。'+workflow_synthesis_sources.original_instructions(requested_ids)+mentor_answer.instructions(request.question)+registration_notice.date_instructions(request.question)},platform_status={},budget_status={})
+                payload['coverage_summary']['instructions'] += workflow_synthesis_sources.candidate_instructions(data)
                 payload=workflow_synthesis_sources.fit_composition(payload,model.context_limit('compose',budget),requested_ids)
                 evidence_ids={m['doc_id']:{e['evidence_id'] for e in m['evidence']} for m in payload['approved_materials']}
                 composed=await model.call('compose',payload,'deepseek-flash' if mentor_answer.instructions(request.question) or len({d['platform'] for d,_ in approved})>1 else request.model_choice,Composition,budget,self.runner,verify_composition)
@@ -1649,13 +2597,45 @@ class Workflow:
                     source=by_id[citation['doc_id']]
                     citation.update(url=source['url'],label=source['title'])
                 blocks.append(resolved)
+            if composed and len(approved) == 1 and len(payload['approved_materials']) == 1:
+                preserve_exam_requirements(request.question, approved[0][0], payload['approved_materials'][0], blocks)
+        if not history and len(goals) == 1 and approved and blocks and not requested_ids:
+            from .admission_checklist_answer import preserve
+            preserve(request.question, goals[0], approved, blocks, data)
+        if history and approved and blocks and (
+                workflow_fallback.asks_for_materials(request.question) or
+                (request.displayed_turn_id and '官网' in request.question)):
+            previous = history[-1]
+            if request.displayed_turn_id:
+                prior = self.store.turn(owner, row['task'], request.displayed_turn_id)
+                previous = json.loads(prior['data']) if prior['state'] == 'completed' else {}
+            cited_ids = {ref['doc_id'] for b in blocks for ref in b['citations']}
+            if not request.displayed_doc_ids or cited_ids.issubset(request.displayed_doc_ids):
+                _preserve_application_followup(request.question, previous, approved, blocks)
         for card in cards:
             visible_text(card['summary'])
         data.pop('read_documents_for_links',None)
         data.pop('owner_for_links',None)
+        if data.get('wechat_candidates'):
+            for doc in documents:
+                if doc['platform'] == 'wechat':
+                    wechat_leads.remove(data, doc['url'])
+            if data.get('wechat_candidates'):
+                progress['wechat'] = 'partial'
+        if (progress.get('zhihu') == 'completed' and data.get('zhihu_candidates')
+                and not any(card['platform'] == 'zhihu' and card.get('read_text') for card in cards)):
+            progress['zhihu'] = 'partial'
         data.update(cards=cards,answer_blocks=blocks,displayed_doc_ids=[c['doc_id'] for c in cards[:10]],
             exposed_doc_ids=[c['doc_id'] for c in cards[:10]],queries=queries,assessments=[a.model_dump() for _,a in approved],documents=documents,
             platform_status={**status, **progress},recovery_tasks=recoveries,recovery_contexts=recovery_contexts,can_continue=bool(cards))
+
+        if (not cards and not blocks and history and len(goals) == 1 and set(platforms) == {'official'}
+                and not reference and not must_read_original):
+            prior_notice = history[-1]
+            if request.displayed_turn_id:
+                shown_turn = self.store.turn(owner, row['task'], request.displayed_turn_id)
+                prior_notice = json.loads(shown_turn['data']) if shown_turn['state'] == 'completed' else {}
+            _recover_material_question(prior_notice, goals[0], request, data)
 
     async def _read_recovery(self, row, read):
         """Stop an in-flight source read when its owner cancels or replaces the claim."""
@@ -1706,9 +2686,14 @@ class Workflow:
                 result = await budget.wait(self._read_recovery(row, lambda: self.execute(
                     InformationQuery(query=url, sources=['wechat']), owner, authoritative=True,
                 )), timeout=15)
+                blocks = result.blocks
+            except (TimeoutError, OSError):
+                if len(pending) == 1:
+                    raise
+                blocks = []
             finally:
                 WORKFLOW_READ_ALL.reset(read_token)
-            source = next((s for block in result.blocks for s in block.sources
+            source = next((s for block in blocks for s in block.sources
                            if s.platform == 'wechat' and s.read_status == 'readable'
                            and s.read_text.strip() and verification_article_url(s.url) == url
                            and s.read_text.strip() != s.title.strip()), None)
@@ -1716,8 +2701,13 @@ class Workflow:
             reasons = data.setdefault('platform_reasons', {})
             if source is None:
                 challenge['token'] = uuid4().hex
-                reasons['wechat'] = next((block.unavailable_reasons['wechat'] for block in result.blocks
-                                          if 'wechat' in block.unavailable_reasons), 'upstream_unavailable')
+                if len(pending) > 1:
+                    # Offer the next original without fetching it or discarding the failed challenge.
+                    pending.append(pending.pop(0))
+                    reasons['wechat'] = 'verification_required'
+                else:
+                    reasons['wechat'] = next((block.unavailable_reasons['wechat'] for block in blocks
+                                              if 'wechat' in block.unavailable_reasons), 'upstream_unavailable')
             else:
                 doc = direct_wechat.document(goal['goal_id'], url, source)
                 did = doc['doc_id']
@@ -1732,9 +2722,12 @@ class Workflow:
                         try:
                             accepted = await self._assess_documents(request, goal, [doc], budget)
                         except Exception as exc:
-                            if not (problem := provider_problem(exc)):
+                            if model.is_response_invalid(exc) or model.is_budget_stop(exc):
+                                problem = 'assessment_unavailable'
+                            elif problem := provider_problem(exc):
+                                reasons['model'] = problem
+                            else:
                                 raise
-                            reasons['model'] = problem
                     if problem:
                         # The exact challenged article was read. Consume this token once
                         # and retain only its public link, never an unassessed answer.
@@ -1746,8 +2739,9 @@ class Workflow:
                         data.setdefault('requested_original_ids', []).append(did)
                         await workflow_diandian.integrate(self, request, data)
                 pending.pop(0)
+                wechat_leads.remove(data, url)
                 unassessed = data.get('unassessed_wechat_links')
-                status['wechat'] = 'partial' if pending or unassessed else 'completed'
+                status['wechat'] = 'partial' if pending or unassessed or data.get('wechat_candidates') else 'completed'
                 if pending:
                     reasons['wechat'] = 'verification_required'
                 elif unassessed:
@@ -1877,7 +2871,7 @@ class Workflow:
 
     async def _plan(self,request,goals,platforms,data,queries,status,expansion,budget):
             from baoyan.web_sources import official_url
-            from .official import FACULTY_DIRECTORIES, URL_PATTERN
+            from .official import FACULTY_DIRECTORIES, URL_PATTERN, distinct_policy_query
             explicit_links = explicit_public_links(request.question, platforms)
             direct = [
                 query for platform, urls in explicit_links.items()
@@ -1891,6 +2885,10 @@ class Workflow:
             planning_platforms = [platform for platform in platforms if platform not in explicit_links]
             if explicit_links and not planning_platforms:
                 return direct
+            if (data.get('changed_application_school') and expansion == 0
+                    and len(goals) == 1 and planning_platforms == ['official']
+                    and (policy := workflow_fallback.replacement_policy_queries(goals[0]))):
+                return [Query(goal_id=goals[0]['goal_id'], platform='official', query=policy[0])]
             if 'official_recovery_query' in data:
                 if expansion != 0:
                     return []
@@ -1996,6 +2994,12 @@ class Workflow:
                         directory = FACULTY_DIRECTORIES.get((school, department))
                         if directory and urlsplit(q.source_url or q.query).hostname != urlsplit(directory[0]).hostname:
                             continue
+                if expansion and q.platform == 'official' and not verified_official and not q.post_filters:
+                    prior = [old['query'] for old in queries
+                             if (old['goal_id'], old['platform']) == pair
+                             and not old.get('source_url') and not old.get('post_filters')]
+                    q.query = distinct_policy_query(q.query, prior, workflow_fallback.term(goal, 'school'),
+                                                    workflow_fallback.term(goal, 'department'))
                 pairs.add(pair)
                 scoped_queries.append(q)
             planned=[q for q in scoped_queries if q.model_dump() not in queries and status.get(q.platform)!='unavailable']

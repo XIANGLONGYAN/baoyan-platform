@@ -86,6 +86,17 @@ def run(browser, width):
     expect(page.get_by_text('小红书结果缺少可核对的原文链接。', exact=True)).to_be_visible()
     expect(page.get_by_role('button', name='重试本轮', exact=True)).to_be_enabled()
     assert len(retried)==1 and len(opened)==2 and not errors, errors
+    report.update(reason='DIANDIAN_NETWORK_RESTRICTED')
+    page.reload()
+    expect(page.get_by_text('其他来源仍保留', exact=True)).to_be_visible()
+    recovery = page.get_by_role('region', name='小红书连接')
+    expect(recovery.get_by_text('小红书限制了当前网络，请稍后重试。', exact=True)).to_be_visible()
+    expect(recovery.get_by_role('button', name='登录小红书')).to_have_count(0)
+    assert len(retried)==1 and len(opened)==2
+    recovery.get_by_role('button', name='重试本轮', exact=True).click()
+    expect(page.get_by_text('本轮综合意见。', exact=False)).to_be_visible()
+    assert len(retried)==2 and len(opened)==2 and not errors, errors
+    assert '点点' not in page.locator('body').inner_text()
     print(width, 'passed', len(opened), 'opens', len(retried), 'retries', len(probes), 'probes')
     context.close()
 

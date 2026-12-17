@@ -198,6 +198,22 @@ def test_notice_download_rejects_short_http_bodies(monkeypatch, headers):
         reader.download('https://college.example.edu.cn/list.pdf', service.DOMAINS)
 
 
+def test_chinese_attachment_target_keeps_escaped_parameters_and_public_url(monkeypatch):
+    targets = []
+    response = SimpleNamespace(status=200, getheader={'Content-Type': 'application/pdf'}.get, read=lambda _: b'pdf')
+    connection = SimpleNamespace(request=lambda method, target, **kw: targets.append(target.encode('ascii')),
+                                 getresponse=lambda: response, close=lambda: None)
+    monkeypatch.setattr(reader, 'public_addresses', lambda *a: [])
+    monkeypatch.setattr(reader, 'connect_public_origin', lambda *a: None)
+    monkeypatch.setattr(reader.http.client, 'HTTPConnection', lambda *a, **kw: connection)
+    url = 'https://college.example.edu.cn/表 1%20a.pdf?key=a%2Fb+c&name=表'
+    assert reader.download(url, service.DOMAINS) == (url, 'application/pdf', b'pdf')
+    assert targets == [b'/%E8%A1%A8%201%20a.pdf?key=a%2Fb+c&name=%E8%A1%A8']
+    with pytest.raises(WebError, match='OFFICIAL_CONTENT_UNAVAILABLE'):
+        reader.download('https://college.example.edu.cn/\ud800', service.DOMAINS)
+    assert len(targets) == 1
+
+
 def test_sparse_notice_attachment_keeps_final_page_and_revision(monkeypatch):
     from reportlab.pdfgen.canvas import Canvas
 

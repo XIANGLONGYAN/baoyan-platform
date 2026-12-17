@@ -1,5 +1,6 @@
 """Local clocks and synthetic university pages, using the real subscription and inbox stores."""
 import json
+import multiprocessing
 import time
 
 import pytest
@@ -15,7 +16,7 @@ BASE = 'https://mp.weixin.qq.com/s/'
 START = 1788580800
 
 
-def active(tmp_path, monkeypatch, *, column, public_only, count, long=False, separate=False):
+def active(tmp_path, monkeypatch, *, column, public_only, count, long=False, separate=False, create=True):
     now = [START]
     monkeypatch.setattr(time, 'time', lambda: now[0])
     page = dict(url=PAGE, body_selector='.body', public_only=True)
@@ -55,7 +56,8 @@ def active(tmp_path, monkeypatch, *, column, public_only, count, long=False, sep
     path = tmp_path / 'test.db'
     store = Store(path)
     criteria = dict(name='测试号', publisher_id=PUBLISHER, unlisted_publisher=True, public_column_only=public_only)
-    assert store.add('alice', 'wechat', 'biz:' + PUBLISHER, '测试号', criteria, enabled=True, recurring_on_create=True)
+    if create:
+        assert store.add('alice', 'wechat', 'biz:' + PUBLISHER, '测试号', criteria, enabled=True, recurring_on_create=True)
     now[0] += 300
 
     def tick():
@@ -68,6 +70,89 @@ def active(tmp_path, monkeypatch, *, column, public_only, count, long=False, sep
             return [row[0] for row in db.execute("SELECT url FROM wechat_inbox WHERE owner='alice'")]
 
     return store, now, tick, inbox, urls, reads, index, details
+
+
+def _restart_stage(path, stage):
+    with pytest.MonkeyPatch.context() as patch:
+        store, now, tick, inbox, urls, reads, index, pages = active(
+            path, patch, column=False, public_only=True, count=6, create=stage == 'start')
+        if stage == 'start':
+            original = ws.wechat.read_article
+
+            def challenge(url, **kwargs):
+                if url == urls[2]:
+                    raise WebError('VERIFICATION_REQUIRED')
+                return original(url, **kwargs)
+
+            patch.setattr(ws.wechat, 'read_article', challenge)
+            assert tick()
+            assert reads == urls[:2]
+            assert sorted(inbox()) == urls[:2]
+        elif stage == 'resume':
+            now[0] += 600
+            assert not tick()
+            follow, = store.list('alice')
+            marker = follow['verification']
+            assert marker['url'] == urls[2]
+            assert store.resume_verification('alice', follow['id'], marker['token']) == 'ok'
+            assert not reads and not pages
+        else:
+            now[0] += 610
+            patch.setattr(ws, 'download', lambda *a, **kw: pytest.fail('must resume the saved batch'))
+            assert tick()
+            assert not tick()
+            assert reads == urls[2:]
+            assert sorted(inbox()) == urls
+            follow, = store.list('alice')
+            assert not follow['verification'] and not follow['error']
+        assert not index
+
+
+def test_verified_column_resumes_in_fresh_worker_without_relisting(tmp_path):
+    context = multiprocessing.get_context('spawn')
+    for stage in ('start', 'resume', 'finish'):
+        process = context.Process(target=_restart_stage, args=(tmp_path, stage))
+        process.start()
+        process.join(timeout=45)
+        if process.is_alive():
+            process.terminate()
+            process.join()
+            pytest.fail(f'Worker timed out during {stage}')
+        assert process.exitcode == 0, stage
+
+
+@pytest.mark.parametrize('long', [False, True])
+def test_reviewed_batch_survives_two_verifications_and_restart(tmp_path, monkeypatch, long):
+    store, now, tick, inbox, urls, reads, index, _ = active(
+        tmp_path, monkeypatch, column=False, public_only=True, count=13, long=long)
+    original = ws.wechat.read_article
+    pending = [urls[1], urls[4]]
+
+    def challenged(url, **kwargs):
+        if url in pending:
+            raise WebError('VERIFICATION_REQUIRED')
+        return original(url, **kwargs)
+
+    monkeypatch.setattr(ws.wechat, 'read_article', challenged)
+    for expected in (1, 4):
+        assert tick()
+        follow, = store.list('alice')
+        marker = follow['verification']
+        assert marker and marker['url'] == pending[0]
+        assert len(inbox()) == expected
+        assert not tick()
+        now[0] += 600
+        pending.pop(0)
+        restarted = Store(tmp_path / 'test.db')
+        assert restarted.resume_verification('alice', follow['id'], marker['token']) == 'ok'
+    for _ in range(4):
+        assert tick()
+        follow, = store.list('alice')
+        assert not follow['verification'] and not follow['error']
+        now[0] = follow['due']
+    assert sorted(inbox()) == sorted(urls)
+    assert sorted(reads) == sorted(urls)
+    assert not index
 
 
 @pytest.mark.parametrize('column,limit', [(False, 6), (True, 4)])

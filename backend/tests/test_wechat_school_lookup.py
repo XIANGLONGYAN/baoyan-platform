@@ -22,7 +22,8 @@ def source(tmp_path, monkeypatch):
     for option, value in [('SELECTED_IDS', '[]'), ('UNIVERSITY_ACCOUNTS', '{}'), ('PUBLIC_SOURCE_PAGES', '{}')]:
         monkeypatch.setenv('BAOYAN_WECHAT_' + option, value)
     store = Store(tmp_path / 'isolated.db')
-    state = SimpleNamespace(owner='alice', pages={}, publishers={}, visits=[], originals=[], blocked=set(), searches=[], stamp=1778900000)
+    state = SimpleNamespace(owner='alice', pages={}, publishers={}, visits=[], originals=[], blocked=set(),
+                            searches=[], stamp=1778900000, published={})
     app = FastAPI()
     app.include_router(follow_api.create_router(store, None, lambda: state.owner))
 
@@ -48,7 +49,7 @@ def source(tmp_path, monkeypatch):
         slug = url.removeprefix(BASE)
         label, publisher = state.publishers.get(slug, ('校园体育', 'another01'))
         html = (f'<html><head><script>var biz = "{publisher}";\nvar mid = "{slug}";\nvar idx = "1";\n'
-                f'var ct = "{state.stamp}";</script></head><body><h1 id="activity-name">公开推文 {slug}</h1>'
+                f'var ct = "{state.published.get(slug, state.stamp)}";</script></head><body><h1 id="activity-name">公开推文 {slug}</h1>'
                 f'<div id="js_name">{label}</div><div id="js_content">学校公开原文</div></body></html>')
         return url, 'text/html', html.encode()
 
@@ -60,8 +61,193 @@ def source(tmp_path, monkeypatch):
         yield client, state, store
 
 
+@pytest.mark.parametrize('query, expected', [
+    ('保研人', '"保研人" 公众号'),
+    ('微信公众号：保研人', '"保研人" 公众号'),
+    ('保研圈', '"保研圈" 公众号'),
+    ('保研喵Pro', '"保研喵Pro" 公众号'),
+    ('保研', '保研'),
+    ('高校 保研', '高校 保研'),
+    ('北航', '北京航空航天大学'),
+    ('天大', '天津大学'),
+    ('上理工公众号', '上海理工大学'),
+    ('上海理工', '上海理工大学'),
+    ('天大研究生会', '天大研究生会'),
+    ('浙江大学化学系', '浙江大学化学系'),
+    ('样例大学教育学部', '样例大学教育学部'),
+    ('青大', '青大'),
+    ('广大', '广大'),
+    ('北京大学计算机学院公众号', '北京大学计算机学院'),
+])
+def test_account_lookup_uses_short_name_with_wechat_domain(source, monkeypatch, query, expected):
+    client, state, store = source
+    queries = []
+
+    async def search(self, term):
+        if self.domains == (ws.WECHAT_DOMAIN,):
+            queries.append(term)
+        return []
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    response = client.post('/wechat-account-lookup', json={'query': query})
+    assert response.status_code == 200
+    assert queries == [expected + ' site:' + ws.WECHAT_DOMAIN]
+    assert not store.list(state.owner)
+
+
 def lookup(client):
     return client.post('/wechat-account-lookup', json={'query': NAME})
+
+
+@pytest.mark.parametrize('short, full', [
+    ('厦大化学化工学院', '厦门大学化学化工学院'),
+    ('西安交大电气工程学院', '西安交通大学电气工程学院'),
+    ('浙大计算机科学与技术学院', '浙江大学计算机科学与技术学院'),
+    ('清华计算机系', '清华大学计算机系'),
+    ('上海理工机械工程学院', '上海理工大学机械工程学院'),
+])
+def test_unit_name_suggests_an_exact_verified_label_in_either_direction(source, monkeypatch, short, full):
+    client, state, store = source
+
+    async def search(self, term):
+        return [dict(url=BASE + slug, title=full + ' 资讯') for slug in state.publishers]
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    for query, other in ((short, full), (full, short)):
+        state.publishers = {'101': ('其他大学化学化工学院', 'sample001'),
+                            '102': (other + '助手', 'sample002'), '103': (other, 'sample003'),
+                            '104': (query, 'sample004'), '105': (other, 'sample005')}
+        result = client.post('/wechat-account-lookup', json={'query': query})
+        assert result.status_code == 200
+        assert [m['label'] for m in result.json()] == [query, other, other]
+        assert {m['publisher_id'] for m in result.json()} == {'sample003', 'sample004', 'sample005'}
+        assert all(not m['official_evidence_url'] for m in result.json())
+        assert not store.list('alice')
+
+
+@pytest.mark.parametrize('query', ['南大商学院', '青大文学院', '复旦大学', '浙大保研圈', '厦大', '保研人'])
+def test_no_alias_expansion_for_ambiguous_school_or_brand(query):
+    assert follow_api._unit_names(query) == (query,)
+
+
+def test_short_unit_query_prioritizes_full_name_for_verification(source, monkeypatch):
+    client, state, store = source
+
+    async def search(self, term):
+        assert term == '武大新闻与传播学院 site:mp.weixin.qq.com'
+        return [dict(url=BASE + '101', title='其他大学新闻与传播学院招生'),
+                dict(url=BASE + '102', title='武汉大学新闻与传播学院招生')]
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    state.blocked = {BASE + '101', BASE + '102'}
+    response = client.post('/wechat-account-lookup', json={'query': '武大新闻与传播学院'})
+    assert response.status_code == 422
+    assert response.json()['detail']['verification_url'] == BASE + '102'
+    assert state.originals == [BASE + '102']
+    assert not store.list('alice')
+
+
+@pytest.mark.parametrize('name', ['保研论坛', '示例大学管理学院', '示例大学'])
+@pytest.mark.parametrize('restricted', [False, True])
+def test_name_probe_only_opens_one_article_if_challenged(source, monkeypatch, name, restricted):
+    client, state, store = source
+
+    async def search(self, term):
+        return [
+            dict(url=BASE + '101', title=name + '相关机构介绍', snippet='| **' + name + '** |'),
+            dict(url=BASE + '102', title='会议', snippet='# ' + name),
+            dict(url=BASE + '103', title='招生动态', snippet='# 招生动态\n**' + name + '**\n报名须知'),
+            *[dict(url=BASE + str(i), title='近期新闻') for i in range(104, 107)],
+        ]
+
+    def article(url, **kwargs):
+        state.originals.append(url)
+        raise WebError('OFFICIAL_ACCESS_RESTRICTED' if restricted else 'VERIFICATION_REQUIRED')
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    monkeypatch.setattr(ws.wechat, 'read_article', article)
+    response = client.post('/wechat-account-lookup', json={'query': name})
+    assert state.originals == [BASE + '103']
+    if restricted:
+        assert response.status_code == 503
+        assert 'verification_url' not in response.json()['detail']
+    else:
+        assert response.status_code == 422
+        assert response.json()['detail']['verification_url'] == BASE + '103'
+    assert not store.list(state.owner)
+
+
+def test_school_mention_only_ranks_challenges_after_checking_all_publishers(source, monkeypatch):
+    client, state, store = source
+    school = '西安交通大学'
+    async def search(self, term):
+        assert term == school + ' site:mp.weixin.qq.com'
+        return [dict(url=BASE + '101', title='各校招生'),
+                dict(url=BASE + '102', title=school + '招生安排'),
+                dict(url=BASE + '103', title='近期消息')]
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{"school001":"https://www.xjtu.edu.cn/"}')
+    state.blocked = {BASE + str(i) for i in range(101, 104)}
+    response = client.post('/wechat-account-lookup', json={'query': '西安交大'})
+    assert response.status_code == 422
+    assert response.json()['detail']['verification_url'] == BASE + '102'
+    assert set(state.originals) == state.blocked
+    state.blocked.remove(BASE + '103')
+    state.publishers = {'103': (school, 'school001')}
+    response = client.post('/wechat-account-lookup', json={'query': '西安交大'})
+    assert response.status_code == 200
+    assert [m['url'] for m in response.json()] == [BASE + '103']
+    assert not store.list(state.owner)
+
+
+def test_standalone_school_hint_cannot_certify_a_department_or_unreviewed_namesake(source, monkeypatch):
+    client, state, store = source
+    async def search(self, term):
+        if self.domains != (ws.WECHAT_DOMAIN,):
+            return []
+        return [dict(url=BASE + '101', title='招生季', snippet='**示例大学**'),
+                dict(url=BASE + '102', title='其他通知')]
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    state.publishers = {'101': ('示例大学化学学院', 'sample001'), '102': ('示例大学', 'sample002')}
+    response = client.post('/wechat-account-lookup', json={'query': '示例大学'})
+    assert response.status_code == 200 and response.json() == []
+    assert state.originals == [BASE + '101', BASE + '102']
+    assert not store.list(state.owner)
+
+
+@pytest.mark.parametrize('query', ['保研论坛', '青年材料社', '样例大学经济学院'])
+def test_account_verification_prioritizes_index_clues_but_never_saves_them(source, monkeypatch, query):
+    client, state, store = source
+
+    async def search(self, term):
+        return [dict(url=BASE + '101', title='不相关的文章'),
+                dict(url=BASE + '102', title='最新通知', snippet=f'来自{query}'),
+                dict(url=BASE + '103', title=query + '本周汇总')]
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    state.blocked = {BASE + str(n) for n in (101, 102, 103)}
+    result = client.post('/wechat-account-lookup', json={'query': query})
+    assert result.status_code == 422
+    assert result.json()['detail']['verification_url'] == BASE + '103'
+    assert not store.list('alice')
+    state.blocked.remove(BASE + '103')
+    result = client.post('/wechat-account-lookup', json={'query': query})
+    assert result.status_code == 422
+    assert result.json()['detail']['verification_url'] == BASE + '102'
+    assert not store.lookup_receipt('alice', BASE + '103', 'another01')
+    state.blocked.clear()
+    state.originals.clear()
+    state.publishers = {'101': (query + '助手', 'sample001'), '102': (query, 'sample002'),
+                        '103': (query, 'sample003')}
+    result = client.post('/wechat-account-lookup', json={'query': query})
+    assert result.status_code == 200
+    assert [m['label'] for m in result.json()] == [query, query, query + '助手']
+    assert state.originals[0] == BASE + '103'
+    assert sorted(state.originals) == [BASE + '101', BASE + '102', BASE + '103']
+    assert {m['publisher_id'] for m in result.json()[:2]} == {'sample002', 'sample003'}
+    assert not store.list('alice')
 
 
 @pytest.mark.parametrize('location', ['second', 'late'])
@@ -120,6 +306,29 @@ def test_same_name_publishers_do_not_collapse_across_pages(source):
     result = lookup(client)
     assert result.status_code == 200 and len(state.originals) <= 6
     assert {item['publisher_id'] for item in result.json() if item['label'] == NAME} == {'sample001', 'sample002'}
+    assert not store.list('alice')
+
+
+@pytest.mark.parametrize('case', ['same_name', 'challenge', 'empty', 'invalid'])
+def test_name_label_keeps_identity_and_error_boundaries(source, case):
+    client, state, store = source
+    query = '公众号：' + NAME if case != 'invalid' else '微信公众号：'
+    if case == 'same_name':
+        state.pages[SITE+'one'] = [(NAME, '101'), (NAME, '102')]
+        state.publishers = {'101': (NAME, 'sample001'), '102': (NAME, 'sample002')}
+    if case == 'challenge':
+        state.pages[SITE+'one'] = [(NAME, '101')]
+        state.blocked = {BASE+'101'}
+    response = client.post('/wechat-account-lookup', json={'query': query})
+    if case == 'same_name':
+        assert response.status_code == 200
+        assert {m['publisher_id'] for m in response.json()} == {'sample001', 'sample002'}
+    elif case == 'challenge':
+        assert response.status_code == 422 and response.json()['detail']['code'] == 'VERIFICATION_REQUIRED'
+    elif case == 'empty':
+        assert response.status_code == 200 and response.json() == []
+    else:
+        assert response.status_code == 422 and not state.searches
     assert not store.list('alice')
 
 

@@ -10,6 +10,36 @@ from baoyan.modules.information_search import workflow_model
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('platform,other_goal,filters,change', [
+    ('official', False, [], True), ('zhihu', False, [], False),
+    ('official', True, [], False), ('official', False, ['限定条件'], False),
+])
+async def test_policy_retry_only_diversifies_the_same_unfiltered_official_goal(
+    monkeypatch, platform, other_goal, filters, change
+):
+    from baoyan.modules.information_search.workflow_runtime import Query, QueryPlan, Workflow
+
+    question = '合成大学 2027年 接收推免生 申请条件'
+    query = Query(platform=platform, goal_id='g1', query=question, post_filters=filters)
+    previous = dict(query.model_dump(), goal_id='g2' if other_goal else 'g1', query=question + ' 通知')
+
+    async def plan(*args, validator, **kwargs):
+        proposal = QueryPlan(queries=[query])
+        validator(proposal)
+        return proposal
+
+    monkeypatch.setattr(workflow_model, 'call', plan)
+    runtime = SimpleNamespace(store=SimpleNamespace(recent=lambda *args: []), runner=None, feedback_reader=None)
+    request = SimpleNamespace(task_id='task', question=question, model_choice='deepseek-flash')
+    goal = dict(goal_id='g1', school=dict(value='合成大学'), department=dict(value=''))
+    result = await Workflow._plan(runtime, request, [goal], [platform], dict(owner_for_links='test'),
+                                  [previous], {}, 1, None)
+    assert len(result) == 1
+    assert result[0].query == ('合成大学 2027 接收推免生 工作办法 申请条件' if change else question)
+    assert result[0].post_filters == filters
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize('code',['SEARCH_CONTEXT_BUDGET','SEARCH_ACTIVE_BUDGET'])
 async def test_second_document_expansion_budget_keeps_first_card(tmp_path,monkeypatch,code):
     from fastapi import HTTPException

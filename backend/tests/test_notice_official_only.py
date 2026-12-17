@@ -12,6 +12,20 @@ from baoyan.modules.official_notices import following as f, reader, service
 from test_notice_quota import BASE, DATE, FIRST, FLAG, SECTION, STOP, TAIL, TITLE, host
 
 
+def test_campus_title_alerts_require_matching_office_and_feature(monkeypatch):
+    target = dict(school='中国传媒大学', department='招生处', background=True)
+    monkeypatch.delenv('OFFICIAL_NOTICE_TITLE_ALERTS', raising=False)
+    assert not service.registered_watch(target, ())
+    monkeypatch.setenv('OFFICIAL_NOTICE_TITLE_ALERTS', '1')
+    assert service.registered_watch(target, ()) == (
+        'https://yz.cuc.edu.cn/8549/list.htm',
+        'https://yz.cuc.edu.cn/tm/list.htm',
+        'https://yz.cuc.edu.cn/8544/list.htm',
+    )
+    for other in [dict(department='研究生院'), dict(school='其他大学'), dict(background=False)]:
+        assert not service.registered_watch(dict(target, **other), ())
+
+
 @pytest.fixture
 def panel(host, monkeypatch, tmp_path):
     monkeypatch.setitem(official_direct._ADMISSIONS, (host.target.school, host.target.department), SECTION)

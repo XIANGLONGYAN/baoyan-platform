@@ -20,7 +20,7 @@ START = int(datetime(2026, 12, 1, 1, tzinfo=timezone(timedelta(hours=8))).timest
 
 @pytest.mark.parametrize('scenario', ['old', 'stored_long', 'stored_short', 'fresh', 'blocked',
                                       'secondary_blocked', 'other_owner', 'quota', 'stored_outage',
-                                      'stored_foreign'])
+                                      'stored_foreign', 'split_topic'])
 def test_unlisted_scheduled_check_looks_beyond_old_index_result(tmp_path, monkeypatch, scenario):
     now = [START]
     monkeypatch.setattr(time, 'time', lambda: now[0])
@@ -56,7 +56,8 @@ def test_unlisted_scheduled_check_looks_beyond_old_index_result(tmp_path, monkey
         if scenario == 'blocked' or scenario == 'secondary_blocked' and url == NEW:
             raise WebError('VERIFICATION_REQUIRED')
         mid = '2' if url == NEW else '1'
-        return dict(title='材料研究', text='正文', publisher='合成号', publisher_id=BIZ,
+        title, text = ('人才选材', '料想会有变化') if scenario == 'split_topic' else ('材料研究', '正文')
+        return dict(title=title, text=text, publisher='合成号', publisher_id=BIZ,
                     publisher_alias='', article_key=(BIZ, mid, '1'),
                     published_at=START + 1 if mid == '2' else 1636539851)
 
@@ -72,7 +73,9 @@ def test_unlisted_scheduled_check_looks_beyond_old_index_result(tmp_path, monkey
 
     inbox = tick()
     follow, = store.list('alice')
-    if scenario in {'stored_outage', 'stored_foreign'}:
+    if scenario == 'split_topic':
+        assert reads == [OLD, NEW] and not inbox and follow['recurring_enabled']
+    elif scenario in {'stored_outage', 'stored_foreign'}:
         assert not reads and not inbox
         assert follow['error'] == 'FOLLOW_TEMPORARILY_UNAVAILABLE' and follow['recurring_enabled']
     elif scenario == 'quota':

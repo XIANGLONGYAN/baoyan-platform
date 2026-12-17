@@ -113,7 +113,7 @@ function Digest({ owner }: { owner: string }) {
   return <section className="message-digest" aria-labelledby="digest-title">
     <div className="digest-heading">
       <PageHead title={<span id="digest-title">消息速递</span>}
-        description={following.isSuccess && accounts.isSuccess ? `${count} 个关注来源` : undefined}
+        description={count > 0 && following.isSuccess && accounts.isSuccess ? `已关注 ${count} 个院校和公众号来源` : undefined}
         actions={<>
           <button type="button" className="button button--secondary" onClick={() => setScheduling(true)}>关键词定时推送</button>
           {!official && <button type="button" className="button button--secondary" onClick={() => setAddingWechat(true)}>添加公众号</button>}

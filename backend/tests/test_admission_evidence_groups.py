@@ -44,6 +44,15 @@ def assess(question=QUESTION, body=BODY, title=TITLE, platform='official', overr
     return out
 
 
+def test_full_delivery_clauses_keep_separate_original_ids_even_without_an_attachment():
+    body = BODY.split(CHECKLIST)[0]
+    parts = runtime.paragraphs(body)
+    assert [part['text'] for part in parts[4:7]] == [FORM, MAIL, REFERENCE]
+    assert [part['paragraph_id'] for part in parts[4:7]] == ['p5', 'p6', 'p7']
+    assert [e.quote for e in assess(body=body).evidence] == [MAIL, FORM, REFERENCE]
+    assert runtime._application_section(body) == '\n'.join(['二、申请材料', FORM, MAIL, REFERENCE])
+
+
 def test_application_delivery_conditions_and_limited_documents_survive_an_invalid_paraphrase():
     out = assess()
     assert [e.quote for e in out.evidence] == [MAIL, CHECKLIST, FORM, REFERENCE]

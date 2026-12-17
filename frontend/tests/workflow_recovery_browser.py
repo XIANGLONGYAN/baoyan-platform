@@ -15,6 +15,7 @@ OFFICIAL_HINTS = {
     'separate_person_direction': '本轮未开始。请先输入学校、学院和老师姓名，查询研究方向。',
     'separate_intake_direction': '本轮未开始。请分别查询该年招生通知和导师研究方向。',
     'official_read_incomplete': '官网资料暂时没能读完，请稍后重试。',
+    'official_column_only': '通知正文暂时无法读取，可到学校招生栏目查看。',
     'no_matching_direction': '已读取的官网资料里没有找到符合这一方向的导师。可以换个关键词再试。',
 }
 
@@ -75,6 +76,8 @@ def run(browser, width, case):
         initial.update(state='failed', platform_reasons={'model': 'quota_unavailable'})
     if case in OFFICIAL_HINTS:
         initial.update(state='failed', platform_reasons={'model': 'quota_unavailable', 'official': case})
+    if case == 'official_column_only':
+        initial.update(checked_source_links=[dict(url='https://gs.gzu.edu.cn/sszs/list.htm', title='贵州大学招生栏目')])
     if case == 'no_more':
         initial['platform_reasons']['official'] = 'no_additional_originals'
     if case in ('wrong_intake', 'no_checklist'):
@@ -155,9 +158,9 @@ def run(browser, width, case):
             nav.get_by_text('其余 3 条').click()
             expect(nav.get_by_role('link')).to_have_count(6)
             expect(nav.get_by_role('link', name='文章6')).to_have_attribute('href','https://mp.weixin.qq.com/s/abc6')
-            expect(button('已验证，继续搜索')).to_have_count(0)
+            expect(button('返回后，继续搜索')).to_have_count(0)
         if case == 'partial_actions':
-            expect(button('已验证，继续搜索')).to_be_visible()
+            expect(button('返回后，继续搜索')).to_be_visible()
             expect(page.get_by_text('小红书 · 本轮检索中断')).to_be_visible()
             expect(page.get_by_text('本次没有找到符合要求的可读资料。')).to_have_count(0)
         if case in RESTARTS:
@@ -206,6 +209,12 @@ def run(browser, width, case):
         if case in OFFICIAL_HINTS:
             expect(page.get_by_role('alert')).to_contain_text(OFFICIAL_HINTS[case])
             expect(page.get_by_text('搜索服务暂时不可用', exact=False)).to_have_count(0)
+        if case == 'official_column_only':
+            nav = page.get_by_role('navigation', name='学校官网')
+            link = nav.get_by_role('link', name='贵州大学招生栏目')
+            expect(link).to_have_attribute('href', 'https://gs.gzu.edu.cn/sszs/list.htm')
+            expect(link).to_have_attribute('target', '_blank')
+            expect(page.get_by_text('已核对的原文', exact=True)).to_have_count(0)
         if case == 'no_checklist':
             expect(page.get_by_text('已读资料里没找到申请材料清单。请查看同年招生简章或申请通知。')).to_be_visible()
         if case == 'model_down':

@@ -40,7 +40,7 @@ TOPICS = (
     (r'导师|师资|教师|课题组|主页|研究方向|研发方向', r'导师|师资|教师|课题组|研究方向|研发方向|研究领域|研究兴趣|主要从事|个人主页'),
 )
 DETAIL_TERMS = re.compile(r'报名|申请|时间|截止|截至|条件|流程|要求|方式|安排|研究方向|研发方向|招生')
-LIST_PATH = re.compile(r'/listm?\d*\.psp$|/search(?:[/.]|$)|/(?:list\d*|more|p\d+)\.(?:html?|aspx?)$', re.I)
+LIST_PATH = re.compile(r'/listm?\d*\.psp$|/search(?:[/.]|$)|/ssjgy?\.jsp$|/(?:list\d*|more|p\d+)\.(?:html?|aspx?)$', re.I)
 INDEX_PATH = re.compile(r'/index(?:_\d+)?\.(?:html?|aspx?)$', re.I)
 REPOST = re.compile(r'转载|转发|转自|摘自')
 BLOCKED = {'OFFICIAL_ADDRESS_BLOCKED', 'OFFICIAL_REDIRECT_BLOCKED', 'OFFICIAL_URL_REQUIRED'}
@@ -49,6 +49,9 @@ UNREADABLE_BROWSER_ERRORS = {'OFFICIAL_CONTENT_UNAVAILABLE', 'OFFICIAL_PAGE_UNRE
 SHARED_DOWNLOAD_ERRORS = {'OFFICIAL_DNS_FAILED', 'OFFICIAL_CONNECTION_FAILED', 'OFFICIAL_HTTP_ERROR', 'OFFICIAL_REDIRECT_LIMIT'}
 # Confirmed institutional domains from the universities' own sites.
 SCHOOL_DOMAINS = {
+    '云南大学': 'ynu.edu.cn',
+    '华中农业大学': 'hzau.edu.cn',
+    '山东师范大学': 'sdnu.edu.cn',
     '天津大学': 'tju.edu.cn',
     '上海交通大学': 'sjtu.edu.cn',
     '华东理工大学': 'ecust.edu.cn',
@@ -57,6 +60,39 @@ SCHOOL_DOMAINS = {
     '中南大学': 'csu.edu.cn',
     '浙江大学': 'zju.edu.cn',
     '复旦大学': 'fudan.edu.cn',
+    '东南大学': 'seu.edu.cn',
+    '南开大学': 'nankai.edu.cn',
+    '南京航空航天大学': 'nuaa.edu.cn',
+    '北京航空航天大学': 'buaa.edu.cn',
+    '大连理工大学': 'dlut.edu.cn',
+    '兰州大学': 'lzu.edu.cn',
+    '中国传媒大学': 'cuc.edu.cn',
+    '苏州大学': 'suda.edu.cn',
+    '西安建筑科技大学': 'xauat.edu.cn',
+    '广西大学': 'gxu.edu.cn',
+    '新疆大学': 'xju.edu.cn',
+    '海南大学': 'hainanu.edu.cn',
+    '中国人民大学': 'ruc.edu.cn',
+    '厦门大学': 'xmu.edu.cn',
+    '太原理工大学': 'tyut.edu.cn',
+    '湖南师范大学': 'hunnu.edu.cn',
+    '东北师范大学': 'nenu.edu.cn',
+    '南昌大学': 'ncu.edu.cn',
+    '贵州大学': 'gzu.edu.cn',
+    '福建师范大学': 'fjnu.edu.cn',
+    '哈尔滨工程大学': 'hrbeu.edu.cn',
+    '西南财经大学': 'swufe.edu.cn',
+    '河北大学': 'hbu.edu.cn',
+    '河南大学': 'henu.edu.cn',
+    '江苏大学': 'ujs.edu.cn',
+    '四川农业大学': 'sicau.edu.cn',
+    '武汉理工大学': 'whut.edu.cn',
+    '东北林业大学': 'nefu.edu.cn',
+    '上海理工大学': 'usst.edu.cn',
+    '暨南大学': 'jnu.edu.cn',
+    '中国农业大学': 'cau.edu.cn',
+    '吉林大学': 'jlu.edu.cn',
+    '北京科技大学': 'ustb.edu.cn',
 }
 
 
@@ -204,12 +240,12 @@ def institution_domain(url):
 
 def is_site_label(value, site_name):
     return (value == site_name or value in {'通知公告', '研究生院', '官网', '新闻中心', '招生网'}
-            or re.fullmatch(r'[㐀-鿿]{1,40}(?:大学|学院|学部|系|研究生院|研究院|研究所|官网|通知公告|新闻中心|招生网)', value))
+            or re.fullmatch(r'[㐀-鿿]{1,40}(?:大学|学院|学部|系|研究生院|研究院|研究所|官网|通知公告|新闻中心|招生(?:信息)?网)', value))
 
 
 def split_site_labels(title, site_name):
     labels = []
-    for match in reversed(list(re.finditer(r'\s*[-|｜—]+\s*([^-|｜—]+)', title))):
+    for match in reversed(list(re.finditer(r'\s*[-|｜—_]+\s*([^-|｜—_]+)', title))):
         label = match[1].strip()
         if not is_site_label(label, site_name):
             break
@@ -247,16 +283,23 @@ PUBLISHER_PREFIX = (r'(?:(?:版权所有|Copyright)\s*[：:]?\s*'
 def school_owns_page(page, school):
     if not school:
         return True
+    if re.search(r'/search(?:[./]|$)', urlsplit(page['url']).path, re.I):
+        return False
     domain = institution_domain(page['url'])
     verified_domain = SCHOOL_DOMAINS.get(school)
     if verified_domain and domain != verified_domain:
         return False
+    if page.get('_admissions_issuer') == (school, page['url']):
+        return True
     if verified_domain and school in re.sub(r'\s+', '', page['title'] + page['text']):
         return True
     site_name = re.sub(r'\s+', '', page.get('site_name') or '')
     if any(label.startswith(school) for label in re.split(r'[|｜·—]', site_name)):
         return True
     # University CMS templates often put the issuing unit after the article title.
+    if any(re.fullmatch(re.escape(school) + r'(?:研究生院|(?:研究生)?招生(?:信息)?网)', label)
+           for label in page.get('site_labels', ())):
+        return True
     if any(re.fullmatch(re.escape(school) + r'(?:[㐀-鿿]{1,24}(?:学院|学部|系|研究院|研究生院))?', label)
            for label in page.get('site_labels', ())):
         return True
@@ -351,6 +394,200 @@ def excerpt_from(page, school, department, topic, *, allow_title_evidence=False)
     return text.strip()[:260] if allow_title_evidence and topic.search(title) else ''
 
 
+def _visible_portal_evidence(tag):
+    return not any(node.name in ('article', 'main', 'aside', 'blockquote', 'template', 'head', 'noscript')
+                   or node.get('role') == 'main' or node.has_attr('hidden') or node.has_attr('inert')
+                   or node.get('aria-hidden') == 'true'
+                   or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', node.get('style', ''), re.I)
+                   for node in (tag, *tag.parents))
+
+
+def _graduate_portal_links_home(tree, domain):
+    """A generic graduate portal title needs an explicit link to the campus root."""
+    for link in tree.select('a[href]'):
+        if (link.get_text(strip=True) not in ('学校主页', '学校首页', '学校官网', '校主页')
+                or not re.fullmatch(r'https?://(?:www\.)?' + re.escape(domain) + '/?', link['href'].strip())):
+            continue
+        if not _visible_portal_evidence(link) or link.find_parent('footer'):
+            continue
+        if link.find_parent(['header', 'nav']) or link.find_parent(class_='header'):
+            return True
+    return False
+
+
+def admissions_home_matches(raw, domain, school):
+    from bs4 import BeautifulSoup, NavigableString
+
+    tree = BeautifulSoup(raw, 'html.parser')
+    if not tree.title or not re.search(r'研招|研究生(?:院|招生)', tree.title.get_text(strip=True)):
+        return False
+    for link in tree.select('a[href]'):
+        if link.get_text(strip=True) != school:
+            continue
+        if re.fullmatch(r'https?://(?:www\.)?' + re.escape(domain) + '/?', link['href'].strip()):
+            return True
+    if any(meta['content'].strip() == school + '研究生院' for meta in tree.select('meta[content]')):
+        return True
+    copyright_line = re.compile(r'版权所有[©\s]*' + re.escape(school) + r'(?=\s|$|[，,。])|'
+                                + re.escape(school) + r'(?:研究生招生办公室|研究生院)?[@\s]*版权所有')
+    if any(copyright_line.search(line) for line in tree.stripped_strings):
+        return True
+    # Some admission portals name the graduate office in a copyright line
+    # at the bottom of the page. Never infer ownership from an article quote.
+    office = re.compile(r'^版权所有\s*[：:]\s*©?\s*' + re.escape(school)
+                        + r'(?:研究生院|研究生招生办公室)?(?=$|[\s|｜，,。])')
+    title = tree.title.get_text(strip=True)
+    generic = title in ('研究生院', '研究生招生网', '研究生招生信息网', '研招网')
+    # Legacy campus templates sometimes omit the optional body tag.
+    body = tree.body or (tree.html if generic else None)
+    if not body or not (title.startswith(school) or (generic and _graduate_portal_links_home(tree, domain))):
+        return False
+    lines = body.find_all(string=lambda value: type(value) is NavigableString and value.strip())
+    for line in lines[-20:]:
+        if generic and not re.fullmatch(r'版权所有\s*[：:]\s*©?\s*' + re.escape(school)
+                                        + r'(?:研究生院|研究生招生办公室)', line.strip()):
+            continue
+        if (office.match(line.strip()) and line.parent.name in ('p', 'div', 'span', 'h1', 'h2', 'footer', 'small')
+                and not line.find_parent(['nav', 'a']) and _visible_portal_evidence(line.parent)):
+            return True
+    return False
+
+
+def campus_links_office(raw, school, office_host):
+    """Require a named university home page and a direct graduate-office link."""
+    from bs4 import BeautifulSoup
+
+    tree = BeautifulSoup(raw, 'html.parser')
+    if not tree.title or not re.fullmatch(
+            re.escape(school) + r"(?:[\s|｜—-]+[A-Za-z .&'-]{1,85}(?:University|College))?",
+            tree.title.get_text(strip=True), re.I):
+        return False
+    for link in tree.select('a[href]'):
+        if (not re.fullmatch(r'研究生(?:教育|培养|院|招生(?:信息网|网|办公室)?)|研招网', ''.join(link.stripped_strings))
+                or link.has_attr('hidden') or link.find_parent(hidden=True)
+                or link.find_parent(['article', 'blockquote', 'template'])):
+            continue
+        target = official_url(link['href'].strip())
+        if not target:
+            continue
+        dest = urlsplit(target)
+        if dest.netloc.lower() == office_host and dest.path == '/' and not dest.query:
+            return True
+    return False
+
+
+def verify_admissions_home(page, school):
+    url = page['url']
+    origin = urlsplit(url)
+    domain = institution_domain(url)
+    if (not domain.endswith('.edu.cn')
+            or not official_url(url, DOMAINS) or competing_school(page['title'], school)
+            or SCHOOL_DOMAINS.get(school, domain) != domain
+            or any(host == domain and name != school for name, host in SCHOOL_DOMAINS.items())):
+        return False
+    text = re.sub(r'\s+', '', page['title'] + page['text'][:1200])
+    if school not in text or not re.search('推免|推荐免试|免试攻读', text):
+        return False
+
+    # Some admissions offices still publish HTTP articles. Only corroborate
+    # explicit university-wide titles against the HTTPS institutional homepage.
+    campus = origin.scheme == 'http'
+    if campus:
+        title = re.sub(r'[\s\u200b\ufeff]', '', page['title'])
+        if not re.match(re.escape(school) + r'(?:关于|20\d{2}年)', title) or not re.search(
+                r'推免|推荐免试|免试攻读', title):
+            return False
+    home = f'https://www.{domain}/' if campus else urljoin(url, '/')
+
+    def read_home(address):
+        def check(target):
+            parsed = urlsplit(target)
+            if parsed.scheme != 'https' or parsed.netloc != urlsplit(address).netloc:
+                raise WebError('OFFICIAL_REDIRECT_BLOCKED')
+
+        final, mime, html = download(address, DOMAINS, check_redirect=check)
+        check(final)
+        return html if 'html' in mime.casefold() else None
+
+    raw = read_home(home)
+    if not raw:
+        return False
+    if campus:
+        from bs4 import BeautifulSoup
+        heading = BeautifulSoup(raw, 'html.parser').title
+        return bool(heading and heading.get_text(strip=True) == school)
+    if admissions_home_matches(raw, domain, school):
+        return True
+    # Some graduate sites give their full name in the title but omit a
+    # copyright or university backlink. Check the reverse link on the HTTPS
+    # campus root. Never visit an address extracted from an untrusted page.
+    title = re.sub(r'\s+', '', page['title'])
+    if (school in SCHOOL_DOMAINS or origin.hostname == 'www.' + domain
+            or not re.match(re.escape(school) + r'(?:关于)?20\d{2}年接收(?:推荐免试|推免|优秀应届)', title)
+            or not re.search(r'推免|推荐免试|免试攻读', title)
+            or re.search('学院|学部|转载|转发|目录|名单|汇总|推荐资格', title)):
+        return False
+    from bs4 import BeautifulSoup
+    office_title = BeautifulSoup(raw, 'html.parser').title
+    if not office_title or not _admission_portal_title(office_title.get_text(strip=True), school):
+        return False
+    campus_home = read_home(f'https://www.{domain}/')
+    return bool(campus_home and campus_links_office(campus_home, school, origin.hostname))
+
+
+def _admission_portal_title(title, school):
+    return bool(school and re.fullmatch(
+        re.escape(school) + r'(?:研究生招生(?:信息)?网|研招网|研究生院)', re.sub(r'\s+', '', title)))
+
+
+def admission_body_heading(page, school):
+    """Some admission sites title every document with the portal name."""
+    if (not school or page.get('article_heading') or urlsplit(page['url']).scheme != 'https'
+            or not _admission_portal_title(page['title'], school)):
+        return None
+    heading = (r'^' + re.escape(school) + r'(?:关于)?20\d{2}年(?:招收|接收)'
+               r'(?:推荐免试研究生|推免生|推荐免试攻读研究生)(?:[（(]含直博生[）)])?'
+               r'(?:工作|招生)?(?:办法|章程|通知|细则)[ \t]*$')
+    matches = list(re.finditer(heading, page['text'][:3000], re.M))
+    if len(matches) != 1:
+        return None
+    match = matches[0]
+    body = page['text'][match.end():]
+    if (not re.match(r'\s*(?:发布时间|发布日期|时间)[：:]\s*20\d{2}[-年./]\d{1,2}[-月./]\d{1,2}', body)
+            or not re.search('我校|本校', body[:600])
+            or not re.search('申请条件|报名条件|接收条件|推免资格|推荐免试资格|申请材料', body[:2500])):
+        return None
+    return dict(page, article_heading=match[0].strip(), text=page['text'][match.start():])
+
+
+def _intake_heading(tree, school, title):
+    """Distinguish an actual notice heading from the reader's synthetic title prefix."""
+    if (not school or not re.match(re.escape(school) + r'(?:关于)?20\d{2}年(?:招收|接收)', title)
+            or len(YEAR.findall(title)) != 1 or not re.search('推免|推荐免试', title)
+            or not title.endswith(('通知', '办法', '章程', '细则', '简章'))
+            or re.search('名单|汇总|转载|转发|作废|更正|撤销|补录', title)):
+        return False
+    matches = [n for n in tree.nodes if n.tag in ('h1', 'h2') and n.text().strip() == title]
+    if len(matches) != 1:
+        return False
+    nodes = []
+    pending = [matches[0]]
+    while pending:
+        node = pending.pop()
+        nodes.append(node)
+        pending.extend(child for child in node.children if not isinstance(child, str))
+    parent = matches[0].parent
+    while parent:
+        nodes.append(parent)
+        parent = parent.parent
+    for node in nodes:
+        if (node.tag in ('nav', 'a', 'footer', 'aside', 'template', 'blockquote', 'noscript', 'script', 'style')
+                or {'hidden', 'inert'} & node.attrs.keys() or node.attrs.get('aria-hidden') == 'true'
+                or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', node.attrs.get('style', ''), re.I)):
+            return False
+    return True
+
+
 def static_admission_page(url, school, department):
     """Read static campus notices with an issuer outside the article body."""
     document = download(url, DOMAINS)
@@ -377,13 +614,38 @@ def static_admission_page(url, school, department):
             publisher.append(node.text().strip()[:500])
     title = next((node.text() for node in tree.nodes if node.tag == 'title'), '')
     _, labels = split_site_labels(title, None)
-    if not publisher and not labels:
+    if not publisher and not labels and (department or not school):
         return None
-    page = direct_read(final, DOMAINS, downloaded=document)
+    page = None
+    if not department and _admission_portal_title(title, school):
+        # A site-wide menu can link unrelated PDFs before this article. Never
+        # derive the article heading or its evidence from those attachments.
+        try:
+            body = direct_read(final, DOMAINS, downloaded=document, attachments=False)
+            page = admission_body_heading(body, school)
+        except WebError as exc:
+            if exc.code != 'OFFICIAL_CONTENT_UNAVAILABLE':
+                raise
+    if page is None:
+        page = direct_read(final, DOMAINS, downloaded=document)
     page['publisher_text'] = ' '.join(publisher)[:1000]
     page['site_labels'] = labels
+    if not department and school and not school_owns_page(page, school) and verify_admissions_home(page, school):
+        page['_admissions_issuer'] = (school, page['url'])
     if not school_owns_page(page, school) or not department_owns_page(page, department, school):
         return None
+    # A missing "<" in the portal title's closing tag can join it to a
+    # second, valid title. Only keep the notice heading for this same school.
+    if school and not department and not page.get('article_heading'):
+        portal, _, tail = page['title'].partition('/title>')
+        heading = re.fullmatch(r'\s*<title>\s*(' + re.escape(school) + r'[^<>\r\n]{5,140})\s*', tail)
+        if (heading and _admission_portal_title(portal, school) and re.search('推免|推荐免试', heading[1])
+                and page['text'].startswith(page['title'])):
+            notice = heading[1].strip()
+            page['text'] = page['text'].replace(page['title'], notice)
+            page['title'] = page['article_heading'] = notice
+    if not department and _intake_heading(tree, school, page['title']):
+        page['_verified_intake_heading'] = page['title']
     return page
 
 
@@ -398,7 +660,17 @@ async def read_candidate(url):
         scope = ADMISSION_HTML.get()
         if scope:
             try:
-                static = await asyncio.wait_for(asyncio.to_thread(static_admission_page, document_url, *scope), timeout=7)
+                # An unlisted university may require two sequential reads: the
+                # policy and the issuing office's HTTPS homepage. The outer
+                # search deadline still bounds the entire operation.
+                school, department = scope
+                domain = institution_domain(document_url)
+                corroborate = (school and not department and school not in SCHOOL_DOMAINS
+                               and domain.endswith('.edu.cn') and domain not in SCHOOL_DOMAINS.values())
+                static = await asyncio.wait_for(
+                    asyncio.to_thread(static_admission_page, document_url, *scope),
+                    timeout=12 if corroborate else 7,
+                )
                 if static and not is_unavailable_page(static['title'], static['text']):
                     return static, 'official_reader'
             except WebError as error:
@@ -781,6 +1053,48 @@ async def admission_section_hits(hits, school, department, deadline):
     return []
 
 
+def university_policy_terms(query, school, department):
+    """Use policy titles for general eligibility searches, retaining any explicit intake."""
+    if not school or department:
+        return ''
+    match = re.fullmatch(
+        r'(site:[\w.-]+\s+)?' + re.escape(school)
+        + r'\s*(?:(20\d{2})年?\s*)?(?P<receiving>接收\s*)?(?:推荐免试研究生|推免生?)\s*'
+          r'(?:(?:申请|接收|报名)\s*条件|申请\s*资格|(?P<bare>条件))(?:\s*(?:官网|通知))?', query.strip())
+    if not match or (match['bare'] and not match['receiving']):
+        return ''
+    year = f' {match[2]}' if match[2] else ''
+    return f"{match[1] or ''}{school}{year} 接收推荐免试研究生 章程 研究生院"
+
+
+def university_policy_details(query, school, department):
+    """Read specific application details directly without replacing them with general eligibility terms."""
+    # Treat a trailing site filter exactly like a leading one for reader
+    # selection. Leave it in place in the actual search.
+    plain = re.sub(r'\s+site:[\w.-]+(?=(?:\s+官网)?$)', '', query.strip())
+    if plain != query.strip() and plain.startswith('site:'):
+        return False
+    if plain != query.strip() and university_policy_terms(plain, school, department):
+        return True
+    return bool(school and not department and re.fullmatch(
+        r'(?:site:[\w.-]+\s+)?' + re.escape(school)
+        + r'\s*(?:20\d{2}年?\s*)?(?:接收\s*)?(?:推荐免试研究生|推免生?)\s*'
+          r'(?:(?:申请|报名)\s*(?:提交\s*)?材料(?:\s*提交\s*截止(?:时间|日期))?|提交\s*材料|'
+          r'(?:报名|申请|材料\s*提交)\s*截止时间|(?:工作办法|接收)\s*申请条件)'
+          r'(?:\s*(?:官网|通知))?', plain))
+
+
+def distinct_policy_query(query, prior, school, department):
+    """Two proposed phrases can become the same search after title normalization."""
+    terms = university_policy_terms(query, school, department)
+    if terms and any(university_policy_terms(old, school, department) == terms for old in prior):
+        prefix = terms.removesuffix(' 接收推荐免试研究生 章程 研究生院')
+        alternative = prefix + ' 接收推免生 工作办法 申请条件'
+        if len(alternative) <= 90:
+            return alternative
+    return query
+
+
 async def search_official(owner, query, *, notices_only=False, notice_store=None):
     """Share public search while retaining the owner-bound adapter interface."""
     deadline = asyncio.get_running_loop().time() + NOTICE_TOTAL_SECONDS
@@ -848,6 +1162,7 @@ async def search_official(owner, query, *, notices_only=False, notice_store=None
         return sorted(related, key=lambda record: not direction_matches(record['match_text'], directory_direction))
 
     discovery_error = None
+    read_policy = False
     if explicit_urls:
         hits = [
             {'url': url.rstrip('.,!?;)]}'), 'title': ''}
@@ -860,6 +1175,17 @@ async def search_official(owner, query, *, notices_only=False, notice_store=None
             web = NativeWeb(NativeSettings.from_env(), domains=DOMAINS)
             original_query = WORKFLOW_ORIGINAL_QUERY.get()
             search_query = query if original_query else query[:128]
+            if WORKFLOW_READ_ALL.get() and not original_query and not notices_only:
+                policy_terms = university_policy_terms(query, school, department)
+                read_policy = bool(policy_terms) or university_policy_details(query, school, department)
+                search_query = policy_terms or search_query
+                # Only scope a generic policy lookup. Keep explicit site
+                # filters, department queries and the original fallback intact.
+                domain = SCHOOL_DOMAINS.get(school)
+                if read_policy and domain and not re.search(r'(?:^|\s)site:', search_query):
+                    scoped = f'site:{domain} {search_query}'
+                    if len(scoped) <= 128:
+                        search_query = scoped
             if not original_query and notices_only:
                 search_query = query[:120] + ' 官方公告'
             if original_query:
@@ -1075,7 +1401,12 @@ async def search_official(owner, query, *, notices_only=False, notice_store=None
     if discovery_error:
         raise discovery_error
     if not recommendation_interview:
-        rows = await read_hits(hits, index_query)
+        token = ADMISSION_HTML.set((school, department)) if read_policy else None
+        try:
+            rows = await read_hits(hits, index_query)
+        finally:
+            if token is not None:
+                ADMISSION_HTML.reset(token)
         if (not rows and WORKFLOW_READ_ALL.get() and not (explicit_urls or notices_only)
                 and department and CAMPUS_NOTICE_OFFICES.get(school) == department
                 and len(requested_years) == 1 and deadline > asyncio.get_running_loop().time() + 1):
@@ -1172,6 +1503,9 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
         if indexed_search and failed_urls:
             indexed_pages = await indexed_search(failed_urls)
             pages = [indexed_pages.get(url, page) for url, page in zip(selected, pages)]
+        if WORKFLOW_READ_ALL.get() and school and not (faculty_search or explicit_urls):
+            from .admission_issuer import confirm_missing_issuers
+            pages = await confirm_missing_issuers(pages, school, deadline)
     results = []
     seen = set()
     published_pages = set()
@@ -1266,6 +1600,12 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
                     continue
                 published_pages.add(same_page)
             seen.add(url)
+            # A CMS may place the dated H1 outside the body. Retain it only
+            # for reading and citation, never to qualify a search hit.
+            read_text = text if WORKFLOW_READ_ALL.get() else ''
+            if (read_text and method == 'official_reader' and page.get('_verified_intake_heading') == title
+                    and title not in read_text.splitlines()):
+                read_text = title + '\n' + read_text
             results.append({
                 'platform': 'official',
                 'title': title or '院校官网原文',
@@ -1274,7 +1614,9 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
                 'read_status': 'readable',
                 'retrieval_method': method,
                 'match_text': text[:12_000],
-                'read_text': text if WORKFLOW_READ_ALL.get() else '',
+                **({'verified_section': page['verified_section']} if WORKFLOW_DIRECT_ONLY.get()
+                   and page.get('verified_section') and WORKFLOW_READ_ALL.get() else {}),
+                'read_text': read_text,
                 'text_truncated': page.get('text_truncated') is True or (not WORKFLOW_READ_ALL.get() and len(text)>12_000),
                 'invitation': notice_invitation(page, site_labels, school, department),
             })
@@ -1287,7 +1629,12 @@ async def _read_hits(hits, school, department, topic, requested_years, notice_te
 
 async def search_official_fallback(owner, query, *, original_query, notice_store=None):
     token = WORKFLOW_ORIGINAL_QUERY.set(original_query)
+    # School-level policies often publish their eligibility criteria in an attached PDF.
+    policy = re.fullmatch(r'([^\s]+大学) (?:20\d{2} )?接收推免生 (?:办法 研究生招生网|报名材料|报名截止时间)', query)
+    scope = ADMISSION_HTML.set((policy[1], '')) if policy and not original_query else None
     try:
         return await search_official(owner, query, notice_store=notice_store)
     finally:
+        if scope is not None:
+            ADMISSION_HTML.reset(scope)
         WORKFLOW_ORIGINAL_QUERY.reset(token)

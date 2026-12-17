@@ -38,6 +38,156 @@ async def forbidden(_):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('mode', ['recover', 'partial', 'disabled', 'restricted', 'denied', 'cancel',
+                                  'different', 'same', 'private', 'timeout', 'filtered', 'bad_budget',
+                                  'direction', 'exclusions'])
+async def test_off_topic_interview_retry(monkeypatch, mode):
+    from baoyan.modules.information_search.zhihu_body import interview_retry
+    from dataclasses import replace
+
+    monkeypatch.setenv(FLAG, '0' if mode == 'disabled' else '1')
+    if mode == 'bad_budget':
+        monkeypatch.setenv('BAOYAN_ZHIHU_EXPERIENCE_SECONDS', 'wrong')
+    question = '西安交通大学材料学院2026年推免复试的考核内容和面试经验有哪些？'
+    if mode == 'restricted':
+        question += '仅限2026年'
+    fields = {'school': '西安交通大学', 'department': '材料学院'}
+    goal = {k: dict(value=v, status='explicit') for k, v in fields.items()}
+    if mode == 'private':
+        goal['department']['status'] = 'missing'
+    if mode in ('direction', 'exclusions'):
+        goal[mode] = dict(value='高分子', status='explicit')
+    retry = interview_retry(question, goal)
+    query = '西安交通大学 材料学院 推免 面试经验'
+    short = '西安交大 材料 保研 面试'
+    if mode == 'different':
+        query = '浙江大学 材料学院 推免 面试经验'
+    if mode == 'same':
+        query = short
+    sample, other = await source(forbidden).search(query)
+    good = replace(sample, title='西安交通大学材料学院保研面试经验', excerpt='面经')
+    wrong = replace(other, title='浙江大学材料面试经验', excerpt='保研经验')
+    calls = []
+
+    class Searcher:
+        async def search(self, term):
+            calls.append(term)
+            if len(calls) == 1:
+                return [wrong, good] if mode == 'partial' else [wrong]
+            if mode == 'denied':
+                raise ZhihuSearchError('ZHIHU_FREE_QUOTA_UNAVAILABLE')
+            if mode == 'cancel':
+                raise asyncio.CancelledError
+            if mode == 'timeout':
+                raise TimeoutError
+            return [wrong] if mode == 'filtered' else [good, wrong]
+
+        select_excerpts = staticmethod(forbidden)
+
+    with routing_scope(question, [], interview_retry=retry):
+        if mode in ('denied', 'cancel', 'timeout'):
+            with pytest.raises({'denied': ZhihuSearchError, 'cancel': asyncio.CancelledError,
+                                'timeout': TimeoutError}[mode]):
+                await zhihu_sources(Searcher(), query)
+        else:
+            results = await zhihu_sources(Searcher(), query)
+            if mode in ('recover', 'filtered'):
+                assert [item['title'] for item in results] == ([good.title] if mode == 'recover' else [])
+    assert calls == ([query, short] if mode in ('recover', 'denied', 'cancel', 'timeout', 'filtered') else [query])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('mode', ['guide', 'wrong_track', 'no_better', 'timeout', 'specific', 'no_scope'])
+async def test_generic_lead_does_not_prevent_scoped_interview_search(monkeypatch, mode):
+    from dataclasses import replace
+    from baoyan.modules.information_search.zhihu_body import interview_retry
+
+    monkeypatch.setenv(FLAG, '1')
+    question = '西安交通大学材料学院2026年推免复试的考核内容和面试经验有哪些？'
+    goal = dict(school=dict(value='西安交通大学', status='explicit'),
+                department=dict(value='材料学院', status='explicit'))
+    query = '西安交通大学 材料学院 2026年 推免复试 考核内容 面试经验'
+    guide, article = await source(forbidden).search(query)
+    guide = replace(guide, title='预推免考核这样准备', excerpt='面试前的准备方法')
+    if mode == 'wrong_track':
+        guide = replace(guide, title='西安交通大学材料复试考情分析，复试线预测', excerpt='')
+    if mode == 'no_scope':
+        query = '推免经验'
+    article = replace(article, title='西安交通大学材料学院保研真题', excerpt='复试面试经验')
+    calls = []
+
+    class Search:
+        async def search(self, term):
+            calls.append(term)
+            if len(calls) == 1:
+                return [article] if mode == 'specific' else [guide]
+            if mode == 'timeout':
+                raise TimeoutError
+            return [guide] if mode == 'no_better' else [guide, article]
+
+        select_excerpts = staticmethod(forbidden)
+
+    with routing_scope(question, [], interview_retry=interview_retry(question, goal)):
+        hits = await zhihu_sources(Search(), query)
+    assert calls == ([query] if mode in ('specific', 'no_scope') else [query, '西安交大 材料 保研 面试'])
+    assert [h['url'] for h in hits] == ([FIRST] if mode in ('no_better', 'timeout', 'no_scope') else [SECOND])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('mode', ['one', 'empty', 'denied', 'cancel'])
+async def test_zero_candidate_workflow_tries_one_short_search_without_paid_ranking(monkeypatch, mode):
+    monkeypatch.setenv(FLAG, '1')
+    query = '华南理工大学 材料学院 2026年 推免 复试会问什么？'
+    calls = []
+
+    class Searcher:
+        async def search(self, term):
+            calls.append(term)
+            if len(calls) == 1 or mode == 'empty':
+                return []
+            if mode == 'denied':
+                raise ZhihuSearchError('ZHIHU_FREE_QUOTA_UNAVAILABLE')
+            if mode == 'cancel':
+                raise asyncio.CancelledError
+            return await source(forbidden).search(term)
+
+        select_excerpts = staticmethod(forbidden)
+
+    with routing_scope(query, []):
+        if mode == 'cancel':
+            with pytest.raises(asyncio.CancelledError):
+                await zhihu_sources(Searcher(), query)
+        elif mode == 'denied':
+            with pytest.raises(ZhihuSearchError, match='ZHIHU_FREE_QUOTA_UNAVAILABLE'):
+                await zhihu_sources(Searcher(), query)
+        else:
+            result = await zhihu_sources(Searcher(), query)
+            assert len(result) == (2 if mode == 'one' else 0)
+    assert calls == [query, '华南理工大学 材料学院 2026年 推免 复试 面经']
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('query,enabled', [
+    ('面试会问什么？', True), ('华工 材料 面经', True), ('华工 材料复试会问什么？', False),
+    ('只看官网，华工材料复试会问什么？', True), ('华工材料复试截止时间', True),
+    ('华工 材料 复试会问什么？不要用直答', True),
+])
+async def test_short_search_does_not_widen_other_requests(monkeypatch, query, enabled):
+    monkeypatch.setenv(FLAG, '1' if enabled else '0')
+    calls = []
+
+    async def empty(term):
+        calls.append(term)
+        return []
+
+    searcher = source(forbidden)
+    monkeypatch.setattr(searcher, 'search', empty)
+    with routing_scope(query, []):
+        assert not await zhihu_sources(searcher, query)
+    assert calls == [query]
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize('query,clause', [
     ('今年报名截止哪天？另帮我汇总往届同学申请延期的经历。', '另帮我汇总往届同学申请延期的经历'),
     ('请找学生对带组节奏的反馈，再查导师研究方向。', '请找学生对带组节奏的反馈'),
@@ -211,6 +361,35 @@ async def test_only_requested_experience_can_choose_a_literal_passage(monkeypatc
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('generic', [
+    '预推免的面试一般会问的问题有什么？', '面试的时候老师会问什么？',
+    '求助，老师一般会追问哪些科研问题？', '复试会问哪些专业问题',
+])
+async def test_generic_interview_questions_skip_ranking(monkeypatch, generic):
+    monkeypatch.setenv(FLAG, '1')
+    rows = [ITEMS[0], {**ITEMS[1], 'ContentText': generic}]
+    with routing_scope(QUESTION, []):
+        results = await zhihu_sources(source(forbidden, rows), '计算机 保研面试')
+    assert [r['url'] for r in results] == [FIRST, SECOND]
+
+
+@pytest.mark.asyncio
+async def test_reported_interview_question_outranks_generic_question(monkeypatch):
+    monkeypatch.setenv(FLAG, '1')
+    generic = '面试的时候老师会问什么？'
+    actual = '面试时老师问我，为什么选择这个实验方案？'
+    rows = [{**ITEMS[0], 'ContentText': generic}, {**ITEMS[1], 'ContentText': actual}]
+
+    async def rank(payload):
+        choices = [dict(id=1, passage=1), dict(id=2, passage=1)]
+        return httpx2.Response(200, json={'choices': [{'message': {'content': json.dumps(choices)}}]})
+
+    with routing_scope(QUESTION, []):
+        results = await zhihu_sources(source(rank, rows), '计算机 保研面试')
+    assert [(s['url'], s['excerpt']) for s in results] == [(SECOND, actual), (FIRST, generic)]
+
+
+@pytest.mark.asyncio
 async def test_project_followup_not_satisfied_by_contact_or_a_generic_guide(monkeypatch):
     monkeypatch.setenv(FLAG, '1')
     text = '我给导师发了邮件并联系了师兄。研究生面试指南也列出讲清课题后，必被深挖方法、踩坑过程与下一步计划。'
@@ -339,3 +518,18 @@ async def test_direct_call_preserves_search_or_propagates_user_cancellation(monk
             result = await zhihu_sources(source(fail), QUESTION)
         assert [hit['url'] for hit in result] == [FIRST, SECOND]
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize('suffix', ['', '，仅限2026年', '，只看英语面试'])
+def test_zhihu_only_keeps_academic_constraints(suffix):
+    from baoyan.modules.information_search.zhihu_body import interview_retry
+    goal = {key: dict(value=value, status='explicit') for key, value in
+            [('school', '南京大学'), ('department', '化学化工学院')]}
+    question = '只查知乎，南京大学化学化工学院保研面试都问过哪些专业问题？不限年份，直接搜索。'
+    retry = interview_retry(question + suffix, goal)
+    from baoyan.modules.zhihu.experience import _requested_focus
+    assert _requested_focus(question, [])
+    if suffix:
+        assert retry is None
+    else:
+        assert retry('南京大学化学化工学院 保研面试 专业问题', [])[0] == '南京大学 化学化工 保研 面试 专业问题'

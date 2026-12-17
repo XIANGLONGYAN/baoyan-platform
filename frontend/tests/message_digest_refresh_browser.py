@@ -71,7 +71,7 @@ def verify(browser, width, tmp):
             return [dict(url=WECHAT+'6', title='第六篇原文')]
         return [dict(url=WECHAT, title='示例原文')] if query.startswith('保研人 ') else []
 
-    async def no_refs(_query):
+    async def no_refs(_query, *, publisher_lookup=False):
         return {}
 
     def read(url, **kwargs):
@@ -205,7 +205,7 @@ def verify(browser, width, tmp):
         expect(at).to_have_value('09:45')
         expect(interval).to_have_value('75')
         print(f'{width}px failed + confirmed follow, both schedules, refresh and article URL OK', flush=True)
-        # Check the actual follow limit and the complete list after a reload.
+        # Verify that the sixth publisher is accepted and persists across reloads.
         for n in range(2, 6):
             publisher = f'fixture0{n}'
             subscriptions.add(owner, 'wechat', 'biz:'+publisher, f'测试订阅{n}',
@@ -214,24 +214,21 @@ def verify(browser, width, tmp):
         add.click()
         expect(dialog.get_by_text('设置此公众号的推送时间')).to_have_count(5)
         expect(dialog.get_by_role('heading', name='已关注公众号（5）', exact=True)).to_be_visible()
-        expect(dialog.get_by_text('共用 5/5 个关注名额', exact=False)).to_be_visible()
+        expect(dialog.get_by_text('关注名额', exact=False)).to_have_count(0)
         for label in ['保研人', *(f'测试订阅{n}' for n in range(2, 6))]:
             expect(dialog.get_by_role('heading', name=label, exact=True)).to_have_count(1)
         expect(dialog.get_by_text('公众号新文', exact=True)).to_have_count(0)
         field.fill('第六个公众号')
         submit.click()
-        expect(dialog.get_by_role('alert')).to_contain_text('关注未成功。关注名额已满')
+        expect(dialog.get_by_text('「第六个公众号」已关注，持续更新中。', exact=True)).to_be_visible()
         assert follow_posts == ['fixture01', 'fixture06']
-        assert len(subscriptions.list(owner)) == 5
-        assert not any(row['label'] == '第六个公众号' for row in subscriptions.list(owner))
-        expect(dialog.get_by_text('「第六个公众号」已关注', exact=False)).to_have_count(0)
-        expect(dialog.get_by_role('heading', name='已关注公众号（5）', exact=True)).to_be_visible()
-        # The digest may show the original to help identify a suggestion. The
-        # connection panel instead links directly without embedding a QR code.
-        expect(dialog.get_by_role('link', name='第六篇原文', exact=True)).to_have_attribute('href', WECHAT+'6')
-        dialog.get_by_text('用微信扫码打开原文', exact=True).click()
-        expect(dialog.locator('svg[role="img"]')).to_be_visible()
-        print(f'{width}px 5 accounts, server rejection for sixth verified', flush=True)
+        assert len(subscriptions.list(owner)) == 6
+        assert any(row['label'] == '第六个公众号' and row['recurring_enabled'] for row in subscriptions.list(owner))
+        page.reload()
+        add.click()
+        expect(dialog.get_by_role('heading', name='已关注公众号（6）', exact=True)).to_be_visible()
+        expect(dialog.get_by_role('heading', name='第六个公众号', exact=True)).to_have_count(1)
+        print(f'{width}px sixth publisher saved and restored', flush=True)
         owner = 'bob'
         page.evaluate("window.dispatchEvent(new StorageEvent('storage', {key: 'baoyan.auth-change'}))")
         expect(dialog).to_have_count(0)
@@ -241,7 +238,7 @@ def verify(browser, width, tmp):
         expect(dialog.get_by_text('还没有关注的公众号。')).to_be_visible()
         expect(dialog).not_to_contain_text('保研人')
         expect(dialog.get_by_role('heading', name='已关注公众号（0）', exact=True)).to_be_visible()
-        expect(dialog.get_by_text('共用 0/5 个关注名额', exact=False)).to_be_visible()
+        expect(dialog.get_by_text('关注名额', exact=False)).to_have_count(0)
         dialog.get_by_role('button', name='关闭').click()
         page.get_by_role('button', name='学校与学院公告').click()
         expect(feed.get_by_text('今天暂无入箱公告。')).to_be_visible()

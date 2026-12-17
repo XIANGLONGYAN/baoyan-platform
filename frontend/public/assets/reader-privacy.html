@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>研路 · 本机原文阅读器隐私说明</title>
+  <style>
+    body{margin:0;background:#faf9f2;color:#1b392f;font:16px/1.8 system-ui,sans-serif}
+    main{max-width:43rem;margin:auto;padding:clamp(1.5rem,5vw,3.2rem) 1.3rem;overflow-wrap:anywhere}
+    h1,h2{line-height:1.4}h1{font-size:clamp(1.6rem,4vw,2rem);margin:.5rem 0 1rem}
+    h2{margin:1.8rem 0 .6rem;font-size:1.18rem}p{margin:.6rem 0}
+    a,small{color:#285a4a}a{text-underline-offset:.2em}a:focus-visible{outline:3px solid #9d6003}
+    aside{background:#eaf0e6;border-radius:.8rem;padding:1rem}
+    ol{padding-left:1.4rem}li+li{margin-top:.7rem}
+  </style>
+</head>
+<body>
+<main>
+  <small>研路 AI · Microsoft Edge 扩展 1.1.8　/　2026 年 12 月 16 日</small>
+  <h1>本机原文阅读器隐私说明</h1>
+  <aside>
+    连接后，在收藏夹保存或打开缺少正文的受支持条目时，阅读器可能自动打开原文，将网址和可见正文通过 HTTPS 交给你的研路 AI 工作台账号保存。连接时也可能继续此前未完成的补读。你可以跳过连接，继续查看已有搜索结果。
+    <a href="#controls">了解如何停止补读和移除绑定</a>
+  </aside>
+
+  <h2>连接前后会发生什么</h2>
+  <p>首次安装时，阅读器会查找已打开的研路“信息搜集”页面。若普通浏览窗口中只有一个符合条件的标签页，阅读器会在你点击连接前向研路核对该页的登录账号。核对成功后，浏览器会话中会保存一项临时连接请求，包含工作台来源、账号标识、标签页编号和有效期。请求十分钟后失效，选择跳过或确认后会清除对应请求。</p>
+  <p>点击“暂时跳过”不会建立绑定。若未看到连接页，可在工作台点“连接已安装的阅读器”，也可点击扩展图标。首次绑定都需要在阅读器页面点击“连接并返回工作台”。核对通过后，阅读器在当前 Edge 配置文件中保存工作台来源与账号标识。一个配置文件同时只绑定一个工作台账号。</p>
+
+  <h2>补读和登录检查</h2>
+  <p>除了收藏夹的自动补读，你还可以在部分经验搜集结果中选择“收藏并用本机补读”或“用本机补读”。工作台会在当前标签页的会话存储中按账号记录待处理的收藏编号。阅读器核对当前账号、收藏归属和链接后，在浏览器中打开受支持的微信公众号文章、知乎页面或小红书笔记。</p>
+  <p>原网站按通常的网页访问方式接收浏览器请求。若需要登录或验证，请在原网站完成。知乎提示验证后，还需在工作台确认原文可读才会继续。其他受支持的页面恢复可读后，补读可能自动继续。</p>
+  <p>阅读器检查原文页面和链接，向工作台返回读取状态。成功时还会返回原文网址、可见正文和是否截断的标记。每篇最多保存 40,000 个字符。网址可能带有查询参数，正文中也可能含有个人信息，请只补读你有权访问和保存的内容。</p>
+  <p>当你请求检查知乎登录状态时，阅读器会打开知乎官方页面，向工作台返回已登录、未登录或暂时无法确认的状态。阅读器不会向研路传送第三方网站的登录密码或登录 Cookie，不读取微信聊天记录。扩展未接入广告或第三方分析服务。</p>
+
+  <h2>谁会处理这些内容</h2>
+  <p><a href="https://yanluai.cn/">研路 AI 工作台</a>会核对网址，将补读的正文保存在当前账号的收藏中，用于回看和检索。原网站按各自的隐私规则处理你对其页面的访问。</p>
+  <p>扩展本身不直接调用模型服务。若你在工作台另行点击“用模型补充回答”，工作台可将所选正文、本轮问题和已有结论交给模型服务处理。选择“开始整理”时，工作台可将所选收藏内容和整理要求交给模型服务。你可以只使用补读和收藏功能。</p>
+
+  <h2 id="controls">如何停止补读和管理记录</h2>
+  <ol>
+    <li><strong>停止一次补读。</strong>等待验证时，如工作台显示“停止本次补读”，点击后将保留收藏链接。以后重新打开缺正文的条目仍可能触发补读。</li>
+    <li><strong>暂停后续补读。</strong>在 Edge 地址栏右侧打开“扩展” → “管理扩展”，关闭阅读器开关。停用后本机绑定会保留。</li>
+    <li><strong>清除本机绑定。</strong>打开“扩展”，在阅读器旁点“更多操作”，选择“从 Microsoft Edge 中删除”。移除扩展会清除本机扩展保存的绑定信息。可查阅<a href="https://support.microsoft.com/zh-cn/edge/add-turn-off-or-remove-extensions-in-microsoft-edge">微软操作说明</a>。</li>
+    <li><strong>处理工作台上的记录。</strong>停用或移除扩展不会删除已保存的收藏。取消收藏后仍可在“已取消”列表中找到记录。若需申请删除记录或咨询数据处理，请联系为你开通研路 AI 工作台账号的管理员，或通过 Microsoft Edge 加载项商店的发布者支持渠道联系运营方。请勿发送密码、验证码或登录凭据。</li>
+  </ol>
+</main>
+</body>
+</html>

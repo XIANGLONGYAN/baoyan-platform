@@ -6,9 +6,68 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from baoyan.modules.information_search import follow_runner as runner
-from baoyan.modules.information_search.follows import BUSY_RETRY_SECONDS, Store
+from baoyan.modules.information_search.follows import BUSY_RETRY_SECONDS, LEASE_SECONDS, Store
 from baoyan.modules.message_sources import wechat_search as ws
 from baoyan.web_sources import WebError
+
+
+@pytest.mark.parametrize('retry_failure', [False, True])
+def test_crashed_publisher_check_keeps_one_transport_retry(tmp_path, monkeypatch, retry_failure):
+    path = tmp_path / 'isolated.db'
+    start = int(datetime(2026, 12, 14, 11, 30, tzinfo=timezone(timedelta(hours=8))).timestamp())
+    noon = start + 1800
+    now = start
+    monkeypatch.setattr(time, 'time', lambda: now)
+    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["synthetic01"]')
+    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
+    monkeypatch.setattr(ws.NativeSettings, 'from_env', lambda: ws.NativeSettings('test', 'test'))
+    store = Store(path)
+    store.add('alice', 'wechat', 'biz:synthetic01', '示例', dict(name='示例', publisher_id='synthetic01'),
+              enabled=True, recurring_on_create=True)
+    calls = []
+    url = 'https://mp.weixin.qq.com/s/demo'
+
+    async def search(_self, query):
+        calls.append(now)
+        if len(calls) == 1 or (retry_failure and len(calls) == 2):
+            raise WebError('WEB_UNAVAILABLE')
+        return [dict(title='推免', url=url)]
+
+    def read(address, **kwargs):
+        assert address == url
+        return dict(title='推免', text='内容', publisher='示例', publisher_id='synthetic01',
+                    publisher_alias='', article_key=('synthetic01', '1', '1'), published_at=noon - 10)
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    monkeypatch.setattr(ws.wechat, 'read_article', read)
+
+    def tick():
+        return runner.run_due(Store(path), task_store=None, xhs_enabled=False, owner_active=lambda uid: uid == 'alice',
+                              clock=lambda: now, wechat_only=True)
+
+    now = noon
+    original = store.claim(now=now, wechat_only=True)
+    assert original
+    now += LEASE_SECONDS - 1
+    assert not tick()
+    now += 1
+    assert tick()
+    assert store.list('alice')[0]['due'] == now + BUSY_RETRY_SECONDS
+    now += BUSY_RETRY_SECONDS
+    assert store.claim(now=now, wechat_only=True)
+    now += LEASE_SECONDS
+    assert tick()
+    store.finish(original, [], 'VERIFICATION_REQUIRED', now=now, pause=True)
+    view, = store.list('alice')
+    assert view['due'] == noon + 86400 and not view['verification']
+    with store.database() as db:
+        assert db.execute('SELECT count(*) FROM wechat_inbox').fetchone()[0] == int(not retry_failure)
+    now += BUSY_RETRY_SECONDS
+    assert not tick() and len(calls) == 2
+    now = noon + 86400
+    assert tick()
+    with store.database() as db:
+        assert [tuple(row) for row in db.execute('SELECT owner,url FROM wechat_inbox')] == [('alice', url)]
 
 
 @pytest.mark.parametrize('incident', ['before_read', 'after_read', 'disabled', 'normal'])

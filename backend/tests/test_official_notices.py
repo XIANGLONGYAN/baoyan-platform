@@ -57,6 +57,7 @@ def test_only_automatic_college_follow_uses_broad_admissions_scope(monkeypatch, 
 
     async def capture(config, instructions, payload, schema, **kwargs):
         assert payload['criteria']['entry_year'] == 2027
+        assert 'department必须是字符串' in instructions and '具体学院时不能用校级通知代替' in instructions
         if expand:
             assert '研究生招生' in payload['criteria']['topic']
             assert '增量计划' in instructions and '非招生计划' in instructions

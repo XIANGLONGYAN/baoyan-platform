@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连接研路工作台</title>
+<style>
+body{margin:0;background:#f4f4eb;color:#20382f;font:16px/1.75 system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}
+main{max-width:31rem;margin:1rem;padding:clamp(1.4rem,5vw,3.2rem);background:#fffef9;border:1px solid #dadfd4;border-radius:20px;box-shadow:0 15px 60px #163f3710}
+img{vertical-align:middle;margin-right:10px}
+h1{font-size:2rem;margin:1.2rem 0 .4rem}
+small{font-weight:600;color:#476857}
+button{font:inherit;cursor:pointer;border:0;background:none;padding:.7rem 1rem;color:inherit;border-radius:.55rem}
+#connect{background:#275341;color:white;font-weight:600}
+button:disabled{opacity:.5}
+#site{overflow-wrap:anywhere;color:#496954;font-size:14px;margin-top:0}
+button:focus-visible{outline:3px solid #bb8533;outline-offset:3px}
+button:hover{background:#edf0e6}
+#connect:hover{background:#163b2c}
+</style>
+<main>
+  <small><img alt="" width="40" height="40" src="icon48.png">研路 AI　/　本机阅读器</small>
+  <h1>阅读器已安装</h1>
+  <p id="site">正在确认工作台…</p>
+  <p>连接后，阅读器会继续未完成的补读。保存或打开缺少正文的收藏时，阅读器可能自动打开原文，把可见正文和链接保存到当前工作台账号。</p>
+  <p>你可以跳过，继续查看搜索结果。随时可在 Edge 的“管理扩展”中停用阅读器。</p>
+  <button id="connect" disabled>连接并返回工作台</button>
+  <button id="skip">暂时跳过</button>
+  <p role="status"></p>
+</main>
+<script src="connect.js"></script>
+</html>

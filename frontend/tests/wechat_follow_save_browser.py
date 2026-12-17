@@ -51,6 +51,9 @@ def run(browser, width, case):
             elif path.endswith('/wechat-account-lookup'):
                 query = req.post_data_json['query']
                 lookups.append(query)
+                if case == 'changed_column' and len(lookups) <= 2:
+                    return route.fulfill(status=422, json=dict(detail=dict(
+                        code='VERIFICATION_REQUIRED', verification_lookup_url=PUBLIC if len(lookups) == 1 else OTHER)))
                 if query == NAME and case in ('blocked', 'timeout', 'noindex'):
                     reason = {'blocked':'VERIFICATION_REQUIRED', 'timeout':'FOLLOW_TEMPORARILY_UNAVAILABLE',
                               'noindex':'MODEL_NOT_CONFIGURED'}[case]
@@ -69,10 +72,18 @@ def run(browser, width, case):
                     return
                 if case == 'denied':
                     return route.fulfill(status=422, json=dict(detail=dict(code='FOLLOW_TARGET_INVALID')))
-                if case not in ('slow', 'paused', 'timeout', 'noindex', 'blocked') and len(writes) == 1:
+                if case not in ('slow', 'paused', 'timeout', 'noindex', 'blocked', 'changed_column') and len(writes) == 1:
                     return route.fulfill(status=422, json=dict(detail=dict(
                         code='VERIFICATION_REQUIRED', verification_url=SHARED)))
                 stored = True
+                if case in ('response_lost', 'different_publisher'):
+                    if case == 'different_publisher':
+                        account['target'] = 'biz:issuerB'
+                    return route.abort()
+                if case == 'refresh_while_saving':
+                    follow.update(enabled=False, recurring_enabled=False, last_checked=1700000100)
+                    held.append(route)
+                    return
                 data = dict(id='only')
             elif path.startswith('/web-api/'):
                 data = []
@@ -82,7 +93,7 @@ def run(browser, width, case):
 
         dialog = page.get_by_role('dialog', name='平台连接')
         field = dialog.get_by_placeholder('输入完整公众号名称')
-        retry = dialog.get_by_role('button', name='验证后继续关注')
+        retry = dialog.get_by_role('button', name='重试关注')
         draft = lambda: page.evaluate('key=>JSON.parse(sessionStorage.getItem(key))', DRAFT)
 
         def open_panel():
@@ -103,7 +114,7 @@ def run(browser, width, case):
                 expect(dialog.get_by_role('link', name='打开原文核对').first).to_have_attribute('href', PUBLIC)
                 assert 'discard' not in dialog.inner_html()
             elif case == 'offline_batch':
-                dialog.get_by_text('批量导入公众号', exact=True).click()
+                dialog.get_by_text('批量关注', exact=True).click()
                 dialog.get_by_label('公众号名称列表').fill(NAME)
                 dialog.get_by_role('button', name='核对公众号').click()
                 action = dialog.get_by_role('button', name='一键关注 1 个')
@@ -118,6 +129,18 @@ def run(browser, width, case):
             page.wait_for_function('()=>navigator.onLine')
             page.wait_for_timeout(350)
             assert lookups == ([] if case=='offline_lookup' else [NAME]) and not writes and not draft() and not errors
+            return
+        if case == 'changed_column':
+            field.fill(NAME)
+            dialog.get_by_role('button', name='搜索并关注').click()
+            expect(dialog.get_by_role('link', name='打开微信原文')).to_have_attribute('href', PUBLIC)
+            retry.click()
+            expect(dialog.get_by_role('alert')).to_contain_text('最新文章已变更')
+            expect(dialog.get_by_role('link', name='打开微信原文')).to_have_count(0)
+            assert lookups == [NAME, NAME] and not writes and draft()['url'] == PUBLIC
+            dialog.get_by_role('button', name='重新按名称查找并关注').click()
+            expect(dialog.get_by_text(f'「{NAME}」已关注，持续更新中。')).to_be_visible()
+            assert lookups == [NAME, NAME, NAME] and len(writes) == 1 and not draft() and not errors
             return
         if case in ('blocked', 'timeout', 'noindex', 'incomplete'):
             field.fill(NAME)
@@ -138,7 +161,7 @@ def run(browser, width, case):
             assert not errors
             return
         if case in ('batch', 'batch_changed'):
-            dialog.get_by_text('批量导入公众号', exact=True).click()
+            dialog.get_by_text('批量关注', exact=True).click()
             dialog.get_by_label('公众号名称列表').fill(NAME)
             dialog.get_by_role('button', name='核对公众号').click()
             batch = dialog.get_by_label('公众号导入结果')
@@ -147,7 +170,7 @@ def run(browser, width, case):
             expect(batch.get_by_role('link', name='打开微信原文')).to_have_attribute('href', PUBLIC)
             expect(save).to_have_count(0)
             assert len(writes) == 1 and not draft()
-            batch.get_by_role('button', name='验证后继续核对').click()
+            batch.get_by_role('button', name='重试核对').click()
             if case == 'batch_changed':
                 expect(batch).to_contain_text('未核实为同名公众号，未添加关注。')
                 expect(save).to_have_count(0)
@@ -187,7 +210,7 @@ def run(browser, width, case):
             expect(retry).to_have_count(0)
             assert not page.evaluate("Object.keys(sessionStorage).some(k=>k.startsWith('baoyan.wechat.pending.'))")
         else:
-            expect(dialog.get_by_role('alert')).to_contain_text('关注未成功。微信要求验证')
+            expect(dialog.get_by_role('alert')).to_contain_text('工作台暂未读到微信原文')
             assert draft()['url'] == PUBLIC and 'discard' not in str(draft())
             expect(dialog.get_by_role('link', name='打开微信原文', exact=True)).to_have_attribute('href', PUBLIC)
             assert draft()['publisher'] == 'issuerA'
@@ -197,6 +220,34 @@ def run(browser, width, case):
             expect(dialog.get_by_role('link', name='打开微信原文')).to_have_attribute('href', PUBLIC)
             assert len(writes) == 1
             retry.click()
+            if case in ('response_lost', 'different_publisher', 'refresh_while_saving'):
+                if case == 'refresh_while_saving':
+                    for _ in range(80):
+                        if held:
+                            break
+                        page.wait_for_timeout(25)
+                    assert stored and held
+                else:
+                    expect(dialog.get_by_role('heading', name='已关注公众号（1）')).to_be_visible()
+                    if case == 'response_lost':
+                        expect(dialog.get_by_text(f'「{NAME}」已关注，持续更新中。')).to_be_visible()
+                        expect(dialog.get_by_role('alert')).to_have_count(0)
+                        assert not draft()
+                    else:
+                        expect(dialog.get_by_role('alert')).to_contain_text('关注结果待确认')
+                page.reload()
+                open_panel()
+                expect(dialog.get_by_role('heading', name=NAME, exact=True)).to_be_visible()
+                if case == 'different_publisher':
+                    assert draft()['publisher'] == 'issuerA'
+                    expect(retry).to_be_visible()
+                else:
+                    expect(retry).to_have_count(0)
+                    assert not draft()
+                    if case == 'refresh_while_saving':
+                        expect(dialog.get_by_text(f'「{NAME}」已关注，已暂停更新。')).to_be_visible()
+                assert len(writes) == 2 and not errors
+                return
             if case == 'changed':
                 expect(dialog.get_by_text('未核实为同名公众号，未添加关注。')).to_be_visible()
                 assert len(writes) == 1
@@ -235,6 +286,7 @@ if __name__ == '__main__':
             for width in (1366, 375):
                 for case in ('slow', 'return', 'changed', 'switch', 'denied', 'batch', 'batch_changed',
                              'offline_lookup', 'offline_choice', 'offline_batch', 'timeout', 'blocked', 'noindex',
-                             'incomplete', 'paused'):
+                             'incomplete', 'paused', 'changed_column', 'response_lost', 'different_publisher',
+                             'refresh_while_saving'):
                     run(browser, width, case)
                     print('PASS', width, case, flush=True)

@@ -1,12 +1,18 @@
 """Collect keyword matches through the configured source clients."""
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 import ipaddress
 import json
+import logging
 import os
 from pathlib import Path
+import re
+from threading import Lock
 from urllib.parse import urlsplit
 
 from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, NativeWeb, WebError, official_url
-from ..information_search.api import source_url
+from ..information_search.api import compact, matches_follow_terms, source_url
+from ..information_search.school_names import SCHOOL_NAMES
 from ..information_search.topic import identity
 from ..official_notices.store import NoticeStore
 from ..zhihu.connector import ZhihuSearch, ZhihuSearchError
@@ -33,10 +39,116 @@ def public_web(value):
         return False
 
 
-async def collect(settings, owner, channel, scope, keyword):
+def _note_url(ref):
+    """Keep signed note links, resolving a short link only from its own navigation."""
+    from ..information_search.diandian import citation_url
+
+    def link(key):
+        value = ref.get(key)
+        if not isinstance(value, str) or re.search(r'[\s\\\x00-\x1f]', value):
+            return ''
+        return citation_url(value)
+
+    url, landed = link('url'), link('canonical_url')
+    if not url or (ref.get('canonical_url') and not landed):
+        return ''
+    if urlsplit(url).netloc in {'xhslink.com', 'www.xhslink.com', 'xhslink.cn'}:
+        url = landed
+    for candidate in (url, landed or url):
+        parsed = urlsplit(candidate)
+        if (parsed.netloc not in ('www.xiaohongshu.com', 'xiaohongshu.com')
+                or not re.fullmatch(r'/(?:explore|discovery/item|search_result)/[0-9a-f]{24}/?', parsed.path)):
+            return ''
+    if landed and urlsplit(url).path.rstrip('/')[-24:] != urlsplit(landed).path.rstrip('/')[-24:]:
+        return ''
+    return url
+
+
+async def _scheduled_notes(response):
+    """A directly relevant title is enough for delivery, never for a body claim."""
+    from ..information_search import diandian
+    from ..information_search.api import Source
+
+    refs = {}
+    for ref in response.get('references') or []:
+        if not isinstance(ref, dict) or not isinstance(ref.get('title'), str):
+            continue
+        title, url = ref['title'].strip(), _note_url(ref)
+        if not title or len(title) > 500 or not url:
+            continue
+        body = ref.get('read_text')
+        if url not in refs or (isinstance(body, str) and body.strip() and not refs[url]['read_text']):
+            refs[url] = dict(title=title, url=url, read_text=body.strip() if isinstance(body, str) else '')
+    # Never charge a university link in the reference drawer to the XHS channel.
+    sources = await diandian.collect_sources({'references': list(refs.values())})
+    sources.extend(Source(platform='xiaohongshu', title=r['title'], url=r['url'], read_status='excerpt_only')
+                   for r in refs.values() if not r['read_text'])
+    return sources
+
+
+_NOTE_ALIASES = {**SCHOOL_NAMES, '上海交大': '上海交通大学', '上交': '上海交通大学', '西交': '西安交通大学'}
+_CAMPUS_PREFIX = r'(?:^|[【(,、!#|·:/]|保研到?|上岸|录取于|圆梦|20\d\d[届年]?)'
+_CAMPUS_SUFFIX = (r'(?=$|[】),、!#|·:/]|20\d\d|夏令营|保研|推免|预推|面经|面试|招生|直博|'
+                  r'计算机|集成电路|电子|软件|人工智能|化学|物理|生物|数学|经管|法学|材料学院|院系|学院)')
+
+
+def _matches_note(terms, title, content):
+    """Keep exact department and topic filters when a note leads with a campus shorthand."""
+    if matches_follow_terms(terms, title, content):
+        return True
+    if not terms or not matches_follow_terms(terms[1:], title, content):
+        return False
+    school = compact(terms[0])
+    heading = compact(title)
+    if not re.search('夏令营|保研|推免|入营|预推|复试|面经|面试|录取|直博|招生', heading):
+        return False
+    for short, full in _NOTE_ALIASES.items():
+        if school != full or short not in heading:
+            continue
+        # No embedded university names (东北大学), verbs (上交材料) or unrelated affiliations.
+        if short == '上交' and re.search('上交(?:夏令营|保研|推免|预推|面试|直博)?(?:所需)?(?:材料(?!学院)|申请|文件|报告|成绩|个人|资料|表格|报名|证明)', heading):
+            continue
+        campus = _CAMPUS_PREFIX + re.escape(short) + _CAMPUS_SUFFIX
+        if not re.search(campus, heading):
+            continue
+        if len(terms) >= 3:
+            # A multi-school roundup cannot lend its other campus's department or topic.
+            other = [alias for alias, name in _NOTE_ALIASES.items() if name != school]
+            def another_school(text):
+                return '大学' in text or any(alias in text for alias in other)
+            if another_school(heading) or another_school(compact(content)):
+                return any(re.search(campus, part) and not another_school(part)
+                           and matches_follow_terms(terms[1:], part, '')
+                           for part in re.split(r'[,、。;|!?]', heading))
+        return True
+    return False
+
+
+async def _supplement_notes(settings, enqueue, owner, query):
+    """One queued search for a completed but unhelpful answer, on a bound account only."""
+    from ..information_search.xhs_queue import search_queued_xhs
+    from ..xiaohongshu.connector.client import isolated_demo_owner
+    from ..xiaohongshu.sessions import personal_sessions
+    from ..xiaohongshu.store import TaskStore
+
+    if (not enqueue or not owner or len(query) > 96
+            or not (personal_sessions() or isolated_demo_owner() == owner)):
+        return []
+    try:
+        return await search_queued_xhs(TaskStore(settings.database), enqueue, owner, query)
+    except WebError as exc:
+        if exc.code in ('LOGIN_REQUIRED', 'VERIFICATION_REQUIRED'):
+            raise WebError('DIANDIAN_' + exc.code) from None
+        if exc.code in ('UPSTREAM_TIMEOUT', 'NO_READABLE_EVIDENCE') and getattr(exc, 'records', None):
+            # Search cards already arrived. Apply the same URL and scope checks below.
+            return exc.records
+        raise
+
+
+async def collect(settings, owner, channel, scope, keyword, *, enqueue=None):
     query = ' '.join(filter(None, (scope.school, scope.department, keyword)))
     # Long school or department names still participate in result validation.
-    terms = [value.casefold().replace(' ', '') for value in (scope.school, scope.department, keyword) if value]
+    terms = [value for value in (scope.school, scope.department, keyword) if value]
     if channel in XHS_PEERS:
         # Both stored names refer to the same source. Don't switch providers
         # while restoring a watch or while one service is disabled.
@@ -45,28 +157,35 @@ async def collect(settings, owner, channel, scope, keyword):
         from ..information_search import diandian
         root = Path(os.environ.get('XHS_DIANDIAN_PROFILE_ROOT') or settings.data_dir / 'diandian-profiles')
         response = await diandian.search(root, owner, diandian.build_question(query, [query], [], ''))
-        sources = await diandian.collect_sources(response)
         if not response.get('reference_count'):
             raise WebError('DIANDIAN_REFERENCES_MISSING')
-        if not sources:
-            raise WebError('DIANDIAN_REFERENCES_UNREADABLE')
-        matches = []
+        sources = await _scheduled_notes(response)
+        matches = {}
+
+        def add(title, url, content, excerpt):
+            if not title.strip() or not _matches_note(terms, title, content):
+                return
+            path = urlsplit(url).path.rstrip('/')
+            note = path.split('/')[-1]
+            key = path if channel == 'xiaohongshu' else note
+            matches.setdefault(note, (key, title, url, excerpt))
+
         for source in sources:
-            content = (source.title + source.read_text).casefold().replace(' ', '')
-            if not all(term in content for term in terms):
-                continue
-            key = urlsplit(source.url).path.rstrip('/').split('/')[-1] if diandian.is_note(source.url) else source.url
-            if channel == 'xiaohongshu' and diandian.is_note(source.url):
-                key = urlsplit(source.url).path.rstrip('/')
-            matches.append((key, source.title, source.url, source.excerpt))
-        return matches
+            add(source.title, source.url, source.read_text, source.excerpt)
+        if not matches and enqueue and response.get('references'):
+            for item in await _supplement_notes(settings, enqueue, owner, query):
+                if url := _note_url(item):
+                    add(item.get('title') or '', url, item.get('match_text') or '', item.get('excerpt') or '')
+        if not sources and not matches:
+            raise WebError('DIANDIAN_REFERENCES_UNREADABLE')
+        return list(matches.values())
     if channel == 'web':
         client = NativeWeb(NativeSettings.from_env())
         data = await client.post('search', {'query':query[:128], 'count':6, 'need_content':False})
         hits = data.get('results') if isinstance(data,dict) else None
         if not isinstance(hits, list):
             raise WebError('WEB_INVALID_RESPONSE')
-        rows = [(h.get('title'),h.get('url'),h.get('snippet')) for h in hits if isinstance(h,dict) and public_web(h.get('url'))]
+        rows = [(h.get('title'),h.get('url'),h.get('snippet'),None) for h in hits if isinstance(h,dict) and public_web(h.get('url'))]
     elif channel == 'zhihu':
         try:
             client = ZhihuSearch.from_environment(quota_lock=settings.data_dir / 'zhihu-quota.sqlite3')
@@ -77,26 +196,60 @@ async def collect(settings, owner, channel, scope, keyword):
             raise WebError(str(exc)) from None
         except ValueError:
             raise WebError('ZHIHU_NOT_CONFIGURED') from None
-        rows = [(h.title,h.url,h.excerpt) for h in hits]
+        rows = [(h.title,h.url,h.excerpt,getattr(h, 'created_at', None)) for h in hits]
     else:
         raise WebError('WATCH_INSTRUCTION_UNSUPPORTED')
     matches = []
-    for title,url,excerpt in rows:
+    for title,url,excerpt,created in rows:
         if not isinstance(title,str) or not title or not isinstance(url,str):
             continue
         if channel != 'web' and not source_url(channel,url):
             continue
         excerpt = excerpt if isinstance(excerpt,str) else ''
-        text = (title + excerpt).casefold().replace(' ','')
-        if all(term in text for term in terms):
+        if matches_follow_terms(terms, title, excerpt):
             key = json.dumps(identity(channel,url), ensure_ascii=False)
-            matches.append((key,title,url,excerpt))
+            record = (key,title,url,excerpt)
+            matches.append((*record, created) if type(created) is int and created > 0 else record)
     return matches
 
 
-def run(settings):
-    import os
-    from functools import partial
-    path = os.environ.get('BAOYAN_MESSAGE_DB') or settings.data_dir / 'message-sources.sqlite3'
-    notices = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
-    dispatch(path, notices, partial(collect, settings))
+class KeywordDispatch:
+    """Keep subsequent Huey ticks free while slow keyword checks finish."""
+
+    lanes = ('web', 'zhihu', 'xiaohongshu')
+
+    def __init__(self, enqueue=None):
+        self._enqueue = enqueue
+        self._pool = ThreadPoolExecutor(max_workers=len(self.lanes), thread_name_prefix='keyword-watch')
+        self._lock = Lock()
+        self._running = {}
+        self._closed = False
+
+    def close(self):
+        with self._lock:
+            self._closed = True
+            self._pool.shutdown(wait=False, cancel_futures=True)
+
+    @staticmethod
+    def _done(lane, future):
+        if not future.cancelled() and (error := future.exception()) is not None:
+            logging.getLogger(__name__).error('Keyword check failed for %s (%s)', lane, type(error).__name__)
+
+    def submit(self, settings):
+        path = os.environ.get('BAOYAN_MESSAGE_DB') or settings.data_dir / 'message-sources.sqlite3'
+        notices = NoticeStore(settings.data_dir / 'official-notices.sqlite3')
+        checks = []
+        with self._lock:
+            if self._closed:
+                return ()
+            for lane in self.lanes:
+                # Both XHS names share one lane. Leave pending work in SQLite
+                # until the previous check finishes, without queuing stale ticks.
+                if lane in self._running and not self._running[lane].done():
+                    continue
+                options = {'enqueue': self._enqueue} if self._enqueue and lane == 'xiaohongshu' else {}
+                check = self._pool.submit(dispatch, path, notices, partial(collect, settings, **options), lane=lane)
+                self._running[lane] = check
+                check.add_done_callback(partial(self._done, lane))
+                checks.append(check)
+        return tuple(checks)

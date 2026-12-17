@@ -47,7 +47,9 @@ export default function MessagesPage() {
   const [offset, setOffset] = useState(0);
   const [unread, setUnread] = useState(false);
   const source = 'wechat';
-  const [tool, setTool] = useState<'follow'|'import'|null>(() => window.location.hash === '#source-follows' ? 'follow' : null);
+  const [tool, setTool] = useState<{kind: 'follow'; verificationId?: string} | {kind: 'import'} | null>(
+    () => window.location.hash === '#source-follows' ? {kind: 'follow'} : null,
+  );
   const [mode, setMode] = useState<'article'|'text'|'rules'>('article');
   const [keywords, setKeywords] = useState('');
   const [text, setText] = useState('');
@@ -243,15 +245,15 @@ export default function MessagesPage() {
         </article>
       )}
       <div className="message-workspace"><aside className="message-tool-controls">
-      <WechatSearch onOpenVerification={() => setTool('follow')} />
+      <WechatSearch onOpenVerification={verificationId => setTool({kind: 'follow', verificationId})} />
       <div className="message-shortcuts" id="source-follows">
-        <button type="button" onClick={()=>setTool('follow')}><Bell size={18} aria-hidden="true"/><span><strong>管理定时关注</strong></span></button>
-        <button type="button" onClick={()=>setTool('import')}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
+        <button type="button" onClick={()=>setTool({kind: 'follow'})}><Bell size={18} aria-hidden="true"/><span><strong>管理定时关注</strong></span></button>
+        <button type="button" onClick={()=>setTool({kind: 'import'})}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
       </div>
-      <Dialog open={tool==='follow'} onClose={()=>setTool(null)} title="管理定时关注">
-        {tool==='follow' && <FollowPanel discovery="" candidates={[]} embedded/>}
+      <Dialog open={tool?.kind==='follow'} onClose={()=>setTool(null)} title="管理定时关注">
+        {tool?.kind==='follow' && <FollowPanel discovery="" candidates={[]} embedded focusVerificationId={tool.verificationId}/>}
       </Dialog>
-      <Dialog open={tool==='import'} onClose={()=>setTool(null)} title="导入微信消息">
+      <Dialog open={tool?.kind==='import'} onClose={()=>setTool(null)} title="导入微信消息">
         <div className="message-import-modes" aria-label="微信消息操作">
           {([['article','文章链接'],['text','微信文本'],['rules','收件关键词']] as const).map(([value,label])=>
             <button key={value} type="button" aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}
@@ -388,7 +390,7 @@ export default function MessagesPage() {
         {(subscribe.isError || remove.isError || imported.isError) && (
           <p role="alert">{mode==='rules' && (subscribe.error===offlineWrite || remove.error===offlineWrite)
             ? offlineWrite.message : imported.error instanceof ApiError && imported.error.code === 'VERIFICATION_REQUIRED'
-            ? '微信要求验证，请在微信中打开原文查看。' : readableError}</p>
+            ? '工作台暂未读到原文，可直接打开查看。' : readableError}</p>
         )}
       </Dialog>
       <div className="information-filters">

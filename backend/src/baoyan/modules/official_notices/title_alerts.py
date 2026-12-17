@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 
 from baoyan.web_sources import WebError
 from .follow_index import school_scope
+from .discovery import DATED_ARTICLE
 
 
 def enabled():
@@ -54,7 +55,8 @@ def listing_row(page, url, context, *, mirrored=False):
     if (not school_scope(url, DOMAINS) or parsed.scheme != 'https'
             or parsed.netloc != urlsplit(base).netloc or urlsplit(base).scheme != 'https'
             or not re.fullmatch(r'/[A-Za-z0-9_./-]+', parsed.path)
-            or not re.search(r'/(?:\d+\.html?|pagem?\.html?|article/\d+)$', parsed.path)
+            or not (re.search(r'/(?:\d+\.html?|pagem?\.html?|article/\d+)$', parsed.path)
+                    or DATED_ARTICLE.fullmatch(parsed.path))
             or parsed.query or parsed.fragment or '..' in parsed.path):
         return None
     meta = page.get('_discovery', {})
@@ -84,6 +86,9 @@ def listing_row(page, url, context, *, mirrored=False):
         return None
     title = ' '.join(text.split()).lstrip('· ')
     cell_day = details[0].get('listed_date')
+    dated = DATED_ARTICLE.fullmatch(parsed.path)
+    if dated and cell_day != '-'.join(dated.groups()):
+        return None
     prefix = re.match(DATE, title)
     if cell_day and re.search(DATE, title):
         return None

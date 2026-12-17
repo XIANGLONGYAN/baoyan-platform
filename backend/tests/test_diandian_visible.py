@@ -57,8 +57,58 @@ def test_bad_source_never_counts_as_ready(url):
     assert not item['references'] and not item['answer']
 
 
+def test_chat_uses_visible_editable_composer_before_duplicate_inputs():
+    from pathlib import Path
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as driver:
+        executable = diandian.browser_executable() or driver.chromium.executable_path
+        if not Path(executable).is_file():
+            pytest.skip('No local Chromium installation')
+        browser = driver.chromium.launch(executable_path=executable, headless=True)
+        try:
+            page = browser.new_page()
+            for attrs in ['hidden', 'disabled', 'readonly', 'aria-disabled=true',
+                          'style=display:none', 'tabindex=-1', 'aria-hidden=true']:
+                page.set_content(f'<textarea id="inactive" {attrs}></textarea><textarea id="ready"></textarea>')
+                target = page.locator(diandian.COMPOSER).first
+                assert target.get_attribute('id', timeout=1000) == 'ready', attrs
+                assert target.is_visible() and target.is_editable()
+        finally:
+            browser.close()
+
+
 @pytest.mark.asyncio
-@pytest.mark.parametrize('case', ['edited', 'multiple', 'stale', 'append'])
+@pytest.mark.parametrize('reason', ['LOGIN_REQUIRED', 'VERIFICATION_REQUIRED', 'COMPOSER_UNAVAILABLE', 'redirect'])
+async def test_new_chat_rechecks_page_before_filling(monkeypatch, reason):
+    page = MagicMock()
+    page.url = 'https://www.xiaohongshu.com/ai_chat'
+    page.goto = page.wait_for_timeout = AsyncMock()
+    button = page.get_by_role.return_value
+    button.count = AsyncMock(return_value=1)
+    button.first.is_visible = AsyncMock(return_value=True)
+    button.first.click = AsyncMock()
+    page.locator.return_value.count = AsyncMock(return_value=0)
+    composer = page.locator.return_value.first
+    composer.is_visible = AsyncMock(return_value=True)
+    composer.wait_for = AsyncMock(side_effect=[None, None if reason == 'redirect' else TimeoutError()])
+    composer.fill = AsyncMock()
+
+    async def check(current):
+        if button.first.click.await_count and reason == 'redirect':
+            current.url = 'https://www.xiaohongshu.com/explore?next=/ai_chat'
+        elif button.first.click.await_count and reason != 'COMPOSER_UNAVAILABLE':
+            raise diandian.DiandianError('DIANDIAN_' + reason)
+
+    monkeypatch.setattr(diandian, 'check_page', check)
+    expected = 'COMPOSER_UNAVAILABLE' if reason == 'redirect' else reason
+    with pytest.raises(diandian.DiandianError, match='DIANDIAN_' + expected):
+        await diandian.ask(None, page, '本轮问题')
+    composer.fill.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case', ['edited', 'multiple', 'stale', 'append', 'slow_reference'])
 async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch):
     # A restored chat may keep changing after send. Never read a prior bubble.
     page = MagicMock()
@@ -68,6 +118,7 @@ async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch)
     sent = False
     async def submit(*_):
         nonlocal sent
+        assert not sent
         sent = True
     composer, messages, action, old, fresh, refs, drawer, cards = (MagicMock() for _ in range(8))
     composer.wait_for = composer.fill = AsyncMock()
@@ -82,7 +133,7 @@ async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch)
         messages if s == '.ai-message' else drawer if s == '.xhs-drawer-reference' else action)
     composer.first = composer
     async def count():
-        return 1 if not sent else dict(edited=1, multiple=3, stale=2, append=2)[case]
+        return 1 if not sent else dict(edited=1, multiple=3, stale=2, append=2, slow_reference=2)[case]
     messages.count = count
     messages.nth.side_effect = lambda index: old if index == 0 else fresh
     messages.last = fresh
@@ -97,7 +148,21 @@ async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch)
             return previous
         return '这是另一次生成的新内容，需要确认确实对应本次用户提问。' * 3
     monkeypatch.setattr(diandian, 'answer_text', answer)
-    if case == 'append':
+    if case == 'slow_reference':
+        from playwright.async_api import TimeoutError as PlaywrightTimeout
+        page.url += '/current'
+        drawer.is_visible = AsyncMock(return_value=False)
+        cards.count = AsyncMock(return_value=2)
+        title = cards.nth.return_value.locator.return_value
+        title.count = AsyncMock(return_value=1)
+        title.inner_text = AsyncMock(side_effect=['第一条', '第二条'])
+        read = AsyncMock(side_effect=[dict(url='https://www.xiaohongshu.com/explore/test'), PlaywrightTimeout('slow')])
+        monkeypatch.setattr(diandian, 'open_reference', read)
+        result = await diandian.ask(None, page, '本轮问题')
+        assert [r['title'] for r in result['references']] == ['第一条']
+        assert read.await_count == 2
+        page.go_back.assert_not_called()
+    elif case == 'append':
         result = await diandian.ask(None, page, '本轮问题')
         assert '新内容' in result['answer']
     else:

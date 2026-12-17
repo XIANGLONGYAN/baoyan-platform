@@ -108,6 +108,85 @@ async def test_explicit_retry_only_reads_the_challenged_article_and_merges_it(tm
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('failure', ['SEARCH_MODEL_RESPONSE_INVALID', 'SEARCH_CONTEXT_BUDGET', 'SEARCH_ACTIVE_BUDGET'])
+async def test_verified_original_survives_model_failure(tmp_path, monkeypatch, failure):
+    fixture = ChallengeFixture(partial=True)
+    _, app, runtime = setup(tmp_path, fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        _, path, initial, token = await start(client)
+        fixture.mode = 'ready'
+
+        async def failed_assessment(*args, **kwargs):
+            raise HTTPException(502, detail={'code': failure})
+
+        monkeypatch.setattr(runtime, '_assess_documents', failed_assessment)
+        retry = path + '/wechat/retry'
+        response = await client.post(retry, json=token)
+        assert response.status_code == 200
+        result = response.json()
+        assert result['wechat_verification'] is None
+        assert result['platform_status']['wechat'] == 'partial'
+        assert result['platform_reasons']['wechat'] == 'assessment_unavailable'
+        assert result['answer_blocks'] == initial['answer_blocks']
+        assert result['cards'] == initial['cards']
+        assert [link['url'] for link in result['checked_source_links']].count(ARTICLE) == 1
+        assert (await client.post(retry, json=token)).json() == result
+        assert len(fixture.reads) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('first_failure', ['blocked', 'wrong', 'timeout'])
+async def test_recovery_defers_blocked_article_without_losing_it(tmp_path, first_failure):
+    fixture = ChallengeFixture()
+    original_execute = fixture.execute
+
+    async def two_articles(payload, owner, **kwargs):
+        response = await original_execute(payload, owner, **kwargs)
+        if payload.sources == ['wechat'] and payload.query not in (ARTICLE, OTHER):
+            response.blocks[0].sources.append(Source(platform='wechat', title='第二篇', url=OTHER,
+                                                     read_status='verification_required'))
+        return response
+
+    fixture.execute = two_articles
+    _, app, _ = setup(tmp_path, fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        _, path, initial, token = await start(client)
+        retry = path + '/wechat/retry'
+        fixture.mode = first_failure
+        response = await client.post(retry, json=token)
+        assert response.status_code == 200
+        deferred = response.json()
+        assert deferred['wechat_verification']['url'] == OTHER
+        assert deferred['platform_reasons']['wechat'] == 'verification_required'
+        assert deferred['cards'] == initial['cards'] and deferred['answer_blocks'] == initial['answer_blocks']
+        assert (await client.post(retry, json=token)).json() == deferred
+        assert len(fixture.reads) == 2
+
+        async def verified_urls(view):
+            cards = list(view['cards'])
+            page = view
+            while page['has_more']:
+                page = (await client.get(path + '?offset=' + str(len(cards)))).json()
+                assert page['cards']
+                cards.extend(page['cards'])
+            urls = [c['url'] for c in cards if c['platform'] == 'wechat']
+            assert set(urls) <= {c['url'] for b in view['answer_blocks'] for c in b['citations']}
+            return urls
+
+        fixture.mode = 'wrong'  # Fixture returns OTHER, now the requested article.
+        second = (await client.post(retry, json={'token': deferred['wechat_verification']['token']})).json()
+        assert second['wechat_verification']['url'] == ARTICLE
+        assert second['wechat_verification']['token'] != token['token']
+        assert second['platform_status']['wechat'] == 'partial'
+        assert await verified_urls(second) == [OTHER]
+        fixture.mode = 'ready'
+        final = (await client.post(retry, json={'token': second['wechat_verification']['token']})).json()
+        assert not final['wechat_verification'] and final['platform_status']['wechat'] == 'completed'
+        assert await verified_urls(final) == [OTHER, ARTICLE]
+        assert [q for q, _, _ in fixture.reads[1:]] == [ARTICLE, OTHER, ARTICLE]
+
+
+@pytest.mark.asyncio
 async def test_retry_rechallenge_timeout_wrong_url_and_concurrency(tmp_path):
     fixture = ChallengeFixture()
     _, app, _ = setup(tmp_path, fixture)

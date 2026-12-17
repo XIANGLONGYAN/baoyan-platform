@@ -35,10 +35,17 @@ async def test_standalone_style_applies_at_workbench_composition_only(monkeypatc
     monkeypatch.setattr(connector, 'create_model_client', fake_client)
     monkeypatch.setattr(connector, 'run_model', capture)
     goal = {'goal_id': 'g1', 'stage': {'value': '推免' if admissions else ''}}
-    await workflow_model.model_json(stage, dict(question=question, goals=[goal]), 'deepseek-flash', Composition)
+    materials = [{'platform': 'official'}, {'platform': 'wechat' if admissions else 'official'}]
+    await workflow_model.model_json(stage, dict(question=question, goals=[goal], approved_materials=materials),
+                                    'deepseek-flash', Composition)
     instructions, = seen
     assert PROMPTS[stage] in instructions
+    assert (workflow_model.MULTI_SOURCE_STYLE in instructions) == (stage == 'compose' and admissions)
     assert (ADMISSION_GUIDANCE['compose'] in instructions) == (stage == 'compose' and admissions)
+    if stage == 'assess' and admissions:
+        assert 'time_value只填该四位年份' in instructions
+        assert '按正文保留实际事件日期' in instructions
+        assert '日期和对应动作分行时须引用两段' in instructions
     if stage == 'compose':
         assert instructions.count('每个 answer_blocks[].text 都要能单独阅读') == 1
         assert '不能把同一人的多个研究方向写成多位教师' in instructions
@@ -48,6 +55,9 @@ async def test_standalone_style_applies_at_workbench_composition_only(monkeypatc
     if stage == 'compose' and admissions:
         assert 'platform=official' in instructions
         assert '学校规定与个人经历分段' in instructions
+        assert '不得推广到全校' in instructions
+        assert '材料提交阶段和方式' in instructions
+        assert '不能把不同届拼成一套流程' in instructions
         assert '不写检索缺口前言' in instructions
     if stage != 'compose':
         assert '每个 answer_blocks[].text 都要能单独阅读' not in instructions

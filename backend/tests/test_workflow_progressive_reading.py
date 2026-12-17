@@ -6,6 +6,41 @@ from baoyan.modules.information_search.api import SearchResponse, SearchBlock, S
 
 FACT = 'Applicants must submit a research proposal.'
 
+
+@pytest.mark.asyncio
+async def test_dense_directory_cells_preserve_late_requirements_without_context_failure(tmp_path):
+    import json
+    from baoyan.modules.information_search.workflow_runtime import paragraphs, reading_view
+
+    statement = '申请材料须附加盖教务处公章的成绩单。'
+    content = '\n'.join(['推免申请条件'] + [f'专业代码{i}' for i in range(950)] + [statement])
+    doc = dict(doc_id='doc', platform='official', body=content, paragraphs=paragraphs(content))
+    view = reading_view(doc)
+    assert view['has_unread'] and view['unread_segments']
+    assert len(json.dumps(view['paragraphs'],ensure_ascii=False)) < 22000
+    assert view['paragraphs'][-1]['text']==statement
+    target=view['unread_segments'][-1]['paragraph_id']
+    expanded=reading_view(doc,view['paragraphs'],[target])
+    ids=[p['paragraph_id'] for p in expanded['paragraphs']]
+    assert target in ids and len(ids)==len(set(ids))
+    assert [p['text'] for p in expanded['paragraphs']]==[p['text'] for p in doc['paragraphs'] if p['paragraph_id'] in ids]
+    assert len(doc['paragraphs'])==952
+
+    fixture=ReadingFixture('sufficient')
+    async def fetch(payload,owner,**kwargs):
+        return SearchResponse(blocks=[SearchBlock(status='evidence',blocked_sources=[],points=[],sources=[
+            Source(platform='official',title='学校推免通知',url='https://yz.example.edu.cn/info/1.htm',
+                   read_status='readable',excerpt='推免申请条件',read_text=content)])])
+    fixture.execute=fetch
+    _,app,runtime=setup(tmp_path,fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
+        req=body()
+        response=(await client.post('/w/workflow/turns',json=req)).json()
+        assert response['state']=='completed' and response['answer_blocks']
+        assert 'p952' in fixture.windows[0]
+        saved=json.loads(runtime.store.turn('alice',req['task_id'],req['turn_id'])['data'])
+        assert saved['documents'][0]['body']==content
+
 class ReadingFixture(Fixture):
     def __init__(self, mode):
         super().__init__()

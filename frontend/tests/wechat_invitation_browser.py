@@ -205,7 +205,7 @@ def verify(browser, width, origin, primary, other, gate, store):
         page.reload()
         expect(follow).to_be_visible()
         follow.get_by_role("button", name="关闭").click()
-        expect(row).to_contain_text("等待微信验证")
+        expect(row).to_contain_text("暂未读到微信原文")
         expect(row.get_by_role("button", name="恢复", exact=True)).to_have_count(0)
         row.get_by_role("button", name="查看查新状态").click()
         expect(follow).to_be_visible()
@@ -478,7 +478,7 @@ def verify_name_resume(browser, width, origin, primary, other):
         panel = page.get_by_role('dialog', name='平台连接')
         field = panel.get_by_placeholder('输入完整公众号名称')
         submit = panel.get_by_role('button', name='搜索并关注', exact=True)
-        retry = panel.get_by_role('button', name='验证后继续关注', exact=True)
+        retry = panel.get_by_role('button', name='重试关注', exact=True)
         link = panel.get_by_role('link', name='打开微信原文', exact=True)
 
         def open_panel():

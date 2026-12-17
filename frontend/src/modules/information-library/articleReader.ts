@@ -35,6 +35,7 @@ export function useReaderState(id: string) {
 }
 
 export function queueArticle(entry: api.Item, manualRetry=false) {
+  if (entry.kind === 'zhihu' && !manualRetry) return;
   if (entry.active && !entry.snapshot.text && ['wechat', 'xhs', 'zhihu'].includes(entry.kind)) {
     window.dispatchEvent(new CustomEvent(manualRetry?retryEvent:enqueueEvent, { detail: entry.id }));
   }
@@ -148,7 +149,10 @@ export function useArticleReader(owner?: string) {
               report(id, '原平台要求验证。原链接已保存，正文待补。', 'retry');
               pending.delete(id);
             } else if (result.status === 'unpaired') {
-              report(id, '公开页面未取到全文。可连接本机阅读器后自动补读。', 'pair');
+              if (item.kind === 'zhihu') {
+                pending.delete(id);
+                report(id, '链接已保存，可直接打开知乎原文。');
+              } else report(id, '公开页面未取到全文。可连接本机阅读器后自动补读。', 'pair');
             } else {
               report(id, '暂时无法自动读取。原链接已保存，正文待补。', 'retry');
               if (result.status === 'unavailable') pending.delete(id);

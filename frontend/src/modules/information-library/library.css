@@ -392,3 +392,11 @@
 .favorites-empty .button { min-height: 44px; gap: .45rem; text-decoration: none; }
 .favorites-empty .button.button--primary { color: var(--surface); }
 @media(max-width: 560px) { .favorites-page .favorites-empty { padding: 1.3rem .65rem; } }
+
+.filing-bar { display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; margin-bottom:var(--space-3); font-size:var(--font-sm); }
+.filing-bar p { margin:0; color:var(--accent); }
+.filing-single { float:right; font-size:var(--font-sm); }
+.favorites-folders button.folder-drop { outline:2px dashed var(--accent); background:var(--accent-soft); }
+.favorites-page li[draggable=true] { cursor:grab; }
+.favorites-page .favorites-summary:not([open]) { padding:0; border:0; background:none; font-size:var(--font-sm); margin-bottom:var(--space-3); }
+@media (pointer:coarse) { .filing-bar > .information-muted { display:none; } }

@@ -5,7 +5,11 @@ import logging
 from threading import BoundedSemaphore, Event
 
 from . import follow_runner
-from .follows import MAX_FOLLOWS, MAX_WECHAT_CHECKS
+from .follows import MAX_WECHAT_CHECKS
+
+
+# Bound the work per dispatch, independent of how many accounts are followed.
+CHECKS_PER_WORKER = 5
 
 
 class WechatDispatch:
@@ -21,7 +25,7 @@ class WechatDispatch:
     def _drain(self, store, verification):
         # Claim each item just before use. An interrupted worker leaves the rest
         # due in SQLite; an in-flight claim becomes available after lease expiry.
-        for _ in range(1 if verification else MAX_FOLLOWS):
+        for _ in range(1 if verification else CHECKS_PER_WORKER):
             if self._stopped.is_set() or not follow_runner.run_due(
                 store, task_store=None, xhs_enabled=False, verification=verification, wechat_only=True,
             ):

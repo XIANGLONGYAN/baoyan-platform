@@ -120,26 +120,58 @@ def badge_date(node):
     return None
 
 
+DATED_ARTICLE = re.compile(r'/a/(20\d{2})/(\d{2})/(\d{2})/[a-fA-F0-9]{32}\.html')
+
+
+def _visible(node):
+    style = clean(node.attrs.get('style', '')).lower()
+    return ('hidden' not in node.attrs and node.attrs.get('aria-hidden') != 'true'
+            and 'display:none' not in style and 'visibility:hidden' not in style)
+
+
+def _dated_header(tree, title, path):
+    match = DATED_ARTICLE.fullmatch(path)
+    if not match:
+        return ''
+    try:
+        day = date(*map(int, match.groups())).isoformat()
+    except ValueError:
+        return ''
+    headers = [n for n in tree.nodes if n.tag == 'li' and n.attrs.get('class') == 'info'
+               and clean(n.text()).startswith('发布日期')]
+    if len(headers) != 1:
+        return ''
+    info, = headers
+    group = info.parent
+    cells = [n for n in group.children if isinstance(n, Node)]
+    if (group.tag != 'ul' or len(cells) != 2 or cells[1] is not info or cells[0].tag != 'li'
+            or cells[0].attrs.get('class') != 'title' or clean(cells[0].text()) != clean(title)
+            or any(isinstance(n, Node) for n in info.children)
+            or not all(_visible(n) for n in (group, *cells))):
+        return ''
+    headings = [n for n in cells[0].children if isinstance(n, Node)]
+    stamp = clean(info.text())
+    if (len(headings) == 1 and headings[0].tag == 'h1' and _visible(headings[0])
+            and clean(headings[0].text()) == clean(title) and stamp in ('发布日期：' + day, '发布日期:' + day)):
+        return stamp
+    return ''
+
+
 def _row_stamp(node, label):
     """A link and its date cell must be the only content of a single notice row."""
     def children(el):
         return [n for n in el.children if isinstance(n, Node)]
-
-    def visible(el):
-        style = clean(el.attrs.get('style', '')).lower()
-        return ('hidden' not in el.attrs and el.attrs.get('aria-hidden') != 'true'
-                and 'display:none' not in style and 'visibility:hidden' not in style)
 
     if not label or label != clean(node.text()) or len(label) > 200:
         return
     # Do not infer dates from nearby lines of the flattened page. Webplus
     # templates use either two adjacent spans or neighbouring table cells.
     main = node.parent
-    if not main or not visible(node) or not visible(main):
+    if not main or not _visible(node) or not _visible(main):
         return
     if main.tag == 'article' and len(children(main)) == 3:
         box, anchor, extra = children(main)
-        if (anchor is not node or not visible(box) or clean(extra.text()) != '查看详情'
+        if (anchor is not node or not _visible(box) or clean(extra.text()) != '查看详情'
                 or clean(main.text()) != clean(box.text()) + label + '查看详情'
                 or any(children(item) for item in children(box))):
             return
@@ -147,10 +179,15 @@ def _row_stamp(node, label):
         if day and clean(box.text()) == day.strftime('%Y%m-%d'):
             return day.isoformat()
         return
-    if not main.parent or not visible(main.parent) or children(main) != [node] or clean(main.text()) != label:
+    if not main.parent or not _visible(main.parent) or children(main) != [node] or clean(main.text()) != label:
         return
     row = main.parent
     cells = children(row)
+    dated = (row.tag == 'li' and len(cells) == 3 and main.attrs.get('class') == 'title'
+             and cells[1].attrs.get('class') == 'date' and cells[2].tag == 'span'
+             and cells[2].attrs.get('class') == 'clear' and not children(cells[2]) and not clean(cells[2].text()))
+    if dated:
+        cells = cells[:2]
     if row.tag == 'tr' and main.tag == 'td' and len(cells) == 3 and cells[0].tag == 'td':
         # Ignore a single decorative bullet, never a second link.
         if clean(cells[0].text()) or any(c.tag != 'img' for c in children(cells[0])):
@@ -159,11 +196,11 @@ def _row_stamp(node, label):
     if len(cells) != 2 or cells[0] is not main:
         return
     box = cells[1]
-    if not visible(box) or children(box):
+    if not _visible(box) or children(box):
         return
     date_box = set(box.attrs.get('class', '').split())
     if not ((row.tag == 'tr' and main.tag == box.tag == 'td')
-            or (row.tag == 'li' and main.tag == box.tag == 'span' and 'news_meta' in date_box)
+            or (row.tag == 'li' and main.tag == box.tag == 'span' and ('news_meta' in date_box or dated))
             or (row.tag == main.tag == box.tag == 'div' and 'news-item-date' in date_box)):
         return
     stamp = box.text().strip()
@@ -343,6 +380,8 @@ def inspect_html(url, raw):
         if not re.search(r'view-info|publish|article[-_]info',node.attrs.get('class',''),re.I):continue
         match=re.search(r'(?:发布时间|发布日期|时间)[：:]\s*\d{4}[-年./]\d{1,2}[-月./]\d{1,2}日?',node.text())
         if match:publication=match.group();break
+    if not publication and kind in ('unknown', 'detail'):
+        publication = _dated_header(tree, title, path)
     metadata = {}
     if kind in ('unknown', 'detail') and ('simpleArticleAttri' in raw or 'chapter-info' in raw):
         from .header_dates import header_date

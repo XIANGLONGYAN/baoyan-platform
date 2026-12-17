@@ -17,6 +17,17 @@ ADMIT = '管理学院推免生招生预选拔工作通知'
 ELIGIBLE = '全国各高校应届本科毕业生均可申请，录取前须获得所在学校推免资格。'
 
 
+def test_undergraduate_ranking_rules_are_not_incoming_material_requirements():
+    title = '2027 年推荐免试硕士研究生工作实施细则'
+    text = '推荐优秀应届本科毕业生。按综合成绩分配推荐名额。'
+    incoming = goal('示例大学', '', content='接收推免生报名材料')
+    assert unrelated_nomination_notice(title, text, '需要哪些报名材料？', incoming)
+    assert not unrelated_nomination_notice(title, text, '本校推免生推荐要交哪些报名材料？', incoming)
+    assert not unrelated_nomination_notice(title, text + '另附接收推免生办法。', FOLLOW, incoming)
+    assert not unrelated_nomination_notice(title, '学校下达推荐名额。', FOLLOW, incoming)
+    assert not unrelated_nomination_notice(title, text, FOLLOW, goal('示例大学', '', content='推免报名材料'))
+
+
 @pytest.mark.parametrize('question', [
     '本院本科生推免生推荐工作面试如何参加？',
     '本科推荐资格和接收推免面试的报名条件有什么区别？',
@@ -36,6 +47,32 @@ def test_keep_local_compared_and_ambiguous_questions(question):
 ])
 def test_keep_incoming_mixed_and_insufficient_signals(title, text):
     assert not unrelated_nomination_notice(title, text, FIRST, {})
+
+
+@pytest.mark.parametrize('title', [
+    '【优才夏令营】示例大学管理学院2026年研究生优才夏令营报名通知',
+    '【研究生夏令营】2026级研究生夏令营宣传及活动通知',
+])
+def test_camp_only_notice_cannot_supply_pre_admission_interview_requirements(title):
+    question = '示例大学管理学院2026年推免面试需要准备哪些材料？'
+    text = '参加夏令营的直博申请人另交研究计划和推荐信。'
+    scope = goal('示例大学', '', content='推免面试材料')
+    assert unrelated_nomination_notice(title, text, question, scope)
+    assert unrelated_nomination_notice(title, text, '其中哪些是官网明确要求的？', scope)
+    assert not unrelated_nomination_notice(title, text, '比较夏令营和推免面试材料', scope)
+    assert not unrelated_nomination_notice(title + '及预推免面试安排', text, question, scope)
+    assert not unrelated_nomination_notice(title, text, '夏令营面试需要准备哪些材料？', scope)
+
+
+def test_interview_year_applies_to_explicit_and_inherited_intake():
+    scope = goal('示例大学', '', content='推免面试材料')
+    scope['time_range'] = dict(value='2026年', status='explicit')
+    title = '管理学院2027年接收推荐免试研究生预推免办法'
+    assert unrelated_nomination_notice(title, '', '2026年推免面试要准备哪些材料？', scope)
+    assert unrelated_nomination_notice(title, '', '其中哪些是官网明确要求的？', scope)
+    assert not unrelated_nomination_notice(title, '', '换到2027年推免面试', scope)
+    assert not unrelated_nomination_notice(title, '', '比较2026年与2027年推免面试', scope)
+    assert not unrelated_nomination_notice('管理学院2026年预推免办法', '2025年9月公布', FIRST, scope)
 
 
 def notice(title, text, key):

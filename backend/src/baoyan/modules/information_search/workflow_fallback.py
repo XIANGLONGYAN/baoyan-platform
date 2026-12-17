@@ -1,5 +1,7 @@
 """Two official-web attempts, then a bounded school reference only for eligible empty turns."""
+import asyncio
 import hashlib
+from urllib.parse import urljoin, urlsplit
 import re
 
 from fastapi import HTTPException
@@ -52,11 +54,67 @@ def _direction(goal, question):
     pair = joint_direction(question) or joint_direction(term(goal, 'direction')) or joint_direction(term(goal, 'focus'))
     if pair:
         return '+'.join(pair)
-    return re.split(r'[，。；;、]|海外经历|就业去向|留学经历|毕业去向', term(goal, 'direction'))[0].strip()
+    direction = re.split(r'[，。；;、]|海外经历|就业去向|留学经历|毕业去向', term(goal, 'direction'))[0].strip()
+    if re.fullmatch(r'(?:研究)?方向不限|不限(?:研究方向|方向)?|不限制(?:研究方向|方向)?', direction):
+        return ''
+    # The planner can assign the admission task itself to the direction slot.
+    # Only discard a complete generic phrase, never a discipline or qualifier.
+    if re.fullmatch(r'(?:接收)?(?:推荐免试研究生|推免生?)的?(?:申请条件|申请资格|报名条件|接收条件|申请材料|报名材料)',
+                    re.sub(r'\s+', '', term(goal, 'direction'))):
+        return ''
+    return direction
+
+
+def school_policy_query(goal, question):
+    school = term(goal, 'school')
+    # Keep the topic and intake of a spoken request such as “报名要交什么材料”.
+    # Require the whole remainder to be the same simple request we accept for
+    # a follow-up. A qualifier (programme, exception, special track) stays intact.
+    compact = re.sub(r'\s+', '', question)
+    material = re.fullmatch(
+        r'(?:只[查看]官网[,，]?)?' + re.escape(school)
+        + r'(?:(20\d{2})年?)?(?:接收)?(?:推免生?|推荐免试研究生)的?'
+          r'([^，,。？?]+)[，,。？?]?(?:只[查看]官网[。]?)?', compact)
+    if material and asks_for_materials(material[2]):
+        period = policy_period(goal)
+        if (not school or term(goal, 'department') or _direction(goal, question) or term(goal, 'exclusions')
+                or term(goal, 'focus') not in ('', '申请材料', '报名材料')
+                or term(goal, 'stage') not in ('', '推免', '保研', '推免（保研）', '推免（接收推免生）', '推荐免试')
+                or (period and not re.fullmatch(r'20\d{2}年?', period))
+                or (period and material[1] and period[:4] != material[1])):
+            return ''
+        return ' '.join(filter(None, (school, material[1] or period[:4], '接收推免生', '报名材料')))
+    # A conversational eligibility question may contain no literal “申请条件”.
+    # Only normalize the full, unqualified question. A follow-up about another
+    # year, programme or subject must still use its own scope.
+    plain = re.fullmatch(
+        r'(?:只[查看]官网[,，]?)?(' + re.escape(school)
+        + r'(?:20\d{2}年?)?接收(?:推免生?|推荐免试研究生))(?:需要|要|需)?(?:满足|具备|符合)?'
+          r'(?:哪些|什么)条件[，,？?。]?(?:只[查看]官网[。]?)?', re.sub(r'\s+', '', question))
+    if plain and not term(goal, 'focus') and term(goal, 'stage') in (
+            '', '推免', '保研', '推免（保研）', '推免（接收推免生）', '推荐免试'):
+        question = plain[1] + '申请条件'
+    if (not school or school not in question or term(goal, 'department') or _direction(goal, question)
+            or term(goal, 'exclusions') or not re.search('推免|推荐免试|免试攻读', question)
+            or not re.search('申请条件|申请资格|报名条件|申请材料|报名材料|接收条件', question)
+            or re.search('学院|专项|博士|直博|夏令营|复试|面试|毕业|届|对比|比较|排除|不要|https?://', question)):
+        return ''
+    years = set(re.findall(r'(?<!\d)20\d{2}(?!\d)', question + ' ' + term(goal, 'time_range')))
+    if not years and not term(goal, 'time_range') and re.fullmatch(
+        r'(?:只[查看]官网[,，]?)?' + re.escape(school)
+        + r'(?:接收)?(?:推免生?|推荐免试研究生)(?:的|有哪些)?(?:申请条件|申请资格|报名条件|接收条件)'
+          r'(?:有哪些|是什么)?[，,？?。]?(?:直接搜索[。]?)?', re.sub(r'\s+', '', question)
+    ):
+        return f'{school} 接收推免生 办法 研究生招生网'
+    if len(years) != 1:
+        return ''
+    return f'{school} {years.pop()} 接收推免生 办法 研究生招生网'
 
 
 def refined(goal, original='', *, mentor=False, person=''):
     from .registration_notice import intake_year
+    if not mentor and not person and (policy := school_policy_query(goal, original)):
+        return policy
     direction = _direction(goal, original)
     content = term(goal, 'content')
     topics = ['导师'] if mentor or re.search(r'导师|教师|教授|研究方向|师资', content) else []
@@ -67,9 +125,73 @@ def refined(goal, original='', *, mentor=False, person=''):
     # Expand the first attempt only. The second can still use the original wording.
     if model.receiving_interview(original, goal) and re.search('预审|预选拔', original + context):
         topics.extend(('招生', '预选拔'))
+    year = intake_year(goal, original)
+    if not mentor and '推免' in topics and '复试' in topics:
+        period = term(goal, 'time_range')
+        years = set(re.findall(r'(?<!\d)20\d{2}(?!\d)', original + ' ' + period))
+        if (len(years) == 1 and (re.fullmatch(r'20\d{2}年?', period)
+                or (not period and goal.get('time_range', {}).get('status') in (None, 'missing')
+                    and re.search(r'20\d{2}年(?:推免|推荐免试)', original)))
+                and not re.search(r'20\d{2}[届级]|毕业|对比|比较', original)):
+            year = years.pop() + '年'
     parts = (term(goal, 'school'), term(goal, 'department'), person or named_mentor(goal, original),
-             direction[:36], intake_year(goal, original), *dict.fromkeys(topics))
+             direction[:36], year, *dict.fromkeys(topics))
     return ' '.join(filter(None, parts))[:128]
+
+
+def asks_for_materials(question):
+    return bool(re.fullmatch(r'(?:只(?:看|查)官网[,，]?)?(?:(?:报名|申请)|'
+                             r'(?:需要|要|需)?(?:提交|交|准备|上传)?(?:什么|哪些)(?:报名|申请)|'
+                             r'(?:报名|申请)?(?:需要|要|需)?(?:提交|交|准备|上传)?(?:什么|哪些))'
+                             r'材料(?:呢)?[？?。]?(?:直接搜索[。]?)?', re.sub(r'\s+', '', question)))
+
+
+def application_topic(question):
+    if asks_for_materials(question):
+        return '报名材料'
+    if re.fullmatch(r'(?:只(?:看|查)官网[,，]?)?(?:报名|申请)(?:的)?'
+                    r'(?:截止(?:时间|日期)?(?:是)?(?:什么时候|哪天)?|什么时候截止|何时截止)'
+                    r'(?:呢|吗)?[?？。]?(?:只(?:看|查)官网[,，]?)?(?:直接搜索[。]?)?',
+                    re.sub(r'\s+', '', question)):
+        return '报名截止时间'
+    return ''
+
+
+def policy_period(goal):
+    """Keep an explicit intake year when the model appends the admissions track to it."""
+    period = term(goal, 'time_range').strip()
+    if re.search('推免|推荐免试', term(goal, 'content') + term(goal, 'stage')):
+        return re.sub(r'^(20\d{2}年?)\s*(?:推免|推荐免试)$', r'\1', period)
+    return period
+
+
+def policy_subject(goal):
+    content = re.sub(r'\s+', '', term(goal, 'content'))
+    return re.sub(r'^((?:20\d{2}年?)?)接收(?:推免生?|推荐免试研究生)(?:需要满足的|的)?条件$',
+                  r'\1接收推免生申请条件', content)
+
+
+def replacement_policy_queries(goal):
+    """A bare school switch needs the previous subject and intake on every attempt."""
+    topic = re.search(r'(?:申请|报名)(?:条件|资格|材料|截止时间)', policy_subject(goal))
+    if not topic or not term(goal, 'school'):
+        return ()
+    prefix = ' '.join(filter(None, (term(goal, 'school'), policy_period(goal))))
+    return (f'{prefix} 推免 {topic[0]}', f'{prefix} 接收推免生 {topic[0]} 研究生院',
+            f'{prefix} 接收推荐免试研究生 {topic[0]}')
+
+
+def application_retries(goal, topic, question):
+    """Preserve the confirmed detail and scope if a short follow-up needs a web retry."""
+    school, period = term(goal, 'school'), policy_period(goal)
+    if (not school or topic not in ('材料提交截止时间', '报名截止时间', '报名材料')
+            or term(goal, 'content') not in ('推免' + topic, '接收推免生' + topic) or term(goal, 'platforms') != 'official'
+            or any(term(goal, key) for key in ('direction', 'exclusions', 'focus'))
+            or (period and not re.fullmatch(r'20\d{2}年?', period))):
+        return ()
+    prefix = ' '.join(filter(None, (school, term(goal, 'department'), period)))
+    detail = '报名材料 ' + question if topic == '材料提交截止时间' else question
+    return f'{prefix} 接收推免生 {topic}', f'{prefix} 推免 {detail}'
 
 
 def _web_queries(goal, question, initial, *, multi_followup=False, person=''):
@@ -77,6 +199,18 @@ def _web_queries(goal, question, initial, *, multi_followup=False, person=''):
     direction, focus = _direction(goal, question), term(goal, 'focus')
     person = person or named_mentor(goal, question)
     changed_track = model.changed_admission_track(question, initial, goal)
+    # Reuse the school and intake, not an earlier turn's eligibility question.
+    topic = application_topic(question)
+    if (not multi_followup and not person and not changed_track
+            and topic
+            and (not focus or focus == topic
+                 or (topic == '报名材料' and re.fullmatch(
+                     r'(?:报名|申请)?(?:需|要|需要)?(?:提交|准备|上传)?的?(?:申请|报名)?材料', focus))
+                 or re.fullmatch(r'(?:仅查看|仅限|只看)?(?:学校)?(?:官网|官方网站)', focus.replace(school, '')))
+            and school_policy_query(goal, initial)):
+        year = re.search(r'20\d{2}', initial + ' ' + term(goal, 'time_range'))
+        prefix = f'{school} {year[0]}' if year else school
+        return f'{prefix} 接收推免生 {topic}', f'{prefix} 推免 {question}'
     mentor = bool(direction and not changed_track and
                   re.search('导师|教师|教授|师资|研究方向', term(goal, 'content') or initial))
     first = refined(goal, question, mentor=mentor, person=person)
@@ -240,6 +374,92 @@ def _department_plan_title(title, school, department):
     return bool(re.match(prefix + re.escape(department), title))
 
 
+_INTERVIEW_COLUMNS = {
+    ('北京大学', '计算机学院'): 'https://cs.pku.edu.cn/zsxx/yjszs.htm',
+}
+
+
+def _interview_heading(title, school, department, year):
+    heading = re.sub(r'^20\d{2}\.\d{2}\.\d{2}', '', title).removesuffix('-' + school + department)
+    return heading == school + department + year + '年推荐免试研究生复试安排'
+
+
+def _notice_plan(old, school, department, year):
+    from bs4 import BeautifulSoup
+    from ..official_notices import reader
+    from .official import DOMAINS
+
+    host = urlsplit(old).hostname
+
+    def check(url):
+        if not official_url(url, DOMAINS) or urlsplit(url).hostname != host:
+            raise WebError('OFFICIAL_REDIRECT_BLOCKED')
+
+    def link(url, accept):
+        final, mime, raw = reader.download(url, DOMAINS, check_redirect=check)
+        if 'html' not in mime:
+            return None
+        for anchor in BeautifulSoup(raw, 'html.parser').select('a[href]'):
+            label = re.sub(r'\s+', '', anchor.get_text(strip=True))
+            if accept(label):
+                dest = urljoin(final, anchor['href'])
+                if official_url(dest, DOMAINS) and urlsplit(dest).hostname == host:
+                    return dest
+        return None
+
+    def matches(title):
+        if old == _INTERVIEW_COLUMNS.get((school, department)):
+            return _interview_heading(title, school, department, year)
+        heading = title.removeprefix(school)
+        return (heading.startswith(department) and set(re.findall(r'20\d{2}', heading)) == {year}
+                and re.search('推免|推荐免试', heading) and '实施细则' in heading
+                and not re.search('博士|公示|名单|专项|夏令营', heading))
+
+    column = old if old == _INTERVIEW_COLUMNS.get((school, department)) else link(old, lambda text: text == '通知公告')
+    detail = column and link(column, matches)
+    if not detail:
+        return None
+    page = reader.direct_read(detail, DOMAINS, attachments=False,
+                              downloaded=reader.download(detail, DOMAINS, check_redirect=check))
+    if not matches(page['title']) or school not in page['text'] or '复试' not in page['text']:
+        return None
+    return dict(platform='official', read_status='readable', url=page['url'], title=page['title'],
+                read_text=page['text'], text_truncated=page['text_truncated'], retrieval_method='official_reader')
+
+
+async def _current_plan(sources, goal, question, budget):
+    from .official import DOMAINS
+
+    school, department = term(goal, 'school'), term(goal, 'department')
+    years = set(re.findall(r'20\d{2}', question + term(goal, 'time_range')))
+    if (not school or not department or len(years) != 1 or not re.search('推免|推荐免试', question)
+            or '复试' not in question or budget.remaining() < 3):
+        return None
+    year = years.pop()
+    column = _INTERVIEW_COLUMNS.get((school, department))
+    if column:
+        if any(row.get('platform') == 'official' and row.get('read_status') == 'readable'
+               and (row.get('read_text') or '').strip()
+               and _interview_heading(row.get('title') or '', school, department, year)
+               and urlsplit(row.get('url') or '').hostname == urlsplit(column).hostname
+               for row in sources):
+            return None
+        try:
+            return await budget.wait(asyncio.to_thread(_notice_plan, column, school, department, year), timeout=10)
+        except (WebError, TimeoutError, OSError, ValueError):
+            return None
+    for source in sources:
+        title = source.get('title', '')
+        url = official_url(source.get('url', ''), DOMAINS)
+        if (url and source.get('platform') == 'official' and source.get('read_status') == 'readable'
+                and school in title and title.removeprefix(school).startswith(department)
+                and re.search(r'20\d{2}年.*(?:推荐免试|推免).*实施细则', title) and year not in title):
+            try:
+                return await budget.wait(asyncio.to_thread(_notice_plan, url, school, department, year), timeout=10)
+            except (WebError, TimeoutError, OSError, ValueError):
+                return None
+
+
 async def supplement(runtime, owner, row, request, scope, data, save, failure=None, *, budget=None):
     from . import registration_notice
     from .official import WORKFLOW_READ_ALL, DOMAINS
@@ -292,7 +512,13 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
             if goal['goal_id'] in complete_goals:
                 continue
             person = (data.get('named_followup') if single_goal else None) or named_mentor(goal, current_question)
-            primary, retry = _web_queries(goal, current_question, original, multi_followup=multi_followup, person=person)
+            detail = application_retries(goal, data.get('application_topic'), current_question) if single_goal else ()
+            if detail:
+                primary, retry = detail
+            elif single_goal and data.get('changed_application_school') and (policy := replacement_policy_queries(goal)):
+                _, primary, retry = policy
+            else:
+                primary, retry = _web_queries(goal, current_question, original, multi_followup=multi_followup, person=person)
             # Reuse the second attempt. An overview is a navigation link,
             # never evidence for a particular department's interview rules.
             directory = (school_plan_query(goal,current_question,primary,cards)
@@ -315,6 +541,10 @@ async def supplement(runtime, owner, row, request, scope, data, save, failure=No
                 by_query[query] = rows
                 receipt['readable'] = sum(bool(r.get('read_text')) for r in rows if r.get('read_status') == 'readable')
             sources = by_query[query]
+            if single_goal and not original_mode and not person:
+                plan = await _current_plan(sources, goal, current_question, budget)
+                if plan:
+                    sources = [plan, *sources]
             intake = registration_notice.intake_year(goal, current_question)
             if directory:
                 date_context = current_question if re.search(r'20[0-9]{2}',current_question) else original

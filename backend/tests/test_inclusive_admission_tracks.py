@@ -11,6 +11,8 @@ TITLE = '示例大学能源学院关于2027年接收推荐免试研究生（含�
 @pytest.mark.parametrize('title', [
     TITLE, TITLE.replace('推荐免试研究生（含直博生）', '推免生(包括直博生)'),
     TITLE.replace('（含直博生）', ' （含直博）'),
+    TITLE.replace('推荐免试研究生', '优秀应届本科毕业生免试攻读研究生'),
+    TITLE.replace('推荐免试研究生', '推荐免试攻读硕士学位研究生'),
 ])
 def test_inclusive_registration_is_not_doctoral_only(title):
     assert not model.conflicting_admission_track(title, QUESTION, {})
@@ -26,6 +28,8 @@ def test_inclusive_registration_is_not_doctoral_only(title):
     (TITLE, QUESTION + '，排除直博'),
     (TITLE, QUESTION + '，只看硕士'),
     (TITLE, '2027年统考报名'),
+    (TITLE.replace('推荐免试研究生', '免试攻读研究生') + '。直博生须提供推荐信。', QUESTION),
+    (TITLE.replace('推荐免试研究生', '免试攻读研究生'), QUESTION + '，只看硕士'),
 ])
 def test_conflicts_and_separate_doctoral_rules_are_still_excluded(title, query):
     assert model.conflicting_admission_track(title, query, {})

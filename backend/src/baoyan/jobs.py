@@ -118,12 +118,22 @@ def build_queue(settings: Settings):
 
     huey.verification_enqueue = verification_enqueue
 
-    # The shared worker runs equal-priority jobs in registration order. Submit
-    # publisher checks to their pool before a potentially slow keyword lookup.
+    keyword_dispatch = None
+
+    @huey.on_shutdown()
+    def stop_keyword_dispatch():
+        nonlocal keyword_dispatch
+        if keyword_dispatch is not None:
+            keyword_dispatch.close()
+            keyword_dispatch = None
+
     @huey.periodic_task(crontab(), name="baoyan.message_sources.scheduled_keywords", retries=0)
     def dispatch_keyword_watches():
-        from .modules.message_sources.scheduled_sources import run
-        run(settings)
+        nonlocal keyword_dispatch
+        from .modules.message_sources.scheduled_sources import KeywordDispatch
+        if keyword_dispatch is None:
+            keyword_dispatch = KeywordDispatch(enqueue=queued_execute)
+        return keyword_dispatch.submit(settings)
 
     def reading(job_id: str):
         from .modules.reading.store import ReadingStore

@@ -9,6 +9,427 @@ from baoyan.web_sources import WebError
 ROOT = 'https://cs.tju.edu.cn'
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize('school,department,host,seconds', [
+    ('合成大学', '', 'yz.example.edu.cn', 12),
+    ('合成大学', '材料学院', 'yz.example.edu.cn', 7),
+    ('北京科技大学', '', 'yzxc.ustb.edu.cn', 7),
+    ('合成大学', '', 'yzxc.ustb.edu.cn', 7),
+])
+async def test_only_unmapped_school_policy_can_use_extra_issuer_time(monkeypatch, school, department, host, seconds):
+    observed = []
+    url = f'https://{host}/info/123.htm'
+
+    async def record_timeout(task, timeout):
+        observed.append(timeout)
+        return await task
+
+    def read(target, owner, unit):
+        assert (target, owner, unit) == (url, school, department)
+        return dict(url=target, title='接收推免生通知', text='申请条件与报名材料')
+
+    monkeypatch.setattr(official.asyncio, 'wait_for', record_timeout)
+    monkeypatch.setattr(official, 'static_admission_page', read)
+    token = official.ADMISSION_HTML.set((school, department))
+    try:
+        page, method = await official.read_candidate(url)
+    finally:
+        official.ADMISSION_HTML.reset(token)
+    assert page['url'] == url and method == 'official_reader'
+    assert observed == [seconds]
+
+
+@pytest.mark.parametrize('prefix', ['', 'site:yz.example.edu.cn '])
+def test_equivalent_policy_expansion_changes_search_but_retains_site_and_year(prefix):
+    school = '合成大学'
+    prior = prefix + school + ' 2027年 推免生 申请条件'
+    query = prefix + school + ' 2027年 接收推免生 申请条件 通知'
+    alternate = official.distinct_policy_query(query, [prior], school, '')
+    assert alternate == prefix + school + ' 2027 接收推免生 工作办法 申请条件'
+    assert official.university_policy_details(alternate, school, '')
+    assert not official.university_policy_terms(alternate, school, '')
+    for other in [prior.replace('2027', '2026'), prior.replace('合成', '另一'), prior + ' 外语',
+                  'site:abc.edu.cn ' + prior, '']:
+        assert official.distinct_policy_query(query, [other], school, '') == query
+    assert official.distinct_policy_query(query, [prior], school, '数学学院') == query
+
+
+@pytest.mark.parametrize('path', ['/ssjg.jsp?wbtreeid=123', '/en/ssjgy.jsp?currentnum=5'])
+def test_campus_search_results_are_not_policy_evidence(path):
+    assert official.portal('https://yz.example.edu.cn' + path, '示例大学研究生招生网')
+    assert not official.portal('https://yz.example.edu.cn/info/1021/2312.htm', '示例大学推免章程')
+
+
+@pytest.mark.parametrize('school,host', [
+    ('上海理工大学', 'saist.usst.edu.cn'), ('暨南大学', 'yz.jnu.edu.cn'),
+    ('中国农业大学', 'cem.cau.edu.cn'), ('吉林大学', 'ee.jlu.edu.cn'), ('北京科技大学', 'yzxc.ustb.edu.cn'),
+])
+def test_verified_school_domains_still_require_matching_identity(school, host):
+    page = dict(url=f'https://{host}/news/1001.htm', title='2027年接收推免研究生通知', text=school+'研究生院')
+    assert official.school_owns_page(page, school)
+    assert not official.school_owns_page(dict(page, text='相同的通知标题'), school)
+    assert not official.school_owns_page(dict(page, url='https://not-the-school.edu.cn/1.htm'), school)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('original', [True, False])
+@pytest.mark.parametrize('topic', ['办法 研究生招生网', '报名材料', '报名截止时间'])
+async def test_school_policy_reader_scope_is_local_to_fallback(monkeypatch, original, topic):
+    async def search(owner, query, **kwargs):
+        assert official.ADMISSION_HTML.get() == (before if original else ('合成大学', ''))
+        raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
+
+    before = official.ADMISSION_HTML.get()
+    monkeypatch.setattr(official, 'search_official', search)
+    with pytest.raises(WebError):
+        await official.search_official_fallback('user', '合成大学 2026 接收推免生 ' + topic,
+                                                original_query=original)
+    assert official.ADMISSION_HTML.get() == before
+
+
+@pytest.mark.parametrize('query', [
+    '合成大学 2026年 接收推荐免试研究生 报名材料', '合成大学2027推免申请截止时间',
+    'site:yz.example.edu.cn 合成大学 2026 推免生 申请材料 官网',
+    '合成大学推免申请材料', '合成大学 推免生 报名截止时间', '合成大学 推免 报名 截止时间',
+    '合成大学 推免 报名 提交材料', '合成大学 2027年 推免生 接收 申请条件',
+    '合成大学 2027年 接收 推免生 报名材料 提交截止日期 site:yz.example.edu.cn',
+    '合成大学 2027年 推免生 申请条件 site:yz.example.edu.cn',
+    '合成大学 推免 材料提交 截止时间 site:yz.example.edu.cn 官网',
+])
+def test_school_policy_detail_scope(query):
+    assert official.university_policy_details(query, '合成大学', '')
+    assert not official.university_policy_terms(query, '合成大学', '')
+    assert not official.university_policy_details(query, '合成大学', '材料学院')
+    for extra in [' 博士', ' 2025', ' 不要统考', ' 材料学院', ' 夏令营']:
+        assert not official.university_policy_details(query + extra, '合成大学', '')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('original', [True, False])
+@pytest.mark.parametrize('school,domain,prefix,suffix', [
+    ('武汉大学', 'whu.edu.cn', '', ''),
+    ('河南大学', 'henu.edu.cn', '', ''),
+    ('河北大学', 'hbu.edu.cn', 'site:yjsy.hbu.edu.cn ', ''),
+    ('河南大学', 'henu.edu.cn', '', ' site:yz.henu.edu.cn'),
+])
+async def test_first_school_policy_detail_keeps_focus(monkeypatch, original, school, domain, prefix, suffix):
+    query = f'{prefix}{school} 2026年 接收推荐免试研究生 申请材料{suffix}'
+    observed = []
+
+    async def search(self, terms, **kwargs):
+        observed.append(terms)
+        return [dict(url=f'https://gs.{domain}/info/1.htm', title=query)]
+
+    async def read(*args, **kwargs):
+        observed.append(official.ADMISSION_HTML.get())
+        return []
+
+    monkeypatch.setattr(official.NativeSettings, 'from_env', lambda: None)
+    monkeypatch.setattr(official.NativeWeb, 'search', search)
+    monkeypatch.setattr(official, '_read_hits', read)
+    context = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        await official.search_official_fallback('user', query, original_query=original)
+    finally:
+        official.WORKFLOW_READ_ALL.reset(context)
+    terms = f'site:{domain} {query}' if school == '河南大学' and not (original or suffix) else query
+    assert observed == [terms, None if original else (school, '')]
+    assert official.ADMISSION_HTML.get() is None
+
+
+@pytest.mark.parametrize('suffix', ['-合成大学招生网', '_合成大学研究生招生信息网', ' | 合成大学研究生招生网', '-合成大学研究生院'])
+def test_school_admissions_site_signature(suffix):
+    title = '2026年接收推免办法' + suffix
+    heading, labels = official.split_site_labels(title, None)
+    assert heading == '2026年接收推免办法'
+    page = dict(url='https://yz.example.edu.cn/1.htm', title=title, text='其他大学', site_labels=labels)
+    assert official.school_owns_page(page, '合成大学')
+    assert not official.school_owns_page(page, '其他大学')
+    assert not official.school_owns_page(dict(page, site_labels=[]), '合成大学')
+
+
+@pytest.mark.parametrize('query, expected', [
+    ('合成大学 2026年接收推荐免试研究生 申请条件 官网', '合成大学 2026 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学推免申请条件', '合成大学 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学 2027年 接收推免生 申请条件 通知', '合成大学 2027 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学 2027年 推免 接收 条件', '合成大学 2027 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学 接收 推免生 条件', '合成大学 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学 推免 接收 条件 计算机学院', ''),
+    ('合成大学 2027年 推免 推荐 条件', ''),
+    ('合成大学 2027年 推免 条件', ''),
+    ('合成大学 推免 申请条件 通知 公示名单', ''),
+    ('site:example.edu.cn 合成大学 推免 申请条件 官网', 'site:example.edu.cn 合成大学 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学 预推免 申请条件', ''),
+    ('合成大学 推免申请条件 2024和2025对比', ''),
+    ('合成大学 推免申请条件 英语六级', ''),
+    ('site:example.edu.cn 合成大学 2026 推免生 报名条件', 'site:example.edu.cn 合成大学 2026 接收推荐免试研究生 章程 研究生院'),
+    ('合成大学材料学院2026年推免申请条件', ''),
+    ('合成大学2026年推免申请条件 英语六级', ''),
+    ('合成大学2026年推免申请条件和复试安排', ''),
+])
+def test_university_policy_terms(query, expected):
+    assert official.university_policy_terms(query, '合成大学', '') == expected
+    assert not official.university_policy_terms(query, '合成大学', '材料学院')
+
+
+@pytest.mark.parametrize('proof', [
+    '<a href="https://www.synthetic.edu.cn/">合成大学</a>',
+    '<div>版权所有 © 合成大学 地址</div>',
+    '<meta name="author" content="合成大学研究生院">',
+])
+def test_admissions_home_requires_same_school_and_origin(monkeypatch, proof):
+    url = 'https://yz.synthetic.edu.cn/news/99.html'
+    page = dict(url=url, title='合成大学接收推免生办法', text='申请条件')
+    root = 'https://yz.synthetic.edu.cn/'
+    html = ('<title>研究生招生网</title>' + proof).encode()
+    def read(target, domains, check_redirect):
+        assert target == root
+        check_redirect(root)
+        return root, 'text/html', html
+    monkeypatch.setattr(official, 'download', read)
+    assert official.verify_admissions_home(page, '合成大学')
+    assert not official.admissions_home_matches(html, 'synthetic.edu.cn', '其他大学')
+    assert not official.verify_admissions_home(dict(page, title='转载：合成大学推免'), '合成大学')
+    monkeypatch.setattr(official, 'download', lambda *a, **kw: ('https://other.edu.cn/', 'text/html', html))
+    with pytest.raises(official.WebError):
+        official.verify_admissions_home(page, '合成大学')
+
+
+@pytest.mark.parametrize('body', [True, False])
+def test_generic_graduate_portal_requires_a_campus_header_link_and_named_office(body):
+    def check(link, imprint, title='研究生院'):
+        content = f'<div class="header">{link}</div><footer>{imprint}</footer>'
+        if body:
+            content = f'<body>{content}</body>'
+        raw = f'<html><head><title>{title}</title></head>{content}</html>'.encode()
+        return official.admissions_home_matches(raw, 'synthetic.edu.cn', '合成大学')
+
+    link = '<a href="http://www.synthetic.edu.cn/">学校主页</a>'
+    imprint = '<span>版权所有：合成大学研究生院</span>'
+    assert check(link, imprint)
+    assert not check(link, imprint, '其他大学研究生院')
+    for bad in ['', link.replace('学校主页', '友情链接'), link.replace('.cn/', '.cn.invalid/'),
+                link.replace('.cn/', '.cn/other'), f'<article>{link}</article>',
+                f'<div aria-hidden="true">{link}</div>']:
+        assert not check(bad, imprint)
+    for bad in ['', imprint.replace('合成', '其他'), imprint.replace('研究生院', '研究生院校友会'),
+                f'<blockquote>{imprint}</blockquote>', f'<div style="display:none">{imprint}</div>']:
+        assert not check(link, bad)
+
+
+def test_admission_office_copyright_and_nested_portal_title(monkeypatch):
+    url = 'https://yz.synthetic.edu.cn/admission/page.htm'
+    root = 'https://yz.synthetic.edu.cn/'
+    portal = '<title>合成大学研究生招生信息网/title>\r\n<title>'
+    title = '合成大学2027年接收推荐免试研究生章程'
+    html = (portal + title + '</title><body><p>发布时间：2026-09-16</p>'
+            '<p>我校推免生申请条件。申请人须取得所在院校的推荐免试资格，按期提交材料。</p></body>').encode()
+    homepage = (portal + '研究生招生信息网</title><body><div><h1>'
+                '版权所有：合成大学研究生院　|　备案编号</h1></div></body>').encode()
+
+    def read(target, domains, **kwargs):
+        assert target in (root, url)
+        return target, 'text/html', html if target == url else homepage
+
+    monkeypatch.setattr(official, 'download', read)
+    page = official.static_admission_page(url, '合成大学', '')
+    assert page['_admissions_issuer'] == ('合成大学', url)
+    assert page['article_heading'] == page['title'] == title
+    assert page['text'].startswith(title) and '/title>' not in page['text']
+    assert not official.static_admission_page(url, '其他大学', '')
+
+
+@pytest.mark.parametrize('proof', [
+    '<article><p>版权所有：合成大学研究生院</p></article>',
+    '<blockquote><div>版权所有：合成大学研究生院</div></blockquote>',
+    '<div hidden><p>版权所有：合成大学研究生院</p></div>',
+    '<footer><!--版权所有：合成大学研究生院--></footer>',
+    '<div role="main"><span>版权所有：合成大学研究生院</span></div>',
+    '<p>版权所有：合成大学研究生院校友会</p>',
+    '<p>版权所有：合成大学附属学院</p>',
+    '<p>版权所有：合成大学研究生院</p>' + '<p>正文</p>' * 25,
+])
+def test_office_copyright_cannot_be_an_article_or_longer_name(proof):
+    html = ('<title>合成大学研究生招生网</title><body>' + proof + '</body>').encode()
+    assert not official.admissions_home_matches(html, 'synthetic.edu.cn', '合成大学')
+
+
+@pytest.mark.parametrize('name', ['合成大学', '合成大学 - Synthetic University', '合成大学 SyntheticUniversity'])
+def test_reverse_link_requires_dated_policy_and_exact_issuer_on_both_sites(monkeypatch, name):
+    campus = 'https://www.synthetic.edu.cn/'
+    office = 'https://gs.synthetic.edu.cn/'
+    page = dict(url=office + '2026/page.htm', title='合成大学2027年接收推荐免试硕士研究生预报名通知',
+                text='申请条件仅供本校招生。')
+    pages = {
+        office: '<title>合成大学研究生院</title>',
+        campus: f'<title>{name}</title><nav><a href="http://gs.synthetic.edu.cn/">研究生教育</a></nav>',
+    }
+    reads = []
+
+    def read(url, domains, check_redirect):
+        reads.append(url)
+        check_redirect(url)
+        return url, 'text/html', pages[url].encode()
+
+    monkeypatch.setattr(official, 'download', read)
+    assert official.verify_admissions_home(page, '合成大学')
+    assert reads == [office, campus]
+    reads.clear()
+    for title in ['合成大学推免通知', '合成大学2027年接收推免生拟录取名单',
+                  '合成大学物理学院2027年接收推免生通知', '合成大学2027年接收推免生工作汇总']:
+        assert not official.verify_admissions_home(dict(page, title=title), '合成大学')
+    pages[office] = '<title>其他大学研究生院</title>'
+    assert not official.verify_admissions_home(page, '合成大学')
+    assert campus not in reads
+
+
+@pytest.mark.parametrize('proof', [
+    '<a href="https://other.synthetic.edu.cn/">研究生院</a>',
+    '<a href="https://gs.synthetic.edu.cn.invalid/">研究生教育</a>',
+    '<a href="https://gs.synthetic.edu.cn/news.html">研究生教育</a>',
+    '<a href="https://gs.synthetic.edu.cn/?target=foo">研究生教育</a>',
+    '<a href="https://gs.synthetic.edu.cn/">合作学校</a>',
+    '<a hidden href="https://gs.synthetic.edu.cn/">研究生招生</a>',
+    '<article><a href="https://gs.synthetic.edu.cn/">研究生教育</a></article>',
+    '<a href="https://gs.synthetic.edu.cn@else.edu.cn/">研究生招生</a>',
+])
+def test_external_references_and_public_mentions_do_not_establish_graduate_identity(proof):
+    raw = ('<title>合成大学</title>' + proof).encode()
+    assert not official.campus_links_office(raw, '合成大学', 'gs.synthetic.edu.cn')
+
+
+def test_redirect_of_campus_home_cannot_certify_graduate_office(monkeypatch):
+    page = dict(url='https://gs.synthetic.edu.cn/policy.htm',
+                title='合成大学2027年接收推荐免试研究生通知', text='申请条件')
+
+    def read(url, domains, check_redirect):
+        if url.startswith('https://www.'):
+            check_redirect('https://other.synthetic.edu.cn/')
+        return url, 'text/html', '<title>合成大学研究生院</title>'.encode()
+
+    monkeypatch.setattr(official, 'download', read)
+    with pytest.raises(official.WebError, match='OFFICIAL_REDIRECT_BLOCKED'):
+        official.verify_admissions_home(page, '合成大学')
+
+
+def test_http_notice_needs_explicit_title_and_exact_https_campus_identity(monkeypatch):
+    page = dict(url='http://yz.synthetic.edu.cn/news/25.htm', title='\u200b合成大学2026年接收推免生通知',
+                text='合成大学2026年推免生申请条件')
+    def read(target, domains, check_redirect):
+        assert target == 'https://www.synthetic.edu.cn/'
+        check_redirect(target)
+        return target, 'text/html', '<title>合成大学</title>'.encode()
+    monkeypatch.setattr(official, 'download', read)
+    assert official.verify_admissions_home(page, '合成大学')
+    for title in ('转载合成大学2026年推免办法', '合成大学医学院2026年推免办法', '研究生招生网', '合成大学2026年招生'):
+        assert not official.verify_admissions_home(dict(page, title=title), '合成大学')
+    for url, name in [('https://www.synthetic.edu.cn/', '合成大学医学院'),
+                      ('https://www.synthetic.edu.cn/', '其他大学')]:
+        monkeypatch.setattr(official, 'download', lambda *a, **kw: (url, 'text/html', f'<title>{name}</title>'.encode()))
+        assert not official.verify_admissions_home(page, '合成大学')
+    monkeypatch.setattr(official, 'download', lambda *a, **kw: ('http://www.synthetic.edu.cn/', 'text/html', b''))
+    with pytest.raises(official.WebError):
+        official.verify_admissions_home(page, '合成大学')
+
+
+def test_long_navigation_only_trims_a_dated_campus_policy_with_verified_issuer(monkeypatch):
+    url = 'https://yz.synthetic.edu.cn/news/25.htm'
+    title = '合成大学2026年接收推荐免试研究生（含直博生）工作章程'
+    text = '校外链接\n' * 300 + title + '\n发布时间：2025-09-15\n我校接收推免生的申请条件如下。'
+    page = dict(url=url, title='合成大学研究生招生网', text=text)
+    def download(target, *args, **kwargs):
+        raw = '<title>合成大学研究生招生网</title>'
+        if target != url:
+            raw += '<a href="https://www.synthetic.edu.cn/">合成大学</a>'
+        return target, 'text/html', raw.encode()
+    monkeypatch.setattr(official, 'download', download)
+    def read(*args, **kw):
+        assert kw['attachments'] is False
+        return page.copy()
+    monkeypatch.setattr(official, 'direct_read', read)
+    result = official.static_admission_page(url, '合成大学', '')
+    assert result['article_heading'] == title and result['text'].startswith(title)
+    monkeypatch.setattr(official, 'admissions_home_matches', lambda *args: False)
+    assert not official.static_admission_page(url, '合成大学', '')
+    for invalid in [dict(title='招生目录'), dict(article_heading='学院公告'),
+                    dict(text=text.replace('发布时间', '报名时间')), dict(text=text.replace('我校', '其他大学')),
+                    dict(text=text.replace('合成大学', '其他大学')), dict(text=text+'\n'+title+'\n'),
+                    dict(text='导航'*1800+text), dict(url=url.replace('https:', 'http:'))]:
+        assert not official.admission_body_heading(dict(page, **invalid), '合成大学')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('markup, retained', [
+    ('<h1><span>{heading}</span></h1>', True),
+    ('<h2>{heading}</h2>', True),
+    ('<h1>示例大学2026年接收推免生通知</h1>', False),
+    ('<h1>{heading}</h1><h2>{heading}</h2>', False),
+    ('<h1><a href="/old">{heading}</a></h1>', False),
+    ('<aside><h1>{heading}</h1></aside>', False),
+    ('<h1><span hidden>{heading}</span></h1>', False),
+    ('<div style="display: none"><h1>{heading}</h1></div>', False),
+    ('', False),
+])
+async def test_intake_year_retained_only_for_a_matching_article_heading(monkeypatch, markup, retained):
+    import re
+    import time
+
+    url = 'https://gs.synthetic.edu.cn/info/1245/7139.htm'
+    title = '合成大学2027年接收推荐免试研究生预报名通知'
+    body = '申请条件包括取得推免资格。申请者须遵纪守法，诚实守信，身心健康。' * 3
+    raw = ('<html><head><title>' + title + '</title></head><body>' + markup.format(heading=title)
+           + '<article>' + body + '</article><footer>版权所有：合成大学</footer></body></html>').encode()
+    monkeypatch.setattr(official, 'download', lambda target, domains: (url, 'text/html', raw))
+    page = official.static_admission_page(url, '合成大学', '')
+
+    async def read(target):
+        assert target == url
+        return page, 'official_reader'
+
+    monkeypatch.setattr(official, 'read_candidate', read)
+    token = official.WORKFLOW_READ_ALL.set(True)
+    try:
+        rows = await official._read_hits([dict(url=url, title=title)], '合成大学', '', re.compile('申请条件'),
+                                         {'2027'}, [], False, [], False, time.monotonic() + 5)
+    finally:
+        official.WORKFLOW_READ_ALL.reset(token)
+    assert rows[0]['read_text'].startswith(title + '\n') is retained
+    assert rows[0]['read_text'].count(title) == int(retained)
+    assert title not in rows[0]['match_text']
+
+
+def test_admissions_home_excludes_search_and_mentions(monkeypatch):
+    html = '<title>研招网</title><article>合成大学推免经验</article>'.encode()
+    assert not official.admissions_home_matches(html, 'synthetic.edu.cn', '合成大学')
+    page = dict(url='https://yz.synthetic.edu.cn/search/index.jsp', site_name='合成大学', title='推免', text='申请条件')
+    assert not official.school_owns_page(page, '合成大学')
+
+
+@pytest.mark.parametrize('school,host', [
+    ('东南大学','yzb.seu.edu.cn'), ('南开大学','yzb.nankai.edu.cn'),
+    ('南京航空航天大学','www.graduate.nuaa.edu.cn'), ('北京航空航天大学','yzb.buaa.edu.cn'),
+    ('大连理工大学','info.dlut.edu.cn'), ('兰州大学','yz.lzu.edu.cn'),
+    ('中国传媒大学','yz.cuc.edu.cn'), ('苏州大学','dzxx.suda.edu.cn'),
+])
+def test_admission_document_cannot_change_campus_by_title_or_subdomain(school, host):
+    title = school + ' 2026 年推荐免试研究生招生工作办法'
+    page = dict(title=title, text='我校推免生报名材料', url=f'https://{host}/2025/example.pdf')
+    assert official.school_owns_page(page, school)
+    assert not official.school_owns_page(dict(page, url=f'https://{host}.other.edu.cn/example.pdf'), school)
+    assert not official.school_owns_page(dict(page, title='其他大学2026年报名材料'), school)
+    assert not official.school_owns_page(dict(page, url=f'https://{host}/search?q=2026'), school)
+
+
+def test_school_notice_without_footer_requires_known_domain(monkeypatch):
+    html = ('<title>南京大学2026年接收推荐免试研究生工作办法</title>'
+            '<article>申请条件和报名材料。申请人应当获得所在学校推荐免试资格，并在规定时间内向申请院系提交成绩单及其他材料。</article>')
+    monkeypatch.setattr(official, 'download', lambda url, *_: (url, 'text/html', html.encode()))
+    monkeypatch.setattr(official, 'direct_read', lambda url, *args, **kw: dict(
+        url=url, title='南京大学2026年接收推荐免试研究生工作办法', text='申请条件和报名材料'))
+    assert official.static_admission_page('https://yzb.nju.edu.cn/a.htm', '南京大学', '')
+    assert not official.static_admission_page('https://other.edu.cn/a.htm', '南京大学', '')
+
+
 def test_cv_heading_preserves_faculty_identity_for_composition():
     from baoyan.modules.information_search.mentor_answer import check_profile_names
     title = '林海秋-合成大学能源学院'

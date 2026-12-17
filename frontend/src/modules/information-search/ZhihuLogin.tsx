@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
-type Status = 'idle' | 'checking' | 'logged_in' | 'not_logged_in' | 'unknown' | 'unavailable';
+type Status = 'idle' | 'checking' | 'logged_in' | 'not_logged_in' | 'unknown' | 'unavailable' | 'last_check';
 
 const signin = 'https://www.zhihu.com/signin';
 
-export function useZhihuLogin(owner: string, open: boolean) {
-  const [status, setStatus] = useState<Status>('idle');
+export function useZhihuReader(owner: string, open: boolean) {
   const [readerReady, setReaderReady] = useState<boolean | null>(null);
-  const queued = useRef(false);
-  const stop = useRef<(() => void) | null>(null);
-  useEffect(() => () => { stop.current?.(); }, [owner]);
   useEffect(() => {
     if (!open) return;
     let dispose = () => {};
-    function probe() {
+    function probe(background = false) {
       dispose();
-      setReaderReady(null);
+      if (!background) setReaderReady(null);
       const requestId = crypto.randomUUID();
       const {port1, port2} = new MessageChannel();
       const timer = window.setTimeout(() => {
@@ -31,34 +27,40 @@ export function useZhihuLogin(owner: string, open: boolean) {
       window.postMessage({channel:'yanlu-local-reader-v2', action:'ping', requestId, userId:owner}, location.origin, [port2]);
     }
     probe();
-    window.addEventListener('yanlu-reader-connected', probe);
+    // A different workbench tab may have paired while this one was hidden.
+    const visible = () => { if (!document.hidden) probe(true); };
+    const connected = () => probe();
+    document.addEventListener('visibilitychange', visible);
+    window.addEventListener('yanlu-reader-connected', connected);
     return () => {
-      if (queued.current) {
-        queued.current = false;
-        setStatus('idle');
-      }
       dispose();
-      window.removeEventListener('yanlu-reader-connected', probe);
+      document.removeEventListener('visibilitychange', visible);
+      window.removeEventListener('yanlu-reader-connected', connected);
     };
   }, [owner, open]);
 
+  return readerReady;
+}
+
+export function useZhihuLogin(owner: string, open: boolean) {
+  const readerReady = useZhihuReader(owner, open);
+  const [status, setStatus] = useState<Status>('idle');
+  const [lastCheck, setLastCheck] = useState('');
+  const stop = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    setLastCheck('');
+    setStatus('idle');
+    return () => { stop.current?.(); };
+  }, [owner]);
+
   useEffect(() => {
     if (!open || readerReady === null) return;
-    if (queued.current) {
-      queued.current = false;
-      if (readerReady) check();
-      else {
-        // A click during the initial handshake already prevented native
-        // navigation. Keep the direct link usable even without a reader.
-        stop.current?.();
-        setStatus('unavailable');
-        window.open(signin, '_blank', 'noopener,noreferrer');
-      }
-    } else if (readerReady) {
+    if (readerReady) {
       setStatus(current => current === 'unavailable' ? 'idle' : current);
-    } else if (stop.current) {
-      stop.current();
-      setStatus('unavailable');
+    } else {
+      stop.current?.();
+      setLastCheck('');
+      setStatus(current => current === 'idle' ? 'idle' : 'unavailable');
     }
   }, [open, readerReady]);
 
@@ -72,7 +74,6 @@ export function useZhihuLogin(owner: string, open: boolean) {
       if (stop.current !== cancel) return;
       cancel();
       setStatus(next);
-      if (next === 'unavailable') setReaderReady(false);
     }
     function cancel() {
       stop.current = null;
@@ -83,11 +84,18 @@ export function useZhihuLogin(owner: string, open: boolean) {
     }
     stop.current = cancel;
     setStatus('checking');
+    let confirmed = '';
     port1.onmessage = ({data}) => {
       if (stop.current !== cancel || data?.requestId !== requestId) return;
-      if (data.status === 'zhihu-done') return finish('unknown');
+      if (data.status === 'zhihu-done') {
+        setLastCheck(confirmed);
+        return finish(confirmed ? 'last_check' : 'unknown');
+      }
       if (data.status !== 'zhihu-state') return finish('unavailable');
       clearTimeout(deadline);
+      confirmed = data.state === 'logged_in' || data.state === 'not_logged_in'
+        ? new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}) +
+          (data.state === 'logged_in' ? ' 确认已登录' : ' 确认未登录') : '';
       setStatus(data.state === 'logged_in' || data.state === 'not_logged_in' ? data.state : 'unknown');
     };
     window.postMessage({channel:'yanlu-local-reader-v2', action:'zhihu-status', requestId, userId:owner}, location.origin, [port2]);
@@ -95,33 +103,27 @@ export function useZhihuLogin(owner: string, open: boolean) {
 
   function login(event: MouseEvent<HTMLAnchorElement>) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (readerReady === null) {
-      event.preventDefault();
-      queued.current = true;
-      setStatus('checking');
-    } else if (readerReady) {
-      event.preventDefault();
-      if (status !== 'checking') check();
-    } else {
-      setStatus('unavailable');
-    }
+    // Native navigation stays available during detection and after a failed check.
+    if (!readerReady || status === 'unavailable') return;
+    event.preventDefault();
+    if (status !== 'checking') check();
   }
-  return {status,login};
+  return {status,login,readerReady,lastCheck};
 }
 
-export default function ZhihuLogin({status,login}:ReturnType<typeof useZhihuLogin>) {
+export default function ZhihuLogin({status,login,readerReady,lastCheck}:ReturnType<typeof useZhihuLogin>) {
   return <>
     <p role="status">{{
-      idle:'登录状态待确认',
+      idle:readerReady ? '可检查本人登录状态' : '在知乎查看原文，登录状态以知乎页面为准。',
       checking:'正在检查知乎登录状态…',
       logged_in:'本人已登录',
+      last_check:'上次检查 · ' + lastCheck,
       not_logged_in:'本人未登录，请在知乎页面完成登录。',
       unknown:'暂时无法确认本人登录状态。',
-      unavailable:'知乎状态同步需要绑定本机阅读器。',
+      unavailable:'请在知乎页面确认登录状态。',
     }[status]}</p>
     <a className="button button--secondary" href={signin} target="_blank" rel="noreferrer" onClick={login}>
-      {status === 'logged_in' ? '打开知乎' : '登录知乎'}
+      {status === 'last_check' ? '重新检查知乎' : status === 'logged_in' ? '打开知乎' : '登录知乎'}
     </a>
-    {status === 'unavailable' && <p><a href="/assets/local-article-reader.zip" download>下载本机阅读器</a>，加载扩展后在工作台点击阅读器图标绑定。</p>}
   </>;
 }

@@ -62,8 +62,7 @@ class Invitations:
             publisher = account.removeprefix('biz:')
             if not account.startswith('biz:') or not selected_publisher(publisher):
                 raise HTTPException(409, detail={'code': 'FOLLOW_TARGET_INVALID'})
-            if not self.store.add(owner, 'wechat', account, label,
-                                  {'publisher_id': publisher, 'name': label, 'selected_only': True}):
-                raise HTTPException(409, detail={'code': 'FOLLOW_LIMIT_REACHED'})
+            self.store.add(owner, 'wechat', account, label,
+                           {'publisher_id': publisher, 'name': label, 'selected_only': True})
 
         return router

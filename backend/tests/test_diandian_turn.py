@@ -175,12 +175,20 @@ async def test_active_window_requires_official_origin_account_and_no_challenge(t
     assert not await diandian.authorization_state(tmp_path,'alice')
     profile.is_visible.return_value=True
     assert await diandian.authorization_state(tmp_path,'alice')
+    window = diandian._visible_contexts[diandian.owner_directory(tmp_path, 'alice')]
+    check.side_effect = TimeoutError()
+    assert not await diandian.authorization_state(tmp_path, 'alice')
+    assert window.confirmed
+    check.side_effect = None
     assert not await diandian.authorization_state(tmp_path,'bob')
     page.url='https://www.xiaohongshu.com.example.net/'
     assert not await diandian.authorization_state(tmp_path,'alice')
+    assert not window.confirmed
     page.url='https://www.xiaohongshu.com/ai_chat'
+    assert await diandian.authorization_state(tmp_path, 'alice')
     check.side_effect=diandian.DiandianError('DIANDIAN_VERIFICATION_REQUIRED')
     assert not await diandian.authorization_state(tmp_path,'alice')
+    assert not window.confirmed
 
 
 @pytest.mark.asyncio
@@ -231,7 +239,8 @@ async def test_confirmed_window_only_supersedes_the_snapshot_present_at_open(tmp
     monkeypatch.setattr(diandian, 'check_page', check)
     directory = diandian.owner_directory(root, 'alice')
     marker = directory / '.workbench-session-revision'
-    assert await diandian.open_authorization(root, 'alice') == 'opened'
+    confirmed = []
+    assert await diandian.open_authorization(root, 'alice', on_confirmed_close=confirmed.append) == 'opened'
     assert not marker.exists()
     assert not await diandian.authorization_state(root, 'bob')
     if scenario in ('qr_before_confirmation', 'reopen_same_window'):
@@ -253,12 +262,31 @@ async def test_confirmed_window_only_supersedes_the_snapshot_present_at_open(tmp
     with pytest.raises(WebError, match='DIANDIAN_AUTH_WINDOW_OPEN'):
         async with diandian.scheduled_context(root, 'alice'):
             pytest.fail('An unattended job cannot use the visible login window')
+    if diandian.os.name == 'nt':
+        # Huey runs in a different process and sees no in-memory login tabs.
+        with monkeypatch.context() as worker:
+            worker.setattr(diandian, '_visible_contexts', {})
+            assert diandian.visible_profile_in_use(directory)
+            assert not diandian.visible_profile_in_use(diandian.owner_directory(root, 'bob'))
+            with pytest.raises(WebError, match='DIANDIAN_AUTH_WINDOW_OPEN'):
+                async with diandian.scheduled_context(root, 'alice'):
+                    pytest.fail('The worker must not launch Edge against an occupied profile')
     event, close = context.on.call_args.args
     assert event == 'close'
+    assert not confirmed
     close(context)
     await asyncio.wait_for(stopped.wait(), timeout=3)
+    if scenario not in ('unconfirmed', 'captcha'):
+        for _ in range(100):
+            if confirmed:
+                break
+            await asyncio.sleep(.01)
+        assert confirmed == ['alice']
+    else:
+        assert not confirmed
     assert directory not in diandian._visible_contexts
     assert not await diandian.authorization_state(root, 'alice')
+    assert not diandian.visible_profile_in_use(directory)
     if marker.exists():
         assert initial and marker.read_text(encoding='ascii') == initial
     async with diandian.scheduled_context(root, 'alice'):
@@ -344,3 +372,27 @@ async def test_official_login_error_categorized_by_visible_message(message,code)
     with pytest.raises(diandian.DiandianError) as error:
         await diandian.check_page(Page())
     assert str(error.value)==code
+
+
+@pytest.mark.skipif(diandian.os.name != 'nt', reason='Windows authorization marker')
+@pytest.mark.asyncio
+@pytest.mark.parametrize('failure', [OSError, asyncio.CancelledError])
+async def test_window_marker_released_if_start_failed(tmp_path, monkeypatch, failure):
+    from unittest.mock import AsyncMock
+    monkeypatch.setattr(diandian, '_visible_contexts', {})
+    monkeypatch.setenv('XHS_DIANDIAN_ENABLED', '1')
+    monkeypatch.delenv('XHS_SESSION_ROOT', raising=False)
+    directory = diandian.owner_directory(tmp_path, 'alice')
+
+    async def broken(*args, **kwargs):
+        assert diandian.visible_profile_in_use(directory)
+        raise failure()
+
+    driver = SimpleNamespace(chromium=SimpleNamespace(launch_persistent_context=broken), stop=AsyncMock())
+    monkeypatch.setattr('playwright.async_api.async_playwright',
+                        lambda: SimpleNamespace(start=AsyncMock(return_value=driver)))
+    expected = asyncio.CancelledError if failure is asyncio.CancelledError else WebError
+    with pytest.raises(expected):
+        await diandian.open_authorization(tmp_path, 'alice')
+    assert not diandian.visible_profile_in_use(directory)
+    driver.stop.assert_awaited_once()

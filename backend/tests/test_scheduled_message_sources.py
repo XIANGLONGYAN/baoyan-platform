@@ -40,6 +40,129 @@ def test_durable_interval_delivery_and_owner(stores,value,unit,seconds):
     assert not state(path,notices,'other').items
 
 
+@pytest.mark.parametrize('platform,first,second', [
+    ('zhihu', 'https://zhihu.com/question/123/answer/456?share=1', 'https://www.zhihu.com/question/123/answer/456'),
+    ('xiaohongshu', 'https://www.xiaohongshu.com/explore/' + 'a'*24, 'https://www.xiaohongshu.com/discovery/item/' + 'a'*24),
+])
+@pytest.mark.parametrize('web_first', [True, False])
+def test_cross_channel_delivery_once(stores, platform, first, second, web_first):
+    path, notices = stores
+    channels = ['web', platform] if web_first else [platform, 'web']
+    rule = Rule(enabled=True, keywords=['夏令营'], interval_value=1, interval_unit='hour')
+    for channel in channels:
+        save(path, 'u', channel, rule, 1000)
+
+    async def scan(owner, channel, scope, word):
+        url = first if channel == 'web' else second
+        return [] if stamp == 1000 else [(channel, '夏令营', url, '通知')]
+
+    for stamp in (1000, 4600, 8200):
+        for channel in channels:
+            dispatch(path, notices, scan, clock=lambda: stamp, owner_active=lambda _: True, lane=channel)
+    items = state(path, notices, 'u').items
+    assert len(items) == 1
+    assert items[0].url == (first if web_first else second)
+
+
+def test_legacy_duplicates_do_not_hide_older_deliveries(stores):
+    from baoyan.modules.message_sources.scheduled import connect
+    from baoyan.modules.message_sources.latest import latest
+
+    path, notices = stores
+    with connect(path) as db:
+        db.executemany('INSERT INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)', [
+            ('u', 'web', str(i), '同名通知', f'https://example.edu.cn/news?id={i}', '', i)
+            for i in range(105)])
+        db.executemany('INSERT INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)', [
+            ('u', 'web', str(i), '同名通知', f'https://zhihu.com/question/123/answer/456?share={i}', '', i)
+            for i in range(105, 220)])
+    history = state(path, notices, 'u').items
+    digest = latest(None, path.parent / 'unused.db', 'u', 'wechat', message_path=path).items
+    assert len(history) == 100 and len(digest) == 50
+    assert [item.url for item in history[:50]] == [item.url for item in digest]
+    assert history[0].url.endswith('share=219')
+    assert history[1].url.endswith('id=104')
+    assert history[-1].url.endswith('id=6')
+    with connect(path) as db:
+        assert db.execute('SELECT count(*) FROM keyword_deliveries').fetchone()[0] == 220
+
+
+def test_cross_channel_history_is_owner_scoped(stores):
+    from baoyan.modules.message_sources.scheduled import connect, _first_delivery
+
+    path, _ = stores
+    link = 'https://www.zhihu.com/question/123/answer/456'
+    with connect(path) as db:
+        db.execute('INSERT INTO keyword_deliveries VALUES(?,?,?,?,?,?,?)',
+                   ('a', 'web', 'old', 'title', link + '?share=1', '', 100))
+    with connect(path) as db:
+        assert not _first_delivery(db, 'a', 'zhihu', link)
+        assert _first_delivery(db, 'b', 'zhihu', link)
+    with connect(path) as db:
+        assert not _first_delivery(db, 'b', 'web', link + '?share=2')
+        assert _first_delivery(db, 'a', 'zhihu', link + '7')
+
+
+def test_zhihu_late_index_uses_original_publication_and_first_check(stores, monkeypatch):
+    from functools import partial
+    from unittest.mock import AsyncMock
+    from baoyan.modules.message_sources import scheduled_sources as src
+
+    path, notices = stores
+    first = 1797232304
+    rule = Rule(enabled=True, keywords=['夏令营'], interval_value=1, interval_unit='hour')
+    save(path, 'u', 'zhihu', rule, first)
+    client = SimpleNamespace(search=AsyncMock(return_value=[]))
+    monkeypatch.setattr(src.ZhihuSearch, 'from_environment', lambda **kwargs: client)
+    scan = partial(collect, SimpleNamespace(data_dir=path.parent))
+
+    def tick(hour):
+        dispatch(path, notices, scan, clock=lambda: first + hour*3600, owner_active=lambda _: True)
+        return {item.url for item in state(path, notices, 'u').items}
+
+    def hit(number, created):
+        return SimpleNamespace(title='天津大学化学系夏令营', excerpt='通知', created_at=created,
+                               edited_at=first+300, url=f'https://www.zhihu.com/question/{number}')
+
+    assert not tick(0)
+    old, delayed, undated = hit(101, 1796534163), hit(102, first+60), hit(103, None)
+    future = hit(104, first+4*3600)
+    client.search.return_value = [old, future]
+    assert not tick(1)
+    client.search.return_value = [old, delayed, undated, future]
+    assert tick(2) == tick(3) == {delayed.url, undated.url}
+    assert tick(4) == {delayed.url, undated.url, future.url}
+    assert not state(path, notices, 'other').items
+
+
+def test_zhihu_existing_group_and_reactivation(stores):
+    from baoyan.modules.message_sources.scheduled import connect
+    path, notices = stores
+    rule = Rule(enabled=True, keywords=['夏令营'], interval_value=1, interval_unit='hour')
+    save(path, 'u', 'zhihu', rule, 100)
+    records = []
+
+    async def scan(*_):
+        return records
+
+    def tick(stamp):
+        dispatch(path, notices, scan, clock=lambda: stamp, owner_active=lambda _: True)
+        return {item.url for item in state(path, notices, 'u').items}
+
+    assert not tick(100)
+    with connect(path) as db:
+        db.execute('DELETE FROM keyword_zhihu_starts')
+    old = 'https://www.zhihu.com/question/100'
+    new = 'https://www.zhihu.com/question/101'
+    records.extend([('old','旧',old,'',50), ('new','新',new,'',200)])
+    assert tick(3700) == {new}
+    save(path, 'u', 'zhihu', Rule(), 3800)
+    save(path, 'u', 'zhihu', rule, 4000)
+    assert tick(4000) == {new}
+    records.append(('before','重开前','https://www.zhihu.com/question/102','',3900))
+    assert tick(7600) == {new}
+
+
 def test_cancel_during_collection(stores):
     path,notices = stores
     save(path,'u','zhihu',Rule(enabled=True,keywords=['推免']),1)
@@ -184,6 +307,39 @@ def test_adapter_filters_scope_and_delivers_verified_link(stores,channel,monkeyp
     found=asyncio.run(collect(settings,'u',channel,scope,'夏令营'))
     assert len(found)==1 and found[0][1:3]==(title,url)
 
+@pytest.mark.parametrize('channel', ['web', 'zhihu', 'xiaohongshu', 'diandian'])
+@pytest.mark.parametrize(('title', 'body', 'match'), [
+    ('天津大学化学系夏', '令营安排', False),
+    ('天津大学化学系夏令营', '活动报名', True),
+    ('天津大学', '化学系夏\n令营', True),
+    ('天津大', '学化学系夏令营', False),
+])
+def test_scope_terms_must_be_intact_within_a_field(stores, monkeypatch, channel, title, body, match):
+    import asyncio
+    from unittest.mock import AsyncMock
+    from baoyan.modules.message_sources import scheduled_sources as src
+    from baoyan.modules.message_sources.scheduled import Scope
+    from baoyan.modules.information_search import diandian
+
+    path, _ = stores
+    settings = SimpleNamespace(data_dir=path.parent, collection_enabled=True, database=path)
+    if channel == 'zhihu':
+        hit = SimpleNamespace(title=title, excerpt=body, url='https://www.zhihu.com/question/123')
+        client = SimpleNamespace(search=AsyncMock(return_value=[hit]))
+        monkeypatch.setattr(src.ZhihuSearch, 'from_environment', lambda **kwargs: client)
+    elif channel == 'web':
+        row = dict(title=title, snippet=body, url='https://example.org/news')
+        monkeypatch.setattr(src.NativeSettings, 'from_env', lambda: src.NativeSettings('test', 'test'))
+        monkeypatch.setattr(src.NativeWeb, 'post', AsyncMock(return_value={'results': [row]}))
+    else:
+        monkeypatch.setenv('XHS_DIANDIAN_ENABLED', '1')
+        hit = SimpleNamespace(title=title, read_text=body, excerpt=body, url='https://www.xiaohongshu.com/explore/123')
+        monkeypatch.setattr(diandian, 'search', AsyncMock(return_value={'reference_count': 1}))
+        monkeypatch.setattr(diandian, 'collect_sources', AsyncMock(return_value=[hit]))
+    scope = Scope(school='天津大学', department='化学系')
+    assert bool(asyncio.run(collect(settings, 'u', channel, scope, '夏令营'))) is match
+
+
 def test_registered_keyword_task_runs_each_minute(tmp_path):
     from datetime import datetime
     from baoyan.jobs import build_queue
@@ -282,6 +438,7 @@ def test_fixed_clock_rule_uses_personal_scope_and_does_not_drift(stores):
 
 @pytest.mark.parametrize(('channel', 'reason'), [
     ('web', 'WEB_UNAVAILABLE'), ('diandian', 'DIANDIAN_BUSY'), ('zhihu', 'ZHIHU_QUOTA_BUSY'),
+    ('xiaohongshu', 'DIANDIAN_AUTH_WINDOW_OPEN'), ('diandian', 'DIANDIAN_AUTH_WINDOW_OPEN'),
 ])
 def test_transient_preparation_and_delivery_retry_once_without_clock_drift(stores, channel, reason):
     from baoyan.web_sources import WebError

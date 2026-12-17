@@ -4,8 +4,9 @@ import { zipSync } from 'fflate';
 import type { Plugin } from 'vite';
 
 const packageName = 'assets/local-article-reader.zip';
-export function zipReader(root: string, mode: 'production' | 'dev' | 'preview-18486') {
-  const files = ['manifest.json', 'bridge.js', 'reader.js', 'worker.js'];
+export function zipReader(root: string, mode: 'production' | 'dev' | 'preview-18486', previewPort = 18486) {
+  const files = ['manifest.json', 'bridge.js', 'reader.js', 'worker.js', 'connect.html', 'connect.js'];
+  files.push('icon16.png', 'icon32.png', 'icon48.png', 'icon128.png');
   const entries = Object.fromEntries(files.map(name => [
     name, readFileSync(resolve(root, '..', 'extensions', 'local-reader', name)),
   ]));
@@ -29,11 +30,14 @@ export function zipReader(root: string, mode: 'production' | 'dev' | 'preview-18
     entries['manifest.json'] = Buffer.from(JSON.stringify(manifest, null, 2));
   } else if (mode === 'preview-18486') {
     // Chromium match patterns cannot pin a port. Restrict both JS checks as well.
-    const origin = 'http://127.0.0.1:18486';
+    if (!Number.isInteger(previewPort) || previewPort < 1024 || previewPort > 65535) {
+      throw new Error('Invalid local preview port');
+    }
+    const origin = 'http://127.0.0.1:' + previewPort;
     const loopback = 'http://127.0.0.1/*';
     const manifest = JSON.parse(entries['manifest.json'].toString('utf8'));
     const workbench = new Set(manifest.content_scripts.flatMap((script: { matches: string[] }) => script.matches));
-    manifest.name += '（本地体验 18486）';
+    manifest.name += '（本地体验 ' + previewPort + '）';
     manifest.host_permissions = [
       loopback, ...manifest.host_permissions.filter((site: string) => !workbench.has(site) && site.startsWith('https://')),
     ];

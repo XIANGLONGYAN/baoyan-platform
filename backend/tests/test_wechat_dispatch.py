@@ -11,6 +11,7 @@ from baoyan.jobs import build_queue
 from baoyan.modules.information_search import follow_runner
 from baoyan.modules.information_search.follows import LEASE_SECONDS, MAX_WECHAT_CHECKS, Store
 from baoyan.modules.xiaohongshu.settings import Settings
+from test_wechat_school_lookup import BASE, source
 
 
 NOON = datetime(2026, 12, 12, 12, 0, tzinfo=timezone(timedelta(hours=8)))
@@ -85,6 +86,50 @@ def test_noon_starts_five_serial_checks_without_blocking_huey_or_repeating(setup
     wait(tick(queue, 1))
     assert sorted(seen) == sorted(ids)
     assert {r['due'] for r in store.list('alice')} == {int(NOON.timestamp()) + 86400}
+
+
+def test_all_publishers_deliver_across_ticks_with_one_challenge(setup, source, monkeypatch):
+    (queue, standby), store, add, clock = setup
+    _, state, _ = source
+    add('alice', 30)
+    add('bob', 1)
+    for index in range(30):
+        publisher = f'testbiz{index}'
+        state.publishers[str(100 + index)] = (publisher, publisher)
+    state.blocked.add(BASE + '117')
+    original = follow_runner.search_wechat
+
+    async def search(query, *, publisher_id, **options):
+        slug = 100 + int(publisher_id.removeprefix('testbiz'))
+        urls = (BASE + str(slug),)
+        if '229' in state.publishers and slug == 129:
+            urls = (BASE + '229', *urls)
+        return await original(query, publisher_id=publisher_id, direct_urls=urls, **options)
+
+    monkeypatch.setattr(follow_runner, 'search_wechat', search)
+    noon = clock[0]
+    state.stamp = noon + 15
+    expected = {BASE + slug for slug in state.publishers} - state.blocked
+    for day in range(2):
+        if day:
+            state.publishers['229'] = state.publishers['129']
+            state.published['229'] = noon + 86400 + 15
+            expected.add(BASE + '229')
+        for minute in range(1, 9):
+            clock[0] = noon + day * 86400 + minute * 60
+            wait(tick(queue if minute % 2 else standby, day * 1440 + minute))
+        rows = store.list('alice')
+        blocked, = [row for row in rows if row['verification']]
+        assert blocked['error'] == 'VERIFICATION_REQUIRED'
+        assert len(rows) == 30
+        assert sum(row['due'] == noon + (day + 1) * 86400 for row in rows) == 29
+        assert all(row['enabled'] and not row['error'] for row in rows if row != blocked)
+        with store.database() as db:
+            inbox = db.execute('SELECT owner,url FROM wechat_inbox').fetchall()
+        assert len(inbox) == len(expected) + 1
+        assert {row['url'] for row in inbox if row['owner'] == 'alice'} == expected
+        assert [row['url'] for row in inbox if row['owner'] == 'bob'] == [BASE + '100']
+    assert state.originals.count(BASE + '117') == 1
 
 
 def test_global_slot_limit_and_shutdown_leave_unclaimed_work_for_restart(setup, monkeypatch):

@@ -51,6 +51,8 @@ def verify(browser, width, tmp, *, retry_only=False):
     start = int(time.time())
     store = Store(tmp / f'case-{width}.sqlite3')
 
+    scanning = False
+
     async def search(_self, query):
         if query.startswith(request_name):
             return [dict(title='近似名称', url=near)]
@@ -58,7 +60,9 @@ def verify(browser, width, tmp, *, retry_only=False):
             return []
         if query.startswith('测试号'):
             return [dict(title='测试文章', url=shared)]
-        by_name = query == NAME + ' 公众号 site:mp.weixin.qq.com'
+        # The name index in this fixture only has the seed article. The
+        # scheduled scan gets two newer posts, independent of query wording.
+        by_name = not scanning
         return [dict(title='示例', url=url) for url in ([SEED] if by_name else [SEED, A, B])]
 
     def read(url, **options):
@@ -74,8 +78,13 @@ def verify(browser, width, tmp, *, retry_only=False):
                     published_at=start - 60 if url == SEED else start)
 
     def tick(verification=None):
-        assert follow_runner.run_due(store, task_store=None, xhs_enabled=False, owner_active=lambda u: u == owner,
-                                     clock=lambda: int(time.time()) + 120, verification=verification, wechat_only=True)
+        nonlocal scanning
+        scanning = True
+        try:
+            assert follow_runner.run_due(store, task_store=None, xhs_enabled=False, owner_active=lambda u: u == owner,
+                                         clock=lambda: int(time.time()) + 120, verification=verification, wechat_only=True)
+        finally:
+            scanning = False
 
     def enqueue(user, identifier, token):
         assert user == owner and token not in enqueued
@@ -180,6 +189,45 @@ def verify(browser, width, tmp, *, retry_only=False):
             page.bring_to_front()
             assert page.evaluate('document.hasFocus()')
 
+        # A short school link has no publisher identifier. Returning from
+        # verification must repeat the name lookup, never trust the link alone.
+        school = '西安交通大学'
+        school_url = 'https://mp.weixin.qq.com/s/campus'
+        supplied[school_url] = (school, 'fixture09', '19')
+        with (patch.dict(os.environ, BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS='{"fixture09":"https://www.example.edu.cn/"}'),
+              patch.object(ws, 'SCHOOL_COLUMNS', {'fixture09': (school, 'https://www.example.edu.cn/', '.campus')}),
+              patch.object(follow_api, 'SCHOOL_COLUMNS', ws.SCHOOL_COLUMNS),
+              patch.object(ws, 'download', lambda url, *a, **kw: (url, 'text/html',
+                           f'<div class="campus"><a href="{school_url}">推文</a></div>'))):
+            field.fill('西安交大')
+            submit.click()
+            expect(link).to_have_attribute('href', school_url)
+            stored = page.evaluate('key => JSON.parse(sessionStorage.getItem(key))', draft)
+            assert stored['retryByName'] and not store.list(owner)
+            if width == 375:
+                page.reload()
+                session.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
+                page.get_by_role('button', name='平台连接', exact=True).click()
+                dialog.get_by_role('button', name='管理公众号关注').click()
+                expect(field).to_have_value('西安交大')
+            if output := os.environ.get('WECHAT_VERIFY_SHOTS'):
+                link.scroll_into_view_if_needed()
+                dialog.screenshot(path=Path(output) / f'wechat-{width}-verify.png')
+            other = open_original(school_url)
+            allowed.add(school_url)
+            back(other)
+            expect(dialog.get_by_role('heading', name=school, exact=True)).to_be_visible()
+            assert lookups == ['西安交大', '西安交大'] and not store.list(owner)
+            assert not page.evaluate('key => sessionStorage.getItem(key)', draft)
+            if output:
+                dialog.screenshot(path=Path(output) / f'wechat-{width}-checked.png')
+            field.fill('')
+            assert log.pop(school_url) == 2
+            supplied.pop(school_url)
+            allowed.remove(school_url)
+            lookups.clear()
+            print(f'{width}px OK. school challenge returned to original name and required selection.', flush=True)
+
         if retry_only:
             # A user may come back to an old window without reloading the tab.
             field.fill(NAME)
@@ -191,7 +239,7 @@ def verify(browser, width, tmp, *, retry_only=False):
                 Date.now = () => window.realNow() + 650000;
             }''')
             back(other)
-            expect(dialog.get_by_text('验证已超时，请重新搜索公众号。', exact=True)).to_be_visible()
+            expect(dialog.get_by_text('本次查找已超时，请重新搜索公众号。', exact=True)).to_be_visible()
             assert lookups == [NAME] and not store.list(owner)
             assert not page.evaluate('key => sessionStorage.getItem(key)', draft)
             page.evaluate('() => { Date.now = window.realNow; }')
@@ -205,7 +253,7 @@ def verify(browser, width, tmp, *, retry_only=False):
             stored = page.evaluate('key => JSON.parse(sessionStorage.getItem(key))', draft)
             assert stored['url'] == public and stored['publisher'] == 'fixture01' and 'discard' not in str(stored)
             back(open_original(public))
-            expect(dialog.get_by_role('alert')).to_contain_text('仍需验证')
+            expect(dialog.get_by_role('alert')).to_contain_text('仍未读到原文')
             dialog.get_by_text('换一篇同号原文核验', exact=True).click()
             alternate = dialog.get_by_placeholder('微信文章链接')
             confirm = dialog.get_by_role('button', name='核验同名公众号并关注')
@@ -269,7 +317,7 @@ def verify(browser, width, tmp, *, retry_only=False):
         expect(link).to_have_attribute('href', SEED)
         assert lookups == [NAME, NAME]
         back(open_original(SEED))
-        expect(dialog.get_by_role('alert')).to_contain_text('工作台读取这篇原文时仍需验证。')
+        expect(dialog.get_by_role('alert')).to_contain_text('工作台仍未读到原文。你能在浏览器阅读就无需再验证。')
         assert not store.list(owner) and lookups == [NAME, NAME, SEED]
         prior = page.evaluate('key => sessionStorage.getItem(key)', draft)
         fail_return = True
@@ -293,15 +341,15 @@ def verify(browser, width, tmp, *, retry_only=False):
         dialog.get_by_role('button', name='管理公众号关注').click()
         dialog.get_by_role('button', name='管理公众号关注').click()
         back(open_original(A))
-        expect(dialog.get_by_text('工作台读取这篇原文时仍需验证。', exact=True)).to_be_visible()
-        assert len(enqueued) == 1 and log[A] == 2 and not log[B]
+        expect(dialog.get_by_text('工作台仍未读到原文。你能在浏览器阅读就无需再验证。', exact=True)).to_be_visible()
+        assert len(enqueued) == 1 and log[A] == 2 and not log[B], (len(enqueued),log[A],log[B])
         race = True
         back(open_original(A))
         expect(dialog.get_by_text('查新状态已变化，已重新获取关注列表。', exact=True)).to_be_visible()
         assert not race and len(enqueued) == 2 and log[A] == 3 and not log[B]
         allowed.add(A)
         back(open_original(A))
-        expect(dialog.get_by_text('下一篇原文需要微信验证。', exact=True)).to_be_visible()
+        expect(dialog.get_by_text('下一篇原文暂未读到。', exact=True)).to_be_visible()
         assert len(enqueued) == 3 and log[A] == 4 and log[B] == 1
         # A direct lookup can read B once. A second request would be challenged.
         allowed.add(B)
@@ -413,18 +461,18 @@ def verify(browser, width, tmp, *, retry_only=False):
         expect(dialog.get_by_role('heading', name=request_name, exact=True)).to_have_count(1)
         assert lookups[-1] == precise and len(store.list(owner)) == 1
         assert store.list(owner)[0]['recurring_enabled']
-        dialog.get_by_text('批量导入公众号', exact=True).click()
+        dialog.get_by_text('批量关注', exact=True).click()
         dialog.get_by_label('公众号名称列表').fill(NAME + '\n' + request_name + '\n' + NAME)
         dialog.get_by_role('button', name='核对公众号').click()
         batch = dialog.get_by_label('公众号导入结果')
         expect(batch).to_contain_text('待确认')
-        expect(batch.get_by_role('button', name='验证后继续核对')).to_be_visible()
+        expect(batch.get_by_role('button', name='重试核对')).to_be_visible()
         assert not dialog.get_by_role('button', name='一键关注', exact=False).count()
-        dialog.get_by_role('button', name='验证后继续核对').click()
-        expect(batch).to_contain_text('仍需验证')
+        dialog.get_by_role('button', name='重试核对').click()
+        expect(batch).to_contain_text('仍未读到原文')
         assert lookups[-1] == SEED and len(store.list(owner)) == 1
         fail_return = True
-        dialog.get_by_role('button', name='验证后继续核对').click()
+        dialog.get_by_role('button', name='重试核对').click()
         expect(batch).to_contain_text('读取中断，可重试这篇原文。')
         expect(batch.get_by_role('link', name='打开微信原文')).to_have_attribute('href', SEED)
         assert lookups[-1] == SEED and len(store.list(owner)) == 1
@@ -435,7 +483,7 @@ def verify(browser, width, tmp, *, retry_only=False):
         dialog.get_by_role('button', name='一键关注 1 个').click()
         expect(batch.get_by_role('listitem').filter(has_text=NAME)).to_contain_text('已关注，持续更新中')
         expect(batch.get_by_role('listitem').filter(has_text=request_name)).to_contain_text('未找到唯一同名账号')
-        expect(batch.get_by_role('button', name='验证后继续核对')).to_have_count(0)
+        expect(batch.get_by_role('button', name='重试核对')).to_have_count(0)
         expect(dialog.get_by_text('已关注公众号来源 2 个')).to_be_visible()
         assert {r['label'] for r in store.list(owner)} == {NAME, request_name}
         assert all(r['recurring_enabled'] for r in store.list(owner))
@@ -452,7 +500,13 @@ def verify(browser, width, tmp, *, retry_only=False):
         submit.click()
         expect(link).to_be_visible()
         assert page.evaluate('key => sessionStorage.getItem(key)', draft)
+        # Close the reading instructions before the platform dialog.
+        hint = dialog.get_by_role('dialog', name='微信原文读取说明')
+        expect(hint).to_be_visible()
         page.keyboard.press('Escape')
+        expect(hint).not_to_be_visible()
+        page.keyboard.press('Escape')
+        expect(dialog).not_to_be_visible()
         page.locator('.account-chip').click(timeout=5000)
         page.get_by_role('button', name='退出登录', exact=True).click(timeout=5000)
         page.wait_for_url('**/login?**', timeout=5000)

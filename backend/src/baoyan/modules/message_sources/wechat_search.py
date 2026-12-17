@@ -16,6 +16,22 @@ from ..official_notices.reader import download
 from . import wechat
 
 WECHAT_DOMAIN = 'mp.weixin.qq.com'
+# Public WeChat publisher IDs checked against university media columns.
+# Store the directory, never a sample article or a user's subscription.
+SCHOOL_COLUMNS = {
+    'MjM5NzUxNjUyMQ==': ('西安交通大学', 'https://news.xjtu.edu.cn/index.htm', '.wechat .w-list1'),
+    'MzA3OTQ2MzQzMg==': ('合肥工业大学', 'https://www.hfut.edu.cn/', '.rm-box-right-ul'),
+    'MzA3MzQ0NTkwMQ==': ('上海理工大学', 'https://www.usst.edu.cn/', '.post-141'),
+    'MjM5MDAyMzM4MA==': ('华中科技大学', 'https://www.hust.edu.cn/',
+                         '.hecon .aleft .item1:has(a[href*="mp.weixin.qq.com/s"])'),
+    'MzA3MDc5NjAyOA==': ('中山大学', 'https://www.sysu.edu.cn/', '.mediaListBig'),
+    'MjM5NzkwNzU0Mg==': ('天津大学', 'https://www.tju.edu.cn/', '.s10-rl'),
+    'MzA5MjM3MzUxMA==': ('武汉大学', 'https://www.whu.edu.cn/', '.list7-2'),
+    'MzAxNzMxNzgxMQ==': ('同济大学', 'https://www.tongji.edu.cn/', '.tzjs .slick'),
+    'MzAxODAzMjQ1NQ==': ('南京大学', 'https://www.nju.edu.cn/', '.slide-banner'),
+    'MzAxMzMyMDkzMA==': ('福州大学', 'https://www.fzu.edu.cn/', '.miso-slide:has(.list_box12) .left.fl'),
+    'MjM5NDg4NDY2OA==': ('湖南农业大学', 'https://www.hunau.edu.cn/', '.list_bds2 .swiper-wrapper.list7'),
+}
 UNIVERSITY_WECHAT_IDS = {
     'tju_yz': 'https://yzb.tju.edu.cn/xwzx/zxxx/202310/t20231009_323410.htm',
     'SJTUME-PG': 'https://me.sjtu.edu.cn/YanJS/mainnotice/7569.html',
@@ -90,6 +106,8 @@ def selected_ids():
 
 def university_accounts():
     """Use operator-reviewed university pages that identify their own accounts."""
+    if 'BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS' not in os.environ:
+        return {key: url for key, (_, url, _) in SCHOOL_COLUMNS.items()}
     try:
         config = json.loads(os.environ.get('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}'))
     except ValueError:
@@ -171,6 +189,12 @@ def publisher_public_pages():
                 raise ValueError
     except (ValueError, TypeError, soupsieve.SelectorSyntaxError):
         raise WebError('WECHAT_SEARCH_CONFIGURATION') from None
+    # Explicit operator mappings take precedence, including an empty list of
+    # trusted accounts. A column alone cannot establish affiliation.
+    trusted = university_accounts()
+    for key, (name, url, selector) in SCHOOL_COLUMNS.items():
+        if trusted.get(key) == url and key not in config:
+            config[key] = [dict(url=url, publisher_name=name, body_selector=selector, public_only=True)]
     return config
 
 
@@ -403,11 +427,12 @@ def public_article_links(page_url, *, body_selector=None, expected_host=None, sk
     return {url: (final_url, headings[:800], context) for url, context in _article_batch(candidates, 6, skip_keys).items()}
 
 
-async def university_article_links(query):
+async def university_article_links(query, *, publisher_lookup=False):
     """Find WeChat links on university pages without promoting account affiliation."""
     settings = NativeSettings.from_env()
     web = NativeWeb(settings, domains=DEFAULT_DOMAINS)
-    rows = await web.search(query + ' 夏令营 公众号 site:edu.cn')
+    suffix = ' 公众号 site:edu.cn' if publisher_lookup else ' 夏令营 公众号 site:edu.cn'
+    rows = await web.search(query + suffix)
     name = _lookup_text(query)
     pages = list(dict.fromkeys(row['url'] for row in rows))[:3]
     found = await asyncio.gather(*(asyncio.to_thread(public_article_links, url, preferred_name=name) for url in pages))
@@ -424,7 +449,7 @@ async def university_article_links(query):
 
 async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_links=None,
                         allow_unlisted_publisher=False, direct_urls=(), skip_keys=(), verified_retry_article=None,
-                        check_pending=None):
+                        check_pending=None, lookup_priority=None, workflow_priority=None):
     selected = selected_ids()
     campus_accounts = university_accounts()
     if direct_urls:
@@ -476,6 +501,14 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
             break
 
     candidates = list(hits.values())
+    probe = None
+    priority = lookup_priority or workflow_priority
+    if priority is not None and not targeted and not direct_urls:
+        ranked = [(rank, hit) for hit in candidates if (rank := priority(hit)) is not None]
+        # Without a useful, shareable link, do not let an arbitrary first
+        # result hide a genuine verification link for another article.
+        if ranked:
+            probe = min(ranked, key=lambda entry: entry[0])[1]
     if targeted:
         if publisher_id and not direct_urls:
             candidates.sort(key=lambda hit: original_urls.get(hit.url, hit.url) not in publisher_hints)
@@ -506,6 +539,22 @@ async def search_wechat(query, *, campus_alias=None, publisher_id=None, short_li
                     and (campus_alias is None or alias == campus_alias)):
                 remaining = [other for other in remaining
                              if article_key(original_urls.get(other.url, other.url)) != key]
+    elif probe is not None:
+        # A name lookup often gets a challenge on every result. Check the
+        # strongest candidate before spending requests on the other five.
+        first_id = await read_hit(probe)
+        if probe.read_status == 'verification_required':
+            if workflow_priority is not None:
+                # Keep the other index titles for navigation. They have neither
+                # article bodies nor challenges and cannot establish a publisher.
+                publisher_ids = [first_id if hit is probe else ('', '') for hit in candidates]
+            else:
+                candidates, publisher_ids = [probe], [first_id]
+        else:
+            # Finish the same list to surface homonyms, in original index order.
+            rest = [hit for hit in candidates if hit is not probe]
+            others = iter(await asyncio.gather(*(read_hit(hit) for hit in rest)))
+            publisher_ids = [first_id if hit is probe else next(others) for hit in candidates]
     else:
         publisher_ids = await asyncio.gather(*(read_hit(hit) for hit in candidates))
     if targeted and any(hit._access_restricted for hit in hits.values()):

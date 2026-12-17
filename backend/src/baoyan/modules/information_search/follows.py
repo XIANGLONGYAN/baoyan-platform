@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from baoyan.modules.message_sources.wechat import query_params
+from baoyan.web_sources import WebError
 
 from . import wechat_delivery
 
@@ -19,7 +20,6 @@ INTERVAL_SECONDS = 24 * 60 * 60
 DEFAULT_PUBLISHER_SCHEDULE = {'time_of_day': '12:00', 'interval_minutes': 1440}
 BUSY_RETRY_SECONDS = 5 * 60
 LEASE_SECONDS = 120
-MAX_FOLLOWS = 5
 MAX_WECHAT_CHECKS = 2
 
 # Topic discovery rows from preview builds remain stored until the discovery worker is available.
@@ -123,6 +123,8 @@ class Store:
                 PRIMARY KEY(follow_id, source_key))""")
             db.execute("""CREATE TABLE IF NOT EXISTS source_invitations(owner TEXT NOT NULL,id TEXT NOT NULL,
                 body TEXT NOT NULL,PRIMARY KEY(owner,id))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS zhihu_follow_starts (
+                follow_id TEXT PRIMARY KEY REFERENCES follows(id) ON DELETE CASCADE, started INTEGER NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS zhihu_inbox_reads (
                 owner TEXT NOT NULL, source_key TEXT NOT NULL, PRIMARY KEY(owner, source_key))""")
             db.execute("CREATE TABLE IF NOT EXISTS wechat_invitations(owner TEXT, id TEXT, account TEXT, label TEXT, PRIMARY KEY(owner,id))")
@@ -253,12 +255,13 @@ class Store:
     @staticmethod
     def _has_reviewed_column(criteria):
         from baoyan.modules.message_sources.wechat_search import publisher_public_pages, reviewed_public_column
-        from baoyan.web_sources import WebError
 
-        if criteria.get('unlisted_publisher') is not True:
-            return False
         try:
-            return reviewed_public_column(publisher_public_pages().get(criteria.get('publisher_id')))
+            if criteria.get('unlisted_publisher') is True:
+                publisher = criteria.get('publisher_id') or ''
+                return (wechat_delivery.publisher_bucket('biz:' + publisher, criteria) == 'unverified'
+                        and reviewed_public_column(publisher_public_pages().get(publisher)))
+            return bool(wechat_delivery.university_column(criteria))
         except WebError:
             return False
 
@@ -282,9 +285,6 @@ class Store:
                 if recurring_on_create and not (enabled and wechat_delivery.can_enable(
                         {'platform': platform, 'target': target, 'criteria': json.dumps(criteria)})):
                     raise UpdatesUnavailable
-                count = db.execute(f'SELECT count(*) FROM follows WHERE owner=? AND {ACTIVE_SCOPE}', (owner,)).fetchone()[0]
-                if count >= MAX_FOLLOWS:
-                    return None
                 identifier = uuid4().hex
                 if platform == 'wechat' and ('publisher_id' in criteria or 'account' in criteria):
                     criteria = {**criteria, 'follow_started_at': int(time.time())}
@@ -355,6 +355,14 @@ class Store:
             criteria = json.loads(row['criteria'])
             if public_column and (not marker or not marker['recurring'] or not self._has_reviewed_column(criteria)):
                 return 'stale'
+            if public_column and not criteria.get('unlisted_publisher'):
+                try:
+                    column = wechat_delivery.university_column(criteria)
+                except WebError:
+                    return 'stale'
+                if not column:
+                    return 'stale'
+                criteria['university_column_url'] = column
             # A completed one-shot baseline can only have been scanned again after recurring opt-in.
             completed_baseline = db.execute('SELECT 1 FROM wechat_baselines WHERE follow_id=?', (identifier,)).fetchone()
             if (marker and marker['recurring']) or (not marker and completed_baseline):
@@ -506,13 +514,26 @@ class Store:
                 AND (lease_until IS NULL OR lease_until<=?) {scope} ORDER BY due,id LIMIT 1""", parameters).fetchone()
             if row is None:
                 return None
-            token = uuid4().hex
+            # An expired initial claim must not consume the deferred attempt.
+            # Preserve that distinction if a worker exits during the retry.
+            deferred = row['platform'] == 'wechat' and row['lease_until'] is not None and (
+                row['lease_token'] is None or row['lease_token'].startswith('retry:'))
+            token = ('retry:' if deferred else '') + uuid4().hex
             db.execute('UPDATE follows SET lease_token=?,lease_until=? WHERE id=?',
                        (token, now + LEASE_SECONDS, row['id']))
             if wechat_only is True:
                 db.execute('INSERT INTO wechat_request_slots(owner, token, expires) VALUES(?,?,?)',
                            (row['owner'], token, now + LEASE_SECONDS))
             follow = dict(row, lease_token=token, criteria=json.loads(row['criteria']))
+            if follow['platform'] == 'zhihu':
+                # Earlier versions only recorded when evidence was first found.
+                start = db.execute("""SELECT COALESCE(
+                    (SELECT started FROM zhihu_follow_starts WHERE follow_id=?),
+                    (SELECT MIN(found) FROM follow_evidence WHERE follow_id=?))""",
+                    (row['id'], row['id'])).fetchone()[0]
+                if start is None and not row['error']:
+                    start = row['last_checked']
+                follow['zhihu_since'] = start
             if follow['platform'] == 'wechat':
                 resumed = db.execute("""SELECT v.url, v.token, p.urls FROM wechat_verification v
                     LEFT JOIN wechat_verification_pending p USING(follow_id,token,url)
@@ -638,10 +659,9 @@ class Store:
                         # missed scans into one, leaving the next regular due intact.
                         catch_up = last_slot
                 # A first transport failure before any result gets one retry
-                # only if the next regular check would be later. claim() returns
-                # the previous lease deadline, so a deferred retry cannot loop.
+                # only if the next regular check would be later.
                 if (is_wechat and not pause and not marker and not evidence and follow.get('transport_failed')
-                        and follow.get('lease_until') is None and now + BUSY_RETRY_SECONDS < next_due):
+                        and not follow['lease_token'].startswith('retry:') and now + BUSY_RETRY_SECONDS < next_due):
                     self._defer(db, follow, now, error)
                     return
             changed = db.execute(f"""UPDATE follows SET enabled=?,due=?,lease_token=NULL,lease_until=NULL,
@@ -651,6 +671,10 @@ class Store:
                                   error, follow['id'], follow['lease_token'])).rowcount
             if not changed:
                 return
+            if follow['platform'] == 'zhihu' and not error:
+                start = follow.get('zhihu_since')
+                db.execute('INSERT OR IGNORE INTO zhihu_follow_starts VALUES (?,?)',
+                           (follow['id'], follow.get('checked_at', now) if start is None else start))
             if is_wechat:
                 if (error in (None, 'FOLLOW_PUBLICATION_TIME_UNAVAILABLE', 'FOLLOW_NO_VERIFIED_ARTICLES') and not pause
                         and follow.get('reviewed_detail_position')

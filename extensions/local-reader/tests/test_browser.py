@@ -341,8 +341,11 @@ def run():
         else:
             assert all(url.startswith("https://") for url in manifest["host_permissions"])
             assert all(url.startswith("https://") for script in manifest["content_scripts"] for url in script["matches"])
-        cdp.send("Extensions.triggerAction", action)
-        page.wait_for_timeout(400)
+        with ctx.expect_page() as popup:
+            cdp.send("Extensions.triggerAction", action)
+        setup = popup.value
+        with setup.expect_event("close"):
+            setup.get_by_role("button", name="连接并返回工作台").click()
         start("ping")
         result("ready")
         existing_zhihu = ctx.new_page()

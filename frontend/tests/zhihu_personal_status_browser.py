@@ -11,7 +11,7 @@ LOGIN = 'https://www.zhihu.com/signin'
 
 def check(browser, width, scenario):
     owner = 'alice'
-    online = scenario != 'private-only'
+    online = scenario not in ('private-only', 'public-links')
     with browser.new_context(viewport={'width':width,'height':900},service_workers='block') as context:
         page = context.new_page()
         page.set_default_timeout(3500)
@@ -47,6 +47,8 @@ def check(browser, width, scenario):
         })()""")
 
         def serve(route):
+            if route.request.url == LOGIN:
+                return route.fulfill(content_type='text/html',body='<p>Zhihu login fixture</p>')
             url = urlsplit(route.request.url)
             if url.netloc != 'localhost:5173':
                 return route.abort()
@@ -59,7 +61,8 @@ def check(browser, width, scenario):
                     return route.fulfill(status=401,json={'detail':{'code':'SESSION_EXPIRED'}})
                 data=dict(id=owner,email=owner+'@example.test',is_verified=True)
             elif path=='/information-search/platform-capabilities':
-                data=dict(zhihu_search_configured=online,xhs_collection_enabled=True)
+                data=dict(zhihu_search_configured=online,xhs_collection_enabled=True,
+                          zhihu_public_links=scenario=='public-links')
             elif path=='/xhs/connection/status':
                 data=dict(status='not_logged_in')
             elif path=='/information-search/follows':
@@ -89,12 +92,16 @@ def check(browser, width, scenario):
         login=section.get_by_role('link',name='登录知乎',exact=True)
         logged=section.get_by_text('本人已登录', exact=True)
         page.wait_for_function('pings.includes("alice")')
-        expect(section.get_by_text('公开检索已配置' if online else '公开检索未配置')).to_be_visible()
+        capability = '可搜索公开链接' if scenario=='public-links' else '公开检索已配置' if online else '公开检索未配置'
+        expect(section.get_by_text(capability)).to_be_visible()
         expect(logged).to_have_count(0)
         expect(login).to_have_attribute('href',LOGIN)
         assert page.evaluate('logins.length')==0
-        login.click()
         if scenario.startswith('pending'):
+            with page.expect_popup(timeout=1800) as opened:
+                login.click()
+            expect(opened.value).to_have_url(LOGIN)
+            opened.value.close()
             if scenario=='pending-close':
                 close.click()
             page.evaluate("hold=false;pending.splice(0).forEach(fn=>fn())")
@@ -104,11 +111,14 @@ def check(browser, width, scenario):
                 trigger.click()
                 expect(section.get_by_text('正在检查知乎登录状态…')).to_have_count(0)
                 return
-            page.wait_for_function('opened.length===1',timeout=1400)
-            assert page.evaluate('opened')==[[LOGIN, '_blank','noopener,noreferrer']]
+            page.wait_for_timeout(120)
+            assert not page.evaluate('opened.length || logins.length')
+            assert len(context.pages)==1
             expect(logged).to_have_count(0)
-            expect(section.get_by_role('link', name='下载本机阅读器')).to_be_visible()
+            expect(section.get_by_text('阅读器',exact=False)).to_have_count(0)
             return
+        expect(section.get_by_text('可检查本人登录状态')).to_be_visible()
+        login.click()
         page.wait_for_function('logins.length===1')
         assert page.evaluate('logins[0].userId')=='alice'
         if scenario=='wrong-reply':
@@ -136,6 +146,11 @@ def check(browser, width, scenario):
         elif scenario=='done':
             page.evaluate("reply('done')")
             expect(logged).to_have_count(0,timeout=1300)
+            expect(section.get_by_text('上次检查 · ', exact=False)).to_be_visible()
+            expect(section.get_by_text('确认已登录', exact=False)).to_be_visible()
+            section.get_by_role('link', name='重新检查知乎').click()
+            page.wait_for_function('logins.length===2')
+            expect(section.get_by_text('上次检查 · ', exact=False)).to_have_count(0)
         elif scenario=='unbind':
             page.evaluate("bound=false;dispatchEvent(new Event('yanlu-reader-connected'))")
             expect(logged).to_have_count(0,timeout=1300)
@@ -170,7 +185,7 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         with pw.chromium.launch(executable_path=os.getenv('BAOYAN_CHROMIUM_EXECUTABLE'),headless=True) as browser:
             for width in (1366,375):
-                for case in os.getenv('ZH_TESTS','reopen done unbind switch logout reload pending pending-close private-only expiry already-bound wrong-reply').split():
+                for case in os.getenv('ZH_TESTS','reopen done unbind switch logout reload pending pending-close private-only public-links expiry already-bound wrong-reply').split():
                     try:
                         check(browser,width,case)
                         print('PASS',width,case,flush=True)

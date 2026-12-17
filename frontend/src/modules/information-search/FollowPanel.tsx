@@ -1,11 +1,12 @@
-import { accountStatus, followLimit, fullMessage, planFollows, submitFollows, type BatchResult } from './wechatFollowPlan';
+import { accountStatus, batchNames, invalidName, isNameList, planFollows, submitFollows, type BatchResult } from './wechatFollowPlan';
 import PublisherTopics from './PublisherTopics';
 import WechatFollowSchedule from './WechatFollowSchedule';
 import { followStatus } from './followStatus';
 import { LinkBookmark } from '../information-library/Organization';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAuth } from '../accounts/AuthProvider';
 import { QRCodeSVG } from 'qrcode.react';
+import { Sparkles } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { ApiError, errorMessage, request } from '../../shared/http';
@@ -19,8 +20,8 @@ type AccountMatch = components['schemas']['WechatAccountMatch'];
 type Candidate = { name: string; school: string; department: string; index: number };
 const path = '/information-search/follows';
 export const personalWechatKey = ['information-follows', 'personal-wechat', 'follows'];
-export async function fetchPersonalWechat({signal}: {signal: AbortSignal}) {
-  const rows = await request<components['schemas']['FollowedAccount'][]>('/information-search/wechat-accounts', {signal});
+export async function fetchPersonalWechat({signal}: {signal: AbortSignal}, expectedUser?: string) {
+  const rows = await request<components['schemas']['FollowedAccount'][]>('/information-search/wechat-accounts', {signal, expectedUser});
   if (!Array.isArray(rows) || rows.some(row => typeof row?.id !== 'string'
       || typeof row.label !== 'string' || typeof row.target !== 'string')) throw new Error('公众号列表读取失败。');
   return rows;
@@ -38,7 +39,8 @@ export async function fetchSourceFollows(signal:AbortSignal, expectedUser?:strin
   return data;
 }
 
-async function lookupAccounts(query: string, mode: 'account' | 'article' = 'account', expectedUser?: string, signal?: AbortSignal) {
+type LookupMode = NonNullable<components['schemas']['WechatAccountLookup']['mode']>;
+async function lookupAccounts(query: string, mode: LookupMode = 'account', expectedUser?: string, signal?: AbortSignal) {
   const items = await request<AccountMatch[]>('/information-search/wechat-account-lookup', {
     method: 'POST', body: JSON.stringify({ query, mode }), expectedUser, signal,
   });
@@ -65,13 +67,15 @@ function exactMatch(name: string, matches: AccountMatch[]) {
   return exact.length === 1 ? exact[0] : undefined;
 }
 
-function BatchWechatFollow({ changed, follows, accounts }: {
+function BatchWechatFollow({ changed, follows, accounts, initialInput, close }: {
+  initialInput: string; close: () => void;
   changed: () => Promise<void>; follows: FollowList['follows']; accounts: components['schemas']['FollowedAccount'][];
 }) {
   const owner = useAuth().user?.id;
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(initialInput);
   const [rows, setRows] = useState<BatchResult[]>([]);
-  const names = Array.from(new Set(input.split(/\r?\n/).map(name => name.trim()).filter(Boolean)));
+  const skipped = useRef(new Set<string>());
+  const names = [...new Set(batchNames(input))];
   const [offline, setOffline] = useState(false);
   const batchAction = {
     ...immediateWrite,
@@ -91,7 +95,8 @@ function BatchWechatFollow({ changed, follows, accounts }: {
             const match = exactMatch(name, await lookupAccounts(name, 'account', owner));
             return match ? { name, match } : { name, message: '待确认，未找到唯一同名账号。' };
           } catch (error) {
-            return { name, message: `待确认。${accountError(error)}`, verificationUrl: verificationUrl(error) };
+            return { name, message: `待确认。${accountError(error)}`, verificationUrl: verificationUrl(error),
+              retryByName: retryNameLookup(error) };
           }
         }));
         for (const row of group) {
@@ -99,7 +104,7 @@ function BatchWechatFollow({ changed, follows, accounts }: {
             results.push({ name: row.name, message: '与本批另一行相同。' });
           } else {
             if (row.match) seen.add(row.match.publisher_id);
-            results.push(row);
+            results.push(skipped.current.has(row.name) ? { ...row, excluded: true } : row);
           }
         }
         setRows([...results]);
@@ -110,8 +115,7 @@ function BatchWechatFollow({ changed, follows, accounts }: {
     ...batchAction,
     mutationFn: (confirmed: BatchResult[]) => submitFollows(confirmed, follows, accounts,
       match => followAccount(match, owner),
-      error => ({ message: accountError(error), verificationUrl: verificationUrl(error),
-        full: error instanceof ApiError && error.code === 'FOLLOW_LIMIT_REACHED' }), draftOriginal),
+      error => ({ message: accountError(error), verificationUrl: verificationUrl(error) }), draftOriginal),
     onSuccess: async result => { await changed(); setRows(result); },
   });
   const verify = useMutation({
@@ -120,55 +124,68 @@ function BatchWechatFollow({ changed, follows, accounts }: {
       const { name, verificationUrl: url } = row;
       if (!url || !owner) return row;
       try {
-        const results = await lookupAccounts(url, 'account', owner);
-        const match = exactMatch(name, results.filter(item => item.url === url));
+        const results = await lookupAccounts(row.retryByName ? name : url, 'account', owner);
+        const match = exactMatch(name, results.filter(item => draftOriginal(item.url) === url));
         if (!match || (row.match && row.match.publisher_id !== match.publisher_id)) {
           return { name, message: '未核实为同名公众号，未添加关注。' };
         }
         if (rows.some(other => other !== row && other.match?.publisher_id === match.publisher_id)) {
           return { name, message: '与本批另一行相同。' };
         }
-        return { name, match };
+        return { name, match, excluded: row.excluded };
       } catch (error) {
         if (readInterrupted(error)) return { ...row, message: '读取中断，可重试这篇原文。' };
-        return verificationUrl(error) === url
-          ? { ...row, message: '工作台读取这篇原文时仍需验证。' }
+        return verificationUrl(error) === url && retryNameLookup(error) === Boolean(row.retryByName)
+          ? { ...row, message: '工作台仍未读到原文。你能在浏览器阅读就无需再验证。' }
           : { name, message: accountError(error) };
       }
     },
     onSuccess: (result, prior) => setRows(current => current.map(row => row === prior ? result : row)),
   });
   const busy = check.isPending || add.isPending || verify.isPending;
-  const { count, waiting, labels } = planFollows(rows, follows, accounts);
-  const invalid = names.some(name => name.length < 2 || name.length > 96);
-  return <details>
-    <summary>批量导入公众号</summary>
+  const { count, labels, selectable } = planFollows(rows, follows, accounts);
+  const invalid = names.some(invalidName);
+  return <>
     <form className="information-filters" onSubmit={event => {
       event.preventDefault();
-      if (owner && !busy && !invalid && names.length && names.length <= 20) {
+      if (owner && !busy && !invalid && names.length) {
         setRows([]);
         check.mutate(names);
       }
     }}>
-      <label>公众号名称列表<textarea value={input} maxLength={2000} disabled={busy}
-        placeholder="每行一个名称，最多核对 20 个"
-        onChange={event => { setInput(event.target.value); setRows([]); setOffline(false); }} /></label>
-      <button type="submit" className="button button--secondary" disabled={!owner || busy || !names.length || names.length > 20 || invalid}>
+      <label>公众号名称列表<textarea autoFocus value={input} disabled={busy}
+        placeholder="保研人、清华研招"
+        onChange={event => {
+          if (!event.target.value.trim()) skipped.current.clear();
+          setInput(event.target.value);
+          setRows([]);
+          setOffline(false);
+          }} /></label>
+      <button type="button" className="button button--secondary" disabled={busy} onClick={close}>返回单个搜索</button>
+      <button type="submit" className="button button--secondary" disabled={!owner || busy || !names.length || invalid}>
         {check.isPending ? `已核对 ${rows.length}/${names.length}` : '核对公众号'}
       </button>
     </form>
     {offline && <p role="alert">{offlineWrite.message}</p>}
-    {(names.length > 20 || invalid) && <p role="status">一次最多核对 20 个名称，每个名称须为 2 至 96 个字符。</p>}
+    {!rows.length && !invalid && names.length > 0 &&
+      <p role="status" style={{overflowWrap:'anywhere'}}>待核对 {names.length} 个公众号 · {names.join('、')}</p>}
+    {invalid && <p role="status">请只填写公众号名称，每个 2 至 96 字。</p>}
     {rows.length > 0 && <ul aria-label="公众号导入结果">{rows.map((row, index) => <li key={row.name}>
+      {selectable.has(row) && <input type="checkbox" aria-label={`关注${row.name}`} checked={!row.excluded} disabled={busy}
+        onChange={event => {
+          const excluded = !event.target.checked;
+          if (excluded) skipped.current.add(row.name);
+          else skipped.current.delete(row.name);
+          setRows(current => current.map(item => item === row ? { ...row, excluded } : item));
+        }} />}
       <strong>{row.match?.label ?? row.name}</strong> · {labels[index]}
-      {row.verificationUrl && <VerificationActions url={row.verificationUrl} label="验证后继续核对"
+      {row.verificationUrl && <VerificationActions url={row.verificationUrl} label="重试核对"
         disabled={!owner || busy} onRetry={() => verify.mutate(row)} />}
     </li>)}</ul>}
-    {!check.isPending && waiting > 0 && <p role="status">{count ? '按顺序添加，需验证的暂跳过。' : fullMessage}</p>}
     {!check.isPending && count > 0 && <button type="button" className="button button--secondary" disabled={!owner || busy} onClick={() => add.mutate(rows)}>
-      {add.isPending ? '正在加入定时关注…' : waiting ? `最多新增 ${count} 个` : `一键关注 ${count} 个`}
+      {add.isPending ? '正在加入定时关注…' : `一键关注 ${count} 个`}
     </button>}
-  </details>;
+  </>;
 }
 function originalUrl(url: unknown) {
   if (typeof url !== 'string' || url.length > 2000 || /[\p{Cc}\s\\#]/u.test(url)
@@ -191,7 +208,12 @@ function readInterrupted(error: unknown) {
 
 function verificationUrl(error: unknown) {
   if (!(error instanceof ApiError) || error.code !== 'VERIFICATION_REQUIRED') return;
-  return draftOriginal(error.verificationUrl);
+  return draftOriginal(error.verificationLookupUrl ?? error.verificationUrl);
+}
+
+function retryNameLookup(error: unknown) {
+  return error instanceof ApiError && error.code === 'VERIFICATION_REQUIRED' &&
+    !!draftOriginal(error.verificationLookupUrl);
 }
 
 // Keep only public article identifiers. Personal share parameters and
@@ -215,7 +237,7 @@ function draftOriginal(input: unknown) {
 }
 
 const draftLifetime = 10 * 60_000;
-type PendingLookup = { name: string; url: string; expires: number; publisher?: string };
+type PendingLookup = { name: string; url: string; expires: number; publisher?: string; retryByName?: boolean };
 function publisherId(value: unknown): value is string {
   return typeof value === 'string' && /^[a-zA-Z0-9_+/=-]{1,80}$/.test(value);
 }
@@ -233,6 +255,7 @@ function restoreLookup(key?: string): PendingLookup | undefined {
     const now = Date.now();
     const url = draftOriginal(value?.url);
     if (url && url === value.url && accountName(value.name) && Number.isSafeInteger(value.expires)
+        && (value.retryByName === undefined || (value.retryByName === true && value.publisher === undefined))
         && (value.publisher === undefined || publisherId(value.publisher))
         && value.expires > now && value.expires <= now + draftLifetime) return value;
   } catch { /* Disabled storage or invalid data. */ }
@@ -242,11 +265,10 @@ function restoreLookup(key?: string): PendingLookup | undefined {
 function accountError(error: unknown) {
   if (error === offlineWrite) return offlineWrite.message;
   if (error instanceof ApiError) {
-    if (error.code === 'VERIFICATION_REQUIRED') return verificationUrl(error) ? '微信要求验证。' : '微信要求验证，暂未返回原文链接。请稍后重试。';
+    if (error.code === 'VERIFICATION_REQUIRED') return verificationUrl(error) ? '工作台暂未读到微信原文。' : '暂未获取原文链接，请稍后重试。';
     if (error.code === 'FOLLOW_TARGET_INVALID' || error.code === 'FOLLOW_ARTICLE_UNAVAILABLE') return '这篇原文的发布账号暂未核实，可以换一篇公开原文。';
     if (['MODEL_NOT_CONFIGURED', 'MODEL_INSUFFICIENT_BALANCE'].includes(error.code))
       return '暂时无法按名称查找，可以粘贴公开原文链接。';
-    if (error.code === 'FOLLOW_LIMIT_REACHED') return fullMessage;
   }
   return errorMessage(error);
 }
@@ -272,8 +294,8 @@ function verificationMessage(follow: components['schemas']['Follow']) {
   const check = follow.verification;
   if (!check?.rechecking && follow.error === 'FOLLOW_TEMPORARILY_UNAVAILABLE') return '读取中断，已保留待收文章。';
   if (!check?.rechecking) return originalUrl(check?.url)
-    ? '微信要求验证。打开原文后返回，工作台将重新读取。'
-    : '微信要求验证，本次未返回可打开的原文链接。稍后可重新查新。';
+    ? '工作台暂未读到原文，打开后返回即可重试。'
+    : '暂未获取原文链接，稍后可重新查新。';
   if (!follow.error) return check.url ? '已安排重新查新，将重读这篇原文。' : '已安排重新查新，将重新查找公众号文章。';
   return follow.error === 'FOLLOW_SOURCE_BUSY'
     ? wechatCheckFailure(follow)
@@ -282,14 +304,27 @@ function verificationMessage(follow: components['schemas']['Follow']) {
 
 // Returning to the tab authorizes one retry, never proof of access. The
 // server must still verify the article and publisher before saving anything.
-function VerificationActions({ url, disabled, label, onRetry }: {
+function VerificationActions({ url, disabled, label, onRetry, prompt }: {
   url?: string; disabled: boolean; label: string; onRetry: () => void;
+  prompt?: { current: string };
 }) {
+  const popup = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  useLayoutEffect(() => {
+    const panel = popup.current;
+    if (!panel || !prompt || !url || disabled || !panel.showPopover) return;
+    if (prompt.current === url && !panel.matches(':popover-open')) return;
+    if (!panel.matches(':popover-open')) panel.showPopover();
+    prompt.current = url;
+    setExpanded(true);
+    panel.querySelector('a')?.focus({ preventScroll: true });
+  }, [prompt, url, disabled]);
   const armed = useRef(false);
   const left = useRef(false);
   const [waiting, setWaiting] = useState(false);
   function retry() {
     armed.current = false;
+    popup.current?.hidePopover?.();
     setWaiting(false);
     if (!disabled) onRetry();
   }
@@ -311,7 +346,7 @@ function VerificationActions({ url, disabled, label, onRetry }: {
       document.removeEventListener('visibilitychange', back);
     };
   }, [waiting, disabled, onRetry]);
-  return <>
+  const actions = <>
     {url && <a href={url} target="_blank" rel="noreferrer" onClick={() => {
       left.current = false;
       armed.current = true;
@@ -320,16 +355,43 @@ function VerificationActions({ url, disabled, label, onRetry }: {
     {waiting && <span role="status">返回后自动重试一次</span>}
     <button type="button" className="button button--secondary" disabled={disabled} onClick={retry}>{label}</button>
   </>;
+  if (!prompt || !url) return actions;
+  return <>
+    {!expanded && <>
+      {actions}
+      {typeof HTMLElement.prototype.showPopover === 'function' &&
+        <button type="button" className="button button--secondary" onClick={() => {
+          popup.current?.showPopover();
+          setExpanded(true);
+          popup.current?.querySelector('a')?.focus();
+        }}>查看读取说明</button>}
+    </>}
+    <div ref={popup} popover="auto" role="dialog" aria-label="微信原文读取说明"
+      onToggle={event => setExpanded(event.currentTarget.matches(':popover-open'))}
+      style={{position:'fixed', inset:0, margin:'auto', boxSizing:'border-box', width:'min(390px, 92vw)',
+        maxHeight:'85dvh', overflow:'auto', border:'1px solid #cedeDA', borderRadius:16, padding:20,
+        color:'#183934', background:'white', boxShadow:'0 12px 48px #153d3838'}}>
+      <div style={{display:'flex', alignItems:'center', justifyContent:'space-between'}}>
+        <strong style={{fontSize:18}}>微信原文读取说明</strong>
+        <button type="button" className="icon-button" aria-label="关闭原文读取说明"
+          onClick={() => popup.current?.hidePopover()}>×</button>
+      </div>
+      <p style={{margin:'12px 0 16px', lineHeight:1.6}}>能看到文章就直接返回，无需验证。只有微信弹出验证时才需要操作。返回后工作台会自动重试一次。</p>
+      <div style={{display:'flex', flexWrap:'wrap', alignItems:'center', gap:12}}>{actions}</div>
+    </div>
+  </>;
 }
 
-export default function FollowPanel({ discovery, candidates, initialOpen=false, embedded=false, wechatOnly=false, accountsOnly=false, connectionOnly=false }: { discovery: string; candidates: Candidate[]; initialOpen?: boolean; embedded?: boolean; wechatOnly?: boolean; accountsOnly?: boolean; connectionOnly?: boolean }) {
+export default function FollowPanel({ discovery, candidates, initialOpen=false, embedded=false, wechatOnly=false, accountsOnly=false, connectionOnly=false, focusVerificationId }: { discovery: string; focusVerificationId?: string; candidates: Candidate[]; initialOpen?: boolean; embedded?: boolean; wechatOnly?: boolean; accountsOnly?: boolean; connectionOnly?: boolean }) {
   const owner = useAuth().user?.id;
   const activeLookup = useRef<AbortController | null>(null);
+  const promptedArticle = useRef('');
   useLayoutEffect(() => () => activeLookup.current?.abort(), [owner]);
   const [opened, setOpened] = useState(initialOpen);
   // AuthProvider clears baoyan.* drafts on logout and account changes.
   const draftKey = owner && connectionOnly ? 'baoyan.wechat.pending.' + owner : undefined;
   const [restored, setRestored] = useState(() => restoreLookup(draftKey));
+  const [confirmedId, setConfirmedId] = useState<string>();
   const [account, setAccount] = useState(restored?.name ?? '');
   const [expired, setExpired] = useState(false);
   function expiredReturn() {
@@ -347,15 +409,17 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
     setRestored(undefined);
     forgetStoredDraft();
   }
-  function saveDraft(name: string, original: string, publisher?: string, expires = Date.now() + draftLifetime) {
+  function saveDraft(name: string, original: string, publisher?: string, expires = Date.now() + draftLifetime, retryByName = false) {
     const url = draftOriginal(original);
     if (!owner || !url || !accountName(name) || (publisher !== undefined && !publisherId(publisher))) return;
-    const draft = { name, url, publisher, expires };
+    const draft = { name, url, publisher, expires, retryByName: retryByName || undefined };
     setRestored(draft);
     if (draftKey) try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch { /* Storage is optional. */ }
   }
   const [alternate, setAlternate] = useState('');
-  const [lookupMode, setLookupMode] = useState<'account' | 'article'>('account');
+  const [batchInput, setBatchInput] = useState<string>();
+  const [lookupMode, setLookupMode] = useState<LookupMode>('account');
+  const byTopic = lookupMode === 'topic';
   const [topic, setTopic] = useState('');
   const [candidate, setCandidate] = useState('');
   const [zhihuQuery, setZhihuQuery] = useState('');
@@ -367,8 +431,28 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
     refetchInterval: query => query.state.data?.follows.some(follow => follow.verification?.rechecking
       && !follow.error) ? 3000 : 60000,
   });
+  const verificationTarget = useRef<HTMLDivElement>(null);
+  const focusHandled = useRef(false);
+  useEffect(() => {
+    if (!focusVerificationId || focusHandled.current || data.isPending || data.isFetching) return;
+    // Dialog.showModal runs in the parent's effect. Wait until focus can enter it.
+    const frame = requestAnimationFrame(() => {
+      focusHandled.current = true;
+      const group = verificationTarget.current;
+      const dialog = group?.closest('dialog[open]');
+      if (!group || !dialog) return;
+      // Don't steal focus if the user has started managing another subscription.
+      const active = document.activeElement;
+      if (active && active !== dialog && dialog.contains(active) && !active.closest('.dialog-heading')) return;
+      const action = group.querySelector<HTMLElement>('a[href], button:enabled');
+      (action ?? group).focus({ preventScroll: true });
+      (group.closest('article') ?? group).scrollIntoView({ block: 'start', inline: 'nearest' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusVerificationId, data.isPending, data.isFetching]);
   const accountList = accountsOnly || connectionOnly;
-  const personal = useQuery({ queryKey: personalWechatKey, queryFn: fetchPersonalWechat, retry:false, enabled: accountList });
+  const personal = useQuery({ queryKey: personalWechatKey, queryFn: context => fetchPersonalWechat(context, owner),
+    retry:false, enabled: accountList, refetchOnMount: restored?.publisher ? 'always' : true });
   const changed = async () => {
     // An initial list request has no data yet. Invalidating alone can reuse
     // its pre-save response and leave a new subscription invisible.
@@ -381,14 +465,15 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   });
   const lookup = useMutation({
     ...immediateWrite,
-    mutationFn: async ({ query, mode, original, signal }: {
+    mutationFn: async ({ query, mode, original, signal, alternate }: {
       query: string; mode: typeof lookupMode; original?: string; signal: AbortSignal; alternate: boolean;
     }) => {
-      const items = await lookupAccounts(original ?? query, mode, owner, signal);
+      const reviewed = !!original && !alternate && restored?.retryByName && original === restored.url && query === restored.name;
+      const items = await lookupAccounts(reviewed ? query : original ?? query, mode, owner, signal);
       signal.throwIfAborted();
-      const matching = original ? items.filter(match => match.url === original &&
+      const matching = original ? items.filter(match => (reviewed ? draftOriginal(match.url) : match.url) === original &&
         (!restored?.publisher || match.publisher_id === restored.publisher)) : items;
-      if (original && mode === 'account' && accountName(query) && !exactMatch(query, matching)) {
+      if (original && !reviewed && mode === 'account' && accountName(query) && !exactMatch(query, matching)) {
         return {query, mode, items: [], signal};
       }
       return {query, mode, items: matching, signal};
@@ -398,7 +483,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
       const challenge = verificationUrl(error);
       if (!challenge || (original && original !== challenge) || mode !== 'account') return;
       // Another article changes the link, never the publisher or the return deadline.
-      saveDraft(query, challenge, original ? restored?.publisher : undefined, original ? restored?.expires : undefined);
+      saveDraft(query, challenge, original ? restored?.publisher : undefined, original ? restored?.expires : undefined,
+        retryNameLookup(error) || (!!original && !!restored?.retryByName));
     },
     onSuccess: async ({query, mode, items, signal}, {original, alternate}) => {
       if (signal.aborted || (original && expiredReturn())) return;
@@ -418,6 +504,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
       return changed();
     },
     onError: (error, match) => {
+      if (accountList && owner && activeLookup.current && !activeLookup.current.signal.aborted &&
+          error !== offlineWrite && readInterrupted(error)) return changed();
       if (owner && activeLookup.current && !activeLookup.current.signal.aborted && !readInterrupted(error)) {
         clearDraft();
         // The server can request verification again while saving. Pin both
@@ -428,11 +516,22 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
           saveDraft(account.trim(), challenge, match.publisher_id, restored?.expires);
         }
       }
-      if (error instanceof ApiError && error.code === 'FOLLOW_LIMIT_REACHED') return changed();
     },
   });
-  const savedAccount = addAccount.isSuccess ? addAccount.variables.url : undefined;
-  const savedFollow = data.data?.follows.find(follow => follow.id === addAccount.data?.id);
+  // A POST may have committed before the connection broke or the page was
+  // reloaded. Only a fresh account list with the pinned publisher can settle it.
+  const uncertain = addAccount.isError && addAccount.error !== offlineWrite && readInterrupted(addAccount.error);
+  const publisher = uncertain ? addAccount.variables.publisher_id : lookup.isIdle ? restored?.publisher : undefined;
+  const confirmed = accountList && owner && publisher && personal.isFetchedAfterMount && personal.isSuccess &&
+    !personal.isFetching ? personal.data.find(item => item.target === 'biz:' + publisher) : undefined;
+  useLayoutEffect(() => {
+    if (!confirmed || addAccount.isPending || lookup.isPending) return;
+    setConfirmedId(confirmed.id);
+    clearDraft();
+    if (uncertain) addAccount.reset();
+  }, [confirmed, addAccount.isPending, lookup.isPending, uncertain]);
+  const savedFollow = data.data?.follows.find(follow => follow.id === (addAccount.data?.id ?? confirmedId));
+  const savedAccount = addAccount.isSuccess ? addAccount.variables.url : confirmedId && savedFollow?.id;
   const discover = useMutation({
     mutationFn: (value: string) => request('/information-search/wechat-discoveries', {
       method: 'POST', body: JSON.stringify({topic: value}),
@@ -473,24 +572,40 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
   const articleToVerify = !expectedArticle || draftOriginal(expectedArticle) === challenge ? challenge : undefined;
   const retryByName = lookupMode === 'account' && accountName(account.trim()) &&
     lookup.variables?.query === account.trim();
+  // A refreshed column can point to a different article. Never follow the new
+  // link implicitly or let a retry drop an already verified publisher.
+  const changedColumn = retryByName && lookup.isError && !!challenge && !articleToVerify &&
+    restored?.retryByName && !restored.publisher && restored.url === expectedArticle &&
+    restored.name === account.trim() && !lookup.variables.alternate;
   const allowOriginalLookup = lookup.isError && !lookup.variables.original && lookup.error instanceof ApiError
     && ((lookup.error.code === 'VERIFICATION_REQUIRED' && !articleToVerify) ||
       ['MODEL_NOT_CONFIGURED', 'MODEL_INSUFFICIENT_BALANCE', 'FOLLOW_TEMPORARILY_UNAVAILABLE',
         'WEB_UNAVAILABLE', 'WEB_PAGE_UNAVAILABLE'].includes(lookup.error.code));
   const allowAlternate = retryByName && !addAccount.isPending &&
-    (allowOriginalLookup || (lookup.isError && !!articleToVerify && !!lookup.variables.original) ||
+    (allowOriginalLookup || changedColumn || (lookup.isError && !!articleToVerify && !!lookup.variables.original) ||
       (lookup.isSuccess && matches && !exactMatch(account.trim(), matches)));
   const otherArticle = draftOriginal(alternate.trim());
+  const multiple = lookupMode === 'account' && isNameList(account);
+  function openBatch(text: string) {
+    resetLookup();
+    setBatchInput(text);
+  }
   function startLookup(original?: string, alternate = false) {
     if (!owner || lookup.isPending || addAccount.isPending || (original && expiredReturn())) return;
     setExpired(false);
-    if (!original) clearDraft();
+    setConfirmedId(undefined);
+    if (!original) {
+      promptedArticle.current = '';
+      clearDraft();
+    }
     activeLookup.current?.abort();
     activeLookup.current = new AbortController();
     setAlternate('');
-    lookup.mutate({ query: account.trim(), mode: lookupMode, original, alternate, signal: activeLookup.current.signal });
+    lookup.mutate({ query: account.trim(), mode: lookupMode, original: byTopic ? undefined : original, alternate, signal: activeLookup.current.signal });
   }
   function resetLookup() {
+    promptedArticle.current = '';
+    setConfirmedId(undefined);
     setExpired(false);
     clearDraft();
     activeLookup.current?.abort();
@@ -507,34 +622,58 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
       </button>
     </p>}
     {data.data && <>
-      <small>公众号、主题、知乎和小红书共用 {data.data.follows.length}/{followLimit} 个关注名额，暂停仍占用。</small>
-      <form className="information-filters" onSubmit={event => {
+      {batchInput !== undefined ? <BatchWechatFollow key={owner} initialInput={batchInput}
+        close={() => { setBatchInput(undefined); setAccount(''); }}
+        changed={changed} follows={data.data.follows} accounts={personal.data ?? []} />
+      : <form className={connectionOnly ? 'wechat-lookup' : 'information-filters'} onSubmit={event => {
         event.preventDefault();
+        if (multiple) { openBatch(account); return; }
         if (account.trim().length >= 2 && !lookup.isPending && !addAccount.isPending) {
           addAccount.reset();
           startLookup();
         }
       }}>
-        <label>查找方式<select value={lookupMode} disabled={addAccount.isPending} onChange={event => { resetLookup(); setLookupMode(event.target.value as 'account' | 'article'); }}>
-          <option value="account">公众号名称</option><option value="article">文章标题</option>
+        <label>查找方式<select value={lookupMode} disabled={addAccount.isPending} onChange={event => {
+          resetLookup();
+          setAccount('');
+          setLookupMode(event.target.value as LookupMode);
+        }}>
+          <option value="account">按名称</option><option value="topic">AI 找号</option><option value="article">文章标题</option>
         </select></label>
-        <label>公众号名称、文章标题或原文链接
-          <input value={account} maxLength={2000} disabled={addAccount.isPending} placeholder={lookupMode === 'article' ? '输入文章标题，也可粘贴微信原文链接' : '输入完整公众号名称'}
+        <label>{byTopic ? '感兴趣的类型' : lookupMode === 'article' ? '文章标题或原文链接' : '公众号名称'}
+          <input value={account} maxLength={byTopic ? 60 : 2000} disabled={addAccount.isPending} placeholder={byTopic ? '如 计算机保研' : lookupMode === 'article' ? '输入文章标题，也可粘贴微信原文链接' : '输入完整公众号名称'}
+            onPaste={event => {
+              const text = event.clipboardData.getData('text');
+              if (lookupMode !== 'account' || !/[\r\n]/u.test(text.trim())) return;
+              event.preventDefault();
+              const field = event.currentTarget;
+              openBatch(account.slice(0, field.selectionStart ?? 0) + text + account.slice(field.selectionEnd ?? account.length));
+            }}
             onChange={event => { resetLookup(); setAccount(event.target.value); }} />
         </label>
-        <button type="submit" className="button button--secondary" disabled={account.trim().length < 2 || lookup.isPending || addAccount.isPending}>
-          {lookup.isPending ? '正在处理公众号…' : lookupMode === 'account' ? '搜索并关注' : '搜索公众号'}
+        <button type="submit" className={connectionOnly ? 'button button--primary' : 'button button--secondary'} disabled={account.trim().length < 2 || lookup.isPending || addAccount.isPending}>
+          {byTopic && <Sparkles size={16} aria-hidden="true" />}
+          {lookup.isPending ? (byTopic ? '正在查找相关公众号…' : '正在处理公众号…') : byTopic ? '推荐公众号' : multiple ? '查看待关注名单' : lookupMode === 'account' ? '搜索并关注' : '搜索公众号'}
         </button>
-      </form>
-      {expired && <p role="status">验证已超时，请重新搜索公众号。</p>}
-      {pending && <p role="status">「{pending.name}」待验证，返回后可继续关注。</p>}
-      {lookup.isError && <p role="alert">关注未完成。{interrupted ? '读取中断，可重试这篇原文。'
+        {lookupMode === 'account' && !multiple && <button type="button" className="button button--secondary"
+          disabled={lookup.isPending || addAccount.isPending} onClick={() => openBatch('')}>批量关注</button>}
+      </form>}
+      {expired && <p role="status">本次查找已超时，请重新搜索公众号。</p>}
+      {pending && <p role="status">「{pending.name}」{pending.publisher ? '关注结果待确认' : '上次查找未完成'}，打开原文后返回可重试。</p>}
+      {lookup.isError && <p role="alert">{!byTopic && '关注未完成。'}{changedColumn ? '最新文章已变更，请重新查找公众号。'
+        : interrupted ? '读取中断，可重试这篇原文。'
         : articleToVerify && lookup.variables.original === articleToVerify
-          ? '工作台读取这篇原文时仍需验证。' : accountError(lookup.error)}</p>}
-      {addAccount.isError && <p role="alert">关注未成功。{accountError(addAccount.error)}</p>}
+          ? '工作台仍未读到原文。你能在浏览器阅读就无需再验证。' : accountError(lookup.error)}</p>}
+      {changedColumn && <button type="button" className="button button--secondary"
+        disabled={!owner || addAccount.isPending}
+        onClick={() => { if (!expiredReturn()) startLookup(); }}>重新按名称查找并关注</button>}
+      {uncertain && <p role="alert">关注结果待确认，请查看已关注列表。</p>}
+      {addAccount.isError && !uncertain && <p role="alert">关注未成功。{articleToVerify && lookup.variables?.original === articleToVerify
+        ? '工作台仍未读到原文。你能在浏览器阅读就无需再验证。' : accountError(addAccount.error)}</p>}
       {articleToVerify && <div className="information-actions">
         <VerificationActions key={JSON.stringify([owner, account, lookupMode, articleToVerify, embedded || opened])}
-          url={articleToVerify} label="验证后继续关注" disabled={!owner || lookup.isPending || addAccount.isPending}
+          prompt={!pending && !interrupted && (embedded || opened) ? promptedArticle : undefined}
+          url={articleToVerify} label={byTopic && !addAccount.isError ? '重试查找' : '重试关注'} disabled={!owner || lookup.isPending || addAccount.isPending}
           onRetry={() => {
             if (expiredReturn()) return;
             if (addAccount.isError && addAccount.variables && !restored?.publisher) {
@@ -560,26 +699,29 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         </form>
       </details>}
       {addAccount.isSuccess && <p role="status">「{savedFollow?.label ?? addAccount.variables.label}」{accountStatus(savedFollow)}。</p>}
-      {lookup.isSuccess && matches && !matches.length && <p role="status">{retryByName && lookup.variables?.original
+      {confirmedId && !addAccount.isSuccess && savedFollow && <p role="status">「{savedFollow.label}」{accountStatus(savedFollow)}。</p>}
+      {lookup.isSuccess && matches && !matches.length && <p role="status">{byTopic ? '暂未找到相关公众号。' : retryByName && lookup.variables?.original
         ? '未核实为同名公众号，未添加关注。'
         : '未添加关注，暂未找到可核实的账号。可试试公众号完整名称，或粘贴公开原文链接。'}</p>}
       {!savedAccount && lookupMode === 'account' && matches && matches.length > 0 && !exactMatch(account.trim(), matches)
         && <p role="status">请核对下面的账号，再选择要关注的公众号。</p>}
-      {(!accountList || !savedAccount) && matches?.map(match => <article className="wechat-result" key={match.url}>
+      {(byTopic || !accountList || !savedAccount) && matches?.map(match => {
+        const saved = savedAccount === match.url || (byTopic && personal.data?.some(item => item.target === 'biz:' + match.publisher_id));
+        return <article className="wechat-result" key={match.url}>
         <h3>{match.label}</h3>
         <p>{match.official_evidence_url
           ? <a target="_blank" rel="noreferrer" href={match.official_evidence_url}>查看院校官方认证来源</a>
           : '微信发布者已核验'}</p>
-        {connectionOnly ? <a target="_blank" rel="noreferrer" href={draftOriginal(match.url)}>打开原文核对</a> : <>
+        {byTopic ? <p style={{overflowWrap:'anywhere'}}><a target="_blank" rel="noreferrer" href={draftOriginal(match.url)}>{match.title || '查看原文'}</a></p>
+        : connectionOnly ? <a target="_blank" rel="noreferrer" href={draftOriginal(match.url)}>打开原文核对</a> : <>
         <p><a target="_blank" rel="noreferrer" href={draftOriginal(match.url)}>{match.title}</a></p>
         <details><summary>用微信扫码打开原文</summary>
           <QRCodeSVG value={draftOriginal(match.url)!} size={128} title="微信原文二维码" />
         </details></>}
         {!match.official_evidence_url && match.discovery_url && <p><a target="_blank" rel="noreferrer" href={match.discovery_url}>查看公开引用页面</a></p>}
-        <button type="button" className="button button--secondary" disabled={addAccount.isPending || savedAccount === match.url}
-          onClick={() => addAccount.mutate(match)}>{savedAccount === match.url ? '已保存到工作台' : '关注该公众号'}</button>
-      </article>)}
-      <BatchWechatFollow key={owner} changed={changed} follows={data.data.follows} accounts={personal.data ?? []} />
+        <button type="button" className="button button--secondary" disabled={addAccount.isPending || saved}
+          onClick={() => addAccount.mutate(match)}>{saved ? (byTopic ? '已关注' : '已保存到工作台') : '关注该公众号'}</button>
+      </article>})}
       {!accountsOnly && !connectionOnly && <>
       <form className="information-filters" onSubmit={event => {
         event.preventDefault();
@@ -624,23 +766,27 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
         <h3>{follow.label}</h3>
         {!connectionOnly && follow.recurring_available && <><PublisherTopics id={follow.id} topics={follow.publisher_topics ?? []}/><WechatFollowSchedule follow={follow}/></>}
         <p>{follow.platform === 'wechat' ? '微信公众号' : follow.platform === 'zhihu' ? '知乎索引线索' : '小红书公开证据'} · {follow.recurring_enabled ? '持续更新已启用' : followStatus(follow).label}</p>
+        {follow.platform === 'wechat' && !follow.enabled && !follow.verification && follow.error === 'OFFICIAL_ACCESS_RESTRICTED' &&
+          <p role="status">微信暂时限制工作台读取，查新已暂停。稍后可手动恢复更新。</p>}
         {follow.public_column_only && <p>通过已核验的公开栏目查新</p>}
         {follow.platform === 'wechat' && follow.enabled && !follow.verification && follow.error
           && <p role="status">本次查新：{wechatCheckFailure(follow)}</p>}
         {!follow.verification && !follow.error && (follow.enabled || follow.baseline_ready)
           && follow.last_checked != null && resume.isSuccess && resume.variables.id === follow.id
           && <p role="status">本次查新已完成。</p>}
-        {follow.verification && <div className="information-actions">
+        {follow.verification && <div className="information-actions"
+          ref={follow.id === focusVerificationId ? verificationTarget : undefined}
+          tabIndex={follow.id === focusVerificationId ? -1 : undefined}>
           <p role="status">{!follow.verification.rechecking && follow.error === 'VERIFICATION_REQUIRED' && resume.isSuccess
             && resume.variables.id === follow.id && resume.variables.url && originalUrl(follow.verification.url)
             && resume.variables.token !== follow.verification.token
-            ? resume.variables.url === follow.verification.url ? '工作台读取这篇原文时仍需验证。' : '下一篇原文需要微信验证。'
+            ? resume.variables.url === follow.verification.url ? '工作台仍未读到原文。你能在浏览器阅读就无需再验证。' : '下一篇原文暂未读到。'
             : verificationMessage(follow)}</p>
           {!follow.verification.rechecking && <VerificationActions key={JSON.stringify([owner, follow.id, follow.verification.token, embedded || opened])}
             url={originalUrl(follow.verification.url)} label="继续本次查新" disabled={!owner || resume.isPending}
             onRetry={() => resume.mutate({ id: follow.id, token: follow.verification!.token, url: originalUrl(follow.verification!.url) })}/>}
           {follow.public_column_available && <>
-            <p>也可只查学院公开栏目链接的微信推文。</p>
+            <p>切换后只查公开栏目里的微信推文，跳过本批待验证链接。</p>
             <button type="button" className="button button--secondary" disabled={resume.isPending}
               onClick={() => resume.mutate({ id: follow.id, token: follow.verification!.token, publicColumn: true })}>改用公开栏目查新</button>
           </>}

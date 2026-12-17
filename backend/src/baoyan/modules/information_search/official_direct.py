@@ -9,6 +9,7 @@ from baoyan.modules.official_notices.reader import PageText, VSB_PDF, direct_rea
 from baoyan.web_sources import WebError, official_url
 from .admission_documents import inactive_or_unrelated_notice, safe_publication_text
 from .browser import is_unavailable_page
+from . import campus_policy
 from .campus_admissions import brochure_section, campus_matches
 from .department_alias import resolve_department_alias
 from .faculty_roster import read_roster
@@ -31,8 +32,10 @@ _ADMISSIONS = {
     ('南京大学', '化学学院'): 'https://chem.nju.edu.cn/27024/list.htm',
     ('浙江大学', '材料科学与工程学院'): 'https://mse.zju.edu.cn/ssszs/listm.htm',
     ('复旦大学', '研究生院'): 'https://gsao.fudan.edu.cn/15014/list.htm',
+    ('河北师范大学', '研究生院'): 'https://yjsy.hebtu.edu.cn/a/tzgg/index.html',
     ('华东理工大学', '化工学院'): 'https://hgxy.ecust.edu.cn/yjstz_14589/list.htm',
     ('厦门大学', '招生网'): 'https://zs.xmu.edu.cn/sss.htm',
+    ('中国传媒大学', '招生处'): 'https://yz.cuc.edu.cn/8549/list.htm',
 }
 # Graduate-admissions sites with a separate, verified second column.
 _ADMISSIONS_PARALLEL = {
@@ -43,6 +46,11 @@ _ADMISSIONS_PARALLEL = {
 # while the postgraduate directory carries only exam outlines.
 _ADMISSIONS_EXTRA = {
     ('中南大学', '材料科学与工程学院'): 'https://mse.csu.edu.cn/index/tzgg.htm',
+    ('中国传媒大学', '招生处'): 'https://yz.cuc.edu.cn/tm/list.htm',
+}
+# A summer camp is a separate admission track, never a doctoral listing.
+_SUMMER_CAMPS = {
+    ('中国传媒大学', '招生处'): 'https://yz.cuc.edu.cn/8544/list.htm',
 }
 _PROJECTS = {'浙江大学': 'https://pi.zju.edu.cn/67858/list.htm'}
 _INTROS = {('浙江大学', '化工学院'): 'http://che.zju.edu.cn/checn/15789/list.htm'}
@@ -133,7 +141,8 @@ def _links(url, issuer=None, archive_of=None):
             continue
         if (not target or urlsplit(target).netloc != urlsplit(url).netloc
                 or not target.startswith('https://') or urlsplit(target).query
-                or target == url or portal(target, '') or not re.fullmatch(
+                or target == url or (portal(target, '') and not campus_policy.next_page(url, target, node.text().strip()))
+                or not re.fullmatch(
                     r'/[\w./-]+(?:\.html?|\.psp|/\d+)', urlsplit(target).path)):
             continue
         label = re.sub(r'\s+', '', node.attrs.get('title') or node.text())
@@ -448,6 +457,8 @@ async def directory_pages(school, department, question, years, faculty, directio
             if profiles or not broad:
                 return profiles, department
     directory = _ADMISSIONS.get(key)
+    if not faculty and key in _SUMMER_CAMPS and '夏令营' in question:
+        directory = _SUMMER_CAMPS[key]
     if (not faculty and key in _ADMISSIONS_PARALLEL and re.search(r'博士(?!后)', question)
             and not re.search(r'硕士|硕博', question)):
         directory = _ADMISSIONS_PARALLEL[key]
@@ -482,6 +493,11 @@ async def directory_pages(school, department, question, years, faculty, directio
             and _RECOMMENDATION in stages and len(years) == 1):
         from .admission_zju_cs import applications
         return await applications(load, _html, _visible, question, years, WORKFLOW_SEEN_URLS.get())
+    if (not faculty and not department and school in campus_policy.COLUMNS
+            and (len(years) == 1 or (not years and campus_policy.latest_requested(question)))
+            and _RECOMMENDATION in stages):
+        return await campus_policy.discover(load, _links, _html, _embedded_rules, school, next(iter(years), ''),
+                                            question, WORKFLOW_SEEN_URLS.get()), department
     followed = not directory
     if followed:
         from .followed_directory import verified_url

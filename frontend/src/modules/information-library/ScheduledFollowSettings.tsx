@@ -24,6 +24,7 @@ type Preset = keyof typeof presets | 'custom';
 const scheduleErrors: Record<string, string> = {
   DIANDIAN_LOGIN_REQUIRED: '请在平台连接中授权小红书，下次排期会再次检查。',
   DIANDIAN_VERIFICATION_REQUIRED: '请在小红书完成本人验证。',
+  DIANDIAN_AUTH_WINDOW_OPEN: '请在小红书登录窗口确认登录后关闭该窗口，工作台会自动补查。',
   DIANDIAN_NETWORK_RESTRICTED: '小红书限制了当前网络，本轮查询未完成。',
   DIANDIAN_NOT_CONFIGURED: '小红书检索服务待配置。',
   DIANDIAN_BUSY: '小红书会话正在使用，下次排期会再次检查。',

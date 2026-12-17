@@ -11,6 +11,35 @@ TITLE = NAME + UNIT + '2027年预推免报名通知'
 LINK = f'<a href="{TARGET}">{TITLE}</a>'
 BOX = '<span class="news_meta">2026-09-02</span>'
 
+DATED = HOST + '/a/2026/09/02/58B03C8DA0484A4CB54F650DA04E4265.html'
+ROW = (f'<li><span class="title"><a href="{DATED}">{TITLE}</a></span>\n'
+       '<span class="date">2026-09-02</span><span class="clear"></span></li>')
+
+
+def test_dated_identifier_row_and_original_header():
+    page = inspect(ROW)
+    context = dict(school=NAME, department=UNIT)
+    assert title_alerts.listing_row(page, DATED, context)[1].isoformat() == '2026-09-02'
+    assert [d['url'] for d in service.registered_details(page, context, page['_discovery']['links'])] == [DATED]
+    assert [d['url'] for d in service.registered_details(page, {}, page['_discovery']['links'])] == [DATED]
+    header = f'<ul><li class="title"><h1>{TITLE}</h1></li><li class="info">发布日期：2026-09-02</li></ul>'
+    for value, accepted in [(header, True), (header.replace('09-02', '09-01'), False),
+                            (header.replace(TITLE, '无关通知'), False), (header + header, False),
+                            (header.replace('class="info"', 'class="info" hidden'), False)]:
+        html = f'<title>{TITLE}</title><body>{value}<p>申请人请在报名系统中提交申请材料并及时确认报名结果。</p></body>'
+        doc = reader.direct_read(DATED, service.DOMAINS, downloaded=(DATED, 'text/html', html.encode()), attachments=False)
+        assert bool(doc['_discovery'].get('publication_text')) is accepted
+
+
+@pytest.mark.parametrize('row', [
+    ROW.replace('09-02', '09-03'), ROW.replace('class="date"', 'class="deadline"'),
+    ROW.replace('class="date"', 'class="date" hidden'), ROW.replace('class="clear"', 'class="date"'),
+    ROW.replace('class="clear">', 'class="clear"><a href="/other">另一则通知</a>'),
+    ROW.replace('class="title">', 'class="title">' + LINK),
+])
+def test_no_ambiguous_dated_row(row):
+    assert title_alerts.listing_row(inspect(row), DATED, dict(school=NAME, department=UNIT)) is None
+
 
 def inspect(body):
     html = (f'<html><head><title>研究生通知</title></head><body><h1>{NAME}{UNIT}</h1>'

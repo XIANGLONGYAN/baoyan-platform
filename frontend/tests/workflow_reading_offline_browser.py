@@ -50,7 +50,7 @@ def run(browser, case):
 
         ctx.route('**/*', route)
         page.goto(SITE + '/research?task=task&turn=a')
-        save = page.get_by_role('button', name='收藏待补读')
+        save = page.get_by_role('button', name='收藏链接')
         ask = page.get_by_role('button', name='用模型补充回答')
         expect(save).to_be_visible()
         if case != 'save':

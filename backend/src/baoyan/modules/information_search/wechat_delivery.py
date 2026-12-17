@@ -2,6 +2,7 @@
 from importlib.util import find_spec
 import json
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -10,6 +11,7 @@ from pydantic import BaseModel, Field
 from baoyan.modules.message_sources.wechat import query_params
 from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, candidate_url, selected_ids, university_accounts
 from baoyan.web_sources import WebError
+from .api import matches_follow_terms
 
 
 class DiscoveryInput(BaseModel):
@@ -60,6 +62,26 @@ def publisher_bucket(target, criteria):
     if not selected and not campus and criteria.get('unlisted_publisher') is True:
         return 'unverified'
     return None
+
+
+def university_column(criteria, pages=None):
+    """Bind a column-only choice to the single reviewed issuer and its exact listing."""
+    from baoyan.modules.message_sources.wechat_search import publisher_public_pages
+
+    publisher = criteria.get('publisher_id')
+    name = criteria.get('name')
+    if not publisher or not name or publisher_bucket('biz:' + publisher, criteria) != 'university':
+        return None
+    if pages is None:
+        pages = publisher_public_pages().get(publisher)
+    if not pages or len(pages) != 1:
+        return None
+    page = pages[0]
+    if (page.get('public_only') is not True or not page.get('publisher_name')
+            or unicodedata.normalize('NFC', page['publisher_name']) != unicodedata.normalize('NFC', name)
+            or page['url'] != university_accounts().get(publisher)):
+        return None
+    return page['url']
 
 
 def can_enable(row):
@@ -192,8 +214,7 @@ def record(db, follow, evidence, error, now):
             hit=follow.get('verified_articles',{}).get((key,url))
             if cutoff is None or hit is None or not hit._published_at or not cutoff < hit._published_at <= now:
                 continue
-            content=''.join((hit.title+' '+hit._read_text).casefold().split())
-            if any(''.join(topic.casefold().split()) not in content for topic in current_topics):
+            if current_topics and not matches_follow_terms(current_topics, hit.title, hit._read_text):
                 continue
         if ready:
             db.execute("""INSERT OR IGNORE INTO wechat_inbox(owner,source_key,label,title,url,excerpt,found)
@@ -215,8 +236,6 @@ def create_router(store, owner_dependency):
         if not topic:
             raise HTTPException(422, detail={'code':'FOLLOW_TARGET_INVALID'})
         identifier = store.add(owner, 'wechat', 'topic-discovery:' + topic, '公开发现 · ' + topic, {'topic':topic})
-        if not identifier:
-            raise HTTPException(409, detail={'code':'FOLLOW_LIMIT_REACHED'})
         return {'id':identifier}
 
     @router.get('/wechat-inbox', response_model=list[WechatInboxItem])

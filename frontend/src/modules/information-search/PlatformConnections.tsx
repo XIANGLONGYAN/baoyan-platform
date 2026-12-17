@@ -12,7 +12,7 @@ import PersonalLogin from './PersonalLogin';
 import { localXhsLogin, useXhsWindow } from './useXhsWindow';
 import './platform-connections.css';
 
-type LoginWindow = {xhs_local_login?:boolean; xhs_window_confirmed?:boolean; xhs_window_open?:boolean};
+type LoginWindow = {xhs_local_login?:boolean; xhs_local_only?:boolean; xhs_window_confirmed?:boolean; xhs_window_open?:boolean};
 function confirmedWindow(state?:LoginWindow) {
   // Window and QR logins are checked independently. A closed window must
   // defer to the personal status endpoint, not imply a QR logout.
@@ -43,7 +43,7 @@ function Contents({owner,zhihu}: {owner:string;zhihu:ReturnType<typeof useZhihuL
   const hasXhsResult = round.data?.diandian_reports?.some(report =>
     report.status === 'ready' && report.references?.length);
   const opening=useRef(false);
-  const capability = useStatus<LoginWindow & {zhihu_search_configured:boolean; xhs_collection_enabled:boolean}>(['platform-capabilities',owner],'/information-search/platform-capabilities',opening);
+  const capability = useStatus<LoginWindow & {zhihu_search_configured:boolean; zhihu_public_links?:boolean; xhs_collection_enabled:boolean}>(['platform-capabilities',owner],'/information-search/platform-capabilities',opening);
   const localLogin = useXhsWindow(owner, capability.data?.xhs_local_login ? localXhsLogin : undefined, ()=>void capability.refetch());
   const waiting=localLogin.waiting||localLogin.authorize.isPending;
   useLayoutEffect(()=>{opening.current=waiting;},[waiting]);
@@ -53,28 +53,41 @@ function Contents({owner,zhihu}: {owner:string;zhihu:ReturnType<typeof useZhihuL
   return <div className="platform-list">
     <section><h3>小红书</h3>
       {hasXhsResult && <small>本轮已取得小红书来源</small>}
-      {!unknown && capability.isSuccess && confirmedWindow(capability.data)
-        ? <><p role="status">本人已登录</p><button type="button" disabled={capability.isFetching} onClick={()=>void capability.refetch()}>刷新登录状态</button></>
+      {!unknown && capability.isSuccess && confirmedWindow(capability.data) && !capability.data.xhs_local_only
+        ? <>
+            <p role="status">本人已登录</p>
+            <p>关闭小红书登录窗口后，工作台就能在后台定时查新。</p>
+            <button type="button" disabled={capability.isFetching} onClick={()=>void capability.refetch()}>刷新登录状态</button>
+          </>
         : <PersonalLogin owner={owner} collection={capability.data?.xhs_collection_enabled}
+            localStatus={capability.data?.xhs_local_only ? {
+              confirmed: !unknown && confirmedWindow(capability.data),
+              open: capability.data.xhs_window_open,
+              closedAfterRefresh: async () => {
+                const result = await capability.refetch({cancelRefetch:false});
+                return result.isSuccess && result.data.xhs_local_only === true && result.data.xhs_window_open === false;
+              },
+            } : undefined}
             openingWindow={waiting} windowUnknown={unknown&&capability.data?.xhs_local_login!==false}
             refreshWindow={unknown||capability.data?.xhs_local_login
               ? ()=>void capability.refetch({cancelRefetch:false}) : undefined}
             recovery={capability.data?.xhs_local_login && <>
               <button type="button" disabled={localLogin.authorize.isPending||localLogin.waiting}
                 aria-label="打开小红书登录窗口" onClick={()=>localLogin.authorize.mutate()}>
-                {localLogin.authorize.isPending?'正在打开登录窗口…':'用本机窗口登录'}
+                {localLogin.authorize.isPending?'正在打开登录窗口…':'打开小红书登录窗口'}
               </button>
               {localLogin.waiting&&<p role="status">等待本人确认…</p>}
               {localLogin.notice&&<p role="status">{localLogin.notice}</p>}
-              {localLogin.authorize.isError&&<p role="alert">登录窗口未能打开。</p>}
+              {localLogin.authorize.isError&&<p role="alert">暂时无法打开登录窗口。请先检查已打开的小红书窗口，再刷新登录状态。</p>}
             </>} />}
     </section>
-    <section><h3>微信</h3>
-      <p>{follows.data ? '已关注公众号来源 ' + follows.data.length + ' 个' : follows.isError ? '公众号关注状态暂不可用' : '正在读取关注来源…'}</p>
+    <section className="platform-wechat"><h3>微信</h3>
+      {section !== 'wechat' && <p>{follows.data ? '已关注公众号来源 ' + follows.data.length + ' 个' : follows.isError ? '公众号关注状态暂不可用' : '正在读取关注来源…'}</p>}
       <button type="button" aria-expanded={section === 'wechat'} onClick={() => setSection(section === 'wechat' ? null : 'wechat')}>管理公众号关注</button>
       {section === 'wechat' && <FollowPanel discovery="" candidates={[]} embedded wechatOnly connectionOnly />}</section>
     <section><h3>知乎</h3>
-      {capability.data && <small>{capability.data.zhihu_search_configured ? '公开检索已配置' : '公开检索未配置'}</small>}
+      {capability.data && <small>{capability.data.zhihu_search_configured ? '公开检索已配置' :
+        capability.data.zhihu_public_links ? '可搜索公开链接' : '公开检索未配置'}</small>}
       <ZhihuLogin {...zhihu} />
     </section>
   </div>;

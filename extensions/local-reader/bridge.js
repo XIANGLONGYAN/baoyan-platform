@@ -9,6 +9,19 @@
   if (!origins.includes(location.origin) || window.top !== window) return;
   if (globalThis.yanluReaderBridgeActive) return;
   globalThis.yanluReaderBridgeActive = true;
+  // A real button click can request the extension-owned confirmation page.
+  // Page messages cannot confirm a connection or choose an account.
+  document.addEventListener("click", async (event) => {
+    if (!event.isTrusted || event.button !== 0) return;
+    const button = event.target?.closest?.("button[data-yanlu-connect-reader]");
+    if (!button || button.disabled) return;
+    let state = "unavailable";
+    try {
+      const result = await chrome.runtime.sendMessage({ action: "offer-connection" });
+      if (["opened", "ready", "different"].includes(result?.state)) state = result.state;
+    } catch { /* An extension update can invalidate an existing tab. */ }
+    button.dispatchEvent(new CustomEvent("yanlu-reader-offer", { detail: state }));
+  }, true);
   const markedUser = () => document.documentElement?.dataset.yanluReaderUser;
   const get = async (path) => {
     const response = await fetch("/web-api" + path, {
@@ -27,6 +40,11 @@
     markedUser() === id;
   chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     if (sender.id !== chrome.runtime.id) return;
+    if (msg?.action === "offer-closed") {
+      window.dispatchEvent(new Event("yanlu-reader-offer-closed"));
+      reply({});
+      return;
+    }
     if (msg?.action === "connected") {
       window.dispatchEvent(new Event("yanlu-reader-connected"));
       reply({});

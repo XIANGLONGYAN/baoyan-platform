@@ -44,7 +44,8 @@ def test_name_lookup_fallback_requires_exact_original_and_stops_on_verification(
         hit._article_key = ('testbiz01', '1', '1')
         return WeChatResults(items=[hit])
 
-    async def references(name):
+    async def references(name, *, publisher_lookup):
+        assert publisher_lookup
         calls.append('public')
         return {} if scenario == 'no_result' else {url: ('https://example.edu.cn/', '', account)}
 

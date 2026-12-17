@@ -23,6 +23,92 @@ def scope(**changes):
     return {'goals': [dict(goal_id='g1', **{k: dict(value=v, status='explicit') for k, v in fields.items()})]}
 
 
+@pytest.mark.parametrize('suffix', ['只看学院', '仅限院级', '不要校级通知', '含统考', '对比2027年', '公示名单'])
+def test_scut_respects_scope(suffix):
+    question = '华南理工大学材料学院2026年推免复试安排'
+    assert not school_interview._scut_intake({}, question + suffix, question)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('case', ['valid', 'confirmation', 'other_year', 'other_host', 'truncated', 'wrong_issuer', 'redirect'])
+async def test_scut_original_must_match_live_catalog_title_and_issuer(monkeypatch, case):
+    from baoyan.modules.information_search import official_direct
+    question = '只看官网，华南理工大学材料学院2026年推免复试安排'
+    url = 'https://yz.scut.edu.cn/2025/0913/c30111a602399/page.htm'
+    title = '关于公布各院（系）2026年研究生招生预推免接收工作复试方案的通知'
+    quote = '具体安排见各接收院系2026年研究生招生预推免接收工作复试方案'
+    confirmation = ('请各位考生根据院（系）复试安排在华南理工大学接收推荐免试研究生预报名系统'
+                    '（[点击](https://yanzhao.scut.edu.cn/MasterTm/Signin.aspx)）查看是否获得复试资格，并及时确认是否参加复试。')
+    pages = []
+
+    def links(directory):
+        pages.append(directory)
+        if len(pages) < 3:
+            return [(url, title.replace('2026', '2027'), None)]
+        return [(url.replace('yz.', 'other.') if case == 'other_host' else url, title, None)]
+
+    def html(target):
+        assert target == url
+        issuer = '华南理工大学研究生招生办公室' if case != 'wrong_issuer' else '其他高校'
+        body = '复试资格审核。' + quote + '。' + (confirmation if case == 'confirmation' else '') + issuer
+        return dict(url=url + 'other' if case == 'redirect' else url, title=title,
+                    text=body.replace('2026', '2027') if case == 'other_year' else body,
+                    text_truncated=case == 'truncated'), b''
+
+    monkeypatch.setattr(official_direct, '_links', links)
+    monkeypatch.setattr(official_direct, '_html', html)
+    data = dict(web_fallback_attempts=[], platform_reasons={'official': 'upstream_unavailable'})
+    goal = dict(goal_id='g1', school=dict(value='华南理工大学'))
+    result = await school_interview.supplement(None, 'alice', goal, question, question, data, Budget(), lambda _: None)
+    assert len(pages) == 3
+    assert result == (case in ('valid', 'confirmation'))
+    if result:
+        card, = data['cards']
+        assert card['url'] == url and card['summary'] == '校级通知 · ' + quote
+        block, = data['answer_blocks']
+        assert quote in block['text'] and '材料学院' not in block['text']
+        if case == 'confirmation':
+            assert '复试时间和考核内容' in block['text'] and '预报名系统' in block['text']
+            assert '确认是否参加复试' in block['text'] and '2027' not in block['text']
+        else:
+            assert '预报名系统' not in block['text']
+        assert block['citations'][0]['url'] == url and block['citations'][0]['doc_id'] == card['doc_id']
+        assert not data['platform_reasons']
+        assert data['platform_status']['official'] == 'partial'
+        data['scope'] = dict(goals=[goal])
+        did = card['doc_id']
+        reused = {}
+        assert school_interview.reuse_notice(data, goal, did, reused)
+        assert reused['platform_status'] == {'official': 'reused'}
+        assert reused['answer_blocks'] == data['answer_blocks']
+        assert not school_interview.reuse_notice(data, goal, 'other', {})
+        for key, value in [('school', '华东理工大学'), ('department', '化学学院'), ('time_range', '2027年'),
+                           ('stage', '统考'), ('exclusions', '排除校级通知')]:
+            changed = {**goal, key: dict(value=value, status='explicit')}
+            assert not school_interview.reuse_notice(data, changed, did, {})
+        for cards in [[card, card], [dict(card, url='https://example.edu.cn/news')],
+                      [dict(card, read_text='不同原文')]]:
+            assert not school_interview.reuse_notice(dict(data, cards=cards), goal, did, {})
+        assert not school_interview.reuse_notice(dict(data, answer_blocks=[]), goal, did, {})
+        from baoyan.modules.information_search.workflow_synthesis_sources import facts_for_synthesis
+        fact, = facts_for_synthesis(data)
+        assert fact['platform'] == 'official' and fact['doc_id'] == did
+        assert fact['evidence'] == [dict(evidence_id='school_notice', quote=quote + '。' + confirmation
+                                         if case == 'confirmation' else quote)]
+        assert fact['contributions'][0]['text'] == block['text']
+        social = dict(doc_id='dd123', evidence_id='r1', url='https://www.xiaohongshu.com/explore/example')
+        combined = dict(block, text='个人经验与校级通知', citations=[social, *block['citations']])
+        mixed = dict(data, pre_diandian_answers=[block], answer_blocks=[combined])
+        followup = {}
+        assert school_interview.reuse_notice(mixed, goal, did, followup)
+        assert followup['answer_blocks'] == [block]
+        assert not school_interview.reuse_notice(dict(mixed, answer_blocks=[dict(combined, citations=[social])]), goal, did, {})
+        assert not school_interview.reuse_notice(dict(mixed, answer_blocks=[]), goal, did, {})
+        assert not school_interview.reuse_notice(dict(mixed, pre_diandian_answers=[combined]), goal, did, {})
+    else:
+        assert not data.get('cards') and data['platform_reasons']['official'] == 'upstream_unavailable'
+
+
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
     monkeypatch.setattr(school_interview, '_years', lambda: {2026, 2027})
