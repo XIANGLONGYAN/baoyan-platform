@@ -1,13 +1,65 @@
 .bumilu { position: fixed; z-index: var(--layer-pet); width: 60px; height: 60px; }
 .bumilu-character { position: relative; display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; overflow: visible; background: transparent; cursor: grab; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .bumilu-character:active { cursor: grabbing; }
-.bumilu-character svg { display: block; width: 74px; height: 74px; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(51 36 26 / .18)); transition: transform var(--duration-hover) var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .bumilu-character:hover svg { transform: translateY(-2px) scale(1.04); }
   .bumilu-character:hover { box-shadow: inset 0 0 0 1px var(--brand-200); }
 }
 .bumilu-character:focus-visible { outline: 2px solid var(--brand-500); outline-offset: 3px; }
-.bumilu[data-narrow="true"] .bumilu-character svg { transform: scale(.86); transform-origin: 50% 88%; }
+
+/* H1: 37px cells, facing left. Idle 0–3, gaze 4–11, jump 12–24, walk 25–28. */
+.bumilu-pixel {
+  --cell: 74px;
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  background: url("../assets/brand/bumilu-pixel.png") no-repeat 0 0 / auto 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(51 36 26 / .18));
+}
+.bumilu[data-narrow] .bumilu-pixel { --cell: 64px; }
+.bumilu-pixel[data-facing="right"] { transform: scaleX(-1); }
+.bumilu-pixel[data-pose="sleep"] { background-position-x: calc(-1 * var(--cell)); }
+@media (prefers-reduced-motion: no-preference) {
+  .bumilu-pixel[data-pose="idle"] { animation: bumilu-idle 5s step-end infinite; }
+  .bumilu-pixel[data-pose="up"] { animation: bumilu-up .29s step-end forwards; }
+  .bumilu-pixel[data-pose="ahead"] { animation: bumilu-ahead .19s step-end forwards; }
+  .bumilu-pixel:is([data-pose="down"], [data-pose="map"]) { animation: bumilu-down .62s step-end forwards; }
+  .bumilu-pixel[data-pose="jump"] { animation: bumilu-jump .78s steps(13); }
+  .bumilu-pixel[data-pose="walk"] { animation: bumilu-walk .64s steps(4) infinite; }
+  .bumilu-pixel[data-paused] { animation-play-state: paused; }
+}
+@keyframes bumilu-idle {
+  0%, 44%, 86%, 100% { background-position-x: 0; }
+  42% { background-position-x: calc(-1 * var(--cell)); }
+  81% { background-position-x: calc(-2 * var(--cell)); }
+  83% { background-position-x: calc(-3 * var(--cell)); }
+}
+@keyframes bumilu-up {
+  0% { background-position-x: calc(-3 * var(--cell)); }
+  34% { background-position-x: calc(-4 * var(--cell)); }
+  66% { background-position-x: calc(-5 * var(--cell)); }
+  100% { background-position-x: calc(-6 * var(--cell)); }
+}
+@keyframes bumilu-ahead {
+  0% { background-position-x: calc(-3 * var(--cell)); }
+  52% { background-position-x: calc(-7 * var(--cell)); }
+  100% { background-position-x: calc(-8 * var(--cell)); }
+}
+@keyframes bumilu-down {
+  0% { background-position-x: calc(-3 * var(--cell)); }
+  16% { background-position-x: calc(-9 * var(--cell)); }
+  32%, 100% { background-position-x: calc(-10 * var(--cell)); }
+  62% { background-position-x: calc(-11 * var(--cell)); }
+}
+@keyframes bumilu-jump {
+  from { background-position-x: calc(-12 * var(--cell)); }
+  to { background-position-x: calc(-25 * var(--cell)); }
+}
+@keyframes bumilu-walk {
+  from { background-position-x: calc(-25 * var(--cell)); }
+  to { background-position-x: calc(-29 * var(--cell)); }
+}
 
 .bumilu-panel, .bumilu-bubble { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); color: var(--ink); }
 .bumilu-panel { padding: 18px 18px 14px; max-height: calc(100dvh - 160px); overflow: auto; }
@@ -32,9 +84,3 @@
 .bumilu-panel footer button:hover { color: var(--ink); }
 .bumilu-bubble { overflow-wrap: anywhere; padding: 14px 36px 14px 16px; font-size: 15px; line-height: 1.7; }
 .bumilu-bubble button { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; color: var(--muted); padding: 5px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .bumilu-character svg { transition: none; }
-  .bumilu-character:hover svg { transform: none; }
-  .bumilu[data-narrow="true"] .bumilu-character svg { transform: scale(.86); }
-}
