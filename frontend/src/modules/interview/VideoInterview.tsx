@@ -56,6 +56,8 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
   const voice = useRef<SpeechSynthesisUtterance | null>(null);
   const startupTimer = useRef<number | undefined>(undefined);
   const transcript = useRef('');
+  // Set only when the recognizer delivers its flushed final result.
+  const finalReceived = useRef(false);
   const epoch = useRef(0);
   const request = useRef<AbortController | null>(null);
   const busy = useRef(false);
@@ -120,6 +122,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
     rec.lang = language; rec.continuous = true; rec.interimResults = true;
     rec.onresult = event => {
       if (input.current !== rec) return;
+      if (Array.from(event.results).some(r => r.isFinal)) finalReceived.current = true;
       const words = Array.from(event.results, r => r[0].transcript).join('');
       write([prefix,words].filter(Boolean).join(' '));
     };
@@ -229,6 +232,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
     // stop() lets the recognizer deliver its final words before submission.
     // A transcription error or timeout keeps the draft for the user to check instead of submitting it.
     let flushFailed = false;
+    finalReceived.current = false;
     if (rec) await new Promise<void>(resolve => {
       const timeout = window.setTimeout(() => { flushFailed = true; resolve(); },FLUSH_TIMEOUT+1000);
       rec.onerror = () => { flushFailed = true; };
@@ -237,6 +241,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
     });
     if (generation !== epoch.current) return;
     stopInput(); setListening(false);
+    if (rec && !finalReceived.current) flushFailed = true;
     if (flushFailed) {
       busy.current = false; setPhase('answering');
       setVoiceNote('语音转写未完成，已保留现有文字，请核对后再点「回答完毕」。');

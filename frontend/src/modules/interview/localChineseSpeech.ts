@@ -1,5 +1,6 @@
 // Microphone PCM stays in this tab. Only transcript text leaves the browser.
 import type { Recognition } from './speechInput';
+import { Transcript } from './speechTranscript';
 import type { Model, KaldiRecognizer } from 'vosk-browser/dist/model';
 let cached: Promise<Model> | undefined;
 
@@ -22,7 +23,8 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
   if (override) return override(status);
   let stream: MediaStream | null = null, context: AudioContext | null = null;
   let node: ScriptProcessorNode | null = null, decoder: KaldiRecognizer | null = null;
-  let stopped = false, flushing = false, committed = '', partial = '';
+  let stopped = false, flushing = false;
+  const transcript = new Transcript();
   let timer: number | undefined;
   function disconnect() {
     if (node) { node.onaudioprocess = null; node.disconnect(); node = null; }
@@ -35,9 +37,8 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
     decoder?.remove(); decoder=null;
     rec.onend?.();
   }
-  // Only the decoder's flushed final result is marked final; partials and timeouts never are.
-  function publish(final = false) {
-    const words = (committed+partial).replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1');
+  // Only the decoder's flushed final result is marked final; partials, queued segments and timeouts never are.
+  function publish(words: string, final: boolean) {
     rec.onresult?.({results:[{isFinal:final,0:{transcript:words}}]});
   }
   async function begin() {
@@ -55,11 +56,13 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
       if (stopped) return;
       decoder = new model.KaldiRecognizer(sound.sampleRate);
       status('麦克风已开启 · 请开始回答');
-      decoder.on('partialresult', m => { if ('result' in m && 'partial' in m.result) { if (!flushing || m.result.partial) { partial=m.result.partial; publish(); } } });
+      decoder.on('partialresult', m => { if ('result' in m && 'partial' in m.result) { const u = transcript.receive({kind:'partial',text:m.result.partial}); publish(u.text,false); } });
       decoder.on('result', m => {
         if ('result' in m && 'text' in m.result) {
-          committed += m.result.text || (flushing ? partial : ''); partial=''; publish(flushing);
-          if (flushing) end();
+          const u = transcript.receive({kind:'result',text:m.result.text});
+          if (u.incomplete) { rec.onerror?.({error:'incomplete'}); end(); return; }
+          publish(u.text,u.final);
+          if (u.final) end();
         }
       });
       decoder.on('error', () => { rec.onerror?.({error:'decoder'}); end(); });
@@ -67,7 +70,8 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
       const source = sound.createMediaStreamSource(media);
       let lastStatus = -1;
       node.onaudioprocess = e => {
-        decoder?.acceptWaveform(e.inputBuffer);
+        if (!decoder) return;
+        decoder.acceptWaveform(e.inputBuffer); transcript.chunk();
         const second = Math.floor(sound.currentTime);
         if (second !== lastStatus) {
           lastStatus = second;
@@ -88,7 +92,7 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
     start:()=>{if(flushing||stopped)return;void begin();},abort:end,
     stop:()=>{if(flushing||stopped)return; flushing=true; disconnect(); if(!decoder){end();return;}
       // The worker finishes queued audio before the final result; slower machines need several seconds.
-      decoder.retrieveFinalResult();timer=window.setTimeout(()=>{rec.onerror?.({error:'timeout'});end();},FLUSH_TIMEOUT);},
+      transcript.flush(); decoder.retrieveFinalResult();timer=window.setTimeout(()=>{rec.onerror?.({error:'timeout'});end();},FLUSH_TIMEOUT);},
   };
   return rec;
 }
