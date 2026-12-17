@@ -26,7 +26,7 @@ const chapters = [
     id: "interview", path: "/interview", icon: MessagesSquare,
     copy: "从文字练习到视频模拟，提前练一遍面试现场。",
     steps: ["简历提问", "口头回答", "现场追问"],
-    entries: ["/interview", "/interview/video"],
+    entries: ["/interview"],
   },
   {
     id: "application", path: "/applications", icon: CalendarDays,

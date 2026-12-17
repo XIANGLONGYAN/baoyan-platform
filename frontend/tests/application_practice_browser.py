@@ -39,7 +39,7 @@ def verify(origin):
         page.goto(origin + '/interview')
         expect(page.locator('.interview-setup')).to_be_visible()
         expect(page.locator('.practice-start')).to_have_count(0)
-        expect(page.get_by_role('link', name='题库与专项练习').first).to_be_visible()
+        expect(page.get_by_role('link', name='题库', exact=True).first).to_be_visible()
 
         def no_binding(route):
             response = route.fetch()

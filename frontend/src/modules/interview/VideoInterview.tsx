@@ -62,7 +62,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
   const sessionId = useRef('');
   const stepRequest = useRef({id:'',attempt:1});
   const [exhausted,setExhausted] = useState(false);
-  const language = track === 'english' ? 'en-US' : 'zh-CN';
+  const language = (guided?.request.track || track) === 'english' ? 'en-US' : 'zh-CN';
 
   function write(value:string) {
     transcript.current = value.slice(0,4000);

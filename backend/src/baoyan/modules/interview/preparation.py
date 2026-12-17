@@ -56,7 +56,8 @@ def create_router(store, profiles, materials, owner_dependency, queued):
             import json
             if len(json.dumps([f.model_dump() for f in context({'_profile': profile.model_dump(mode='json'), '_material': document.model_dump(mode='json') if document else None})], ensure_ascii=False)) > 65000:
                 raise HTTPException(422, detail={'code': 'INTERVIEW_CONTEXT_TOO_LARGE'})
-            preparation = {'mode': payload.mode, 'question': None, 'parent': None, 'review_step': None}
+            preparation = {'mode': payload.mode, 'question': None, 'parent': None, 'review_step': None,
+                           'medium': 'video' if payload.medium == 'voice' else 'text'}
             if payload.question_id:
                 bank = QuestionBank(store)
                 current = bank.read(owner, payload.question_id)

@@ -133,3 +133,25 @@ def test_legacy_database_migration_and_request_replay_preserve_original_body(tmp
     assert store.replay('one', Start.model_validate(original['request'])) == snapshot
     with store.db() as db:
         assert db.execute('SELECT fingerprint FROM interview_commands WHERE id=?', (command,)).fetchone()[0] == store._fingerprint('start', Start.model_validate(original['request']))
+
+
+def test_voice_medium_uses_video_preparation_and_context_fields_reach_model(web, monkeypatch):
+    client, _, _, _, _, user = web
+    queued = setup(client, monkeypatch)
+    response = begin(client, medium='voice', mentor_context='林老师 · 出行行为与低碳交通', context_note='回答尽量简洁，突出本人贡献。')
+    assert response.status_code == 202, response.text
+    session = response.json()
+    assert session['request']['medium'] == 'voice'
+    assert session['preparation']['medium'] == 'video'
+    assert session['request']['mentor_context'] == '林老师 · 出行行为与低碳交通'
+    assert session['request']['context_note'] == '回答尽量简洁，突出本人贡献。'
+    stored = client.app.state.interviews.read(user['id'], session['id'])
+    facts = {fact.id: fact for fact in service.context(stored)}
+    assert facts['T1'].text == '林老师 · 出行行为与低碳交通' and facts['T1'].role == 'task_requirements'
+    assert facts['N1'].text == '回答尽量简洁，突出本人贡献。'
+    service.execute(queued.pop(), client.app.state.interviews, model=model)
+    text_session = begin(client).json()
+    assert text_session['preparation']['medium'] == 'text' and text_session['request']['medium'] == 'text'
+    service.execute(queued.pop(), client.app.state.interviews, model=model)
+    row = client.get(BASE + '/sessions/' + text_session['id'], headers=HEADERS).json()
+    assert row['status'] == 'ready' and row['request']['mentor_context'] == '' and row['request']['context_note'] == ''

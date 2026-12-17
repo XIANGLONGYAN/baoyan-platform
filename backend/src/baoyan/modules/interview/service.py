@@ -20,6 +20,13 @@ def context(session):
     if material:
         facts.append(Evidence(id='M1', source='本人所选材料 v' + str(material['revision']) + '：' + material['title'],
                               text=material['body'], confirmed=False, role='attachment'))
+    request = session.get('request') or {}
+    if request.get('mentor_context'):
+        facts.append(Evidence(id='T1', source='本次面试的导师上下文', text=request['mentor_context'],
+                              confirmed=False, role='task_requirements'))
+    if request.get('context_note'):
+        facts.append(Evidence(id='N1', source='本次面试备注', text=request['context_note'],
+                              confirmed=False, role='task_requirements'))
     return facts
 
 
@@ -64,6 +71,7 @@ async def generate(session, kind):
         'retry_prompt针对本轮回答的一处具体缺口，用一句可以直接重答的追问，引导考生补充自己的行动或者判断依据。'
         'strengths说具体已做到的事；improvements给下一次能做的改进；answer_outline只给结构与待本人补充项，不代写未经本人提供的成果。'
         '结束报告综合已回答内容，answer_refs引用有回答的题号；next_steps是具体练习任务，不把建议写成已完成。'
+        'report.score是本轮表达练习的综合分，1到5之间允许半分，不是录取或能力评分；如果回答不足以评分，填null。'
         '三个顶层字段question/feedback/report都必须出现，未使用的字段明确为null。'
         'criteria.name只能使用切题程度、表达结构、依据与边界、反思深度，score必须是1到5的整数；不翻译这些枚举值。'
         'question.topic只能使用research/foundations/english/motivation。英文专项prompt必须英文，反馈允许中文。'
@@ -88,6 +96,9 @@ async def generate(session, kind):
     preparation = session.get('preparation') or {}
     payload = {'operation': operation, 'track': TRACKS[session['request']['track']],
                'target': session['request']['target'], 'max_questions': session['request']['max_questions'],
+               'medium': session['request'].get('medium', 'text'),
+               'mentor_context': session['request'].get('mentor_context', ''),
+               'context_note': session['request'].get('context_note', ''),
                'profile_facts': [f.model_dump(mode='json') for f in facts],
                'rounds': [{k: r[k] for k in ('number', 'question', 'answer')} for r in session['rounds']]}
     if preparation.get('goal'):

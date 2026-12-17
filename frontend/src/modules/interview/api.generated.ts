@@ -562,6 +562,11 @@ export interface components {
         };
         /** PreparedStart */
         PreparedStart: {
+            /**
+             * Context Note
+             * @default
+             */
+            context_note: string;
             /** Material Id */
             material_id?: string | null;
             /** Material Revision */
@@ -571,6 +576,17 @@ export interface components {
              * @default 5
              */
             max_questions: number;
+            /**
+             * Medium
+             * @default text
+             * @enum {string}
+             */
+            medium: "text" | "voice";
+            /**
+             * Mentor Context
+             * @default
+             */
+            mentor_context: string;
             /**
              * Mode
              * @default quick
@@ -768,6 +784,8 @@ export interface components {
             next_steps: string[];
             /** Practice Topics */
             practice_topics: string[];
+            /** Score */
+            score?: number | null;
             /** Strengths */
             strengths: string[];
             /** Summary */
@@ -832,6 +850,11 @@ export interface components {
         };
         /** SessionSettings */
         SessionSettings: {
+            /**
+             * Context Note
+             * @default
+             */
+            context_note: string;
             /** Material Id */
             material_id?: string | null;
             /**
@@ -839,6 +862,17 @@ export interface components {
              * @default 5
              */
             max_questions: number;
+            /**
+             * Medium
+             * @default text
+             * @enum {string}
+             */
+            medium: "text" | "voice";
+            /**
+             * Mentor Context
+             * @default
+             */
+            mentor_context: string;
             /** Profile Revision */
             profile_revision?: number | null;
             /**
@@ -886,6 +920,11 @@ export interface components {
         };
         /** Start */
         Start: {
+            /**
+             * Context Note
+             * @default
+             */
+            context_note: string;
             /** Material Id */
             material_id?: string | null;
             /**
@@ -893,6 +932,17 @@ export interface components {
              * @default 5
              */
             max_questions: number;
+            /**
+             * Medium
+             * @default text
+             * @enum {string}
+             */
+            medium: "text" | "voice";
+            /**
+             * Mentor Context
+             * @default
+             */
+            mentor_context: string;
             /** Profile Revision */
             profile_revision: number;
             /**

@@ -104,7 +104,7 @@ test("nearest future event is selected, with overdue fallback", () => {
   );
 });
 test("sidebar entries retain merged sections and include the database library", () => {
-  assert.equal(navigationGroups.flatMap((group) => group.items).length, 8);
+  assert.equal(navigationGroups.flatMap((group) => group.items).length, 7);
   for (const [child, parent] of [
     ["/profile", "/application-profile"],
     ["/materials", "/application-profile"],
@@ -120,7 +120,8 @@ test("sidebar entries retain merged sections and include the database library", 
   ]) {
     assert.equal(navigationPath(child), parent);
   }
-  assert.equal(currentFeature("/interview/video")?.title, "视频面试");
+  assert.equal(currentFeature("/interview")?.title, "面试");
+  assert.equal(currentFeature("/interview/video")?.title, "面试");
   assert.equal(currentFeature("/resume-review"), undefined);
   assert.equal(currentFeature("/calendar")?.title, "申请日历");
   assert.equal(currentFeature("/mentor-library/matching")?.title, "匹配比较");
