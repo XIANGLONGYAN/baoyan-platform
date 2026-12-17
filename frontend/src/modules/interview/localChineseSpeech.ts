@@ -14,6 +14,7 @@ export function loadChineseModel() {
   return cached;
 }
 
+export const FLUSH_TIMEOUT = 6000;
 type SpeechFactory = (status:(message:string)=>void) => Recognition;
 export function localChineseSpeech(status:(message:string)=>void): Recognition {
   // Browser tests inject a deterministic local recognizer; production uses vosk-browser only.
@@ -86,7 +87,8 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
     lang:'zh-CN',continuous:true,interimResults:true,onresult:null,onend:null,onerror:null,
     start:()=>{if(flushing||stopped)return;void begin();},abort:end,
     stop:()=>{if(flushing||stopped)return; flushing=true; disconnect(); if(!decoder){end();return;}
-      decoder.retrieveFinalResult();timer=window.setTimeout(()=>{rec.onerror?.({error:'timeout'});end();},1200);},
+      // The worker finishes queued audio before the final result; slower machines need several seconds.
+      decoder.retrieveFinalResult();timer=window.setTimeout(()=>{rec.onerror?.({error:'timeout'});end();},FLUSH_TIMEOUT);},
   };
   return rec;
 }
