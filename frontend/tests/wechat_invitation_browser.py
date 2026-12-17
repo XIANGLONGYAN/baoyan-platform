@@ -217,10 +217,10 @@ def verify(browser, width, origin, primary, other, gate, store):
         link = follow.get_by_role("link", name="打开微信原文")
         if width == 1440:
             expect(link).to_have_attribute("href", claim['verification_url'])
-            expect(follow.get_by_text("打开原文后返回，工作台将重新读取", exact=False)).to_be_visible()
+            expect(follow.get_by_text("工作台暂未读到原文，打开后返回即可重试。", exact=False)).to_be_visible()
         else:
             expect(link).to_have_count(0)
-            expect(follow.get_by_text("本次未返回可打开的原文链接", exact=False)).to_be_visible()
+            expect(follow.get_by_text("暂未获取原文链接，稍后可重新查新。", exact=False)).to_be_visible()
         follow.screenshot(path=PROOF/f"verification-{width}.png")
         with page.expect_response(lambda r: r.url.endswith('/resume-verification') and r.status == 204):
             if width == 1440:
@@ -455,7 +455,7 @@ def verify_name_resume(browser, width, origin, primary, other):
     writes = []
     responses = []
 
-    async def lookup(query, *, direct_urls=()):
+    async def lookup(query, *, direct_urls=(), lookup_priority=None):
         if not direct_urls:
             return WeChatResults(items=[WeChatHit(title=TITLE, url=original, read_status='verification_required')])
         assert tuple(direct_urls) == (original,)
@@ -499,7 +499,7 @@ def verify_name_resume(browser, width, origin, primary, other):
                 'detail': {'code': 'VERIFICATION_REQUIRED', 'verification_url': unsafe}}), times=1)
             field.fill(name)
             submit.click()
-            expect(panel.get_by_text('暂未返回原文链接', exact=False)).to_be_visible()
+            expect(panel.get_by_text('暂未获取原文链接', exact=False)).to_be_visible()
             expect(link).to_have_count(0)
             expect(retry).to_have_count(0)
             field.fill('')

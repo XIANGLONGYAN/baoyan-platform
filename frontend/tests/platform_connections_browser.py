@@ -291,7 +291,7 @@ def verify(browser, width):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.once('dialog',lambda confirm:confirm.accept())
         dialog.get_by_role('button',name='移除').click()
-        expect(dialog.get_by_text('已关注公众号来源 0 个')).to_be_visible()
+        expect(dialog.get_by_role('heading', name='已关注公众号（0）', exact=True)).to_be_visible()
         expect(dialog.get_by_role('link',name='查看院校官网订阅')).to_have_count(0)
         dialog.get_by_role('button',name='关闭',exact=True).click()
         page.goto(SITE+'/notices')
@@ -397,7 +397,7 @@ def verify(browser, width):
         dialog.get_by_role('button',name='搜索并关注').click()
         expect(dialog.get_by_role('alert')).to_contain_text('暂未获取原文链接')
         expect(verify_link).to_have_count(0)
-        expect(dialog.get_by_text('已关注公众号来源 0 个')).to_be_visible()
+        expect(dialog.get_by_role('heading', name='已关注公众号（0）', exact=True)).to_be_visible()
         # A same-name result is not unique. Offer both originals without subscribing.
         dialog.get_by_placeholder('输入完整公众号名称').fill('同名公众号')
         dialog.get_by_role('button',name='搜索并关注').click()
@@ -414,7 +414,7 @@ def verify(browser, width):
         expect(dialog.get_by_role('button',name='关注该公众号',exact=True)).to_have_count(0)
         expect(check).to_have_count(0)
         expect(dialog.get_by_role('heading',name='快速公众号',exact=True)).to_have_count(1)
-        expect(dialog.get_by_text('已关注公众号来源 1 个')).to_be_visible()
+        expect(dialog.get_by_role('heading', name='已关注公众号（1）', exact=True)).to_be_visible()
         assert name_follows == ['quick001']
         expect(dialog.get_by_label('公众号名称文件')).to_have_count(0)
         before = list(name_lookups)
@@ -449,7 +449,7 @@ def verify(browser, width):
         expect(batch.get_by_role('listitem').filter(has_text='第二公众号')).to_contain_text('已关注，持续更新中')
         expect(batch.get_by_role('link',name='打开微信原文')).to_have_attribute('href','https://mp.weixin.qq.com/s/check')
         assert name_lookups.count('第二公众号') == 2
-        expect(dialog.get_by_text('已关注公众号来源 2 个')).to_be_visible()
+        expect(dialog.get_by_role('heading', name='已关注公众号（2）', exact=True)).to_be_visible()
         expect(dialog.get_by_role('heading',name='第二公众号',exact=True)).to_be_visible()
         assert name_follows == ['quick001','second01']
         # Existing follows on either platform do not cap the batch.

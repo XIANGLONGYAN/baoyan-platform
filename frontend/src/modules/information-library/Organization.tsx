@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import { request } from '../../shared/http';
+import { useAuth } from '../accounts/AuthProvider';
+import { useZhihuReader } from '../information-search/ZhihuLogin';
 import * as api from './api';
 import { queueArticle, resumeArticle, stopArticle, useReaderState, useReaderStatus } from './articleReader';
 
@@ -168,6 +170,10 @@ export function CompleteBody({
 }) {
   const [text, setText] = useState('');
   const progress = useReaderState(entry.id);
+  const {user} = useAuth();
+  const canReadZhihu = entry.active && entry.kind === 'zhihu' && !entry.snapshot.text &&
+    /^https:\/\/(?:(?:www\.)?zhihu\.com\/question\/\d+\/answer\/\d+|zhuanlan\.zhihu\.com\/p\/\d+)\/?(?:[?#]|$)/.test(entry.url);
+  const paired = useZhihuReader(user?.id ?? '', !!user && canReadZhihu);
   const reading = progress?.message ?? '';
   useEffect(() => { queueArticle(entry); }, [entry.id, entry.revision]);
   const cache = useQueryClient();
@@ -186,6 +192,9 @@ export function CompleteBody({
   return (
     <div>
       {reading && <p role="status">{reading}</p>}
+      {canReadZhihu && paired && !progress?.action &&
+        <button type="button" disabled={save.isPending || !!text.trim()}
+          onClick={() => queueArticle(entry, true)}>用本机补读</button>}
       {progress?.action === 'confirm' &&
         <button type="button" onClick={() => resumeArticle(entry.id)}>已在官方页面确认可读，继续补读</button>}
       {(progress?.action === 'confirm' || progress?.action === 'verify') &&
