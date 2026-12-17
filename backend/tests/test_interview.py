@@ -23,7 +23,7 @@ def feedback(answer):
 
 
 def report():
-    return Report(summary='合成面试练习复盘', strengths=['能够说明分工。'], next_steps=['针对方法选择，准备一个带边界的回答。'], practice_topics=['方法选择与局限'], answer_refs=[1])
+    return Report(summary='合成面试练习复盘', strengths=['能够说明分工。'], next_steps=['针对方法选择，准备一个带边界的回答。'], practice_topics=['方法选择与局限'], answer_refs=[1], score=4.5)
 
 
 async def model(session, kind):

@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from ..profile_intake.context import Evidence
 
 Track = Literal['comprehensive', 'research', 'foundations', 'english']
+Medium = Literal['text', 'voice']
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
 
@@ -18,6 +19,9 @@ class SessionSettings(Input):
     max_questions: int = Field(default=5, ge=2, le=10)
     target: str = Field(default='', max_length=2000)
     material_id: UUID | None = None
+    medium: Medium = 'text'
+    mentor_context: str = Field(default='', max_length=300)
+    context_note: str = Field(default='', max_length=2000)
 
 
 class Start(SessionSettings):
@@ -62,6 +66,7 @@ class Report(Input):
     next_steps: list[Text] = Field(min_length=1, max_length=6)
     practice_topics: list[Text] = Field(max_length=6)
     answer_refs: list[int] = Field(max_length=10)
+    score: float | None = Field(default=None, ge=1, le=5)
 
 
 class Generated(Input):

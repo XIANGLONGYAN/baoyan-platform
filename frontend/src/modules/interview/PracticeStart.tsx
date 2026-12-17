@@ -63,6 +63,6 @@ export default function PracticeStart({application}:{application:string}) {
       {ready.isError && <button onClick={()=>ready.refetch()}>重新检查模型连接</button>}
       {create.isError && <p role="alert">{api.message(create.error)}</p>}
     </fieldset>}
-    <div className="practice-links"><Link to="?view=preparation">题库与专项练习</Link><Link to="/interview">练习记录与其他设置</Link></div>
+    <div className="practice-links"><Link to="?view=preparation">题库</Link><Link to="/interview">练习记录与其他设置</Link></div>
   </div>;
 }

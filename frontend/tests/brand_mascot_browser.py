@@ -60,7 +60,7 @@ def verify_feature_links(browser):
         '入门问卷': '/application-profile', '个人画像': '/profile', '我的材料': '/materials',
         '发现导师': '/mentor-library', '匹配比较': '/mentor-discovery',
         '经验搜集': '/research', '收藏夹': '/research/library', '联系准备': '/mentor-outreach', '消息速递': '/research/messages',
-        '文字面试': '/interview', '视频面试': '/interview/video',
+        '面试': '/interview',
         '申请管理': '/applications', '申请日历': '/calendar',
     }
     page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')

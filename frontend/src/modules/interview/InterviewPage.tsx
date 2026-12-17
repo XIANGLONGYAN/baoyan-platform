@@ -2,7 +2,7 @@ import { FormFeedback } from '../accounts/FormFeedback';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronDown, Play, Send } from 'lucide-react';
+import { Mic, Play, Send, Square } from 'lucide-react';
 import { getIntake } from '../profile-intake/api';
 import { materials, versions as materialVersions } from '../materials/api';
 import { useAuth } from '../accounts/AuthProvider';
@@ -17,6 +17,8 @@ import './interview.css';
 import PracticeStart from './PracticeStart';
 import VideoInterview from './VideoInterview';
 import QuestionBank, { SaveHistoryQuestion } from './QuestionBank';
+import { localChineseSpeech } from './localChineseSpeech';
+import { speechInput, type Recognition } from './speechInput';
 
 function RoundView({ round, session, onPractice, editing, edit }: { editing:boolean; edit:()=>void; round: api.Round; session: api.Session; onPractice: (round: api.Round) => void }) {
   const cache=useQueryClient();
@@ -44,13 +46,51 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
   const round = session.rounds[session.rounds.length - 1];
   const draftKey = `baoyan.interview-answer.${auth.user?.id}.${session.id}.${round.number}`;
   const [text, setText] = useState(() => { try { return sessionStorage.getItem(draftKey) || ''; } catch { return ''; } });
+  const [listening, setListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState('');
+  const recognition = useRef<Recognition | null>(null);
+  useEffect(() => () => { recognition.current?.abort(); recognition.current = null; }, []);
+  function toggleVoice() {
+    if (listening) { recognition.current?.stop(); recognition.current = null; setListening(false); return; }
+    const rec = session.request.track === 'english' ? speechInput() : localChineseSpeech(setVoiceNote);
+    if (!rec) { setVoiceNote('当前浏览器没有语音转写，请直接输入回答。'); return; }
+    const prefix = text.trim();
+    rec.lang = session.request.track === 'english' ? 'en-US' : 'zh-CN'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = event => setText([prefix, Array.from(event.results, result => result[0].transcript).join(' ')].filter(Boolean).join(' ').slice(0, 8000));
+    rec.onerror = event => { setVoiceNote(event.error === 'not-allowed' ? '麦克风未授权，可以直接输入回答。' : '语音转写暂停，可以重试或编辑已有文字。'); setListening(false); };
+    rec.onend = () => { recognition.current = null; setListening(false); };
+    recognition.current = rec; setVoiceNote('音频只在本地转写，请开始回答。');
+    try { rec.start(); setListening(true); } catch { recognition.current = null; setVoiceNote('收音未启动，可以直接输入回答。'); }
+  }
   const pending = useRef<{ text: string; id: string; revision: number } | null>(null);
   useEffect(() => { try { if (text) sessionStorage.setItem(draftKey, text); else sessionStorage.removeItem(draftKey); } catch { /* The controlled form still retains its input. */ } }, [draftKey, text]);
   const mutation = useMutation({ mutationFn: () => {
     if (pending.current?.text !== text || pending.current.revision !== session.revision) pending.current = { text, id: crypto.randomUUID(), revision: session.revision };
     return api.answer(session.id, { request_id: pending.current.id, expected_revision: session.revision, question_number: round.number, text });
   }, retry: false, onSuccess: saved => { try { sessionStorage.removeItem(draftKey); } catch { /* Already saved on the server. */ } onSaved(saved); } });
-  return <form className="interview-answer-form" onSubmit={event => { event.preventDefault(); mutation.mutate(); }}><h2>{round.question.prompt}</h2><label htmlFor="practice-answer">你的回答<textarea aria-invalid={mutation.isError || undefined} aria-describedby={mutation.isError ? "practice-answer-error" : undefined} id="practice-answer" name="practice-answer" autoComplete="off" value={text} maxLength={8000} rows={9} onChange={event => setText(event.target.value)} placeholder="先说清楚研究问题、本人负责什么，再说明方法、结果依据与局限…" required disabled={mutation.isPending} /></label><div className="interview-submit"><span className="interview-muted">{text.length} / 8000</span><button className="button button--primary" disabled={mutation.isPending || !text.trim()} type="submit"><Send size={15} aria-hidden="true" />{mutation.isPending ? '正在保存回答…' : session.status === 'paused' ? '继续并提交回答' : '提交回答，继续练习'}</button></div>{mutation.isError && <p id="practice-answer-error" role="alert" className="interview-error">{api.message(mutation.error)}</p>}</form>;
+  return <form className="interview-answer-form" onSubmit={event => { event.preventDefault(); recognition.current?.stop(); mutation.mutate(); }}>
+    <h2>{round.question.prompt}</h2>
+    <label htmlFor="practice-answer">你的回答
+      <textarea aria-invalid={mutation.isError || undefined} aria-describedby={mutation.isError ? "practice-answer-error" : undefined}
+        id="practice-answer" name="practice-answer" autoComplete="off" value={text} maxLength={8000} rows={9}
+        onChange={event => setText(event.target.value)} placeholder="先说清楚研究问题、本人负责什么，再说明方法、结果依据与局限…" required disabled={mutation.isPending} />
+    </label>
+    <div className="interview-answer-tools">
+      <button type="button" className="button button--secondary" onClick={toggleVoice} disabled={mutation.isPending} aria-pressed={listening}>
+        {listening ? <Square size={15} aria-hidden="true" /> : <Mic size={15} aria-hidden="true" />}
+        {listening ? "停止语音输入" : "语音输入"}
+      </button>
+      <span className="interview-muted">可以直接输入，也可以点语音输入转成文字</span>
+    </div>
+    {voiceNote && <p className="interview-muted" role="status">{voiceNote}</p>}
+    <div className="interview-submit">
+      <span className="interview-muted">{text.length} / 8000</span>
+      <button className="button button--primary" disabled={mutation.isPending || !text.trim()} type="submit">
+        <Send size={15} aria-hidden="true" />{mutation.isPending ? "正在保存回答…" : session.status === "paused" ? "继续并提交回答" : "提交回答，继续练习"}
+      </button>
+    </div>
+    {mutation.isError && <p id="practice-answer-error" role="alert" className="interview-error">{api.message(mutation.error)}</p>}
+  </form>;
 }
 
 export default function InterviewPage() {
@@ -62,6 +102,9 @@ export default function InterviewPage() {
   const [material, setMaterial] = useState('');
   const [materialRevision, setMaterialRevision] = useState(0);
   const [mode, setMode] = useState<'quick' | 'structured'>('quick');
+  const [medium, setMedium] = useState<'text' | 'voice'>('text');
+  const [mentorContext, setMentorContext] = useState('');
+  const [contextNote, setContextNote] = useState('');
   const [historyOffset, setHistoryOffset] = useState(0);
   const seedId = params.get('practice') || '';
   const parentId = params.get('from') || '';
@@ -89,7 +132,7 @@ export default function InterviewPage() {
   }, retry: false, onSuccess: item => { actionPending.current = null; setConfirmCancel(false); saved(item); } });
   useEffect(() => { if (current.data && !api.active(current.data)) void cache.invalidateQueries({ queryKey: ['interview-sessions'] }); }, [current.data?.status, current.data?.id, cache]);
   const begin = () => {
-    const body = { profile_revision: profiles.data?.latest?.profile_revision || 0, track, max_questions: maxQuestions, target: target.trim(), material_id: material || null,
+    const body = { profile_revision: profiles.data?.latest?.profile_revision || 0, track, max_questions: maxQuestions, target: target.trim(), medium, mentor_context: mentorContext.trim(), context_note: contextNote.trim(), material_id: material || null,
       material_revision: material ? materialRevision || null : null, mode,
       question_id: seedId || null, question_revision: seedId ? Number(params.get('practice_revision')) : null,
       previous_session_id: parentId || null, previous_question_number: parentId && params.has('round') ? Number(params.get('round')) : null,
@@ -121,19 +164,22 @@ export default function InterviewPage() {
       </label>)}
     </fieldset>
     {profiles.isPending ? <p role="status">正在读取个人画像…</p> : profiles.isError ? <p role="alert">个人画像读取失败。<button className="text-link" type="button" onClick={() => profiles.refetch()}>重试</button></p> : !profiles.data.latest && <p>先完善<Link to="/profile">个人画像</Link>。</p>}
-    <div className="practice-launch"><div className="interview-start-row"><button type="submit" className="button button--primary" disabled={start.isPending || !profiles.data?.latest || !capabilities.data?.ready || (!!seedId && !seed.data) || (!!parentId && !parent.data) || (!!material && (materialHistory.isPending || materialHistory.isError))}><Play size={16} aria-hidden="true" />{start.isPending ? '正在创建练习…' : '开始练习'}</button></div>
-      <span>{mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {maxQuestions} 题</span>
-    </div>
-    <details className="practice-options" key={seedId || parentId || 'general'} open={seedId || parentId ? true : undefined}>
-      <summary>调整练习设置<ChevronDown size={16} aria-hidden="true" /></summary>
-      <div className="interview-fields">
-    <label>练习模式<select value={mode} disabled={!!seedId || params.has('round')} onChange={e => { const next = e.target.value as 'quick' | 'structured'; setMode(next); setMaxQuestions(next === 'structured' ? 6 : 5); }}><option value="quick">快速专项练习</option><option value="structured">完整环节面试</option></select></label>
-    <label>预计题数<select name="question-count" value={maxQuestions} onChange={e => setMaxQuestions(Number(e.target.value))}>{(mode === 'structured' ? [6, 8, 10] : [2, 3, 5, 8, 10]).map(n => <option key={n} value={n}>{n} 题</option>)}</select></label>
-    <label>结合已有材料（可选）<select name="material" value={material} onChange={e => { setMaterial(e.target.value); setMaterialRevision(0); }}><option value="">仅使用个人画像</option>{documents.data?.map(item => <option key={item.id} value={item.id}>{item.title} · v{item.revision}</option>)}</select></label>
-    {material && <label>材料版本<select value={materialRevision} disabled={materialHistory.isPending || materialHistory.isError} onChange={e => setMaterialRevision(Number(e.target.value))}><option value={0}>开始时的最新版</option>{materialHistory.data?.map(item => <option key={item.revision} value={item.revision}>v{item.revision} · {formatDate(item.updated_at)}</option>)}</select>{materialHistory.isError && <span role="alert">版本读取失败。<button type="button" onClick={() => materialHistory.refetch()}>重试</button></span>}</label>}
+    <div className="interview-fields">
+      <label>练习模式<select value={mode} disabled={!!seedId || params.has('round')} onChange={e => { const next = e.target.value as 'quick' | 'structured'; setMode(next); setMaxQuestions(next === 'structured' ? 6 : 5); }}><option value="quick">快速专项练习</option><option value="structured">完整环节面试</option></select></label>
+      <label>预计题数<select name="question-count" value={maxQuestions} onChange={e => setMaxQuestions(Number(e.target.value))}>{(mode === 'structured' ? [6, 8, 10] : [2, 3, 5, 8, 10]).map(n => <option key={n} value={n}>{n} 题</option>)}</select></label>
+      <label>准备联系的老师（可选）<input value={mentorContext} maxLength={300} onChange={e => setMentorContext(e.target.value)} placeholder="例如：林老师 · 出行行为与低碳交通" /></label>
+      <label>结合已有材料（可选）<select name="material" value={material} onChange={e => { setMaterial(e.target.value); setMaterialRevision(0); }}><option value="">仅使用个人画像</option>{documents.data?.map(item => <option key={item.id} value={item.id}>{item.title} · v{item.revision}</option>)}</select></label>
+      {material && <label>材料版本<select value={materialRevision} disabled={materialHistory.isPending || materialHistory.isError} onChange={e => setMaterialRevision(Number(e.target.value))}><option value={0}>开始时的最新版</option>{materialHistory.data?.map(item => <option key={item.revision} value={item.revision}>v{item.revision} · {formatDate(item.updated_at)}</option>)}</select>{materialHistory.isError && <span role="alert">版本读取失败。<button type="button" onClick={() => materialHistory.refetch()}>重试</button></span>}</label>}
     </div>{documents.isError && <p className="interview-muted">材料列表暂时无法读取。仍可仅按个人画像练习。<button type="button" className="text-link" onClick={() => documents.refetch()}>重试</button></p>}
-    <label htmlFor="interview-target">这次想重点练什么<textarea id="interview-target" name="interview-target" autoComplete="off" rows={2} value={target} maxLength={2000} onChange={e => setTarget(e.target.value)} placeholder="例如：说明自己的研究贡献，应对方法选择与局限的追问…" /></label>
-    </details>
+    <label htmlFor="interview-target">这次想练什么类的问题<textarea id="interview-target" name="interview-target" autoComplete="off" rows={2} value={target} maxLength={2000} onChange={e => setTarget(e.target.value)} placeholder="例如：说明自己的研究贡献，应对方法选择与局限的追问…" /></label>
+    <label htmlFor="interview-context-note">补充说明（可选）<textarea id="interview-context-note" rows={2} value={contextNote} maxLength={2000} onChange={e => setContextNote(e.target.value)} placeholder="例如：重点练习缺失值处理，回答要更简洁。" /></label>
+    <fieldset className="practice-medium" key={seedId || parentId || 'general'}><legend>面试方式</legend>
+      <label><input type="radio" name="medium" value="text" checked={medium === 'text'} onChange={() => setMedium('text')} /><span><strong>文字面试</strong><small>直接输入回答，也可以点语音输入转成文字。</small></span></label>
+      <label><input type="radio" name="medium" value="voice" checked={medium === 'voice'} onChange={() => setMedium('voice')} /><span><strong>语音面试</strong><small>虚拟老师视频提问，你用麦克风回答，转成文字后进入下一题。</small></span></label>
+    </fieldset>
+    <div className="practice-launch"><div className="interview-start-row"><button type="submit" className="button button--primary" disabled={start.isPending || !profiles.data?.latest || !capabilities.data?.ready || (!!seedId && !seed.data) || (!!parentId && !parent.data) || (!!material && (materialHistory.isPending || materialHistory.isError))}><Play size={16} aria-hidden="true" />{start.isPending ? '正在创建练习…' : '开始练习'}</button></div>
+      <span>{mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {maxQuestions} 题 · {medium === 'voice' ? '语音面试' : '文字面试'}</span>
+    </div>
     <Loading active={start.isPending} label="正在创建练习…" />
     {capabilities.isError && <p role="alert">服务状态读取失败。<button className="text-link" type="button" onClick={() => capabilities.refetch()}>重试</button></p>}{capabilities.data?.ready === false && <p className="interview-muted">陪练模型尚未配置，请联系管理员。</p>}{start.isError && <p role="alert" className="interview-error">{api.bankMessage(start.error)}</p>}
     </form><Card className="interview-history page-section"><div className="page-section-head"><h2>练习记录</h2><button type="button" className="text-link" onClick={() => history.refetch()}>刷新</button></div>{history.isPending ? <div role="status"><span className="sr-only">正在读取…</span><Skeleton height="var(--space-16)" /></div> : history.isError ? <p role="alert">{api.message(history.error)}</p> : history.data.length ? <ul>{history.data.map(item => <li key={item.id}><Link to={`?session=${item.id}`} aria-current={selected === item.id ? 'page' : undefined}><strong>{api.tracks[item.request.track || 'comprehensive']}</strong><span>{selected === item.id && record ? api.states[record.status] : api.states[item.status as api.Session['status']] || item.status}</span><time>{formatDate(item.created_at)}</time></Link></li>)}</ul> : <p className="interview-muted">还没有练习记录。</p>}{(historyOffset > 0 || (history.data?.length || 0) >= 50) && <div className="bank-pagination"><button type="button" disabled={!historyOffset} onClick={() => setHistoryOffset(Math.max(0, historyOffset - 50))}>较新记录</button><button type="button" disabled={!history.data || history.data.length < 50} onClick={() => setHistoryOffset(historyOffset + 50)}>更早记录</button></div>}</Card></div> : <div className="interview-session"><InterviewTabs /><Link className="back-link" to="/interview">← 全部练习</Link>
@@ -145,7 +191,11 @@ export default function InterviewPage() {
       {guidedVideo && <VideoInterview key={record.id} guided={record} onSaved={saved} />}
       {!guidedVideo && last && last.answer === null && (record.status === 'ready' || record.status === 'paused') && <AnswerForm key={`${record.id}:${last.number}`} session={record} onSaved={saved} />}
       <Loading active={api.active(record)} label="正在准备反馈与问题" /><div className="interview-context">
-      {record.report && <section className="interview-report" id="interview-report"><h2>这一轮的复盘</h2><p>{record.report.summary}</p><ul className="practice-review-list">{record.rounds.filter(r=>r.feedback).map(r=><li key={r.number}>
+      {record.report && <section className="interview-report" id="interview-report"><h2>这一轮的复盘</h2><p>{record.report.summary}</p>
+      <div className="interview-report-score" aria-label={`本轮表达练习综合分 ${record.report.score ?? '待评估'} / 5`}>
+        <strong>{record.report.score != null ? `${record.report.score.toFixed(1)} / 5` : '暂不评分'}</strong>
+        <span>仅评价本轮表达，不代表录取判断</span>
+      </div><ul className="practice-review-list">{record.rounds.filter(r=>r.feedback).map(r=><li key={r.number}>
       <strong>第 {r.number} 题</strong><blockquote>“{r.feedback!.criteria[0].quote}”</blockquote>
       <p>{r.feedback!.criteria[0].comment}</p>{r.feedback!.retry_prompt && <p>{r.feedback!.retry_prompt}</p>}
       <a href={'#review-round-'+r.number} onClick={()=>setRedoTarget(record.id+':'+r.number)}>{r.second_answer ? '查看两次回答' : '重答这题'}</a>
@@ -161,11 +211,11 @@ export default function InterviewPage() {
 }
 
 function InterviewTabs({ preparation = false }: { preparation?: boolean }) {
-  return <nav className="segmented interview-tabs" aria-label="面试准备功能"><Link to="/interview" aria-current={!preparation ? 'page' : undefined}>模拟面试</Link><Link to="?view=preparation" aria-current={preparation ? 'page' : undefined}>题库与专项练习</Link></nav>;
+  return <nav className="segmented interview-tabs" aria-label="面试准备功能"><Link to="/interview" aria-current={!preparation ? 'page' : undefined}>面试</Link><Link to="?view=preparation" aria-current={preparation ? 'page' : undefined}>题库</Link></nav>;
 }
 
 function PreparationSummary({ session }: { session: api.Session }) {
   const data = session.preparation as { mode?: string; question?: { id: string; revision: number; source_kind: api.BankQuestion['source_kind'] }; parent?: { session_id: string; question_number?: number }; review_step?: string };
   const application = session.preparation?.application as {school:string;department:string;program:string;interview_at:string|null}|undefined;
-  return <section className="interview-selection"><h3>本轮练习依据</h3>{application && <p>{[application.school,application.department,application.program].filter(Boolean).join(' · ')} {application.interview_at && new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(application.interview_at))}</p>}{session.material && <p>{session.material.title} · v{session.material.revision}</p>}<p>{data.mode === 'structured' ? '完整环节面试' : '快速专项练习'}</p>{data.question && <p>首题来自题库 v{data.question.revision} · {api.sourceKinds[data.question.source_kind]}。<Link to={`?view=preparation&question=${data.question.id}`}>查看题库</Link></p>}{data.parent && <p><Link to={`?session=${data.parent.session_id}`}>回看原练习{data.parent.question_number ? `第${data.parent.question_number}题` : '与复盘'}</Link></p>}{data.review_step && <p>本次改进项：{data.review_step}</p>}</section>;
+  return <section className="interview-selection"><h3>本轮练习依据</h3>{session.request.mentor_context && <p>老师上下文：{session.request.mentor_context}</p>}{session.request.context_note && <p>本次备注：{session.request.context_note}</p>}{application && <p>{[application.school,application.department,application.program].filter(Boolean).join(' · ')} {application.interview_at && new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(application.interview_at))}</p>}{session.material && <p>{session.material.title} · v{session.material.revision}</p>}<p>{data.mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {session.request.medium === 'voice' ? '语音面试' : '文字面试'}</p>{data.question && <p>首题来自题库 v{data.question.revision} · {api.sourceKinds[data.question.source_kind]}。<Link to={`?view=preparation&question=${data.question.id}`}>查看题库</Link></p>}{data.parent && <p><Link to={`?session=${data.parent.session_id}`}>回看原练习{data.parent.question_number ? `第${data.parent.question_number}题` : '与复盘'}</Link></p>}{data.review_step && <p>本次改进项：{data.review_step}</p>}</section>;
 }

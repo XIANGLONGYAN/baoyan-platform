@@ -10,7 +10,6 @@ import {
   MessagesSquare,
   Search,
   UserRound,
-  Video,
 } from "lucide-react";
 
 const featureGroups = [
@@ -84,10 +83,10 @@ const featureGroups = [
     items: [
       {
         path: "/interview",
-        title: "文字面试",
-        description: "练习回答、应对追问，回看逐题反馈。",
+        title: "面试",
+        description: "选择方向与材料，文字或语音练习回答与追问。",
         icon: MessagesSquare,
-        help: "选定材料和练习方向，逐题回答。可以暂停或结束，结束后查看反馈与复盘。",
+        help: "选择方向、题数和可选材料，再选文字面试或语音面试。可以暂停或结束，结束后查看评分、反馈与复盘。",
       },
     ],
   },
@@ -112,14 +111,6 @@ const featureGroups = [
   },
 ];
 export const navigationItems = featureGroups.flatMap((group) => group.items);
-const videoFeature = {
-  path: "/interview/video",
-  title: "视频面试",
-  description: "视频模拟面试",
-  icon: Video,
-  help: "选择方向，和虚拟老师完成三轮口语问答。",
-};
-navigationItems.push(videoFeature);
 // Route metadata only; the shared sidebar and home remain owned by the coordinator.
 navigationItems.push({
   path: "/mentor-intents", title: "意向导师", description: "保存私人选择与研究依据。", icon: Compass,
@@ -166,7 +157,7 @@ export const navigationGroups = featureGroups.map((group) => ({
           "/calendar",
         ].includes(item.path),
     )
-    .concat(group.title === "面试准备" ? [videoFeature] : []),
+
 }));
 export function sectionFor(pathname: string) {
   if (pathname === "/files" || pathname.startsWith("/files/")) pathname = "/materials";

@@ -96,7 +96,7 @@ export default function QuestionBank({ tabs }: { tabs: ReactNode }) {
       <QuestionEditor key={`${current.data.id}:${current.data.revision}`} record={current.data} onSaved={onSaved} onReload={() => { setSavedNotice(''); void current.refetch(); }} />
     </>}</div>;
   return <div className="bank-page">{tabs}
-    <PageHead title="题库与专项练习" description="整理常见题和答案要点，选题开始练习。" actions={<><Link className="button button--secondary" to="?view=preparation&question=new" state={{ mode: 'defense' }}>按经历准备答辩</Link><Link className="button button--primary" to="?view=preparation&question=new"><Plus size={16} aria-hidden="true" />新建题目</Link></>} />
+    <PageHead title="题库" description="整理常见题和答案要点，选题开始练习。" actions={<><Link className="button button--secondary" to="?view=preparation&question=new" state={{ mode: 'defense' }}>按经历准备答辩</Link><Link className="button button--primary" to="?view=preparation&question=new"><Plus size={16} aria-hidden="true" />新建题目</Link></>} />
     <form className="bank-filters" role="search" onSubmit={e => { e.preventDefault(); setSearch(query); setOffset(0); }}>
       <label className="bank-query"><span>搜索题目、学校或答案要点</span><input type="search" maxLength={160} value={query} placeholder="搜索题目、学校或答案要点" onChange={e => setQuery(e.target.value)} /></label>
       <label className="bank-scope"><span>题目范围</span><select value={scope} onChange={e => { setScope(e.target.value); setOffset(0); }}><option value="active">使用中</option><option value="archived">已归档</option><option value="all">全部</option></select></label>
