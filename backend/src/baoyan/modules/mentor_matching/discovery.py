@@ -14,7 +14,7 @@ from ..profile_intake.context import Evidence
 from .college_discovery import COLLEGE_HOMEPAGES, MATCH_BATCH, PAGE_LIMIT, ROSTER_VERSION, parse_college, repair_legacy_roster
 from .discovery_audit import AUDIT_VERSION, MAX_AUDIT_CALLS, ensure_audit
 from .discovery_report import FindingNote, readable_result, address_candidate, address_reader
-from .candidate_identity import report_view
+from .candidate_identity import candidate_slot, report_view, slot_pool
 
 
 def now():
@@ -85,6 +85,12 @@ def needs_page_increase(job):
     return bool((job['result'].get('college') or {}).get('read_limit_reached'))
 
 
+def audit_pending(job):
+    """Research stopped without publishing: the next step is audit or finalisation."""
+    session = job['_state'].get('research') or {}
+    return bool(session.get('stop')) and not session.get('finished')
+
+
 def can_resume_job(job):
     if legacy_audit_pending(job):
         return job['status'] in ('succeeded', 'partial', 'failed', 'interrupted')
@@ -92,6 +98,9 @@ def can_resume_job(job):
         usage = job['result']['usage']
         research_left = usage.get('research_model_requests', 0) < model_budget(job)
         audit_left = usage.get('audit_requests', 0) < MAX_AUDIT_CALLS
+        # The pending step needs audit calls; research budget or pages cannot substitute.
+        if audit_pending(job) and not audit_left:
+            return False
         if job['status'] in ('failed', 'interrupted'):
             return research_left or audit_left
         if job['status'] != 'partial':
@@ -358,6 +367,9 @@ class DiscoveryStore:
             if not row: return None
             job = json.loads(row[0])
             if resume:
+                # Capture published positions before migration filters or clears them.
+                published = deepcopy(job['result'].get('candidates')
+                                     or (job['_state'].get('legacy_result') or {}).get('candidates') or [])
                 repair_legacy_roster(job)
                 ensure_audit(job)
                 if not can_resume_job(job):
@@ -384,6 +396,11 @@ class DiscoveryStore:
                     job['result']['candidates'] = []
                 elif job['result'].get('candidates'):
                     job['_state'].setdefault('research',{})['prior_publication']=True
+                # Saved favourites point at published slots: reserve every one ever shown.
+                if published and not (job['_state'].get('research') or {}).get('candidate_pool') \
+                        and not job['_state'].get('legacy_slot_pool'):
+                    job['_state']['legacy_slot_pool'] = slot_pool(
+                        [{**c, 'slot': candidate_slot(c, i)} for i, c in enumerate(published)])
                 job.update(status='queued', stage='queued', error=None, cancel_requested=False)
             elif job['status'] in ('queued', 'running'):
                 job['cancel_requested'] = True

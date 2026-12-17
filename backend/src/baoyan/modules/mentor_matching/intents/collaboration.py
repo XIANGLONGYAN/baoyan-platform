@@ -42,22 +42,40 @@ def mentions(quote, title):
     return False
 
 
-def complete(source_text, target):
-    """Require the complete name/title in the source text, never a truncated excerpt."""
+JOINED_AFTER=re.compile(r'\s*[-\u2010-\u2015]\s*[A-Za-z0-9]')
+JOINED_BEFORE=re.compile(r'[A-Za-z0-9]\s*[-\u2010-\u2015]\s*$')
+SUBTITLE=re.compile(r'\s*[:\uff1a]\s*\S')
+
+
+def quote_spans(source_text, quote):
+    """Where a quote sits in its source, tolerating the punctuation/whitespace normalisation of valid()."""
+    chars=[c for c in str(quote) if c.isalnum()]
+    if not chars:return []
+    pattern=r'\W*'.join(map(re.escape,chars))
+    return [(m.start(),m.end()) for m in re.finditer(pattern,str(source_text or ''),re.I)]
+
+
+def complete(source_text, target, *, within=None, title=False):
+    """Require the complete name/title in the source text, never a truncated excerpt.
+    Hyphenated name parts and, for titles, a subtitle after a colon belong to the same name/title."""
     wanted=tokens(target)
-    if not wanted or not str(source_text or '').strip():return False
+    text=str(source_text or '')
+    if not wanted or not text.strip():return False
     words=[(m.group().casefold(),m.start(),m.end())
-           for m in re.finditer(r'[A-Za-z0-9]+|[\u4e00-\u9fff]',source_text)]
+           for m in re.finditer(r'[A-Za-z0-9]+|[\u4e00-\u9fff]',text)]
     first_latin=bool(re.match(r'[A-Za-z]',str(target).strip()[:1] or ''))
     last_latin=bool(re.match(r'[A-Za-z]',str(target).strip()[-1:] or ''))
     for i in range(len(words)-len(wanted)+1):
         if [w[0] for w in words[i:i+len(wanted)]]!=wanted:continue
         start,end=words[i][1],words[i+len(wanted)-1][2]
-        before=source_text[:start];after=source_text[end:]
+        if within is not None and not any(lo<=start and end<=hi for lo,hi in within):continue
+        before=text[:start];after=text[end:]
         if before and re.match(r'[A-Za-z0-9]',before[-1]):continue
         if after and re.match(r'[A-Za-z0-9]',after[0]):continue
         if last_latin and re.match(r'[A-Za-z0-9]',after.lstrip()[:1] or ''):continue
         if first_latin and re.match(r'[A-Za-z0-9]',before.rstrip()[-1:] or ''):continue
+        if JOINED_AFTER.match(after) or JOINED_BEFORE.search(before):continue
+        if title and SUBTITLE.match(after):continue
         return True
     return False
 
@@ -180,8 +198,11 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
     def evidence_text(e):
         source=next((s for s in job['sources'] if s['id']==e.source_id),None)
         return source.get('text','') if source else ''
-    def verified_name(e,value):
-        return valid(e) and mentions(e.quote,value) and complete(evidence_text(e),value)
+    def verified_name(e,value,*,title=False):
+        # The complete name/title must appear inside the cited span, not merely elsewhere on the page.
+        text=evidence_text(e)
+        return (valid(e) and mentions(e.quote,value)
+                and complete(text,value,within=quote_spans(text,e.quote),title=title))
     async def meta(path,params):
         key=path+'?'+urlencode(params);item=state['metadata'].setdefault(key,{'attempts':0})
         if 'data' in item:return item['data']
@@ -251,11 +272,11 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
         job['result']['warnings'].append('已检索官网和学术索引，尚未找到可唯一对应的作者记录；可完善官方主页后重新核查。');return
     anchor_works=[]
     for anchor in aliases.publications:
-        if not verified_name(anchor.evidence,anchor.title):continue
+        if not verified_name(anchor.evidence,anchor.title,title=True):continue
         data=await meta('works',{'search':anchor.title,'per_page':3})
         anchor_works.extend(w for w in data['results']
             if normalized(w.get('display_name',''))==normalized(anchor.title) and mentions(anchor.evidence.quote,w.get('display_name',''))
-            and complete(evidence_text(anchor.evidence),w.get('display_name','')))
+            and verified_name(anchor.evidence,w.get('display_name',''),title=True))
     samples={}
     for aid in candidates:
         data=await meta('works',{'filter':'author.id:'+aid,'per_page':8,'sort':'publication_date:desc'})
@@ -273,7 +294,7 @@ async def run(job,store,*,web=None,model=model_response,metadata=openalex):
     if supported:
         for match in choice.paper_matches:
             work=next((w for w in samples[aid] if w.get('id')==match.work_id),None)
-            if (work and verified_name(match.evidence,work.get('display_name',''))
+            if (work and verified_name(match.evidence,work.get('display_name',''),title=True)
                     and normalized(work.get('display_name',''))):matches.append(match)
         orcid=candidates[aid].get('orcid')
         explicit_orcid=bool(orcid and any(valid(e) and str(orcid).rstrip('/').split('/')[-1] in e.quote for e in choice.evidence))

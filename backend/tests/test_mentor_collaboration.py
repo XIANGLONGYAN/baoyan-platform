@@ -301,6 +301,16 @@ def test_complete_rejects_truncated_names_and_titles():
     assert complete('英文署名 Li Ming。', 'Li Ming')
     assert complete('合成大学 张老师', '张老师')
     assert not complete('', 'Li Ming')
+    assert not complete('官网只有《Membrane Design: A Review》', 'Membrane Design', title=True)
+    assert complete('官网只有《Membrane Design: A Review》', 'Membrane Design: A Review', title=True)
+    assert not complete('英文署名 Li Ming-Hua', 'Li Ming')
+    assert not complete('英文署名 Li Ming–Hua', 'Li Ming')
+    assert complete('英文署名 Li Ming-Hua', 'Li Ming-Hua')
+    assert not complete('英文署名 Hua-Li Ming', 'Li Ming')
+    from baoyan.modules.mentor_matching.intents.collaboration import quote_spans
+    text='署名 Laoshi Zhangwei。另一页提到 Laoshi Zhang。'
+    # The full name must sit inside the quoted span, not elsewhere on the page.
+    assert not complete(text,'Laoshi Zhang',within=quote_spans(text,'署名 Laoshi Zhang'))
 
 
 def test_truncated_alias_and_title_quotes_are_not_used(network):
@@ -363,7 +373,8 @@ def test_network_after_identity_edit_drops_previous_homepage_and_sources(network
     current=client.get(f'{BASE}/{item["id"]}',headers=HEADERS).json()
     # The favourite still carries the previous teacher's homepage and sources.
     assert current['homepage'] and current['sources']
-    edited,_=edit(client,current,personal_info={**current['preferences']['personal_info'],'name':'另一位老师'})
+    # The web form pre-fills the previous homepage; only the name is changed.
+    edited,_=edit(client,current,personal_info={**current['preferences']['personal_info'],'name':'另一位老师','homepage':current['homepage']})
     assert edited.status_code==200,edited.text
     body=dict(payload,request_id=str(uuid4()),expected_revision=edited.json()['revision'])
     r=client.post(f'{BASE}/{item["id"]}/collaboration-network',json=body,headers=HEADERS)
@@ -371,3 +382,32 @@ def test_network_after_identity_edit_drops_previous_homepage_and_sources(network
     stored=NetworkStore(client.app.state.intents).get(r.json()['id'])
     assert stored['target']['name']=='另一位老师' and stored['target']['homepage']==''
     assert stored['sources']==[]
+
+
+def test_enriched_inherited_paper_labels_each_quote_by_its_source(network,monkeypatch):
+    client,_,item,_,job,_ = network
+    run(client,job)
+    created=client.post('/web-api/mentor-outreach/jobs',json={'intent_id':item['id'],'request_id':str(uuid4())},headers=HEADERS)
+    assert created.status_code==202,created.text
+    outreach=created.json()
+    saved=client.app.state.outreach.get(outreach['id'])
+    # A later read found the abstract on another page: the merged paper mixes NET and web quotes.
+    text='Synthetic membrane study. Abstract: we compare hydrogen separation membranes.'
+    saved['sources'].append(dict(id='W9',url='https://synthetic.edu.cn/paper',title=TITLE,text=text,
+        fetched_at='2026-12-17T00:00:00Z',sha256='b'*64,text_truncated=False))
+    paper=saved['papers'][0]
+    paper.update(content_level='abstract',content_evidence=[dict(source_id='W9',quote='we compare hydrogen separation membranes')])
+    saved['status']='succeeded';client.app.state.outreach.save(saved)
+    from baoyan.modules.materials import service as materials
+    from baoyan.modules.materials.schemas import Generated
+    seen=[]
+    async def draft(config,payload,evidence):
+        seen.extend(evidence)
+        return Generated(title='草稿',body='张老师您好。',evidence_ids=['M0','M'+paper['id']],missing_information=[]),{},'synthetic-model'
+    monkeypatch.setattr(materials,'call_model',draft)
+    body={'request_id':str(uuid4()),'use_profile':False,'paper_ids':[paper['id']],'target_confirmed':True,'paper_author_confirmed':True}
+    r=client.post(f"/web-api/mentor-outreach/jobs/{outreach['id']}/drafts",json=body,headers=HEADERS)
+    assert r.status_code==200,r.text
+    evidence=next(e for e in seen if e.id=='M'+paper['id']).text
+    assert '索引元数据：Laoshi Zhang' in evidence and '原文：Laoshi Zhang' not in evidence
+    assert '原文：we compare hydrogen separation membranes' in evidence

@@ -212,6 +212,9 @@ def test_roster_uses_audited_directory_links_without_personal_path_rules(tmp_pat
     public=public_job(final)
     assert public.result.college.faculty[0].url==ROOT+'/faculty/index.htm'
     assert not public.result.candidates
+    # The audited personal page is unread, so it still counts even though its path ends in index.
+    assert public.result.college.remaining_pages==1
+    assert final['result']['college']['minimum_page_limit']==final['result']['usage']['fetch_requests']+1
 
 
 def test_model_verified_homepage_is_not_vetoed_by_list_or_index_path():
@@ -854,3 +857,52 @@ def test_truncated_roster_directory_reports_unknown_remaining_pages(tmp_path,mon
     college=final['result']['college']
     assert college['remaining_pages'] is None
     assert college['minimum_page_limit']==final['result']['usage']['fetch_requests']
+
+
+def test_roster_count_skips_non_faculty_sections_and_counts_directory_pages(tmp_path,monkeypatch):
+    directory=('未知大学材料学院现任教授 Alexandria Longlastname [Alexandria Longlastname](/faculty/a.htm)\n'
+               '# 行政人员\n[张三](/staff/3.htm)\n'
+               '# 专任教师\n[李四](/faculty/4.htm) [2](/szdw/page/2.htm) [下一页](/szdw/page/2.htm)')
+    rows=[roster_row('Alexandria Longlastname','现任教授 Alexandria Longlastname',ROOT+'/faculty/a.htm')]
+    final=roster_run(tmp_path,monkeypatch,directory,rows)
+    college=final['result']['college']
+    # Approved a.htm, faculty 4.htm and one unread directory page; the admin section is not counted.
+    assert college['remaining_pages']==3
+    assert college['minimum_page_limit']==final['result']['usage']['fetch_requests']+3
+
+
+def test_legacy_upgrade_reserves_published_slots_for_saved_favourites(tmp_path):
+    from baoyan.modules.mentor_matching.candidate_identity import assign_slots
+    store,job=start(tmp_path)
+    job['_state']={'phase':'complete'}
+    job['status']='succeeded';job['stage']='complete'
+    job['result']['sources']=[dict(id='S1',**snapshot(ROOT+'/old','旧资料','未知大学 甲老师 未知大学 乙老师'))]
+    def old(name):
+        return dict(name=name,school='未知大学',department='材料学院',
+            identity_evidence=[dict(source_id='S1',quote='未知大学 '+name)],research_evidence=[],fit_reason='旧理由',
+            preparation='旧准备',profile_fact_ids=[],email=None,unknowns=[])
+    job['result']['candidates']=[old('甲老师'),old('乙老师')]
+    store.save(job)
+    resumed=store.action('owner',job['id'],resume=True)
+    pool=resumed['_state']['legacy_slot_pool']
+    assert [(e['slot'],e['name']) for e in pool]==[(0,'甲老师'),(1,'乙老师')]
+    # Only 乙 survives the new audit: it keeps slot 1, so a favourite of slot 0 never points to 乙.
+    survivor=assign_slots([old('乙老师')],[],pool)
+    assert survivor[0]['slot']==1
+    newcomer=assign_slots([old('丙老师')],[],pool)
+    assert newcomer[0]['slot']==2
+
+
+def test_audit_pending_with_spent_audit_budget_is_not_resumable(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict, MAX_AUDIT_CALLS, can_resume_job
+    store,job=start(tmp_path)
+    job['_state']['research']={'stop':{'task':'topic','complete':True,'reason':'已核实'}}
+    job['result']['usage'].update(fetch_requests=1,research_model_requests=1,audit_requests=MAX_AUDIT_CALLS)
+    for status in ('partial','failed','interrupted'):
+        current=store.get(job['id']);current['status']=status;current['stage']='complete'
+        current['_state']['research']=job['_state']['research'];current['result']['usage']=job['result']['usage']
+        store.save(current)
+        assert not can_resume_job(store.get(job['id']))
+        assert not public_job(store.get(job['id'])).can_resume
+        with pytest.raises(DiscoveryConflict,match='DISCOVERY_NOT_RESUMABLE'):
+            store.action('owner',job['id'],resume=True)
