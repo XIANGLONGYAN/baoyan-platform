@@ -34,9 +34,10 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
     decoder?.remove(); decoder=null;
     rec.onend?.();
   }
-  function publish() {
+  // Only the decoder's flushed final result is marked final; partials and timeouts never are.
+  function publish(final = false) {
     const words = (committed+partial).replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1');
-    rec.onresult?.({results:[{isFinal:flushing,0:{transcript:words}}]});
+    rec.onresult?.({results:[{isFinal:final,0:{transcript:words}}]});
   }
   async function begin() {
     try {
@@ -56,7 +57,7 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
       decoder.on('partialresult', m => { if ('result' in m && 'partial' in m.result) { if (!flushing || m.result.partial) { partial=m.result.partial; publish(); } } });
       decoder.on('result', m => {
         if ('result' in m && 'text' in m.result) {
-          committed += m.result.text || (flushing ? partial : ''); partial=''; publish();
+          committed += m.result.text || (flushing ? partial : ''); partial=''; publish(flushing);
           if (flushing) end();
         }
       });
@@ -85,7 +86,7 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
     lang:'zh-CN',continuous:true,interimResults:true,onresult:null,onend:null,onerror:null,
     start:()=>{if(flushing||stopped)return;void begin();},abort:end,
     stop:()=>{if(flushing||stopped)return; flushing=true; disconnect(); if(!decoder){end();return;}
-      decoder.retrieveFinalResult();timer=window.setTimeout(end,1200);},
+      decoder.retrieveFinalResult();timer=window.setTimeout(()=>{rec.onerror?.({error:'timeout'});end();},1200);},
   };
   return rec;
 }

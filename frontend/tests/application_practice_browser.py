@@ -19,7 +19,162 @@ from baoyan.jobs import build_queue
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.interview import service
 from test_guided_interview import seed,fixture_model
+from test_profile_intake import submission
+from baoyan.modules.interview.schemas import Generated,Question
 import test_web
+
+
+MODEL_REQUESTS=[]
+API_HEADERS={'X-Workspace-Client':'web'}
+
+
+def saved_session(page,origin):
+    identifier=page.evaluate("new URLSearchParams(location.search).get('session')")
+    r=page.request.get(f'{origin}/web-api/interview/sessions/{identifier}',headers={**API_HEADERS,'Origin':origin})
+    assert r.ok,r.text()
+    return r.json()
+
+
+def begin_unified(page,origin,*,medium,questions,mentor='',note=''):
+    page.goto(origin+'/interview')
+    expect(page.locator('.interview-setup')).to_be_visible()
+    page.get_by_label('预计题数').select_option(str(questions))
+    if mentor: page.get_by_label('准备联系的老师（可选）').fill(mentor)
+    if note: page.get_by_label('补充说明（可选）').fill(note)
+    page.locator(f'input[name=medium][value={medium}]').check()
+    start=page.get_by_role('button',name='开始练习',exact=True)
+    expect(start).to_be_enabled(timeout=15000)
+    start.click()
+
+
+def answer_box(page):
+    box=page.locator('#practice-answer')
+    expect(box).to_be_visible(timeout=15000)
+    return box
+
+
+def submit(page):
+    page.locator('.interview-answer-form button[type=submit]').click()
+
+
+def unified_text(page,origin):
+    """Confirmed profile → /interview text practice: transcription, pause and manual edits."""
+    begin_unified(page,origin,medium='text',questions=3,mentor='林老师 · 出行行为',note='回答简洁')
+    box=answer_box(page)
+    request=MODEL_REQUESTS[-1]
+    assert request['medium']=='text' and request['mentor_context']=='林老师 · 出行行为' and request['context_note']=='回答简洁'
+    voice=page.get_by_role('button',name='语音输入',exact=True)
+    # Submitting while listening waits for the delayed final words and saves the full sentence.
+    voice.click()
+    page.evaluate("window.__speech.emit('我负责设计数据去重实验')")
+    expect(box).to_have_value('我负责设计数据去重实验')
+    submit(page)
+    expect(page.locator('.interview-submit')).to_contain_text('正在完成语音转写…')
+    expect(voice).to_be_disabled()
+    full='我负责设计数据去重实验，并比较了检索召回率。'
+    page.evaluate(f"window.__speech.finish('{full}')")
+    expect(page.locator('.interview-round')).to_have_count(2,timeout=18000)
+    assert saved_session(page,origin)['rounds'][0]['answer']==full
+
+    # A transcription error or an end without a final result never submits the partial text.
+    box=answer_box(page)
+    for failure in ("window.__speech.error('decoder')","window.__speech.rec.onend()"):
+        box.fill('')
+        voice.click()
+        page.evaluate("window.__speech.emit('只说了半句')")
+        expect(box).to_have_value('只说了半句')
+        submit(page)
+        page.evaluate(failure)
+        expect(page.get_by_text('语音转写未完成，已保留现有文字，请核对后再提交。')).to_be_visible()
+        expect(voice).to_be_enabled()
+        expect(box).to_have_value('只说了半句')
+        page.wait_for_timeout(600)
+        expect(page.locator('.interview-round')).to_have_count(2)
+        assert saved_session(page,origin)['rounds'][1]['answer'] is None
+
+    # Stopping voice input flushes the final words before the control is usable again.
+    box.fill('')
+    voice.click()
+    page.evaluate("window.__speech.emit('旧的部分')")
+    page.get_by_role('button',name='停止语音输入').click()
+    expect(page.locator('.interview-submit')).to_contain_text('正在完成语音转写…')
+    page.evaluate("window.__speech.finish('旧的部分，补充了核对')")
+    expect(box).to_have_value('旧的部分，补充了核对')
+    expect(voice).to_be_enabled()
+    # Manual edits abort the recognizer and ignore any late callbacks.
+    voice.click()
+    page.evaluate("window.__speech.emit('旧的语音内容')")
+    expect(box).to_have_value('旧的部分，补充了核对 旧的语音内容')
+    edited='我改为手动输入，并核对了旧回调不再写入。'
+    box.fill(edited)
+    assert page.evaluate('window.__speech.aborted')
+    page.evaluate("window.__speech.emit('旧识别器不应覆盖');window.__speech.finish('旧识别器不应覆盖')")
+    expect(box).to_have_value(edited)
+    submit(page)
+    expect(page.locator('.interview-round')).to_have_count(3,timeout=18000)
+    assert saved_session(page,origin)['rounds'][1]['answer']==edited
+
+    # Pausing stops the microphone; late words are not written and resuming does not reopen it.
+    box=answer_box(page)
+    voice.click()
+    page.evaluate("window.__speech.emit('暂停前的内容')")
+    expect(box).to_have_value('暂停前的内容')
+    actions=page.locator('.interview-actions').first
+    actions.get_by_role('button',name='暂停练习').click()
+    expect(page.locator('.interview-status strong')).to_have_text('已暂停')
+    assert page.evaluate('window.__speech.aborted')
+    starts=page.evaluate('window.__speechStarts')
+    page.evaluate("window.__speech.emit('暂停后的谈话');window.__speech.finish('暂停后的谈话')")
+    expect(box).to_have_value('暂停前的内容')
+    expect(voice).to_be_disabled()
+    assert not page.evaluate("Object.values(sessionStorage).some(v=>v.includes('暂停后的谈话'))")
+    actions.get_by_role('button',name='继续练习').click()
+    expect(page.locator('.interview-status strong')).to_have_text('等你回答')
+    expect(voice).to_be_enabled()
+    expect(box).to_have_value('暂停前的内容')
+    assert page.evaluate('window.__speechStarts')==starts
+    box.fill('暂停前的内容，继续补充了核对方法。')
+    submit(page)
+    expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
+    assert saved_session(page,origin)['rounds'][2]['answer']=='暂停前的内容，继续补充了核对方法。'
+    page.reload()
+    expect(page.locator('.interview-report-score strong')).to_have_text('4.5 / 5',timeout=15000)
+    selection=page.locator('.interview-selection')
+    expect(selection).to_contain_text('文字面试')
+    expect(selection).to_contain_text('老师上下文：林老师 · 出行行为')
+    expect(selection).to_contain_text('本次备注：回答简洁')
+    print('PASS: /interview text practice keeps full final words, never submits failed transcription, pause stops listening',flush=True)
+
+
+def unified_voice(page,origin):
+    """Confirmed profile → /interview voice practice routes to the guided video room."""
+    begin_unified(page,origin,medium='voice',questions=2)
+    for i in range(2):
+        box=page.get_by_label('我的回答',exact=True)
+        expect(box).to_be_visible(timeout=15000)
+        expect(page.locator('.vi-round')).to_contain_text(f'第 {i+1} / 2 轮')
+        box.fill(f'第{i+1}轮语音面试回答，说明了本人分工。')
+        page.get_by_role('button',name='回答完毕',exact=True).click()
+        expect(page.locator('.interview-round')).to_have_count(min(i+2,2),timeout=18000)
+    assert MODEL_REQUESTS[-1]['medium']=='voice'
+    expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
+    page.reload()
+    expect(page.locator('.interview-report-score strong')).to_have_text('4.5 / 5',timeout=15000)
+    expect(page.locator('.interview-selection')).to_contain_text('语音面试')
+    print('PASS: /interview voice practice saved both answers and the report score',flush=True)
+
+
+def unified_null_score(page,origin):
+    begin_unified(page,origin,medium='text',questions=2,note='不评分')
+    for i in range(2):
+        box=answer_box(page)
+        box.fill('我们用了新的方法，效果提升了很多。')
+        submit(page)
+        expect(page.locator('.interview-round')).to_have_count(min(i+2,2),timeout=18000)
+    expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
+    page.reload()
+    expect(page.locator('.interview-report-score strong')).to_have_text('暂不评分',timeout=15000)
+    print('PASS: null report score renders 暂不评分 after reload',flush=True)
 
 
 def verify(origin):
@@ -32,10 +187,10 @@ def verify(origin):
         page.add_init_script("""Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel(){},speak(u){setTimeout(()=>u.onstart?.(),4);setTimeout(()=>u.onend?.(),120)}}});
             window.SpeechRecognition=function(){throw new Error('cloud speech recognition must not be used')};
             window.webkitSpeechRecognition=window.SpeechRecognition;
-            window.__speech=null;
+            window.__speech=null;window.__speechStarts=0;
             window.__interviewLocalSpeech=()=>{
               const rec={lang:'',continuous:false,interimResults:false,onresult:null,onerror:null,onend:null,
-                start(){window.__speech={rec,aborted:false,stopped:false,
+                start(){window.__speechStarts++;window.__speech={rec,aborted:false,stopped:false,
                   emit(words,final=false){rec.onresult?.({results:[{isFinal:final,0:{transcript:words}}]})},
                   finish(words){this.emit(words,true);rec.onend?.()},
                   error(code){rec.onerror?.({error:code});rec.onend?.()}}},
@@ -94,71 +249,20 @@ def verify(origin):
             for control in page.locator('.guided-options input, .guided-options select').all():
                 assert control.evaluate("el => el.getBoundingClientRect().right <= innerWidth")
             page.screenshot(path=proof/('setup-mobile.jpg' if video else 'setup.jpg'), full_page=True)
-            if not video:
-                page.get_by_label('老师上下文（可选）').fill('林老师 · 出行行为')
-                page.get_by_label('补充说明（可选）').fill('回答简洁')
             page.get_by_role('button',name='确认简历，开始练习').click()
             n=6 if video else 3
-            if video:
-                for i in range(n):
-                    box=page.get_by_label('我的回答',exact=True)
-                    expect(box).to_be_visible(timeout=15000)
-                    if i==0: expect(page.locator('main')).to_contain_text('我负责设计数据去重实验并比较检索召回率')
-                    expect(page.locator('.vi-round')).to_contain_text(f'第 {i+1} / 6 轮')
-                    box.fill('我们用了新的方法，效果提升了很多。')
-                    page.get_by_role('button',name='回答完毕',exact=True).click()
-                    expect(page.locator('.interview-round')).to_have_count(min(i+2,n),timeout=18000)
-            else:
-                box=page.locator('#practice-answer')
+            for i in range(n):
+                box=page.get_by_label('我的回答',exact=True) if video else page.locator('#practice-answer')
                 expect(box).to_be_visible(timeout=15000)
-                expect(page.locator('main')).to_contain_text('我负责设计数据去重实验并比较检索召回率')
-                # Submitting while listening waits for the recognizer's delayed final words.
-                page.get_by_role('button',name='语音输入',exact=True).click()
-                page.evaluate("window.__speech.emit('我负责设计数据去重实验')")
-                expect(box).to_have_value('我负责设计数据去重实验')
-                page.locator('.interview-answer-form button[type=submit]').click()
-                expect(page.locator('.interview-submit')).to_contain_text('正在完成语音转写…')
-                expect(page.get_by_role('button',name='语音输入',exact=True)).to_be_disabled()
-                page.evaluate("window.__speech.finish('我负责设计数据去重实验，并比较了检索召回率。')")
-                expect(page.locator('.interview-round')).to_have_count(2,timeout=18000)
-                # Stopping voice input flushes the final words before the control is usable again.
-                box=page.locator('#practice-answer')
-                expect(box).to_be_visible(timeout=15000)
-                page.get_by_role('button',name='语音输入',exact=True).click()
-                page.evaluate("window.__speech.emit('旧的部分')")
-                expect(box).to_have_value('旧的部分')
-                page.get_by_role('button',name='停止语音输入').click()
-                expect(page.locator('.interview-submit')).to_contain_text('正在完成语音转写…')
-                expect(page.get_by_role('button',name='语音输入',exact=True)).to_be_disabled()
-                page.evaluate("window.__speech.finish('旧的部分，补充了核对')")
-                expect(box).to_have_value('旧的部分，补充了核对')
-                expect(page.get_by_role('button',name='语音输入',exact=True)).to_be_enabled()
-                # Manual edits abort the recognizer and ignore any late callbacks.
-                page.get_by_role('button',name='语音输入',exact=True).click()
-                page.evaluate("window.__speech.emit('旧的语音内容')")
-                expect(box).to_have_value('旧的部分，补充了核对 旧的语音内容')
-                box.fill('我改为手动输入，并核对了旧回调不再写入。')
-                assert page.evaluate('window.__speech.aborted')
-                page.evaluate("window.__speech.emit('旧识别器不应覆盖');window.__speech.finish('旧识别器不应覆盖')")
-                expect(box).to_have_value('我改为手动输入，并核对了旧回调不再写入。')
-                page.locator('.interview-answer-form button[type=submit]').click()
-                expect(page.locator('.interview-round')).to_have_count(3,timeout=18000)
-                box=page.locator('#practice-answer')
-                expect(box).to_be_visible(timeout=15000)
+                if i==0: expect(page.locator('main')).to_contain_text('我负责设计数据去重实验并比较检索召回率')
+                if video: expect(page.locator('.vi-round')).to_contain_text(f'第 {i+1} / 6 轮')
                 box.fill('我们用了新的方法，效果提升了很多。')
-                page.locator('.interview-answer-form button[type=submit]').click()
-                expect(page.locator('.interview-round')).to_have_count(3,timeout=18000)
+                if video: page.get_by_role('button',name='回答完毕',exact=True).click()
+                else: page.locator('.interview-answer-form button[type=submit]').click()
+                expect(page.locator('.interview-round')).to_have_count(min(i+2,n),timeout=18000)
             expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
             expect(page.locator('.interview-report-score strong')).to_have_text('4.5 / 5')
-            if video:
-                expect(page.locator('.interview-selection')).to_contain_text('语音面试')
-            else:
-                expect(page.locator('.interview-selection')).to_contain_text('文字面试')
-                expect(page.locator('.interview-selection')).to_contain_text('老师上下文：林老师 · 出行行为')
-                expect(page.locator('.interview-selection')).to_contain_text('本次备注：回答简洁')
-                assert model_requests[-1]['medium']=='text' and model_requests[-1]['mentor_context']=='林老师 · 出行行为' and model_requests[-1]['context_note']=='回答简洁'
-            if video:
-                assert model_requests[-1]['medium']=='voice'
+            expect(page.locator('.interview-selection')).to_contain_text('语音面试' if video else '文字面试')
             page.locator('a[href="#review-round-1"]').click()
             r=page.locator('#review-round-1')
             r.locator('textarea').fill('我负责设计去重规则，并用召回率比较两个方案。')
@@ -173,22 +277,10 @@ def verify(origin):
                 page.locator('#review-round-1 .practice-compare').screenshot(path=proof/'compare.jpg')
             print('PASS: pinned v1 and Beijing time, targeted first question,',n,'rounds, durable two-answer comparison',flush=True)
 
-        # A report with no score shows 暂不评分 instead of a number.
-        page.goto(origin+'/applications')
-        page.get_by_role('link',name='练这场面试').first.click()
-        page.get_by_role('button',name='针对简历练 3 题').click()
-        page.get_by_role('radio',name='文字面试').check()
-        page.get_by_label('补充说明（可选）').fill('不评分')
-        page.get_by_role('button',name='确认简历，开始练习').click()
-        for i in range(3):
-            box=page.locator('#practice-answer')
-            expect(box).to_be_visible(timeout=15000)
-            box.fill('我们用了新的方法，效果提升了很多。')
-            page.locator('.interview-answer-form button[type=submit]').click()
-            expect(page.locator('.interview-round')).to_have_count(min(i+2,3),timeout=18000)
-        expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
-        expect(page.locator('.interview-report-score strong')).to_have_text('暂不评分')
-        print('PASS: null report score renders 暂不评分',flush=True)
+        page.set_viewport_size({'width':1280,'height':900})
+        unified_text(page,origin)
+        unified_voice(page,origin)
+        unified_null_score(page,origin)
         browser.close()
 
 
@@ -210,6 +302,7 @@ def main():
         with TestClient(app,base_url=origin,client=('127.0.0.1',10000)) as client,patch.object(test_web,'HEADERS',headers):
             test_web.signup(client,root/'accounts')
             seed(client,headers)
+            client.post('/web-api/profile-intake/confirm',headers=headers,json=submission()).raise_for_status()
         queue,_=build_queue(settings)
         stop=Event()
         def consume():
@@ -218,10 +311,14 @@ def main():
                 if task is None: stop.wait(.05)
                 else: queue.execute(task)
         execute=service.execute
-        model_requests=[]
         async def practice_model(session, kind):
+            if kind == 'start':
+                MODEL_REQUESTS.append(session['request'])
+                return Generated(question=Question(topic='research',prompt='第1题：请介绍一段你本人负责的研究经历。',
+                    purpose='练习依据',evidence_ids=[]),feedback=None,report=None),{},'synthetic-guided-test'
             result, usage, name = await fixture_model(session, kind)
-            if kind == 'start': model_requests.append(session['request'])
+            if result.question and not session.get('_material'):
+                result.question.evidence_ids=[]
             if result.report is not None and session['request'].get('context_note') == '不评分':
                 result.report.score = None
             return result, usage, name
