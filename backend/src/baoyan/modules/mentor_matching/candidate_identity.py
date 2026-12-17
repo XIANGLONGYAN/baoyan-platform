@@ -69,22 +69,57 @@ def candidate_slot(candidate, position):
     return slot if isinstance(slot, int) and slot >= 0 else position
 
 
-def assign_slots(candidates, previous):
-    """Give each published candidate a slot that survives later report revisions."""
-    previous = previous or []
+def slot_entry(candidate):
+    """Identity fields needed to recognise a previously allocated slot."""
+    return {key: candidate.get(key) for key in
+            ('name', 'school', 'department', 'email', 'official_profile', 'identity_evidence')}
+
+
+def assign_slots(candidates, previous, pool=None):
+    """Give each published candidate a slot that survives every later report revision."""
+    history = {}
+    for entry in pool or ():
+        slot = entry.get('slot')
+        if isinstance(slot, int) and slot >= 0:
+            history.setdefault(slot, entry)
+    # Legacy reports have no persisted pool: their existing slots (or positions) are history.
+    for position, old in enumerate(previous or ()):
+        slot = candidate_slot(old, position)
+        history.setdefault(slot, {**slot_entry(old), 'slot': slot})
     used = set()
+    matched = set()
     for candidate in candidates:
-        match = next((old for old in previous if same_teacher(old, candidate)), None)
+        match = next((old for slot, old in sorted(history.items())
+                      if slot not in used and same_teacher(old, candidate)), None)
         if match is not None:
-            slot = candidate_slot(match, 0)
-            candidate['slot'] = slot
-            used.add(slot)
-    next_slot = max([candidate_slot(old, i) for i, old in enumerate(previous)] + [-1]) + 1
+            candidate['slot'] = match['slot']
+            used.add(match['slot'])
+            matched.add(id(candidate))
+    next_slot = max(history, default=-1) + 1
     for candidate in candidates:
-        if 'slot' not in candidate:
-            candidate['slot'] = next_slot
+        slot = candidate.get('slot')
+        if id(candidate) in matched and isinstance(slot, int) and slot >= 0:
+            continue
+        while next_slot in history or next_slot in used:
             next_slot += 1
+        candidate['slot'] = next_slot
+        used.add(next_slot)
+        next_slot += 1
     return candidates
+
+
+def slot_pool(candidates, pool=None):
+    """Persist every slot ever allocated so removed teachers never hand their slot to someone else."""
+    entries = {}
+    for entry in pool or ():
+        slot = entry.get('slot')
+        if isinstance(slot, int) and slot >= 0:
+            entries.setdefault(slot, entry)
+    for candidate in candidates:
+        slot = candidate.get('slot')
+        if isinstance(slot, int) and slot >= 0:
+            entries.setdefault(slot, {**slot_entry(candidate), 'slot': slot})
+    return [entries[slot] for slot in sorted(entries)]
 
 
 def saved_candidate(result, index):

@@ -41,6 +41,7 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
             profile=profiles.read(owner,payload.profile_revision) if payload.profile_revision else None
             if payload.profile_revision and not profile:raise HTTPException(404,detail={'code':'PROFILE_NOT_FOUND'})
             snapshot=None
+            original=payload
             if payload.intent_id:
                 row=intents.get(owner,payload.intent_id) if intents else None
                 if not row:raise HTTPException(404,detail={'code':'INTENT_NOT_FOUND'})
@@ -49,8 +50,13 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 target,sources,snapshot=for_outreach(row,payload.profile_revision,networks=NetworkStore(intents),owner=owner)
                 target['unknowns']=list(dict.fromkeys(target['unknowns']+['收藏不等于导师身份、论文归属或招生状态已核验，请本人核对。']))
                 if snapshot.get('identity_changed'):
-                    # Old links belonged to the previous identity; never carry them into the new preparation.
-                    payload=payload.model_copy(update={'paper_urls':[]})
+                    # Drop links inherited from the previous identity, but keep links the owner re-entered.
+                    from ..outreach.schemas import PAPER_DOMAINS
+                    from baoyan.web_sources import official_url
+                    old_urls={s.get('url') for s in row.get('sources',[]) if s.get('url')}
+                    notes=(row['preferences'].get('personal_info') or {}).get('research_notes') or []
+                    old_urls|={official_url(n.get('source',''),PAPER_DOMAINS) for n in notes if isinstance(n,dict) and n.get('source')}
+                    payload=payload.model_copy(update={'paper_urls':[url for url in payload.paper_urls if url not in old_urls]})
             else:
                 discovery=discoveries.get(payload.discovery_id,owner)
                 if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
@@ -62,7 +68,7 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 if not sources:raise HTTPException(409,detail={'code':'OUTREACH_NO_SOURCE'})
             for source in sources:source['id']='D'+source['id']
             for quote in target['identity_evidence']+target['research_evidence']:quote['source_id']='D'+quote['source_id']
-            job,replay=store.create(owner,payload,profile.model_dump(mode='json') if profile else None,target,sources,intent_snapshot=snapshot)
+            job,replay=store.create(owner,payload,profile.model_dump(mode='json') if profile else None,target,sources,intent_snapshot=snapshot,fingerprint_payload=original)
             return store.public(job) if replay else queued(job)
         except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
     @router.get('/jobs',response_model=list[History])
@@ -225,9 +231,10 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 confirmed=False,role='mentor_research'))
         for paper in papers:
             rows=[f"论文题名：{paper['title']}；可见内容层级：{paper['content_level']}；已提供年份：{paper['published_year'] or '未知'}"]
+            label='索引元数据' if paper['content_level']=='metadata' else '原文'
             for quote in [paper['title_evidence'],paper['author_evidence'],paper['date_evidence'],*paper['content_evidence']]:
                 if quote:
-                    source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"原文：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
+                    source=sources[quote['source_id']];refs.add(source['id']);rows.append(f"{label}：{quote['quote']}\n来源：{source['url']}\n读取于：{source['fetched_at']}")
             rows.append('这些摘录不等于申请人已阅读论文全文；arXiv提交或更新不等于期刊正式发表，不得自行更改发表状态。')
             evidence.append(Evidence(id='M'+paper['id'],source=paper['title']+'（作者归属由本人核对，未独立验证）',text='\n'.join(rows),confirmed=False,role='mentor_research'))
             if paper['id'] in payload.reading_paper_ids:

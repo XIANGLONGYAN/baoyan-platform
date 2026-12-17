@@ -122,7 +122,7 @@ def verify(browser, width, operation):
                          result={'sources': [profile], 'college': college})
     page.goto(SITE+'/mentor-discovery?job=DIR')
     expect(result.get_by_role('link', name='在职教师', exact=True)).to_have_attribute('href', profile['url'])
-    expect(result.get_by_text('至少需要 60 次网页读取', exact=False)).to_be_visible()
+    expect(result.get_by_text('至少还需要 60 次网页读取', exact=False)).to_be_visible()
     roster = result.get_by_role('region', name='官网导师名单')
     expect(roster.get_by_role('link')).to_have_count(60)
     expect(roster.get_by_role('link', name='测试教师60', exact=True)).to_have_attribute(
@@ -131,7 +131,7 @@ def verify(browser, width, operation):
     expect(page.locator('textarea[name="research-goal"]')).to_have_value('北京大学化学与分子工程学院研究')
     states['TOPIC'] = job('TOPIC', 'partial')
     states['TOPIC'].update(request={'question': '北大化学院研究催化的老师', 'profile_revision': None, 'max_pages': 6},
-                          can_resume=True, stage='complete', result={'sources': [profile], 'college': {
+                          can_resume=True, resume_requires_increase=True, stage='complete', result={'sources': [profile], 'college': {
                               **college, 'topic': '催化', 'minimum_page_limit': 60, 'remaining_pages': 54,
                               'profiles_read': 6, 'profiles_checked': 6, 'read_limit_reached': True}})
     page.goto(SITE+'/mentor-discovery?job=TOPIC')

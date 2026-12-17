@@ -35,7 +35,7 @@ class Start(Input):
 
 class Quote(Input):
     source_id:str
-    quote:str=Field(min_length=3,max_length=600)
+    quote:str=Field(min_length=1,max_length=600)
 
 class Paper(Input):
     id:str

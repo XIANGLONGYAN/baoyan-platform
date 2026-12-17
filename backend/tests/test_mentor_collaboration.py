@@ -290,3 +290,84 @@ def test_active_and_history_limits_are_enforced(network):
         for n in range(200): insert(f'history-{n}',owner,f'history-intent-{n}','succeeded')
     r=client.post(url,json=body,headers=HEADERS)
     assert r.status_code==409 and r.json()['detail']['code']=='NETWORK_HISTORY_LIMIT'
+
+
+def test_complete_rejects_truncated_names_and_titles():
+    from baoyan.modules.mentor_matching.intents.collaboration import complete
+    assert complete('官网只列《Membrane Design for Hydrogen》', 'Membrane Design for Hydrogen')
+    assert not complete('官网只列《Membrane Design for Hydrogen》', 'Membrane Design')
+    assert not complete('英文署名 Li Minghua', 'Li Ming')
+    assert not complete('英文署名 Minghua Li', 'Hua Li')
+    assert complete('英文署名 Li Ming。', 'Li Ming')
+    assert complete('合成大学 张老师', '张老师')
+    assert not complete('', 'Li Ming')
+
+
+def test_truncated_alias_and_title_quotes_are_not_used(network):
+    client,_,item,_,job,_ = network
+    text='合成大学 张老师，英文署名 Laoshi Zhangwei。代表论文 Synthetic membrane study for hydrogen。'
+    class LongWeb(Web):
+        async def read(self,url):self.reads.append(url);return dict(url=url,title='合成大学 张老师',text=text)
+    class TruncatingModel(Model):
+        async def __call__(self,settings,messages,**kwargs):
+            self.calls.append(messages)
+            if '抽取目标导师实际使用' in messages[0]['content']:
+                # The model quotes a prefix of the longer name and title on the page.
+                result=dict(aliases=[dict(name='Laoshi Zhang',evidence=dict(source_id='N1',quote='Laoshi Zhang'))],
+                            publications=[dict(title=TITLE,evidence=dict(source_id='N1',quote=TITLE))])
+                return response(json.dumps(result,ensure_ascii=False))
+            return await super().__call__(settings,messages,**kwargs)
+    index=Index()
+    result=run(client,job,web=LongWeb(),model=TruncatingModel(),index=index)
+    assert 'Laoshi Zhang' not in [params.get('search') for path,params in index.calls if path=='authors']
+    assert all(params.get('search')!=TITLE for path,params in index.calls if path=='works')
+    assert result['result']['identity'] is None
+
+
+def test_inherited_paper_keeps_short_raw_signature_and_metadata_label(network,monkeypatch):
+    client,_,item,_,job,_ = network
+    class RawIndex(Index):
+        async def __call__(self,path,params):
+            data=await super().__call__(path,params)
+            for w in data.get('results',[]):
+                for a in w.get('authorships',[]):
+                    if (a.get('author') or {}).get('id')==A:a['raw_author_name']='Li'
+            return data
+    run(client,job,index=RawIndex())
+    created=client.post('/web-api/mentor-outreach/jobs',json={'intent_id':item['id'],'request_id':str(uuid4())},headers=HEADERS)
+    assert created.status_code==202,created.text
+    outreach=created.json();paper=outreach['papers'][0]
+    assert paper['author_evidence']['quote']=='Li'
+    text=client.get(f"/web-api/mentor-outreach/jobs/{outreach['id']}/sources/NET1",headers=HEADERS).json()['text']
+    assert 'OpenAlex 索引作者署名：Li' in text and 'OpenAlex 作者档案显示名：Laoshi Zhang' in text
+    assert any('Laoshi Zhang' in u for u in paper['unknowns'])
+    saved=client.app.state.outreach.get(outreach['id']);saved['status']='succeeded';client.app.state.outreach.save(saved)
+    from baoyan.modules.materials import service as materials
+    from baoyan.modules.materials.schemas import Generated
+    seen=[]
+    async def draft(config,payload,evidence):
+        seen.extend(evidence)
+        return Generated(title='草稿',body='张老师您好。',evidence_ids=['M0','M'+paper['id']],missing_information=[]),{},'synthetic-model'
+    monkeypatch.setattr(materials,'call_model',draft)
+    body={'request_id':str(uuid4()),'use_profile':False,'paper_ids':[paper['id']],'target_confirmed':True,'paper_author_confirmed':True}
+    r=client.post(f"/web-api/mentor-outreach/jobs/{outreach['id']}/drafts",json=body,headers=HEADERS)
+    assert r.status_code==200,r.text
+    paper_evidence=next(e for e in seen if e.id=='M'+paper['id'])
+    assert '索引元数据：Li' in paper_evidence.text and '原文：' not in paper_evidence.text
+
+
+def test_network_after_identity_edit_drops_previous_homepage_and_sources(network):
+    from test_mentor_intents import edit
+    client,_,item,payload,job,_ = network
+    run(client,job)
+    current=client.get(f'{BASE}/{item["id"]}',headers=HEADERS).json()
+    # The favourite still carries the previous teacher's homepage and sources.
+    assert current['homepage'] and current['sources']
+    edited,_=edit(client,current,personal_info={**current['preferences']['personal_info'],'name':'另一位老师'})
+    assert edited.status_code==200,edited.text
+    body=dict(payload,request_id=str(uuid4()),expected_revision=edited.json()['revision'])
+    r=client.post(f'{BASE}/{item["id"]}/collaboration-network',json=body,headers=HEADERS)
+    assert r.status_code==202,r.text
+    stored=NetworkStore(client.app.state.intents).get(r.json()['id'])
+    assert stored['target']['name']=='另一位老师' and stored['target']['homepage']==''
+    assert stored['sources']==[]

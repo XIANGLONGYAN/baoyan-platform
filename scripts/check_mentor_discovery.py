@@ -31,6 +31,9 @@ def verify_result(result, discipline):
             'Roster result is missing directory progress')
         assert college.get('faculty'), 'Roster result has no reviewed faculty'
         if discipline == 'tianjin':
+            assert college.get('school') == '天津大学' and college.get('department') == '化工学院', (
+                'Roster result is not from the requested Tianjin college: '
+                + str(college.get('school')) + ' ' + str(college.get('department')))
             assert all(person.get('name') for person in college['faculty'])
     else:
         assert candidates, 'Real discovery did not produce verified candidates'

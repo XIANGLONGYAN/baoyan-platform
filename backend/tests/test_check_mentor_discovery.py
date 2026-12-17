@@ -21,7 +21,8 @@ def test_topic_result_without_college_is_accepted():
 
 
 def test_roster_result_with_college_faculty_and_no_candidates_is_accepted():
-    result = job({'college': {'directory_source_ids': ['S1'], 'profiles_checked': 3,
+    result = job({'college': {'school': '天津大学', 'department': '化工学院',
+                              'directory_source_ids': ['S1'], 'profiles_checked': 3,
                               'faculty': [{'name': '张老师', 'url': ''}]},
                   'candidates': [],
                   'usage': {'model_requests': 3, 'audit_requests': 2, 'fetch_requests': 4}})
@@ -29,7 +30,17 @@ def test_roster_result_with_college_faculty_and_no_candidates_is_accepted():
 
 
 @pytest.mark.parametrize('report', [
-    {'college': {'directory_source_ids': ['S1'], 'profiles_checked': 3, 'faculty': []}, 'candidates': [],
+    {'college': {'school': '天津大学', 'department': '化工学院', 'directory_source_ids': ['S1'],
+                 'profiles_checked': 3, 'faculty': []}, 'candidates': [],
+     'usage': {'model_requests': 3, 'audit_requests': 2, 'fetch_requests': 4}},
+    {'college': {'school': '另一大学', 'department': '化工学院', 'directory_source_ids': ['S1'],
+                 'profiles_checked': 3, 'faculty': [{'name': '张老师', 'url': ''}]}, 'candidates': [],
+     'usage': {'model_requests': 3, 'audit_requests': 2, 'fetch_requests': 4}},
+    {'college': {'school': '天津大学', 'department': '其他学院', 'directory_source_ids': ['S1'],
+                 'profiles_checked': 3, 'faculty': [{'name': '张老师', 'url': ''}]}, 'candidates': [],
+     'usage': {'model_requests': 3, 'audit_requests': 2, 'fetch_requests': 4}},
+    {'college': {'directory_source_ids': ['S1'], 'profiles_checked': 3,
+                 'faculty': [{'name': '张老师', 'url': ''}]}, 'candidates': [],
      'usage': {'model_requests': 3, 'audit_requests': 2, 'fetch_requests': 4}},
     {'college': None, 'candidates': [],
      'usage': {'model_requests': 3, 'audit_requests': 2, 'fetch_requests': 4, 'search_requests': 1}},

@@ -6,6 +6,7 @@ from uuid import uuid4
 import pytest
 
 from test_mentor_discovery import response, call
+from test_web import HEADERS, web
 from baoyan.modules.mentor_matching.discovery import DiscoveryStore, DiscoveryRequest, public_job
 from baoyan.modules.mentor_matching import discovery_engine as engine
 
@@ -700,8 +701,17 @@ def test_direction_partial_at_page_limit_requires_increase_and_audit_only_resume
     assert not public_job(store.get(job['id'])).can_resume
     with pytest.raises(DiscoveryConflict,match='DISCOVERY_NOT_RESUMABLE'):
         store.action('owner',job['id'],resume=True,max_pages=PAGE_LIMIT)
-    # Research budget spent but audit work pending: resume does not require more pages.
+    # Research stopped with audit/finalisation pending: resume never requires more pages,
+    # even when the page cap was reached or the research budget is already spent.
     job=store.get(job['id']);job['status']='partial';job['request']['max_pages']=4
+    job['_state']['research'].pop('finished',None)
+    job['result']['usage'].update(fetch_requests=4,research_model_requests=1,audit_requests=1)
+    store.save(job)
+    public=public_job(store.get(job['id']))
+    assert public.can_resume and not public.resume_requires_increase
+    resumed=store.action('owner',job['id'],resume=True)
+    assert resumed['status']=='queued' and resumed['request']['max_pages']==4
+    job=store.get(job['id']);job['status']='partial'
     job['result']['usage'].update(fetch_requests=4,research_model_requests=model_budget(job),audit_requests=1)
     store.save(job)
     public=public_job(store.get(job['id']))
@@ -752,3 +762,95 @@ def test_roster_keeps_faculty_without_homepage_and_counts_unread_links(tmp_path,
     assert [person.name for person in public.result.college.faculty]==['Alexandria Longlastname']
     assert public.result.college.faculty[0].url==''
     assert public.result.college.remaining_pages==2
+
+
+def test_legacy_succeeded_report_resumes_through_api(web):
+    from baoyan.modules.mentor_matching.discovery import can_resume_job, needs_page_increase
+    client, _, _, _, _, user = web
+    store=client.app.state.discoveries
+    job,_=store.create(user['id'],DiscoveryRequest(request_id=uuid4(),question='未知大学材料学院半导体方向教师',max_pages=4,max_searches=3),None)
+    job['_state'].pop('audit_version',None)
+    job['status']='succeeded';job['stage']='complete'
+    job['result']['usage'].update(fetch_requests=4)
+    job['result']['sources']=[dict(id='S1',**snapshot(ROOT+'/old','旧资料','未知大学 张老师'))]
+    job['result']['candidates']=[dict(name='张老师',school='未知大学',department='材料学院',
+        identity_evidence=[dict(source_id='S1',quote='未知大学 张老师')],research_evidence=[],fit_reason='旧报告理由',
+        preparation='旧准备',profile_fact_ids=[],unknowns=[])]
+    store.save(job)
+    saved=store.get(job['id'])
+    assert can_resume_job(saved) and not needs_page_increase(saved)
+    listed=client.get(f'/web-api/mentor-discovery/jobs/{job["id"]}',headers=HEADERS).json()
+    assert listed['can_resume'] and not listed['resume_requires_increase']
+    resumed=client.post(f'/web-api/mentor-discovery/jobs/{job["id"]}/resume',headers=HEADERS)
+    assert resumed.status_code==200,resumed.text
+    assert resumed.json()['status'] in ('queued','interrupted')
+    assert store.get(job['id'])['_state']['legacy_result']['candidates'][0]['name']=='张老师'
+
+
+def test_audit_only_resume_after_final_summary_timeout_keeps_page_limit(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import can_resume_job, needs_page_increase
+    store,job=start(tmp_path)
+    job['status']='partial';job['stage']='complete'
+    # Research budget is still available; the stop decision awaits the final summary.
+    job['result']['usage'].update(fetch_requests=4,research_model_requests=1,audit_requests=1)
+    job['_state']['research']={'stop':{'task':'topic','complete':True,'reason':'已核实'}}
+    store.save(job)
+    saved=store.get(job['id'])
+    assert can_resume_job(saved) and not needs_page_increase(saved)
+    resumed=store.action('owner',job['id'],resume=True)
+    assert resumed['status']=='queued' and resumed['request']['max_pages']==4
+
+
+def roster_run(tmp_path,monkeypatch,directory,rows,truncated=False):
+    monkeypatch.setenv('DEEPSEEK_API_KEY','synthetic-only')
+    store,job=start(tmp_path);job['request']['question']='未知大学材料学院师资名单';store.save(job)
+    actions=iter([('plan_research',dict(task='roster',reason='遍历师资目录并核查教师条目')),
+                  ('search_web',dict(query='未知大学 材料学院 师资')),
+                  ('read_page',dict(ref='r1')),
+                  ('finish_research',dict(task='roster',complete=True,reason='目录及分类核对完成'))])
+    async def search(query):return [dict(url=ROOT+'/entry',title='师资')]
+    async def read(url):return dict(snapshot(url,'师资',directory),text_truncated=truncated)
+    async def model(settings,messages,*,tools=None):
+        if tools:
+            name,args=next(actions);return response(tools=[call(name,args)])
+        if '最终比较说明编写者' in messages[0]['content']:
+            return response(json.dumps({'summary':'已整理名单。','clarifications':[]}))
+        if '独立终审' in messages[0]['content'] or '最终结果复核者' in messages[0]['content']:
+            items=json.loads(messages[1]['content'])['items']
+            return response(json.dumps({'approved':[i['id'] for i in items]}))
+        return response(json.dumps(dict(summary='',clarifications=[],candidates=rows)))
+    engine.execute_discovery(job['id'],store,engine=lambda j,s:engine.discover(j,s,web=SimpleNamespace(search=search,read=read),model=model))
+    final=store.get(job['id']);assert final['status']=='succeeded',final['error']
+    return final
+
+
+def roster_row(name,quote,ref=None):
+    row=finding();row.update(name=name,homepage_ref=ref,research_evidence=[])
+    row['identity_evidence']=[dict(source_id='S1',quote=quote)]
+    return row
+
+
+def test_roster_keeps_people_sharing_a_link_and_counts_same_school_subdomains(tmp_path,monkeypatch):
+    directory=('未知大学材料学院现任教授 Alexandria Longlastname；现任教授 Bartholomew Secondperson '
+               '[课题组](/group/shared.htm) [Cecilia Thirdperson](https://mse.unseen.edu.cn/people/c.htm) '
+               '[首页](/index.htm) [师资队伍](/szdw/list.htm) [行政人员](/xingzheng/a.htm) [外部](https://other.org/x.htm)')
+    rows=[roster_row('Alexandria Longlastname','现任教授 Alexandria Longlastname',ROOT+'/group/shared.htm'),
+          roster_row('Bartholomew Secondperson','现任教授 Bartholomew Secondperson',ROOT+'/group/shared.htm')]
+    final=roster_run(tmp_path,monkeypatch,directory,rows)
+    public=public_job(final)
+    assert [p.name for p in public.result.college.faculty]==['Alexandria Longlastname','Bartholomew Secondperson']
+    assert {p.url for p in public.result.college.faculty}=={ROOT+'/group/shared.htm'}
+    # The unread shared page and Cecilia on a sibling subdomain count;
+    # index, directory, admin and external links do not.
+    assert public.result.college.remaining_pages==2
+    college=final['result']['college']
+    assert college['minimum_page_limit']==final['result']['usage']['fetch_requests']+2
+
+
+def test_truncated_roster_directory_reports_unknown_remaining_pages(tmp_path,monkeypatch):
+    directory='未知大学材料学院现任教授 Alexandria Longlastname [另一位](/faculty/b.htm)'
+    rows=[roster_row('Alexandria Longlastname','现任教授 Alexandria Longlastname')]
+    final=roster_run(tmp_path,monkeypatch,directory,rows,truncated=True)
+    college=final['result']['college']
+    assert college['remaining_pages'] is None
+    assert college['minimum_page_limit']==final['result']['usage']['fetch_requests']
