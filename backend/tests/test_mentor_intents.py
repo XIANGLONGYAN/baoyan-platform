@@ -141,6 +141,24 @@ def test_edited_identity_cannot_reuse_old_person_evidence(prepared):
         assert not job['intent_snapshot']['contact_email'] and not job['target']['official_profile']
 
 
+def test_identity_edit_keeps_links_recorded_for_the_new_teacher(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    old_note='https://synthetic.edu.cn/old-project'
+    new_note='https://synthetic.edu.cn/new-project'
+    info=item['preferences']['personal_info']
+    before,_=edit(client,item,personal_info={**info,'research_notes':[dict(kind='project',text='原老师的项目',source=old_note)]})
+    assert before.status_code==200,before.text
+    after,_=edit(client,before.json(),personal_info={**info,'name':'另一位老师',
+        'research_notes':[dict(kind='project',text='新老师的项目',source=new_note)]})
+    assert after.status_code==200,after.text
+    body={'request_id':str(uuid4()),'intent_id':item['id'],'paper_urls':[new_note,old_note]}
+    response=client.post(OUTREACH,json=body,headers=HEADERS)
+    assert response.status_code==202,response.text
+    assert response.json()['request']['paper_urls']==[new_note]
+
+
 def test_merge_report_evidence_and_generate_with_selected_profile(prepared, monkeypatch):
     from baoyan.modules.materials import service as materials
     from baoyan.modules.materials.schemas import Generated

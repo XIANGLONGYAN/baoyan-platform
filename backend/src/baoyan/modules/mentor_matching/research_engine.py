@@ -74,25 +74,38 @@ def grounded_query(query, sources):
     return re.sub(r'(?<!\S)site:([^\s]+)',checked,query,flags=re.I).strip()
 
 
-def unread_links(sources, directory_ids):
-    """Count distinct unread official same-school links from directory pages, skipping navigation."""
+PAGING_LABEL = re.compile(r'下一页|下页|下一页[>›»]+|\d{1,3}|[>›»]+')
+
+
+def unread_links(sources, directory_ids, approved_urls=()):
+    """Count unread pages still needed: approved personal pages, other faculty links and
+    directory pagination. Navigation, index menus and non-faculty sections are not counted."""
     from .college_discovery import DIRECTORY, NAME_LABELS, OTHER_SECTION, campus_domain, school_url
     read={source['url'] for source in sources}
+    # Audited personal pages always count, whatever their path looks like.
+    targets={url for url in approved_urls if url and url not in read}
     directory=[source for source in sources if source['id'] in set(directory_ids)]
-    targets=set()
     for source in directory:
         domain=campus_domain(source['url'])
-        for match in re.finditer(r'\[([^\]\n]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)', source.get('text','')):
-            try: url=school_url(urljoin(source['url'],match.group(2)),domain)
-            except ValueError: continue
-            if not url or url in read or url==source['url']: continue
-            label=re.sub(r'[\s*_]','',match.group(1))
-            path=urlsplit(url).path
-            if (not path.rsplit('/',1)[-1] or re.search(r'/(?:index|list)(?:[_.-]\d+)?(?:\.[a-z]+)?$',path,re.I)
-                    or OTHER_SECTION.search(path) or OTHER_SECTION.search(label) or label in NAME_LABELS or DIRECTORY.fullmatch(label)
-                    or DIRECTORY.search(label)):
-                continue
-            targets.add(url)
+        excluded=False
+        for line in source.get('text','').splitlines():
+            if line.lstrip().startswith('#'):
+                excluded=bool(OTHER_SECTION.search(line))
+            for match in re.finditer(r'\[([^\]\n]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)', line):
+                try: url=school_url(urljoin(source['url'],match.group(2)),domain)
+                except ValueError: continue
+                if not url or url in read or url==source['url']: continue
+                label=re.sub(r'[\s*_]','',match.group(1))
+                if PAGING_LABEL.fullmatch(label):
+                    # Unread pages of the same directory still need reading, as in the legacy roster.
+                    targets.add(url);continue
+                if excluded: continue
+                path=urlsplit(url).path
+                if (not path.rsplit('/',1)[-1] or re.search(r'/(?:index|list)(?:[_.-]\d+)?(?:\.[a-z]+)?$',path,re.I)
+                        or OTHER_SECTION.search(path) or OTHER_SECTION.search(label) or label in NAME_LABELS
+                        or DIRECTORY.search(label)):
+                    continue
+                targets.add(url)
     return len(targets)
 
 
@@ -121,6 +134,8 @@ async def research(job, store, *, web=None, model=None):
     model = model or model_response
     result, state = job['result'], job['_state']
     session = state.setdefault('research', {'refs': {}, 'rounds': 0, 'messages': []})
+    if not session.get('candidate_pool') and state.get('legacy_slot_pool'):
+        session['candidate_pool'] = state['legacy_slot_pool']
     usage = result['usage']
     if 'skills' not in session:
         session['skills']=skill_context.snapshot()
@@ -760,7 +775,7 @@ async def research(job, store, *, web=None, model=None):
         if not directory_ids or any(s.get('text_truncated') for s in directory_sources):
             remaining=None
         else:
-            remaining=unread_links(result['sources'],directory_ids)
+            remaining=unread_links(result['sources'],directory_ids,[p['url'] for p in people.values()])
         result['college']={'school':first.get('school',''),'department':first.get('department',''),'topic':'',
             'directory_source_ids':directory_ids,
             'discovered_profiles':len(people),'profiles_read':0,'profiles_checked':len(people),'unreadable_profiles':0,

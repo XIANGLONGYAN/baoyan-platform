@@ -12,6 +12,13 @@ def identity_changed(row):
                for key in ('name', 'school', 'department'))
 
 
+def identity_of(row):
+    """The teacher a saved version refers to: owner edits override the original target."""
+    info = row['preferences'].get('personal_info') or {}
+    return tuple((info.get(key) or '').strip() or (row['target'].get(key) or '').strip()
+                 for key in ('name', 'school', 'department'))
+
+
 def matches(row):
     if row.get('matches'):
         return row['matches']

@@ -65,7 +65,15 @@ class NetworkStore:
             personal=intent['preferences'].get('personal_info') or {}
             changed=identity_changed(intent)
             target={k:str(personal.get(k) or intent['target'].get(k) or '') for k in ('name','school','department')}
-            target['homepage']=str(personal.get('homepage') or ('' if changed else intent.get('homepage') or ''))
+            homepage=str(personal.get('homepage') or '')
+            if changed:
+                # The edit form pre-fills the previous teacher's homepage; never carry it to a new identity.
+                from ..provenance import same_page
+                previous=[intent.get('homepage'),intent['target'].get('official_profile'),*[s.get('url') for s in intent.get('sources',[])]]
+                if homepage and any(p and same_page(homepage,p) for p in previous):homepage=''
+            else:
+                homepage=homepage or str(intent.get('homepage') or '')
+            target['homepage']=homepage
             job=dict(id=str(uuid4()),intent_id=str(intent_id),intent_revision=intent['revision'],_owner=owner,
                      request=payload.model_dump(mode='json'),target=target,status='queued',stage='queued',created_at=now(),updated_at=now(),
                      sources=[] if changed else intent.get('sources',[]),result={'identity':None,'papers':[],'collaborators':[],'indexed_works':0,'sampled_works':0,'has_more':False,'warnings':[]},
