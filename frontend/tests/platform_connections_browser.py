@@ -43,7 +43,7 @@ def verify(browser, width):
     name_lookups = []
     publishers = {'快速公众号': 'quick001', '第二公众号': 'second01'}
 
-    extra = [f'批量样例{index}' for index in range(18)]
+    extra = [f'批量样例{index}' for index in range(23)]
     publishers.update({name: f'account{index:02d}' for index, name in enumerate(extra)})
 
     def serve(route):
@@ -62,6 +62,13 @@ def verify(browser, width):
             return route.fulfill(status=410,json={})
         elif path == '/information-search/wechat-account-lookup':
             payload = route.request.post_data_json
+            if payload['mode'] == 'topic':
+                if payload['query'] == '需验证':
+                    return route.fulfill(status=422, json={'detail': {'code':'VERIFICATION_REQUIRED',
+                        'verification_url':'https://mp.weixin.qq.com/s/check'}})
+                assert payload['query'] == '计算机保研'
+                return route.fulfill(json=[dict(publisher_id='sample01', label='普通资讯号',
+                    title='招生经验分享', url='https://mp.weixin.qq.com/s/sample', official_evidence_url=None)])
             if payload['mode'] == 'account':
                 name = payload['query']
                 name_lookups.append(name)
@@ -170,11 +177,10 @@ def verify(browser, width):
         login = zhihu.get_by_role('link',name='登录知乎',exact=True)
         expect(login).to_have_attribute('href','https://www.zhihu.com/signin')
         expect(login).to_have_attribute('target','_blank')
-        expect(zhihu.get_by_role('link')).to_have_count(1)
+        expect(zhihu.get_by_text('阅读器',exact=False)).to_have_count(0)
         expect(zhihu.get_by_role('button')).to_have_count(0)
-        expect(zhihu.locator('details, img, iframe')).to_have_count(0)
+        expect(zhihu.get_by_text('在知乎查看原文，登录状态以知乎页面为准。')).to_be_visible()
         expect(dialog.get_by_text('工作台公开检索凭据',exact=False)).to_have_count(0)
-        expect(dialog.get_by_text('本机阅读器',exact=False)).to_have_count(0)
         context.route('https://www.zhihu.com/signin',lambda route:route.fulfill(body='<h1>Official login destination fixture</h1>',content_type='text/html'))
         with page.expect_popup() as popup:
             login.click()
@@ -189,6 +195,7 @@ def verify(browser, width):
           });
           dispatchEvent(new Event('yanlu-reader-connected'));
         }""")
+        expect(zhihu.get_by_text('可检查本人登录状态')).to_be_visible()
         login.click()
         expect(zhihu.get_by_text('本人已登录',exact=True)).to_be_visible()
         assert len(context.pages)==1
@@ -214,15 +221,33 @@ def verify(browser, width):
             retry.click()
             expect(retry).to_have_count(0)
             assert not lookup_saves and not name_lookups
-        expect(dialog.get_by_label('公众号名称、文章标题或原文链接')).to_be_visible()
+        expect(dialog.get_by_label('公众号名称', exact=True)).to_be_visible()
         expect(dialog.get_by_role('heading',name='已关注公众号（1）',exact=True)).to_be_visible()
-        expect(dialog.get_by_text('共用 2/5 个关注名额',exact=False)).to_be_visible()
+        expect(dialog.get_by_text('关注名额',exact=False)).to_have_count(0)
         expect(dialog.get_by_role('heading',name='公开来源',exact=True)).to_be_visible()
         expect(dialog.get_by_text('已入箱的测试文章')).to_have_count(0)
         expect(dialog.get_by_text('入箱正文示例')).to_have_count(0)
         expect(dialog.get_by_label('查找方式')).to_have_value('account')
+        dialog.get_by_label('查找方式').select_option('topic')
+        dialog.get_by_label('感兴趣的类型').fill('需验证')
+        dialog.get_by_role('button',name='推荐公众号',exact=True).click()
+        expect(dialog.get_by_role('button',name='重试查找')).to_be_visible()
+        challenge = dialog.get_by_role('dialog', name='微信原文读取说明')
+        expect(challenge).to_be_visible()
+        challenge.get_by_role('button', name='关闭原文读取说明').click()
+        dialog.get_by_role('button', name='查看读取说明').click()
+        expect(challenge).to_be_visible()
+        page.keyboard.press('Escape')
+        expect(challenge).not_to_be_visible()
+        expect(dialog).to_be_visible()
+        expect(dialog.get_by_text('关注未完成',exact=False)).to_have_count(0)
+        dialog.get_by_label('感兴趣的类型').fill('计算机保研')
+        dialog.get_by_role('button',name='推荐公众号',exact=True).click()
+        expect(dialog.get_by_role('link',name='招生经验分享')).to_have_attribute('href','https://mp.weixin.qq.com/s/sample')
+        expect(dialog.get_by_role('button',name='关注该公众号')).to_be_visible()
+        assert not lookup_saves and not name_lookups
         dialog.get_by_label('查找方式').select_option('article')
-        dialog.get_by_label('公众号名称、文章标题或原文链接').fill('普通账号的具体文章标题')
+        dialog.get_by_label('文章标题或原文链接').fill('普通账号的具体文章标题')
         dialog.get_by_role('button',name='搜索公众号',exact=True).click()
         expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_be_visible()
         original = 'https://mp.weixin.qq.com/s/sample'
@@ -257,7 +282,7 @@ def verify(browser, width):
         assert lookup_saves == ['a','a']
         page.once('dialog',lambda confirm:confirm.accept())
         dialog.get_by_role('article').filter(has=page.get_by_role('heading',name='普通资讯号',exact=True)).filter(has=page.get_by_role('button',name='移除',exact=True)).get_by_role('button',name='移除',exact=True).click()
-        dialog.get_by_label('公众号名称、文章标题或原文链接').fill('另一篇文章')
+        dialog.get_by_label('文章标题或原文链接').fill('另一篇文章')
         expect(dialog.get_by_role('heading',name='普通资讯号',exact=True)).to_have_count(0)
         dialog.get_by_label('查找方式').select_option('account')
         expect(dialog.get_by_label('知乎关注关键词')).to_have_count(0)
@@ -362,7 +387,7 @@ def verify(browser, width):
         expect(dialog.get_by_role('alert')).to_contain_text('关注未完成')
         verify_link = dialog.get_by_role('link', name='打开微信原文', exact=True)
         expect(verify_link).to_have_attribute('href','https://mp.weixin.qq.com/s/check')
-        dialog.get_by_role('button',name='验证后继续关注').click()
+        dialog.get_by_role('button',name='重试关注').click()
         expect(verify_link).to_be_visible()
         # A verification retry must target the exact challenged article, not
         # perform another name lookup that could find a different publisher.
@@ -370,7 +395,7 @@ def verify(browser, width):
         assert not name_follows
         dialog.get_by_placeholder('输入完整公众号名称').fill('错误链接')
         dialog.get_by_role('button',name='搜索并关注').click()
-        expect(dialog.get_by_role('alert')).to_contain_text('暂未返回原文链接')
+        expect(dialog.get_by_role('alert')).to_contain_text('暂未获取原文链接')
         expect(verify_link).to_have_count(0)
         expect(dialog.get_by_text('已关注公众号来源 0 个')).to_be_visible()
         # A same-name result is not unique. Offer both originals without subscribing.
@@ -391,44 +416,63 @@ def verify(browser, width):
         expect(dialog.get_by_role('heading',name='快速公众号',exact=True)).to_have_count(1)
         expect(dialog.get_by_text('已关注公众号来源 1 个')).to_be_visible()
         assert name_follows == ['quick001']
-        dialog.get_by_text('批量导入公众号', exact=True).click()
-        dialog.get_by_label('公众号名称列表').fill('第二公众号\n受限公众号\n第二公众号')
+        expect(dialog.get_by_label('公众号名称文件')).to_have_count(0)
+        before = list(name_lookups)
+        field = dialog.get_by_placeholder('输入完整公众号名称')
+        field.fill('帮我关注第二公众号、受限公众号，第二公众号。')
+        dialog.get_by_role('button', name='查看待关注名单').click()
+        fill = dialog.get_by_label('公众号名称列表')
+        expect(dialog.get_by_text('待核对 2 个公众号 · 第二公众号、受限公众号')).to_be_visible()
+        fill.fill('小王：这是聊天内容')
+        expect(dialog.get_by_role('button',name='核对公众号')).to_be_disabled()
+        dialog.get_by_role('button', name='返回单个搜索').click()
+        field.evaluate("""el => {
+          const clipboardData = new DataTransfer();
+          clipboardData.setData('text/plain', '第二公众号\\n公众号：受限公众号\\n第二公众号');
+          el.dispatchEvent(new ClipboardEvent('paste', {clipboardData,bubbles:true,cancelable:true}));
+        }""")
+        expect(dialog.get_by_text('待核对 2 个公众号 · 第二公众号、受限公众号')).to_be_visible()
+        assert list(name_lookups) == before and name_follows == ['quick001']
         dialog.get_by_role('button',name='核对公众号').click()
         expect(dialog.get_by_label('公众号导入结果')).to_contain_text('待确认')
+        chosen = dialog.get_by_role('checkbox', name='关注第二公众号', exact=True)
+        chosen.uncheck()
+        expect(dialog.get_by_role('button',name='一键关注 1 个')).to_have_count(0)
+        dialog.get_by_role('button',name='核对公众号').click()
+        expect(dialog.get_by_label('公众号导入结果')).to_contain_text('待确认')
+        expect(chosen).not_to_be_checked(timeout=2000)
+        expect(dialog.get_by_role('button',name='一键关注 1 个')).to_have_count(0)
+        chosen.check()
         assert name_follows == ['quick001']
         dialog.get_by_role('button',name='一键关注 1 个').click()
         batch = dialog.get_by_label('公众号导入结果')
         expect(batch.get_by_role('listitem').filter(has_text='第二公众号')).to_contain_text('已关注，持续更新中')
         expect(batch.get_by_role('link',name='打开微信原文')).to_have_attribute('href','https://mp.weixin.qq.com/s/check')
-        assert name_lookups.count('第二公众号') == 1
+        assert name_lookups.count('第二公众号') == 2
         expect(dialog.get_by_text('已关注公众号来源 2 个')).to_be_visible()
         expect(dialog.get_by_role('heading',name='第二公众号',exact=True)).to_be_visible()
         assert name_follows == ['quick001','second01']
-        # 20 names can be checked, but two existing subscriptions and one hidden
-        # Xiaohongshu follow leave just two free slots. A full retry must send no POST.
+        # Existing follows on either platform do not cap the batch.
         fill = dialog.get_by_label('公众号名称列表')
         fill.fill('\n'.join(['快速公众号','第二公众号',*extra]))
         verify_names = dialog.get_by_role('button',name='核对公众号',exact=True)
         verify_names.click()
-        expect(batch.get_by_role('listitem')).to_have_count(20)
+        expect(batch.get_by_role('listitem')).to_have_count(25)
         expect(batch.get_by_role('listitem').filter(has_text='已关注，持续更新中')).to_have_count(2)
-        expect(batch.get_by_role('listitem').filter(has_text='待空出名额')).to_have_count(16)
-        dialog.get_by_role('button',name='最多新增 2 个',exact=True).click()
-        expect(dialog.get_by_role('heading',name='已关注公众号（4）',exact=True)).to_be_visible()
-        expect(dialog.get_by_text('共用 5/5 个关注名额',exact=False)).to_be_visible()
-        for label in ['快速公众号','第二公众号',*extra[:2]]:
+        dialog.get_by_role('button',name='一键关注 23 个',exact=True).click()
+        expect(dialog.get_by_role('heading',name='已关注公众号（25）',exact=True)).to_be_visible()
+        for label in ['快速公众号','第二公众号',*extra]:
             expect(dialog.get_by_role('heading',name=label,exact=True)).to_have_count(1)
-        assert name_follows == ['quick001','second01','account00','account01']
+        assert name_follows == ['quick001','second01',*(publishers[name] for name in extra)]
         verify_names.click()
         expect(verify_names).to_be_enabled()
-        expect(batch.get_by_role('listitem')).to_have_count(20)
-        expect(batch.get_by_role('listitem').filter(has_text='已关注，持续更新中')).to_have_count(4)
-        expect(batch.get_by_role('listitem').filter(has_text='待空出名额')).to_have_count(16)
-        expect(dialog.get_by_text('关注名额已满',exact=False)).to_be_visible()
+        expect(batch.get_by_role('listitem')).to_have_count(25)
+        expect(batch.get_by_role('listitem').filter(has_text='已关注，持续更新中')).to_have_count(25)
+        expect(dialog.get_by_text('关注名额',exact=False)).to_have_count(0)
         for label in ['最多新增', '一键关注']:
             expect(dialog.get_by_role('button',name=label)).to_have_count(0)
         assert all(name_lookups.count(name)==2 for name in extra)
-        assert name_follows == ['quick001','second01','account00','account01']
+        assert name_follows == ['quick001','second01',*(publishers[name] for name in extra)]
     finally:
         assert not qq_requests
         context.close()

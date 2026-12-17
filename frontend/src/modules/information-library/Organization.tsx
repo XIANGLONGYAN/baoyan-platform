@@ -1,5 +1,6 @@
 import { FolderPlus, Folder, Bookmark, Inbox, Link2 } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
+import ReaderGuide from '../../shared/ReaderGuide';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
@@ -192,11 +193,7 @@ export function CompleteBody({
       {entry.active && (progress?.action === 'retry' || progress?.action === 'pair') &&
         <button type="button" disabled={save.isPending || !!text.trim()}
           onClick={() => queueArticle(entry, true)}>重新补读</button>}
-      {progress?.action === 'pair' && <details>
-        <summary>连接本机阅读器（桌面 Chrome 或 Edge）</summary>
-        <p><a href="/assets/local-article-reader.zip" download>下载阅读器</a>并解压，在浏览器扩展管理页开启开发者模式，选择“加载已解压的扩展程序”。返回已登录的工作台，点击一次阅读器图标绑定当前账号。</p>
-        <p>阅读器在后台读取当前浏览器可访问的文章。需要平台验证时，收藏会保留原链接，可在下方补充正文。</p>
-      </details>}
+      {progress?.action === 'pair' && <ReaderGuide/>}
       <label>
         补充来源正文
         <textarea
@@ -217,7 +214,7 @@ export function CompleteBody({
   );
 }
 
-function CreateFolderForm({ onCreated }: { onCreated: (id: string) => void }) {
+function CreateFolderForm({ onCreated }: { onCreated: (id: string, name:string) => void }) {
   const [name, setName] = useState('');
   const cache = useQueryClient();
   const add = useMutation({
@@ -229,7 +226,7 @@ function CreateFolderForm({ onCreated }: { onCreated: (id: string) => void }) {
       event.preventDefault();
       if (!name.trim() || add.isPending) return;
       // Per-call callbacks only run while this form is still mounted.
-      add.mutate(name, { onSuccess: folder => onCreated(folder.id) });
+      add.mutate(name, { onSuccess: folder => onCreated(folder.id, folder.name) });
     }}>
       <label>文件夹名称
         <input value={name} maxLength={80} onChange={event => setName(event.target.value)} />
@@ -247,30 +244,19 @@ export function FolderTools({
   setAction,
   folder,
   choose,
-  ids,
-  clear,
+  dropProps,
 }: {
   folder: string;
   action: LibraryAction;
   setAction: (value: LibraryAction) => void;
   choose: (id: string) => void;
-  ids: string[];
-  clear: () => void;
+  dropProps: (id:string) => React.HTMLAttributes<HTMLButtonElement>;
 }) {
   const formRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (action) formRef.current?.querySelector('input')?.focus();
   }, [action]);
-  const [target, setTarget] = useState('');
-  const folders = useFolders(),
-    cache = useQueryClient();
-  const move = useMutation({
-    mutationFn: () => send<void>('/move', { ids, folder_id: target || null }),
-    onSuccess: () => {
-      clear();
-      void cache.invalidateQueries({ queryKey: api.key });
-    },
-  });
+  const folders = useFolders();
   const notes = useQuery({
     queryKey: [...api.key, 'folder-notes', folder],
     enabled: !!folder && folder !== 'unfiled',
@@ -282,8 +268,8 @@ export function FolderTools({
       <div className="library-tools">
         <nav className="favorites-folders" aria-label="收藏文件夹">
           <button type="button" aria-current={!folder ? 'page' : undefined} onClick={()=>choose('')}><Bookmark size={18} aria-hidden="true" />全部收藏</button>
-          <button type="button" aria-current={folder === 'unfiled' ? 'page' : undefined} onClick={()=>choose('unfiled')}><Inbox size={18} aria-hidden="true" />未归档</button>
-          {folders.data?.map(f=><button key={f.id} type="button" aria-current={folder === f.id ? 'page' : undefined} onClick={()=>choose(f.id)}><Folder size={18} aria-hidden="true" /><span>{f.name}</span></button>)}
+          <button {...dropProps('unfiled')} type="button" aria-current={folder === 'unfiled' ? 'page' : undefined} onClick={()=>choose('unfiled')}><Inbox size={18} aria-hidden="true" />未归档</button>
+          {folders.data?.map(f=><button {...dropProps(f.id)} key={f.id} type="button" aria-current={folder === f.id ? 'page' : undefined} onClick={()=>choose(f.id)}><Folder size={18} aria-hidden="true" /><span>{f.name}</span></button>)}
         </nav>
         <button type="button" className="button" onClick={() => setAction('folder')}>
           <FolderPlus size={18} aria-hidden="true" />新建文件夹
@@ -303,28 +289,6 @@ export function FolderTools({
           ) : action === 'link' && <LinkBookmark key={folder} folder={folder} onOpenSaved={() => setAction(null)} />}
         </div>
       </Dialog>
-      {ids.length > 0 && (
-        <div>
-          <label>
-            将所选资料移至
-            <select value={target} onChange={(e) => setTarget(e.target.value)}>
-              <option value="">未归档</option>
-              {folders.data?.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            type="button"
-            disabled={move.isPending}
-            onClick={() => move.mutate()}
-          >
-            移动 {ids.length} 条
-          </button>
-        </div>
-      )}
       {notes.data?.map((note) => (
         <p key={note.id}>
           <Link to={'?folder=' + folder + '&summary=' + note.id}>
@@ -332,9 +296,9 @@ export function FolderTools({
           </Link>
         </p>
       ))}
-      {(folders.isError || move.isError || notes.isError) && (
+      {(folders.isError || notes.isError) && (
         <p role="alert">
-          {api.message(move.error || notes.error || folders.error)}
+          {api.message(notes.error || folders.error)}
         </p>
       )}
     </section>
@@ -418,4 +382,90 @@ export function MessageBookmark({ id }: { id: string }) {
       {save.isError && <p role="alert">{api.message(save.error)}</p>}
     </>
   );
+}
+
+
+export function useFiling(owner:string|null, done: (ids: string[]) => void) {
+  const cache = useQueryClient();
+  const folders = useFolders();
+  const [items, setItems] = useState<string[]>([]);
+  const [creating, setCreating] = useState(false);
+  const [hover, setHover] = useState('');
+  const dragging = useRef<string[]>([]);
+  const [notice, setNotice] = useState('');
+  const move = useMutation({
+    mutationFn: ({ids, target}: {ids:string[]; target:string; name:string}) =>
+      send<void>('/move', {ids, folder_id:target === 'unfiled' ? null : target}),
+    onSuccess: (_, {ids, name}) => {
+      setItems([]);
+      setNotice('已将 ' + ids.length + ' 条收藏移至「' + name + '」');
+      done(ids);
+      void cache.invalidateQueries({queryKey:api.key});
+    },
+  });
+  useEffect(() => {
+    setItems([]);
+    setNotice('');
+    dragging.current=[];
+    setHover('');
+    move.reset();
+  }, [owner, move.reset]);
+  function submit(ids:string[], target:string, name?:string) {
+    if (!ids.length || move.isPending) return;
+    setNotice('');
+    move.mutate({ids, target, name:name ?? folders.data?.find(f=>f.id===target)?.name ?? '未归档'});
+  }
+  function end() { dragging.current=[]; setHover(''); }
+  return {
+    open(ids:string[]) {
+      if (move.isPending) return;
+      setNotice('');
+      move.reset();
+      setCreating(false);
+      setItems(ids);
+    },
+    drag(ids:string[]) {
+      return {
+        draggable:!move.isPending,
+        onDragStart(e:React.DragEvent) {
+          dragging.current=ids;
+          e.dataTransfer.effectAllowed='move';
+          e.dataTransfer.setData('application/x-workbench-favorites','move');
+        },
+        onDragEnd:end,
+      };
+    },
+    dropProps(target:string) {
+      return {
+        className:hover===target?'folder-drop':'',
+        onDragOver(e:React.DragEvent) {
+          if (!dragging.current.length) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect='move';
+          setHover(target);
+        },
+        onDragLeave(){setHover('');},
+        onDrop(e:React.DragEvent) {
+          e.preventDefault();
+          submit(dragging.current,target);
+          end();
+        },
+      };
+    },
+    feedback:<>
+      {notice && <p role="status">{notice}</p>}
+      {!items.length && move.isPending && <p role="status">正在移动…</p>}
+      {!items.length && move.isError && <p role="alert">{api.message(move.error)}</p>}
+      <Dialog open={!!items.length} title={'移动 ' + items.length + ' 条收藏到'} onClose={()=>{if (!move.isPending) setItems([]);}}>
+        {creating ? <CreateFolderForm onCreated={(id,name)=>{setCreating(false);submit(items,id,name);}}/> :
+          <div className="favorites-folders">
+            {folders.data?.map(f=><button key={f.id} type="button" disabled={move.isPending} onClick={()=>submit(items,f.id,f.name)}><Folder size={18}/>{f.name}</button>)}
+            <button type="button" disabled={move.isPending} onClick={()=>submit(items,'unfiled')}><Inbox size={18}/>未归档</button>
+            <button type="button" disabled={move.isPending} onClick={()=>setCreating(true)}><FolderPlus size={18}/>新建文件夹并移入</button>
+          </div>}
+        {move.isError && <p role="alert">{api.message(move.error)}</p>}
+        {folders.isError && <p role="alert">{api.message(folders.error)}</p>}
+      </Dialog>
+    </>,
+  };
 }

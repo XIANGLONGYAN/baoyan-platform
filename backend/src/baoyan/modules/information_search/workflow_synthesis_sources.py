@@ -1,6 +1,13 @@
 """Prepare attributable source facts without promoting unverified candidates to evidence."""
 import json
 
+def candidate_instructions(data):
+    if not data.get('zhihu_candidates'):
+        return ''
+    return ('已检索到知乎候选链接。候选标题不作证据，不概括未读内容，也不声称未找到知乎分享。'
+            '只写有正文证据的结论，省略检索状态。')
+
+
 def original_instructions(doc_ids):
     if not doc_ids:
         return ''

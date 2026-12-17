@@ -18,3 +18,41 @@
 .platform-list > section > :is(button:enabled,a.button):active { background:var(--accent); color:white; }
 .platform-list button:disabled { opacity:.65; cursor:default; }
 .platform-qr { display:block; width:12rem; max-width:100%; margin:var(--space-2) auto; }
+.platform-wechat { container-type:inline-size; }
+.platform-wechat .wechat-lookup {
+  display:grid;
+  grid-template-columns:minmax(7.5rem, 1fr) minmax(0, 2fr);
+  gap:var(--space-4);
+  margin:var(--space-6) 0;
+  align-items:end;
+}
+.wechat-lookup > label {
+  display:grid;
+  gap:var(--space-2);
+  min-width:0;
+  font-size:var(--font-sm);
+  font-weight:var(--weight-medium);
+}
+.wechat-lookup :is(input,select) { width:100%; min-width:0; min-height:44px; }
+.platform-wechat .wechat-lookup > button {
+  min-height:44px;
+  margin:0;
+  white-space:normal;
+  align-self:stretch;
+}
+.platform-wechat .wechat-lookup .button--primary { color:var(--surface); }
+.platform-wechat .wechat-lookup .button--secondary { justify-self:start; }
+.platform-wechat > h3:not(:first-child) {
+  padding-top:var(--space-4);
+  margin-top:var(--space-6);
+  border-top:1px solid var(--line);
+}
+.platform-wechat .wechat-result { padding-block:var(--space-3); }
+.platform-wechat .wechat-result > :is(p, h3) { margin-block:var(--space-2); }
+@container (max-width:22rem) {
+  .platform-wechat .wechat-lookup { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4) var(--space-3); }
+  .wechat-lookup > label { grid-column:1 / -1; }
+  .platform-wechat .wechat-lookup > button { padding-inline:var(--space-2); }
+  .platform-wechat .wechat-lookup .button--secondary { justify-self:stretch; }
+  .platform-wechat .wechat-lookup > button:only-of-type { grid-column:1 / -1; }
+}

@@ -148,6 +148,39 @@ def test_selection_rules_require_a_same_track_official_passage(policy):
     assert filter_admission_text(policy, question, {}, [('推免复试办法', policy)]) == policy
 
 
+@pytest.mark.parametrize('marks', ['""', '“”', '「」', '『』'])
+@pytest.mark.parametrize('brackets', ['()', '（）'])
+def test_quoted_stop_does_not_leak_half_a_discarded_policy(marks, brackets):
+    policy = f'官方要求{brackets[0]}通知原文：{marks[0]}学院要求成绩占90%。{marks[1]}{brackets[1]}是准备项目演示。'
+    experience = '另有材料提到有考生被问及答辩录像。'
+    assert filter_admission_text(policy + experience, '推免面试', {}) == experience
+    assert filter_admission_text(policy, '推免面试', {}) == ''
+
+
+@pytest.mark.asyncio
+async def test_removed_claim_cannot_keep_another_documents_citation_in_merge():
+    from baoyan.modules.information_search import workflow_model as model
+    from baoyan.modules.information_search.workflow_models import Composition
+
+    refs = [dict(doc_id=did, evidence_id='e1') for did in ('a', 'b')]
+    fact = '有考生被问及答辩录像。'
+    calls = []
+
+    async def runner(stage, data, choice, schema):
+        calls.append(data.get('previous_response_error'))
+        if len(calls) == 1:
+            return dict(answer_blocks=[dict(goal_id='g1', text='学院要求成绩占90%。' + fact, citations=refs)])
+        return dict(answer_blocks=[dict(goal_id='g1', text=fact, citations=refs[1:])])
+
+    doc = dict(doc_id='b', goal_id='g1', platform='zhihu', evidence=[
+        dict(evidence_id='e1', quote='我参加推免面试时，考官问到了答辩录像。')])
+    result = await model.call('compose', dict(question='推免面试', approved_materials=[doc], existing_cited_answers=[]),
+                              'deepseek-flash', Composition, model.Budget(), runner)
+    assert len(calls) == 2 and 'Separate sources' in calls[1]
+    assert result.answer_blocks[0].text == fact
+    assert [c.doc_id for c in result.answer_blocks[0].citations] == ['b']
+
+
 def test_keep_first_hand_detail_before_unverified_outcomes_and_remove_boilerplate():
     detail = '有考生提到面试结束后第二天出成绩并公布录取分数线，过线后联系导师签署双选表'
     story = '有同学提到，项目追问涉及分工、结果和实验依据。'

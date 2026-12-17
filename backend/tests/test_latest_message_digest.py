@@ -8,6 +8,32 @@ from baoyan.modules.message_sources.latest import SHANGHAI, create_router, lates
 from baoyan.modules.official_notices.store import NoticeStore
 
 
+def test_keyword_digest_merges_platform_aliases_without_merging_same_titles(tmp_path):
+    import sqlite3
+    from contextlib import closing
+
+    path = tmp_path / 'messages.db'
+    note = '0123456789abcdef01234567'
+    links = [
+        ('web', 'https://zhihu.com/question/123/answer/456?share=1'),
+        ('zhihu', 'https://www.zhihu.com/question/123/answer/456'),
+        ('zhihu', 'https://www.zhihu.com/question/123/answer/457'),
+        ('xiaohongshu', f'https://www.xiaohongshu.com/explore/{note}'),
+        ('web', f'https://www.xiaohongshu.com/discovery/item/{note}?from=share'),
+        ('web', 'https://example.edu.cn/news?id=1'),
+        ('web', 'https://example.edu.cn/news?id=2'),
+        ('diandian', f'https://www.xiaohongshu.com/search_result/{note}/detail'),
+        ('web', 'https://www.xiaohongshu.com/explore/0123456789abcdef01234568/detail'),
+    ]
+    with closing(sqlite3.connect(path)) as db:
+        db.execute('CREATE TABLE keyword_deliveries(owner TEXT,channel TEXT,received INTEGER,title TEXT,url TEXT)')
+        db.executemany("INSERT INTO keyword_deliveries VALUES('a',?,?,'同名通知',?)",
+                       [(channel, i, url) for i, (channel, url) in enumerate(links)])
+        db.commit()
+    feed = latest(None, tmp_path / 'follows.db', 'a', 'wechat', message_path=path)
+    assert [i.url for i in feed.items] == [links[i][1] for i in (8, 7, 6, 5, 2, 1)]
+
+
 def insert_notice(store, owner, identifier, received):
     url = 'https://example.edu/' + identifier
     body = json.dumps({'data': {'title': identifier}, 'source': {'url': url}})
@@ -52,6 +78,24 @@ def test_official_digest_uses_the_last_delivered_revision(tmp_path):
     assert [(item.title, item.url) for item in result.items] == [('second delivery', url)]
 
 
+def test_official_digest_resolves_publication_to_latest_matching_snapshot(tmp_path):
+    store = NoticeStore(tmp_path/'notices.db')
+    store.init()
+    received = datetime(2026, 12, 15, 5, tzinfo=SHANGHAI)
+    insert_notice(store, 'a', 'notice', received.isoformat())
+    url = 'https://example.edu/notice'
+    with store.db() as db:
+        for revision, published, title in [(1, 1, '初版'), (2, 1, '补充信息'), (3, 2, '修订版'), (4, 3, '尚未投递')]:
+            snapshot = json.dumps({'data': {'title': title}, 'source': {'url': url}})
+            db.execute('INSERT INTO notice_versions VALUES(?,?,?,?)', ('notice', 'a', revision, snapshot))
+            db.execute('INSERT INTO notice_publications VALUES(?,?,?,?,?)', ('a', 'notice', revision, str(published), published))
+        db.execute('UPDATE notices SET revision=4, body=? WHERE id=?', (snapshot, 'notice'))
+        db.execute('INSERT INTO notice_follow_news VALUES(?,?,?,?,?,?,?,?)',
+                   ('update', 'a', 'notice', 2, '大学', '学院', 'updated', received.isoformat()))
+    result = latest(store, tmp_path/'follows.db', 'a', 'official', received)
+    assert [(item.title, item.url) for item in result.items] == [('修订版', url)]
+
+
 def test_summary_cache_failure_and_empty(tmp_path, monkeypatch):
     store = NoticeStore(tmp_path/'notices.db')
     store.init()
@@ -89,6 +133,39 @@ def test_summary_cache_failure_and_empty(tmp_path, monkeypatch):
     for _ in range(2):
         assert summarize(result['version']).json() == {'text':'摘要'}
     assert len(calls) == 1
+
+def test_followed_originals_are_visible_on_first_visit_without_making_deliveries(tmp_path):
+    from baoyan.modules.information_search.wechat_preferences import PersonalStore
+    from baoyan.modules.message_sources.wechat_history import follow_history_sql
+
+    path = tmp_path / 'follow.db'
+    store = PersonalStore(path)
+    with store.database() as db:
+        for number, (owner, platform, target) in enumerate([
+            ('alice', 'wechat', 'biz:publisher01'), ('bob', 'wechat', 'biz:publisher02'),
+            ('alice', 'wechat', 'discovery:public'), ('alice', 'wechat', 'topic-discovery:topic'),
+            ('alice', 'zhihu', 'unrelated'), ('alice', 'wechat', 'biz:publisher06'),
+        ], start=1):
+            db.execute("INSERT INTO follows(id,owner,platform,target,label,criteria) VALUES(?,?,?,?,?,?)",
+                       (str(number), owner, platform, target, f'账号{number}', '{}'))
+            key = json.dumps([f'publisher0{number}', '12', '1'])
+            db.execute("INSERT INTO follow_evidence VALUES(?,?,?,?,?,?)",
+                       (str(number), key, f'文章{number}', f'https://mp.weixin.qq.com/s/post{number}', '摘录', 100 + number))
+    first = latest(None, path, 'alice', 'wechat')
+    assert [(i.title, i.source) for i in first.items] == [('文章6', '账号6'), ('文章1', '账号1')]
+    assert all(item.url.endswith('post' + item.title[-1]) for item in first.items)
+    assert [i.title for i in latest(None, path, 'bob', 'wechat').items] == ['文章2']
+    assert not latest(None, path, 'other', 'wechat').items
+    with store.database() as db:
+        assert db.execute("SELECT COUNT(*) FROM wechat_inbox").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM personal_wechat_articles").fetchone()[0] == 0
+        db.execute("INSERT OR IGNORE INTO personal_wechat_articles(owner,source_key,target,label,title,url,excerpt,found) "
+                   + follow_history_sql(), ('alice',))
+        assert db.execute("SELECT COUNT(*) FROM personal_wechat_articles").fetchone()[0] == 2
+    assert latest(None, path, 'alice', 'wechat') == first
+    with store.database() as db:
+        assert db.execute("SELECT COUNT(*) FROM wechat_inbox").fetchone()[0] == 0
+
 
 def test_wechat_history_survives_empty_inbox_and_remains_private(tmp_path):
     import sqlite3

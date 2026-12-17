@@ -25,7 +25,7 @@ const groups: Record<Bucket, string> = {
 function searchError(error: unknown) {
   if (error === offlineWrite) return offlineWrite.message;
   if (error instanceof ApiError) {
-    if (error.code === 'VERIFICATION_REQUIRED') return '微信要求验证，请在微信中打开原文查看。';
+    if (error.code === 'VERIFICATION_REQUIRED') return '工作台暂未读到原文，可直接打开查看。';
     if (error.code === 'FOLLOW_ARTICLE_UNAVAILABLE') return '暂时无法读取并核验这篇原文。';
     if (error.code === 'FOLLOW_TARGET_INVALID') return '此发布账号尚不在可关注的来源名单中。';
     if (error.code === 'MODEL_NOT_CONFIGURED') return '微信公开搜索尚未配置，请联系管理员。';
@@ -39,7 +39,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, onOpenVerifica
   managementOpen?: boolean;
   onFollowed?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
-  onOpenVerification?: () => void;
+  onOpenVerification?: (followId: string) => void;
 } = {}) {
   const heading = useId();
   const base = '/information-search';
@@ -134,8 +134,8 @@ export default function WechatSearch({ onFollowed, onDirtyChange, onOpenVerifica
           {state && <div className="digest-follow-controls">
             {state.verification ? <>
               <span>{state.verification.rechecking ? '已安排重新查新'
-                : state.error === 'FOLLOW_TEMPORARILY_UNAVAILABLE' ? '查新中断' : '等待微信验证'}</span>
-              {onOpenVerification && <button className="button button--secondary" type="button" onClick={onOpenVerification}>查看查新状态</button>}
+                : state.error === 'FOLLOW_TEMPORARILY_UNAVAILABLE' ? '查新中断' : '暂未读到微信原文'}</span>
+              {onOpenVerification && <button className="button button--secondary" type="button" onClick={() => onOpenVerification(f.id)}>查看查新状态</button>}
             </> : <>
               <span>{state.enabled && !state.baseline_only ? '已启用每日检查' : followStatus(state).label}</span>
               {!state.baseline_ready && <button className="button button--secondary" type="button" disabled={update.isPending} onClick={()=>update.mutate({id:f.id,enabled:!state.enabled})}>{followStatus(state).action}</button>}
@@ -200,7 +200,7 @@ export default function WechatSearch({ onFollowed, onDirtyChange, onOpenVerifica
             return <article className="wechat-result" key={item.url}>
             <h3><a href={item.url} target="_blank" rel="noreferrer" onClick={()=>{if(saved) read(saved);}}>{item.title || '打开微信原文'}</a></h3>
             <p>{groups[item.bucket]} · {item.publisher || '发布账号待核'} · {item.read_status === 'readable' ? '已读取原文'
-              : item.read_status === 'verification_required' ? '微信要求验证，可打开原文查看' : '原文暂时无法读取'}</p>
+              : item.read_status === 'verification_required' ? '工作台暂未读到正文，可打开原文查看' : '原文暂时无法读取'}</p>
             {item.follow_account && <button type="button" disabled={update.isPending} onClick={()=>update.mutate({url:item.url})}>关注发布公众号</button>}
             <LinkBookmark url={item.url} title={item.title} excerpt={item.excerpt ?? undefined}/>
             {item.excerpt && <p>{item.excerpt}</p>}

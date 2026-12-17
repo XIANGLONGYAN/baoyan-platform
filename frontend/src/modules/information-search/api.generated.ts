@@ -1828,6 +1828,8 @@ export interface components {
             task_id: string;
             /** Turn Id */
             turn_id: string;
+            /** Wechat Candidates */
+            wechat_candidates?: components["schemas"]["UnreadCandidate"][];
             wechat_verification?: components["schemas"]["WechatVerification"] | null;
             /**
              * Xhs Search Mode
@@ -1884,7 +1886,7 @@ export interface components {
              * @default account
              * @enum {string}
              */
-            mode: "account" | "article";
+            mode: "account" | "article" | "topic";
             /** Query */
             query: string;
         };

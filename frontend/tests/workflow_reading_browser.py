@@ -75,15 +75,15 @@ def verify(browser, width, base):
         window.wechatAttempts=0;
         window.addEventListener('message', ev=>{
           const {channel,action,url,requestId}=ev.data||{};
-          if(channel!=='yanlu-local-reader-v2'||action!=='read')return;
+          if(channel!=='yanlu-local-reader-v2')return;
           const port=ev.ports[0];
+          if(action==='ping')return port.postMessage({requestId,status:window.paired?'ready':'unpaired',zhihuStatus:!!window.paired});
+          if(action!=='read')return;
           const deliver=(name)=>port.postMessage({requestId, url,status:'ok',
             text:name+'面试中问了电极活性测试，还问了电化学测量误差。'});
           if(url.includes('zhihu.com')){
-            // First retry is manual; the reader connects during that handshake.
             ++window.zhihuAttempts;
-            if(window.zhihuAttempts <= 2) {
-              if(window.zhihuAttempts===2) window.dispatchEvent(new Event('yanlu-reader-connected'));
+            if(window.zhihuAttempts === 1) {
               return port.postMessage({requestId,status:'unpaired'});
             }
             port.onmessage=e=>{
@@ -105,15 +105,31 @@ def verify(browser, width, base):
         page.goto(url)
         if page.get_by_role('button', name='知道了', exact=True).count():
             page.get_by_role('button', name='知道了', exact=True).click()
-        zh = page.get_by_role('region', name='知乎线索')
+        zh = page.get_by_role('region', name='知乎', exact=True)
         wx = page.get_by_role('region', name='微信公众号验证')
-        zh.get_by_role('button', name='收藏待补读').click()
+        original = zh.get_by_role('link').first
+        target = original.get_attribute('href')
+        assert 'zhihu.com/' in target
+        ctx.route(target, lambda r:r.fulfill(content_type='text/html',body='Zhihu article fixture'))
+        with page.expect_popup() as opened:
+            original.click()
+        expect(opened.value).to_have_url(target)
+        opened.value.close()
+        assert not written and not sent
+        zh.get_by_role('button', name='收藏链接').click()
+        expect(zh.get_by_role('link', name='打开收藏')).to_be_visible()
+        expect(zh.get_by_text('补读',exact=False)).to_have_count(0)
+        assert page.evaluate('window.zhihuAttempts') == 0
+        page.evaluate("window.paired=true;window.dispatchEvent(new Event('yanlu-reader-connected'))")
         zh.get_by_role('button', name='用本机补读').click()
-        expect(zh.get_by_text('公开页面未取到全文。可连接本机阅读器后自动补读。')).to_be_visible()
+        expect(zh.get_by_text('链接已保存，可直接打开知乎原文。')).to_be_visible()
+        expect(zh.get_by_text('阅读器',exact=False)).to_have_count(0)
+        assert page.evaluate('window.zhihuAttempts') == 1 and not written and not sent
+        page.evaluate("window.dispatchEvent(new Event('yanlu-reader-connected'))")
         zh.get_by_role('button', name='用本机补读').click()
         confirm = zh.get_by_role('button', name='确认原文可读，继续补读')
         expect(confirm).to_be_visible()
-        assert page.evaluate("window.zhihuAttempts") == 3
+        assert page.evaluate("window.zhihuAttempts") == 2
         assert not sent and not written
         zh.get_by_role('button', name='停止本次补读').click()
         page.wait_for_function('window.stopped===true')
@@ -121,11 +137,11 @@ def verify(browser, width, base):
         assert not sent and not written
         zh.get_by_role('button', name='用本机补读').click()
         expect(confirm).to_be_visible()
-        assert page.evaluate("window.zhihuAttempts") == 4
+        assert page.evaluate("window.zhihuAttempts") == 3
         confirm.click()
         for index, (group, platform) in enumerate(((zh, '知乎'), (wx, '微信'))):
             if platform == '微信':
-                wx.get_by_role('button', name='已验证，继续搜索').click()
+                wx.get_by_role('button', name='返回后，继续搜索').click()
                 wx.get_by_role('button', name='收藏并用本机补读').click()
                 wx.get_by_role('button', name='停止本次补读').click()
                 page.wait_for_function('window.wxStopped === true')
@@ -148,7 +164,7 @@ def verify(browser, width, base):
         assert '测量误差' not in page.evaluate('JSON.stringify(sessionStorage)')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.reload()
-        expect(page.get_by_role('region', name='知乎线索').get_by_role('button', name='用模型补充回答')).to_be_visible()
+        expect(page.get_by_role('region', name='知乎', exact=True).get_by_role('button', name='用模型补充回答')).to_be_visible()
         expect(page.get_by_text('我的收藏 · 补充回答')).to_have_count(0)
         owner[0] = 'bob'
         page.goto(SITE + '/research')

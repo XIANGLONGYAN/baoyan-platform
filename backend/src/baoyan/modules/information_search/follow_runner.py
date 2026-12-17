@@ -9,16 +9,17 @@ import time
 from urllib.parse import urlsplit
 
 from baoyan.accounts import can_run_background_job
+from baoyan.modules.message_sources import wechat_operator
 from baoyan.modules.message_sources.wechat_search import (
     UNIVERSITY_WECHAT_IDS, article_key, candidate_url, public_source_article_links, publisher_public_pages, reviewed_public_column, search_wechat,
     named_public_pages, publication_retry_key, university_article_links, verified_identity,
 )
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import WebError
-from .api import Mentor, compact, identity_excerpt, scoped_query, source_url
+from .api import Mentor, identity_excerpt, matches_follow_terms, scoped_query, source_url
 from .follow_api import CAMPUS_NAMES
 from .wechat_invites import selected_publisher
-from .wechat_delivery import publisher_bucket
+from .wechat_delivery import publisher_bucket, university_column
 from .xhs import XhsSearchUnavailable
 from .xhs_queue import BUSY_CODES, search_xhs_in_worker
 
@@ -101,12 +102,12 @@ def wechat_evidence(follow, hits):
     return [(json.dumps(hit.source_key()), hit.title, hit.url, hit.excerpt or '') for hit in hits]
 
 
-async def collect_zhihu(query, searcher):
+async def collect_zhihu(query, searcher, *, since=None, checked_at=None):
     if searcher is None:
         raise WebError('ZHIHU_NOT_CONFIGURED')
     if not isinstance(query, str) or not 2 <= len(query) <= 96:
         raise WebError('FOLLOW_TARGET_INVALID')
-    terms = tuple(compact(word) for word in query.split())
+    terms = query.split()
     evidence = []
     try:
         hits = await searcher.search(query, count=3)
@@ -116,8 +117,11 @@ async def collect_zhihu(query, searcher):
             reason = 'ZHIHU_AUTH_REQUIRED'
         raise WebError(reason) from None
     for hit in hits:
-        passage = compact(f'{hit.title} {hit.excerpt}')
-        if not hit.excerpt or not all(word in passage for word in terms) or not source_url('zhihu', hit.url):
+        created = getattr(hit, 'created_at', None)
+        if type(created) is int and created > 0 and (
+                (since is not None and created < since) or (checked_at is not None and created > checked_at)):
+            continue
+        if not hit.excerpt or not matches_follow_terms(terms, hit.title, hit.excerpt) or not source_url('zhihu', hit.url):
             continue
         url = urlsplit(hit.url)
         key = hashlib.sha256((url.netloc + url.path.rstrip('/')).encode()).hexdigest()
@@ -150,10 +154,34 @@ async def search_unlisted_publisher(criteria, options, *, checked_at=None, follo
     # Optional operator-reviewed pages supplement discovery without changing account classification.
     pages = publisher_public_pages().get(criteria.get('publisher_id') or options.get('publisher_id'), [])
     public_only = criteria.get('public_column_only') is True
+    if criteria.get('university_column_url') and (
+            not public_only or university_column(criteria, pages) != criteria['university_column_url']):
+        raise WebError('FOLLOW_TARGET_INVALID')
     if public_only and not reviewed_public_column(pages):
         raise WebError('FOLLOW_TEMPORARILY_UNAVAILABLE')
     if not pages:
-        return await _search_unlisted_original(criteria, options, checked_at=checked_at)
+        known_directory_article = False
+        cutoff = criteria.get('follow_started_at')
+        if (criteria.get('unlisted_publisher') and type(checked_at) is int and type(cutoff) is int
+                and not publisher_terms(criteria)):
+            publisher = wechat_operator.find_publisher(criteria['name'])
+            if publisher and publisher.identifier == options.get('publisher_id'):
+                skipped = _history_keys(options)
+                lead = await wechat_operator.original(publisher, skip_keys=skipped, now=checked_at)
+                known_directory_article = bool(lead and not lead.items and lead._matched_history)
+                if lead and (wechat_check_error(lead.items) == 'VERIFICATION_REQUIRED' or any(
+                        hit._published_at > cutoff and json.dumps(hit.source_key()) not in skipped
+                        for hit in lead.items)):
+                    return lead
+        try:
+            return await _search_unlisted_original(criteria, options, checked_at=checked_at)
+        except WebError as error:
+            # The public directory can still deliver a future article without
+            # an index. Keep reporting the configuration error on this run.
+            if (known_directory_article and error.code == 'MODEL_NOT_CONFIGURED'
+                    and follow is not None and follow.get('recurring')):
+                follow['reviewed_history_only'] = True
+            raise
     progress = None
     position = criteria.get('reviewed_detail_position') if public_only and checked_at is not None else None
     deferred = position.get('undated', []) if isinstance(position, dict) else []
@@ -163,7 +191,10 @@ async def search_unlisted_publisher(criteria, options, *, checked_at=None, follo
     public = None
     urls = {}
     try:
-        async with asyncio.timeout(12):
+        # Scheduled column-only reads have no index fallback. Allow sequential
+        # originals to finish within run_due's 50s limit, reserving cleanup time.
+        scheduled_column = public_only and checked_at is not None and follow and follow.get('recurring')
+        async with asyncio.timeout(42 if scheduled_column else 12):
             skipped = _history_keys(options) if checked_at is not None else ()
             baseline = criteria.get('reviewed_baseline')
             if (baseline and checked_at is not None and follow and follow.get('recurring')
@@ -211,6 +242,7 @@ async def search_unlisted_publisher(criteria, options, *, checked_at=None, follo
         return public
     # A dated old original already checked on the public page may also rank
     # first in the live index. Skip that exact article, not the index search.
+    checked = {}
     if public and type(cutoff) is int and type(checked_at) is int:
         checked = {json.dumps(hit.source_key()): hit.url for hit in public.items
                    if verified_identity(hit) and hit.verified_publisher_id == options.get('publisher_id')
@@ -234,9 +266,15 @@ async def search_unlisted_publisher(criteria, options, *, checked_at=None, follo
             # Keep a healthy, owner-matched reviewed page on its usual schedule
             # without pretending the unavailable discovery index also succeeded.
             if (failure.code == 'MODEL_NOT_CONFIGURED' and follow is not None and follow.get('recurring')
-                    and public and public._matched_history and not public.items
+                    and public and urls and (public._matched_history or checked)
+                    and all(hit.url in checked.values() and hit.publisher == criteria['name'] for hit in public.items)
+                    and all(json.dumps(article_key(url)) in skipped or url in checked.values() for url in urls)
                     and named_public_pages(criteria['name']) == {criteria['publisher_id']: pages}):
                 follow['reviewed_history_only'] = True
+                # A school may add pre-subscription articles to its archive.
+                # Save their verified keys once, preserving the index error.
+                if checked:
+                    return public
             raise
         if public and any(verified_identity(hit) for hit in public.items):
             return public
@@ -362,10 +400,24 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None, check
             if selected_only and not selected_publisher(publisher):
                 raise WebError('FOLLOW_TARGET_INVALID')
             unlisted = criteria.get('unlisted_publisher') is True
+            chosen = criteria.get('university_column_url')
+            if recurring and criteria.get('public_column_only') and not chosen and not unlisted:
+                # Earlier column-only tasks have no pinned URL. Accept only
+                # today's exact named university listing, never broad search.
+                chosen = university_column(criteria)
+                if not chosen:
+                    raise WebError('FOLLOW_TARGET_INVALID')
+                criteria = {**criteria, 'university_column_url': chosen}
+            if recurring and criteria.get('public_column_only') and unlisted and bucket != 'unverified':
+                raise WebError('FOLLOW_TARGET_INVALID')
+            if chosen and (not recurring or not criteria.get('public_column_only') or bucket != 'university'
+                           or university_column(criteria) != chosen):
+                raise WebError('FOLLOW_TARGET_INVALID')
             options = {'publisher_id': publisher, 'short_links': follow.get('short_links')}
             if retry_url:
                 result = await _resume_targeted(follow, retry_url, check_pending=check_pending, allow_unlisted_publisher=unlisted, **options)
-            elif unlisted:
+            elif chosen or unlisted or (recurring and bucket == 'university' and
+                              publisher in named_public_pages(criteria['name'])):
                 if recurring and criteria.get('public_column_only') is True and check_pending is not None:
                     options['check_pending'] = check_pending
                 result = await search_unlisted_publisher(
@@ -382,11 +434,15 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None, check
                 raise WebError('FOLLOW_TARGET_INVALID')
             if recurring and publisher_bucket(follow['target'], criteria) != bucket:
                 raise WebError('FOLLOW_TARGET_INVALID')
+            if chosen and university_column(criteria) != chosen:
+                raise WebError('FOLLOW_TARGET_INVALID')
             hits = [hit for hit in result.items if hit.read_status == 'readable'
                     and source_url('wechat', hit.url) and (hit.bucket != 'unverified' or
                         (unlisted and verified_identity(hit) and hit.verified_publisher_id == publisher))
                     and (not recurring or (hit.verified_publisher_id == publisher and hit.bucket == bucket))]
             error = wechat_check_error(result.items, follow)
+            if not error and follow.get('reviewed_history_only'):
+                error = 'MODEL_NOT_CONFIGURED'
             if recurring and not hits and not error and not result._matched_history:
                 error = 'FOLLOW_NO_VERIFIED_ARTICLES'
             if recurring and result._matched_history:
@@ -409,7 +465,8 @@ async def collect(follow, *, task_store, xhs_enabled, zhihu_searcher=None, check
         return wechat_evidence(follow, hits), error
 
     if follow['platform'] == 'zhihu':
-        return await collect_zhihu(criteria.get('query'), zhihu_searcher)
+        return await collect_zhihu(criteria.get('query'), zhihu_searcher,
+                                   since=follow.get('zhihu_since'), checked_at=follow.get('checked_at'))
     if follow['platform'] != 'xiaohongshu':
         raise WebError('FOLLOW_TARGET_INVALID')
     if not xhs_enabled:

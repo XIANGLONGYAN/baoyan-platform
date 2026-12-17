@@ -33,6 +33,8 @@ def deliveries(db):
 
 @pytest.mark.parametrize('failure', [
     ('diandian', 'DIANDIAN_LOGIN_REQUIRED'), ('web', 'MODEL_QUOTA_OR_AUTH'), ('zhihu', 'ZHIHU_HTTP_401'),
+    ('diandian', 'DIANDIAN_NETWORK_RESTRICTED'), ('zhihu', 'ZHIHU_HTTP_403'),
+    ('zhihu', 'ZHIHU_API_20001'), ('zhihu', 'ZHIHU_HTTP_429'),
 ])
 def test_multi_keyword_outage_yields_to_other_accounts_and_recovers(tmp_path, failure):
     db = tmp_path / 'jobs'

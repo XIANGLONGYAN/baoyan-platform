@@ -432,6 +432,158 @@ async def test_goal_scoped_vocabulary_clarification_can_be_answered(tmp_path,leg
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('question,expected', [
+    ('华南理工大学材料学院2026年推免复试怎么安排？', '材料学院'),
+    ('华南理工大学2026年推免复试怎么安排？', ''),
+])
+async def test_skipped_department_cannot_prompt_again_on_model_recheck(tmp_path, question, expected):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    normal = fixture.model
+    field = 'goals.g1.department'
+
+    async def interpret(stage, data, choice, schema):
+        result = await normal(stage, data, choice, schema)
+        if stage == 'interpret':
+            source = 'turn:' + data['turn_id']
+            result['scope_patch']['goals.g1.school'] = dict(value='华南理工大学', status='explicit', source=source)
+            if data['confirmation_events']:
+                result['scope_patch'][field] = dict(value='旧学院', status='needs_recheck', source=source)
+            else:
+                result.update(action='ask_user', questions=[dict(field=field, question='确认院系？', can_skip=True)])
+        return result
+
+    fixture.model = interpret
+    _, app, _ = setup(tmp_path, fixture)
+    req = body(question=question)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        first = (await client.post('/w/workflow/turns', json=req)).json()
+        assert first['state'] == 'awaiting_user'
+        result = (await client.post(f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}/confirm",
+                                    json={'confirmations': [dict(field=field, skipped=True)]})).json()
+    assert result['state'] == 'completed' and fixture.searches
+    planned = next(data for stage, data in fixture.calls if stage == 'queries')
+    assert (planned['goals'][0]['department']['value'] or '') == expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('suffix,required,expected', [
+    ('不限学院，不限年份。', False, []),
+    ('院系不限，年份不限。', False, []),
+    ('不限学院。', False, ['time_range']),
+    ('不限学院，不限年份。', True, ['department']),
+    ('并非不限学院，年份不限。', False, ['department']),
+    ('院系不限于数学学院。', False, ['department', 'time_range']),
+])
+async def test_first_search_does_not_ask_for_explicitly_open_fields(tmp_path, suffix, required, expected):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    normal = fixture.model
+
+    async def interpret(stage, data, choice, schema):
+        result = await normal(stage, data, choice, schema)
+        if stage == 'interpret':
+            source = 'turn:' + data['turn_id']
+            result['scope_patch'] = {
+                'goals.g1.school': dict(value='同济大学', status='explicit', source=source),
+                'goals.g1.content': dict(value='夏令营报名', status='explicit', source=source),
+                'goals.g1.platforms': dict(value=['official'], status='explicit', source=source),
+            }
+            result.update(action='ask_user', questions=[
+                dict(field='goals.g1.department', question='哪个学院？', can_skip=not required),
+                dict(field='goals.g1.time_range', question='哪年？', can_skip=True)])
+        return result
+
+    fixture.model = interpret
+    _, app, _ = setup(tmp_path, fixture)
+    req = body(question='同济大学夏令营如何报名参加？' + suffix)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        result = (await client.post('/w/workflow/turns', json=req)).raise_for_status().json()
+    assert result['state'] == ('awaiting_user' if expected else 'completed')
+    assert [q['field'].split('.')[-1] for q in result['questions']] == expected
+    if not expected:
+        planned = next(data for stage, data in fixture.calls if stage == 'queries')['goals'][0]
+        assert all(planned[k]['status'] == 'unrestricted' for k in ('department', 'time_range'))
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('suffix,required,source,ready', [
+    ('只看小红书，直接搜索。', False, '', True),
+    ('请直接搜索', False, '', True),
+    ('不要直接搜索', False, '', False),
+    ('对比其他学院，直接搜索', False, '', False),
+    ('直接搜索', True, '', False),
+    ('直接搜索', False, 'https://www.xjtu.edu.cn/', True),
+    ('直接搜索', False, 'verified', False),
+    ('直接搜索', False, 'other_school', True),
+])
+async def test_direct_search_keeps_literal_department(tmp_path, suffix, required, source, ready):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    normal = fixture.model
+    field = 'goals.g1.department'
+
+    async def interpret(stage, data, choice, schema):
+        result = await normal(stage, data, choice, schema)
+        if stage == 'interpret':
+            for key, value in [('goals.g1.school', '西安交通大学'), (field, '材料学院')]:
+                result['scope_patch'][key] = dict(value=value, status='explicit', source='turn:' + data['turn_id'])
+            result.update(action='ask_user', questions=[dict(field=field, question='确认学院全称？',
+                          can_skip=not required, options=['材料科学与工程学院'], source_url=source)])
+            if source in ('verified', 'other_school'):
+                result.update(action='verify_official', questions=[],
+                              official_checks=[dict(field=field, expression='西安交通大学材料学院')])
+        return result
+
+    fixture.model = interpret
+    _, app, runtime = setup(tmp_path, fixture)
+
+    async def verify(expression, choice):
+        if source == 'other_school':
+            return dict(school='上海交通大学', department='材料科学与工程学院', source_url='https://www.sjtu.edu.cn/')
+        return dict(school='西安交通大学', department='材料科学与工程学院', source_url='https://www.xjtu.edu.cn/')
+
+    runtime.verify = verify
+    req = body(question='仅搜索小红书，西安交通大学材料学院2026年推免复试的面试经验有哪些？不限制方向，' + suffix)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        result = (await client.post('/w/workflow/turns', json=req)).json()
+    assert result['state'] == ('completed' if ready else 'awaiting_user')
+    if ready:
+        planned = next(data for stage, data in fixture.calls if stage == 'queries')
+        assert planned['goals'][0]['department']['value'] == '材料学院'
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('suffix,expected', [('直接搜索。', 'completed'), ('', 'awaiting_user')])
+async def test_followup_direct_department(tmp_path, suffix, expected):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    normal = fixture.model
+    first = body()
+
+    async def interpret(stage, data, choice, schema):
+        result = await normal(stage, data, choice, schema)
+        if stage == 'interpret' and data['turn_id'] != first['turn_id']:
+            field = 'goals.g1.department'
+            for key, value in [('goals.g1.school', '西安交通大学'), (field, '材料学院')]:
+                result['scope_patch'][key] = dict(value=value, status='explicit', source='turn:' + data['turn_id'])
+            result.update(action='verify_official', questions=[],
+                          official_checks=[dict(field=field, expression='西安交通大学材料学院')])
+        return result
+
+    async def unverified(expression, choice):
+        return None
+
+    fixture.model = interpret
+    _, app, runtime = setup(tmp_path, fixture)
+    runtime.verify = unverified
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        assert (await client.post('/w/workflow/turns', json=first)).json()['state'] == 'completed'
+        follow = body(first['task_id'], 1, '换成2026年，西安交通大学材料学院推免复试考核内容是什么？' + suffix)
+        assert (await client.post('/w/workflow/turns', json=follow)).json()['state'] == expected
+
+
+@pytest.mark.asyncio
 async def test_skipping_optional_questions_keeps_original_department_and_starts_search(tmp_path):
     fixture = Fixture()
     fixture.cache_sufficient = True
@@ -586,6 +738,27 @@ async def test_followup_excluding_one_source_preserves_previous_subset(tmp_path,
         result = (await client.post('/w/workflow/turns', json=second)).json()
         assert result['state'] == 'completed'
         assert [target for _, _, targets in fixture.searches for target in targets] == ['official'] or not fixture.searches
+        assert result['cards'] and all(card['platform'] == 'official' for card in result['cards'])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('question', ['哪些有官网原文依据？', '其中哪些是官网明确要求的？'])
+async def test_official_evidence_followup_does_not_repeat_social_search(tmp_path, question):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    _, app, _ = setup(tmp_path, fixture)
+    first = body(question='只看官网和知乎，查面试安排')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        initial = (await client.post('/w/workflow/turns', json=first)).json()
+        assert set(initial['platform_status']) == {'official', 'zhihu'}
+        fixture.searches.clear()
+        fixture.calls.clear()
+        second = body(task=first['task_id'], version=initial['scope_version'], question=question)
+        result = (await client.post('/w/workflow/turns', json=second)).json()
+        assert result['state'] == 'completed'
+        assert all(stage != 'interpret' for stage, _ in fixture.calls)
+        assert set(result['platform_status']) == {'official'}
+        assert all(set(targets) == {'official'} for _, _, targets in fixture.searches)
         assert result['cards'] and all(card['platform'] == 'official' for card in result['cards'])
 
 
@@ -807,6 +980,29 @@ async def test_followup_deduplicates_same_snapshot_across_historical_ids(tmp_pat
 
 
 @pytest.mark.asyncio
+async def test_zhihu_unread_leads_only_are_partial_after_reopening(tmp_path):
+    fixture = Fixture()
+
+    async def retrieve(payload, owner, **kwargs):
+        sources = []
+        if payload.sources == ['zhihu']:
+            sources.append(Source(platform='zhihu', title='面试经历', url='https://zhuanlan.zhihu.com/p/123',
+                                  read_status='excerpt_only', excerpt='尚未读取正文'))
+        return SearchResponse(blocks=[SearchBlock(status='no_evidence', sources=sources,
+                                                  blocked_sources=[], points=[])])
+
+    fixture.execute = retrieve
+    _, app, runtime = setup(tmp_path, fixture)
+    request = body(question='只查知乎，面试经验有哪些？')
+    path = f"/w/workflow/tasks/{request['task_id']}/turns/{request['turn_id']}"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        result = (await client.post('/w/workflow/turns', json=request)).json()
+        assert (await client.get(path)).json() == result
+    assert result['zhihu_candidates'] and not result['cards']
+    assert result['platform_status']['zhihu'] == 'partial'
+
+
+@pytest.mark.asyncio
 async def test_distinct_channel_reasons_survive_a_partial_search(tmp_path):
     fixture = Fixture()
     normal = fixture.execute
@@ -833,6 +1029,9 @@ async def test_distinct_channel_reasons_survive_a_partial_search(tmp_path):
     assert result['platform_reasons'] == {'wechat': 'verification_required', 'official': 'connection_failed', 'zhihu': 'rate_limited'}
     assert result['platform_status']['zhihu'] == 'partial'
     assert result['zhihu_candidates'] and all(card['platform'] != 'zhihu' for card in result['cards'])
+    summary = next(data for stage, data in fixture.calls if stage == 'compose')
+    assert '已检索到知乎候选链接' in summary['coverage_summary']['instructions']
+    assert '可点候选' not in str(summary['approved_materials'])
 
 
 @pytest.mark.asyncio
@@ -1005,6 +1204,8 @@ async def test_search_reads_explicit_official_and_wechat_originals(tmp_path, mon
         assert {c['url'] for c in mixed['cards']} == {official, wechat}
         assert mixed['platform_status']['xiaohongshu'] == 'unavailable'
         assert mixed['platform_reasons']['xiaohongshu'] == 'DIANDIAN_LOGIN_REQUIRED'
+        assert mixed['diandian_available'] is False
+        assert mixed['diandian_reports'][0]['status'] == 'unavailable'
 
         calls.clear()
         query = f'只查院校官网 {official} ，排除微信公众号 {wechat} 。'

@@ -9,6 +9,44 @@ from test_notice_official_only import complete, panel
 from test_notice_quota import DATE, STOP, TITLE, host
 
 
+@pytest.mark.parametrize('stage', ['claimed', 'saved'])
+def test_startup_completes_pending_school_title_once(host, panel, stage):
+    panel(official_only=True)
+    complete(host)
+    host.rows.append((STOP, TITLE + '三', DATE))
+    host.clock += timedelta(minutes=10)
+    queue = []
+    identifier = f.dispatch_due(host.store, queue.append, instant=host.clock)
+    assert queue == [identifier] and identifier
+
+    def execute():
+        service.execute(identifier, host.store, engine=lambda job, db: service.run(
+            job, db, web=host, model=host.model))
+        assert host.store.get(identifier)['status'] == 'succeeded'
+
+    if stage == 'claimed':
+        assert host.store.claim(identifier)
+    else:
+        execute()
+    assert not host.daily()
+    reads = list(host.reads)
+    host.store = type(host.store)(host.store.path)
+    host.store.init()
+    assert host.store.recover() == int(stage == 'claimed')
+    if stage == 'claimed':
+        assert host.store.queued_ids() == [identifier]
+        execute()
+        assert not f.finish(host.store, host.store.get(identifier))
+    else:
+        assert reads == host.reads
+    assert not host.store.recover()
+    assert not host.store.queued_ids()
+    assert not f.finish(host.store, host.store.get(identifier))
+    assert [item.url for item in host.daily()] == [STOP]
+    assert not host.daily('two')
+    assert not host.calls
+
+
 @pytest.mark.parametrize('stage', ['checkpoint', 'before_commit', 'timeout', 'second_crash', 'queued'])
 def test_unfinished_title_waits_for_next_authorized_check(host, panel, stage, monkeypatch):
     panel(official_only=True)

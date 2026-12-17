@@ -22,6 +22,14 @@ ANSWER_STYLE = (
     '没有证据的招生名额、职称等内容省略，不在结尾追加“以上是个人转述、未经逐一核实、'
     '不宜直接采信、建议联系前以官网为准”等整段套话。保留用户明确问及的具体证据缺口。'
 )
+MULTI_SOURCE_STYLE = (
+    '\n多来源回答的第一条 answer_blocks 用一到两句给出最有用的结论，引用支撑它的原文。'
+    '其他条目每条只写一个来源独有的要点并附该来源的 citations，避免重复概括。'
+    '同一目标尽量按院校官网、小红书、微信公众号、知乎的顺序整理。'
+    '页面根据原文分组，正文不写来源标题、编号、检索过程或上游助手名称。'
+    '没有可用内容的来源直接省略，链接和标题不能代替正文证据。'
+    '多个学校或目标分别回答，推荐导师时仍按每位导师一条。'
+)
 _EXPERIENCE_TAIL = re.compile(
     r'(?<=[。！？\n])\s*(?:这些|以上|上述)(?:内容|信息|评价|说法)?(?:均|都)?(?:是|为|属于)'
     r'(?:个人|学生|同学|网友)(?:整理的|分享的)?(?:体验性转述|经验转述|个人体验|经验分享|主观评价)'
@@ -74,7 +82,7 @@ _EXCLUDED_TRACK = re.compile(
     r'(?:本次|本校)?(?:推免|保研|推荐免试|统考|考研|博士|直博)'
 )
 _INCLUSIVE_RECOMMENDATION = re.compile(
-    r'((?:推荐免试|推免)(?:攻读)?(?:硕士)?(?:研究生|生))\s*[（(]\s*(?:含|包括)\s*直博生?\s*[）)]'
+    r'((?:(?:推荐免试|推免)(?:攻读)?|免试攻读)(?:硕士(?:学位)?)?(?:研究生|生))\s*[（(]\s*(?:含|包括)\s*直博生?\s*[）)]'
 )
 _ATTRIBUTION = (
     r'(?:学校|学院|院系|官网|招生办|校方|官方)(?:级)?(?:发布的|公布的|的)?'
@@ -118,9 +126,14 @@ _STOCK_END = re.compile(
 def _sentences(text):
     """Keep punctuation inside quoted excerpts together with the attribution."""
     start = 0
-    for match in re.finditer(r'“[^”\n]*”|[。！？\n]', text):
-        if match[0].startswith('“') and match[0][-2] not in '。！？':
-            continue
+    for match in re.finditer(r'“[^”\n]*”|「[^」\n]*」|『[^』\n]*』|"[^"\n]*"|[。！？\n]', text):
+        if len(match[0]) > 1:
+            # A quotation inside a parenthesis or clause can end with its own
+            # stop. Never detach the closing bracket and the rest of the claim.
+            if match[0][-2] not in '。！？' or re.match(
+                r'[ \t]*[）)】\]，,。！？、；;：:]', text[match.end():]
+            ):
+                continue
         yield text[start:match.end()]
         start = match.end()
     yield text[start:]
@@ -211,13 +224,33 @@ def receiving_interview(question, goal):
     return bool(re.search('复试|面试|面经|英语考核|项目追问|招生预选拔|接收推免', intent))
 
 
+def _other_recommendation_year(title, question, goal):
+    if not _TRACKS[0].search(title) or re.search('不限年份|历年|比较|对比|近[两二三五0-9]+年', question):
+        return False
+    period = goal.get('time_range') or {}
+    years = set(re.findall(r'(?<!\d)(20\d{2})年', question))
+    if not years and period.get('status') not in ('unrestricted', 'skipped', 'missing'):
+        years = set(re.findall(r'(?<!\d)(20\d{2})(?!\d)', str(period.get('value') or '')))
+    headings = set(re.findall(r'(?<!\d)(20\d{2})年', title))
+    return len(years) == len(headings) == 1 and years != headings
+
+
 def unrelated_nomination_notice(title, body, question, goal):
-    """Distinguish local degree nomination even when its form is also called 预审."""
+    """Exclude camp-only and home-school nomination notices from receiving interviews."""
     if not receiving_interview(question, goal):
         return False
     title, body = _compact(title), _compact(body)
+    if '夏令营' in title and not _TRACKS[0].search(title) and not _camp_requested(question, goal):
+        return True
+    if _other_recommendation_year(title, question, goal):
+        return True
     if re.search('接收|招收|面试|复试|招生', title):
         return False
+    if (re.search(r'推荐免试(?:硕士)?研究生工作(?:实施)?细则', title)
+            and re.search('推荐优秀(?:应届)?本科毕业生|推免生遴选', body)
+            and re.search('推荐名额|拟推荐名单|推免排名', body)
+            and not re.search('接收推免|接收推荐免试', body)):
+        return True
     # Bare undergraduate directories can contain announcements for both sides.
     if re.fullmatch('本科(?:生|教育|教学)?', title):
         return bool(re.search('(?:本科)?推免(?:生)?拟推荐名单公示', body)
@@ -226,6 +259,28 @@ def unrelated_nomination_notice(title, body, question, goal):
                           '推免生推荐工作|推免(?:生)?拟推荐名单', title)
                 and re.search('推免生遴选|推免遴选|推荐资格|推免资格|推免排名|综合评价体系|科研成果赋分|'
                               '遴选总成绩|推荐名额|拟推荐名单|推免生推荐报名条件', body))
+
+
+def unrelated_index_lead(title, preview, question, goal):
+    """An unread lead needs only plausible relevance, unlike a direct quote."""
+    if '夏令营' in title and re.search(r'(?:不看|不包括|排除|不要|不含|不考虑)\s*夏令营', question):
+        return True
+    # Preserve both sides of an explicit comparison even with a prior stage.
+    tracks = _admission_tracks({'question': question}, {}) or _admission_tracks({'question': question}, goal)
+    if len(tracks) != 1:
+        return False
+    named = _EXCLUDED_TRACK.sub('', title)
+    if (any(track.search(named) for track in _TRACKS if track != tracks[0])
+            and not tracks[0].search(named + ' ' + _EXCLUDED_TRACK.sub('', preview))):
+        return True
+    # Cohort year and interview year can differ. Check the requested content.
+    if (re.search('招募令|招募公告|招收意向书', title) and receiving_interview(question, goal)
+            and not re.search('招募|招收|招生|历年|比较|对比', question)
+            and not re.search('面试|面经|复试|考核|机试', title + ' ' + preview)):
+        return True
+    # Previous years' experiences can be helpful. Only discard stale notices.
+    return bool(re.search('简章|通知|公告|办法|细则|规定|公示|章程', title)
+                and unrelated_nomination_notice(title, preview, question, goal))
 
 
 def matching_notice_excerpt(text, title, question, goal):
@@ -242,6 +297,7 @@ def matching_notice_excerpt(text, title, question, goal):
 
 
 _EXPERIENCE_VOICE = re.compile(
+    r'有(?:考生|学生|同学)在[^。！？；，\n]{0,40}(?:面试|复试|口试)(?:中|时)被问及|'
     r'(?:考生|同学|学长|学姐|学生|面试者|参加者|过来人|往届生)(?:们)?(?:曾|也|还)?(?:提到|表示|回忆|分享|反馈|反映|描述|说|称|透露|遇到|被问)'
     r'|(?:据|根据)(?:往届)?(?:面经|考生经验|面试经验)|(?:被要求|(?:老师|面试官)(?:会|多|一般|通常)?(?:用英文)?(?:追问|提问|问))'
 )
@@ -458,6 +514,12 @@ def _filter_assessment_claims(result, data):
                 item.decision = 'discard'
 
 
+def _cohorts(text):
+    # A selection date does not establish either the graduation or entry cohort.
+    return {(year, '届' if marker in ('届', '年毕业') else '级')
+            for year, marker in re.findall(r'(?<!\d)(20\d{2})(届|级|年毕业|年入学)', _compact(text))}
+
+
 def _admission_answer(block, data):
     goal = next((g for g in data.get('goals', []) if g.get('goal_id') == block.goal_id), {})
     cited = {(c.doc_id, c.evidence_id) for c in block.citations}
@@ -482,6 +544,25 @@ def _admission_answer(block, data):
             passages.append(doc['answer'])
     question = data.get('question', '')
     text = filter_admission_text(block.text, question, goal, quotes)
+    if _cohorts(text) and _admission_tracks({'question': question}, goal):
+        supported = set()
+        for passage in passages:
+            supported.update(_cohorts(passage))
+        official = set()
+        for title, quote in quotes:
+            official.update(_cohorts(title or ''))
+            official.update(_cohorts(quote))
+        supported.update(official)
+
+        def supported_cohort(sentence):
+            labels = _cohorts(sentence)
+            # A social paraphrase can describe a student's experience, but
+            # cannot establish which graduating class a policy is open to.
+            if re.search('面向|仅限|招收|接收|限于|适用|要求|须为|应为', sentence):
+                return labels <= official
+            return labels <= supported
+
+        text = ''.join(s for s in _sentences(text) if supported_cohort(s)).strip()
     text = mentor_answer.ground_roles(text, quotes)
     check = _interview_context(question, goal) or _INTERVIEW_CONTEXT.search(text)
     if check:
@@ -506,6 +587,11 @@ def filter_admission_text(text, question, goal, quotes=()):
         return text
     target = tracks[0]
     other = [t for t in _TRACKS if t != target]
+    content = goal.get('content')
+    if isinstance(content, dict):
+        content = content.get('value')
+    submission_only = isinstance(content, str) and re.fullmatch(
+        r'(?:20\d{2}年?)?(?:接收)?推免生?(?:申请|报名)?材料提交截止(?:时间|日期)', _compact(content))
     omit_camp = target == _TRACKS[0] and not _camp_requested(question, goal)
     eligible = []
     for title, quote in quotes:
@@ -524,6 +610,8 @@ def filter_admission_text(text, question, goal, quotes=()):
             return True
         rule = _RULE.search(sentence) or _OUTCOME.search(sentence) or ('分钟' in sentence and not _ANECDOTE.search(sentence))
         if target == _TRACKS[0]:
+            if submission_only and admission_evidence.other_step_date(sentence, quotes):
+                return False
             if (not _NUMERIC.search(sentence) and not _OUTCOME.search(sentence) and not _TRACKS[1].search(sentence)
                     and admission_evidence.exact_condition(sentence, quotes)):
                 return True
@@ -546,12 +634,14 @@ def filter_admission_text(text, question, goal, quotes=()):
                                    and all(literal in quote for literal in literals) for quote in eligible)
 
     def checked(sentence):
+        if target == _TRACKS[0] and admission_evidence.unsupported_calendar_year(sentence, quotes):
+            return ''
         if supported(sentence):
             return sentence
         # A first-hand report may end in an unsupported claim about selection.
         # Keep only independently readable experience before that claim. Never
         # detach an excerpt from a quote or an official attribution.
-        if '“' in sentence or re.search(_ATTRIBUTION, sentence):
+        if re.search(r'[“「『"]', sentence) or re.search(_ATTRIBUTION, sentence):
             return ''
         stops = [_OUTCOME.search(sentence), _RULE.search(sentence)]
         if omit_camp:
@@ -569,6 +659,17 @@ def filter_admission_text(text, question, goal, quotes=()):
         return ''
 
     kept = ''.join(checked(s) for s in _sentences(text)).strip()
+    if submission_only and not re.search(r'\d{1,2}月\d{1,2}日', kept) and (
+            re.fullmatch(r'(?:这一|该|上述|以上|这个)?截止时间适用于[^。]+[。]?', kept)
+            or re.fullmatch(r'这(?:是|一时间是)[^。]+(?:不是|并非)[^。]+截止时间[。]?', kept)
+            or ('预报名系统' in kept and '填写申请信息提交' in kept and '材料' not in kept)):
+        return ''
+    # If filtering removed the underlying claim, an unanchored qualifier
+    # must not become a stand-alone answer. Keep scope on substantive text.
+    if re.fullmatch(r'(?:以上|上述)(?:内容|要求|条件)?(?:仅|只)?(?:是|为|属于)(?:该|本|这个)(?:学院|院系|学部)的?'
+                    r'(?:实施方案|工作方案|要求|规定|条件)[，,](?:并非|不是|不代表)全校(?:统一)?'
+                    r'(?:规定|要求|标准|条件|方案)[。！]?', kept):
+        return ''
     return re.sub(r'\n{3,}', '\n\n', kept)
 
 
@@ -668,6 +769,8 @@ async def model_json(stage, data, choice, schema, *, prompt_override=None):
         instructions += '\n' + ANSWER_STYLE
         if prompt_override is None:
             instructions += STANDALONE_ANSWER_STYLE
+            if len({item['platform'] for item in data.get('approved_materials', []) if item.get('platform')}) > 1:
+                instructions += MULTI_SOURCE_STYLE
             instructions += ('\n导师筛选只为每位匹配者生成一个 answer_blocks 元素，把同一人的依据合在一起。'
                              '每人通常 80 到 140 字。优先给出姓名、所问方向与具体研究实例。正文不提字段名或引用位置。'
                              '区分项目负责人和课题组负责人。只有课题组主页链接或主持项目的记录时，不写主持、领导该组。'
@@ -765,7 +868,14 @@ async def call(stage, data, choice, schema, budget, runner=None, validator=None)
             if stage == 'compose' and getattr(result, 'answer_blocks', []):
                 for block in result.answer_blocks:
                     block.text = clean_answer_text(block.text)
-                    block.text = _admission_answer(block, data)
+                    approved = _admission_answer(block, data)
+                    if ('existing_cited_answers' in data and approved and approved != block.text
+                            and len({c.doc_id for c in block.citations}) > 1):
+                        # The citations belong to the whole block. After a claim
+                        # is removed we cannot assign them to the surviving text.
+                        raise ValueError('Separate sources into individual answer blocks with their own citations. '
+                                         'Keep only supported claims, distinguishing official rules and experiences.')
+                    block.text = approved
                 result.answer_blocks = [b for b in result.answer_blocks if b.text]
                 if not result.answer_blocks:
                     raise ValueError('Omit unsupported admission rules and other tracks. Give cited personal examples only.')

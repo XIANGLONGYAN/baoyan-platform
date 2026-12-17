@@ -22,9 +22,11 @@ let bindingQueue = Promise.resolve();
 chrome.action.onClicked.addListener((tab) => {
   bindingQueue = bindingQueue.catch(() => {}).then(() => bindTab(tab));
 });
-async function bindTab(tab) {
+async function bindTab(tab, expected) {
   let ok = false;
+  let different = false;
   try {
+    if (tab.incognito) throw new Error("private window");
     let identity;
     try {
       identity = await chrome.tabs.sendMessage(tab.id, { action: "identify" });
@@ -41,12 +43,19 @@ async function bindTab(tab) {
     }
     const { userId, origin } = identity;
     const { binding } = await chrome.storage.local.get("binding");
+    different = !!(binding && userId && origins.has(origin) &&
+      (binding.origin !== origin || binding.userId !== userId));
+    if (!expected && !binding && userId && origins.has(origin)) {
+      await showConfirmation(tab, { userId, origin });
+      return "opened";
+    }
     if (
+      (!expected || (origin === expected.origin && userId === expected.userId)) &&
       origins.has(origin) &&
       userId &&
-      (!binding || (await paired(origin, userId)))
+      !different
     ) {
-      await chrome.storage.local.set({ binding: { origin, userId } });
+      if (expected) await chrome.storage.local.set({ binding: { origin, userId } });
       await chrome.tabs.sendMessage(tab.id, { action: "connected" });
       ok = true;
     }
@@ -60,7 +69,95 @@ async function bindTab(tab) {
       ? "已绑定当前工作台账号"
       : "请在已登录工作台绑定；其他账号请使用独立浏览器配置",
   });
+  return ok ? "ready" : different ? "different" : "unavailable";
 }
+
+// Offer a one-click handoff only on first installation, never on update.
+// Only the extension's own confirmation page may initiate this binding.
+chrome.runtime.onInstalled.addListener(({reason}) => {
+  if (reason === "install" || reason === "update")
+    bindingQueue = bindingQueue.catch(() => {}).then(() => offerConnection(reason)).catch(() => {});
+});
+async function offerConnection(reason) {
+  const patterns = [...origins].map(origin => {
+    const url = new URL(origin);
+    return url.protocol + "//" + url.hostname + "/research*";
+  });
+  const tabs = (await chrome.tabs.query({url:patterns})).filter(tab => {
+    if (!tab.url || tab.incognito) return false;
+    const url = new URL(tab.url);
+    return origins.has(url.origin) && (url.pathname === "/research" || url.pathname.startsWith("/research/"));
+  });
+  await Promise.allSettled(tabs.map(tab =>
+    chrome.scripting.executeScript({target:{tabId:tab.id},files:["bridge.js"]})));
+  if (reason !== "install" || tabs.length !== 1) return;
+  const tab = tabs[0];
+  const identity = await chrome.tabs.sendMessage(tab.id, {action:"identify"});
+  if (!identity?.userId || !origins.has(identity.origin)) return;
+  await showConfirmation(tab, {userId:identity.userId, origin:identity.origin});
+}
+async function showConfirmation(tab, identity) {
+  for (const [key, target] of Object.entries(await chrome.storage.session.get(null))) {
+    if (target.tabId !== tab.id) continue;
+    if (target.until > Date.now() && target.userId === identity.userId && target.origin === identity.origin) {
+      const existing = await chrome.tabs.get(target.offerTab).catch(() => null);
+      if (existing && existing.url === chrome.runtime.getURL("connect.html#" + key)) {
+        await chrome.tabs.update(existing.id, {active:true});
+        return;
+      }
+    }
+    await chrome.storage.session.remove(key);
+  }
+  const ticket = crypto.randomUUID();
+  const offer = await chrome.tabs.create({windowId:tab.windowId,url:chrome.runtime.getURL("connect.html#"+ticket)});
+  await chrome.storage.session.set({[ticket]:{...identity,tabId:tab.id,offerTab:offer.id,until:Date.now()+600000}});
+}
+async function dismissOffer(target) {
+  await chrome.tabs.sendMessage(target.tabId, {action:"offer-closed"}).catch(() => {});
+}
+chrome.tabs.onRemoved.addListener((tabId) => {
+  bindingQueue = bindingQueue.catch(() => {}).then(async () => {
+    for (const [key, target] of Object.entries(await chrome.storage.session.get(null))) {
+      if (target.offerTab !== tabId && target.tabId !== tabId) continue;
+      await chrome.storage.session.remove(key);
+      if (target.offerTab === tabId) await dismissOffer(target);
+    }
+  }).catch(() => {});
+});
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.action === "offer-connection" && sender.id === chrome.runtime.id &&
+      sender.frameId === 0 && sender.tab?.active && !sender.tab.incognito && origins.has(sender.origin)) {
+    bindingQueue = bindingQueue.catch(() => {}).then(async () => {
+      reply({state:await bindTab(sender.tab)});
+    }).catch(() => reply({}));
+    return true;
+  }
+  if (sender.id !== chrome.runtime.id || typeof msg?.ticket !== "string" ||
+      sender.url?.split("#")[0] !== chrome.runtime.getURL("connect.html")) return;
+  const {ticket} = msg;
+  bindingQueue = bindingQueue.catch(() => {}).then(async () => {
+    const target = (await chrome.storage.session.get(ticket))[ticket];
+    if (!target || Date.now() > target.until) {
+      await chrome.storage.session.remove(ticket);
+      if (target) await dismissOffer(target);
+      return reply({});
+    }
+    if (sender.tab?.id !== target.offerTab) return reply({});
+    if (msg.action === "describe") return reply({origin:target.origin});
+    if (msg.action === "skip") {
+      await chrome.storage.session.remove(ticket);
+      await dismissOffer(target);
+      return reply({});
+    }
+    if (msg.action !== "connect") return reply({});
+    await chrome.storage.session.remove(ticket);
+    const ok = await bindTab(await chrome.tabs.get(target.tabId), target) === "ready";
+    if (ok) await chrome.tabs.update(target.tabId,{active:true});
+    else await dismissOffer(target);
+    reply({ok});
+  }).catch(()=>reply({}));
+  return true;
+});
 chrome.runtime.onConnect.addListener((port) => {
   const sender = port.sender;
   if (

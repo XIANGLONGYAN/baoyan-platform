@@ -96,6 +96,7 @@ def create_router(
     max_active_per_owner: int | None = None,
     max_active_total: int | None = None,
     commit_guard=None,
+    on_personal_login: Callable[[str], object] | None = None,
     collection_enabled: bool = True,
 ) -> APIRouter:
     """Share business routes while each application supplies its own identity boundary."""
@@ -108,9 +109,10 @@ def create_router(
             raise HTTPException(503, detail={"code": "PERSONAL_SESSIONS_UNAVAILABLE",
                 "message": "工作台尚未启用个人小红书连接。"})
 
-    def verify_session(request, owner):
+    def verify_session(request, owner, *, logged_in=False):
         with commit_guard(request, owner):
-            pass
+            if logged_in and on_personal_login is not None:
+                on_personal_login(owner)
 
     async def personal_qr(request, owner, replace_qr):
         try:
@@ -127,13 +129,16 @@ def create_router(
             await run_in_threadpool(verify_session, request, owner)
         return qr
 
-    async def probe_login(owner, *, corroborate_logout=False):
+    async def probe_login(owner, *, corroborate_logout=False, local_root=None):
         lease = await run_in_threadpool(store.begin_probe, owner)
         if not lease:
             raise HTTPException(429, detail={"code": "LOGIN_PROBE_BUSY", "message": "已有登录检查正在进行，请稍后重试。"},
                                 headers={"Retry-After": "8"})
         try:
             async with asyncio.timeout(12):
+                if local_root:
+                    from ..information_search.diandian import local_profile_status
+                    return {'status': await local_profile_status(local_root, str(owner))}
                 async with owner_client(owner, probe=True) as client:
                     login = await client.check_login()
                     if corroborate_logout and client.corroborate_logout and login["status"] == "not_logged_in":
@@ -147,10 +152,19 @@ def create_router(
 
     @router.post("/connection/status", response_model=ConnectionStatus, tags=["service"])
     async def connection_status(request: Request, response: Response, owner: Annotated[str, Depends(operator)]):
-        require_personal_session()
+        local_root = None
+        if collection_enabled and commit_guard is not None and os.environ.get('BAOYAN_LOCAL_DIANDIAN_OWNER'):
+            from ..information_search.diandian import local_profile_root
+            local_root = local_profile_root(owner)
+        if not local_root:
+            require_personal_session()
         response.headers["Cache-Control"] = "no-store"
-        login = await probe_login(owner, corroborate_logout=True)
-        await run_in_threadpool(verify_session, request, owner)
+        if local_root and request.headers.get('X-Workspace-Local-Refresh') != '1':
+            # Opening a panel or polling must never start a browser.
+            login = {'status': 'unknown'}
+        else:
+            login = await probe_login(owner, corroborate_logout=True, local_root=local_root)
+        await run_in_threadpool(verify_session, request, owner, logged_in=login['status'] == 'logged_in')
         return ConnectionStatus(status=login["status"])
 
     @router.post("/connection/qr", response_model=LoginDemoQr, tags=["service"])

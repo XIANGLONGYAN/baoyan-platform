@@ -257,6 +257,7 @@ def install_local_authorization(app, owner_dependency, owner, origin, profile_ro
         if str(getattr(user,'id',user))!=str(owner) or request.headers.get('origin')!=origin or request.headers.get('X-Workspace-Client')!='web':
             raise HTTPException(403)
         try:
-            return {'status':await open_authorization(profile_root,str(owner))}
+            return {'status':await open_authorization(
+                profile_root, str(owner), on_confirmed_close=getattr(app.state, 'resume_xhs_watches', None))}
         except WebError as error:
             raise HTTPException(409 if error.code=='DIANDIAN_BUSY' else 503,detail={'code':error.code}) from None

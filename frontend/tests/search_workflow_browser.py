@@ -257,8 +257,8 @@ with TemporaryDirectory() as temporary:
    view['cards']=[]
    view['zhihu_candidates']=[{'title':'知乎模拟原文','url':'https://zhuanlan.zhihu.com/p/1234','read_status':'excerpt_only'}]
    page.goto(original_url)
-   unread=page.get_by_role('region',name='知乎线索')
-   expect(unread.get_by_role('heading',name='知乎线索 · 正文未读')).to_be_visible()
+   unread=page.get_by_role('region',name='知乎',exact=True)
+   expect(unread.get_by_role('heading',name='知乎',exact=True)).to_be_visible()
    expect(unread.get_by_role('link',name='知乎模拟原文')).to_have_attribute('href','https://zhuanlan.zhihu.com/p/1234')
    expect(page.get_by_role('navigation',name='本轮原文').get_by_role('link',name='知乎模拟原文')).to_have_count(0)
    from baoyan.modules.xiaohongshu.library import organization
@@ -267,7 +267,7 @@ with TemporaryDirectory() as temporary:
    try:
     tabs=len(page.context.pages)
     with page.expect_response(lambda r: r.url.endswith('/information-library/links') and r.request.method=='POST') as saved_candidate:
-     unread.get_by_role('button',name='收藏待补读').click()
+     unread.get_by_role('button',name='收藏链接').click()
     captured=saved_candidate.value
     assert captured.ok
     assert captured.request.post_data_json=={'url':'https://zhuanlan.zhihu.com/p/1234','title':'知乎模拟原文'}
@@ -283,8 +283,8 @@ with TemporaryDirectory() as temporary:
    note_url='https://www.xiaohongshu.com/explore/'+'a'*24+'?xsec_token=fake_token'
    view['xiaohongshu_candidates']=[dict(title='小红书模拟笔记',url=note_url,read_status='excerpt_only')]
    page.goto(original_url)
-   unread_notes=page.get_by_role('region',name='小红书线索')
-   expect(unread_notes.get_by_role('heading',name='小红书线索 · 正文未读')).to_be_visible()
+   unread_notes=page.get_by_role('region',name='小红书',exact=True)
+   expect(unread_notes.get_by_role('heading',name='小红书',exact=True)).to_be_visible()
    expect(unread_notes.get_by_role('link',name='小红书模拟笔记')).to_have_attribute('href',note_url)
    expect(page.get_by_role('navigation',name='本轮原文').get_by_role('link',name='小红书模拟笔记')).to_have_count(0)
    view.pop('xiaohongshu_candidates')
@@ -297,7 +297,7 @@ with TemporaryDirectory() as temporary:
    report['reason']='DIANDIAN_LOGIN_REQUIRED'
    report['authorization_url']=None
    page.goto(original_url)
-   expect(page.get_by_text('当前工作台未提供小红书登录入口。')).to_be_visible()
+   expect(page.get_by_text('请先在「平台连接」中确认小红书状态。')).to_be_visible()
    expect(page.get_by_role('button',name='重试本轮',exact=True)).to_be_visible()
    expect(page.get_by_role('button',name='登录小红书')).to_have_count(0)
    if width==1440:
@@ -348,7 +348,8 @@ with TemporaryDirectory() as temporary:
     assert route.request.method=='POST'
     login_calls.append(route)
    def window_status(route):
-    route.fulfill(json={'xhs_local_login':True,'xhs_window_confirmed':bool(login_calls)})
+    # The user may close the tab immediately after the server confirms login.
+    route.fulfill(json={'xhs_local_login':True,'xhs_window_confirmed':bool(login_calls),'xhs_window_open':False})
    page.route('**/local-preview/diandian/authorize',open_window)
    page.route('**/information-search/platform-capabilities',window_status)
    page.reload()
@@ -397,12 +398,12 @@ with TemporaryDirectory() as temporary:
    expect(source).to_be_visible()
    wx=page.get_by_role('region',name='微信公众号验证')
    expect(wx).to_have_count(0)
-   expect(page.get_by_text('微信公众号 · 需要验证',exact=True)).to_be_visible()
+   expect(page.get_by_text('微信公众号 · 暂未读到原文',exact=True)).to_be_visible()
    view['wechat_verification']['url']=wx_url
    page.reload()
    link=wx.get_by_role('link',name='打开微信原文')
    expect(link).to_have_attribute('href',wx_url)
-   expect(page.get_by_text('微信公众号 · 需要验证',exact=True)).to_have_count(0)
+   expect(page.get_by_text('微信公众号 · 暂未读到原文',exact=True)).to_have_count(0)
    view.pop('platform_reasons')
    expect(link).to_have_attribute('rel','noreferrer')
    expect(source).to_be_visible()
@@ -415,10 +416,10 @@ with TemporaryDirectory() as temporary:
     document.dispatchEvent(new Event('visibilitychange'));
     delete document.hasFocus;
    }""")
-   expect(wx.get_by_text('微信原文仍需验证')).to_be_visible()
+   expect(wx.get_by_text('工作台仍未读到原文，无需反复验证')).to_be_visible()
    assert len(wx_calls)==1
    expect(source).to_be_visible()
-   wx.get_by_role('button',name='已验证，继续搜索').click()
+   wx.get_by_role('button',name='返回后，继续搜索').click()
    expect(wx).to_have_count(0)
    expect(source).to_be_visible()
    assert wx_calls==[wx_token,'b'*32] and len(retried)==3
@@ -430,8 +431,8 @@ with TemporaryDirectory() as temporary:
    page.reload()
    expect(manual).to_be_enabled()
    with page.expect_request('**/workflow/tasks/**/wechat/retry'):
-    wx.get_by_role('button',name='已验证，继续搜索').click()
-   expect(wx.get_by_role('button',name='已验证，继续搜索')).to_be_disabled()
+    wx.get_by_role('button',name='返回后，继续搜索').click()
+   expect(wx.get_by_role('button',name='返回后，继续搜索')).to_be_disabled()
    manual.click()
    expect(page.get_by_role('button',name='正在更新综合结果…')).to_be_disabled()
    assert len(held_wx)==1 and len(retried)==3
@@ -489,7 +490,7 @@ with TemporaryDirectory() as temporary:
    page.reload()
    unavailable=page.get_by_role('list',name='暂不可用的来源')
    expect(unavailable.get_by_text('院校官网 · 连接失败',exact=True)).to_be_visible()
-   expect(unavailable.get_by_text('微信公众号 · 需要验证',exact=True)).to_be_visible()
+   expect(unavailable.get_by_text('微信公众号 · 暂未读到原文',exact=True)).to_be_visible()
    view.update(state='failed',checked_source_links=[dict(title='上轮核对的官网原文',
        url='https://cs.tju.edu.cn/verified')],cards=[],answer_blocks=[])
    page.reload()

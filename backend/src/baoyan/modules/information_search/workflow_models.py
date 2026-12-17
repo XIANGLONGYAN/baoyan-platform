@@ -227,6 +227,7 @@ class TurnView(Contract):
     initial_question: str = ''
     wechat_verification: WechatVerification | None = None
     checked_source_links: list[CheckedSourceLink] = Field(default_factory=list)
+    wechat_candidates: list[UnreadCandidate] = Field(default_factory=list)
     zhihu_candidates: list[UnreadCandidate] = Field(default_factory=list)
     xiaohongshu_candidates: list[UnreadCandidate] = Field(default_factory=list)
     xhs_search_mode: Literal['notes','diandian'] = 'notes'

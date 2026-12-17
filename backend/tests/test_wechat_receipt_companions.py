@@ -29,7 +29,9 @@ def test_first_check_companion_receipt(tmp_path, monkeypatch, case):
     monkeypatch.setattr(ws.NativeSettings, 'from_env', lambda: ws.NativeSettings('test', 'test'))
 
     async def index(_self, query):
-        lookup = query.startswith(name + ' 公众号 site:')
+        # Lookup uses the exact account name. Recurring discovery separately
+        # asks for recent articles, even when it runs in the same minute.
+        lookup = query == f'"{name}" 公众号 site:mp.weixin.qq.com'
         if lookup and case == 'second_lookup' and now == start:
             rows = [seed]
         else:

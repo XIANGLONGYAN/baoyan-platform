@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { ApiError, request } from '../../shared/http';
+import { useZhihuReader } from './ZhihuLogin';
+import ReaderGuide from '../../shared/ReaderGuide';
 import * as library from '../information-library/api';
 import { queueArticle, resumeArticle, stopArticle, useReaderState } from '../information-library/articleReader';
 import type { components } from './api.generated';
@@ -10,6 +12,7 @@ type Reading = components['schemas']['ReadingSupplement'];
 type Selection = components['schemas']['ReadingSelection'];
 type Target = {owner:string; task:string; turn:string};
 type Article = Target & {url:string; title:string; kind:'zhihu'|'wechat'; savedId?:string; onSaved:(id:string)=>void};
+const zhihuQuestion = /^https:\/\/(?:www\.)?zhihu\.com\/question\/\d+\/?(?:[?#]|$)/;
 
 // A paused mutation can resume after the user has left the selected turn.
 // Check connectivity immediately and never enqueue a deferred submission.
@@ -59,23 +62,25 @@ function SavedReading({owner,task,turn,savedId,kind}:Target & {savedId:string;ki
     queryFn:({signal})=>request<library.Item>('/information-library/items/'+encodeURIComponent(savedId),{signal,expectedUser:owner}),
     retry:false,
   });
-  if(isError||item&&!item.active)return <span role="status">这篇收藏已不可用。</span>;
   const entry='/research/library?item='+encodeURIComponent(savedId);
   const action=progress?.action;
   const eligible=item?.snapshot.text.trim()&&(!item.snapshot.warnings?.length||
     item.snapshot.warnings.length===1&&item.snapshot.warnings[0]==='个人浏览器读取的正文');
-  const questionOnly=kind==='zhihu'&&item&&/^https:\/\/(?:www\.)?zhihu\.com\/question\/\d+\/?(?:[?#]|$)/.test(item.url);
+  const paired = useZhihuReader(owner, kind==='zhihu' && !!item && !item.snapshot.text);
+  const questionOnly=kind==='zhihu'&&item&&zhihuQuestion.test(item.url);
+  if(isError||item&&!item.active)return <span role="status">这篇收藏已不可用。</span>;
   return <>
     <Link to={entry}>打开收藏</Link>
     {item?.kind===kind&&!questionOnly&&(item.snapshot.text
       ? eligible?<Supplement key={item.snapshot_sha256+':'+item.revision}
           owner={owner} task={task} turn={turn} item={item}/>:<span>手动填写的正文可在收藏中整理。</span>
-      : <>
+      : (kind==='wechat'||paired||action==='confirm')&&<>
           {action==='confirm'&&<button type="button" className="text-link" onClick={()=>resumeArticle(savedId)}>确认原文可读，继续补读</button>}
           {action==='confirm'||action==='verify'
             ?<button type="button" className="text-link" onClick={()=>stopArticle(savedId)}>停止本次补读</button>
             :<button type="button" className="text-link" disabled={action==='busy'} onClick={()=>queueArticle(item,true)}>用本机补读</button>}
           {reading&&<span role="status">{reading}</span>}
+          {kind==='wechat'&&action==='pair'&&<ReaderGuide/>}
         </>)}
   </>;
 }
@@ -86,26 +91,28 @@ export default function CandidateReading({owner,task,turn,url,title,kind,savedId
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
   const save=useMutation({
     networkMode:'always',
-    mutationFn:()=>{
+    mutationFn:(_readAfterSave:boolean)=>{
       if(!navigator.onLine)throw offline;
       return request<library.Item>('/information-library/links',{
         method:'POST',expectedUser:owner,body:JSON.stringify({url,title:Array.from(title).slice(0,500).join('')}),
       });
     },
-    onSuccess:item=>{
+    onSuccess:(item,readAfterSave)=>{
       if(!mounted.current||item.kind!==kind)return;
       cache.setQueryData([...library.key,'item',item.id],item);
       void cache.invalidateQueries({queryKey:library.key});
       onSaved(item.id);
-      if(kind==='wechat')queueArticle(item);
+      if(readAfterSave && kind==='wechat')queueArticle(item);
     },
     retry:false,
   });
   return <div className="information-actions result-bookmark experience-reading">
     {savedId?<SavedReading key={savedId} owner={owner} task={task} turn={turn} kind={kind} savedId={savedId}/>:
-      <button type="button" className="text-link" disabled={save.isPending} onClick={()=>save.mutate()}>
-        {save.isPending?'正在保存…':kind==='wechat'?'收藏并用本机补读':'收藏待补读'}
-      </button>}
+      save.isPending?<span role="status">正在保存…</span>:<>
+        {kind==='wechat'&&
+          <button type="button" className="text-link" onClick={()=>save.mutate(true)}>收藏并用本机补读</button>}
+        {kind==='zhihu'&&<button type="button" className="text-link" onClick={()=>save.mutate(false)}>收藏链接</button>}
+      </>}
     {save.isError&&<span role="alert">{save.error===offline?offlineMessage:library.message(save.error)}</span>}
   </div>;
 }

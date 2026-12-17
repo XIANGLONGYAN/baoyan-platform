@@ -4,6 +4,8 @@ import { request } from '../../shared/http';
 
 export const localXhsLogin = '/web-api/local-preview/diandian/authorize';
 const waitLimit = 120_000;
+// Allow for an actual browser launch and navigation before offering manual recovery.
+const openLimit = 35_000;
 
 // This marker only restores a short status check. It is never proof of login
 // or permission to submit a query after reloading the page.
@@ -39,7 +41,9 @@ export function useXhsWindow(owner:string, path:string|null|undefined, onConfirm
     networkMode:'always',
     mutationFn:()=>{
       if(!navigator.onLine)throw new Error('offline');
-      return request(path!.slice('/web-api'.length),{method:'POST',expectedUser:owner});
+      return request(path!.slice('/web-api'.length),{
+        method:'POST',expectedUser:owner,signal:AbortSignal.timeout(openLimit),
+      });
     },
     retry:false,
     onMutate:()=>{setNotice('');return generation.current;},
@@ -72,16 +76,21 @@ export function useXhsWindow(owner:string, path:string|null|undefined, onConfirm
           '/information-search/platform-capabilities', {signal:controller.signal, expectedUser:owner});
         if(controller.signal.aborted) return;
         if(Date.now()>=until) return expire();
-        if(!state.xhs_local_login || state.xhs_window_open === false) {
-          finish(state.xhs_local_login ? '窗口已关闭，尚未确认登录。' : '暂时无法确认登录状态。');
+        if(!state.xhs_local_login) {
+          finish('暂时无法确认登录状态。');
           return;
         }
-        if(state.xhs_window_confirmed && !document.hidden) {
-          if(restored && turnKey) finish('已确认登录，点击继续搜索。');
+        // The login tab can close between the server's confirmation and window checks.
+        if(state.xhs_window_confirmed) {
+          if(document.hidden || (restored && turnKey)) finish('已确认登录，点击继续搜索。');
           else {
             finish();
             callback.current();
           }
+          return;
+        }
+        if(state.xhs_window_open === false) {
+          finish('窗口已关闭，尚未确认登录。');
           return;
         }
       } catch { /* Manual continue remains available. */ }

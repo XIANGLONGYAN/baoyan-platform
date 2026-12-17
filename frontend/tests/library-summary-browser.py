@@ -23,7 +23,7 @@ from baoyan.modules.official_notices.store import NoticeStore
 from baoyan.modules.xiaohongshu.store import TaskStore
 
 
-DIST = Path(__file__).resolve().parents[1] / "dist"
+DIST = Path(os.getenv("BAOYAN_FRONTEND_DIST", Path(__file__).resolve().parents[1] / "dist"))
 ORIGIN = "http://localhost:5173"
 PAGE = ORIGIN + "/research/library"
 BASE = "/web-api/information-library"
@@ -118,6 +118,7 @@ async def check(browser, status, width):
         author = await context.new_page()
         await author.goto(PAGE + "?scope=library")
         await author.get_by_role("checkbox", name="选择资料").check()
+        await author.locator("details.favorites-summary > summary").click()
         await author.get_by_role("button", name="开始整理").click()
         await asyncio.wait_for(started.wait(), 5)
         viewer = await context.new_page()
@@ -822,10 +823,12 @@ async def check_account_switch(browser):
         await rows.nth(1).get_by_role("checkbox", name="选择资料").check()
         summary = page.locator("details.favorites-summary > summary")
         await expect(summary).to_contain_text("已选 2 条")
+        if not await page.locator("details.favorites-summary[open]").count():
+            await summary.click()
         await expect(page.locator(".information-summary").get_by_role("status").first).to_contain_text(
             "已选2份：甲同学未公开的收藏、甲同学的第二份资料"
         )
-        await expect(page.get_by_role("button", name="移动 2 条")).to_be_visible()
+        await expect(page.locator(".filing-bar").get_by_role("button", name="移到文件夹")).to_be_visible()
         await page.wait_for_function(
             """(id) => {
               const raw = sessionStorage.getItem('baoyan.information-picks.account-a') || '';
@@ -848,7 +851,7 @@ async def check_account_switch(browser):
         for title in a_titles:
             await expect(page.get_by_text(title)).to_have_count(0)
         await expect(summary).to_have_text("整理与笔记")
-        await expect(page.get_by_role("button", name=re.compile(r"移动 \d+ 条"))).to_have_count(0)
+        await expect(page.locator(".filing-bar").get_by_role("button", name="移到文件夹")).to_have_count(0)
         panel = await page.locator("details.favorites-summary").text_content()
         assert panel is not None and "已选0份" in panel
         assert "已选 2 条" not in panel and "已选2份" not in panel
@@ -860,6 +863,8 @@ async def check_account_switch(browser):
 
         await page.locator(".information-list li").get_by_role("checkbox", name="选择资料").check()
         await expect(summary).to_contain_text("已选 1 条")
+        if not await page.locator("details.favorites-summary[open]").count():
+            await summary.click()
         await expect(page.locator(".information-summary").get_by_role("status").first).to_contain_text(
             "已选1份：乙同学的资料"
         )

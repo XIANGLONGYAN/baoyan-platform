@@ -56,6 +56,8 @@ def run(browser, width, case):
                 return route.fulfill(json=dict(qr_id='sample', image=png, expires_at=now + 5),
                                      headers={'Date':formatdate(now,usegmt=True)})
             elif path.endswith('/xhs/connection/status'):
+                if case == 'window-only':
+                    return route.fulfill(status=503,json={'detail':{'code':'LOGIN_CHECK_UNAVAILABLE'}})
                 events.append('status')
                 if case == 'return-error' and events.count('status') == 1:
                     return route.fulfill(status=503, json={})
@@ -70,7 +72,9 @@ def run(browser, width, case):
                 assert req.method == 'POST' and req.headers['x-workspace-user'] == owner[0]
                 receipt.update(status='ready', reason='', answer='上游回答不可原样输出',
                                references=[dict(url='https://example.org/source', title='原文')])
-                view.update(answer_blocks=[dict(text='综合官网和小红书的回答', citations=[])])
+                view.update(answer_blocks=[dict(text='综合官网和小红书的回答', citations=[
+                    dict(label='原文', doc_id='doc1', evidence_id='e1', url='https://example.org/source')
+                ])])
                 data = view
             elif path.startswith('/web-api/'):
                 data = []
@@ -92,6 +96,15 @@ def run(browser, width, case):
         negative = panel.get_by_text('本人未登录', exact=True)
         expect(button).to_be_visible()
         try:
+            if case == 'window-only':
+                trigger.click()
+                expect(panel.get_by_role('button',name='打开小红书登录窗口')).to_be_visible()
+                expect(panel.get_by_role('button',name='获取小红书二维码')).to_have_count(0)
+                caps.update(xhs_window_open=True,xhs_window_confirmed=True)
+                panel.get_by_role('button',name='刷新登录状态').first.click()
+                expect(confirmed).to_be_visible()
+                assert 'qr' not in events
+                return
             if case in ('return-quick', 'return-error'):
                 def return_to_tab():
                     page.evaluate("""() => {
@@ -231,7 +244,7 @@ if __name__ == '__main__':
                                 headless=True) as browser:
             errors = []
             for width in map(int, os.environ.get('CHECK_WIDTHS', '1366 375').split()):
-                for case in os.environ.get('CHECK_CASES', 'return-quick return-error reopen-dialog expired-session reload other-user other-turn late late-qr stale-qr hidden bridge-auto bridge-refresh bridge-error bridge-offline bridge-initial').split():
+                for case in os.environ.get('CHECK_CASES', 'window-only return-quick return-error reopen-dialog expired-session reload other-user other-turn late late-qr stale-qr hidden bridge-auto bridge-refresh bridge-error bridge-offline bridge-initial').split():
                     try:
                         run(browser, width, case)
                     except Exception as exc:

@@ -5,12 +5,45 @@ from threading import BoundedSemaphore
 
 from ..xiaohongshu.library.public_article_body import read_public_article
 from ..zhihu.connector import canonical_content_url
+from .school_names import SCHOOL_NAMES
 
 
 # A slow synchronous reader can outlive the caller's timeout. Hold the slot in
 # the reader thread until it really exits, including when a turn is cancelled.
 _SLOTS = BoundedSemaphore(3)
 _READ_SECONDS = 5
+
+
+async def public_links(query):
+    """Public navigation only for a workflow without a configured Zhihu connector."""
+    from baoyan.web_sources import NativeSettings, NativeWeb
+    from .api import YEAR, explicit_schools, matches_follow_terms
+    from .public_terms import public_terms
+
+    query = ' '.join(public_terms(query).split())
+    if not query or re.search(r'https?://|(?:^|\s)(?:site|inurl|filetype):', query, re.I):
+        return []
+    schools = explicit_schools(query)
+    names = [*schools, *(alias for alias, school in SCHOOL_NAMES.items() if school in schools)]
+    years = set(YEAR.findall(query))
+    admissions = re.search('保研|推免|推荐免试|夏令营', query)
+    web = NativeWeb(NativeSettings.from_env(), domains=('zhihu.com',))
+    links = {}
+    for found in await web.search(query + ' site:zhihu.com'):
+        url = canonical_content_url(found['url'])
+        title = found['title'].strip()
+        if not url or not title or url in links:
+            continue
+        preview = found.get('snippet', '')
+        if names and not any(matches_follow_terms([name], title, preview) for name in names):
+            continue
+        if years and years.isdisjoint(YEAR.findall(title + ' ' + preview)):
+            continue
+        if admissions and not re.search('保研|推免|推荐免试|夏令营|面经|研学营', title + ' ' + preview):
+            continue
+        # Snippets may help retrieve a relevant link, never stand in for a read article.
+        links[url] = dict(title=title, url=url, excerpt='', read_status='excerpt_only')
+    return list(links.values())
 
 
 def _read(url):
@@ -131,10 +164,102 @@ def interview_excerpt(source, question, goal):
     return ''
 
 
+_SHORT_SCHOOL_TITLE = re.compile(
+    r'(?:^|圆梦|上岸|录取于|保研到|拿到|放弃|[，,、！!：:])'
+    r'(?:' + '|'.join(map(re.escape, SCHOOL_NAMES)) + r')'
+    r'(?=材料|计算机|面试|保研|推免|复试|夏令营|录取|上岸|经管|法学|化学|经验|[，,、！!：:]|$)')
+
+
+def _other_school_lead(source, goal):
+    from .api import compact, explicit_schools
+
+    school = goal.get('school') or {}
+    if not isinstance(school, dict) or school.get('status') not in ('explicit', 'confirmed', 'official_verified'):
+        return False
+    name = school.get('value')
+    if not isinstance(name, str) or not name.strip():
+        return False
+    target = SCHOOL_NAMES.get(name, name)
+    if target not in SCHOOL_NAMES.values():
+        return False
+    aliases = {target, *(short for short, full in SCHOOL_NAMES.items() if full == target)}
+    # Short forms can rescue a relevant lead without authorizing a publisher lookup.
+    aliases.update({'西安交通大学': ('XJTU',), '上海交通大学': ('SJTU',),
+                    '浙江大学': ('ZJU',)}.get(target, ()))
+    title, preview = compact(source.title), compact(source.excerpt or '')
+    if target == '北京大学':
+        aliases.discard('北大')
+        if any(re.search('北大(?!学)', field) for field in (title, preview)):
+            return False
+    if any(compact(alias) in title or compact(alias) in preview for alias in aliases):
+        return False
+    # Generic experience titles are useful. Require an explicit competing
+    # institution, not a substring such as 北大 in 东北大学.
+    if target == '西安交通大学' and any(re.search('西交(?!利物浦)', field) for field in (title, preview)):
+        return False
+    if target == '上海交通大学' and any(re.search('上交(?!材料清单|申请|文件|资料)', field) for field in (title, preview)):
+        return False
+    named = explicit_schools(title)
+    if named and not re.search('怎么|如何|考上|一所|我的|普通|双非|重点|这所|这样的|理想|目标|本科|选择|其他|各个', named[0]):
+        return True
+    return any(full in title for full in SCHOOL_NAMES.values()) or bool(_SHORT_SCHOOL_TITLE.search(title))
+
+
+def interview_retry(question, goal):
+    """Offer one shorter query when no lead covers the requested interview."""
+    from . import workflow_model as model
+    from .api import compact
+    from .workflow_fallback import term
+
+    intent = re.sub(r'^\s*(?:只查|仅查|只看|仅看)知乎[，,：:\s]+', '', question)
+    if (term(goal, 'direction') or term(goal, 'exclusions') or not model.receiving_interview(question, goal)
+            or not re.search('面经|面试经验|复试经验|面试经历|会问|问什么|问过哪些', question)
+            or re.search('仅限|限定|只看|必须|不要|排除|不看|英语|英文|机试|笔试|考博|对比|比较|仅看|仅查|只查|限于', intent)):
+        return None
+    school, department = term(goal, 'school'), term(goal, 'department')
+    school = SCHOOL_NAMES.get(school, school)
+    alias = next((short for short, full in SCHOOL_NAMES.items() if full == school), '')
+    if school == '南京大学':
+        alias = school  # Avoid ambiguous abbreviations when searching for this campus.
+    subject = re.sub(r'(?:学院|学部|系)$', '', department)
+    if (not alias or not re.fullmatch(r'[\u4e00-\u9fff]{2,14}', subject)
+            or subject not in question or not (school in question or alias in question)):
+        return None
+    if any(goal[k].get('status') not in ('explicit', 'confirmed', 'official_verified') for k in ('school', 'department')):
+        return None
+
+    def rejected(hit):
+        return (_other_school_lead(hit, goal)
+                or model.unrelated_index_lead(hit.title, (hit.excerpt or '')[:260], question, goal))
+
+    def mentions_school(text):
+        return school in text or (bool(re.search('北大(?!学)', text)) if alias == '北大' else alias in text)
+
+    def matches(hit):
+        text = compact(hit.title) + ' ' + compact((hit.excerpt or '')[:260])
+        return bool(not rejected(hit) and mentions_school(text) and subject in text
+                    and re.search('保研|推免', text) and re.search('面经|面试|复试', text))
+
+    def plan(query, hits):
+        short = f'{alias} {subject} 保研 面试'
+        if '专业问题' in question:
+            short += ' 专业问题'
+        if (compact(short) == compact(query) or subject not in query or not mentions_school(query)
+                or any(matches(hit) for hit in hits)):
+            return None
+        return short, matches, [hit for hit in hits if not rejected(hit)]
+
+    return plan
+
+
 def remember_candidate(data, source, question, goal):
     """A repeated search may add a quote to its own lead, never another goal's."""
+    from . import workflow_model as model
+
     url = canonical_content_url(source.url)
     if not url or not source.title.strip():
+        return
+    if _other_school_lead(source, goal) or model.unrelated_index_lead(source.title, source.excerpt or '', question, goal):
         return
     candidates = data.setdefault('zhihu_candidates', [])
     owners = data.setdefault('candidate_goals', {})

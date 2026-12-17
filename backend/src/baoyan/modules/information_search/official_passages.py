@@ -226,6 +226,21 @@ def literal_summary(source, question, query, primary, displayable, *, selected_n
         return primary
     from .registration_notice import department_instruction, timing
     from .campus_admissions import registration_when
+    # A general brochure request often lands on a pointer to a catalogue.
+    # Prefer complete, validated application clauses from the same publication.
+    overview = re.search(r'([博硕]士)(?:研究)?生招生(?:简章|章程)[？?。]?$', re.sub(r'\s+', '', question))
+    if (overview and overview[1] in title and re.search('招生章程|招生简章', title)
+            and not re.search('专项|推免|直博|定向|退役|少数民族|士兵|分校|补充|修订|更正|报考点|目录|学费|条件|要求|时间|费用|材料清单|考核',
+                              query + title + question)):
+        window = charter_registration(title, body, '报名时间', query)
+        conditions = degree_passage(title, body, '报考条件', query)
+        parts = []
+        for part in (window, conditions):
+            if (part and part in body and displayable(part) and not _UNSAFE.search(part)
+                    and len('\n…\n'.join([*parts, part])) <= 800):
+                parts.append(part)
+        if parts:
+            return '\n…\n'.join(parts)
     if registration_when(question):
         period = timing(title, body)
         if period is not None:

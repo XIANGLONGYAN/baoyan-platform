@@ -268,6 +268,154 @@ def test_notice_snippet_prioritizes_admission_stage_instead_of_mentor_bio():
     assert not quoted_passages(parts[:2],goal)
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize('kind', ['统考', '博士', '其他学院', '无正文', '正确'])
+async def test_interview_column_requires_exact_readable_notice(monkeypatch, kind):
+    from baoyan.modules.information_search import workflow_fallback as fallback
+    from baoyan.modules.information_search.workflow_model import Budget
+
+    goal = {'school': {'value': '北京大学'}, 'department': {'value': '计算机学院'}}
+    title = '北京大学计算机学院2026年推荐免试研究生复试安排'
+    if kind in ('统考', '博士'):
+        title = title.replace('推荐免试', kind)
+    if kind == '其他学院':
+        title = title.replace('计算机学院', '数学学院')
+    source = dict(platform='official', read_status='readable', title=title,
+                  url='https://cs.pku.edu.cn/info/1051/example.htm',
+                  read_text='' if kind == '无正文' else '复试方式为现场复试')
+    monkeypatch.setattr(fallback, '_notice_plan', lambda *args: 'requested')
+    result = await fallback._current_plan([source], goal, '2026年推免复试', Budget())
+    assert result == (None if kind == '正确' else 'requested')
+
+
+def test_interview_column_selects_matching_notice(monkeypatch):
+    from baoyan.modules.information_search.workflow_fallback import _notice_plan, _INTERVIEW_COLUMNS
+    from baoyan.modules.official_notices import reader
+
+    column = _INTERVIEW_COLUMNS['北京大学', '计算机学院']
+    title = '北京大学计算机学院2026年推荐免试研究生复试安排'
+    listing = (f'<a href="/old">{title.replace("2026", "2025")}</a>'
+               f'<a href="/other">{title.replace("推荐免试", "统考")}</a>'
+               f'<a href="https://www.pku.edu.cn/other">{title}</a>'
+               f'<a href="/correct">2025.09.12{title}</a>')
+    monkeypatch.setattr(reader, 'download', lambda url, *a, **kw: (url, 'text/html', listing))
+    monkeypatch.setattr(reader, 'direct_read', lambda url, *a, **kw: dict(
+        url=url, title=title, text=title + '现场复试', text_truncated=False))
+    assert _notice_plan(column, '北京大学', '计算机学院', '2026')['url'] == 'https://cs.pku.edu.cn/correct'
+    assert _notice_plan(column, '北京大学', '计算机学院', '2027') is None
+
+
+@pytest.mark.parametrize('suffix', ['', '，只看直博', '，只看专项', '，对比2025年', '，化学学院'])
+def test_school_policy_query_retains_original_retry(suffix):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries
+    goal = {'school': {'value': '南京大学', 'status': 'explicit'}}
+    question = '南京大学2026年接收推荐免试研究生有哪些申请条件' + suffix
+    first, second = _web_queries(goal, question, question)
+    assert (first == '南京大学 2026 接收推免生 办法 研究生招生网') == (not suffix)
+    assert second == question
+
+
+@pytest.mark.parametrize('question,year', [
+    ('只查官网，合成大学接收推免生要什么条件？', ''),
+    ('合成大学2027年接收推免生需要满足什么条件？只查官网。', ' 2027'),
+    ('只看官网，合成大学 2026 接收推荐免试研究生需具备哪些条件？', ' 2026'),
+    ('合成大学接收推免需要符合哪些条件', ''),
+])
+def test_conversational_eligibility_keeps_user_question_and_intake(question, year):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries, school_policy_query
+    goal = dict(school=dict(value='合成大学'), stage=dict(value='推免'))
+    prefix = '合成大学' + year
+    assert _web_queries(goal, question, question) == (prefix + ' 接收推免生 办法 研究生招生网', question)
+    assert school_policy_query(dict(goal, stage=dict(value='推免（接收推免生）')), question).startswith(prefix)
+    assert _web_queries(goal, '报名材料呢？', question)[0] == prefix + ' 接收推免生 报名材料'
+    for field, value in [('department', '计算机学院'), ('direction', '化学'), ('focus', '外语'),
+                         ('exclusions', '直博'), ('stage', '统考')]:
+        assert not school_policy_query(dict(goal, **{field: dict(value=value)}), question)
+    for extra in ['只要专项', '，不看博士', '与某大学对比', '化学专业', '，只看外语要求']:
+        assert not school_policy_query(goal, question + extra)
+    if year:
+        assert not school_policy_query(dict(goal, time_range=dict(value='2028年')), question)
+
+
+@pytest.mark.parametrize('question,year', [
+    ('只查官网，合成大学2027年接收推免生的报名要交什么材料？', ' 2027'),
+    ('合成大学 2026 推荐免试研究生需要提交哪些申请材料？只看官网。', ' 2026'),
+    ('只看官网，合成大学推免报名要交哪些材料？', ''),
+    ('合成大学接收推免申请材料呢？', ''),
+])
+def test_spoken_campus_material_question_preserves_year_and_raw_retry(question, year):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries, school_policy_query
+    goal = dict(school=dict(value='合成大学'), stage=dict(value='保研'))
+    expected = f'合成大学{year} 接收推免生 报名材料'
+    assert _web_queries(goal, question, question) == (expected, question)
+    for key, value in [('department', '物理学院'), ('direction', '软件'), ('focus', '英语'),
+                       ('exclusions', '直博'), ('stage', '统考'), ('time_range', '近三年')]:
+        assert not school_policy_query(dict(goal, **{key: dict(value=value)}), question)
+    if year:
+        assert not school_policy_query(dict(goal, time_range=dict(value='2028年')), question)
+    else:
+        assert school_policy_query(dict(goal, time_range=dict(value='2028年')), question) == (
+            '合成大学 2028 接收推免生 报名材料')
+
+
+@pytest.mark.parametrize('school', ['华中科技大学', '南开大学', '合成大学'])
+def test_policy_material_retry_preserves_current_question(school):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries
+    goal = dict(school=dict(value=school), time_range=dict(value='2026年'), focus=dict(value=f'仅查看{school}官网'))
+    initial = school + '2026年接收推荐免试研究生有哪些申请条件？'
+    follow = '只看官网，报名要交哪些材料？直接搜索。'
+    first, second = _web_queries(goal, follow, initial)
+    assert first == f'{school} 2026 接收推免生 报名材料'
+    assert _web_queries(dict(goal, focus=dict(value='报名材料')), follow, initial) == (first, second)
+    assert second == f'{school} 2026 推免 {follow}'
+    for change in [dict(time_range=dict(value='2027')), dict(department=dict(value='机械学院')),
+                   dict(focus=dict(value='英语成绩')), dict(exclusions=dict(value='直博'))]:
+        assert _web_queries(dict(goal, **change), follow, initial) != (first, second)
+
+
+@pytest.mark.parametrize('follow', ['报名截止时间呢？只看官网，直接搜索。', '报名什么时候截止？', '只看官网，申请截止日期是哪天？'])
+def test_deadline_followup_does_not_repeat_eligibility(follow):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries
+    goal = dict(school=dict(value='合成大学'), time_range=dict(value='2026年'))
+    initial = '合成大学2026年推免申请条件有哪些？'
+    primary, retry = _web_queries(goal, follow, initial)
+    assert primary == '合成大学 2026 接收推免生 报名截止时间'
+    assert _web_queries(dict(goal, focus=dict(value='报名截止时间')), follow, initial) == (primary, retry)
+    assert retry == f'合成大学 2026 推免 {follow}'
+    for other in ('只看直博，' + follow, '换成2027年，' + follow, '夏令营' + follow):
+        assert _web_queries(goal, other, initial)[0] != primary
+
+
+@pytest.mark.parametrize('follow,topic', [('报名材料呢？', '报名材料'), ('报名什么时候截止？', '报名截止时间')])
+def test_undated_admission_followup_preserves_topic_without_guessing_intake(follow, topic):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries
+    goal = dict(school=dict(value='合成大学'), stage=dict(value='推免'))
+    initial = '只查官网，合成大学推免申请条件，直接搜索。'
+    assert _web_queries(goal, initial, initial) == ('合成大学 接收推免生 办法 研究生招生网', initial)
+    pair = f'合成大学 接收推免生 {topic}', f'合成大学 推免 {follow}'
+    assert _web_queries(goal, follow, initial) == pair
+    for specific in ['今年推免', '预推免', '材料学院推免', '专项推免', '近三年推免']:
+        assert _web_queries(goal, follow, initial.replace('推免', specific)) != pair
+
+
+def test_exam_recovery_uses_year_without_unrestricted_direction():
+    from baoyan.modules.information_search.workflow_fallback import refined
+
+    goal = {key: {'value': value, 'status': 'explicit'} for key, value in (
+        ('school', '北京大学'), ('department', '计算机学院'), ('time_range', '2026年'),
+        ('direction', '不限'), ('content', '推免复试考核内容和面试经验'))}
+    query = refined(goal, '北京大学计算机学院2026年推免复试考核内容有哪些？方向不限')
+    assert '2026年' in query and '不限' not in query
+    goal['time_range'] = {'status': 'missing', 'value': None}
+    assert '2026年' in refined(goal, '北京大学计算机学院2026年推免复试考核内容有哪些？方向不限')
+    goal['time_range'] = {'status': 'unrestricted', 'value': None}
+    assert '2026年' not in refined(goal, '2026年推免复试，年份不限')
+    goal['direction']['value'] = '计算机视觉'
+    for request in ('2026届推免复试', '比较2025年和2026年推免复试'):
+        query = refined(goal, request)
+        assert '计算机视觉' in query and '2026年' not in query
+
+
 def test_refined_policy_recovery_retains_year_and_admission_context():
     from baoyan.modules.information_search.workflow_fallback import refined
 

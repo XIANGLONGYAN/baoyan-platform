@@ -21,6 +21,19 @@ COLLECT = ResearchRequest(mode="collect", keywords=["合成面经"])
 KEY = "synthetic-api-key-for-offline-tests-only"
 
 
+@pytest.mark.parametrize(('code', 'reason'), [
+    ('CONNECTION_FAILED', 'connection_failed'),
+    ('LOGIN_REQUIRED', 'login_required'),
+])
+async def test_collector_transport_and_login_are_distinct(code, reason):
+    async def unavailable(owner, query):
+        raise XhsSearchUnavailable(code, [])
+
+    block = await build_block('owner', unavailable, '推免', None, ['xiaohongshu'])
+    assert block.unavailable_reasons == {'xiaohongshu': reason}
+    assert block.blocked_sources == ['xiaohongshu']
+
+
 def admit(database, owner):
     try:
         return queue._submit(TaskStore(database), owner, "合成面经").id

@@ -36,6 +36,42 @@ class MockSearch:
         ]
 
 
+@pytest.mark.parametrize('term,title,expected', [
+    ('北大', '东北大学', False),
+    ('北大', '西北大学', False),
+    ('北大', '中北大学', False),
+    ('北大', '河北大学生物学院', False),
+    ('北大', '北京大学', True),
+    ('北大', '北大学子', True),
+    ('北大', '东北大学与北大交流', True),
+    ('北大', '北大医学部', True),
+    ('西安交大', '西安交通大学', True),
+    ('西安交大', '上海交通大学', False),
+    ('北大医学部', '北京大学校本部', False),
+])
+def test_follow_school_aliases(term, title, expected):
+    from baoyan.modules.information_search.api import matches_follow_terms
+
+    assert matches_follow_terms([term, '夏令营'], title, '夏令营招生') is expected
+    assert matches_follow_terms([term, '夏令营'], '夏令营招生', title) is expected
+    assert not matches_follow_terms([term, '夏令营'], title, '复试通知')
+
+
+def test_follow_does_not_join_partial_keywords_across_title_and_excerpt():
+    from baoyan.modules.information_search.follow_runner import collect_zhihu
+
+    class Search:
+        async def search(self, query, *, count):
+            return [
+                ZhihuEvidence('z:answer:101', 'answer', '示例大学的夏', URL, '甲', '令营安排', 1, 2),
+                ZhihuEvidence('z:question:12', 'question', '示例大学', 'https://www.zhihu.com/question/12',
+                              '乙', '夏\n令营安排', 1, 2),
+            ]
+
+    found, error = asyncio.run(collect_zhihu(QUERY, Search()))
+    assert not error and [row[1] for row in found] == ['示例大学']
+
+
 def test_cookie_follow_inbox_filters_deduplicates_and_revokes(web, monkeypatch):
     alice, task_store, _, _, account_path, _ = web
     follow_store = Store(task_store.path.with_name('information-follows.sqlite3'))
@@ -98,6 +134,44 @@ def test_cookie_follow_inbox_filters_deduplicates_and_revokes(web, monkeypatch):
     assert alice.delete(BASE + '/follows/' + second_id, headers=HEADERS).status_code == 204
     follow_store.finish(claim, [(reference, '旧任务', URL, '不得写入')], None, now=now)
     assert inbox() == []
+
+
+@pytest.mark.parametrize('empty_first', [True, False])
+@pytest.mark.parametrize('legacy', [True, False])
+def test_direct_follow_filters_old_posts_after_first_success(tmp_path, empty_first, legacy):
+    from dataclasses import replace
+    from unittest.mock import AsyncMock
+
+    path = tmp_path / 'follows.db'
+    store = Store(path)
+    fid = store.add('owner', 'zhihu', QUERY, QUERY, {'query': QUERY})
+    store.toggle('owner', fid, True)
+    first = store.list('owner')[0]['due']
+    seed = asyncio.run(MockSearch().search(QUERY, count=3))[0]
+    late_old = replace(seed, url=URL+'2', created_at=first-10, edited_at=first+10)
+    delayed = replace(seed, url=URL+'3', created_at=first+30)
+    undated = replace(seed, url=URL+'4', created_at=None)
+    future = replace(seed, url=URL+'5', created_at=first+3*INTERVAL_SECONDS)
+
+    def tick(rows):
+        reopened = Store(path)
+        due = reopened.list('owner')[0]['due']
+        run_due(reopened, task_store=None, xhs_enabled=False, clock=lambda: due,
+                owner_active=lambda _: True, zhihu_searcher=AsyncMock(search=AsyncMock(return_value=rows)))
+        assert not reopened.zhihu_inbox('other')
+        return {r['url'] for r in reopened.zhihu_inbox('owner')}
+
+    initial = set() if empty_first else {seed.url}
+    assert tick([] if empty_first else [seed]) == initial
+    if legacy:
+        with store.database() as db:
+            db.execute('DELETE FROM zhihu_follow_starts WHERE follow_id=?', (fid,))
+    assert tick([late_old, future]) == initial
+    assert tick([delayed, undated]) == initial | {delayed.url, undated.url}
+    assert tick([late_old, future, delayed]) == initial | {delayed.url, undated.url, future.url}
+    store.remove('owner', fid)
+    with store.database() as db:
+        assert not db.execute('SELECT 1 FROM zhihu_follow_starts').fetchone()
 
 
 def test_follow_missing_key_pauses_and_quota_defers(tmp_path):

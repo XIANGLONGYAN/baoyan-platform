@@ -28,6 +28,110 @@ def notifications(path):
             'SELECT owner,title,received FROM keyword_deliveries ORDER BY rowid')]
 
 
+@pytest.mark.parametrize('pause', [True, False])
+def test_edit_both_keywords_and_schools_during_collection(tmp_path, pause):
+    path = tmp_path / 'db'
+    channel = 'zhihu'
+    other = plans.Scope(school='新大学')
+    first = rule('面试', '复试')
+    changed = rule('面试', '报名', scopes=[other, SCHOOL])
+    for owner in ('a', 'b'):
+        plans.save(path, owner, channel, first, NOON - 600)
+    edited = False
+
+    async def collect(owner, source, scope, word):
+        nonlocal edited
+        if now < NOON:
+            return []
+        if owner == 'a' and not edited:
+            edited = True
+            if pause:
+                plans.save(path, owner, channel, first.model_copy(update={'enabled': False}), now)
+            plans.save(path, owner, channel, changed, now)
+            return [('stale', '已失效', LINK + '/stale', '')]
+        key = scope.school + word
+        return [(key, key, LINK + key, '')]
+
+    now = NOON - 600
+    tick(path, collect, now)
+    now = NOON
+    tick(path, collect, now, count=12)
+    expected = [('b', SCHOOL.school + w, now) for w in first.keywords]
+    if not pause:
+        expected.append(('a', SCHOOL.school + '面试', now))
+    assert sorted(notifications(path)) == sorted(expected)
+    tick(path, collect, now + DAY, count=12)
+    assert sorted(notifications(path)) == sorted(expected)
+
+
+@pytest.mark.parametrize('during_check', [True, False])
+def test_inherited_school_change_keeps_current_watch_and_rejects_removed_school(tmp_path, monkeypatch, during_check):
+    path = tmp_path / 'db'
+    added = plans.Scope(school='新大学')
+    removed = plans.Scope(school='旧大学')
+    scopes = [removed, SCHOOL]
+    monkeypatch.setattr(plans, 'scopes_for', lambda notices, owner: list(scopes))
+    plans.save(path, 'a', 'zhihu', plans.Rule(enabled=True, keywords=['面试'], time_of_day='12:00'), NOON - 600)
+
+    async def collect(owner, source, scope, word):
+        if now < NOON:
+            return []
+        if during_check and scope == removed:
+            scopes[:] = [added, SCHOOL]
+        return [(scope.school, scope.school, LINK + scope.school, '')]
+
+    now = NOON - 600
+    tick(path, collect, now)
+    if not during_check:
+        scopes[:] = [added, SCHOOL]
+    now = NOON
+    tick(path, collect, now)
+    assert notifications(path) == [('a', SCHOOL.school, now)]
+    now += DAY
+    scopes[:] = [removed, SCHOOL]
+    tick(path, collect, now)
+    assert notifications(path) == [('a', SCHOOL.school, NOON)]
+
+
+@pytest.mark.parametrize('channel', ['web', 'zhihu', 'xiaohongshu', 'diandian'])
+@pytest.mark.parametrize('edit', ['extend', 'reorder', 'drop', 'replace'])
+def test_school_edits_only_prepare_new_groups(tmp_path, channel, edit):
+    path = tmp_path / 'db'
+    added = plans.Scope(school='另一所大学', department='甲学院')
+    dropped = plans.Scope(school=SCHOOL.school, department='乙学院')
+    after = {'extend': [SCHOOL, dropped, added], 'reorder': [dropped, SCHOOL],
+             'drop': [SCHOOL], 'replace': [added, SCHOOL]}[edit]
+    calls = []
+
+    async def collect(owner, source, scope, word):
+        calls.append(scope)
+        if now < NOON - 300:
+            return []
+        key = scope.school + scope.department
+        return [(key, key, LINK + key, '')]
+
+    now = NOON - 600
+    plans.save(path, 'a', channel, rule('推免', scopes=[SCHOOL, dropped]), now)
+    tick(path, collect, now)
+    calls.clear()
+    now = NOON - 300
+    plans.save(path, 'a', channel, rule('推免', scopes=after), now)
+    tick(path, collect, now)
+    assert calls == ([added] if added in after else [])
+    assert not notifications(path)
+    calls.clear()
+    now = NOON
+    tick(path, collect, now)
+    assert calls == after
+    assert notifications(path) == [('a', s.school + s.department, NOON) for s in after if s != added]
+    with plans.connect(path) as db:
+        groups = {row[0] for row in db.execute('SELECT scope_key FROM keyword_baselines')}
+        assert groups == {plans._group(s, '推免') for s in after}
+    before = notifications(path)
+    tick(path, collect, now + DAY)
+    assert notifications(path) == before
+
+
 @pytest.mark.parametrize('channel', ['web', 'zhihu', 'xiaohongshu', 'diandian'])
 @pytest.mark.parametrize('new_word_first', [True, False])
 def test_overlap_requires_independent_match_and_survives_restart(tmp_path, channel, new_word_first):

@@ -7,6 +7,8 @@ from . import official, workflow_model
 from .admission_documents import inactive_or_unrelated_notice
 from .admission_segments import asks_for_materials
 from .campus_admissions import office_followup, registration_when
+from .campus_policy import (COLUMNS, OBSERVED_COLUMNS, expand_school, latest_requested, policy_excerpt,
+                            prior_intake, receiving_query)
 from .experience_sessions import experience_platforms
 from .faculty_followup import FOLLOWUP, PREFERRED, resolve, visible_documents
 from .faculty_intersection import method_request, method_unit, supports_method
@@ -111,6 +113,10 @@ def _admission_followup(initial, question):
         return ' '.join((school, unit, match[1], question.strip()))
 
 
+_UNRESTRICTED = re.compile(
+    r'(?<![^\s，,。；;、？！?!])(?:不限(?:学院|院系|年份)|(?:学院|院系|年份)不限)(?=$|[\s，,。；;、？！?!])')
+
+
 def _lookup(runtime, owner, row, request, data):
     from .api import question_without_platform_terms, source_plan
     from .workflow_runtime import apply_patch, recover_first_official_scope
@@ -124,6 +130,9 @@ def _lookup(runtime, owner, row, request, data):
     if ('official' not in experience_platforms(initial, (question,))
             or any(c.get('value') and not c.get('skipped') for c in data.get('confirmations', []))):
         return
+    # A standalone "不限学院" is a scope qualifier, not another school unit.
+    # Keep actual department names, explicit dates and exclusions intact.
+    initial, question = (expand_school(_UNRESTRICTED.sub('', text).strip()) for text in (initial, question))
     if version == 0:
         school, unit, _, topic = official.query_scope(question_without_platform_terms(question))
         if (school and unit and unsupported_intersection(topic)
@@ -237,7 +246,16 @@ def _lookup(runtime, owner, row, request, data):
             or official.INSTITUTION.search(combined.replace(school, ''))
             or official.DEPARTMENT.search(combined.replace(department, '') if department else combined)):
         return
-    return version, scope, bool(direction), question_without_platform_terms(combined).strip(' ，,。'), selected
+    query = receiving_query(school, department, question_without_platform_terms(combined).strip(' ，,。'))
+    # Interpretation already commits the current version before assessment.
+    # Only a follow-up has an earlier intake to preserve.
+    if request.expected_scope_version and not department and school in COLUMNS and latest_requested(query):
+        history = runtime.store.completed(owner, row['task'])
+        intake = prior_intake(history[-1].get('cards', []), school) if history else None
+        if not intake:
+            return
+        query += ' ' + intake + '年'
+    return version, scope, bool(direction), query, selected
 
 
 _DATE = re.compile(r'\d{1,2}\s*月\s*\d{1,2}\s*日|20\d\d[-./]\d{1,2}[-./]\d{1,2}')
@@ -417,6 +435,16 @@ def _preserve_requested(data, question):
         existing.add(doc['doc_id'])
 
 
+def _offer_column(data, columns, school, unit, version):
+    # Leave the turn unsuccessful. A directory is a navigation aid, never evidence.
+    root = COLUMNS.get(school)
+    if (version or unit or not root or columns != {root} or data.get('school_plan_links')
+            or data.get('prior_checked_links')):
+        return
+    data['school_plan_links'] = [dict(title=school + '招生栏目', url=root)]
+    data['platform_reasons']['official'] = 'official_column_only'
+
+
 async def retain(runtime, owner, row, request, data, budget, save):
     """No model retries. Keep approved evidence and separately attributed public links."""
     from .workflow_runtime import paragraphs
@@ -456,6 +484,8 @@ async def retain(runtime, owner, row, request, data, budget, save):
                 shown_people.discard(selected.name)
         from .official_direct import DIRECTORY_READS, admission_domain
         reads = []
+        columns = set()
+        observed = OBSERVED_COLUMNS.set(columns)
         collecting = DIRECTORY_READS.set(reads)
         direct = official.WORKFLOW_DIRECT_ONLY.set(True)
         all_pages = official.WORKFLOW_READ_ALL.set(True)
@@ -482,9 +512,11 @@ async def retain(runtime, owner, row, request, data, budget, save):
             if not (getattr(error, 'code', '') == 'WEB_UNAVAILABLE' and reads and all(reads)):
                 if reads or isinstance(error, (TimeoutError, OSError)):
                     data['platform_reasons']['official'] = 'official_read_incomplete'
+                _offer_column(data, columns, school, unit, request.expected_scope_version)
                 return False
             sources = []
         finally:
+            OBSERVED_COLUMNS.reset(observed)
             DIRECTORY_READS.reset(collecting)
             official.WORKFLOW_DIRECT_ONLY.reset(direct)
             official.WORKFLOW_READ_ALL.reset(all_pages)
@@ -543,8 +575,10 @@ async def retain(runtime, owner, row, request, data, budget, save):
             if details and focus:
                 from .faculty_energy import project_details
                 excerpt = project_details(source, excerpt) or excerpt
-            summary = literal_summary(source, reading_question, query, excerpt, _displayable,
-                                      selected_name=selected.name if selected and url == selected.url else '')
+            summary = policy_excerpt(source, school, query, reading_question) if not unit else None
+            if summary is None:
+                summary = literal_summary(source, reading_question, query, excerpt, _displayable,
+                                          selected_name=selected.name if selected and url == selected.url else '')
             if _POSTAL.fullmatch(followup) or _LETTER.fullmatch(followup):
                 summary = _postal_item(summary, body, followup)
                 if not summary:
@@ -570,6 +604,7 @@ async def retain(runtime, owner, row, request, data, budget, save):
                     data['platform_reasons']['official'] = 'no_additional_originals'
                 elif focus or method:
                     data['platform_reasons']['official'] = 'no_matching_direction'
+            _offer_column(data, columns, school, unit, request.expected_scope_version)
             return False
         cards = newest_intake(cards, query)
         if registration_when(reading_question):

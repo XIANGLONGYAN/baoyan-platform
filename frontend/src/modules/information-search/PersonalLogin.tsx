@@ -18,9 +18,51 @@ function unsupported(error: unknown) {
   return error instanceof ApiError && (error.status === 404 || error.code === 'PERSONAL_SESSIONS_UNAVAILABLE');
 }
 
-type Props = {owner: string; collection?: boolean; recovery?: ReactNode; openingWindow?: boolean; windowUnknown?: boolean; refreshWindow?: ()=>void};
+type LocalStatus = {confirmed:boolean; open?:boolean; closedAfterRefresh:()=>Promise<boolean>};
+type Props = {owner: string; localStatus?: LocalStatus; collection?: boolean; recovery?: ReactNode; openingWindow?: boolean; windowUnknown?: boolean; refreshWindow?: ()=>void};
 export default function PersonalLogin(props: Props) {
+  if (props.localStatus) {
+    return <LocalLogin key={JSON.stringify([props.owner,props.openingWindow,props.windowUnknown])}
+      {...props} localStatus={props.localStatus} />;
+  }
   return <OwnerLogin key={props.owner} {...props} />;
+}
+
+function LocalLogin({owner,openingWindow,recovery,localStatus}: Props & {localStatus: LocalStatus}) {
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const check = useMutation({
+    mutationFn: async (): Promise<Login> => {
+      // The user may have just closed the window before its next automatic check.
+      if (!await localStatus.closedAfterRefresh() || !mounted.current) return {status: 'unknown'};
+      return request<Login>(endpoint + '/status', {
+        method: 'POST', expectedUser: owner, headers: {'X-Workspace-Local-Refresh':'1'},
+        signal: AbortSignal.timeout(15000),
+      });
+    },
+    retry: false, networkMode: 'always',
+  });
+  const {reset, isSuccess} = check;
+  useEffect(() => { if (localStatus.open) reset(); }, [localStatus.open, reset]);
+  useEffect(() => {
+    if (!isSuccess) return;
+    const timer = window.setTimeout(reset, 15000);
+    return () => window.clearTimeout(timer);
+  }, [isSuccess,reset]);
+  const confirmed = localStatus.confirmed || (!localStatus.open && check.isSuccess && check.data.status === 'logged_in');
+  if (openingWindow) return <>{recovery}</>;
+  return <>
+    <p role="status">{check.isPending ? '正在确认本人登录…'
+      : confirmed ? '本人已登录'
+      : localStatus.open ? '请在小红书窗口完成登录。'
+      : check.isIdle ? '登录状态待确认' : '暂未确认，请打开小红书窗口查看。'}</p>
+    {localStatus.confirmed && <p>关闭小红书登录窗口后，工作台就能在后台定时查新。</p>}
+    {!confirmed && !check.isPending && recovery}
+    <button type="button" disabled={check.isPending} onClick={() => check.mutate()}>刷新登录状态</button>
+  </>;
 }
 
 function OwnerLogin({ owner, collection, recovery, openingWindow, windowUnknown, refreshWindow }: Props) {
@@ -102,6 +144,14 @@ function OwnerLogin({ owner, collection, recovery, openingWindow, windowUnknown,
   });
   const logged = status.isSuccess && status.data.status === 'logged_in';
   useEffect(() => { if (logged && code) setCode(null); }, [logged, code]);
+  // Local window login can work without a reachable QR collector.
+  // Keep an existing QR alive if a poll fails during a phone scan.
+  if (recovery && !code && !issue.isPending && !status.data &&
+      status.error instanceof ApiError && status.error.status === 503 && status.error.code === 'LOGIN_CHECK_UNAVAILABLE') return <>
+    {!openingWindow && <p role="status">{windowUnknown ? '本人登录状态待确认' : '请在本机窗口确认登录，扫码后自动更新。'}</p>}
+    {recovery}
+    {!openingWindow && <button type="button" onClick={()=>{refreshWindow?.();void status.refetch();}}>刷新登录状态</button>}
+  </>;
   if (unsupported(status.error) && (recovery || windowUnknown)) return <>
     {!openingWindow&&<p role="status">{windowUnknown?'本人登录状态待确认':'尚未连接'}</p>}{recovery}
     {!openingWindow&&refreshWindow&&<button type="button" onClick={refreshWindow}>刷新登录状态</button>}
@@ -121,7 +171,7 @@ function OwnerLogin({ owner, collection, recovery, openingWindow, windowUnknown,
   else if (status.data) statusMessage = status.data.status === 'not_logged_in' ? '本人未登录' : '本人登录状态待确认';
 
   // Status uses its own request. Once collection is available, it need not block an explicit get-code click.
-  const canIssue = !logged && (collection === true || Boolean(status.data));
+  const canIssue = !logged && !(recovery && status.isPending) && (collection === true || status.data?.status === 'not_logged_in');
   return <><p role="status">{statusMessage}</p>
     {canIssue && !openingWindow && <button type="button" disabled={issue.isPending}
       onClick={() => {

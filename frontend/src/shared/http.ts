@@ -1,5 +1,6 @@
 export class ApiError extends Error {
-  constructor(public code: string, public status: number, public verificationUrl?: string) {
+  constructor(public code: string, public status: number, public verificationUrl?: string,
+              public verificationLookupUrl?: string) {
     super(code);
     this.name = 'ApiError';
   }
@@ -55,7 +56,7 @@ export async function request<T>(path: string, options: RequestInit & { response
     const code = typeof body?.detail === 'string' ? body.detail : body?.detail?.code || body?.code || 'REQUEST_FAILED';
     if (isPrivate && response.status === 401) window.dispatchEvent(new Event(sessionExpiredEvent));
     if (isPrivate && response.status === 409 && code === 'SESSION_CHANGED') window.dispatchEvent(new Event(sessionChangedEvent));
-    throw new ApiError(code, response.status, body?.detail?.verification_url);
+    throw new ApiError(code, response.status, body?.detail?.verification_url, body?.detail?.verification_lookup_url);
   }
   const date = Date.parse(response.headers.get('Date') || '');
   if (Number.isFinite(date)) onServerDate?.(date);

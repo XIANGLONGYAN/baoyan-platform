@@ -12,6 +12,21 @@ def goal(school, direction, *, identifier='g1', department='', content='', focus
     return dict(goal_id=identifier, **{k: {'value': v, 'status': 'explicit'} for k, v in values.items()})
 
 
+@pytest.mark.parametrize('direction,focus', [
+    ('接收推荐免试研究生申请条件', ''), ('', '报名需提交的申请材料'), ('推免生的申请资格', '申请材料'),
+])
+def test_planner_slot_variants_retain_admission_year(direction, focus):
+    from baoyan.modules.information_search.workflow_fallback import _web_queries
+    initial = '只查官网，合成大学2026年接收推荐免试研究生有哪些申请条件？直接搜索。'
+    follow = '只看官网，报名要交哪些材料？直接搜索。'
+    target = goal('合成大学', direction, focus=focus)
+    first, second = _web_queries(target, follow, initial)
+    assert first == '合成大学 2026 接收推免生 报名材料' and '2026' in second
+    for specific in ['计算机', '材料化学', '专项申请材料', '推免生申请条件，限本专业']:
+        assert _web_queries(goal('合成大学', specific), follow, initial)[0] != first
+        assert _web_queries(goal('合成大学', '', focus=specific), follow, initial)[0] != first
+
+
 async def replay(initial, question, goals, *, pages=(), assess=None, first_pages=()):
     queries = []
 

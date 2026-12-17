@@ -113,6 +113,12 @@ def parse_public_article(kind, requested_url, final_url, html, content_type='tex
             heading = soup.select_one('.QuestionHeader-title, h1')
             body = (card.select_one('.RichContent-inner .RichText') or
                     card.select_one('.RichContent-inner')) if card else None
+            if body is None and card and card.get('itemtype', '').endswith('/Answer'):
+                # Only a single visible text property directly on this verified
+                # answer can stand in for the usual RichContent container.
+                fields = card.select(':scope > div.RichText[itemprop="text"]:not([itemscope])')
+                if len(fields) == 1 and not fields[0].select_one('[itemscope]'):
+                    body = fields[0]
         else:
             card = soup.select_one('article, .Post-Main, .Post-content') or soup
             body = card.select_one('.Post-RichText')

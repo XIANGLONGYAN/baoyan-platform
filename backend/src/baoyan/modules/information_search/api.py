@@ -14,8 +14,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 from baoyan.modules.message_sources.wechat_search import candidate_url as wechat_article_url, search_wechat
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
-from baoyan.web_sources import DEFAULT_DOMAINS, WebError, official_url
+from baoyan.web_sources import DEFAULT_DOMAINS, NativeSettings, WebError, official_url
 from .official import URL_PATTERN, WORKFLOW_READ_ALL
+from .school_names import SCHOOL_NAMES
 
 DEFAULT_PLATFORMS = ('official', 'wechat', 'xiaohongshu')
 PLATFORMS = (*DEFAULT_PLATFORMS, 'zhihu')
@@ -262,6 +263,21 @@ def compact(text: str) -> str:
     return ''.join(unicodedata.normalize('NFKC', text).casefold().split())
 
 
+def matches_follow_terms(terms, title: str, content: str) -> bool:
+    """Each term must occur in one field, even if different terms occur in different fields."""
+    fields = compact(title), compact(content)
+
+    def matches(term, field):
+        if term in SCHOOL_NAMES and SCHOOL_NAMES[term] in field:
+            return True
+        if term == '北大':
+            # Ignore embedded matches without hiding a second school in the same field.
+            field = re.sub(r'[东西中湖河台臺淮]北大学', ' ', field)
+        return term in field
+
+    return all(any(matches(term, field) for field in fields) for term in map(compact, terms))
+
+
 def identity_excerpt(mentor: Mentor, text: str) -> str:
     # Require name, institution and department in the same original clause.
     # Search-result titles and adjacent unrelated clauses do not establish identity.
@@ -292,7 +308,13 @@ def source_url(platform: Platform, url: str) -> bool:
 
 async def wechat_sources(query: str) -> list[dict]:
     direct_url = direct_wechat_url(query)
-    results = await search_wechat(query, direct_urls=(direct_url,)) if direct_url else await search_wechat(query)
+    from .wechat_leads import first_article
+    if direct_url:
+        results = await search_wechat(query, direct_urls=(direct_url,))
+    elif WORKFLOW_READ_ALL.get() and (priority := first_article(query)):
+        results = await search_wechat(query, workflow_priority=priority)
+    else:
+        results = await search_wechat(query)
     records = []
     from .wechat_invites import CAMPUS_UNITS
     for hit in results.items:
@@ -336,6 +358,7 @@ def unavailable_reason(code: str) -> UnavailableReason | None:
         'ZHIHU_QUOTA_BUSY': 'busy',
         'OFFICIAL_READ_TIMEOUT': 'timeout',
         'XHS_COLLECTION_DISABLED': 'not_configured',
+        'CONNECTION_FAILED': 'connection_failed',
         'ZHIHU_NOT_CONFIGURED': 'not_configured',
         'ZHIHU_FREE_QUOTA_UNAVAILABLE': 'quota_unavailable',
         'LOGIN_REQUIRED': 'login_required',
@@ -375,7 +398,8 @@ async def run_source(call):
 
 async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
                       platforms=None, *, zhihu_searcher: ZhihuSearch | None = None, official_notices_only=False,
-                      include_source=None, result_limit=MAX_SOURCES, school_targets=None) -> SearchBlock:
+                      include_source=None, result_limit=MAX_SOURCES, school_targets=None,
+                      zhihu_public_links=False) -> SearchBlock:
     search_term = scoped_query(mentor, query) if mentor else active_query(query)
     platforms = source_plan(query) if platforms is None else platforms
     direct_official = mentor is None and has_official_link(query)
@@ -393,6 +417,9 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
         'xiaohongshu': lambda: xhs_search(owner, search_term),
         'zhihu': lambda: zhihu_sources(zhihu_searcher, search_term),
     }
+    if zhihu_public_links and zhihu_searcher is None and mentor is None:
+        from .zhihu_body import public_links
+        calls['zhihu'] = lambda: public_links(search_term)
     sources_status = await asyncio.gather(*(run_source(calls[platform]) for platform in platforms))
     evidence_by_platform = []
     candidates_by_platform = []
@@ -475,6 +502,12 @@ async def build_block(owner, xhs_search, query: str, mentor: Mentor | None,
                             retrieval_method=record.get('retrieval_method'), invitation=record.get('invitation') if readable else None,
                             wechat_invitation=record.get('wechat_invitation') if readable else None)
             (evidence if readable else candidates).append(source)
+        if platform == 'zhihu' and len(schools) == 1 and not mentor:
+            school = schools[0]
+            names = [school, *(alias for alias, full in SCHOOL_NAMES.items() if full == school)]
+            candidates.sort(key=lambda hit: not any(
+                matches_follow_terms([name], hit.title, hit.excerpt) for name in names
+            ))
         evidence_by_platform.append(evidence)
         candidates_by_platform.append(candidates)
     status = 'evidence' if any(evidence_by_platform) else 'source_blocked' if blocked or busy else 'no_evidence'
@@ -531,9 +564,18 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         from . import diandian
         result = {'zhihu_search_configured': zhihu_searcher is not None,
                   'xhs_collection_enabled': collection_enabled}
+        if zhihu_searcher is None:
+            try:
+                NativeSettings.from_env()
+            except ValueError:
+                pass
+            else:
+                result['zhihu_public_links'] = True
         root = os.environ.get('XHS_DIANDIAN_PROFILE_ROOT')
         if root and diandian.enabled() and os.environ.get('BAOYAN_LOCAL_DIANDIAN_OWNER') == str(_owner):
             result['xhs_local_login'] = True
+            if collection_enabled and diandian.local_profile_root(_owner):
+                result['xhs_local_only'] = True
             result['xhs_window_confirmed'] = await diandian.authorization_state(root, str(_owner))
             result['xhs_window_open'] = diandian.authorization_window_open(root, str(_owner))
         return result
@@ -590,11 +632,13 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
                 raise XhsSearchUnavailable('XHS_WORKER_BUSY', []) from None
 
         include = await asyncio.to_thread(discovery_filter, owner) if payload.exclude_saved else None
+        workflow_zhihu = authoritative and WORKFLOW_READ_ALL.get() and payload.sources == ['zhihu'] and not scope
         blocks = await asyncio.gather(*(build_block(
             owner, serial_xhs, query, mentor, platforms, zhihu_searcher=zhihu_searcher,
+            zhihu_public_links=workflow_zhihu and zhihu_searcher is None,
             official_notices_only=payload.official_notices_only, include_source=include,
         ) for mentor in mentors))
-        if authoritative and WORKFLOW_READ_ALL.get() and payload.sources == ['zhihu'] and not scope:
+        if workflow_zhihu and zhihu_searcher is not None:
             from .zhihu_body import read_candidates
             await read_candidates(blocks)
         official_invitations.prepare(owner, [s for block in blocks for s in block.sources])

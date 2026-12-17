@@ -19,14 +19,14 @@ const reasons: Record<string,string> = {
   DIANDIAN_AUTHORIZATION_ERROR: '小红书授权失败，本轮未取得回答。',
   DIANDIAN_AUTH_WINDOW_OPEN: '请在已打开的小红书窗口完成登录。',
   DIANDIAN_BUSY: '小红书会话正在使用中。如已完成登录，请关闭登录窗口后重试本轮。',
-  DIANDIAN_NETWORK_RESTRICTED: '小红书限制了当前网络。',
+  DIANDIAN_NETWORK_RESTRICTED: '小红书限制了当前网络，请稍后重试。',
   DIANDIAN_VERIFICATION_REQUIRED: '请在小红书完成本人验证。',
   DIANDIAN_ANSWER_TIMEOUT: '小红书检索超时。',
   DIANDIAN_TIMEOUT: '小红书检索超时。',
 };
 
 const loginReasons = ['DIANDIAN_LOGIN_REQUIRED','DIANDIAN_AUTH_WINDOW_OPEN','DIANDIAN_BUSY','DIANDIAN_VERIFICATION_REQUIRED'];
-const retryReasons = ['DIANDIAN_ACCOUNT_RESTRICTED','DIANDIAN_BROWSER_UNAVAILABLE','DIANDIAN_ANSWER_TIMEOUT','DIANDIAN_TIMEOUT',
+const retryReasons = ['DIANDIAN_NETWORK_RESTRICTED','DIANDIAN_ACCOUNT_RESTRICTED','DIANDIAN_BROWSER_UNAVAILABLE','DIANDIAN_ANSWER_TIMEOUT','DIANDIAN_TIMEOUT',
   'DIANDIAN_REFERENCES_MISSING','DIANDIAN_TURN_CHANGED','DIANDIAN_COMPOSER_UNAVAILABLE','DIANDIAN_SUBMIT_FAILED','DIANDIAN_AUTHORIZATION_ERROR'];
 
 export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
@@ -37,12 +37,17 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
   const path=`/information-search/workflow/tasks/${task}/turns/${turn}/diandian`;
   const login=reports.find(report=>loginReasons.includes(report.reason||''));
   const retryable=reports.find(report=>retryReasons.includes(report.reason||''));
+  const supplied=login?.authorization_url?.startsWith('/web-api/')?login.authorization_url:undefined;
   const recover=useQuery({
-    queryKey:['diandian-login',owner,task,turn],enabled:!!login&&!login.authorization_url,
-    queryFn:({signal})=>request<Pick<Report,'authorization_url'>>(path,{expectedUser:owner,signal}),retry:false,
+    queryKey:['diandian-login',owner,task,turn],enabled:!!login&&!supplied,
+    queryFn:({signal})=>request<Pick<Report,'authorization_url'>>(path,{
+      expectedUser:owner,signal:AbortSignal.any([signal,AbortSignal.timeout(10000)]),
+    }),retry:false,networkMode:'always',
   });
-  const loginPath=login && (login.authorization_url||recover.data?.authorization_url);
-  const lacksLoginEntry=login?.reason==='DIANDIAN_LOGIN_REQUIRED'&&recover.isSuccess&&!loginPath;
+  const loginPath=login && (supplied||recover.data?.authorization_url);
+  const usableEntry=loginPath?.startsWith('/web-api/');
+  const lookupFailed=!!login&&!usableEntry&&recover.isError;
+  const lacksLoginEntry=!!login&&!usableEntry&&recover.isSuccess;
   const retry=useMutation({mutationFn:onRetry,retry:false});
   const {authorize,waiting,restored,notice,stop}=useXhsWindow(owner,loginPath,resume,task+':'+turn);
   useEffect(()=>{
@@ -62,16 +67,19 @@ export function DiandianRecovery({owner,task,turn,reports,completed,onRetry}:{
   return <section className="experience-dian-recovery" aria-label="小红书连接">
     <strong>小红书</strong>{!waiting&&!notice&&<p role="status">{login?.reason==='DIANDIAN_LOGIN_REQUIRED'?'需要登录':
       login?.reason==='DIANDIAN_VERIFICATION_REQUIRED'?'需要验证':reasons[(login||retryable)?.reason||'']}</p>}
-    {login&&loginPath?.startsWith('/web-api/')&&<button type="button" className="button" disabled={authorize.isPending||waiting||queued||retry.isPending} onClick={()=>authorize.mutate()}>{login.reason==='DIANDIAN_VERIFICATION_REQUIRED'?'去小红书验证':'登录小红书'}</button>}
+    {login&&usableEntry&&<button type="button" className="button" disabled={authorize.isPending||waiting||queued||retry.isPending} onClick={()=>authorize.mutate()}>{authorize.isPending?'正在打开窗口…':login.reason==='DIANDIAN_VERIFICATION_REQUIRED'?'去小红书验证':'登录小红书'}</button>}
+    {login&&!usableEntry&&recover.isPending&&<span role="status">正在获取入口…</span>}
+    {lookupFailed&&<button type="button" className="button" disabled={recover.isFetching}
+      onClick={()=>void recover.refetch()}>{recover.isFetching?'正在获取入口…':login.reason==='DIANDIAN_VERIFICATION_REQUIRED'?'重新获取验证入口':'重新获取登录入口'}</button>}
     {waiting&&<p role="status">{restored?'正在检查本人登录状态…':'确认后将自动继续本轮搜索。'}</p>}
     {notice&&<p role="status">{notice}</p>}
-    {lacksLoginEntry&&<p>当前工作台未提供小红书登录入口。</p>}
-    {(login||retryable)&&<button type="button" className="button" disabled={authorize.isPending||retry.isPending||queued} onClick={resume}
+    {lacksLoginEntry&&<p>请先在「平台连接」中确认小红书状态。</p>}
+    {(!login||usableEntry||lacksLoginEntry)&&<button type="button" className="button" disabled={authorize.isPending||retry.isPending||queued} onClick={resume}
       aria-label={login&&!lacksLoginEntry&&!queued&&!retry.isPending?'已登录，继续搜索':undefined}>
       {queued?'已记录，将在本轮继续':retry.isPending?'正在更新综合结果…':login&&!lacksLoginEntry
         ?<><span className="workflow-retry-prefix">已登录，</span>继续搜索</>:'重试本轮'}
     </button>}
-    {authorize.isError&&<p role="alert">登录窗口未能打开。</p>}
+    {authorize.isError&&<p role="alert">请检查小红书窗口。已登录可继续搜索，未打开请重试。</p>}
     {retry.isError&&<p role="alert">本轮更新失败，请重试。</p>}
   </section>;
 }

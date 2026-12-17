@@ -11,7 +11,7 @@ import { request } from '../../shared/http';
 import { formatDate, safeExternalUrl } from '../../shared/format';
 import { xhsNoteHref } from '../../shared/xhsNoteUrl';
 import { useAuth } from '../accounts/AuthProvider';
-import { FolderTools, CompleteBody, sourceNames } from './Organization';
+import { useFiling, FolderTools, CompleteBody, sourceNames } from './Organization';
 import SummaryPanel from './SummaryPanel';
 import {
   afterBodyCompletion,
@@ -270,6 +270,8 @@ function SavedLibrary() {
       /* Optional storage. */
     }
   }, [accountId, active, userId]);
+  const filing = useFiling(userId, ids=>setPicked(rows=>rows.filter(row=>!ids.includes(row.id))));
+  const ids = active.map(row=>row.id);
   const folder=params.get('folder') || '';
   const query = (params.get('q') || '').slice(0, 200);
   const rawKind = params.get('kind');
@@ -329,7 +331,7 @@ function SavedLibrary() {
       <aside className="favorites-sidebar"><FolderTools
         action={action} setAction={setAction} folder={folder}
         choose={folder => update({ folder, item: '', summary: '' })}
-        ids={active.map(p => p.id)} clear={() => setPicked([])}
+        dropProps={filing.dropProps}
       />
       <div className="favorites-filters">
         <label>
@@ -371,7 +373,15 @@ function SavedLibrary() {
         </label>
       </div>
       </aside><div className="favorites-main">
-      <details className="favorites-summary" open={!!params.get('summary') || active.length > 0}>
+      <div className="filing-bar">
+        {ids.length ? <>
+          <span>已选 {ids.length} 条</span>
+          <button type="button" className="button button--primary" onClick={()=>filing.open(ids)}>移到文件夹</button>
+          <button type="button" className="text-link" onClick={()=>setPicked([])}>取消选择</button>
+        </> : !archived && <span className="information-muted">拖到文件夹，或勾选多条一起移动</span>}
+        {filing.feedback}
+      </div>
+      <details className="favorites-summary" open={!!params.get('summary')}>
         <summary>整理与笔记{active.length > 0 ? ' · 已选 ' + active.length + ' 条' : ''}</summary>
         <SummaryPanel selected={active} clear={() => setPicked([])} />
       </details>
@@ -412,8 +422,10 @@ function SavedLibrary() {
               (
                 <li
                   key={row.id}
+                  {...(row.active ? filing.drag(ids.includes(row.id) ? ids : [row.id]) : {})}
                   className={row.id === selected ? 'is-selected' : ''}
                 >
+                  {row.active && <button type="button" className="text-link filing-single" onClick={()=>filing.open([row.id])}>移到文件夹</button>}
                   {row.active && (
                     <label className="information-pick">
                       <input
@@ -443,7 +455,7 @@ function SavedLibrary() {
                   </span>
                   <h2>
                     <Link
-                      title={row.title}
+                      draggable={false} title={row.title}
                       to={`?${new URLSearchParams({ ...Object.fromEntries(params), item: row.id })}`}
                     >
                       {row.title}

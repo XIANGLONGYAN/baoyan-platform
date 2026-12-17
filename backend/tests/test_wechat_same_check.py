@@ -43,7 +43,8 @@ def test_school_reference_reuses_only_the_current_verified_original(setup, monke
     async def index(_self, term):
         return [dict(url=SEED, title='示例文章')]
 
-    async def refs(name):
+    async def refs(name, *, publisher_lookup):
+        assert publisher_lookup
         return {reference: ('https://school.example.edu.cn/', '样例大学', '信息学院')}
 
     def read(url, **kwargs):
@@ -76,7 +77,8 @@ def test_different_article_must_not_borrow_the_first_identity(setup, monkeypatch
     async def index(_self, term):
         return [dict(url=SEED, title='示例文章')]
 
-    async def refs(name):
+    async def refs(name, *, publisher_lookup):
+        assert publisher_lookup
         return {reference: ('https://school.example.edu.cn/', '样例大学', '信息学院')}
 
     def read(url, **kwargs):
@@ -122,7 +124,11 @@ def test_column_and_index_respect_verified_same_article(setup, monkeypatch, alia
     assert not follow_runner.wechat_check_error(result.items) and not options['short_links']
 
 
-def test_exact_name_does_not_double_append_platform(setup, monkeypatch):
+@pytest.mark.parametrize('query, expected, phrase', [
+    ('保研人微信公众号', '保研人', '"保研人" 公众号'), ('保研人 公众号', '保研人', '"保研人" 公众号'),
+    ('第六个公众号', '第六个公众号', '第六个公众号'), ('西安交大公众号', '西安交通大学', '西安交通大学'),
+])
+def test_exact_name_does_not_double_append_platform(setup, monkeypatch, query, expected, phrase):
     client, _ = setup
     queries = []
 
@@ -131,10 +137,18 @@ def test_exact_name_does_not_double_append_platform(setup, monkeypatch):
         return [dict(url=SEED, title='示例文章')]
 
     monkeypatch.setattr(ws.NativeWeb, 'search', index)
-    monkeypatch.setattr(ws.wechat, 'read_article', lambda *a, **kw: article('101', '保研人'))
-    result = client.post('/wechat-account-lookup', json={'query': '保研人微信公众号'})
-    assert queries == ['保研人微信公众号 site:mp.weixin.qq.com']
-    assert result.status_code == 200 and result.json()[0]['publisher_id'] == BIZ
+    async def empty_refs(*args, **kwargs):
+        return {}
+
+    monkeypatch.setattr(follow_api, 'university_article_links', empty_refs)
+    monkeypatch.setattr(ws.wechat, 'read_article', lambda *a, **kw: article('101', expected))
+    result = client.post('/wechat-account-lookup', json={'query': query})
+    assert queries == [phrase + ' site:mp.weixin.qq.com']
+    assert result.status_code == 200
+    if expected.endswith('大学'):
+        assert result.json() == []  # No evidence that this is the school's official account.
+    else:
+        assert result.json()[0]['publisher_id'] == BIZ and result.json()[0]['label'] == expected
 
 
 def test_school_citations_require_current_identity_and_unambiguous_context():

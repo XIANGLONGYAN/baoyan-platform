@@ -15,7 +15,7 @@ import re
 import socket
 import ssl
 import time
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from baoyan.web_sources import DEFAULT_DOMAINS, NativeWeb, WebError, official_url, now
 from .discovery import VOID, inspect_html, inspect_text, pdf_target
 
@@ -164,11 +164,22 @@ def download(url, domains, *, max_bytes=MAX_BYTES, check_redirect=None):
         url = official_url(url, domains)
         if not url: raise WebError('OFFICIAL_REDIRECT_BLOCKED')
         uri = urlsplit(url); port = uri.port or (443 if uri.scheme == 'https' else 80)
+        # Encode only the request target. Keep the official URL and any
+        # existing escapes in CMS file names and query parameters intact.
+        if not uri.netloc.isascii():
+            raise WebError('OFFICIAL_CONTENT_UNAVAILABLE')
+        try:
+            safe = "/:@!$&'()*+,;=%[]"
+            target = quote(uri.path or '/', safe=safe)
+            if uri.query:
+                target += '?' + quote(uri.query, safe=safe + '?')
+        except UnicodeError:
+            raise WebError('OFFICIAL_CONTENT_UNAVAILABLE') from None
         addresses = public_addresses(uri.hostname, port)
         connection = http.client.HTTPConnection(uri.hostname, port, timeout=10)
         try:
             connection.sock = connect_public_origin(addresses, port, uri.hostname, uri.scheme == 'https')
-            connection.request('GET', (uri.path or '/')+('?' + uri.query if uri.query else ''), headers={'Host':uri.netloc,'User-Agent':'Mozilla/5.0 (compatible; YanluAI official notice reader)','Accept':'text/html,application/pdf,text/plain','Accept-Encoding':'identity'})
+            connection.request('GET', target, headers={'Host':uri.netloc,'User-Agent':'Mozilla/5.0 (compatible; YanluAI official notice reader)','Accept':'text/html,application/pdf,text/plain','Accept-Encoding':'identity'})
             response = connection.getresponse()
             if response.status in (301,302,303,307,308):
                 location = response.getheader('Location')

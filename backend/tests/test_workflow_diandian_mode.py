@@ -89,25 +89,54 @@ async def test_cancel_running_diandian_query(tmp_path,monkeypatch):
         assert (await c.get(url)).json()['diandian_reports']==[]
 
 @pytest.mark.asyncio
-async def test_ready_report_is_composed_with_the_other_sources(tmp_path,monkeypatch):
+@pytest.mark.parametrize('mode', ['complete', 'omitted', 'invalid', 'wrong_goal', 'missing_new'])
+async def test_ready_report_is_composed_with_the_other_sources(tmp_path,monkeypatch,mode):
     fixture=Fixture()
     _,app,runtime=setup(tmp_path,fixture)
     called=[]
     async def query(owner,task,turn,question,*,store,retry=False):
         called.append(question)
         return dict(status='ready',answer='点点答复',references=[{'url':'https://www.xiaohongshu.com/explore/verified','title':'平台列出的笔记'}])
+    prior = []
     async def model(stage,data,choice,schema):
+        if stage == 'queries' and mode != 'complete':
+            return dict(queries=[dict(goal_id='g1', platform=p, query='public interview')
+                                 for p in ('official', 'xiaohongshu')])
         if stage=='compose' and 'existing_cited_answers' in data:
+            instructions = data['coverage_summary']['instructions']
+            assert '先写有校方原文支持的要点' in instructions and '不能写成官网要求' in instructions
+            prior.append(data['existing_cited_answers'][0])
             official=data['existing_cited_answers'][0]['citations']
+            assert all(set(ref) == {'doc_id', 'evidence_id'} for ref in official)
             reference=data['approved_materials'][0]['references'][0]
+            if mode != 'complete':
+                refs = official if mode == 'missing_new' else [dict(reference)]
+                if mode == 'invalid':
+                    refs.append(dict(reference, evidence_id='fabricated'))
+                return dict(answer_blocks=[dict(goal_id='g2' if mode=='wrong_goal' else 'g1',
+                    text='有同学建议先看历年材料。', citations=refs)])
             return {'answer_blocks':[{'goal_id':'g1','text':'官网与小红书的综合结果。','citations':[ *official,reference]}]}
         return await fixture.model(stage,data,choice,schema)
     runtime.runner=model
     monkeypatch.setattr(diandian_turn,'query_for_workflow',query)
     monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE','diandian')
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as c:
-        v=(await c.post('/w/workflow/turns',json=body())).json()
+        req = body() if mode == 'complete' else body(question='只查官网和小红书，找面试经历。')
+        v=(await c.post('/w/workflow/turns',json=req)).json()
         assert v['state']=='completed' and len(called)==1
+        if mode != 'complete':
+            assert prior
+            restored = next(b for b in v['answer_blocks'] if b['text']==prior[0]['text'])
+            assert all(not c['url'].endswith('/verified') for c in restored['citations'])
+            new = [b for b in v['answer_blocks'] if b['text']=='有同学建议先看历年材料。']
+            assert len(new) == int(mode=='omitted')
+            if new:
+                assert v['answer_blocks'].index(restored) < v['answer_blocks'].index(new[0])
+                assert len(prior)==1 and [c['url'] for c in new[0]['citations']] == [
+                    'https://www.xiaohongshu.com/explore/verified']
+                path=f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
+                assert (await c.get(path)).json()['answer_blocks']==v['answer_blocks']
+            return
         assert len(v['answer_blocks'])==1
         b=v['answer_blocks'][0]
         assert b['text']=='官网与小红书的综合结果。'

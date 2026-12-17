@@ -15,10 +15,12 @@ TEXT = '面试中先问到了我做过的电极实验，老师还问了仪器的
 
 
 class ReadingFixture(ChallengeFixture):
+    candidate = ANSWER
+
     async def execute(self, payload, owner, **kwargs):
         if payload.sources != ['zhihu']:
             return await super().execute(payload, owner, **kwargs)
-        source = Source(platform='zhihu', title='面试分享', url=ANSWER + '?from=share',
+        source = Source(platform='zhihu', title='面试分享', url=self.candidate + '?from=share',
                         read_status='excerpt_only', excerpt='摘录不能当成原文')
         return SearchResponse(blocks=[SearchBlock(status='no_evidence', sources=[source],
                                                    blocked_sources=[], points=[])])
@@ -50,6 +52,29 @@ async def start(client):
     assert view['wechat_verification']['url'] == ARTICLE
     path = f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
     return path, view
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('candidate', [ANSWER, 'https://zhuanlan.zhihu.com/p/656272801'])
+async def test_reading_with_share_link_stays_private_across_followup(tmp_path, candidate):
+    runtime, fixture, _, client = create(tmp_path)
+    fixture.candidate = candidate
+    async with client:
+        req = body()
+        first = (await client.post('/w/workflow/turns', json=req)).json()
+        assert first['zhihu_candidates'][0]['url'] == candidate
+        path = f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
+        chosen = bookmark(runtime, candidate + '?from=mobile')
+        result = await client.post(path + '/reading', json=chosen)
+        assert result.status_code == 200
+        assert result.json()['quotes'] == [TEXT]
+        fixture.calls.clear()
+        follow = body(first['task_id'], first['scope_version'], question='继续找面试经验')
+        answer = await client.post('/w/workflow/turns', json=follow)
+        assert answer.status_code == 200
+        assert TEXT not in str(fixture.calls) and TEXT not in answer.text
+        assert TEXT not in str(runtime.store.completed('alice', first['task_id']))
+        assert (await client.post(path + '/reading', json=chosen)).status_code == 409
 
 
 @pytest.mark.asyncio
