@@ -80,6 +80,13 @@ def run(browser, origin, width):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.screenshot(path=PROOF/f'built-room-{width}.jpg')
         page.get_by_role('button',name='回答完毕').click()
+        # Without a final ASR result the draft is kept for checking; the user then submits it again.
+        nxt=page.get_by_role('heading',name='已完成三轮面试') if i==2 else page.get_by_text(f'第 {i+2} / 3 轮')
+        note=page.get_by_text('语音转写未完成，已保留现有文字')
+        expect(nxt.or_(note)).to_be_visible(timeout=15000)
+        if note.is_visible():
+            print(f'Round {i+1}: final ASR result not received in time; draft kept and resubmitted.',flush=True)
+            page.get_by_role('button',name='回答完毕').click()
     expect(page.get_by_role('heading',name='已完成三轮面试')).to_be_visible()
     submitted=page.locator('.vi-summary li p').all_text_contents()
     assert len(submitted)==3 and all(submitted)

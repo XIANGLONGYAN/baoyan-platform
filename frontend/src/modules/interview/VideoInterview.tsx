@@ -6,7 +6,7 @@ import {answer as submitSessionAnswer, type Session} from './api';
 import { Camera, Mic, Volume2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { capabilities, videoReceipt, videoFollowUp, message, tracks, type Track } from './api';
-import { localChineseSpeech, loadChineseModel } from './localChineseSpeech';
+import { FLUSH_TIMEOUT, localChineseSpeech, loadChineseModel } from './localChineseSpeech';
 import type { Recognition } from './speechInput';
 import idleImage from './media/teacher-idle.webp';
 import talkingVideo from './media/teacher-speaking.mp4';
@@ -230,7 +230,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
     // A transcription error or timeout keeps the draft for the user to check instead of submitting it.
     let flushFailed = false;
     if (rec) await new Promise<void>(resolve => {
-      const timeout = window.setTimeout(() => { flushFailed = true; resolve(); },1500);
+      const timeout = window.setTimeout(() => { flushFailed = true; resolve(); },FLUSH_TIMEOUT+1000);
       rec.onerror = () => { flushFailed = true; };
       rec.onend = () => { window.clearTimeout(timeout); resolve(); };
       try { rec.stop(); } catch { flushFailed = true; window.clearTimeout(timeout); resolve(); }
