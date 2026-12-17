@@ -155,3 +155,66 @@ def test_voice_medium_uses_video_preparation_and_context_fields_reach_model(web,
     service.execute(queued.pop(), client.app.state.interviews, model=model)
     row = client.get(BASE + '/sessions/' + text_session['id'], headers=HEADERS).json()
     assert row['status'] == 'ready' and row['request']['mentor_context'] == '' and row['request']['context_note'] == ''
+
+
+def _legacy_fingerprint(payload_model):
+    import hashlib
+    from baoyan.modules.interview.store import canonical
+    legacy = payload_model.model_dump(mode='json')
+    for key in ('medium', 'mentor_context', 'context_note'):
+        legacy.pop(key)
+    return hashlib.sha256(canonical({'kind': 'start', 'session_id': '', 'input': legacy}).encode()).hexdigest()
+
+
+def test_legacy_receipts_replay_when_new_fields_are_defaults(web, monkeypatch):
+    from baoyan.modules.interview.preparation import PreparedStart
+    from baoyan.modules.interview.schemas import Start
+    client, *_ = web
+    queued = setup(client, monkeypatch)
+    for path, model, payload in [
+        ('/prepared-sessions', PreparedStart, {'request_id': str(uuid4()), 'profile_revision': 1, 'max_questions': 2}),
+        ('/sessions', Start, {'request_id': str(uuid4()), 'profile_revision': 1, 'max_questions': 2}),
+    ]:
+        first = client.post(BASE + path, json=payload, headers=HEADERS)
+        assert first.status_code in (202, 201), first.text
+        with client.app.state.interviews.db() as db:
+            db.execute('UPDATE interview_commands SET fingerprint=? WHERE request_id=?', (_legacy_fingerprint(model.model_validate(payload)), payload['request_id']))
+        replay = client.post(BASE + path, json=payload, headers=HEADERS)
+        assert replay.status_code in (202, 201), replay.text
+        assert replay.json()['id'] == first.json()['id']
+        for change in ({'medium': 'voice'}, {'mentor_context': '林老师 · 出行行为'}, {'context_note': '回答简洁'}):
+            assert client.post(BASE + path, json={**payload, **change}, headers=HEADERS).status_code == 409
+
+
+def test_generated_model_request_includes_context_fields_and_video_medium(web, monkeypatch):
+    import asyncio
+    from baoyan.modules.interview.schemas import Question, Starting
+    client, _, _, _, _, user = web
+    queued = setup(client, monkeypatch)
+    session = begin(client, medium='voice', mentor_context='林老师 · 出行行为与低碳交通', context_note='回答尽量简洁，突出本人贡献。').json()
+    stored = client.app.state.interviews.read(user['id'], session['id'])
+    captured = {}
+    async def fake_completion(config, instructions, payload, schema, **kwargs):
+        captured.update(payload)
+        return Starting(question=Question(prompt='请说明研究问题。', topic='research', purpose='练习', evidence_ids=[]), feedback=None, report=None), {'total_tokens': 10}, 'stub'
+    monkeypatch.setattr(service, 'json_completion', fake_completion)
+    monkeypatch.setattr(service.ModelConfig, 'from_env', classmethod(lambda cls: SimpleNamespace()))
+    asyncio.run(service.generate(stored, 'start'))
+    assert captured['medium'] == 'voice'
+    assert captured['mentor_context'] == '林老师 · 出行行为与低碳交通'
+    assert captured['context_note'] == '回答尽量简洁，突出本人贡献。'
+    legacy = {**stored, 'request': {key: value for key, value in stored['request'].items() if key != 'medium'}}
+    captured.clear()
+    asyncio.run(service.generate(legacy, 'start'))
+    assert captured['medium'] == 'voice'
+
+
+def test_report_score_accepts_half_points_and_null():
+    from pydantic import ValidationError
+    from baoyan.modules.interview.schemas import Report
+    fields = dict(summary='合成复盘', strengths=['说明了分工。'], next_steps=['准备带边界的回答。'], practice_topics=['方法选择'], answer_refs=[1])
+    for score in (1, 1.5, 4.5, 5, None):
+        assert Report(**fields, score=score).score == score
+    for score in (0.5, 4.3, 4.25, 5.5):
+        with pytest.raises(ValidationError):
+            Report(**fields, score=score)

@@ -54,6 +54,7 @@ def test_guided_project_resume_snapshot_and_reanswer(web,monkeypatch,goal,medium
     assert start(payload).json()['id']==key
     assert record['preparation']['application']['interview_at']
     assert record['material']['revision']==1 and record['request']['max_questions']==length
+    assert record['request']['medium']==('voice' if medium=='video' else 'text')
     assert '示例大学' in record['rounds'][0]['question']['prompt'] and '数据去重' in record['rounds'][0]['question']['prompt']
     assert '另一套' not in str(record['evidence'])
     path=BASE+'/sessions/'+key

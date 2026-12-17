@@ -1,4 +1,5 @@
-// The browser prefixes this interface on some desktop browsers.
+// Shared recognizer contract. Only local transcription (localChineseSpeech) is used:
+// browsers' Web Speech API may send audio to a remote service, so it is never enabled here.
 interface Result { isFinal: boolean; 0: {transcript: string} }
 export interface Recognition {
   lang: string;
@@ -10,10 +11,4 @@ export interface Recognition {
   start(): void;
   stop(): void;
   abort(): void;
-}
-type SpeechWindow = Window & { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
-export function speechInput() {
-  const w = window as SpeechWindow;
-  const Constructor = w.SpeechRecognition || w.webkitSpeechRecognition;
-  return Constructor ? new Constructor() : null;
 }

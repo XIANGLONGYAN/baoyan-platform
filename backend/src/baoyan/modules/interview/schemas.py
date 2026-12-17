@@ -66,7 +66,7 @@ class Report(Input):
     next_steps: list[Text] = Field(min_length=1, max_length=6)
     practice_topics: list[Text] = Field(max_length=6)
     answer_refs: list[int] = Field(max_length=10)
-    score: float | None = Field(default=None, ge=1, le=5)
+    score: float | None = Field(default=None, ge=1, le=5, multiple_of=0.5)
 
 
 class Generated(Input):

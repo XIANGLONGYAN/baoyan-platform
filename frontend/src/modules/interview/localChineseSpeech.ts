@@ -14,7 +14,11 @@ export function loadChineseModel() {
   return cached;
 }
 
+type SpeechFactory = (status:(message:string)=>void) => Recognition;
 export function localChineseSpeech(status:(message:string)=>void): Recognition {
+  // Browser tests inject a deterministic local recognizer; production uses vosk-browser only.
+  const override = (window as Window & { __interviewLocalSpeech?: SpeechFactory }).__interviewLocalSpeech;
+  if (override) return override(status);
   let stream: MediaStream | null = null, context: AudioContext | null = null;
   let node: ScriptProcessorNode | null = null, decoder: KaldiRecognizer | null = null;
   let stopped = false, flushing = false, committed = '', partial = '';
@@ -79,7 +83,7 @@ export function localChineseSpeech(status:(message:string)=>void): Recognition {
   }
   const rec: Recognition = {
     lang:'zh-CN',continuous:true,interimResults:true,onresult:null,onend:null,onerror:null,
-    start:()=>{void begin();},abort:end,
+    start:()=>{if(flushing||stopped)return;void begin();},abort:end,
     stop:()=>{if(flushing||stopped)return; flushing=true; disconnect(); if(!decoder){end();return;}
       decoder.retrieveFinalResult();timer=window.setTimeout(end,1200);},
   };

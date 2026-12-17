@@ -1,5 +1,5 @@
 import { FormFeedback } from '../accounts/FormFeedback';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Mic, Play, Send, Square } from 'lucide-react';
@@ -18,7 +18,7 @@ import PracticeStart from './PracticeStart';
 import VideoInterview from './VideoInterview';
 import QuestionBank, { SaveHistoryQuestion } from './QuestionBank';
 import { localChineseSpeech } from './localChineseSpeech';
-import { speechInput, type Recognition } from './speechInput';
+import type { Recognition } from './speechInput';
 
 function RoundView({ round, session, onPractice, editing, edit }: { editing:boolean; edit:()=>void; round: api.Round; session: api.Session; onPractice: (round: api.Round) => void }) {
   const cache=useQueryClient();
@@ -47,45 +47,119 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
   const draftKey = `baoyan.interview-answer.${auth.user?.id}.${session.id}.${round.number}`;
   const [text, setText] = useState(() => { try { return sessionStorage.getItem(draftKey) || ''; } catch { return ''; } });
   const [listening, setListening] = useState(false);
+  const [finalizing, setFinalizing] = useState(false);
   const [voiceNote, setVoiceNote] = useState('');
   const recognition = useRef<Recognition | null>(null);
-  useEffect(() => () => { recognition.current?.abort(); recognition.current = null; }, []);
-  function toggleVoice() {
-    if (listening) { recognition.current?.stop(); recognition.current = null; setListening(false); return; }
-    const rec = session.request.track === 'english' ? speechInput() : localChineseSpeech(setVoiceNote);
-    if (!rec) { setVoiceNote('当前浏览器没有语音转写，请直接输入回答。'); return; }
-    const prefix = text.trim();
-    rec.lang = session.request.track === 'english' ? 'en-US' : 'zh-CN'; rec.continuous = true; rec.interimResults = true;
-    rec.onresult = event => setText([prefix, Array.from(event.results, result => result[0].transcript).join(' ')].filter(Boolean).join(' ').slice(0, 8000));
-    rec.onerror = event => { setVoiceNote(event.error === 'not-allowed' ? '麦克风未授权，可以直接输入回答。' : '语音转写暂停，可以重试或编辑已有文字。'); setListening(false); };
-    rec.onend = () => { recognition.current = null; setListening(false); };
-    recognition.current = rec; setVoiceNote('音频只在本地转写，请开始回答。');
-    try { rec.start(); setListening(true); } catch { recognition.current = null; setVoiceNote('收音未启动，可以直接输入回答。'); }
+  const textRef = useRef(text);
+  const finishSubmit = useRef<((value: string | null) => void) | null>(null);
+  const updateText = (value: string) => { textRef.current = value; setText(value); };
+  function detach(abort: boolean) {
+    const rec = recognition.current;
+    recognition.current = null;
+    if (!rec) return;
+    rec.onresult = rec.onerror = rec.onend = null;
+    try { if (abort) rec.abort(); else rec.stop(); } catch { /* The recognizer already ended. */ }
   }
+  useEffect(() => () => { finishSubmit.current = null; detach(true); }, []);
+  const mutation = useMutation({ mutationFn: (value: string) => {
+    if (pending.current?.text !== value || pending.current.revision !== session.revision) pending.current = { text: value, id: crypto.randomUUID(), revision: session.revision };
+    return api.answer(session.id, { request_id: pending.current.id, expected_revision: session.revision, question_number: round.number, text: value });
+  }, retry: false, onSuccess: saved => { try { sessionStorage.removeItem(draftKey); } catch { /* Already saved on the server. */ } onSaved(saved); } });
   const pending = useRef<{ text: string; id: string; revision: number } | null>(null);
   useEffect(() => { try { if (text) sessionStorage.setItem(draftKey, text); else sessionStorage.removeItem(draftKey); } catch { /* The controlled form still retains its input. */ } }, [draftKey, text]);
-  const mutation = useMutation({ mutationFn: () => {
-    if (pending.current?.text !== text || pending.current.revision !== session.revision) pending.current = { text, id: crypto.randomUUID(), revision: session.revision };
-    return api.answer(session.id, { request_id: pending.current.id, expected_revision: session.revision, question_number: round.number, text });
-  }, retry: false, onSuccess: saved => { try { sessionStorage.removeItem(draftKey); } catch { /* Already saved on the server. */ } onSaved(saved); } });
-  return <form className="interview-answer-form" onSubmit={event => { event.preventDefault(); recognition.current?.stop(); mutation.mutate(); }}>
+  function stopVoice() {
+    const rec = recognition.current;
+    if (!rec) { setListening(false); return; }
+    setListening(false); setFinalizing(true);
+    let done = false;
+    const complete = () => {
+      if (done) return; done = true;
+      if (recognition.current === rec) recognition.current = null;
+      setFinalizing(false);
+    };
+    rec.onerror = event => {
+      if (recognition.current !== rec) return;
+      setVoiceNote(event.error === 'not-allowed' ? '麦克风未授权，可以直接输入回答。' : '语音转写暂停，可以重试或编辑已有文字。');
+    };
+    rec.onend = () => { if (recognition.current === rec) complete(); };
+    try { rec.stop(); } catch { complete(); }
+  }
+  function toggleVoice() {
+    if (finalizing || mutation.isPending) return;
+    if (listening) { stopVoice(); return; }
+    if (session.request.track === 'english') {
+      setVoiceNote('英文暂不支持本地语音转写，请直接输入回答或使用系统听写。');
+      return;
+    }
+    const rec = localChineseSpeech(setVoiceNote);
+    rec.lang = 'zh-CN'; rec.continuous = true; rec.interimResults = true;
+    const prefix = textRef.current.trim();
+    rec.onresult = event => {
+      if (recognition.current !== rec) return;
+      const words = Array.from(event.results, result => result[0].transcript).join(' ');
+      updateText([prefix, words].filter(Boolean).join(' ').slice(0, 8000));
+    };
+    rec.onerror = event => {
+      if (recognition.current !== rec) return;
+      setVoiceNote(event.error === 'not-allowed' ? '麦克风未授权，可以直接输入回答。' : '语音转写暂停，可以重试或编辑已有文字。');
+      setListening(false);
+    };
+    rec.onend = () => { if (recognition.current === rec) { recognition.current = null; setListening(false); } };
+    recognition.current = rec; setVoiceNote('中文音频只在本地转写，请开始回答。');
+    try { rec.start(); setListening(true); } catch { recognition.current = null; setVoiceNote('收音未启动，可以直接输入回答。'); }
+  }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (mutation.isPending || finalizing) return;
+    const rec = recognition.current;
+    if (!rec) { if (textRef.current.trim()) mutation.mutate(textRef.current); return; }
+    // Keep listening until the recognizer flushes its final words, then submit the latest text.
+    setListening(false); setFinalizing(true);
+    let done = false;
+    const complete = (value: string | null) => {
+      if (done) return; done = true;
+      if (finishSubmit.current === complete) finishSubmit.current = null;
+      if (recognition.current === rec) recognition.current = null;
+      setFinalizing(false);
+      if (value !== null && value.trim()) mutation.mutate(value);
+    };
+    finishSubmit.current = complete;
+    rec.onerror = event => {
+      if (recognition.current !== rec) return;
+      setVoiceNote(event.error === 'not-allowed' ? '麦克风未授权，可以直接输入回答。' : '语音转写暂停，可以重试或编辑已有文字。');
+    };
+    rec.onend = () => { if (recognition.current === rec) complete(textRef.current); };
+    try { rec.stop(); } catch { complete(textRef.current); }
+  }
+  function edit(value: string) {
+    if (recognition.current || finishSubmit.current) {
+      const pendingSubmit = finishSubmit.current;
+      finishSubmit.current = null;
+      detach(true);
+      setListening(false); setFinalizing(false);
+      pendingSubmit?.(null);
+      setVoiceNote('已切换为手动输入，语音转写已停止。');
+    }
+    updateText(value);
+  }
+  return <form className="interview-answer-form" onSubmit={submit}>
     <h2>{round.question.prompt}</h2>
     <label htmlFor="practice-answer">你的回答
       <textarea aria-invalid={mutation.isError || undefined} aria-describedby={mutation.isError ? "practice-answer-error" : undefined}
         id="practice-answer" name="practice-answer" autoComplete="off" value={text} maxLength={8000} rows={9}
-        onChange={event => setText(event.target.value)} placeholder="先说清楚研究问题、本人负责什么，再说明方法、结果依据与局限…" required disabled={mutation.isPending} />
+        onChange={event => edit(event.target.value)} placeholder="先说清楚研究问题、本人负责什么，再说明方法、结果依据与局限…" required disabled={mutation.isPending} />
     </label>
     <div className="interview-answer-tools">
-      <button type="button" className="button button--secondary" onClick={toggleVoice} disabled={mutation.isPending} aria-pressed={listening}>
+      <button type="button" className="button button--secondary" onClick={toggleVoice} disabled={mutation.isPending || finalizing} aria-pressed={listening}>
         {listening ? <Square size={15} aria-hidden="true" /> : <Mic size={15} aria-hidden="true" />}
         {listening ? "停止语音输入" : "语音输入"}
       </button>
-      <span className="interview-muted">可以直接输入，也可以点语音输入转成文字</span>
+      <span className="interview-muted">可以直接输入，也可以点语音输入把中文回答在本机转成文字</span>
     </div>
     {voiceNote && <p className="interview-muted" role="status">{voiceNote}</p>}
     <div className="interview-submit">
-      <span className="interview-muted">{text.length} / 8000</span>
-      <button className="button button--primary" disabled={mutation.isPending || !text.trim()} type="submit">
+      <span className="interview-muted">{finalizing ? "正在完成语音转写…" : `${text.length} / 8000`}</span>
+      <button className="button button--primary" disabled={mutation.isPending || finalizing || !text.trim()} type="submit">
         <Send size={15} aria-hidden="true" />{mutation.isPending ? "正在保存回答…" : session.status === "paused" ? "继续并提交回答" : "提交回答，继续练习"}
       </button>
     </div>
@@ -154,7 +228,7 @@ export default function InterviewPage() {
   if (application && !selected && !parentId && !seedId) {
     return <FormFeedback><div className="interview-page"><PracticeStart key={application} application={application} /></div></FormFeedback>;
   }
-  const guidedVideo = record?.preparation?.medium === 'video' && !['completed', 'cancelled'].includes(record.status);
+  const guidedVideo = !!record && sessionMedium(record) === 'voice' && !['completed', 'cancelled'].includes(record.status);
   return <FormFeedback><div className="interview-page">{!selected ? <div className="interview-dashboard layout-grid"><InterviewTabs /><PageHead title="模拟面试" description="按你的个人画像出题，逐题追问，结束后给复盘。" /><form className="interview-setup" onSubmit={event => { event.preventDefault(); begin(); }}>
     {(seedId || parentId) && <div className="interview-selection"><strong>{seedId ? '选题练习' : '关联重练'}</strong>{seed.isPending && seedId || parent.isPending && parentId ? <p role="status">正在读取练习依据…</p> : null}{seed.isError || parent.isError ? <p role="alert">练习依据读取失败，请取消选择后重试。</p> : null}{seed.data && <p>{seed.data.prompt}</p>}{parent.data && <p>原练习：{formatDate(parent.data.created_at)}{params.has('round') ? ` · 第${params.get('round')}题` : ' · 复盘项'}</p>}<button className="text-link" type="button" onClick={clearSelection}>取消选择</button></div>}
     <fieldset className="practice-directions"><legend>选择练习方向</legend>
@@ -210,6 +284,11 @@ export default function InterviewPage() {
   </div></FormFeedback>;
 }
 
+function sessionMedium(session: api.Session) {
+  const preparation = session.preparation as { medium?: string } | null | undefined;
+  return preparation?.medium === 'video' || session.request.medium === 'voice' ? 'voice' as const : 'text' as const;
+}
+
 function InterviewTabs({ preparation = false }: { preparation?: boolean }) {
   return <nav className="segmented interview-tabs" aria-label="面试准备功能"><Link to="/interview" aria-current={!preparation ? 'page' : undefined}>面试</Link><Link to="?view=preparation" aria-current={preparation ? 'page' : undefined}>题库</Link></nav>;
 }
@@ -217,5 +296,5 @@ function InterviewTabs({ preparation = false }: { preparation?: boolean }) {
 function PreparationSummary({ session }: { session: api.Session }) {
   const data = session.preparation as { mode?: string; question?: { id: string; revision: number; source_kind: api.BankQuestion['source_kind'] }; parent?: { session_id: string; question_number?: number }; review_step?: string };
   const application = session.preparation?.application as {school:string;department:string;program:string;interview_at:string|null}|undefined;
-  return <section className="interview-selection"><h3>本轮练习依据</h3>{session.request.mentor_context && <p>老师上下文：{session.request.mentor_context}</p>}{session.request.context_note && <p>本次备注：{session.request.context_note}</p>}{application && <p>{[application.school,application.department,application.program].filter(Boolean).join(' · ')} {application.interview_at && new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(application.interview_at))}</p>}{session.material && <p>{session.material.title} · v{session.material.revision}</p>}<p>{data.mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {session.request.medium === 'voice' ? '语音面试' : '文字面试'}</p>{data.question && <p>首题来自题库 v{data.question.revision} · {api.sourceKinds[data.question.source_kind]}。<Link to={`?view=preparation&question=${data.question.id}`}>查看题库</Link></p>}{data.parent && <p><Link to={`?session=${data.parent.session_id}`}>回看原练习{data.parent.question_number ? `第${data.parent.question_number}题` : '与复盘'}</Link></p>}{data.review_step && <p>本次改进项：{data.review_step}</p>}</section>;
+  return <section className="interview-selection"><h3>本轮练习依据</h3>{session.request.mentor_context && <p>老师上下文：{session.request.mentor_context}</p>}{session.request.context_note && <p>本次备注：{session.request.context_note}</p>}{application && <p>{[application.school,application.department,application.program].filter(Boolean).join(' · ')} {application.interview_at && new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(application.interview_at))}</p>}{session.material && <p>{session.material.title} · v{session.material.revision}</p>}<p>{data.mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {sessionMedium(session) === 'voice' ? '语音面试' : '文字面试'}</p>{data.question && <p>首题来自题库 v{data.question.revision} · {api.sourceKinds[data.question.source_kind]}。<Link to={`?view=preparation&question=${data.question.id}`}>查看题库</Link></p>}{data.parent && <p><Link to={`?session=${data.parent.session_id}`}>回看原练习{data.parent.question_number ? `第${data.parent.question_number}题` : '与复盘'}</Link></p>}{data.review_step && <p>本次改进项：{data.review_step}</p>}</section>;
 }
