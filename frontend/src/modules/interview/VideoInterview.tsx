@@ -227,13 +227,21 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
     const beforeFlush = transcript.current.trim();
     setPhase('submitting'); setError('');
     // stop() lets the recognizer deliver its final words before submission.
+    // A transcription error or timeout keeps the draft for the user to check instead of submitting it.
+    let flushFailed = false;
     if (rec) await new Promise<void>(resolve => {
-      const timeout = window.setTimeout(resolve,1500);
+      const timeout = window.setTimeout(() => { flushFailed = true; resolve(); },1500);
+      rec.onerror = () => { flushFailed = true; };
       rec.onend = () => { window.clearTimeout(timeout); resolve(); };
-      try { rec.stop(); } catch { window.clearTimeout(timeout); resolve(); }
+      try { rec.stop(); } catch { flushFailed = true; window.clearTimeout(timeout); resolve(); }
     });
     if (generation !== epoch.current) return;
     stopInput(); setListening(false);
+    if (flushFailed) {
+      busy.current = false; setPhase('answering');
+      setVoiceNote('语音转写未完成，已保留现有文字，请核对后再点「回答完毕」。');
+      return;
+    }
     const answer = transcript.current.trim() || beforeFlush;
     if (!answer) { busy.current = false; setPhase('answering'); listen(); setVoiceNote('还没收到回答，已重新开始收音。也可以输入文字。'); return; }
     if (guided && activeRound && onSaved) {
@@ -279,7 +287,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
             <button className="button button--secondary" onClick={()=>usePracticeQuestion(pendingTurns)}>用固定题继续</button></div>}</>}
       </section> : <div className="vi-question"><Volume2 aria-hidden="true"/><h2>{fixedQuestion && <small>固定练习题 · </small>}{question}</h2></div>}
       {phase==='asking' && <button className="button button--secondary" onClick={takeTurn}>跳过朗读，开始回答</button>}
-      {phase==='answering' && <div className="vi-answer"><label>我的回答<textarea maxLength={4000} rows={3} value={text} onChange={e=>{stopInput();setListening(false);write(e.target.value);}} placeholder="回答会转写在这里，也可以直接输入。"/></label>
+      {phase==='answering' && <div className="vi-answer">{language !== 'zh-CN' && <p className="vi-input-mode">英文回答请直接输入，或使用系统听写；本页不转写英文语音。</p>}<label>我的回答<textarea maxLength={4000} rows={3} value={text} onChange={e=>{stopInput();setListening(false);write(e.target.value);}} placeholder="回答会转写在这里，也可以直接输入。"/></label>
       <div className="vi-actions"><button className="button button--primary" disabled={!text.trim()&&!listening} onClick={finishAnswer}>回答完毕</button>
       <button className="text-link" onClick={()=>{if(listening){input.current?.stop();}else listen();}}><Mic size={16} aria-hidden="true"/>{listening?'暂停收音':'继续收音'}</button>
       <button className="text-link" onClick={()=>ask(question)}>重听题目</button></div></div>}

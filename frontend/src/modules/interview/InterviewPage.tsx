@@ -41,7 +41,7 @@ function RoundView({ round, session, onPractice, editing, edit }: { editing:bool
   </div></details>;
 }
 
-function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (session: api.Session) => void }) {
+function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSaved: (session: api.Session) => void; halted: boolean }) {
   const auth = useAuth();
   const round = session.rounds[session.rounds.length - 1];
   const draftKey = `baoyan.interview-answer.${auth.user?.id}.${session.id}.${round.number}`;
@@ -52,6 +52,8 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
   const recognition = useRef<Recognition | null>(null);
   const textRef = useRef(text);
   const finishSubmit = useRef<((value: string | null) => void) | null>(null);
+  // Set only when the recognizer delivers its flushed final result for the current submission.
+  const finalReceived = useRef(false);
   const updateText = (value: string) => { textRef.current = value; setText(value); };
   function detach(abort: boolean) {
     const rec = recognition.current;
@@ -61,6 +63,16 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
     try { if (abort) rec.abort(); else rec.stop(); } catch { /* The recognizer already ended. */ }
   }
   useEffect(() => () => { finishSubmit.current = null; detach(true); }, []);
+  // Pausing stops the microphone and any pending voice submission; the draft text stays.
+  useEffect(() => {
+    if (!halted || (!recognition.current && !finishSubmit.current)) return;
+    const pendingSubmit = finishSubmit.current;
+    finishSubmit.current = null;
+    detach(true);
+    setListening(false); setFinalizing(false);
+    pendingSubmit?.(null);
+    setVoiceNote('练习已暂停，语音输入已停止，已转写的文字保留在回答框中。');
+  }, [halted]);
   const mutation = useMutation({ mutationFn: (value: string) => {
     if (pending.current?.text !== value || pending.current.revision !== session.revision) pending.current = { text: value, id: crypto.randomUUID(), revision: session.revision };
     return api.answer(session.id, { request_id: pending.current.id, expected_revision: session.revision, question_number: round.number, text: value });
@@ -87,6 +99,7 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
   function toggleVoice() {
     if (finalizing || mutation.isPending) return;
     if (listening) { stopVoice(); return; }
+    if (halted) return;
     if (session.request.track === 'english') {
       setVoiceNote('英文暂不支持本地语音转写，请直接输入回答或使用系统听写。');
       return;
@@ -96,6 +109,7 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
     const prefix = textRef.current.trim();
     rec.onresult = event => {
       if (recognition.current !== rec) return;
+      if (Array.from(event.results).some(result => result.isFinal)) finalReceived.current = true;
       const words = Array.from(event.results, result => result[0].transcript).join(' ');
       updateText([prefix, words].filter(Boolean).join(' ').slice(0, 8000));
     };
@@ -114,8 +128,11 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
     const rec = recognition.current;
     if (!rec) { if (textRef.current.trim()) mutation.mutate(textRef.current); return; }
     // Keep listening until the recognizer flushes its final words, then submit the latest text.
+    // Errors, timeouts or an end without a final result keep the draft for the user to check.
     setListening(false); setFinalizing(true);
-    let done = false;
+    finalReceived.current = false;
+    let done = false, failed = false;
+    const unfinished = () => setVoiceNote('语音转写未完成，已保留现有文字，请核对后再提交。');
     const complete = (value: string | null) => {
       if (done) return; done = true;
       if (finishSubmit.current === complete) finishSubmit.current = null;
@@ -126,10 +143,17 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
     finishSubmit.current = complete;
     rec.onerror = event => {
       if (recognition.current !== rec) return;
-      setVoiceNote(event.error === 'not-allowed' ? '麦克风未授权，可以直接输入回答。' : '语音转写暂停，可以重试或编辑已有文字。');
+      failed = true;
+      if (event.error === 'not-allowed') setVoiceNote('麦克风未授权，已保留现有文字，请核对后再提交。');
+      else unfinished();
     };
-    rec.onend = () => { if (recognition.current === rec) complete(textRef.current); };
-    try { rec.stop(); } catch { complete(textRef.current); }
+    rec.onend = () => {
+      if (recognition.current !== rec) return;
+      if (finalReceived.current && !failed) { complete(textRef.current); return; }
+      complete(null);
+      if (!failed) unfinished();
+    };
+    try { rec.stop(); } catch { complete(null); unfinished(); }
   }
   function edit(value: string) {
     if (recognition.current || finishSubmit.current) {
@@ -150,7 +174,7 @@ function AnswerForm({ session, onSaved }: { session: api.Session; onSaved: (sess
         onChange={event => edit(event.target.value)} placeholder="先说清楚研究问题、本人负责什么，再说明方法、结果依据与局限…" required disabled={mutation.isPending} />
     </label>
     <div className="interview-answer-tools">
-      <button type="button" className="button button--secondary" onClick={toggleVoice} disabled={mutation.isPending || finalizing} aria-pressed={listening}>
+      <button type="button" className="button button--secondary" onClick={toggleVoice} disabled={mutation.isPending || finalizing || (halted && !listening)} aria-pressed={listening}>
         {listening ? <Square size={15} aria-hidden="true" /> : <Mic size={15} aria-hidden="true" />}
         {listening ? "停止语音输入" : "语音输入"}
       </button>
@@ -249,7 +273,7 @@ export default function InterviewPage() {
     <label htmlFor="interview-context-note">补充说明（可选）<textarea id="interview-context-note" rows={2} value={contextNote} maxLength={2000} onChange={e => setContextNote(e.target.value)} placeholder="例如：重点练习缺失值处理，回答要更简洁。" /></label>
     <fieldset className="practice-medium" key={seedId || parentId || 'general'}><legend>面试方式</legend>
       <label><input type="radio" name="medium" value="text" checked={medium === 'text'} onChange={() => setMedium('text')} /><span><strong>文字面试</strong><small>直接输入回答，也可以点语音输入转成文字。</small></span></label>
-      <label><input type="radio" name="medium" value="voice" checked={medium === 'voice'} onChange={() => setMedium('voice')} /><span><strong>语音面试</strong><small>虚拟老师视频提问，你用麦克风回答，转成文字后进入下一题。</small></span></label>
+      <label><input type="radio" name="medium" value="voice" checked={medium === 'voice'} onChange={() => setMedium('voice')} /><span><strong>语音面试</strong><small>虚拟老师视频提问。中文回答用麦克风在本机转成文字，英文请直接输入，再进入下一题。</small></span></label>
     </fieldset>
     <div className="practice-launch"><div className="interview-start-row"><button type="submit" className="button button--primary" disabled={start.isPending || !profiles.data?.latest || !capabilities.data?.ready || (!!seedId && !seed.data) || (!!parentId && !parent.data) || (!!material && (materialHistory.isPending || materialHistory.isError))}><Play size={16} aria-hidden="true" />{start.isPending ? '正在创建练习…' : '开始练习'}</button></div>
       <span>{mode === 'structured' ? '完整环节面试' : '快速专项练习'} · {maxQuestions} 题 · {medium === 'voice' ? '语音面试' : '文字面试'}</span>
@@ -263,7 +287,7 @@ export default function InterviewPage() {
       <div className="interview-actions">{record.status === 'ready' && <button type="button" className="button button--secondary" disabled={action.isPending} onClick={() => action.mutate('pause')}>暂停练习</button>}{record.status === 'paused' && <button type="button" className="button button--secondary" disabled={action.isPending} onClick={() => action.mutate('resume')}>继续练习</button>}{(record.status === 'ready' || record.status === 'paused') && answered > 0 && <button type="button" className="button button--secondary" disabled={action.isPending} onClick={() => action.mutate('finish')}>结束并生成复盘</button>}{record.can_retry && <button className="button button--primary" type="button" disabled={action.isPending} onClick={() => action.mutate('retry')}>重试这一步</button>}{!['completed', 'cancelled'].includes(record.status) && <button type="button" className="text-link" disabled={action.isPending || record.cancel_requested} onClick={() => setConfirmCancel(true)}>停止本轮</button>}</div>
       {record.status === 'error' && !record.can_retry && <p className="interview-muted">已达到重试上限。</p>}{record.error && <p role="alert" className="interview-error">{api.message(record.error)}</p>}{action.isError && <p role="alert" className="interview-error">{api.message(action.error)}</p>}
       {guidedVideo && <VideoInterview key={record.id} guided={record} onSaved={saved} />}
-      {!guidedVideo && last && last.answer === null && (record.status === 'ready' || record.status === 'paused') && <AnswerForm key={`${record.id}:${last.number}`} session={record} onSaved={saved} />}
+      {!guidedVideo && last && last.answer === null && (record.status === 'ready' || record.status === 'paused') && <AnswerForm key={`${record.id}:${last.number}`} session={record} onSaved={saved} halted={record.status === 'paused' || (action.isPending && action.variables === 'pause')} />}
       <Loading active={api.active(record)} label="正在准备反馈与问题" /><div className="interview-context">
       {record.report && <section className="interview-report" id="interview-report"><h2>这一轮的复盘</h2><p>{record.report.summary}</p>
       <div className="interview-report-score" aria-label={`本轮表达练习综合分 ${record.report.score ?? '待评估'} / 5`}>
