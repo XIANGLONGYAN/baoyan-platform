@@ -158,6 +158,12 @@ backend/.venv/bin/python backend/tests/web_preview.py
 `/reading`支持材料PDF/图片及本人小红书来源的页图选择、后台进度、预览、原始转写、人工核对修订、整理引用与另存材料库。类型由实际reading API生成，模块边界与上线状态见[reading说明](../backend/src/baoyan/modules/reading/README.md)和project-state。
 
 
+## 悬浮助手不迷鹿
+
+登录后，[`Bumilu.tsx`](src/app/Bumilu.tsx) 用 [H1 像素鹿](../docs/frontend-review/bumilu/h1.webp) 显示悬浮助手。桌面显示 74px，720px 及以下显示 64px。鼠标靠近会抬头、平视或低头，离开时恢复朝向。点击或按 Enter 可轻跳并切换帮助面板。可拖动或用方向键移动，隐藏后从顶栏的爪印按钮唤回。开启系统「减少动态效果」后不再跟随指针、散步或播放逐帧动画。
+
+原稿动图只用于对照。页面按交互播放[像素图](src/assets/brand/bumilu-pixel.png)中的动作，每帧 37 × 37 格，帧序见 [bumilu.css](src/app/bumilu.css)。其他位置的青岚和鹿径字标不变。构建后从仓库根运行 `python frontend/tests/brand_mascot_browser.py`，使用装有 Playwright 和 Chromium 的 Python 环境及模拟接口。
+
 ## 温暖工作台与不迷鹿（2026-11-08）
 
 独立前端改版使用Impeccable，设计事实在根PRODUCT.md、DESIGN.md。首页、侧栏和移动菜单共用app/navigation.ts的功能分组。所有入口沿用原路由，首页读现有材料、申请提醒和小红书API，账号变更继续复用AuthBoundary的取消与缓存清理。

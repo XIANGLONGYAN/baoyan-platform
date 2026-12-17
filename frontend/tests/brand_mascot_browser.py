@@ -1,4 +1,4 @@
-"""Public module demos, private routes and the jade deer, using isolated API fixtures."""
+"""Public module demos, private routes and the pixel companion, using isolated API fixtures."""
 import json
 import os
 from pathlib import Path
@@ -79,6 +79,80 @@ def verify_feature_links(browser):
 
 def guest(route):
     route.fulfill(status=401, json={'detail': 'UNAUTHENTICATED'})
+
+
+def verify_companion(page, width, reduced):
+    pet = page.locator('.bumilu-character')
+    sprite = pet.locator('.bumilu-pixel')
+    expect(sprite).to_be_visible()
+    expect(sprite).to_have_css('width', '64px' if width <= 720 else '74px')
+    # Detect missing artwork even if the button and the empty sprite box are visible.
+    assert sprite.evaluate("""async el => {
+      const image = new Image();
+      image.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+      await image.decode();
+      return image.naturalWidth === 29 * 37 && image.naturalHeight === 37;
+    }""")
+    box = pet.bounding_box()
+    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    page.mouse.move(x - 70, y - 58)
+    if width > 720 and reduced == 'no-preference':
+        expect(sprite).to_have_attribute('data-pose', 'up')
+        expect(sprite).to_have_css('background-position-x', '-444px')
+        page.mouse.move(x - 70, y - 20)
+        expect(sprite).to_have_attribute('data-pose', 'up')
+        page.mouse.move(x + 34, y + 15)
+        expect(sprite).to_have_attribute('data-facing', 'right')
+        expect(sprite).to_have_attribute('data-pose', 'down')
+        expect(sprite).to_have_css('background-position-x', '-740px')
+        page.emulate_media(reduced_motion='reduce')
+        expect(sprite).to_have_attribute('data-pose', 'idle')
+        expect(sprite).to_have_css('animation-name', 'none')
+        page.emulate_media(reduced_motion='no-preference')
+    else:
+        expect(sprite).to_have_attribute('data-pose', 'idle')
+    page.mouse.move(12, 12)
+    expect(sprite).to_have_attribute('data-pose', 'idle')
+    expect(sprite).to_have_attribute('data-facing', 'left')
+    if reduced == 'reduce':
+        expect(sprite).to_have_css('animation-name', 'none')
+    page.screenshot(path=PROOF / f'companion-{width}-{reduced}.png')
+
+    sprite.evaluate("""el => el.addEventListener('animationstart', event => {
+        if (event.animationName === 'bumilu-jump') el.dataset.jumped = 'true';
+    })""")
+    pet.press('Enter')
+    expect(pet).to_have_attribute('aria-expanded', 'true')
+    if reduced == 'no-preference':
+        expect(sprite).to_have_attribute('data-jumped', 'true')
+    else:
+        expect(sprite).to_have_css('animation-name', 'none')
+    pet.press('Enter')
+    expect(pet).to_have_attribute('aria-expanded', 'false')
+    pet.click()
+    dialog = page.get_by_role('dialog', name='不迷鹿的帮助')
+    expect(dialog).to_be_visible()
+    dialog.get_by_role('button', name='调研进度').click()
+    expect(dialog.get_by_text('最近的调研')).to_be_visible()
+    dialog.press('Escape')
+    expect(pet).to_be_focused()
+    pet.press('ArrowLeft')
+    expect(page.locator('.bumilu')).to_have_css('left', f"{int(box['x']) - 16}px")
+    page.mouse.move(x - 16, y)
+    page.mouse.down()
+    page.mouse.move(x - 80, y - 60, steps=4)
+    page.mouse.up()
+    expect(pet).to_have_attribute('aria-expanded', 'false')
+    expect(page.locator('.bumilu')).to_have_css('top', f"{int(box['y']) - 60}px")
+    pet.click()
+    expect(dialog).to_be_visible()
+    dialog.get_by_role('button', name='隐藏', exact=True).click()
+    expect(pet).to_have_count(0)
+    page.reload()
+    page.get_by_role('button', name='唤回不迷鹿').click()
+    expect(pet).to_be_visible()
+    expect(pet).to_have_attribute('aria-expanded', 'false')
+    expect(page.locator('.bumilu')).to_have_css('top', f"{int(box['y']) - 60}px")
 
 
 def verify(browser, width, height, reduced):
@@ -193,16 +267,9 @@ def verify(browser, width, height, reduced):
     expect(page).to_have_url(SITE + '/workspace')
     expect(page.locator('h1')).to_have_text('今天，把眼前的一件事做好。')
     expect(page.locator('.bumilu')).to_be_visible()
-    pet = page.locator('.bumilu-character')
-    expect(pet.locator('svg')).to_have_css('width', '74px')
-    expect(pet.locator('image.qinglan')).to_be_visible()
-    pet.focus()
-    pet.press('Enter')
-    expect(pet).to_have_attribute('aria-expanded', 'true')
-    pet.press('Enter')
-    expect(pet).to_have_attribute('aria-expanded', 'false')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=PROOF / f'workspace-{width}-{reduced}.png', full_page=True)
+    verify_companion(page, width, reduced)
     assert not errors, errors
     page.close()
     return {'width': width, 'reduced_motion': reduced, 'status': 'passed'}

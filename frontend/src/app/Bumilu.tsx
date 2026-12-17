@@ -6,7 +6,7 @@ import {
   type PointerEvent,
   type KeyboardEvent,
 } from "react";
-import { animate, m, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
+import { animate, m, useMotionValue, type AnimationPlaybackControls } from "motion/react";
 import { Link, useLocation } from "react-router";
 import { ArrowRight, EyeOff, Minus, X } from "lucide-react";
 import {
@@ -16,7 +16,6 @@ import {
   useTasks,
 } from "../modules/xiaohongshu/api";
 import { currentFeature, homeHelp } from "./navigation";
-import { DeerSprite, type DeerPose } from "../shared/DeerSprite";
 import "./bumilu.css";
 
 const positionKey = "yanlu.bumilu.position";
@@ -27,6 +26,33 @@ const idleAfter = 120_000;
 const mapDuration = 2_600;
 const jumpDuration = 800;
 type Position = { x: number; y: number };
+type Pose = "idle" | "walk" | "jump" | "map" | "sleep";
+type Facing = "left" | "right";
+type Gaze = { pose: "up" | "ahead" | "down"; facing: Facing };
+
+// Small buffers keep a stationary cursor from repeatedly restarting an ear flick.
+function lookAt(dx: number, dy: number, facing: Facing, last: Gaze | null): Gaze | null {
+  if (Math.hypot(dx, dy) > (last ? 168 : 148)) return null;
+  const direction = dx < -22 ? "left" : dx > 22 ? "right" : last?.facing ?? facing;
+  const high = last?.pose === "up" ? -17 : -22;
+  const low = last?.pose === "down" ? -1 : 4;
+  const pose = dy < high ? "up" : dy > low ? "down" : "ahead";
+  if (last?.pose === pose && last.facing === direction) return last;
+  return { pose, facing: direction };
+}
+
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const update = () => setMatches(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+}
+
 function clamp(position: Position): Position {
   return {
     x: Math.max(8, Math.min(position.x, window.innerWidth - width - 8)),
@@ -75,17 +101,16 @@ export default function Bumilu({
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [view, setView] = useState<"help" | "tasks">("help");
-  const [pose, setPose] = useState<DeerPose>("idle");
-  const [facing, setFacing] = useState<"left" | "right">("left");
-  const [narrow, setNarrow] = useState(
-    () => window.matchMedia("(max-width: 720px)").matches,
-  );
+  const [pose, setPose] = useState<Pose>("idle");
+  const [gaze, setGaze] = useState<Gaze | null>(null);
+  const [facing, setFacing] = useState<Facing>("left");
+  const narrow = useMedia("(max-width: 720px)");
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const [tabHidden, setTabHidden] = useState(
     () => document.visibilityState === "hidden",
   );
   const [outOfView, setOutOfView] = useState(false);
   const [typing, setTyping] = useState(isTypingTarget);
-  const reduced = Boolean(useReducedMotion());
   const location = useLocation();
   const feature = currentFeature(location.pathname) || homeHelp;
   const tasks = useTasks(10);
@@ -105,7 +130,7 @@ export default function Bumilu({
   const walkControls = useRef<AnimationPlaybackControls | null>(null);
   const lastActivity = useRef(Date.now());
   const jumpTimer = useRef<number | undefined>(undefined);
-  const canWander =
+  const canLook =
     !hidden &&
     !open &&
     !reduced &&
@@ -114,6 +139,7 @@ export default function Bumilu({
     !tabHidden &&
     !outOfView &&
     pose === "idle";
+  const canWander = canLook && !gaze;
   const canWanderRef = useRef(canWander);
   canWanderRef.current = canWander;
 
@@ -244,11 +270,26 @@ export default function Bumilu({
   }, [message]);
 
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 720px)");
-    const update = () => setNarrow(query.matches);
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
+    if (!canLook) {
+      setGaze(null);
+      return;
+    }
+    const reset = () => setGaze(null);
+    const look = (event: globalThis.PointerEvent) => {
+      if (event.pointerType !== "mouse" || event.buttons || drag.current) return;
+      const dx = event.clientX - positionRef.current.x - width / 2;
+      const dy = event.clientY - positionRef.current.y - height / 2;
+      setGaze((last) => lookAt(dx, dy, facing, last));
+    };
+    window.addEventListener("pointermove", look, { passive: true });
+    document.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    return () => {
+      window.removeEventListener("pointermove", look);
+      document.removeEventListener("pointerleave", reset);
+      window.removeEventListener("blur", reset);
+    };
+  }, [canLook, facing]);
   useEffect(() => {
     const update = () => {
       setTabHidden(document.visibilityState === "hidden");
@@ -302,7 +343,7 @@ export default function Bumilu({
   useEffect(() => {
     if (!canWander) return;
     const timer = window.setTimeout(() => {
-      if (!canWanderRef.current) return;
+      if (!canWanderRef.current || drag.current) return;
       if (Math.random() < 0.28) setPose("map");
       else startWalkRef.current();
     }, 9_000 + Math.random() * 15_000);
@@ -344,6 +385,7 @@ export default function Bumilu({
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
     if (event.button !== 0) return;
     finishWalk();
+    setGaze(null);
     window.clearTimeout(jumpTimer.current);
     setPose((value) => (value === "jump" || value === "sleep" ? "idle" : value));
     lastActivity.current = Date.now();
@@ -383,6 +425,7 @@ export default function Bumilu({
     if (!direction) return;
     event.preventDefault();
     finishWalk();
+    setGaze(null);
     moveTo({
       x: positionRef.current.x + direction.x,
       y: positionRef.current.y + direction.y,
@@ -547,11 +590,12 @@ export default function Bumilu({
           if (!moved.current) toggle();
         }}
       >
-        <DeerSprite
-          pose={pose}
-          facing={facing}
-          paused={tabHidden || outOfView}
-          size={74}
+        <span
+          className="bumilu-pixel"
+          aria-hidden="true"
+          data-pose={canLook && gaze ? gaze.pose : pose}
+          data-facing={canLook && gaze ? gaze.facing : facing}
+          data-paused={tabHidden || outOfView || undefined}
         />
       </button>
     </m.div>
