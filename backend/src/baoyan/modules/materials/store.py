@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 from .schemas import DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead
 from .resume import store as resume_store
 from .ppt import store as ppt_store
+from baoyan.storage import artifact_lock
 
 MAX_OWNER_FILE_BYTES = 100 * 1024 * 1024
 
@@ -38,6 +39,10 @@ class MaterialStore:
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         (self.root / 'files').mkdir(mode=0o700, exist_ok=True)
         if (self.root / 'files').is_symlink():
+            raise ValueError('材料目录不能为符号链接')
+        deleted = self.root / 'files' / '.deleted'
+        deleted.mkdir(mode=0o700, exist_ok=True)
+        if deleted.is_symlink():
             raise ValueError('材料目录不能为符号链接')
         fd = os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600)
         os.close(fd)
@@ -72,6 +77,16 @@ class MaterialStore:
             init_submission(db)
             from .resume.assist import init_assist
             init_assist(db)
+            # A process crash can occur after moving a file to the recovery
+            # area but before committing its metadata transaction.
+            for row in db.execute('SELECT id FROM files').fetchall():
+                path = self.root / 'files' / row['id']
+                if path.exists() or path.is_symlink():
+                    continue
+                candidates = sorted(deleted.glob(row['id'] + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True)
+                if candidates and candidates[0].is_file() and not candidates[0].is_symlink():
+                    os.replace(candidates[0], path)
+                    path.chmod(0o600)
 
     @contextmanager
     def connection(self):
@@ -111,43 +126,48 @@ class MaterialStore:
                           sha256=hashlib.sha256(data).hexdigest(), created_at=now(), text=text, parse_warning=warning, category=category or auto_category(filename, current_resume), width=width, height=height)
         path = self.root / 'files' / identifier
         created = False
+        guard = artifact_lock(self.root)
+        guard.__enter__()
         try:
-            with self.connection() as db:
-                db.execute('BEGIN IMMEDIATE')
-                from .folders import destination
-                folder = destination(db, owner, folder_id, category)
-                record.folder_id, record.category = UUID(folder['id']), ((category or record.category) if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
-                old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
-                if old:
-                    previous=FileRead.model_validate_json(old['body'])
-                    if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category or str(previous.folder_id)!=str(record.folder_id):raise Conflict()
-                    if path.is_symlink():
-                        raise ValueError('Invalid material path')
-                    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != record.sha256:
-                        self._write_file_atomically(path, data)
-                    if current_resume:self._mark_resume(db,owner,identifier)
-                    return self._flag(db,owner,previous)
-                used = db.execute(
-                    "SELECT COALESCE(SUM(json_extract(body, '$.bytes')), 0) FROM files WHERE owner=?",
-                    (owner,),
-                ).fetchone()[0]
-                if used + len(data) > MAX_OWNER_FILE_BYTES:
-                    raise GenerationState('FILE_STORAGE_LIMIT')
-                if path.is_symlink():raise ValueError('Invalid material path')
-                if path.exists():
-                    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
-                had_existing = path.exists()
-                self._write_file_atomically(path, data)
-                created = not had_existing
-                db.execute('INSERT INTO files VALUES(?,?,?)', (identifier, owner, record.model_dump_json(exclude={'current_resume'})))
-                if current_resume:
-                    self._mark_resume(db, owner, identifier)
-                    record.current_resume = True
-        except Exception:
-            if created:
-                path.unlink(missing_ok=True)
-            raise
-        return record
+            try:
+                with self.connection() as db:
+                    db.execute('BEGIN IMMEDIATE')
+                    from .folders import destination
+                    folder = destination(db, owner, folder_id, category)
+                    record.folder_id, record.category = UUID(folder['id']), ((category or record.category) if folder['system_key'] == 'documents' else folder['system_key'] or 'other')
+                    old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
+                    if old:
+                        previous=FileRead.model_validate_json(old['body'])
+                        if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category or str(previous.folder_id)!=str(record.folder_id):raise Conflict()
+                        if path.is_symlink():
+                            raise ValueError('Invalid material path')
+                        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != record.sha256:
+                            self._write_file_atomically(path, data)
+                        if current_resume:self._mark_resume(db,owner,identifier)
+                        return self._flag(db,owner,previous)
+                    used = db.execute(
+                        "SELECT COALESCE(SUM(json_extract(body, '$.bytes')), 0) FROM files WHERE owner=?",
+                        (owner,),
+                    ).fetchone()[0]
+                    if used + len(data) > MAX_OWNER_FILE_BYTES:
+                        raise GenerationState('FILE_STORAGE_LIMIT')
+                    if path.is_symlink():raise ValueError('Invalid material path')
+                    if path.exists():
+                        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
+                    had_existing = path.exists()
+                    self._write_file_atomically(path, data)
+                    created = not had_existing
+                    db.execute('INSERT INTO files VALUES(?,?,?)', (identifier, owner, record.model_dump_json(exclude={'current_resume'})))
+                    if current_resume:
+                        self._mark_resume(db, owner, identifier)
+                        record.current_resume = True
+            except Exception:
+                if created:
+                    path.unlink(missing_ok=True)
+                raise
+            return record
+        finally:
+            guard.__exit__(None, None, None)
 
     @staticmethod
     def _mark_resume(db, owner, identifier):
@@ -202,26 +222,41 @@ class MaterialStore:
 
     def delete_file(self, owner, identifier):
         path = self.root / 'files' / str(identifier)
-        with self.connection() as db:
-            db.execute('BEGIN IMMEDIATE')
-            if not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
-                return False
-            # Check references under the same write lock as deletion; a concurrent form commit cannot
-            # attach a template/photo/output between the check and byte removal.
-            if db.execute("SELECT 1 FROM versions WHERE owner=? AND (json_extract(body,'$.form.template_file_id')=? "
-                          "OR json_extract(body,'$.form.photo_file_id')=? OR json_extract(body,'$.form.output_file_id')=?) LIMIT 1",
-                          (owner, str(identifier), str(identifier), str(identifier))).fetchone():
-                raise GenerationState('FILE_IN_USE')
-            db.execute('DELETE FROM files WHERE owner=? AND id=?', (owner, str(identifier)))
-            db.execute('DELETE FROM current_resumes WHERE owner=? AND file_id=?', (owner, str(identifier)))
-        # Metadata is committed before cleanup. A crash here leaves an orphan,
-        # which is recoverable and harmless, instead of a dangling database row.
+        recovery = self.root / 'files' / '.deleted' / f'{identifier}-{uuid4().hex}'
+        moved = False
+        guard = artifact_lock(self.root)
+        guard.__enter__()
         try:
-            if path.is_file() or path.is_symlink():
-                path.unlink(missing_ok=True)
-        except OSError:
-            pass
-        return True
+            with self.connection() as db:
+                db.execute('BEGIN IMMEDIATE')
+                if not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
+                    return False
+                # Check references under the same write lock as deletion; a concurrent form commit cannot
+                # attach a template/photo/output between the check and byte removal.
+                if db.execute("SELECT 1 FROM versions WHERE owner=? AND (json_extract(body,'$.form.template_file_id')=? "
+                              "OR json_extract(body,'$.form.photo_file_id')=? OR json_extract(body,'$.form.output_file_id')=?) LIMIT 1",
+                              (owner, str(identifier), str(identifier), str(identifier))).fetchone():
+                    raise GenerationState('FILE_IN_USE')
+                if path.is_symlink():
+                    raise ValueError('Invalid material path')
+                if path.is_file():
+                    os.replace(path, recovery)
+                    recovery.chmod(0o600)
+                    moved = True
+                try:
+                    db.execute('DELETE FROM files WHERE owner=? AND id=?', (owner, str(identifier)))
+                    db.execute('DELETE FROM current_resumes WHERE owner=? AND file_id=?', (owner, str(identifier)))
+                except Exception:
+                    if moved and recovery.exists() and not path.exists():
+                        os.replace(recovery, path)
+                    raise
+                return True
+        except Exception:
+            if moved and recovery.exists() and not path.exists():
+                os.replace(recovery, path)
+            raise
+        finally:
+            guard.__exit__(None, None, None)
 
     def create(self, owner, payload: DocumentWrite, **metadata):
         metadata.setdefault('folder_id', payload.folder_id)

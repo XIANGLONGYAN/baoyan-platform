@@ -31,7 +31,8 @@ def failure(error):
     if isinstance(error, Conflict):
         return HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'})
     if isinstance(error, GenerationState):
-        return HTTPException(429 if error.code == 'ASSIST_LIMIT_REACHED' else 409, detail={'code': error.code})
+        status = 413 if error.code == 'FILE_STORAGE_LIMIT' else 429 if error.code == 'ASSIST_LIMIT_REACHED' else 409
+        return HTTPException(status, detail={'code': error.code})
     return HTTPException(422, detail={'code': str(error) if str(error).startswith(('PDF_', 'RESUME_', 'PPT_')) else 'SUBMISSION_BUILD_FAILED'})
 
 

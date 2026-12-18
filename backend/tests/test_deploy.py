@@ -328,6 +328,13 @@ def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkey
     reading_db = state / 'xhs-app/reading/reading.sqlite3'
     with sqlite3.connect(reading_db) as database:
         database.execute('CREATE TABLE sample(value TEXT)')
+        database.execute('CREATE TABLE reading_units(job_id TEXT, body TEXT)')
+        database.execute('INSERT INTO reading_units VALUES(?,?)', ('job-1', json.dumps({'id': 'page-1', 'image_ready': True, 'image_sha256': hashlib.sha256(b'private reading artifact').hexdigest()})))
+    materials_db = state / 'xhs-app/materials/materials.sqlite3'
+    materials_db.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(materials_db) as database:
+        database.execute('CREATE TABLE files(id TEXT, body TEXT)')
+        database.execute('INSERT INTO files VALUES(?,?)', ('source-1', json.dumps({'sha256': hashlib.sha256(b'private material').hexdigest()})))
     monkeypatch.setattr(deploy, 'STATE', state)
     monkeypatch.setattr(deploy, 'BACKUPS', backups)
     monkeypatch.setattr(deploy, 'root_only', lambda: None)
@@ -352,6 +359,38 @@ def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkey
     assert 'xhs-app/reading/reading.sqlite3' in manifest['files']
     for relative in manifest['files']:
         assert manifest['files'][relative] == hashlib.sha256((snapshot / relative).read_bytes()).hexdigest()
+
+
+def test_backup_recovers_deleted_artifact_and_cleans_failed_snapshot(tmp_path, monkeypatch):
+    state, backups = tmp_path / 'state', tmp_path / 'backups'
+    trash = state / 'xhs-app/materials/files/.deleted'
+    trash.mkdir(parents=True)
+    content = b'recovered material'
+    identifier = 'source-2'
+    (trash / f'{identifier}-old').write_bytes(content)
+    database_path = state / 'xhs-app/materials/materials.sqlite3'
+    with sqlite3.connect(database_path) as database:
+        database.execute('CREATE TABLE files(id TEXT, body TEXT)')
+        database.execute('INSERT INTO files VALUES(?,?)', (identifier, json.dumps({'sha256': hashlib.sha256(content).hexdigest()})))
+    monkeypatch.setattr(deploy, 'STATE', state)
+    monkeypatch.setattr(deploy, 'BACKUPS', backups)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+
+    snapshot = deploy.backup()
+    assert (snapshot / 'xhs-app/materials/files/source-2').read_bytes() == content
+
+    broken_state, broken_backups = tmp_path / 'broken-state', tmp_path / 'broken-backups'
+    broken_db = broken_state / 'xhs-app/materials/materials.sqlite3'
+    broken_db.parent.mkdir(parents=True)
+    with sqlite3.connect(broken_db) as database:
+        database.execute('CREATE TABLE files(id TEXT, body TEXT)')
+        database.execute('INSERT INTO files VALUES(?,?)', ('missing', json.dumps({'sha256': '0' * 64})))
+    monkeypatch.setattr(deploy, 'STATE', broken_state)
+    monkeypatch.setattr(deploy, 'BACKUPS', broken_backups)
+    with pytest.raises(RuntimeError, match='missing'):
+        deploy.backup()
+    assert not list(broken_backups.glob('*'))
 
 
 def test_legacy_xhs_install_is_opt_in_and_missing_collector_preserves_route(tmp_path, monkeypatch):

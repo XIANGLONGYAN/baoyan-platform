@@ -318,22 +318,124 @@ def copy_private_tree(source, target, files):
     if not source.resolve().is_relative_to(STATE.resolve()):
         raise ValueError('Unsafe private backup source')
     for path in source.rglob('*'):
-        if path.is_symlink():
-            raise ValueError('Private backup tree contains a symbolic link')
-        if path.is_dir():
+        try:
+            if path.is_symlink():
+                raise ValueError('Private backup tree contains a symbolic link')
+            if path.is_dir():
+                continue
+            if not path.exists():
+                continue
+            if not path.is_file():
+                raise ValueError('Private backup tree contains an unsupported entry')
+            # SQLite databases are copied through the backup API above. Copying the
+            # live file here would discard committed WAL state in the snapshot.
+            if path.suffix == '.sqlite3' or path.name.endswith(('.sqlite3-wal', '.sqlite3-shm')):
+                continue
+            relative = path.relative_to(STATE)
+            destination = target / relative
+            destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            shutil.copy2(path, destination)
+            destination.chmod(0o600)
+            files[str(destination.relative_to(target))] = digest(destination)
+        except FileNotFoundError:
+            # Atomic writers and recovery moves may replace an entry after rglob.
             continue
-        if not path.is_file():
-            raise ValueError('Private backup tree contains an unsupported entry')
-        # SQLite databases are copied through the backup API above. Copying the
-        # live file here would discard committed WAL state in the snapshot.
-        if path.suffix == '.sqlite3' or path.name.endswith(('.sqlite3-wal', '.sqlite3-shm')):
-            continue
-        relative = path.relative_to(STATE)
-        destination = target / relative
-        destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        shutil.copy2(path, destination)
+
+
+@contextmanager
+def storage_snapshot_lock():
+    path = STATE / 'xhs-app' / '.storage.lock'
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        yield
+    finally:
+        fcntl.flock(descriptor, fcntl.LOCK_UN)
+        os.close(descriptor)
+
+
+def repair_artifact_references(target, files):
+    """Ensure every committed user artifact has a restorable backup path."""
+    missing = []
+    materials_db = target / 'xhs-app/materials/materials.sqlite3'
+    if materials_db.is_file():
+        with sqlite3.connect(materials_db) as db:
+            for identifier, body in db.execute('SELECT id,body FROM files'):
+                metadata = json.loads(body)
+                expected_hash = metadata.get('sha256')
+                expected = target / 'xhs-app/materials/files' / identifier
+                if expected.is_file() and not expected.is_symlink() and (not expected_hash or digest(expected) == expected_hash):
+                    continue
+                sources = [STATE / 'xhs-app/materials/files' / identifier]
+                sources.extend(sorted((STATE / 'xhs-app/materials/files/.deleted').glob(identifier + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True))
+                sources.extend(sorted((expected.parent / '.deleted').glob(identifier + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True))
+                for source in sources:
+                    try:
+                        if source.is_file() and not source.is_symlink() and (not expected_hash or digest(source) == expected_hash):
+                            expected.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                            shutil.copy2(source, expected);expected.chmod(0o600)
+                            files[str(expected.relative_to(target))] = digest(expected);break
+                    except FileNotFoundError:
+                        continue
+                else:
+                    missing.append(str(expected.relative_to(target)))
+    reading_db = target / 'xhs-app/reading/reading.sqlite3'
+    if reading_db.is_file():
+        with sqlite3.connect(reading_db) as db:
+            for job_id, body in db.execute('SELECT job_id,body FROM reading_units'):
+                unit = json.loads(body)
+                if not unit.get('image_ready'):
+                    continue
+                expected = target / 'xhs-app/reading' / job_id / (unit['id'] + '.jpg')
+                if expected.is_file() and not expected.is_symlink() and (not unit.get('image_sha256') or digest(expected) == unit['image_sha256']):
+                    continue
+                sources = [STATE / 'xhs-app/reading' / job_id / (unit['id'] + '.jpg')]
+                candidates = sorted((STATE / 'xhs-app/reading/.deleted').glob(job_id + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True)
+                candidates.extend(sorted((expected.parents[1] / '.deleted').glob(job_id + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True))
+                sources.extend(folder / (unit['id'] + '.jpg') for folder in candidates)
+                recovered = False
+                for source in sources:
+                    if source.is_file() and not source.is_symlink() and (not unit.get('image_sha256') or digest(source) == unit['image_sha256']):
+                        expected.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                        shutil.copy2(source, expected);expected.chmod(0o600)
+                        files[str(expected.relative_to(target))] = digest(expected);recovered = True;break
+                if not recovered:
+                    missing.append(str(expected.relative_to(target)))
+    if missing:
+        raise RuntimeError('Backup is missing committed artifacts: ' + ', '.join(sorted(missing)))
+
+
+def _build_backup(target):
+    files = {}
+    # Uploads publish metadata only after an atomic file replace. Deletes
+    # remove metadata before cleanup. Copying artifacts first preserves a
+    # recovery copy while a concurrent delete is being committed.
+    for relative in BACKUP_FILE_TREES:
+        copy_private_tree(STATE / relative, target, files)
+    for source in STATE.rglob('*.sqlite3'):
+        if source.is_symlink() or not source.resolve().is_relative_to(STATE.resolve()):
+            raise ValueError('Unsafe database backup source')
+        dest = target / source.relative_to(STATE)
+        dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True, timeout=30) as src:
+            with sqlite3.connect(dest) as out:
+                src.backup(out)
+                if out.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+                    raise RuntimeError('SQLite backup integrity check failed')
+        dest.chmod(0o600)
+        files[str(dest.relative_to(target))] = digest(dest)
+    repair_artifact_references(target, files)
+    env = Path('/etc/yanluai/workbench.env')
+    if env.is_file():
+        destination = target / 'workbench.env'
+        shutil.copy2(env, destination)
         destination.chmod(0o600)
         files[str(destination.relative_to(target))] = digest(destination)
+    manifest = target / 'backup.json'
+    manifest.write_text(json.dumps({'files': files}, indent=2) + '\n')
+    manifest.chmod(0o600)
+    return target
 
 
 def backup():
@@ -342,39 +444,17 @@ def backup():
         BACKUPS.mkdir(parents=True, exist_ok=True, mode=0o700)
         target = BACKUPS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:8])
         target.mkdir(mode=0o700)
-        files = {}
-        # Uploads publish metadata only after an atomic file replace. Deletes
-        # remove metadata before cleanup. Copying artifacts first means a
-        # concurrent operation can leave harmless extra files, but cannot leave
-        # a committed database row whose referenced file is missing.
-        for relative in BACKUP_FILE_TREES:
-            copy_private_tree(STATE / relative, target, files)
-        for source in STATE.rglob('*.sqlite3'):
-            if source.is_symlink() or not source.resolve().is_relative_to(STATE.resolve()):
-                raise ValueError('Unsafe database backup source')
-            dest = target / source.relative_to(STATE)
-            dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-            with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True, timeout=30) as src:
-                with sqlite3.connect(dest) as out:
-                    src.backup(out)
-                    if out.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
-                        raise RuntimeError('SQLite backup integrity check failed')
-            dest.chmod(0o600)
-            files[str(dest.relative_to(target))] = digest(dest)
-        env = Path('/etc/yanluai/workbench.env')
-        if env.is_file():
-            destination = target / 'workbench.env'
-            shutil.copy2(env, destination)
-            destination.chmod(0o600)
-            files[str(destination.relative_to(target))] = digest(destination)
-        manifest = target / 'backup.json'
-        manifest.write_text(json.dumps({'files': files}, indent=2) + '\n')
-        manifest.chmod(0o600)
+        try:
+            with storage_snapshot_lock():
+                result = _build_backup(target)
+        except BaseException:
+            shutil.rmtree(target, ignore_errors=True)
+            raise
         previous = sorted([p for p in BACKUPS.iterdir() if p.is_dir() and not p.is_symlink()
                            and re.fullmatch(r'\d{8}T\d{6}Z-[0-9a-f]{8}', p.name)])
         for old in previous[:-10]:
             shutil.rmtree(old)
-        return target
+        return result
 
 
 def configure_xhs_credentials(state, config_dir):

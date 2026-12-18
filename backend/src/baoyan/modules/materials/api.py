@@ -38,7 +38,7 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         if isinstance(error, Conflict):
             return HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'})
         if isinstance(error, GenerationState):
-            status = {'PACKAGE_TOO_LARGE': 413, 'PACKAGE_LIMIT_REACHED': 429}.get(error.code, 409)
+            status = {'PACKAGE_TOO_LARGE': 413, 'PACKAGE_LIMIT_REACHED': 429, 'FILE_STORAGE_LIMIT': 413}.get(error.code, 409)
             if error.code.endswith('_NOT_FOUND'):
                 status = 404
             return HTTPException(status, detail={'code': error.code})

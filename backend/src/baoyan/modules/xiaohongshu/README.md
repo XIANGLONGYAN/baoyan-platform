@@ -327,7 +327,7 @@ CODEX_TIMEOUT_SECONDS=120
 
 CodexChatClient只返回回答或结构化工具提议，真实小红书调用继续由现有Python允许列表、预算、来源记录与引用检查执行。Codex在临时目录使用只读权限；shell、图像文件、apps/plugins、MCP、web和子Agent工具关闭，拒绝额外权限，且不继承应用密钥。取消/超时会终止模型进程组。运行失败时保留已取得的资料，不向网页返回原始CLI/HTTP错误。
 
-原 `MODEL_PROVIDER` 留空或API方式继续使用既有Chat Completions配置，不绑定具体厂商。capabilities仍仅描述配置，不保证登录、额度或外部服务即时可用。数据与Cookie在固定私有运行目录跨发布保留；当前备份以SQLite和workbench.env为主，认证文件另按运维流程保管，恢复机器可能需要重新登录。
+原 `MODEL_PROVIDER` 留空或API方式继续使用既有Chat Completions配置，不绑定具体厂商。capabilities仍仅描述配置，不保证登录、额度或外部服务即时可用。数据与Cookie在固定私有运行目录跨发布保留；常规备份还包含材料原文件、阅读产物和导师运行记录，认证文件另按运维流程保管，恢复机器可能需要重新登录。
 
 
 ## DeepSeek接入（2026-11-04）
