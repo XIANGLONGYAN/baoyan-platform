@@ -489,6 +489,8 @@ def verify_identity_changed_projects(browser, width):
         if path == f'/mentor-outreach/jobs/{IDENTITY_JOB}/drafts' and method == 'POST':
             posts.append(body)
             return document
+        if path == f'/materials/documents/{DRAFT}':
+            return document
         return None
 
     seen = fixture(page, routes)
@@ -499,12 +501,16 @@ def verify_identity_changed_projects(browser, width):
     expect(research).not_to_contain_text('旧研究方向不应显示')
     expect(research).not_to_contain_text('旧笔记不应显示')
     expect(research).to_contain_text('【示例】新检索项目')
+    research.get_by_text('项目原文', exact=True).click()
     expect(research).to_contain_text('【示例】新项目原文')
+    expect(research.get_by_role('link', name='查看公开来源')).to_be_visible()
     expect(research.get_by_role('link', name='查看公开来源')).to_have_attribute('href', source['url'])
     project_box = research.get_by_role('checkbox')
     expect(project_box).to_have_count(1)
-    project_box.check()
     confirm = page.get_by_label('已核对导师姓名、院校和公开身份')
+    expect(confirm).not_to_be_checked()
+    confirm.check()
+    project_box.check()
     expect(confirm).not_to_be_checked()
     confirm.check()
     with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(f'/mentor-outreach/jobs/{IDENTITY_JOB}/drafts')):
