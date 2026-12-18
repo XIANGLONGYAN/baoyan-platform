@@ -14,8 +14,8 @@ export function ResearchEvidence({ job, selection, onChange, disabled, revision 
   const notes = (saved?.notes || []).map((note, index) => ({ note, index })).filter(({ note }) => note.kind === 'project');
   const reports = saved?.matches ?? [];
   const selected = selection.match_index === null ? undefined : reports[selection.match_index];
-  if (saved?.identity_changed) return <p role="status">导师身份已变更，原有的匹配记录与自存资料已隔离。</p>;
-  if (!reports.length && !saved?.my_reason && !saved?.research && !notes.length && !job.projects?.length) return null;
+  const changed = !!saved?.identity_changed;
+  if (!changed && !reports.length && !saved?.my_reason && !saved?.research && !notes.length && !job.projects?.length) return null;
   function checkbox(kind: 'project_ids' | 'note_ids', index: number) {
     const ids = selection[kind];
     return <input type="checkbox" checked={ids.includes(index)} disabled={disabled || (!ids.includes(index) && ids.length >= 5)}
@@ -23,14 +23,15 @@ export function ResearchEvidence({ job, selection, onChange, disabled, revision 
   }
   return <fieldset className="outreach-research">
     <legend>邮件研究依据</legend>
-    {!!reports.length && <label>匹配报告
+    {changed && <p role="status">导师身份已变更，原有的匹配记录与自存资料已隔离。</p>}
+    {!changed && !!reports.length && <label>匹配报告
       <select value={selection.match_index ?? ''} disabled={disabled} onChange={event =>
         onChange({ ...selection, match_index: event.target.value === '' ? null : Number(event.target.value) })}>
         <option value="">不引用报告分析</option>
         {reports.map((r, i) => <option key={i} value={i}>{i + 1} · {r.match_question || '按画像匹配'}{r.profile_revision && ' · 画像 v' + r.profile_revision}</option>)}
       </select>
     </label>}
-    {selected && <div>
+    {!changed && selected && <div>
       {selected.profile_revision && selected.profile_revision !== revision
         ? <p>画像与报告版本不同，仅引用导师原文。</p>
         : <p>{selected.target.fit_reason}</p>}
@@ -40,17 +41,17 @@ export function ResearchEvidence({ job, selection, onChange, disabled, revision 
           {source && <a href={source.url} target="_blank" rel="noreferrer">核对来源</a>}</details>;
       })}
     </div>}
-    {saved?.my_reason && <label className="outreach-check">
+    {!changed && saved?.my_reason && <label className="outreach-check">
       <input type="checkbox" checked={selection.use_my_reason} disabled={disabled}
         onChange={e => onChange({ ...selection, use_my_reason: e.target.checked })} />
       <span>我的匹配判断<br />{saved.my_reason}</span>
     </label>}
-    {saved?.research && <label className="outreach-check">
+    {!changed && saved?.research && <label className="outreach-check">
       <input type="checkbox" checked={selection.use_research} disabled={disabled}
         onChange={e => onChange({ ...selection, use_research: e.target.checked })} />
       <span>我的研究方向记录<br />{saved.research}</span>
     </label>}
-    {notes.map(({ note, index }) => <label key={index} className="outreach-check">
+    {!changed && notes.map(({ note, index }) => <label key={index} className="outreach-check">
       {checkbox('note_ids', index)}
       <span>我的项目记录 · {note.period || '时间待核实'}<br />{note.text}<br /><small>{note.source}</small></span>
     </label>)}
