@@ -253,7 +253,7 @@ def create_router(store, discoveries, outreach, materials, applications, owner_d
                 return outreach.public(old)
             if row['preferences']['archived']:
                 raise HTTPException(409, detail={'code': 'INTENT_ARCHIVED'})
-            target, sources, snapshot = for_outreach(row, row['profile_revision'], networks=networks, owner=owner)
+            target, sources, snapshot = for_outreach(row, row['profile_revision'], networks=networks, owner=owner, versions=store.versions(owner, identifier))
             for s in sources:
                 s['id'] = 'D' + s['id']
             for q in target['identity_evidence']+target['research_evidence']:

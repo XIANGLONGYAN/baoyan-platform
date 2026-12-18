@@ -153,6 +153,30 @@ def test_resume_reuses_successful_reads_and_bounds_model_attempts(prepared):
     assert client.post(BASE+'/jobs/'+job['id']+'/resume',headers=HEADERS).status_code==409
 
 
+def test_rename_round_trip_keeps_other_identity_notes_and_links_out_of_outreach(prepared):
+    from test_mentor_intents import OUTREACH, add, edit, finish
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    old_note='https://synthetic.edu.cn/old-project'
+    new_note='https://synthetic.edu.cn/new-project'
+    info=item['preferences']['personal_info']
+    original_name=info.get('name') or item['target']['name']
+    first,_=edit(client,item,personal_info={**info,'name':original_name,'research_notes':[dict(kind='project',text='原老师的项目',source=old_note)]})
+    assert first.status_code==200,first.text
+    second,_=edit(client,first.json(),personal_info={**info,'name':'另一位老师',
+        'research_notes':[dict(kind='project',text='原老师的项目',source=old_note),dict(kind='project',text='新老师的项目',source=new_note)]})
+    assert second.status_code==200,second.text
+    back,_=edit(client,second.json(),personal_info={**info,'name':original_name,
+        'research_notes':[dict(kind='project',text='原老师的项目',source=old_note),dict(kind='project',text='新老师的项目',source=new_note)]})
+    assert back.status_code==200,back.text
+    body={'request_id':str(uuid4()),'intent_id':item['id'],'paper_urls':[old_note,new_note]}
+    response=client.post(OUTREACH,json=body,headers=HEADERS)
+    assert response.status_code==202,response.text
+    assert response.json()['request']['paper_urls']==[old_note]
+    assert [note['text'] for note in response.json()['intent_snapshot']['notes']]==['原老师的项目']
+
+
 def test_sources_jobs_generation_and_application_handoff_are_owner_isolated(prepared,web,monkeypatch):
     client,_,_,job,body,_=prepared;finish(client,job)
     r,_=generate(client,job,monkeypatch);assert r.status_code==200

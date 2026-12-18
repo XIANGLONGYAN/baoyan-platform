@@ -96,10 +96,10 @@ def unread_links(sources, directory_ids, approved_urls=()):
                 except ValueError: continue
                 if not url or url in read or url==source['url']: continue
                 label=re.sub(r'[\s*_]','',match.group(1))
+                if excluded: continue
                 if PAGING_LABEL.fullmatch(label):
                     # Unread pages of the same directory still need reading, as in the legacy roster.
                     targets.add(url);continue
-                if excluded: continue
                 path=urlsplit(url).path
                 if (not path.rsplit('/',1)[-1] or re.search(r'/(?:index|list)(?:[_.-]\d+)?(?:\.[a-z]+)?$',path,re.I)
                         or OTHER_SECTION.search(path) or OTHER_SECTION.search(label) or label in NAME_LABELS

@@ -75,13 +75,37 @@ export function identityChanged(item: Intent) {
   });
 }
 
-export function SavedLinks({ item, urls, setUrls }: { item: Intent; urls: string; setUrls: (text: string) => void }) {
+function identityKey(item: Intent) {
+  const saved = item.preferences.personal_info;
+  return (['name', 'school', 'department'] as const).map(key => (saved?.[key] || item.target[key] || '').trim()).join('\u0000');
+}
+
+function noteKey(note: { kind?: string; text?: string; source?: string; period?: string }) {
+  return JSON.stringify([note.kind || '', note.text || '', note.source || '', note.period || '']);
+}
+
+/** A note belongs to the identity it was first recorded under, even after a rename round trip. */
+export function ownedNotes(versions: Intent[]) {
+  const owners = new Map<string, string>();
+  for (const version of [...versions].sort((a, b) => a.revision - b.revision)) {
+    const identity = identityKey(version);
+    for (const note of version.preferences.personal_info?.research_notes ?? []) {
+      if (!owners.has(noteKey(note))) owners.set(noteKey(note), identity);
+    }
+  }
+  return owners;
+}
+
+export function SavedLinks({ item, urls, setUrls, versions }: { item: Intent; urls: string; setUrls: (text: string) => void; versions?: Intent[] }) {
   const saved = item.preferences.personal_info;
   if (identityChanged(item)) return <section className="outreach-research">
     <div><Link to={`/mentor-intents?id=${item.id}`}>意向导师 v{item.revision}</Link> · {saved?.name || item.target.name}</div>
     <p role="status">导师身份已修改，原有的匹配依据和自存资料已隔离，请重新核对后再填写链接。</p>
   </section>;
-  const links = saved?.research_notes?.filter(n => n.kind !== 'training' && /^https?:\/\/[^\s]+$/i.test(n.source)) ?? [];
+  const current = identityKey(item);
+  const owners = ownedNotes(versions?.length ? versions : [item]);
+  const links = saved?.research_notes?.filter(n => n.kind !== 'training' && /^https?:\/\/[^\s]+$/i.test(n.source)
+    && (owners.get(noteKey(n)) ?? current) === current) ?? [];
   const selected = urls.split(/\s+/).filter(Boolean);
   return <section className="outreach-research">
     <div><Link to={`/mentor-intents?id=${item.id}`}>意向导师 v{item.revision}</Link> · {saved?.name || item.target.name}</div>
