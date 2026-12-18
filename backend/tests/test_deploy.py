@@ -311,6 +311,42 @@ def test_sqlite_backup_contains_committed_wal_and_preserves_live_data(tmp_path, 
             assert restored.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
         assert live.execute('SELECT value FROM sample').fetchone()[0] == 'after update'
     assert stat.S_IMODE((snapshot / 'accounts.sqlite3').stat().st_mode) == 0o600
+    assert stat.S_IMODE((snapshot / 'backup.json').stat().st_mode) == 0o600
+
+
+def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkeypatch):
+    state, backups = tmp_path / 'state', tmp_path / 'backups'
+    material = state / 'xhs-app/materials/files/source-1'
+    artifact = state / 'xhs-app/reading/job-1/page-1.jpg'
+    material.parent.mkdir(parents=True)
+    artifact.parent.mkdir(parents=True)
+    material.write_bytes(b'private material')
+    artifact.write_bytes(b'private reading artifact')
+    reading_db = state / 'xhs-app/reading/reading.sqlite3'
+    with sqlite3.connect(reading_db) as database:
+        database.execute('CREATE TABLE sample(value TEXT)')
+    monkeypatch.setattr(deploy, 'STATE', state)
+    monkeypatch.setattr(deploy, 'BACKUPS', backups)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+
+    snapshot = deploy.backup()
+
+    for relative, content in [
+        ('xhs-app/materials/files/source-1', b'private material'),
+        ('xhs-app/reading/job-1/page-1.jpg', b'private reading artifact'),
+    ]:
+        restored = snapshot / relative
+        assert restored.read_bytes() == content
+        assert stat.S_IMODE(restored.stat().st_mode) == 0o600
+    manifest = json.loads((snapshot / 'backup.json').read_text())
+    assert set(manifest['files']) >= {
+        'xhs-app/materials/files/source-1',
+        'xhs-app/reading/job-1/page-1.jpg',
+    }
+    assert 'xhs-app/reading/reading.sqlite3' in manifest['files']
+    for relative in manifest['files']:
+        assert manifest['files'][relative] == hashlib.sha256((snapshot / relative).read_bytes()).hexdigest()
 
 
 def test_legacy_xhs_install_is_opt_in_and_missing_collector_preserves_route(tmp_path, monkeypatch):

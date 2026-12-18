@@ -60,8 +60,10 @@ class AccountSettings:
                 raise ValueError("生产环境必须配置公开 HTTPS 来源。")
             if not self.secret or self.mail_backend == "local":
                 raise ValueError("生产环境必须显式配置 ACCOUNT_SECRET；邮件使用 SMTP，或在关闭注册时停用。")
-            if self.registration_mode not in {"invite", "closed"}:
-                raise ValueError("生产内测必须使用邀请注册或关闭注册。")
+            if self.registration_mode not in {"open", "invite", "closed"}:
+                raise ValueError("生产环境注册模式无效。")
+            if self.registration_mode == "open" and self.mail_backend != "smtp":
+                raise ValueError("公开注册必须使用 SMTP 邮件，以完成邮箱验证。")
             if self.registration_mode == "invite" and len(self.invite_code or "") < 16:
                 raise ValueError("生产内测必须使用至少 16 字符的邀请码。")
         if self.mail_backend == "smtp":

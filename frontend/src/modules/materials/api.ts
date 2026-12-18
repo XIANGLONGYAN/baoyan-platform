@@ -66,6 +66,7 @@ export function materialError(error: unknown) {
       FILE_TEXT_UNAVAILABLE: '选中附件未读取到文字。请取消该附件或补充可读文本。',
       FILE_PARSE_FAILED: '文件无法读取。请使用未加密的PDF、DOCX、PPTX或UTF-8文本，并控制在80页以内。',
       FILE_TOO_LARGE: '文件超过5MB，请压缩后再上传。',
+      FILE_STORAGE_LIMIT: '文件库已达到100MB，请删除不再使用的原文件后再上传。',
       RENDER_RATE_LIMITED: '预览刷新太频繁，请稍后再试。',
       OFFICE_BUSY: '预览正在排队，请稍后重试。',
       OFFICE_UNAVAILABLE: '文件转换暂不可用，请下载原格式文件。',

@@ -35,6 +35,12 @@ PERSONAL_SOCKET = '/run/yanluai-xhs-sessions/service.sock'
 UV_VERSION = '0.11.2'
 CODEX_VERSION = '0.166.0'
 ORIGIN = 'https://yanluai.cn'
+# SQLite backups do not contain the binary artifacts referenced by these rows.
+# Keep this list explicit so a new private file tree cannot silently be omitted.
+BACKUP_FILE_TREES = (
+    Path('xhs-app/materials/files'),
+    Path('xhs-app/reading'),
+)
 
 
 def run(args, *, env=None):
@@ -301,6 +307,34 @@ def bootstrap():
                       'caddy': run(['caddy', 'version'])}))
 
 
+def copy_private_tree(source, target, files):
+    """Copy private user artifacts and record their hashes in the backup manifest."""
+    source, target = Path(source), Path(target)
+    if source.is_symlink():
+        raise ValueError('Unsafe private backup source')
+    if not source.exists():
+        return
+    if not source.resolve().is_relative_to(STATE.resolve()):
+        raise ValueError('Unsafe private backup source')
+    for path in source.rglob('*'):
+        if path.is_symlink():
+            raise ValueError('Private backup tree contains a symbolic link')
+        if path.is_dir():
+            continue
+        if not path.is_file():
+            raise ValueError('Private backup tree contains an unsupported entry')
+        # SQLite databases are copied through the backup API above. Copying the
+        # live file here would discard committed WAL state in the snapshot.
+        if path.suffix == '.sqlite3' or path.name.endswith(('.sqlite3-wal', '.sqlite3-shm')):
+            continue
+        relative = path.relative_to(STATE)
+        destination = target / relative
+        destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        shutil.copy2(path, destination)
+        destination.chmod(0o600)
+        files[str(destination.relative_to(target))] = digest(destination)
+
+
 def backup():
     root_only()
     with lock('yanluai-backup.lock'):
@@ -320,11 +354,21 @@ def backup():
                         raise RuntimeError('SQLite backup integrity check failed')
             dest.chmod(0o600)
             files[str(dest.relative_to(target))] = digest(dest)
+        # Uploads publish metadata only after an atomic file replace. Copying
+        # artifacts after the SQLite snapshots keeps committed uploads visible.
+        # A concurrent delete can leave a one-cycle mismatch, so restore checks
+        # must verify the manifest and the next scheduled backup remains useful.
+        for relative in BACKUP_FILE_TREES:
+            copy_private_tree(STATE / relative, target, files)
         env = Path('/etc/yanluai/workbench.env')
         if env.is_file():
-            shutil.copy2(env, target / 'workbench.env')
-            (target / 'workbench.env').chmod(0o600)
-        (target / 'backup.json').write_text(json.dumps({'files': files}, indent=2) + '\n')
+            destination = target / 'workbench.env'
+            shutil.copy2(env, destination)
+            destination.chmod(0o600)
+            files[str(destination.relative_to(target))] = digest(destination)
+        manifest = target / 'backup.json'
+        manifest.write_text(json.dumps({'files': files}, indent=2) + '\n')
+        manifest.chmod(0o600)
         previous = sorted([p for p in BACKUPS.iterdir() if p.is_dir() and not p.is_symlink()
                            and re.fullmatch(r'\d{8}T\d{6}Z-[0-9a-f]{8}', p.name)])
         for old in previous[:-10]:
