@@ -122,6 +122,9 @@ class ArticleInput(BaseModel):
 class WechatAccountLookup(BaseModel):
     mode: Literal['account', 'article', 'topic'] = 'account'
     query: str = Field(min_length=2, max_length=2000)
+    # The by-name search this open-article retry belongs to. Retaining it keeps
+    # a school's official-evidence requirement on the URL recheck.
+    original_name: str | None = Field(default=None, max_length=96)
 
 
 class WechatAccountMatch(BaseModel):
@@ -442,12 +445,20 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
         if by_topic and (original or len(term) > 60 or '://' in term):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         by_name = not original and payload.mode == 'account'
-        search_name = account_query(term) if by_name else term
-        school = _school_name(search_name) if by_name else ''
+        retry_name = (account_query(payload.original_name.strip())
+                      if original and payload.mode == 'account' and payload.original_name else '')
+        if retry_name and (not 2 <= len(retry_name) <= 96 or not any(char.isalnum() for char in retry_name)):
+            raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
+        # A challenge returned by the server binds the open-article retry to
+        # the name lookup that started it, even if a client omits that name.
+        if original and payload.mode == 'account' and (stored := store.lookup_challenge(owner, original)):
+            retry_name = stored
+        search_name = account_query(term) if by_name else (retry_name or term)
+        school = _school_name(search_name) if by_name or retry_name else ''
         if school:
             search_name = school
         name = account_name(search_name)
-        unit_names = _unit_names(name) if by_name and not school else (name,)
+        unit_names = _unit_names(name) if (by_name or retry_name) and not school else (name,)
         if not original and (not 2 <= len(term) <= 96 or len(name) < 2
                              or not any(char.isalnum() for char in name)):
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
@@ -518,6 +529,11 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
                     continue
                 reference = references.get(hit.url)
                 publisher = account_name(hit.publisher)
+                # A retry for one open article must still prove the identity of
+                # the name that asked for verification, on that same article.
+                if (original and retry_name and publisher != name) or (
+                        original and retry_name and candidate_url(hit.url) != original):
+                    continue
                 # A department, an article mentioning the school, or a homonym is not its official account.
                 if school and (publisher != school or not hit.evidence_url):
                     continue
@@ -558,6 +574,10 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
                     if hit.read_status == 'verification_required' and not hit._access_restricted:
                         challenge = verification_required(hit.url)
                         if 'verification_url' in challenge.detail:
+                            constraint = search_name if by_name or retry_name else ''
+                            key = candidate_url(challenge.detail['verification_url'])
+                            if constraint and key:
+                                store.save_lookup_challenge(owner, key, constraint, int(time.time()) + 600)
                             raise challenge
                 if any(hit.read_status == 'verification_required' and not hit._access_restricted for hit in hits):
                     raise verification_required()
@@ -629,7 +649,8 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
                 receipts.append(dict(url=hit.url, title=hit.title, text=hit.excerpt or '', publisher=hit.publisher,
                                      publisher_id=hit.verified_publisher_id, publisher_alias=hit._publisher_alias,
                                      article_key=hit._article_key, prior_links=prior_links,
-                                     reviewed_lookup=bool(reviewed)))
+                                     reviewed_lookup=bool(reviewed), evidence_url=hit.evidence_url,
+                                     **({'school_verified': school} if school else {})))
                 challenge = pending.get(hit.verified_publisher_id)
                 if (challenge and hit.url == original and type(hit._published_at) is int
                         and 0 < hit._published_at <= int(time.time())):
@@ -673,6 +694,10 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
             target, label = 'biz:' + publisher, article['publisher']
             criteria = {'publisher_id': publisher, 'name': label}
             if not by_id and publisher not in selected:
+                # A school-constrained lookup only authorizes its publisher with
+                # official school evidence on that same article.
+                if proof and proof.get('school_verified') and not proof.get('evidence_url'):
+                    raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
                 criteria['unlisted_publisher'] = True
                 heading = unicodedata.normalize('NFKC', article['title']).strip()
                 prefix, *activity = re.split(r'20[0-9]{2}|夏令营|招生|预推免|考核|复试|报名', heading, maxsplit=1)

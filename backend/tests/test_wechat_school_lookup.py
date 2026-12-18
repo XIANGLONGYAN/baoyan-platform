@@ -1,4 +1,5 @@
 """Fresh public-school references feed the ordinary personal publisher lookup."""
+import json
 import time
 from types import SimpleNamespace
 
@@ -367,3 +368,44 @@ def test_target_challenge_precedes_unrelated_challenges(source):
     result = lookup(client)
     assert result.status_code == 422 and result.json()['detail']['verification_url'] == BASE + '302'
     assert not store.list('alice')
+
+
+@pytest.mark.parametrize('mapped', [False, True])
+@pytest.mark.parametrize('via_challenge', [True, False])
+def test_school_name_verification_retry_keeps_school_evidence_requirement(source, monkeypatch, mapped, via_challenge):
+    client, state, store = source
+    url = BASE + '101'
+
+    async def search(self, term):
+        return [dict(url=url, title='招生通知')]
+
+    monkeypatch.setattr(ws.NativeWeb, 'search', search)
+    if mapped:
+        monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', json.dumps({'sample001': SITE + 'main'}))
+    state.publishers = {'101': ('示例大学', 'sample001')}
+    if via_challenge:
+        state.blocked = {url}
+        first = client.post('/wechat-account-lookup', json={'query': '示例大学'})
+        assert first.status_code == 422 and first.json()['detail']['verification_url'] == url
+        assert not store.lookup_receipt('alice', url, 'sample001')
+        state.blocked.clear()
+        # Neither the stored challenge nor a client-supplied retry name may drop the school constraint.
+        payload = {'query': url} if mapped else {'query': url, 'original_name': '示例大学'}
+    else:
+        payload = {'query': url, 'original_name': '示例大学'}
+    back = client.post('/wechat-account-lookup', json=payload)
+    assert back.status_code == 200
+    if not mapped:
+        assert back.json() == []
+        assert not store.lookup_receipt('alice', url, 'sample001')
+        assert not store.list('alice')
+        return
+    match, = back.json()
+    assert (match['label'], match['publisher_id'], match['official_evidence_url']) == (
+        '示例大学', 'sample001', SITE + 'main')
+    assert store.lookup_receipt('alice', url, 'sample001')
+    saved = client.post('/wechat-article-follows', json=dict(
+        url=url, expected_publisher_id='sample001', enable_on_create=True, recurring_on_create=True))
+    assert saved.status_code == 200
+    follow, = store.list('alice')
+    assert follow['label'] == '示例大学' and follow['recurring_enabled']

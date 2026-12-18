@@ -19,6 +19,7 @@ class Reference(BaseModel):
     title: str
     url: str
     read_status: Literal['source_link','readable'] = 'source_link'
+    index: int | None = None
 
 
 class Result(BaseModel):
@@ -63,7 +64,9 @@ def answer_references(record, sources):
         if not url or not ref.get('title'):
             continue
         verified = url in read_urls or ref.get('canonical_url') in read_urls
-        results[url] = Reference(title=ref['title'],url=url,read_status='readable' if verified else 'source_link')
+        index=ref.get('index')
+        results[url] = Reference(title=ref['title'],url=url,read_status='readable' if verified else 'source_link',
+                                 index=index if isinstance(index,int) and index>0 else None)
     return list(results.values())
 
 

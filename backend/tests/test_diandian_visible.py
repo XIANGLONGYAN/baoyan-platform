@@ -108,7 +108,7 @@ async def test_new_chat_rechecks_page_before_filling(monkeypatch, reason):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('case', ['edited', 'multiple', 'stale', 'append', 'slow_reference'])
+@pytest.mark.parametrize('case', ['edited', 'multiple', 'stale', 'append', 'slow_reference', 'slow_first_reference'])
 async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch):
     # A restored chat may keep changing after send. Never read a prior bubble.
     page = MagicMock()
@@ -133,7 +133,7 @@ async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch)
         messages if s == '.ai-message' else drawer if s == '.xhs-drawer-reference' else action)
     composer.first = composer
     async def count():
-        return 1 if not sent else dict(edited=1, multiple=3, stale=2, append=2, slow_reference=2)[case]
+        return 1 if not sent else dict(edited=1, multiple=3, stale=2, append=2, slow_reference=2, slow_first_reference=2)[case]
     messages.count = count
     messages.nth.side_effect = lambda index: old if index == 0 else fresh
     messages.last = fresh
@@ -162,6 +162,18 @@ async def test_chat_only_reads_references_of_one_fresh_answer(case, monkeypatch)
         assert [r['title'] for r in result['references']] == ['第一条']
         assert read.await_count == 2
         page.go_back.assert_not_called()
+    elif case == 'slow_first_reference':
+        from playwright.async_api import TimeoutError as PlaywrightTimeout
+        drawer.is_visible = AsyncMock(return_value=True)
+        cards.count = AsyncMock(return_value=2)
+        title = cards.nth.return_value.locator.return_value
+        title.count = AsyncMock(return_value=1)
+        title.inner_text = AsyncMock(side_effect=['第一条', '第二条'])
+        read = AsyncMock(side_effect=[PlaywrightTimeout('slow'), dict(url='https://www.xiaohongshu.com/explore/second')])
+        monkeypatch.setattr(diandian, 'open_reference', read)
+        result = await diandian.ask(None, page, '本轮问题')
+        assert [(r['title'], r['index']) for r in result['references']] == [('第二条', 2)]
+        assert read.await_count == 2
     elif case == 'append':
         result = await diandian.ask(None, page, '本轮问题')
         assert '新内容' in result['answer']

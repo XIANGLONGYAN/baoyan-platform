@@ -159,7 +159,22 @@ class Store:
             db.execute("""CREATE TABLE IF NOT EXISTS wechat_publisher_lookup_receipts(
                 owner TEXT NOT NULL, url TEXT NOT NULL, publisher TEXT NOT NULL, expires INTEGER NOT NULL,
                 article TEXT NOT NULL, PRIMARY KEY(owner,url,publisher))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS wechat_lookup_challenges(
+                owner TEXT NOT NULL, url TEXT NOT NULL, name TEXT NOT NULL, expires INTEGER NOT NULL,
+                PRIMARY KEY(owner,url))""")
             yield db
+
+    def save_lookup_challenge(self, owner, url, name, expires):
+        with self.database() as db:
+            db.execute('DELETE FROM wechat_lookup_challenges WHERE expires<=?', (int(time.time()),))
+            db.execute('INSERT OR REPLACE INTO wechat_lookup_challenges VALUES(?,?,?,?)',
+                       (owner, url, name, expires))
+
+    def lookup_challenge(self, owner, url):
+        with self.database() as db:
+            row = db.execute('SELECT name FROM wechat_lookup_challenges WHERE owner=? AND url=? AND expires>?',
+                             (owner, url, int(time.time()))).fetchone()
+        return row['name'] if row else ''
 
     def pending_original(self, owner, url):
         with self.database() as db:

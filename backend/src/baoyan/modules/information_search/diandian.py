@@ -514,7 +514,8 @@ async def ask(context, page, question):
                 raise DiandianError('DIANDIAN_REFERENCES_MISSING') from None
             continue
         if ref:
-            refs.append({'title': title, **ref})
+            # Keep the card's original citation number when an earlier card was skipped.
+            refs.append({'title': title, **ref, 'index': index + 1})
         if page.url != chat_url and not await drawer.is_visible():
             # Navigation can close the panel; use real back navigation to restore it.
             await page.go_back(wait_until='domcontentloaded')

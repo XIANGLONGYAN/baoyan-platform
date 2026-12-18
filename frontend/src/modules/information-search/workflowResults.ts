@@ -109,3 +109,8 @@ export function organizeResults(view:Inputs) {
   const grouped=sections.filter(s=>s.platform!=='other').length>1;
   return {summary:grouped?summary:answers,sections,grouped,cited};
 }
+
+/** Cards in the order the grouped page shows them, for ordinal follow-ups like “第一篇”. */
+export function displayedCardIds(view: Inputs) {
+  return organizeResults(view).sections.flatMap(section => section.cards.map(card => card.doc_id));
+}

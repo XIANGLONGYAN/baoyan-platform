@@ -77,7 +77,10 @@ def record_report(data, goal_id, question, receipt):
             ref = ref.model_dump()
         url = citation_url(ref.get('url'))
         if url and (ref.get('title') or '').strip():
-            references.append({'url':url,'title':ref['title'], 'read_status':ref.get('read_status','source_link')})
+            entry={'url':url,'title':ref['title'], 'read_status':ref.get('read_status','source_link')}
+            if isinstance(ref.get('index'),int) and ref['index']>0:
+                entry['index']=ref['index']
+            references.append(entry)
     record = dict(goal_id=goal_id, question=question, status=receipt['status'],
                   answer=receipt.get('answer',''), references=references, reason=receipt.get('reason',''),
                   authorization_url=receipt.get('authorization_url'))
@@ -144,7 +147,9 @@ def _other_cohort(title, year):
 def _admission_report(report, question, goal, data=None, *, display=False):
     """Select experiences before paraphrasing can erase their admissions track."""
     answer = report['answer']
-    refs = list(enumerate(report['references'][:20], 1))
+    # A skipped card keeps its original number so a later link is never attributed to it.
+    refs = [(ref['index'] if isinstance(ref.get('index'),int) and ref['index']>0 else position, ref)
+            for position, ref in enumerate(report['references'][:20], 1)]
     tracks = model._admission_tracks({'question': question}, goal)
     # A comparison can mention multiple tracks even with an inherited stage.
     if len(tracks) != 1 or len(model._admission_tracks({'question': question}, {})) > 1:

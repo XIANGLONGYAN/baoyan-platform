@@ -200,7 +200,7 @@ async def search_candidates(searcher: ZhihuSearch, query: str) -> list[ZhihuEvid
         try:
             async with asyncio.timeout_at(min(now + 3, started + seconds)):
                 results = await searcher.search(short)
-        except TimeoutError:
+        except (TimeoutError, ZhihuSearchError):
             if fallback:
                 return fallback
             raise

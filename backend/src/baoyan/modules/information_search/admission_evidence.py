@@ -92,13 +92,15 @@ def submission_clause(body):
 
 def registration_clause(body):
     """Keep a single explicit online submission deadline, including a time wrapped onto the next PDF line."""
+    # Batches, extensions and corrections disqualify every date form, including a per-line match.
+    if re.search(r'延长(?:报名|网报)|延期|补报|更正|(?:第一|第二|第三)批', body):
+        return None
     matches = []
-    if not re.search(r'延长(?:报名|网报)|延期|补报|更正|(?:第一|第二|第三)批', body):
-        for match in re.finditer(
-            r'(?:^|(?<=[。\n]))\s*((?:我院|我校|本院|本校)?(?:预)?报名截止(?:时间|日期)(?:为|是|[：:])\s*'
-            r'20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日\s*\d{1,2}[:：]\d{2}(?:[:：]\d{2})?。)', body
-        ):
-            matches.append(match[1])
+    for match in re.finditer(
+        r'(?:^|(?<=[。\n]))\s*((?:我院|我校|本院|本校)?(?:预)?报名截止(?:时间|日期)(?:为|是|[：:])\s*'
+        r'20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日\s*\d{1,2}[:：]\d{2}(?:[:：]\d{2})?。)', body
+    ):
+        matches.append(match[1])
     for match in re.finditer(
         r'(?m)^[^\n]{0,100}?20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日[^\n]{0,70}?'
         r'(?:[ \t\r]*\n[ \t]*)?\d{1,2}[:：]\d{2}\s*(?:之)?前[^\n]{1,240}$', body

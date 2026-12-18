@@ -31,7 +31,7 @@ def test_closed_lists_have_independent_unit_labels_and_exact_citations():
     assert len(data['answer_blocks']) == 2
     for i, unit in enumerate(['计算机学院', '经济研究院']):
         block = data['answer_blocks'][i]
-        assert block['text'] == f'河北大学{unit}（2026级）\n{PASSAGE}'
+        assert block['text'] == f'河北大学{unit}（2026年）\n{PASSAGE}'
         ref, = block['citations']
         assert ref['doc_id'] == str(i)
         assert ref['url'] == data['documents'][i]['url']
@@ -104,3 +104,14 @@ def test_no_recovery_across_snapshots_topics_or_sources():
     data['selected_platforms'].append('wechat')
     restore(data, GOAL, GOAL, QUESTION)
     assert not data['answer_blocks']
+
+
+@pytest.mark.parametrize('span', ['2026年', '2026级'])
+def test_checklist_label_keeps_title_year_wording(span):
+    data = result()
+    for doc, card in zip(data['documents'], data['cards']):
+        doc['title'] = doc['title'].replace('2026年', span)
+        card['title'] = card['title'].replace('2026年', span)
+    restore(data, GOAL, GOAL, QUESTION)
+    assert len(data['answer_blocks']) == 2
+    assert data['answer_blocks'][0]['text'] == f'河北大学计算机学院（{span}）\n{PASSAGE}'

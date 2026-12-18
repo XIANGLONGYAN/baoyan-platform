@@ -92,36 +92,53 @@ _CAMPUS_SUFFIX = (r'(?=$|[】),、!#|·:/]|20\d\d|夏令营|保研|推免|预推
                   r'计算机|集成电路|电子|软件|人工智能|化学|物理|生物|数学|经管|法学|材料学院|院系|学院)')
 
 
-def _matches_note(terms, title, content):
-    """Keep exact department and topic filters when a note leads with a campus shorthand."""
-    if matches_follow_terms(terms, title, content):
-        return True
-    if not terms or not matches_follow_terms(terms[1:], title, content):
-        return False
-    school = compact(terms[0])
-    heading = compact(title)
+def _other_school(text, school):
+    """Remove the watched school's own names, then look for another campus."""
+    names = sorted({school, *(alias for alias, full in _NOTE_ALIASES.items() if full == school)},
+                   key=len, reverse=True)
+    for name in names:
+        text = text.replace(name, ' ')
+    return bool(re.search('大学(?!生)', text)) or any(
+        alias in text for alias, full in _NOTE_ALIASES.items() if full != school)
+
+
+def _campus_alias(heading, school):
+    """A title with only the campus shorthand still names the school explicitly."""
     if not re.search('夏令营|保研|推免|入营|预推|复试|面经|面试|录取|直博|招生', heading):
         return False
     for short, full in _NOTE_ALIASES.items():
-        if school != full or short not in heading:
+        if full != school or short not in heading:
             continue
         # No embedded university names (东北大学), verbs (上交材料) or unrelated affiliations.
         if short == '上交' and re.search('上交(?:夏令营|保研|推免|预推|面试|直博)?(?:所需)?(?:材料(?!学院)|申请|文件|报告|成绩|个人|资料|表格|报名|证明)', heading):
             continue
         campus = _CAMPUS_PREFIX + re.escape(short) + _CAMPUS_SUFFIX
-        if not re.search(campus, heading):
-            continue
-        if len(terms) >= 3:
-            # A multi-school roundup cannot lend its other campus's department or topic.
-            other = [alias for alias, name in _NOTE_ALIASES.items() if name != school]
-            def another_school(text):
-                return '大学' in text or any(alias in text for alias in other)
-            if another_school(heading) or another_school(compact(content)):
-                return any(re.search(campus, part) and not another_school(part)
-                           and matches_follow_terms(terms[1:], part, '')
-                           for part in re.split(r'[,、。;|!?]', heading))
-        return True
+        if re.search(campus, heading):
+            return True
     return False
+
+
+def _school_part(part, school):
+    if not part or _other_school(part, school):
+        return False
+    return school in part or _campus_alias(part, school)
+
+
+def _matches_note(terms, title, content):
+    """Keep exact department and topic filters when a note leads with a campus shorthand."""
+    if not terms or not matches_follow_terms(terms[1:], title, content):
+        return False
+    school = _NOTE_ALIASES.get(compact(terms[0]), compact(terms[0]))
+    heading = compact(title)
+    body = compact(content)
+    if not (_other_school(heading, school) or _other_school(body, school)):
+        # Without another school in the note, the school may lead the title by
+        # its full name or by its campus shorthand.
+        return matches_follow_terms(terms, title, content) or _campus_alias(heading, school)
+    # A roundup cannot lend another campus's department or topic to this school:
+    # the watched school's own part of the title must carry every term itself.
+    return any(_school_part(part, school) and matches_follow_terms(terms[1:], part, '')
+               for part in re.split(r'[,、。;|!?]', heading))
 
 
 async def _supplement_notes(settings, enqueue, owner, query):

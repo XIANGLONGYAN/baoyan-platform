@@ -309,3 +309,12 @@ async def test_only_wrong_track_cannot_force_a_citation_or_replace_the_official_
 def test_unlabeled_cases_without_mixed_stage_markers_are_preserved():
     text = '例1：英文问答\n有人被问到研究动机。\n例2：实验方案\n另有人被问到实验误差。'
     assert _admission_report(report(text), '推免面试', {})[0] == text
+
+
+def test_skipped_first_reference_keeps_its_original_citation_number():
+    from baoyan.modules.information_search.workflow_diandian import _admission_report
+    source = dict(status='ready', goal_id='g1', question='推免面试', answer='面试先做自我介绍。[1]\n也有同学被问科研。[2]',
+                  references=[dict(title='第二条经验', url='https://example.org/second', index=2)])
+    answer, refs = _admission_report(source, '推免面试', dict(goal_id='g1', stage=dict(value='推免')))
+    assert [i for i, _ in refs] == [2]
+    assert '也有同学被问科研。[2]' in answer

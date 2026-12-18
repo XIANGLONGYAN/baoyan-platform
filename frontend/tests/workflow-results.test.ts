@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { organizeResults } from '../src/modules/information-search/workflowResults.ts';
+import { displayedCardIds, organizeResults } from '../src/modules/information-search/workflowResults.ts';
 
 const official='https://graduate.example.edu.cn/news/1001';
 const wechat='https://mp.weixin.qq.com/s/article';
@@ -64,4 +64,15 @@ test('a WeChat title has its own section and is replaced by the same original af
     summary:'恢复后的摘要',read_text:'原文',text_truncated:false,publisher:'示例'}]});
   assert.equal(ready.sections[1].cards.length,1);
   assert.equal(ready.sections[1].leads.length,0);
+});
+
+
+test('ordinal follow-ups use the grouped page order, not the raw card order',()=>{
+  const card=(platform:'official'|'wechat',doc_id:string,url:string)=>({platform,url,title:doc_id,doc_id,goal_id:'g',
+    summary:'',read_text:'',text_truncated:false});
+  const view={cards:[card('wechat','w1',wechat),card('official','o1',official),card('wechat','w2',wechat+'?b=2')],
+    answer_blocks:[point('综合',wechat,official)]};
+  const v=organizeResults(view);
+  assert.deepEqual(v.sections.map(s=>s.platform),['official','wechat']);
+  assert.deepEqual(displayedCardIds(view),['o1','w1','w2']);
 });
