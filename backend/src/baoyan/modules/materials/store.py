@@ -87,6 +87,9 @@ class MaterialStore:
                 if candidates and candidates[0].is_file() and not candidates[0].is_symlink():
                     os.replace(candidates[0], path)
                     path.chmod(0o600)
+            for candidate in deleted.iterdir():
+                if candidate.is_file() or candidate.is_symlink():
+                    candidate.unlink(missing_ok=True)
 
     @contextmanager
     def connection(self):
@@ -224,6 +227,7 @@ class MaterialStore:
         path = self.root / 'files' / str(identifier)
         recovery = self.root / 'files' / '.deleted' / f'{identifier}-{uuid4().hex}'
         moved = False
+        deleted = False
         guard = artifact_lock(self.root)
         guard.__enter__()
         try:
@@ -250,7 +254,10 @@ class MaterialStore:
                     if moved and recovery.exists() and not path.exists():
                         os.replace(recovery, path)
                     raise
-                return True
+                deleted = True
+            if moved:
+                recovery.unlink(missing_ok=True)
+            return deleted
         except Exception:
             if moved and recovery.exists() and not path.exists():
                 os.replace(recovery, path)

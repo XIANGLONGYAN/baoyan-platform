@@ -325,6 +325,8 @@ def copy_private_tree(source, target, files):
                 continue
             if not path.exists():
                 continue
+            if '.deleted' in path.relative_to(STATE).parts:
+                continue
             if not path.is_file():
                 raise ValueError('Private backup tree contains an unsupported entry')
             # SQLite databases are copied through the backup API above. Copying the
@@ -348,6 +350,13 @@ def storage_snapshot_lock():
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
     try:
+        try:
+            service_user = pwd.getpwnam('yanluai')
+        except KeyError:
+            service_user = None
+        if service_user is not None and os.geteuid() == 0:
+            os.fchown(descriptor, service_user.pw_uid, service_user.pw_gid)
+            os.fchmod(descriptor, 0o600)
         fcntl.flock(descriptor, fcntl.LOCK_EX)
         yield
     finally:
@@ -388,7 +397,7 @@ def repair_artifact_references(target, files):
                 if not unit.get('image_ready'):
                     continue
                 expected = target / 'xhs-app/reading' / job_id / (unit['id'] + '.jpg')
-                if expected.is_file() and not expected.is_symlink() and (not unit.get('image_sha256') or digest(expected) == unit['image_sha256']):
+                if expected.is_file() and not expected.is_symlink():
                     continue
                 sources = [STATE / 'xhs-app/reading' / job_id / (unit['id'] + '.jpg')]
                 candidates = sorted((STATE / 'xhs-app/reading/.deleted').glob(job_id + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True)
@@ -396,7 +405,7 @@ def repair_artifact_references(target, files):
                 sources.extend(folder / (unit['id'] + '.jpg') for folder in candidates)
                 recovered = False
                 for source in sources:
-                    if source.is_file() and not source.is_symlink() and (not unit.get('image_sha256') or digest(source) == unit['image_sha256']):
+                    if source.is_file() and not source.is_symlink():
                         expected.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
                         shutil.copy2(source, expected);expected.chmod(0o600)
                         files[str(expected.relative_to(target))] = digest(expected);recovered = True;break

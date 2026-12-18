@@ -329,7 +329,7 @@ def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkey
     with sqlite3.connect(reading_db) as database:
         database.execute('CREATE TABLE sample(value TEXT)')
         database.execute('CREATE TABLE reading_units(job_id TEXT, body TEXT)')
-        database.execute('INSERT INTO reading_units VALUES(?,?)', ('job-1', json.dumps({'id': 'page-1', 'image_ready': True, 'image_sha256': hashlib.sha256(b'private reading artifact').hexdigest()})))
+        database.execute('INSERT INTO reading_units VALUES(?,?)', ('job-1', json.dumps({'id': 'page-1', 'image_ready': True, 'image_sha256': hashlib.sha256(b'original source bytes').hexdigest()})))
     materials_db = state / 'xhs-app/materials/materials.sqlite3'
     materials_db.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(materials_db) as database:

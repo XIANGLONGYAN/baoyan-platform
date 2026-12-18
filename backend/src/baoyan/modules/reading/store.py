@@ -30,6 +30,8 @@ class ReadingStore:
                 if folder.exists() or folder.is_symlink():continue
                 candidates=sorted(deleted.glob(row['id']+'-*'),key=lambda item:item.stat().st_mtime_ns,reverse=True)
                 if candidates and candidates[0].is_dir() and not candidates[0].is_symlink():os.replace(candidates[0],folder)
+            for candidate in deleted.iterdir():
+                if candidate.is_dir() and not candidate.is_symlink():shutil.rmtree(candidate)
     @contextmanager
     def db(self):
         db=sqlite3.connect(self.path,timeout=10);db.row_factory=sqlite3.Row
@@ -161,7 +163,7 @@ class ReadingStore:
     def queued_ids(self):
         with self.db() as db:return [r[0] for r in db.execute("SELECT id FROM reading_jobs WHERE status='queued'")]
     def delete(self,owner,identifier):
-        recovery=self.root/'.deleted'/f'{identifier}-{uuid4().hex}';moved=False
+        recovery=self.root/'.deleted'/f'{identifier}-{uuid4().hex}';moved=False;deleted=False
         guard=artifact_lock(self.root);guard.__enter__()
         try:
             with self.db() as db:
@@ -178,7 +180,10 @@ class ReadingStore:
                 except Exception:
                     if moved and recovery.exists() and not folder.exists():os.replace(recovery,folder)
                     raise
-                return True
+                deleted = True
+            if moved:
+                shutil.rmtree(recovery, ignore_errors=True)
+            return deleted
         except Exception:
             if moved and recovery.exists() and not folder.exists():os.replace(recovery,folder)
             raise
