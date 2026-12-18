@@ -55,7 +55,7 @@ function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSave
   const finishSubmit = useRef<((value: string | null) => void) | null>(null);
   // Set only when the recognizer delivers its flushed final result for the current submission.
   const finalReceived = useRef(false);
-  const updateText = (value: string) => { textRef.current = value; setText(value); };
+  const updateText = (value: string) => { textRef.current = value; setText(value); if (value.length <= ANSWER_LIMIT) setVoiceNote(note => note === ANSWER_OVER_LIMIT ? '' : note); };
   function detach(abort: boolean) {
     const rec = recognition.current;
     recognition.current = null;
