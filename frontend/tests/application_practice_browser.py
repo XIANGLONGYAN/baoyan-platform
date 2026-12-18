@@ -59,7 +59,7 @@ def submit(page):
 
 def unified_text(page,origin):
     """Confirmed profile → /interview text practice: transcription, pause and manual edits."""
-    begin_unified(page,origin,medium='text',questions=4,mentor='林老师 · 出行行为',note='回答简洁')
+    begin_unified(page,origin,medium='text',questions=5,mentor='林老师 · 出行行为',note='回答简洁')
     box=answer_box(page)
     request=MODEL_REQUESTS[-1]
     assert request['medium']=='text' and request['mentor_context']=='林老师 · 出行行为' and request['context_note']=='回答简洁'
@@ -95,8 +95,10 @@ def unified_text(page,origin):
     # Submitting just under 8000 characters and flushing final words past 8000 keeps the whole
     # draft and sends no answer request.
     answer_posts=[]
-    page.on('request',lambda r: answer_posts.append(r.post_data_json) if r.method=='POST' and r.url.endswith('/answers') else None)
+    session_id=page.evaluate("new URLSearchParams(location.search).get('session')")
+    page.on('request',lambda r: answer_posts.append(r.post_data_json) if r.method=='POST' and r.url.endswith(f'/sessions/{session_id}/answers') else None)
     box.fill('字'*7995)
+    expect(page.get_by_text('回答超过 8000 字，已保留完整草稿，请精简到 8000 字以内再提交。')).to_have_count(0)
     voice.click()
     page.evaluate("window.__speech.emit('实验')")
     expect(box).to_have_value('字'*7995 + ' 实验')
@@ -170,8 +172,15 @@ def unified_text(page,origin):
     assert page.evaluate('window.__speechStarts')==starts
     box.fill('暂停前的内容，继续补充了核对方法。')
     submit(page)
-    expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
+    expect(page.locator('.interview-round')).to_have_count(5,timeout=18000)
     assert saved_session(page,origin)['rounds'][3]['answer']=='暂停前的内容，继续补充了核对方法。'
+    # The fifth and final question completes the practice and produces the report.
+    box=answer_box(page)
+    final='第五题的回答，补充了实验结果。'
+    box.fill(final)
+    submit(page)
+    expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
+    assert saved_session(page,origin)['rounds'][4]['answer']==final
     page.reload()
     expect(page.locator('.interview-report-score strong')).to_have_text('4.5 / 5',timeout=15000)
     selection=page.locator('.interview-selection')
