@@ -56,6 +56,7 @@ def test_department_instructions_and_timing_are_not_checklists():
                    '现将报名时间提前半小时至9月19日8:30。'):
         assert excerpt(cutoff + '\n' + change, '申请截止时间是什么时候？') == ''
     assert excerpt(cutoff + '\n请考生提前 30 分钟进入候考室。', '申请截止时间是什么时候？') == cutoff
+    assert excerpt(cutoff + '\n请考生提前 30 分钟到达候考室。', '申请截止时间是什么时候？') == cutoff
     assert excerpt(cutoff, '报名什么时候开始？') == ''
     assert excerpt('复试'+cutoff, '报名什么时候截止？') == ''
     assert excerpt('报名开始时间为9月20日。', '报名什么时候截止？') == ''

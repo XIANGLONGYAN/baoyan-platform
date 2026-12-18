@@ -150,10 +150,8 @@ def _other_school(text, school):
             # A short alias inside another university's name (东北大学) is not
             # this school. Mask only aliases that stand at a campus boundary.
             text = re.sub('(' + _CAMPUS_PREFIX + ')' + re.escape(name) + _CAMPUS_SUFFIX, r'\1 ', text)
-    # A parenthetical note about the undergrad school is background, not the main clause's campus.
-    main = re.sub(r'[（(][^（()）]*[)）]', ' ', text)
-    return _other_university(main) or any(
-        alias in main for alias, full in _NOTE_ALIASES.items() if full != school)
+    return _other_university(text) or any(
+        alias in text for alias, full in _NOTE_ALIASES.items() if full != school)
 
 
 def _campus_alias(heading, school):
@@ -189,6 +187,12 @@ def _matches_note(terms, title, content):
         # Without another school in the note, the school may lead the title by
         # its full name or by its campus shorthand.
         return matches_follow_terms(terms, title, content) or _campus_alias(heading, school)
+    # A parenthetical note about the undergrad school is background when the
+    # main clause already names this school and every term on its own.
+    main = re.sub(r'[（(][^（()）]*[)）]', ' ', heading)
+    if main != heading and not _other_school(main, school) and (
+            matches_follow_terms(terms, main, '') or _campus_alias(main, school)):
+        return True
     # A roundup cannot lend another campus's department or topic to this school:
     # the watched school's own part of the title must carry every term itself.
     return any(_school_part(part, school) and matches_follow_terms(terms[1:], part, '')
