@@ -310,6 +310,48 @@ def verify_drag_restores_idle(browser):
     page.close()
 
 
+def verify_hidden_during_drag_restores_idle(browser):
+    """Hiding the sprite mid-drag clears drag state so follow and idle resume on recall."""
+    page = browser.new_page(viewport={'width': 1440, 'height': 900}, reduced_motion='no-preference', locale='zh-CN')
+    fixture(page, routes)
+    page.route('**/web-api/auth/me', guest)
+    page.goto(SITE + '/')
+    page.unroute('**/web-api/auth/me', guest)
+    page.goto(SITE + '/login')
+    expect(page).to_have_url(SITE + '/workspace')
+    page.clock.install()
+    page.reload()
+    pet = page.locator('.bumilu-character')
+    sprite = pet.locator('.bumilu-pixel')
+    expect(sprite).to_be_visible()
+    box = pet.bounding_box()
+    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x - 80, y - 60, steps=4)
+    page.get_by_role('button', name='隐藏不迷鹿').focus()
+    page.keyboard.press('Enter')
+    expect(pet).to_have_count(0)
+    page.mouse.up()
+    page.get_by_role('button', name='唤回不迷鹿').click()
+    expect(sprite).to_be_visible()
+    box = pet.bounding_box()
+    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    page.mouse.move(x - 70, y - 58)
+    expect(sprite).to_have_attribute('data-pose', 'up')
+    page.mouse.move(12, 12)
+    expect(sprite).to_have_attribute('data-pose', 'idle')
+    sprite.evaluate("""el => {
+      el.dataset.poses = el.dataset.pose || '';
+      new MutationObserver(() => { el.dataset.poses += ',' + el.dataset.pose; })
+        .observe(el, {attributes: true, attributeFilter: ['data-pose']});
+    }""")
+    page.clock.fast_forward(26_000)
+    poses = sprite.evaluate('el => el.dataset.poses').split(',')
+    assert any(pose in ('map', 'walk') for pose in poses), poses
+    page.close()
+
+
 def main():
     PROOF.mkdir(parents=True, exist_ok=True)
     results = []
@@ -320,6 +362,7 @@ def main():
                 results.append(verify(browser, width, height, reduced))
         verify_feature_links(browser)
         verify_drag_restores_idle(browser)
+        verify_hidden_during_drag_restores_idle(browser)
         browser.close()
     (PROOF / 'brand-mascot-report.json').write_text(json.dumps(results, ensure_ascii=False, indent=2))
     print(json.dumps(results, ensure_ascii=False, indent=2))
