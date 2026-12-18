@@ -31,6 +31,10 @@ export class Transcript {
       return { text: this.words(), final: false, incomplete: false };
     }
     const final = this.flushing && this.received >= this.finalAt;
+    if (!final && this.flushing && !event.text && this.partial) {
+      // A queued segment emptied while flushing; the partial words are now unconfirmed.
+      return { text: this.words(), final: false, incomplete: true };
+    }
     if (final && !event.text && this.partial) {
       // The decoder dropped words it had shown; never promote the unconfirmed partial.
       return { text: this.words(), final: false, incomplete: true };

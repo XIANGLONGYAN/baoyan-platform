@@ -44,3 +44,16 @@ test('partials are never final and an empty partial while flushing keeps the wor
   assert.equal(update.text, '研究问题');
   assert.equal(t.receive({ kind: 'result', text: '研究问题' }).final, true);
 });
+
+test('an empty queued segment while flushing keeps pending partial words incomplete', () => {
+  const t = new Transcript();
+  t.chunk(); t.chunk();
+  t.receive({ kind: 'partial', text: '只说了半句' });
+  t.flush();
+  const segment = t.receive({ kind: 'result', text: '' });
+  assert.deepEqual(segment, { text: '只说了半句', final: false, incomplete: true });
+  const final = t.receive({ kind: 'result', text: '' });
+  assert.equal(final.final, false);
+  assert.equal(final.incomplete, true);
+  assert.equal(final.text, '只说了半句');
+});

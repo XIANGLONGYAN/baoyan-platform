@@ -227,7 +227,6 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
     busy.current = true;
     const generation = epoch.current;
     const rec = input.current;
-    const beforeFlush = transcript.current.trim();
     setPhase('submitting'); setError('');
     // stop() lets the recognizer deliver its final words before submission.
     // A transcription error or timeout keeps the draft for the user to check instead of submitting it.
@@ -247,7 +246,7 @@ export default function VideoInterview({guided,onSaved}: {guided?:Session; onSav
       setVoiceNote('语音转写未完成，已保留现有文字，请核对后再点「回答完毕」。');
       return;
     }
-    const answer = transcript.current.trim() || beforeFlush;
+    const answer = transcript.current.trim();
     if (!answer) { busy.current = false; setPhase('answering'); listen(); setVoiceNote('还没收到回答，已重新开始收音。也可以输入文字。'); return; }
     if (guided && activeRound && onSaved) {
       const signature=JSON.stringify([guided.id,guided.revision,activeRound.number,answer]);
