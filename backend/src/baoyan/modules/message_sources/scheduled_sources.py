@@ -191,7 +191,7 @@ def _matches_note(terms, title, content):
     # main clause already names this school and every term on its own.
     main = re.sub(r'[（(][^（()）]*[)）]', ' ', heading)
     if main != heading and not _other_school(main, school) and (
-            matches_follow_terms(terms, main, '') or _campus_alias(main, school)):
+            _school_part(main, school) and matches_follow_terms(terms[1:], main, '')):
         return True
     # A roundup cannot lend another campus's department or topic to this school:
     # the watched school's own part of the title must carry every term itself.
