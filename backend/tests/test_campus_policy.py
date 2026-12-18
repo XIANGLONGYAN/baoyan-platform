@@ -50,6 +50,8 @@ def test_department_instructions_and_timing_are_not_checklists():
     assert excerpt(BODY.replace(LIST, '（一）复试材料\n1.成绩单。\n2.身份证。\n3.证明。')) == ''
     cutoff = '报名截止时间为2026年9月21日9:00。'
     assert excerpt(cutoff, '申请截止时间是什么时候？') == cutoff
+    for change in ('现将报名时间提前至9月19日9:00。', '现将报名时间提前两天至9月19日9:00。'):
+        assert excerpt(cutoff + '\n' + change, '申请截止时间是什么时候？') == ''
     assert excerpt(cutoff, '报名什么时候开始？') == ''
     assert excerpt('复试'+cutoff, '报名什么时候截止？') == ''
     assert excerpt('报名开始时间为9月20日。', '报名什么时候截止？') == ''

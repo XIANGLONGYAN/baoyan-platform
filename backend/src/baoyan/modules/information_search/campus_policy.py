@@ -246,6 +246,10 @@ def policy_excerpt(source, school, query, question):
         return None
     materials = asks_for_materials(question)
     if _TIME.search(question):
+        # Restrictions, batches and changed dates invalidate every date form.
+        from .admission_evidence import _disqualified
+        if _disqualified(body):
+            return ''
         # Start dates, review dates and deadlines for issuing a diploma are not cutoffs.
         candidates = re.findall(r'(?m)^[ \t]*(?:网上)?(?:报名|申请)截止(?:时间|日期)?[为：:]\s*'
                                 r'(?:20\d\d年)?\d{1,2}月\d{1,2}日'
