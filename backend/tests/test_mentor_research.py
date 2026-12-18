@@ -723,6 +723,40 @@ def test_direction_partial_at_page_limit_requires_increase_and_audit_only_resume
     assert resumed['status']=='queued' and resumed['request']['max_pages']==4
 
 
+def test_partial_at_page_limit_becomes_resumable_only_after_raising_limit(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict, PAGE_LIMIT, can_resume_job, model_budget, public_job
+    store,job=start(tmp_path)
+    budget=model_budget(job)
+    job['status']='partial';job['stage']='complete'
+    job['result']['usage'].update(fetch_requests=4,research_model_requests=budget-2,audit_requests=1)
+    job['_state']['research']={'stop':{'task':'topic','complete':False,'reason':'预算'},'finished':True}
+    store.save(job)
+    current=store.get(job['id'])
+    # At the old page limit the research budget is exhausted, so a same-limit resume is refused.
+    assert not can_resume_job(current, max_pages=4)
+    assert can_resume_job(current, max_pages=5)
+    assert can_resume_job(current, max_pages=12)
+    # Without an explicit limit the public state checks the largest allowed limit.
+    assert can_resume_job(current) and public_job(current).can_resume
+    with pytest.raises(DiscoveryConflict,match='DISCOVERY_PAGE_LIMIT_INCREASE_REQUIRED'):
+        store.action('owner',job['id'],resume=True)
+    resumed=store.action('owner',job['id'],resume=True,max_pages=12)
+    assert resumed['status']=='queued' and resumed['request']['max_pages']==12
+    # Raising to a limit that still cannot cover the spent research budget is not resumable.
+    current=store.get(job['id']);current['status']='partial';current['request']['max_pages']=12
+    current['result']['usage']['research_model_requests']=model_budget(current)-2
+    store.save(current)
+    assert not can_resume_job(current, max_pages=12)
+    assert not can_resume_job(current, max_pages=PAGE_LIMIT) if model_budget({**current,'request':{**current['request'],'max_pages':PAGE_LIMIT}}) <= model_budget(current) else True
+    # At the hard page cap even the largest limit cannot add pages or budget.
+    current=store.get(job['id']);current['request']['max_pages']=PAGE_LIMIT
+    current['result']['usage'].update(fetch_requests=PAGE_LIMIT,research_model_requests=model_budget(current)-2)
+    store.save(current)
+    assert not can_resume_job(current) and not public_job(store.get(job['id'])).can_resume
+    with pytest.raises(DiscoveryConflict,match='DISCOVERY_NOT_RESUMABLE'):
+        store.action('owner',job['id'],resume=True,max_pages=PAGE_LIMIT)
+
+
 def test_replay_uses_creation_fingerprint_after_page_limit_increase(tmp_path):
     from baoyan.modules.mentor_matching.discovery import DiscoveryConflict
     store=DiscoveryStore(tmp_path/'replay.sqlite3');store.init()

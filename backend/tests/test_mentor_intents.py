@@ -159,6 +159,39 @@ def test_identity_edit_keeps_links_recorded_for_the_new_teacher(prepared):
     assert response.json()['request']['paper_urls']==[new_note]
 
 
+def test_note_edit_after_identity_round_trip_keeps_original_owner(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    info = item['preferences']['personal_info']
+    original_name = info.get('name') or item['target']['name']
+    old_note = 'https://synthetic.edu.cn/old-project'
+    new_note = 'https://synthetic.edu.cn/new-project'
+    first, _ = edit(client, item, personal_info={**info, 'research_notes': [
+        dict(kind='project', text='原老师项目', source=old_note, period='2024')]})
+    assert first.status_code == 200, first.text
+    other, _ = edit(client, first.json(), personal_info={**info, 'name': '另一位老师', 'research_notes': [
+        dict(kind='project', text='原老师项目', source=old_note, period='2024'),
+        dict(kind='project', text='新老师项目', source=new_note, period='2024')]})
+    assert other.status_code == 200, other.text
+    notes = other.json()['preferences']['personal_info']['research_notes']
+    assert len({n['id'] for n in notes}) == 2 and all(n['id'] for n in notes)
+    back, _ = edit(client, other.json(), personal_info={**info, 'name': original_name, 'research_notes': notes})
+    assert back.status_code == 200, back.text
+    back_notes = back.json()['preferences']['personal_info']['research_notes']
+    edited, _ = edit(client, back.json(), personal_info={**back.json()['preferences']['personal_info'], 'research_notes': [
+        {**back_notes[0], 'period': '2025–2026'}, back_notes[1]]})
+    assert edited.status_code == 200, edited.text
+    assert edited.json()['preferences']['personal_info']['research_notes'][0]['id'] == back_notes[0]['id']
+    body = {'request_id': str(uuid4()), 'intent_id': item['id'], 'paper_urls': [old_note, new_note]}
+    response = client.post(OUTREACH, json=body, headers=HEADERS)
+    assert response.status_code == 202, response.text
+    job = response.json()
+    assert job['request']['paper_urls'] == [old_note]
+    assert [n['source'] for n in job['intent_snapshot']['notes']] == [old_note]
+    assert job['intent_snapshot']['notes'][0]['period'] == '2025–2026'
+
+
 def test_merge_report_evidence_and_generate_with_selected_profile(prepared, monkeypatch):
     from baoyan.modules.materials import service as materials
     from baoyan.modules.materials.schemas import Generated

@@ -91,12 +91,29 @@ def audit_pending(job):
     return bool(session.get('stop')) and not session.get('finished')
 
 
-def can_resume_job(job):
+def _with_page_limit(job, max_pages):
+    if max_pages is None or max_pages <= job['request']['max_pages']:
+        return job
+    return {**job, 'request': {**job['request'], 'max_pages': max_pages}}
+
+
+def can_resume_job(job, *, max_pages=None):
+    if _can_resume_job(job, max_pages):
+        return True
+    # A report stopped at the page cap may only become resumable after its
+    # limit is raised; check whether the largest allowed limit provides enough budget.
+    if max_pages is None and needs_page_increase(job) and job['request']['max_pages'] < PAGE_LIMIT:
+        return _can_resume_job(job, PAGE_LIMIT)
+    return False
+
+
+def _can_resume_job(job, max_pages=None):
+    view = _with_page_limit(job, max_pages)
     if legacy_audit_pending(job):
         return job['status'] in ('succeeded', 'partial', 'failed', 'interrupted')
     if job['_state'].get('research_version') == 2:
         usage = job['result']['usage']
-        research_left = usage.get('research_model_requests', 0) < model_budget(job) - 2
+        research_left = usage.get('research_model_requests', 0) < model_budget(view) - 2
         audit_left = usage.get('audit_requests', 0) < MAX_AUDIT_CALLS
         # The pending step needs audit calls; research budget or pages cannot substitute.
         if audit_pending(job) and not audit_left:
@@ -122,7 +139,7 @@ def can_resume_job(job):
                        or checkpoint.get('pending_match')
                        or checkpoint.get('people', {}).keys() - checkpoint.get('reviewed_roster', {}).keys())
         return ((needs_audit and audit_calls < MAX_AUDIT_CALLS)
-                or usage['model_requests'] - audit_calls < model_budget(job)
+                or usage['model_requests'] - audit_calls < model_budget(view)
                 or (progress.get('read_limit_reached', False) and job['request']['max_pages'] < PAGE_LIMIT))
     return job['status'] == 'partial' and (
         needs_individual_search(job)
@@ -372,7 +389,7 @@ class DiscoveryStore:
                                      or (job['_state'].get('legacy_result') or {}).get('candidates') or [])
                 repair_legacy_roster(job)
                 ensure_audit(job)
-                if not can_resume_job(job):
+                if not can_resume_job(job, max_pages=max_pages):
                     raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
                 old_limit = job['request']['max_pages']
                 needs_increase = needs_page_increase(job) and not audit_only_resume(job)

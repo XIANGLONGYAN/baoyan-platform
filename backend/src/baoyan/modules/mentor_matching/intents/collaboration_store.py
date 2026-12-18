@@ -7,7 +7,7 @@ from ..discovery import now
 from .schemas import Intent
 from .collaboration_schemas import NetworkJob
 from .store import Conflict, dump
-from .handoff import homepage_owner, identity_changed, identity_of
+from .handoff import homepage_owner, identity_changed, identity_of, normalize_note_ids
 
 
 def expire_waiting(db):
@@ -66,7 +66,7 @@ class NetworkStore:
             changed=identity_changed(intent)
             target={k:str(personal.get(k) or intent['target'].get(k) or '') for k in ('name','school','department')}
             homepage=str(personal.get('homepage') or '')
-            versions=[json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? ORDER BY revision',(owner,str(intent_id)))]
+            versions=[normalize_note_ids(json.loads(r[0])) for r in db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? ORDER BY revision',(owner,str(intent_id)))]
             if homepage and versions and homepage_owner(versions)!=identity_of(intent):
                 # A homepage first saved under another identity never follows a rename, including a round trip.
                 homepage=''

@@ -1,8 +1,10 @@
 """Build a per-preparation copy. Private annotations never become model evidence."""
 from copy import deepcopy
+import hashlib
 
 from baoyan.web_sources import official_url
 from ..discovery_report import address_reader
+from ..provenance import same_page
 from .schemas import PersonalInfo, SavedMatch
 
 
@@ -19,8 +21,63 @@ def identity_of(row):
                  for key in ('name', 'school', 'department'))
 
 
-def note_key(note):
+def legacy_note_key(note):
     return (str(note.get('kind') or ''), str(note.get('text') or ''), str(note.get('source') or ''), str(note.get('period') or ''))
+
+
+def note_key(note):
+    """Prefer the stable note id; legacy notes without one keep their content key."""
+    stable = str(note.get('id') or '').strip()
+    if stable:
+        return ('id', stable)
+    return ('legacy', *legacy_note_key(note))
+
+
+def normalize_note_ids(row):
+    """Give legacy notes a stable id derived from their recorded content."""
+    info = ((row.get('preferences') or {}).get('personal_info') or {})
+    notes = info.get('research_notes')
+    if not isinstance(notes, list):
+        return row
+    seen = {}
+    normalized = []
+    for note in notes:
+        if not isinstance(note, dict):
+            normalized.append(note)
+            continue
+        if not str(note.get('id') or '').strip():
+            key = '\x1f'.join(legacy_note_key(note))
+            count = seen.get(key, 0)
+            seen[key] = count + 1
+            note = {**note, 'id': 'legacy-' + hashlib.sha256(f'{key}\x1f{count}'.encode()).hexdigest()[:40]}
+        normalized.append(note)
+    info['research_notes'] = normalized
+    return row
+
+
+def _note_match_key(note):
+    # Period and other editable labels are excluded so editing them keeps the note's identity.
+    return (str(note.get('kind') or ''), str(note.get('text') or ''), str(note.get('source') or ''))
+
+
+def inherit_note_ids(notes, previous):
+    """Keep a note's id across edits; new or replaced notes receive a fresh id."""
+    from uuid import uuid4
+    available = {}
+    for before in previous or []:
+        if isinstance(before, dict) and str(before.get('id') or '').strip():
+            available.setdefault(_note_match_key(before), []).append(str(before['id']).strip())
+    result = []
+    for note in notes or []:
+        if not isinstance(note, dict):
+            result.append(note)
+            continue
+        value = str(note.get('id') or '').strip()
+        if not value:
+            candidates = available.get(_note_match_key(note))
+            value = candidates.pop(0) if candidates else str(uuid4())
+        result.append({**note, 'id': value})
+    return result
 
 
 def owned_notes(versions):
@@ -35,8 +92,8 @@ def owned_notes(versions):
 
 
 def homepage_owner(versions):
-    """The identity under which the current personal homepage value was first seen."""
-    owners = {}
+    """The identity under which the current personal homepage page was first seen."""
+    seen = []
     current = ''
     for row in sorted(versions, key=lambda r: r['revision']):
         identity = identity_of(row)
@@ -44,9 +101,16 @@ def homepage_owner(versions):
         for value in (row.get('homepage') or '', info.get('homepage') or ''):
             value = str(value or '').strip()
             if value:
-                owners.setdefault(value, identity)
+                seen.append((value, identity))
         current = str(info.get('homepage') or '').strip()
-    return owners.get(current) if current else None
+    if not current:
+        return None
+    # Compare with the same URL rules as reading: a fragment or trailing slash
+    # is the same page and belongs to whoever saved it first.
+    for value, identity in seen:
+        if same_page(value, current):
+            return identity
+    return None
 
 
 def matches(row):

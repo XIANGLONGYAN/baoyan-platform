@@ -26,7 +26,7 @@ export function ResearchNotesEditor({ notes, onChange }: { notes: Note[]; onChan
     <div className="intent-actions">
       {([['paper', BookOpen], ['project', FolderPlus], ['training', MessageSquarePlus]] as const).map(([kind, Icon]) =>
         <button type="button" className="button button--secondary" key={kind} disabled={notes.length >= 30}
-          onClick={() => onChange([...notes, { kind, text: '', source: '', period: '' }])}>
+          onClick={() => onChange([...notes, { id: '', kind, text: '', source: '', period: '' }])}>
           <Icon size={16} aria-hidden="true" /> 添加{labels[kind]}
         </button>)}
     </div>

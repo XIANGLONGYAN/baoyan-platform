@@ -310,6 +310,11 @@ def test_complete_rejects_truncated_names_and_titles():
     assert not complete('英文署名 Li Ming–Hua', 'Li Ming')
     assert complete('英文署名 Li Ming-Hua', 'Li Ming-Hua')
     assert not complete('英文署名 Hua-Li Ming', 'Li Ming')
+    assert complete('官网只列"膜分离材料设计与应用"', '膜分离材料设计与应用', title=True)
+    assert not complete('官网只列"膜分离材料设计与应用"', '膜分离材料设计', title=True)
+    assert not complete('官网只列"膜分离材料设计方法"', '膜分离材料设计', title=True)
+    assert complete('官网只列"Membrane Design for Hydrogen"', 'Membrane Design for Hydrogen', title=True)
+    assert not complete('官网只列"Membrane Design for Hydrogen"', 'Membrane Design', title=True)
     from baoyan.modules.mentor_matching.intents.collaboration import quote_spans
     text='署名 Laoshi Zhangwei。另一页提到 Laoshi Zhang。'
     # The full name must sit inside the quoted span, not elsewhere on the page.
@@ -397,6 +402,26 @@ def test_network_after_rename_drops_manual_homepage_saved_for_previous_identity(
     saved,_=edit(client,current,personal_info={**info,'homepage':manual})
     assert saved.status_code==200,saved.text
     renamed,_=edit(client,saved.json(),personal_info={**info,'name':'另一位老师','homepage':manual})
+    assert renamed.status_code==200,renamed.text
+    body=dict(payload,request_id=str(uuid4()),expected_revision=renamed.json()['revision'])
+    r=client.post(f'{BASE}/{item["id"]}/collaboration-network',json=body,headers=HEADERS)
+    assert r.status_code==202,r.text
+    stored=NetworkStore(client.app.state.intents).get(r.json()['id'])
+    assert stored['target']['name']=='另一位老师' and stored['target']['homepage']==''
+    assert stored['sources']==[]
+
+
+@pytest.mark.parametrize('variant', ['https://synthetic.edu.cn/manual-homepage#bio', 'https://synthetic.edu.cn/manual-homepage/'])
+def test_network_after_rename_drops_same_page_homepage_saved_for_previous_identity(network, variant):
+    from test_mentor_intents import edit
+    client,_,item,payload,job,_ = network
+    run(client,job)
+    current=client.get(f'{BASE}/{item["id"]}',headers=HEADERS).json()
+    info=current['preferences']['personal_info']
+    manual='https://synthetic.edu.cn/manual-homepage'
+    saved,_=edit(client,current,personal_info={**info,'homepage':manual})
+    assert saved.status_code==200,saved.text
+    renamed,_=edit(client,saved.json(),personal_info={**info,'name':'另一位老师','homepage':variant})
     assert renamed.status_code==200,renamed.text
     body=dict(payload,request_id=str(uuid4()),expected_revision=renamed.json()['revision'])
     r=client.post(f'{BASE}/{item["id"]}/collaboration-network',json=body,headers=HEADERS)

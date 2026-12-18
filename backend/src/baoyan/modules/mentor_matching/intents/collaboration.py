@@ -55,7 +55,7 @@ def quote_spans(source_text, quote):
     return [(m.start(),m.end()) for m in re.finditer(pattern,str(source_text or ''),re.I)]
 
 
-TITLE_BRACKETS=(('《','》'),('〈','〉'),('「','」'),('『','』'),('“','”'))
+TITLE_BRACKETS=(('《','》'),('〈','〉'),('「','」'),('『','』'),('“','”'),('"','"'))
 
 
 def _enclosing_title(text, start, end):

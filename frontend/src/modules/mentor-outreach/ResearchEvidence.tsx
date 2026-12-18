@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { Plus, Check } from 'lucide-react';
 import { Link } from 'react-router';
 import type { Job } from './api';
 import type { Intent } from '../mentor-intents/api';
+import { SAVED_LINK, blockedSavedLinks, visibleSavedLinks, type VersionsState } from './savedLinks';
 
 export type Selection = { match_index: number | null; use_my_reason: boolean; use_research: boolean; note_ids: number[]; project_ids: number[] };
 
@@ -75,41 +77,32 @@ export function identityChanged(item: Intent) {
   });
 }
 
-function identityKey(item: Intent) {
+export { identityKey, ownedNotes, blockedSavedLinks } from './savedLinks';
+export function SavedLinks({ item, urls, setUrls, versions, versionsState, onRetry }: {
+  item: Intent; urls: string; setUrls: (text: string) => void; versions?: Intent[];
+  versionsState: VersionsState; onRetry?: () => void;
+}) {
   const saved = item.preferences.personal_info;
-  return (['name', 'school', 'department'] as const).map(key => (saved?.[key] || item.target[key] || '').trim()).join('\u0000');
-}
-
-function noteKey(note: { kind?: string; text?: string; source?: string; period?: string }) {
-  return JSON.stringify([note.kind || '', note.text || '', note.source || '', note.period || '']);
-}
-
-/** A note belongs to the identity it was first recorded under, even after a rename round trip. */
-export function ownedNotes(versions: Intent[]) {
-  const owners = new Map<string, string>();
-  for (const version of [...versions].sort((a, b) => a.revision - b.revision)) {
-    const identity = identityKey(version);
-    for (const note of version.preferences.personal_info?.research_notes ?? []) {
-      if (!owners.has(noteKey(note))) owners.set(noteKey(note), identity);
-    }
-  }
-  return owners;
-}
-
-export function SavedLinks({ item, urls, setUrls, versions }: { item: Intent; urls: string; setUrls: (text: string) => void; versions?: Intent[] }) {
-  const saved = item.preferences.personal_info;
+  const ready = versionsState === 'ready' && !!versions;
+  const links = visibleSavedLinks(item, versions, versionsState);
+  const selected = urls.split(/\s+/).filter(Boolean);
+  useEffect(() => {
+    if (!ready || !versions) return;
+    const blocked = blockedSavedLinks(item, versions);
+    const kept = selected.filter(url => !blocked.has(url));
+    if (kept.length !== selected.length) setUrls(kept.join('\n'));
+  }, [ready, versions, item, urls]);
   if (identityChanged(item)) return <section className="outreach-research">
     <div><Link to={`/mentor-intents?id=${item.id}`}>意向导师 v{item.revision}</Link> · {saved?.name || item.target.name}</div>
     <p role="status">导师身份已修改，原有的匹配依据和自存资料已隔离，请重新核对后再填写链接。</p>
   </section>;
-  const current = identityKey(item);
-  const owners = ownedNotes(versions?.length ? versions : [item]);
-  const links = saved?.research_notes?.filter(n => n.kind !== 'training' && /^https?:\/\/[^\s]+$/i.test(n.source)
-    && (owners.get(noteKey(n)) ?? current) === current) ?? [];
-  const selected = urls.split(/\s+/).filter(Boolean);
   return <section className="outreach-research">
     <div><Link to={`/mentor-intents?id=${item.id}`}>意向导师 v{item.revision}</Link> · {saved?.name || item.target.name}</div>
     {item.origin === 'discovery' && <details><summary>收藏时的匹配依据</summary><p>{item.target.fit_reason}</p></details>}
+    {!!saved?.research_notes?.some(n => n.kind !== 'training' && SAVED_LINK.test(n.source)) && versionsState === 'pending'
+      && <p role="status">正在核对历史资料归属…</p>}
+    {!!saved?.research_notes?.some(n => n.kind !== 'training' && SAVED_LINK.test(n.source)) && versionsState === 'error'
+      && <p role="status">暂时无法读取历史版本，已隐藏自存资料链接。{onRetry && <button type="button" className="text-link" onClick={onRetry}>重试</button>}</p>}
     {links.map((note, i) => {
       const active = selected.includes(note.source);
       const Icon = active ? Check : Plus;

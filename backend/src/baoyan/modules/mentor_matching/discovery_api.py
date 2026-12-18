@@ -79,7 +79,7 @@ def create_router(store, profiles, owner_dependency, enqueue, current_user):
         previous=require(owner, identifier)
         requested = payload.max_pages if payload else None
         # Reject ineligible resumes before spending a model call on the profile scope check.
-        if not can_resume_job(previous):
+        if not can_resume_job(previous, max_pages=requested):
             raise HTTPException(409, detail={'code': 'DISCOVERY_NOT_RESUMABLE'})
         if needs_page_increase(previous) and not audit_only_resume(previous):
             if requested is None or requested <= previous['request']['max_pages']:
