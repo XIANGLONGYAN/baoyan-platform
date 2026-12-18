@@ -974,6 +974,8 @@ export interface components {
         };
         /** DiandianSourceReference */
         DiandianSourceReference: {
+            /** Index */
+            index?: number | null;
             /**
              * Read Status
              * @default source_link

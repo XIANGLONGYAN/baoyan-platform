@@ -173,6 +173,8 @@ async def test_supplement_can_keep_search_cards_but_must_stop_for_auth(settings,
     ('上海交通大学', '上交个人信息前请注意，夏令营', False),
     ('北京大学', '东北大学计算机夏令营', False),
     ('北京大学', '西北大学夏令营', False),
+    ('北京大学', '北大计算机面试、东北大学夏令营', False),
+    ('北京大学', '北大计算机面试、西北大学夏令营', False),
     ('北京大学', '北大附中夏令营', False),
     ('武汉大学', '武大郎参加夏令营', False),
     ('同济大学', '同济医院夏令营', False),
@@ -216,6 +218,9 @@ def test_campus_shorthand_does_not_mix_departments_across_schools(title, body, e
     (['北京大学', '化学系', '夏令营'], '北京大学化学系夏令营、清华大学计算机面试', '', True),
     (['清华大学', '夏令营'], '北大计算机面试、清华大学夏令营', '', True),
     (['清华大学', '夏令营'], '北大夏令营、清华大学计算机面试', '', False),
+    (['北京大学', '夏令营'], '北大计算机面试、东北大学夏令营', '', False),
+    (['北京大学', '夏令营'], '北大计算机面试、西北大学夏令营', '', False),
+    (['北京大学', '夏令营'], '北大夏令营、东北大学计算机面试', '', True),
 ])
 def test_school_and_keyword_roundup_keeps_topic_on_selected_school(terms, title, body, expected):
     assert sources._matches_note(terms, title, body) is expected

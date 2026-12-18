@@ -297,6 +297,11 @@ def test_deadline_is_a_complete_sentence_not_the_publication_date():
     assert not registration_clause('仅限博士生，' + cutoff)
     assert not registration_clause('第一批\n考生须于2026年9月10日18:00前登录系统报名。\n第二批时间另行通知。')
     assert not registration_clause('考生须于2026年9月10日18:00前登录系统报名。\n报名时间已延期。')
+    assert not registration_clause('首批\n考生须于2026年9月10日18:00前登录系统报名。\n第2批时间另行通知。')
+    assert not registration_clause('考生须于2026年9月10日18:00前登录系统报名。\n报名截止时间延长至9月12日。')
+    assert not registration_clause('第1批\n考生须于2026年9月10日18:00前登录系统报名。')
+    assert not registration_clause('第 3 批\n考生须于2026年9月10日18:00前登录系统报名。')
+    assert not registration_clause('考生须于2026年9月10日18:00前登录系统报名。\n报名截止时间延长到9月12日。')
 
 
 @pytest.mark.parametrize('text', [

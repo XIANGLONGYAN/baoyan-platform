@@ -109,6 +109,41 @@ def test_missing_directory_uses_index_and_rejects_unrelated_publishers_before_re
         index.assert_awaited_once()
 
 
+@pytest.mark.parametrize('same_id', [False, True])
+def test_directory_challenge_retry_keeps_pinned_publisher_id(tmp_path, monkeypatch, same_id):
+    monkeypatch.setattr(directory, 'directory_link', lambda _: SEED)
+    reads = []
+
+    def read(url, **kwargs):
+        reads.append(url)
+        if len(reads) == 1:
+            raise WebError('VERIFICATION_REQUIRED')
+        identity = PROFILE.identifier if same_id else 'otherpublisher'
+        return dict(publisher=PROFILE.name, publisher_id=identity, publisher_alias='',
+                    title='夏令营通知', text='正文', article_key=(identity, '101', '1'), published_at=START - 50)
+
+    monkeypatch.setattr(ws.wechat, 'read_article', read)
+    app = FastAPI()
+    store = Store(tmp_path/'f.db')
+    app.include_router(follow_api.create_router(store, None, lambda: 'a'))
+    with TestClient(app) as client:
+        challenge = client.post('/wechat-account-lookup', json={'query': PROFILE.heading})
+        assert challenge.status_code == 422
+        detail = challenge.json()['detail']
+        assert detail['code'] == 'VERIFICATION_REQUIRED' and detail['verification_url'] == SEED
+        back = client.post('/wechat-account-lookup', json={'query': SEED, 'original_name': PROFILE.heading})
+        assert back.status_code == 200
+        if same_id:
+            match, = back.json()
+            assert (match['label'], match['publisher_id'], match['url']) == (PROFILE.name, PROFILE.identifier, SEED)
+            assert store.lookup_receipt('a', SEED, PROFILE.identifier)
+        else:
+            assert back.json() == []
+            assert store.lookup_receipt('a', SEED, 'otherpublisher') is None
+            assert store.lookup_receipt('a', SEED, PROFILE.identifier) is None
+            assert not store.list('a')
+
+
 def test_verification_stops_directory_lookup(tmp_path, monkeypatch):
     monkeypatch.setattr(directory, 'directory_link', lambda _: SEED)
 

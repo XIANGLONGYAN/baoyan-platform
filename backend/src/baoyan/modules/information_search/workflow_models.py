@@ -179,6 +179,7 @@ class DiandianSourceReference(Contract):
     read_status: Literal["readable","source_link"] = "source_link"
     title: str
     url: str
+    index: int | None = Field(default=None, gt=0)
 
 
 class DiandianReport(Contract):
