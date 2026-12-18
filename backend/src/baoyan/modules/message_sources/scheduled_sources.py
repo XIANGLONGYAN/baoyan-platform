@@ -112,7 +112,7 @@ _SCHOOL_KINDS = (
     '艺术|体育|海洋|石油|地质|矿业|林业|电力|化工|建筑|工商|商业|计量|审计|海关|公安|'
     '国防|航空|航天|航海|海事|水利|水电|中医药|药科|中医|音乐|美术|电影|戏剧|舞蹈|'
     '语言|新闻|出版|纺织|服装|食品|轻工|冶金|机械|电机|动力|信息|工程|职业|应用|技术|'
-    '教育|人民|警察|军事|女子|联合|财经政法|经济贸易'
+    '教育|人民|警察|军事|女子|联合|财经政法|经济贸易|科学院|社会科学院'
 )
 _OTHER_UNIVERSITY = re.compile(
     r'(?:' + '|'.join(sorted(_SCHOOL_PREFIXES, key=len, reverse=True)) + r')'
@@ -129,9 +129,11 @@ def _other_university(text):
     """Recognise another campus by its complete school name, e.g. 西北大学."""
     for match in _OTHER_UNIVERSITY.finditer(text):
         rest = text[match.end():]
-        # 大学生 followed by an ordinary student activity is a student phrase.
-        if rest.startswith('生') and (_STUDENT_ACTIVITY.match(rest[1:])
-                                      and '大学' not in match.group(0)[:-2]):
+        # 大学生 followed by an ordinary student activity is a student phrase;
+        # the bare 中国大学 stem never names a campus by itself.
+        if rest.startswith('生') and (match.group(0) == '中国大学'
+                                      or (_STUDENT_ACTIVITY.match(rest[1:])
+                                          and '大学' not in match.group(0)[:-2])):
             continue
         return True
     return False
