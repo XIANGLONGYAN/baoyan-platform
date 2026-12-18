@@ -66,6 +66,16 @@ def other_step_date(sentence, quotes):
     return bool(days & (other - submissions))
 
 
+_RESTRICTED = re.compile(r'仅限|仅适用')
+_BATCH = re.compile(r'首批|第\s*(?:\d+|[一二三四五六七八九十]+)\s*批|批次|分批报名')
+_CHANGED = re.compile(r'延长|延期|补报|更正')
+
+
+def _disqualified(body):
+    """Restricted tracks, batches and changed dates invalidate every date form."""
+    return bool(_RESTRICTED.search(body) or _BATCH.search(body) or _CHANGED.search(body))
+
+
 def submission_clause(body):
     """Use a stated materials cutoff or a single window that explicitly requires an upload."""
     matches = [m[0].strip() for m in re.finditer(
@@ -83,8 +93,8 @@ def submission_clause(body):
         if (len(text) <= 320 and safe_publication_text(text)
                 and not re.search('补交|补报|确认|仅限|仅适用|延期|更正|批次|录取|博士|硕士|复试|分组|@', text)):
             matches.append(text)
-    if (len(matches) != 1 or re.search(r'延期|延长(?:网报|报名)|更正|补报|分批报名', body)
-            or re.search(r'材料提交截止|(?:第一|第二|第三)批|(?:另行|另有)通知.{0,12}截止',
+    if (len(matches) != 1 or _disqualified(body)
+            or re.search(r'材料提交截止|(?:另行|另有)通知.{0,12}截止',
                          body.replace(matches[0], '', 1))):
         return None
     return matches[0]
@@ -92,8 +102,8 @@ def submission_clause(body):
 
 def registration_clause(body):
     """Keep a single explicit online submission deadline, including a time wrapped onto the next PDF line."""
-    # Batches, extensions and corrections disqualify every date form, including a per-line match.
-    if re.search(r'延长|延期|补报|更正|首批|第\s*(?:\d+|[一二三四五六七八九十]+)\s*批', body):
+    # Batches, restrictions, extensions and corrections disqualify every date form, including a per-line match.
+    if _disqualified(body):
         return None
     matches = []
     for match in re.finditer(
