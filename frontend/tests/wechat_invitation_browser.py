@@ -551,6 +551,57 @@ def verify_name_resume(browser, width, origin, primary, other):
         assert removed.is_success and not matching(primary)
 
 
+def verify_pasted_article_resume(browser, width, origin, primary):
+    """A pasted article link is retried as a link, never sent as an account name."""
+    url = ('https://mp.weixin.qq.com/s/pastedfixture' if width == 1440 else
+           'https://mp.weixin.qq.com/s?__biz=pastedfixture&mid=34&idx=1&sn=' + 'a' * 80)
+    assert len(url) > 96
+    name = '粘贴示例号'
+    requests = []
+    writes = []
+    reads = []
+
+    async def lookup(query, *, direct_urls=(), lookup_priority=None):
+        assert tuple(direct_urls) == (url,)
+        reads.append(direct_urls)
+        if len(reads) == 1:
+            return WeChatResults(items=[WeChatHit(title=TITLE, url=url, read_status='verification_required')])
+        hit = WeChatHit(title=TITLE, url=url, publisher=name, read_status='readable', excerpt='示例')
+        hit._publisher_id = 'pastedfixture'
+        hit._article_key = ('pastedfixture', '34', '1')
+        return WeChatResults(items=[hit])
+
+    with patch.object(follow_api, 'search_wechat', lookup), browser.new_context(
+            viewport={'width': width, 'height': 940}) as context:
+        use_account(context, primary)
+        page = context.new_page()
+        page.on('request', lambda r: requests.append(r.post_data_json) if r.url.endswith('/wechat-account-lookup')
+                else writes.append(r.post_data_json) if r.url.endswith('/wechat-article-follows') else None)
+        page.goto(origin + '/research/messages')
+        panel = page.get_by_role('dialog', name='平台连接')
+        field = panel.get_by_placeholder('输入完整公众号名称')
+        submit = panel.get_by_role('button', name='搜索并关注', exact=True)
+        retry = panel.get_by_role('button', name='重试关注', exact=True)
+        page.get_by_role('button', name='平台连接', exact=True).click()
+        panel.get_by_role('button', name='管理公众号关注').click()
+        expect(field).to_be_visible()
+        field.fill(url)
+        submit.click()
+        expect(retry).to_be_visible()
+        retry.click()
+        expect(panel.get_by_role('heading', name=name, exact=True)).to_be_visible()
+        assert requests == [{'query': url, 'mode': 'account'}, {'query': url, 'mode': 'account'}]
+        assert not writes
+        panel.get_by_role('button', name='关注该公众号', exact=True).click()
+        expect(panel.get_by_text(f'「{name}」已关注，持续更新中。', exact=True)).to_be_visible()
+        assert len(writes) == 1 and writes[0]['url'] == url
+        result = primary.get('/web-api/information-search/follows', headers=test_web.HEADERS)
+        saved = [row for row in result.json()['follows'] if row['label'] == name]
+        assert len(saved) == 1
+        removed = primary.delete('/web-api/information-search/follows/' + saved[0]['id'], headers=test_web.HEADERS)
+        assert removed.is_success
+
+
 def main():
     with TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -586,9 +637,11 @@ def main():
                             verify_shared_read(browser, width, origin, primary, other,
                                                Store(root/"data"/"information-follows.sqlite3"))
                             verify_name_resume(browser, width, origin, primary, other)
+                            verify_pasted_article_resume(browser, width, origin, primary)
                             report["viewports"].append(dict(journey, feedback_and_follow_sync=True,
                                                            shared_read_both_directions=True, peer_still_unread=True,
-                                                           exact_original_retry=True, stale_lookup_ignored=True))
+                                                           exact_original_retry=True, stale_lookup_ignored=True,
+                                                           pasted_article_retry=True))
                     browser.close()
             finally:
                 server.should_exit=True

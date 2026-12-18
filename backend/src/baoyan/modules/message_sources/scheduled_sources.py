@@ -97,7 +97,12 @@ def _other_school(text, school):
     names = sorted({school, *(alias for alias, full in _NOTE_ALIASES.items() if full == school)},
                    key=len, reverse=True)
     for name in names:
-        text = text.replace(name, ' ')
+        if name == school:
+            text = text.replace(name, ' ')
+        else:
+            # A short alias inside another university's name (东北大学) is not
+            # this school. Mask only aliases that stand at a campus boundary.
+            text = re.sub('(' + _CAMPUS_PREFIX + ')' + re.escape(name) + _CAMPUS_SUFFIX, r'\1 ', text)
     return bool(re.search('大学(?!生)', text)) or any(
         alias in text for alias, full in _NOTE_ALIASES.items() if full != school)
 

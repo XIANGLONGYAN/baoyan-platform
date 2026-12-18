@@ -233,3 +233,46 @@ async def test_checked_links_appear_before_slow_source_and_survive_timeout(tmp_p
         assert len(merged) == 1 and 'xiaohongshu' in merged[0]
         assert restored['answer_blocks'][0]['text'] == '本轮材料已合并。'
         assert restored['cards'] == final['cards'] and fixture.searches == searches
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('retry', [False, True])
+async def test_reference_index_survives_submit_retry_and_readback(tmp_path, monkeypatch, retry):
+    fixture = Fixture()
+    fixture.ask = True
+    merged = successful_merge(fixture)
+    owner, app, runtime = setup(tmp_path, fixture)
+    calls = []
+    ready = dict(status='ready', answer='该校学生建议先了解各实验室项目。',
+                 references=[{'title': '第二条参考笔记', 'url': 'https://www.xiaohongshu.com/explore/second',
+                              'read_status': 'source_link', 'index': 2}])
+
+    initial_ready = not retry
+
+    async def query(owner, task, turn, question, *, store, retry=False):
+        calls.append(retry)
+        if not retry and not initial_ready:
+            return dict(status='unavailable', reason='DIANDIAN_LOGIN_REQUIRED')
+        return ready
+
+    monkeypatch.setattr(diandian_turn, 'query_for_workflow', query)
+    monkeypatch.setenv('EXPERIENCE_XHS_SEARCH_MODE', 'diandian')
+    req = body(question='original')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as c:
+        v = (await c.post('/w/workflow/turns', json=req)).json()
+        url = f"/w/workflow/tasks/{req['task_id']}/turns/{req['turn_id']}"
+        v = (await c.post(url + '/confirm', json={'confirmations': [
+            {'field': q['field'], 'value': '', 'skipped': True} for q in v['questions']]})).json()
+        if retry:
+            assert v['state'] == 'completed' and v['platform_reasons']['xiaohongshu'] == 'DIANDIAN_LOGIN_REQUIRED'
+            assert not merged
+            v = (await c.post(url + '/diandian/retry')).json()
+            assert len(merged) == 1
+        assert v['state'] == 'completed' and len(merged) == 1
+        report = v['diandian_reports'][0]
+        assert report['status'] == 'ready' and report['references'][0]['index'] == 2
+        citation = next(c for b in v['answer_blocks'] for c in b['citations'] if c['url'].endswith('/second'))
+        assert citation['evidence_id'] == 'r2'
+        readback = (await c.get(url)).json()
+        assert readback['diandian_reports'][0]['references'][0]['index'] == 2
+        assert any(c['evidence_id'] == 'r2' for b in readback['answer_blocks'] for c in b['citations'])

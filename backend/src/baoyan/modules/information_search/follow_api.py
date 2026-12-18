@@ -451,8 +451,9 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
         # A challenge returned by the server binds the open-article retry to
         # the name lookup that started it, even if a client omits that name.
-        if original and payload.mode == 'account' and (stored := store.lookup_challenge(owner, original)):
-            retry_name = stored
+        stored = store.lookup_challenge(owner, original) if original and payload.mode == 'account' else None
+        if stored:
+            retry_name = stored['name']
         search_name = account_query(term) if by_name else (retry_name or term)
         school = _school_name(search_name) if by_name or retry_name else ''
         if school:
@@ -469,6 +470,15 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
         primary = []
         reviewed = None
         operator = wechat_operator.find_publisher(search_name) if by_name and not school else None
+        # An operator directory account keeps its fixed publisher ID across a
+        # verification return. A same-name article by another ID must not pass.
+        pinned_operator = None
+        if original and not school:
+            if stored and stored['publisher_id']:
+                pinned_operator = next((p for p in wechat_operator.PUBLISHERS
+                                        if p.identifier == stored['publisher_id']), False)
+            elif retry_name:
+                pinned_operator = wechat_operator.find_publisher(search_name)
         operator_refs = {}
         tried_column = False
         try:
@@ -522,17 +532,20 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
             raise HTTPException(503, detail={'code': lookup_error})
 
         def collect_matches(hits, references, *, reviewed_name=''):
+            identity = operator or pinned_operator
             for hit in hits:
                 if not verified_identity(hit):
                     continue
-                if operator and (hit.verified_publisher_id != operator.identifier or hit.publisher != operator.name):
+                if identity is False:
+                    continue
+                if identity and (hit.verified_publisher_id != identity.identifier or hit.publisher != identity.name):
                     continue
                 reference = references.get(hit.url)
                 publisher = account_name(hit.publisher)
                 # A retry for one open article must still prove the identity of
                 # the name that asked for verification, on that same article.
-                if (original and retry_name and publisher != name) or (
-                        original and retry_name and candidate_url(hit.url) != original):
+                if original and retry_name and (
+                        candidate_url(hit.url) != original or (not pinned_operator and publisher != name)):
                     continue
                 # A department, an article mentioning the school, or a homonym is not its official account.
                 if school and (publisher != school or not hit.evidence_url):
@@ -577,7 +590,9 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
                             constraint = search_name if by_name or retry_name else ''
                             key = candidate_url(challenge.detail['verification_url'])
                             if constraint and key:
-                                store.save_lookup_challenge(owner, key, constraint, int(time.time()) + 600)
+                                bound = operator or (pinned_operator if pinned_operator else None)
+                                store.save_lookup_challenge(owner, key, constraint, int(time.time()) + 600,
+                                                            bound.identifier if bound else '')
                             raise challenge
                 if any(hit.read_status == 'verification_required' and not hit._access_restricted for hit in hits):
                     raise verification_required()

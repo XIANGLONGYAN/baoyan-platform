@@ -473,7 +473,7 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
     }) => {
       const reviewed = !!original && !alternate && restored?.retryByName && original === restored.url && query === restored.name;
       const items = await lookupAccounts(reviewed ? query : original ?? query, mode, owner, signal,
-        original && !reviewed ? query : undefined);
+        original && !reviewed && accountName(query) ? query : undefined);
       signal.throwIfAborted();
       const matching = original ? items.filter(match => (reviewed ? draftOriginal(match.url) : match.url) === original &&
         (!restored?.publisher || match.publisher_id === restored.publisher)) : items;

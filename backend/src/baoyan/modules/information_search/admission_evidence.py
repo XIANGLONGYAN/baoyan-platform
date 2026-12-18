@@ -93,7 +93,7 @@ def submission_clause(body):
 def registration_clause(body):
     """Keep a single explicit online submission deadline, including a time wrapped onto the next PDF line."""
     # Batches, extensions and corrections disqualify every date form, including a per-line match.
-    if re.search(r'延长(?:报名|网报)|延期|补报|更正|(?:第一|第二|第三)批', body):
+    if re.search(r'延长|延期|补报|更正|首批|第\s*(?:\d+|[一二三四五六七八九十]+)\s*批', body):
         return None
     matches = []
     for match in re.finditer(
