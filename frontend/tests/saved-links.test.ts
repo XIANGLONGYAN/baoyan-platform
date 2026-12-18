@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blockedSavedLinks, normalizeSavedLink, ownedNotes, visibleSavedLinks } from '../src/modules/mentor-outreach/savedLinks.ts';
+import { blockedSavedLinks, identityChanged, normalizeSavedLink, ownedNotes, visibleSavedLinks } from '../src/modules/mentor-outreach/savedLinks.ts';
 
 const target = { name: '李老师', school: '复旦', department: '新闻' };
 const other = { name: '改名后', school: '复旦', department: '新闻' };
@@ -63,6 +63,32 @@ test('history blocks links from deleted notes and compares URLs like the backend
   assert.equal(normalizeSavedLink('https://Synthetic.EDU.cn:443/shared/#top'), 'https://synthetic.edu.cn/shared/');
   assert.equal(normalizeSavedLink('https://user:pass@synthetic.edu.cn/a'), null);
   assert.equal(normalizeSavedLink('https://example.org/a'), null);
+});
+
+test('a changed identity also blocks links from the original search snapshot', () => {
+  const snapshot = { id: 's1', title: '官网', url: 'https://synthetic.edu.cn/snapshot', text: '公开资料' };
+  const renamed = { ...intent(2, other, []), sources: [snapshot] };
+  const history = [intent(1, target, []), renamed];
+  assert.equal(identityChanged(renamed), true);
+  assert.deepEqual([...blockedSavedLinks(renamed, history)], ['https://synthetic.edu.cn/snapshot']);
+});
+
+test('percent-encoded and raw paths compare equal like the backend', () => {
+  const raw = { id: 'n8', kind: 'paper', text: '中文路径', source: 'https://synthetic.edu.cn/中', period: '2024' };
+  const encoded = { id: 'n9', kind: 'paper', text: '编码路径', source: 'https://synthetic.edu.cn/%E4%B8%AD', period: '2024' };
+  const history = [intent(1, target, []), intent(2, other, [raw]), intent(3, target, [])];
+  // 甲 never recorded /中, so 乙's raw path blocks the encoded spelling 甲 pasted.
+  assert.deepEqual([...blockedSavedLinks(history[2], history)], ['https://synthetic.edu.cn/%E4%B8%AD']);
+  const shared = [intent(1, target, [encoded]), intent(2, other, [raw]), intent(3, target, [encoded])];
+  assert.deepEqual([...blockedSavedLinks(shared[2], shared)], []);
+  assert.equal(normalizeSavedLink('https://synthetic.edu.cn/中'), 'https://synthetic.edu.cn/%E4%B8%AD');
+  assert.equal(normalizeSavedLink('https://synthetic.edu.cn/%e4%b8%ad'), 'https://synthetic.edu.cn/%E4%B8%AD');
+});
+
+test('links outside the allowed academic domains are never offered', () => {
+  const outside = { id: 'n10', kind: 'paper', text: '外部链接', source: 'https://example.org/paper/a', period: '2024' };
+  const mine = intent(1, target, [outside, paperA]);
+  assert.deepEqual(visibleSavedLinks(mine, [mine], 'ready').map(n => n.source), ['https://synthetic.edu.cn/a']);
 });
 
 test('training notes do not block saved links', () => {

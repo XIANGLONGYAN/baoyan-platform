@@ -323,6 +323,17 @@ class MaterialStore:
             db.execute('UPDATE generations SET document_id=NULL WHERE document_id=? AND owner=?', (str(identifier), owner))
         return True
 
+    def replay(self, owner, request_id, fingerprint, accepted=None):
+        with self.connection() as db:
+            row = db.execute('SELECT * FROM generations WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
+            if not row:
+                return None
+            if row['fingerprint'] not in (accepted if accepted is not None else {fingerprint}):
+                raise Conflict()
+            if row['state'] == 'completed' and row['document_id']:
+                return row['document_id']
+            raise GenerationState(row['error'] or ('GENERATION_IN_PROGRESS' if row['state'] == 'pending' else 'GENERATION_NOT_REPLAYABLE'))
+
     def reserve(self, owner, request_id, fingerprint, accepted=None):
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')

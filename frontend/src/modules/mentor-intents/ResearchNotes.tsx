@@ -5,7 +5,7 @@ import type { components } from './api.generated';
 type Note = components['schemas']['ResearchNote'];
 const labels = { paper: '近期论文', project: '科研项目', training: '培养评价' };
 
-export function ResearchNotesEditor({ notes, onChange }: { notes: Note[]; onChange: (notes: Note[]) => void }) {
+export function ResearchNotesEditor({ notes, onChange, disabled = false }: { notes: Note[]; onChange: (notes: Note[]) => void; disabled?: boolean }) {
   const change = (index: number, value: Partial<Note>) =>
     onChange(notes.map((note, i) => i === index ? { ...note, ...value } : note));
   return <section className="intent-research">
@@ -13,19 +13,19 @@ export function ResearchNotesEditor({ notes, onChange }: { notes: Note[]; onChan
     {notes.map((note, index) => <fieldset key={index}>
       <legend>{labels[note.kind]}</legend>
       <label>{note.kind === 'training' ? '评价原文' : '题名与研究要点'}
-        <textarea required rows={3} maxLength={2000} value={note.text} onChange={e => change(index, { text: e.target.value })} />
+        <textarea required rows={3} maxLength={2000} disabled={disabled} value={note.text} onChange={e => change(index, { text: e.target.value })} />
       </label>
       <div className="intent-form-grid">
-        <label>来源或链接<input required maxLength={2000} value={note.source} onChange={e => change(index, { source: e.target.value })} /></label>
-        <label>{note.kind === 'project' ? '项目起止期' : '日期或年份'}<input maxLength={100} value={note.period || ''} onChange={e => change(index, { period: e.target.value })} /></label>
+        <label>来源或链接<input required maxLength={2000} disabled={disabled} value={note.source} onChange={e => change(index, { source: e.target.value })} /></label>
+        <label>{note.kind === 'project' ? '项目起止期' : '日期或年份'}<input maxLength={100} disabled={disabled} value={note.period || ''} onChange={e => change(index, { period: e.target.value })} /></label>
       </div>
-      <button type="button" className="text-link" onClick={() => onChange(notes.filter((_, i) => i !== index))}>
+      <button type="button" className="text-link" disabled={disabled} onClick={() => onChange(notes.filter((_, i) => i !== index))}>
         <Trash2 size={15} aria-hidden="true" /> 移除{labels[note.kind]}
       </button>
     </fieldset>)}
     <div className="intent-actions">
       {([['paper', BookOpen], ['project', FolderPlus], ['training', MessageSquarePlus]] as const).map(([kind, Icon]) =>
-        <button type="button" className="button button--secondary" key={kind} disabled={notes.length >= 30}
+        <button type="button" className="button button--secondary" key={kind} disabled={disabled || notes.length >= 30}
           onClick={() => onChange([...notes, { id: '', kind, text: '', source: '', period: '' }])}>
           <Icon size={16} aria-hidden="true" /> 添加{labels[kind]}
         </button>)}

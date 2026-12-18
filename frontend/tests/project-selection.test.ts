@@ -24,6 +24,6 @@ test('replacing or deleting the selected project drops the selection', () => {
 });
 
 test('duplicate signatures map to distinct entries', () => {
-  const same = project('项目甲', '同一原文', 'S2');
-  assert.deepEqual(remapProjectSelection([A, same], [same, A], [0, 1]), { project_ids: [1, 0], dropped: false });
+  const same = project('项目甲', '甲的项目原文', 'S1');
+  assert.deepEqual(remapProjectSelection([A, same], [same, A], [0, 1]), { project_ids: [0, 1], dropped: false });
 });

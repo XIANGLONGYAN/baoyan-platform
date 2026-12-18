@@ -637,6 +637,8 @@ export interface components {
             profile_revision?: number | null;
             /** Project Ids */
             project_ids?: number[];
+            /** Project Signatures */
+            project_signatures?: string[];
             /** Reading Paper Ids */
             reading_paper_ids?: string[];
             /**

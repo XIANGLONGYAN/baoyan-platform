@@ -227,6 +227,81 @@ def test_arxiv_full_author_metadata_is_pinned_and_reused_after_model_failure(pre
     assert len(metadata_calls)==1 and store.get(job['id'])['usage']['model_requests']==2
 
 
+def test_changed_requirements_cannot_reuse_a_new_draft_receipt(prepared, monkeypatch):
+    from baoyan.modules.mentor_matching.outreach.api import _FOCUS_INSTRUCTIONS
+    client, _, _, job, *_ = prepared
+    finish(client, job, web=Web())
+    response, payload = generate(client, job, monkeypatch, requirements='请简短。')
+    assert response.status_code == 200, response.text
+    changed = client.post(BASE + '/jobs/' + job['id'] + '/drafts',
+                          json={**payload, 'requirements': _FOCUS_INSTRUCTIONS + '\n请简短。'}, headers=HEADERS)
+    assert changed.status_code == 409 and changed.json()['detail']['code'] == 'MATERIAL_REQUEST_CONFLICT'
+
+
+def test_oversized_pre_upgrade_draft_replays_before_current_size_limit(prepared, monkeypatch):
+    from types import SimpleNamespace
+    from baoyan.modules.materials import service as material_service
+    from baoyan.modules.materials.schemas import DocumentWrite, Evidence, GenerateWrite, MentorContext
+    from baoyan.modules.profile_intake.store import canonical
+    client, user, _, _, _, _ = prepared
+    materials = client.app.state.materials
+    owner = user['id']
+    context = MentorContext(preparation_id=uuid4(), mentor_name='张老师', school='合成大学', paper_ids=[], source_refs=[])
+    extra = Evidence(id='M0', source='已选择目标导师的公开线索', text='合成大学 张老师。', confirmed=False, role='mentor_research')
+    legacy_req = '基础要求。请简短。'
+    new_req = '基础要求。' + 'P' * 400 + '\n' + '请简短。'
+    placeholder_ids = [uuid4(), uuid4()]
+
+    def context_size(length, requirement):
+        attachments = [SimpleNamespace(id=identifier, filename='note.txt', text='a' * length) for identifier in placeholder_ids]
+        evidence = material_service.facts_for(None, attachments) + [extra]
+        evidence.append(Evidence(id='T1', source='用户提供的目标与要求（不是既有经历）', text=requirement,
+                                 confirmed=False, role='task_requirements'))
+        return len(canonical([entry.model_dump() for entry in evidence]))
+
+    low, high = 0, 45000
+    while low < high:
+        middle = (low + high + 1) // 2
+        if context_size(middle, legacy_req) <= 65000:
+            low = middle
+        else:
+            high = middle - 1
+    length = low
+    assert context_size(length, legacy_req) <= 65000 < context_size(length, new_req)
+    files = [materials.add_file(owner, f'note{index}.txt', 'text/plain', b'x', 'a' * length, None)
+             for index in range(2)]
+    request_id = uuid4()
+    payload = GenerateWrite(kind='outreach', request_id=request_id, attachment_ids=[f.id for f in files], requirements=new_req)
+    body = payload.model_dump(mode='json')
+    body.pop('folder_id', None)
+    body['mentor_context'] = context.model_dump(mode='json')
+    body['mentor_evidence'] = [extra.model_dump()]
+    legacy_body = {**body, 'requirements': legacy_req}
+    legacy_fingerprint = hashlib.sha256(canonical(legacy_body).encode()).hexdigest()
+    assert materials.reserve(owner, request_id, legacy_fingerprint) is None
+    document = materials.generated(owner, request_id, DocumentWrite(kind='outreach', title='旧草稿', body='旧正文'),
+                                   requirements=legacy_req, language='zh', evidence=[], evidence_ids=[],
+                                   missing_information=[], model='old', usage={}, mentor_context=context,
+                                   generation_version='outreach-old')
+
+    async def forbidden(config, payload, evidence):
+        raise AssertionError('pre-upgrade draft replay must not build evidence or call the model')
+    monkeypatch.setattr(material_service, 'call_model', forbidden)
+    replayed = asyncio.run(material_service.generate(
+        materials, client.app.state.profiles, owner, payload, extra_evidence=[extra],
+        mentor_context=context, legacy_requirements=legacy_req))
+    assert replayed.id == document.id
+    fresh = payload.model_copy(update={'request_id': uuid4()})
+    with pytest.raises(material_service.MaterialError) as error:
+        asyncio.run(material_service.generate(
+            materials, client.app.state.profiles, owner, fresh, extra_evidence=[extra],
+            mentor_context=context, legacy_requirements=legacy_req))
+    assert error.value.code == 'MATERIAL_CONTEXT_TOO_LARGE'
+    with materials.connection() as db:
+        assert db.execute('SELECT 1 FROM generations WHERE owner=? AND request_id=?',
+                          (owner, str(fresh.request_id))).fetchone() is None
+
+
 def test_pre_upgrade_contact_draft_replays_without_model_call(prepared, monkeypatch):
     import sqlite3
     from baoyan.modules.materials.store import MaterialStore

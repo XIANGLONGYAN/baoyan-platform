@@ -1,4 +1,4 @@
-import copy,hashlib,json
+import copy,hashlib,json,re
 from uuid import UUID,uuid5,NAMESPACE_URL
 from fastapi import APIRouter,Depends,HTTPException
 from pydantic import ValidationError
@@ -15,7 +15,12 @@ from ..candidate_identity import saved_candidate
 from ..intents.handoff import for_outreach
 from .schemas import Start,Job,History,Generate,Adopt,Capabilities,ReadingNote,ReadingWrite,ReadingSummary,PaperSummary,PAPER_DOMAINS
 from .store import Conflict,dump
-from urllib.parse import urlsplit,urlunsplit
+from urllib.parse import quote,urlsplit,urlunsplit
+
+def _canonical_url_part(value):
+    encoded=quote(value,safe="!$&'()*+,;=:@/?-._~%")
+    return re.sub(r'%[0-9a-fA-F]{2}',lambda m:m.group(0).upper(),encoded)
+
 
 def _link_key(value):
     url=official_url(value,PAPER_DOMAINS)
@@ -24,7 +29,18 @@ def _link_key(value):
     port=uri.port
     if (scheme,port) in (('http',80),('https',443)):port=None
     netloc=host+(f':{port}' if port else '')
-    return urlunsplit((scheme,netloc,uri.path or '/',uri.query,''))
+    return urlunsplit((scheme,netloc,_canonical_url_part(uri.path or '/'),_canonical_url_part(uri.query),''))
+
+
+def _project_signature(project):
+    return json.dumps([project.get('title',''),project.get('period') or '',
+                       project['evidence']['source_id'],project['evidence']['quote']],
+                      ensure_ascii=False,separators=(',',':'))
+
+
+_FOCUS_INSTRUCTIONS = ('结合学生真实兴趣或经历与目标导师的具体研究，提出一个有针对性的问题。'
+                       '没有本人事实就保留待补项，不把兴趣写成经历。只用本次选中的项目与论文，'
+                       '项目线索可以用于提问，不能声称仍在研、本人可参与或有名额。用户维护的内容不得当作官网已证实事实。')
 
 
 def _base_contact_instructions(has_papers):
@@ -239,6 +255,9 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 or any(i>=len(notes) or notes[i]['kind']!='project' for i in payload.note_ids)
                 or any(i>=len(projects) for i in payload.project_ids)):
             raise HTTPException(422,detail={'code':'OUTREACH_SELECTION_INVALID'})
+        if any(_project_signature(projects[i])!=signature
+               for i,signature in zip(payload.project_ids,payload.project_signatures)):
+            raise HTTPException(409,detail={'code':'OUTREACH_PROJECTS_CHANGED'})
         if payload.use_research:
             evidence.append(Evidence(id='IR',source='用户维护的研究方向，非官网原文',
                 text=snapshot['research'],confirmed=False,role='mentor_research'))
@@ -273,9 +292,7 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
         context=MentorContext(preparation_id=identifier,discovery_id=origin['discovery_id'],candidate_index=origin['candidate_index'],intent_id=job['request'].get('intent_id'),mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
         base_instructions = _base_contact_instructions(bool(papers))
         instructions = base_instructions
-        instructions += ('结合学生真实兴趣或经历与目标导师的具体研究，提出一个有针对性的问题。'
-                         '没有本人事实就保留待补项，不把兴趣写成经历。只用本次选中的项目与论文，'
-                         '项目线索可以用于提问，不能声称仍在研、本人可参与或有名额。用户维护的内容不得当作官网已证实事实。')
+        instructions += _FOCUS_INSTRUCTIONS
         if selected or payload.use_my_reason:
             instructions += ('从所选研究依据中挑一个具体研究对象或方法，说明与本人哪项真实经历或兴趣相连，'
                 '结尾的问题必须明确提到M0中导师研究的具体对象或方法。不得把学生自己的研究题目移植给导师。'
