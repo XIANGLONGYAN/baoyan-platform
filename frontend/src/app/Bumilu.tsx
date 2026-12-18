@@ -103,6 +103,7 @@ export default function Bumilu({
   const [view, setView] = useState<"help" | "tasks">("help");
   const [pose, setPose] = useState<Pose>("idle");
   const [gaze, setGaze] = useState<Gaze | null>(null);
+  const [dragging, setDragging] = useState(false);
   const [facing, setFacing] = useState<Facing>("left");
   const narrow = useMedia("(max-width: 720px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
@@ -139,7 +140,7 @@ export default function Bumilu({
     !tabHidden &&
     !outOfView &&
     pose === "idle";
-  const canWander = canLook && !gaze;
+  const canWander = canLook && !gaze && !dragging;
   const canWanderRef = useRef(canWander);
   canWanderRef.current = canWander;
 
@@ -390,6 +391,7 @@ export default function Bumilu({
     setPose((value) => (value === "jump" || value === "sleep" ? "idle" : value));
     lastActivity.current = Date.now();
     moved.current = false;
+    setDragging(true);
     drag.current = {
       id: event.pointerId,
       startX: event.clientX,
@@ -410,6 +412,7 @@ export default function Bumilu({
   function endDrag(event: PointerEvent<HTMLButtonElement>) {
     if (drag.current?.id !== event.pointerId) return;
     drag.current = null;
+    setDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId))
       event.currentTarget.releasePointerCapture(event.pointerId);
   }
