@@ -3,7 +3,7 @@ import { Plus, Check } from 'lucide-react';
 import { Link } from 'react-router';
 import type { Job } from './api';
 import type { Intent } from '../mentor-intents/api';
-import { SAVED_LINK, blockedSavedLinks, visibleSavedLinks, type VersionsState } from './savedLinks';
+import { SAVED_LINK, blockedSavedLinks, normalizeSavedLink, visibleSavedLinks, type VersionsState } from './savedLinks';
 
 export type Selection = { match_index: number | null; use_my_reason: boolean; use_research: boolean; note_ids: number[]; project_ids: number[] };
 
@@ -89,7 +89,7 @@ export function SavedLinks({ item, urls, setUrls, versions, versionsState, onRet
   useEffect(() => {
     if (!ready || !versions) return;
     const blocked = blockedSavedLinks(item, versions);
-    const kept = selected.filter(url => !blocked.has(url));
+    const kept = selected.filter(url => !blocked.has(normalizeSavedLink(url) ?? url));
     if (kept.length !== selected.length) setUrls(kept.join('\n'));
   }, [ready, versions, item, urls]);
   if (identityChanged(item)) return <section className="outreach-research">

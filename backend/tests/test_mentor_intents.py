@@ -575,3 +575,33 @@ def test_pre_upgrade_intent_receipts_replay_and_changed_requests_conflict(prepar
     assert again.status_code == 200 and again.json() == response.json(), again.text
     changed_edit = {**edit_body, 'preferences': {**edit_body['preferences'], 'note': '改动过的备注'}}
     assert client.patch(BASE + '/' + item['id'], json=changed_edit, headers=HEADERS).status_code == 409
+
+
+def test_replaced_note_cannot_steal_another_notes_id(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    info = item['preferences']['personal_info']
+    original_name = info.get('name') or item['target']['name']
+    a = dict(kind='project', text='甲的第一个项目', source='https://synthetic.edu.cn/a', period='2024')
+    b = dict(kind='project', text='甲的第二个项目', source='https://synthetic.edu.cn/b', period='2024')
+    first, _ = edit(client, item, personal_info={**info, 'research_notes': [a, b]})
+    assert first.status_code == 200, first.text
+    notes = first.json()['preferences']['personal_info']['research_notes']
+    a_id, b_id = notes[0]['id'], notes[1]['id']
+    # Rename to another teacher, rewrite the first note in place to match the second one,
+    # and keep the second note unchanged. The edited note needs a fresh id; b keeps its own.
+    replaced, _ = edit(client, first.json(), personal_info={**info, 'name': '另一位老师', 'research_notes': [
+        dict(id=a_id, kind='project', text=b['text'], source=b['source'], period='2026'),
+        dict(id=b_id, kind='project', text=b['text'], source=b['source'], period='2024'),
+    ]})
+    assert replaced.status_code == 200, replaced.text
+    new_notes = replaced.json()['preferences']['personal_info']['research_notes']
+    assert new_notes[0]['id'] != b_id and new_notes[1]['id'] == b_id
+    # Switching back to the original teacher must still show the original 2024 record.
+    back, _ = edit(client, replaced.json(), personal_info={**info, 'name': original_name, 'research_notes': new_notes})
+    assert back.status_code == 200, back.text
+    response = client.post(OUTREACH, json={'request_id': str(uuid4()), 'intent_id': item['id'], 'paper_urls': [b['source']]}, headers=HEADERS)
+    assert response.status_code == 202, response.text
+    snapshot_notes = response.json()['intent_snapshot']['notes']
+    assert [(n['text'], n['period']) for n in snapshot_notes] == [(b['text'], '2024')]

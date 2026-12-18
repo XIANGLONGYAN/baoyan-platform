@@ -4,6 +4,7 @@ import { Card } from '../../shared/Card';
 import { Skeleton } from '../../shared/Skeleton';
 import {generationReason} from './generationReason';
 import { ResearchEvidence, SavedLinks, identityChanged, type Selection } from './ResearchEvidence';
+import { projectSignature, remapProjectSelection } from './projectSelection';
 import {PaperReading} from './PaperReading';
 import {networks} from '../mentor-intents/api';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
@@ -71,6 +72,17 @@ function Preparation({job,onChange,actions}:{job:api.Job;onChange:()=>void;actio
  const project=useQuery({queryKey:['outreach-project',projectId],queryFn:()=>applications.project(projectId),enabled:!!projectId,retry:false});
  useEffect(()=>{try{sessionStorage.setItem(storageKey,JSON.stringify({paperIds,requirements,language,attachmentIds}));}catch{/* Current form remains editable. */}},[paperIds,requirements,language,attachmentIds,storageKey]);
  const generation=useMutation({mutationFn:()=>{const body={...selection,use_profile:useProfile,profile_revision:writingRevision,paper_ids:draftPaperIds,reading_paper_ids:readingIds.filter(id=>draftPaperIds.includes(id)),requirements,language,attachment_ids:attachmentIds,target_confirmed:true as const,paper_author_confirmed:!!draftPaperIds.length&&authorsConfirmed};const signature=JSON.stringify(body);if(pending.current?.signature!==signature)pending.current={signature,id:crypto.randomUUID()};return api.generate(job.id,{...body,request_id:pending.current.id});},retry:false,onSuccess:doc=>{pending.current=null;setDraftId(doc.id);cache.setQueryData(['outreach-draft',doc.id],doc);void drafts.refetch();void cache.invalidateQueries({queryKey:['materials']});},onError:error=>{if(error instanceof ApiError&&!['GENERATION_IN_PROGRESS','INTERNAL_ERROR'].includes(error.code))pending.current=null;}});
+ const projectList=job.projects ?? [];
+ const projectKey=projectList.map(projectSignature).join('\n');
+ const previousProjects=useRef(projectList);
+ useEffect(()=>{
+   const previous=previousProjects.current;previousProjects.current=projectList;
+   if(previous.length===projectList.length&&previous.every((project,i)=>projectSignature(project)===projectSignature(projectList[i])))return;
+   const result=remapProjectSelection(previous,projectList,selection.project_ids);
+   if(!result.dropped&&!result.project_ids.some((value,i)=>value!==selection.project_ids[i]))return;
+   setSelection(current=>({...current,project_ids:remapProjectSelection(previous,projectList,current.project_ids).project_ids}));
+   if(result.dropped){setTargetConfirmed(false);generation.reset();}
+ },[projectKey]);
  useEffect(()=>{if(!requirements.trim()||generation.isSuccess)return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[requirements,generation.isSuccess]);
  const adoption=useMutation({mutationFn:()=>{const doc=selectedDraft.data!;const body={material_id:doc.id,material_revision:doc.revision,project_id:projectId||null,expected_revision:projectId?project.data!.revision:null,confirmed:true as const};const signature=JSON.stringify(body);if(adoptPending.current?.signature!==signature)adoptPending.current={signature,id:crypto.randomUUID()};return api.adopt(job.id,{...body,request_id:adoptPending.current.id});},retry:false,onSuccess:()=>{adoptPending.current=null;setAdoptConfirmed(false);void cache.invalidateQueries({queryKey:['outreach-project',projectId]});void cache.invalidateQueries({queryKey:['applications']});}});
  const remove=useMutation({mutationFn:()=>api.remove(job.id),onSuccess:()=>{setDeleting(false);onChange();}});
