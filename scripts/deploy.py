@@ -40,6 +40,7 @@ ORIGIN = 'https://yanluai.cn'
 BACKUP_FILE_TREES = (
     Path('xhs-app/materials/files'),
     Path('xhs-app/reading'),
+    Path('mentor'),
 )
 
 
@@ -342,6 +343,12 @@ def backup():
         target = BACKUPS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:8])
         target.mkdir(mode=0o700)
         files = {}
+        # Uploads publish metadata only after an atomic file replace. Deletes
+        # remove metadata before cleanup. Copying artifacts first means a
+        # concurrent operation can leave harmless extra files, but cannot leave
+        # a committed database row whose referenced file is missing.
+        for relative in BACKUP_FILE_TREES:
+            copy_private_tree(STATE / relative, target, files)
         for source in STATE.rglob('*.sqlite3'):
             if source.is_symlink() or not source.resolve().is_relative_to(STATE.resolve()):
                 raise ValueError('Unsafe database backup source')
@@ -354,12 +361,6 @@ def backup():
                         raise RuntimeError('SQLite backup integrity check failed')
             dest.chmod(0o600)
             files[str(dest.relative_to(target))] = digest(dest)
-        # Uploads publish metadata only after an atomic file replace. Copying
-        # artifacts after the SQLite snapshots keeps committed uploads visible.
-        # A concurrent delete can leave a one-cycle mismatch, so restore checks
-        # must verify the manifest and the next scheduled backup remains useful.
-        for relative in BACKUP_FILE_TREES:
-            copy_private_tree(STATE / relative, target, files)
         env = Path('/etc/yanluai/workbench.env')
         if env.is_file():
             destination = target / 'workbench.env'

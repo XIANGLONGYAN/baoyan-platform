@@ -318,10 +318,13 @@ def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkey
     state, backups = tmp_path / 'state', tmp_path / 'backups'
     material = state / 'xhs-app/materials/files/source-1'
     artifact = state / 'xhs-app/reading/job-1/page-1.jpg'
+    mentor_run = state / 'mentor/runs.jsonl'
     material.parent.mkdir(parents=True)
     artifact.parent.mkdir(parents=True)
+    mentor_run.parent.mkdir(parents=True)
     material.write_bytes(b'private material')
     artifact.write_bytes(b'private reading artifact')
+    mentor_run.write_bytes(b'{"values":{},"indexes":{}}\n')
     reading_db = state / 'xhs-app/reading/reading.sqlite3'
     with sqlite3.connect(reading_db) as database:
         database.execute('CREATE TABLE sample(value TEXT)')
@@ -335,6 +338,7 @@ def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkey
     for relative, content in [
         ('xhs-app/materials/files/source-1', b'private material'),
         ('xhs-app/reading/job-1/page-1.jpg', b'private reading artifact'),
+        ('mentor/runs.jsonl', b'{"values":{},"indexes":{}}\n'),
     ]:
         restored = snapshot / relative
         assert restored.read_bytes() == content
@@ -343,6 +347,7 @@ def test_backup_includes_private_material_and_reading_artifacts(tmp_path, monkey
     assert set(manifest['files']) >= {
         'xhs-app/materials/files/source-1',
         'xhs-app/reading/job-1/page-1.jpg',
+        'mentor/runs.jsonl',
     }
     assert 'xhs-app/reading/reading.sqlite3' in manifest['files']
     for relative in manifest['files']:
