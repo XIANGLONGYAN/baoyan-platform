@@ -35,7 +35,7 @@ export default function PersonalInfoEditor({ item, saved }: { item: api.Intent; 
         related_senior_names: seniors.split(/[,，、\n]/).map(n => n.trim()).filter(Boolean),
         related_junior_names: juniors.split(/[,，、\n]/).map(n => n.trim()).filter(Boolean),
         custom_fields: Object.fromEntries(custom.map(f => [f.name.trim(), f.value])) } } });
-  }, retry: false, onSuccess: result => { setBase(result.revision); saved(result); setNotice('导师信息已保存'); } });
+  }, retry: false, onSuccess: result => { setBase(result.revision); setNotes(result.preferences.personal_info?.research_notes ?? []); saved(result); setNotice('导师信息已保存'); } });
   const fill = useMutation({ mutationFn: () => api.homepageDraft(item.id, { expected_revision: base, homepage: info.homepage.trim(),
     custom_fields: custom.filter(f => f.name.trim() && !f.value.trim()).map(f => f.name.trim()) }), retry: false,
     onSuccess: result => {

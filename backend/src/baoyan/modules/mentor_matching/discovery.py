@@ -339,13 +339,21 @@ class DiscoveryStore:
         raw = request.model_dump(mode='json')
         return hashlib.sha256(json.dumps(raw, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
+    @classmethod
+    def accepted_fingerprints(cls, existing, request):
+        """Pre-upgrade receipts keep the old 4/6 defaults; new jobs match only their own form."""
+        body = json.loads(existing['body'])
+        state = body.get('_state') or {}
+        legacy = 'legacy_checkpoint' in state or not state.get('research_version')
+        return cls.fingerprints(request) if legacy else {cls.fingerprint(request)}
+
     def replay(self,owner,request):
         with self.db() as db:
             existing=db.execute('SELECT body, fingerprint FROM discovery_jobs WHERE owner=? AND request_id=?',
                                 (owner,str(request.request_id))).fetchone()
         if existing:
             # Compare against the original creation request; a resumed job may carry a raised page limit.
-            if existing['fingerprint'] not in self.fingerprints(request):
+            if existing['fingerprint'] not in self.accepted_fingerprints(existing, request):
                 raise DiscoveryConflict('REQUEST_CONFLICT')
             return json.loads(existing['body'])
 
@@ -368,12 +376,11 @@ class DiscoveryStore:
     def create(self, owner, request, profile):
         raw = request.model_dump(mode='json')
         fingerprint = self.fingerprint(request)
-        candidates = self.fingerprints(request)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT * FROM discovery_jobs WHERE owner=? AND request_id=?', (owner, str(request.request_id))).fetchone()
             if existing:
-                if existing['fingerprint'] not in candidates: raise DiscoveryConflict('REQUEST_CONFLICT')
+                if existing['fingerprint'] not in self.accepted_fingerprints(existing, request): raise DiscoveryConflict('REQUEST_CONFLICT')
                 return json.loads(existing['body']), True
             rows = [json.loads(r[0]) for r in db.execute('SELECT body FROM discovery_jobs')]
             active = [r for r in rows if r['status'] in ('queued', 'running')]

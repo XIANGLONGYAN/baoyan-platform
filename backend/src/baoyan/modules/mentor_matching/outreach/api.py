@@ -3,7 +3,7 @@ from uuid import UUID,uuid5,NAMESPACE_URL
 from fastapi import APIRouter,Depends,HTTPException
 from pydantic import ValidationError
 from baoyan.model_api import ModelError
-from baoyan.web_sources import NativeSettings,WebError
+from baoyan.web_sources import NativeSettings,WebError,official_url
 from baoyan.modules.materials import service as material_service
 from baoyan.modules.materials.schemas import GenerateWrite,DocumentRead,DocumentSummary,MentorContext,Evidence
 from baoyan.modules.materials.store import Conflict as MaterialConflict,GenerationState
@@ -13,8 +13,24 @@ from baoyan.modules.applications.service import bind_context
 from ..discovery import CandidateRead,SourceSnapshot
 from ..candidate_identity import saved_candidate
 from ..intents.handoff import for_outreach
-from .schemas import Start,Job,History,Generate,Adopt,Capabilities,ReadingNote,ReadingWrite,ReadingSummary,PaperSummary
+from .schemas import Start,Job,History,Generate,Adopt,Capabilities,ReadingNote,ReadingWrite,ReadingSummary,PaperSummary,PAPER_DOMAINS
 from .store import Conflict,dump
+from urllib.parse import urlsplit,urlunsplit
+
+def _link_key(value):
+    url=official_url(value,PAPER_DOMAINS)
+    if not url:return None
+    uri=urlsplit(url);scheme=uri.scheme.lower();host=(uri.hostname or '').lower()
+    port=uri.port
+    if (scheme,port) in (('http',80),('https',443)):port=None
+    netloc=host+(f':{port}' if port else '')
+    return urlunsplit((scheme,netloc,uri.path or '/',uri.query,''))
+
+
+def _base_contact_instructions(has_papers):
+    if has_papers:
+        return '请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
+    return '请为已核对身份的导师准备联系邮件。本次未选择论文。根据有据的导师公开研究方向和已提供的本人信息表达联系意向，不提及具体论文、论文结论或阅读经历。不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
 
 
 def create_router(store,discoveries,profiles,materials,applications,owner_dependency,enqueue,intents=None):
@@ -51,9 +67,7 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 target,sources,snapshot=for_outreach(row,payload.profile_revision,networks=NetworkStore(intents),owner=owner,versions=versions)
                 target['unknowns']=list(dict.fromkeys(target['unknowns']+['收藏不等于导师身份、论文归属或招生状态已核验，请本人核对。']))
                 # Drop links recorded under another identity (including a rename round trip); keep links added for the current one.
-                from ..outreach.schemas import PAPER_DOMAINS
                 from ..intents.handoff import identity_of, note_key, owned_notes
-                from baoyan.web_sources import official_url
                 current=identity_of(row)
                 owners=owned_notes(versions)
                 old_urls={s.get('url') for s in row.get('sources',[]) if s.get('url')} if snapshot.get('identity_changed') else set()
@@ -61,13 +75,13 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 for version in versions:
                     notes=(version['preferences'].get('personal_info') or {}).get('research_notes') or []
                     for note in notes:
-                        if not isinstance(note,dict) or not note.get('source'):continue
-                        url=official_url(note.get('source',''),PAPER_DOMAINS)
+                        if not isinstance(note,dict) or not note.get('source') or note.get('kind')=='training':continue
+                        url=_link_key(note.get('source',''))
                         if not url:continue
                         if owners.get(note_key(note))==current:kept.add(url)
                         else:old_urls.add(url)
-                old_urls-=kept
-                payload=payload.model_copy(update={'paper_urls':[url for url in payload.paper_urls if url not in old_urls]})
+                old_urls={_link_key(url) or url for url in old_urls}-kept
+                payload=payload.model_copy(update={'paper_urls':[url for url in payload.paper_urls if (_link_key(url) or url) not in old_urls]})
             else:
                 discovery=discoveries.get(payload.discovery_id,owner)
                 if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})
@@ -257,10 +271,8 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 evidence.append(Evidence(id='R'+paper['id'],source=paper['title']+' · 用户选择的阅读笔记',text=text,confirmed=False,role='task_requirements'))
         origin=selected or job['request']
         context=MentorContext(preparation_id=identifier,discovery_id=origin['discovery_id'],candidate_index=origin['candidate_index'],intent_id=job['request'].get('intent_id'),mentor_name=target['name'],school=target['school'],paper_ids=payload.paper_ids,source_refs=sorted(refs))
-        if papers:
-            instructions = '请基于已选择导师与论文线索准备联系邮件。用“留意到”等自然措辞介绍公开成果，不说已经研读/通读全文，不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
-        else:
-            instructions = '请为已核对身份的导师准备联系邮件。本次未选择论文。根据有据的导师公开研究方向和已提供的本人信息表达联系意向，不提及具体论文、论文结论或阅读经历。不虚构学术关系、招生或资助，附件仅表述本人实际选择的材料。'
+        base_instructions = _base_contact_instructions(bool(papers))
+        instructions = base_instructions
         instructions += ('结合学生真实兴趣或经历与目标导师的具体研究，提出一个有针对性的问题。'
                          '没有本人事实就保留待补项，不把兴趣写成经历。只用本次选中的项目与论文，'
                          '项目线索可以用于提问，不能声称仍在研、本人可参与或有名额。用户维护的内容不得当作官网已证实事实。')
@@ -273,7 +285,8 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 '在evidence_ids中列出实际使用的M0、学生事实及论文依据。')
         requirements = instructions + '\n' + payload.requirements
         request=GenerateWrite(kind='outreach',profile_revision=revision,request_id=payload.request_id,attachment_ids=payload.attachment_ids,requirements=requirements,language=payload.language)
-        try:return await material_service.generate(materials,profiles,owner,request,extra_evidence=evidence,mentor_context=context)
+        legacy_requirements = base_instructions + payload.requirements
+        try:return await material_service.generate(materials,profiles,owner,request,extra_evidence=evidence,mentor_context=context,legacy_requirements=legacy_requirements)
         except MaterialConflict:raise HTTPException(409,detail={'code':'MATERIAL_REQUEST_CONFLICT'}) from None
         except GenerationState as error:raise HTTPException(409,detail={'code':error.code}) from None
         except material_service.MaterialError as error:raise HTTPException(error.status,detail={'code':error.code}) from None

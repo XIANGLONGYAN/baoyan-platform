@@ -225,3 +225,38 @@ def test_arxiv_full_author_metadata_is_pinned_and_reused_after_model_failure(pre
     assert client.post(BASE+'/jobs/'+job['id']+'/resume',headers=HEADERS).status_code==200
     service.execute(job['id'],store,engine=lambda j,s:service.run(j,s,web=web,model=fail,metadata=metadata))
     assert len(metadata_calls)==1 and store.get(job['id'])['usage']['model_requests']==2
+
+
+def test_pre_upgrade_contact_draft_replays_without_model_call(prepared, monkeypatch):
+    import sqlite3
+    from baoyan.modules.materials.store import MaterialStore
+    client,user,discovery,job,body,queued=prepared
+    finish(client,job,web=Web())
+    captured={}
+    original=MaterialStore.reserve
+    def capture(self,owner,request_id,fingerprint,accepted=None):
+        captured['fingerprint']=fingerprint;captured['accepted']=set(accepted or {fingerprint})
+        return original(self,owner,request_id,fingerprint,accepted=accepted)
+    monkeypatch.setattr(MaterialStore,'reserve',capture)
+    response,payload=generate(client,job,monkeypatch,requirements='请突出平台治理经历。')
+    assert response.status_code==200, response.text
+    document=response.json()
+    assert len(captured['accepted'])==2
+    legacy=captured['accepted']-{captured['fingerprint']}
+    assert len(legacy)==1
+    legacy_hash=legacy.pop()
+    monkeypatch.setattr(MaterialStore,'reserve',original)
+    store=client.app.state.materials
+    with sqlite3.connect(store.path) as db:
+        db.execute("UPDATE generations SET fingerprint=? WHERE owner=? AND request_id=?",(legacy_hash,user['id'],payload['request_id']))
+    async def forbidden(config,payload,evidence):
+        raise AssertionError('pre-upgrade draft replay must not call the model')
+    from baoyan.modules.materials import service as materials
+    monkeypatch.setattr(materials,'call_model',forbidden)
+    again=client.post(BASE+'/jobs/'+job['id']+'/drafts',json=payload,headers=HEADERS)
+    assert again.status_code==200, again.text
+    assert again.json()['id']==document['id']
+    changed=client.post(BASE+'/jobs/'+job['id']+'/drafts',json={**payload,'requirements':'请改为突出教学经历。'},headers=HEADERS)
+    assert changed.status_code==409 and changed.json()['detail']['code']=='MATERIAL_REQUEST_CONFLICT'
+    changed_evidence=client.post(BASE+'/jobs/'+job['id']+'/drafts',json={**payload,'paper_ids':[],'paper_author_confirmed':False},headers=HEADERS)
+    assert changed_evidence.status_code==409 and changed_evidence.json()['detail']['code']=='MATERIAL_REQUEST_CONFLICT'

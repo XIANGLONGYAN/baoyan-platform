@@ -78,7 +78,7 @@ async def call_model(config, payload, evidence):
     return result, usage, model
 
 
-async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite, *, extra_evidence=None, mentor_context=None):
+async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite, *, extra_evidence=None, mentor_context=None, legacy_requirements=None):
     if payload.kind == 'application_form':
         raise MaterialError('FORM_TEMPLATE_REQUIRED', 422)
     profile = profiles.read(owner, payload.profile_revision) if payload.profile_revision else None
@@ -100,7 +100,11 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
         fingerprint_body.pop('folder_id', None)  # Keep receipts made before folders were introduced replayable.
     if mentor_context is not None:fingerprint_body['mentor_context']=mentor_context.model_dump(mode='json');fingerprint_body['mentor_evidence']=[e.model_dump() for e in extra_evidence or []]
     fingerprint = hashlib.sha256(canonical(fingerprint_body).encode()).hexdigest()
-    existing = store.reserve(owner, payload.request_id, fingerprint)
+    accepted = {fingerprint}
+    if legacy_requirements is not None and legacy_requirements != payload.requirements:
+        legacy_body = {**fingerprint_body, 'requirements': legacy_requirements}
+        accepted.add(hashlib.sha256(canonical(legacy_body).encode()).hexdigest())
+    existing = store.reserve(owner, payload.request_id, fingerprint, accepted=accepted)
     if existing:
         return store.read(owner, existing)
     try:

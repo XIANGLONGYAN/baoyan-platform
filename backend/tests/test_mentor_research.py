@@ -1004,11 +1004,25 @@ def test_pre_upgrade_discovery_request_replays_and_changed_params_conflict(tmp_p
     assert not replay and first.model_fields_set=={'request_id','question'}
     legacy={**first.model_dump(mode='json'),'max_searches':4,'max_pages':6}
     legacy_hash=hashlib.sha256(json.dumps(legacy,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    legacy_body={**job,'_state':{}}
     with sqlite3.connect(store.path) as db:
-        db.execute('UPDATE discovery_jobs SET fingerprint=? WHERE request_id=?',(legacy_hash,str(request_id)))
+        db.execute('UPDATE discovery_jobs SET fingerprint=?,body=? WHERE request_id=?',(legacy_hash,json.dumps(legacy_body,ensure_ascii=False),str(request_id)))
     replayed,replay=store.create('owner',DiscoveryRequest(request_id=request_id,question='未知大学材料学院教师'),None)
     assert replay and replayed['id']==job['id']
     for changed in ({'question':'未知大学化学学院教师'},{'question':'未知大学材料学院教师','max_searches':5},
                     {'question':'未知大学材料学院教师','max_pages':12}):
         with pytest.raises(DiscoveryConflict,match='REQUEST_CONFLICT'):
             store.create('owner',DiscoveryRequest(request_id=request_id,**changed),None)
+
+
+def test_new_discovery_request_with_explicit_limits_cannot_replay_with_omitted_defaults(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict
+    store=DiscoveryStore(tmp_path/'research.sqlite3');store.init()
+    request_id=uuid4()
+    job,replay=store.create('owner',DiscoveryRequest(request_id=request_id,question='未知大学材料学院教师',max_searches=4,max_pages=6),None)
+    assert not replay and job['request']['max_searches']==4 and job['request']['max_pages']==6
+    for changed in ({},{'max_searches':4},{'max_pages':6}):
+        with pytest.raises(DiscoveryConflict,match='REQUEST_CONFLICT'):
+            store.create('owner',DiscoveryRequest(request_id=request_id,question='未知大学材料学院教师',**changed),None)
+    same,replay=store.create('owner',DiscoveryRequest(request_id=request_id,question='未知大学材料学院教师',max_searches=4,max_pages=6),None)
+    assert replay and same['id']==job['id']

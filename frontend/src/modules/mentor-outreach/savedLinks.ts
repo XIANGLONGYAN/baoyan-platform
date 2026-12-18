@@ -26,6 +26,21 @@ export function ownedNotes(versions: Intent[]) {
 }
 
 export const SAVED_LINK = /^https?:\/\/[^\s]+$/i;
+const PAPER_DOMAINS = ['edu.cn', 'ac.cn', 'cas.cn', 'arxiv.org', 'doi.org', 'crossref.org', 'openalex.org',
+  'semanticscholar.org', 'dblp.org', 'orcid.org', 'pubmed.ncbi.nlm.nih.gov', 'nature.com', 'science.org',
+  'springer.com', 'sciencedirect.com', 'tandfonline.com', 'sagepub.com', 'wiley.com', 'ieee.org', 'acm.org', 'cnki.net'];
+
+/** Match the backend's saved-link normalization so both sides block the same URLs. */
+export function normalizeSavedLink(value: string): string | null {
+  try {
+    const url = new URL(value);
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password) return null;
+    if (url.port && url.port !== '80' && url.port !== '443') return null;
+    const host = url.hostname.toLowerCase();
+    if (!PAPER_DOMAINS.some(domain => host === domain || host.endsWith('.' + domain))) return null;
+    return `${url.protocol}//${url.host}${url.pathname || '/'}${url.search}`;
+  } catch { return null; }
+}
 
 function linkedNotes(item: Intent) {
   return (item.preferences.personal_info?.research_notes ?? []).filter(n => n.kind !== 'training' && SAVED_LINK.test(n.source));
@@ -35,10 +50,18 @@ function linkedNotes(item: Intent) {
 export function blockedSavedLinks(item: Intent, versions: Intent[]) {
   const current = identityKey(item);
   const owners = ownedNotes(versions);
-  const linked = linkedNotes(item);
-  // A URL shared by the current identity's own note stays available even when another identity also recorded it.
-  const kept = new Set(linked.filter(n => (owners.get(noteKey(n)) ?? current) === current).map(n => n.source));
-  return new Set(linked.filter(n => (owners.get(noteKey(n)) ?? current) !== current && !kept.has(n.source)).map(n => n.source));
+  const kept = new Set<string>();
+  const others = new Set<string>();
+  // History decides ownership, matching the backend: even a deleted note can still block a URL.
+  for (const version of versions) {
+    for (const note of linkedNotes(version)) {
+      const url = normalizeSavedLink(note.source);
+      if (!url) continue;
+      if ((owners.get(noteKey(note)) ?? identityKey(version)) === current) kept.add(url);
+      else others.add(url);
+    }
+  }
+  return new Set([...others].filter(url => !kept.has(url)));
 }
 
 /** Links may only be offered after version history confirms the current identity owns them. */

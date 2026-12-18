@@ -80,18 +80,34 @@ def inherit_note_ids(notes, previous):
         by_id[identifier] = key
         available.setdefault(key, []).append(identifier)
     used = set()
-    result = []
-    for note in notes or []:
+    assigned = [None] * len(notes or [])
+    entries = list(notes or [])
+    # Reserve every still-valid explicit id first so a replaced note cannot
+    # claim an id that another unchanged note is about to keep.
+    for index, note in enumerate(entries):
         if not isinstance(note, dict):
-            result.append(note)
+            continue
+        value = str(note.get('id') or '').strip()
+        if value and by_id.get(value) == _note_match_key(note) and value not in used:
+            assigned[index] = value
+            used.add(value)
+    for index, note in enumerate(entries):
+        if not isinstance(note, dict) or assigned[index]:
             continue
         key = _note_match_key(note)
         value = str(note.get('id') or '').strip()
-        if not (value and by_id.get(value) == key and value not in used):
+        if value:
+            # A note whose content changed in place is a new identity, never
+            # a chance to borrow another old note's id.
+            value = str(uuid4())
+        else:
             candidates = [identifier for identifier in available.get(key, []) if identifier not in used]
             value = candidates[0] if candidates else str(uuid4())
+        assigned[index] = value
         used.add(value)
-        result.append({**note, 'id': value})
+    result = []
+    for index, note in enumerate(entries):
+        result.append(note if not isinstance(note, dict) else {**note, 'id': assigned[index]})
     return result
 
 
