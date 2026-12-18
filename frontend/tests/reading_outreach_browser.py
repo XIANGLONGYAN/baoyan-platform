@@ -387,7 +387,7 @@ def verify_saved_links_ownership(browser, width):
     target = CANDIDATES[1]
     identity = {'name': target['name'], 'school': target['school'], 'department': target['department']}
     other_identity = {'name': '【示例】改名后', 'school': target['school'], 'department': target['department']}
-    url_a, url_b = 'https://example.org/paper/a', 'https://example.org/project/b'
+    url_a, url_b = 'https://synthetic.edu.cn/paper/a', 'https://synthetic.edu.cn/project/b'
     note_a = {'id': 'n1', 'kind': 'paper', 'text': '【示例】当前身份记录的论文', 'source': url_a, 'period': '2024'}
     note_b = {'id': 'n2', 'kind': 'project', 'text': '【示例】另一身份记录的项目', 'source': url_b, 'period': '2025'}
 
