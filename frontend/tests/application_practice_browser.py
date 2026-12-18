@@ -59,7 +59,7 @@ def submit(page):
 
 def unified_text(page,origin):
     """Confirmed profile → /interview text practice: transcription, pause and manual edits."""
-    begin_unified(page,origin,medium='text',questions=3,mentor='林老师 · 出行行为',note='回答简洁')
+    begin_unified(page,origin,medium='text',questions=4,mentor='林老师 · 出行行为',note='回答简洁')
     box=answer_box(page)
     request=MODEL_REQUESTS[-1]
     assert request['medium']=='text' and request['mentor_context']=='林老师 · 出行行为' and request['context_note']=='回答简洁'
@@ -92,27 +92,40 @@ def unified_text(page,origin):
         expect(page.locator('.interview-round')).to_have_count(2)
         assert saved_session(page,origin)['rounds'][1]['answer'] is None
 
-    # Voice text past 8000 characters keeps the whole draft and never submits a truncated answer.
+    # Submitting just under 8000 characters and flushing final words past 8000 keeps the whole
+    # draft and sends no answer request.
+    answer_posts=[]
+    page.on('request',lambda r: answer_posts.append(r.post_data_json) if r.method=='POST' and r.url.endswith('/answers') else None)
     box.fill('字'*7995)
     voice.click()
-    requests=len(MODEL_REQUESTS)
-    page.evaluate("window.__speech.emit('实验成功率')")
+    page.evaluate("window.__speech.emit('实验')")
+    expect(box).to_have_value('字'*7995 + ' 实验')
+    assert len(box.input_value())==7998
+    expect(page.locator('.interview-answer-form button[type=submit]')).to_be_enabled()
+    submit(page)
+    expect(page.locator('.interview-submit')).to_contain_text('正在完成语音转写…')
+    page.evaluate("window.__speech.finish('实验成功率')")
     expect(box).to_have_value('字'*7995 + ' 实验成功率')
     expect(page.get_by_text('回答超过 8000 字，已保留完整草稿，请精简到 8000 字以内再提交。')).to_be_visible()
     expect(page.locator('.interview-answer-form button[type=submit]')).to_be_disabled()
-    page.evaluate("window.__speech.finish('实验成功率')")
     page.wait_for_timeout(600)
     expect(page.locator('.interview-round')).to_have_count(2)
-    assert len(MODEL_REQUESTS)==requests
+    assert answer_posts==[]
     assert saved_session(page,origin)['rounds'][1]['answer'] is None
     expect(box).to_have_value('字'*7995 + ' 实验成功率')
-    # Exactly 8000 characters remains submittable.
+    # Exactly 8000 characters after the flush submits once and is saved whole.
     box.fill('字'*7995)
     voice.click()
-    page.evaluate("window.__speech.emit('实验成功')")
-    expect(box).to_have_value('字'*7995 + ' 实验成功')
-    assert len(box.input_value())==8000
-    expect(page.locator('.interview-answer-form button[type=submit]')).to_be_enabled()
+    page.evaluate("window.__speech.emit('实验')")
+    submit(page)
+    expect(page.locator('.interview-submit')).to_contain_text('正在完成语音转写…')
+    page.evaluate("window.__speech.finish('实验成功')")
+    full_answer='字'*7995 + ' 实验成功'
+    assert len(full_answer)==8000
+    expect(page.locator('.interview-round')).to_have_count(3,timeout=18000)
+    assert len(answer_posts)==1 and answer_posts[0]['text']==full_answer
+    assert saved_session(page,origin)['rounds'][1]['answer']==full_answer
+    expect(page.get_by_text('回答超过 8000 字，已保留完整草稿，请精简到 8000 字以内再提交。')).to_have_count(0)
 
     # Stopping voice input flushes the final words before the control is usable again.
     box.fill('')
@@ -133,8 +146,8 @@ def unified_text(page,origin):
     page.evaluate("window.__speech.emit('旧识别器不应覆盖');window.__speech.finish('旧识别器不应覆盖')")
     expect(box).to_have_value(edited)
     submit(page)
-    expect(page.locator('.interview-round')).to_have_count(3,timeout=18000)
-    assert saved_session(page,origin)['rounds'][1]['answer']==edited
+    expect(page.locator('.interview-round')).to_have_count(4,timeout=18000)
+    assert saved_session(page,origin)['rounds'][2]['answer']==edited
 
     # Pausing stops the microphone; late words are not written and resuming does not reopen it.
     box=answer_box(page)
@@ -158,7 +171,7 @@ def unified_text(page,origin):
     box.fill('暂停前的内容，继续补充了核对方法。')
     submit(page)
     expect(page.get_by_role('heading',name='这一轮的复盘')).to_be_visible(timeout=18000)
-    assert saved_session(page,origin)['rounds'][2]['answer']=='暂停前的内容，继续补充了核对方法。'
+    assert saved_session(page,origin)['rounds'][3]['answer']=='暂停前的内容，继续补充了核对方法。'
     page.reload()
     expect(page.locator('.interview-report-score strong')).to_have_text('4.5 / 5',timeout=15000)
     selection=page.locator('.interview-selection')
