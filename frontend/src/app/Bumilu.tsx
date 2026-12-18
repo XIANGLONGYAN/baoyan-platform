@@ -207,6 +207,10 @@ export default function Bumilu({
     }
     if (hidden) {
       finishWalk(false);
+      // The hidden sprite unmounts, so a held pointer can never deliver the
+      // matching pointerup; clear drag state before it can be recalled.
+      drag.current = null;
+      setDragging(false);
       setOpen(false);
     }
   }, [hidden, finishWalk]);
