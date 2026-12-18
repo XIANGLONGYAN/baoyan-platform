@@ -103,7 +103,7 @@ def _other_school(text, school):
             # A short alias inside another university's name (东北大学) is not
             # this school. Mask only aliases that stand at a campus boundary.
             text = re.sub('(' + _CAMPUS_PREFIX + ')' + re.escape(name) + _CAMPUS_SUFFIX, r'\1 ', text)
-    return bool(re.search('大学(?!生(?!命科学|物|态))', text)) or any(
+    return bool(re.search('大学(?!生(?!命科学|物(?:学院|系|科学|工程|技术|类|医学|制药)|科院))', text)) or any(
         alias in text for alias, full in _NOTE_ALIASES.items() if full != school)
 
 
