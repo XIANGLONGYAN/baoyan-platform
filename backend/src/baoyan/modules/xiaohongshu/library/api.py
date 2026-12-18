@@ -75,6 +75,7 @@ def create_router(store, tasks, notices, owner_dependency, materials=None, messa
     async def summarize(payload: Summarize, owner: str = Depends(owner_dependency)):
         import asyncio
         from baoyan.model_api import ModelError
+        from baoyan.modules.materials.store import GenerationState
         from .summary import generate
         try:
             summary, created = store.begin_summary(
@@ -113,6 +114,7 @@ def create_router(store, tasks, notices, owner_dependency, materials=None, messa
     @router.post('/summaries/{identifier}/material', response_model=FileRead)
     def material(identifier: UUID, owner: str = Depends(owner_dependency)):
         from baoyan.model_api import ModelError
+        from baoyan.modules.materials.store import GenerationState
         from .summary import export
         if materials is None:
             raise HTTPException(503, detail={'code': 'MATERIALS_NOT_AVAILABLE'})
@@ -123,6 +125,8 @@ def create_router(store, tasks, notices, owner_dependency, materials=None, messa
             result = export(record, owner, materials)
         except ModelError as error:
             raise HTTPException(error.status, detail={'code': error.code}) from None
+        except GenerationState as error:
+            raise HTTPException(413 if error.code == 'FILE_STORAGE_LIMIT' else 409, detail={'code': error.code}) from None
         record.material_file_id = result.id
         store.save_summary(owner, record)
         return result

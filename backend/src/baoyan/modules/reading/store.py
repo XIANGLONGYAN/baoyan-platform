@@ -1,9 +1,10 @@
 from contextlib import contextmanager
 from datetime import datetime,timezone
-import hashlib,json,os,sqlite3
+import hashlib,json,os,sqlite3,tempfile
 from pathlib import Path
 from uuid import uuid4
 from .schemas import Job,Unit
+from baoyan.storage import artifact_lock
 
 
 def now():return datetime.now(timezone.utc).isoformat()
@@ -16,12 +17,19 @@ class ReadingStore:
     def init(self):
         if self.root.is_symlink() or self.path.is_symlink():raise ValueError('Invalid reading path')
         self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
+        deleted=self.root/'.deleted';deleted.mkdir(mode=0o700,exist_ok=True)
+        if deleted.is_symlink():raise ValueError('Invalid reading path')
         fd=os.open(self.path,os.O_CREAT|os.O_WRONLY,0o600);os.close(fd);self.path.chmod(0o600)
         with self.db() as db:
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript('''CREATE TABLE IF NOT EXISTS reading_jobs(id TEXT PRIMARY KEY,owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,status TEXT NOT NULL,body TEXT NOT NULL,UNIQUE(owner,request_id));
             CREATE TABLE IF NOT EXISTS reading_units(id TEXT PRIMARY KEY,owner TEXT NOT NULL,job_id TEXT NOT NULL,body TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS reading_actions(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,kind TEXT NOT NULL,job_id TEXT NOT NULL,result_id TEXT,PRIMARY KEY(owner,request_id));''')
+            for row in db.execute('SELECT id FROM reading_jobs').fetchall():
+                folder=self.root/row['id']
+                if folder.exists() or folder.is_symlink():continue
+                candidates=sorted(deleted.glob(row['id']+'-*'),key=lambda item:item.stat().st_mtime_ns,reverse=True)
+                if candidates and candidates[0].is_dir() and not candidates[0].is_symlink():os.replace(candidates[0],folder)
     @contextmanager
     def db(self):
         db=sqlite3.connect(self.path,timeout=10);db.row_factory=sqlite3.Row
@@ -153,27 +161,52 @@ class ReadingStore:
     def queued_ids(self):
         with self.db() as db:return [r[0] for r in db.execute("SELECT id FROM reading_jobs WHERE status='queued'")]
     def delete(self,owner,identifier):
-        import shutil
-        with self.db() as db:
-            db.execute('BEGIN IMMEDIATE');row=db.execute('SELECT status FROM reading_jobs WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
-            if not row:return False
-            if row[0] in ('queued','running'):raise Conflict('READING_BUSY')
-            db.execute('DELETE FROM reading_units WHERE owner=? AND job_id=?',(owner,str(identifier)))
-            db.execute('DELETE FROM reading_actions WHERE owner=? AND job_id=?',(owner,str(identifier)))
-            db.execute('DELETE FROM reading_jobs WHERE owner=? AND id=?',(owner,str(identifier)))
-        folder=self.root/str(identifier)
-        if folder.is_dir() and not folder.is_symlink():shutil.rmtree(folder)
-        return True
+        recovery=self.root/'.deleted'/f'{identifier}-{uuid4().hex}';moved=False
+        guard=artifact_lock(self.root);guard.__enter__()
+        try:
+            with self.db() as db:
+                db.execute('BEGIN IMMEDIATE');row=db.execute('SELECT status FROM reading_jobs WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
+                if not row:return False
+                if row[0] in ('queued','running'):raise Conflict('READING_BUSY')
+                folder=self.root/str(identifier)
+                if folder.is_symlink():raise ValueError('Invalid artifact path')
+                if folder.is_dir():os.replace(folder,recovery);moved=True
+                try:
+                    db.execute('DELETE FROM reading_units WHERE owner=? AND job_id=?',(owner,str(identifier)))
+                    db.execute('DELETE FROM reading_actions WHERE owner=? AND job_id=?',(owner,str(identifier)))
+                    db.execute('DELETE FROM reading_jobs WHERE owner=? AND id=?',(owner,str(identifier)))
+                except Exception:
+                    if moved and recovery.exists() and not folder.exists():os.replace(recovery,folder)
+                    raise
+                return True
+        except Exception:
+            if moved and recovery.exists() and not folder.exists():os.replace(recovery,folder)
+            raise
+        finally:
+            guard.__exit__(None,None,None)
     def folder(self,identifier):
         path=self.root/str(identifier)
         if path.is_symlink():raise ValueError('Invalid artifact path')
         path.mkdir(mode=0o700,exist_ok=True);return path
     def save_artifact(self,identifier,name,data):
-        folder=self.folder(identifier);path=folder/name
-        if sum(p.stat().st_size for p in folder.iterdir() if p.is_file() and p.name!=name)+len(data)>20*1024*1024:raise Conflict('READING_CACHE_LIMIT')
-        if path.is_symlink():raise ValueError('Invalid artifact path')
-        with open(path,'wb') as file:file.write(data)
-        path.chmod(0o600);return path
+        guard=artifact_lock(self.root);guard.__enter__()
+        try:
+            folder=self.folder(identifier);path=folder/name
+            if sum(p.stat().st_size for p in folder.iterdir() if p.is_file() and p.name!=name)+len(data)>20*1024*1024:raise Conflict('READING_CACHE_LIMIT')
+            if path.is_symlink():raise ValueError('Invalid artifact path')
+            descriptor,temporary_name=tempfile.mkstemp(prefix=f'.{path.name}.',dir=folder)
+            temporary=Path(temporary_name)
+            try:
+                os.fchmod(descriptor,0o600)
+                with os.fdopen(descriptor,'wb') as file:
+                    descriptor=None;file.write(data);file.flush();os.fsync(file.fileno())
+                os.replace(temporary,path);path.chmod(0o600)
+            except Exception:
+                if descriptor is not None:os.close(descriptor)
+                temporary.unlink(missing_ok=True);raise
+            return path
+        finally:
+            guard.__exit__(None,None,None)
     def public(self,job):
         units=self.units(job['id'],job['_owner']);remaining=any(u['status']!='succeeded' and u['attempts']<2 for u in units)
         return Job(**{key:job[key] for key in Job.model_fields if key not in ('units','can_resume','operation')},operation=job['_phase'],units=[Unit(**{k:u[k] for k in Unit.model_fields}) for u in units],can_resume=job['status'] in ('failed','interrupted','partial','cancelled') and (job['_summary_attempts']<3 if job['_phase']=='summary' else remaining))

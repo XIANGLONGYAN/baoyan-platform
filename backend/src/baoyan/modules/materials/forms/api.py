@@ -30,7 +30,7 @@ def add_routes(router, store, profiles, applications, owner_dependency):
         if isinstance(exc, Conflict):
             return HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'})
         if isinstance(exc, GenerationState):
-            return HTTPException(409, detail={'code': exc.code})
+            return HTTPException(413 if exc.code == 'FILE_STORAGE_LIMIT' else 409, detail={'code': exc.code})
         return HTTPException(422, detail={'code': 'FORM_FIELD_INVALID'})
 
     @router.post('/forms/upload', response_model=FileRead, status_code=201)

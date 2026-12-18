@@ -6,6 +6,7 @@ from ..materials.schemas import FileRead
 from ..materials.documents import MAX_TEXT,filename
 from .schemas import Start,Job,Unit,Review,Summarize,Export,FileInfo,Capabilities,XhsInfo
 from .store import Conflict
+from ..materials.store import GenerationState
 from .service import file_bytes,info
 from baoyan.model_api import ModelConfig,ModelError
 
@@ -124,7 +125,10 @@ def create_router(store,materials,tasks,owner_dependency,enqueue):
             if not any((u['corrected_text'] if u['corrected_text'] is not None else u['text']).strip() for u in units):raise HTTPException(409,detail={'code':'READING_NO_TEXT'})
             db.execute('INSERT OR IGNORE INTO reading_actions VALUES(?,?,?,?,?,?)',(owner,str(payload.request_id),fingerprint,'export',str(identifier),None))
         file_id=uuid5(NAMESPACE_URL,'yanlu-reading:'+owner+':'+str(payload.request_id))
-        file=materials.add_file(owner,filename(job['title']+'.识别稿.txt'),'text/plain',text.encode(),text[:MAX_TEXT],'模型识别或人工修订稿，请对照原图核对；不自动确认学生事实。'+('材料提取区仅保留前45000字，全文见文件下载。' if len(text)>MAX_TEXT else ''),identifier=file_id)
+        try:
+            file=materials.add_file(owner,filename(job['title']+'.识别稿.txt'),'text/plain',text.encode(),text[:MAX_TEXT],'模型识别或人工修订稿，请对照原图核对；不自动确认学生事实。'+('材料提取区仅保留前45000字，全文见文件下载。' if len(text)>MAX_TEXT else ''),identifier=file_id)
+        except GenerationState as error:
+            raise HTTPException(413 if error.code == 'FILE_STORAGE_LIMIT' else 409, detail={'code': error.code}) from None
         with store.db() as db:db.execute('UPDATE reading_actions SET result_id=? WHERE owner=? AND request_id=?',(str(file.id),owner,str(payload.request_id)))
         return file
     return router
