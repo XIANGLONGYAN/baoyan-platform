@@ -4,6 +4,7 @@ Worker and model results (paper evidence and drafts) are synthetic and switched 
 so the pages must pick them up by polling. Every record is marked 【示例】.
 """
 import copy
+import json
 import os
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -450,6 +451,77 @@ def verify_saved_links_ownership(browser, width):
     print(f'{width}px saved links ownership: PASS', flush=True)
 
 
+IDENTITY_JOB = 'e0000000-0000-4000-8000-000000000009'
+
+
+def verify_identity_changed_projects(browser, width):
+    page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
+    project = {'title': '【示例】新检索项目', 'period': '2025', 'fit_note': '',
+               'evidence': {'source_id': 'S1', 'quote': '【示例】新项目原文'}}
+    source = {'id': 'S1', 'url': 'https://synthetic.edu.cn/project/new', 'title': '【示例】项目页',
+              'fetched_at': NOW, 'text_truncated': False, 'sha256': '0' * 64}
+    snapshot = {'contact_email': '', 'identity_changed': True, 'matches': [],
+                'my_reason': '【示例】旧判断不应显示', 'research': '【示例】旧研究方向不应显示',
+                'notes': [{'id': 'old1', 'kind': 'project', 'text': '【示例】旧笔记不应显示',
+                           'source': 'https://synthetic.edu.cn/old', 'period': '2024'}], 'revision': 1}
+    job = outreach_job(IDENTITY_JOB, 1, NOW, status='succeeded', stage='complete', papers=[],
+                       projects=[project], sources=[source], intent_snapshot=snapshot)
+    posts = []
+    document = {'id': DRAFT, 'kind': 'outreach', 'title': '【示例】改名后的草稿', 'revision': 1, 'reviewed': False,
+                'body': '【示例】草稿正文', 'missing_information': [], 'requirements': '', 'language': 'zh',
+                'generation_version': 'fixture', 'created_at': NOW, 'updated_at': NOW}
+
+    def routes(method, path, query, body):
+        if path == '/mentor-outreach/capabilities':
+            return {'ready': True, 'note': ''}
+        if path in ('/mentor-intents', '/mentor-outreach/jobs'):
+            return [] if path.endswith('jobs') else {'items': [], 'total': 0, 'active': 0, 'archived': 0}
+        if path == '/profile-intake':
+            return {'draft': None, 'latest': {'profile_revision': 2}, 'revisions': []}
+        if path == '/materials/files':
+            return []
+        if path == '/applications/projects':
+            return {'items': [], 'total': 0, 'limit': 30, 'offset': 0}
+        if path == f'/mentor-outreach/jobs/{IDENTITY_JOB}' and method == 'GET':
+            return job
+        if path == f'/mentor-outreach/jobs/{IDENTITY_JOB}/drafts' and method == 'GET':
+            return []
+        if path == f'/mentor-outreach/jobs/{IDENTITY_JOB}/drafts' and method == 'POST':
+            posts.append(body)
+            return document
+        return None
+
+    seen = fixture(page, routes)
+    page.goto(f'{SITE}/mentor-outreach?job={IDENTITY_JOB}')
+    research = page.locator('.outreach-research')
+    expect(research.get_by_role('status')).to_have_text('导师身份已变更，原有的匹配记录与自存资料已隔离。')
+    expect(research).not_to_contain_text('旧判断不应显示')
+    expect(research).not_to_contain_text('旧研究方向不应显示')
+    expect(research).not_to_contain_text('旧笔记不应显示')
+    expect(research).to_contain_text('【示例】新检索项目')
+    expect(research).to_contain_text('【示例】新项目原文')
+    expect(research.get_by_role('link', name='查看公开来源')).to_have_attribute('href', source['url'])
+    project_box = research.get_by_role('checkbox')
+    expect(project_box).to_have_count(1)
+    project_box.check()
+    confirm = page.get_by_label('已核对导师姓名、院校和公开身份')
+    expect(confirm).not_to_be_checked()
+    confirm.check()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith(f'/mentor-outreach/jobs/{IDENTITY_JOB}/drafts')):
+        page.get_by_role('button', name='生成联系草稿').click()
+    signature = json.dumps(['【示例】新检索项目', '2025', 'S1', '【示例】新项目原文'], ensure_ascii=False, separators=(',', ':'))
+    assert posts and posts[-1]['project_ids'] == [0] and posts[-1]['project_signatures'] == [signature], posts[-1:]
+    # Without newly retrieved projects the isolation notice still appears.
+    job['projects'] = []
+    page.reload()
+    research = page.locator('.outreach-research')
+    expect(research.get_by_role('status')).to_have_text('导师身份已变更，原有的匹配记录与自存资料已隔离。')
+    expect(research.get_by_role('checkbox')).to_have_count(0)
+    assert not seen['unexpected'], seen['unexpected']
+    page.context.close()
+    print(f'{width}px identity changed projects: PASS', flush=True)
+
+
 if __name__ == '__main__':
     PROOF.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
@@ -458,4 +530,5 @@ if __name__ == '__main__':
             verify_reading_redirect(browser, width)
             verify_outreach(browser, width)
             verify_saved_links_ownership(browser, width)
+            verify_identity_changed_projects(browser, width)
         browser.close()
