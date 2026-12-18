@@ -355,6 +355,8 @@ def storage_snapshot_lock():
         except KeyError:
             service_user = None
         if service_user is not None and os.geteuid() == 0:
+            os.chown(path.parent, service_user.pw_uid, service_user.pw_gid)
+            os.chmod(path.parent, 0o700)
             os.fchown(descriptor, service_user.pw_uid, service_user.pw_gid)
             os.fchmod(descriptor, 0o600)
         fcntl.flock(descriptor, fcntl.LOCK_EX)
@@ -397,7 +399,8 @@ def repair_artifact_references(target, files):
                 if not unit.get('image_ready'):
                     continue
                 expected = target / 'xhs-app/reading' / job_id / (unit['id'] + '.jpg')
-                if expected.is_file() and not expected.is_symlink():
+                expected_hash = unit.get('preview_sha256')
+                if expected.is_file() and not expected.is_symlink() and (not expected_hash or digest(expected) == expected_hash):
                     continue
                 sources = [STATE / 'xhs-app/reading' / job_id / (unit['id'] + '.jpg')]
                 candidates = sorted((STATE / 'xhs-app/reading/.deleted').glob(job_id + '-*'), key=lambda item: item.stat().st_mtime_ns, reverse=True)
@@ -405,7 +408,7 @@ def repair_artifact_references(target, files):
                 sources.extend(folder / (unit['id'] + '.jpg') for folder in candidates)
                 recovered = False
                 for source in sources:
-                    if source.is_file() and not source.is_symlink():
+                    if source.is_file() and not source.is_symlink() and (not expected_hash or digest(source) == expected_hash):
                         expected.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
                         shutil.copy2(source, expected);expected.chmod(0o600)
                         files[str(expected.relative_to(target))] = digest(expected);recovered = True;break

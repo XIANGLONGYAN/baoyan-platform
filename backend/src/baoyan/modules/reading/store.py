@@ -1,6 +1,6 @@
 from contextlib import contextmanager
 from datetime import datetime,timezone
-import hashlib,json,os,sqlite3,tempfile
+import hashlib,json,os,shutil,sqlite3,tempfile
 from pathlib import Path
 from uuid import uuid4
 from .schemas import Job,Unit
@@ -131,7 +131,7 @@ class ReadingStore:
             unit.update(corrected_text=payload.corrected_text,reviewed=payload.reviewed,revision=unit['revision']+1)
             db.execute('UPDATE reading_units SET body=? WHERE id=?',(dump(unit),str(identifier)))
             job['summary']=None;job['revision']+=1;self._save(db,job)
-        return unit
+        return {key: unit[key] for key in Unit.model_fields}
     def summarize(self,owner,identifier,payload):
         fingerprint=self._fingerprint(payload,identifier)
         with self.db() as db:
