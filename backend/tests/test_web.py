@@ -429,3 +429,28 @@ def test_logged_out_session_cannot_steer_search(web):
     assert client.post(url, json=payload, headers=HEADERS).status_code == 404
     assert client.post("/web-api/auth/logout", headers=HEADERS).is_success
     assert client.post(url, json=payload, headers=HEADERS).status_code == 401
+
+
+def test_startup_creates_keyword_tables_and_preserves_existing_messages(tmp_path, monkeypatch):
+    from baoyan.modules.message_sources import inbox
+
+    for name in ("MODEL_API_BASE", "MODEL_API_KEY", "MODEL_NAME"):
+        monkeypatch.delenv(name, raising=False)
+    settings = Settings(tmp_path / "data", KEY)
+    message_db = settings.data_dir / "message-sources.sqlite3"
+    settings.data_dir.mkdir(parents=True)
+    with inbox.database(message_db) as db:
+        db.execute("INSERT INTO subscriptions VALUES ('alice','wechat','[\"夏令营\"]')")
+        db.execute("INSERT INTO alerts(owner,source,event,content) VALUES ('alice','wechat','old','旧消息')")
+    frontend = tmp_path / "frontend"
+    frontend.mkdir()
+    (frontend / "index.html").write_text("<html></html>")
+    app = create_web_app(settings, account_settings=AccountSettings(data_dir=tmp_path / "accounts", public_origin=ORIGIN),
+                         store=TaskStore(settings.database), enqueue=[].append, frontend_dir=frontend,
+                         dev_origin="http://127.0.0.1:5173")
+    with TestClient(app, base_url=ORIGIN, client=("127.0.0.1", 12345)):
+        with closing(sqlite3.connect(message_db)) as db:
+            names = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type IN ('table','trigger')")}
+            assert {"keyword_watches", "keyword_zhihu_starts", "clear_zhihu_start"} <= names
+            assert db.execute("SELECT content FROM alerts WHERE event='old'").fetchone() == ("旧消息",)
+            assert db.execute("SELECT keywords FROM subscriptions WHERE owner='alice'").fetchone() == ('["夏令营"]',)

@@ -417,6 +417,11 @@ def create_web_app(
             revisions.init()
             library.init()
             prepare_messages(message_path)
+            # Keyword subscriptions and their triggers exist before the first
+            # request or scheduler tick on a fresh or legacy database.
+            from baoyan.modules.message_sources.scheduled import connect as connect_keywords
+            with connect_keywords(message_path):
+                pass
             yield
         finally:
             await accounts.close()

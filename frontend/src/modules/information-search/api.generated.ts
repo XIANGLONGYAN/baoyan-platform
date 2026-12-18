@@ -1433,6 +1433,8 @@ export interface components {
         };
         /** Reference */
         Reference: {
+            /** Index */
+            index?: number | null;
             /**
              * Read Status
              * @default source_link
@@ -1887,6 +1889,8 @@ export interface components {
              * @enum {string}
              */
             mode: "account" | "article" | "topic";
+            /** Original Name */
+            original_name?: string | null;
             /** Query */
             query: string;
         };

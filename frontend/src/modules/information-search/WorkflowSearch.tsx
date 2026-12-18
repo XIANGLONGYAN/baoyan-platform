@@ -16,7 +16,7 @@ import DiandianTurnResult, { DiandianRecovery } from './DiandianTurnResult';
 import XhsSearchRecovery from './XhsSearchRecovery';
 import CandidateReading from './CandidateReading';
 import { suggestedSearch } from './workflowSuggestedSearch';
-import { linkPlatform, organizeResults, safeWechatArticle, safeZhihuUrl } from './workflowResults';
+import { displayedCardIds, linkPlatform, organizeResults, safeWechatArticle, safeZhihuUrl } from './workflowResults';
 import type { components } from './api.generated';
 import './experience-layout.css';
 
@@ -555,7 +555,7 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
       if(attempt.current?.signature!==signature){
         const id=task_id||crypto.randomUUID();
         attempt.current={signature,body:{task_id:id,turn_id:crypto.randomUUID(),expected_scope_version:scopeVersion,question:input,model_choice:model,
-          displayed_turn_id:more?display?.turn_id:null,displayed_doc_ids:more?display?.cards.map(c=>c.doc_id)||[]:[]}};
+          displayed_turn_id:more?display?.turn_id:null,displayed_doc_ids:more&&display?displayedCardIds(display):[]}};
       }
       const body=attempt.current.body;
       setWechatPromptTurn(body.turn_id);

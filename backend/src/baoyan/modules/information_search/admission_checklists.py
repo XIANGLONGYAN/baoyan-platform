@@ -333,23 +333,24 @@ def restore(data, goal, prior, question):
                        or row.get('retrieval_method') not in ('browser', 'official_reader') for row in (card, doc))):
             continue
         heading, *labels = re.split(r'\s*[-—|｜]\s*', doc['title'].strip())
-        match = re.fullmatch(re.escape(school) + r'([\u4e00-\u9fff]{2,20}(?:学院|研究院|学部))' + year
-                             + r'[年级]接收(?:推荐免试|推免)(?:攻读)?(?:硕士学位|硕士)?研究生'
+        match = re.fullmatch(r'(' + re.escape(school) + r')([\u4e00-\u9fff]{2,20}(?:学院|研究院|学部))(' + year
+                             + r'[年级])接收(?:推荐免试|推免)(?:攻读)?(?:硕士学位|硕士)?研究生'
                                r'(?:（含直博生）)?(?:工作细则|实施细则|工作办法|通知)', heading)
-        if (not match or re.search('专项|夏令营|大学|直博|联合培养', match[1])
-                or any(label not in (school, match[1], school + match[1]) for label in labels)):
+        if (not match or re.search('专项|夏令营|大学|直博|联合培养', match[2])
+                or any(label not in (school, match[2], school + match[2]) for label in labels)):
             continue
         section = numbered_list(doc.get('body', ''), year)
         displayed = numbered_list(card.get('read_text', ''), year)
         if not section or not displayed or section.split() != displayed.split():
             continue
-        unit = match[1]
+        unit, span = match[2], match[3]
         if unit in matches:  # Two versions from one unit cannot be reconciled by title alone.
             return
-        matches[unit] = (doc, section)
-    for unit, (doc, section) in list(matches.items())[:2]:
+        matches[unit] = (doc, section, span)
+    for unit, (doc, section, span) in list(matches.items())[:2]:
         did = doc['doc_id']
-        label = f'{school}{unit}（{year}级）'
+        # Keep the source wording ("2026年" / "2026级"); never turn a notice year into a grade.
+        label = f'{school}{unit}（{span}）'
         quote = '\n'.join(line.strip() for line in section.splitlines() if line.strip())
         ref = dict(doc_id=did, evidence_id='application_list', url=doc['url'], label=doc['title'])
         data.setdefault('answer_blocks', []).append(dict(

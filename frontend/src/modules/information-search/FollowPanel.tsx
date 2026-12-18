@@ -40,9 +40,11 @@ export async function fetchSourceFollows(signal:AbortSignal, expectedUser?:strin
 }
 
 type LookupMode = NonNullable<components['schemas']['WechatAccountLookup']['mode']>;
-async function lookupAccounts(query: string, mode: LookupMode = 'account', expectedUser?: string, signal?: AbortSignal) {
+async function lookupAccounts(query: string, mode: LookupMode = 'account', expectedUser?: string, signal?: AbortSignal,
+                              originalName?: string) {
   const items = await request<AccountMatch[]>('/information-search/wechat-account-lookup', {
-    method: 'POST', body: JSON.stringify({ query, mode }), expectedUser, signal,
+    method: 'POST', body: JSON.stringify({ query, mode, ...(originalName ? { original_name: originalName } : {}) }),
+    expectedUser, signal,
   });
   // An incomplete candidate list cannot establish that an exact name is unique.
   if (!Array.isArray(items) || items.some(item => !publisherId(item?.publisher_id)
@@ -124,7 +126,8 @@ function BatchWechatFollow({ changed, follows, accounts, initialInput, close }: 
       const { name, verificationUrl: url } = row;
       if (!url || !owner) return row;
       try {
-        const results = await lookupAccounts(row.retryByName ? name : url, 'account', owner);
+        const results = await lookupAccounts(row.retryByName ? name : url, 'account', owner, undefined,
+          row.retryByName ? undefined : name);
         const match = exactMatch(name, results.filter(item => draftOriginal(item.url) === url));
         if (!match || (row.match && row.match.publisher_id !== match.publisher_id)) {
           return { name, message: '未核实为同名公众号，未添加关注。' };
@@ -469,7 +472,8 @@ export default function FollowPanel({ discovery, candidates, initialOpen=false, 
       query: string; mode: typeof lookupMode; original?: string; signal: AbortSignal; alternate: boolean;
     }) => {
       const reviewed = !!original && !alternate && restored?.retryByName && original === restored.url && query === restored.name;
-      const items = await lookupAccounts(reviewed ? query : original ?? query, mode, owner, signal);
+      const items = await lookupAccounts(reviewed ? query : original ?? query, mode, owner, signal,
+        original && !reviewed ? query : undefined);
       signal.throwIfAborted();
       const matching = original ? items.filter(match => (reviewed ? draftOriginal(match.url) : match.url) === original &&
         (!restored?.publisher || match.publisher_id === restored.publisher)) : items;

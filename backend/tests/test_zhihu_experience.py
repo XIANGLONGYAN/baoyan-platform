@@ -97,7 +97,7 @@ async def test_off_topic_interview_retry(monkeypatch, mode):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('mode', ['guide', 'wrong_track', 'no_better', 'timeout', 'specific', 'no_scope'])
+@pytest.mark.parametrize('mode', ['guide', 'wrong_track', 'no_better', 'timeout', 'denied', 'unavailable', 'specific', 'no_scope'])
 async def test_generic_lead_does_not_prevent_scoped_interview_search(monkeypatch, mode):
     from dataclasses import replace
     from baoyan.modules.information_search.zhihu_body import interview_retry
@@ -123,6 +123,10 @@ async def test_generic_lead_does_not_prevent_scoped_interview_search(monkeypatch
                 return [article] if mode == 'specific' else [guide]
             if mode == 'timeout':
                 raise TimeoutError
+            if mode == 'denied':
+                raise ZhihuSearchError('ZHIHU_FREE_QUOTA_UNAVAILABLE')
+            if mode == 'unavailable':
+                raise ZhihuSearchError('ZHIHU_HTTP_503')
             return [guide] if mode == 'no_better' else [guide, article]
 
         select_excerpts = staticmethod(forbidden)
@@ -130,7 +134,7 @@ async def test_generic_lead_does_not_prevent_scoped_interview_search(monkeypatch
     with routing_scope(question, [], interview_retry=interview_retry(question, goal)):
         hits = await zhihu_sources(Search(), query)
     assert calls == ([query] if mode in ('specific', 'no_scope') else [query, '西安交大 材料 保研 面试'])
-    assert [h['url'] for h in hits] == ([FIRST] if mode in ('no_better', 'timeout', 'no_scope') else [SECOND])
+    assert [h['url'] for h in hits] == ([FIRST] if mode in ('no_better', 'timeout', 'denied', 'unavailable', 'no_scope') else [SECOND])
 
 
 @pytest.mark.asyncio
