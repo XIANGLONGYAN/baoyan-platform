@@ -582,12 +582,17 @@ async def test_followup_uses_same_original_without_searching_other_departments(t
                      '现将提交时间变更为9月12日18:00。', '9月10日'),
     ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
                      '现将提交时间提前两天至9月8日18:00。', '9月10日'),
+    ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
+                     '现将提交时间提前 2 天至9月8日18:00。', '9月10日'),
     ('最迟哪天提交？', '示例大学2027年推免章程\n“示例大学推免预报名系统”开放报名时间为8月1日10时至8月22日18时。\n'
                      '申请人须按照学院预报名通知的要求通过系统上传以下材料：\n（1）成绩单。\n'
                      '考生须在预报名截止前上传上述材料。\n9月21日开始注册。\n现将预报名时间提前至8月20日18时。', '8月22日'),
     ('最迟哪天提交？', '示例大学2027年推免章程\n“示例大学推免预报名系统”开放报名时间为8月1日10时至8月22日18时。\n'
                      '申请人须按照学院预报名通知的要求通过系统上传以下材料：\n（1）成绩单。\n'
                      '考生须在预报名截止前上传上述材料。\n9月21日开始注册。\n现将预报名时间提前两天至8月20日18时。', '8月22日'),
+    ('最迟哪天提交？', '示例大学2027年推免章程\n“示例大学推免预报名系统”开放报名时间为8月1日10时至8月22日18时。\n'
+                     '申请人须按照学院预报名通知的要求通过系统上传以下材料：\n（1）成绩单。\n'
+                     '考生须在预报名截止前上传上述材料。\n9月21日开始注册。\n现将预报名时间提前 2 天至8月20日18时。', '8月22日'),
 ])
 async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_path, question, body_text, date):
     fixture = Fixture()
@@ -599,7 +604,8 @@ async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_pat
         if stage == 'interpret':
             return dict(action='ready', scope_patch={
                 f'goals.g1.{k}': dict(field(v), source='turn:'+data['turn_id'])
-                for k, v in dict(school='示例大学', platforms=['official'], content='推免报名材料').items()})
+                for k, v in dict(school='示例大学', platforms=['official'], content='推免报名材料',
+                                 time_range='2027年').items()})
         result = await original_model(stage, data, choice, schema)
         if stage == 'assess':
             for item in result['items']:

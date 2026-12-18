@@ -90,26 +90,48 @@ _NOTE_ALIASES = {**SCHOOL_NAMES, '上海交大': '上海交通大学', '上交':
 _CAMPUS_PREFIX = r'(?:^|[【(,、!#|·:/]|保研到?|上岸|录取于|圆梦|20\d\d[届年]?)'
 _CAMPUS_SUFFIX = (r'(?=$|[】),、!#|·:/]|20\d\d|夏令营|保研|推免|预推|面经|面试|招生|直博|'
                   r'计算机|集成电路|电子|软件|人工智能|化学|物理|生物|数学|经管|法学|材料学院|院系|学院)')
-# Ordinary phrases such as 全国大学生… are not another campus; a school name
-# has a place-like prefix (西北大学, 东北大学) that is not one of these.
-_NON_SCHOOL_PREFIXES = {'全国', '中国', '各校', '各高校', '高校', '在校', '本科', '优秀',
-                        '当代', '青年', '普通', '全体', '众多', '重点', '一流', '名牌'}
-_STUDENT_DEPARTMENT = re.compile(
-    r'^(?:命科学|物(?:理|[\u4e00-\u9fff]{0,4}学|学院|系|科学|工程|技术|类|医学|制药|信息)|'
-    r'科(?:学|院)|态(?:学)?|农(?:学|林)|医(?:学|院)|药(?:学|院)|数(?:学|院)|化(?:学|院)|'
-    r'计算机|软件|人工智能|电子|通信|机械|土木|材料|经济|管理|金融|法学)')
+# A complete school name (西北大学, 华东师范大学) starts with a place or a known
+# university stem; an arbitrary two-character word before 大学 (看重大学生…)
+# is not another campus.
+_SCHOOL_PREFIXES = {
+    '北京', '上海', '天津', '重庆', '河北', '山西', '辽宁', '吉林', '黑龙江', '江苏',
+    '浙江', '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '海南',
+    '四川', '贵州', '云南', '陕西', '甘肃', '青海', '台湾', '内蒙古', '广西', '西藏',
+    '宁夏', '新疆', '香港', '澳门', '东北', '西北', '华北', '华东', '华南', '华中',
+    '西南', '中南', '东南', '南京', '武汉', '西安', '广州', '深圳', '杭州', '苏州',
+    '成都', '厦门', '合肥', '济南', '青岛', '大连', '兰州', '郑州', '长沙', '南昌',
+    '福州', '昆明', '贵阳', '南宁', '太原', '石家庄', '哈尔滨', '长春', '沈阳',
+    '呼和浩特', '乌鲁木齐', '银川', '西宁', '拉萨', '海口', '汕头', '宁波', '温州',
+    '扬州', '湘潭', '延边', '石河子', '燕山', '暨南', '华侨', '东华', '西华', '南华',
+    '北华', '河海', '江南', '齐鲁', '清华', '复旦', '南开', '同济', '协和', '中山',
+    '中国', '对外',
+    *(name[:2] for name in SCHOOL_NAMES.values() if len(name) >= 2),
+}
+_SCHOOL_KINDS = (
+    '师范|理工|科技|科学|工业|农业|医科|财经|政法|外语|外国语|民族|邮电|电子|交通|传媒|'
+    '艺术|体育|海洋|石油|地质|矿业|林业|电力|化工|建筑|工商|商业|计量|审计|海关|公安|'
+    '国防|航空|航天|航海|海事|水利|水电|中医药|药科|中医|音乐|美术|电影|戏剧|舞蹈|'
+    '语言|新闻|出版|纺织|服装|食品|轻工|冶金|机械|电机|动力|信息|工程|职业|应用|技术|'
+    '教育|人民|警察|军事|女子|联合|财经政法|经济贸易'
+)
+_OTHER_UNIVERSITY = re.compile(
+    r'(?:' + '|'.join(sorted(_SCHOOL_PREFIXES, key=len, reverse=True)) + r')'
+    r'(?:(?:' + _SCHOOL_KINDS + r')){0,2}大学')
+# Words that follow 大学生 when it means a college student, not a school name.
+_STUDENT_ACTIVITY = re.compile(
+    r'^(?:数学建模|数学竞赛|物理(?:竞赛|实验)|化学竞赛|英语|挑战杯|创新创业|职业规划|'
+    r'社会实践|三下乡|支教|志愿者|运动会|社团|就业|创业|实习|暑期|寒假|科技|文体|艺术|'
+    r'辩论|演讲|征文|摄影|篮球|足球|机器人|电子设计|程序设计|竞赛|比赛|活动|大赛|在线|网|'
+    r'经验|分享|学习|生活|日常|日记|vlog|Vlog)')
 
 
 def _other_university(text):
     """Recognise another campus by its complete school name, e.g. 西北大学."""
-    for match in re.finditer('大学', text):
-        prefix = text[max(0, match.start() - 2):match.start()]
-        if not re.fullmatch(r'[\u4e00-\u9fff]{2}', prefix) or prefix in _NON_SCHOOL_PREFIXES:
-            continue
+    for match in _OTHER_UNIVERSITY.finditer(text):
         rest = text[match.end():]
-        # 大学生 followed by an ordinary activity is a student phrase, not a
-        # campus; followed by a department (生物学院/生态学/生科院) it is a school.
-        if rest.startswith('生') and not _STUDENT_DEPARTMENT.match(rest[1:]):
+        # 大学生 followed by an ordinary student activity is a student phrase.
+        if rest.startswith('生') and (_STUDENT_ACTIVITY.match(rest[1:])
+                                      and '大学' not in match.group(0)[:-2]):
             continue
         return True
     return False
