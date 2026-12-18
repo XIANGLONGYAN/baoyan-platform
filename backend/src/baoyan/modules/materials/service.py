@@ -89,21 +89,30 @@ async def generate(store: MaterialStore, profiles, owner, payload: GenerateWrite
         raise MaterialError('FILE_NOT_FOUND', 404)
     if any(not item.text.strip() for item in attachments):
         raise MaterialError('FILE_TEXT_UNAVAILABLE', 422)
+    fingerprint_body=payload.model_dump(mode='json')
+    if payload.folder_id is None:
+        fingerprint_body.pop('folder_id', None)  # Keep receipts made before folders were introduced replayable.
+    if mentor_context is not None:
+        fingerprint_body['mentor_context']=mentor_context.model_dump(mode='json')
+        fingerprint_body['mentor_evidence']=[e.model_dump() for e in extra_evidence or []]
+        fingerprint_body['fingerprint_version']=2
+    fingerprint = hashlib.sha256(canonical(fingerprint_body).encode()).hexdigest()
+    accepted = {fingerprint}
+    if legacy_requirements is not None and legacy_requirements != payload.requirements:
+        legacy_body = {key: value for key, value in fingerprint_body.items() if key != 'fingerprint_version'}
+        legacy_body['requirements'] = legacy_requirements
+        accepted.add(hashlib.sha256(canonical(legacy_body).encode()).hexdigest())
+    # Replay a saved receipt before building evidence or applying today's size limit:
+    # drafts accepted under an older prompt must stay readable.
+    existing = store.replay(owner, payload.request_id, fingerprint, accepted=accepted)
+    if existing:
+        return store.read(owner, existing)
     evidence = facts_for(profile, attachments)
     if extra_evidence:evidence.extend(extra_evidence)
     if payload.requirements.strip():
         evidence.append(Evidence(id='T1', source='用户提供的目标与要求（不是既有经历）', text=payload.requirements, confirmed=False, role='task_requirements'))
     if len(canonical([e.model_dump() for e in evidence])) > 65000 or len(evidence) > 500:
         raise MaterialError('MATERIAL_CONTEXT_TOO_LARGE', 422)
-    fingerprint_body=payload.model_dump(mode='json')
-    if payload.folder_id is None:
-        fingerprint_body.pop('folder_id', None)  # Keep receipts made before folders were introduced replayable.
-    if mentor_context is not None:fingerprint_body['mentor_context']=mentor_context.model_dump(mode='json');fingerprint_body['mentor_evidence']=[e.model_dump() for e in extra_evidence or []]
-    fingerprint = hashlib.sha256(canonical(fingerprint_body).encode()).hexdigest()
-    accepted = {fingerprint}
-    if legacy_requirements is not None and legacy_requirements != payload.requirements:
-        legacy_body = {**fingerprint_body, 'requirements': legacy_requirements}
-        accepted.add(hashlib.sha256(canonical(legacy_body).encode()).hexdigest())
     existing = store.reserve(owner, payload.request_id, fingerprint, accepted=accepted)
     if existing:
         return store.read(owner, existing)

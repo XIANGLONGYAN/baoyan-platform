@@ -319,7 +319,7 @@ def verify_outreach(browser, width):
     expect(page.locator('.outreach-preview')).to_contain_text('我在阅读您的《社交媒体中的健康谣言传播》时留意到')
     kind, body = posts[-1]
     assert kind == 'draft' and {k: v for k, v in body.items() if k != 'request_id'} == {
-        'match_index': None, 'use_my_reason': False, 'use_research': False, 'note_ids': [], 'project_ids': [],
+        'match_index': None, 'use_my_reason': False, 'use_research': False, 'note_ids': [], 'project_ids': [], 'project_signatures': [],
         'paper_ids': ['P1'], 'reading_paper_ids': [], 'requirements': '【示例】重点介绍舆情分析项目中本人负责的数据清洗。', 'language': 'zh', 'attachment_ids': [],
         'target_confirmed': True, 'paper_author_confirmed': True, 'use_profile': False}, body
     expect(page.locator('select[name=saved-outreach]')).to_have_value(DRAFT)
@@ -438,12 +438,13 @@ def verify_saved_links_ownership(browser, width):
 
     mode['versions'] = 'error'
     page.goto(f'{SITE}/mentor-outreach?intent={INTENT}')
-    expect(page.get_by_role('status')).to_contain_text('暂时无法读取历史版本，已隐藏自存资料链接。')
-    expect(page.get_by_role('button', name='核对论文链接')).to_have_count(0)
-    expect(page.get_by_role('button', name='核对项目链接')).to_have_count(0)
+    research = page.locator('.outreach-research')
+    expect(research.get_by_role('status')).to_contain_text('暂时无法读取历史版本，已隐藏自存资料链接。')
+    expect(research.get_by_role('button', name='核对论文链接')).to_have_count(0)
+    expect(research.get_by_role('button', name='核对项目链接')).to_have_count(0)
     mode['versions'] = 'ready'
-    page.get_by_role('button', name='重试').click()
-    expect(page.get_by_role('button', name='核对论文链接')).to_be_visible()
+    research.get_by_role('button', name='重试').click()
+    expect(research.get_by_role('button', name='核对论文链接')).to_be_visible()
     assert not seen['unexpected'], seen['unexpected']
     page.context.close()
     print(f'{width}px saved links ownership: PASS', flush=True)

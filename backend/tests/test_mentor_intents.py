@@ -100,9 +100,17 @@ def test_evidence_handoff_uses_saved_version_and_explicit_selection(prepared, mo
         return Generated(title='联系草稿', body='张老师您好，我想了解平台治理项目。', evidence_ids=['M0','IN1','IJ0'],missing_information=[]),{},'synthetic-model'
     monkeypatch.setattr(materials,'call_model',draft)
     path = f"{OUTREACH}/{job['id']}/drafts"
-    draft_body = dict(use_profile=False,request_id=str(uuid4()),target_confirmed=True,use_research=True,note_ids=[1],project_ids=[0])
-    for invalid in [dict(note_ids=[0]),dict(note_ids=[-1]),dict(project_ids=[4]),dict(note_ids=[1,1])]:
+    project = finished['projects'][0]
+    project_signature = json.dumps([project['title'], project['period'] or '',
+                                    project['evidence']['source_id'], project['evidence']['quote']],
+                                   ensure_ascii=False, separators=(',', ':'))
+    draft_body = dict(use_profile=False,request_id=str(uuid4()),target_confirmed=True,use_research=True,
+                      note_ids=[1],project_ids=[0],project_signatures=[project_signature])
+    for invalid in [dict(note_ids=[0]),dict(note_ids=[-1]),dict(project_ids=[4],project_signatures=['x']),
+                    dict(project_ids=[0],project_signatures=[]),dict(note_ids=[1,1])]:
         assert client.post(path,json={**draft_body,**invalid},headers=HEADERS).status_code == 422
+    stale = client.post(path,json={**draft_body,'project_signatures':['stale']},headers=HEADERS)
+    assert stale.status_code == 409 and stale.json()['detail']['code'] == 'OUTREACH_PROJECTS_CHANGED'
     result = client.post(path,json=draft_body,headers=HEADERS)
     assert result.status_code == 200, result.text
     assert result.json()['mentor_context']['source_refs'] == ['DS1']
@@ -139,6 +147,26 @@ def test_edited_identity_cannot_reuse_old_person_evidence(prepared):
         assert job['intent_snapshot']['revision'] == edited.json()['revision']
         assert not job['intent_snapshot']['matches'] and not job['intent_snapshot']['notes']
         assert not job['intent_snapshot']['contact_email'] and not job['target']['official_profile']
+
+
+def test_identity_switch_blocks_percent_equivalent_note_links(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    info = item['preferences']['personal_info']
+    other, _ = edit(client, item, personal_info={**info, 'name': '另一位老师', 'research_notes': [
+        dict(kind='project', text='乙的项目', source='https://synthetic.edu.cn/中', period='2024')]})
+    assert other.status_code == 200, other.text
+    back, _ = edit(client, other.json(), personal_info={**info, 'research_notes': []})
+    assert back.status_code == 200, back.text
+    pasted = 'https://synthetic.edu.cn/%E4%B8%AD'
+    response = client.post(OUTREACH, json={'request_id': str(uuid4()), 'intent_id': item['id'],
+                                           'paper_urls': [pasted]}, headers=HEADERS)
+    assert response.status_code == 202, response.text
+    assert response.json()['request']['paper_urls'] == []
+    bad = client.post(OUTREACH, json={'request_id': str(uuid4()), 'intent_id': item['id'],
+                                      'paper_urls': ['https://example.org/paper/a']}, headers=HEADERS)
+    assert bad.status_code == 422
 
 
 def test_identity_edit_keeps_links_recorded_for_the_new_teacher(prepared):

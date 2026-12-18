@@ -76,7 +76,7 @@ export default function PersonalInfoEditor({ item, saved }: { item: api.Intent; 
     <div className="intent-form-grid"><label>大导/小导<select value={role} onChange={e => setRole(e.target.value as typeof role)}><option value="">未标注</option><option value="大导">大导</option><option value="小导">小导</option></select></label>
       <label>相关大导姓名<textarea aria-label="相关大导姓名" rows={2} value={seniors} maxLength={3029} onChange={e => setSeniors(e.target.value)} placeholder="多个姓名用逗号或换行分隔" /></label>
       <label>相关小导姓名<textarea aria-label="相关小导姓名" rows={2} value={juniors} maxLength={3029} onChange={e => setJuniors(e.target.value)} placeholder="多个姓名用逗号或换行分隔" /></label></div>
-    <ResearchNotesEditor notes={notes} onChange={setNotes} />
+    <ResearchNotesEditor notes={notes} onChange={setNotes} disabled={update.isPending} />
     <h4>自定义信息</h4>{custom.map((field, index) => <div className="intent-form-grid" key={index}>
       <label>信息名称<input required maxLength={100} value={field.name} onChange={e => setCustom(custom.map((f, i) => i === index ? { ...f, name: e.target.value } : f))} /></label>
       <label>信息内容<textarea aria-label="信息内容" rows={3} maxLength={4000} value={field.value} onChange={e => setCustom(custom.map((f, i) => i === index ? { ...f, value: e.target.value } : f))} /></label>

@@ -101,6 +101,7 @@ class Generate(Input):
     use_profile:bool=True
     use_research:bool=False
     project_ids:list[int]=Field(default_factory=list,max_length=5)
+    project_signatures:list[str]=Field(default_factory=list,max_length=5)
     note_ids:list[int]=Field(default_factory=list,max_length=5)
     profile_revision:int|None=Field(default=None,ge=1)
     paper_ids:list[str]=Field(default_factory=list,max_length=3)
@@ -120,6 +121,11 @@ class Generate(Input):
     def distinct(cls,ids):
         if len(set(ids))!=len(ids):raise ValueError('论文编号不可重复')
         return ids
+    @model_validator(mode='after')
+    def confirm_projects(self):
+        if len(self.project_signatures)!=len(self.project_ids):
+            raise ValueError('请确认所选项目依据')
+        return self
 
 class Adopt(Input):
     request_id:UUID
