@@ -61,21 +61,36 @@ def _note_match_key(note):
 
 
 def inherit_note_ids(notes, previous):
-    """Keep a note's id across edits; new or replaced notes receive a fresh id."""
+    """Keep a note's id across edits; new or replaced notes receive a fresh id.
+
+    A submitted id is honoured only when the previous version recorded the same
+    kind, text and source under it. Replacing a note's content in place therefore
+    starts a new identity instead of returning to the previous teacher.
+    """
     from uuid import uuid4
+    by_id = {}
     available = {}
     for before in previous or []:
-        if isinstance(before, dict) and str(before.get('id') or '').strip():
-            available.setdefault(_note_match_key(before), []).append(str(before['id']).strip())
+        if not isinstance(before, dict):
+            continue
+        identifier = str(before.get('id') or '').strip()
+        if not identifier or identifier in by_id:
+            continue
+        key = _note_match_key(before)
+        by_id[identifier] = key
+        available.setdefault(key, []).append(identifier)
+    used = set()
     result = []
     for note in notes or []:
         if not isinstance(note, dict):
             result.append(note)
             continue
+        key = _note_match_key(note)
         value = str(note.get('id') or '').strip()
-        if not value:
-            candidates = available.get(_note_match_key(note))
-            value = candidates.pop(0) if candidates else str(uuid4())
+        if not (value and by_id.get(value) == key and value not in used):
+            candidates = [identifier for identifier in available.get(key, []) if identifier not in used]
+            value = candidates[0] if candidates else str(uuid4())
+        used.add(value)
         result.append({**note, 'id': value})
     return result
 
@@ -113,6 +128,32 @@ def homepage_owner(versions):
     return None
 
 
+IDENTITY_FIELDS = ('name', 'school', 'department')
+ISOLATED_FIELDS = tuple(field for field in PersonalInfo.model_fields
+                        if field not in (*IDENTITY_FIELDS, 'homepage', 'research_notes'))
+
+
+def _field_value(value):
+    if value is None or value == '' or (isinstance(value, (dict, list)) and not value):
+        return ''
+    if isinstance(value, (dict, list)):
+        import json
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, default=str)
+    return str(value).strip()
+
+
+def field_owner(versions, field, value):
+    """Identity under which a non-empty personal field value was first recorded."""
+    key = _field_value(value)
+    if not key:
+        return None
+    for row in sorted(versions, key=lambda r: r['revision']):
+        info = row['preferences'].get('personal_info') or {}
+        if _field_value(info.get(field)) == key:
+            return identity_of(row)
+    return None
+
+
 def matches(row):
     if row.get('matches'):
         return row['matches']
@@ -144,6 +185,16 @@ def for_outreach(row, profile_revision, *, networks=None, owner=None, versions=N
                                if owners.get(note_key(note.model_dump()), current) == current]
         if info.homepage and homepage_owner(versions) != current:
             info.homepage = ''
+        # Email, research interests and personal match notes follow the same rule:
+        # values first entered under another teacher never return after a rename round trip.
+        defaults = PersonalInfo().model_dump()
+        resets = {}
+        for field in ISOLATED_FIELDS:
+            value_owner = field_owner(versions, field, getattr(info, field))
+            if value_owner is not None and value_owner != current:
+                resets[field] = defaults[field]
+        if resets:
+            info = info.model_copy(update=resets)
     if info.homepage:
         target['official_profile'] = official_url(info.homepage)
     if not changed_identity and not target.get('official_profile'):

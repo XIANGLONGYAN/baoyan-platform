@@ -964,3 +964,51 @@ def test_resume_respects_engine_reserved_model_requests(tmp_path):
     current=store.get(job['id']);current['result']['usage']['research_model_requests']=budget-2
     store.save(current)
     assert not can_resume_job(store.get(job['id']))
+
+
+def test_roster_extraction_pending_requires_research_budget(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict, can_resume_job, model_budget, public_job
+    store,job=start(tmp_path)
+    budget=model_budget(job)
+    job['status']='failed';job['stage']='researching'
+    job['_state']['research']={'stop':{'task':'roster','complete':False,'reason':'预算'}}
+    job['result']['usage'].update(fetch_requests=1,research_model_requests=budget,audit_requests=1)
+    store.save(job)
+    current=store.get(job['id'])
+    assert not can_resume_job(current)
+    assert not public_job(current).can_resume
+    with pytest.raises(DiscoveryConflict,match='DISCOVERY_NOT_RESUMABLE'):
+        store.action('owner',job['id'],resume=True)
+    # One research call left is enough for the pending extraction even though the research loop keeps a margin.
+    job=store.get(job['id']);job['result']['usage']['research_model_requests']=budget-1
+    store.save(job)
+    current=store.get(job['id'])
+    assert can_resume_job(current) and public_job(current).can_resume
+    assert store.action('owner',job['id'],resume=True)['status']=='queued'
+    # Once extraction is recorded, remaining steps only spend audit budget.
+    job=store.get(job['id']);job['status']='partial';job['stage']='auditing'
+    job['_state']['research']={'stop':{'task':'roster','complete':False,'reason':'预算'},'proposed':[],'extract_offset':1}
+    job['result']['usage'].update(research_model_requests=budget,audit_requests=1)
+    store.save(job)
+    current=store.get(job['id'])
+    assert can_resume_job(current) and public_job(current).can_resume
+
+
+def test_pre_upgrade_discovery_request_replays_and_changed_params_conflict(tmp_path):
+    import hashlib, sqlite3
+    from baoyan.modules.mentor_matching.discovery import DiscoveryConflict
+    store=DiscoveryStore(tmp_path/'research.sqlite3');store.init()
+    request_id=uuid4()
+    first=DiscoveryRequest(request_id=request_id,question='未知大学材料学院教师')
+    job,replay=store.create('owner',first,None)
+    assert not replay and first.model_fields_set=={'request_id','question'}
+    legacy={**first.model_dump(mode='json'),'max_searches':4,'max_pages':6}
+    legacy_hash=hashlib.sha256(json.dumps(legacy,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    with sqlite3.connect(store.path) as db:
+        db.execute('UPDATE discovery_jobs SET fingerprint=? WHERE request_id=?',(legacy_hash,str(request_id)))
+    replayed,replay=store.create('owner',DiscoveryRequest(request_id=request_id,question='未知大学材料学院教师'),None)
+    assert replay and replayed['id']==job['id']
+    for changed in ({'question':'未知大学化学学院教师'},{'question':'未知大学材料学院教师','max_searches':5},
+                    {'question':'未知大学材料学院教师','max_pages':12}):
+        with pytest.raises(DiscoveryConflict,match='REQUEST_CONFLICT'):
+            store.create('owner',DiscoveryRequest(request_id=request_id,**changed),None)

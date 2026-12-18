@@ -35,3 +35,13 @@ test('training notes are never offered as saved links', () => {
   assert.deepEqual(visibleSavedLinks(withTraining, [withTraining], 'ready').map(n => n.source), ['https://example.org/a']);
   assert.deepEqual([...blockedSavedLinks(withTraining, [withTraining])], []);
 });
+
+test('a source shared by both identities stays available for the current one', () => {
+  const shared = 'https://example.org/shared';
+  const mine = { id: 'n3', kind: 'project', text: '甲的项目', source: shared, period: '2024' };
+  const theirs = { id: 'n4', kind: 'project', text: '乙的项目', source: shared, period: '2024' };
+  const history = [intent(1, target, [mine]), intent(2, other, [theirs]), intent(3, target, [mine, theirs])];
+  const now = history[2];
+  assert.deepEqual([...blockedSavedLinks(now, history)], []);
+  assert.deepEqual(visibleSavedLinks(now, history, 'ready').map(n => n.source), [shared]);
+});

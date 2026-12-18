@@ -67,18 +67,35 @@ def legacy_audit_pending(job):
     return bool(job['result'].get('candidates') or (college and college.get('people')))
 
 
+def stopped_resume(job):
+    """v2 research finished with a stop marker; resuming continues at the pending step."""
+    if job['_state'].get('research_version') != 2:
+        return False
+    session = job['_state'].get('research') or {}
+    return bool(session.get('stop')) and not session.get('finished')
+
+
+def roster_extraction_pending(job):
+    """Rosters extract findings with research budget before any audit call."""
+    session = job['_state'].get('research') or {}
+    stop = session.get('stop') or {}
+    return (stop.get('task') == 'roster' and not session.get('finished')
+            and 'proposed' not in session and session.get('extract_offset', 0) < 1)
+
+
 def audit_only_resume(job):
-    """Research has stopped but collected evidence still awaits audit or finalisation."""
+    """Research has stopped and the next step only spends audit budget."""
     if job['_state'].get('research_version') != 2:
         return False
     session = job['_state'].get('research') or {}
     return (bool(session.get('stop')) and not session.get('finished')
+            and not roster_extraction_pending(job)
             and job['result']['usage'].get('audit_requests', 0) < MAX_AUDIT_CALLS)
 
 
 def needs_page_increase(job):
     """A partial report stopped at the page cap and needs a higher limit to continue."""
-    if job['status'] != 'partial' or legacy_audit_pending(job) or audit_only_resume(job):
+    if job['status'] != 'partial' or legacy_audit_pending(job) or stopped_resume(job):
         return False
     if job['_state'].get('research_version') == 2:
         return job['result']['usage'].get('fetch_requests', 0) >= job['request']['max_pages']
@@ -118,11 +135,17 @@ def _can_resume_job(job, max_pages=None):
         # The pending step needs audit calls; research budget or pages cannot substitute.
         if audit_pending(job) and not audit_left:
             return False
+        # Roster extraction is the pending step and spends one research call, not the loop's margin.
+        extraction = roster_extraction_pending(job)
+        if extraction and usage.get('research_model_requests', 0) + 1 > model_budget(view):
+            return False
         if job['status'] in ('failed', 'interrupted'):
             return research_left or audit_left
         if job['status'] != 'partial':
             return False
         if audit_only_resume(job):
+            return True
+        if extraction:
             return True
         if not research_left:
             return False
@@ -322,18 +345,35 @@ class DiscoveryStore:
                                 (owner,str(request.request_id))).fetchone()
         if existing:
             # Compare against the original creation request; a resumed job may carry a raised page limit.
-            if existing['fingerprint']!=self.fingerprint(request):
+            if existing['fingerprint'] not in self.fingerprints(request):
                 raise DiscoveryConflict('REQUEST_CONFLICT')
             return json.loads(existing['body'])
+
+    @staticmethod
+    def fingerprint_dict(raw):
+        return hashlib.sha256(json.dumps(raw, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+    @classmethod
+    def fingerprints(cls, request):
+        """Current fingerprint plus pre-upgrade forms whose omitted limits defaulted to 4 and 6."""
+        raw = request.model_dump(mode='json')
+        explicit = request.model_fields_set
+        options = [raw]
+        if 'max_searches' not in explicit and raw.get('max_searches') == 15:
+            options = [{**item, 'max_searches': 4} for item in options] + options
+        if 'max_pages' not in explicit and raw.get('max_pages') == 30:
+            options = [{**item, 'max_pages': 6} for item in options] + options
+        return {cls.fingerprint_dict(item) for item in options}
 
     def create(self, owner, request, profile):
         raw = request.model_dump(mode='json')
         fingerprint = self.fingerprint(request)
+        candidates = self.fingerprints(request)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             existing = db.execute('SELECT * FROM discovery_jobs WHERE owner=? AND request_id=?', (owner, str(request.request_id))).fetchone()
             if existing:
-                if existing['fingerprint'] != fingerprint: raise DiscoveryConflict('REQUEST_CONFLICT')
+                if existing['fingerprint'] not in candidates: raise DiscoveryConflict('REQUEST_CONFLICT')
                 return json.loads(existing['body']), True
             rows = [json.loads(r[0]) for r in db.execute('SELECT body FROM discovery_jobs')]
             active = [r for r in rows if r['status'] in ('queued', 'running')]

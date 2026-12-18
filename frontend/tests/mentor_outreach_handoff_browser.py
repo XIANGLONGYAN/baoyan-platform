@@ -26,6 +26,8 @@ def verify(browser, state):
             return dict(items=rows, total=len(rows), active=len(rows), archived=0)
         if path == '/mentor-intents/coverage':
             return dict(schools=[], source_pages=0)
+        if path == '/mentor-intents/intent-handoff/versions':
+            return [item]
         if path == '/mentor-intents/intent-handoff/related':
             return dict(preparations=[], materials=[], applications=[])
         if path == '/mentor-intents/intent-handoff/collaboration-network':

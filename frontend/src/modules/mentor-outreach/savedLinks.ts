@@ -35,7 +35,10 @@ function linkedNotes(item: Intent) {
 export function blockedSavedLinks(item: Intent, versions: Intent[]) {
   const current = identityKey(item);
   const owners = ownedNotes(versions);
-  return new Set(linkedNotes(item).filter(n => (owners.get(noteKey(n)) ?? current) !== current).map(n => n.source));
+  const linked = linkedNotes(item);
+  // A URL shared by the current identity's own note stays available even when another identity also recorded it.
+  const kept = new Set(linked.filter(n => (owners.get(noteKey(n)) ?? current) === current).map(n => n.source));
+  return new Set(linked.filter(n => (owners.get(noteKey(n)) ?? current) !== current && !kept.has(n.source)).map(n => n.source));
 }
 
 /** Links may only be offered after version history confirms the current identity owns them. */

@@ -121,20 +121,33 @@ class IntentStore:
     def fingerprint(self, operation, payload, identifier=''):
         return hashlib.sha256(dump([operation, str(identifier), payload.model_dump(mode='json')]).encode()).hexdigest()
 
-    def _replay(self, db, owner, request_id, fingerprint):
+    def fingerprints(self, operation, payload, identifier=''):
+        """Current fingerprint plus pre-upgrade forms written before research_notes existed."""
+        current = payload.model_dump(mode='json')
+        values = [current]
+        legacy = json.loads(json.dumps(current))
+        info = (legacy.get('preferences') or {}).get('personal_info')
+        if isinstance(info, dict) and info.get('research_notes') == []:
+            info.pop('research_notes')
+            values.append(legacy)
+        return {hashlib.sha256(dump([operation, str(identifier), value]).encode()).hexdigest() for value in values}
+
+    def _replay(self, db, owner, request_id, fingerprints):
+        if isinstance(fingerprints, str):
+            fingerprints = {fingerprints}
         if db.execute('SELECT 1 FROM mentor_intent_reorders WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone():
             raise Conflict('INTENT_REQUEST_CONFLICT')
         receipt = db.execute('SELECT * FROM mentor_intent_requests WHERE owner=? AND request_id=?', (owner, str(request_id))).fetchone()
         if not receipt:
             return None
-        if receipt['fingerprint'] != fingerprint:
+        if receipt['fingerprint'] not in fingerprints:
             raise Conflict('INTENT_REQUEST_CONFLICT')
         row = db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? AND revision=?', (owner, receipt['id'], receipt['revision'])).fetchone()
         return json.loads(row[0])
 
     def replay(self, owner, operation, payload, identifier=''):
         with self.db() as db:
-            return self._replay(db, owner, payload.request_id, self.fingerprint(operation, payload, identifier))
+            return self._replay(db, owner, payload.request_id, self.fingerprints(operation, payload, identifier))
 
     def _receipt(self, db, owner, payload, fingerprint, row):
         db.execute('INSERT INTO mentor_intent_requests VALUES(?,?,?,?,?)', (owner, str(payload.request_id), fingerprint, row['id'], row['revision']))
@@ -144,10 +157,11 @@ class IntentStore:
 
     def create(self, owner, payload, snapshot):
         fingerprint = self.fingerprint('create', payload)
+        accepted = self.fingerprints('create', payload)
         source_key = f"library:{payload.library_id}" if payload.library_id else (f"discovery:{payload.discovery_id}:{payload.candidate_index}" if payload.discovery_id else f"manual:{payload.request_id}")
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
-            old = self._replay(db, owner, payload.request_id, fingerprint)
+            old = self._replay(db, owner, payload.request_id, accepted)
             if old:
                 return old
             existing = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND source_key=?', (owner, source_key)).fetchone()
@@ -190,15 +204,16 @@ class IntentStore:
 
     def edit(self, owner, identifier, payload):
         fingerprint = self.fingerprint('edit', payload, identifier)
+        accepted = self.fingerprints('edit', payload, identifier)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
-            old = self._replay(db, owner, payload.request_id, fingerprint)
+            old = self._replay(db, owner, payload.request_id, accepted)
             if old:
                 return old
             record = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
             if not record:
                 return None
-            row = json.loads(record[0])
+            row = normalize_note_ids(json.loads(record[0]))
             if row['revision'] != payload.expected_revision:
                 raise Conflict('INTENT_REVISION_CONFLICT')
             info = ((row.get('preferences') or {}).get('personal_info') or {})

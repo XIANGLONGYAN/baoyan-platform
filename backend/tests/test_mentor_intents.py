@@ -183,6 +183,11 @@ def test_note_edit_after_identity_round_trip_keeps_original_owner(prepared):
         {**back_notes[0], 'period': '2025–2026'}, back_notes[1]]})
     assert edited.status_code == 200, edited.text
     assert edited.json()['preferences']['personal_info']['research_notes'][0]['id'] == back_notes[0]['id']
+    dated, _ = edit(client, edited.json(), personal_info={**edited.json()['preferences']['personal_info'], 'research_notes': [
+        edited.json()['preferences']['personal_info']['research_notes'][0],
+        {**back_notes[1], 'period': '2026'}]})
+    assert dated.status_code == 200, dated.text
+    assert dated.json()['preferences']['personal_info']['research_notes'][1]['id'] == back_notes[1]['id']
     body = {'request_id': str(uuid4()), 'intent_id': item['id'], 'paper_urls': [old_note, new_note]}
     response = client.post(OUTREACH, json=body, headers=HEADERS)
     assert response.status_code == 202, response.text
@@ -485,3 +490,88 @@ def test_invalid_manual_urls_tags_and_active_candidate_are_rejected(prepared):
     row['status'] = 'running'
     client.app.state.discoveries.save(row)
     assert client.post(BASE, json={'request_id': str(uuid4()), 'discovery_id': discovery['id'], 'candidate_index': 0}, headers=HEADERS).status_code == 409
+
+
+def test_replaced_note_under_new_identity_gets_new_id_and_stays_isolated(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    info = item['preferences']['personal_info']
+    original_name = info.get('name') or item['target']['name']
+    old_note = 'https://synthetic.edu.cn/old-project'
+    new_note = 'https://synthetic.edu.cn/new-project'
+    first, _ = edit(client, item, personal_info={**info, 'research_notes': [
+        dict(kind='project', text='原老师项目', source=old_note, period='2024')]})
+    assert first.status_code == 200, first.text
+    note_id = first.json()['preferences']['personal_info']['research_notes'][0]['id']
+    replaced, _ = edit(client, first.json(), personal_info={**info, 'name': '另一位老师', 'research_notes': [
+        dict(id=note_id, kind='project', text='新老师项目', source=new_note, period='2024')]})
+    assert replaced.status_code == 200, replaced.text
+    replacement = replaced.json()['preferences']['personal_info']['research_notes'][0]
+    assert replacement['id'] and replacement['id'] != note_id
+    back, _ = edit(client, replaced.json(), personal_info={**info, 'name': original_name,
+        'research_notes': [replacement]})
+    assert back.status_code == 200, back.text
+    response = client.post(OUTREACH, json={'request_id': str(uuid4()), 'intent_id': item['id'], 'paper_urls': [new_note]}, headers=HEADERS)
+    assert response.status_code == 202, response.text
+    job = response.json()
+    assert job['request']['paper_urls'] == [] and job['intent_snapshot']['notes'] == []
+
+
+def test_rename_round_trip_isolates_other_identity_personal_fields(prepared):
+    client, _, discovery, initial, *_ = prepared
+    finish(client, initial)
+    item, _ = add(client, discovery)
+    info = item['preferences']['personal_info']
+    original_name = info.get('name') or item['target']['name']
+    mine = {'email': 'first@example.com', 'research': '原老师方向', 'match_explanation': '原老师的判断'}
+    theirs = {'email': 'second@example.com', 'research': '新老师方向', 'match_explanation': '新老师的判断'}
+    first, _ = edit(client, item, personal_info={**info, **mine})
+    assert first.status_code == 200, first.text
+    other, _ = edit(client, first.json(), personal_info={**info, 'name': '另一位老师', **theirs})
+    assert other.status_code == 200, other.text
+    back, _ = edit(client, other.json(), personal_info={**info, 'name': original_name, **theirs})
+    assert back.status_code == 200, back.text
+    response = client.post(OUTREACH, json={'request_id': str(uuid4()), 'intent_id': item['id']}, headers=HEADERS)
+    assert response.status_code == 202, response.text
+    snapshot = response.json()['intent_snapshot']
+    assert snapshot['contact_email'] == '' and snapshot['research'] == '' and snapshot['my_reason'] == ''
+    kept, _ = edit(client, back.json(), personal_info={**back.json()['preferences']['personal_info'], **mine})
+    assert kept.status_code == 200, kept.text
+    second = client.post(OUTREACH, json={'request_id': str(uuid4()), 'intent_id': item['id']}, headers=HEADERS)
+    assert second.status_code == 202, second.text
+    restored = second.json()['intent_snapshot']
+    assert restored['contact_email'] == mine['email'] and restored['research'] == mine['research']
+    assert restored['my_reason'] == mine['match_explanation']
+
+
+def test_pre_upgrade_intent_receipts_replay_and_changed_requests_conflict(prepared):
+    import sqlite3
+    from baoyan.modules.mentor_matching.intents.schemas import Create, Edit
+    from baoyan.modules.mentor_matching.intents.store import dump
+    client, _, discovery, *_ = prepared
+    item, body = add(client, discovery)
+    store = client.app.state.intents
+    created = Create.model_validate(body)
+    raw = created.model_dump(mode='json')
+    assert raw['preferences']['personal_info']['research_notes'] == []
+    raw['preferences']['personal_info'].pop('research_notes')
+    legacy = hashlib.sha256(dump(['create', '', raw]).encode()).hexdigest()
+    with sqlite3.connect(store.path) as db:
+        db.execute('UPDATE mentor_intent_requests SET fingerprint=? WHERE request_id=?', (legacy, str(created.request_id)))
+    replayed = client.post(BASE, json=body, headers=HEADERS)
+    assert replayed.status_code == 201 and replayed.json() == item, replayed.text
+    changed = {**body, 'preferences': {'note': '改动过的备注'}}
+    assert client.post(BASE, json=changed, headers=HEADERS).status_code == 409
+    response, edit_body = edit(client, item, note='第一版备注')
+    assert response.status_code == 200, response.text
+    edited = Edit.model_validate(edit_body)
+    legacy_raw = edited.model_dump(mode='json')
+    legacy_raw['preferences']['personal_info'].pop('research_notes')
+    legacy_edit = hashlib.sha256(dump(['edit', str(item['id']), legacy_raw]).encode()).hexdigest()
+    with sqlite3.connect(store.path) as db:
+        db.execute('UPDATE mentor_intent_requests SET fingerprint=? WHERE request_id=?', (legacy_edit, str(edited.request_id)))
+    again = client.patch(BASE + '/' + item['id'], json=edit_body, headers=HEADERS)
+    assert again.status_code == 200 and again.json() == response.json(), again.text
+    changed_edit = {**edit_body, 'preferences': {**edit_body['preferences'], 'note': '改动过的备注'}}
+    assert client.patch(BASE + '/' + item['id'], json=changed_edit, headers=HEADERS).status_code == 409
