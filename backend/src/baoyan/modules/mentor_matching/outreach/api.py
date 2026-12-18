@@ -47,20 +47,27 @@ def create_router(store,discoveries,profiles,materials,applications,owner_depend
                 if not row:raise HTTPException(404,detail={'code':'INTENT_NOT_FOUND'})
                 if row['preferences']['archived']:raise HTTPException(409,detail={'code':'INTENT_ARCHIVED'})
                 from ..intents.collaboration_store import NetworkStore
-                target,sources,snapshot=for_outreach(row,payload.profile_revision,networks=NetworkStore(intents),owner=owner)
+                versions=intents.versions(owner,payload.intent_id)
+                target,sources,snapshot=for_outreach(row,payload.profile_revision,networks=NetworkStore(intents),owner=owner,versions=versions)
                 target['unknowns']=list(dict.fromkeys(target['unknowns']+['收藏不等于导师身份、论文归属或招生状态已核验，请本人核对。']))
-                if snapshot.get('identity_changed'):
-                    # Drop links recorded under a previous identity; keep links added for the current one.
-                    from ..outreach.schemas import PAPER_DOMAINS
-                    from ..intents.handoff import identity_of
-                    from baoyan.web_sources import official_url
-                    current=identity_of(row)
-                    old_urls={s.get('url') for s in row.get('sources',[]) if s.get('url')}
-                    for version in intents.versions(owner,payload.intent_id):
-                        if identity_of(version)==current:continue
-                        notes=(version['preferences'].get('personal_info') or {}).get('research_notes') or []
-                        old_urls|={official_url(n.get('source',''),PAPER_DOMAINS) for n in notes if isinstance(n,dict) and n.get('source')}
-                    payload=payload.model_copy(update={'paper_urls':[url for url in payload.paper_urls if url not in old_urls]})
+                # Drop links recorded under another identity (including a rename round trip); keep links added for the current one.
+                from ..outreach.schemas import PAPER_DOMAINS
+                from ..intents.handoff import identity_of, note_key, owned_notes
+                from baoyan.web_sources import official_url
+                current=identity_of(row)
+                owners=owned_notes(versions)
+                old_urls={s.get('url') for s in row.get('sources',[]) if s.get('url')} if snapshot.get('identity_changed') else set()
+                kept=set()
+                for version in versions:
+                    notes=(version['preferences'].get('personal_info') or {}).get('research_notes') or []
+                    for note in notes:
+                        if not isinstance(note,dict) or not note.get('source'):continue
+                        url=official_url(note.get('source',''),PAPER_DOMAINS)
+                        if not url:continue
+                        if owners.get(note_key(note))==current:kept.add(url)
+                        else:old_urls.add(url)
+                old_urls-=kept
+                payload=payload.model_copy(update={'paper_urls':[url for url in payload.paper_urls if url not in old_urls]})
             else:
                 discovery=discoveries.get(payload.discovery_id,owner)
                 if not discovery:raise HTTPException(404,detail={'code':'DISCOVERY_NOT_FOUND'})

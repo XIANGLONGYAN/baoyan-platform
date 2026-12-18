@@ -19,6 +19,36 @@ def identity_of(row):
                  for key in ('name', 'school', 'department'))
 
 
+def note_key(note):
+    return (str(note.get('kind') or ''), str(note.get('text') or ''), str(note.get('source') or ''), str(note.get('period') or ''))
+
+
+def owned_notes(versions):
+    """Each saved note belongs to the identity it was first recorded under, even after renames."""
+    owners = {}
+    for row in sorted(versions, key=lambda r: r['revision']):
+        identity = identity_of(row)
+        for note in (row['preferences'].get('personal_info') or {}).get('research_notes') or []:
+            if isinstance(note, dict):
+                owners.setdefault(note_key(note), identity)
+    return owners
+
+
+def homepage_owner(versions):
+    """The identity under which the current personal homepage value was first seen."""
+    owners = {}
+    current = ''
+    for row in sorted(versions, key=lambda r: r['revision']):
+        identity = identity_of(row)
+        info = row['preferences'].get('personal_info') or {}
+        for value in (row.get('homepage') or '', info.get('homepage') or ''):
+            value = str(value or '').strip()
+            if value:
+                owners.setdefault(value, identity)
+        current = str(info.get('homepage') or '').strip()
+    return owners.get(current) if current else None
+
+
 def matches(row):
     if row.get('matches'):
         return row['matches']
@@ -29,7 +59,7 @@ def matches(row):
     return [match.model_dump(mode='json')]
 
 
-def for_outreach(row, profile_revision, *, networks=None, owner=None):
+def for_outreach(row, profile_revision, *, networks=None, owner=None, versions=None):
     info = PersonalInfo.model_validate(row['preferences'].get('personal_info') or {})
     target = deepcopy(row['target'])
     sources = deepcopy(row['sources'])
@@ -42,6 +72,14 @@ def for_outreach(row, profile_revision, *, networks=None, owner=None):
                       unknowns=['已修改导师身份，请重新核实研究资料。'])
         sources = []
         info = PersonalInfo()
+    elif versions:
+        # A round trip back to the original name must not revive the other teacher's notes or homepage.
+        current = identity_of(row)
+        owners = owned_notes(versions)
+        info.research_notes = [note for note in info.research_notes
+                               if owners.get(note_key(note.model_dump()), current) == current]
+        if info.homepage and homepage_owner(versions) != current:
+            info.homepage = ''
     if info.homepage:
         target['official_profile'] = official_url(info.homepage)
     if not changed_identity and not target.get('official_profile'):

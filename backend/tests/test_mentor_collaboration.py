@@ -294,6 +294,9 @@ def test_active_and_history_limits_are_enforced(network):
 
 def test_complete_rejects_truncated_names_and_titles():
     from baoyan.modules.mentor_matching.intents.collaboration import complete
+    assert complete('官网只列《膜分离材料设计与应用》', '膜分离材料设计与应用', title=True)
+    assert not complete('官网只列《膜分离材料设计与应用》', '膜分离材料设计', title=True)
+    assert not complete('官网只列《膜分离材料设计方法》', '膜分离材料设计', title=True)
     assert complete('官网只列《Membrane Design for Hydrogen》', 'Membrane Design for Hydrogen')
     assert not complete('官网只列《Membrane Design for Hydrogen》', 'Membrane Design')
     assert not complete('英文署名 Li Minghua', 'Li Ming')
@@ -377,6 +380,25 @@ def test_network_after_identity_edit_drops_previous_homepage_and_sources(network
     edited,_=edit(client,current,personal_info={**current['preferences']['personal_info'],'name':'另一位老师','homepage':current['homepage']})
     assert edited.status_code==200,edited.text
     body=dict(payload,request_id=str(uuid4()),expected_revision=edited.json()['revision'])
+    r=client.post(f'{BASE}/{item["id"]}/collaboration-network',json=body,headers=HEADERS)
+    assert r.status_code==202,r.text
+    stored=NetworkStore(client.app.state.intents).get(r.json()['id'])
+    assert stored['target']['name']=='另一位老师' and stored['target']['homepage']==''
+    assert stored['sources']==[]
+
+
+def test_network_after_rename_drops_manual_homepage_saved_for_previous_identity(network):
+    from test_mentor_intents import edit
+    client,_,item,payload,job,_ = network
+    run(client,job)
+    current=client.get(f'{BASE}/{item["id"]}',headers=HEADERS).json()
+    info=current['preferences']['personal_info']
+    manual='https://synthetic.edu.cn/manual-homepage'
+    saved,_=edit(client,current,personal_info={**info,'homepage':manual})
+    assert saved.status_code==200,saved.text
+    renamed,_=edit(client,saved.json(),personal_info={**info,'name':'另一位老师','homepage':manual})
+    assert renamed.status_code==200,renamed.text
+    body=dict(payload,request_id=str(uuid4()),expected_revision=renamed.json()['revision'])
     r=client.post(f'{BASE}/{item["id"]}/collaboration-network',json=body,headers=HEADERS)
     assert r.status_code==202,r.text
     stored=NetworkStore(client.app.state.intents).get(r.json()['id'])

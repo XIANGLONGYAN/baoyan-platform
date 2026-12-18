@@ -55,6 +55,20 @@ def quote_spans(source_text, quote):
     return [(m.start(),m.end()) for m in re.finditer(pattern,str(source_text or ''),re.I)]
 
 
+TITLE_BRACKETS=(('《','》'),('〈','〉'),('「','」'),('『','』'),('“','”'))
+
+
+def _enclosing_title(text, start, end):
+    for left, right in TITLE_BRACKETS:
+        opened = text.rfind(left, 0, start)
+        if opened < 0 or text.find(right, opened + 1, start) >= 0:
+            continue
+        closed = text.find(right, end)
+        if closed >= 0:
+            return opened, closed
+    return None
+
+
 def complete(source_text, target, *, within=None, title=False):
     """Require the complete name/title in the source text, never a truncated excerpt.
     Hyphenated name parts and, for titles, a subtitle after a colon belong to the same name/title."""
@@ -76,6 +90,9 @@ def complete(source_text, target, *, within=None, title=False):
         if first_latin and re.match(r'[A-Za-z0-9]',before.rstrip()[-1:] or ''):continue
         if JOINED_AFTER.match(after) or JOINED_BEFORE.search(before):continue
         if title and SUBTITLE.match(after):continue
+        if title:
+            bracket=_enclosing_title(text,start,end)
+            if bracket and tokens(text[bracket[0]+1:bracket[1]])!=wanted:continue
         return True
     return False
 

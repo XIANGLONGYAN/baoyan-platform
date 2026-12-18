@@ -96,7 +96,7 @@ def can_resume_job(job):
         return job['status'] in ('succeeded', 'partial', 'failed', 'interrupted')
     if job['_state'].get('research_version') == 2:
         usage = job['result']['usage']
-        research_left = usage.get('research_model_requests', 0) < model_budget(job)
+        research_left = usage.get('research_model_requests', 0) < model_budget(job) - 2
         audit_left = usage.get('audit_requests', 0) < MAX_AUDIT_CALLS
         # The pending step needs audit calls; research budget or pages cannot substitute.
         if audit_pending(job) and not audit_left:

@@ -871,6 +871,16 @@ def test_roster_count_skips_non_faculty_sections_and_counts_directory_pages(tmp_
     assert college['minimum_page_limit']==final['result']['usage']['fetch_requests']+3
 
 
+def test_directory_paging_under_non_faculty_section_is_not_counted(tmp_path,monkeypatch):
+    directory=('未知大学材料学院现任教授 Alexandria Longlastname [Alexandria Longlastname](/faculty/a.htm)\n'
+               '# 行政人员\n[张三](/staff/3.htm) [2](/admin/page/2.htm)\n'
+               '# 专任教师\n[李四](/faculty/4.htm)')
+    rows=[roster_row('Alexandria Longlastname','现任教授 Alexandria Longlastname',ROOT+'/faculty/a.htm')]
+    final=roster_run(tmp_path,monkeypatch,directory,rows)
+    # Only the approved page and faculty 4.htm remain; admin pagination is not counted.
+    assert final['result']['college']['remaining_pages']==2
+
+
 def test_legacy_upgrade_reserves_published_slots_for_saved_favourites(tmp_path):
     from baoyan.modules.mentor_matching.candidate_identity import assign_slots
     store,job=start(tmp_path)
@@ -906,3 +916,17 @@ def test_audit_pending_with_spent_audit_budget_is_not_resumable(tmp_path):
         assert not public_job(store.get(job['id'])).can_resume
         with pytest.raises(DiscoveryConflict,match='DISCOVERY_NOT_RESUMABLE'):
             store.action('owner',job['id'],resume=True)
+
+
+def test_resume_respects_engine_reserved_model_requests(tmp_path):
+    from baoyan.modules.mentor_matching.discovery import can_resume_job, model_budget
+    store,job=start(tmp_path)
+    budget=model_budget(job)
+    current=store.get(job['id']);current['status']='partial';current['stage']='complete'
+    current['_state'].pop('research',None)
+    current['result']['usage'].update(fetch_requests=1,audit_requests=0,research_model_requests=budget-3)
+    store.save(current)
+    assert can_resume_job(store.get(job['id']))
+    current=store.get(job['id']);current['result']['usage']['research_model_requests']=budget-2
+    store.save(current)
+    assert not can_resume_job(store.get(job['id']))
