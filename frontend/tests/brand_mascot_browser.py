@@ -274,6 +274,42 @@ def verify(browser, width, height, reduced):
     page.close()
     return {'width': width, 'reduced_motion': reduced, 'status': 'passed'}
 
+def verify_drag_restores_idle(browser):
+    """A drag that outlives the idle timer still schedules the next idle action after release."""
+    page = browser.new_page(viewport={'width': 1440, 'height': 900}, reduced_motion='no-preference', locale='zh-CN')
+    fixture(page, routes)
+    page.route('**/web-api/auth/me', guest)
+    page.goto(SITE + '/')
+    page.unroute('**/web-api/auth/me', guest)
+    page.goto(SITE + '/login')
+    expect(page).to_have_url(SITE + '/workspace')
+    page.clock.install()
+    page.reload()
+    pet = page.locator('.bumilu-character')
+    sprite = pet.locator('.bumilu-pixel')
+    expect(sprite).to_be_visible()
+    sprite.evaluate("""el => {
+      el.dataset.poses = el.dataset.pose || '';
+      new MutationObserver(() => { el.dataset.poses += ',' + el.dataset.pose; })
+        .observe(el, {attributes: true, attributeFilter: ['data-pose']});
+    }""")
+    box = pet.bounding_box()
+    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x - 80, y - 60, steps=4)
+    # The idle timer expires while the pointer is still held down.
+    page.clock.fast_forward(26_000)
+    expect(sprite).to_have_attribute('data-pose', 'idle')
+    page.mouse.up()
+    expect(pet).to_have_attribute('aria-expanded', 'false')
+    page.clock.fast_forward(26_000)
+    poses = sprite.evaluate('el => el.dataset.poses').split(',')
+    assert any(pose in ('map', 'walk') for pose in poses), poses
+    expect(pet).to_have_attribute('aria-expanded', 'false')
+    page.close()
+
+
 def main():
     PROOF.mkdir(parents=True, exist_ok=True)
     results = []
@@ -283,6 +319,7 @@ def main():
             for width, height in ((1440, 900), (390, 844)):
                 results.append(verify(browser, width, height, reduced))
         verify_feature_links(browser)
+        verify_drag_restores_idle(browser)
         browser.close()
     (PROOF / 'brand-mascot-report.json').write_text(json.dumps(results, ensure_ascii=False, indent=2))
     print(json.dumps(results, ensure_ascii=False, indent=2))
