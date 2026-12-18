@@ -85,6 +85,12 @@ test('percent-encoded and raw paths compare equal like the backend', () => {
   assert.equal(normalizeSavedLink('https://synthetic.edu.cn/%e4%b8%ad'), 'https://synthetic.edu.cn/%E4%B8%AD');
 });
 
+test('a source with trailing description text is not offered as a link button', () => {
+  const freeText = { id: 'n11', kind: 'paper', text: '带说明', source: 'https://synthetic.edu.cn/paper/a 论文原文', period: '2024' };
+  const mine = intent(1, target, [freeText, paperA]);
+  assert.deepEqual(visibleSavedLinks(mine, [mine], 'ready').map(n => n.source), [paperA.source]);
+});
+
 test('links outside the allowed academic domains are never offered', () => {
   const outside = { id: 'n10', kind: 'paper', text: '外部链接', source: 'https://example.org/paper/a', period: '2024' };
   const mine = intent(1, target, [outside, paperA]);
