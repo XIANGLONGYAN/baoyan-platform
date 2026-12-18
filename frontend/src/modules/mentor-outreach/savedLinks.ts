@@ -57,7 +57,7 @@ export function normalizeSavedLink(value: string): string | null {
 
 function linkedNotes(item: Intent) {
   return (item.preferences.personal_info?.research_notes ?? [])
-    .filter(n => n.kind !== 'training' && SAVED_LINK.test(n.source || '') && normalizeSavedLink(n.source) !== null);
+    .filter(n => n.kind !== 'training' && normalizeSavedLink(n.source) !== null);
 }
 
 /** Saved-note links recorded under another identity must leave the input once history loads. */
@@ -90,5 +90,5 @@ export function visibleSavedLinks(item: Intent, versions: Intent[] | undefined, 
   if (state !== 'ready' || !versions) return [];
   const current = identityKey(item);
   const owners = ownedNotes(versions);
-  return linkedNotes(item).filter(n => (owners.get(noteKey(n)) ?? current) === current);
+  return linkedNotes(item).filter(n => SAVED_LINK.test(n.source || '') && (owners.get(noteKey(n)) ?? current) === current);
 }
