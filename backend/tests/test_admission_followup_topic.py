@@ -302,6 +302,7 @@ def test_deadline_is_a_complete_sentence_not_the_publication_date():
     assert not registration_clause('第1批\n考生须于2026年9月10日18:00前登录系统报名。')
     assert not registration_clause('第 3 批\n考生须于2026年9月10日18:00前登录系统报名。')
     assert not registration_clause('考生须于2026年9月10日18:00前登录系统报名。\n报名截止时间延长到9月12日。')
+    assert not registration_clause('仅限博士生\n考生须于2026年9月10日18:00前登录系统报名。\n硕士生时间另行通知。')
 
 
 @pytest.mark.parametrize('text', [
@@ -445,8 +446,13 @@ def test_material_submission_requires_an_unambiguous_cutoff():
         assert submission_clause(text) == text
         assert not submission_clause(text + '\n' + UPLOAD)
     for text in (UPLOAD.split('：\r')[0], UPLOAD.replace('上传', '下载'), UPLOAD.replace('报名材料', '确认通知'),
-                 UPLOAD + '\n' + UPLOAD, UPLOAD + '\n截止时间已延期。', '第二批\n' + UPLOAD, CONFIRM):
+                 UPLOAD + '\n' + UPLOAD, UPLOAD + '\n截止时间已延期。', '第二批\n' + UPLOAD, CONFIRM,
+                 '仅限博士生\n材料提交截止时间为2026年9月10日18:00。',
+                 '材料提交截止时间为2026年9月10日18:00。\n现将提交时间延长至9月12日。',
+                 '材料提交截止时间为2026年9月10日18:00。\n第一批时间另行通知。'):
         assert not submission_clause(text)
+    assert submission_clause('材料提交截止时间为2026年9月10日18:00。\n硕士生时间另行通知。') == (
+        '材料提交截止时间为2026年9月10日18:00。')
 
 
 def test_submission_followup_keeps_department_intake_and_actual_dates():
@@ -556,6 +562,47 @@ async def test_followup_uses_same_original_without_searching_other_departments(t
         owner[0] = 'other'
         response = await client.get(f"/w/workflow/tasks/{req['task_id']}/turns/{follow['turn_id']}")
         assert response.status_code == 404
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('question,body_text,date', [
+    ('报名什么时候截止？', '示例大学2027年推免报名通知\n仅限博士生\n'
+                      '考生须于2026年9月10日18:00前登录系统报名。\n硕士生时间另行通知。', '9月10日'),
+    ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
+                     '现将提交时间延长至9月12日。', '9月10日'),
+])
+async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_path, question, body_text, date):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    fixture.bodies = 1
+    original_model, original_execute = fixture.model, fixture.execute
+
+    async def model(stage, data, choice, schema):
+        if stage == 'interpret':
+            return dict(action='ready', scope_patch={
+                f'goals.g1.{k}': dict(field(v), source='turn:'+data['turn_id'])
+                for k, v in dict(school='示例大学', platforms=['official'], content='推免报名材料').items()})
+        return await original_model(stage, data, choice, schema)
+
+    async def execute(*args, **kwargs):
+        result = await original_execute(*args, **kwargs)
+        source = result.blocks[0].sources[0]
+        source.title = '示例大学2027年接收推免生通知'
+        source.read_text = body_text
+        source.retrieval_method = 'official_reader'
+        return result
+
+    fixture.model, fixture.execute = model, execute
+    owner, app, _ = setup(tmp_path, fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        req = body(question='只查官网，示例大学推免报名材料')
+        first = (await client.post('/w/workflow/turns', json=req)).json()
+        assert first['answer_blocks']
+        follow = dict(body(req['task_id'], first['scope_version'], question),
+                      displayed_turn_id=first['turn_id'], displayed_doc_ids=[first['cards'][0]['doc_id']])
+        result = (await client.post('/w/workflow/turns', json=follow)).json()
+        assert result['state'] == 'completed'
+        assert all(date not in block['text'] for block in result['answer_blocks']), result['answer_blocks']
 
 
 @pytest.mark.asyncio

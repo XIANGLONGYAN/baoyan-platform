@@ -555,7 +555,10 @@ def verify_pasted_article_resume(browser, width, origin, primary):
     """A pasted article link is retried as a link, never sent as an account name."""
     url = ('https://mp.weixin.qq.com/s/pastedfixture' if width == 1440 else
            'https://mp.weixin.qq.com/s?__biz=pastedfixture&mid=34&idx=1&sn=' + 'a' * 80)
-    assert len(url) > 96
+    if width == 375:
+        assert len(url) > 96
+    else:
+        assert len(url) <= 96
     name = '粘贴示例号'
     requests = []
     writes = []
