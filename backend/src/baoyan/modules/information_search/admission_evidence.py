@@ -68,7 +68,7 @@ def other_step_date(sentence, quotes):
 
 _RESTRICTED = re.compile(r'仅限|仅适用')
 _BATCH = re.compile(r'首批|第\s*(?:\d+|[一二三四五六七八九十]+)\s*批|批次|分批报名')
-_CHANGED = re.compile(r'延长|延期|补报|更正')
+_CHANGED = re.compile(r'延长|延期|补报|更正|变更|调整(?:为|至|到)|更改|改为|推迟|延后')
 
 
 def _disqualified(body):
@@ -128,8 +128,8 @@ def registration_clause(body):
 
 def checklist_timing(body, school):
     """Use the checklist's own hand-in rule. A registration window alone is insufficient."""
-    if not safe_publication_text(body) or re.search(
-            r'延期|更正|勘误|补交|补报|另行规定|撤销|作废|仅限|材料.{0,6}截止|'
+    if not safe_publication_text(body) or _disqualified(body) or re.search(
+            r'勘误|补交|另行规定|撤销|作废|材料.{0,6}截止|'
             r'(?:提交|上传|寄送|送交|补充)(?:申请|报名)?材料.{0,10}\d+月|'
             r'\d+月\d+日.{0,30}(?:递交|提交|上传|寄送).{0,10}材料', body):
         return ()

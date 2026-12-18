@@ -392,6 +392,8 @@ def test_cited_checklist_has_its_own_timing_and_keeps_all_its_quotes(in_person):
         assert '预报名截止前上传' in answer['text'] and '8月22日18时' in answer['text']
         assert not recover(body.replace('示例大学', '其他大学'))
         assert not recover(body.replace('考生须在预报名截止前上传上述材料。', ''))
+        assert not recover(body + '\n现将预报名时间延长至8月25日18时。')
+        assert not recover(body + '\n现将提交时间变更为9月12日18时。')
     evidence = data['synthesis_materials']['d1']['evidence']
     assert len(evidence) == len(answer['citations']) == (2 if in_person else 3)
     for ref, source in zip(answer['citations'], evidence, strict=True):
@@ -449,6 +451,8 @@ def test_material_submission_requires_an_unambiguous_cutoff():
                  UPLOAD + '\n' + UPLOAD, UPLOAD + '\n截止时间已延期。', '第二批\n' + UPLOAD, CONFIRM,
                  '仅限博士生\n材料提交截止时间为2026年9月10日18:00。',
                  '材料提交截止时间为2026年9月10日18:00。\n现将提交时间延长至9月12日。',
+                 '材料提交截止时间为2026年9月10日18:00。\n现将提交时间变更为9月12日18:00。',
+                 '材料提交截止时间为2026年9月10日18:00。\n现将提交时间调整为9月12日18:00。',
                  '材料提交截止时间为2026年9月10日18:00。\n第一批时间另行通知。'):
         assert not submission_clause(text)
     assert submission_clause('材料提交截止时间为2026年9月10日18:00。\n硕士生时间另行通知。') == (
@@ -570,6 +574,8 @@ async def test_followup_uses_same_original_without_searching_other_departments(t
                       '考生须于2026年9月10日18:00前登录系统报名。\n硕士生时间另行通知。', '9月10日'),
     ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
                      '现将提交时间延长至9月12日。', '9月10日'),
+    ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
+                     '现将提交时间变更为9月12日18:00。', '9月10日'),
 ])
 async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_path, question, body_text, date):
     fixture = Fixture()
