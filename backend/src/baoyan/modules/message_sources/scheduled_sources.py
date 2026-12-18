@@ -90,6 +90,26 @@ _NOTE_ALIASES = {**SCHOOL_NAMES, '上海交大': '上海交通大学', '上交':
 _CAMPUS_PREFIX = r'(?:^|[【(,、!#|·:/]|保研到?|上岸|录取于|圆梦|20\d\d[届年]?)'
 _CAMPUS_SUFFIX = (r'(?=$|[】),、!#|·:/]|20\d\d|夏令营|保研|推免|预推|面经|面试|招生|直博|'
                   r'计算机|集成电路|电子|软件|人工智能|化学|物理|生物|数学|经管|法学|材料学院|院系|学院)')
+# Ordinary phrases such as 全国大学生… are not another campus; a school name
+# has a place-like prefix (西北大学, 东北大学) that is not one of these.
+_NON_SCHOOL_PREFIXES = {'全国', '中国', '各校', '各高校', '高校', '在校', '本科', '优秀',
+                        '当代', '青年', '普通', '全体', '众多', '重点', '一流', '名牌'}
+_STUDENT_DEPARTMENT = re.compile(r'^(?:命科学|物(?:学院|系|科学|工程|技术|类|医学|制药|学)|科院|态(?:学)?)')
+
+
+def _other_university(text):
+    """Recognise another campus by its complete school name, e.g. 西北大学."""
+    for match in re.finditer('大学', text):
+        prefix = text[max(0, match.start() - 2):match.start()]
+        if not re.fullmatch(r'[\u4e00-\u9fff]{2}', prefix) or prefix in _NON_SCHOOL_PREFIXES:
+            continue
+        rest = text[match.end():]
+        # 大学生 followed by an ordinary activity is a student phrase, not a
+        # campus; followed by a department (生物学院/生态学/生科院) it is a school.
+        if rest.startswith('生') and not _STUDENT_DEPARTMENT.match(rest[1:]):
+            continue
+        return True
+    return False
 
 
 def _other_school(text, school):
@@ -103,7 +123,7 @@ def _other_school(text, school):
             # A short alias inside another university's name (东北大学) is not
             # this school. Mask only aliases that stand at a campus boundary.
             text = re.sub('(' + _CAMPUS_PREFIX + ')' + re.escape(name) + _CAMPUS_SUFFIX, r'\1 ', text)
-    return bool(re.search('大学(?!生(?!命科学|物(?:学院|系|科学|工程|技术|类|医学|制药)|科院))', text)) or any(
+    return _other_university(text) or any(
         alias in text for alias, full in _NOTE_ALIASES.items() if full != school)
 
 
