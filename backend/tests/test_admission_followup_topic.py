@@ -456,6 +456,7 @@ def test_material_submission_requires_an_unambiguous_cutoff():
                  '材料提交截止时间为2026年9月10日18:00。\n现将提交时间调整为9月12日18:00。',
                  '材料提交截止时间为2026年9月10日18:00。\n现将提交时间提前至9月8日18:00。',
                  '材料提交截止时间为2026年9月10日18:00。\n现将提交时间提前到9月8日18:00。',
+                 '材料提交截止时间为2026年9月10日18:00。\n现将提交时间提前两天至9月8日18:00。',
                  '材料提交截止时间为2026年9月10日18:00。\n第一批时间另行通知。'):
         assert not submission_clause(text)
     assert submission_clause('材料提交截止时间为2026年9月10日18:00。\n硕士生时间另行通知。') == (
@@ -579,9 +580,14 @@ async def test_followup_uses_same_original_without_searching_other_departments(t
                      '现将提交时间延长至9月12日。', '9月10日'),
     ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
                      '现将提交时间变更为9月12日18:00。', '9月10日'),
+    ('最迟哪天提交？', '示例大学2027年接收推免生通知\n材料提交截止时间为2026年9月10日18:00。\n'
+                     '现将提交时间提前两天至9月8日18:00。', '9月10日'),
     ('最迟哪天提交？', '示例大学2027年推免章程\n“示例大学推免预报名系统”开放报名时间为8月1日10时至8月22日18时。\n'
                      '申请人须按照学院预报名通知的要求通过系统上传以下材料：\n（1）成绩单。\n'
                      '考生须在预报名截止前上传上述材料。\n9月21日开始注册。\n现将预报名时间提前至8月20日18时。', '8月22日'),
+    ('最迟哪天提交？', '示例大学2027年推免章程\n“示例大学推免预报名系统”开放报名时间为8月1日10时至8月22日18时。\n'
+                     '申请人须按照学院预报名通知的要求通过系统上传以下材料：\n（1）成绩单。\n'
+                     '考生须在预报名截止前上传上述材料。\n9月21日开始注册。\n现将预报名时间提前两天至8月20日18时。', '8月22日'),
 ])
 async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_path, question, body_text, date):
     fixture = Fixture()
@@ -594,7 +600,11 @@ async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_pat
             return dict(action='ready', scope_patch={
                 f'goals.g1.{k}': dict(field(v), source='turn:'+data['turn_id'])
                 for k, v in dict(school='示例大学', platforms=['official'], content='推免报名材料').items()})
-        return await original_model(stage, data, choice, schema)
+        result = await original_model(stage, data, choice, schema)
+        if stage == 'assess':
+            for item in result['items']:
+                item['time_value'] = '2027-01-01'
+        return result
 
     async def execute(*args, **kwargs):
         result = await original_execute(*args, **kwargs)
@@ -615,6 +625,49 @@ async def test_followup_does_not_reuse_restricted_or_superseded_deadline(tmp_pat
         result = (await client.post('/w/workflow/turns', json=follow)).json()
         assert result['state'] == 'completed'
         assert all(date not in block['text'] for block in result['answer_blocks']), result['answer_blocks']
+
+
+@pytest.mark.asyncio
+async def test_unmodified_checklist_window_reports_its_deadline(tmp_path):
+    fixture = Fixture()
+    fixture.cache_sufficient = True
+    fixture.bodies = 1
+    original_model, original_execute = fixture.model, fixture.execute
+    body_text = ('示例大学2027年推免章程\n“示例大学推免预报名系统”开放报名时间为8月1日10时至8月22日18时。\n'
+                 '申请人须按照学院预报名通知的要求通过系统上传以下材料：\n（1）成绩单。\n'
+                 '考生须在预报名截止前上传上述材料。\n9月21日开始注册。')
+
+    async def model(stage, data, choice, schema):
+        if stage == 'interpret':
+            return dict(action='ready', scope_patch={
+                f'goals.g1.{k}': dict(field(v), source='turn:'+data['turn_id'])
+                for k, v in dict(school='示例大学', platforms=['official'], content='推免报名材料',
+                                 time_range='2027年').items()})
+        result = await original_model(stage, data, choice, schema)
+        if stage == 'assess':
+            for item in result['items']:
+                item['time_value'] = '2027-01-01'
+        return result
+
+    async def execute(*args, **kwargs):
+        result = await original_execute(*args, **kwargs)
+        source = result.blocks[0].sources[0]
+        source.title = '示例大学2027年接收推免生通知'
+        source.read_text = body_text
+        source.retrieval_method = 'official_reader'
+        return result
+
+    fixture.model, fixture.execute = model, execute
+    owner, app, _ = setup(tmp_path, fixture)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+        req = body(question='只查官网，示例大学推免报名材料')
+        first = (await client.post('/w/workflow/turns', json=req)).json()
+        assert first['answer_blocks']
+        follow = dict(body(req['task_id'], first['scope_version'], '最迟哪天提交？'),
+                      displayed_turn_id=first['turn_id'], displayed_doc_ids=[first['cards'][0]['doc_id']])
+        result = (await client.post('/w/workflow/turns', json=follow)).json()
+        assert result['state'] == 'completed'
+        assert any('8月22日' in block['text'] for block in result['answer_blocks']), result['answer_blocks']
 
 
 @pytest.mark.asyncio
