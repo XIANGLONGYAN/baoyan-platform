@@ -103,7 +103,7 @@ _SCHOOL_PREFIXES = {
     '福州', '昆明', '贵阳', '南宁', '太原', '石家庄', '哈尔滨', '长春', '沈阳',
     '呼和浩特', '乌鲁木齐', '银川', '西宁', '拉萨', '海口', '汕头', '宁波', '温州',
     '扬州', '湘潭', '延边', '石河子', '燕山', '暨南', '华侨', '东华', '西华', '南华',
-    '北华', '河海', '江南', '齐鲁', '清华', '复旦', '南开', '同济', '协和', '中山',
+    '北华', '河海', '江南', '齐鲁', '清华', '复旦', '南开', '同济', '协和', '中山', '电子',
     '中国', '对外',
     *(name[:2] for name in SCHOOL_NAMES.values() if len(name) >= 2),
 }
@@ -150,8 +150,10 @@ def _other_school(text, school):
             # A short alias inside another university's name (东北大学) is not
             # this school. Mask only aliases that stand at a campus boundary.
             text = re.sub('(' + _CAMPUS_PREFIX + ')' + re.escape(name) + _CAMPUS_SUFFIX, r'\1 ', text)
-    return _other_university(text) or any(
-        alias in text for alias, full in _NOTE_ALIASES.items() if full != school)
+    # A parenthetical note about the undergrad school is background, not the main clause's campus.
+    main = re.sub(r'[（(][^（()）]*[)）]', ' ', text)
+    return _other_university(main) or any(
+        alias in main for alias, full in _NOTE_ALIASES.items() if full != school)
 
 
 def _campus_alias(heading, school):
