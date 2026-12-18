@@ -169,7 +169,12 @@ def verify_outreach(browser, width):
         if path == '/mentor-outreach/capabilities':
             return {'ready': True, 'note': ''}
         if path == '/mentor-intents':
-            return {'items': [{'id': INTENT, 'target': CANDIDATES[1], 'preferences': {'archived': False, 'personal_info': {'name': '私有姓名', 'school': '私有学校', 'department': '私有院系'}}}], 'total': 1, 'active': 1, 'archived': 0}
+            item = {'id': INTENT, 'revision': 1, 'origin': 'manual', 'homepage': '', 'match_question': '', 'created_at': EARLIER, 'updated_at': EARLIER,
+                    'target': CANDIDATES[1], 'preferences': {'archived': False, 'personal_info': {'name': '私有姓名', 'school': '私有学校', 'department': '私有院系'}}}
+            return {'items': [item], 'total': 1, 'active': 1, 'archived': 0}
+        if path == f'/mentor-intents/{INTENT}/versions':
+            return [{'id': INTENT, 'revision': 1, 'origin': 'manual', 'homepage': '', 'match_question': '', 'created_at': EARLIER, 'updated_at': EARLIER,
+                     'target': CANDIDATES[1], 'preferences': {'archived': False, 'personal_info': {'name': '私有姓名', 'school': '私有学校', 'department': '私有院系'}}}]
         if path == '/profile-intake':
             return {'draft': None, 'latest': {'profile_revision': 2}, 'revisions': [{'profile_revision': 1}, {'profile_revision': 2}]}
         if path == '/mentor-outreach/jobs' and method == 'GET':
@@ -377,6 +382,73 @@ def verify_outreach(browser, width):
     print(f'{width}px outreach: PASS', flush=True)
 
 
+def verify_saved_links_ownership(browser, width):
+    page = browser.new_page(viewport={'width': width, 'height': 900}, locale='zh-CN')
+    target = CANDIDATES[1]
+    identity = {'name': target['name'], 'school': target['school'], 'department': target['department']}
+    other_identity = {'name': '【示例】改名后', 'school': target['school'], 'department': target['department']}
+    url_a, url_b = 'https://example.org/paper/a', 'https://example.org/project/b'
+    note_a = {'id': 'n1', 'kind': 'paper', 'text': '【示例】当前身份记录的论文', 'source': url_a, 'period': '2024'}
+    note_b = {'id': 'n2', 'kind': 'project', 'text': '【示例】另一身份记录的项目', 'source': url_b, 'period': '2025'}
+
+    def intent(revision, who, notes):
+        return {'id': INTENT, 'revision': revision, 'origin': 'manual', 'homepage': '', 'match_question': '',
+                'created_at': EARLIER, 'updated_at': EARLIER, 'target': target,
+                'preferences': {'archived': False, 'personal_info': {**who, 'research_notes': notes}}}
+
+    versions = [intent(1, identity, [note_a]), intent(2, other_identity, [note_b]), intent(3, identity, [note_a, note_b])]
+    current = versions[-1]
+    mode = {'versions': 'ready'}
+
+    def routes(method, path, query, body):
+        if path == '/mentor-outreach/capabilities':
+            return {'ready': True, 'note': ''}
+        if path == '/mentor-intents':
+            return {'items': [current], 'total': 1, 'active': 1, 'archived': 0}
+        if path == '/profile-intake':
+            return {'draft': None, 'latest': {'profile_revision': 2}, 'revisions': []}
+        if path == '/mentor-outreach/jobs':
+            return []
+        if path == '/materials/files':
+            return []
+        return None
+
+    seen = fixture(page, routes)
+
+    def versions_route(route):
+        if route.request.method != 'GET':
+            return route.fallback()
+        if mode['versions'] == 'error':
+            return route.fulfill(status=503, json={'detail': '暂时不可用'})
+        return route.fulfill(json=versions)
+
+    page.route(f'**/web-api/mentor-intents/{INTENT}/versions', versions_route)
+    page.goto(f'{SITE}/mentor-outreach?intent={INTENT}')
+    urls = page.locator('textarea[name=paper-urls]')
+    expect(page.get_by_role('button', name='核对论文链接')).to_be_visible()
+    expect(page.get_by_role('button', name='核对项目链接')).to_have_count(0)
+    page.get_by_role('button', name='核对论文链接').click()
+    expect(urls).to_have_value(url_a)
+    expect(page.get_by_role('button', name='已选论文链接')).to_be_visible()
+    # A stale link selected under another identity is removed once history confirms ownership.
+    urls.fill(url_b)
+    expect(urls).to_have_value('')
+    urls.fill(f'{url_a}\n{url_b}')
+    expect(urls).to_have_value(url_a)
+
+    mode['versions'] = 'error'
+    page.goto(f'{SITE}/mentor-outreach?intent={INTENT}')
+    expect(page.get_by_role('status')).to_contain_text('暂时无法读取历史版本，已隐藏自存资料链接。')
+    expect(page.get_by_role('button', name='核对论文链接')).to_have_count(0)
+    expect(page.get_by_role('button', name='核对项目链接')).to_have_count(0)
+    mode['versions'] = 'ready'
+    page.get_by_role('button', name='重试').click()
+    expect(page.get_by_role('button', name='核对论文链接')).to_be_visible()
+    assert not seen['unexpected'], seen['unexpected']
+    page.context.close()
+    print(f'{width}px saved links ownership: PASS', flush=True)
+
+
 if __name__ == '__main__':
     PROOF.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
@@ -384,4 +456,5 @@ if __name__ == '__main__':
         for width in (1440, 390):
             verify_reading_redirect(browser, width)
             verify_outreach(browser, width)
+            verify_saved_links_ownership(browser, width)
         browser.close()

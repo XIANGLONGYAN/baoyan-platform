@@ -8,7 +8,7 @@ from uuid import uuid4
 from ..discovery import now
 from ..discovery_report import address_candidate
 from ..provenance import repair_intent_homepage, same_page
-from .handoff import identity_changed, matches
+from .handoff import identity_changed, inherit_note_ids, matches, normalize_note_ids
 from .schemas import Intent
 
 
@@ -108,15 +108,15 @@ class IntentStore:
     def get(self, owner, identifier):
         with self.db() as db:
             row = db.execute('SELECT body FROM mentor_intents WHERE owner=? AND id=?', (owner, str(identifier))).fetchone()
-        return json.loads(row[0]) if row else None
+        return normalize_note_ids(json.loads(row[0])) if row else None
 
     def all(self, owner):
         with self.db() as db:
-            return [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_intents WHERE owner=? ORDER BY rowid DESC', (owner,))]
+            return [normalize_note_ids(json.loads(r[0])) for r in db.execute('SELECT body FROM mentor_intents WHERE owner=? ORDER BY rowid DESC', (owner,))]
 
     def versions(self, owner, identifier):
         with self.db() as db:
-            return [json.loads(r[0]) for r in db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? ORDER BY revision DESC', (owner, str(identifier)))]
+            return [normalize_note_ids(json.loads(r[0])) for r in db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? ORDER BY revision DESC', (owner, str(identifier)))]
 
     def fingerprint(self, operation, payload, identifier=''):
         return hashlib.sha256(dump([operation, str(identifier), payload.model_dump(mode='json')]).encode()).hexdigest()
@@ -182,6 +182,7 @@ class IntentStore:
                 row = dict(snapshot, id=str(uuid4()), revision=1, created_at=now(), updated_at=now(), preferences=payload.preferences.model_dump(mode='json'))
                 if snapshot.get('origin') == 'discovery':
                     row['preferences']['personal_info']['match_explanation'] = snapshot['target']['fit_reason']
+                normalize_note_ids(row)
                 db.execute('INSERT INTO mentor_intents VALUES(?,?,?,?)', (row['id'], owner, source_key, dump(row)))
                 self._version(db, owner, row)
             self._receipt(db, owner, payload, fingerprint, row)
@@ -200,7 +201,13 @@ class IntentStore:
             row = json.loads(record[0])
             if row['revision'] != payload.expected_revision:
                 raise Conflict('INTENT_REVISION_CONFLICT')
-            row.update(revision=row['revision'] + 1, updated_at=now(), preferences=payload.preferences.model_dump(mode='json'))
+            info = ((row.get('preferences') or {}).get('personal_info') or {})
+            previous = info.get('research_notes') if isinstance(info.get('research_notes'), list) else []
+            preferences = payload.preferences.model_dump(mode='json')
+            new_info = preferences.get('personal_info') or {}
+            if isinstance(new_info.get('research_notes'), list):
+                new_info['research_notes'] = inherit_note_ids(new_info['research_notes'], previous)
+            row.update(revision=row['revision'] + 1, updated_at=now(), preferences=preferences)
             db.execute('UPDATE mentor_intents SET body=? WHERE owner=? AND id=?', (dump(row), owner, str(identifier)))
             self._version(db, owner, row)
             self._receipt(db, owner, payload, fingerprint, row)
@@ -218,7 +225,7 @@ class IntentStore:
                 return json.loads(receipt['result'])
             if db.execute('SELECT 1 FROM mentor_intent_requests WHERE owner=? AND request_id=?', (owner, str(payload.request_id))).fetchone():
                 raise Conflict('INTENT_REQUEST_CONFLICT')
-            rows = {r['id']: json.loads(r['body']) for r in db.execute('SELECT id,body FROM mentor_intents WHERE owner=?', (owner,))}
+            rows = {r['id']: normalize_note_ids(json.loads(r['body'])) for r in db.execute('SELECT id,body FROM mentor_intents WHERE owner=?', (owner,))}
             active = {i for i, r in rows.items() if not r['preferences']['archived']}
             if len(set(ids)) != len(ids) or set(ids) != active or set(payload.revisions) != active:
                 raise Conflict('INTENT_ORDER_CONFLICT')

@@ -941,6 +941,11 @@ export interface components {
         /** ResearchNote */
         ResearchNote: {
             /**
+             * Id
+             * @default
+             */
+            id: string;
+            /**
              * Kind
              * @enum {string}
              */
